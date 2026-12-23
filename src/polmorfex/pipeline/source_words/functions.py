@@ -46,13 +46,13 @@ from polmorfex.pipeline.pl_cleanup import (
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRIES_KEY,
     PLWN_ENTRY_SOURCE_COLUMNS,
-    PLWN_SOURCE,
     PLWN_SYNSET_SOURCE_COLUMNS,
     PLWN_SYNSETS_KEY,
     PlWordNetEntryWriter,
     PlWordNetSynsetWriter,
     write_plwn_relation_types,
 )
+from polmorfex.pipeline.plwordnet_writer_base import PLWN_SOURCE
 from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_SOURCE_COLUMNS,

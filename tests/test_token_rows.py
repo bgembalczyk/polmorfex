@@ -1,7 +1,7 @@
 """Tests for the rows of tokens in the Stage 00b tables."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -35,6 +35,7 @@ from tests.test_helpers import (
     load_yaml_mapping,
     sentence,
     token,
+    token_node,
     write_ccpl,
     write_manifest,
     write_nkjp,
@@ -221,34 +222,17 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
     """Valid CCPL tokens stay active; broken XML tokens defer."""
-
-    def analysed(text: str, base: str, ctag: str) -> dict[str, Any]:
-        return {
-            "tag": "tok",
-            "children": [
-                {"tag": "orth", "text": text},
-                {
-                    "tag": "lex",
-                    "attributes": {"disamb": "1"},
-                    "children": [
-                        {"tag": "base", "text": base},
-                        {"tag": "ctag", "text": ctag},
-                    ],
-                },
-            ],
-        }
-
     records = [
         {
             **ccpl_record(
                 [
-                    analysed("a", "a", "conj"),
+                    token_node("a", "a", "conj"),
                     {"tag": "ns"},
-                    analysed("kot", "kot", "subst:sg:nom:m2"),
+                    token_node("kot", "kot", "subst:sg:nom:m2"),
                 ]
             )
         },
-        {**ccpl_record([analysed("i", "i", "conj")]), "id": "s2"},
+        {**ccpl_record([token_node("i", "i", "conj")]), "id": "s2"},
         {
             "id": "s3",
             "record": json.dumps(

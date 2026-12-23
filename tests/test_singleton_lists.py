@@ -102,6 +102,16 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
+def make_sense(word: str, pos: str) -> dict[str, Any]:
+    """Return the kaikki-en sense JSON of a form."""
+    slug = word.replace(" ", "_")
+    return {
+        "tags": ["masculine"],
+        "id": f"en-{slug}-pl-{pos}-AbCdEf18",
+        "categories": [{"name": "Polish nouns"}],
+    }
+
+
 def test_list_column_stats_strict_one_percent_threshold() -> None:
     """Only columns strictly below 1% multi-element lists qualify."""
     assert ListColumnStats(single_lists=100, multi_lists=1).qualifies
@@ -4100,14 +4110,6 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
 
-    def make_sense(word: str, pos: str) -> dict[str, Any]:
-        slug = word.replace(" ", "_")
-        return {
-            "tags": ["masculine"],
-            "id": f"en-{slug}-pl-{pos}-AbCdEf18",
-            "categories": [{"name": "Polish nouns"}],
-        }
-
     records: list[dict[str, Any]] = [
         {
             "word": "remonta",
@@ -4204,14 +4206,6 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     """Clean HTML/refs/TEMPLATE, extract trees, defer unparsable."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
-
-    def make_sense(word: str, pos: str) -> dict[str, Any]:
-        slug = word.replace(" ", "_")
-        return {
-            "tags": ["masculine"],
-            "id": f"en-{slug}-pl-{pos}-AbCdEf18",
-            "categories": [{"name": "Polish nouns"}],
-        }
 
     records: list[dict[str, Any]] = [
         {

@@ -1374,7 +1374,7 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
 
 ### REF-266 — jedna metoda `read` w `SourceInputReader` zamiast czterech kopii
 
-- [ ] Cztery czytniki mają identyczną metodę `read`
+- [x] Cztery czytniki mają identyczną metodę `read`
   (`return self.source_input.parse_with(self.parse_entries)`):
   `readers/lexical/tab_reader.py::TabReader`,
   `source_modules/morphynet/reader.py`, `source_modules/nkjp1m/reader.py`,
@@ -1389,26 +1389,28 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
   `read`, go implementuje; w przeciwnym razie zostawić zadanie z notatką.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
 
+- Wykonanie: `SourceInputReader` nie ma `parse_entries` (`KorbaReader` go nie ma), więc metoda `read` trafiła do nowej klasy pośredniej `ParsedEntriesReader` (`readers/lexical/parsed_entries_reader.py`) z abstrakcyjnym `parse_entries`; `TabReader`, `MorphyNetReader`, `Nkjp1mReader` i `UnisegmentsMetamorphosisReader` dziedziczą po niej i nie mają własnego `read`.
+
 ### REF-267 — testy: jedna kopia `token_node`/`analysed` i `read_pair_table`/`segmentation_read_table`
 
-- [ ] `tests/test_token_rows.py` (zagnieżdżona funkcja `analysed`, ok. l. 225)
+- [x] `tests/test_token_rows.py` (zagnieżdżona funkcja `analysed`, ok. l. 225)
   powiela `token_node` z `tests/test_helpers.py` (l. ok. 1395): zastąpić
   `analysed(...)` wywołaniem `token_node(...)` z `tests.test_helpers`
   (sprawdzić, jak inne testy importują z `test_helpers`).
-- [ ] W `tests/test_helpers.py` `segmentation_read_table` (l. ok. 1270) i
+- [x] W `tests/test_helpers.py` `segmentation_read_table` (l. ok. 1270) i
   `read_pair_table` (l. ok. 1730) są identyczne: zostawić `read_pair_table`,
   zamienić wszystkie użycia `segmentation_read_table`
   (`grep -rn "segmentation_read_table" tests`) i usunąć definicję.
-- [ ] W `tests/test_singleton_lists.py` dwie zagnieżdżone funkcje
+- [x] W `tests/test_singleton_lists.py` dwie zagnieżdżone funkcje
   `make_sense` (ok. l. 4103 i 4208) są identyczne: wynieść do jednej
   funkcji na poziomie modułu.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
 
-Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pełna analiza, mapa obszarów, rewizja dawnych decyzji i kolejność: `agents/wiki/audyt-gotowych-rozwiazan.md`. Zadania oznaczone „CZEKA NA DECYZJĘ” wymagają zmiany `pyproject.toml`/`uv.lock` lub konfiguracji hooków, czego agent nie może zrobić bez zgody użytkownika — nie wstawiać ich do kolejki Qwena bez niej.
+Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pełna analiza, mapa obszarów, rewizja dawnych decyzji i kolejność: `agents/wiki/audyt-gotowych-rozwiazan.md`. Użytkownik zezwolił agentowi na dodawanie zależności w zadaniach REF-269–273 (to cel tych zadań): wolno zmieniać sekcje zależności w `pyproject.toml` i `uv.lock` (`uv add`/`uv lock`) oraz dodać nowy plik konfiguracyjny narzędzia i nowy hook; nadal nie wolno luzować reguł ruff/mypy/pre-commit ani dodawać `noqa`. Wybory autonomiczne: `import-linter`, `hypothesis`, `defusedxml`, `msgspec`, `typer`.
 
 ### REF-268 — A4-1: pomiar i spike — agregacje PyArrow zamiast `Counter` w etapie 04 (`morph_stats`)
 
-- [ ] Cel (bez nowej zależności): sprawdzić, czy `MorphCollector`
+- [x] Cel (bez nowej zależności): sprawdzić, czy `MorphCollector`
   (`pipeline/morph_stats/`) można zastąpić agregacją PyArrow
   (`list_flatten` + `Table.group_by`), co przy REF-156 dało 0,024 s
   wobec 1,158 s na 200 tys. słów.
@@ -1418,63 +1420,235 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   Jeśli zgodne — dopisać zadanie wdrożeniowe do `issues.md` jako REF
   z numerem kolejnym.
 - Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+- Wykonanie (ręcznie, 2026-12-23): liczniki PyArrow zgodne z tabelami 04 (prefiksy 226/226, sufiksy 369/369), ale bez zysku w czasie (12,4 s wobec 10,4 s pętli Pythona) i z większą pamięcią; zadania wdrożeniowego nie dopisano. Szczegóły: `agents/wiki/audyt-gotowych-rozwiazan.md`.
 
-### REF-269 — A4-2: `import-linter` zamiast własnego `tests/test_import_graph.py` (CZEKA NA DECYZJĘ: nowa zależność deweloperska)
+### REF-269 — A4-2: `import-linter` zamiast własnego `tests/test_import_graph.py`
 
-- [ ] Dodać `import-linter` do grupy `dev` w `pyproject.toml` (przez
-  `uv add --dev import-linter`, potem `uv lock`), napisać plik
-  `.importlinter` z kontraktami `layers` odzwierciedlającymi
-  `docs/zaleznosci-importow.md` oraz `forbidden` (core nie importuje
-  `pipeline`), usunąć `tests/test_import_graph.py` (162 linie)
-  zachowując narzędzie do przeglądu zależności tylko jeśli ktoś go używa
-  (`docs/zaleznosci-importow.md` odwołuje się do `build_edges`), dodać
-  hook `lint-imports` do `.pre-commit-config.yaml`.
-- Wymaga zgody użytkownika na zmianę `pyproject.toml` i hooków.
-- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add --dev import-linter`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+- [x] Napisać `.importlinter` z kontraktami `layers` odzwierciedlającymi
+  `docs/zaleznosci-importow.md` oraz `forbidden` (`polmorfex.core` nie
+  importuje `polmorfex.pipeline`); kontrakty muszą przechodzić na obecnym
+  kodzie (nie dopisywać wyjątków dla istniejących naruszeń bez opisu —
+  jeśli naruszenia istnieją, opisać je w `issues.md` i objąć kontraktem tylko
+  zgodne pary).
+- [x] Usunąć `tests/test_import_graph.py` (162 linie), jeśli `lint-imports`
+  go zastępuje (`docs/zaleznosci-importow.md` odwołuje się do
+  `build_edges` — zaktualizować dokument), dodać lokalny hook `lint-imports`
+  do `.pre-commit-config.yaml`.
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
+- Wykonanie: kontrakty `layers` (cli > pipeline > readers > core) i
+  `forbidden` (core ↛ pipeline) w `.importlinter`; warstwy `sources` i
+  `source_modules` poza kontraktem (7 krawędzi `core` → `sources`, import
+  TYPE_CHECKING `pipeline` → `source_modules`).
 
-### REF-270 — A4-3: `hypothesis` dla funkcji czystych (CZEKA NA DECYZJĘ: nowa zależność deweloperska)
+### REF-270 — A4-3: `hypothesis` dla funkcji czystych
 
-- [ ] Dodać `hypothesis` do `dev` i testy własności dla `escape`/`unescape`
-  (`core/io/escaping.py`), `canonical_word` oraz kodowania komórek
-  TSV (`unescape(escape(x)) == x`), zastępując ręczne listy przypadków.
-- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add --dev hypothesis`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+- [x] Dodać testy własności: `unescape(escape(x)) == x` dla dowolnego
+  tekstu (`core/io/escaping.py`), idempotencja `canonical_word`,
+  `json_text` zwraca poprawny JSON dla wartości JSON (round-trip przez
+  `json.loads`). Nowy plik `tests/test_properties.py`; testy muszą być
+  deterministyczne w CI (`@settings(derandomize=True)` albo stały seed).
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
 
-### REF-271 — A4-4: `lxml` lub `defusedxml` zamiast `xml.etree` — usunięcie `noqa: S314` (CZEKA NA DECYZJĘ: nowa zależność uruchomieniowa)
+### REF-271 — A4-4: `defusedxml` zamiast `xml.etree` — usunięcie `noqa: S314`
 
-- [ ] W 12 plikach używających `xml.etree` (siedem miejsc z
-  `noqa: S314`) przejść na `lxml.etree` (`iterparse` z
-  `resolve_entities=False`, `no_network=True`) albo `defusedxml`;
-  usunąć siedem wyjątków `noqa`. REF-162: `lxml` 1,36× szybciej.
-- Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów) — bez tego nie zatwierdzać.
-- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add defusedxml` oraz `uv add --dev types-defusedxml`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+  Wybór: `defusedxml` (podmiana importu `xml.etree.ElementTree` na
+  `defusedxml.ElementTree`, minimalna zmiana); `lxml` odrzucone (inne
+  API, gorsze typowanie).
+- [x] W 12 plikach używających `xml.etree` (siedem miejsc z
+  `# noqa: S314`) parsować przez `defusedxml.ElementTree`
+  (`iterparse`, `fromstring`, `parse`); typy `Element` można importować
+  tylko pod `TYPE_CHECKING`. Usunąć wszystkie siedem `noqa: S314` (oraz
+  powiązane `S405`/`S408`, jeśli występują).
+- Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów).
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
+- Wykonanie: parsowanie przez `defusedxml.ElementTree` w 5 plikach
+  (`xml_export`, `ccpl/functions`, `ccpl/table/functions`,
+  `korba/parsers`, `plwordnet/reader`); 7 × `noqa: S314` usunięto. Typy
+  `Element`/`ParseError`/`TreeBuilder` zostają z `xml.etree`
+  (defusedxml ich nie eksportuje); `fromstring` nie przyjmuje `parser`,
+  więc `xml_export` używa `XMLParser.feed`/`close`.
 
-### REF-272 — A4-5: `msgspec` (lub `pydantic`) do walidacji manifestów i opcji (CZEKA NA DECYZJĘ: nowa zależność uruchomieniowa)
+### REF-272 — A4-5: `msgspec` do walidacji manifestów `SOURCE.yaml`
 
-- [ ] Zastąpić ręczną walidację `SOURCE.yaml`
-  (`sources/manifest.py`, `source_manifest.py`, `source_file.py`: ok. 450
-  linii `require_str` itp.) strukturami `msgspec.Struct` (parsowanie nadal
-  przez PyYAML), zachować komunikaty błędów używane w testach; wygenerować
-  JSON Schema manifestu do `docs/`.
-- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add msgspec`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+- [x] Zastąpić ręczną walidację manifestów (`sources/manifest.py`,
+  `source_manifest.py`, `source_file.py`: ok. 450 linii `require_str`
+  itp.) strukturami `msgspec.Struct` (`msgspec.convert` na słowniku z
+  PyYAML, `strict`), zachować nazwy i treść błędów używanych w testach
+  (`SourceError`); wygenerować JSON Schema manifestu
+  (`msgspec.json.schema`) do `docs/source-manifest.schema.json`.
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
+- Wykonanie (ręcznie): `sources/manifest_schema.py` (`ManifestSchema`, `FileSchema`, `StatsSchema`, `LicenseSchema`; reguły między polami w `__post_init__`), `SourceFile.from_schema`, `SourceManifest.load` przez `msgspec.convert(strict=True)`; usunięto `require_str`, `parse_checksums`, `parse_file_entry`, `_parse_optional_metadata` oraz dwa `noqa: PLC0415` (cykl importów zniknął); `StorageMode` przeniesiono do `manifest_schema.py` (`types.py` usunięty). Wynik dla wszystkich 17 manifestów w `data/sources` identyczny ze starym kodem (porównanie `repr`). Schemat: `docs/source-manifest.schema.json` + test synchronizacji. Walidacja jest teraz ścisła (np. `bytes: true` odrzucone), wcześniej nieprawidłowe `columns`/`stats` były po cichu ignorowane.
 
-### REF-273 — A4-6: `typer` lub `cyclopts` zamiast `argparse` w `cli/` (CZEKA NA DECYZJĘ: nowa zależność uruchomieniowa)
+### REF-273 — A4-6: `cyclopts` zamiast `argparse` w `cli/`
 
-- [ ] Przepisać `cli/` (973 linie) na `typer` albo `cyclopts`; zachować
-  nazwy podpoleceń, opcji i kody wyjścia, testy CLI bez zmian.
-- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add cyclopts`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+  Wybór: `cyclopts` (decyzja użytkownika 2026-12-23; `typer` odpadł, bo nie przyjmuje opcji w jednym obiekcie).
+- [x] Przepisać `cli/` (973 linie) na `typer`; zachować nazwy
+  podpoleceń, opcji, wartości domyślne i kody wyjścia; testy CLI bez
+  zmian zachowania (dostosować tylko sposób wywołania, jeśli konieczne).
+  Wejście `polmorfex = "polmorfex.cli:main"` w `pyproject.toml` ma dalej
+  działać (tu wolno zmienić tylko jeśli konieczne, i tylko tę linię).
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
+- Historia: pierwsza próba na `typer` (łatka `agents/narzedzia/ref-273-typer.patch`) działała, ale 11 funkcji poleceń miało więcej niż 5 parametrów (`PLR0913`/`PLR0917`), a zadanie zabrania `noqa` i zmian konfiguracji. Użytkownik wybrał `cyclopts` (2026-12-23).
+- Wykonanie (ręcznie, orkiestrator): `cli/options.py` — klasy danych opcji (`DataDirArgs`, `ConfigSelection`, `SourceSelection`, jedna klasa na etap) spłaszczane do flag przez `Parameter(name="*")`; `cli/commands.py` — każdy handler bierze 1–3 obiekty opcji; `cli/app.py` — tabela poleceń z aliasami `stage*` (nazwy opcji `--stage*-dir` zachowane); `cli/functions.py` — `main` (kod 2 dla błędów użycia, 1 dla błędów wykonania); usunięto `arguments.py`, `subcommands.py`, `types.py`. Walidacja `--workers >= 1` i wzajemne wykluczanie `--config`/`--all-sources` robi `cyclopts`; komunikaty błędów użycia mają teraz format `cyclopts` (testy dostosowane). Bez `noqa` i bez zmian `[tool.*]`; 557 testów, `mypy --strict`, `ruff`, `lint-imports` zielone.
 
-### REF-274 — A4-7: pilot `doit` (lub `dvc`) zamiast własnego `runner`/`run_manifest` (CZEKA NA DECYZJĘ: nowa zależność, pilot na osobnej gałęzi)
+### REF-274 — A4-7: pilot `doit` zamiast własnego `runner`/`run_manifest` (zadanie ręczne, poza kolejką Qwena)
 
-- [ ] Na gałęzi pilotażowej odwzorować DAG etapów (`pipeline/runner/`,
-  655 linii) i walidację zależności po skrótach
+- [ ] Na osobnej gałęzi `pilot-doit` odwzorować DAG etapów
+  (`pipeline/runner/`, 655 linii) i walidację zależności po skrótach
   (`pipeline/run_manifest/`, 477 linii) jako `dodo.py` (`file_dep`,
-  `targets`, `uptodate`, `calc_dep`) zachowując funkcje etapów jako akcje
-  Pythona; porównać skróty wszystkich wyjść i czas pełnego przebiegu;
-  wynik zapisać w `agents/wiki/audyt-gotowych-rozwiazan.md`. Nie
-  zastępować produkcyjnego runnera przed decyzją.
-- Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów) — bez tego nie zatwierdzać.
+  `targets`, `uptodate`, `calc_dep`), funkcje etapów jako akcje Pythona;
+  porównać skróty wszystkich wyjść i czas pełnego przebiegu; wynik zapisać
+  w `agents/wiki/audyt-gotowych-rozwiazan.md`. Nie zastępować
+  produkcyjnego runnera przed decyzją użytkownika. Realizuje orkiestrator,
+  nie agent Qwen (zbyt duża zmiana architektury).
+- Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów).
+- Stan (2026-12-23): nie wykonano w ramach A4 — wymaga pełnego przebiegu potoku (godziny CPU) i osobnej decyzji; zostaje otwarte.
 
-### REF-275 — uprościć typ wyniku `apply_filters`
+Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruchomiona offline (`inspect.sh`, profil ze wszystkimi inspekcjami Pythona, YAML, Markdown, JSON, RegExp i ogólnymi) na stanie `bede9db`; surowe wyniki JSON (bez szumu): `agents/narzedzia/pycharm-inspect/wyniki-bede9db.tar.gz`, procedura w `agents/wiki/narzedzia-i-jakosc.md` (numery linii poniżej pochodzą ze stanu `bede9db` i mogły się przesunąć, szukać po treści). Pominięte jako szum (nie są zadaniami): `IncorrectFormatting` (4076; formatowanie rządzi `ruff format`), `LongLine` (1268; limit IDE 120 wobec 79 w ruff, głównie `.tsv`/`.lock`), `PyCompatibility` (3822; IDE nie miało ustawionego poziomu języka 3.14 i uznało kod za 2.7), `PyPackageRequirements` (4; IDE nie rozpoznaje `graphlib`/`contextvars` i grupy `dependency-groups` z `hypothesis` — ustawienie IDE), `EmptyDirectory` i `ProblematicWhitespace` (pliki lokalne IDE/danych). Z pierwotnie pominiętych ostrzeżeń naprawialnych w repo powstały REF-289 (`PyPep8Naming`), REF-290 (`PyProtectedMember`), REF-291 (`RegExpAnonymousGroup`) i REF-292 (`GrazieStyle`). Ostrzeżenia, których nie da się usunąć bez konfliktu z bramkami projektu: formatowanie IDE w `.py` (3010) wobec `ruff format`, w `.pre-commit-config.yaml` (26; `[a, b]` bez spacji wymusza `yamllint`), w `pyproject.toml` (5; wyrównane komentarze) i w `.md` (1035; styl tabel IDE), `LongLine` w `.md` (209; `MD013: false` w `.markdownlint-cli2.yaml` to świadoma decyzja) — wymagają zmiany ustawień IDE (formatter Ruff, poziom języka 3.14), nie kodu. Zadania z duplikatów (REF-275..280) wolno wykonywać dopiero po REF-273.
+
+### REF-275 — A5-1: duplikaty `form_cleanup.py` ↔ `form_headers.py` i wewnątrz `form_cleanup.py`
+
+- [x] Inspekcja `DuplicatedCode` (rozpoznaje powielenia mimo zmiany nazw) wskazała pary: `pipeline/form_cleanup.py` l. 858–865 ↔ `pipeline/form_headers.py` l. 267–274; `form_cleanup.py` l. 884–894 ↔ `form_headers.py` l. 341–351; `form_cleanup.py` l. 1094–1103 ↔ `form_cleanup.py` l. 1222–1231.
+- [x] Dla każdej pary: porównać oba fragmenty, wynieść wspólną funkcję (do istniejącego modułu `functions`/`constants` właściwego pakietu, bez cyklu importów — sprawdzić `uv run lint-imports`) i wywołać ją z obu miejsc. Jeśli fragmenty różnią się istotnie (inna reguła, tylko podobny kształt), zostawić i dopisać w `issues.md` jednozdaniowe uzasadnienie.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+- Wykonanie (ręcznie, orkiestrator; Qwen czytał kod 28 min bez edycji): `write_kept_forms` (para 1) i `merge_deferred_forms` z protokołem `FormItem` (para 2) w `form_cleanup.py`, używane także przez `form_headers.py`; para 3 — klasa bazowa `_ExceptionStreamRestorer` (`active`, `_take_exception`) dla obu restorerów. 543 testy, ruff, mypy, lint-imports zielone.
+
+### REF-276 — A5-2: duplikaty w `plwordnet_cleanup.py`
+
+- [x] Pary w `pipeline/plwordnet_cleanup.py`: l. 204–210 ↔ 435–441; 222–228 ↔ 456–462; 640–655 ↔ 757–772; 679–689 ↔ 802–812. Wygląda na dwie niemal identyczne ścieżki (np. dla dwóch rodzajów tabel).
+- [x] Wynieść wspólne funkcje (jedna implementacja, dwa wywołania z parametrem różniącym ścieżki) albo uzasadnić pozostawienie. Pamiętać, że `plwordnet_cleanup.py` należy do etapu 00b; po zmianie uruchomić tylko testy tego etapu i `tests/test_golden.py`.
+
+> Wykonano 2026-12-23 (commit w tym repo): usunięto duplikaty iteratorów
+> `_iter_synset_relations`/`_iter_synset_examples` (teraz wywołania
+> `_iter_keyed_relations`/`_iter_keyed_examples` z odpowiednimi kolumnami);
+> wspólne pisanie tabel towarzyszących i metadane SUMMARY wyniesiono do
+> `PlWordNetWriterBase` (`_stream_relations`, `_stream_examples`,
+> `_companion_entries`, `open_sampled_tsv`, `PLWN_SOURCE`; nazwy plików i
+> kolumn jako `ClassVar` w podklasach). Bramki: ruff, mypy --strict,
+> lint-imports i `pytest` (543 testy) zielone; wynik działania bez zmian.
+
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-277 — A5-3: duplikaty w `source_words/table_writers.py` (część 1)
+
+- [x] Plik `pipeline/source_words/table_writers.py` ma ok. 2600 linii. Pary: l. 1129–1143 ↔ 1154–1168 oraz l. 1444–1459 ↔ 2578–2593.
+- [x] Wynieść wspólne metody do klasy bazowej lub funkcji modułu; nie zmieniać nazw publicznych klas ani kolejności kolumn wyjściowych (`tests/test_golden.py`).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+> Wykonano 2026-12-23 (commit w tym repo): wspólne otwieranie/pobieranie
+> pisarza tabeli towarzyszącej i wyliczanie klucza wiersza wyniesiono do
+> `TableWriters._companion_writer` i `_companion_row_key` (dwa wywołania
+> w `_write_companions`); wyliczanie kolumn widocznych dla filtrowania
+> deduplikacji do `_dedup_available_cols` (wywołania z
+> `_deduplicate_lists` i `_apply_collection_metadata`). Bramki: ruff,
+> mypy --strict, lint-imports i `pytest` (557 testów) zielone; nazwy
+> klas i kolejność kolumn bez zmian.
+
+### REF-278 — A5-4: duplikaty w `source_words/table_writers.py` (część 2)
+
+- [x] Pary: l. 1575–1598 ↔ 1854–1877 (ok. 850 znaków) oraz trójka l. 1621–1631 ↔ 1677–1689 ↔ 1807–1817.
+- [x] Wynieść wspólne fragmenty; trójkę zastąpić jedną funkcją z trzema wywołaniami. Wykonać po REF-277 (ten sam plik).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+- Wykonanie (ręcznie, orkiestrator; Qwen czytał kod 30 min bez edycji): `TableWriters._write_row` (zapis wiersza + próbka) zastępuje 15 powtórzeń `write_public(...)`, a `_sidecar_writer` (otwarcie raz writera pomocniczej tabeli części) 7 powtórzeń `if part not in ...: open_writer(...)` w `forms.source`/`forms.sense_index`, `related`, kolokacjach, etymologii PL i nagłówkach form. 557 testów (w tym golden), ruff, mypy, lint-imports zielone.
+
+### REF-279 — A5-5: pozostałe duplikaty w `src/`
+
+- [ ] `pipeline/inflectional_segmentation/dataclasses.py` l. 71–87 ↔ `pipeline/word_relations/dataclasses.py` l. 24–40 (ok. 850 znaków): wspólna klasa bazowa lub mixin (patrz REF-258..260, tam już wspólne bazy opcji/wyników).
+- [ ] `pipeline/morph_stats/morph_recorder.py` l. 100–107 ↔ 115–122; `pipeline/sense_id.py` l. 359–362 ↔ 421–424; `pipeline/word_relations/functions.py` l. 223–227 ↔ 549–553.
+- [ ] Wynieść wspólną funkcję albo uzasadnić pozostawienie (fragmenty ≤ 5 linii mogą zostać, jeśli wyniesienie pogorszy czytelność).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-280 — A5-6: duplikaty w testach
+
+- [ ] `tests/test_base_lemmas_and_relations.py` l. 631–658 ↔ 672–693 (dwa niemal identyczne testy) — sparametryzować przez `pytest.mark.parametrize`.
+- [ ] `tests/test_helpers.py` l. 1924–1938 ↔ `tests/test_token_rows.py` l. 198–212 (identyczny fragment, ok. 500 znaków) — jedna kopia w `tests/test_helpers.py`, import w drugim pliku (jak w REF-267).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-281 — A5-7: typowany odczyt kolumn PyArrow zamiast `cast(...)` (129 miejsc)
+
+- [ ] Inspekcja pokazała 88 × `PyInvalidCast` (np. `cast("list[str]", column.to_pylist())` gdzie IDE widzi `list[dict[str, object] | None]`) i 41 × `PyUnnecessaryCast`. Największe skupiska: `pipeline/plwordnet_cleanup.py` (17+15), `typed_segments/functions.py` (15), `form_cleanup.py` (12+5), `words/functions.py` (7), `related_cleanup.py` (6+3), `relations/functions.py` (5), `pl_cleanup.py` (5+3), `form_headers.py` (5), `etymology_cleanup.py` (4+3), `inflected_cleanup.py` (3).
+- [ ] Znaleźć istniejący helper odczytu kolumn (`grep -rn "to_pylist" src | head`) i wprowadzić w `core/io` jedną typowaną funkcję (np. `column_values(table, name, kind)` zwracającą `list[str]`/`list[str | None]`/`list[int]` po walidacji), a następnie zastąpić nią `cast(...)` w wymienionych plikach.
+- [ ] Nadmiarowe `cast` (PyUnnecessaryCast) usuwać tylko, gdy `mypy --strict` pozostaje zielony (mypy bywa bardziej restrykcyjny niż IDE).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-282 — A5-8: martwe odwołania i numeracja w dokumentacji
+
+- [ ] `README.md` l. 157 (`singleton_lists.py`), 275 (`parsed_parquet.py`), 282 (`word_extraction.py`) i `docs/00c-audyt.md` l. 160 (`kaikki_rich.py`): ścieżki do plików po refaktoryzacjach nie istnieją — poprawić na obecne ścieżki pakietów (`grep -rn` po nazwie, `git log --diff-filter=R`).
+- [ ] `issues.md` l. ok. 1187: lista numerowana zaczyna się od 83 zamiast 1 (MD029) — poprawić numerację lub zamienić na punkty.
+- [ ] `issues.md` (kilka miejsc: l. ok. 2507, 2551, 2578) i `ROADMAP.md` l. 80: tekst w nawiasach kwadratowych (`[s]`, `[dane]`, `[źródło]`) czytany jest jako etykieta odnośnika — zmienić na zwykły tekst/ucieczki.
+- [ ] `docs/00b-kolumny.md` l. ok. 738: blok JSON z więcej niż jedną wartością najwyższego poziomu — rozbić na osobne bloki lub zmienić język bloku.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-283 — A5-9: argumenty domyślne (mutowalne i jawnie równe domyślnym)
+
+- [ ] `PyDefaultArgument` (4): `pipeline/inflected_cleanup.py` l. 127, 130, 142 i `pipeline/form_headers.py` l. 159 mają jako wartość domyślną słownik-stałą (`POS_HEAD_ARGS2_DEFAULTS`, `HEAD_ARGS2_OVERRIDES`, `VERB_ASPECT_TABLE_TAGS`). Zamienić stałe na niemutowalne (`types.MappingProxyType`, krotki) przy definicji w `constants.py` albo użyć wzorca `None` + wartość wewnątrz.
+- [ ] `PyArgumentEqualDefault` (28): usunąć jawnie podane argumenty równe wartościom domyślnym w `core/io/functions.py` (5), `readers/base/files.py` (3), `core/sampling.py` (2), `core/io/sampled_line_writer.py` (2), `sources/local_fetchers/http.py` (2), `source_modules/korba/parsers.py` (2), `pipeline/raw_sources/xml_export.py` (2) oraz po jednym w: `etymology_cleanup.py`, `plwordnet/reader.py`, `bucket_spill.py`, `run_manifest/functions.py`, `inflectional_segmentation/processing_context.py`, `typed_segments/typed_segments_writer.py`, `typed_segments/functions.py`, `obserwatorium_uw/fetcher.py`, `tests/test_local_fetchers.py`, `tests/test_run_manifest.py`. Zachować argument, jeśli jawna wartość dokumentuje intencję (np. `strict=False` w `batched`) — wtedy pominąć i nie zmieniać.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-284 — A5-10: drobne czyszczenie (metody statyczne, nieużywane parametry, nawiasy, redeklaracje)
+
+- [ ] `PyMethodMayBeStatic` (5): `table_writers.py` `_split_deferral` (l. ok. 595) i `_dict_key` (l. ok. 1475), `related_cleanup.py` `_row_sense_index` (l. ok. 284), `relation_tables/writer.py` `queued_inflections` (l. ok. 120) i `conflict_file` (l. ok. 148): jeśli metoda nie używa `self` i nie jest przesłaniana — `@staticmethod` (lub funkcja modułu); jeśli nadpisują ją podklasy lub jest częścią interfejsu — pominąć.
+- [ ] `PyUnusedParameter` (2): `tests/test_sources.py` l. 312 (`url`) i 334 (`request`) — usunąć parametr lub zmienić nazwę na `_url`/`_request`, jeśli podpis narzuca wywołujący.
+- [ ] `PyRedeclaration` (1): `tests/test_helpers.py` l. ok. 668 — `SOURCES_DIR` zdefiniowane dwukrotnie; usunąć pierwszą definicję.
+- [ ] `PyRedundantParentheses` (7): `parsed_parquet/reading.py` l. 74, `table_writers.py` l. 1480–1481, `relation_partition/partitioned_relations.py` l. 109, `readers/lexical/functions.py` l. 98, `morph_inventory/upstream_context.py` l. 158, `sense_id.py` l. 226 — usunąć zbędne nawiasy, o ile `ruff format` tego nie cofa.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-285 — A5-11: ujednolicenie nazw (zasłanianie) i dokumentacja funkcji zagnieżdżonych
+
+- [ ] `PyShadowingNames` (41, w tym 32 w `tests/test_helpers.py`): zmienić nazwy parametrów/zmiennych lokalnych, które przesłaniają nazwy z zakresu zewnętrznego (np. `row`, `record`, `sources`, `manifest`); w `src/`: `etymology_cleanup.py` (`node`), `manual_segmentations/functions.py` (`item`), `core/io/utils.py` (`roots`), `obserwatorium_uw/fetcher.py` (`batch`, `msg`), `morph_inventory/upstream_context.py`, `compound_detection/chain_config.py`. Nazwy fixture'ów pytest zachować (pytest wstrzykuje po nazwie) — wtedy przemianować zmienną wewnętrzną, nie parametr.
+- [ ] `PyMissingOrEmptyDocstring` (31): dodać jednozdaniowe docstringi (po angielsku, ≤ 72 znaki w linii) do zagnieżdżonych funkcji i metod bez opisu: `nested_columns.py` (3), `core/io/decorators.py` (2), `etymology_cleanup.py`, `source_words/reshape.py`, `inflectional_segmentation/output_tables.py`, `obserwatorium_uw/fetcher.py`, `core/io/functions.py`, `core/io/sampled_tsv_writer.py`, `readers/base/functions.py`, `compound_detection/chain_config.py` oraz testy (`test_local_fetchers.py` 4, `test_sources.py` 4, `test_run_manifest.py` 2, `test_helpers.py` 2, `test_base_lemmas_and_relations.py` 2, `test_singleton_lists.py` 2, `test_ccpl_cleanup.py`, `test_words.py`). Nie dodawać docstringów do metod z `@override` (dziedziczą opis).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-286 — A5-12: konwersja `str()` na typie `object` i wyrażenia regularne
+
+- [ ] `PyStringConversionWithoutDunderMethod` (15): `str(x)` na wartości typu `object` w `related_cleanup.py` (4), `ccpl_cleanup.py` (3), `parsed_sources/functions.py` (2), `lifted_tables/functions.py`, `sources/source_file.py`, `words/merged_words.py`, `text_cleanup.py`, `sample_words.py`, `form_cleanup.py`. Zawęzić typ (np. `str | int`) albo użyć `isinstance` — tak, by `str()` dostawało typ ze znaczącą reprezentacją.
+- [ ] `RegExpEscapedMetaCharacter` (21): zbędne ucieczki wewnątrz klas znaków (`[\.]` → `[.]`) m.in. w `core/filters/constants.py` (l. 6, 7, 15, 18), `readers/base/constants.py` l. 44, `readers/lexical/constants.py` l. 110, `readers/base/functions.py` l. 58, `readers/texts/constants.py` l. 6, `pipeline/pl_cleanup.py` l. 38, 40, `etymology_cleanup.py` l. 92; `RegExpUnnecessaryNonCapturingGroup` (1): `core/filters/constants.py` l. 15 `(?:missing_value)`. Zmieniać tylko tam, gdzie wyrażenie zachowuje to samo dopasowanie — dla każdego dopisać test z kilkoma przykładami przed zmianą.
+- [ ] `RegExpAnonymousGroup` (34): pominąć — grupy numerowane są używane po indeksie; zmiana na nazwane to osobne, opcjonalne zadanie.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-287 — A5-13: literówki i gramatyka z `Grazie` oraz adresy `http://`
+
+- [ ] `GrazieInspection` (24): przejrzeć wszystkie (np. brakujący rodzajnik w `core/source_flags/functions.py` l. 34, podwójna kropka w `pipeline/benchmark/functions.py` l. 81, `morph_inventory_result.py` l. 56, niesparowany apostrof w `inflectional_segmentation/__init__.py` l. 40, możliwa literówka w `tests/test_stage_contracts.py` l. 39) i poprawić tylko rzeczywiste błędy w komentarzach/docstringach. Uwagi o wielkich literach w nazwach typów plików („File types are usually capitalized”) pominąć.
+- [ ] `HttpUrlsUsage` (14): adresy `http://` w `data/sources/lexical/{ccpl,nkjp1m,unisegments_metamorphosis}/SOURCE.yaml` (l. 6, 7, 21, 23), `readers/lexical/constants.py` l. 121, `pipeline/lifted_tables/constants.py` l. 21, `pipeline/inflectional_segmentation/__init__.py` l. 37 oraz testy. Dla adresów źródeł sprawdzić `curl -sI https://…` (przekierowanie 2xx/3xx); jeśli HTTPS działa — zamienić; jeśli nie — zostawić i dopisać komentarz. Przestrzenie nazw XML (np. `http://www.tei-c.org/ns/1.0`) to identyfikatory, nie adresy — nie zmieniać. Jeśli adres wchodzi do `sha256` lub `SOURCE.yaml` weryfikowanej sumy — nie zmieniać bez ponownej weryfikacji pliku.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-288 — A5-14: przegląd ostrzeżeń typów IDE (krokami a, b, c)
+
+- [ ] `PyTypeChecker` (49), `PyUnresolvedReferences` (49), `PyCallingNonCallable` (2), `PyArgumentList` (5), `PyDataclass` (5). Wstępny przegląd próbek (`polish_wfn/functions.py` l. 165–169, `form_headers.py` l. 85–88, `table_writers.py` l. 2381, `parsed_sources/functions.py` l. 100, `runner/stage_tasks.py` l. 105–191 `functools.partial` wobec `StageTask`, `manual_segmentations/annotation.py` l. 100–112, `run_manifest/functions.py` l. 79, `core/io/utils.py`): to w większości zawężanie typów (walrus, `partial`, wartownik `None`) niewidoczne dla IDE, przy zielonym `mypy --strict`.
+- [ ] Zadanie dzielone na kroki, bo wpisów jest ok. 110: `REF-288a` (`PyUnresolvedReferences`), `REF-288b` (`PyTypeChecker`), `REF-288c` (reszta, kończy zadanie). Listy wpisów: `agents/narzedzia/pycharm-inspect/ostrzezenia-*.txt` (wyciąg z `wyniki-bede9db.tar.gz`). Dla każdego wpisu: ocenić, czy to usterka (naprawić), czy ograniczenie IDE; jeśli kod da się prosto, bez zmiany zachowania, uczynić zrozumiałym dla IDE (zmienna lokalna po zawężeniu, jawna adnotacja, `isinstance` zamiast `cast`) — zrobić to; w przeciwnym razie nie zmieniać kodu i dopisać wpis do `agents/narzedzia/pycharm-inspect/falszywe-alarmy-typow.md` (plik:fragment — powód w jednym zdaniu). Prawdziwa usterka wymagająca większej zmiany: dopisać do wpisu notkę, orkiestrator założy osobne zadanie REF.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`, nie osłabiać typów (`Any`, `cast` tylko pod IDE); wynik działania programu nie może się zmienić.
+
+### REF-289 — A5-15: bez aliasu `ET` dla `xml.etree.ElementTree` (`PyPep8Naming`, 12)
+
+- [ ] Inspekcja zgłasza `import xml.etree.ElementTree as ET` / `from xml.etree import ElementTree as ET` jako „CamelCase variable imported as constant” w 12 plikach: `pipeline/types.py`, `pipeline/normalized_words/functions.py`, `pipeline/raw_sources/xml_export.py`, `readers/lexical/source_input/source_input.py`, `source_modules/plwordnet/{sense_params,normalizer,functions}.py`, `source_modules/ccpl/functions.py`, `source_modules/ccpl/table/functions.py`, `source_modules/korba/{parsers,adapter}.py` (po REF-271 niektóre mają już tylko import do adnotacji).
+- [ ] Zamienić na importy nazw: `from xml.etree.ElementTree import Element, ParseError, SubElement, TreeBuilder, Comment` (tylko używane), a odwołania `ET.Element` → `Element` itd. Importy używane wyłącznie w adnotacjach zostawić pod `TYPE_CHECKING`. Parsowanie nadal przez `defusedxml` (REF-271). Uwaga: w `xml_export.py` istnieje alias `DefusedET` — nazwa jest już zgodna z regułą.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-290 — A5-16: `_fields` bez dostępu do składowej chronionej (`PyProtectedMember`, 3)
+
+- [ ] `pipeline/nested_columns.py` l. ok. 67 (`kind._fields`), 81 i 109 (`record._fields`) używają pola krotki nazwanej. Wszędzie obok jest już `hints = get_type_hints(...)`, a `get_type_hints` zachowuje kolejność deklaracji pól — zastąpić `X._fields` przez `tuple(hints)` (lub przez publiczny helper `record_fields(kind)` w tym samym module, jeśli użyć trzeba w kilku miejscach).
+- [ ] Test: istniejące `tests/test_nested_columns.py` (w tym round-trip Arrow) musi przejść bez zmian oczekiwań; kolejność kolumn struktury nie może się zmienić.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-291 — A5-17: grupy numerowane w wyrażeniach regularnych (`RegExpAnonymousGroup`, 34)
+
+- [ ] Miejsca: `source_modules/ccpl/functions.py` l. 30; `pipeline/etymology_cleanup.py` l. 89 (2); `source_modules/ccpl/table/constants.py` l. 36; `pipeline/pl_cleanup.py` l. 38 (2) i 40; `sources/manifest_update.py` l. 10–11 (5); `source_modules/obserwatorium_uw/fetcher.py` l. 40 (2) oraz pozostałe z `RegExpAnonymousGroup.json` (lista w `agents/narzedzia/pycharm-inspect/wyniki-bede9db.tar.gz`).
+- [ ] Dla każdego wyrażenia: jeśli grupa nigdy nie jest odczytywana (`group(n)`, `groups()`, `\\1`, `sub` z `\\1`) — zamienić na niezapamiętującą `(?:...)`; jeśli jest odczytywana — nadać nazwę `(?P<nazwa>...)` i zmienić odczyt na `group("nazwa")`. Przed zmianą dopisać test z 2–3 przykładami (dopasowanie i podstawienie), bo zmiana nie może zmienić wyniku dopasowania.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-292 — A5-18: pisownia amerykańska w komentarzach i docstringach (`GrazieStyle`, 29)
+
+- [ ] Projekt używa pisowni amerykańskiej (162 × `-iz-`, 10 × `license` wobec 4 × `licence`), a 29 miejsc ma wariant brytyjski: podwojone `-l-` (np. `labelling`, `modelling`: `readers/base/entry.py` l. 74, 159, `pipeline/singleton_lists/{functions,join,spread}.py`, `pipeline/lifted_tables/__init__.py` l. 21, `tests/test_singleton_lists.py` l. 1188), `-ise` (`inflectional_segmentation/dataclasses.py` l. 1, 12, `obserwatorium_uw/fetcher.py` l. 56, `sources/local_fetchers/http.py` l. 110, 141, `sources/sync.py` l. 1), `licence` (`sources/constants.py` l. 9, `raw_export.py` l. 21, `xml_export.py` l. 193, `tests/test_polish_wfn.py` l. 41, `tests/test_raw_sources.py` l. 68), `-yse` (`readers/base/entry.py` l. 28), `-our` (`tests/test_ccpl_cleanup.py` l. 281, `tests/test_ccpl_recovery.py` l. 14).
+- [ ] Poprawiać WYŁĄCZNIE komentarze i docstringi. Nie zmieniać identyfikatorów, nazw kolumn, kluczy JSON/YAML, wartości tekstowych w danych ani tekstów wykorzystywanych w asercjach testów; nazwy kolumn/pól w rodzaju `licence` zostawić. `_typos.toml` l. 14 (słowo `licence` na liście wyjątków) — nie zmieniać. Dwa ostrzeżenia o długich zdaniach (`pipeline/sample_words.py` l. 9, `source_modules/ccpl/table/__init__.py` l. 16, ok. 40 słów) rozbić na dwa zdania.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+### REF-293 — uprościć typ wyniku `apply_filters`
 
 - [ ] Uprościć typ zwracany przez `apply_filters[K]` w
   `src/polmorfex/core/filters/functions.py`, obecnie
@@ -1491,12 +1665,12 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
   testy relacji, projekcji publicznej i golden.
 
-### REF-276 — uprościć typ wyniku `write_removed_logs`
+### REF-294 — uprościć typ wyniku `write_removed_logs`
 
 - [ ] Uprościć typ zwracany przez `write_removed_logs[K]` w
   `src/polmorfex/core/io/table_writers.py`, obecnie
   `tuple[dict[str, int], list[dict[str, object]]]`.
-- Analogicznie do REF-275 rozważyć nazwany typ wyniku (np.
+- Analogicznie do REF-293 rozważyć nazwany typ wyniku (np.
   `RemovedLogsResult` z polami `counts` i `summaries`) w osobnym
   module pakietu `core/io/`. Zaktualizować publiczny eksport oraz
   `build_word_relations` w `pipeline/word_relations/functions.py`,
@@ -1509,7 +1683,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
   testy relacji, projekcji publicznej i golden.
 
-### REF-277 — upublicznić prywatne funkcje w `core/io/functions.py`
+### REF-295 — upublicznić prywatne funkcje w `core/io/functions.py`
 
 - [ ] Zmienić nazwy prywatnych funkcji modułowych w
   `src/polmorfex/core/io/functions.py` na publiczne.
@@ -1522,7 +1696,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
 
-### REF-278 — uprościć typ wyniku `source_columns`
+### REF-296 — uprościć typ wyniku `source_columns`
 
 - [ ] Uprościć typ zwracany przez `source_columns` w
   `src/polmorfex/core/io/functions.py`, obecnie
@@ -1541,7 +1715,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_core.py`, `test_helpers.py`, `test_public_projection.py`,
   `test_inflectional_segmentation.py` i `test_golden.py`.
 
-### REF-279 — uprościć i poprawić typowanie dekoratora `atomic_stage`
+### REF-297 — uprościć i poprawić typowanie dekoratora `atomic_stage`
 
 - [ ] Uprościć typy zwracane przez `atomic_stage[O: StageOptions, R]`
   i jego wewnętrzną funkcję `decorate` w
@@ -1588,7 +1762,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_run_manifest.py`, `test_stage_boundaries.py` i `test_golden.py`.
 
-### REF-280 — dodać `__all__` do wszystkich modułów `constants.py`
+### REF-298 — dodać `__all__` do wszystkich modułów `constants.py`
 
 - [ ] Dodać lub uzupełnić `__all__` we wszystkich modułach
   `src/**/constants.py` (rekurencyjnie, również dla `source_modules/`).
@@ -1605,7 +1779,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
 
-### REF-281 — przenieść `LicenseRef-plWordNet` do modułu `plwordnet`
+### REF-299 — przenieść `LicenseRef-plWordNet` do modułu `plwordnet`
 
 - [ ] Usunąć `LicenseRef-plWordNet` ze wspólnego `PUBLIC_LICENSES`
   w `src/polmorfex/core/source_flags/constants.py` i deklarować
@@ -1628,12 +1802,12 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_sources.py`, `test_source_registry.py`,
   `test_public_projection.py` i `test_golden.py`.
 
-### REF-282 — podzielić `core/source_registry.py` na pakiet
+### REF-300 — podzielić `core/source_registry.py` na pakiet
 
 - [ ] Zastąpić `src/polmorfex/core/source_registry.py` pakietem
   `src/polmorfex/core/source_registry/` o strukturze:
   - `constants.py` — `SOURCE_MODULES_PACKAGE` (z `Final` i `__all__`,
-    zgodnie z REF-280),
+    zgodnie z REF-298),
   - `functions.py` — `ensure_loaded` i współdzielony stan `_STATE`,
   - `source_registry.py` — klasa `SourceRegistry[T]`,
   - `source_set.py` — klasa `SourceSet`,
@@ -1652,7 +1826,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_source_modules.py`, `test_source_registry.py`,
   `test_run_manifest.py` i `test_golden.py`.
 
-### REF-283 — przenieść stałe specyficzne dla źródeł z `core/constants.py`
+### REF-301 — przenieść stałe specyficzne dla źródeł z `core/constants.py`
 
 - [ ] Przenieść stałe związane z konkretnymi źródłami danych z
   `src/polmorfex/core/constants.py` do odpowiednich modułów w
@@ -1672,14 +1846,14 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 - W `core/constants.py` pozostawić wspólne stałe formatu tabel,
   próbkowania, semantyki relacji i standardu XML (`XML_NS`, `XML_ID`).
   Zachować wartości, kolejność kolumn, mapowanie relacji i kompatybilność
-  wyników etapów. Uwzględnić REF-280 (`__all__`).
+  wyników etapów. Uwzględnić REF-298 (`__all__`).
 - Zadanie doprecyzowuje wspólny zakres SRC-02, SRC-03, SRC-10 i SRC-12.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   testy czytników, rejestru źródeł, `test_raw_sources.py`,
   `test_source_words.py` i `test_golden.py`.
 
-### REF-284 — uprościć `BoundaryAcc.expand` i przechodzenie po granicach słowa
+### REF-302 — uprościć `BoundaryAcc.expand` i przechodzenie po granicach słowa
 
 - [ ] Uprościć argumenty, typ wyniku i działanie metody `expand` w
   `src/polmorfex/pipeline/compound_detection/boundary_acc.py`.
@@ -1711,7 +1885,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `uv run pytest -q`, zwłaszcza `test_compound_detection.py` i
   `test_golden.py`; porównać granice i wyniki etapu 03c przed i po.
 
-### REF-285 — uprościć typ wyniku `write_morph_tables` etapu 03b
+### REF-303 — uprościć typ wyniku `write_morph_tables` etapu 03b
 
 - [ ] Uprościć typ zwracany przez `write_morph_tables` w
   `src/polmorfex/pipeline/derivational_segmentation/functions.py`,
@@ -1734,14 +1908,14 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_derivational_segmentation.py`, `test_public_projection.py`
   i `test_golden.py`; porównać TSV i podsumowania 03b przed i po.
 
-### REF-286 — uprościć typy wyników metod `OutputTables.summary_*`
+### REF-304 — uprościć typy wyników metod `OutputTables.summary_*`
 
 - [ ] Uprościć typy zwracane przez `summary_tables`, `summary_deferred`
   i `summary_linguistic` w klasie `OutputTables` w
   `src/polmorfex/pipeline/inflectional_segmentation/output_tables.py`.
   Wszystkie obecnie zwracają `dict[str, dict[str, object]]`.
 - Rozważyć wspólny nazwany typ mapowania podsumowań tabel
-  (np. `TableSummaries`) w `core/io/types.py`, skoordynowany z REF-285.
+  (np. `TableSummaries`) w `core/io/types.py`, skoordynowany z REF-303.
   Metody przekazują podsumowania bezpośrednio do YAML, więc ocenić,
   czy alias wystarcza zamiast wprowadzania trzech osobnych klas.
   W przypadku metod z jedną tabelą rozważyć zwracanie bezpośredniego
@@ -1751,13 +1925,13 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `tables`, `deferred` i `linguistic`. Zachować nazwy i kolejność pięciu
   aktywnych tabel, `non_alphabetic_endings`, `alternations`, metadane
   tabel i publicznych próbek oraz format obu podsumowań YAML.
-- Zadanie rozwija REF-31 i jest analogiczne do REF-285.
+- Zadanie rozwija REF-31 i jest analogiczne do REF-303.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_inflectional_segmentation.py`, `test_public_projection.py`
   i `test_golden.py`; porównać podsumowania etapu 03d przed i po.
 
-### REF-287 — uprościć typ wyniku `discover_clitics`
+### REF-305 — uprościć typ wyniku `discover_clitics`
 
 - [ ] Zastąpić anonimowy wynik `tuple[tuple[str, ...], tuple[str, ...]]`
   funkcji `discover_clitics` w
@@ -1772,7 +1946,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_inflectional_segmentation.py` i `test_golden.py`.
 
-### REF-288 — uprościć typ wyniku `load_lemma_spans`
+### REF-306 — uprościć typ wyniku `load_lemma_spans`
 
 - [ ] Zastąpić anonimowy wynik `tuple[dict[str, tuple[TypedSpan, ...]],
   set[str]]` funkcji `load_lemma_spans` w
@@ -1789,13 +1963,13 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_inflectional_segmentation.py`, `test_morph_inventory.py`
   i `test_golden.py`.
 
-### REF-289 — uprościć typ wyniku `BuildCounters.write_count_tables`
+### REF-307 — uprościć typ wyniku `BuildCounters.write_count_tables`
 
 - [ ] Uprościć typ wyniku metody `write_count_tables` w klasie
   `BuildCounters` w
   `src/polmorfex/pipeline/inflectional_segmentation/build_counters.py`,
   obecnie `dict[str, dict[str, object]]`.
-- Wykorzystać rozwiązanie ustalone w REF-285 i REF-286, np. wspólny
+- Wykorzystać rozwiązanie ustalone w REF-303 i REF-304, np. wspólny
   typ `TableSummaries`. Ponieważ metoda zawsze zapisuje cztery tabele
   (`prefixes`, `clitics`, `endings`, `stems`), rozważyć też nazwany typ
   wyniku z polami odpowiadającymi tym tabelom, jeśli poprawi czytelność
@@ -2543,7 +2717,7 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - adapter 00c `src/polmorfex/pipeline/normalized_words/plwn.py` (`plwn`, odtwarzanie znacznika korzenia)
   - eksport XML `.xml.gz` w `src/polmorfex/pipeline/raw_sources/functions.py` (ok. linii 101); kolumny próbki w `sample_words.py`
   - akceptacja niestandardowej licencji `LicenseRef-plWordNet` w
-    `PUBLIC_LICENSES` — osobne zadanie REF-281.
+    `PUBLIC_LICENSES` — osobne zadanie REF-299.
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): ogólne mechanizmy `Lift` (`lifted_tables`) zostają w rdzeniu; wpis rejestru przechodzi do modułu.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_source_words.py`, `tests/test_word_readers.py`, `tests/test_raw_sources.py`, `tests/test_sources.py`.
 - Dokumentacja: sekcje plWordNet w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.

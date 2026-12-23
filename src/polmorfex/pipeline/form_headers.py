@@ -21,7 +21,9 @@ from polmorfex.core.source_registry import (
 from polmorfex.pipeline.form_cleanup import (
     TABLE_HEADER_TAGS,
     load_form_lists,
+    merge_deferred_forms,
     resolve_dictionary_path,
+    write_kept_forms,
 )
 
 if TYPE_CHECKING:
@@ -234,7 +236,6 @@ def extract_form_headers(
     two-item headers matching ``inflection_templates.name`` are omitted
     from the exceptions TSV and reconstructed from metadata.
     """
-    form_col, source_col, tags_col = rule.columns
     loaded = load_form_lists(row, rule.columns)
     if loaded is None:
         return dict(row), (), False
@@ -264,14 +265,7 @@ def extract_form_headers(
         return dict(row), (), False
 
     updated = dict(row)
-    if kept_indices:
-        updated[form_col] = json_text([forms[i] for i in kept_indices])
-        updated[source_col] = json_text([sources[i] for i in kept_indices])
-        updated[tags_col] = json_text([tags_list[i] for i in kept_indices])
-    else:
-        updated[form_col] = ""
-        updated[source_col] = ""
-        updated[tags_col] = ""
+    write_kept_forms(updated, rule.columns, loaded, kept_indices)
 
     if kept_indices and _matches_default_headers(
         row, rule, template_name, headers
@@ -332,23 +326,9 @@ def _reinsert_headers(
         rem_tags: list[object] = json.loads(cells[tags_col])
     else:
         rem_forms, rem_sources, rem_tags = [], [], []
-    by_idx = {h.form_index: h for h in headers}
-    total = len(rem_forms) + len(headers)
-    rem_iter = iter(zip(rem_forms, rem_sources, rem_tags, strict=True))
-    out_forms: list[object] = []
-    out_sources: list[object] = []
-    out_tags: list[object] = []
-    for idx in range(total):
-        hdr = by_idx.get(idx)
-        if hdr is not None:
-            out_forms.append(hdr.form)
-            out_sources.append(hdr.source)
-            out_tags.append(hdr.tags)
-        else:
-            fm, src, tgs = next(rem_iter)
-            out_forms.append(fm)
-            out_sources.append(src)
-            out_tags.append(tgs)
+    out_forms, out_sources, out_tags = merge_deferred_forms(
+        rem_forms, rem_sources, rem_tags, headers
+    )
     cells[form_col] = json_text(out_forms)
     cells[source_col] = json_text(out_sources)
     cells[tags_col] = json_text(out_tags)

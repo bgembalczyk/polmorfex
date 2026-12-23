@@ -3,22 +3,21 @@
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, cast
 
+import msgspec
 import yaml
 
 from polmorfex.sources.download import compute_sha256, latest_sha1
 from polmorfex.sources.enums import SyncStatus
 from polmorfex.sources.local_fetchers import local_fetcher_for
+from polmorfex.sources.manifest_schema import ManifestSchema
 from polmorfex.sources.manifest_update import (
     count_and_validate_jsonl,
     update_manifest_file_entry,
     validate_ratchet,
 )
 from polmorfex.sources.source_error import SourceError
-
-if TYPE_CHECKING:
-    from polmorfex.sources.source_file import SourceFile
+from polmorfex.sources.source_file import SourceFile
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,13 +38,6 @@ class SourceManifest:
     @classmethod
     def load(cls, manifest_path: Path) -> SourceManifest:
         """Load and validate a single ``SOURCE.yaml`` manifest."""
-        # Local import breaks the cycle: polmorfex.sources.manifest
-        # imports SourceManifest from this module at module level.
-        from polmorfex.sources.manifest import (  # noqa: PLC0415
-            parse_file_entry,
-            require_str,
-        )
-
         ctx = str(manifest_path)
         try:
             text = manifest_path.read_text(encoding="utf-8")
@@ -60,31 +52,20 @@ class SourceManifest:
         if not isinstance(raw, dict):
             msg = f"Manifest {ctx} must contain a top-level mapping"
             raise SourceError(msg)
-        data = cast("dict[object, object]", raw)
-
-        source_id = require_str(data, "id", ctx)
-        if source_id != manifest_path.parent.name:
+        try:
+            schema = msgspec.convert(raw, ManifestSchema, strict=True)
+        except msgspec.ValidationError as exc:
+            msg = f"Invalid manifest {ctx}: {exc}"
+            raise SourceError(msg) from exc
+        if schema.source_id != manifest_path.parent.name:
             msg = f"Manifest {ctx}: 'id' must equal its directory name"
             raise SourceError(msg)
-        name = require_str(data, "name", ctx)
-        raw_files = data.get("files")
-        if not isinstance(raw_files, list) or not raw_files:
-            msg = f"Manifest {ctx} must declare a non-empty 'files' list"
-            raise SourceError(msg)
-
-        files = tuple(parse_file_entry(item, ctx) for item in raw_files)
-        license_info = data.get("license")
-        spdx = (
-            license_info.get("spdx")
-            if isinstance(license_info, dict)
-            else None
-        )
         return cls(
-            source_id=source_id,
-            name=name,
+            source_id=schema.source_id,
+            name=schema.name,
             directory=manifest_path.parent,
-            files=files,
-            license_spdx=spdx if isinstance(spdx, str) else None,
+            files=tuple(SourceFile.from_schema(f) for f in schema.files),
+            license_spdx=schema.license.spdx if schema.license else None,
         )
 
     def resolve_file(self, item: SourceFile, downloads_dir: Path) -> Path:

@@ -5,6 +5,8 @@ import json
 import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Any
 
+from defusedxml import ElementTree as DefusedET
+
 from polmorfex.core.io import json_text
 from polmorfex.source_modules.ccpl.table.constants import (
     AGLT_FIELDS,
@@ -238,7 +240,7 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
         attempts.append(NS_MARK.sub("", body).rstrip() + "</tok>")
     for attempt in attempts:
         try:
-            tree = ET.fromstring(attempt)  # noqa: S314
+            tree = DefusedET.fromstring(attempt)
             return split_token(tree_of(tree)), True
         except ET.ParseError, ValueError:
             continue

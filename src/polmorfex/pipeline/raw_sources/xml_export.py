@@ -5,6 +5,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from defusedxml import ElementTree as DefusedET
+
 from polmorfex.core.constants import XML_ID
 from polmorfex.pipeline.raw_sources.constants import (
     LEXICON_DEPTH,
@@ -83,14 +85,11 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
         layer = Path(member.filename).name if rules.layer_from_name else "ccl"
         data = archive.read(member)
         try:
-            root = ET.fromstring(  # noqa: S314
-                data,
-                parser=ET.XMLParser(  # noqa: S314
-                    target=ET.TreeBuilder(
-                        insert_comments=True, insert_pis=True
-                    )
-                ),
+            parser = DefusedET.XMLParser(
+                target=ET.TreeBuilder(insert_comments=True, insert_pis=True)
             )
+            parser.feed(data)
+            root = parser.close()
         except ET.ParseError as exc:
             error = str(exc)
             raw_xml = data.decode("utf-8")
@@ -154,7 +153,9 @@ def export_wordnet(tables: Tables, path: Path) -> None:
     lexicon = ""
     position = 0
     with gzip.open(path, "rb") as handle:
-        for event, elem in ET.iterparse(handle, events=("start", "end")):  # noqa: S314
+        for event, elem in DefusedET.iterparse(
+            handle, events=("start", "end")
+        ):
             if event == "start":
                 stack.append(elem)
                 if tag_name(elem) == "Lexicon":
