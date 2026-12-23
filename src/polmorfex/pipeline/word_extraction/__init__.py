@@ -1,10 +1,7 @@
 """Extract the words of the native tables, as Stage 00c needs them."""
 
 from polmorfex.core.constants import XML_ID
-from polmorfex.pipeline.word_extraction.cells import (
-    cell_value,
-    json_text,
-)
+from polmorfex.pipeline.word_extraction.cells import cell_value
 from polmorfex.pipeline.word_extraction.constants import (
     BASE_COLUMNS,
     KORBA_MORPHOLOGY,
@@ -49,7 +46,6 @@ __all__ = [
     "child_text",
     "children",
     "extract_words",
-    "json_text",
     "kaikki",
     "native_columns",
     "native_names",

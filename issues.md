@@ -1288,7 +1288,7 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
 
 ### REF-262 — jedna funkcja `json_text` zamiast czterech kopii
 
-- [ ] Identyczne ciało `json.dumps(value, ensure_ascii=False,
+- [x] Identyczne ciało `json.dumps(value, ensure_ascii=False,
   separators=(",", ":"))` jest w czterech miejscach:
   `pipeline/lifted_tables/functions.py`, `pipeline/singleton_lists/functions.py`,
   `pipeline/word_extraction/cells.py`, `source_modules/ccpl/table/functions.py`

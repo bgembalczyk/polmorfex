@@ -11,11 +11,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.types import Keys
 
 
-def json_text(value: object) -> str:
-    """Return ``value`` as compact JSON text."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-
-
 def refuse(value: object) -> NoReturn:
     """Refuse a value that the columns would not keep."""
     msg = f"JSON value has content outside the columns: {value}"

@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
@@ -20,10 +20,7 @@ from polmorfex.pipeline.sense_id import (
     key_read_columns,
     key_values_from_batch,
 )
-from polmorfex.pipeline.singleton_lists import (
-    collapse_uniform_cell,
-    json_text,
-)
+from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence

@@ -53,7 +53,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.functions import (
     escape,
-    json_text,
     kept_keys,
     part,
     refuse,
@@ -103,7 +102,6 @@ __all__ = [
     "join_labelled",
     "join_list",
     "join_object",
-    "json_text",
     "kept_keys",
     "lift_of",
     "lifted_columns",

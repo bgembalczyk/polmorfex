@@ -3,13 +3,14 @@
 import json
 from typing import TYPE_CHECKING
 
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.lifted_tables.constants import (
     FEATURE_SEPARATOR,
     GROUP_SEPARATOR,
     LABEL_VALUES,
     SEPARATOR,
 )
-from polmorfex.pipeline.lifted_tables.functions import json_text, part, refuse
+from polmorfex.pipeline.lifted_tables.functions import part, refuse
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import Row

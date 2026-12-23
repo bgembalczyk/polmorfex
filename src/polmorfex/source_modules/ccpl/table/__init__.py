@@ -51,7 +51,6 @@ from polmorfex.source_modules.ccpl.table.constants import (
 )
 from polmorfex.source_modules.ccpl.table.functions import (
     check,
-    json_text,
     merge_verbs,
     recover_tokens,
     split_record,
@@ -82,7 +81,6 @@ __all__ = [
     "blank",
     "build_token",
     "check",
-    "json_text",
     "merge_verbs",
     "recover_tokens",
     "split_record",

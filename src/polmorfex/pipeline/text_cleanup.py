@@ -5,10 +5,10 @@ import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import json_text
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

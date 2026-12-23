@@ -8,13 +8,13 @@ from typing import TYPE_CHECKING, Any, cast
 from polmorfex.core.io import (
     SampledTsvWriter,
     escape,
+    json_text,
     read_tsv_batches_arrow,
     unescape,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
 from polmorfex.pipeline.plwordnet_writer_base import PlWordNetWriterBase
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
