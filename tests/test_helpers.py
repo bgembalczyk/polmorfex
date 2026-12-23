@@ -1,5 +1,26 @@
 """Helpers for building and checking test fixtures."""
 
+import shutil
+from typing import TYPE_CHECKING
+
+from polmorfex.core.io import load_yaml
+from polmorfex.pipeline.normalized_words import normalize_words
+from polmorfex.pipeline.raw_sources import (
+    RawSourcesOptions,
+    export_raw_sources,
+)
+from polmorfex.pipeline.source_words import (
+    SourceWordsOptions,
+    export_source_words,
+)
+from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from polmorfex.readers import Entry
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from polmorfex.readers.base import Reader
+
 import csv
 import gzip
 import hashlib
@@ -19,7 +40,6 @@ from polmorfex.core.io import (
     RUN_MANIFEST_FILENAME,
     SampledTsvWriter,
     dump_yaml,
-    load_yaml,
 )
 from polmorfex.core.io.functions import open_tsv
 from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
@@ -41,27 +61,15 @@ from polmorfex.pipeline.parsed_sources import (
     parse_sources,
     parsed_word_inputs,
 )
-from polmorfex.pipeline.raw_sources import (
-    RawSourcesOptions,
-    export_raw_sources,
-)
 from polmorfex.pipeline.relations import SYMMETRIC, entry_relations
 from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
-from polmorfex.pipeline.source_words import (
-    SourceWordsOptions,
-    export_source_words,
-)
-from polmorfex.pipeline.word_extraction import (
-    RawSource,
-    extract_words,
-)
 from polmorfex.pipeline.word_relations import (
     WORKER_STATE,
     collect_pairs,
     load_morphynet_derivations,
 )
 from polmorfex.pipeline.words import record as words_record
-from polmorfex.readers import READERS_BY_ID, Entry, RichRecord, readers
+from polmorfex.readers import READERS_BY_ID, RichRecord, readers
 from polmorfex.readers.base.entry import (
     Analysis,
     Context,
@@ -1967,3 +1975,62 @@ def korba_export(
     directory = result.summary_path.parent
     summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
     return directory, summary["tables"]["korba"]
+
+
+def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
+    """Check that the staged reader gives the same entries."""
+    expected = list(reader.read())
+    sources = tmp_path / "staged_sources"
+    directory = sources / "lexical" / reader.source_id
+    directory.mkdir(parents=True)
+    files = [path.name for path in reader.paths]
+    for path in reader.paths:
+        shutil.copyfile(path, directory / path.name)
+    password = tmp_path / "password.txt"
+    if password.exists():
+        shutil.copyfile(password, directory / password.name)
+    write_manifest(directory, files, "git")
+    raw = tmp_path / "raw"
+    native = tmp_path / "native"
+    export_raw_sources(
+        RawSourcesOptions(
+            sources_dir=sources,
+            output_dir=raw,
+            workers=1,
+            source_ids=frozenset({reader.source_id}),
+        )
+    )
+    export_source_words(
+        SourceWordsOptions(sources_dir=sources, raw_dir=raw, output_dir=native)
+    )
+    summary = load_yaml((native / "SUMMARY.yaml").read_text("utf-8"))
+    extracted = tmp_path / "extracted"
+    extracted.mkdir()
+    words = extract_words(
+        RawSource(
+            native, reader.source_id, summary["tables"][reader.source_id]
+        ),
+        extracted,
+    )
+    actual = list(normalize_words(reader.source_id, words))
+    # The legacy readers know only the flat fields, and no row that is
+    # neither a word nor a link (an affix, a synset, a sense relation).
+    flat = Entry._fields.index("homonym") + 1
+    kept = [entry for entry in expected if entry.form or entry.links]
+    assert [
+        entry[:flat] for entry, _ in actual if entry.form or entry.links
+    ] == [entry[:flat] for entry in kept]
+    assert all(row["source_table"] for _, row in actual)
+    rich = (Entry._field_defaults[name] for name in Entry._fields[flat:])
+    tail = tuple(rich)
+    return [Entry._make((*entry[:flat], *tail)) for entry in kept]
+
+
+def read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
+    """Read the entries of ``source_id`` from the given ``contents``."""
+    reader_cls = get_reader(source_id)
+    paths = []
+    for name, content in zip(reader_cls.files, contents, strict=True):
+        paths.append(tmp_path / name)
+        paths[-1].write_text(content, encoding="utf-8")
+    return assert_staged(reader_cls(tuple(paths)), tmp_path)

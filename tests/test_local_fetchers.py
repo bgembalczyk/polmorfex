@@ -7,16 +7,6 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.cli import build_parser
-from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.source_modules.obserwatorium_uw.fetcher import (
-    parse_uw_entry_page,
-)
-from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
-from polmorfex.source_modules.ojikm_korpus.fetcher import (
-    parse_ojikm_korpus_html,
-)
-from polmorfex.source_modules.ojikm_slownik.fetcher import parse_ojikm_post
-from polmorfex.source_modules.slangu_pl.fetcher import parse_slangu_entry
 from polmorfex.sources import (
     SourceError,
     SyncResult,
@@ -35,8 +25,6 @@ if TYPE_CHECKING:
 
     from polmorfex.sources.source_file import SourceFile
     from polmorfex.sources.source_manifest import SourceManifest
-
-MIN_EXPECTED_SLANGU_TAGS = 2
 
 
 def _write_local_manifest(
@@ -261,140 +249,6 @@ def test_deterministic_local_fetcher_verifies_exact_checksum(
     assert second == [
         SyncResult("pdf_demo", "entries.jsonl", SyncStatus.CACHED)
     ]
-
-
-def test_parse_ojikm_post_and_korpus_html() -> None:
-    """OJiKM dictionary and corpus parsers extract structured fields."""
-    post = {
-        "id": 62,
-        "title": {"rendered": "banan"},
-        "date": "2021-05-25T14:08:52",
-        "link": "https://example.org/slownik/banan/",
-        "content": {
-            "rendered": (
-                "<p>Definicja.</p>"
-                "<p><strong>Przykład użycia</strong></p>"
-                "<p><em>Ale banan!</em></p>"
-            )
-        },
-    }
-    parsed_post = parse_ojikm_post(post)
-    assert parsed_post["headword"] == "banan"
-    assert parsed_post["definition"] == "Definicja."
-    assert parsed_post["examples"] == "Ale banan!"
-
-    korpus_html = (
-        "<table><thead><tr><th>Jednostka</th><th>Konteksty</th>"
-        "<th>Dostęp</th><th>Źródło</th></tr></thead>"
-        "<tr><td><a>galante</a></td>"
-        "<td><p>ma być <strong>galante</strong></p></td>"
-        "<td>14/07/2021</td>"
-        "<td>internet <a href='https://x.test/1'>(link)</a></td></tr>"
-        "</table>"
-    )
-    rows = parse_ojikm_korpus_html(korpus_html)
-    assert rows == [
-        {
-            "id": 1,
-            "unit": "galante",
-            "context": "ma być galante",
-            "accessed": "14/07/2021",
-            "source": "internet",
-            "source_url": "https://x.test/1",
-        }
-    ]
-
-
-def test_parse_slangu_entry_handles_present_and_redirected() -> None:
-    """Slangu parser handles valid entries and skips home redirects."""
-    assert (
-        parse_slangu_entry(
-            412, "<h1>Słownik Slangu.pl</h1>", "https://www.slangu.pl/"
-        )
-        is None
-    )
-    html_doc = (
-        '<h1>Baka</h1><span id="data">2009-08-10 02:05</span>'
-        '<div id="znaczenie"><a href="z1">Głupek</a></div>'
-        '<div id="tag"><a href="t1">Narkotyki</a> '
-        '<a href="t2">Japonia</a></div>'
-        '<div class="op"><ol><li>Definicja 1.</li></ol></div>'
-        '<div class="op2"><ul><li>Przykład 1.</li></ul></div>'
-    )
-    record = parse_slangu_entry(
-        1, html_doc, "https://www.slangu.pl/definicja,1,x"
-    )
-    assert record is not None
-    assert record["headword"] == "Baka"
-    assert len(record["tags"]) == MIN_EXPECTED_SLANGU_TAGS
-    assert record["meaning_labels"] == ["Głupek"]
-    assert record["definition"] == "Definicja 1."
-    assert record["examples"] == "Przykład 1."
-
-
-def test_parse_uw_entry_page_matches_lifted_tables_schema() -> None:
-    """UW parser emits only keys accepted by ``lifted_tables``."""
-    page_html = (
-        '<div class="entry">'
-        '  <div class="entry-row"><div class="title">Hasło</div>'
-        '    <div class="value"><b></b>'
-        '      <div class="tags">'
-        '        <img class="tag-icon" title="Jednostka ciągła"/>'
-        "      </div></div></div>"
-        '  <div class="definitions">'
-        '    <div class="definition">'
-        '      <div class="entry-row"><div class="title">Definicja</div>'
-        '        <div class="value"><strong>dziaders</strong> to osoba.'
-        '          <div class="tags">'
-        '            <img class="tag-icon" title="Zanotowane w WSJP"/>'
-        "          </div></div></div>"
-        "    </div>"
-        "  </div>"
-        '  <div class="entry-row"><div class="title">Hasło zgłoszone</div>'
-        '    <div class="value">1 czerwca 2021</div></div>'
-        '  <div class="entry-row">'
-        '    <div class="title">Informacja graficzna w Google</div>'
-        '    <div class="value"><a href="https://google.pl">G</a></div>'
-        "  </div>"
-        "</div>"
-    )
-    record = parse_uw_entry_page(
-        42,
-        "https://obserwatoriumjezykowe.uw.edu.pl/hasla/dziaders/",
-        page_html,
-    )
-    assert record is not None
-    assert record["headword"] == "dziaders"
-    assert record["headword_source"] == "definition_strong"
-    assert record["tags"] == [{"label": "Jednostka ciągła"}]
-    assert record["fields"] == [
-        {"label": "Hasło zgłoszone", "text": "1 czerwca 2021"}
-    ]
-    assert record["senses"] == [
-        {
-            "fields": [
-                {
-                    "label": "Definicja",
-                    "text": "dziaders to osoba.",
-                    "html": "<strong>dziaders</strong> to osoba.",
-                }
-            ],
-            "tags": [{"label": "Zanotowane w WSJP"}],
-        }
-    ]
-    raw_cells = {
-        key: (
-            json.dumps(val, ensure_ascii=False)
-            if isinstance(val, (list, dict))
-            else str(val)
-        )
-        for key, val in record.items()
-    }
-    lifted = LIFTS["obserwatorium_uw"].split_cells(raw_cells)
-    assert lifted["headword"] == "dziaders"
-    entries = list(uw_entries(record))
-    assert len(entries) == 1
-    assert entries[0].form == "dziaders"
 
 
 def test_manifest_update_and_jsonl_validation(tmp_path: Path) -> None:

@@ -1,0 +1,218 @@
+"""Tests of the plwordnet source package."""
+
+from typing import TYPE_CHECKING
+
+import pytest
+
+from tests.test_helpers import export_wordnet_xml, read_jsonl
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+import gzip
+import json
+from typing import TYPE_CHECKING
+
+from polmorfex.pipeline.lifted_tables import (
+    join_cells,
+    lift_of,
+    lifted_columns,
+    original_columns,
+    splitter,
+)
+from polmorfex.readers import Entry
+from tests.test_helpers import DC, ENTRY, SYNSET, assert_staged, get_reader
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+def test_plwordnet_reads_lemmas_qualifiers_and_relations(
+    tmp_path: Path,
+) -> None:
+    """Read lemmas, diminutives and relations from WN-LMF XML."""
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">'
+        '<Lexicon id="plwn" language="pl" version="5.0">'
+        '<LexicalEntry id="plwn-ent-1">'
+        '<Lemma writtenForm="kot" partOfSpeech="n"/>'
+        '<Sense id="plwn-unt-1" synset="plwn-syn-1">'
+        '<SenseRelation target="plwn-unt-4" relType="derivation"/>'
+        '<SenseRelation target="plwn-unt-5" relType="anto_gradable"/>'
+        "</Sense>"
+        "</LexicalEntry>"
+        '<LexicalEntry id="plwn-ent-2">'
+        '<Lemma writtenForm="kocur" partOfSpeech="n"/>'
+        '<Sense id="plwn-unt-2" synset="plwn-syn-1"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="plwn-ent-3">'
+        '<Lemma writtenForm="kotek" partOfSpeech="n"/>'
+        '<Sense id="plwn-unt-3" synset="plwn-syn-2">'
+        '<SenseRelation target="plwn-unt-1" relType="diminutive"/>'
+        "</Sense>"
+        "</LexicalEntry>"
+        '<LexicalEntry id="plwn-ent-4">'
+        '<Lemma writtenForm="koci" partOfSpeech="a"/>'
+        '<Sense id="plwn-unt-4" synset="plwn-syn-3"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="plwn-ent-5">'
+        '<Lemma writtenForm="pies" partOfSpeech="n"/>'
+        '<Sense id="plwn-unt-5" synset="plwn-syn-4"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="plwn-ent-6">'
+        '<Lemma writtenForm="ssak" partOfSpeech="n"/>'
+        '<Sense id="plwn-unt-6" synset="plwn-syn-5"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="plwn-ent-7">'
+        '<Lemma writtenForm="CZASOWNIK" partOfSpeech="v"/>'
+        '<Sense id="plwn-unt-7" synset="plwn-syn-6"/>'
+        "</LexicalEntry>"
+        '<LexicalEntry id="plwn-ent-8">'
+        '<Lemma writtenForm="kot\u00a0domowy" partOfSpeech="n"/>'
+        '<Sense id="plwn-unt-8" synset="plwn-syn-1"/>'
+        "</LexicalEntry>"
+        '<Synset id="plwn-syn-1" ili="" partOfSpeech="n">'
+        '<SynsetRelation target="plwn-syn-5" relType="hypernym"/>'
+        "</Synset>"
+        '<Synset id="plwn-syn-5" ili="" partOfSpeech="n"/>'
+        "</Lexicon></LexicalResource>"
+    )
+    path = tmp_path / "plwordnet.xml.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.write(xml)
+    reader = get_reader("plwordnet")
+    entries = assert_staged(reader((path,)), tmp_path)
+    words = [entry for entry in entries if entry.form]
+    links = [link for entry in entries for link in entry.links]
+    assert words == [
+        Entry("kot", "kot", "N"),
+        Entry("kocur", "kocur", "N"),
+        Entry("kotek", "kotek", "N", qualifiers="zdrobn."),
+        Entry("koci", "koci", "J"),
+        Entry("pies", "pies", "N"),
+        Entry("ssak", "ssak", "N"),
+    ]
+    assert links == [
+        ("kot", "koci", "family"),
+        ("kot", "pies", "antonym"),
+        ("kotek", "kot", "derivation"),
+        ("kocur", "kot", "synonym"),
+        ("kot", "ssak", "hypernym"),
+        ("kocur", "ssak", "hypernym"),
+    ]
+
+
+def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
+    """The senses and their relations get columns, level by level."""
+    lift = lift_of("plwordnet", "plwordnet/lexical_entries.jsonl")
+    cells = {
+        "lexicon": "plwn",
+        "id": "e-1",
+        "written_form": "kot",
+        "record": json.dumps(ENTRY),
+    }
+    row = splitter("plwordnet", "plwordnet/lexical_entries.jsonl")(cells)
+    assert "lexicon" not in row
+    assert not {"record", "record.tag", "record.attributes.id"} & row.keys()
+    assert row["record.children.tag"] == '["Lemma","Sense","Sense"]'
+    assert row["record.children.attributes.id"] == '[null,"s-1","s-3"]'
+    assert row["record.children.children.tag"] == (
+        '[null,["SenseRelation","Example"],null]'
+    )
+    assert row["record.children.children.attributes.relType"] == (
+        '[null,["diminutive",null],null]'
+    )
+    assert row[f"record.children.children.attributes.{DC}type"] == (
+        '[null,["derivation",null],null]'
+    )
+    assert row["record.children.children.text"] == (
+        '[null,[null,"Kot śpi."],null]'
+    )
+    summary = lift.describe(list(cells))
+    names = original_columns(list(row), lifted_columns(summary))
+    assert names == ["id", "written_form", "record"]
+    back = json.loads(join_cells(row, names, summary)["record"])
+    # Neither the tag of the entry, its attributes, the whitespace, nor
+    # the attributes of the lemma (already in ``written_form``) stay.
+    assert back == {
+        "children": [
+            {"tag": "Lemma"},
+            ENTRY["children"][1],
+            ENTRY["children"][2],
+        ]
+    }
+
+
+def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:
+    """A definition has no attributes, which is not a relation."""
+    lift = lift_of("plwordnet", "plwordnet/synsets.jsonl")
+    cells = {"lexicon": "plwn", "id": "y-1", "record": json.dumps(SYNSET)}
+    row = splitter("plwordnet", "plwordnet/synsets.jsonl")(cells)
+    assert "lexicon" not in row
+    assert row["record.attributes.ili"] == '"i1"'
+    assert row["record.attributes.partOfSpeech"] == '"n"'
+    assert row["record.children.tag"] == '["Definition","SynsetRelation"]'
+    assert row["record.children.text"] == '["zwierzę. ",null]'
+    assert row["record.children.attributes.relType"] == '[null,"hypernym"]'
+    summary = lift.describe(list(cells))
+    names = original_columns(list(row), lifted_columns(summary))
+    back = json.loads(join_cells(row, names, summary)["record"])
+    assert back == {
+        "attributes": {"ili": "i1", "partOfSpeech": "n"},
+        "children": SYNSET["children"],
+    }
+    bare = splitter("plwordnet", "plwordnet/synsets.jsonl")(
+        {
+            **cells,
+            "record": json.dumps(
+                {
+                    "tag": "Synset",
+                    "attributes": {
+                        "id": "y-1",
+                        "ili": "i1",
+                        "partOfSpeech": "n",
+                    },
+                }
+            ),
+        }
+    )
+    assert bare["record.children.tag"] == ""
+    back = json.loads(join_cells(bare, names, summary)["record"])
+    assert "children" not in back
+
+
+def test_plwordnet_tables_do_not_share_columns() -> None:
+    """Each table has only the columns of its own elements."""
+    entries = lift_of("plwordnet", "x/lexical_entries.jsonl")
+    synsets = lift_of("plwordnet", "x/synsets.jsonl")
+    assert entries is not synsets
+    assert "record.attributes.ili" not in entries.columns_of(["record"])
+    assert "record.children.children.tag" not in synsets.columns_of(["record"])
+
+
+def test_wordnet_exports_entries_and_synsets_without_metadata(
+    tmp_path: Path,
+) -> None:
+    """The lexicon description is not written as a table."""
+    directory = export_wordnet_xml(
+        tmp_path,
+        '<LexicalEntry id="e1"><Lemma writtenForm="kot" partOfSpeech="n"/>'
+        '<Sense id="u1" synset="s1"/></LexicalEntry>'
+        '<Synset id="s1" partOfSpeech="n"><Definition>zwierze</Definition>'
+        "</Synset>",
+    )
+    assert sorted(path.name for path in directory.iterdir()) == [
+        "lexical_entries.jsonl",
+        "sample_lexical_entries.jsonl",
+        "sample_synsets.jsonl",
+        "synsets.jsonl",
+    ]
+    entry = read_jsonl(directory / "lexical_entries.jsonl")[0]
+    assert entry["written_form"] == "kot"
+
+
+def test_wordnet_refuses_unknown_record_elements(tmp_path: Path) -> None:
+    """Nothing but entries and synsets may be dropped silently."""
+    with pytest.raises(ValueError, match="Unexpected plWordNet element"):
+        export_wordnet_xml(tmp_path, '<SenseAxis id="a"/>')

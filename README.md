@@ -119,7 +119,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   (`kupiła` + `m`, `chciał` + `by`, `chciał` + `by` + `m`) są scalane w
   jeden wiersz z tagiem SGJP, a ich pierwotne tokeny zostają w
   `segments`
-  ([`ccpl_table/`](src/polmorfex/pipeline/ccpl_table/__init__.py)).
+  ([`source_modules/ccpl/table/`](src/polmorfex/source_modules/ccpl/table/__init__.py)).
   Tabela KORBA jest podzielona według `layer` na trzy tabele
   (`ann_morphosyntax`, `ann_segmentation`, `text`) i ma kolumnę
   `member`, która rozróżnia dokumenty; 00c paruje wiersze
