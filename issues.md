@@ -23,8 +23,8 @@
   (3) wszystkie 28 pól wyniku jest czytanych przez CLI i testy, a wynik
   nie jest serializowany do manifestu — pogrupowanie dałoby wyłącznie
   pośredni dostęp bez korzyści, a klasę i tak przenosi `REF-223`.
-  Decyzja jest wiążąca dla `REF-188` i innych zadań odwołujących się do
-  `REF-183`. Bramki: `ruff check --fix`, `ruff format`,
+  Decyzja była wiążąca dla `REF-188` i innych zadań odwołujących się do
+  `REF-183` (uchylona 2026-12-23 dla klas wyniku). Bramki: `ruff check --fix`, `ruff format`,
   `mypy --strict src tests`, `pytest` — bez błędów (brak zmian w kodzie).
 
 Aktualizacja 2026-12-23: użytkownik ponownie zgłosił, że 28 pól
@@ -50,7 +50,8 @@ płaskiej strukturze. Ustalenie dotyczące opcji etapu pozostaje aktualne.
   `propagated`, `adverbs`, `uninflected`, `non_alpha`, `alternations`
   i `removed_urls`. Dostęp np. `result.tables.adverbs.rows`.
 - Wszystkie nowe typy to zamrożone klasy danych w osobnych modułach
-  pakietu. Tabele muszą być polami, a nie słownikiem ani krotką:
+  pakietu, a `OutputTable` w `pipeline/output_table.py`, bo użyje jej
+  też etap 04 (REF-188). Tabele muszą być polami, a nie słownikiem ani krotką:
   `relocate` w `atomic_stage` zmienia ścieżki tylko w polach
   dataclassów, więc inne zostałyby w katalogu tymczasowym.
 - `OutputTable` nie zawiera skrótu SHA-256, dlatego nie używać
@@ -126,6 +127,37 @@ wymagałoby przepisać fabrykę i wszystkich konsumentów. Zgodnie z
 wiążącą decyzją `REF-183` zachowano płaską strukturę; brak zmian w
 kodzie. Bramki: `ruff check --fix`, `ruff format`,
 `mypy --strict src tests`, `pytest` (449 passed) — bez błędów.
+
+Aktualizacja 2026-12-23: użytkownik wznowił zadanie z takim samym
+podziałem jak w `REF-183`. Decyzja o płaskiej strukturze z 2026-12-22
+jest uchylona.
+
+- [ ] Zmniejszyć liczbę bezpośrednich pól klasy
+  `src/polmorfex/pipeline/morph_inventory/morph_inventory_result.py`
+  z 22 do 5. Klasa ma dziedziczyć po `StageResult` (REF-258):
+
+  | Pole | Typ i zawartość |
+  | --- | --- |
+  | `summary_path`, `elapsed_seconds` | z `StageResult` |
+  | `tables` | `InventoryTables`: 9 tabel jako `OutputTable(path, rows)` |
+  | `unique_words`, `dual_analysis_words` | `int`, bez zmian |
+
+- Tabele w `InventoryTables`: `word_morphs`, `prefixes`, `suffixes`,
+  `interfixes`, `separators`, `clitics`, `endings`, `stems`
+  i `morph_roles`. Ich `rows` zastępują dotychczasowe liczniki, bo mają
+  te same wartości: `word_rows` to wiersze `word_morphs`, liczby morfów
+  to wiersze tabel ról, a `multi_role_morphs` to wiersze `morph_roles`.
+- Użyć wspólnej klasy `OutputTable` z `REF-183`. Tabele muszą być polami
+  zamrożonej klasy danych, a nie słownikiem, żeby `relocate`
+  w `atomic_stage` poprawił ścieżki.
+- Zaktualizować `from_run`, `cmd_morph_inventory`,
+  `tests/test_morph_inventory.py` i `tests/test_helpers.py`. Komunikat
+  CLI ma pozostać identyczny. Nie liczyć skrótów SHA-256 dla wyniku.
+- REF-324 zmienia nazwę tej klasy na `MorphInventory` i przenosi ją do
+  innego pliku; użyć nazw obowiązujących w chwili wykonania.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_morph_inventory.py`, `test_cli.py` i `test_golden.py`.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
