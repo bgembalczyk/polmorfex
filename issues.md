@@ -2844,6 +2844,41 @@ Polecenie użytkownika 2026-12-24. Po REF-359, które przenosi
   `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
   `test_core.py` i `test_golden.py`.
 
+### REF-361 — `relation_tables`: klasa `Derivations` i `TsvSampling`
+
+Polecenie użytkownika 2026-12-24 dotyczące
+`pipeline/relation_tables/functions.py`: `write_derivations_table` jako
+metoda `Derivations`, `pair_sampling` jako metoda `TsvSampling`.
+
+- [ ] `Derivations` to dziś alias słownika w `pipeline/types.py`.
+  Zamienić go na klasę `Derivations(dict[...])` w
+  `relation_partition/derivations.py`, obok `DerivMeta`. Moduł
+  w `pipeline/` tworzyłby cykl importów.
+- [ ] `write_derivations_table` przenieść do metody
+  `Derivations.write(output_dir, sampling)`; przyjmuje gotowe
+  `TsvSampling` zamiast `modulus` i `public_sources`.
+- [ ] Tworzyć `Derivations()` zamiast `{}` w
+  `load_morphynet_derivations` i podziale pochodnych.
+- [ ] Usunąć `pair_sampling`: woła tylko `TsvSampling(public_sources,
+  modulus)`, więc tą metodą jest już konstruktor. W `writer.py` wołać
+  go bezpośrednio. Docstring funkcji („by its word and lemma”) był
+  błędny: `key_columns` ma wartość 1.
+- [ ] Usunąć obie nazwy z `relation_tables/__init__.py`, a w testach
+  (`test_base_lemmas_and_relations.py`, `test_polish_wfn.py`) budować
+  `Derivations`.
+- `write_ambiguous_table` i `format_deriv_meta` zostają funkcjami;
+  polecenie ich nie obejmuje.
+- Niezależne od REF-359 i REF-360, ale zmienia te same miejsca
+  w podziale pochodnych. REF-357 (scalanie WFN) zmienia ten sam obiekt
+  w miejscu i nie może go kopiować.
+- Prototyp (kopia repozytorium z REF-359 i REF-360, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  a 182 pliki z etapów 00b–04 były identyczne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
+  `test_polish_wfn.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
