@@ -686,7 +686,7 @@ Analiza (stan `HEAD` `ddb7efc`):
 
 ### REF-230 — `lifted_tables/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć importy i odpowiadające im wpisy w `__all__` pochodzące
+- [x] Usunąć importy i odpowiadające im wpisy w `__all__` pochodzące
   spoza `src/polmorfex/pipeline/lifted_tables/` z pliku
   `src/polmorfex/pipeline/lifted_tables/__init__.py`.
 
