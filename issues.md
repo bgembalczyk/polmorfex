@@ -1756,6 +1756,91 @@ opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
   `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
   `test_morph_inventory.py` i `test_golden.py`.
 
+Zadania REF-338–339 to wynik przeglądu 7 funkcji z
+`src/polmorfex/pipeline/morph_stats/` (polecenie użytkownika
+2026-12-23). Wszystkie są używane. Funkcjami zostają `format_counter`,
+`add_pos` i `add_gram_classes`, bo działają na dowolnym liczniku
+`Counter[str]`, oraz `clip_spans`, bo działa na krotce przedziałów,
+a przycinanie pojedynczego przedziału jest już metodą
+`TypedSpan.clip_to`.
+
+### REF-338 — klasa `RoleSets` zamiast słownika ról morfów
+
+- [ ] Dodać w `src/polmorfex/pipeline/morph_stats/role_sets.py`
+  zamrożoną klasę danych `RoleSets` z polem
+  `by_role: dict[str, set[str]]` i metodami:
+
+  | Metoda | Zastępuje |
+  | --- | --- |
+  | `others(morph, own_role)` | funkcję `other_roles` z `functions.py` |
+  | `roles_of(morph)` | wybór ról morfu w `_write_morph_roles` i ich liczenie w `inventory_summary` |
+  | `all_morphs()` | sumę zbiorów powtórzoną w tych samych dwóch miejscach |
+
+- `RoleStats.role_sets()` ma zwracać `RoleSets`. Zbiory nadal budować
+  raz na zapis tabel i przekazywać gotowy obiekt, a nie liczyć ich przy
+  każdym morfie.
+- Zaktualizować typ parametru `role_sets` w `RoleStats.inventory_summary`
+  i metodach `MorphTableWriter` oraz eksporty; usunąć `other_roles` bez
+  aliasu.
+- Zachować kolejność `ROLE_ORDER`, pominięcie końcówki zerowej
+  i separatorów, pustą komórkę dla morfu bez innych ról i wyniki tabel.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_morph_inventory.py` i `test_golden.py`.
+
+### REF-339 — przykłady morfów jako metody `BaseMorphStats`
+
+- [ ] Zamienić funkcje z `morph_stats/counters.py`, które działają
+  tylko na polu `examples`, na metody `BaseMorphStats`:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `add_example(examples, candidate, limit)` | `add_example(candidate, limit)` |
+  | `format_examples(examples)` | `format_examples(public_sources=None)` |
+
+- `add_example` wywołuje tylko `record_common`. `format_examples`
+  wywołuje osiem razy `MorphTableWriter`: siedem razy dla wszystkich
+  przykładów i raz, w `_write_role_table`, dla próbki. Podana maska
+  `public_sources` ma zostawiać tylko przykłady z publicznych źródeł, co
+  zastąpi filtr w `_write_role_table`.
+- Próbka nie może ujawnić przykładu z zamkniętego źródła. Maska `0` to
+  brak publicznych źródeł, a nie brak filtra, więc sprawdzać
+  `is None`, nie prawdziwość.
+- Zachować limit, kolejność i łączenie źródeł powtórzonego przykładu.
+  Zaktualizować eksporty, nie zostawiać aliasów.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_morph_inventory.py` i `test_golden.py`.
+
+### REF-340 — `lift_of` jako metoda klasowa `Lift`
+
+- [ ] Zamienić funkcję `lift_of` z
+  `src/polmorfex/pipeline/lifted_tables/registry.py` na metodę klasową
+  `Lift.of(source, path="")` w `lifted_tables/lift.py`. Decyzja
+  użytkownika 2026-12-23.
+- [ ] Usunąć starą funkcję oraz jej import i wpis w `__all__`
+  w `lifted_tables/__init__.py`. Nie zostawiać aliasu.
+- Rejestr ma należeć do klasy, jak w REF-314, żeby `lift.py` nie
+  importował `registry.py`:
+
+  ```python
+  registry: ClassVar[SourceRegistry[Lift]] = SourceRegistry("LIFTS", {})
+  ```
+
+  W `registry.py` ustawić `LIFTS = Lift.registry`. Nazwa `LIFTS` i jej
+  eksport zostają, bo używają jej moduły źródeł.
+- Zaktualizować wywołania: `splitter` w `registry.py`,
+  `source_words/reshape.py` i `tests/source_modules/test_plwordnet.py`.
+- Zachować wybór ustawień tabeli po nazwie pliku bez rozszerzenia
+  i powrót do ustawień źródła, gdy tabela nie ma własnych.
+- Prototyp tej postaci (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
+  przeszły.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_plwordnet.py`
+  i `test_source_words.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
