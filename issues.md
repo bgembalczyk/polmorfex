@@ -2620,6 +2620,55 @@ z tego samego dnia. Wykonać po REF-352, które tworzy klasę
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
   `test_nested_columns.py` i `test_golden.py`.
 
+### REF-357 — `polish_wfn`: klasa `Affixes` i kod do pakietu źródła
+
+Polecenie użytkownika 2026-12-24 dla
+`pipeline/polish_wfn/functions.py`. Dla dwóch przenoszonych funkcji
+zastępuje decyzję z SRC-00, że logika WFN w etapie 02 zostaje
+w rdzeniu.
+
+- [ ] `read_affixes` i `parsed_affixes` mają zwracać
+  `Affixes(NamedTuple)` z polami `trusted` i `untrusted`
+  (`pipeline/polish_wfn/affixes.py`), a `MergeInputs.affixes` ma typ
+  `Affixes | None`. Obie funkcje zostają w `pipeline/polish_wfn`.
+- [ ] Przenieść do `source_modules/polish_wfn/`:
+  - `merge_polish_wfn` do `links.py`, razem z `read_links`
+    i `affix_of`, których używa tylko ona,
+  - `write_wfn_deferred` do `deferred.py`,
+  - `COLUMNS`, `NEGATION`, `UNKNOWN_POS`, `WFN_MEMBER` i `WFN_PARENT`
+    do `constants.py`. `AFFIX_LISTS` i `MIN_PL_ONLY_LENGTH` zostają.
+- [ ] `pipeline` nie importuje pakietów źródeł, więc dodać rejestr
+  `LINK_HOOKS` w `pipeline/polish_wfn/hooks.py` z wpisem
+  `LinkHooks(merge, write_deferred)`. Rejestruje go pakiet
+  `polish_wfn`, a `word_relations` wywołuje przez
+  `LINK_HOOKS.get(…)`.
+- Bez pakietu `polish_wfn` nie ma odłożonych linków, pliku
+  `deferred/polish_wfn.tsv` ani wpisu w `SUMMARY.yaml`, więc
+  `deferred_queues_section` musi przyjmować `None`.
+- Testy: `test_polish_wfn.py` importuje `merge_polish_wfn`,
+  a `source_modules/test_polish_wfn.py` stałą `WFN_MEMBER` z nowych
+  miejsc. Bez aliasów i reeksportów.
+- Po wykonaniu poprawić w `agents/wiki/moduly-zrodel.md` zdanie
+  o logice WFN.
+- Do potwierdzenia: czy zamiast tego usunąć `read_affixes`
+  i `read_links`? W produkcji się nie wykonują, bo `merge_polish_wfn`
+  zawsze dostaje `links` i `affixes`. Uruchamiają je tylko
+  `test_polish_wfn.py` i `test_source_registry.py`. Razem z nimi
+  zniknęłyby pola `sources_dir`, `downloads_dir` i `source_ids`
+  z `MergeInputs`. Bez odpowiedzi wykonać jak wyżej.
+- Powiązane: REF-351 (`UnifiedScanResult.run` woła `merge`), REF-320
+  (`build_word_relations` woła `write_deferred`), SRC-13 (reszta kodu
+  WFN). Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły. Dla
+  danych testowych i czterech procesów 182 pliki TSV, Parquet i logów
+  z etapów 00b–04 były identyczne. Po wyrejestrowaniu pakietu etap 02
+  przeszedł bez kolejki WFN.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_polish_wfn.py`,
+  `test_source_registry.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
@@ -3348,6 +3397,7 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
 ### SRC-13 — `polish_wfn` (all-sources)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `polish_wfn` do pakietu `src/polmorfex/source_modules/polish_wfn/`.
+- REF-357 przenosi `merge_polish_wfn` i `write_wfn_deferred`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/lexical/polish_wfn_reader.py` (`PolishWfnReader`)
   - ekstraktor 00b `wfn`; adapter 00c `adapters.wfn`; wpis `Lift` (`field_3`, `field_4`)
