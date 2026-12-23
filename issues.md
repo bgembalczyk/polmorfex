@@ -823,17 +823,25 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
   `test_public_projection.py` i `test_golden.py`.
 
-### REF-308 — zmienić `_SELECTION` na publiczne `SELECTION` w `cli/options.py`
+### REF-308 — publiczne nazwy `SELECTION`, `COMMANDS` i `sync` w `cli/`
 
 - [ ] Zmienić nazwę stałej `_SELECTION` na `SELECTION` w
   `src/polmorfex/cli/options.py` i zaktualizować oba użycia
   (`group=_SELECTION`) w tym samym pliku.
-- Stan 2026-12-23: stała to grupa `cyclopts` „Source selection”
-  z walidatorem `mutually_exclusive`. Poza `options.py` nikt jej nie
-  używa, a nazwa `SELECTION` jest wolna w `src` i `tests`.
-- Zachować nazwę grupy w `--help`, wzajemne wykluczanie `--config`
-  i `--all-sources` oraz komunikaty błędów. Nie dodawać aliasu
-  `_SELECTION`.
+- [ ] Zmienić nazwę tabeli poleceń `_COMMANDS` na `COMMANDS` w
+  `src/polmorfex/cli/app.py` i zaktualizować pętlę rejestrującą
+  polecenia w tym samym pliku.
+- [ ] Zmienić nazwę funkcji `_sync` na `sync` w
+  `src/polmorfex/cli/commands.py` i zaktualizować oba wywołania
+  (pobieranie i weryfikacja źródeł) w tym samym pliku.
+- Stan 2026-12-23: żadna z tych nazw nie jest używana poza swoim
+  plikiem, a nowe nazwy nie kolidują z innymi w `cli/`. Funkcja
+  `sync` to nie to samo co moduł `polmorfex.sources.sync`, z którego
+  pochodzi importowane w `commands.py` `sync_sources`.
+- Zachować nazwy, aliasy i kolejność poleceń, nazwę grupy w `--help`,
+  wzajemne wykluczanie `--config` i `--all-sources` oraz komunikaty.
+  `sync` nie staje się nowym poleceniem CLI. Nie dodawać aliasów
+  starych nazw.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_cli.py`.
