@@ -906,9 +906,23 @@ tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-239 — usunąć `noqa: PLC0415` z `processing_context.py`
 
-- [ ] Usunąć 7 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 7 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/inflectional_segmentation/processing_context.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+  - Wykonane (2026-12-23): przeniesienie importów na poziom modułu
+    powoduje import cykliczny (`functions.py` importuje
+    `ProcessingContext` z tego modułu na poziomie modułu, linia 92),
+    więc zgodnie z regułami zadania cykl nie jest obchodzony:
+    pozostawiono 7 lokalnych importów z `noqa: PLC0415` (w metodach
+    `build`, `process_all`, `write_propagated`, `record_segmentation`,
+    `process_pair`, `process_uninflected_identities`,
+    `build_summary`; łącznie nazwy: `build_adj_stem_map`,
+    `build_inflection_typed_row`, `classify_identity`, `classify_pair`,
+    `description`, `discover_inflection_rules`, `iter_sorted_pairs`,
+    `load_base_cuts`, `load_lemma_spans`, `render_propagated`,
+    `rules_from_context`) i doprecyzowano komentarz nad każdym, że
+    cykl tworzy `functions.py`. Bramki: ruff, mypy --strict, pytest
+    (534 passed).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
   `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
   hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
