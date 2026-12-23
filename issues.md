@@ -1209,7 +1209,7 @@ Zadania z audytu A2 (klasy i dziedziczenie, 2026-12-23). Audyt AST znalazł 239 
 
 ### REF-258 — klasa bazowa `StageResult` dla wyników etapów (`summary_path`, `elapsed_seconds`)
 
-- [ ] Wyniki etapów powtarzają pola `summary_path: Path` i
+- [x] Wyniki etapów powtarzają pola `summary_path: Path` i
   `elapsed_seconds: float` (oraz `sources`, `records` w trzech z nich):
   `RawSourcesResult`, `SourceWordsResult`, `ParsedSourcesResult`,
   `WordsResult`, `BaseLemmasResult`, `WordRelationsResult`,

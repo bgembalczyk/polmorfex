@@ -8,6 +8,7 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCE_WORDS_DIR,
     DEFAULT_SOURCES_DIR,
 )
+from polmorfex.pipeline.source_table_result import SourceTableResult
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -25,10 +26,5 @@ class ParsedSourcesOptions:
 
 
 @dataclass(frozen=True, slots=True)
-class ParsedSourcesResult:
+class ParsedSourcesResult(SourceTableResult):
     """Summary of the parsed source exports."""
-
-    summary_path: Path
-    sources: int
-    records: int
-    elapsed_seconds: float

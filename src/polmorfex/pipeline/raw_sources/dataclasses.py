@@ -8,6 +8,7 @@ from polmorfex.core.paths import (
     DEFAULT_RAW_SOURCES_DIR,
     DEFAULT_SOURCES_DIR,
 )
+from polmorfex.pipeline.source_table_result import SourceTableResult
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -25,13 +26,8 @@ class RawSourcesOptions:
 
 
 @dataclass(frozen=True, slots=True)
-class RawSourcesResult:
+class RawSourcesResult(SourceTableResult):
     """Summary of the source-native exports."""
-
-    summary_path: Path
-    sources: int
-    records: int
-    elapsed_seconds: float
 
 
 @dataclass(frozen=True, slots=True)

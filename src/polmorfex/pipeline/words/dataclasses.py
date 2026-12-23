@@ -10,6 +10,7 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORDS_DIR,
 )
+from polmorfex.pipeline.stage_result import StageResult
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -28,14 +29,12 @@ class WordsOptions:
 
 
 @dataclass(frozen=True, slots=True)
-class WordsResult:
+class WordsResult(StageResult):
     """Summary of a completed word collection."""
 
     data_path: Path
     sample_path: Path
-    summary_path: Path
     total_words: int
     total_removed: int
     sample_rows: int
-    elapsed_seconds: float
     workers: int

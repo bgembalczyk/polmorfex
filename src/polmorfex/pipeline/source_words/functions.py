@@ -608,10 +608,12 @@ def export_source_words(
         )
     write_summary_yaml(summary_path, summary, public_keys=("stats",))
     return SourceWordsResult(
-        summary_path,
-        len(selected),
-        sum(summary["stats"]["per_source"][source] for source in selected),
-        round(time.perf_counter() - t0, 2),
+        summary_path=summary_path,
+        sources=len(selected),
+        records=sum(
+            summary["stats"]["per_source"][source] for source in selected
+        ),
+        elapsed_seconds=round(time.perf_counter() - t0, 2),
         deferred=sum(
             summary["stats"]["deferred_per_source"].get(source, 0)
             for source in selected

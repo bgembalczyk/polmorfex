@@ -8,6 +8,7 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCE_WORDS_DIR,
     DEFAULT_SOURCES_DIR,
 )
+from polmorfex.pipeline.source_table_result import SourceTableResult
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -25,11 +26,7 @@ class SourceWordsOptions:
 
 
 @dataclass(frozen=True, slots=True)
-class SourceWordsResult:
+class SourceWordsResult(SourceTableResult):
     """Summary of the exported tables."""
 
-    summary_path: Path
-    sources: int
-    records: int
-    elapsed_seconds: float
     deferred: int = 0

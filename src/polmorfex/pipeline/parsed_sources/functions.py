@@ -242,10 +242,10 @@ def parse_sources(
         public_keys=("stats",),
     )
     return ParsedSourcesResult(
-        summary_path,
-        len(tables),
-        sum(counts.values()),
-        round(time.perf_counter() - t0, 2),
+        summary_path=summary_path,
+        sources=len(tables),
+        records=sum(counts.values()),
+        elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
 
 
