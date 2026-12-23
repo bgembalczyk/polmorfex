@@ -28,11 +28,12 @@ from polmorfex.pipeline.morph_stats.counters import (
 )
 from polmorfex.pipeline.morph_stats.coverage_counters import CoverageCounters
 from polmorfex.pipeline.morph_stats.dataclasses import (
-    DerivationalSplits,
-    DerivPosIndex,
     MorphPiece,
-    TypedSpan,
     WrittenMorphTables,
+)
+from polmorfex.pipeline.morph_stats.deriv_pos_index import DerivPosIndex
+from polmorfex.pipeline.morph_stats.derivational_splits import (
+    DerivationalSplits,
 )
 from polmorfex.pipeline.morph_stats.ending_stats import EndingStats
 from polmorfex.pipeline.morph_stats.functions import (
@@ -55,6 +56,7 @@ from polmorfex.pipeline.morph_stats.role_stats import RoleStats
 from polmorfex.pipeline.morph_stats.separator_stats import SeparatorStats
 from polmorfex.pipeline.morph_stats.stem_stats import StemStats
 from polmorfex.pipeline.morph_stats.suffix_stats import SuffixStats
+from polmorfex.pipeline.morph_stats.typed_span import TypedSpan
 from polmorfex.pipeline.morph_stats.word_record import WordRecord
 
 __all__ = [

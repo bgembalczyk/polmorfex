@@ -12,10 +12,8 @@ from polmorfex.pipeline.morph_stats.role_stats import RoleStats
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.pipeline.morph_stats.dataclasses import (
-        DerivPosIndex,
-        WrittenMorphTables,
-    )
+    from polmorfex.pipeline.morph_stats.dataclasses import WrittenMorphTables
+    from polmorfex.pipeline.morph_stats.deriv_pos_index import DerivPosIndex
     from polmorfex.pipeline.morph_stats.word_record import WordRecord
 
 
