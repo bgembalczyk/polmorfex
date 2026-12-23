@@ -2228,6 +2228,33 @@ zostać funkcją.
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
   i `test_golden.py`.
 
+### REF-350 — uprościć `TypedSegmentsWriter` (etap 03d)
+
+Wynik przeglądu `typed_segments/typed_segments_writer.py` (polecenie
+użytkownika 2026-12-23). Plik nie ma funkcji poza klasą, a wszystkie
+pięć metod jest używanych i zostaje.
+
+- [ ] Usunąć atrybuty `path` i `rows` (z inkrementacją w `write`). Nikt
+  ich nie czyta w `src` ani `tests`.
+- [ ] W `_flush` zamiast jedenastu list kolumn zbudować słownik
+  z `zip(TypedSegmentRow._fields, zip(*self._buffer, strict=True),
+  strict=True)`, a tylko kolumnę `segments` złożyć osobno, z krotkami
+  `(morph, role, origin, canonical)` w miejsce słowników. To
+  odpowiednik dekodowania z REF-348.
+- [ ] W `close` zastąpić pętlę wyrażeniem listowym:
+  `[[a, b] for a, b in pairwise(starts) if a < b]`.
+- `TypedSegmentRow` importować w czasie działania (potrzebne `_fields`),
+  po REF-348 z `typed_segment_row.py`.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły. Dla
+  393 216 wierszy z obecnego `typed_segments.parquet` plik wynikowy był
+  identyczny bajt w bajt, zapis trwał 0,76 s zamiast 1,34 s (mediana
+  z 5 przebiegów), a moduł skrócił się z 99 do 76 linii.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
+  i `test_inflectional_segmentation.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
