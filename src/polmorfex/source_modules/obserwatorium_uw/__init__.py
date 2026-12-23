@@ -36,13 +36,13 @@ from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
+from polmorfex.source_modules.obserwatorium_uw.fetcher import (
+    fetch_obserwatorium_uw,
+)
 from polmorfex.source_modules.obserwatorium_uw.reader import (
     ObserwatoriumUwReader,
 )
 from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
-from polmorfex.sources.local_fetchers.obserwatorium_uw import (
-    fetch_obserwatorium_uw,
-)
 from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS
 
 SAMPLE_FIELDS.register(

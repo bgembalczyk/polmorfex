@@ -1,4 +1,4 @@
-"""Web fetcher for the Slangu.pl slang dictionary."""
+"""Web fetcher of slangu.pl."""
 
 import json
 import re

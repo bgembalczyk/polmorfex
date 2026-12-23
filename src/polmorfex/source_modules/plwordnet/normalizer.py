@@ -5,7 +5,6 @@ from itertools import groupby
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import element, text
-from polmorfex.pipeline.normalized_words.plwn.named_tuples import Collected
 from polmorfex.readers import Entry
 from polmorfex.readers.base import single_word
 from polmorfex.readers.base.entry import (
@@ -27,6 +26,7 @@ from polmorfex.source_modules.plwordnet.functions import (
     plwn_links,
     plwn_sense_relation,
 )
+from polmorfex.source_modules.plwordnet.named_tuples import Collected
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

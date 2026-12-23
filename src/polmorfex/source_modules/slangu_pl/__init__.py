@@ -14,10 +14,10 @@ from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.slangu_pl.fetcher import fetch_slangu_pl
 from polmorfex.source_modules.slangu_pl.reader import SlanguPlReader
 from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
 from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS
-from polmorfex.sources.local_fetchers.slangu import fetch_slangu_pl
 
 SPECS_BY_ID.register(
     "slangu_pl",

@@ -8,7 +8,15 @@ import pytest
 
 from polmorfex.cli import build_parser
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
+from polmorfex.source_modules.obserwatorium_uw.fetcher import (
+    parse_uw_entry_page,
+)
 from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
+from polmorfex.source_modules.ojikm_korpus.fetcher import (
+    parse_ojikm_korpus_html,
+)
+from polmorfex.source_modules.ojikm_slownik.fetcher import parse_ojikm_post
+from polmorfex.source_modules.slangu_pl.fetcher import parse_slangu_entry
 from polmorfex.sources import (
     SourceError,
     SyncResult,
@@ -17,14 +25,6 @@ from polmorfex.sources import (
     sync_sources,
 )
 from polmorfex.sources.local_fetchers import LOCAL_FETCHERS, LocalFetcher
-from polmorfex.sources.local_fetchers.obserwatorium_uw import (
-    parse_uw_entry_page,
-)
-from polmorfex.sources.local_fetchers.ojikm import (
-    parse_ojikm_korpus_html,
-    parse_ojikm_post,
-)
-from polmorfex.sources.local_fetchers.slangu import parse_slangu_entry
 from polmorfex.sources.manifest_update import (
     count_and_validate_jsonl,
     update_manifest_file_entry,

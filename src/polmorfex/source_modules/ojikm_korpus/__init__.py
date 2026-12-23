@@ -13,9 +13,9 @@ from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import token_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.ojikm_korpus.fetcher import fetch_ojikm_korpus
 from polmorfex.source_modules.ojikm_korpus.reader import OjikmKorpusReader
 from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
-from polmorfex.sources.local_fetchers.ojikm import fetch_ojikm_korpus
 from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS
 
 SPECS_BY_ID.register(

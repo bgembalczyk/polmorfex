@@ -1,4 +1,4 @@
-"""Web fetcher for the UW Observatory of Polish Neologisms."""
+"""Local fetcher of the Observatory UW dictionary."""
 
 import html
 import json

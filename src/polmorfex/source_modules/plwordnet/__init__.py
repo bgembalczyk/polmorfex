@@ -11,7 +11,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.plwn import plwn
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import XML_GZ_EXPORTERS
 from polmorfex.pipeline.raw_sources.xml_export import export_wordnet
@@ -27,6 +26,7 @@ from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.plwordnet.extractor import wordnet
+from polmorfex.source_modules.plwordnet.normalizer import plwn
 from polmorfex.source_modules.plwordnet.reader import PlWordNetReader
 
 SPECS_BY_ID.register(
