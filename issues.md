@@ -2418,6 +2418,7 @@ osobne skany jednym, ale nie usunął starych funkcji.
   | `kaikki` | `kaikki/adapter.py` | Kaikki EN i PL |
   | `affixes`, `listed` | `wiktionary_affixes/adapter.py` | dwie listy afiksów |
   | `slang` | `slang_dictionaries/adapter.py` | `ojikm_slownik` |
+  | `token` | `token_corpora/adapter.py` | `ban_pl`, `8tags` |
 
   `listed` służy tylko `affixes`, więc idzie razem z nią.
 - `slang` ma na `master` jednego użytkownika, ale trafia do rodziny, bo
@@ -2427,8 +2428,8 @@ osobne skany jednym, ale nie usunął starych funkcji.
 - Parametr `reader` funkcji `kaikki` typować jako `type[KaikkiReader]`
   z `readers/lexical` zamiast dwóch klas z pakietów źródeł, żeby rodzina
   od nich nie zależała.
-- W `adapters.py` zostaje tylko `token` (`ban_pl`, `8tags`), którego
-  polecenie nie obejmuje.
+- Po przeniesieniu `adapters.py` jest pusty, więc go usunąć.
+  Przeniesienie `token` użytkownik zlecił osobno (2026-12-23).
 - Zaktualizować importy w pakietach źródeł i `test_rich_sources.py`,
   bez reeksportów.
 - Gałęzie `source/*` importują te funkcje z `adapters.py`; przy
@@ -2438,7 +2439,8 @@ osobne skany jednym, ale nie usunął starych funkcji.
 - Powiązane: REF-352 (adaptery tworzą `Normalized`), REF-342 (`text` i
   `records` stają się metodami `Row`); zadanie wykonane później ma
   uwzględnić wcześniejsze. REF-301 przenosi `MORFEUSZ_COLUMNS` do tej
-  samej rodziny `morfeusz`.
+  samej rodziny `morfeusz`; wymienia też `adapters.py`, a ten kod
+  będzie już w `_families/morfeusz/adapter.py`.
 - Zmiana plików w `source_modules/` zmienia odcisk kodu wszystkich
   etapów (`run_manifest.code_fingerprint`); dane się nie zmieniają.
 - Prototyp (kopia repozytorium, 2026-12-23): Ruff,
