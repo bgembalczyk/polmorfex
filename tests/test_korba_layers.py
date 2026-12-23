@@ -4,7 +4,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.pipeline.word_extraction import RawSource, korba_documents
+from polmorfex.pipeline.word_extraction import RawSource
+from polmorfex.source_modules.korba.extractor import korba_documents
 from tests.test_helpers import (
     FILE,
     LAYERS,

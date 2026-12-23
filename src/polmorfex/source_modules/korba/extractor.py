@@ -1,4 +1,4 @@
-"""KORBA extractor of the ``word_extraction`` stage."""
+"""The Stage 00b extractor of korba."""
 
 import json
 from itertools import groupby

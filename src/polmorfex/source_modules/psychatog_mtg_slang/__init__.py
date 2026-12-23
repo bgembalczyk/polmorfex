@@ -11,9 +11,11 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import PARAGRAPH_ONLY
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.pipeline.word_extraction.slang import psych as slang_psych
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.psychatog_mtg_slang.adapter import psych
+from polmorfex.source_modules.psychatog_mtg_slang.extractor import (
+    psych as slang_psych,
+)
 from polmorfex.source_modules.psychatog_mtg_slang.reader import (
     PsychatogMtgSlangReader,
 )

@@ -1,4 +1,4 @@
-"""CCPL extractor of the ``word_extraction`` stage."""
+"""The Stage 00b extractor of ccpl."""
 
 from typing import TYPE_CHECKING
 

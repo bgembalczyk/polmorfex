@@ -11,9 +11,11 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import TEXT_EXPORTERS
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.pipeline.word_extraction.slang import mtg as slang_mtg
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.mtg_sociolect_wojcik.adapter import mtg
+from polmorfex.source_modules.mtg_sociolect_wojcik.extractor import (
+    mtg as slang_mtg,
+)
 from polmorfex.source_modules.mtg_sociolect_wojcik.raw_export import (
     export_mtg_dictionary,
 )

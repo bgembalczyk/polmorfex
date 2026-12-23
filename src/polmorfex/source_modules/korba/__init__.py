@@ -18,10 +18,10 @@ from polmorfex.pipeline.raw_sources.hooks import (
     XmlArchiveRules,
 )
 from polmorfex.pipeline.raw_sources.xml_export import export_xml_zip
-from polmorfex.pipeline.word_extraction.korba import korba as korba_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.korba.adapter import korba
+from polmorfex.source_modules.korba.extractor import korba as korba_
 from polmorfex.source_modules.korba.reader import KorbaReader
 
 DISABLED_BY_DEFAULT.register("korba")

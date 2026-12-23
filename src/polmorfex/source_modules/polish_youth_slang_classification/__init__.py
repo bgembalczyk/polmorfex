@@ -11,10 +11,10 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.pipeline.word_extraction.slang import youth as slang_youth
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.polish_youth_slang_classification import (
     adapter,
+    extractor,
 )
 from polmorfex.source_modules.polish_youth_slang_classification.reader import (
     PolishYouthSlangReader,
@@ -36,7 +36,7 @@ SPLIT_SOURCES.register("polish_youth_slang_classification")
 
 SOURCE_READERS.register(
     "polish_youth_slang_classification",
-    slang_youth,
+    extractor.youth,
 )
 
 READERS_BY_ID.register(

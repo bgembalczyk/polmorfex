@@ -25,8 +25,8 @@ from polmorfex.pipeline.singleton_lists.registry import (
 )
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.pipeline.word_extraction.wordnet import wordnet
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.plwordnet.extractor import wordnet
 from polmorfex.source_modules.plwordnet.reader import PlWordNetReader
 
 SPECS_BY_ID.register(

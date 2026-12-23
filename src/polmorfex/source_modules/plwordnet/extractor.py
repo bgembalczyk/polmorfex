@@ -1,4 +1,4 @@
-"""plWordNet extractor of the ``word_extraction`` stage."""
+"""The Stage 00b extractor of plwordnet."""
 
 import json
 from typing import TYPE_CHECKING
