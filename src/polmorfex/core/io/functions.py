@@ -1,7 +1,7 @@
 """Reading and writing helpers for stage TSV and YAML files."""
 
 import hashlib
-from typing import TYPE_CHECKING, Any, TextIO, cast
+from typing import TYPE_CHECKING, TextIO, cast
 
 import pyarrow as pa
 import pyarrow.csv as pacsv
@@ -16,7 +16,7 @@ from polmorfex.core.io.constants import (
     SAMPLE_PREFIX,
 )
 from polmorfex.core.io.table_info import TableInfo
-from polmorfex.core.io.types import YAML_DUMPER
+from polmorfex.core.io.types import YAML_DUMPER, YamlValue
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
     ALL_SOURCES,
@@ -89,11 +89,11 @@ def prepare_output_dir(output_dir: Path) -> Path:
     return summary_path
 
 
-def load_yaml(text: str | bytes) -> Any:  # noqa: ANN401
+def load_yaml(text: str | bytes) -> YamlValue:
     """Parse ``text`` using LibYAML ``CSafeLoader`` when available."""
     if hasattr(yaml, "CSafeLoader"):
-        return yaml.load(text, Loader=yaml.CSafeLoader)
-    return yaml.safe_load(text)
+        return cast("YamlValue", yaml.load(text, Loader=yaml.CSafeLoader))
+    return cast("YamlValue", yaml.safe_load(text))
 
 
 def dump_yaml(data: object) -> str:

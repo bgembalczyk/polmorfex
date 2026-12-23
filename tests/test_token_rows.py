@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.constants import (
     TOKEN_INDEX_COLUMN,
     TOKEN_RECORD_COLUMN,
@@ -33,6 +32,7 @@ from tests.test_helpers import (
     error_record,
     export_nkjp,
     extract,
+    load_yaml_mapping,
     sentence,
     token,
     write_ccpl,
@@ -206,7 +206,9 @@ def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
         )
     )
     directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     rows = extract(directory, summary["tables"]["nkjp1m"], tmp_path)
     assert [r["word"] for r in rows] == ['\\"', "\\\\", 'a\\"b\\\\c']
     assert [r["lemmas"] for r in rows] == ['"\\""', '"\\\\"', '"a\\"b\\\\c"']
@@ -282,7 +284,9 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
         )
     )
     directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     tables = summary["tables"]["ccpl"]
     scratch = tmp_path / "scratch"
     scratch.mkdir()

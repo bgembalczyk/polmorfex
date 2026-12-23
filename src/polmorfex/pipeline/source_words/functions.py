@@ -6,7 +6,7 @@ import time
 from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import (
     atomic_stage,
@@ -541,8 +541,11 @@ def export_source_words(
     """Copy the completed Stage 00a tables as tab-separated tables."""
     t0 = time.perf_counter()
     opts = options if options is not None else SourceWordsOptions()
-    raw_summary = load_yaml(
-        (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
+    raw_summary = cast(
+        "dict[str, Any]",
+        load_yaml(
+            (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
+        ),
     )
     selected = tuple(dict.fromkeys(opts.sources)) or tuple(
         sorted(raw_summary["tables"])
@@ -551,7 +554,10 @@ def export_source_words(
     opts.output_dir.mkdir(parents=True, exist_ok=True)
     summary_path = opts.output_dir / SUMMARY_FILENAME
     summary: dict[str, Any] = (
-        load_yaml(summary_path.read_text(encoding="utf-8"))
+        cast(
+            "dict[str, Any]",
+            load_yaml(summary_path.read_text(encoding="utf-8")),
+        )
         if summary_path.is_file()
         else {
             "stage": SOURCE_WORDS_DIRNAME,

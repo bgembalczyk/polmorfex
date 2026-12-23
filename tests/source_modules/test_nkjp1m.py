@@ -4,12 +4,16 @@ import gzip
 import json
 from typing import TYPE_CHECKING
 
-from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
 )
-from tests.test_helpers import read_jsonl, write_manifest
+from tests.test_helpers import (
+    load_yaml_mapping,
+    read_jsonl,
+    write_manifest,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -23,7 +27,7 @@ def test_nkjp1m_splits_become_one_table_with_a_split_column(
     nkjp = sources / "lexical" / "nkjp1m"
     names = ["nkjp1m_train.jsonl.gz", "nkjp1m_dev.jsonl.gz"]
     write_manifest(nkjp, names, "git")
-    manifest = load_yaml((nkjp / "SOURCE.yaml").read_text("utf-8"))
+    manifest = load_yaml_mapping((nkjp / "SOURCE.yaml").read_text("utf-8"))
     for entry, split in zip(
         manifest["files"], ("train", "validation"), strict=True
     ):
@@ -47,6 +51,6 @@ def test_nkjp1m_splits_become_one_table_with_a_split_column(
         ("train", ["ala"]),
         ("validation", ["kot"]),
     ]
-    summary = load_yaml(result.summary_path.read_text("utf-8"))
+    summary = load_yaml_mapping(result.summary_path.read_text("utf-8"))
     assert list(summary["tables"]["nkjp1m"]) == ["nkjp1m"]
     assert sorted(summary["input_files"]["nkjp1m"]) == sorted(names)

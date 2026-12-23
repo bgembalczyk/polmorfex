@@ -1141,7 +1141,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-252 — `ANN401` w `load_yaml` (`core/io/functions.py`)
 
-- [ ] Usunąć `# noqa: ANN401` z `load_yaml` w
+- [x] Usunąć `# noqa: ANN401` z `load_yaml` w
   `src/polmorfex/core/io/functions.py`: zwracać `object` albo alias
   `YamlValue` (rekurencyjny alias `type` dla dict/list/skalarów) i
   poprawić wywołujących (mypy wskaże miejsca).

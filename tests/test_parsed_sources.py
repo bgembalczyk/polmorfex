@@ -6,7 +6,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.parsed_parquet import (
     PARQUET_FILENAME,
@@ -23,7 +23,7 @@ from polmorfex.pipeline.parsed_sources import (
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import READERS_BY_ID, Entry
-from tests.test_helpers import write_manifest
+from tests.test_helpers import load_yaml_mapping, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -141,7 +141,9 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert "source_file" not in rows[0]
     assert [row["form"] for row in rows] == ["kot", "kotek"]
     # Only the columns with a value are in the table and its sample.
-    summary = load_yaml(result.summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
     kept = summary["tables"]["morphynet"]["columns"]
     assert pq.read_schema(path).names == kept
     assert {"form", "token", "form_key", "sources"} <= set(kept)

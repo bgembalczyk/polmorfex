@@ -91,7 +91,11 @@ def boundary_tables(parsed_sources_dir: Path) -> dict[str, Path]:
     if not summary_path.is_file():
         msg = f"Stage 00c summary is missing: {summary_path}"
         raise ValueError(msg)
-    tables = load_yaml(summary_path.read_text(encoding="utf-8"))["tables"]
+    summary = cast(
+        "dict[str, Any]",
+        load_yaml(summary_path.read_text(encoding="utf-8")),
+    )
+    tables = summary["tables"]
     return {
         source: parsed_sources_dir / tables[source]["path"]
         for source in sorted(

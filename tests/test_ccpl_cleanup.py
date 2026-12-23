@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.ccpl_cleanup import (
     CcplTokenContext,
     ccpl_deferral_hit,
@@ -22,10 +21,8 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
-from tests.test_helpers import (
-    singleton_lists_write_manifest as write_manifest,
-)
-from tests.test_helpers import write_raw_jsonl
+from tests.test_helpers import load_yaml_mapping, write_raw_jsonl
+from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -415,7 +412,7 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
     expected_deferred = 5
     assert res.records == expected_active
     assert res.deferred == expected_deferred
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     d_lines = (
         (out / "deferred" / "ccpl" / "records.tsv")
         .read_text("utf-8")

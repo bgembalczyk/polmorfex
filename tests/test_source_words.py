@@ -3,7 +3,7 @@
 import json
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
 )
@@ -20,6 +20,7 @@ from tests.test_helpers import (
     SENTENCE,
     export,
     export_files,
+    load_yaml_mapping,
     write_manifest,
 )
 
@@ -39,7 +40,9 @@ def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
     header, *lines = table.read_text(encoding="utf-8").splitlines()
     assert header.split("\t") == ["label", "sentence", "dataset"]
     assert len(lines) == len(rows)
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     entry = summary["tables"]["8tags"]["train.jsonl"]["records"]
     assert entry["rows"] == len(rows)
     assert entry["columns"] == ["label", "sentence", "dataset"]
@@ -68,7 +71,9 @@ def test_words_are_found_from_the_copied_table(tmp_path: Path) -> None:
     directory = export(
         tmp_path, [{"label": 4, "sentence": SENTENCE, "dataset": "8tags"}]
     )
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     scratch = tmp_path / "scratch"
     scratch.mkdir()
     table = extract_words(
@@ -111,7 +116,9 @@ def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
         .splitlines()
     )
     assert header.split("\t") == columns
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     assert list(summary["tables"]["8tags"]) == ["8tags"]
     table = summary["tables"]["8tags"]["8tags"]["records"]
     assert table["rows"] == len(lines)
@@ -247,7 +254,9 @@ def test_00b_sample_does_not_duplicate_dataset_with_sources(
         "prefix\tsources",
         "a\ten,pl",
     ]
-    out_summary = load_yaml((out / "SUMMARY.yaml").read_text(encoding="utf-8"))
+    out_summary = load_yaml_mapping(
+        (out / "SUMMARY.yaml").read_text(encoding="utf-8")
+    )
     sgjp_meta = out_summary["tables"]["sgjp"]["sgjp.tab"]["records"]
     assert sgjp_meta["json_columns"] == []
     assert sgjp_meta["split_id_columns"] == {

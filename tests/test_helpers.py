@@ -329,7 +329,7 @@ def assert_morph_and_public_contract(
     assert word_morphs
     for row in word_morphs:
         assert row["morphs"].replace(MORPH_SEPARATOR, "") == row["word"]
-    summary_04 = load_yaml(
+    summary_04 = load_yaml_mapping(
         (morph_dir / "SUMMARY.yaml").read_text(encoding="utf-8")
     )
     assert summary_04["integrity"].get("surface_differs_from_word") is None
@@ -353,7 +353,7 @@ RELATIONS = "inflections.tsv"
 def integrity(opts: MorphInventoryOptions) -> dict[str, dict[str, object]]:
     """Build Stage 04 and return the integrity part of its summary."""
     result = build_morph_inventory(opts)
-    summary = load_yaml(result.summary_path.read_text("utf-8"))
+    summary = load_yaml_mapping(result.summary_path.read_text("utf-8"))
     found: dict[str, dict[str, object]] = summary["integrity"]
     return found
 
@@ -637,7 +637,7 @@ def run_to_relations(
         )
     )
     directory = stages / WORD_RELATIONS_DIRNAME
-    summary = load_yaml(
+    summary = load_yaml_mapping(
         (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
     )
     rows = {
@@ -755,15 +755,17 @@ def options(tmp_path: Path) -> PipelineOptions:
     )
 
 
+def load_yaml_mapping(text: str | bytes) -> dict[str, Any]:
+    """Parse YAML ``text`` as a plain mapping for fixture assertions."""
+    return cast("dict[str, Any]", load_yaml(text))
+
+
 def manifest(opts: PipelineOptions, name: str) -> dict[str, Any]:
     """Read the execution manifest of a completed stage."""
-    return cast(
-        "dict[str, Any]",
-        load_yaml(
-            (opts.stages_dir / name / RUN_MANIFEST_FILENAME).read_text(
-                encoding="utf-8"
-            )
-        ),
+    return load_yaml_mapping(
+        (opts.stages_dir / name / RUN_MANIFEST_FILENAME).read_text(
+            encoding="utf-8"
+        )
     )
 
 
@@ -1307,7 +1309,7 @@ def digest(path: Path) -> str:
     """Return the SHA-256 of ``path``, ignoring absolute paths."""
     data = path.read_bytes()
     if path.name == "SUMMARY.yaml":
-        summary = load_yaml(data)
+        summary = load_yaml_mapping(data)
         # The only absolute path in any artifact.
         summary.get("upstream_stage", {}).pop("file", None)
         data = json.dumps(summary, ensure_ascii=False).encode()
@@ -1783,7 +1785,7 @@ def assert_stage02_summary(
     counts: dict[str, int],
 ) -> None:
     """Assert the counts in the Stage 02 summary."""
-    summary = load_yaml(summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml_mapping(summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "02_word_relations"
     assert summary["upstream_stage"]["stage"] == "01_words"
     assert summary["tables"]["inflections"]["rows"] == counts["infl"]
@@ -1939,7 +1941,9 @@ def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
         )
     )
     directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     return directory, summary["tables"]["nkjp1m"]
 
 
@@ -1973,7 +1977,9 @@ def korba_export(
         )
     )
     directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     return directory, summary["tables"]["korba"]
 
 
@@ -2003,7 +2009,7 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     export_source_words(
         SourceWordsOptions(sources_dir=sources, raw_dir=raw, output_dir=native)
     )
-    summary = load_yaml((native / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((native / "SUMMARY.yaml").read_text("utf-8"))
     extracted = tmp_path / "extracted"
     extracted.mkdir()
     words = extract_words(

@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.core.io import load_yaml
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.base_lemmas import (
@@ -26,6 +25,7 @@ from tests.test_helpers import (
     assert_deferred_rows,
     assert_stage02_summary,
     create_fixture_sources,
+    load_yaml_mapping,
     parse_tab_annotated,
     read_pair_table,
     read_single_table,
@@ -147,7 +147,9 @@ def test_stage03a_collects_only_base_lemmas_of_the_word_list(
     sample_rows = dict(line.split("\t") for line in sample_lines[1:])
     assert sample_rows.keys() == rows.keys()
 
-    summary = load_yaml(res_seq.summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml_mapping(
+        res_seq.summary_path.read_text(encoding="utf-8")
+    )
     assert summary["stage"] == "03a_base_lemmas"
     assert summary["stats"]["total_unique"] == len(rows)
 

@@ -6,7 +6,7 @@ from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
@@ -188,8 +188,13 @@ def parse_sources(
     opts = options if options is not None else ParsedSourcesOptions()
     summary_path = prepare_output_dir(opts.output_dir)
     workers = worker_count(opts.workers)
-    summary = load_yaml(
-        (opts.source_words_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
+    summary = cast(
+        "dict[str, Any]",
+        load_yaml(
+            (opts.source_words_dir / SUMMARY_FILENAME).read_text(
+                encoding="utf-8"
+            )
+        ),
     )
     available = summary["tables"]
     selected = set(available) if opts.source_ids is None else opts.source_ids
@@ -249,7 +254,10 @@ def parsed_table_paths(
 ) -> list[tuple[str, Path]]:
     """Resolve Stage 00c Parquet paths listed in ``SUMMARY.yaml``."""
     summary_path = directory / SUMMARY_FILENAME
-    summary = load_yaml(summary_path.read_text(encoding="utf-8"))
+    summary = cast(
+        "dict[str, Any]",
+        load_yaml(summary_path.read_text(encoding="utf-8")),
+    )
     paths: list[tuple[str, Path]] = []
     for source, table in summary["tables"].items():
         if source_ids is not None and source not in source_ids:
