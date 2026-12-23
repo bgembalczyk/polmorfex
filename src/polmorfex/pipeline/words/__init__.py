@@ -7,7 +7,6 @@ second time on their own: only they reach the committed sample.
 """
 
 from polmorfex.pipeline.words.constants import (
-    DICTIONARIES,
     FLUSH_WORDS,
     SET_COLUMNS,
     SOURCE_COLUMNS,
@@ -34,7 +33,6 @@ from polmorfex.pipeline.words.functions import (
 from polmorfex.pipeline.words.merged_words import MergedWords
 
 __all__ = [
-    "DICTIONARIES",
     "FLUSH_WORDS",
     "SET_COLUMNS",
     "SOURCE_COLUMNS",

@@ -10,7 +10,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.adapters import korba
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import (
@@ -21,8 +20,9 @@ from polmorfex.pipeline.raw_sources.hooks import (
 from polmorfex.pipeline.raw_sources.xml_export import export_xml_zip
 from polmorfex.pipeline.word_extraction.korba import korba as korba_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import KorbaReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.korba.adapter import korba
+from polmorfex.source_modules.korba.reader import KorbaReader
 
 DISABLED_BY_DEFAULT.register("korba")
 

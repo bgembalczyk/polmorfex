@@ -7,7 +7,6 @@ from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables.constants import UD_FEATURES
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.adapters import unisegments
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
@@ -19,8 +18,13 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import UnisegmentsMetamorphosisReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
+    unisegments,
+)
+from polmorfex.source_modules.unisegments_metamorphosis.reader import (
+    UnisegmentsMetamorphosisReader,
+)
 
 SAMPLE_FIELDS.register(
     "unisegments_metamorphosis",

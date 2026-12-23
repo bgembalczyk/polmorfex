@@ -19,7 +19,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.adapters import uw
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -35,8 +34,11 @@ from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import ObserwatoriumUwReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.obserwatorium_uw.adapter import uw
+from polmorfex.source_modules.obserwatorium_uw.reader import (
+    ObserwatoriumUwReader,
+)
 from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
 from polmorfex.sources.local_fetchers.obserwatorium_uw import (
     fetch_obserwatorium_uw,

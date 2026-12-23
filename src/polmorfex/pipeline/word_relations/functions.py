@@ -30,9 +30,11 @@ from polmorfex.core.paths import (
 )
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
+    Capability,
     SourceFlag,
     public_source_ids,
     public_source_mask,
+    sources_with,
 )
 from polmorfex.pipeline.bucket_spill import gc_disabled, spill_name
 from polmorfex.pipeline.parsed_parquet import (
@@ -62,7 +64,6 @@ from polmorfex.pipeline.relation_tables import (
 )
 from polmorfex.pipeline.relations import (
     FLUSH_PAIRS,
-    RELATION_SOURCES,
     merge_relation_buckets,
     record_batch_relations,
     write_outside_log,
@@ -363,7 +364,7 @@ def merge_rejected(
 def columns_for_source(source_id: str) -> tuple[str, ...]:
     """Return the minimal Stage 00c columns needed for ``source_id``."""
     cols: list[str] = []
-    if source_id in RELATION_SOURCES:
+    if source_id in sources_with(Capability.RELATIONS):
         cols.extend((*RELATION_SCAN_COLUMNS, "form_key", "lemma_key"))
     if source_id in INFLECTION_FLAGS:
         cols.extend(("form", "inflection"))
@@ -483,7 +484,7 @@ def scan_unified_chunk(
 ) -> UnifiedWorkerChunk:
     """Scan one Stage 00c Arrow chunk once for all Stage 02 outputs."""
     number, (source_id, reader) = item
-    want_rel = source_id in RELATION_SOURCES
+    want_rel = source_id in sources_with(Capability.RELATIONS)
     infl_flag = INFLECTION_FLAGS.get(source_id)
     allowed = WORKER_STATE["allowed"] if infl_flag is not None else frozenset()
     acc = (

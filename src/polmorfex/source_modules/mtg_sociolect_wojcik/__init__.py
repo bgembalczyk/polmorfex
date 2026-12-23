@@ -7,16 +7,18 @@ from polmorfex.core.source_flags.constants import (
     SPECS_BY_ID,
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
-from polmorfex.pipeline.normalized_words.adapters import mtg
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import TEXT_EXPORTERS
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.slang import mtg as slang_mtg
 from polmorfex.readers.registry import READERS_BY_ID
-from polmorfex.readers.texts import MtgSociolectWojcikReader
+from polmorfex.source_modules.mtg_sociolect_wojcik.adapter import mtg
 from polmorfex.source_modules.mtg_sociolect_wojcik.raw_export import (
     export_mtg_dictionary,
+)
+from polmorfex.source_modules.mtg_sociolect_wojcik.reader import (
+    MtgSociolectWojcikReader,
 )
 from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
 from polmorfex.sources.local_fetchers.pdf_extractors import (

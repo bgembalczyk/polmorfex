@@ -4,9 +4,12 @@ from functools import cache
 
 import pyarrow as pa
 
-from polmorfex.core.source_flags import INFLECTION_SOURCES
+from polmorfex.core.source_flags import (
+    INFLECTION_SOURCES,
+    Capability,
+    sources_with,
+)
 from polmorfex.pipeline.polish_wfn import AFFIX_LISTS
-from polmorfex.pipeline.relations import RELATION_SOURCES
 
 WORKER_STATE: dict[str, frozenset[str]] = {}
 INFLECTION_FLAGS = {source.source_id: source for source in INFLECTION_SOURCES}
@@ -18,7 +21,7 @@ def stage02_sources() -> frozenset[str]:
     """Return the ids of the sources read by Stage 02."""
     return frozenset(
         (
-            *RELATION_SOURCES,
+            *sources_with(Capability.RELATIONS),
             *INFLECTION_FLAGS,
             "morphynet",
             "polish_wfn",

@@ -3,13 +3,13 @@
 from functools import partial
 
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
-from polmorfex.pipeline.normalized_words.adapters import morphynet
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import MorphyNetReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.morphynet.adapter import morphynet
+from polmorfex.source_modules.morphynet.reader import MorphyNetReader
 
 SAMPLE_FIELDS.register(
     "morphynet",

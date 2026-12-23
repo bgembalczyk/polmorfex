@@ -1,7 +1,6 @@
 """Provenance and validation for managed pipeline runs."""
 
 from polmorfex.pipeline.run_manifest.constants import (
-    AFFIX_SOURCES,
     CODE_GROUPS,
     PACKAGE,
     SCHEMA_VERSION,
@@ -23,7 +22,6 @@ from polmorfex.pipeline.run_manifest.functions import (
 from polmorfex.pipeline.run_manifest.run_ledger import RunLedger
 
 __all__ = [
-    "AFFIX_SOURCES",
     "CODE_GROUPS",
     "PACKAGE",
     "SCHEMA_VERSION",

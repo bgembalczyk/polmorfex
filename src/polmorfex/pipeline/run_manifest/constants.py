@@ -2,11 +2,9 @@
 
 from pathlib import Path
 
-from polmorfex.core.source_flags import Capability, sources_with
 from polmorfex.pipeline.constants import STAGES
 
 SCHEMA_VERSION = 1
-AFFIX_SOURCES = sources_with(Capability.AFFIX_LISTS)
 # ``run_manifest`` is a package, so the tree root sits two levels up.
 PACKAGE = Path(__file__).resolve().parents[2]
 # Shared code plus the modules imported by each stage, keyed by stage.

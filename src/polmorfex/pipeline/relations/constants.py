@@ -3,16 +3,11 @@
 import pyarrow as pa
 
 from polmorfex.core.constants import SYMMETRIC_RELATIONS
-from polmorfex.core.source_flags import Capability, sources_with
 
 RELATIONS_FILENAME = "relations.tsv"
 
 
 RELATION_COLUMNS = ("word", "other", "relation", "sources", "detail")
-
-
-# The sources whose relations are read.
-RELATION_SOURCES = sources_with(Capability.RELATIONS)
 
 
 # Relations without a direction are stored once, in sorted order.

@@ -9,12 +9,14 @@ from polmorfex.core.source_flags.constants import (
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
-from polmorfex.pipeline.normalized_words.adapters import borrowings
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import ItEnglishBorrowingsReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.it_english_borrowings.adapter import borrowings
+from polmorfex.source_modules.it_english_borrowings.reader import (
+    ItEnglishBorrowingsReader,
+)
 
 SPECS_BY_ID.register(
     "it_english_borrowings",

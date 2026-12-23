@@ -23,7 +23,6 @@ from polmorfex.core.source_flags import (
 )
 from polmorfex.pipeline.normalized_words import ADAPTERS, normalize_words
 from polmorfex.pipeline.polish_wfn import AFFIX_LISTS, read_affixes
-from polmorfex.pipeline.run_manifest import AFFIX_SOURCES
 from polmorfex.pipeline.source_registry import (
     SOURCE_BINDINGS,
     binding_for,
@@ -98,8 +97,7 @@ def test_flag_tables_follow_the_capabilities() -> None:
 
 def test_stage_lists_come_from_the_registry() -> None:
     """No stage keeps its own copy of a list of source ids."""
-    assert set(AFFIX_LISTS) == AFFIX_SOURCES
-    assert sources_with(Capability.AFFIX_LISTS) == AFFIX_SOURCES
+    assert set(AFFIX_LISTS) == sources_with(Capability.AFFIX_LISTS)
     assert {s.source_id for s in SOURCES if not s.sampled} == {"ban_pl"}
     assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT
     assert "ban_pl" not in public_source_ids(SOURCES_DIR)
@@ -184,7 +182,7 @@ def test_affix_lists_are_read_only_from_chosen_sources(
 ) -> None:
     """Stage 02 reads no affix list that the selection leaves out."""
     sources, _ = create_fixture_sources(tmp_path / "data")
-    both = frozenset(AFFIX_SOURCES)
+    both = frozenset(sources_with(Capability.AFFIX_LISTS))
     trusted, _ = read_affixes(sources, both)
     assert {kind for _, kind in trusted} == {"prefix", "suffix"}
     only_suffixes = frozenset({"wiktionary_suffixes"})

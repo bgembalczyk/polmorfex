@@ -4,7 +4,6 @@ import json
 from itertools import groupby
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.normalized_words.adapters import element
 from polmorfex.pipeline.normalized_words.functions import text
 from polmorfex.pipeline.normalized_words.plwn.named_tuples import Collected
 from polmorfex.readers import Entry
@@ -26,6 +25,7 @@ from polmorfex.readers.lexical import (
     plwn_links,
     plwn_sense_relation,
 )
+from polmorfex.source_modules.korba.adapter import element
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

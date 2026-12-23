@@ -16,7 +16,11 @@ from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
 from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
 from polmorfex.core.parallel import parallel_map
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_flags import public_source_ids
+from polmorfex.core.source_flags import (
+    Capability,
+    public_source_ids,
+    sources_with,
+)
 from polmorfex.pipeline.bucket_spill import (
     bucket_of,
     gc_disabled,
@@ -49,7 +53,6 @@ if TYPE_CHECKING:
 from polmorfex.pipeline.relations.constants import (
     FLUSH_PAIRS,
     RELATION_COLUMNS,
-    RELATION_SOURCES,
     RELATION_SPILL_SCHEMA,
     RELATIONS_FILENAME,
     SYMMETRIC,
@@ -410,7 +413,7 @@ def build_relations(
             "analyses",
             "relations",
         ),
-        source_ids=RELATION_SOURCES,
+        source_ids=sources_with(Capability.RELATIONS),
     )
     public = public_source_ids(opts.sources_dir)
     accepted_words = (

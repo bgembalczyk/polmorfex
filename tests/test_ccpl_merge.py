@@ -8,7 +8,7 @@ from polmorfex.pipeline.ccpl_table import (
     build_token,
     split_record,
 )
-from polmorfex.pipeline.normalized_words.adapters import ccpl
+from polmorfex.source_modules.ccpl.adapter import ccpl
 from tests.test_helpers import (
     AGLT,
     PRAET,

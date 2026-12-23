@@ -12,7 +12,6 @@ import pyarrow.parquet as pq
 
 from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.normalized_words import normalize_words
-from polmorfex.pipeline.normalized_words.adapters import uw
 from polmorfex.pipeline.parsed_parquet import write_parquet
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
@@ -28,8 +27,10 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.pipeline.words.functions import record_batch
-from polmorfex.readers import Entry, PolishWfnReader
+from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import Analysis, Feature
+from polmorfex.source_modules.obserwatorium_uw.adapter import uw
+from polmorfex.source_modules.polish_wfn.reader import PolishWfnReader
 from tests.test_helpers import get_reader, write_manifest
 
 if TYPE_CHECKING:

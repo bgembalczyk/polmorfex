@@ -28,7 +28,12 @@ from polmorfex.core.paths import (
     WORDS_FILENAME,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_flags import mask_from_csv, public_source_ids
+from polmorfex.core.source_flags import (
+    Capability,
+    mask_from_csv,
+    public_source_ids,
+    sources_with,
+)
 from polmorfex.pipeline.bucket_spill import (
     bucket_of,
     gc_disabled,
@@ -43,7 +48,6 @@ from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 from polmorfex.pipeline.words.constants import (
     ACCEPTED_LEMMA_MASK,
     BATCH_EXTRA_COLUMNS,
-    DICTIONARIES,
     FLUSH_WORDS,
     HOMONYMS_COL,
     LEMMA_IN_COL,
@@ -376,7 +380,9 @@ def merge_bucket(
                     else ""
                 )
                 sources = row.split("\t")[1]
-                listed = not DICTIONARIES.isdisjoint(sources.split(","))
+                listed = not sources_with(Capability.DICTIONARY).isdisjoint(
+                    sources.split(",")
+                )
                 rules = [
                     rule
                     for rule in WORD_LIST_FILTERS

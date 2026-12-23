@@ -7,14 +7,16 @@ from polmorfex.core.source_flags.constants import (
     SPECS_BY_ID,
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
-from polmorfex.pipeline.normalized_words.adapters import psych
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import PARAGRAPH_ONLY
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.slang import psych as slang_psych
 from polmorfex.readers.registry import READERS_BY_ID
-from polmorfex.readers.texts import PsychatogMtgSlangReader
+from polmorfex.source_modules.psychatog_mtg_slang.adapter import psych
+from polmorfex.source_modules.psychatog_mtg_slang.reader import (
+    PsychatogMtgSlangReader,
+)
 
 SPECS_BY_ID.register(
     "psychatog_mtg_slang",

@@ -9,13 +9,15 @@ from polmorfex.core.source_flags.constants import (
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
-from polmorfex.pipeline.normalized_words.adapters import dog
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import KlauzeDogNamesReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.klauze_dog_names.adapter import dog
+from polmorfex.source_modules.klauze_dog_names.reader import (
+    KlauzeDogNamesReader,
+)
 from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
 from polmorfex.sources.local_fetchers.pdf_extractors import (
     fetch_klauze_names_tsv,

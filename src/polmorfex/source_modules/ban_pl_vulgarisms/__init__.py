@@ -7,13 +7,15 @@ from polmorfex.core.source_flags.constants import (
     SPECS_BY_ID,
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
-from polmorfex.pipeline.normalized_words.adapters import vulgar
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import BanPlVulgarismsReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.ban_pl_vulgarisms.adapter import vulgar
+from polmorfex.source_modules.ban_pl_vulgarisms.reader import (
+    BanPlVulgarismsReader,
+)
 
 SPECS_BY_ID.register(
     "ban_pl_vulgarisms",

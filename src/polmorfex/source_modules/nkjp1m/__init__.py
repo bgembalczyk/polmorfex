@@ -9,7 +9,6 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.adapters import nkjp
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
@@ -26,8 +25,9 @@ from polmorfex.pipeline.source_words.registry import TOKEN_ROWS
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.native import nkjp as native_nkjp
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import Nkjp1mReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.nkjp1m.adapter import nkjp
+from polmorfex.source_modules.nkjp1m.reader import Nkjp1mReader
 from polmorfex.source_modules.nkjp1m.sample_words import nkjp_words
 
 SAMPLE_TOKEN_COLUMNS.register(

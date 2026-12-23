@@ -2,15 +2,15 @@
 
 import json
 
-from polmorfex.pipeline.normalized_words.adapters import (
-    affixes,
-    ccpl,
-    nkjp,
-    unisegments,
-    wfn,
-)
+from polmorfex.pipeline.normalized_words.adapters import affixes
 from polmorfex.readers.base.entry import Feature, Node
 from polmorfex.readers.lexical import TabReader, kaikki_entries, uw_entries
+from polmorfex.source_modules.ccpl.adapter import ccpl
+from polmorfex.source_modules.nkjp1m.adapter import nkjp
+from polmorfex.source_modules.polish_wfn.adapter import wfn
+from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
+    unisegments,
+)
 
 
 def test_dictionary_keeps_source_values_that_normalizing_loses() -> None:

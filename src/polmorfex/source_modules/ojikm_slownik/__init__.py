@@ -13,8 +13,8 @@ from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import OjikmSlownikReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.ojikm_slownik.reader import OjikmSlownikReader
 from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
 from polmorfex.sources.local_fetchers.ojikm import fetch_ojikm_slownik
 from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS

@@ -2,15 +2,11 @@
 
 from polmorfex.core.source_flags import (
     LEMMA_SOURCES,
-    Capability,
-    sources_with,
 )
 
 # Words a worker holds before writing them out; bounds its memory, or
 # the workers together swap.
 FLUSH_WORDS = 200_000
-# A word one of these lists is spared by some filters.
-DICTIONARIES = sources_with(Capability.DICTIONARY)
 # Set-valued columns, in table order.
 SET_COLUMNS = (
     "sources",

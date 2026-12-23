@@ -6,7 +6,6 @@ from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline import ccpl_table
 from polmorfex.pipeline.ccpl_table.constants import SEGMENT_COLUMNS
 from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
-from polmorfex.pipeline.normalized_words.adapters import ccpl
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import (
     XML_ARCHIVE_RULES,
@@ -23,8 +22,9 @@ from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.source_words.reshape import Reshape
 from polmorfex.pipeline.word_extraction.ccpl import ccpl as ccpl_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical import CcplReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.ccpl.adapter import ccpl
+from polmorfex.source_modules.ccpl.reader import CcplReader
 from polmorfex.source_modules.ccpl.sample_words import ccpl_words
 
 SPECS_BY_ID.register(

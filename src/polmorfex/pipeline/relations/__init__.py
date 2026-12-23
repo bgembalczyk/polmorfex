@@ -8,7 +8,6 @@ tables that later stages read are built apart from this one.
 from polmorfex.pipeline.relations.constants import (
     FLUSH_PAIRS,
     RELATION_COLUMNS,
-    RELATION_SOURCES,
     RELATION_SPILL_SCHEMA,
     RELATIONS_FILENAME,
     SYMMETRIC,
@@ -38,7 +37,6 @@ __all__ = [
     "FLUSH_PAIRS",
     "RELATIONS_FILENAME",
     "RELATION_COLUMNS",
-    "RELATION_SOURCES",
     "RELATION_SPILL_SCHEMA",
     "SYMMETRIC",
     "Relations",

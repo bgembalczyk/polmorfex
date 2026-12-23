@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING
 from polmorfex.core.io import dump_yaml
 from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME
 from polmorfex.core.paths import SUMMARY_FILENAME
+from polmorfex.core.source_flags import Capability, sources_with
 from polmorfex.pipeline.run_manifest.constants import (
-    AFFIX_SOURCES,
     SCHEMA_VERSION,
 )
 from polmorfex.pipeline.run_manifest.functions import (
@@ -118,10 +118,11 @@ class RunLedger:
             )
             raise ValueError(msg)
         if self.specs[index].stage == "02":
+            affix_sources = sources_with(Capability.AFFIX_LISTS)
             selected = [
                 manifest
                 for manifest in self.manifests
-                if manifest.source_id in AFFIX_SOURCES
+                if manifest.source_id in affix_sources
             ]
             current = source_fingerprints(selected, self.downloads_dir)
             if any(

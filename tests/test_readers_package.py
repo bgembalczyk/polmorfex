@@ -5,12 +5,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.readers import (
-    READERS_BY_ID,
+from polmorfex.readers import READERS_BY_ID, Entry, Reader, readers
+from polmorfex.source_modules.ban_pl_vulgarisms.reader import (
     BanPlVulgarismsReader,
-    Entry,
-    Reader,
-    readers,
 )
 from polmorfex.sources import discover_manifests
 from tests.test_helpers import (
