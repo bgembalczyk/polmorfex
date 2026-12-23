@@ -1528,9 +1528,10 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-278 — A5-4: duplikaty w `source_words/table_writers.py` (część 2)
 
-- [ ] Pary: l. 1575–1598 ↔ 1854–1877 (ok. 850 znaków) oraz trójka l. 1621–1631 ↔ 1677–1689 ↔ 1807–1817.
-- [ ] Wynieść wspólne fragmenty; trójkę zastąpić jedną funkcją z trzema wywołaniami. Wykonać po REF-277 (ten sam plik).
+- [x] Pary: l. 1575–1598 ↔ 1854–1877 (ok. 850 znaków) oraz trójka l. 1621–1631 ↔ 1677–1689 ↔ 1807–1817.
+- [x] Wynieść wspólne fragmenty; trójkę zastąpić jedną funkcją z trzema wywołaniami. Wykonać po REF-277 (ten sam plik).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+- Wykonanie (ręcznie, orkiestrator; Qwen czytał kod 30 min bez edycji): `TableWriters._write_row` (zapis wiersza + próbka) zastępuje 15 powtórzeń `write_public(...)`, a `_sidecar_writer` (otwarcie raz writera pomocniczej tabeli części) 7 powtórzeń `if part not in ...: open_writer(...)` w `forms.source`/`forms.sense_index`, `related`, kolokacjach, etymologii PL i nagłówkach form. 557 testów (w tym golden), ruff, mypy, lint-imports zielone.
 
 ### REF-279 — A5-5: pozostałe duplikaty w `src/`
 

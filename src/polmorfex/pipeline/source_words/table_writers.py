@@ -202,6 +202,7 @@ from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     import re
+    from collections.abc import Sequence
     from contextlib import ExitStack
     from pathlib import Path
 
@@ -1134,7 +1135,6 @@ class TableWriters:
         """Write split companion columns linked by row or key."""
         part, active_target = location
         record_row, processed = record
-        sampled, key = sampling
         for spec, val_cols in self._companions_for(part):
             empty_vals = {"", spec.default_value}
             if not any(
@@ -1163,12 +1163,7 @@ class TableWriters:
                 row_key = self._companion_row_key(record_row, processed, spec)
                 for item in items:
                     pair = (row_key, json_text(item))
-                    writer.write_public(
-                        pair,
-                        self._public_row(writer, pair),
-                        sampled=sampled,
-                        key=key,
-                    )
+                    self._write_row(writer, pair, sampling)
                 continue
             comp_cols = [spec.key_column, *spec.context_columns, *val_cols]
             writer = self._companion_writer(
@@ -1181,12 +1176,7 @@ class TableWriters:
                 **{c: processed.get(c, "") for c in val_cols},
             }
             values = expand_row_values(comp_cols, comp_row, self.split_ids)
-            writer.write_public(
-                values,
-                self._public_row(writer, values),
-                sampled=sampled,
-                key=key,
-            )
+            self._write_row(writer, values, sampling)
 
     def _write_long_field_companion(
         self,
@@ -1198,7 +1188,6 @@ class TableWriters:
         """Write non-empty cells as ``(key, field, value)`` rows."""
         part, active_target, spec, val_cols = config
         record_row, processed = record
-        sampled, key = sampling
         wkey = (part, spec.table_name)
         empty_vals = {"", spec.default_value}
         row_key = (
@@ -1224,12 +1213,7 @@ class TableWriters:
                 )
             writer = self.companion_writers[wkey]
             triple = (row_key, col, cell)
-            writer.write_public(
-                triple,
-                self._public_row(writer, triple),
-                sampled=sampled,
-                key=key,
-            )
+            self._write_row(writer, triple, sampling)
 
     def _write_deferred(
         self,
@@ -1366,7 +1350,6 @@ class TableWriters:
         """Stream structured etymology nodes to ``etymology_nodes``."""
         part, active_target = location
         record_row, nodes = payload
-        sampled, key = sampling
         if part not in self.etymology_nodes:
             fname = self._sidecar_name(part, f"etymology_nodes{TSV_SUFFIX}")
             target = active_target.with_name(fname)
@@ -1382,12 +1365,7 @@ class TableWriters:
             if node.template_index != 0:
                 self.etymology_nodes_multi_tmpl[part] = True
             values = node.to_cells(record_row)
-            writer.write_public(
-                values,
-                self._public_row(writer, values),
-                sampled=sampled,
-                key=key,
-            )
+            self._write_row(writer, values, sampling)
 
     def _write_etymology_links(
         self,
@@ -1407,7 +1385,6 @@ class TableWriters:
         link_rows = extract_etymology_links(cell)
         if not link_rows:
             return
-        sampled, key = sampling
         if part not in self.etymology_links:
             fname = self._sidecar_name(part, f"etymology_links{TSV_SUFFIX}")
             target = active_target.with_name(fname)
@@ -1420,12 +1397,7 @@ class TableWriters:
         )
         for link in link_rows:
             values = link.to_cells(record_row)
-            writer.write_public(
-                values,
-                self._public_row(writer, values),
-                sampled=sampled,
-                key=key,
-            )
+            self._write_row(writer, values, sampling)
 
     def _filter_templates(
         self, part: str, row: dict[str, str], part_cols: set[str]
@@ -1585,7 +1557,7 @@ class TableWriters:
         rule = self.forms_source_rule
         if rule is None:
             return
-        part, active_target = location
+        part = location[0]
         record_row, row = record
         exc_cell, matched = extract_forms_source_exception(row, rule)
         if matched:
@@ -1595,23 +1567,14 @@ class TableWriters:
             return
         if exc_cell is None:
             return
-        if part not in self.forms_source_exc_writers:
-            fname = self._sidecar_name(
-                part, f"{rule.exceptions_table}{TSV_SUFFIX}"
-            )
-            target = active_target.with_name(fname)
-            self.forms_source_exc_writers[part] = open_writer(
-                stack, target, list(FORMS_SOURCE_EXCEPTION_COLUMNS)
-            )
-        writer = self.forms_source_exc_writers[part]
-        sampled, key = sampling
-        values = (str(record_row), exc_cell)
-        writer.write_public(
-            values,
-            self._public_row(writer, values),
-            sampled=sampled,
-            key=key,
+        writer = self._sidecar_writer(
+            stack,
+            self.forms_source_exc_writers,
+            location,
+            (rule.exceptions_table, FORMS_SOURCE_EXCEPTION_COLUMNS),
         )
+        values = (str(record_row), exc_cell)
+        self._write_row(writer, values, sampling)
 
     def _write_related(
         self,
@@ -1628,20 +1591,17 @@ class TableWriters:
         related, collocations, notes = extract_related_rows(row)
         if not related and not collocations:
             return
-        sampled, key = sampling
         acc = self.related_notes.setdefault(part, RelatedNotes())
         acc.zob_prefix += notes.zob_prefix
         acc.por_prefix += notes.por_prefix
         acc.self_references += notes.self_references
         if related:
-            if part not in self.related_writers:
-                target = active_target.with_name(
-                    self._sidecar_name(part, f"related{TSV_SUFFIX}")
-                )
-                self.related_writers[part] = open_writer(
-                    stack, target, list(RELATED_COLUMNS)
-                )
-            rel_writer = self.related_writers[part]
+            rel_writer = self._sidecar_writer(
+                stack,
+                self.related_writers,
+                location,
+                ("related", RELATED_COLUMNS),
+            )
             self.related_rows_count[part] = (
                 self.related_rows_count.get(part, 0) + 1
             )
@@ -1654,12 +1614,7 @@ class TableWriters:
                     else ""
                 )
                 values = item.to_cells(record_row, tags_id)
-                rel_writer.write_public(
-                    values,
-                    self._public_row(rel_writer, values),
-                    sampled=sampled,
-                    key=key,
-                )
+                self._write_row(rel_writer, values, sampling)
         if collocations:
             self._write_related_collocations(
                 stack,
@@ -1678,7 +1633,6 @@ class TableWriters:
         """Write active and deferred collocation sidecar rows."""
         part, active_target = location
         record_row, collocations = payload
-        sampled, key = sampling
         active_items: list[RelatedCollocationRow] = []
         deferred_items: list[
             tuple[RelatedCollocationRow, str, tuple[str, ...]]
@@ -1690,16 +1644,12 @@ class TableWriters:
             else:
                 active_items.append(col_item)
         if active_items:
-            if part not in self.related_colloc_writers:
-                target = active_target.with_name(
-                    self._sidecar_name(
-                        part, f"related_collocations{TSV_SUFFIX}"
-                    )
-                )
-                self.related_colloc_writers[part] = open_writer(
-                    stack, target, list(RELATED_COLLOCATIONS_COLUMNS)
-                )
-            col_writer = self.related_colloc_writers[part]
+            col_writer = self._sidecar_writer(
+                stack,
+                self.related_colloc_writers,
+                location,
+                ("related_collocations", RELATED_COLLOCATIONS_COLUMNS),
+            )
             self.related_colloc_affected[part] = (
                 self.related_colloc_affected.get(part, 0) + 1
             )
@@ -1708,12 +1658,7 @@ class TableWriters:
             ) + len(active_items)
             for col_item in active_items:
                 values = col_item.to_cells(record_row)
-                col_writer.write_public(
-                    values,
-                    self._public_row(col_writer, values),
-                    sampled=sampled,
-                    key=key,
-                )
+                self._write_row(col_writer, values, sampling)
         if deferred_items:
             if part not in self.related_colloc_deferred_writers:
                 fname = self._sidecar_name(
@@ -1736,12 +1681,7 @@ class TableWriters:
                 values = col_item.to_deferred_cells(
                     record_row, reason, defer_cols
                 )
-                def_writer.write_public(
-                    values,
-                    self._public_row(def_writer, values),
-                    sampled=sampled,
-                    key=key,
-                )
+                self._write_row(def_writer, values, sampling)
                 reasons[reason] = reasons.get(reason, 0) + 1
                 cols_text = ",".join(defer_cols)
                 by_cols[cols_text] = by_cols.get(cols_text, 0) + 1
@@ -1797,48 +1737,33 @@ class TableWriters:
         """Split Kaikki PL ``etymology_*`` columns into sparse TSVs."""
         if not self.clean_pl_etymology:
             return
-        part, active_target = location
+        part = location[0]
         record_row, row = record
-        sampled, key = sampling
         text_cell = row.get("etymology_texts", "")
         if text_cell:
-            if part not in self.pl_ety_writers:
-                target = active_target.with_name(
-                    self._sidecar_name(part, f"etymology{TSV_SUFFIX}")
-                )
-                self.pl_ety_writers[part] = open_writer(
-                    stack, target, list(PL_ETYMOLOGY_COLUMNS)
-                )
-            writer = self.pl_ety_writers[part]
+            writer = self._sidecar_writer(
+                stack,
+                self.pl_ety_writers,
+                location,
+                ("etymology", PL_ETYMOLOGY_COLUMNS),
+            )
             self.pl_ety_rows[part] = self.pl_ety_rows.get(part, 0) + 1
             values = (str(record_row), text_cell)
-            writer.write_public(
-                values,
-                self._public_row(writer, values),
-                sampled=sampled,
-                key=key,
-            )
+            self._write_row(writer, values, sampling)
         link_rows = encode_pl_etymology_links(row.get("etymology_links", ""))
         if link_rows:
-            if part not in self.pl_ety_link_writers:
-                target = active_target.with_name(
-                    self._sidecar_name(part, f"etymology_links{TSV_SUFFIX}")
-                )
-                self.pl_ety_link_writers[part] = open_writer(
-                    stack, target, list(PL_ETYMOLOGY_LINK_COLUMNS)
-                )
-            lwriter = self.pl_ety_link_writers[part]
+            lwriter = self._sidecar_writer(
+                stack,
+                self.pl_ety_link_writers,
+                location,
+                ("etymology_links", PL_ETYMOLOGY_LINK_COLUMNS),
+            )
             self.pl_ety_link_rows[part] = (
                 self.pl_ety_link_rows.get(part, 0) + 1
             )
             for display, target_enc in link_rows:
                 lvals = (str(record_row), display, target_enc)
-                lwriter.write_public(
-                    lvals,
-                    self._public_row(lwriter, lvals),
-                    sampled=sampled,
-                    key=key,
-                )
+                self._write_row(lwriter, lvals, sampling)
 
     def _compact_sense_index_cell(
         self, row: dict[str, str], part_cols: set[str]
@@ -1862,7 +1787,7 @@ class TableWriters:
     ) -> None:
         """Validate ``forms.sense_index`` rule and log exceptions."""
         rule = self.forms_sense_index_rule
-        part, active_target = location
+        part = location[0]
         if rule is None or not self._part_has_col(part, rule.target_column):
             return
         record_row, row = record
@@ -1874,23 +1799,14 @@ class TableWriters:
             return
         if exc_cell is None:
             return
-        if part not in self.forms_si_exc_writers:
-            fname = self._sidecar_name(
-                part, f"{rule.exceptions_table}{TSV_SUFFIX}"
-            )
-            target = active_target.with_name(fname)
-            self.forms_si_exc_writers[part] = open_writer(
-                stack, target, list(FORMS_SENSE_INDEX_EXCEPTION_COLUMNS)
-            )
-        writer = self.forms_si_exc_writers[part]
-        sampled, key = sampling
-        values = (str(record_row), exc_cell)
-        writer.write_public(
-            values,
-            self._public_row(writer, values),
-            sampled=sampled,
-            key=key,
+        writer = self._sidecar_writer(
+            stack,
+            self.forms_si_exc_writers,
+            location,
+            (rule.exceptions_table, FORMS_SENSE_INDEX_EXCEPTION_COLUMNS),
         )
+        values = (str(record_row), exc_cell)
+        self._write_row(writer, values, sampling)
 
     def _extract_derived_heads(
         self,
@@ -1921,7 +1837,6 @@ class TableWriters:
                 stack, target, expand_column_names(exc_cols, self.split_ids)
             )
         writer = self.head_exc_writers[part]
-        sampled, key = sampling
         row_key = (
             str(record_row)
             if rule.key_column in ROW_KEY_COLUMNS
@@ -1932,12 +1847,7 @@ class TableWriters:
             "head_templates.args.2": exc_cell,
         }
         values = expand_row_values(exc_cols, exc_row, self.split_ids)
-        writer.write_public(
-            values,
-            self._public_row(writer, values),
-            sampled=sampled,
-            key=key,
-        )
+        self._write_row(writer, values, sampling)
 
     def _deferred_forms_writer(
         self,
@@ -1968,19 +1878,13 @@ class TableWriters:
     ) -> None:
         """Stream malformed form elements to the deferred-forms TSV."""
         record_row, row, items = record
-        sampled, key = sampling
         reasons = self.deferred_forms_reasons.setdefault(part, {})
         self.deferred_forms_rows[part] = (
             self.deferred_forms_rows.get(part, 0) + 1
         )
         for item in items:
             values = item.to_cells(record_row, row)
-            writer.write_public(
-                values,
-                self._public_row(writer, values),
-                sampled=sampled,
-                key=key,
-            )
+            self._write_row(writer, values, sampling)
             reasons[item.reason] = reasons.get(item.reason, 0) + 1
 
     def _extract_form_headers(
@@ -2021,25 +1925,18 @@ class TableWriters:
         rule: FormHeaderRule,
     ) -> None:
         """Stream non-standard headers to ``form_table_headers``."""
-        part, active_target = location
+        part = location[0]
         record_row, items = payload
-        sampled, key = sampling
-        if part not in self.form_headers:
-            fname = self._sidecar_name(part, f"{rule.table_name}{TSV_SUFFIX}")
-            target = active_target.with_name(fname)
-            self.form_headers[part] = open_writer(
-                stack, target, list(FORM_HEADER_COLUMNS)
-            )
-        writer = self.form_headers[part]
+        writer = self._sidecar_writer(
+            stack,
+            self.form_headers,
+            location,
+            (rule.table_name, FORM_HEADER_COLUMNS),
+        )
         self.form_headers_rows[part] = self.form_headers_rows.get(part, 0) + 1
         for item in items:
             values = item.to_cells(record_row)
-            writer.write_public(
-                values,
-                self._public_row(writer, values),
-                sampled=sampled,
-                key=key,
-            )
+            self._write_row(writer, values, sampling)
 
     def _public_row(
         self, writer: SampledTsvWriter, values: tuple[str, ...]
@@ -2050,6 +1947,38 @@ class TableWriters:
         if len(writer.sample_columns) > len(values):
             return [*values, self.source]
         return list(values)
+
+    def _write_row(
+        self,
+        writer: SampledTsvWriter,
+        values: tuple[str, ...],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write ``values`` to ``writer`` and to its public sample."""
+        sampled, key = sampling
+        writer.write_public(
+            values,
+            self._public_row(writer, values),
+            sampled=sampled,
+            key=key,
+        )
+
+    def _sidecar_writer(
+        self,
+        stack: ExitStack,
+        writers: dict[str, SampledTsvWriter],
+        location: tuple[str, Path],
+        table: tuple[str, Sequence[str]],
+    ) -> SampledTsvWriter:
+        """Return the sidecar writer of ``part``, opening it once."""
+        part, active_target = location
+        name, columns = table
+        if part not in writers:
+            fname = self._sidecar_name(part, f"{name}{TSV_SUFFIX}")
+            writers[part] = open_writer(
+                stack, active_target.with_name(fname), list(columns)
+            )
+        return writers[part]
 
     def _plwn_summary(
         self, summary: dict[str, Any], part: str, part_cols_set: set[str]
