@@ -679,10 +679,14 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `src/polmorfex/core/source_registry/` o strukturze:
   - `constants.py` — `SOURCE_MODULES_PACKAGE` (z `Final` i `__all__`,
     zgodnie z REF-298),
-  - `functions.py` — `ensure_loaded` i współdzielony stan `_STATE`,
+  - `functions.py` — `ensure_loaded` i współdzielony stan `STATE`,
   - `source_registry.py` — klasa `SourceRegistry[T]`,
   - `source_set.py` — klasa `SourceSet`,
   - `__init__.py` — publiczne eksporty z powyższych modułów.
+- [ ] Zmienić przy tym nazwę prywatnego `_STATE` na publiczne `STATE`
+  (decyzja użytkownika 2026-12-23) i zaktualizować wszystkie użycia
+  w `ensure_loaded`. Nie zostawiać aliasu. Stan pozostaje jednym
+  współdzielonym słownikiem, zmienianym tylko przez `ensure_loaded`.
 - Zachować dotychczasowe ścieżki importów `SourceRegistry`, `SourceSet`
   i `ensure_loaded`. Obie klasy mają korzystać z jednej funkcji
   `ensure_loaded` oraz jednego stanu ładowania. Uniknąć cykli importów
