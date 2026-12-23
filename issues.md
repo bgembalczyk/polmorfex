@@ -1757,6 +1757,38 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_inflectional_segmentation.py`, `test_public_projection.py`
   i `test_golden.py`; porównać podsumowania etapu 03d przed i po.
 
+### REF-287 — uprościć typ wyniku `discover_clitics`
+
+- [ ] Zastąpić anonimowy wynik `tuple[tuple[str, ...], tuple[str, ...]]`
+  funkcji `discover_clitics` w
+  `src/polmorfex/pipeline/inflectional_segmentation/functions.py`
+  nazwanym typem (np. `DiscoveredClitics` z polami `conditional`
+  i `personal`, zgodnie z konwencją istniejących named tuples).
+- Zaktualizować `discover_inflection_rules`, który przekazuje obie
+  kolekcje do `InflectionRules`, oraz publiczny eksport. Zachować
+  zliczanie wystąpień raz na lemat, próg `min_lemmas`, niezmienność
+  kolekcji i kolejność klityk według malejącej długości i nazwy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_inflectional_segmentation.py` i `test_golden.py`.
+
+### REF-288 — uprościć typ wyniku `load_lemma_spans`
+
+- [ ] Zastąpić anonimowy wynik `tuple[dict[str, tuple[TypedSpan, ...]],
+  set[str]]` funkcji `load_lemma_spans` w
+  `src/polmorfex/pipeline/inflectional_segmentation/functions.py`
+  nazwanym typem (np. `LemmaSpans` z polami `spans` i `compounds`).
+  Wykorzystać istniejące `TypedSpan` i `DerivationalSplits`.
+- Zaktualizować `ProcessingContext.build` oraz odpowiednie adnotacje
+  i dostęp do danych w `ProcessingContext`. Zachować obsługę brakujących
+  plików 03b/03c, komplet słów z różnych typów segmentacji, kolejność
+  przedziałów oraz rozpoznawanie złożeń niezależnie od innych cięć.
+- Powiązanie z REF-239: uniknąć wprowadzania nowych cykli importów.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_inflectional_segmentation.py`, `test_morph_inventory.py`
+  i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
