@@ -1655,6 +1655,38 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   testy czytników, rejestru źródeł, `test_raw_sources.py`,
   `test_source_words.py` i `test_golden.py`.
 
+### REF-284 — uprościć `BoundaryAcc.expand` i przechodzenie po granicach słowa
+
+- [ ] Uprościć argumenty, typ wyniku i działanie metody `expand` w
+  `src/polmorfex/pipeline/compound_detection/boundary_acc.py`.
+  Obecnie przyjmuje `state: tuple[str, int, int]` oraz `WordIndex`,
+  modyfikuje cztery kolekcje akumulatora i zwraca listę kolejnych
+  nieopisanych stanów `list[tuple[str, int, int]]`.
+- Ocenić uproszczenie reprezentacji stanu `(cur, off, end)`.
+  `end` jest przekazywany do kolejnych stanów prefiksowych i stanowi
+  część klucza `visited`, lecz nie uczestniczy w obliczaniu cięć.
+  Jeśli można wykazać równoważność przeszukiwania, usunąć zbędne pole;
+  w pozostałym przypadku zastosować nazwany typ stanu. Rozważyć
+  przekazanie indeksu raz do kontekstu przechodzenia po granicach.
+- Usunąć powtórzenia aktualizacji `pref_ends`/`pref_cuts` oraz
+  `suf_starts`/`suf_at` w gałęziach cięć z 03b i relacji z 02.
+  Ocenić podział na małe metody obsługujące prefiksy, sufiksy i
+  poprawność relacji, wykorzystując istniejące `split_prefix` i
+  `split_suffix`. Uprościć również budowę kolejnych stanów oraz
+  rozważyć, czy można uprościć listę wyników i pętlę w `WordIndex`.
+- Zaktualizować `WordIndex.boundaries_for` (kolejka, `visited`,
+  wynik `Boundaries`) oraz delegujące publiczne `expand_boundary_state`
+  w `functions.py` i jego eksport.
+- Zachować rozróżnienie bezpośrednich cięć i relacji rodzica,
+  warunek `head in index.known` dla bezpośredniego sufiksu, walidację
+  `SplitReason`, pozycje cięć w oryginalnym słowie, zbiory sufiksów
+  i ochronę przed cyklami. Sprawdzić również relacje sufiksowe, w których
+  długość bazy różni się od pozycji cięcia.
+- Zadanie rozwija REF-35 i REF-62. Weryfikacja: `uv run ruff check src tests`,
+  `uv run ruff format`, `uv run mypy --strict src tests`,
+  `uv run pytest -q`, zwłaszcza `test_compound_detection.py` i
+  `test_golden.py`; porównać granice i wyniki etapu 03c przed i po.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
