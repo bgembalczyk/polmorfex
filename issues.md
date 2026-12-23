@@ -1911,7 +1911,7 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run pytest -q`, zwłaszcza `test_kaikki_enwiktionary.py`,
   `test_singleton_lists.py` i `test_source_modules.py`.
 
-### REF-342 — klasa `Row` z metodami składania kolumn
+### REF-342 — klasa `Row` z metodami składania i odczytu kolumn
 
 - [ ] Zamienić alias `type Row = dict[str, str]` z
   `src/polmorfex/pipeline/types.py` na klasę `Row(dict[str, str])` w
@@ -1921,24 +1921,51 @@ a przycinanie pojedynczego przedziału jest już metodą
   `join_cells`, `join_column`, `join_labelled`, `join_features`,
   `join_list` i `join_object`. Argument `cells` staje się `self`,
   a `join_cells` zwraca `Row`.
+- [ ] Zamienić funkcje z `normalized_words/functions.py` na metody `Row`
+  (polecenie użytkownika 2026-12-23):
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `text(row, name)` | `row.text(name)` |
+  | `json_fields(row)` | `row.json_fields()` |
+  | `tabular(row, columns, parser)` | `row.tabular(columns, parser)` |
+  | `records(rows)` | statyczna `Row.records(rows)` |
+  | `adapt(rows, adapter, …)` | klasowa `Row.adapt(rows, adapter, …)` |
+
+  Rejestracje adapterów używają `partial(Row.adapt, adapter=…)`.
+  W `functions.py` zostaje tylko `element`, którego polecenie nie
+  obejmuje.
+- Wykonać po REF-352 i zmienić jego sygnaturę na
+  `Normalized.normalize_words(source, rows)`. TSV ma czytać nowa metoda
+  klasowa `Row.read(path)`. Powód: `Row.adapt` tworzy `Normalized`, więc
+  `normalized.py` nie może importować `Row` w czasie działania.
 - W `join.py` zostają `original_columns`, `lifted_columns` i `build`,
   które nie działają na wierszu. `row.py` importuje z niego `build`, więc
   `join.py` nie może importować `Row`.
+- `row.py` zostaje w `lifted_tables`. W `pipeline/row.py` powstaje cykl
+  importów, gdy `lift.py` importuje `Row` w czasie działania (sprawdzone
+  na prototypie).
 - Dziedziczenie po `dict` zachowuje odczyt i zapis komórek w całym kodzie.
-  Uwaga: `row | inne` zwraca zwykły `dict`, a nie `Row`.
+  Uwaga: `row | inne` i `{**row, …}` zwracają zwykły `dict`, więc
+  adaptery i `Row.adapt` muszą z nich tworzyć `Row(...)`.
 - W `read_tsv_records` (`word_extraction/raw_records.py`) wiersz powstaje
   jako `dict(...)`, a `_restore_cells` i `expand_mapped_cells` zwracają
   `dict`; bez zmiany na `Row` metoda `join_cells` nie istnieje w czasie
   działania. `join_unwrapped_objects` w `singleton_lists/functions.py`
   też ma używać `Row`.
-- Po zmianie aliasu `mypy` zgłasza 73 miejsca w 27 plikach (22 w `src`,
-  51 w `tests`), gdzie zwykły słownik trafia do parametru `Row`.
-  Funkcje, które tylko czytają komórki, powinny przyjmować
+- Testy, które wywołują adaptery ze zwykłym słownikiem
+  (`test_rich_sources.py`, `source_modules/test_obserwatorium_uw.py`),
+  mają tworzyć `Row`.
+- Po zmianie aliasu i metod z `normalized_words` `mypy` zgłasza 96 błędów
+  w 39 plikach: zwykły słownik trafia do parametru `Row`. Funkcje, które
+  tylko czytają komórki i nie wołają metod `Row`, powinny przyjmować
   `Mapping[str, str]`; pozostałe miejsca mają tworzyć `Row`. Nie używać
   `cast` ani `type: ignore`.
 - Zaktualizować importy i eksporty, usunąć stare funkcje bez aliasów.
-- Prototyp (kopia repozytorium, 2026-12-23): `lint-imports` i `pytest`
-  (557 testów) przeszły; błędów `mypy` nie poprawiano. Pomiar dla
+- Prototyp (kopia repozytorium, 2026-12-23): dla metod z
+  `normalized_words` 557 testów i `lint-imports` przeszły po opakowaniu
+  słowników w testach; dla metod z `join.py` `pytest` przeszedł
+  w osobnym prototypie. Błędów `mypy` nie poprawiano. Pomiar dla
   12 kolumn: utworzenie 341 ns zamiast 319, odczyt 191 zamiast 182,
   `pickle` w obie strony 2,1 µs zamiast 1,0. Przed zakończeniem porównać
   czas etapów 00b i 00c na próbce.
@@ -2368,8 +2395,8 @@ osobne skany jednym, ale nie usunął starych funkcji.
   a `test_parsed_sources.py`, `test_nested_columns.py`,
   `test_kaikki_rich_00c.py` i `source_modules/test_obserwatorium_uw.py`
   tworzą `Normalized` zamiast krotek.
-- REF-342 zmienia typ `Row`, czyli typ pola `origin`; kolejność zadań
-  jest dowolna.
+- REF-342 wykonać po tym zadaniu: zmieni `Row` na klasę, a argument
+  `path` metody na wiersze (`Row.read(path)`).
 - Prototyp (kopia repozytorium, 2026-12-23): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
   cyklu importów. Utworzenie obiektu trwa 87 ns zamiast 12 ns; przy
