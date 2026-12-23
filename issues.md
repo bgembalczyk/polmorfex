@@ -1377,7 +1377,7 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
   i `test_golden.py`.
 
-### REF-327 — `Chain` jako klasa z metodą `pick_longer`
+### REF-327 — `Chain` jako klasa z metodami `pick_longer` i `find`
 
 - [ ] Zamienić alias `Chain` (`tuple[int, int, tuple[str, ...]]`,
   `src/polmorfex/pipeline/compound_detection/types.py`) na klasę w nowym
@@ -1385,6 +1385,12 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
 - [ ] Zamienić funkcję `pick_longer` z `compound_detection/chains.py`
   na metodę tej klasy i usunąć pliki `chains.py` oraz `types.py`, które
   nie zawierają nic więcej.
+- [ ] Przenieść metodę `ChainConfig.find_chain` do `Chain` jako metodę
+  klasową `Chain.find` (polecenie użytkownika 2026-12-23). Konfigurację
+  przekazywać argumentem, a odwołania `self.<pole>` do rdzeni,
+  interfiksów i minimalnej długości zamienić na `config.<pole>`.
+  `ChainConfig` zostaje klasą danych z fabrykami `for_o`
+  i `for_other_interfixes`.
 - Wybrana postać:
 
   ```python
@@ -1394,19 +1400,33 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
       parts: tuple[str, ...]
 
       def pick_longer(self, best: Chain | None) -> Chain: ...
+
+      @classmethod
+      def find(
+          cls,
+          word: str,
+          boundaries: Boundaries,
+          config: ChainConfig,
+          suf_splits: MorphSplits,
+      ) -> Chain | None: ...
   ```
 
   Metodę wywołuje się na kandydacie, bo dotychczasowy najlepszy łańcuch
   może być `None`: `best = candidate.pick_longer(best)`.
   `NamedTuple` zachowuje porównywanie z krotką i rozpakowanie.
-- Zaktualizować `ChainConfig.find_chain` (tworzyć `Chain(...)`
-  i używać nazw pól zamiast indeksów), import w
+- W `Chain.find` tworzyć `cls(...)` i używać nazw pól zamiast indeksów.
+  Moduł `chain_config.py` nie importuje już `Chain`, a `chain.py`
+  importuje `ChainConfig` tylko do adnotacji, więc cykl nie powstaje.
+- Zaktualizować oba wywołania `find_chain`
+  w `process_word_for_compounds` i import w
   `compound_detection/functions.py`, eksport `Chain`
   w `pipeline/__init__.py` oraz `compound_detection/__init__.py`
   (dodać `Chain`, usunąć `pick_longer`). Nie zostawiać aliasów.
-- Dostosować test `pick_longer` w `tests/test_compound_detection.py`.
+- Dostosować testy `pick_longer` i `find_chain`
+  w `tests/test_compound_detection.py`.
 - Zachować regułę remisu: przy równej długości wygrywa dotychczasowy
-  najlepszy łańcuch. Wyniki etapu 03c mają być identyczne.
+  najlepszy łańcuch. Zachować wynik `None` bez interfiksów i kolejność
+  przeszukiwania. Wyniki etapu 03c mają być identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
