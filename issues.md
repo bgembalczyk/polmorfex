@@ -814,7 +814,7 @@ wskazującym moduł tworzący cykl. Bramki: `ruff check`, `ruff format`,
 
 ### REF-235 — usunąć `noqa: PLC0415` z `written_relation_tables.py`
 
-- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/relation_tables/written_relation_tables.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
@@ -823,6 +823,17 @@ wskazującym moduł tworzący cykl. Bramki: `ruff check`, `ruff format`,
   komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
   pozostawione importy.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: przeniesienie importu na poziom modułu powoduje cykl
+(`writer.py` w linii 31 importuje `WrittenRelationTables` z
+`written_relation_tables` na poziomie modułu — każda kolejność bezpośredniego
+importu kończy się `ImportError: cannot import name 'WrittenRelationTables'
+from partially initialized module ...`), więc zgodnie z punktem wyżej
+pozostawiono lokalny import
+`from polmorfex.pipeline.relation_tables.writer import RelationTablesWriter`
+z `# noqa: PLC0415` w `WrittenRelationTables.write`, a komentarz nad nim już
+wskazuje `writer.py` jako moduł tworzący cykl. Bramki: `ruff check`,
+`ruff format`, `mypy --strict src tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-236 — usunąć `noqa: PLC0415` z `partitioned_relations.py`
 
