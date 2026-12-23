@@ -1086,7 +1086,7 @@ cyklu importów, bez `noqa`. Bramki: `ruff check`, `ruff format`, `mypy
 
 ### REF-248 — usunąć `noqa: PLC0415` z `test_words.py`
 
-- [ ] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `tests/test_words.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
@@ -1095,6 +1095,14 @@ cyklu importów, bez `noqa`. Bramki: `ruff check`, `ruff format`, `mypy
   komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
   pozostawione importy.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: przeniesiono trzy importy z funkcji
+`test_lemma_index_roundtrip_and_fallback` na poziom modułu (`load_lemma_masks,
+read_lemma_homonyms, write_lemma_index` do istniejącego bloku `polmorfex.core.io`
+oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
+`SourceFlag` z `polmorfex.core.source_flags`) — bez cyklu importów, bez
+`noqa`. Bramki: `ruff check`, `ruff format`, `mypy --strict src tests`,
+`pytest` (534 testy) — bez błędów.
 
 ### REF-249 — zastąpić liczby magiczne stałymi (PLR2004) w czterech miejscach
 

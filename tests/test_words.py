@@ -8,7 +8,14 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.core.filters import WORD_LIST_FILTERS
-from polmorfex.core.io import SampledTsvWriter
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    load_lemma_masks,
+    read_lemma_homonyms,
+    write_lemma_index,
+)
+from polmorfex.core.paths import LEMMA_INDEX_FILENAME, WORDS_FILENAME
+from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.pipeline.words.functions import record
 from polmorfex.readers.base.entry import Analysis, Entry
@@ -174,17 +181,6 @@ def test_e_mail_addresses_never_reach_a_sample(tmp_path: Path) -> None:
 
 def test_lemma_index_roundtrip_and_fallback(tmp_path: Path) -> None:
     """Lemma index matches words.tsv fallback and preserves homonyms."""
-    from polmorfex.core.io import (  # noqa: PLC0415
-        load_lemma_masks,
-        read_lemma_homonyms,
-        write_lemma_index,
-    )
-    from polmorfex.core.paths import (  # noqa: PLC0415
-        LEMMA_INDEX_FILENAME,
-        WORDS_FILENAME,
-    )
-    from polmorfex.core.source_flags import SourceFlag  # noqa: PLC0415
-
     words_path = tmp_path / WORDS_FILENAME
     words_path.write_text(
         "word\tsources\tlemma_in\thomonyms\n"
