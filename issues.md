@@ -522,6 +522,8 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 ### REF-290 — A5-16: `_fields` bez dostępu do składowej chronionej (`PyProtectedMember`, 3)
 
 - [ ] `pipeline/nested_columns.py` l. ok. 67 (`kind._fields`), 81 i 109 (`record._fields`) używają pola krotki nazwanej. Wszędzie obok jest już `hints = get_type_hints(...)`, a `get_type_hints` zachowuje kolejność deklaracji pól — zastąpić `X._fields` przez `tuple(hints)` (lub przez publiczny helper `record_fields(kind)` w tym samym module, jeśli użyć trzeba w kilku miejscach).
+- Po REF-354 `to_arrow` (l. ok. 81) jest w `core/nested_values.py`;
+  poprawić ją tam, bez importu z `pipeline`.
 - [ ] Test: istniejące `tests/test_nested_columns.py` (w tym round-trip Arrow) musi przejść bez zmian oczekiwań; kolejność kolumn struktury nie może się zmienić.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
 
@@ -2386,7 +2388,8 @@ osobne skany jednym, ale nie usunął starych funkcji.
   ```
 
 - `NamedTuple` zachowuje rozpakowanie `entry, origin = item`.
-  W `sample_rows` zamiast `item[0]` użyć `item.entry`.
+  W `sample_rows` zamiast `item[0]` użyć `item.entry` (REF-354
+  przenosi tę funkcję do `LineSampler`).
 - W `registry.py` zostaje tylko `ADAPTERS`. Zaktualizować eksporty
   `normalized_words`, bez aliasu `normalize_words`.
 - Adaptery mają tworzyć `Normalized(...)` zamiast krotek: `adapt`
@@ -2454,29 +2457,48 @@ osobne skany jednym, ale nie usunął starych funkcji.
 
 ### REF-354 — funkcje `parsed_sources` jako metody klas
 
-Wynik przeglądu `pipeline/parsed_sources/functions.py` (polecenie
-użytkownika 2026-12-23). Wykonać po REF-351.
+Wynik przeglądu `pipeline/parsed_sources/functions.py` i polecenie
+użytkownika o miejscu metod (2026-12-23/24). Wykonać po REF-351
+i REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
 
 | Funkcja | Werdykt |
 | --- | --- |
 | `parse_sources` | REF-318: `ParsedSources.parse` |
 | `export` | statyczna `ParsedSources.export_table` |
-| `encode_field` | `ParsedSampler._encode_field` |
-| `encode` | `ParsedSampler.encode` |
-| `sample_line` | `ParsedSampler.sample_line` |
-| `sample_key` | `ParsedSampler.sample_key` |
-| `sample_rows` | `ParsedSampler.sample_items` |
-| `keep_sample_columns` | `ParsedSampler.keep_columns(kept)` |
+| `encode` | `Entry.encode(source)` |
+| `encode_field` | `Entry._encode_field` |
+| `sample_key` | `Entry.sample_key()` |
+| `sample_line` | `Normalized.sample_line(source)` |
+| `sample_rows` | `LineSampler.sample_items` |
+| `keep_sample_columns` | `LineSampler.keep_columns(kept)` |
 | `parsed_table_paths` | `ParsedTables.paths(source_ids)` |
 | `parsed_word_batch_inputs` | `ParsedTables.batch_inputs(workers, …)` |
 | `parsed_word_inputs` | usunąć |
 
-- [ ] Dodać `ParsedSampler(LineSampler)` w `parsed_sampler.py`.
-  Konstruktor `ParsedSampler(stack, table_path)` sam ustala plik próbki,
-  kolumny i funkcję skrótu. `keep_columns` bierze dotychczasowe kolumny
-  z `self.sample_columns`.
+- [ ] `export` ma zwracać klasę zamiast krotki `(źródło, słownik)`:
+  `ExportedTable(NamedTuple)` w `parsed_sources/exported_table.py`
+  z polami `source`, `path`, `rows`, `size`, `sha256`, `columns`
+  i `sample_file` oraz metodą `summary()`. Metoda zwraca wpis do
+  `SUMMARY.yaml` z tymi samymi kluczami co dziś (w tym `bytes`
+  i `storage: local`).
+- [ ] Dodać `Entry.encode`, `Entry.sample_key` i prywatne
+  `Entry._encode_field` w `readers/base/entry.py`. Funkcja
+  `sample_words.sample_key(words, fallback)` to coś innego i zostaje.
+- `readers` nie mogą importować `pipeline`, więc przenieść też:
+  `to_arrow`, `pruned` i `render_json` z `pipeline/nested_columns.py`
+  do nowego `core/nested_values.py`, a `NESTED`
+  z `parsed_parquet/constants.py` do `readers/base/entry.py` (pod
+  klasę). Importować je z nowych miejsc, bez reeksportów.
+- [ ] Dodać `Normalized.sample_line`.
+- [ ] Dodać do `LineSampler` metody
+  `sample_items(items, word_of, line_of)` i `keep_columns(kept)`.
+  `core` nie zna `Normalized`, więc `sample_items` jest generyczna
+  i dostaje dwie funkcje: słowo decydujące o próbce i wiersz próbki.
 - Metody nie można nazwać `sample_rows`: `LineSampler` ma już atrybut
   o tej nazwie (licznik), który by ją przesłonił.
+- `keep_columns` bierze dotychczasowe kolumny z `self.sample_columns`.
+  `invalidate_sample_hash` traci wtedy jedynego użytkownika, więc ją
+  usunąć i ustawiać flagę wprost.
 - [ ] Dodać `ParsedTables` (`parsed_tables.py`, pole `directory`):
   odczyt katalogu wyjściowego 00c. Używają go etapy 01 i 02,
   `manual_segmentations` i (po REF-347) `upstream_digests`.
@@ -2484,23 +2506,29 @@ użytkownika 2026-12-23). Wykonać po REF-351.
   martwe funkcje z `word_relations` (REF-351). Testy
   (`test_helpers.py`, `test_parsed_sources.py`) mają czytać przez
   `ParsedTables.paths` i `parquet_readers`.
+- Testy: `test_parsed_sources.py` i `test_canonical_word.py` wołają
+  `entry.encode(…)`, a `test_nested_columns.py` importuje `to_arrow`
+  i `render_json` z `core.nested_values`.
 - Usunąć eksporty starych nazw, bez aliasów, a po REF-318 także
   `functions.py`.
 - `parquet_readers` i `read_parquet`, używane potem tylko w testach,
   usuwa REF-355.
-- Powiązane: REF-352 (`sample_line` bierze `Normalized`, a w
-  `sample_items` zamiast `item[0]` będzie `item.entry`), REF-347 i
-  REF-349 (`parsed_table_paths` to odtąd `ParsedTables.paths`). Zadanie
+- Powiązane: REF-347 i REF-349 (`parsed_table_paths` to odtąd
+  `ParsedTables.paths`), REF-355 i REF-356 (`NESTED` i `to_arrow`
+  z nowych miejsc), REF-290 (`to_arrow` zmienia moduł). Zadanie
   wykonane później ma uwzględnić wcześniejsze.
-- Prototyp (kopia repozytorium z wykonanym REF-351, 2026-12-23):
-  Ruff, `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
-  Dla danych testowych i czterech procesów 16 plików 00c (Parquet
-  i próbki TSV) było identycznych. Trzeba skrócić docstring
-  `export_table`.
+- Prototyp przeniesień i `ExportedTable` (kopia repozytorium
+  z wykonanym REF-352, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
+  cyklu importów. Dla danych testowych i czterech procesów 182 pliki
+  TSV, Parquet i logów z etapów 00b–04 były identyczne. `ParsedTables`
+  i usunięcie `parsed_word_inputs` sprawdzono osobno (z REF-351,
+  2026-12-23).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
-  `test_canonical_word.py` i `test_golden.py`.
+  `test_canonical_word.py`, `test_nested_columns.py`
+  i `test_golden.py`.
 
 ### REF-355 — `parsed_parquet/reading.py`: klasy `ParsedBatch` i `ParquetRanges`
 
