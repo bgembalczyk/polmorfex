@@ -512,15 +512,20 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-294 — uprościć typ wyniku `write_removed_logs`
 
-- [ ] Uprościć typ zwracany przez `write_removed_logs[K]` w
+- [ ] Zastąpić wynik `write_removed_logs[K]` w
   `src/polmorfex/core/io/table_writers.py`, obecnie
-  `tuple[dict[str, int], list[dict[str, object]]]`.
-- Analogicznie do REF-293 rozważyć nazwany typ wyniku (np.
-  `RemovedLogsResult` z polami `counts` i `summaries`) w osobnym
-  module pakietu `core/io/`. Zaktualizować publiczny eksport oraz
-  `build_word_relations` w `pipeline/word_relations/functions.py`,
-  przekazujący liczniki do `RunSummary.from_run` i podsumowania do
-  `write_relations_summary`.
+  `tuple[dict[str, int], list[dict[str, object]]]`, klasą.
+- Decyzja użytkownika 2026-12-23: ma to być klasa, tak jak w REF-293.
+  Dodać klasę danych `RemovedLogsResult` (`frozen=True, slots=True`)
+  z polami `counts: dict[str, int]` i
+  `summaries: list[dict[str, object]]` w nowym module
+  `core/io/removed_logs_result.py` oraz w eksportach
+  `core/io/__init__.py`. Klasa nie musi być generyczna, bo `K`
+  występuje tylko w argumentach funkcji.
+- Jedynym wywołującym jest `build_word_relations` w
+  `pipeline/word_relations/functions.py`: zamiast rozpakowania krotki
+  przekazywać `result.counts` do `RunSummary.from_run`, a
+  `result.summaries` do `write_relations_summary`.
 - Zachować możliwość dopisania podsumowania `write_outside_log`,
   liczniki, kolejność i strukturę podsumowań YAML, pełne logi,
   publiczne próbki i usuwanie nieaktualnych plików TSV.
