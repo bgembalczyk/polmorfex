@@ -233,6 +233,21 @@ def read_column_set(tsv_path: Path, column: str) -> set[str]:
     return set(cast("list[str]", table.column(column).to_pylist()))
 
 
+def str_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[str]:
+    """Return one column of ``batch`` as a list of strings."""
+    return cast("list[str]", batch.column(name).to_pylist())
+
+
+def bool_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[bool]:
+    """Return one column of ``batch`` as a list of booleans."""
+    return cast("list[bool]", batch.column(name).to_pylist())
+
+
+def int_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[int]:
+    """Return one column of ``batch`` as a list of integers."""
+    return cast("list[int]", batch.column(name).to_pylist())
+
+
 def require_order[T](
     items: Iterable[T],
     key: Callable[[T], tuple[str, ...]],
