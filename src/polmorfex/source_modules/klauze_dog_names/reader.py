@@ -3,7 +3,9 @@
 from typing import TYPE_CHECKING, ClassVar, override
 
 from polmorfex.readers.base import Entry, Reader, cells
-from polmorfex.readers.lexical.functions import dog_name_entries
+from polmorfex.source_modules.klauze_dog_names.functions import (
+    dog_name_entries,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

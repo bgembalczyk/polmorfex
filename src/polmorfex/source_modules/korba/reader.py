@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, override
 
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import Entry, Parser
-from polmorfex.readers.lexical.parsers import parse_korba, parse_korba_xml
 from polmorfex.readers.lexical.source_input_reader import SourceInputReader
+from polmorfex.source_modules.korba.parsers import parse_korba, parse_korba_xml
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

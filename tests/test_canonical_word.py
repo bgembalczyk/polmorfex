@@ -14,7 +14,10 @@ from polmorfex.pipeline.word_relations import (
     parsed_wfn_links,
 )
 from polmorfex.readers import Entry
-from polmorfex.readers.lexical import TabReader, unisegments_pos
+from polmorfex.readers.lexical import TabReader
+from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
+    unisegments_pos,
+)
 from polmorfex.source_modules.unisegments_metamorphosis.reader import (
     UnisegmentsMetamorphosisReader,
 )

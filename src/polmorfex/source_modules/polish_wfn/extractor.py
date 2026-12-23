@@ -1,4 +1,4 @@
-"""The Stage 00b extractor of polish_wfn."""
+"""The Stage 00b extractor of ``polish_wfn``."""
 
 from typing import TYPE_CHECKING
 

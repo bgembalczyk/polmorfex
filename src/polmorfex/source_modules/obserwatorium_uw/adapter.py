@@ -1,9 +1,9 @@
-"""The Stage 00c adapter of obserwatorium_uw."""
+"""The Stage 00c adapter of ``obserwatorium_uw``."""
 
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import json_fields, text
-from polmorfex.readers.lexical import uw_entries
+from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

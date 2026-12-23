@@ -3,7 +3,9 @@
 from typing import TYPE_CHECKING, ClassVar, override
 
 from polmorfex.readers.base import Reader, cells
-from polmorfex.readers.lexical.functions import it_borrowing_entries
+from polmorfex.source_modules.it_english_borrowings.functions import (
+    it_borrowing_entries,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

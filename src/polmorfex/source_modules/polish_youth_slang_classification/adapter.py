@@ -1,4 +1,4 @@
-"""The Stage 00c adapter of polish_youth_slang_classification."""
+"""The Stage 00c adapter of ``polish_youth_slang_classification``."""
 
 from typing import TYPE_CHECKING
 

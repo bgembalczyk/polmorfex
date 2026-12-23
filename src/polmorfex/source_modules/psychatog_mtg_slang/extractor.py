@@ -1,4 +1,4 @@
-"""The Stage 00b extractor of psychatog_mtg_slang."""
+"""The Stage 00b extractor of ``psychatog_mtg_slang``."""
 
 import html
 import json

@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, override
 
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import Entry, Parser, tag_pos_meta
-from polmorfex.readers.lexical.parsers import parse_nkjp
 from polmorfex.readers.lexical.source_input_reader import SourceInputReader
+from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

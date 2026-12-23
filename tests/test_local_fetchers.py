@@ -8,7 +8,7 @@ import pytest
 
 from polmorfex.cli import build_parser
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.readers.lexical.functions import uw_entries
+from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
 from polmorfex.sources import (
     SourceError,
     SyncResult,

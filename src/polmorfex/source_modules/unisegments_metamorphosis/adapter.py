@@ -1,4 +1,4 @@
-"""The Stage 00c adapter of unisegments_metamorphosis."""
+"""The Stage 00c adapter of ``unisegments_metamorphosis``."""
 
 import json
 from typing import TYPE_CHECKING

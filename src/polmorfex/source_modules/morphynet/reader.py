@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING, override
 
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import Entry, Parser
-from polmorfex.readers.lexical.parsers import parse_morphynet
 from polmorfex.readers.lexical.source_input_reader import SourceInputReader
+from polmorfex.source_modules.morphynet.parsers import parse_morphynet
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

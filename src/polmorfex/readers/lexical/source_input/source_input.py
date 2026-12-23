@@ -15,8 +15,8 @@ from polmorfex.readers.base import (
 )
 from polmorfex.readers.lexical.constants import KORBA_MORPH_SUFFIX
 from polmorfex.readers.lexical.parsers import (
+    ARCHIVE_MEMBER_PARSERS,
     RICH_PARSERS,
-    parse_korba_xml,
     parse_tab,
 )
 
@@ -107,7 +107,9 @@ class SourceInput:
         with zipfile.ZipFile(self.path) as archive:
             for member in self.members:
                 try:
-                    yield from parse_korba_xml(archive.read(member))
+                    yield from ARCHIVE_MEMBER_PARSERS[self.parser](
+                        archive.read(member)
+                    )
                 except (ET.ParseError, KeyError, ValueError) as exc:
                     where = f"{self.path}:{member}"
                     msg = f"Malformed input in {where}: {exc!r}"

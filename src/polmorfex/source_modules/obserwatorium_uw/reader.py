@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, ClassVar, override
 
 from polmorfex.readers.base import Entry, Reader, json_values
-from polmorfex.readers.lexical.functions import uw_entries
+from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

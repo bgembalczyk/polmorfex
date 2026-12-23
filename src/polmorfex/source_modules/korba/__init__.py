@@ -19,9 +19,18 @@ from polmorfex.pipeline.raw_sources.hooks import (
 )
 from polmorfex.pipeline.raw_sources.xml_export import export_xml_zip
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical.parsers import (
+    ARCHIVE_MEMBER_PARSERS,
+    RICH_PARSERS,
+)
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.korba.adapter import korba
 from polmorfex.source_modules.korba.extractor import korba as korba_
+from polmorfex.source_modules.korba.parsers import (
+    parse_korba,
+    parse_korba_rich,
+    parse_korba_xml,
+)
 from polmorfex.source_modules.korba.reader import KorbaReader
 
 DISABLED_BY_DEFAULT.register("korba")
@@ -61,3 +70,6 @@ READERS_BY_ID.register(
 
 ZIP_EXPORTERS.register("korba", export_xml_zip)
 XML_ARCHIVE_RULES.register("korba", XmlArchiveRules(layer_from_name=True))
+
+RICH_PARSERS[parse_korba] = parse_korba_rich
+ARCHIVE_MEMBER_PARSERS[parse_korba] = parse_korba_xml

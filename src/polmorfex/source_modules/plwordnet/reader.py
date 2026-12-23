@@ -10,7 +10,10 @@ from polmorfex.readers.lexical.constants import (
     PLWN_POS,
     PLWN_SKIP,
 )
-from polmorfex.readers.lexical.functions import plwn_links, plwn_sense_relation
+from polmorfex.source_modules.plwordnet.functions import (
+    plwn_links,
+    plwn_sense_relation,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

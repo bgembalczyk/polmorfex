@@ -1,4 +1,4 @@
-"""The Stage 00c adapter of nkjp1m."""
+"""The Stage 00c adapter of ``nkjp1m``."""
 
 import json
 from typing import TYPE_CHECKING

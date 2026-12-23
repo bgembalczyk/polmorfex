@@ -1,9 +1,11 @@
-"""The Stage 00c adapter of klauze_dog_names."""
+"""The Stage 00c adapter of ``klauze_dog_names``."""
 
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import text
-from polmorfex.readers.lexical import dog_name_entries
+from polmorfex.source_modules.klauze_dog_names.functions import (
+    dog_name_entries,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

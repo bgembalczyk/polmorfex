@@ -4,11 +4,11 @@ from typing import TYPE_CHECKING, override
 
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import Entry, InflectionMeta, Parser
-from polmorfex.readers.lexical.parsers import (
+from polmorfex.readers.lexical.source_input_reader import SourceInputReader
+from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
     parse_metamorphosis,
     unisegments_pos,
 )
-from polmorfex.readers.lexical.source_input_reader import SourceInputReader
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

@@ -1,4 +1,4 @@
-"""The Stage 00c adapter of mtg_sociolect_wojcik."""
+"""The Stage 00c adapter of ``mtg_sociolect_wojcik``."""
 
 from typing import TYPE_CHECKING
 

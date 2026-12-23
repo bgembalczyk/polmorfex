@@ -1,11 +1,11 @@
-"""The Stage 00c adapter of ccpl."""
+"""The Stage 00c adapter of ``ccpl``."""
 
 import json
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.pipeline.normalized_words.functions import element
 from polmorfex.readers.base.entry import Analysis, Context, Part
-from polmorfex.readers.lexical import ccl_token
-from polmorfex.source_modules.korba.adapter import element
+from polmorfex.source_modules.ccpl.functions import ccl_token
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

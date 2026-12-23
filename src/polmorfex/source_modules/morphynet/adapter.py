@@ -1,4 +1,4 @@
-"""The Stage 00c adapter of morphynet."""
+"""The Stage 00c adapter of ``morphynet``."""
 
 from typing import TYPE_CHECKING
 

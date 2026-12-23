@@ -1,4 +1,4 @@
-"""The Stage 00c adapter of psychatog_mtg_slang."""
+"""The Stage 00c adapter of ``psychatog_mtg_slang``."""
 
 from typing import TYPE_CHECKING
 

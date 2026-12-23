@@ -1,27 +1,18 @@
-"""The Stage 00c adapter of korba."""
+"""The Stage 00c adapter of ``korba``."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 from xml.etree import ElementTree as ET
 
-from polmorfex.pipeline.normalized_words.functions import text
+from polmorfex.pipeline.normalized_words.functions import element, text
 from polmorfex.readers import Entry
-from polmorfex.readers.lexical import TEI_NS, korba_segment_record
+from polmorfex.readers.lexical import TEI_NS
+from polmorfex.source_modules.korba.parsers import korba_segment_record
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from polmorfex.pipeline.types import Row
-
-
-def element(data: dict[str, Any]) -> ET.Element:
-    """Rebuild an XML element from its JSON data."""
-    elem = ET.Element(data["tag"], data.get("attributes", {}))
-    elem.text = data.get("text")
-    elem.tail = data.get("tail")
-    for child in data.get("children", []):
-        elem.append(element(child))
-    return elem
 
 
 def korba(row: Row) -> Iterator[Entry]:

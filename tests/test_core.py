@@ -36,7 +36,8 @@ from polmorfex.core.source_flags import (
     mask_from_flags,
 )
 from polmorfex.pipeline.relation_partition import partition_word_relations
-from polmorfex.readers import SourceInput, parse_nkjp, parse_tab
+from polmorfex.readers import SourceInput, parse_tab
+from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
 
 if TYPE_CHECKING:
     from pathlib import Path

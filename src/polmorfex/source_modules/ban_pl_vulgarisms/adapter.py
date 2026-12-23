@@ -1,4 +1,4 @@
-"""The Stage 00c adapter of ban_pl_vulgarisms."""
+"""The Stage 00c adapter of ``ban_pl_vulgarisms``."""
 
 from typing import TYPE_CHECKING
 

@@ -1,9 +1,11 @@
-"""The Stage 00c adapter of zabawa_english_loans."""
+"""The Stage 00c adapter of ``zabawa_english_loans``."""
 
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import text
-from polmorfex.readers.lexical import loan_entries
+from polmorfex.source_modules.zabawa_english_loans.functions import (
+    loan_entries,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

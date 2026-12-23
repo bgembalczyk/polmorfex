@@ -4,7 +4,7 @@ import zipfile
 from typing import TYPE_CHECKING, ClassVar, override
 
 from polmorfex.readers.base import Entry, Reader
-from polmorfex.readers.lexical.functions import ccl_document
+from polmorfex.source_modules.ccpl.functions import ccl_document
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
