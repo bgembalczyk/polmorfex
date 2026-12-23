@@ -2924,12 +2924,13 @@ Polecenie użytkownika 2026-12-24 dotyczące
   `uv run pytest -q`, zwłaszcza `test_relations.py`,
   `source_modules/test_obserwatorium_uw.py` i `test_golden.py`.
 
-### REF-363 — `run_manifest/constants.py`: publiczne nazwy
+### REF-363 — `run_manifest` i `runner`: publiczne nazwy
 
 Polecenie użytkownika 2026-12-24.
 
 - [ ] Zmienić `_GROUP_FILES` na `GROUP_FILES`, `_missing` na `missing`
   i `_extra` na `extra`. Bez aliasów.
+- [ ] W `runner/registry.py` zmienić `_spec_names` na `spec_names`.
 - Zadanie o `__all__` w modułach stałych wymienia `_GROUP_FILES`; po
   zmianie obowiązują nowe nazwy.
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
@@ -2966,6 +2967,9 @@ Polecenie użytkownika 2026-12-24 dotyczące
   `PipelineOptions.stage_tasks()` w `runner/dataclasses.py`
   i usunąć eksport funkcji z `runner/__init__.py`.
 - [ ] `_BUILDERS` zmienić na `BUILDERS`, bo czyta je drugi moduł.
+- [ ] Usunąć funkcję `stage_range` z `runner/functions.py` i jej
+  eksport; tylko woła `PipelineOptions.stage_range()` (decyzja
+  użytkownika 2026-12-24).
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
   182 pliki z etapów 00b–04 były identyczne, a `stage_tasks()` zwraca
@@ -2975,6 +2979,31 @@ Polecenie użytkownika 2026-12-24 dotyczące
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_stage_contracts.py`
   i `test_golden.py`.
+
+### REF-365 — `runner`: klasa `Pipeline`
+
+Polecenie użytkownika 2026-12-24 dotyczące
+`pipeline/runner/functions.py`. Po REF-364.
+
+- [ ] Zmienić nazwę `PipelineResult` na `Pipeline`, a moduł
+  `runner/pipeline_result.py` na `runner/pipeline.py`. Bez aliasu.
+- [ ] Przenieść do klasy: `execute` jako `Pipeline.execute`,
+  `run_pipeline` jako `Pipeline.run`, obie jako metody klasowe.
+  `run` wywołuje `opts.stage_range()`.
+- [ ] W `functions.py` zostają `load_source_config`
+  i `validate_stage_specs`.
+- [ ] Zaktualizować eksporty w `runner/__init__.py`
+  i `pipeline/__init__.py` oraz wywołania w `cli/commands.py`,
+  `benchmark/functions.py` i testach.
+- Powiązane: zadania o wydzielaniu klas, które wymieniają
+  `PipelineResult`, mają używać nowej nazwy.
+- Prototyp (kopia repozytorium z REF-364, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  a 182 pliki z etapów 00b–04 były identyczne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_run_manifest.py`
+  i `test_morph_inventory.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
