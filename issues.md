@@ -1440,6 +1440,34 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
   i `test_golden.py`.
 
+### REF-328 — funkcje etapu 03b na rzecz istniejących metod klas
+
+- [ ] Usunąć z `src/polmorfex/pipeline/derivational_segmentation/functions.py`
+  funkcje, które użytkownik polecił 2026-12-23 zamienić w metody klas.
+  Każda z nich tylko deleguje do metody, która już istnieje:
+
+  | Funkcja | Istniejąca metoda |
+  | --- | --- |
+  | `affixed_pairs` | `Pair.from_table` |
+  | `write_deferred_tables` | `DeferredSummaries.write` |
+  | `sort_words` | `SortContext.sort_words` (zwraca `SortedOutputs`) |
+  | `segmentation_summary` | `SegmentationContext.summary` |
+
+- Stan 2026-12-23: żadna z tych funkcji nie jest wywoływana w `src` ani
+  `tests`, a `segment_derivations` korzysta wprost z metod. Nie dodawać
+  drugich metod o tej samej treści.
+- `sort_words` zostaje w `SortContext`, a nie w `SortedOutputs`:
+  zapisuje do tabel i liczników kontekstu, a `SortedOutputs`
+  to tylko jego wynik. `sort_context.py` importuje `SortedOutputs`,
+  więc odwrotna zależność utworzyłaby cykl.
+- Usunąć eksporty z `derivational_segmentation/__init__.py` i importy,
+  które staną się zbędne w `functions.py`. Nie zostawiać aliasów.
+- `segmentation_result` i `segment_derivations` obejmuje REF-321.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_derivational_segmentation.py`
+  i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
