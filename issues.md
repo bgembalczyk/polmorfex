@@ -1314,6 +1314,36 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q` (w tym `test_golden.py`).
 
+### REF-325 — `run_benchmark` i `write_benchmark_report` jako metody `Benchmark`
+
+- [ ] Zmienić nazwę klasy `BenchmarkReport` na `Benchmark` i przenieść ją
+  z `dataclasses.py` do nowego modułu
+  `src/polmorfex/pipeline/benchmark/benchmark.py`. Decyzja użytkownika
+  2026-12-23. `BenchmarkOptions` i `StageMeasurement` zostają
+  w `dataclasses.py`.
+- [ ] Zamienić funkcje z `benchmark/functions.py` na metody klasy:
+  `run_benchmark` na metodę klasową `Benchmark.run(options=None)`,
+  a `write_benchmark_report(report, path)` na metodę instancji
+  `Benchmark.write(path)`.
+- [ ] Serializację `json.dumps(asdict(...), indent=2,
+  ensure_ascii=False)` z końcem linii, powtórzoną w zapisie raportu
+  i w `main`, wydzielić do jednej metody `to_json`.
+- Uwaga na cykl: `Benchmark.run` korzysta z funkcji pomocniczych
+  w `functions.py`, a `main` z tego samego pliku korzysta z `Benchmark`.
+  Przenieść `main` do osobnego modułu (np. `benchmark/cli.py`),
+  zachowując jego eksport i uruchamianie przez
+  `python -m polmorfex.pipeline.benchmark`.
+- Zaktualizować `benchmark/__init__.py`, `__main__.py`
+  i `tests/test_benchmark.py`. Poza pakietem i tym testem nikt nie używa
+  tych nazw. Nie zostawiać aliasów.
+- Zachować `ValueError` dla odwróconego zakresu etapów, pola i format
+  JSON, tworzenie katalogu docelowego, zwracanie ścieżki zapisu oraz
+  argumenty wiersza poleceń.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_benchmark.py`, oraz
+  `uv run python -m polmorfex.pipeline.benchmark --help`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
