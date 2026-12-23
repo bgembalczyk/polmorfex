@@ -1866,6 +1866,70 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run pytest -q`, zwłaszcza `test_kaikki_enwiktionary.py`,
   `test_singleton_lists.py` i `test_source_modules.py`.
 
+### REF-342 — klasa `Row` z metodami składania kolumn
+
+- [ ] Zamienić alias `type Row = dict[str, str]` z
+  `src/polmorfex/pipeline/types.py` na klasę `Row(dict[str, str])` w
+  `src/polmorfex/pipeline/lifted_tables/row.py`. Decyzja użytkownika
+  2026-12-23.
+- [ ] Zamienić funkcje z `lifted_tables/join.py` na metody `Row`:
+  `join_cells`, `join_column`, `join_labelled`, `join_features`,
+  `join_list` i `join_object`. Argument `cells` staje się `self`,
+  a `join_cells` zwraca `Row`.
+- W `join.py` zostają `original_columns`, `lifted_columns` i `build`,
+  które nie działają na wierszu. `row.py` importuje z niego `build`, więc
+  `join.py` nie może importować `Row`.
+- Dziedziczenie po `dict` zachowuje odczyt i zapis komórek w całym kodzie.
+  Uwaga: `row | inne` zwraca zwykły `dict`, a nie `Row`.
+- W `read_tsv_records` (`word_extraction/raw_records.py`) wiersz powstaje
+  jako `dict(...)`, a `_restore_cells` i `expand_mapped_cells` zwracają
+  `dict`; bez zmiany na `Row` metoda `join_cells` nie istnieje w czasie
+  działania. `join_unwrapped_objects` w `singleton_lists/functions.py`
+  też ma używać `Row`.
+- Po zmianie aliasu `mypy` zgłasza 73 miejsca w 27 plikach (22 w `src`,
+  51 w `tests`), gdzie zwykły słownik trafia do parametru `Row`.
+  Funkcje, które tylko czytają komórki, powinny przyjmować
+  `Mapping[str, str]`; pozostałe miejsca mają tworzyć `Row`. Nie używać
+  `cast` ani `type: ignore`.
+- Zaktualizować importy i eksporty, usunąć stare funkcje bez aliasów.
+- Prototyp (kopia repozytorium, 2026-12-23): `lint-imports` i `pytest`
+  (557 testów) przeszły; błędów `mypy` nie poprawiano. Pomiar dla
+  12 kolumn: utworzenie 341 ns zamiast 319, odczyt 191 zamiast 182,
+  `pickle` w obie strony 2,1 µs zamiast 1,0. Przed zakończeniem porównać
+  czas etapów 00b i 00c na próbce.
+- Wykonać przed REF-340 albo po nim, nie równolegle: oba zmieniają
+  `lift.py`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
+  `test_singleton_lists.py`, `test_parsed_sources.py`
+  i `test_golden.py`.
+
+### REF-343 — klasa `Keys` z metodą `kept_keys`
+
+- [ ] Zamienić alias `Keys` z `src/polmorfex/pipeline/types.py` na klasę
+  `Keys(dict[str, tuple[str, ...]])` w `lifted_tables/keys.py`,
+  a funkcję `kept_keys` z `lifted_tables/functions.py` na jej metodę
+  `kept_keys(skip, drop)`, która zwraca `Keys`. Decyzja użytkownika
+  2026-12-23.
+- Klasą mają być tylko `KAIKKI_EN_LISTS` i `KAIKKI_PL_LISTS`, bo tylko dla
+  nich wywołuje się tę metodę, np.
+  `KAIKKI_EN_LISTS.kept_keys(KAIKKI_EN_SKIP, KAIKKI_EN_DROP)`.
+- Pola `Lift` (`lists`, `objects`, `skip`, `features`, `labelled`) i stałe
+  `KAIKKI_*_SKIP` opisać typem `Mapping[str, tuple[str, ...]]`. Moduły
+  źródeł mogą wtedy nadal podawać zwykłe słowniki.
+- Zaktualizować eksporty `lifted_tables/__init__.py` i rejestracje obu
+  źródeł Kaikki. Usunąć starą funkcję i alias typu. Zachować kolejność
+  kolumn i kluczy.
+- REF-341 przenosi te same stałe; po nim zmieniać je w pakietach źródeł.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
+  przeszły.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_kaikki_enwiktionary.py`
+  i `test_source_words.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
