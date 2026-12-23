@@ -1399,18 +1399,22 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 
 ### REF-269 — A4-2: `import-linter` zamiast własnego `tests/test_import_graph.py`
 
-- [ ] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add --dev import-linter`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
-- [ ] Napisać `.importlinter` z kontraktami `layers` odzwierciedlającymi
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add --dev import-linter`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+- [x] Napisać `.importlinter` z kontraktami `layers` odzwierciedlającymi
   `docs/zaleznosci-importow.md` oraz `forbidden` (`polmorfex.core` nie
   importuje `polmorfex.pipeline`); kontrakty muszą przechodzić na obecnym
   kodzie (nie dopisywać wyjątków dla istniejących naruszeń bez opisu —
   jeśli naruszenia istnieją, opisać je w `issues.md` i objąć kontraktem tylko
   zgodne pary).
-- [ ] Usunąć `tests/test_import_graph.py` (162 linie), jeśli `lint-imports`
+- [x] Usunąć `tests/test_import_graph.py` (162 linie), jeśli `lint-imports`
   go zastępuje (`docs/zaleznosci-importow.md` odwołuje się do
   `build_edges` — zaktualizować dokument), dodać lokalny hook `lint-imports`
   do `.pre-commit-config.yaml`.
 - Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
+- Wykonanie: kontrakty `layers` (cli > pipeline > readers > core) i
+  `forbidden` (core ↛ pipeline) w `.importlinter`; warstwy `sources` i
+  `source_modules` poza kontraktem (7 krawędzi `core` → `sources`, import
+  TYPE_CHECKING `pipeline` → `source_modules`).
 
 ### REF-270 — A4-3: `hypothesis` dla funkcji czystych
 

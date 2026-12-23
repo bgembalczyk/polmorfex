@@ -20,6 +20,8 @@ dev = [
     "types-pyyaml>=6.0.12.20261206",
     "pre-commit>=4,<5",
     "pyarrow-stubs>=26.0.1.20261216",
+    "import-linter>=2.18",
+    "grimp>=3.21",
 ]
 
 [project.scripts]

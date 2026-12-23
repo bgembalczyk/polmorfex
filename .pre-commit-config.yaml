@@ -100,6 +100,12 @@ repos:
   # ---------------------------------------------------------------- project tooling (uv env)
   - repo: local
     hooks:
+      - id: lint-imports
+        name: import-linter (contracts)
+        entry: uv run --frozen lint-imports
+        language: system
+        always_run: true
+        pass_filenames: false
       - id: mypy-strict
         name: mypy (strict)
         entry: sh -c 'if [ -d tests ]; then exec uv run --frozen mypy src tests; else exec uv run --frozen mypy src; fi'

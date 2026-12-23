@@ -1,0 +1,25 @@
+# Kontrakty importów (import-linter), weryfikowane przez `uv run lint-imports`
+# i hook `lint-imports` w .pre-commit-config.yaml. Schemat warstw:
+# docs/zaleznosci-importow.md; odchylenia nieobjęte kontraktami: issues.md (REF-269).
+# Kontrakt omija warstwę `sources` (rdzeń jej importuje: 7 krawędzi `core` →
+# `sources`) oraz `source_modules` (import TYPE_CHECKING `pipeline` →
+# `source_modules` przy runtime `source_modules` → `pipeline`).
+[importlinter]
+root_package = polmorfex
+
+[importlinter:contract:warstwy-pakietow]
+name = Warstwy pakietow najwyzszego poziomu
+type = layers
+layers =
+    polmorfex.cli
+    polmorfex.pipeline
+    polmorfex.readers
+    polmorfex.core
+
+[importlinter:contract:core-bez-pipeline]
+name = Core nie importuje pipeline
+type = forbidden
+source_modules =
+    polmorfex.core
+forbidden_modules =
+    polmorfex.pipeline
