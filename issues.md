@@ -3028,35 +3028,42 @@ Polecenie użytkownika 2026-12-24.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_stage_boundaries.py`.
 
-### REF-367 — `singleton_lists`: metody i publiczne nazwy
+### REF-367 — `singleton_lists`: metody, klasy w osobnych modułach
 
-Polecenie użytkownika 2026-12-24 dotyczące
-`pipeline/singleton_lists/functions.py`.
+Polecenia użytkownika 2026-12-24 dotyczące
+`pipeline/singleton_lists/functions.py` i `dataclasses.py`.
 
 - [ ] `compact_sense_index_cell(cell, spec)` zamienić na
   `CompactSenseIndexSpec.compact_cell(cell)`.
-- [ ] `table_split_for` zamienić na metodę klasową
-  `TableSplit.first_for`, a `table_splits_for` na
-  `TableSplit.active_for`. Druga musi przejść razem z pierwszą:
-  inaczej `dataclasses.py` wymagałby nowego lokalnego importu
-  z `functions.py`.
+- [ ] Usunąć `table_split_for` i jej eksport: nie ma wywołań
+  (zastępuje wcześniejszą prośbę o metodę `TableSplit`).
+  `table_splits_for` zostaje funkcją.
 - [ ] Zmienić nazwy `_fill_shape`, `_sibling_list_length`,
-  `_strip_values`, `_has_non_null` i `_has_value` na publiczne (bez
-  podkreślenia) i dodać je do eksportów pakietu. Bez aliasów.
-- [ ] W `TableSplit.matches` przenieść import `cell_has_value` na górę
-  modułu i usunąć `noqa: PLC0415`. `functions.py` nie potrzebuje już
-  klas z `dataclasses.py` w czasie działania (`ShapeConstantSpec`
-  tylko do typów), więc cykl znika.
-- [ ] Poprawić wywołania w `source_words/table_writers.py`
-  i `source_words/functions.py` oraz eksporty pakietu.
-- Stan 2026-12-24: `table_split_for` nie ma żadnych wywołań;
-  produkcja używa tylko `table_splits_for`.
-- `_is_excluded`, `_spread_labelled_group`
-  i `_has_non_empty_sibling` zostają; polecenie ich nie obejmuje.
+  `_strip_values`, `_has_non_null`, `_has_value`,
+  `_spread_labelled_group` i `_has_non_empty_sibling` na publiczne
+  (bez podkreślenia) i dodać je do eksportów pakietu. Bez aliasów.
+- [ ] `unwrap_row` ma zwracać `UnwrappedRow(cells, multi_columns)`
+  (`NamedTuple` w `unwrapped_row.py`). Rozpakowanie u wywołujących
+  działa bez zmian.
+- [ ] Przenieść `TableSplit` z `dataclasses.py` do `table_split.py`
+  i poprawić importy w `registry.py` oraz pakietach `kaikki_enwiktionary`,
+  `obserwatorium_uw` i `wiktionary_suffixes`.
+  Lokalny import z `noqa: PLC0415` w `matches` przechodzi razem
+  z klasą, bo `functions.py` nadal importuje `TableSplit`.
+- [ ] Usunąć `ListColumnStats` zamiast przenosić do osobnego pliku:
+  to martwy kod (używa go tylko własny test; reguła domyślna
+  użytkownika z 2026-12-24). Razem z nim usunąć
+  `SINGLETON_THRESHOLD`, test
+  `test_list_column_stats_strict_one_percent_threshold`, eksporty
+  i nazwę stałej z docstringa `functions.py`. Był to jedyny
+  wykonywalny zapis reguły „poniżej 1%”; listy `SINGLETON_LISTS`
+  są wpisane ręcznie.
+- `_is_excluded` zostaje; polecenia go nie obejmują.
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
-  a 182 pliki z etapów 00b–04 były identyczne. Po celowym zepsuciu
-  testy wykonują `compact_cell` (12 błędów) i `active_for` (34).
+  `mypy --strict src tests`, `lint-imports` i 556 testów przeszły
+  (jeden mniej przez usunięty test), a 182 pliki z etapów 00b–04 były
+  identyczne. `unwrap_row` (najlepszy z 7 pomiarów): 3,01 → 3,09 µs
+  na wiersz bez odroczenia i 2,47 → 2,64 µs z odroczeniem.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_singleton_lists.py`
