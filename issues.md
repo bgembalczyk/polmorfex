@@ -1323,6 +1323,29 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
 
+### REF-264 — przenieść `LicenseRef-plWordNet` do modułu `plwordnet`
+
+- [ ] Usunąć `LicenseRef-plWordNet` ze wspólnego `PUBLIC_LICENSES`
+  w `src/polmorfex/core/source_flags/constants.py` i deklarować
+  akceptację tej niestandardowej licencji w
+  `src/polmorfex/source_modules/plwordnet/`.
+- Wykorzystać istniejący rejestr `SPECS_BY_ID` i `SourceSpec`, np.
+  dodając pole dodatkowych licencji akceptowanych dla danego źródła
+  z domyślną pustą kolekcją. Zadeklarować wartość w rejestracji
+  `plwordnet` i uwzględnić ją w `load_public_manifest` na podstawie
+  `manifest.source_id` oraz `manifest.license_spdx`. Rdzeń ma zachować
+  wspólną listę standardowych licencji i ogólną logikę kwalifikacji.
+- Zachować dostępność publicznych próbek plWordNet i ograniczenia
+  `sampled=False`. Sprawdzić, że inny identyfikator źródła z licencją
+  `LicenseRef-plWordNet` nie uzyskuje automatycznie zgody na próbkowanie.
+  Nie wprowadzać bezpośredniego importu modułu źródła przez rdzeń.
+- Zadanie uzupełnia SRC-11. Zaktualizować wiki dotyczącą źródeł
+  oraz licencji i próbek.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_sources.py`, `test_source_registry.py`,
+  `test_public_projection.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
@@ -2055,6 +2078,8 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - ekstraktor 00b `wordnet`; wpis `Lift` z listami list i polami opcjonalnymi (`record.*`)
   - adapter 00c `src/polmorfex/pipeline/normalized_words/plwn.py` (`plwn`, odtwarzanie znacznika korzenia)
   - eksport XML `.xml.gz` w `src/polmorfex/pipeline/raw_sources/functions.py` (ok. linii 101); kolumny próbki w `sample_words.py`
+  - akceptacja niestandardowej licencji `LicenseRef-plWordNet` w
+    `PUBLIC_LICENSES` — osobne zadanie REF-264.
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): ogólne mechanizmy `Lift` (`lifted_tables`) zostają w rdzeniu; wpis rejestru przechodzi do modułu.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_source_words.py`, `tests/test_word_readers.py`, `tests/test_raw_sources.py`, `tests/test_sources.py`.
 - Dokumentacja: sekcje plWordNet w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
