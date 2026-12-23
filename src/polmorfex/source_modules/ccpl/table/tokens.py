@@ -3,7 +3,7 @@
 import json
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.ccpl_table.constants import (
+from polmorfex.source_modules.ccpl.table.constants import (
     CONTENT_COLUMNS,
     DISAMBIGUATED,
     SEGMENT_COLUMNS,
@@ -11,7 +11,7 @@ from polmorfex.pipeline.ccpl_table.constants import (
     SEGMENTS,
     TOKEN_KEYS,
 )
-from polmorfex.pipeline.ccpl_table.functions import check
+from polmorfex.source_modules.ccpl.table.functions import check
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import Row

@@ -2,7 +2,7 @@
 
 import json
 
-from polmorfex.pipeline.ccpl_table import (
+from polmorfex.source_modules.ccpl.table import (
     TOKEN_ROWS,
     recover_tokens,
     split_record,

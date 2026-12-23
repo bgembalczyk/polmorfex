@@ -2,9 +2,9 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.ccpl_table import build_token
 from polmorfex.pipeline.word_extraction.cells import json_text
 from polmorfex.pipeline.word_extraction.xml_nodes import children, text
+from polmorfex.source_modules.ccpl.table import build_token
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.word_extraction.raw_source import RawSource

@@ -5,7 +5,7 @@ import json
 import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.ccpl_table.constants import (
+from polmorfex.source_modules.ccpl.table.constants import (
     AGLT_FIELDS,
     AGLUTINANTS,
     CHILD_KEYS,
@@ -28,8 +28,12 @@ from polmorfex.pipeline.ccpl_table.constants import (
     SENTENCE_COLUMNS,
     TOKEN_COLUMNS,
 )
-from polmorfex.pipeline.ccpl_table.named_tuples import Analysis, Found, Past
-from polmorfex.pipeline.ccpl_table.scan import Scan
+from polmorfex.source_modules.ccpl.table.named_tuples import (
+    Analysis,
+    Found,
+    Past,
+)
+from polmorfex.source_modules.ccpl.table.scan import Scan
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import Row
@@ -228,7 +232,7 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
     only known by its ``orth``, if it has one.
     """
     # Local import: tokens imports check from this module.
-    from polmorfex.pipeline.ccpl_table.tokens import (  # noqa: PLC0415
+    from polmorfex.source_modules.ccpl.table.tokens import (  # noqa: PLC0415
         split_token,
     )
 
@@ -313,7 +317,7 @@ def split_record(cells: Row) -> Row:
     token it follows, or -1 if it comes first.
     """
     # Local import: tokens imports check from this module.
-    from polmorfex.pipeline.ccpl_table.tokens import (  # noqa: PLC0415
+    from polmorfex.source_modules.ccpl.table.tokens import (  # noqa: PLC0415
         blank,
         split_token,
     )

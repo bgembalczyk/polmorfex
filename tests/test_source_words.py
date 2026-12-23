@@ -6,12 +6,6 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.io import dump_yaml, load_yaml
-from polmorfex.pipeline.ccpl_table import (
-    COLUMNS,
-    build_token,
-    split_record,
-    split_token,
-)
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
     join_cells,
@@ -32,6 +26,12 @@ from polmorfex.pipeline.word_extraction import (
     RawSource,
     extract_words,
     read_raw_records,
+)
+from polmorfex.source_modules.ccpl.table import (
+    COLUMNS,
+    build_token,
+    split_record,
+    split_token,
 )
 from tests.test_helpers import (
     DC,

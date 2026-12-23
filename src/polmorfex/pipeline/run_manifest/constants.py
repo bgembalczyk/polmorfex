@@ -12,13 +12,11 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
     "00a": (
         "raw_sources",
         "sample_words.py",
-        "ccpl_table",
         "token_rows",
     ),
     "00b": (
         "source_words",
         "word_extraction",
-        "ccpl_table",
         "lifted_tables",
         "sample_words.py",
         "singleton_lists",
@@ -26,7 +24,6 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
     ),
     "00c": (
         "parsed_sources",
-        "ccpl_table",
         "parsed_parquet",
         "nested_columns.py",
         "normalized_words",

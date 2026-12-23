@@ -6,10 +6,6 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.io import load_yaml
-from polmorfex.pipeline.ccpl_table import (
-    TOKEN_ROWS,
-    split_record,
-)
 from polmorfex.pipeline.constants import (
     TOKEN_INDEX_COLUMN,
     TOKEN_RECORD_COLUMN,
@@ -26,6 +22,10 @@ from polmorfex.pipeline.word_extraction import (
     RawSource,
     extract_words,
     read_raw_records,
+)
+from polmorfex.source_modules.ccpl.table import (
+    TOKEN_ROWS,
+    split_record,
 )
 from tests.test_helpers import (
     NKJP_COLUMNS,

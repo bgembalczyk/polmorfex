@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from polmorfex.pipeline.ccpl_table import (
+from polmorfex.source_modules.ccpl.adapter import ccpl
+from polmorfex.source_modules.ccpl.table import (
     build_token,
     split_record,
 )
-from polmorfex.source_modules.ccpl.adapter import ccpl
 from tests.test_helpers import (
     AGLT,
     PRAET,

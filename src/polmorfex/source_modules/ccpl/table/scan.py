@@ -2,8 +2,8 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.ccpl_table.constants import MARKS
-from polmorfex.pipeline.ccpl_table.span import Span
+from polmorfex.source_modules.ccpl.table.constants import MARKS
+from polmorfex.source_modules.ccpl.table.span import Span
 
 if TYPE_CHECKING:
     import re

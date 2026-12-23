@@ -142,7 +142,7 @@ def test_build_edges_finds_the_token_rows_dependency() -> None:
     edges = build_edges(_repo_root())
     assert (
         ImportEdge(
-            "polmorfex.pipeline.ccpl_table.constants",
+            "polmorfex.source_modules.ccpl.table.constants",
             "polmorfex.pipeline.token_rows",
             "runtime",
         )
@@ -158,5 +158,5 @@ def test_every_edge_targets_polmorfex() -> None:
 
 def test_package_of_truncates_to_depth() -> None:
     """``package_of`` keeps the first ``depth`` segments."""
-    module = "polmorfex.pipeline.ccpl_table.constants"
-    assert package_of(module, 2) == "polmorfex.pipeline"
+    module = "polmorfex.source_modules.ccpl.table.constants"
+    assert package_of(module, 2) == "polmorfex.source_modules"

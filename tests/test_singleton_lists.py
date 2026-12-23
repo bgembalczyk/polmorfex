@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.io import dump_yaml, load_yaml
-from polmorfex.pipeline.ccpl_table import SEGMENT_COLUMNS, build_token
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
@@ -93,6 +92,7 @@ from polmorfex.pipeline.word_extraction import (
     extract_words,
     read_raw_records,
 )
+from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
 from tests.test_helpers import TWO, write_raw_jsonl
 from tests.test_helpers import (
     singleton_lists_write_manifest as write_manifest,

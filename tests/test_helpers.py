@@ -35,7 +35,6 @@ from polmorfex.core.source_flags import (
     spec_of,
 )
 from polmorfex.pipeline import MorphInventoryOptions, build_morph_inventory
-from polmorfex.pipeline.ccpl_table import TOKEN_ROWS, Found, split_record
 from polmorfex.pipeline.manual_segmentations import Annotation
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
@@ -73,6 +72,7 @@ from polmorfex.readers.base.entry import (
     Sense,
 )
 from polmorfex.readers.lexical.parsers import parse_tab_rich
+from polmorfex.source_modules.ccpl.table import TOKEN_ROWS, Found, split_record
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:

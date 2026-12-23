@@ -3,7 +3,7 @@
 import json
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.ccpl_table import split_record
+from polmorfex.source_modules.ccpl.table import split_record
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
