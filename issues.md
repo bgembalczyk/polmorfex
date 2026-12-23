@@ -1247,9 +1247,11 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   pomocnicze w `functions.py`.
 - Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
   bo dekorator obsługuje tylko argument `options`, bez `cls`.
-- Usunąć funkcję `compound_detection_result` z `functions.py` i jej eksport: tylko
-  deleguje do `from_run`, nikt jej nie wywołuje, a zostawiona
-  utworzyłaby cykl importów z nowym modułem klasy.
+- Funkcja `compound_detection_result` też ma być metodą klasy (polecenie
+  użytkownika 2026-12-23). Tę rolę pełni już `from_run`: funkcja tylko do
+  niej deleguje, licząc czas z `t0`, i nikt jej nie wywołuje. Usunąć ją
+  z `functions.py` razem z eksportem, bez drugiej metody o tej samej
+  treści. Zostawiona utworzyłaby cykl importów z modułem klasy.
 - Zaktualizować eksporty `compound_detection/__init__.py` i
   `pipeline/__init__.py`, `runner/stage_tasks.py`,
   `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
@@ -1343,6 +1345,37 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_benchmark.py`, oraz
   `uv run python -m polmorfex.pipeline.benchmark --help`.
+
+### REF-326 — `read_splits` jako metoda klasy `MorphSplits`
+
+- [ ] Zamienić alias `MorphSplits` (`dict[str, tuple[str, str]]`,
+  `src/polmorfex/pipeline/types.py`) na klasę w nowym module
+  `pipeline/compound_detection/morph_splits.py`. Używa go tylko pakiet
+  `compound_detection`. Decyzja użytkownika 2026-12-23.
+- [ ] Zamienić funkcję `read_splits` z `compound_detection/functions.py`
+  na metodę klasową `MorphSplits.read(path)`. Usunąć starą funkcję
+  i alias wraz z eksportami.
+- Wybrana postać: podklasa słownika, dzięki czemu odczyt, `len`,
+  przypisanie i zbiory kluczy działają w obecnym kodzie bez zmian:
+
+  ```python
+  class MorphSplits(dict[str, tuple[str, str]]):
+      @classmethod
+      def read(cls, path: Path) -> MorphSplits: ...
+  ```
+
+- Zaktualizować importy typu w `boundaries.py`, `chain_config.py`,
+  `functions.py`, `morphology_data.py` i `word_index.py` oraz wywołania
+  w `MorphologyData._load_splits`. Miejsca, które przekazują zwykły
+  słownik (także w testach), opakować w `MorphSplits(...)`.
+- `read_prefix_suffix_splits` uzupełnia dwa obiekty naraz, więc zostaje
+  funkcją i dalej przyjmuje oba jako argumenty.
+- Zachować `ValueError` dla wiersza, który nie ma dokładnie dwóch
+  morfów, oraz wyniki etapu 03c.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
+  i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
