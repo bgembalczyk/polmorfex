@@ -1687,6 +1687,29 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `uv run pytest -q`, zwłaszcza `test_compound_detection.py` i
   `test_golden.py`; porównać granice i wyniki etapu 03c przed i po.
 
+### REF-285 — uprościć typ wyniku `write_morph_tables` etapu 03b
+
+- [ ] Uprościć typ zwracany przez `write_morph_tables` w
+  `src/polmorfex/pipeline/derivational_segmentation/functions.py`,
+  obecnie `dict[str, dict[str, object]]`. Funkcja deleguje zapis do
+  `SortContext.write_morph_tables`, który ma ten sam typ wyniku.
+- Rozważyć nazwany typ podsumowań (np. `MorphTableSummaries`) zgodny
+  z `DeferredSummaries` z tego samego pakietu. Standardowy przebieg
+  zapisuje trzy tabele z `MORPH_LISTS`: `prefixes`, `suffixes`, `stems`.
+  Ocenić nazwane pola dla tych tabel lub alias mapowania, jeśli trzeba
+  zachować obsługę dowolnych kluczy `morph_counts` w funkcji delegującej.
+- Zaktualizować oba writery, `segment_derivations` oraz pole
+  `SegmentationContext.morph_summaries` i jego użycie w `summary()`.
+  Zachować `write_count_table`, kolejność zapisu tabel, liczniki,
+  maski źródeł, metadane pełnych tabel i próbek, a także dotychczasową
+  strukturę `SUMMARY.yaml` i jej publiczną projekcję.
+- Zakres dotyczy etapu 03b; REF-87 dotyczy innego writera w etapie 04.
+  Uwzględnić wzorzec z REF-56 i REF-58.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_derivational_segmentation.py`, `test_public_projection.py`
+  i `test_golden.py`; porównać TSV i podsumowania 03b przed i po.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
