@@ -1671,8 +1671,7 @@ zostawiał, użytkownik przeniósł do `StreamAudit` (REF-335), a
   `find_seen_deriv_in_infl` i jej eksport z `__init__.py`. Nikt jej nie
   wywołuje w `src` ani `tests`. Słowa bez wpisu fleksyjnego wykrywa
   `iter_with_deriv_fallback` podczas scalania strumieni.
-- Druga nieużywana funkcja, `read_split_map`, nie jest już tu do
-  usunięcia: użytkownik kazał ją przenieść (REF-335).
+- Drugą nieużywaną funkcję, `read_split_map`, usuwa REF-335.
 - Usunąć importy, które przestaną być potrzebne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
@@ -1692,14 +1691,12 @@ zostawiał, użytkownik przeniósł do `StreamAudit` (REF-335), a
   | `put_once` | `StreamAudit.put_once(target, key, value, label)` |
   | `load_base_lemma_masks` | `StreamAudit.load_base_lemma_masks(base_lemmas_dir)` |
   | `load_identity_meta` | `StreamAudit.load_identity_meta(word_relations_dir)` |
-  | `read_split_map` | `StreamAudit.read_split_map(path)` |
   | `read_splits_and_masks` | `StreamAudit.read_splits_and_masks(path, cut_masks)` |
   | `load_derivations_compounds_and_masks` | `StreamAudit.load_derivations_compounds_and_masks(derivations_seg_dir, compounds_dir)` |
   | `load_deriv_meta` | `DerivationMetadata.load(word_relations_dir)` (klasowa) |
 
-- **Do potwierdzenia:** `read_split_map` nie ma żadnego wywołania
-  w `src` ani `tests`. Bez dalszej decyzji przenieść ją zgodnie
-  z poleceniem; alternatywą jest usunięcie (YAGNI).
+- [ ] Usunąć `read_split_map` i jej eksport zamiast przenosić: nie ma
+  wywołań w `src` ani `tests` (decyzja użytkownika 2026-12-24).
 - Parametr `audit` znika razem z domyślnym `None`
   i `audit or StreamAudit()`. Jedyny wywołujący,
   `UpstreamContext.load`, zawsze go przekazuje.
@@ -2662,10 +2659,19 @@ w etapie 02 zostaje w rdzeniu.
     z nowego miejsca.
 - Bez aliasów i reeksportów. Po wykonaniu poprawić
   w `agents/wiki/moduly-zrodel.md` zdanie o logice WFN.
-- Do potwierdzenia: po usunięciu ścieżek zapasowych
-  `WordRelationsOptions.downloads_dir` nie ma czytelnika w etapie 02,
-  więc opcja `--downloads-dir` polecenia `word-relations` nic nie robi.
-  Usunąć pole i opcję? Bez odpowiedzi zostają.
+- [ ] Usunąć `WordRelationsOptions.downloads_dir` i opcję
+  `word-relations --downloads-dir` (decyzja użytkownika 2026-12-24):
+  po usunięciu ścieżek zapasowych nic ich nie czyta.
+- [ ] Usunąć też `WordsOptions.downloads_dir` i `words --downloads-dir`:
+  etap 01 ich nie czyta (reguła o martwym kodzie; niezależne od
+  reszty zadania). `WordsArgs` i `WordRelationsArgs` mają dziedziczyć
+  po `SourcesDirArgs`; poprawić `runner` i wywołania w testach.
+- **Skutek uboczny:** kontrola nakładania katalogów w
+  `core/io/utils.py` obejmuje każde pole `*_dir`. Bez tych pól
+  `words` i `word-relations` z `--output-dir data/downloads` nie
+  zostaną odrzucone, a publikacja wyniku zastąpi cały katalog i
+  skasuje pobrane pliki (sprawdzone na danych testowych). Inne etapy
+  bez `downloads_dir` już dziś nie mają tej ochrony.
 - Powiązane: REF-351 (`UnifiedScanResult.run` woła `merge`), REF-320
   (`build_word_relations` woła `write_deferred`), SRC-13 (reszta kodu
   WFN). Zadanie wykonane później ma uwzględnić wcześniejsze.
@@ -2675,6 +2681,8 @@ w etapie 02 zostaje w rdzeniu.
   procesów 182 pliki TSV, Parquet i logów z etapów 00b–04 były
   identyczne. Po wyrejestrowaniu pakietu etap 02 przechodzi bez
   kolejki WFN (sprawdzone na wersji przed usunięciem ścieżek).
+  Po usunięciu opcji pobrań te same bramki i 556 testów przeszły,
+  a 182 pliki pozostały identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_polish_wfn.py`,
@@ -3068,6 +3076,51 @@ Polecenia użytkownika 2026-12-24 dotyczące
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_singleton_lists.py`
   i `test_source_words.py`.
+
+### REF-368 — `UNISEGMENTS_SPARSE` do pakietu źródła
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `UNISEGMENTS_SPARSE` z
+  `pipeline/singleton_lists/constants.py` do nowego
+  `source_modules/unisegments_metamorphosis/constants.py` (z `__all__`,
+  jak w REF-298) i usunąć eksport z pakietu `singleton_lists`. Bez
+  aliasu.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 556 testów przeszły,
+  a 182 pliki z etapów 00b–04 były identyczne.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_singleton_lists.py` i `test_golden.py`.
+
+### REF-369 — `source_registry`: usunąć nieużywane powiązania źródeł
+
+Polecenie użytkownika 2026-12-24 dla `source_registry/registry.py`
+(`SOURCE_BINDINGS` do `types.py`, `binding_for` jako metoda
+`SourceBinding`). Oba są martwym kodem, więc zgodnie z regułą
+domyślną usuwamy je zamiast przenosić.
+
+- [ ] Usunąć `SOURCE_BINDINGS`, `binding_for`, `bindings_with`,
+  `build_source_bindings` i `SourceBinding` (moduły `registry.py`
+  i `dataclasses.py`) oraz ich eksporty z pakietów
+  `source_registry` i `pipeline`.
+- [ ] Zachować walidację rejestrów, która jest żywa: dziś uruchamia ją
+  import pakietu przez budowę `SOURCE_BINDINGS`. Wywołać
+  `validate_source_registry()` w `source_registry/__init__.py`.
+- [ ] W `test_source_registry.py` zastąpić test powiązań testem, że
+  `validate_source_registry()` przechodzi.
+- [ ] Poprawić wzmianki w `agents/wiki/`.
+- Stan 2026-12-24: powyższe nazwy czyta tylko
+  `test_source_registry.py`. `SourceBinding` pochodzi z AUD-18;
+  SRC-00 wymienia go w kryterium ukończenia, ale mechanizm powstał na
+  rejestrach `SourceRegistry`.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 556 testów przeszły,
+  182 pliki były identyczne, a błędny wpis w `ADAPTERS` nadal
+  przerywa import `polmorfex.pipeline`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_registry.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
@@ -3563,6 +3616,8 @@ czytników, adapterów, ekstraktorów, testów i dokumentacji — w SRC-01…26.
 Kryterium ukończenia — jest jeden udokumentowany sposób dodania i
 usunięcia źródła bez edycji rdzenia, rdzeń nie zawiera identyfikatorów
 źródeł, a `SourceBinding` jest budowany z pakietów.
+(REF-369 usuwa nieużywany `SourceBinding`; ta część kryterium
+przestaje obowiązywać).
 
 ### SRC-01 — `morphynet` (domyślne)
 
