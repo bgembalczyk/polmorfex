@@ -1624,14 +1624,15 @@ klasy, do której by należały.
   użytkownika 2026-12-23.
 - Dodać klasę danych `AnalyzedSegments` (`frozen=True, slots=True`)
   z polami `pieces: tuple[MorphPiece, ...]` i `analysis_source: str`
-  w nowym module `inflectional_segmentation/analyzed_segments.py`
-  i wyeksportować ją z pakietu.
+  w nowym module `pipeline/morph_stats/analyzed_segments.py`
+  i wyeksportować ją z pakietu `morph_stats`, bo użyje jej też etap 04
+  (REF-337).
 - Jedynym wywołującym jest `_record_adverb`: zamiast rozpakowania krotki
   odczytywać pola przy budowie `TypedSegmentRow`.
 - Tę samą parę (segmenty i źródło analizy) wylicza lokalnie
   `build_inflection_typed_row`, po REF-331 metoda
-  `ProcessingContext.inflection_typed_row`. Ocenić użycie w niej tej
-  samej klasy, jeśli uprości to kod.
+  `ProcessingContext.inflection_typed_row`. Przejście na tę klasę
+  opisuje REF-337.
 - Zachować kolejność segmentów (prefiks, temat, sufiks), wartości
   `03d_adverb` i `03d_adverb_propagated` oraz zawartość
   `typed_segments.parquet`.
@@ -1719,6 +1720,41 @@ opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
   `test_stage_boundaries.py`, `test_srp_boundaries.py`
   i `test_golden.py`.
+
+### REF-337 — wspólna klasyfikacja i `AnalyzedSegments` w etapach 03d i 04
+
+- [ ] Zastąpić powtórzony kod składania segmentów w etapach 03d i 04
+  jedną implementacją w `src/polmorfex/pipeline/morph_stats/`. Decyzja
+  użytkownika 2026-12-23. Wykonać po REF-331 i REF-333.
+
+| Wspólny kod | Zastępuje w 03d | Zastępuje w 04 |
+| --- | --- | --- |
+| funkcja `classify_propagated(clipped, *, is_compound)` | `classify_propagated_source` | `UpstreamContext.classify_propagated` |
+| `AnalyzedSegments.from_inflection(parts, spans, *, is_compound, proper)` | składanie w `inflection_typed_row` | `InflSegRow.assemble_pieces` |
+| `AnalyzedSegments.from_adverb(prefix, stem, suffix, spans)` | `ProcessingContext._adverb_segments` | składanie w `UpstreamContext.iter_adverbs` |
+
+- `parts` to krotka `(prefix, stem, separator, ending, clitics)`, której
+  03d już używa. `spans` to przedziały lematu albo `None`, gdy lemat nie
+  ma podziału. `is_compound` oznacza, że lemat jest w `compounds`.
+  Dzięki temu `morph_stats` nie zależy od kontekstów obu etapów.
+- Klityki etapu 04 pochodzą z kolumny tekstowej: rozdzielić je przez
+  `MORPH_SEPARATOR` i pominąć puste przed przekazaniem.
+- Zamiast napisów używać stałych `ANALYSIS_*` z `pipeline/constants.py`.
+  Dodać brakujące `ANALYSIS_ADVERB`, `ANALYSIS_ADVERB_PROPAGATED`
+  i `ANALYSIS_UNINFLECTED` oraz użyć ich także w `streaming.py`,
+  `upstream_context.py`, `processing_context.py`
+  i `morph_stats/record_context.py`. Wartości się nie zmieniają.
+- Usunąć zastąpione funkcje i metody bez aliasów. Jeśli któraś metoda
+  ma zostać, nie może tylko delegować do wspólnego kodu.
+- Etap 04 składa segmenty sam tylko wtedy, gdy brakuje
+  `typed_segments.parquet`; zachować tę ścieżkę. Dodać testy
+  jednostkowe wspólnego kodu: nazwa własna, lemat bez podziału, każda
+  etykieta propagacji, separator, klityki i przysłówek w obu wariantach.
+- Zachować kolejność i pola `MorphPiece` oraz wyniki obu etapów.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
+  `test_morph_inventory.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
