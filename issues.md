@@ -3028,6 +3028,40 @@ Polecenie użytkownika 2026-12-24.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_stage_boundaries.py`.
 
+### REF-367 — `singleton_lists`: metody i publiczne nazwy
+
+Polecenie użytkownika 2026-12-24 dotyczące
+`pipeline/singleton_lists/functions.py`.
+
+- [ ] `compact_sense_index_cell(cell, spec)` zamienić na
+  `CompactSenseIndexSpec.compact_cell(cell)`.
+- [ ] `table_split_for` zamienić na metodę klasową
+  `TableSplit.first_for`, a `table_splits_for` na
+  `TableSplit.active_for`. Druga musi przejść razem z pierwszą:
+  inaczej `dataclasses.py` wymagałby nowego lokalnego importu
+  z `functions.py`.
+- [ ] Zmienić nazwy `_fill_shape`, `_sibling_list_length`,
+  `_strip_values`, `_has_non_null` i `_has_value` na publiczne (bez
+  podkreślenia) i dodać je do eksportów pakietu. Bez aliasów.
+- [ ] W `TableSplit.matches` przenieść import `cell_has_value` na górę
+  modułu i usunąć `noqa: PLC0415`. `functions.py` nie potrzebuje już
+  klas z `dataclasses.py` w czasie działania (`ShapeConstantSpec`
+  tylko do typów), więc cykl znika.
+- [ ] Poprawić wywołania w `source_words/table_writers.py`
+  i `source_words/functions.py` oraz eksporty pakietu.
+- Stan 2026-12-24: `table_split_for` nie ma żadnych wywołań;
+  produkcja używa tylko `table_splits_for`.
+- `_is_excluded`, `_spread_labelled_group`
+  i `_has_non_empty_sibling` zostają; polecenie ich nie obejmuje.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  a 182 pliki z etapów 00b–04 były identyczne. Po celowym zepsuciu
+  testy wykonują `compact_cell` (12 błędów) i `active_for` (34).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_singleton_lists.py`
+  i `test_source_words.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
