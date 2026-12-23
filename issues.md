@@ -2677,10 +2677,11 @@ w etapie 02 zostaje w rdzeniu.
   `uv run pytest -q`, zwłaszcza `test_polish_wfn.py`,
   `test_source_registry.py` i `test_golden.py`.
 
-### REF-358 — eksportery XML i tekstu jako metody `Tables` (etap 00a)
+### REF-358 — eksport 00a jako metody `Tables` i `ExportedJob`
 
-Polecenie użytkownika 2026-12-24 dla `raw_sources/xml_export.py`
-i `raw_sources/text_export.py`.
+Polecenia użytkownika 2026-12-24 dla modułów `pipeline/raw_sources/`:
+`xml_export.py`, `text_export.py`, `tabular.py`, `parquet_export.py`,
+`json_export.py` i `functions.py`.
 
 | Funkcja | Metoda |
 | --- | --- |
@@ -2689,31 +2690,50 @@ i `raw_sources/text_export.py`.
 | `export_xml_zip` | `Tables.export_xml_zip(path, archive)` |
 | `text_lines` | `Tables.text_lines(lines)` |
 | `export_text` | `Tables.export_text(path)` |
+| `tabular` | `Tables.tabular(lines, columns)` |
+| `export_parquet` | `Tables.export_parquet(path)` |
+| `json_table` | `Tables.json_table(records, columns)` |
+| `export_json` | `Tables.export_json(path)` |
+| `write_json_paragraphs` | `Tables.write_json_paragraphs(…)` |
+| `export_zip` | `Tables.export_zip(path)` |
+| `export_file` | `Tables.export_file(path)` |
+| `export` | klasowa `ExportedJob.export(root, public, flat, items)` |
 
-- [ ] Przenieść pięć funkcji do `tables.py`. W `xml_export.py` zostają
-  `xml_name`, `tag_name` i `xml_data`; `text_export.py` usunąć.
+- [ ] Przenieść funkcje do `tables.py`. `ExportedJob` z metodą `export`
+  przenieść do `raw_sources/exported_job.py`.
+- [ ] Usunąć `text_export.py`, `tabular.py`, `parquet_export.py`
+  i `named_tuples.py`. W `xml_export.py` zostają `xml_name`,
+  `tag_name` i `xml_data`, a w `json_export.py` tylko `json_records`.
+  W `functions.py` zostaje `export_raw_sources`, więc po REF-316
+  usunąć też ten plik.
 - [ ] Pakiety `ccpl`, `korba` i `plwordnet` rejestrują
-  `Tables.export_xml_zip` i `Tables.export_wordnet`.
+  `Tables.export_xml_zip` i `Tables.export_wordnet`, a
+  `polish_wfn/raw_export.py` woła `tables.tabular(…)`.
 - `tables.py` zacznie importować `hooks.py`, więc `hooks.py` ma
   importować `Tables` tylko pod `TYPE_CHECKING`, inaczej powstanie
   cykl.
 - `export_xml_zip` tylko pomija `path`, ale zgodnie z poleceniem
   zostaje osobną metodą.
-- [ ] Dodać test `export_text` z zarejestrowanym eksporterem. Na
-  `master` nic nie jest w `TEXT_EXPORTERS` (używa go gałąź
-  `source/mtg_sociolect_wojcik`), więc błąd w tej ścieżce przeszedł
-  w prototypie przez wszystkie testy.
+- [ ] Dodać testy trzech ścieżek, których dziś nie pokrywa żaden:
+  eksport Parquet, akapity JSON (`PARAGRAPH_ONLY`, gałąź
+  `source/psychatog_mtg_slang`) i eksporter z `TEXT_EXPORTERS`
+  (gałąź `source/mtg_sociolect_wojcik`). Po celowym zepsuciu
+  wszystkich trzech nadal przeszło 557 testów.
 - Usunąć eksporty starych nazw, bez aliasów.
+- `tables.py` rośnie przy tym z 72 do ok. 420 linii i obejmuje cały
+  eksport 00a.
 - Zmienia plan SRC-00, SRC-06, SRC-11 i SRC-19: eksport XML, także
   właściwy tylko dla plWordNet, zostaje w rdzeniu jako metody
   `Tables`, a nie przechodzi do `_families/xml/` ani do pakietów
   źródeł.
-- Powiązane: REF-289 (alias `ET` będzie też w `tables.py`).
+- Powiązane: REF-289 (alias `ET` będzie też w `tables.py`), REF-316
+  (`RawSources.export`). Zadania SRC wskazują linie `tabular.py`
+  i `functions.py`; po tym zadaniu ten kod jest w `tables.py`.
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
-  31 plików JSONL z testów `ccpl`, `korba`, `plwordnet`
-  i `raw_sources` oraz obie ścieżki eksportu tekstu dały wyniki
-  identyczne jak przed zmianą.
+  139 plików JSONL z testów źródeł, `raw_sources`, `source_words`
+  i `golden` było identycznych jak przed zmianą, tak samo wyniki
+  sześciu ścieżek eksportu na danych próbnych, w tym trzech bez testu.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_raw_sources.py`
