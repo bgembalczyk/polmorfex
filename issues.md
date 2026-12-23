@@ -1789,6 +1789,27 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_inflectional_segmentation.py`, `test_morph_inventory.py`
   i `test_golden.py`.
 
+### REF-289 — uprościć typ wyniku `BuildCounters.write_count_tables`
+
+- [ ] Uprościć typ wyniku metody `write_count_tables` w klasie
+  `BuildCounters` w
+  `src/polmorfex/pipeline/inflectional_segmentation/build_counters.py`,
+  obecnie `dict[str, dict[str, object]]`.
+- Wykorzystać rozwiązanie ustalone w REF-285 i REF-286, np. wspólny
+  typ `TableSummaries`. Ponieważ metoda zawsze zapisuje cztery tabele
+  (`prefixes`, `clitics`, `endings`, `stems`), rozważyć też nazwany typ
+  wyniku z polami odpowiadającymi tym tabelom, jeśli poprawi czytelność
+  i bezpieczeństwo dostępu do danych.
+- Zaktualizować `segment_inflections` i parametr `count_summaries`
+  metody `ProcessingContext.build_summary`.
+- Zachować `write_count_table`, kolejność zapisu czterech tabel,
+  maski źródeł, `uninflected_sample_modulus`, wartości liczników
+  i kolejność oraz strukturę sekcji `tables` w `SUMMARY.yaml`.
+- Zadanie rozwija REF-51. Weryfikacja: `uv run ruff check src tests`,
+  `uv run ruff format`, `uv run mypy --strict src tests`,
+  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
+  `test_public_projection.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
