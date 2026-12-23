@@ -823,6 +823,21 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
   `test_public_projection.py` i `test_golden.py`.
 
+### REF-308 — zmienić `_SELECTION` na publiczne `SELECTION` w `cli/options.py`
+
+- [ ] Zmienić nazwę stałej `_SELECTION` na `SELECTION` w
+  `src/polmorfex/cli/options.py` i zaktualizować oba użycia
+  (`group=_SELECTION`) w tym samym pliku.
+- Stan 2026-12-23: stała to grupa `cyclopts` „Source selection”
+  z walidatorem `mutually_exclusive`. Poza `options.py` nikt jej nie
+  używa, a nazwa `SELECTION` jest wolna w `src` i `tests`.
+- Zachować nazwę grupy w `--help`, wzajemne wykluczanie `--config`
+  i `--all-sources` oraz komunikaty błędów. Nie dodawać aliasu
+  `_SELECTION`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_cli.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
