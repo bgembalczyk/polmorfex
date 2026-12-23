@@ -137,6 +137,30 @@ Analiza (stan `HEAD` po `cb726d8`):
   `REF-183`. Bramki: `ruff check --fix`, `ruff format`,
   `mypy --strict src tests`, `pytest` — bez błędów (brak zmian w kodzie).
 
+Aktualizacja 2026-12-23: użytkownik ponownie zgłosił, że 28 pól
+`InflectionalSegmentationResult` to zdecydowanie za dużo. Wznawiamy
+zadanie w zakresie klasy wyniku, uchylając wcześniejszą decyzję o jej
+płaskiej strukturze. Ustalenie dotyczące opcji etapu pozostaje aktualne.
+
+- [ ] Zmniejszyć liczbę bezpośrednich pól klasy
+  `src/polmorfex/pipeline/inflectional_segmentation/inflectional_segmentation_result.py`
+  poprzez pogrupowanie danych w spójne zamrożone podobiekty.
+- Rozważyć wspólną bazę `StageResult` (REF-258) dla `summary_path`
+  i `elapsed_seconds`, grupę informacji o tabelach (ścieżki i liczby
+  wierszy), liczniki cech fleksyjnych oraz statystyki morfów i kolejki
+  lingwistycznej. Wykorzystać istniejące `OutputTables` i `BuildCounters`
+  w `from_run`, ale zwracać dane wynikowe bez utrzymywania writerów
+  ani dodatkowego obliczania hashy tylko na potrzeby konstruktora.
+- Zaktualizować CLI `cmd_segment_inflections`, fabrykę `from_run`,
+  delegujące `inflection_result`, konsumentów `PipelineResult.inflections`
+  i testy. Zachować wszystkie potrzebne informacje i komunikaty CLI.
+  Sprawdzić relokację zagnieżdżonych ścieżek przez `atomic_stage`;
+  `relocate` obsługuje rekurencyjnie pola dataclassów.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_inflectional_segmentation.py`, `test_cli.py`,
+  `test_run_manifest.py` i `test_golden.py`.
+
 Analiza (stan `HEAD` po `cb726d8`):
 
 - `InflectionalSegmentationOptions` (`dataclasses.py:839-857`, 16 pól)
