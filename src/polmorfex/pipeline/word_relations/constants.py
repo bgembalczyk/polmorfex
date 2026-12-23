@@ -1,5 +1,7 @@
 """Constants of the ``word_relations`` stage."""
 
+from functools import cache
+
 import pyarrow as pa
 
 from polmorfex.core.source_flags import INFLECTION_SOURCES
@@ -8,16 +10,23 @@ from polmorfex.pipeline.relations import RELATION_SOURCES
 
 WORKER_STATE: dict[str, frozenset[str]] = {}
 INFLECTION_FLAGS = {source.source_id: source for source in INFLECTION_SOURCES}
-AFFIX_SOURCE_IDS = frozenset(source for source, _ in AFFIX_LISTS)
-STAGE02_SOURCES = frozenset(
-    (
-        *RELATION_SOURCES,
-        *INFLECTION_FLAGS,
-        "morphynet",
-        "polish_wfn",
-        *AFFIX_SOURCE_IDS,
+AFFIX_SOURCE_IDS = AFFIX_LISTS.keys()
+
+
+@cache
+def stage02_sources() -> frozenset[str]:
+    """Return the ids of the sources read by Stage 02."""
+    return frozenset(
+        (
+            *RELATION_SOURCES,
+            *INFLECTION_FLAGS,
+            "morphynet",
+            "polish_wfn",
+            *AFFIX_SOURCE_IDS,
+        )
     )
-)
+
+
 RELATION_SCAN_COLUMNS = (
     "form",
     "lemma",

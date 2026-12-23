@@ -53,6 +53,8 @@ class SourceRegistry[T](Mapping[str, T]):
     @override
     def __getitem__(self, key: str) -> T:
         """Return the entry of ``key``."""
+        if key in self._items:
+            return self._items[key]
         ensure_loaded()
         return self._items[key]
 

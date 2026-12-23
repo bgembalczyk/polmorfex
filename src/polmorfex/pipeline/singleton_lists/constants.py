@@ -6,7 +6,6 @@ from polmorfex.core.source_flags.registry import (
 )
 from polmorfex.pipeline.ccpl_table.constants import SEGMENT_COLUMNS
 from polmorfex.pipeline.lifted_tables.constants import (
-    OBSERVATORIUM_SENSE_LABELS,
     PLWN_DC,
     UD_FEATURES,
 )
@@ -99,12 +98,6 @@ SINGLETON_LISTS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
             "senses.categories.kind",
             "senses.categories.source",
         ),
-        "obserwatorium_uw": (
-            "senses.fields.label",
-            "senses.fields.text",
-            "senses.fields.html",
-            "senses.tags.label",
-        ),
         "unisegments_metamorphosis": tuple(
             f"annotation_json.UD_feats.{feat}"
             for feat in UD_FEATURES
@@ -137,36 +130,6 @@ SPARSE_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
         "ccpl": SEGMENT_COLUMNS,
         "kaikki_enwiktionary": KAIKKI_EN_SPARSE_COLUMNS,
         "kaikki_plwiktionary": KAIKKI_PL_SPARSE_COLUMNS,
-        "obserwatorium_uw": (
-            "fields.Wymowa.html",
-            "fields.Warianty.text",
-            "fields.Warianty.html",
-            (
-                "fields.Informacja o przyczynie umieszczenia jednostki "
-                "w słowniku.text"
-            ),
-            (
-                "fields.Informacja o przyczynie umieszczenia jednostki "
-                "w słowniku.html"
-            ),
-            "fields.Informacja gramatyczna.text",
-            "fields.Informacja gramatyczna.html",
-            "fields.Informacja o wartościowaniu.html",
-            "fields.Informacja o typie kontaktu.html",
-            "fields.Informacja frazeologiczna.text",
-            "fields.Informacja frazeologiczna.html",
-            "fields.Informacja o wartości ekspresywnej jednostki.text",
-            "fields.Informacja o wartości ekspresywnej jednostki.html",
-            "fields.Kolokacje.html",
-            "fields.Przykłady użycia.html",
-            "senses.fields.Informacja gramatyczna.text",
-            "senses.fields.Informacja gramatyczna.html",
-            "senses.fields.Wymowa.text",
-            "senses.fields.Wymowa.html",
-            "senses.fields.Kolokacje.text",
-            "senses.fields.Kolokacje.html",
-            "senses.tags.label",
-        ),
         "plwordnet": (
             "record.children.children.attributes.note",
             f"record.children.children.attributes.{PLWN_DC}identifier",
@@ -187,7 +150,6 @@ REQUIRED_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
     {
         "kaikki_enwiktionary": KAIKKI_EN_REQUIRED_COLUMNS,
         "kaikki_plwiktionary": KAIKKI_PL_REQUIRED_COLUMNS,
-        "obserwatorium_uw": ("headword", "tags.label"),
     },
 )
 
@@ -200,7 +162,6 @@ CONSTANT_COLUMNS: SourceRegistry[dict[str, str]] = SourceRegistry(
         "kaikki_enwiktionary": {"dataset": "kaikki_enwiktionary"},
         "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
         "nkjp1m": {"dataset": "nkjp1m"},
-        "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
         "plwordnet": {"dataset": "plwordnet"},
         "wiktionary_prefixes": {"dataset": "wiktionary_prefixes"},
         "wiktionary_suffixes": {"dataset": "wiktionary_suffixes"},
@@ -209,9 +170,7 @@ CONSTANT_COLUMNS: SourceRegistry[dict[str, str]] = SourceRegistry(
 
 # Sources whose exact duplicate lifted rows are skipped in Stage 00b,
 # keeping first occurrences in order.
-DEDUPLICATE_ROWS: SourceSet = SourceSet(
-    "DEDUPLICATE_ROWS", {"obserwatorium_uw"}
-)
+DEDUPLICATE_ROWS: SourceSet = SourceSet("DEDUPLICATE_ROWS")
 
 # ``(word_col, form_of_col)`` pairs whose identical non-empty values
 # indicate self-referential inflected-form errors deferred in 00b.
@@ -325,10 +284,6 @@ UNWRAPPED_OBJECTS: SourceRegistry[dict[str, tuple[str, ...]]] = SourceRegistry(
 UNWRAPPED_LABELLED: SourceRegistry[dict[str, tuple[str, ...]]] = (
     SourceRegistry(
         "UNWRAPPED_LABELLED",
-        {
-            "obserwatorium_uw": {
-                "senses.fields": OBSERVATORIUM_SENSE_LABELS,
-            },
-        },
+        {},
     )
 )

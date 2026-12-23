@@ -12,7 +12,6 @@ from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
     LEMMA_SOURCES,
-    NEVER_SAMPLED,
     SOURCES,
     SPECS_BY_ID,
     Capability,
@@ -100,9 +99,9 @@ def test_flag_tables_follow_the_capabilities() -> None:
 
 def test_stage_lists_come_from_the_registry() -> None:
     """No stage keeps its own copy of a list of source ids."""
-    assert {source for source, _ in AFFIX_LISTS} == AFFIX_SOURCES
+    assert set(AFFIX_LISTS) == AFFIX_SOURCES
     assert sources_with(Capability.AFFIX_LISTS) == AFFIX_SOURCES
-    assert {"ban_pl"} == NEVER_SAMPLED
+    assert {s.source_id for s in SOURCES if not s.sampled} == {"ban_pl"}
     assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT
     assert "ban_pl" not in public_source_ids(SOURCES_DIR)
 

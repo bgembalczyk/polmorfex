@@ -45,7 +45,7 @@ SENSE_ID_CONSTANTS: SourceRegistry[dict[str, str]] = SourceRegistry(
         },
     },
 )
-SPLIT_ID_SOURCES = frozenset(SENSE_ID_CONSTANTS)
+SPLIT_ID_SOURCES = SENSE_ID_CONSTANTS.keys()
 INFLECTION_TEMPLATE_NAME_PARTS: tuple[str, ...] = (
     "inflection_templates.name.lang",
     "inflection_templates.name.kind",

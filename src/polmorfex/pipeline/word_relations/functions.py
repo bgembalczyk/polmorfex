@@ -87,8 +87,8 @@ from polmorfex.pipeline.word_relations.constants import (
     INFLECTION_FLAGS,
     INFLECTION_SPILL_SCHEMA,
     RELATION_SCAN_COLUMNS,
-    STAGE02_SOURCES,
     WORKER_STATE,
+    stage02_sources,
 )
 from polmorfex.pipeline.word_relations.dataclasses import (
     UnifiedWorkerChunk,
@@ -276,13 +276,13 @@ def load_derivations(
         opts.parsed_sources_dir,
         workers,
         columns=("links", "affix", "affix_info", "base_pos", "pos"),
-        source_ids={"morphynet", "polish_wfn", *(s for s, _ in AFFIX_LISTS)},
+        source_ids={"morphynet", "polish_wfn", *AFFIX_LISTS},
     )
     source_ids = frozenset(source for source, _ in inputs)
     morphynet_rows = parsed_morphynet_rows(
         reader for source, reader in inputs if source == "morphynet"
     )
-    lists = {source for source, _ in AFFIX_LISTS}
+    lists = set(AFFIX_LISTS)
     affixes = parsed_affixes(
         entry
         for source, reader in inputs
@@ -589,7 +589,7 @@ def unified_stage02_inputs(
 ) -> list[tuple[str, BatchReader]]:
     """Build per-source Stage 00c Arrow batch readers."""
     inputs: list[tuple[str, BatchReader]] = []
-    for source_id in sorted(STAGE02_SOURCES):
+    for source_id in sorted(stage02_sources()):
         inputs.extend(
             parsed_word_batch_inputs(
                 opts.parsed_sources_dir,

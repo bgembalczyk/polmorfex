@@ -47,11 +47,6 @@ SOURCE_READERS: SourceRegistry[Extractor] = SourceRegistry(
         ),
         "mtg_sociolect_wojcik": mtg,
         "nkjp1m": nkjp,
-        "obserwatorium_uw": partial(
-            native_words,
-            fields=("headword",),
-            tables=("records", "redirects"),
-        ),
         "ojikm_korpus": partial(token_words, field="context", json_cells=True),
         "ojikm_slownik": partial(native_words, fields=("headword",)),
         "plwordnet": wordnet,

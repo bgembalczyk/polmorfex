@@ -40,7 +40,7 @@ def read_affixes(
     """Return trusted affixes, and why the other ones are not."""
     trusted: set[tuple[str, str]] = set()
     untrusted: dict[tuple[str, str], str] = {}
-    for source_id, affix_type in AFFIX_LISTS:
+    for source_id, affix_type in AFFIX_LISTS.items():
         if source_ids is not None and source_id not in source_ids:
             continue
         manifest = find_manifest(sources_dir, source_id)

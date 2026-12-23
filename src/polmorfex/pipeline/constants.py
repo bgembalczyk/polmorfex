@@ -93,7 +93,6 @@ SAMPLE_FIELDS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
         "kaikki_plwiktionary": ("word",),
         "klauze_dog_names": ("derivative", "gloss"),
         "morphynet": ("source_word", "target_word"),
-        "obserwatorium_uw": ("headword",),
         "ojikm_slownik": ("headword",),
         "plwordnet": ("written_form",),
         "polimorf": ("form",),

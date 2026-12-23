@@ -8,7 +8,6 @@ from polmorfex.core.source_flags.constants import (
     DISABLED_BY_DEFAULT,
     FULL_NAMES,
     MASK_BY_NAME,
-    NEVER_SAMPLED,
     PUBLIC_LICENSES,
     SHORT_NAMES,
     SOURCES,
@@ -104,7 +103,11 @@ def public_source_ids(sources_dir: Path) -> frozenset[str]:
         manifest = load_public_manifest(path)
         if manifest is not None:
             found.add(manifest.source_id)
-    return frozenset(found) - NEVER_SAMPLED
+    return frozenset(
+        source_id
+        for source_id in found
+        if source_id not in SPECS_BY_ID or SPECS_BY_ID[source_id].sampled
+    )
 
 
 @cache

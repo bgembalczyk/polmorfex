@@ -9,8 +9,6 @@ from polmorfex.core.source_flags.registry import (
 from polmorfex.pipeline.lifted_tables.constants import (
     KORBA_ATTRIBUTES,
     KORBA_CHILDREN,
-    OBSERVATORIUM_LABELS,
-    OBSERVATORIUM_SKIP,
     PLWN_RELATION_ATTRIBUTES,
     PLWN_SENSE_ATTRIBUTES,
     UD_FEATURES,
@@ -129,18 +127,6 @@ LIFTS = SourceRegistry(
             frozenset(
                 {"nkjp_ids", "nkjp_par", "nkjp_sent", "nkjp_text", "split"}
             )
-        ),
-        "obserwatorium_uw": Lift(
-            frozenset({"id", "lookup_url", "url", "headword_source"}),
-            {
-                "senses": ("tags", "fields"),
-                "senses.fields": ("label", "text", "html"),
-                "senses.tags": ("label",),
-                "tags": ("label",),
-            },
-            skip={"fields": OBSERVATORIUM_SKIP},
-            labelled={"fields": OBSERVATORIUM_LABELS},
-            depths={"senses.fields": 2, "senses.tags": 2},
         ),
     },
 )

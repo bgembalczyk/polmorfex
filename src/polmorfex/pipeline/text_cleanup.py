@@ -45,10 +45,6 @@ class TextCleanupSpec:
 TEXT_CLEANUP_SPECS: SourceRegistry[TextCleanupSpec] = SourceRegistry(
     "TEXT_CLEANUP_SPECS",
     {
-        "obserwatorium_uw": TextCleanupSpec(
-            strip_zero_width=True,
-            normalize_newlines=True,
-        ),
         "plwordnet": TextCleanupSpec(
             normalize_newlines=True,
             strip_plain_columns=("written_form",),
