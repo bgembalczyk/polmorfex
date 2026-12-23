@@ -1,14 +1,12 @@
 """Tests for ``polmorfex.readers`` and its ``Reader`` base class."""
 
 import pickle
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar, override
 
 import pytest
 
 from polmorfex.readers import READERS_BY_ID, Entry, Reader, readers
-from polmorfex.source_modules.ban_pl_vulgarisms.reader import (
-    BanPlVulgarismsReader,
-)
+from polmorfex.readers.base import text_lines
 from polmorfex.sources import discover_manifests
 from tests.test_helpers import (
     SOURCES_DIR,
@@ -18,7 +16,21 @@ from tests.test_helpers import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Iterator
     from pathlib import Path
+
+
+class VulgarWordsReader(Reader):
+    """A reader of a list of words, marked as vulgar."""
+
+    source_id = "vulgar_words"
+    files: ClassVar[tuple[str, ...]] = ("polish_vulgarisms.txt",)
+
+    @override
+    def read(self) -> Iterator[Entry]:
+        """Yield every line of the list as a vulgar word."""
+        for line in text_lines(self.paths[0]):
+            yield Entry(line.strip(), qualifiers="wulg.")
 
 
 def test_every_manifest_has_a_reader_subclass() -> None:
@@ -41,7 +53,7 @@ def test_reader_is_callable_and_picklable(tmp_path: Path) -> None:
     """Concrete ``Reader`` instances run and survive pickling."""
     path = tmp_path / "polish_vulgarisms.txt"
     path.write_text("chuj\n", encoding="utf-8")
-    reader = BanPlVulgarismsReader((path,))
+    reader = VulgarWordsReader((path,))
     restored = pickle.loads(pickle.dumps(reader))  # noqa: S301
     assert isinstance(restored, Reader)
     assert list(restored()) == [Entry("chuj", qualifiers="wulg.")]
