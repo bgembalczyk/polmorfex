@@ -1,5 +1,6 @@
 """Functions converting source bit masks to and from text."""
 
+import warnings
 from functools import cache
 from typing import TYPE_CHECKING
 
@@ -157,5 +158,13 @@ def select_sources(
             for manifest in manifests
             if manifest.source_id not in DISABLED_BY_DEFAULT
         ]
+        # A manifest whose source package is not installed is skipped.
+        for manifest in manifests:
+            if manifest.source_id not in SPECS_BY_ID:
+                warnings.warn(
+                    f"Skipping {manifest.source_id}: no source package",
+                    stacklevel=2,
+                )
+        manifests = [m for m in manifests if m.source_id in SPECS_BY_ID]
     require_supported(manifest.source_id for manifest in manifests)
     return manifests

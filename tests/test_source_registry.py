@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import build_parser, chosen_sources, main
+from polmorfex.cli import build_parser, chosen_sources
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
@@ -24,7 +24,6 @@ from polmorfex.core.source_flags import (
 from polmorfex.pipeline.normalized_words import ADAPTERS, normalize_words
 from polmorfex.pipeline.polish_wfn import AFFIX_LISTS, read_affixes
 from polmorfex.pipeline.run_manifest import AFFIX_SOURCES
-from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
 from polmorfex.pipeline.source_registry import (
     SOURCE_BINDINGS,
     binding_for,
@@ -127,27 +126,19 @@ def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
         spec_of("mystery")
 
 
-def test_unsupported_source_stops_the_run_before_it_starts(
+def test_source_without_a_package_is_skipped_or_refused(
     tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """Nothing is written when a declared source has no support."""
-    sources, downloads = create_fixture_sources(tmp_path / "data")
+    """A manifest without a source package is skipped, unless named."""
+    sources, _ = create_fixture_sources(tmp_path / "data")
     write_unsupported_source(sources)
-    stages = tmp_path / "stages"
-    options = PipelineOptions(
-        sources_dir=sources, downloads_dir=downloads, stages_dir=stages
-    )
+    with pytest.warns(UserWarning, match="mystery"):
+        chosen = select_sources(sources)
+    assert "mystery" not in {m.source_id for m in chosen}
+    assert "sgjp" in {m.source_id for m in chosen}
     with pytest.raises(SourceError, match=r"Unsupported.*mystery"):
-        run_pipeline(options)
-    assert not stages.exists()
-    # The same selection serves a run that leaves the source out.
-    chosen = select_sources(sources, {"sgjp"})
-    assert [m.source_id for m in chosen] == ["sgjp"]
-    argv = ["--sources-dir", str(sources), "--downloads-dir", str(downloads)]
-    with pytest.raises(SystemExit):
-        main(["verify", *argv])
-    assert "Unsupported source(s): mystery" in capsys.readouterr().err
+        select_sources(sources, {"mystery"})
+    assert [m.source_id for m in select_sources(sources, {"sgjp"})] == ["sgjp"]
 
 
 @pytest.mark.parametrize(
