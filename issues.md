@@ -2508,7 +2508,8 @@ użytkownika 2026-12-23). Wykonać po REF-351.
 - [ ] W `pipeline/parsed_parquet/` zastąpić wynik funkcji
   `parquet_ranges` z `reading.py`, obecnie
   `tuple[tuple[str, ...], list[range]]`, klasą (polecenie użytkownika
-  2026-12-23). Dodać ją do `named_tuples.py`, obok `Written`:
+  2026-12-23). Dodać ją do `named_tuples.py`, obok `Written` (REF-356
+  przenosi `Written` do własnego modułu):
 
   ```python
   class ParquetRanges(NamedTuple):
@@ -2527,6 +2528,41 @@ użytkownika 2026-12-23). Wykonać po REF-351.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`.
+
+### REF-356 — `parsed_parquet/functions.py`: metody i prostsze typy
+
+Polecenie użytkownika 2026-12-23. Wykonać po REF-352, które tworzy
+klasę `Normalized`.
+
+- [ ] `parquet_row(item, source)` zamienić na metodę
+  `Normalized.parquet_row(source)`.
+- [ ] `write_parquet` zamienić na metodę klasową
+  `Written.write_parquet(path, source, items, *, threaded)`. `Written`
+  przenieść z `named_tuples.py` do `parsed_parquet/written.py`.
+  `named_tuples.py` usunąć, chyba że jest w nim już `ParquetRanges`
+  (REF-355).
+- [ ] Uprościć typy argumentów. W `pipeline/types.py` dodać
+  `type ParquetRow = tuple[object, ...]` i
+  `type ParquetBatch = Sequence[ParquetRow]`, a w sygnaturach użyć
+  `encode_batches(batches: Iterable[ParquetBatch], pool)` i
+  `arrow_table(batch: ParquetBatch)`.
+- `has_values`, `keep_columns`, `encode_batches` i `arrow_table`
+  zostają funkcjami; polecenie ich nie przenosi.
+- Usunąć eksporty `parquet_row` i `write_parquet`, bez aliasów.
+- Testy wołają `Written.write_parquet`. `test_parsed_sources.py`
+  podmienia `ROW_GROUP_SIZE` w module `functions`; po zmianie ma to
+  robić w `written`, inaczej test się nie powiedzie.
+- Powiązane: REF-354 (`export_table` woła `write_parquet`) i REF-351
+  (test linków WFN używa `parquet_row`). Zadanie wykonane później ma
+  uwzględnić wcześniejsze.
+- Prototyp (kopia repozytorium z wykonanym REF-352, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
+  cyklu importów. Dla danych testowych i czterech procesów 16 plików
+  00c było identycznych. Trzeba skrócić docstring `write_parquet`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
+  `test_nested_columns.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
