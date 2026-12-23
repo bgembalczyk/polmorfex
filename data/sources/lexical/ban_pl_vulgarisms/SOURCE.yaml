@@ -1,0 +1,42 @@
+id: ban_pl_vulgarisms
+name: Polish vulgarisms from the BAN-PL repository
+language: pl
+iso639_3: pol
+upstream:
+  repository: https://github.com/NASK-NLP/BAN-PL
+  commit: 2d4417f8f34aa08c4aa9f58b9b9805fbebe506a2
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+citation:
+  authors: >-
+    Anna Kołos, Inez Okulska, Kinga Głąbińska, Agnieszka Karlińska,
+    Emilia Wiśnios, Paweł Ellerik, Andrzej Prałat
+  title: >-
+    BAN-PL: A Polish Dataset of Banned Harmful and Offensive Content from
+    Wykop.pl Web Service
+  venue: LREC-COLING 2024
+  url: https://aclanthology.org/2024.lrec-main.190/
+files:
+  - path: polish_vulgarisms.txt
+    storage: external
+    url: >-
+      https://raw.githubusercontent.com/NASK-NLP/BAN-PL/2d4417f8f34aa08c4aa9f58b9b9805fbebe506a2/resources/polish_vulgarisms_extended_2.0.txt.
+    sha256: af9c210865ce00ab2cb42c21659225cfc5c2861ddde7f51425a8687d3ca0a0b8
+    bytes: 90673
+    kind: word_list
+    format: txt
+    encoding: utf-8
+    has_header: false
+    stats:
+      rows: 6482
+notes:
+  - >-
+    One vulgar word form per line, without lemmas, tags or segmentation.
+    Upstream name: polish_vulgarisms_extended_2.0.txt. (with the trailing
+    dot).
+  - >-
+    Offensive content, so it is downloaded rather than committed.
+  - >-
+    Only stage 01 (the word list) reads it.
