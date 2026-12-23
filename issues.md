@@ -1332,7 +1332,7 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
 
 ### REF-265 — `decode_form_lists` współdzielone przez `form_cleanup` i `form_headers`
 
-- [ ] Dekodowanie `forms.{form,source,tags}` (parsowanie trzech list
+- [x] Dekodowanie `forms.{form,source,tags}` (parsowanie trzech list
   JSON, kontrola typów `list` i równej długości, te same komunikaty błędów)
   jest w `pipeline/form_cleanup.py::_load_form_lists` i skopiowane na
   początku `pipeline/form_headers.py::extract_form_headers`.
@@ -1341,6 +1341,11 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
   w `extract_form_headers`: gdy zwraca `None` — zwrócić
   `dict(row), (), False` jak dotąd. Zaktualizować testy odwołujące się do
   starej nazwy (`grep -rn "_load_form_lists" src tests`).
+- Aktualizacja 2026-12-23: wykonane — `_load_form_lists` przemianowane na
+  publiczne `load_form_lists` w `form_cleanup.py`, `extract_form_headers`
+  używa tej funkcji zamiast własnej kopii dekodowania; brak innych odwołań
+  do starej nazwy. Bramki: ruff, mypy --strict, pytest — bez błędów,
+  bez zmian zachowania.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
 
 ### REF-266 — jedna metoda `read` w `SourceInputReader` zamiast czterech kopii

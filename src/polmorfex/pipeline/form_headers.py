@@ -20,6 +20,7 @@ from polmorfex.core.source_registry import (
 )
 from polmorfex.pipeline.form_cleanup import (
     TABLE_HEADER_TAGS,
+    load_form_lists,
     resolve_dictionary_path,
 )
 
@@ -234,22 +235,10 @@ def extract_form_headers(
     from the exceptions TSV and reconstructed from metadata.
     """
     form_col, source_col, tags_col = rule.columns
-    tags_cell = row.get(tags_col, "")
-    if not tags_cell:
+    loaded = load_form_lists(row, rule.columns)
+    if loaded is None:
         return dict(row), (), False
-    forms = json.loads(row[form_col])
-    sources = json.loads(row[source_col])
-    tags_list = json.loads(tags_cell)
-    if not (
-        isinstance(forms, list)
-        and isinstance(sources, list)
-        and isinstance(tags_list, list)
-    ):
-        msg = "Expected JSON lists in forms.{form,source,tags}"
-        raise TypeError(msg)
-    if not (len(forms) == len(sources) == len(tags_list)):
-        msg = "Unsynchronized lengths across forms.{form,source,tags}"
-        raise ValueError(msg)
+    forms, sources, tags_list = loaded
 
     headers: list[FormHeaderRow] = []
     kept_indices: list[int] = []
