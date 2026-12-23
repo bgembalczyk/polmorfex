@@ -1205,6 +1205,76 @@ przeorganizował kolejność importów); brak innych wystąpień w testach
 i dokumentacji. Bramki: `ruff check`, `ruff format`, `mypy --strict src
 tests`, `pytest` (534 testy) — bez błędów.
 
+Zadania z audytu A2 (klasy i dziedziczenie, 2026-12-23). Audyt AST znalazł 239 klas; pary o dużym wspólnym zestawie pól bez wspólnej bazy to głównie `*Options`/`*Result` etapów i dwa writery plWordNet. Pozostałe pary (`RoleStats`/`MorphInventoryResult`, `Boundaries`/`BoundaryAcc`, `DeferredFormRow`/`FormHeaderRow`, `WordRecord`/`TypedSegmentRow`) mają podobne nazwy pól, ale inne znaczenie lub zmienność (frozen/mutable), więc dziedziczenie byłoby sztuczne.
+
+### REF-258 — klasa bazowa `StageResult` dla wyników etapów (`summary_path`, `elapsed_seconds`)
+
+- [ ] Wyniki etapów powtarzają pola `summary_path: Path` i
+  `elapsed_seconds: float` (oraz `sources`, `records` w trzech z nich):
+  `RawSourcesResult`, `SourceWordsResult`, `ParsedSourcesResult`,
+  `WordsResult`, `BaseLemmasResult`, `WordRelationsResult`,
+  `DerivationalSegmentationResult`, `CompoundDetectionResult`
+  (`pipeline/*/dataclasses.py` i moduły jednoklasowe).
+- Wprowadzić `StageResult` (`@dataclass(frozen=True, slots=True)`) z polami
+  `summary_path` i `elapsed_seconds` w nowym module
+  `src/polmorfex/pipeline/stage_result.py` oraz pochodną `SourceTableResult`
+  z `sources` i `records` (dla `RawSourcesResult`, `SourceWordsResult`,
+  `ParsedSourcesResult`) w `source_table_result.py`.
+- Klasy mają dziedziczyć po bazie i zachować pozostałe pola. Uwaga: pola
+  bazowe zaczynają listę pól, więc sprawdzić wszystkie konstrukcje
+  (`grep -rn "Result(" src tests`) — mają być nazwane (słowami kluczowymi);
+  pozycyjne przerobić.
+- Kolejność pól w `dataclass` z domyślnymi wartościami: jeśli pochodna ma
+  pole z wartością domyślną (np. `deferred: int = 0`), pola bez wartości
+  domyślnej muszą być przed nim — ewentualnie `kw_only=True`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
+
+### REF-259 — klasa bazowa `StageOptions` dla opcji etapów (`sources_dir`, `workers`)
+
+- [ ] Opcje etapów powtarzają `sources_dir: Path` i
+  `workers: int | None = None`, a część także `output_dir`: `RawSourcesOptions`,
+  `SourceWordsOptions`, `ParsedSourcesOptions`, `WordsOptions`,
+  `WordRelationsOptions`, `DerivationalSegmentationOptions`,
+  `InflectionalSegmentationOptions`, `CompoundDetectionOptions`.
+- Wprowadzić `StageOptions` (`@dataclass(frozen=True, slots=True,
+  kw_only=True)`) z polami `sources_dir` (domyślnie `DEFAULT_SOURCES_DIR`) i
+  `workers` w nowym module `src/polmorfex/pipeline/stage_options.py`; klasy
+  opcji dziedziczą po nim i usuwają zduplikowane pola. `output_dir` ma
+  różne wartości domyślne, więc zostaje w klasach.
+- Konstrukcje opcji muszą pozostać poprawne: sprawdzić
+  `grep -rn "Options(" src tests` (pozycyjne wywołania przerobić na nazwane).
+  `kw_only=True` na bazie nie zmienia kolejności pól klas pochodnych.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
+
+### REF-260 — klasa bazowa `RunOptions` dla `PipelineOptions` i `BenchmarkOptions`
+
+- [ ] `PipelineOptions` (`pipeline/runner/dataclasses.py`) i
+  `BenchmarkOptions` (`pipeline/benchmark/dataclasses.py`) mają te same pola
+  `sources_dir`, `downloads_dir`, `stages_dir`, `workers`, `source_ids`.
+  Wydzielić `RunOptions` (nowy moduł `src/polmorfex/pipeline/run_options.py`,
+  `@dataclass(frozen=True, slots=True, kw_only=True)`) i oprzeć na nim obie
+  klasy, zachowując ich pola specyficzne (`from_stage`/`to_stage`,
+  `start`/`end`) i wartości domyślne. Uwzględnić `StageOptions` z poprzedniego
+  zadania (REF-259): `RunOptions` może po nim dziedziczyć, jeśli to
+  wykonano; w przeciwnym razie zostawić niezależnie.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
+
+### REF-261 — wspólna baza dla `PlWordNetSynsetWriter` i `PlWordNetEntryWriter`
+
+- [ ] W `src/polmorfex/pipeline/plwordnet_cleanup.py` obie klasy
+  (`PlWordNetSynsetWriter`, `PlWordNetEntryWriter`) mają wspólne pola
+  `root`, `directory`, `rel_types`, `public`, `rel_writer`, `ex_writer`,
+  `_seen_types` i prawdopodobnie podobne metody zamykania/zapisu relacji i
+  przykładów. Wydzielić klasę bazową `PlWordNetWriterBase` (osobny moduł w
+  pakiecie, np. `src/polmorfex/pipeline/plwordnet_writer_base.py`) z polami
+  i wspólnymi metodami; klasy dziedziczą po niej. Pola z wartościami
+  domyślnymi muszą przejść w kolejności zgodnej z `dataclass` (użyć
+  `kw_only=True` w bazie, jeśli potrzeba). Nie zmieniać plików wynikowych —
+  `tests/test_golden.py` i testy plWordNet muszą przejść bez zmian.
+- Przed zmianą porównać metody obu klas (`grep -n "def " ...`) i do bazy
+  przenieść tylko te, które są identyczne lub różnią się nazwą tabeli.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
