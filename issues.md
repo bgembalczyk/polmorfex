@@ -823,22 +823,31 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
   `test_public_projection.py` i `test_golden.py`.
 
-### REF-308 — publiczne nazwy `SELECTION`, `COMMANDS` i `sync` w `cli/`
+### REF-308 — publiczne nazwy `SELECTION` i `sync` oraz usunięcie `_COMMANDS` w `cli/`
 
 - [ ] Zmienić nazwę stałej `_SELECTION` na `SELECTION` w
   `src/polmorfex/cli/options.py` i zaktualizować oba użycia
   (`group=_SELECTION`) w tym samym pliku.
-- [ ] Zmienić nazwę tabeli poleceń `_COMMANDS` na `COMMANDS` w
-  `src/polmorfex/cli/app.py` i zaktualizować pętlę rejestrującą
-  polecenia w tym samym pliku.
+- [ ] Usunąć tabelę `_COMMANDS` i pętlę po niej w
+  `src/polmorfex/cli/app.py` razem ze starymi aliasami poleceń
+  (`stage00a`…`stage04`, `stage00`, `stage0`, `parse-sources`).
+  Tabela rejestruje dziś wszystkie 13 poleceń, a stare są w niej tylko
+  aliasy, więc każde polecenie zarejestrować bezpośrednio przez
+  `app.command(...)` z obecną nazwą główną, opisem i `PATHS_NOTE`.
+- [ ] W `tests/test_cli.py` usunąć przypadki sprawdzające aliasy,
+  a testy, które tylko ich używają (np. `stage01 --workers -3`),
+  przepisać na nazwy główne. Dodać test, że stary alias kończy się
+  kodem 2. Poprawić dokumentację, jeśli wymienia aliasy.
 - [ ] Zmienić nazwę funkcji `_sync` na `sync` w
   `src/polmorfex/cli/commands.py` i zaktualizować oba wywołania
   (pobieranie i weryfikacja źródeł) w tym samym pliku.
-- Stan 2026-12-23: żadna z tych nazw nie jest używana poza swoim
-  plikiem, a nowe nazwy nie kolidują z innymi w `cli/`. Funkcja
+- Stan 2026-12-23: żadna z tych trzech nazw nie jest używana poza
+  swoim plikiem, a nowe nazwy nie kolidują z innymi w `cli/`. Funkcja
   `sync` to nie to samo co moduł `polmorfex.sources.sync`, z którego
   pochodzi importowane w `commands.py` `sync_sources`.
-- Zachować nazwy, aliasy i kolejność poleceń, nazwę grupy w `--help`,
+- Aliasy opcji `--stage*-dir` w `cli/options.py` są poza zakresem
+  i mają dalej działać.
+- Zachować główne nazwy i kolejność poleceń, nazwę grupy w `--help`,
   wzajemne wykluczanie `--config` i `--all-sources` oraz komunikaty.
   `sync` nie staje się nowym poleceniem CLI. Nie dodawać aliasów
   starych nazw.
