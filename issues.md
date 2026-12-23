@@ -1084,6 +1084,236 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
   `test_cli.py` i `test_golden.py`.
 
+Zadania REF-316–324 stosują układ z REF-315 do pozostałych etapów
+(decyzja użytkownika 2026-12-23). Wykonywać je po kolei, po jednym na
+commit, bo zmieniają te same pliki wspólne. Prototyp wszystkich dziewięciu
+naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
+`lint-imports` i `pytest` (557 testów).
+
+### REF-316 — `export_raw_sources` jako metoda klasy `RawSources` (etap 00a)
+
+- [ ] W `src/polmorfex/pipeline/raw_sources/` zmienić nazwę klasy
+  `RawSourcesResult` na `RawSources` i zamienić funkcję
+  `export_raw_sources` na jej metodę `RawSources.export`.
+- [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
+  `raw_sources/raw_sources.py`. `RawSourcesOptions` zostaje w
+  `dataclasses.py`, a funkcje pomocnicze w `functions.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- Zaktualizować eksporty `raw_sources/__init__.py` i
+  `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
+  starych nazw) oraz testy: `source_modules/test_ccpl.py`,
+  `source_modules/test_korba.py`, `source_modules/test_nkjp1m.py`,
+  `source_modules/test_polish_wfn.py`, `test_golden.py`,
+  `test_helpers.py`, `test_raw_sources.py`. Nie zostawiać aliasów
+  starych nazw.
+- Zachować pola i bazę klasy, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
+### REF-317 — `export_source_words` jako metoda klasy `SourceWords` (etap 00b)
+
+- [ ] W `src/polmorfex/pipeline/source_words/` zmienić nazwę klasy
+  `SourceWordsResult` na `SourceWords` i zamienić funkcję
+  `export_source_words` na jej metodę `SourceWords.export`.
+- [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
+  `source_words/source_words.py`. `SourceWordsOptions` zostaje w
+  `dataclasses.py`, a funkcje pomocnicze w `functions.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- Zachować wariant `preserve=lambda opts: bool(opts.sources)`
+  dekoratora.
+- `tests/test_run_manifest.py` podmienia
+  `source_words.functions.export_source`; po przeniesieniu punktu
+  wejścia podmieniać tę nazwę w module `source_words/source_words.py`.
+- Zaktualizować eksporty `source_words/__init__.py` i
+  `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
+  starych nazw) oraz testy: `source_modules/test_sgjp.py`,
+  `test_ccpl_cleanup.py`, `test_golden.py`, `test_helpers.py`,
+  `test_run_manifest.py`, `test_singleton_lists.py`,
+  `test_source_words.py`, `test_token_rows.py`. Nie zostawiać aliasów
+  starych nazw.
+- Zachować pola i bazę klasy, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
+### REF-318 — `parse_sources` jako metoda klasy `ParsedSources` (etap 00c)
+
+- [ ] W `src/polmorfex/pipeline/parsed_sources/` zmienić nazwę klasy
+  `ParsedSourcesResult` na `ParsedSources` i zamienić funkcję
+  `parse_sources` na jej metodę `ParsedSources.parse`.
+- [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
+  `parsed_sources/parsed_sources.py`. `ParsedSourcesOptions` zostaje w
+  `dataclasses.py`, a funkcje pomocnicze w `functions.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- Zaktualizować eksporty `parsed_sources/__init__.py` i
+  `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
+  starych nazw) oraz testy: `test_golden.py`, `test_helpers.py`,
+  `test_parsed_sources.py`. Nie zostawiać aliasów starych nazw.
+- Zachować pola i bazę klasy, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
+### REF-319 — `collect_words` jako metoda klasy `Words` (etap 01)
+
+- [ ] W `src/polmorfex/pipeline/words/` zmienić nazwę klasy
+  `WordsResult` na `Words` i zamienić funkcję `collect_words` na jej
+  metodę `Words.collect`.
+- [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
+  `words/words.py`. `WordsOptions` zostaje w `dataclasses.py`, a funkcje
+  pomocnicze w `functions.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- Zaktualizować eksporty `words/__init__.py` i `pipeline/__init__.py`,
+  `runner/stage_tasks.py`, `runner/pipeline_result.py`,
+  `cli/commands.py` (tam, gdzie używają starych nazw) oraz testy:
+  `test_base_lemmas_and_relations.py`, `test_golden.py`,
+  `test_relations.py`, `test_words.py`. Nie zostawiać aliasów starych
+  nazw.
+- Zachować pola i bazę klasy, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
+### REF-320 — `build_word_relations` jako metoda klasy `WordRelations` (etap 02)
+
+- [ ] W `src/polmorfex/pipeline/word_relations/` zmienić nazwę klasy
+  `WordRelationsResult` na `WordRelations` i zamienić funkcję
+  `build_word_relations` na jej metodę `WordRelations.build`.
+- [ ] Przenieść klasę z `word_relations_result.py` do
+  `word_relations/word_relations.py` (zmiana nazwy pliku).
+  `WordRelationsOptions` zostaje w `dataclasses.py`, a funkcje
+  pomocnicze w `functions.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- Zaktualizować eksporty `word_relations/__init__.py` i
+  `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
+  starych nazw) oraz testy: `test_base_lemmas_and_relations.py`,
+  `test_golden.py`, `test_relations.py`. Nie zostawiać aliasów starych
+  nazw.
+- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
+### REF-321 — `segment_derivations` jako metoda klasy `DerivationalSegmentation` (etap 03b)
+
+- [ ] W `src/polmorfex/pipeline/derivational_segmentation/` zmienić
+  nazwę klasy `DerivationalSegmentationResult` na
+  `DerivationalSegmentation` i zamienić funkcję `segment_derivations` na
+  jej metodę `DerivationalSegmentation.segment`.
+- [ ] Przenieść klasę z `derivational_segmentation_result.py` do
+  `derivational_segmentation/derivational_segmentation.py` (zmiana nazwy
+  pliku). `DerivationalSegmentationOptions` zostaje w `dataclasses.py`,
+  a funkcje pomocnicze w `functions.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- Usunąć funkcję `segmentation_result` z `functions.py` i jej eksport: tylko
+  deleguje do `from_run`, nikt jej nie wywołuje, a zostawiona
+  utworzyłaby cykl importów z nowym modułem klasy.
+- Zaktualizować eksporty `derivational_segmentation/__init__.py` i
+  `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
+  starych nazw) oraz testy: `test_derivational_segmentation.py`,
+  `test_golden.py`, `test_polish_wfn.py`. Nie zostawiać aliasów starych
+  nazw.
+- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
+### REF-322 — `detect_compounds` jako metoda klasy `CompoundDetection` (etap 03c)
+
+- [ ] W `src/polmorfex/pipeline/compound_detection/` zmienić nazwę klasy
+  `CompoundDetectionResult` na `CompoundDetection` i zamienić funkcję
+  `detect_compounds` na jej metodę `CompoundDetection.detect`.
+- [ ] Przenieść klasę z `compound_detection_result.py` do
+  `compound_detection/compound_detection.py` (zmiana nazwy pliku).
+  `CompoundDetectionOptions` zostaje w `dataclasses.py`, a funkcje
+  pomocnicze w `functions.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- Usunąć funkcję `compound_detection_result` z `functions.py` i jej eksport: tylko
+  deleguje do `from_run`, nikt jej nie wywołuje, a zostawiona
+  utworzyłaby cykl importów z nowym modułem klasy.
+- Zaktualizować eksporty `compound_detection/__init__.py` i
+  `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
+  starych nazw) oraz testy: `test_compound_detection.py`,
+  `test_golden.py`. Nie zostawiać aliasów starych nazw.
+- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
+### REF-323 — `segment_inflections` jako metoda klasy `InflectionalSegmentation` (etap 03d)
+
+- [ ] W `src/polmorfex/pipeline/inflectional_segmentation/` zmienić
+  nazwę klasy `InflectionalSegmentationResult` na
+  `InflectionalSegmentation` i zamienić funkcję `segment_inflections` na
+  jej metodę `InflectionalSegmentation.segment`.
+- [ ] Przenieść klasę z `inflectional_segmentation_result.py` do
+  `inflectional_segmentation/inflectional_segmentation.py` (zmiana nazwy
+  pliku). `InflectionalSegmentationOptions` zostaje w `dataclasses.py`,
+  a funkcje pomocnicze w `functions.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- Usunąć funkcję `inflection_result` z `functions.py` i jej eksport: tylko
+  deleguje do `from_run`, nikt jej nie wywołuje, a zostawiona
+  utworzyłaby cykl importów z nowym modułem klasy.
+- REF-183 grupuje pola tej samej klasy; drugie wykonywane z tych zadań
+  ma użyć nazw i plików po pierwszym.
+- Zaktualizować eksporty `inflectional_segmentation/__init__.py` i
+  `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
+  starych nazw) oraz testy: `test_golden.py`,
+  `test_inflectional_segmentation.py`. Nie zostawiać aliasów starych
+  nazw.
+- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
+### REF-324 — `build_morph_inventory` jako metoda klasy `MorphInventory` (etap 04)
+
+- [ ] W `src/polmorfex/pipeline/morph_inventory/` zmienić nazwę klasy
+  `MorphInventoryResult` na `MorphInventory` i zamienić funkcję
+  `build_morph_inventory` na jej metodę `MorphInventory.build`.
+- [ ] Przenieść klasę z `morph_inventory_result.py` do
+  `morph_inventory/morph_inventory.py` (zmiana nazwy pliku).
+  `MorphInventoryOptions` zostaje w `dataclasses.py`.
+- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
+  bo dekorator obsługuje tylko argument `options`, bez `cls`.
+- `morph_inventory/functions.py` zawiera tylko punkt wejścia, więc
+  po przeniesieniu usunąć ten plik.
+- Zaktualizować eksporty `morph_inventory/__init__.py` i
+  `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
+  starych nazw) oraz testy: `test_golden.py`, `test_helpers.py`,
+  `test_morph_inventory.py`, `test_stage_boundaries.py`. Nie zostawiać
+  aliasów starych nazw.
+- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
+  i `SUMMARY.yaml`. Wzorzec: REF-315.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` (w tym `test_golden.py`).
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
