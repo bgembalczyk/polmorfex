@@ -1306,15 +1306,20 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_run_manifest.py`, `test_stage_boundaries.py` i `test_golden.py`.
 
-### REF-263 — dodać `__all__` do `core/io/constants.py`
+### REF-263 — dodać `__all__` do wszystkich modułów `constants.py`
 
-- [ ] Dodać `__all__` w `src/polmorfex/core/io/constants.py` i jawnie
-  wyeksportować wszystkie dziesięć stałych zdefiniowanych w module:
-  `AT_FDCWD`, `COUNT_COLUMNS`, `EMAIL`, `ESCAPE`, `LEMMA_INDEX_SCHEMA`,
-  `PROJECT_SOURCE`, `RENAME_EXCHANGE`, `RENAME_SWAP`,
-  `RUN_MANIFEST_FILENAME` i `SAMPLE_PREFIX`.
-- Zachować alfabetyczną kolejność nazw w `__all__`, bez eksportowania
-  importowanych modułów `re` i `pa`. Zachować wartości stałych.
+- [ ] Dodać lub uzupełnić `__all__` we wszystkich modułach
+  `src/**/constants.py` (rekurencyjnie, również dla `source_modules/`).
+  Każdy moduł ma jawnie eksportować wszystkie zdefiniowane w nim
+  stałe, także stałe z adnotacją typu i nazwą zaczynającą się od `_`.
+- Stan 2026-12-23: 33 moduły, z których tylko
+  `pipeline/runner/constants.py` ma już `__all__` (`STAGES`, celowy
+  reeksport). Pozostałe 32 wymagają dodania listy. Uwzględnić m.in.
+  `_GROUP_FILES` w `pipeline/run_manifest/constants.py` i wszystkie
+  dziesięć stałych `core/io/constants.py`, w tym `LEMMA_INDEX_SCHEMA`.
+- Zachować alfabetyczną kolejność nazw w `__all__`, istniejące celowe
+  reeksporty oraz wartości stałych. Nie eksportować importów używanych
+  wyłącznie do konstrukcji stałych, takich jak moduły `re` i `pa`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
 
