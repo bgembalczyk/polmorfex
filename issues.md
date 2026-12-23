@@ -1306,6 +1306,18 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_run_manifest.py`, `test_stage_boundaries.py` i `test_golden.py`.
 
+### REF-263 — dodać `__all__` do `core/io/constants.py`
+
+- [ ] Dodać `__all__` w `src/polmorfex/core/io/constants.py` i jawnie
+  wyeksportować wszystkie dziesięć stałych zdefiniowanych w module:
+  `AT_FDCWD`, `COUNT_COLUMNS`, `EMAIL`, `ESCAPE`, `LEMMA_INDEX_SCHEMA`,
+  `PROJECT_SOURCE`, `RENAME_EXCHANGE`, `RENAME_SWAP`,
+  `RUN_MANIFEST_FILENAME` i `SAMPLE_PREFIX`.
+- Zachować alfabetyczną kolejność nazw w `__all__`, bez eksportowania
+  importowanych modułów `re` i `pa`. Zachować wartości stałych.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
