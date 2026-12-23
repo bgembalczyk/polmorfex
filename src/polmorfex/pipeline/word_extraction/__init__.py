@@ -12,7 +12,6 @@ from polmorfex.pipeline.word_extraction.constants import (
     KORBA_SEGMENTATION,
     TOKEN,
 )
-from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.pipeline.word_extraction.functions import extract_words
 from polmorfex.pipeline.word_extraction.kaikki import kaikki
 from polmorfex.pipeline.word_extraction.korba import (
@@ -33,6 +32,7 @@ from polmorfex.pipeline.word_extraction.raw_records import (
     read_tsv_records,
 )
 from polmorfex.pipeline.word_extraction.raw_source import RawSource
+from polmorfex.pipeline.word_extraction.record import Record
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.slang import mtg, psych, youth
 from polmorfex.pipeline.word_extraction.wfn import wfn

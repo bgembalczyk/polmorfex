@@ -1,4 +1,4 @@
-"""Data classes of the ``word_extraction`` stage."""
+"""Record of the ``word_extraction`` stage."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any

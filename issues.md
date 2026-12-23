@@ -569,7 +569,7 @@ Analiza (stan `HEAD` `4e2140d`):
 
 ### REF-224 — zmienić nazwę `pipeline/word_extraction/dataclasses.py` na `record.py`
 
-- [ ] Zmienić nazwę pliku
+- [x] Zmienić nazwę pliku
   `src/polmorfex/pipeline/word_extraction/dataclasses.py` na
   `src/polmorfex/pipeline/word_extraction/record.py` i zaktualizować
   importy.

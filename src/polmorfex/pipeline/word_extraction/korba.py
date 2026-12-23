@@ -18,8 +18,8 @@ from polmorfex.pipeline.word_extraction.xml_nodes import (
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.word_extraction.dataclasses import Record
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
+    from polmorfex.pipeline.word_extraction.record import Record
     from polmorfex.pipeline.word_extraction.word_table import WordTable
 
 
