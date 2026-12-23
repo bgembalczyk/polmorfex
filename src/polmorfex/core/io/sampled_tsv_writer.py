@@ -103,8 +103,10 @@ class SampledTsvWriter(SampledLineWriter):
         """Write a row and buffer eligible rows up to the limit."""
         self._emit(
             values,
-            sampled,
-            lambda: self._public_values(sample_values or values, sources),
+            sampled=sampled,
+            public_values=lambda: self._public_values(
+                sample_values or values, sources
+            ),
         )
 
     def write_public(
@@ -120,7 +122,12 @@ class SampledTsvWriter(SampledLineWriter):
         ``key`` is the word that orders the sample when it is cut; by
         default the leading ``key_columns`` of the row.
         """
-        self._emit(values, sampled, lambda: public, key)
+        self._emit(
+            values,
+            sampled=sampled,
+            public_values=lambda: public,
+            key=key,
+        )
 
     def write_raw_public(
         self,
@@ -141,7 +148,8 @@ class SampledTsvWriter(SampledLineWriter):
     def _emit(
         self,
         values: tuple[str, ...],
-        sampled: bool,  # noqa: FBT001
+        *,
+        sampled: bool,
         public_values: Callable[[], list[str] | None],
         key: str | None = None,
     ) -> None:

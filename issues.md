@@ -1118,12 +1118,15 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-250 — `FBT001`: parametry logiczne tylko nazwane
 
-- [ ] Usunąć `# noqa: FBT001` z `src/polmorfex/core/io/sampled_tsv_writer.py`
+- [x] Usunąć `# noqa: FBT001` z `src/polmorfex/core/io/sampled_tsv_writer.py`
   (parametr `sampled`) i `tests/test_golden.py` (parametr `compressed`):
   uczynić parametr logiczny tylko nazwanym (`*,`) i poprawić wszystkie
   wywołania. W teście `parametrize` nie zmienia się — sprawdzić, że
   nazwy w `parametrize` pasują.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+  Wykonane 2026-12-23: `sampled` w `_emit` i `compressed` w
+  `test_stage_outputs_match_golden_hashes` tylko nazwane, dwa wywołania
+  `_emit` poprawione; ruff, mypy i pytest (534 testy) bez błędów.
 
 ### REF-251 — `ANN401` w `nested_columns.py` i `type: ignore` w tym module
 
