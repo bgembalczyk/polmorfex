@@ -26,15 +26,17 @@ if TYPE_CHECKING:
     )
 from polmorfex.pipeline.morph_inventory.dataclasses import (
     MorphInventoryOptions,
-    MorphInventoryResult,
-    UpstreamContext,
 )
 from polmorfex.pipeline.morph_inventory.digests import (
     upstream_digests,
 )
+from polmorfex.pipeline.morph_inventory.morph_inventory_result import (
+    MorphInventoryResult,
+)
 from polmorfex.pipeline.morph_inventory.streaming import (
     stream_word_morphs,
 )
+from polmorfex.pipeline.morph_inventory.upstream_context import UpstreamContext
 
 
 @atomic_stage(MorphInventoryOptions)

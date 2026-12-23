@@ -731,7 +731,7 @@ Analiza (stan `HEAD` `92b05e0`):
 
 ### REF-232 — wydzielić `InflSegRow`, `MorphInventoryResult` i `UpstreamContext` z `morph_inventory/dataclasses.py`
 
-- [ ] Przenieść każdą z klas z
+- [x] Przenieść każdą z klas z
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py` do osobnego
   modułu w tym samym pakiecie: `infl_seg_row.py`,
   `morph_inventory_result.py` i `upstream_context.py`. Czwartą klasę,
@@ -758,7 +758,7 @@ Analiza (stan `HEAD` `957997b`):
 
 ### REF-233 — wydzielić `TypedSpan`, `DerivationalSplits` i `DerivPosIndex` z `morph_stats/dataclasses.py`
 
-- [ ] Przenieść każdą z klas z
+- [x] Przenieść każdą z klas z
   `src/polmorfex/pipeline/morph_stats/dataclasses.py` do osobnego modułu
   w tym samym pakiecie: `typed_span.py`, `derivational_splits.py`
   i `deriv_pos_index.py`. Pozostałe 12 klas z tego pliku

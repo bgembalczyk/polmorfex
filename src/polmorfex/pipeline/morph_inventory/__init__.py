@@ -6,10 +6,7 @@ from polmorfex.pipeline.morph_inventory.constants import (
     WORD_MORPHS_COLUMNS,
 )
 from polmorfex.pipeline.morph_inventory.dataclasses import (
-    InflSegRow,
     MorphInventoryOptions,
-    MorphInventoryResult,
-    UpstreamContext,
 )
 from polmorfex.pipeline.morph_inventory.digests import (
     upstream_digests,
@@ -17,6 +14,7 @@ from polmorfex.pipeline.morph_inventory.digests import (
 from polmorfex.pipeline.morph_inventory.functions import (
     build_morph_inventory,
 )
+from polmorfex.pipeline.morph_inventory.infl_seg_row import InflSegRow
 from polmorfex.pipeline.morph_inventory.loading import (
     clean_tags,
     find_seen_deriv_in_infl,
@@ -26,11 +24,15 @@ from polmorfex.pipeline.morph_inventory.loading import (
     load_identity_meta,
     read_split_map,
 )
+from polmorfex.pipeline.morph_inventory.morph_inventory_result import (
+    MorphInventoryResult,
+)
 from polmorfex.pipeline.morph_inventory.streaming import (
     iter_merged_word_records,
     merge_word_streams,
     stream_word_morphs,
 )
+from polmorfex.pipeline.morph_inventory.upstream_context import UpstreamContext
 
 __all__ = [
     "EMPTY_ID",

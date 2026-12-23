@@ -27,6 +27,8 @@ if TYPE_CHECKING:
 
     from polmorfex.pipeline.morph_inventory.dataclasses import (
         MorphInventoryOptions,
+    )
+    from polmorfex.pipeline.morph_inventory.upstream_context import (
         UpstreamContext,
     )
     from polmorfex.pipeline.types import (
