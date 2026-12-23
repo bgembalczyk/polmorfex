@@ -632,7 +632,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_run_manifest.py`, `test_stage_boundaries.py` i `test_golden.py`.
 
-### REF-298 — dodać `__all__` do wszystkich modułów `constants.py`
+### REF-298 — dodać `__all__` do modułów `constants.py` i `core/paths.py`
 
 - [ ] Dodać lub uzupełnić `__all__` we wszystkich modułach
   `src/**/constants.py` (rekurencyjnie, również dla `source_modules/`).
@@ -643,6 +643,9 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   reeksport). Pozostałe 32 wymagają dodania listy. Uwzględnić m.in.
   `_GROUP_FILES` w `pipeline/run_manifest/constants.py` i wszystkie
   dziesięć stałych `core/io/constants.py`, w tym `LEMMA_INDEX_SCHEMA`.
+- [ ] Dodać `__all__` także do `src/polmorfex/core/paths.py`
+  (polecenie użytkownika 2026-12-23): wszystkie 48 zdefiniowane tam
+  stałe, bez importowanego `Path`.
 - Zachować alfabetyczną kolejność nazw w `__all__`, istniejące celowe
   reeksporty oraz wartości stałych. Nie eksportować importów używanych
   wyłącznie do konstrukcji stałych, takich jak moduły `re` i `pa`.
