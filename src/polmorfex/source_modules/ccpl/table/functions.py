@@ -231,7 +231,8 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
     still not well-formed, or says what the columns would not keep, is
     only known by its ``orth``, if it has one.
     """
-    # Local import: tokens imports check from this module.
+    # Local import breaks the cycle: tokens imports check
+    # from this module at module level.
     from polmorfex.source_modules.ccpl.table.tokens import (  # noqa: PLC0415
         split_token,
     )
@@ -316,7 +317,8 @@ def split_record(cells: Row) -> Row:
     ``ns`` lists, for each ``ns`` element, the number (from 0) of the
     token it follows, or -1 if it comes first.
     """
-    # Local import: tokens imports check from this module.
+    # Local import breaks the cycle: tokens imports check
+    # from this module at module level.
     from polmorfex.source_modules.ccpl.table.tokens import (  # noqa: PLC0415
         blank,
         split_token,

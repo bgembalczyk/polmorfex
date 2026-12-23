@@ -1044,7 +1044,7 @@ src tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-246 — usunąć `noqa: PLC0415` z `functions.py`
 
-- [ ] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/source_modules/ccpl/table/functions.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
@@ -1053,6 +1053,17 @@ src tests`, `pytest` (534 testy) — bez błędów.
   komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
   pozostawione importy.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: przeniesienie importów na poziom modułu powoduje cykl
+(`tokens.py` importuje `check` z `functions.py` na poziomie modułu — każda
+kolejność bezpośredniego importu kończy się `ImportError: cannot import
+name 'check' from partially initialized module ...`, zweryfikowane
+empirycznie), więc zgodnie z punktem wyżej pozostawiono lokalne importy
+`split_token` (w `recover_token`) oraz `blank, split_token` (w
+`split_record`) z `polmorfex.source_modules.ccpl.table.tokens` z `# noqa:
+PLC0415`, a komentarze nad nimi wskazują moduł tworzący cykl. Bramki:
+`ruff check`, `ruff format`, `mypy --strict src tests`, `pytest` (534
+testy) — bez błędów.
 
 ### REF-247 — usunąć `noqa: PLC0415` z `test_core.py`
 
