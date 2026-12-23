@@ -666,7 +666,7 @@ Analiza (stan `HEAD` `8ca887e`):
 
 ### REF-229 — przenieść `Chain` do `compound_detection/types.py`
 
-- [ ] Przenieść alias typu `Chain` z
+- [x] Przenieść alias typu `Chain` z
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`
   do nowego modułu `src/polmorfex/pipeline/compound_detection/types.py`.
 

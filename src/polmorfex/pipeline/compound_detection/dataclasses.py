@@ -15,10 +15,6 @@ from polmorfex.pipeline.compound_detection.chain_config import ChainConfig
 if TYPE_CHECKING:
     from pathlib import Path
 
-# Local type aliases to avoid circular imports
-if TYPE_CHECKING:
-    Chain = tuple[int, int, tuple[str, ...]]  # start, end, chain parts
-
 
 def build_chain_configs(
     word_stems: frozenset[str],

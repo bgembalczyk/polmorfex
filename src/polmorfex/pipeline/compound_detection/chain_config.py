@@ -8,7 +8,8 @@ from polmorfex.pipeline.compound_detection.chains import pick_longer
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.compound_detection.boundaries import Boundaries
-    from polmorfex.pipeline.types import Chain, MorphSplits
+    from polmorfex.pipeline.compound_detection.types import Chain
+    from polmorfex.pipeline.types import MorphSplits
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,13 +1,14 @@
 """Helpers for picking interfix chains in ``compound_detection``.
 
-Leaf module without intra-package imports, so ``dataclasses.py`` and
-``functions.py`` can use it without creating cycles.
+Leaf module whose only intra-package import is the import-free
+``types`` module, so ``dataclasses.py`` and ``functions.py`` can use
+it without creating cycles.
 """
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Chain
+    from polmorfex.pipeline.compound_detection.types import Chain
 
 
 def pick_longer(best: Chain | None, candidate: Chain) -> Chain:

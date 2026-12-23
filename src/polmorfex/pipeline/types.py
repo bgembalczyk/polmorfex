@@ -17,8 +17,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.word_extraction.word_table import WordTable
     from polmorfex.readers import Entry
 
-type Chain = tuple[int, int, tuple[str, ...]]  # start, end, stems+interfixes
-
 
 type ParentRel = tuple[str, str, str]  # base_lemma, morpheme, affix_type
 

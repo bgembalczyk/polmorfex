@@ -29,8 +29,9 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.compound_detection.compound_rows import (
         CompoundRows,
     )
+    from polmorfex.pipeline.compound_detection.types import Chain
     from polmorfex.pipeline.compound_detection.word_index import WordIndex
-    from polmorfex.pipeline.types import Chain, MorphSplits, ParentRel
+    from polmorfex.pipeline.types import MorphSplits, ParentRel
 from polmorfex.pipeline.compound_detection.compound_detection_result import (
     CompoundDetectionResult,
 )
