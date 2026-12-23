@@ -1162,7 +1162,7 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-254 — `PLR0913`/`PLR0917`: obiekt parametrów dla `collect_senses` (plWordNet)
 
-- [ ] Usunąć `# noqa: PLR0913,PLR0917` z `collect_senses` w
+- [x] Usunąć `# noqa: PLR0913,PLR0917` z `collect_senses` w
   `src/polmorfex/source_modules/plwordnet/normalizer.py`: pogrupować
   parametry w `@dataclass(frozen=True, slots=True)` (osobny moduł w
   pakiecie `plwordnet`) i poprawić wywołania.

@@ -27,6 +27,7 @@ from polmorfex.source_modules.plwordnet.functions import (
     plwn_sense_relation,
 )
 from polmorfex.source_modules.plwordnet.named_tuples import Collected
+from polmorfex.source_modules.plwordnet.sense_params import SenseParams
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
@@ -62,33 +63,24 @@ def relation_of(
     )
 
 
-def collect_senses(  # noqa: PLR0913,PLR0917
-    elem: ET.Element,
-    word: str,
-    written: str,
-    origin: Row,
-    sense_word: dict[str, str],
-    sense_text: dict[str, str],
-    sense_rels: list[SenseRelation],
-    synset_words: dict[str, list[str]],
-    synset_origins: dict[str, Row],
-) -> tuple[list[Sense], bool]:
+def collect_senses(params: SenseParams) -> tuple[list[Sense], bool]:
     """Collect the senses and relations of one ``LexicalEntry``.
 
     Fill the sense collectors given and return the senses of the
     entry together with whether any relation is diminutive.
     """
+    word = params.word
     diminutive = False
     senses: list[Sense] = []
-    for number, sense in enumerate(elem.findall("Sense"), start=1):
+    for number, sense in enumerate(params.elem.findall("Sense"), start=1):
         sid = sense.attrib["id"]
         synset = sense.attrib["synset"]
-        sense_text[sid] = written
+        params.sense_text[sid] = params.written
         if word:
-            sense_word[sid] = word
-            synset_words.setdefault(synset, []).append(word)
-        synset_origins.setdefault(
-            synset, {**origin, "source_field": "Sense.synset"}
+            params.sense_word[sid] = word
+            params.synset_words.setdefault(synset, []).append(word)
+        params.synset_origins.setdefault(
+            synset, {**params.origin, "source_field": "Sense.synset"}
         )
         senses.append(
             Sense(
@@ -102,13 +94,16 @@ def collect_senses(  # noqa: PLR0913,PLR0917
         )
         for rel in sense.findall("SenseRelation"):
             diminutive |= rel.attrib.get("relType") == "diminutive"
-            sense_rels.append(
+            params.sense_rels.append(
                 (
                     sid,
                     rel.attrib["target"],
                     rel,
                     plwn_sense_relation(rel),
-                    {**origin, "source_field": "Sense.SenseRelation"},
+                    {
+                        **params.origin,
+                        "source_field": "Sense.SenseRelation",
+                    },
                 )
             )
     return senses, diminutive
@@ -193,15 +188,17 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
         # Stage 00b does not keep the tag of the root element.
         elem = element({"tag": "LexicalEntry", **json.loads(first["entry"])})
         senses, diminutive = collect_senses(
-            elem,
-            word,
-            written,
-            origin,
-            sense_word,
-            sense_text,
-            sense_rels,
-            synset_words,
-            synset_origins,
+            SenseParams(
+                elem,
+                word,
+                written,
+                origin,
+                sense_word,
+                sense_text,
+                sense_rels,
+                synset_words,
+                synset_origins,
+            )
         )
         register_synsets(group_rows, synsets)
         yield entry_of(first, word, written, senses, diminutive=diminutive)
