@@ -886,9 +886,17 @@ tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-238 — usunąć `noqa: PLC0415` z `inflection_inputs.py`
 
-- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/inflectional_segmentation/inflection_inputs.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+  - Wykonane (2026-12-23): przeniesienie importu na poziom modułu
+    powoduje import cykliczny (`functions.py` importuje `InflectionInputs`
+    z tego modułu na poziomie modułu), więc zgodnie z zapasową ścieżką
+    zadania pozostawiono ten jeden import lokalny z `noqa: PLC0415`
+    (`group_paradigms`, `load_active_deriv_words`, `load_identity_forms`,
+    `load_tagged_pairs_with_meta`) i doprecyzowano komentarz nad nim, że
+    cykl tworzy `functions.py`. Bramki: ruff, mypy --strict, pytest
+    (534 passed).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
   `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
   hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
