@@ -18,7 +18,7 @@ from polmorfex.sources.source_error import SourceError
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.sources.dataclasses import SourceFile
+    from polmorfex.sources.source_file import SourceFile
 
 
 def compute_sha256(file_path: Path) -> str:

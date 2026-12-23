@@ -15,17 +15,17 @@ the ``-o-`` interfix, including Stage 03b combining stems before ``-o``)
 and ``deferred/compounds_other.tsv`` (all remaining interfixes).
 """
 
+from polmorfex.pipeline.compound_detection.boundaries import Boundaries
+from polmorfex.pipeline.compound_detection.boundary_acc import BoundaryAcc
+from polmorfex.pipeline.compound_detection.chain_config import ChainConfig
 from polmorfex.pipeline.compound_detection.chains import pick_longer
-from polmorfex.pipeline.compound_detection.dataclasses import (
-    Boundaries,
-    BoundaryAcc,
-    ChainConfig,
-    CompoundDetectionOptions,
+from polmorfex.pipeline.compound_detection.compound_detection_result import (
     CompoundDetectionResult,
-    CompoundPaths,
-    CompoundRows,
-    MorphologyData,
-    WordIndex,
+)
+from polmorfex.pipeline.compound_detection.compound_paths import CompoundPaths
+from polmorfex.pipeline.compound_detection.compound_rows import CompoundRows
+from polmorfex.pipeline.compound_detection.dataclasses import (
+    CompoundDetectionOptions,
 )
 from polmorfex.pipeline.compound_detection.functions import (
     compound_detection_result,
@@ -38,6 +38,10 @@ from polmorfex.pipeline.compound_detection.functions import (
     read_prefix_suffix_splits,
     read_splits,
 )
+from polmorfex.pipeline.compound_detection.morphology_data import (
+    MorphologyData,
+)
+from polmorfex.pipeline.compound_detection.word_index import WordIndex
 
 __all__ = [
     "Boundaries",

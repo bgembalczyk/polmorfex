@@ -33,11 +33,9 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.morph_stats.dataclasses import (
-        BaseMorphStats,
-        DerivPosIndex,
-        RoleStats,
-    )
+    from polmorfex.pipeline.morph_stats.base_morph_stats import BaseMorphStats
+    from polmorfex.pipeline.morph_stats.deriv_pos_index import DerivPosIndex
+    from polmorfex.pipeline.morph_stats.role_stats import RoleStats
 
 
 class MorphTableWriter:

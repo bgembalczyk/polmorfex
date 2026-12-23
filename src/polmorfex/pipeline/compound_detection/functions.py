@@ -23,18 +23,25 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.types import Chain, MorphSplits, ParentRel
-from polmorfex.pipeline.compound_detection.dataclasses import (
-    Boundaries,
-    BoundaryAcc,
-    ChainConfig,
-    CompoundDetectionOptions,
+    from polmorfex.pipeline.compound_detection.boundaries import Boundaries
+    from polmorfex.pipeline.compound_detection.boundary_acc import BoundaryAcc
+    from polmorfex.pipeline.compound_detection.chain_config import ChainConfig
+    from polmorfex.pipeline.compound_detection.compound_rows import (
+        CompoundRows,
+    )
+    from polmorfex.pipeline.compound_detection.types import Chain
+    from polmorfex.pipeline.compound_detection.word_index import WordIndex
+    from polmorfex.pipeline.types import MorphSplits, ParentRel
+from polmorfex.pipeline.compound_detection.compound_detection_result import (
     CompoundDetectionResult,
-    CompoundPaths,
-    CompoundRows,
-    MorphologyData,
-    WordIndex,
+)
+from polmorfex.pipeline.compound_detection.compound_paths import CompoundPaths
+from polmorfex.pipeline.compound_detection.dataclasses import (
+    CompoundDetectionOptions,
     build_chain_configs,
+)
+from polmorfex.pipeline.compound_detection.morphology_data import (
+    MorphologyData,
 )
 
 

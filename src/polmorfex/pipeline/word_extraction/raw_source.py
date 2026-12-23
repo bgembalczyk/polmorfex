@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.word_extraction.dataclasses import Record
 from polmorfex.pipeline.word_extraction.raw_records import native_columns
+from polmorfex.pipeline.word_extraction.record import Record
 from polmorfex.readers import READERS_BY_ID
 
 if TYPE_CHECKING:

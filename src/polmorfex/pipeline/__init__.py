@@ -10,6 +10,7 @@ from polmorfex.pipeline.compound_detection import (
     CompoundDetectionResult,
     detect_compounds,
 )
+from polmorfex.pipeline.compound_detection.types import Chain
 from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationOptions,
     DerivationalSegmentationResult,
@@ -47,7 +48,6 @@ from polmorfex.pipeline.source_registry import (
     bindings_with,
     validate_source_registry,
 )
-from polmorfex.pipeline.types import Chain
 from polmorfex.pipeline.word_relations import (
     WordRelationsOptions,
     WordRelationsResult,

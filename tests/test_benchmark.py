@@ -10,7 +10,7 @@ from polmorfex.pipeline.benchmark import (
     run_benchmark,
     write_benchmark_report,
 )
-from tests.test_base_lemmas_and_relations import create_fixture_sources
+from tests.test_helpers import create_fixture_sources
 
 if TYPE_CHECKING:
     from pathlib import Path

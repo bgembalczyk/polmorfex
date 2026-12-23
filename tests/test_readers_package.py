@@ -13,8 +13,12 @@ from polmorfex.readers import (
     Reader,
 )
 from polmorfex.sources import discover_manifests
-from tests.test_base_lemmas_and_relations import create_fixture_sources
-from tests.test_helpers import SOURCES_DIR, get_reader, reader_inputs
+from tests.test_helpers import (
+    SOURCES_DIR,
+    create_fixture_sources,
+    get_reader,
+    reader_inputs,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path

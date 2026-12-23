@@ -30,8 +30,7 @@ from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.pipeline.words.functions import record_batch
 from polmorfex.readers import Entry, PolishWfnReader
 from polmorfex.readers.base.entry import Analysis, Feature
-from tests.test_base_lemmas_and_relations import write_manifest
-from tests.test_helpers import get_reader
+from tests.test_helpers import get_reader, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path

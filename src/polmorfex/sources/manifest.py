@@ -4,8 +4,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from polmorfex.sources.constants import REFERENCE_STEMS, SHA256_RE
-from polmorfex.sources.dataclasses import SourceFile, SourceManifest
 from polmorfex.sources.source_error import SourceError
+from polmorfex.sources.source_file import SourceFile
+from polmorfex.sources.source_manifest import SourceManifest
 
 if TYPE_CHECKING:
     from polmorfex.sources.types import StorageMode

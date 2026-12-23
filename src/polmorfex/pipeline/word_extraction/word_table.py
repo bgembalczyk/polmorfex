@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.pipeline.word_extraction.dataclasses import Record
+    from polmorfex.pipeline.word_extraction.record import Record
 
 
 class WordTable:

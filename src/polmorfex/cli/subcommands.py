@@ -28,8 +28,8 @@ from polmorfex.cli.commands import (
     cmd_word_relations,
     cmd_words,
 )
-from polmorfex.cli.constants import PATHS_NOTE
 from polmorfex.cli.types import positive_int
+from polmorfex.constants import PATHS_NOTE
 from polmorfex.core.paths import (
     DEFAULT_BASE_LEMMAS_DIR,
     DEFAULT_COMPOUNDS_DIR,

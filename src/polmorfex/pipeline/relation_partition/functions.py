@@ -13,10 +13,6 @@ from polmorfex.pipeline.constants import (
     LEMMA_POS_FLAGS,
     NON_DICT_SOURCES,
 )
-from polmorfex.pipeline.relation_partition.dataclasses import (
-    PartitionedRelations,
-    QualifiedSplit,
-)
 from polmorfex.pipeline.relation_partition.named_tuples import (
     ContemporaryInflSplit,
     DeferredRow,
@@ -28,6 +24,12 @@ from polmorfex.pipeline.relation_partition.named_tuples import (
     ParticipleChainResolution,
     ProperNameSplit,
     SourceConflictResolution,
+)
+from polmorfex.pipeline.relation_partition.partitioned_relations import (
+    PartitionedRelations,
+)
+from polmorfex.pipeline.relation_partition.qualified_split import (
+    QualifiedSplit,
 )
 from polmorfex.readers import InflectionMeta
 

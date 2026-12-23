@@ -33,7 +33,6 @@ from polmorfex.pipeline.word_extraction import (
     extract_words,
     read_raw_records,
 )
-from tests.test_base_lemmas_and_relations import write_manifest
 from tests.test_helpers import (
     DC,
     ENTRY,
@@ -47,6 +46,7 @@ from tests.test_helpers import (
     korba_cells,
     unisegments_cells,
     uw_cells,
+    write_manifest,
 )
 
 if TYPE_CHECKING:

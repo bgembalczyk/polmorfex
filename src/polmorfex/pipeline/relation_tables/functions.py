@@ -36,8 +36,10 @@ if TYPE_CHECKING:
         DerivMeta,
         PartitionedRelations,
     )
-    from polmorfex.pipeline.relation_tables.data_classes import (
+    from polmorfex.pipeline.relation_tables.pair_annotations import (
         PairAnnotations,
+    )
+    from polmorfex.pipeline.relation_tables.written_relation_tables import (
         WrittenRelationTables,
     )
     from polmorfex.pipeline.relations import Relations

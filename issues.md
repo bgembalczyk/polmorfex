@@ -459,7 +459,7 @@ Analiza (stan `HEAD` po `cb726d8`):
 
 ### REF-222 — wydzielić pomocniki (stałe, klasy, funkcje niebędące testami) z 27 plików `tests/` do `tests/helpers.py`
 
-- [ ] Wydzielić wszystkie pomocniki (stałe, klasy i funkcje niebędące
+- [x] Wydzielić wszystkie pomocniki (stałe, klasy i funkcje niebędące
   testami `test_*`) z poniższych 27 plików testowych do `tests/helpers.py`
   (ewentualnie pakietu `tests/helpers/`, jeśli jeden plik okaże się zbyt
   duży):
@@ -501,9 +501,11 @@ Analiza (stan `HEAD` po `cb726d8`):
   `pytest` oraz pełny `pre-commit run --all-files` (w tym kontrola
   `python tests naming`).
 
+Uwaga (wykonanie): moduł pomocniczy to tests/test_helpers.py zamiast tests/helpers.py, bo hook name-tests-test wymaga nazw test_*.py w tests/ (konfiguracji nie zmieniano).
+
 ### REF-223 — wydzielić klasy z metodami z 11 plików `dataclasses.py` / `data_classes.py` do osobnych modułów
 
-- [ ] Wydzielić wskazane klasy (wszystkie klasy z metodami, po jednej
+- [x] Wydzielić wskazane klasy (wszystkie klasy z metodami, po jednej
   klasie na plik `snake_case.py` w ramach tego samego pakietu, z zachowaniem
   re-eksportów w `__init__.py` i zaktualizowaniem importów) z poniższych
   11 plików:
@@ -567,7 +569,7 @@ Analiza (stan `HEAD` `4e2140d`):
 
 ### REF-224 — zmienić nazwę `pipeline/word_extraction/dataclasses.py` na `record.py`
 
-- [ ] Zmienić nazwę pliku
+- [x] Zmienić nazwę pliku
   `src/polmorfex/pipeline/word_extraction/dataclasses.py` na
   `src/polmorfex/pipeline/word_extraction/record.py` i zaktualizować
   importy.
@@ -588,7 +590,7 @@ Analiza (stan `HEAD` `4e2140d`):
 
 ### REF-225 — przenieść `PATHS_NOTE` z `cli/constants.py` do `polmorfex/constants.py`
 
-- [ ] Przenieść stałą `PATHS_NOTE` z
+- [x] Przenieść stałą `PATHS_NOTE` z
   `src/polmorfex/cli/constants.py` do `src/polmorfex/constants.py`
   i zaktualizować importy.
 
@@ -605,9 +607,13 @@ Analiza (stan `HEAD` `4d91466`):
 
 ### REF-226 — przenieść `YAML_DUMPER` z `core/io/functions.py` do `core/io/types.py`
 
-- [ ] Przenieść definicję `YAML_DUMPER` z
+- [x] Przenieść definicję `YAML_DUMPER` z
   `src/polmorfex/core/io/functions.py` do nowego modułu
   `src/polmorfex/core/io/types.py`.
+  - Wykonane (2026-12-23): `YAML_DUMPER` przeniesiony do nowego
+    `core/io/types.py` z zachowaniem adnotacji i mechanizmu wyboru klasy;
+    `functions.py` importuje stałą z nowego modułu (import `yaml`
+    pozostaje). Bramki: ruff, mypy --strict, pytest (547 passed).
 
 Analiza (stan `HEAD` `ed5d9d0`):
 
@@ -622,7 +628,7 @@ Analiza (stan `HEAD` `ed5d9d0`):
 
 ### REF-227 — przenieść `LEMMA_INDEX_SCHEMA` z `core/io/functions.py` do `core/io/constants.py`
 
-- [ ] Przenieść definicję `LEMMA_INDEX_SCHEMA` z
+- [x] Przenieść definicję `LEMMA_INDEX_SCHEMA` z
   `src/polmorfex/core/io/functions.py` do
   `src/polmorfex/core/io/constants.py`.
 
@@ -639,7 +645,7 @@ Analiza (stan `HEAD` `ed5d9d0`):
 
 ### REF-228 — przenieść `HELD_ROOTS` i `FINALIZER` z `core/io/constants.py` do `core/io/types.py`
 
-- [ ] Przenieść zmienne kontekstowe `HELD_ROOTS` i `FINALIZER` z
+- [x] Przenieść zmienne kontekstowe `HELD_ROOTS` i `FINALIZER` z
   `src/polmorfex/core/io/constants.py` do
   `src/polmorfex/core/io/types.py` (moduł przewidziany w REF-226).
 
@@ -660,7 +666,7 @@ Analiza (stan `HEAD` `8ca887e`):
 
 ### REF-229 — przenieść `Chain` do `compound_detection/types.py`
 
-- [ ] Przenieść alias typu `Chain` z
+- [x] Przenieść alias typu `Chain` z
   `src/polmorfex/pipeline/compound_detection/dataclasses.py`
   do nowego modułu `src/polmorfex/pipeline/compound_detection/types.py`.
 
@@ -680,7 +686,7 @@ Analiza (stan `HEAD` `ddb7efc`):
 
 ### REF-230 — `lifted_tables/__init__.py` bez importów spoza pakietu
 
-- [ ] Usunąć importy i odpowiadające im wpisy w `__all__` pochodzące
+- [x] Usunąć importy i odpowiadające im wpisy w `__all__` pochodzące
   spoza `src/polmorfex/pipeline/lifted_tables/` z pliku
   `src/polmorfex/pipeline/lifted_tables/__init__.py`.
 
@@ -695,7 +701,7 @@ Analiza (stan `HEAD` `169bccc`):
 
 ### REF-231 — uprościć typy wyników `load_deriv_meta` i `load_derivations_compounds_and_masks`
 
-- [ ] Zastąpić złożone, nienazwane krotki zwracane przez
+- [x] Zastąpić złożone, nienazwane krotki zwracane przez
   `load_deriv_meta` i `load_derivations_compounds_and_masks` w
   `src/polmorfex/pipeline/morph_inventory/loading.py` czytelnymi
   nazwanymi typami wyników.
@@ -729,7 +735,7 @@ Analiza (stan `HEAD` `92b05e0`):
 
 ### REF-232 — wydzielić `InflSegRow`, `MorphInventoryResult` i `UpstreamContext` z `morph_inventory/dataclasses.py`
 
-- [ ] Przenieść każdą z klas z
+- [x] Przenieść każdą z klas z
   `src/polmorfex/pipeline/morph_inventory/dataclasses.py` do osobnego
   modułu w tym samym pakiecie: `infl_seg_row.py`,
   `morph_inventory_result.py` i `upstream_context.py`. Czwartą klasę,
@@ -756,7 +762,7 @@ Analiza (stan `HEAD` `957997b`):
 
 ### REF-233 — wydzielić `TypedSpan`, `DerivationalSplits` i `DerivPosIndex` z `morph_stats/dataclasses.py`
 
-- [ ] Przenieść każdą z klas z
+- [x] Przenieść każdą z klas z
   `src/polmorfex/pipeline/morph_stats/dataclasses.py` do osobnego modułu
   w tym samym pakiecie: `typed_span.py`, `derivational_splits.py`
   i `deriv_pos_index.py`. Pozostałe 12 klas z tego pliku

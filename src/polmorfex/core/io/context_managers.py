@@ -10,12 +10,11 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.io.constants import (
     AT_FDCWD,
-    FINALIZER,
-    HELD_ROOTS,
     RENAME_EXCHANGE,
     RENAME_SWAP,
     RUN_MANIFEST_FILENAME,
 )
+from polmorfex.core.io.types import FINALIZER, HELD_ROOTS
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator

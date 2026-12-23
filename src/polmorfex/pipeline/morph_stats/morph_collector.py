@@ -2,23 +2,19 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.morph_stats.dataclasses import (
-    CoverageCounters,
-    RoleStats,
-)
+from polmorfex.pipeline.morph_stats.coverage_counters import CoverageCounters
 from polmorfex.pipeline.morph_stats.morph_recorder import MorphRecorder
 from polmorfex.pipeline.morph_stats.morph_table_writer import (
     MorphTableWriter,
 )
+from polmorfex.pipeline.morph_stats.role_stats import RoleStats
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.pipeline.morph_stats.dataclasses import (
-        DerivPosIndex,
-        WordRecord,
-        WrittenMorphTables,
-    )
+    from polmorfex.pipeline.morph_stats.dataclasses import WrittenMorphTables
+    from polmorfex.pipeline.morph_stats.deriv_pos_index import DerivPosIndex
+    from polmorfex.pipeline.morph_stats.word_record import WordRecord
 
 
 class MorphCollector:

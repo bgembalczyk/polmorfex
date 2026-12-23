@@ -11,8 +11,8 @@ from polmorfex.pipeline.word_extraction.native import native_names
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.word_extraction.dataclasses import Record
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
+    from polmorfex.pipeline.word_extraction.record import Record
     from polmorfex.pipeline.word_extraction.word_table import WordTable
 
 # Native list fields that explicitly name words. Other nested data

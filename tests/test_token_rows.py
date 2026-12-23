@@ -27,15 +27,16 @@ from polmorfex.pipeline.word_extraction import (
     extract_words,
     read_raw_records,
 )
-from tests.test_base_lemmas_and_relations import write_manifest
 from tests.test_helpers import (
     NKJP_COLUMNS,
     ccpl_record,
     error_record,
+    export_nkjp,
     extract,
     sentence,
     token,
     write_ccpl,
+    write_manifest,
     write_nkjp,
 )
 
@@ -122,46 +123,6 @@ def test_the_summary_describes_the_rows() -> None:
     )
     assert described["token_rows"]["numbered"] is False
     assert TokenRows.from_summary({}) is None
-
-
-def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
-    """Run Stage 00b over two NKJP1M sentences."""
-    sentences = [
-        {
-            "cposes": ["N", "V"],
-            "lemmas": ["kot", "spać"],
-            "nps": [False, True],
-            "poses": ["subst", "fin"],
-            "tags": ["subst:sg:nom:m1", "fin:sg:ter:imperf"],
-            "tokens": ["Kot", "śpi"],
-            "split": "train",
-            "dataset": "nkjp1m",
-        },
-        {
-            "cposes": ["N"],
-            "lemmas": ["pies"],
-            "nps": [False],
-            "poses": ["subst"],
-            "tags": ["subst:sg:nom:m1"],
-            "tokens": ["Pies"],
-            "split": "test",
-            "dataset": "nkjp1m",
-        },
-    ]
-    sources = tmp_path / "sources"
-    write_manifest(sources / "lexical" / "nkjp1m", ["a.jsonl"], "git")
-    write_nkjp(tmp_path / "raw", sentences)
-    result = export_source_words(
-        SourceWordsOptions(
-            raw_dir=tmp_path / "raw",
-            sources_dir=sources,
-            output_dir=tmp_path / "words",
-            sources=("nkjp1m",),
-        )
-    )
-    directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
-    return directory, summary["tables"]["nkjp1m"]
 
 
 def test_export_writes_a_row_for_each_nkjp1m_token(tmp_path: Path) -> None:

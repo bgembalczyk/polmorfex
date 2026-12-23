@@ -10,8 +10,13 @@ import yaml
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME, SAMPLE_PREFIX
+from polmorfex.core.io.constants import (
+    LEMMA_INDEX_SCHEMA,
+    RUN_MANIFEST_FILENAME,
+    SAMPLE_PREFIX,
+)
 from polmorfex.core.io.table_info import TableInfo
+from polmorfex.core.io.types import YAML_DUMPER
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
     ALL_SOURCES,
@@ -19,10 +24,6 @@ from polmorfex.core.source_flags import (
     mask_from_csv,
 )
 from polmorfex.sources import compute_sha256
-
-YAML_DUMPER: type[yaml.CSafeDumper | yaml.SafeDumper] = getattr(
-    yaml, "CSafeDumper", yaml.SafeDumper
-)
 
 if TYPE_CHECKING:
     from collections.abc import (
@@ -269,15 +270,6 @@ def read_key_value_map(
     keys = cast("list[str]", table.column(key_column).to_pylist())
     values = cast("list[str]", table.column(value_column).to_pylist())
     return dict(zip(keys, values, strict=True))
-
-
-LEMMA_INDEX_SCHEMA = pa.schema(
-    [
-        pa.field("lemma", pa.string(), nullable=False),
-        pa.field("lemma_mask", pa.int64(), nullable=False),
-        pa.field("homonyms", pa.string(), nullable=False),
-    ]
-)
 
 
 def write_lemma_index(

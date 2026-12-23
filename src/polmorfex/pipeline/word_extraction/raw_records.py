@@ -78,7 +78,7 @@ from polmorfex.pipeline.singleton_lists import (
 )
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.cells import json_text
-from polmorfex.pipeline.word_extraction.dataclasses import Record
+from polmorfex.pipeline.word_extraction.record import Record
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

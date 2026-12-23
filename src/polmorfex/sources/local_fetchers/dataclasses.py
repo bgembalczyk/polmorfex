@@ -7,7 +7,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
 
-    from polmorfex.sources.dataclasses import SourceFile, SourceManifest
+    from polmorfex.sources.source_file import SourceFile
+    from polmorfex.sources.source_manifest import SourceManifest
 
     type LocalFetchFn = Callable[
         [SourceManifest, SourceFile, Path, Path], None

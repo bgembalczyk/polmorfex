@@ -12,8 +12,7 @@ from polmorfex.core.io import SampledTsvWriter
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.pipeline.words.functions import record
 from polmorfex.readers.base.entry import Analysis, Entry
-from tests.test_base_lemmas_and_relations import create_fixture_sources
-from tests.test_helpers import stage_fixture
+from tests.test_helpers import create_fixture_sources, stage_fixture
 
 if TYPE_CHECKING:
     from pathlib import Path

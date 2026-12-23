@@ -41,10 +41,10 @@ from polmorfex.sources import (
     SourceManifest,
     discover_manifests,
 )
-from tests.test_base_lemmas_and_relations import create_fixture_sources
 from tests.test_helpers import (
     REPO_ROOT,
     SOURCES_DIR,
+    create_fixture_sources,
     data_kinds,
     read_table,
     run_to_relations,

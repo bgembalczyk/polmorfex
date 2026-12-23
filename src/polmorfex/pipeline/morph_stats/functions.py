@@ -6,10 +6,8 @@ from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.pipeline.morph_stats.constants import ROLE_ORDER
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.morph_stats.dataclasses import (
-        MorphPiece,
-        TypedSpan,
-    )
+    from polmorfex.pipeline.morph_stats.dataclasses import MorphPiece
+    from polmorfex.pipeline.morph_stats.typed_span import TypedSpan
 
 
 def clip_spans(

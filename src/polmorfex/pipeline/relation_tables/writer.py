@@ -22,14 +22,14 @@ from polmorfex.pipeline.relation_tables import functions
 from polmorfex.pipeline.relation_tables.constants import (
     INFLECTION_FLAG_COLUMNS,
 )
-from polmorfex.pipeline.relation_tables.data_classes import (
-    WrittenRelationTables,
-)
 from polmorfex.pipeline.relation_tables.functions import (
     format_deriv_meta,
     pair_sampling,
     per_source,
     write_inflection_files,
+)
+from polmorfex.pipeline.relation_tables.written_relation_tables import (
+    WrittenRelationTables,
 )
 
 if TYPE_CHECKING:
@@ -40,7 +40,7 @@ if TYPE_CHECKING:
         DeferredRow,
         PartitionedRelations,
     )
-    from polmorfex.pipeline.relation_tables.data_classes import (
+    from polmorfex.pipeline.relation_tables.pair_annotations import (
         PairAnnotations,
     )
     from polmorfex.pipeline.types import WrittenTable

@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-from polmorfex.cli.constants import PATHS_NOTE
 from polmorfex.cli.subcommands import (
     add_lexicon_commands,
     add_morph_inventory_command,
@@ -16,6 +15,7 @@ from polmorfex.cli.subcommands import (
     add_segmentation_commands,
     add_sync_commands,
 )
+from polmorfex.constants import PATHS_NOTE
 from polmorfex.sources import SourceError
 
 

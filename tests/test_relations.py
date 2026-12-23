@@ -10,8 +10,7 @@ from polmorfex.pipeline.word_relations import (
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import Analysis, Relation
-from tests.test_base_lemmas_and_relations import create_fixture_sources
-from tests.test_helpers import stage_fixture
+from tests.test_helpers import create_fixture_sources, stage_fixture
 
 if TYPE_CHECKING:
     from pathlib import Path
