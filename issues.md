@@ -1459,17 +1459,18 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 - Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
 - Wykonanie (ręcznie): `sources/manifest_schema.py` (`ManifestSchema`, `FileSchema`, `StatsSchema`, `LicenseSchema`; reguły między polami w `__post_init__`), `SourceFile.from_schema`, `SourceManifest.load` przez `msgspec.convert(strict=True)`; usunięto `require_str`, `parse_checksums`, `parse_file_entry`, `_parse_optional_metadata` oraz dwa `noqa: PLC0415` (cykl importów zniknął); `StorageMode` przeniesiono do `manifest_schema.py` (`types.py` usunięty). Wynik dla wszystkich 17 manifestów w `data/sources` identyczny ze starym kodem (porównanie `repr`). Schemat: `docs/source-manifest.schema.json` + test synchronizacji. Walidacja jest teraz ścisła (np. `bytes: true` odrzucone), wcześniej nieprawidłowe `columns`/`stats` były po cichu ignorowane.
 
-### REF-273 — A4-6: `typer` zamiast `argparse` w `cli/`
+### REF-273 — A4-6: `cyclopts` zamiast `argparse` w `cli/`
 
-- [ ] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add typer`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
-  Wybór: `typer` (nie `cyclopts`).
-- [ ] Przepisać `cli/` (973 linie) na `typer`; zachować nazwy
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add cyclopts`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+  Wybór: `cyclopts` (decyzja użytkownika 2026-12-23; `typer` odpadł, bo nie przyjmuje opcji w jednym obiekcie).
+- [x] Przepisać `cli/` (973 linie) na `typer`; zachować nazwy
   podpoleceń, opcji, wartości domyślne i kody wyjścia; testy CLI bez
   zmian zachowania (dostosować tylko sposób wywołania, jeśli konieczne).
   Wejście `polmorfex = "polmorfex.cli:main"` w `pyproject.toml` ma dalej
   działać (tu wolno zmienić tylko jeśli konieczne, i tylko tę linię).
 - Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
-- **Zablokowane (2026-12-23, decyzja użytkownika potrzebna).** Przepisanie `cli/` na `typer` działa (543 testy zielone, `mypy --strict` czysty, pomoc i kody wyjścia zachowane; łatka: `agents/narzedzia/ref-273-typer.patch`), ale 11 funkcji poleceń ma więcej niż 5 parametrów (opcje CLI), co łamie `PLR0913`/`PLR0917` (limit 5 z `select = ["ALL"]`). `typer` nie pozwala przyjąć opcji w jednym obiekcie, a zadanie zabrania `noqa` i zmian konfiguracji. Warianty: (a) `per-file-ignores` `PLR0913`/`PLR0917` dla `src/polmorfex/cli/*` w `pyproject.toml`; (b) `cyclopts` z opcjami spłaszczonymi z klas danych (`Parameter(name="*")`), bez luzowania reguł, kosztem klas opcji CLI; (c) zostać przy `argparse`.
+- Historia: pierwsza próba na `typer` (łatka `agents/narzedzia/ref-273-typer.patch`) działała, ale 11 funkcji poleceń miało więcej niż 5 parametrów (`PLR0913`/`PLR0917`), a zadanie zabrania `noqa` i zmian konfiguracji. Użytkownik wybrał `cyclopts` (2026-12-23).
+- Wykonanie (ręcznie, orkiestrator): `cli/options.py` — klasy danych opcji (`DataDirArgs`, `ConfigSelection`, `SourceSelection`, jedna klasa na etap) spłaszczane do flag przez `Parameter(name="*")`; `cli/commands.py` — każdy handler bierze 1–3 obiekty opcji; `cli/app.py` — tabela poleceń z aliasami `stage*` (nazwy opcji `--stage*-dir` zachowane); `cli/functions.py` — `main` (kod 2 dla błędów użycia, 1 dla błędów wykonania); usunięto `arguments.py`, `subcommands.py`, `types.py`. Walidacja `--workers >= 1` i wzajemne wykluczanie `--config`/`--all-sources` robi `cyclopts`; komunikaty błędów użycia mają teraz format `cyclopts` (testy dostosowane). Bez `noqa` i bez zmian `[tool.*]`; 557 testów, `mypy --strict`, `ruff`, `lint-imports` zielone.
 
 ### REF-274 — A4-7: pilot `doit` zamiast własnego `runner`/`run_manifest` (zadanie ręczne, poza kolejką Qwena)
 
