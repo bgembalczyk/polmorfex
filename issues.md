@@ -994,6 +994,39 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run pytest -q`, zwłaszcza `test_sources.py`,
   `test_source_registry.py` i `test_public_projection.py`.
 
+### REF-314 — `spec_of` jako metoda klasowa `SourceSpec`
+
+- [ ] Zamienić funkcję `spec_of` z
+  `src/polmorfex/core/source_flags/functions.py` na metodę klasową
+  `SourceSpec.by_id` w `core/source_flags/source_spec.py`. Decyzja
+  użytkownika 2026-12-23.
+- [ ] Usunąć starą funkcję oraz jej import i wpis w `__all__`
+  w `core/source_flags/__init__.py`. Nie zostawiać aliasu.
+- `constants.py` importuje `SourceSpec`, żeby zbudować `SPECS_BY_ID`,
+  więc import tego rejestru w `source_spec.py` utworzyłby cykl.
+  Rejestr ma należeć do klasy:
+
+  ```python
+  registry: ClassVar[SourceRegistry[SourceSpec]] = SourceRegistry("SPECS_BY_ID")
+  ```
+
+  W `constants.py` ustawić `SPECS_BY_ID = SourceSpec.registry`
+  i dodać siedem obecnych wpisów przez `register`, w tej samej
+  kolejności. Nazwa `SPECS_BY_ID` i jej eksport zostają, bo używają
+  jej moduły źródeł.
+- Zaktualizować wywołania: `manual_segmentations/annotation.py`
+  i `functions.py`, `tests/test_manual_segmentations.py`,
+  `tests/test_source_registry.py` i `tests/test_helpers.py`.
+- Zachować `SourceError` z obecną treścią dla nieznanego źródła, leniwe
+  ładowanie pakietów źródeł i kolejność iteracji rejestru.
+- Prototyp tej postaci (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
+  przeszły; import głównych pakietów osobno nie ujawnił cyklu.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_registry.py`,
+  `test_source_modules.py` i `test_manual_segmentations.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
