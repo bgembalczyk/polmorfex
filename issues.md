@@ -1350,7 +1350,7 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
 
 ### REF-266 — jedna metoda `read` w `SourceInputReader` zamiast czterech kopii
 
-- [ ] Cztery czytniki mają identyczną metodę `read`
+- [x] Cztery czytniki mają identyczną metodę `read`
   (`return self.source_input.parse_with(self.parse_entries)`):
   `readers/lexical/tab_reader.py::TabReader`,
   `source_modules/morphynet/reader.py`, `source_modules/nkjp1m/reader.py`,
@@ -1364,6 +1364,8 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
   (`@abstractmethod`) tylko wtedy, gdy każda podklasa, która dziedziczy
   `read`, go implementuje; w przeciwnym razie zostawić zadanie z notatką.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+- Wykonanie: `SourceInputReader` nie ma `parse_entries` (`KorbaReader` go nie ma), więc metoda `read` trafiła do nowej klasy pośredniej `ParsedEntriesReader` (`readers/lexical/parsed_entries_reader.py`) z abstrakcyjnym `parse_entries`; `TabReader`, `MorphyNetReader`, `Nkjp1mReader` i `UnisegmentsMetamorphosisReader` dziedziczą po niej i nie mają własnego `read`.
 
 ### REF-267 — testy: jedna kopia `token_node`/`analysed` i `read_pair_table`/`segmentation_read_table`
 
