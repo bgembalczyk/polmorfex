@@ -1,8 +1,6 @@
 """Functions of the ``raw_sources`` stage."""
 
-import csv
 import gzip
-import io
 import time
 import zipfile
 from collections import Counter
@@ -27,17 +25,16 @@ from polmorfex.pipeline.raw_sources.dataclasses import (
     RawSourcesOptions,
     RawSourcesResult,
 )
+from polmorfex.pipeline.raw_sources.hooks import (
+    XML_GZ_EXPORTERS,
+    ZIP_EXPORTERS,
+)
 from polmorfex.pipeline.raw_sources.json_export import export_json
 from polmorfex.pipeline.raw_sources.named_tuples import ExportedJob
 from polmorfex.pipeline.raw_sources.parquet_export import export_parquet
 from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.raw_sources.tabular import tabular
 from polmorfex.pipeline.raw_sources.text_export import export_text
-from polmorfex.pipeline.raw_sources.xml_export import (
-    export_wordnet,
-    export_xml_archive,
-)
-from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import (
     compute_sha256,
     is_reference_file,
@@ -50,45 +47,13 @@ if TYPE_CHECKING:
 
 
 def export_zip(tables: Tables, path: Path) -> None:
-    """Export a ZIP archive according to its source."""
+    """Export a ZIP archive with the exporter of its source."""
+    exporter = ZIP_EXPORTERS.get(tables.source)
+    if exporter is None:
+        msg = f"Unsupported archive source: {tables.source}"
+        raise ValueError(msg)
     with zipfile.ZipFile(path) as archive:
-        if tables.source in {"ccpl", "korba"}:
-            export_xml_archive(tables, archive)
-        elif tables.source == "polish_wfn":
-            # The README and sub-licences in the archive are not data.
-            with archive.open(WFN_MEMBER) as raw:
-                tabular(
-                    tables,
-                    io.TextIOWrapper(raw, encoding="utf-8"),
-                    (
-                        "node_id",
-                        "word",
-                        "field_3",
-                        "field_4",
-                        "parent_id",
-                    ),
-                )
-        elif tables.source == "ban_pl":
-            password = (
-                path.with_name("password.txt")
-                .read_text(encoding="utf-8")
-                .strip()
-                .encode()
-            )
-            with archive.open("BAN-PL.csv", pwd=password) as raw:
-                rows = csv.reader(
-                    io.TextIOWrapper(raw, encoding="utf-8", newline="")
-                )
-                columns = next(rows)
-                table = tables.jsonl("records", columns)
-                for row in rows:
-                    if len(row) != len(columns):
-                        msg = "Malformed BAN-PL CSV row"
-                        raise ValueError(msg)
-                    tables.row(table, row)
-        else:
-            msg = f"Unsupported archive source: {tables.source}"
-            raise ValueError(msg)
+        exporter(tables, path, archive)
 
 
 def export_file(tables: Tables, path: Path) -> None:
@@ -99,8 +64,11 @@ def export_file(tables: Tables, path: Path) -> None:
         export_parquet(tables, path)
     elif path.suffix == ".zip":
         export_zip(tables, path)
-    elif path.name.endswith(".xml.gz") and tables.source == "plwordnet":
-        export_wordnet(tables, path)
+    elif (
+        path.name.endswith(".xml.gz")
+        and (xml_gz := XML_GZ_EXPORTERS.get(tables.source)) is not None
+    ):
+        xml_gz(tables, path)
     elif path.name.endswith(".tab.gz"):
         with gzip.open(path, "rt", encoding="utf-8") as handle:
             tabular(tables, handle, HEADERLESS[tables.source])

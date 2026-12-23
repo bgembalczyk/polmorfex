@@ -10,10 +10,12 @@ from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.normalized_words.adapters import token
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.raw_sources.hooks import ZIP_EXPORTERS
 from polmorfex.pipeline.word_extraction.native import token_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.readers.texts import BanPlReader
+from polmorfex.source_modules.ban_pl.raw_export import export_ban_pl_archive
 
 # Openly licensed, but its manifest forbids committing any of
 # its text: offensive posts, anonymised only partly.
@@ -38,3 +40,5 @@ READERS_BY_ID.register(
     "ban_pl",
     BanPlReader,
 )
+
+ZIP_EXPORTERS.register("ban_pl", export_ban_pl_archive)

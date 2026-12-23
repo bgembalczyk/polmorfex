@@ -6,6 +6,7 @@ import json
 import re
 from typing import TYPE_CHECKING
 
+from polmorfex.pipeline.raw_sources.hooks import PARAGRAPH_ONLY
 from polmorfex.readers import json_values
 
 if TYPE_CHECKING:
@@ -45,11 +46,8 @@ def export_json(tables: Tables, path: Path) -> None:
     """Export a JSON file, with extra tables for some sources."""
     # The page record only wraps the paragraphs with its id, date and
     # title, so Psychatog exports the paragraphs alone.
-    table = (
-        None
-        if tables.source == "psychatog_mtg_slang"
-        else tables.jsonl("records", ())
-    )
+    paragraph_only = tables.source in PARAGRAPH_ONLY
+    table = None if paragraph_only else tables.jsonl("records", ())
     columns: set[str] = set()
     paragraphs = (
         tables.jsonl(
@@ -57,7 +55,7 @@ def export_json(tables: Tables, path: Path) -> None:
             ("page_id", "paragraph", "html", "text", "strong"),
             ("strong",),
         )
-        if tables.source == "psychatog_mtg_slang"
+        if paragraph_only
         else None
     )
     for raw_record in json_records(path):

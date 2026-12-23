@@ -8,6 +8,7 @@ from polmorfex.pipeline.normalized_words.adapters import morfeusz
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
+from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical import SgjpReader
@@ -37,3 +38,5 @@ READERS_BY_ID.register(
     "sgjp",
     SgjpReader,
 )
+
+TABULAR_RULES.register("sgjp", TabularRules(morfeusz=True))

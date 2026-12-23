@@ -13,6 +13,12 @@ from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import korba
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.raw_sources.hooks import (
+    XML_ARCHIVE_RULES,
+    ZIP_EXPORTERS,
+    XmlArchiveRules,
+)
+from polmorfex.pipeline.raw_sources.xml_export import export_xml_zip
 from polmorfex.pipeline.word_extraction.korba import korba as korba_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical import KorbaReader
@@ -52,3 +58,6 @@ READERS_BY_ID.register(
     "korba",
     KorbaReader,
 )
+
+ZIP_EXPORTERS.register("korba", export_xml_zip)
+XML_ARCHIVE_RULES.register("korba", XmlArchiveRules(layer_from_name=True))

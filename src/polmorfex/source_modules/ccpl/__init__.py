@@ -8,6 +8,12 @@ from polmorfex.pipeline.ccpl_table.constants import SEGMENT_COLUMNS
 from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
 from polmorfex.pipeline.normalized_words.adapters import ccpl
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.raw_sources.hooks import (
+    XML_ARCHIVE_RULES,
+    ZIP_EXPORTERS,
+    XmlArchiveRules,
+)
+from polmorfex.pipeline.raw_sources.xml_export import export_xml_zip
 from polmorfex.pipeline.singleton_lists.constants import (
     SINGLETON_LISTS,
     SPARSE_COLUMNS,
@@ -64,3 +70,6 @@ READERS_BY_ID.register(
     "ccpl",
     CcplReader,
 )
+
+ZIP_EXPORTERS.register("ccpl", export_xml_zip)
+XML_ARCHIVE_RULES.register("ccpl", XmlArchiveRules(root_row_when_empty=True))

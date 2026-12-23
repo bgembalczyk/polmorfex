@@ -7,6 +7,7 @@ from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.raw_sources.constants import (
     MORFEUSZ_REQUIRED_COLUMNS,
 )
+from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -23,18 +24,15 @@ def tabular(
     iterator = iter(lines)
     if columns is None:
         columns = tuple(split_tsv_line(next(iterator)))
-    annotation = (
-        ("annotation_json",)
-        if tables.source == "unisegments_metamorphosis"
-        else ()
-    )
+    rules = TABULAR_RULES.get(tables.source, TabularRules())
+    annotation = ("annotation_json",) if rules.annotated else ()
     table = tables.jsonl("records", columns, annotation)
     in_copyright = False
     for number, line in enumerate(iterator, start=1):
         text = line.rstrip("\r\n")
         if text.startswith("#<COPYRIGHT>"):
             in_copyright = True
-        if tables.source in {"sgjp", "polimorf"} and (
+        if rules.morfeusz and (
             in_copyright or text.startswith("#") or not text.strip()
         ):
             # The dictionary id and copyright notice are not data.
@@ -42,10 +40,7 @@ def tabular(
                 in_copyright = False
             continue
         cells = text.split("\t")
-        if (
-            tables.source in {"sgjp", "polimorf"}
-            and len(cells) >= MORFEUSZ_REQUIRED_COLUMNS
-        ):
+        if rules.morfeusz and len(cells) >= MORFEUSZ_REQUIRED_COLUMNS:
             cells.extend([""] * (len(columns) - len(cells)))
         if len(cells) != len(columns):
             msg = (

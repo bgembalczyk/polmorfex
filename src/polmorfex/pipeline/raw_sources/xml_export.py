@@ -10,6 +10,10 @@ from polmorfex.pipeline.raw_sources.constants import (
     LEXICON_DEPTH,
     LEXICON_RECORD_DEPTH,
 )
+from polmorfex.pipeline.raw_sources.hooks import (
+    XML_ARCHIVE_RULES,
+    XmlArchiveRules,
+)
 
 if TYPE_CHECKING:
     import zipfile
@@ -72,12 +76,11 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
         ("member", "layer", "node_path", "tag", "id", "record"),
         ("record",),
     )
+    rules = XML_ARCHIVE_RULES.get(tables.source, XmlArchiveRules())
     for member in archive.infolist():
         if member.is_dir() or member.filename.startswith("__MACOSX/"):
             continue
-        layer = (
-            Path(member.filename).name if tables.source == "korba" else "ccl"
-        )
+        layer = Path(member.filename).name if rules.layer_from_name else "ccl"
         data = archive.read(member)
         try:
             root = ET.fromstring(  # noqa: S314
@@ -111,7 +114,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
         }.get(layer, "")
         found: list[tuple[str, ET.Element]] = []
         document = xml_data(root, found, split)
-        if not found and tables.source == "ccpl":
+        if not found and rules.root_row_when_empty:
             tables.row(
                 records,
                 (member.filename, layer, "0", tag_name(root), "", document),
@@ -191,3 +194,11 @@ def export_wordnet(tables: Tables, path: Path) -> None:
                 # is metadata, so it is not exported.
                 stack[-2].remove(elem)
             stack.pop()
+
+
+def export_xml_zip(
+    tables: Tables, path: Path, archive: zipfile.ZipFile
+) -> None:
+    """Export an XML archive as a ZIP exporter of ``raw_sources``."""
+    del path
+    export_xml_archive(tables, archive)

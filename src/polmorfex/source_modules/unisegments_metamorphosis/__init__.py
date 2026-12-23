@@ -11,6 +11,7 @@ from polmorfex.pipeline.normalized_words.adapters import unisegments
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
+from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.singleton_lists.constants import (
     SINGLETON_LISTS,
     SPARSE_COLUMNS,
@@ -69,4 +70,8 @@ SOURCE_READERS.register(
 READERS_BY_ID.register(
     "unisegments_metamorphosis",
     UnisegmentsMetamorphosisReader,
+)
+
+TABULAR_RULES.register(
+    "unisegments_metamorphosis", TabularRules(annotated=True)
 )

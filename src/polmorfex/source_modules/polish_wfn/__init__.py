@@ -8,10 +8,12 @@ from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import wfn
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.raw_sources.hooks import ZIP_EXPORTERS
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.wfn import wfn as wfn_
 from polmorfex.readers.lexical import PolishWfnReader
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.polish_wfn.raw_export import export_wfn_archive
 
 SAMPLE_FIELDS.register(
     "polish_wfn",
@@ -37,3 +39,5 @@ READERS_BY_ID.register(
     "polish_wfn",
     PolishWfnReader,
 )
+
+ZIP_EXPORTERS.register("polish_wfn", export_wfn_archive)
