@@ -2,7 +2,7 @@
 
 import json
 from contextlib import ExitStack
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import (
@@ -13,6 +13,7 @@ from polmorfex.core.io import (
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
+from polmorfex.pipeline.plwordnet_writer_base import PlWordNetWriterBase
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
@@ -610,20 +611,13 @@ def write_plwn_relation_types(
 
 
 @dataclass(slots=True)
-class PlWordNetSynsetWriter:
+class PlWordNetSynsetWriter(PlWordNetWriterBase):
     """Write normalized plWordNet synset companion tables."""
 
-    root: Path
-    directory: Path
-    rel_types: dict[str, str]
-    public: bool = True
-    rel_writer: SampledTsvWriter | None = None
-    ex_writer: SampledTsvWriter | None = None
     rel_rows: int = 0
     ex_rows: int = 0
     stripped_defs: int = 0
     stripped_examples: int = 0
-    _seen_types: set[str] = field(default_factory=set)
 
     def write_row(
         self,
@@ -683,38 +677,27 @@ class PlWordNetSynsetWriter:
         """Build ``plwordnet_synsets`` SUMMARY metadata."""
         entry: dict[str, Any] = {"synset_id_prefix": PLWN_SYNSET_PREFIX}
         if self.rel_writer is not None:
-            rmeta = self.rel_writer.summary(self.root)
-            rmeta["columns"] = list(PLWN_SYNSET_REL_COLUMNS)
-            rmeta["json_columns"] = []
-            rmeta["affected_rows"] = self.rel_rows
-            entry["relations_file"] = rmeta
+            entry["relations_file"] = self._file_meta(
+                self.rel_writer, PLWN_SYNSET_REL_COLUMNS, self.rel_rows
+            )
         if self.ex_writer is not None:
-            emeta = self.ex_writer.summary(self.root)
-            emeta["columns"] = list(PLWN_SYNSET_EX_COLUMNS)
-            emeta["json_columns"] = []
-            emeta["affected_rows"] = self.ex_rows
-            entry["examples_file"] = emeta
+            entry["examples_file"] = self._file_meta(
+                self.ex_writer, PLWN_SYNSET_EX_COLUMNS, self.ex_rows
+            )
         if rel_types_summary is not None and self._seen_types:
             entry["relation_types_file"] = rel_types_summary
         return entry
 
 
 @dataclass(slots=True)
-class PlWordNetEntryWriter:
+class PlWordNetEntryWriter(PlWordNetWriterBase):
     """Write normalized plWordNet lexical entry companion tables."""
 
-    root: Path
-    directory: Path
-    rel_types: dict[str, str]
-    public: bool = True
     sense_writer: SampledTsvWriter | None = None
-    rel_writer: SampledTsvWriter | None = None
-    ex_writer: SampledTsvWriter | None = None
     sense_count: int = 0
     sense_affected: int = 0
     rel_affected: int = 0
     ex_affected: int = 0
-    _seen_types: set[str] = field(default_factory=set)
 
     def write_row(
         self,
@@ -813,23 +796,17 @@ class PlWordNetEntryWriter:
             "synset_id_prefix": PLWN_SYNSET_PREFIX,
         }
         if self.sense_writer is not None:
-            smeta = self.sense_writer.summary(self.root)
-            smeta["columns"] = list(PLWN_SENSE_COLUMNS)
-            smeta["json_columns"] = []
-            smeta["affected_rows"] = self.sense_affected
-            entry["senses_file"] = smeta
+            entry["senses_file"] = self._file_meta(
+                self.sense_writer, PLWN_SENSE_COLUMNS, self.sense_affected
+            )
         if self.rel_writer is not None:
-            rmeta = self.rel_writer.summary(self.root)
-            rmeta["columns"] = list(PLWN_SENSE_REL_COLUMNS)
-            rmeta["json_columns"] = []
-            rmeta["affected_rows"] = self.rel_affected
-            entry["relations_file"] = rmeta
+            entry["relations_file"] = self._file_meta(
+                self.rel_writer, PLWN_SENSE_REL_COLUMNS, self.rel_affected
+            )
         if self.ex_writer is not None:
-            emeta = self.ex_writer.summary(self.root)
-            emeta["columns"] = list(PLWN_SENSE_EX_COLUMNS)
-            emeta["json_columns"] = []
-            emeta["affected_rows"] = self.ex_affected
-            entry["examples_file"] = emeta
+            entry["examples_file"] = self._file_meta(
+                self.ex_writer, PLWN_SENSE_EX_COLUMNS, self.ex_affected
+            )
         if rel_types_summary is not None and self._seen_types:
             entry["relation_types_file"] = rel_types_summary
         return entry

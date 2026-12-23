@@ -1261,7 +1261,7 @@ Zadania z audytu A2 (klasy i dziedziczenie, 2026-12-23). Audyt AST znalazł 239 
 
 ### REF-261 — wspólna baza dla `PlWordNetSynsetWriter` i `PlWordNetEntryWriter`
 
-- [ ] W `src/polmorfex/pipeline/plwordnet_cleanup.py` obie klasy
+- [x] W `src/polmorfex/pipeline/plwordnet_cleanup.py` obie klasy
   (`PlWordNetSynsetWriter`, `PlWordNetEntryWriter`) mają wspólne pola
   `root`, `directory`, `rel_types`, `public`, `rel_writer`, `ex_writer`,
   `_seen_types` i prawdopodobnie podobne metody zamykania/zapisu relacji i
@@ -1271,6 +1271,15 @@ Zadania z audytu A2 (klasy i dziedziczenie, 2026-12-23). Audyt AST znalazł 239 
   domyślnymi muszą przejść w kolejności zgodnej z `dataclass` (użyć
   `kw_only=True` w bazie, jeśli potrzeba). Nie zmieniać plików wynikowych —
   `tests/test_golden.py` i testy plWordNet muszą przejść bez zmian.
+  - Wykonane (2026-12-23): `PlWordNetWriterBase` w nowym
+    `src/polmorfex/pipeline/plwordnet_writer_base.py` z polami `root`,
+    `directory`, `rel_types`, `public`, `rel_writer`, `ex_writer`,
+    `_seen_types` oraz methodą `_file_meta` (wspólna budowa metadanych
+    SUMMARY plików towarzyszących); obie klasy dziedziczą po bazie i
+    zachowują nazwy pól oraz wartości domyślne. `write_row`/`summary`
+    pozostały w podklasach (różnią się polami i nazwami tabeli
+    specyficznymi dla klasy). Bramki:
+    ruff, mypy --strict, pytest (534 passed).
 - Przed zmianą porównać metody obu klas (`grep -n "def " ...`) i do bazy
   przenieść tylko te, które są identyczne lub różnią się nazwą tabeli.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
