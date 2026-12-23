@@ -2739,6 +2739,56 @@ Polecenia użytkownika 2026-12-24 dla modułów `pipeline/raw_sources/`:
   `uv run pytest -q`, zwłaszcza `test_raw_sources.py`
   i `tests/source_modules/`.
 
+### REF-359 — `relation_partition`: podział par bez wiedzy o źródłach
+
+Polecenie użytkownika 2026-12-24:
+`relation_partition/partitioned_relations.py` nie powinien zależeć od
+źródeł. Dziś woła `split_korba_archaic` i `resolve_source_conflicts`
+z nazwami KORBA, NKJP1M, PoliMorf i SGJP, ma pola
+`removed_nkjp_conflicts` i `deferred_polimorf_conflicts` oraz opis
+reguły NKJP1M.
+
+- [ ] Dodać `relation_partition/hooks.py`:
+  - `ConflictRule(order, source, yields_to, name, removed_because)`
+    i rejestr `CONFLICT_RULES`: para tylko ze źródła `source` przegrywa,
+    gdy słowo ma parę ze źródła z maski `yields_to`,
+  - zbiór `ARCHAIC_SOURCES`: para wyłącznie z tych źródeł jest dawna.
+- [ ] Zarejestrować reguły w pakietach źródeł:
+  - `korba` w `ARCHAIC_SOURCES`,
+  - `nkjp1m`: `order=1`, ustępuje źródłom z `Capability.DICTIONARY`,
+    z `removed_because`, czyli trafia do logu usuniętych,
+  - `polimorf`: `order=2`, ustępuje SGJP, bez `removed_because`, czyli
+    trafia do kolejki.
+- [ ] `resolve_source_conflicts` ma stosować reguły z rejestru,
+  a `split_korba_archaic` stać się `split_archaic`. Usunąć
+  `NON_DICT_SOURCES`; zastępuje je `Capability.DICTIONARY`.
+- [ ] W `PartitionedRelations` zastąpić oba pola przez
+  `removed_conflicts` (lista `RemovedRule`) i `deferred_conflicts`
+  (słownik według nazwy reguły).
+- `order` jest jawny, żeby kolejność reguł nie zależała od kolejności
+  importu pakietów.
+- Bez pakietu `nkjp1m` nie ma logu `nkjp1m_only_conflict` (dziś byłby
+  pusty).
+- `writer.py` czyta
+  `deferred_conflicts.get("polimorf_only_conflict", {})`. Ta nazwa
+  oraz PoliMorf w `relation_tables/`, `WordRelationsResult`, CLI
+  i opcji próbkowania zostają do SRC-12.
+- Testy: `test_base_lemmas_and_relations.py` czyta nowe pola.
+- Po wykonaniu poprawić `agents/wiki/moduly-zrodel.md`.
+- Powiązane: REF-312 (`group_pairs_by_word` → `PairsByWord`), SRC-09,
+  SRC-12, SRC-19. Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  a 182 pliki z etapów 00b–04 były identyczne. Na 339 401 parach
+  z obecnych wyników etapu 02, także z losowo przemieszanymi maskami,
+  wynik podziału był identyczny, razem z kolejnością. Czas (najlepszy
+  z trzech): 1,10 → 1,07 s na parach prawdziwych i 0,92 → 1,00 s na
+  przemieszanych.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
+  `test_core.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
@@ -3399,6 +3449,7 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - `TokenRows` NKJP1M w `src/polmorfex/pipeline/source_words.py` (ok. linii 106), rozdzielanie wejścia `SPLIT_SOURCES` w `raw_sources/constants.py`, obsługa w `sample_words.py` (ok. linii 57 i 114)
   - frekwencje i tagi: `nkjp1m_freq` w `src/polmorfex/pipeline/relation_tables/`, `src/polmorfex/pipeline/morph_inventory/`, `src/polmorfex/pipeline/morph_stats/`, `src/polmorfex/pipeline/inflectional_segmentation/`, `src/polmorfex/pipeline/typed_segments.py`
   - `NON_DICT_SOURCES` w `src/polmorfex/pipeline/constants.py`; reguła odrzucania par tylko-NKJP1M w `relation_partition/functions.py` (ok. linii 315–347)
+  - tę regułę przenosi REF-359
   - bit `SourceFlag.NKJP1M`, kolumna `in_nkjp1m`
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): mechanizm masek źródeł i kolumn `in_*` (SRC-00); kolumna `nkjp1m_freq` należy do kontraktu tabel 02/04, więc jej nazwa wymaga decyzji przy wydzielaniu.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_raw_sources.py`, `tests/test_token_rows.py`, `tests/test_source_words.py`, `tests/test_inflectional_segmentation.py`, `tests/test_morph_inventory.py`, `tests/test_stage_contracts.py`.
@@ -3454,6 +3505,7 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - ekstraktor 00b `native_words(form)`; adapter 00c `adapters.morfeusz` (wspólny z SGJP)
   - kolumny Morfeusza i warunki w `raw_sources/tabular.py`; kolumny próbki w `sample_words.py`
   - reguły PoliMorf: `resolve_source_conflicts` w `src/polmorfex/pipeline/relation_partition/functions.py` (ok. linii 315–347: pary tylko-PoliMorf na wielolematowych słowach), kolejka `deferred/polimorf_only_conflict.tsv` w `relation_tables/` i opcja `polimorf_conflict_sample_modulus` w `word_relations/`
+  - samą regułę przenosi REF-359; kolejka i opcja zostają tutaj
   - komendy CLI odwołujące się do PoliMorf w `src/polmorfex/cli/commands.py`
   - bit `SourceFlag.POLIMORF`, kolumna `in_polimorf`
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): rodzina Morfeusz `_families/morfeusz/` wspólna z `sgjp`.
@@ -3528,6 +3580,7 @@ Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `ban_pl` są w
   - adapter 00c `adapters.korba`; `KORBA_ATTRIBUTES`, `KORBA_CHILDREN` i wpis `Lift` w `lifted_tables/`; `PARTITIONS = {"korba": "layer"}` w `source_words.py`
   - eksport XML w `src/polmorfex/pipeline/raw_sources/xml_export.py` (ok. linii 79) i `raw_sources/functions.py` (ok. linii 54)
   - bit `SourceFlag.KORBA`, kolumna `in_korba`, `NON_DICT_SOURCES` w `src/polmorfex/pipeline/constants.py`, reguła `split_korba_archaic` w `relation_partition/` (kolejka `deferred/archaic_inflections.tsv`), opis w `relation_tables/functions.py`
+  - regułę `split_korba_archaic` przenosi REF-359
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): eksport XML wspólny z CCPL (`_families/xml/`). **Uwaga:** usunięcie KORBA z `master` zmienia schemat tabel 02/03d/04 (kolumna `in_korba`) i `golden.json` — wymaga decyzji z SRC-00 i przeliczenia próbek.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_korba_layers.py`, `tests/test_source_words.py`, `tests/test_raw_sources.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_morph_inventory.py`.
 - Dokumentacja: sekcja KORBA w `docs/00b-kolumny.md`; strony `etapy/02.md`, `etapy/04.md` w wiki.
