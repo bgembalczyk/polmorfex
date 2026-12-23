@@ -1449,14 +1449,15 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 
 ### REF-272 — A4-5: `msgspec` do walidacji manifestów `SOURCE.yaml`
 
-- [ ] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add msgspec`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
-- [ ] Zastąpić ręczną walidację manifestów (`sources/manifest.py`,
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add msgspec`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+- [x] Zastąpić ręczną walidację manifestów (`sources/manifest.py`,
   `source_manifest.py`, `source_file.py`: ok. 450 linii `require_str`
   itp.) strukturami `msgspec.Struct` (`msgspec.convert` na słowniku z
   PyYAML, `strict`), zachować nazwy i treść błędów używanych w testach
   (`SourceError`); wygenerować JSON Schema manifestu
   (`msgspec.json.schema`) do `docs/source-manifest.schema.json`.
 - Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
+- Wykonanie (ręcznie): `sources/manifest_schema.py` (`ManifestSchema`, `FileSchema`, `StatsSchema`, `LicenseSchema`; reguły między polami w `__post_init__`), `SourceFile.from_schema`, `SourceManifest.load` przez `msgspec.convert(strict=True)`; usunięto `require_str`, `parse_checksums`, `parse_file_entry`, `_parse_optional_metadata` oraz dwa `noqa: PLC0415` (cykl importów zniknął); `StorageMode` przeniesiono do `manifest_schema.py` (`types.py` usunięty). Wynik dla wszystkich 17 manifestów w `data/sources` identyczny ze starym kodem (porównanie `repr`). Schemat: `docs/source-manifest.schema.json` + test synchronizacji. Walidacja jest teraz ścisła (np. `bytes: true` odrzucone), wcześniej nieprawidłowe `columns`/`stats` były po cichu ignorowane.
 
 ### REF-273 — A4-6: `typer` zamiast `argparse` w `cli/`
 

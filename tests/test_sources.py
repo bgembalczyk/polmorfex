@@ -2,10 +2,12 @@
 
 import hashlib
 import io
+import json
 import shutil
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import msgspec
 import pytest
 
 from polmorfex.core.source_flags import public_source_ids
@@ -20,6 +22,7 @@ from polmorfex.sources import (
     load_manifest,
     sync_sources,
 )
+from polmorfex.sources.manifest_schema import ManifestSchema
 from tests.test_helpers import (
     REPO_ROOT,
     SOURCES_DIR,
@@ -359,3 +362,56 @@ def test_ban_pl_text_never_reaches_the_samples() -> None:
     assert "ban_pl" not in public
     assert "sgjp" in public
     assert "plwordnet" in public
+
+
+def write_manifest_text(tmp_path: Path, files: str) -> Path:
+    """Write a ``demo`` manifest whose ``files`` block is ``files``."""
+    manifest_path = tmp_path / "demo" / "SOURCE.yaml"
+    manifest_path.parent.mkdir()
+    manifest_path.write_text(
+        f"id: demo\nname: Demo\nfiles:\n{files}", encoding="utf-8"
+    )
+    return manifest_path
+
+
+@pytest.mark.parametrize(
+    ("files", "message"),
+    [
+        (
+            "  - path: a.txt\n    sha256: " + "a" * 64 + "\n    bytes: true\n",
+            "bytes",
+        ),
+        (
+            "  - path: a.txt\n    storage: nowhere\n    sha256: "
+            + "a" * 64
+            + "\n",
+            "nowhere",
+        ),
+        (
+            "  - path: a.txt\n    sha1sums_url: http://x/y\n",
+            "requires external storage",
+        ),
+        ("  - path: a.txt\n", "Missing or invalid string field 'sha256'"),
+        ("  []\n", "files"),
+    ],
+)
+def test_load_manifest_reports_schema_violations(
+    tmp_path: Path, files: str, message: str
+) -> None:
+    """The schema rejects malformed entries and says why."""
+    manifest_path = write_manifest_text(tmp_path, files)
+
+    with pytest.raises(SourceError, match=message):
+        load_manifest(manifest_path)
+
+
+def test_manifest_json_schema_is_up_to_date() -> None:
+    """The committed JSON Schema matches the schema classes."""
+    path = Path(__file__).parents[1] / "docs" / "source-manifest.schema.json"
+
+    committed = json.loads(path.read_text(encoding="utf-8"))
+
+    current = json.loads(
+        msgspec.json.encode(msgspec.json.schema(ManifestSchema))
+    )
+    assert committed == current
