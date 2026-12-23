@@ -3,6 +3,7 @@
 import shutil
 from typing import TYPE_CHECKING
 
+from polmorfex.cli import app
 from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.raw_sources import (
@@ -1361,6 +1362,18 @@ def sample_after(path: Path, order: list[int]) -> tuple[int, set[str]]:
 
 
 USAGE_ERROR = 2
+
+
+def parse_cli(
+    argv: list[str],
+) -> tuple[Callable[..., None], dict[str, Any]]:
+    """Return the handler and the option objects ``argv`` selects.
+
+    Options that ``argv`` leaves out are missing from the mapping, as
+    the handlers then build their defaults themselves.
+    """
+    handler, bound, _ = app.parse_args(argv, exit_on_error=False)
+    return cast("Callable[..., None]", handler), dict(bound.arguments)
 
 
 def tok(form: str, base: str, ctag: str) -> str:

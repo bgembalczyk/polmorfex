@@ -1,13 +1,13 @@
 """Tests for the source registry and the shared source selection."""
 
-import argparse
 import ast
 import gzip
 from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import build_parser, chosen_sources
+from polmorfex.cli import chosen_sources
+from polmorfex.cli.options import ConfigSelection, SourceSelection
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
@@ -44,6 +44,7 @@ from tests.test_helpers import (
     SOURCES_DIR,
     create_fixture_sources,
     data_kinds,
+    parse_cli,
     read_table,
     run_to_relations,
     write_unsupported_source,
@@ -198,24 +199,28 @@ def test_cli_chooses_sources_the_same_way_for_every_command(
     """``--config`` and ``--all-sources`` suit every source command."""
     config = tmp_path / "pipeline.yaml"
     config.write_text("sources:\n  - sgjp\n", encoding="utf-8")
-    parser = build_parser()
     for command in ("raw-sources", "normalize-sources", "run"):
-        args = parser.parse_args([command])
-        assert args.config is None
-        assert chosen_sources(args) is None
-        args = parser.parse_args([command, "--config", str(config)])
-        assert chosen_sources(args) == frozenset({"sgjp"})
-        args = parser.parse_args([command, "--all-sources"])
-        assert chosen_sources(args) is None
+        assert chosen_sources(_selection([command])) is None
+        argv = [command, "--config", str(config)]
+        assert chosen_sources(_selection(argv)) == frozenset({"sgjp"})
+        argv = [command, "--all-sources"]
+        assert chosen_sources(_selection(argv)) is None
     for command in ("fetch", "verify"):
-        assert chosen_sources(parser.parse_args([command])) is None
-        args = parser.parse_args([command, "--config", str(config)])
-        assert chosen_sources(args) == frozenset({"sgjp"})
-        args = parser.parse_args([command, "--source", "morphynet"])
-        assert chosen_sources(args) == frozenset({"morphynet"})
-    both = argparse.Namespace(config=config, sources=["morphynet"])
+        assert chosen_sources(_selection([command])) is None
+        argv = [command, "--config", str(config)]
+        assert chosen_sources(_selection(argv)) == frozenset({"sgjp"})
+        argv = [command, "--source", "morphynet"]
+        assert chosen_sources(_selection(argv)) == frozenset({"morphynet"})
+    both = SourceSelection(config=config, sources=["morphynet"])
     with pytest.raises(ValueError, match="either --config or --source"):
         chosen_sources(both)
+
+
+def _selection(argv: list[str]) -> ConfigSelection | None:
+    """Return the source selection parsed from ``argv``."""
+    selection = parse_cli(argv)[1].get("selection")
+    assert selection is None or isinstance(selection, ConfigSelection)
+    return selection
 
 
 def test_unified_source_bindings_and_completeness() -> None:

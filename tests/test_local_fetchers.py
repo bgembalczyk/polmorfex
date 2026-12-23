@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import build_parser
 from polmorfex.sources import (
     SourceError,
     SyncResult,
@@ -25,6 +24,8 @@ if TYPE_CHECKING:
 
     from polmorfex.sources.source_file import SourceFile
     from polmorfex.sources.source_manifest import SourceManifest
+
+from tests.test_helpers import parse_cli
 
 
 def _write_local_manifest(
@@ -280,6 +281,5 @@ def test_manifest_update_and_jsonl_validation(tmp_path: Path) -> None:
 
 def test_cli_fetch_accepts_allow_shrink() -> None:
     """``polmorfex fetch --allow-shrink`` parses cleanly."""
-    parser = build_parser()
-    args = parser.parse_args(["fetch", "--allow-shrink"])
-    assert args.allow_shrink is True
+    _, parsed = parse_cli(["fetch", "--allow-shrink"])
+    assert parsed["allow_shrink"] is True
