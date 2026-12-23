@@ -52,11 +52,9 @@ from polmorfex.pipeline.lifted_tables.constants import (
     UD_FEATURES,
 )
 from polmorfex.pipeline.lifted_tables.functions import (
-    escape,
     kept_keys,
     part,
     refuse,
-    unescape,
 )
 from polmorfex.pipeline.lifted_tables.join import (
     join_cells,
@@ -95,7 +93,6 @@ __all__ = [
     "UD_FEATURES",
     "Lift",
     "check_labelled",
-    "escape",
     "join_cells",
     "join_column",
     "join_features",
@@ -112,5 +109,4 @@ __all__ = [
     "spread_features",
     "spread_labelled",
     "spread_object",
-    "unescape",
 ]

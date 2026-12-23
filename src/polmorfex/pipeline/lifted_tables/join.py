@@ -3,7 +3,7 @@
 import json
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import json_text
+from polmorfex.core.io import escape, json_text
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
     ESCAPED_KEY,
@@ -17,7 +17,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     OBJECTS_KEY,
     SEPARATOR,
 )
-from polmorfex.pipeline.lifted_tables.functions import escape, part
+from polmorfex.pipeline.lifted_tables.functions import part
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence

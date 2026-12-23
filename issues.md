@@ -1305,7 +1305,7 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
 
 ### REF-263 — jedno `escape`/`unescape` w `core/io/escaping.py`
 
-- [ ] `pipeline/lifted_tables/functions.py` ma własne `escape` i `unescape`
+- [x] `pipeline/lifted_tables/functions.py` ma własne `escape` i `unescape`
   powielające `core/io/escaping.py` (`unescape` identyczne, `escape` ma
   inną implementację: `json.dumps(value, ensure_ascii=False)[1:-1]` kontra
   wyrażenie z `ESCAPE.search`).

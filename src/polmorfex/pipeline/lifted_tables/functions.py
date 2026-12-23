@@ -1,6 +1,5 @@
 """Functions of the ``lifted_tables`` stage."""
 
-import json
 from typing import TYPE_CHECKING, NoReturn
 
 from polmorfex.pipeline.lifted_tables.constants import SEPARATOR
@@ -15,19 +14,6 @@ def refuse(value: object) -> NoReturn:
     """Refuse a value that the columns would not keep."""
     msg = f"JSON value has content outside the columns: {value}"
     raise ValueError(msg)
-
-
-def escape(value: str) -> str:
-    """Escape ``value`` for a tab-separated cell."""
-    return json.dumps(value, ensure_ascii=False)[1:-1]
-
-
-def unescape(value: str) -> str:
-    """Undo the escaping done by ``escape``."""
-    if "\\" in value:
-        decoded: str = json.loads(f'"{value}"')
-        return decoded
-    return value
 
 
 def part(name: str, key: str) -> str:

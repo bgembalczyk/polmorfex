@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import json_text
+from polmorfex.core.io import json_text, unescape
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
     ESCAPED_KEY,
@@ -16,11 +16,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     OBJECTS_KEY,
     SEPARATOR,
 )
-from polmorfex.pipeline.lifted_tables.functions import (
-    is_present,
-    part,
-    unescape,
-)
+from polmorfex.pipeline.lifted_tables.functions import is_present, part
 from polmorfex.pipeline.lifted_tables.spread import (
     check_objects,
     pick,
