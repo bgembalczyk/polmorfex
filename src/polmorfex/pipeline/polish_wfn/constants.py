@@ -20,3 +20,9 @@ UNKNOWN_POS = "U"
 
 
 MIN_PL_ONLY_LENGTH = 4
+
+
+WFN_MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
+
+
+WFN_PARENT = 4  # column of the node a word derives from

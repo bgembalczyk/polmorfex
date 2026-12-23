@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, ClassVar, override
 
 from polmorfex.readers.base import Entry, Reader, single_word
-from polmorfex.readers.lexical.constants import (
+from polmorfex.source_modules.plwordnet.constants import (
     PLWN_HYPERNYM,
     PLWN_POS,
     PLWN_SKIP,

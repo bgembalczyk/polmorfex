@@ -5,8 +5,8 @@ import zipfile
 from typing import TYPE_CHECKING, override
 
 from polmorfex.core.functions import split_tsv_line
+from polmorfex.pipeline.polish_wfn.constants import WFN_MEMBER, WFN_PARENT
 from polmorfex.readers.base import Entry, Reader
-from polmorfex.readers.lexical.constants import WFN_MEMBER, WFN_PARENT
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

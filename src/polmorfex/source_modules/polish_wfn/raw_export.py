@@ -3,8 +3,8 @@
 import io
 from typing import TYPE_CHECKING
 
+from polmorfex.pipeline.polish_wfn.constants import WFN_MEMBER
 from polmorfex.pipeline.raw_sources.tabular import tabular
-from polmorfex.readers.lexical import WFN_MEMBER
 
 if TYPE_CHECKING:
     import zipfile

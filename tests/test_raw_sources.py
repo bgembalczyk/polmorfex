@@ -8,12 +8,12 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.pipeline.polish_wfn.constants import WFN_MEMBER
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
 )
 from polmorfex.pipeline.run_manifest import source_fingerprints
-from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import discover_manifests
 from tests.test_helpers import (
     export_wordnet_xml,

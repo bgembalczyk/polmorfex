@@ -13,7 +13,7 @@ from polmorfex.readers.base.entry import (
     Relation,
     Sense,
 )
-from polmorfex.readers.lexical import (
+from polmorfex.source_modules.plwordnet.constants import (
     PLWN_DC_DESCRIPTION,
     PLWN_DC_TYPE,
     PLWN_HYPERNYM,

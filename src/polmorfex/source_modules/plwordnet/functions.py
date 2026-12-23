@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.readers.base import Entry
-from polmorfex.readers.lexical.constants import (
+from polmorfex.source_modules.plwordnet.constants import (
     PLWN_DC_TYPE,
     PLWN_OTHER_FAMILY,
     PLWN_SENSE_RELATIONS,

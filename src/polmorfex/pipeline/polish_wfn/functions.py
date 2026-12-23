@@ -12,9 +12,9 @@ from polmorfex.core.io import SampledTsvWriter, read_columns
 from polmorfex.core.morphology import canonical_word, is_word
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
+from polmorfex.pipeline.polish_wfn.constants import WFN_MEMBER
 from polmorfex.pipeline.relation_partition import DerivMeta
 from polmorfex.readers import declared_files
-from polmorfex.readers.lexical import WFN_MEMBER
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:

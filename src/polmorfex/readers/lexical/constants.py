@@ -3,8 +3,6 @@
 import re
 
 from polmorfex.core.constants import (
-    OBSERVATORIUM_SEE_ALSO_LABEL,
-    OBSERVATORIUM_VARIANT_LABEL,
     SYMMETRIC_RELATIONS,
 )
 
@@ -99,61 +97,14 @@ KAIKKI_INFLECTION = frozenset({"declension", "conjugation", "inflection"})
 KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
 KAIKKI_BORROWED = frozenset({"bor", "bor+", "lbor", "ubor", "slbor"})
 # ------------------------------------------------------------ plWordNet
-PLWN_DC_TYPE = "{https://globalwordnet.github.io/schemas/dc/}type"
-PLWN_POS = {"n": "N", "v": "V", "a": "J", "r": "R"}
 # Artificial all-caps roots of the plWordNet taxonomy, not Polish words.
-PLWN_SKIP = frozenset({"CZASOWNIK", "GERUNDIUM"})
 # Sense relations mapped to Stage 02 relation names; symmetric
 # ``derivation`` and aspect pairs belong to ``family``.
-PLWN_SENSE_RELATIONS = {
-    "diminutive": "derivation",
-    "augmentative": "derivation",
-    "feminine": "derivation",
-    "young": "derivation",
-    "derivation": "family",
-    "similar": "family",
-    "simple_aspect_pi": "family",
-    "secondary_aspect_pi": "family",
-    "anto_gradable": "antonym",
-    "anto_simple": "antonym",
-    "anto_converse": "antonym",
-}
-PLWN_DC_DESCRIPTION = (
-    "{https://globalwordnet.github.io/schemas/dc/}description"
-)
 # Relations of plWordNet that read the same from either end.
-PLWN_SYMMETRIC = frozenset(
-    {
-        "anto_gradable",
-        "anto_simple",
-        "anto_converse",
-        "similar",
-        "derivation",
-        "eq_synonym",
-        "also",
-    }
-)
-PLWN_OTHER_FAMILY = frozenset({"plwn:3425", "plwn:3426", "plwn:3587"})
-PLWN_HYPERNYM = frozenset({"hypernym", "instance_hypernym"})
 # ``Pochodzenie ...`` tags of the UW observatory.
-UW_ORIGINS = {
-    "angielskie": "en",
-    "francuskie": "fr",
-    "japońskie": "ja",
-    "niemieckie": "de",
-    "włoskie": "it",
-    "rosyjskie": "ru",
-    "łacińskie": "la",
-}
 # Fields of the observatory naming other words, and their relation.
-UW_LINKS = {
-    OBSERVATORIUM_SEE_ALSO_LABEL: "see_also",
-    OBSERVATORIUM_VARIANT_LABEL: "variant",
-}
 CROSS_REFERENCE = re.compile(r"\b(?:por|zob)\.(?: też)?")
 # ----------------------------------------------------------- Polish WFN
-WFN_MEMBER = "polish-wfn-0.5/polish-wfn.tsv"
-WFN_PARENT = 4  # column of the node a word derives from
 # ---------------------------------------- Lemma & parallel core sources
 UPOS = {
     "NOUN": "N",

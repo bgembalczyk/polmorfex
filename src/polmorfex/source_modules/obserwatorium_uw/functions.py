@@ -10,8 +10,8 @@ from polmorfex.readers.base.entry import (
     Relation,
     Sense,
 )
-from polmorfex.readers.lexical.constants import (
-    CROSS_REFERENCE,
+from polmorfex.readers.lexical.constants import CROSS_REFERENCE
+from polmorfex.source_modules.obserwatorium_uw.constants import (
     UW_LINKS,
     UW_ORIGINS,
 )
