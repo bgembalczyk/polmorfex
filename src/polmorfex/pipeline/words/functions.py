@@ -43,6 +43,7 @@ from polmorfex.pipeline.bucket_spill import (
     write_bucket_payloads,
 )
 from polmorfex.pipeline.constants import BUCKETS, PART_SEPARATOR
+from polmorfex.pipeline.counts_with_prefix import counts_with_prefix
 from polmorfex.pipeline.parsed_parquet import HINTS, decode_nested
 from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 from polmorfex.pipeline.words.constants import (
@@ -429,15 +430,6 @@ def write_table(
                 key=word,
             )
     return table.summary(root), table.sample_rows
-
-
-def counts_with_prefix(stats: Counter[str], prefix: str) -> dict[str, int]:
-    """Return the counts whose key has ``prefix``, without it."""
-    return {
-        key.removeprefix(prefix): count
-        for key, count in sorted(stats.items())
-        if key.startswith(prefix)
-    }
 
 
 def iter_with_lemma_index(

@@ -1321,7 +1321,7 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
 
 ### REF-264 — jedna funkcja `counts_with_prefix` zamiast `pick` i `counts_with_prefix`
 
-- [ ] `pipeline/manual_segmentations/functions.py::pick` i
+- [x] `pipeline/manual_segmentations/functions.py::pick` i
   `pipeline/words/functions.py::counts_with_prefix` mają to samo ciało
   (słownik liczników z kluczami obciętymi o prefiks, posortowany).
   Zostawić jedną funkcję `counts_with_prefix` w nowym module
