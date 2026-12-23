@@ -837,7 +837,10 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - [ ] W `tests/test_cli.py` usunąć przypadki sprawdzające aliasy,
   a testy, które tylko ich używają (np. `stage01 --workers -3`),
   przepisać na nazwy główne. Dodać test, że stary alias kończy się
-  kodem 2. Poprawić dokumentację, jeśli wymienia aliasy.
+  kodem 2.
+- [ ] Usunąć wzmianki o aliasach z `README.md` (opisy etapów
+  „alias `stage…`” oraz przykład `uv run polmorfex stage00b`,
+  który zamienić na `source-words`).
 - [ ] Zmienić nazwę funkcji `_sync` na `sync` w
   `src/polmorfex/cli/commands.py` i zaktualizować oba wywołania
   (pobieranie i weryfikacja źródeł) w tym samym pliku.
