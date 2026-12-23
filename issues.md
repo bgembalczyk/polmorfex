@@ -1710,6 +1710,29 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   `test_derivational_segmentation.py`, `test_public_projection.py`
   i `test_golden.py`; porównać TSV i podsumowania 03b przed i po.
 
+### REF-286 — uprościć typy wyników metod `OutputTables.summary_*`
+
+- [ ] Uprościć typy zwracane przez `summary_tables`, `summary_deferred`
+  i `summary_linguistic` w klasie `OutputTables` w
+  `src/polmorfex/pipeline/inflectional_segmentation/output_tables.py`.
+  Wszystkie obecnie zwracają `dict[str, dict[str, object]]`.
+- Rozważyć wspólny nazwany typ mapowania podsumowań tabel
+  (np. `TableSummaries`) w `core/io/types.py`, skoordynowany z REF-285.
+  Metody przekazują podsumowania bezpośrednio do YAML, więc ocenić,
+  czy alias wystarcza zamiast wprowadzania trzech osobnych klas.
+  W przypadku metod z jedną tabelą rozważyć zwracanie bezpośredniego
+  podsumowania i nadanie klucza dopiero przy składaniu YAML, jeśli
+  upraszcza to kod i zachowuje kontrakt konsumentów.
+- Zaktualizować `ProcessingContext.build_summary`, który składa sekcje
+  `tables`, `deferred` i `linguistic`. Zachować nazwy i kolejność pięciu
+  aktywnych tabel, `non_alphabetic_endings`, `alternations`, metadane
+  tabel i publicznych próbek oraz format obu podsumowań YAML.
+- Zadanie rozwija REF-31 i jest analogiczne do REF-285.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_inflectional_segmentation.py`, `test_public_projection.py`
+  i `test_golden.py`; porównać podsumowania etapu 03d przed i po.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
