@@ -1647,10 +1647,11 @@ Zadania REF-334–336 to wynik przeglądu 17 funkcji z
 `src/polmorfex/pipeline/morph_inventory/` (polecenie użytkownika
 2026-12-23). Punkt wejścia `build_morph_inventory` obejmuje REF-324.
 Funkcjami zostają: `iter_relation_infl_meta` (zwraca iterator),
-`clean_tags` (czysta funkcja pomocnicza), `upstream_digests` oraz
+`clean_tags` (czysta funkcja pomocnicza) oraz
 `stream_word_morphs` (łączy opcje, kontekst, kolektor i zapis, więc nie
 należy do jednej klasy). Funkcje wczytujące, które przegląd też
-zostawiał, użytkownik przeniósł do `StreamAudit` (REF-335).
+zostawiał, użytkownik przeniósł do `StreamAudit` (REF-335), a
+`upstream_digests` do `MorphInventoryOptions` (REF-349).
 
 ### REF-334 — usunąć nieużywane funkcje etapu 04
 
@@ -2122,7 +2123,8 @@ funkcją. Wykonać po REF-346.
 - [ ] Zamiast `boundary_tables` przekazywać
   `sources_with(Capability.BOUNDARIES)` do `parsed_word_batch_inputs`
   w `Annotation.read` i do `parsed_table_paths`
-  w `morph_inventory/digests.py`. `SUMMARY.yaml` etapu 00c będzie
+  w `morph_inventory/digests.py` (po REF-349 w
+  `MorphInventoryOptions.upstream_digests`). `SUMMARY.yaml` etapu 00c będzie
   czytany w `Annotation.read` raz, a nie dwa razy. Czytelny
   `ValueError` o braku tego pliku przenieść do `parsed_table_paths`.
 - [ ] Dodać `LemmaFamilies` (`lemma_families.py`) z polem
@@ -2192,6 +2194,35 @@ zostać funkcją.
   i 557 testów, sam i razem z REF-336.
 - Zadanie usuwa plik `typed_segments/functions.py`, więc dotyczące go
   pozycje REF-281 i REF-283 sprawdzić w nowym module.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
+  i `test_golden.py`.
+
+### REF-349 — `upstream_digests` jako metoda `MorphInventoryOptions`
+
+- [ ] Przenieść funkcję `upstream_digests(opts)` z
+  `pipeline/morph_inventory/digests.py` do klasy
+  `MorphInventoryOptions` w `dataclasses.py` jako metodę
+  `upstream_digests(self)` (polecenie użytkownika 2026-12-23).
+  Zastępuje to wcześniejszy werdykt z przeglądu REF-334–336, że zostaje
+  funkcją.
+- Usunąć `digests.py` (nie ma w nim nic więcej) i eksport
+  `upstream_digests` z `morph_inventory/__init__.py`, bez aliasu.
+- W `morph_inventory/functions.py` (po REF-324 w
+  `MorphInventory.build`) wywoływać `opts.upstream_digests()`.
+- `dataclasses.py` będzie importować w czasie działania
+  `manifest_sha256`, nazwy plików z `core.paths` oraz
+  `boundary_tables` z `pipeline.manual_segmentations`. Jeśli najpierw
+  zostanie wykonane REF-347, w miejsce `boundary_tables` użyć jego
+  `parsed_table_paths`.
+- Zachować kolejność, etykiety i skróty w `upstream_inputs`.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
+  cyklu importów. `dataclasses.py` ma po zmianie 146 linii. Po
+  przesunięciu kodu do klasy trzeba zawinąć jedną ścieżkę
+  (`PREFIX_SUFFIX_SEGMENTATIONS_FILENAME`) i skrócić docstring do
+  „Return digests of the upstream tables the inventory used.”.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
