@@ -837,7 +837,7 @@ wskazuje `writer.py` jako moduł tworzący cykl. Bramki: `ruff check`,
 
 ### REF-236 — usunąć `noqa: PLC0415` z `partitioned_relations.py`
 
-- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/relation_partition/partitioned_relations.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
@@ -846,6 +846,18 @@ wskazuje `writer.py` jako moduł tworzący cykl. Bramki: `ruff check`,
   komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
   pozostawione importy.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: przeniesienie importu na poziom modułu powoduje cykl
+(`functions.py` importuje `PartitionedRelations` z
+`partitioned_relations` na poziomie modułu i używa go w czasie wykonywania —
+obie kolejności bezpośredniego importu kończą się `ImportError: cannot import
+name 'partition_derivations' from partially initialized module ...`), więc
+zgodnie z punktem wyżej pozostawiono lokalny import
+`from polmorfex.pipeline.relation_partition.functions import ...` (7 funkcji)
+z `# noqa: PLC0415` w `PartitionedRelations.build`, a komentarz nad nim
+wskazuje teraz `polmorfex.pipeline.relation_partition.functions` jako moduł
+tworzący cykl. Bramki: `ruff check`, `ruff format`, `mypy --strict src
+tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-237 — usunąć `noqa: PLC0415` z `morphology_data.py`
 

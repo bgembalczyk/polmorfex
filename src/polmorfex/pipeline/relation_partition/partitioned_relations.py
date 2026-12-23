@@ -44,8 +44,10 @@ class PartitionedRelations:
         infl_meta: dict[Pair, int] | None = None,
     ) -> PartitionedRelations:
         """Split pairs into the Stage 02 tables and queues."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
+        # Local import: polmorfex.pipeline.relation_partition.functions
+        # imports PartitionedRelations from this module at module level
+        # and uses it at runtime, so a top-level import here would be
+        # circular. Kept local on purpose (REF-236).
         from polmorfex.pipeline.relation_partition.functions import (  # noqa: PLC0415
             partition_derivations,
             promote_multi_lemma_infl,
