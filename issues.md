@@ -645,7 +645,7 @@ Analiza (stan `HEAD` `ed5d9d0`):
 
 ### REF-228 — przenieść `HELD_ROOTS` i `FINALIZER` z `core/io/constants.py` do `core/io/types.py`
 
-- [ ] Przenieść zmienne kontekstowe `HELD_ROOTS` i `FINALIZER` z
+- [x] Przenieść zmienne kontekstowe `HELD_ROOTS` i `FINALIZER` z
   `src/polmorfex/core/io/constants.py` do
   `src/polmorfex/core/io/types.py` (moduł przewidziany w REF-226).
 

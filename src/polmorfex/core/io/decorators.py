@@ -4,11 +4,11 @@ from dataclasses import replace
 from functools import wraps
 from typing import TYPE_CHECKING, Protocol, cast
 
-from polmorfex.core.io.constants import FINALIZER
 from polmorfex.core.io.context_managers import (
     locked_roots,
     pending_directory,
 )
+from polmorfex.core.io.types import FINALIZER
 from polmorfex.core.io.utils import relocate, roots
 
 if TYPE_CHECKING:
