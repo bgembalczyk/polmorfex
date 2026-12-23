@@ -575,49 +575,59 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `test_core.py`, `test_helpers.py`, `test_public_projection.py`,
   `test_inflectional_segmentation.py` i `test_golden.py`.
 
-### REF-297 — uprościć i poprawić typowanie dekoratora `atomic_stage`
+### REF-297 — klasa jako wynik dekoratora `atomic_stage`
 
-- [ ] Uprościć typy zwracane przez `atomic_stage[O: StageOptions, R]`
-  i jego wewnętrzną funkcję `decorate` w
-  `src/polmorfex/core/io/decorators.py`:
-  `Callable[[Callable[[O | None], R]], Callable[[O | None], R]]`
-  oraz `Callable[[O | None], R]`.
-- Ocena wykonana 2026-12-23 (Python 3.14.6, mypy 2.4.1): obecny
-  `Callable[[O | None], R]` poprawnie zachowuje typ opcji i wyniku,
-  lecz traci nazwę argumentu i jego wartość domyślną. Mypy odrzuca
-  wywołania `stage()` oraz `stage(options=opts)`, mimo że `run` je
-  obsługuje. Zwykły generyczny alias `Callable` skraca zapis, lecz
-  zachowuje ten problem. `ParamSpec` nie jest potrzebny, ponieważ
-  dekorator celowo obsługuje jedną określoną sygnaturę.
-- Wybrana postać: generyczny protokół `StageCallable[O, R]` opisuje
-  funkcję zwracaną przez dekorator, a alias `StageDecorator[O, R]`
-  opisuje sam dekorator. Zachować dotychczasowy typ argumentu `build`
-  (funkcja wejściowa nie musi mieć wartości domyślnej ani nazwy
-  argumentu `options`, ponieważ `run` wywołuje ją pozycyjnie).
+- [ ] Zastąpić domknięcia `decorate` i `run` w `atomic_stage`
+  (`src/polmorfex/core/io/decorators.py`) klasami, tak aby funkcja nie
+  zwracała już
+  `Callable[[Callable[[O | None], R]], Callable[[O | None], R]]`.
+- Decyzja użytkownika 2026-12-23: wynik ma być klasą. Zastępuje to
+  wcześniej wybrany wariant z protokołem `StageCallable` i aliasem
+  `StageDecorator`.
+- Wybrana postać:
 
   ```python
-  class StageCallable[O: StageOptions, R](Protocol):
+  @dataclass(eq=False)
+  class AtomicStage[O: StageOptions, R]:
+      build: Callable[[O | None], R]
+      factory: Callable[[], O]
+      preserve: Callable[[O], bool] | None = None
+
+      def __post_init__(self) -> None:
+          update_wrapper(self, self.build)
+
       def __call__(self, options: O | None = None) -> R: ...
 
 
-  type StageDecorator[O: StageOptions, R] = Callable[
-      [Callable[[O | None], R]], StageCallable[O, R]
-  ]
+  @dataclass(frozen=True, slots=True)
+  class StageDecorator[O: StageOptions]:
+      factory: Callable[[], O]
+      preserve: Callable[[O], bool] | None = None
+
+      def __call__[R](
+          self, build: Callable[[O | None], R]
+      ) -> AtomicStage[O, R]: ...
   ```
 
-  `atomic_stage` zwraca `StageDecorator[O, R]`, a `decorate`
-  zwraca `StageCallable[O, R]`. Umieścić deklaracje zgodnie z
+  `atomic_stage` zwraca `StageDecorator[O]`, a treść dzisiejszego `run`
+  przechodzi do `AtomicStage.__call__`. Klasy umieścić zgodnie z
   konwencjami `core/io/`, bez cyklicznego importu `StageOptions`.
-- Prototyp dokładnie tej postaci sprawdzono na tymczasowej kopii
-  `src` i `tests`: `mypy --strict` (433 pliki) oraz Ruff dla
-  `decorators.py` przeszły. Osobna próba mypy potwierdziła inferencję
-  wyniku `int`, akceptację `stage()`, `stage(opts)`, `stage(None)`
-  i `stage(options=opts)` oraz odrzucenie `stage("wrong")`.
-  Właściwa implementacja i testy wykonania pozostają do realizacji.
-- Sprawdzić wszystkich dziesięciu dekorowanych punktów wejścia
-  etapów 00a–04, wywołania z opcjami i bez nich oraz wariant `preserve`
-  w `source_words`. Zachować `wraps`, blokady, atomową publikację,
-  finalizator oraz relokację ścieżek wyniku.
+- `AtomicStage` nie może mieć `frozen=True`: `update_wrapper` ustawia
+  atrybuty instancji i kończy się `FrozenInstanceError`. `eq=False`
+  zachowuje porównywanie i haszowanie po tożsamości, jak dla funkcji.
+- Prototyp tej postaci (kopia repozytorium, 2026-12-23): Ruff dla
+  `decorators.py`, `mypy --strict src tests` (443 pliki) i `pytest`
+  (557 testów) przeszły. Mypy przyjmuje `stage()`, `stage(None)`,
+  `stage(opts)` i `stage(options=opts)` (dziś odrzuca pierwszą
+  i ostatnią postać), a odrzuca `stage("wrong")`.
+- Znana różnica: punktu wejścia etapu nie da się już serializować
+  przez `pickle`, co działa dla obecnej funkcji. Testy tego nie
+  wykrywają. Dodać `__reduce__` zwracające nazwę globalną albo
+  potwierdzić, że żaden etap nie trafia do puli procesów.
+- Dodać testy wywołań z opcjami i bez nich oraz zachowania `__name__`
+  i `__doc__`. Sprawdzić dziesięć punktów wejścia 00a–04 oraz wariant
+  `preserve` w `source_words`. Zachować blokady, atomową publikację,
+  finalizator i relokację ścieżek wyniku.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_run_manifest.py`, `test_stage_boundaries.py` i `test_golden.py`.
@@ -891,6 +901,38 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+
+### REF-310 — przenieść `open_tsv` z `src` do testów
+
+- [ ] Przenieść funkcję `open_tsv` z `src/polmorfex/core/io/functions.py`
+  do `tests/test_helpers.py` i usunąć jej import oraz wpis w `__all__`
+  w `core/io/__init__.py`.
+- Stan 2026-12-23: używa jej tylko `write_tsv` w `tests/test_helpers.py`;
+  kod w `src` jej nie wywołuje. Ocenić wbudowanie jej treści wprost
+  w `write_tsv`, skoro to jedyne wywołanie.
+- Zachować tworzenie katalogu nadrzędnego, UTF-8, końce linii `\n`
+  i nagłówek. Usunąć z `functions.py` importy, które staną się zbędne
+  (np. `TextIO`, `ExitStack`).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`.
+
+### REF-311 — uprościć klucz wyniku `read_source_masks`
+
+- [ ] Zmienić `read_source_masks` w `src/polmorfex/core/io/functions.py`
+  tak, aby przyjmowała nazwę jednej kolumny klucza (`key: str`)
+  i zwracała `dict[str, int]` zamiast `dict[tuple[str, ...], int]`.
+- [ ] Zaktualizować jedyne wywołanie, w
+  `pipeline/compound_detection/morphology_data.py`: przekazać `"word"`
+  zamiast `("word",)` i usunąć rozpakowanie `(word,)` w pętli.
+- Zachować pusty wynik dla brakującego pliku i tabeli bez kolumn źródeł,
+  sumowanie masek powtórzonych kluczy oraz obsługę starszych tabel
+  z kolumnami flag.
+- Wykonać po REF-296, które przenosi obliczanie maski do
+  `SourceColumns`. Funkcja nie ma dziś bezpośredniego testu, więc
+  dodać krótki test dla obu formatów kolumn źródeł.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_compound_detection.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
