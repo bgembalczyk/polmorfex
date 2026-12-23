@@ -1240,6 +1240,25 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
 
+### REF-261 — uprościć typ wyniku `source_columns`
+
+- [ ] Uprościć typ zwracany przez `source_columns` w
+  `src/polmorfex/core/io/functions.py`, obecnie
+  `tuple[tuple[int, ...], tuple[tuple[int, int], ...]]`.
+- Rozważyć nazwany typ wyniku (np. `SourceColumns` z polami
+  `csv_indices` i `flags`) oraz nazwany typ pary indeksu i bitu
+  źródła, zgodnie z konwencjami pakietu `core/io/`.
+- Zaktualizować publiczny eksport i wszystkich trzech konsumentów:
+  `read_source_masks`, `SampledTsvWriter.__init__` oraz
+  `load_identity_forms` w `pipeline/inflectional_segmentation/`.
+- Zachować kolejność indeksów i par, obsługę pustych zbiorów kolumn,
+  rozpoznawanie `sources` i `*_sources` oraz kolumn flag źródeł
+  w starszych tabelach. Zachować maski i publiczną projekcję danych.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
+  `test_core.py`, `test_helpers.py`, `test_public_projection.py`,
+  `test_inflectional_segmentation.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
