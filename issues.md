@@ -2407,6 +2407,47 @@ osobne skany jednym, ale nie usunął starych funkcji.
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
   `test_source_registry.py` i `tests/source_modules/`.
 
+### REF-353 — adaptery 00c rodzin źródeł do `source_modules/_families`
+
+- [ ] Przenieść z `pipeline/normalized_words/adapters.py` do pakietów
+  rodzin (polecenie użytkownika 2026-12-23; rodziny według SRC-00):
+
+  | Funkcja | Moduł w `source_modules/_families/` | Źródła |
+  | --- | --- | --- |
+  | `morfeusz` | `morfeusz/adapter.py` | SGJP, PoliMorf |
+  | `kaikki` | `kaikki/adapter.py` | Kaikki EN i PL |
+  | `affixes`, `listed` | `wiktionary_affixes/adapter.py` | dwie listy afiksów |
+  | `slang` | `slang_dictionaries/adapter.py` | `ojikm_slownik` |
+
+  `listed` służy tylko `affixes`, więc idzie razem z nią.
+- `slang` ma na `master` jednego użytkownika, ale trafia do rodziny, bo
+  SRC-22 wskazuje ją jako wspólną ze źródłem `slangu_pl` z gałęzi.
+- Katalog `_families/` jeszcze nie istnieje. `source_modules/__init__.py`
+  pomija nazwy zaczynające się od `_`, więc nie wymaga zmian.
+- Parametr `reader` funkcji `kaikki` typować jako `type[KaikkiReader]`
+  z `readers/lexical` zamiast dwóch klas z pakietów źródeł, żeby rodzina
+  od nich nie zależała.
+- W `adapters.py` zostaje tylko `token` (`ban_pl`, `8tags`), którego
+  polecenie nie obejmuje.
+- Zaktualizować importy w pakietach źródeł i `test_rich_sources.py`,
+  bez reeksportów.
+- Gałęzie `source/*` importują te funkcje z `adapters.py`; przy
+  ponownym włączaniu źródła trzeba poprawić import.
+- Po wykonaniu zaktualizować `agents/wiki/moduly-zrodel.md`, które mówi,
+  że te adaptery zostają w rdzeniu.
+- Powiązane: REF-352 (adaptery tworzą `Normalized`), REF-342 (`text` i
+  `records` stają się metodami `Row`); zadanie wykonane później ma
+  uwzględnić wcześniejsze. REF-301 przenosi `MORFEUSZ_COLUMNS` do tej
+  samej rodziny `morfeusz`.
+- Zmiana plików w `source_modules/` zmienia odcisk kodu wszystkich
+  etapów (`run_manifest.code_fingerprint`); dane się nie zmieniają.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
+  `test_rich_sources.py` i `test_source_modules.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
