@@ -934,6 +934,33 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_compound_detection.py` i `test_golden.py`.
 
+### REF-312 — klasa `PairsByWord` jako wynik `group_pairs_by_word`
+
+- [ ] Zastąpić wynik `group_pairs_by_word` w
+  `src/polmorfex/core/morphology/functions.py`, obecnie
+  `defaultdict[str, list[tuple[Pair, V]]]`, klasą. Decyzja użytkownika
+  2026-12-23.
+- Dodać klasę danych `PairsByWord` (`frozen=True, slots=True`) w nowym
+  module `core/morphology/pairs_by_word.py` i wyeksportować ją z
+  `core/morphology/__init__.py`. Klasa przechowuje grupy według słowa,
+  a `__iter__` zwraca kolejno listy `(para, maska)` każdego słowa.
+  Funkcję zamienić na fabrykę klasy (np. `PairsByWord.of(pairs)`).
+- Stan 2026-12-23: wszystkie trzy wywołania są w
+  `pipeline/relation_partition/` (`QualifiedSplit.resolve`,
+  `resolve_source_conflicts`, `resolve_participle_gerund_chains`)
+  i każde używa tylko `by_word.values()`. Zamienić je na
+  `for entries in PairsByWord.of(...)`.
+- Wartością jest wszędzie maska `int`, więc parametr typu `V` można
+  usunąć. Nie udostępniać `defaultdict`, w którym odczyt brakującego
+  słowa dodaje pustą grupę.
+- Nie tworzyć osobnego obiektu dla każdego słowa: etap 02 grupuje
+  miliony par, więc zwiększyłoby to czas i pamięć.
+- Zachować kolejność słów według pierwszego wystąpienia i kolejność
+  par w grupie, bo wpływają na kolejność wyników podziału.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_base_lemmas_and_relations.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
