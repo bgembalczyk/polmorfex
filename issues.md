@@ -2903,29 +2903,78 @@ Polecenie użytkownika 2026-12-24 dotyczące
 - [ ] Przenieść typ `Detail` z `pipeline/types.py` do `core/types.py`,
   bo `readers` nie może importować `pipeline`. Metody używają
   `SYMMETRIC_RELATIONS` z `core/constants.py`.
-- [ ] Przenieść do `relations/relations.py`:
-  `merge_relation_buckets` jako `Relations.merge_buckets`,
-  `build_relations` jako `Relations.build`. `word_relations` ma wołać
-  `Relations.merge_buckets`.
+- [ ] Przenieść `merge_relation_buckets` do `relations/relations.py`
+  jako `Relations.merge_buckets`; `word_relations` ma ją wołać.
+- [ ] Usunąć `build_relations`, `spill_batches` i `spill` oraz ich
+  eksporty i zbędne importy (decyzja użytkownika 2026-12-24, zastępuje
+  `Relations.build`). `build_relations` i `spill` nie mają wywołań od
+  AUD-11 (commit `4a6e70a`), a `spill_batches` woła tylko
+  `build_relations`.
 - [ ] Usunąć alias `rows = read_part_rows`; używać `read_part_rows`.
 - [ ] Zaktualizować eksporty i testy (`test_relations.py`,
   `test_helpers.py`, `source_modules/test_obserwatorium_uw.py`).
-- Stan 2026-12-24: `build_relations` nie ma żadnych wywołań od AUD-11
-  (commit `4a6e70a`), a `spill_batches` woła tylko on. `spill` też nie
-  ma wywołań, a tylko on w produkcji woła funkcje z `Entry`; etap 02
-  liczy relacje funkcjami `record_batch_*` na tabelach Arrow. Po
-  zamianie metody `Entry` służą więc tylko `spill` i testom.
+- Po usunięciu `spill` metody `Entry` wołają już tylko testy; etap 02
+  liczy relacje funkcjami `record_batch_*` na tabelach Arrow.
 - Powiązane: REF-354 dodaje do `Entry` `encode` i `sample_key`.
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
-  a 182 pliki z etapów 00b–04 były identyczne. `build_relations`
-  i `Relations.build` na prawdziwych danych (5,5 mln słów) dały
-  identyczne `relations.tsv`, próbkę, statystyki i 2532 wiersze spoza
-  listy słów; czas 45,6 i 47,6 s (po jednym przebiegu).
+  a 182 pliki z etapów 00b–04 były identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_relations.py`,
   `source_modules/test_obserwatorium_uw.py` i `test_golden.py`.
+
+### REF-363 — `run_manifest/constants.py`: publiczne nazwy
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Zmienić `_GROUP_FILES` na `GROUP_FILES`, `_missing` na `missing`
+  i `_extra` na `extra`. Bez aliasów.
+- Zadanie o `__all__` w modułach stałych wymienia `_GROUP_FILES`; po
+  zmianie obowiązują nowe nazwy.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_run_manifest.py`.
+
+### REF-364 — `runner`: budowanie etapów jako metody
+
+Polecenie użytkownika 2026-12-24 dotyczące
+`pipeline/runner/stage_tasks.py`.
+
+- [ ] Zamienić na metody `StagePaths`:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `_stage_paths` | `StagePaths.of` (klasowa) |
+  | `_build_raw_sources` | `raw_sources_task` |
+  | `_build_source_words` | `source_words_task` |
+  | `_build_parsed_sources` | `parsed_sources_task` |
+  | `_build_words` | `words_task` |
+  | `_build_word_relations` | `word_relations_task` |
+  | `_build_base_lemmas` | `base_lemmas_task` |
+  | `_build_derivations` | `derivations_task` |
+  | `_build_compounds` | `compounds_task` |
+  | `_build_inflections` | `inflections_task` |
+  | `_build_inventory` | `inventory_task` |
+
+  Końcówka `_task` zamiast przedrostka `build_`, żeby metody nie
+  myliły się z funkcjami etapów (`build_word_relations`).
+- [ ] Metody mają sygnaturę `(self, opts)`; poprawić `StageBuilder`.
+- [ ] Zamienić `stage_tasks(opts)` na
+  `PipelineOptions.stage_tasks()` w `runner/dataclasses.py`
+  i usunąć eksport funkcji z `runner/__init__.py`.
+- [ ] `_BUILDERS` zmienić na `BUILDERS`, bo czyta je drugi moduł.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  182 pliki z etapów 00b–04 były identyczne, a `stage_tasks()` zwraca
+  dziesięć zadań we właściwej kolejności i z właściwymi katalogami.
+  Importy nie tworzą cyklu.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_stage_contracts.py`
+  i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
