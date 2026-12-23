@@ -2062,6 +2062,67 @@ użytkownika 2026-12-23.
   `uv run pytest -q`, zwłaszcza `test_manual_segmentations.py`,
   `test_morph_inventory.py` i `test_golden.py`.
 
+### REF-347 — pozostałe funkcje `manual_segmentations` jako metody klas
+
+Wynik przeglądu pozostałych 7 funkcji z
+`src/polmorfex/pipeline/manual_segmentations/functions.py` (polecenie
+użytkownika 2026-12-23). Wszystkie są używane, ale żadna nie musi zostać
+funkcją. Wykonać po REF-346.
+
+| Funkcja | Zmiana |
+| --- | --- |
+| `partition` | klasowa `SegmentSpans.partition(word, spans)` |
+| `boundary_tables` | usunąć; powtarza `parsed_table_paths` z etapu 00c |
+| `find`, `lemma_families`, `split_of` | nowa klasa `LemmaFamilies` |
+| `write_manual_segmentations` | klasowa `ManualSegmentations.write(...)` |
+| `coverage_of` | nowa klasa `SourceCoverage` |
+
+- [ ] `SegmentSpans.partition(word, spans)` ma przyjmować
+  `Sequence[Sequence[int]]`, czyli wprost `morph.span`, i zwracać
+  `SegmentSpans | None`. Usunąć opakowywanie w `{"span": [...]}`
+  i sprawdzanie typów surowego JSON-a: dane pochodzą z typowanej tabeli
+  00c. Pusty przedział nadal daje `None`. Tekst segmentu ma zwracać
+  nowa metoda `Intervals.cut(word)`.
+- [ ] Zamiast `boundary_tables` przekazywać
+  `sources_with(Capability.BOUNDARIES)` do `parsed_word_batch_inputs`
+  w `Annotation.read` i do `parsed_table_paths`
+  w `morph_inventory/digests.py`. `SUMMARY.yaml` etapu 00c będzie
+  czytany w `Annotation.read` raz, a nie dwa razy. Czytelny
+  `ValueError` o braku tego pliku przenieść do `parsed_table_paths`.
+- [ ] Dodać `LemmaFamilies` (`lemma_families.py`) z polem
+  `parents: dict[str, str]`, metodą klasową `from_groups(groups)`
+  i metodami `find(lemma)`, `split_of(lemma)` oraz `count()`.
+  `split_of` przyjmuje lemat i sama znajduje jego rodzinę. `find` nie
+  dodaje nieznanych lematów, tylko zgłasza `KeyError`.
+- [ ] Dodać `SourceCoverage` (`source_coverage.py`) z licznikami
+  `status`, `reasons` i `split`, metodą `add(status, reason, split)`
+  i `summary()`. Zastępuje jeden licznik z kluczami `status:…`,
+  `reason:…` i `split:…`. `counts_with_prefix` zostaje, bo używa go
+  etap 01.
+- [ ] W `ManualSegmentations.write` otwierać pliki przez
+  `with ExitStack() as stack`, jak w innych etapach. Dziś
+  `stack.close()` nie wykona się po wyjątku.
+- [ ] Naprawić kontrolę `lemmas_in_both_splits`. Dziś zawsze daje 0, bo
+  porównuje wartość ze słownika lematów z nią samą. Dla każdego lematu
+  adnotacji zbierać podział przypisany całej adnotacji, czyli ten, który
+  trafia do tabeli. Poprawny wynik nadal wynosi 0.
+- [ ] Usunąć `functions.py`, bo zostanie pusty, oraz eksporty
+  i wywołania starych nazw, bez aliasów. Zaktualizować
+  `morph_inventory/functions.py`, `morph_inventory/digests.py`
+  i `tests/test_manual_segmentations.py`.
+- Zachować tabelę, próbkę publiczną, kolejność i strukturę
+  `SUMMARY.yaml`.
+- Prototyp tej postaci razem z REF-346 (kopia repozytorium,
+  2026-12-23): Ruff, `mypy --strict src tests`, `lint-imports`
+  i `pytest` (557 testów) przeszły. Dla 181 adnotacji z obecnego 00c
+  i sztucznych podziałów heurystycznych tabela, próbka i podsumowanie
+  były identyczne jak przed zmianą.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_manual_segmentations.py`,
+  `test_morph_inventory.py`, `test_parsed_sources.py`
+  i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
