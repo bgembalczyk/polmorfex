@@ -1342,6 +1342,8 @@ usunięcia źródła bez edycji rdzenia, rdzeń nie zawiera identyfikatorów
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `morphynet` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
 ### SRC-02 — `unisegments_metamorphosis` (domyślne)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `unisegments_metamorphosis` do pakietu `src/polmorfex/source_modules/unisegments_metamorphosis/`.
@@ -1360,6 +1362,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `morphynet` p
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `unisegments_metamorphosis` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
 ### SRC-03 — `sgjp` (domyślne)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `sgjp` do pakietu `src/polmorfex/source_modules/sgjp/`.
@@ -1376,6 +1380,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `unisegments_
 - Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `sgjp` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
 
 ### SRC-04 — `wiktionary_prefixes` (domyślne)
 
@@ -1394,6 +1400,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `sgjp` poza r
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `wiktionary_prefixes` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
 ### SRC-05 — `wiktionary_suffixes` (domyślne)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `wiktionary_suffixes` do pakietu `src/polmorfex/source_modules/wiktionary_suffixes/`.
@@ -1409,6 +1417,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `wiktionary_p
 - Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `wiktionary_suffixes` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
 
 ### SRC-06 — `ccpl` (all-sources)
 
@@ -1429,6 +1439,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `wiktionary_s
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ccpl` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
 ### SRC-07 — `kaikki_enwiktionary` (all-sources)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `kaikki_enwiktionary` do pakietu `src/polmorfex/source_modules/kaikki_enwiktionary/`.
@@ -1446,6 +1458,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ccpl` poza r
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `kaikki_enwiktionary` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
 ### SRC-08 — `kaikki_plwiktionary` (all-sources)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `kaikki_plwiktionary` do pakietu `src/polmorfex/source_modules/kaikki_plwiktionary/`.
@@ -1461,6 +1475,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `kaikki_enwik
 - Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `kaikki_plwiktionary` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
 
 ### SRC-09 — `nkjp1m` (all-sources)
 
@@ -1480,6 +1496,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `kaikki_plwik
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `nkjp1m` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
 ### SRC-10 — `obserwatorium_uw` (all-sources)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `obserwatorium_uw` do pakietu `src/polmorfex/source_modules/obserwatorium_uw/`.
@@ -1493,6 +1511,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `nkjp1m` poza
 - Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `obserwatorium_uw` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
 
 ### SRC-11 — `plwordnet` (all-sources)
 
@@ -1509,6 +1529,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `obserwatoriu
 - Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `plwordnet` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
 
 ### SRC-12 — `polimorf` (all-sources)
 
@@ -1528,6 +1550,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `plwordnet` p
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polimorf` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
 ### SRC-13 — `polish_wfn` (all-sources)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `polish_wfn` do pakietu `src/polmorfex/source_modules/polish_wfn/`.
@@ -1545,6 +1569,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polimorf` po
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
+Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
 ### SRC-14 — `8tags` (wyłączone)
 
 - [ ] Wydzielić cały kod dotyczący wyłącznie `8tags` do pakietu `src/polmorfex/source_modules/8tags/`.
@@ -1558,6 +1584,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` 
 - **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/8tags`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `8tags` poza rejestracją pakietu; branch `source/8tags` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `8tags` są w `source_modules/8tags/`, test w `tests/source_modules/`. Zostaje na master: dane `8tags` są wzorcowym źródłem JSONL w testach ogólnych (`test_source_words.py`, `test_helpers.py`); usunięcie wymaga najpierw źródła-atrapy w testach.
 
 ### SRC-15 — `ban_pl` (wyłączone)
 
@@ -1574,9 +1602,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `8tags` poza 
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ban_pl` poza rejestracją pakietu; branch `source/ban_pl` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `ban_pl` są w `source_modules/ban_pl/`, test w `tests/source_modules/`. Zostaje na master: `ban_pl` jest jedynym źródłem z `sampled=False` i wzorcem reguły `public`/`sampled` (`test_sources.py`, `test_source_registry.py`); usunięcie wymaga atrapy w testach.
+
 ### SRC-16 — `ban_pl_vulgarisms` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `ban_pl_vulgarisms` do pakietu `src/polmorfex/source_modules/ban_pl_vulgarisms/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `ban_pl_vulgarisms` do pakietu `src/polmorfex/source_modules/ban_pl_vulgarisms/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/lexical/ban_pl_vulgarisms_reader.py` (`BanPlVulgarismsReader`)
   - ekstraktor 00b `native_words(text, table="lines")`, adapter 00c `adapters.vulgar`
@@ -1587,9 +1617,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ban_pl` poza
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ban_pl_vulgarisms` poza rejestracją pakietu; branch `source/ban_pl_vulgarisms` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/ban_pl_vulgarisms/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_ban_pl_vulgarisms.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-16`), komplet na branchu `source/ban_pl_vulgarisms` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
+
 ### SRC-17 — `it_english_borrowings` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `it_english_borrowings` do pakietu `src/polmorfex/source_modules/it_english_borrowings/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `it_english_borrowings` do pakietu `src/polmorfex/source_modules/it_english_borrowings/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/lexical/it_english_borrowings_reader.py` (`ItEnglishBorrowingsReader`)
   - ekstraktor 00b `native_words` z kolumnami listowymi (`english`, `polonized`, `polish_equivalent`)
@@ -1601,9 +1633,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ban_pl_vulga
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `it_english_borrowings` poza rejestracją pakietu; branch `source/it_english_borrowings` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/it_english_borrowings/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_it_english_borrowings.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-17`), komplet na branchu `source/it_english_borrowings` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
+
 ### SRC-18 — `klauze_dog_names` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `klauze_dog_names` do pakietu `src/polmorfex/source_modules/klauze_dog_names/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `klauze_dog_names` do pakietu `src/polmorfex/source_modules/klauze_dog_names/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/lexical/klauze_dog_names_reader.py` (`KlauzeDogNamesReader`)
   - ekstraktor 00b `native_words(derivative, gloss)`, adapter 00c `adapters.dog`; kolumny próbki w `sample_words.py`
@@ -1613,6 +1647,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `it_english_b
 - **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/klauze_dog_names`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `klauze_dog_names` poza rejestracją pakietu; branch `source/klauze_dog_names` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/klauze_dog_names/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_klauze_dog_names.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-18`), komplet na branchu `source/klauze_dog_names` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
 
 ### SRC-19 — `korba` (wyłączone)
 
@@ -1631,9 +1667,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `klauze_dog_n
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `korba` poza rejestracją pakietu; branch `source/korba` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `korba` są w `source_modules/korba/`, test w `tests/source_modules/`. Zostaje na master: ma bit `SourceFlag` i kolumnę `in_korba`; wyłączenie zmienia schemat tabel 02/03d/04 i `golden.json` (decyzja SRC-00, wymaga zgody użytkownika). Kod czytnika, parserów, adaptera i ekstraktora jest już w pakiecie.
+
 ### SRC-20 — `mtg_sociolect_wojcik` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `mtg_sociolect_wojcik` do pakietu `src/polmorfex/source_modules/mtg_sociolect_wojcik/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `mtg_sociolect_wojcik` do pakietu `src/polmorfex/source_modules/mtg_sociolect_wojcik/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/texts/mtg_sociolect_wojcik_reader.py` (`MtgSociolectWojcikReader`)
   - ekstraktor 00b `mtg`, adapter 00c `adapters.mtg`
@@ -1645,9 +1683,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `korba` poza 
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `mtg_sociolect_wojcik` poza rejestracją pakietu; branch `source/mtg_sociolect_wojcik` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/mtg_sociolect_wojcik/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_mtg_sociolect_wojcik.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-20`), komplet na branchu `source/mtg_sociolect_wojcik` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
+
 ### SRC-21 — `ojikm_korpus` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `ojikm_korpus` do pakietu `src/polmorfex/source_modules/ojikm_korpus/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `ojikm_korpus` do pakietu `src/polmorfex/source_modules/ojikm_korpus/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/texts/ojikm_korpus_reader.py` (`OjikmKorpusReader`)
   - ekstraktor 00b `token_words(field="context")`, adapter 00c `adapters.token`
@@ -1658,6 +1698,8 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `mtg_sociolec
 - **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ojikm_korpus`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ojikm_korpus` poza rejestracją pakietu; branch `source/ojikm_korpus` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/ojikm_korpus/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_ojikm_korpus.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-21`), komplet na branchu `source/ojikm_korpus` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
 
 ### SRC-22 — `ojikm_slownik` (wyłączone)
 
@@ -1674,9 +1716,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ojikm_korpus
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ojikm_slownik` poza rejestracją pakietu; branch `source/ojikm_slownik` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `ojikm_slownik` są w `source_modules/ojikm_slownik/`, test w `tests/source_modules/`. Zostaje na master: `test_raw_sources.py::test_raw_export_preserves_native_fields` używa go jako drugiego źródła obok SGJP; usunięcie wymaga atrapy w teście.
+
 ### SRC-23 — `polish_youth_slang_classification` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `polish_youth_slang_classification` do pakietu `src/polmorfex/source_modules/polish_youth_slang_classification/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `polish_youth_slang_classification` do pakietu `src/polmorfex/source_modules/polish_youth_slang_classification/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/texts/polish_youth_slang_reader.py` (`PolishYouthSlangReader`)
   - ekstraktor 00b `youth`, adapter 00c `adapters.youth`
@@ -1689,9 +1733,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ojikm_slowni
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_youth_slang_classification` poza rejestracją pakietu; branch `source/polish_youth_slang_classification` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/polish_youth_slang_classification/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_polish_youth_slang_classification.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-23`), komplet na branchu `source/polish_youth_slang_classification` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
+
 ### SRC-24 — `psychatog_mtg_slang` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `psychatog_mtg_slang` do pakietu `src/polmorfex/source_modules/psychatog_mtg_slang/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `psychatog_mtg_slang` do pakietu `src/polmorfex/source_modules/psychatog_mtg_slang/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/texts/psychatog_mtg_slang_reader.py` (`PsychatogMtgSlangReader`)
   - ekstraktor 00b `psych`, adapter 00c `adapters.psych`
@@ -1703,9 +1749,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_youth
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `psychatog_mtg_slang` poza rejestracją pakietu; branch `source/psychatog_mtg_slang` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/psychatog_mtg_slang/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_psychatog_mtg_slang.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-24`), komplet na branchu `source/psychatog_mtg_slang` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
+
 ### SRC-25 — `slangu_pl` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `slangu_pl` do pakietu `src/polmorfex/source_modules/slangu_pl/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `slangu_pl` do pakietu `src/polmorfex/source_modules/slangu_pl/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/texts/slangu_pl_reader.py` (`SlanguPlReader`)
   - ekstraktor 00b `native_words(headword)`, adapter 00c `adapters.slang`; kolumny próbki w `sample_words.py`
@@ -1717,9 +1765,11 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `psychatog_mt
 
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `slangu_pl` poza rejestracją pakietu; branch `source/slangu_pl` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/slangu_pl/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_slangu_pl.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-25`), komplet na branchu `source/slangu_pl` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
+
 ### SRC-26 — `zabawa_english_loans` (wyłączone)
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `zabawa_english_loans` do pakietu `src/polmorfex/source_modules/zabawa_english_loans/`.
+- [x] Wydzielić cały kod dotyczący wyłącznie `zabawa_english_loans` do pakietu `src/polmorfex/source_modules/zabawa_english_loans/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/lexical/zabawa_english_loans_reader.py` (`ZabawaEnglishLoansReader`)
   - ekstraktor 00b `native_words` z kolumnami listowymi (`loan`, `english_model`), adapter 00c `adapters.zabawa`; kolumny próbki w `sample_words.py`
@@ -2155,3 +2205,5 @@ Częściowo zrobione, mimo odhaczenia:
   wszystkie formy, bo potrzebuje ich licznik wariantów wielkości liter.
 - Przerwany przebieg etapów 01 i 02 nie zostawia `SUMMARY.yaml`, ale tabele
   mogą być wymieszane.
+
+Wykonanie (2026-12-23, `opencode`): moduł `source_modules/zabawa_english_loans/` z czytnikiem, adapterem, ekstraktorem, funkcjami i testem `tests/source_modules/test_zabawa_english_loans.py` wydzielony; usunięty z linii głównej razem z manifestem i wierszem katalogu (commit `SRC-26`), komplet na branchu `source/zabawa_english_loans` (merge przywraca źródło bez edycji rdzenia; możliwy trywialny konflikt w liście README).
