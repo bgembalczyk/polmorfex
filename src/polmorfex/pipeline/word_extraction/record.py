@@ -32,7 +32,9 @@ class Record:
         summary: dict[str, Any],
     ) -> Iterator[Record]:
         """Read the rows of a Stage 00a or 00b table as records."""
-        # Local import: raw_records imports this module at module level.
+        # Local import: raw_records.py imports Record from this
+        # module at module level (line 81), so a top-level import
+        # would be circular.
         from polmorfex.pipeline.word_extraction.raw_records import (  # noqa: PLC0415
             read_raw_records,
         )

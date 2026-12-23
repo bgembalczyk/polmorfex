@@ -966,9 +966,19 @@ tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-242 — usunąć `noqa: PLC0415` z `record.py`
 
-- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/word_extraction/record.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+  - Wykonane (2026-12-23): przeniesienie importu na poziom modułu
+    powoduje import cykliczny (`raw_records.py` w linii 81 importuje
+    `Record` z tego modułu na poziomie modułu, a bezpośredni import
+    kończy się `ImportError` z częściowo zainicjalizowanego modułu),
+    więc zgodnie z regułami zadania cykl nie jest obchodzony:
+    pozostawiono 1 lokalny import `read_raw_records` z
+    `noqa: PLC0415` (używany w czasie wykonania w `Record.read`, więc
+    nie może trafić do `if TYPE_CHECKING:`) i doprecyzowano komentarz
+    nad nim, że cykl tworzy `raw_records.py`. Bramki: ruff, mypy
+    --strict, pytest (534 passed).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
   `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
   hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
