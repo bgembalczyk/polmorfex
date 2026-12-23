@@ -1646,19 +1646,20 @@ klasy, do której by należały.
 Zadania REF-334–336 to wynik przeglądu 17 funkcji z
 `src/polmorfex/pipeline/morph_inventory/` (polecenie użytkownika
 2026-12-23). Punkt wejścia `build_morph_inventory` obejmuje REF-324.
-Funkcjami zostają: `load_base_lemma_masks`, `load_identity_meta`,
-`read_splits_and_masks` i `iter_relation_infl_meta` (zwracają zwykłe
-słowniki lub iterator), `clean_tags` (czysta funkcja pomocnicza),
-`upstream_digests` oraz `stream_word_morphs` (łączy
-opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
+Funkcjami zostają: `iter_relation_infl_meta` (zwraca iterator),
+`clean_tags` (czysta funkcja pomocnicza), `upstream_digests` oraz
+`stream_word_morphs` (łączy opcje, kontekst, kolektor i zapis, więc nie
+należy do jednej klasy). Funkcje wczytujące, które przegląd też
+zostawiał, użytkownik przeniósł do `StreamAudit` (REF-335).
 
 ### REF-334 — usunąć nieużywane funkcje etapu 04
 
-- [ ] Usunąć z `morph_inventory/loading.py` funkcje `read_split_map`
-  i `find_seen_deriv_in_infl` oraz ich eksporty z `__init__.py`.
-  Nikt ich nie wywołuje w `src` ani `tests`. Podziały wczytuje
-  `read_splits_and_masks`, a słowa bez wpisu fleksyjnego wykrywa
+- [ ] Usunąć z `morph_inventory/loading.py` funkcję
+  `find_seen_deriv_in_infl` i jej eksport z `__init__.py`. Nikt jej nie
+  wywołuje w `src` ani `tests`. Słowa bez wpisu fleksyjnego wykrywa
   `iter_with_deriv_fallback` podczas scalania strumieni.
+- Druga nieużywana funkcja, `read_split_map`, nie jest już tu do
+  usunięcia: użytkownik kazał ją przenieść (REF-335).
 - Usunąć importy, które przestaną być potrzebne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
@@ -1666,25 +1667,45 @@ opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
   `test_stage_boundaries.py`, `test_srp_boundaries.py`
   i `test_golden.py`.
 
-### REF-335 — wczytywanie danych etapu 04 jako metody klas
+### REF-335 — wczytywanie danych etapu 04 jako metody `StreamAudit` i `DerivationMetadata`
 
-- [ ] Zamienić funkcje z `morph_inventory/loading.py` na metody:
+- [ ] Zamienić funkcje z `morph_inventory/loading.py` na metody.
+  Decyzja użytkownika 2026-12-23. Zastępuje wcześniejszą wersję, która
+  przenosiła scalone wczytywanie do `LoadedSegmentations`, a trzy
+  funkcje zostawiała.
 
   | Funkcja | Metoda |
   | --- | --- |
-  | `load_deriv_meta` | `DerivationMetadata.load` (klasowa) |
-  | `load_derivations_compounds_and_masks` | `LoadedSegmentations.load` (klasowa) |
   | `put_once` | `StreamAudit.put_once(target, key, value, label)` |
+  | `load_base_lemma_masks` | `StreamAudit.load_base_lemma_masks(base_lemmas_dir)` |
+  | `load_identity_meta` | `StreamAudit.load_identity_meta(word_relations_dir)` |
+  | `read_split_map` | `StreamAudit.read_split_map(path)` |
+  | `read_splits_and_masks` | `StreamAudit.read_splits_and_masks(path, cut_masks)` |
+  | `load_derivations_compounds_and_masks` | `StreamAudit.load_derivations_compounds_and_masks(derivations_seg_dir, compounds_dir)` |
+  | `load_deriv_meta` | `DerivationMetadata.load(word_relations_dir)` (klasowa) |
 
-- `DerivationMetadata` i `LoadedSegmentations` przenieść
-  z `named_tuples.py` do osobnych modułów pakietu, a pusty plik usunąć.
-  Mogą importować funkcje pomocnicze z `loading.py`; `loading.py` nie
-  może wtedy importować tych klas, żeby nie powstał cykl.
+- **Do potwierdzenia:** `read_split_map` nie ma żadnego wywołania
+  w `src` ani `tests`. Bez dalszej decyzji przenieść ją zgodnie
+  z poleceniem; alternatywą jest usunięcie (YAGNI).
+- Parametr `audit` znika razem z domyślnym `None`
+  i `audit or StreamAudit()`. Jedyny wywołujący,
+  `UpstreamContext.load`, zawsze go przekazuje.
+- `DerivationMetadata` przenieść do
+  `morph_inventory/derivation_metadata.py`. `LoadedSegmentations`
+  zostaje w `named_tuples.py`.
+- W `loading.py` zostają `clean_tags` i `iter_relation_infl_meta`
+  (oraz `find_seen_deriv_in_infl` do REF-334). `stream_audit.py`
+  importuje `clean_tags` z `loading.py`, więc `loading.py` nie może
+  importować `StreamAudit`.
+- Zaktualizować docstring `StreamAudit`: klasa będzie też wczytywać
+  dane, nie tylko liczyć niezgodności (po zmianie około 190 linii).
 - `put_once` ma pozostać generyczna i nadal zapisywać ostatnią wartość
   powtórzonego klucza oraz notować go jako `duplicate_key:<etykieta>`.
 - Zaktualizować `UpstreamContext.load` i eksporty, bez aliasów. Zachować
   puste wyniki dla brakujących plików i obsługę tabel bez `sources`.
-- Wykonać po REF-334.
+- Prototyp 2026-12-23 przeszedł `ruff check`, `mypy --strict`,
+  `lint-imports` i 557 testów, sam i razem z REF-336 i REF-348. Po
+  wcięciu dwa docstringi trzeba było skrócić.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
@@ -1721,7 +1742,8 @@ opcje, kontekst, kolektor i zapis, więc nie należy do jednej klasy).
 - Klasa zostaje w `morph_stats`. `UpstreamContext`
   i `MorphInventoryOptions` importować tylko pod `TYPE_CHECKING`.
   Moduł importuje w czasie działania `iter_typed_segments`,
-  a `typed_segments` importuje `MorphPiece` z `morph_stats`. Działa to,
+  a `typed_segments` importuje `MorphPiece` z `morph_stats` (po
+  REF-348 ten import to `TypedSegmentRow`). Działa to,
   bo `morph_stats/__init__.py` ładuje `dataclasses` przed
   `word_record`; tej kolejności nie zmieniać.
 - Prototyp 2026-12-23 (bez zmiany innych zadań) przeszedł `ruff check`,
@@ -2135,6 +2157,44 @@ funkcją. Wykonać po REF-346.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_manual_segmentations.py`,
   `test_morph_inventory.py`, `test_parsed_sources.py`
+  i `test_golden.py`.
+
+### REF-348 — odczyt `typed_segments.parquet` jako metody `TypedSegmentRow`
+
+Wynik przeglądu 2 funkcji z `src/polmorfex/pipeline/typed_segments/`
+(polecenie użytkownika 2026-12-23). Obie są używane, żadna nie musi
+zostać funkcją.
+
+- [ ] Zamienić funkcje z `typed_segments/functions.py` na metody klasowe:
+
+  | Funkcja | Metoda | Uzasadnienie |
+  | --- | --- | --- |
+  | `iter_typed_segments` | `TypedSegmentRow.read(path)` | tworzy wiersze tej klasy, jak `Annotation.read` |
+  | `iter_row_groups` | `TypedSegmentRow.read_row_groups(path, row_groups)` | wywołuje ją tylko powyższa; eksport nie ma użytkowników |
+
+- Dekodowanie kolumny `segments` wydzielić do statycznej
+  `_decode_segments(column)`.
+- Przenieść klasę z `named_tuples.py` do
+  `typed_segments/typed_segment_row.py`; usunąć `named_tuples.py`
+  i `functions.py`. Usunąć eksporty obu funkcji, bez aliasów.
+- Uprościć dekodowanie: czytać kolumny w kolejności
+  `cls._fields[:-1]` i budować wiersze przez `cls._make`. Liczba `cast`
+  spada z 18 do 3. `segments` musi zostać ostatnim polem, a nazwy
+  i kolejność pól muszą zgadzać się z `TYPED_SEGMENTS_SCHEMA`; dodać
+  test porównujący `TYPED_SEGMENTS_SCHEMA.names` z
+  `TypedSegmentRow._fields`.
+- Zaktualizować wywołanie w `morph_inventory/streaming.py` (po REF-336
+  w `morph_stats/word_record.py`) i `test_morph_inventory.py`.
+- Pomiar 2026-12-23 na `data/stages/03d_inflections`: wszystkie
+  4 385 820 wierszy identyczne jak w obecnym kodzie; odczyt 322 588
+  wierszy z sześciu grup trwa 0,62 s zamiast 0,70 s (mediana z 5 prób).
+- Prototyp przeszedł `ruff check`, `mypy --strict`, `lint-imports`
+  i 557 testów, sam i razem z REF-336.
+- Zadanie usuwa plik `typed_segments/functions.py`, więc dotyczące go
+  pozycje REF-281 i REF-283 sprawdzić w nowym module.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
   i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
