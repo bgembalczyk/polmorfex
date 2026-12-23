@@ -1050,6 +1050,40 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run pytest -q`, zwłaszcza `test_source_registry.py`,
   `test_source_modules.py` i `test_manual_segmentations.py`.
 
+### REF-315 — `collect_base_lemmas` jako metoda klasy `BaseLemmas`
+
+- [ ] Zmienić nazwę klasy wyniku etapu 03a `BaseLemmasResult` na
+  `BaseLemmas` i zamienić funkcję `collect_base_lemmas` na jej metodę
+  `BaseLemmas.collect`. Decyzja użytkownika 2026-12-23.
+- [ ] Klasę z metodą przenieść z `dataclasses.py` do nowego modułu
+  `src/polmorfex/pipeline/base_lemmas/base_lemmas.py`, a pusty już
+  `functions.py` usunąć. `BaseLemmasOptions` zostaje w `dataclasses.py`.
+- Metoda ma być statyczna, bo `atomic_stage` obsługuje wyłącznie
+  sygnaturę z jednym argumentem `options`, bez `cls`:
+
+  ```python
+  @staticmethod
+  @atomic_stage(BaseLemmasOptions)
+  def collect(options: BaseLemmasOptions | None = None) -> BaseLemmas: ...
+  ```
+
+- Zaktualizować eksporty `base_lemmas/__init__.py`
+  i `pipeline/__init__.py`, `runner/stage_tasks.py`,
+  `runner/pipeline_result.py`, `cli/commands.py` oraz
+  `tests/test_base_lemmas_and_relations.py` i `tests/test_golden.py`.
+  Nie zostawiać aliasów starych nazw.
+- Zachować bazę `StageResult`, pola wyniku, atomową publikację,
+  `lemmas.tsv`, próbkę i `SUMMARY.yaml`. Zmiana kodu etapu zmienia jego
+  odcisk w `run_manifest`, więc 03a wykona się ponownie.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
+  przeszły zarówno z obecnym `atomic_stage`, jak i z klasą z REF-297,
+  więc kolejność obu zadań jest dowolna.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
+  `test_cli.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
