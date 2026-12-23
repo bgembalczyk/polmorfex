@@ -2007,6 +2007,54 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
   i `test_golden.py`.
 
+### REF-346 — `manual_segmentations`: klasy wyników i metody `Annotation`
+
+Zmiany dotyczą funkcji z
+`src/polmorfex/pipeline/manual_segmentations/functions.py`. Decyzja
+użytkownika 2026-12-23.
+
+- [ ] Zastąpić zagnieżdżone krotki i parę słowników zamrożonymi klasami
+  danych (`frozen=True, slots=True`), każda w osobnym module pakietu:
+
+  | Funkcja | Zmiana | Pola klasy |
+  | --- | --- | --- |
+  | `intervals` | zwraca `Intervals` | `runs: tuple[tuple[int, int], ...]` |
+  | `format_spans` | przyjmuje `SegmentSpans` | `segments: tuple[Intervals, ...] = ()` |
+  | `write_manual_segmentations` | zwraca `ManualSegmentations` | `table`, `coverage`: `dict[str, object]` |
+
+- [ ] Pole `Annotation.spans` opisać typem `SegmentSpans`
+  z `field(default_factory=SegmentSpans)`; samo `SegmentSpans()` jako
+  wartość domyślną odrzuca Ruff (RUF009).
+- [ ] Przenieść funkcje do klasy `Annotation`:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `annotation_of(source, rows)` | istniejąca `Annotation.from_row`; funkcja tylko do niej deleguje |
+  | `batch_annotation_rows(batch)` | statyczna `Annotation.rows_of(batch)` |
+  | `read_annotations(parsed_sources_dir)` | klasowa `Annotation.read(parsed_sources_dir)` |
+
+- [ ] Usunąć stare funkcje i ich eksporty z `__init__.py`, bez aliasów.
+  Wyeksportować trzy nowe klasy.
+- `functions.py` nie będzie już tworzyć `Annotation`, więc ma importować
+  ją tylko pod `TYPE_CHECKING`. Dzięki temu znika cykl: w `annotation.py`
+  przenieść oba lokalne importy na początek pliku i usunąć ich
+  `noqa: PLC0415`.
+- Zaktualizować `morph_inventory/functions.py` (`Annotation.read` oraz
+  `result.table` i `result.coverage` zamiast rozpakowania),
+  `tests/test_manual_segmentations.py` i `annotation` w
+  `tests/test_helpers.py`.
+- Zachować zapis przedziałów (`0:2,3:4+2:3`), grupowanie wierszy rekordu,
+  tabelę, próbkę publiczną i podsumowanie YAML.
+- REF-314 zmienia `spec_of`, a REF-324 punkt wejścia etapu 04 w tych
+  samych plikach; użyć nazw obowiązujących w chwili wykonania.
+- Prototyp tej postaci (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
+  przeszły; import modułów pakietu osobno nie ujawnił cyklu.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_manual_segmentations.py`,
+  `test_morph_inventory.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
