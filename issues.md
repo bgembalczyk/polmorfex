@@ -1568,6 +1568,29 @@ klasy, do której by należały.
   `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
   `test_srp_boundaries.py` i `test_golden.py`.
 
+### REF-333 — klasa jako wynik `ProcessingContext._adverb_segments`
+
+- [ ] Zastąpić wynik metody `_adverb_segments` w
+  `src/polmorfex/pipeline/inflectional_segmentation/processing_context.py`,
+  obecnie `tuple[tuple[MorphPiece, ...], str]`, klasą. Decyzja
+  użytkownika 2026-12-23.
+- Dodać klasę danych `AnalyzedSegments` (`frozen=True, slots=True`)
+  z polami `pieces: tuple[MorphPiece, ...]` i `analysis_source: str`
+  w nowym module `inflectional_segmentation/analyzed_segments.py`
+  i wyeksportować ją z pakietu.
+- Jedynym wywołującym jest `_record_adverb`: zamiast rozpakowania krotki
+  odczytywać pola przy budowie `TypedSegmentRow`.
+- Tę samą parę (segmenty i źródło analizy) wylicza lokalnie
+  `build_inflection_typed_row`, po REF-331 metoda
+  `ProcessingContext.inflection_typed_row`. Ocenić użycie w niej tej
+  samej klasy, jeśli uprości to kod.
+- Zachować kolejność segmentów (prefiks, temat, sufiks), wartości
+  `03d_adverb` i `03d_adverb_propagated` oraz zawartość
+  `typed_segments.parquet`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_inflectional_segmentation.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
