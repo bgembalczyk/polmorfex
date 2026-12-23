@@ -1259,6 +1259,27 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `test_core.py`, `test_helpers.py`, `test_public_projection.py`,
   `test_inflectional_segmentation.py` i `test_golden.py`.
 
+### REF-262 — ocenić uproszczenie typów dekoratora `atomic_stage` (warunkowo)
+
+- [ ] Ocenić typy zwracane przez `atomic_stage[O: StageOptions, R]`
+  i jego wewnętrzną funkcję `decorate` w
+  `src/polmorfex/core/io/decorators.py`:
+  `Callable[[Callable[[O | None], R]], Callable[[O | None], R]]`
+  oraz `Callable[[O | None], R]`.
+- Rozważyć generyczny alias funkcji etapu (np. `StageCallable[O, R]`)
+  w `core/io/types.py` lub odpowiedni protokół wywołania. Sprawdzić,
+  czy uproszczenie zachowuje inferencję konkretnych typów opcji i wyniku
+  oraz sygnaturę dekorowanych funkcji, w tym domyślne `options=None`.
+  Jeżeli obecna postać jest konieczna lub czytelniejsza, zachować ją
+  i odnotować uzasadnienie; zmiana jest warunkowa.
+- Sprawdzić wszystkich dziesięciu dekorowanych punktów wejścia
+  etapów 00a–04, wywołania z opcjami i bez nich oraz wariant `preserve`
+  w `source_words`. Zachować `wraps`, blokady, atomową publikację,
+  finalizator oraz relokację ścieżek wyniku.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
+  `test_run_manifest.py`, `test_stage_boundaries.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
