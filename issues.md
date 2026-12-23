@@ -590,7 +590,7 @@ Analiza (stan `HEAD` `4e2140d`):
 
 ### REF-225 — przenieść `PATHS_NOTE` z `cli/constants.py` do `polmorfex/constants.py`
 
-- [ ] Przenieść stałą `PATHS_NOTE` z
+- [x] Przenieść stałą `PATHS_NOTE` z
   `src/polmorfex/cli/constants.py` do `src/polmorfex/constants.py`
   i zaktualizować importy.
 
