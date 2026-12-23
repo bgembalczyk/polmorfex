@@ -26,11 +26,14 @@ from polmorfex.core.source_flags import (
     mask_from_csv,
     mask_from_flags,
 )
+from polmorfex.pipeline.morph_inventory.named_tuples import (
+    DerivationMetadata,
+    LoadedSegmentations,
+)
 from polmorfex.pipeline.morph_inventory.stream_audit import StreamAudit
 from polmorfex.pipeline.morph_stats import (
     DerivationalSplits,
     DerivPosIndex,
-    TypedSpan,
 )
 
 if TYPE_CHECKING:
@@ -38,11 +41,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.types import Pair
-    from polmorfex.pipeline.types import (
-        CompoundSplit,
-        IdentityMeta,
-        InflMeta,
-    )
+    from polmorfex.pipeline.types import CompoundSplit, IdentityMeta, InflMeta
 
 
 def put_once[V](
@@ -108,7 +107,7 @@ def load_identity_meta(
 
 def load_deriv_meta(
     word_relations_dir: Path,
-) -> tuple[dict[str, int], DerivPosIndex, dict[str, str]]:
+) -> DerivationMetadata:
     """Load derivation sources and target parts of speech."""
     sources: defaultdict[str, int] = defaultdict(int)
     src_pos: defaultdict[str, set[str]] = defaultdict(set)
@@ -146,7 +145,7 @@ def load_deriv_meta(
     word_target_pos = {
         word: ",".join(sorted(tags)) for word, tags in tgt_pos.items() if tags
     }
-    return (
+    return DerivationMetadata(
         dict(sources),
         DerivPosIndex(dict(src_pos), dict(tgt_pos)),
         word_target_pos,
@@ -190,13 +189,7 @@ def load_derivations_compounds_and_masks(
     derivations_seg_dir: Path,
     compounds_dir: Path,
     audit: StreamAudit | None = None,
-) -> tuple[
-    DerivationalSplits,
-    set[str],
-    dict[str, CompoundSplit],
-    dict[str, tuple[TypedSpan, ...]],
-    dict[str, int],
-]:
+) -> LoadedSegmentations:
     """Load derivational splits, compounds, spans, and masks once."""
     audit = audit or StreamAudit()
     cut_masks: defaultdict[str, int] = defaultdict(int)
@@ -243,7 +236,9 @@ def load_derivations_compounds_and_masks(
         word: deriv_splits.build_lemma_spans(word, compounds)
         for word in segmented_words
     }
-    return deriv_splits, no_cut_words, compounds, lemma_spans, dict(cut_masks)
+    return LoadedSegmentations(
+        deriv_splits, no_cut_words, compounds, lemma_spans, dict(cut_masks)
+    )
 
 
 def find_seen_deriv_in_infl(

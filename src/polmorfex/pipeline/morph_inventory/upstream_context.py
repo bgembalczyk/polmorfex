@@ -76,29 +76,21 @@ class UpstreamContext:
         audit = StreamAudit()
         base_lemma_masks = load_base_lemma_masks(opts.base_lemmas_dir, audit)
         identity_meta = load_identity_meta(opts.word_relations_dir, audit)
-        deriv_sources, deriv_pos, word_target_pos = load_deriv_meta(
-            opts.word_relations_dir
-        )
-        (
-            deriv_splits,
-            no_cut_words,
-            compounds,
-            lemma_spans,
-            cut_masks,
-        ) = load_derivations_compounds_and_masks(
+        deriv_meta = load_deriv_meta(opts.word_relations_dir)
+        segmentations = load_derivations_compounds_and_masks(
             opts.derivations_seg_dir, opts.compounds_dir, audit
         )
         return cls(
             base_lemma_masks=base_lemma_masks,
             identity_meta=identity_meta,
-            deriv_sources=deriv_sources,
-            deriv_pos=deriv_pos,
-            word_target_pos=word_target_pos,
-            deriv_splits=deriv_splits,
-            no_cut_words=no_cut_words,
-            compounds=compounds,
-            lemma_spans=lemma_spans,
-            cut_masks=cut_masks,
+            deriv_sources=deriv_meta.deriv_sources,
+            deriv_pos=deriv_meta.deriv_pos,
+            word_target_pos=deriv_meta.word_target_pos,
+            deriv_splits=segmentations.deriv_splits,
+            no_cut_words=segmentations.no_cut_words,
+            compounds=segmentations.compounds,
+            lemma_spans=segmentations.lemma_spans,
+            cut_masks=segmentations.cut_masks,
             audit=audit,
         )
 

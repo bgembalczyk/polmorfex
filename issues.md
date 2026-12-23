@@ -701,7 +701,7 @@ Analiza (stan `HEAD` `169bccc`):
 
 ### REF-231 — uprościć typy wyników `load_deriv_meta` i `load_derivations_compounds_and_masks`
 
-- [ ] Zastąpić złożone, nienazwane krotki zwracane przez
+- [x] Zastąpić złożone, nienazwane krotki zwracane przez
   `load_deriv_meta` i `load_derivations_compounds_and_masks` w
   `src/polmorfex/pipeline/morph_inventory/loading.py` czytelnymi
   nazwanymi typami wyników.
