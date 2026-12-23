@@ -1377,7 +1377,7 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
   i `test_golden.py`.
 
-### REF-327 — `Chain` jako klasa z metodami `pick_longer` i `find`
+### REF-327 — `Chain` jako klasa z metodami `pick_longer`, `find` i `format_row`
 
 - [ ] Zamienić alias `Chain` (`tuple[int, int, tuple[str, ...]]`,
   `src/polmorfex/pipeline/compound_detection/types.py`) na klasę w nowym
@@ -1391,6 +1391,12 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   interfiksów i minimalnej długości zamienić na `config.<pole>`.
   `ChainConfig` zostaje klasą danych z fabrykami `for_o`
   i `for_other_interfixes`.
+- [ ] Zamienić funkcję `format_compound_row(word, match)` z
+  `compound_detection/functions.py` na metodę `Chain.format_row(word)`
+  (polecenie użytkownika 2026-12-23). Zaktualizować oba wywołania
+  w `process_word_for_compounds` i usunąć stary eksport. Zachować
+  kolejność kolumn, `MORPH_SEPARATOR` i liczbę rdzeni
+  `(len(parts) + 1) // 2`.
 - Wybrana postać:
 
   ```python
@@ -1409,6 +1415,8 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
           config: ChainConfig,
           suf_splits: MorphSplits,
       ) -> Chain | None: ...
+
+      def format_row(self, word: str) -> str: ...
   ```
 
   Metodę wywołuje się na kandydacie, bo dotychczasowy najlepszy łańcuch
