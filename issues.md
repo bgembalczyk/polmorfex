@@ -35,17 +35,33 @@ płaskiej strukturze. Ustalenie dotyczące opcji etapu pozostaje aktualne.
 - [ ] Zmniejszyć liczbę bezpośrednich pól klasy
   `src/polmorfex/pipeline/inflectional_segmentation/inflectional_segmentation_result.py`
   poprzez pogrupowanie danych w spójne zamrożone podobiekty.
-- Rozważyć wspólną bazę `StageResult` (REF-258) dla `summary_path`
-  i `elapsed_seconds`, grupę informacji o tabelach (ścieżki i liczby
-  wierszy), liczniki cech fleksyjnych oraz statystyki morfów i kolejki
-  lingwistycznej. Wykorzystać istniejące `OutputTables` i `BuildCounters`
-  w `from_run`, ale zwracać dane wynikowe bez utrzymywania writerów
-  ani dodatkowego obliczania hashy tylko na potrzeby konstruktora.
-- Zaktualizować CLI `cmd_segment_inflections`, fabrykę `from_run`,
-  delegujące `inflection_result`, konsumentów `PipelineResult.inflections`
-  i testy. Zachować wszystkie potrzebne informacje i komunikaty CLI.
-  Sprawdzić relokację zagnieżdżonych ścieżek przez `atomic_stage`;
-  `relocate` obsługuje rekurencyjnie pola dataclassów.
+- Wybrana postać (użytkownik ponowił zgłoszenie 2026-12-23): klasa
+  dziedziczy po `StageResult` (REF-258), a z 28 pól zostaje 6:
+
+  | Pole | Typ i zawartość |
+  | --- | --- |
+  | `summary_path`, `elapsed_seconds` | z `StageResult` |
+  | `tables` | `InflectionTables`: 8 tabel jako `OutputTable(path, rows)` |
+  | `rows` | `InflectionRowCounts`: `citation`, `prefixed`, `separated`, `clitic`, `zero_ending` |
+  | `morphs` | `InflectionMorphCounts`: `prefixes`, `separators`, `clitics`, `unique_stems`, `unique_endings` |
+  | `linguistic` | `dict[str, int]`, bez zmian |
+
+- Tabele w `InflectionTables`: `segmentations`, `proper_segmentations`,
+  `propagated`, `adverbs`, `uninflected`, `non_alpha`, `alternations`
+  i `removed_urls`. Dostęp np. `result.tables.adverbs.rows`.
+- Wszystkie nowe typy to zamrożone klasy danych w osobnych modułach
+  pakietu. Tabele muszą być polami, a nie słownikiem ani krotką:
+  `relocate` w `atomic_stage` zmienia ścieżki tylko w polach
+  dataclassów, więc inne zostałyby w katalogu tymczasowym.
+- `OutputTable` nie zawiera skrótu SHA-256, dlatego nie używać
+  `TableInfo.from_file`, które ponownie czyta cały plik.
+- `from_run` składa wynik z `OutputTables` i `BuildCounters`, ale nie
+  przechowuje writerów. Zaktualizować ją, `cmd_segment_inflections`
+  i `tests/test_inflectional_segmentation.py`. Komunikat CLI ma pozostać
+  identyczny. Dodać asercję, że ścieżki wyniku wskazują katalog docelowy.
+- REF-323 zmienia nazwę tej klasy na `InflectionalSegmentation`
+  i przenosi ją do innego pliku; użyć nazw obowiązujących w chwili
+  wykonania.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_inflectional_segmentation.py`, `test_cli.py`,
