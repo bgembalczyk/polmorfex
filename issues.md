@@ -1259,19 +1259,45 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `test_core.py`, `test_helpers.py`, `test_public_projection.py`,
   `test_inflectional_segmentation.py` i `test_golden.py`.
 
-### REF-262 — ocenić uproszczenie typów dekoratora `atomic_stage` (warunkowo)
+### REF-262 — uprościć i poprawić typowanie dekoratora `atomic_stage`
 
-- [ ] Ocenić typy zwracane przez `atomic_stage[O: StageOptions, R]`
+- [ ] Uprościć typy zwracane przez `atomic_stage[O: StageOptions, R]`
   i jego wewnętrzną funkcję `decorate` w
   `src/polmorfex/core/io/decorators.py`:
   `Callable[[Callable[[O | None], R]], Callable[[O | None], R]]`
   oraz `Callable[[O | None], R]`.
-- Rozważyć generyczny alias funkcji etapu (np. `StageCallable[O, R]`)
-  w `core/io/types.py` lub odpowiedni protokół wywołania. Sprawdzić,
-  czy uproszczenie zachowuje inferencję konkretnych typów opcji i wyniku
-  oraz sygnaturę dekorowanych funkcji, w tym domyślne `options=None`.
-  Jeżeli obecna postać jest konieczna lub czytelniejsza, zachować ją
-  i odnotować uzasadnienie; zmiana jest warunkowa.
+- Ocena wykonana 2026-12-23 (Python 3.14.6, mypy 2.4.1): obecny
+  `Callable[[O | None], R]` poprawnie zachowuje typ opcji i wyniku,
+  lecz traci nazwę argumentu i jego wartość domyślną. Mypy odrzuca
+  wywołania `stage()` oraz `stage(options=opts)`, mimo że `run` je
+  obsługuje. Zwykły generyczny alias `Callable` skraca zapis, lecz
+  zachowuje ten problem. `ParamSpec` nie jest potrzebny, ponieważ
+  dekorator celowo obsługuje jedną określoną sygnaturę.
+- Wybrana postać: generyczny protokół `StageCallable[O, R]` opisuje
+  funkcję zwracaną przez dekorator, a alias `StageDecorator[O, R]`
+  opisuje sam dekorator. Zachować dotychczasowy typ argumentu `build`
+  (funkcja wejściowa nie musi mieć wartości domyślnej ani nazwy
+  argumentu `options`, ponieważ `run` wywołuje ją pozycyjnie).
+
+  ```python
+  class StageCallable[O: StageOptions, R](Protocol):
+      def __call__(self, options: O | None = None) -> R: ...
+
+
+  type StageDecorator[O: StageOptions, R] = Callable[
+      [Callable[[O | None], R]], StageCallable[O, R]
+  ]
+  ```
+
+  `atomic_stage` zwraca `StageDecorator[O, R]`, a `decorate`
+  zwraca `StageCallable[O, R]`. Umieścić deklaracje zgodnie z
+  konwencjami `core/io/`, bez cyklicznego importu `StageOptions`.
+- Prototyp dokładnie tej postaci sprawdzono na tymczasowej kopii
+  `src` i `tests`: `mypy --strict` (433 pliki) oraz Ruff dla
+  `decorators.py` przeszły. Osobna próba mypy potwierdziła inferencję
+  wyniku `int`, akceptację `stage()`, `stage(opts)`, `stage(None)`
+  i `stage(options=opts)` oraz odrzucenie `stage("wrong")`.
+  Właściwa implementacja i testy wykonania pozostają do realizacji.
 - Sprawdzić wszystkich dziesięciu dekorowanych punktów wejścia
   etapów 00a–04, wywołania z opcjami i bez nich oraz wariant `preserve`
   w `source_words`. Zachować `wraps`, blokady, atomową publikację,
