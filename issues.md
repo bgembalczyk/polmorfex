@@ -1180,13 +1180,15 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-256 — `TC001` w `readers/base/entry.py` i `type: ignore` w testach
 
-- [ ] Usunąć `# noqa: TC001` z `src/polmorfex/readers/base/entry.py`
+- [x] Usunąć `# noqa: TC001` z `src/polmorfex/readers/base/entry.py`
   (przenieść import do `if TYPE_CHECKING:` albo uzasadnić w komentarzu,
   jeśli typ jest potrzebny w czasie wykonania dla `dataclass`) oraz dwa
   `# type: ignore[operator]` w `tests/test_stage_boundaries.py` (linia ok.
   83) i `tests/test_helpers.py` (linia ok. 364) przez zawężenie typu w
   teście (`assert isinstance(...)`/`cast`).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+- Wykonanie: dwa `type: ignore[operator]` usunięte w testach (`Callable`, `isinstance`). `noqa: TC001` w `entry.py` **zostaje**: import `Inflection`/`RelationKey` musi być dostępny w czasie wykonania (`get_type_hints(Entry)`, `Entry.__annotations__` w `test_nested_columns.py`); przeniesienie pod `TYPE_CHECKING` psuje `from_arrow` (próba agenta, wycofana).
 
 ### REF-257 — zmienić prywatną nazwę `_WIKTIONARY_PLACEHOLDER_COLS` na publiczną
 

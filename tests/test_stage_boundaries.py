@@ -83,7 +83,9 @@ def test_a_lemma_outside_stage_03a_is_counted(tmp_path: Path) -> None:
         lambda rows: [row for row in rows if not row.startswith("domowy")],
     )
     found = integrity(opts)
-    assert "domowy" in found["lemma_not_in_base_lemmas"]["examples"]  # type: ignore[operator]
+    examples = found["lemma_not_in_base_lemmas"]["examples"]
+    assert isinstance(examples, list)
+    assert "domowy" in examples
 
 
 def test_a_surface_that_differs_from_its_word_is_counted(

@@ -17,6 +17,7 @@ from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.readers import Entry
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from pathlib import Path
 
     from polmorfex.readers.base import Reader
@@ -358,10 +359,10 @@ def integrity(opts: MorphInventoryOptions) -> dict[str, dict[str, object]]:
     return found
 
 
-def edit(path: Path, change: object) -> None:
+def edit(path: Path, change: Callable[[list[str]], list[str]]) -> None:
     """Rewrite the rows of ``path`` (not its header) by ``change``."""
     lines = path.read_text("utf-8").splitlines()
-    body = change(lines[1:])  # type: ignore[operator]
+    body = change(lines[1:])
     path.write_text("\n".join([lines[0], *body]) + "\n", encoding="utf-8")
 
 
