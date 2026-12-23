@@ -1209,6 +1209,24 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
   `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
   testy relacji, projekcji publicznej i golden.
 
+### REF-259 — uprościć typ wyniku `write_removed_logs`
+
+- [ ] Uprościć typ zwracany przez `write_removed_logs[K]` w
+  `src/polmorfex/core/io/table_writers.py`, obecnie
+  `tuple[dict[str, int], list[dict[str, object]]]`.
+- Analogicznie do REF-258 rozważyć nazwany typ wyniku (np.
+  `RemovedLogsResult` z polami `counts` i `summaries`) w osobnym
+  module pakietu `core/io/`. Zaktualizować publiczny eksport oraz
+  `build_word_relations` w `pipeline/word_relations/functions.py`,
+  przekazujący liczniki do `RunSummary.from_run` i podsumowania do
+  `write_relations_summary`.
+- Zachować możliwość dopisania podsumowania `write_outside_log`,
+  liczniki, kolejność i strukturę podsumowań YAML, pełne logi,
+  publiczne próbki i usuwanie nieaktualnych plików TSV.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
+  testy relacji, projekcji publicznej i golden.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
