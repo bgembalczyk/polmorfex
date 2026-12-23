@@ -1377,6 +1377,41 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
   i `test_golden.py`.
 
+### REF-327 — `Chain` jako klasa z metodą `pick_longer`
+
+- [ ] Zamienić alias `Chain` (`tuple[int, int, tuple[str, ...]]`,
+  `src/polmorfex/pipeline/compound_detection/types.py`) na klasę w nowym
+  module `compound_detection/chain.py`. Decyzja użytkownika 2026-12-23.
+- [ ] Zamienić funkcję `pick_longer` z `compound_detection/chains.py`
+  na metodę tej klasy i usunąć pliki `chains.py` oraz `types.py`, które
+  nie zawierają nic więcej.
+- Wybrana postać:
+
+  ```python
+  class Chain(NamedTuple):
+      start: int
+      end: int
+      parts: tuple[str, ...]
+
+      def pick_longer(self, best: Chain | None) -> Chain: ...
+  ```
+
+  Metodę wywołuje się na kandydacie, bo dotychczasowy najlepszy łańcuch
+  może być `None`: `best = candidate.pick_longer(best)`.
+  `NamedTuple` zachowuje porównywanie z krotką i rozpakowanie.
+- Zaktualizować `ChainConfig.find_chain` (tworzyć `Chain(...)`
+  i używać nazw pól zamiast indeksów), import w
+  `compound_detection/functions.py`, eksport `Chain`
+  w `pipeline/__init__.py` oraz `compound_detection/__init__.py`
+  (dodać `Chain`, usunąć `pick_longer`). Nie zostawiać aliasów.
+- Dostosować test `pick_longer` w `tests/test_compound_detection.py`.
+- Zachować regułę remisu: przy równej długości wygrywa dotychczasowy
+  najlepszy łańcuch. Wyniki etapu 03c mają być identyczne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
+  i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
