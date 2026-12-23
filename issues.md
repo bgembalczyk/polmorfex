@@ -790,6 +790,272 @@ Analiza (stan `HEAD` `d7e5d3f`):
   `tests/test_inflectional_segmentation.py`, `tests/test_golden.py`)
   oraz sprawdzenie braku importów cyklicznych.
 
+Zadania z audytu A1 (wyjątki `noqa`/`type: ignore`, 2026-12-23).
+
+### REF-234 — usunąć `noqa: PLC0415` z `functions.py`
+
+- [ ] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/relation_tables/functions.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-235 — usunąć `noqa: PLC0415` z `written_relation_tables.py`
+
+- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/relation_tables/written_relation_tables.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-236 — usunąć `noqa: PLC0415` z `partitioned_relations.py`
+
+- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/relation_partition/partitioned_relations.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-237 — usunąć `noqa: PLC0415` z `morphology_data.py`
+
+- [ ] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/compound_detection/morphology_data.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-238 — usunąć `noqa: PLC0415` z `inflection_inputs.py`
+
+- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/inflectional_segmentation/inflection_inputs.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-239 — usunąć `noqa: PLC0415` z `processing_context.py`
+
+- [ ] Usunąć 7 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/inflectional_segmentation/processing_context.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-240 — usunąć `noqa: PLC0415` z `annotation.py`
+
+- [ ] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/manual_segmentations/annotation.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-241 — usunąć `noqa: PLC0415` z `parquet_export.py`
+
+- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/raw_sources/parquet_export.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-242 — usunąć `noqa: PLC0415` z `record.py`
+
+- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/word_extraction/record.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-243 — usunąć `noqa: PLC0415` z `dataclasses.py`
+
+- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/pipeline/singleton_lists/dataclasses.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-244 — usunąć `noqa: PLC0415` z `source_manifest.py`
+
+- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/sources/source_manifest.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-245 — usunąć `noqa: PLC0415` z `source_file.py`
+
+- [ ] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/sources/source_file.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-246 — usunąć `noqa: PLC0415` z `functions.py`
+
+- [ ] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `src/polmorfex/source_modules/ccpl/table/functions.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-247 — usunąć `noqa: PLC0415` z `test_core.py`
+
+- [ ] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `tests/test_core.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-248 — usunąć `noqa: PLC0415` z `test_words.py`
+
+- [ ] Usunąć 3 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+  funkcji) z `tests/test_words.py`: przenieść te importy na poziom modułu (typy używane
+  tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
+- Jeśli przeniesienie powoduje import cykliczny (sprawdzić
+  `uv run python -c "import polmorfex"` i `pytest`), NIE obchodzić cyklu
+  hackami: zostawić ten jeden import lokalny z `noqa` i dopisać w
+  komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
+  pozostawione importy.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-249 — zastąpić liczby magiczne stałymi (PLR2004) w czterech miejscach
+
+- [ ] Usunąć `# noqa: PLR2004` z: `src/polmorfex/core/filters/functions.py`
+  (próg liczby liter), `src/polmorfex/readers/lexical/kaikki_rich/functions.py`
+  (długość pary), `src/polmorfex/readers/lexical/functions.py` (minimalna
+  liczba numerowanych części) i `tests/test_stage_boundaries.py`
+  (oczekiwana liczba). Każdą liczbę zastąpić nazwaną stałą z komentarzem
+  (w module albo w najbliższym `constants.py`, a w teście — stałą w pliku
+  testu).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-250 — `FBT001`: parametry logiczne tylko nazwane
+
+- [ ] Usunąć `# noqa: FBT001` z `src/polmorfex/core/io/sampled_tsv_writer.py`
+  (parametr `sampled`) i `tests/test_golden.py` (parametr `compressed`):
+  uczynić parametr logiczny tylko nazwanym (`*,`) i poprawić wszystkie
+  wywołania. W teście `parametrize` nie zmienia się — sprawdzić, że
+  nazwy w `parametrize` pasują.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-251 — `ANN401` w `nested_columns.py` i `type: ignore` w tym module
+
+- [ ] W `src/polmorfex/pipeline/nested_columns.py` zastąpić `Any` w
+  sygnaturach `unwrapped`, `arrow_type`, `decoder_for`, `from_arrow`
+  dokładniejszym typem (`object`, `type | GenericAlias`, alias typu
+  `TypeSpec`), usuwając 4 `# noqa: ANN401` oraz 4 `# type: ignore[...]` w
+  tym pliku (linie ok. 62, 66, 82, 94) przez zawężanie typów
+  (`isinstance`, `cast` z komentarzem, `TypeGuard`). Nie zmieniać
+  zachowania — wyniki muszą być identyczne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-252 — `ANN401` w `load_yaml` (`core/io/functions.py`)
+
+- [ ] Usunąć `# noqa: ANN401` z `load_yaml` w
+  `src/polmorfex/core/io/functions.py`: zwracać `object` albo alias
+  `YamlValue` (rekurencyjny alias `type` dla dict/list/skalarów) i
+  poprawić wywołujących (mypy wskaże miejsca).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-253 — `PLR0913`: obiekt parametrów dla `merge_polish_wfn`
+
+- [ ] Usunąć `# noqa: PLR0913` z `merge_polish_wfn` w
+  `src/polmorfex/pipeline/polish_wfn/functions.py`: pogrupować związane
+  parametry w `@dataclass(frozen=True, slots=True)` (nowy moduł w pakiecie
+  `polish_wfn`, np. `merge_inputs.py`, zgodnie z zasadą jedna klasa — jeden
+  moduł) i poprawić wywołania w kodzie i testach.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-254 — `PLR0913`/`PLR0917`: obiekt parametrów dla `collect_senses` (plWordNet)
+
+- [ ] Usunąć `# noqa: PLR0913,PLR0917` z `collect_senses` w
+  `src/polmorfex/source_modules/plwordnet/normalizer.py`: pogrupować
+  parametry w `@dataclass(frozen=True, slots=True)` (osobny moduł w
+  pakiecie `plwordnet`) i poprawić wywołania.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-255 — zastąpić `assert` w kodzie produkcyjnym (`S101`) jawnymi sprawdzeniami
+
+- [ ] Usunąć `# noqa: S101` z `src/polmorfex/pipeline/words/merged_words.py`,
+  `src/polmorfex/pipeline/word_extraction/word_table.py` i
+  `src/polmorfex/readers/lexical/source_input/source_input.py`: zamienić
+  `assert ...` używane do zawężania typu na jawne `if ... : raise
+  RuntimeError(...)` z komunikatem (albo na zawężenie przez strukturę
+  kodu), bez zmiany zachowania w ścieżce poprawnej.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-256 — `TC001` w `readers/base/entry.py` i `type: ignore` w testach
+
+- [ ] Usunąć `# noqa: TC001` z `src/polmorfex/readers/base/entry.py`
+  (przenieść import do `if TYPE_CHECKING:` albo uzasadnić w komentarzu,
+  jeśli typ jest potrzebny w czasie wykonania dla `dataclass`) oraz dwa
+  `# type: ignore[operator]` w `tests/test_stage_boundaries.py` (linia ok.
+  83) i `tests/test_helpers.py` (linia ok. 364) przez zawężenie typu w
+  teście (`assert isinstance(...)`/`cast`).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+### REF-257 — zmienić prywatną nazwę `_WIKTIONARY_PLACEHOLDER_COLS` na publiczną
+
+- [ ] Stała `_WIKTIONARY_PLACEHOLDER_COLS` jest importowana między
+  modułami (m.in. przez pakiety `wiktionary_prefixes` i
+  `wiktionary_suffixes`). Zmienić nazwę na `WIKTIONARY_PLACEHOLDER_COLS`
+  we wszystkich miejscach (definicja, importy, testy, dokumentacja).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
