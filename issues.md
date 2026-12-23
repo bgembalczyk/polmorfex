@@ -1284,6 +1284,97 @@ Zadania z audytu A2 (klasy i dziedziczenie, 2026-12-23). Audyt AST znalazł 239 
   przenieść tylko te, które są identyczne lub różnią się nazwą tabeli.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Zachować nazwy pól i wartości domyślne; jedna klasa — jeden moduł.
 
+Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (hash znormalizowanych ciał funkcji od 3 linii, okna 6–8 linii w `src` i `tests`) wykazały niewiele powtórzeń po wcześniejszych refaktoryzacjach; poniżej wszystkie, które mają sens usunąć. Pominięte celowo: listy importów w `__init__.py` (fałszywe trafienia), trójwierszowe właściwości `active` w klasach czyszczących (różne dokumenty i stan, abstrakcja byłaby sztuczna), `__len__` w dwóch klasach rejestru, protokoły w `runner/protocols.py`.
+
+### REF-262 — jedna funkcja `json_text` zamiast czterech kopii
+
+- [ ] Identyczne ciało `json.dumps(value, ensure_ascii=False,
+  separators=(",", ":"))` jest w czterech miejscach:
+  `pipeline/lifted_tables/functions.py`, `pipeline/singleton_lists/functions.py`,
+  `pipeline/word_extraction/cells.py`, `source_modules/ccpl/table/functions.py`
+  (piąta, `core/io/sampled_jsonl_writer.py`, ma dodatkowo `default=str` i
+  `allow_nan=False` — zostaje bez zmian).
+- Zostawić jedną definicję w `src/polmorfex/core/io/json_text.py` (nowy
+  moduł, jedna funkcja `json_text`), wyeksportować z `polmorfex.core.io`
+  (jeśli `__init__` tak eksportuje inne funkcje) i usunąć trzy pozostałe
+  kopie. Zaktualizować wszystkie importy (`grep -rn "json_text" src tests`),
+  w tym re-eksporty w `pipeline/lifted_tables/__init__.py` i
+  `pipeline/singleton_lists/__init__.py` (usunąć z `__all__`).
+- Uwaga na cykle importów: moduł w `core` nie może importować z `pipeline`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-263 — jedno `escape`/`unescape` w `core/io/escaping.py`
+
+- [ ] `pipeline/lifted_tables/functions.py` ma własne `escape` i `unescape`
+  powielające `core/io/escaping.py` (`unescape` identyczne, `escape` ma
+  inną implementację: `json.dumps(value, ensure_ascii=False)[1:-1]` kontra
+  wyrażenie z `ESCAPE.search`).
+- Najpierw dopisać test w `tests/test_escaping.py` (nowy plik), który dla
+  zestawu łańcuchów (puste, cudzysłów, backslash, tab, nowa linia,
+  znaki sterowne, polskie litery, emoji) sprawdza, że oba `escape` dają ten
+  sam wynik i `unescape(escape(x)) == x`. Jeśli wyniki się różnią — zostawić
+  oba, opisać różnicę w komentarzu i zakończyć na `unescape`.
+- Jeśli identyczne: usunąć `escape` i `unescape` z `lifted_tables/functions.py`
+  (i z `lifted_tables/__init__.py`, `__all__`), zaimportować z
+  `polmorfex.core.io` w `lifted_tables/join.py` i innych miejscach.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-264 — jedna funkcja `counts_with_prefix` zamiast `pick` i `counts_with_prefix`
+
+- [ ] `pipeline/manual_segmentations/functions.py::pick` i
+  `pipeline/words/functions.py::counts_with_prefix` mają to samo ciało
+  (słownik liczników z kluczami obciętymi o prefiks, posortowany).
+  Zostawić jedną funkcję `counts_with_prefix` w nowym module
+  `src/polmorfex/pipeline/counts_with_prefix.py` i użyć jej w obu miejscach
+  (usunąć `pick` z `manual_segmentations/functions.py`, zaktualizować
+  importy i testy; nie mylić z `pick` w `lifted_tables/spread.py`).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-265 — `decode_form_lists` współdzielone przez `form_cleanup` i `form_headers`
+
+- [ ] Dekodowanie `forms.{form,source,tags}` (parsowanie trzech list
+  JSON, kontrola typów `list` i równej długości, te same komunikaty błędów)
+  jest w `pipeline/form_cleanup.py::_load_form_lists` i skopiowane na
+  początku `pipeline/form_headers.py::extract_form_headers`.
+- Zmienić `_load_form_lists` na publiczne `load_form_lists` (zostaje w
+  `form_cleanup.py`, bo `form_headers.py` już stamtąd importuje) i użyć go
+  w `extract_form_headers`: gdy zwraca `None` — zwrócić
+  `dict(row), (), False` jak dotąd. Zaktualizować testy odwołujące się do
+  starej nazwy (`grep -rn "_load_form_lists" src tests`).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-266 — jedna metoda `read` w `SourceInputReader` zamiast czterech kopii
+
+- [ ] Cztery czytniki mają identyczną metodę `read`
+  (`return self.source_input.parse_with(self.parse_entries)`):
+  `readers/lexical/tab_reader.py::TabReader`,
+  `source_modules/morphynet/reader.py`, `source_modules/nkjp1m/reader.py`,
+  `source_modules/unisegments_metamorphosis/reader.py`.
+- Sprawdzić klasę bazową `SourceInputReader` (`grep -rn "class
+  SourceInputReader" src`): jeśli deklaruje `parse_entries` (abstrakcyjnie
+  lub jako kontrakt), zaimplementować w niej `read` jak wyżej i usunąć
+  cztery kopie. Czytniki, które mają własne `read` (`KaikkiReader`,
+  `WiktionaryAffixReader`), nadal je nadpisują (`@override`). Jeśli baza
+  nie ma `parse_entries` — dodać jego deklarację jako metodę abstrakcyjną
+  (`@abstractmethod`) tylko wtedy, gdy każda podklasa, która dziedziczy
+  `read`, go implementuje; w przeciwnym razie zostawić zadanie z notatką.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
+### REF-267 — testy: jedna kopia `token_node`/`analysed` i `read_pair_table`/`segmentation_read_table`
+
+- [ ] `tests/test_token_rows.py` (zagnieżdżona funkcja `analysed`, ok. l. 225)
+  powiela `token_node` z `tests/test_helpers.py` (l. ok. 1395): zastąpić
+  `analysed(...)` wywołaniem `token_node(...)` z `tests.test_helpers`
+  (sprawdzić, jak inne testy importują z `test_helpers`).
+- [ ] W `tests/test_helpers.py` `segmentation_read_table` (l. ok. 1270) i
+  `read_pair_table` (l. ok. 1730) są identyczne: zostawić `read_pair_table`,
+  zamienić wszystkie użycia `segmentation_read_table`
+  (`grep -rn "segmentation_read_table" tests`) i usunąć definicję.
+- [ ] W `tests/test_singleton_lists.py` dwie zagnieżdżone funkcje
+  `make_sense` (ok. l. 4103 i 4208) są identyczne: wynieść do jednej
+  funkcji na poziomie modułu.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
