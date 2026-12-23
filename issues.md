@@ -1209,6 +1209,8 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
 - [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
   `parsed_sources/parsed_sources.py`. `ParsedSourcesOptions` zostaje w
   `dataclasses.py`, a funkcje pomocnicze w `functions.py`.
+  REF-354 przenosi te funkcje do klas; po obu zadaniach
+  `functions.py` znika.
 - Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
   bo dekorator obsługuje tylko argument `options`, bez `cls`.
 - Zaktualizować eksporty `parsed_sources/__init__.py` i
@@ -2449,6 +2451,82 @@ osobne skany jednym, ale nie usunął starych funkcji.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
   `test_rich_sources.py` i `test_source_modules.py`.
+
+### REF-354 — funkcje `parsed_sources` jako metody klas
+
+Wynik przeglądu `pipeline/parsed_sources/functions.py` (polecenie
+użytkownika 2026-12-23). Wykonać po REF-351.
+
+| Funkcja | Werdykt |
+| --- | --- |
+| `parse_sources` | REF-318: `ParsedSources.parse` |
+| `export` | statyczna `ParsedSources.export_table` |
+| `encode_field` | `ParsedSampler._encode_field` |
+| `encode` | `ParsedSampler.encode` |
+| `sample_line` | `ParsedSampler.sample_line` |
+| `sample_key` | `ParsedSampler.sample_key` |
+| `sample_rows` | `ParsedSampler.sample_items` |
+| `keep_sample_columns` | `ParsedSampler.keep_columns(kept)` |
+| `parsed_table_paths` | `ParsedTables.paths(source_ids)` |
+| `parsed_word_batch_inputs` | `ParsedTables.batch_inputs(workers, …)` |
+| `parsed_word_inputs` | usunąć |
+
+- [ ] Dodać `ParsedSampler(LineSampler)` w `parsed_sampler.py`.
+  Konstruktor `ParsedSampler(stack, table_path)` sam ustala plik próbki,
+  kolumny i funkcję skrótu. `keep_columns` bierze dotychczasowe kolumny
+  z `self.sample_columns`.
+- Metody nie można nazwać `sample_rows`: `LineSampler` ma już atrybut
+  o tej nazwie (licznik), który by ją przesłonił.
+- [ ] Dodać `ParsedTables` (`parsed_tables.py`, pole `directory`):
+  odczyt katalogu wyjściowego 00c. Używają go etapy 01 i 02,
+  `manual_segmentations` i (po REF-347) `upstream_digests`.
+- [ ] Usunąć `parsed_word_inputs`. W produkcji wywołują ją tylko dwie
+  martwe funkcje z `word_relations` (REF-351). Testy
+  (`test_helpers.py`, `test_parsed_sources.py`) mają czytać przez
+  `ParsedTables.paths` i `parquet_readers`.
+- Usunąć eksporty starych nazw, bez aliasów, a po REF-318 także
+  `functions.py`.
+- Do potwierdzenia: po usunięciu `parsed_word_inputs` funkcje
+  `parquet_readers` i `read_parquet` z `parsed_parquet` będą używane
+  tylko w testach. Czy też je usunąć?
+- Powiązane: REF-352 (`sample_line` bierze `Normalized`, a w
+  `sample_items` zamiast `item[0]` będzie `item.entry`), REF-347 i
+  REF-349 (`parsed_table_paths` to odtąd `ParsedTables.paths`). Zadanie
+  wykonane później ma uwzględnić wcześniejsze.
+- Prototyp (kopia repozytorium z wykonanym REF-351, 2026-12-23):
+  Ruff, `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
+  Dla danych testowych i czterech procesów 16 plików 00c (Parquet
+  i próbki TSV) było identycznych. Trzeba skrócić docstring
+  `export_table`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
+  `test_canonical_word.py` i `test_golden.py`.
+
+### REF-355 — klasa `ParquetRanges` jako wynik `parquet_ranges`
+
+- [ ] W `pipeline/parsed_parquet/` zastąpić wynik funkcji
+  `parquet_ranges` z `reading.py`, obecnie
+  `tuple[tuple[str, ...], list[range]]`, klasą (polecenie użytkownika
+  2026-12-23). Dodać ją do `named_tuples.py`, obok `Written`:
+
+  ```python
+  class ParquetRanges(NamedTuple):
+      """The columns to read, and the row groups of each reader."""
+
+      columns: tuple[str, ...]
+      groups: list[range]
+  ```
+
+- `parquet_readers` i `parquet_batch_readers`, jedyni wywołujący, mają
+  czytać pola `columns` i `groups`. Wyeksportować `ParquetRanges`
+  z `parsed_parquet`.
+- Zachować wybór kolumn i podział grup wierszy.
+- Prototyp (kopia repozytorium, razem z REF-354, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
