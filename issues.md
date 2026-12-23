@@ -2335,6 +2335,51 @@ osobne skany jednym, ale nie usunął starych funkcji.
   `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
   `test_relations.py`, `test_canonical_word.py` i `test_golden.py`.
 
+### REF-352 — `Normalized` jako klasa z metodą `normalize_words` (etap 00c)
+
+- [ ] Zamienić alias `type Normalized = tuple[Entry, Row]` z
+  `pipeline/types.py` na klasę w nowym pliku
+  `normalized_words/normalized.py`, a funkcję `normalize_words` z
+  `normalized_words/registry.py` na jej metodę klasową (polecenie
+  użytkownika 2026-12-23).
+
+  ```python
+  class Normalized(NamedTuple):
+      """A normalized entry with the provenance of its record."""
+
+      entry: Entry
+      origin: Row
+
+      @classmethod
+      def normalize_words(
+          cls, source: str, path: Path
+      ) -> Iterator[Normalized]: ...
+  ```
+
+- `NamedTuple` zachowuje rozpakowanie `entry, origin = item`.
+  W `sample_rows` zamiast `item[0]` użyć `item.entry`.
+- W `registry.py` zostaje tylko `ADAPTERS`. Zaktualizować eksporty
+  `normalized_words`, bez aliasu `normalize_words`.
+- Adaptery mają tworzyć `Normalized(...)` zamiast krotek: `adapt`
+  w `normalized_words/functions.py`, `kaikki` i `affixes`
+  w `adapters.py`, `morphynet`, `ccpl` oraz `entry_of`
+  i `plwn_relations` w `plwordnet/normalizer.py`.
+- Testy: `test_source_registry.py` i `test_helpers.py` wywołują metodę,
+  a `test_parsed_sources.py`, `test_nested_columns.py`,
+  `test_kaikki_rich_00c.py` i `source_modules/test_obserwatorium_uw.py`
+  tworzą `Normalized` zamiast krotek.
+- REF-342 zmienia typ `Row`, czyli typ pola `origin`; kolejność zadań
+  jest dowolna.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
+  cyklu importów. Utworzenie obiektu trwa 87 ns zamiast 12 ns; przy
+  ok. 20 mln rekordów w obecnym 00c to szacunkowo 1,5 s czasu
+  procesora na cały etap. Samego etapu nie mierzono.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
+  `test_source_registry.py` i `tests/source_modules/`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
