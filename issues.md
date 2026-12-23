@@ -533,30 +533,40 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
   testy relacji, projekcji publicznej i golden.
 
-### REF-295 — upublicznić prywatne funkcje w `core/io/functions.py`
+### REF-295 — publiczne `arrow_tsv_options` zwracające klasę
 
-- [ ] Zmienić nazwy prywatnych funkcji modułowych w
-  `src/polmorfex/core/io/functions.py` na publiczne.
-- Obecnie jedyną taką funkcją jest `_arrow_tsv_options`. Zmienić jej
-  nazwę na `arrow_tsv_options` i zaktualizować oba wywołania w
-  `read_tsv_batches_arrow` oraz `read_tsv_columns_arrow`, a także
-  eksport w `core/io/__init__.py` i `__all__`.
+- [ ] Zmienić nazwę `_arrow_tsv_options` w
+  `src/polmorfex/core/io/functions.py` na `arrow_tsv_options` (jedyna
+  prywatna funkcja modułowa w tym pliku) i dodać ją do eksportów
+  `core/io/__init__.py`.
+- [ ] Zastąpić jej wynik `tuple[pacsv.ParseOptions, pacsv.ConvertOptions]`
+  klasą danych `ArrowTsvOptions` (`frozen=True, slots=True`) z polami
+  `parse` i `convert`, w nowym module `core/io/arrow_tsv_options.py`,
+  także eksportowaną. Decyzja użytkownika 2026-12-23.
+- Zaktualizować oba wywołania: `read_tsv_batches_arrow` i
+  `read_tsv_columns_arrow`. `ReadOptions` zostają poza klasą, bo oba
+  wywołania celowo różnią się `use_threads`.
 - Zachować walidację nagłówka TSV, deduplikację nazw kolumn, ustawienia
   parsowania PyArrow i dotychczasowe komunikaty błędów.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
 
-### REF-296 — uprościć typ wyniku `source_columns`
+### REF-296 — klasa `SourceColumns` jako wynik `source_columns`
 
-- [ ] Uprościć typ zwracany przez `source_columns` w
+- [ ] Zastąpić wynik `source_columns` w
   `src/polmorfex/core/io/functions.py`, obecnie
-  `tuple[tuple[int, ...], tuple[tuple[int, int], ...]]`.
-- Rozważyć nazwany typ wyniku (np. `SourceColumns` z polami
-  `csv_indices` i `flags`) oraz nazwany typ pary indeksu i bitu
-  źródła, zgodnie z konwencjami pakietu `core/io/`.
-- Zaktualizować publiczny eksport i wszystkich trzech konsumentów:
-  `read_source_masks`, `SampledTsvWriter.__init__` oraz
-  `load_identity_forms` w `pipeline/inflectional_segmentation/`.
+  `tuple[tuple[int, ...], tuple[tuple[int, int], ...]]`, klasą danych
+  `SourceColumns` (`frozen=True, slots=True`) w nowym module
+  `core/io/source_columns.py`. Decyzja użytkownika 2026-12-23.
+- Pola: `csv_indices: tuple[int, ...]` oraz `flags` jako krotka
+  nazwanych par (indeks kolumny, bit źródła). Funkcję `source_columns`
+  zamienić na fabrykę klasy (np. `SourceColumns.of(columns)`).
+- [ ] Przenieść do metod klasy kod powtórzony w `read_source_masks`
+  i `load_identity_forms` (`pipeline/inflectional_segmentation/`):
+  listę nazw kolumn źródeł z nagłówka oraz obliczanie maski z ich
+  wartości (`mask_from_csv` dla kolumn CSV, bit dla flag równych `1`).
+- Trzeci konsument, `SampledTsvWriter`, liczy maskę inaczej (ogranicza
+  ją do źródeł publicznych i zmienia wartości), więc korzysta tylko z pól.
 - Zachować kolejność indeksów i par, obsługę pustych zbiorów kolumn,
   rozpoznawanie `sources` i `*_sources` oraz kolumn flag źródeł
   w starszych tabelach. Zachować maski i publiczną projekcję danych.
@@ -868,6 +878,19 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_cli.py`.
+
+### REF-309 — usunąć funkcję `table_info` na rzecz `TableInfo.from_file`
+
+- [ ] Usunąć funkcję `table_info` z `src/polmorfex/core/io/functions.py`
+  oraz jej import i wpis w `__all__` w `core/io/__init__.py`.
+- Stan 2026-12-23: metoda klasy `TableInfo.from_file` już istnieje i ma
+  pięć bezpośrednich wywołań w `pipeline/relation_tables/`. Funkcja
+  tylko do niej deleguje i nikt jej nie wywołuje w `src` ani `tests`.
+- Nie usuwać modułu `core/io/table_info.py` ani klasy `TableInfo`.
+  Usunąć import `TableInfo` z `functions.py`, jeśli stanie się zbędny.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
