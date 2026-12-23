@@ -954,7 +954,7 @@ tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-241 — usunąć `noqa: PLC0415` z `parquet_export.py`
 
-- [ ] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 1 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `src/polmorfex/pipeline/raw_sources/parquet_export.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
