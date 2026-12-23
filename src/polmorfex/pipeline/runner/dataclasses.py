@@ -1,20 +1,12 @@
 """Data classes describing a full pipeline run."""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
 
-from polmorfex.core.paths import (
-    DEFAULT_DOWNLOADS_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_STAGES_DIR,
-)
+from polmorfex.pipeline.run_options import RunOptions
 from polmorfex.pipeline.runner.constants import STAGES
 
 _RANGE_START_ALIASES: dict[str, str] = {"00": "00a", "03": "03a"}
 _RANGE_END_ALIASES: dict[str, str] = {"00": "00c", "03": "03d"}
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,17 +18,12 @@ class StageDefinition:
     depends_on: tuple[str, ...] = ()
 
 
-@dataclass(frozen=True, slots=True)
-class PipelineOptions:
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PipelineOptions(RunOptions):
     """Top-level paths and concurrency for a full pipeline run."""
 
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
-    stages_dir: Path = DEFAULT_STAGES_DIR
-    workers: int | None = None
     from_stage: str = "00"
     to_stage: str = "04"
-    source_ids: frozenset[str] | None = None
 
     def stage_range(self) -> range:
         """Return the inclusive indexes of the selected stages."""

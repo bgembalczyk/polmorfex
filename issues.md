@@ -1248,7 +1248,7 @@ Zadania z audytu A2 (klasy i dziedziczenie, 2026-12-23). Audyt AST znalazł 239 
 
 ### REF-260 — klasa bazowa `RunOptions` dla `PipelineOptions` i `BenchmarkOptions`
 
-- [ ] `PipelineOptions` (`pipeline/runner/dataclasses.py`) i
+- [x] `PipelineOptions` (`pipeline/runner/dataclasses.py`) i
   `BenchmarkOptions` (`pipeline/benchmark/dataclasses.py`) mają te same pola
   `sources_dir`, `downloads_dir`, `stages_dir`, `workers`, `source_ids`.
   Wydzielić `RunOptions` (nowy moduł `src/polmorfex/pipeline/run_options.py`,
