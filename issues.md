@@ -2866,6 +2866,12 @@ metoda `Derivations`, `pair_sampling` jako metoda `TsvSampling`.
 - [ ] Usunąć obie nazwy z `relation_tables/__init__.py`, a w testach
   (`test_base_lemmas_and_relations.py`, `test_polish_wfn.py`) budować
   `Derivations`.
+- [ ] Usunąć `write_linguistic_queues`, `write_deferred_queues`
+  i `write_active_tables` z `relation_tables/functions.py` i ich
+  eksporty (decyzja użytkownika 2026-12-24). Nikt ich nie woła;
+  delegują do `RelationTablesWriter`, a każda ma lokalny import
+  z `noqa: PLC0415`. Po usunięciu zbędne są też importy typów, których
+  używały.
 - `write_ambiguous_table` i `format_deriv_meta` zostają funkcjami;
   polecenie ich nie obejmuje.
 - Niezależne od REF-359 i REF-360, ale zmienia te same miejsca
@@ -2873,7 +2879,8 @@ metoda `Derivations`, `pair_sampling` jako metoda `TsvSampling`.
   w miejscu i nie może go kopiować.
 - Prototyp (kopia repozytorium z REF-359 i REF-360, 2026-12-24): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
-  a 182 pliki z etapów 00b–04 były identyczne.
+  a 182 pliki z etapów 00b–04 były identyczne. Po usunięciu trzech
+  funkcji `write_*` te same bramki i testy przeszły.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
