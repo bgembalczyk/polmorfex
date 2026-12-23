@@ -1192,11 +1192,18 @@ oraz `LEMMA_INDEX_FILENAME, WORDS_FILENAME` z `polmorfex.core.paths` i
 
 ### REF-257 — zmienić prywatną nazwę `_WIKTIONARY_PLACEHOLDER_COLS` na publiczną
 
-- [ ] Stała `_WIKTIONARY_PLACEHOLDER_COLS` jest importowana między
+- [x] Stała `_WIKTIONARY_PLACEHOLDER_COLS` jest importowana między
   modułami (m.in. przez pakiety `wiktionary_prefixes` i
   `wiktionary_suffixes`). Zmienić nazwę na `WIKTIONARY_PLACEHOLDER_COLS`
   we wszystkich miejscach (definicja, importy, testy, dokumentacja).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: zmieniono nazwę na `WIKTIONARY_PLACEHOLDER_COLS`
+w definicji (`pipeline/text_cleanup.py`) oraz w importach i użyciach w
+pakietach `wiktionary_prefixes` i `wiktionary_suffixes` (ruff
+przeorganizował kolejność importów); brak innych wystąpień w testach
+i dokumentacji. Bramki: `ruff check`, `ruff format`, `mypy --strict src
+tests`, `pytest` (534 testy) — bez błędów.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 

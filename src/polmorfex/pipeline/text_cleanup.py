@@ -18,7 +18,7 @@ TEXT_CLEANUP_KEY = "text_cleanup"
 
 _LEADING_ELLIPSIS_RE = re.compile(r"^…\s*")
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
-_WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
+WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
     "variants",
     "meaning_en",
     "meaning_pl",
