@@ -658,8 +658,9 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Wykorzystać istniejący rejestr `SPECS_BY_ID` i `SourceSpec`, np.
   dodając pole dodatkowych licencji akceptowanych dla danego źródła
   z domyślną pustą kolekcją. Zadeklarować wartość w rejestracji
-  `plwordnet` i uwzględnić ją w `load_public_manifest` na podstawie
-  `manifest.source_id` oraz `manifest.license_spdx`. Rdzeń ma zachować
+  `plwordnet` i uwzględnić ją w `load_public_manifest` (po REF-313:
+  w zbiorze licencji przekazywanym do `SourceManifest.load_public`) na
+  podstawie `source_id` i `license_spdx`. Rdzeń ma zachować
   wspólną listę standardowych licencji i ogólną logikę kwalifikacji.
 - Zachować dostępność publicznych próbek plWordNet i ograniczenia
   `sampled=False`. Sprawdzić, że inny identyfikator źródła z licencją
@@ -960,6 +961,38 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_base_lemmas_and_relations.py` i `test_golden.py`.
+
+### REF-313 — `load_public_manifest` jako metoda `SourceManifest`
+
+- [ ] Zamienić funkcję `load_public_manifest` z
+  `src/polmorfex/core/source_flags/functions.py` na metodę klasową
+  `SourceManifest.load_public` w
+  `src/polmorfex/sources/source_manifest.py`, obok istniejącej `load`.
+- [ ] Usunąć starą funkcję oraz jej import i wpis w `__all__`
+  w `core/source_flags/__init__.py`. Nie zostawiać aliasu.
+- Lista `PUBLIC_LICENSES` leży w `core/source_flags/constants.py`,
+  a `core/source_flags` importuje `polmorfex.sources`. Import tej listy
+  w `source_manifest.py` utworzyłby cykl, dlatego przekazywać dozwolone
+  licencje argumentem:
+
+  ```python
+  @classmethod
+  def load_public(
+      cls, manifest_path: Path, licenses: Collection[str]
+  ) -> SourceManifest | None: ...
+  ```
+
+- Zaktualizować oba wywołania w tym samym `functions.py`:
+  `public_source_mask` i `public_source_ids` mają przekazywać
+  `PUBLIC_LICENSES`. Poza nimi nikt tej funkcji nie używa.
+- Zachować wynik `None` dla manifestu bez licencji lub z licencją spoza
+  listy oraz `SourceError` dla błędnego manifestu. Sygnatura ma
+  pozwalać na licencje zależne od źródła (REF-299).
+- Dodać test metody dla licencji dozwolonej, niedozwolonej i jej braku.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_sources.py`,
+  `test_source_registry.py` i `test_public_projection.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
