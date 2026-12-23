@@ -5,6 +5,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.source_flags.registry import (
+    SourceSet,
+)
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.singleton_lists import json_text
 
@@ -13,7 +16,9 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 RELATED_KEY = "related_table"
-RELATED_CLEANUP_SOURCES = frozenset({"kaikki_plwiktionary"})
+RELATED_CLEANUP_SOURCES: SourceSet = SourceSet(
+    "RELATED_CLEANUP_SOURCES", {"kaikki_plwiktionary"}
+)
 RELATED_SOURCE_COLUMNS: tuple[str, str, str] = (
     "related.word",
     "related.sense_index",

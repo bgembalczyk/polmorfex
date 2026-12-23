@@ -1,5 +1,9 @@
 """Constants and data tables for Stage 00b singleton-list unwrapping."""
 
+from polmorfex.core.source_flags.registry import (
+    SourceRegistry,
+    SourceSet,
+)
 from polmorfex.pipeline.ccpl_table.constants import SEGMENT_COLUMNS
 from polmorfex.pipeline.lifted_tables.constants import (
     OBSERVATORIUM_SENSE_LABELS,
@@ -70,207 +74,261 @@ UNISEGMENTS_SPARSE: tuple[str, ...] = (
     "annotation_json.UD_feats.VerbType",
 )
 
-SINGLETON_LISTS: dict[str, tuple[str, ...]] = {
-    "ccpl": ("lex.base", "lex.ctag"),
-    "kaikki_enwiktionary": (
-        "head_templates.name",
-        "head_templates.args",
-        "inflection_templates.name",
-        "inflection_templates.args",
-        "senses.tags",
-        "senses.id",
-        "senses.categories.name",
-        "senses.form_of.word",
-    ),
-    "kaikki_plwiktionary": (
-        "etymology_texts",
-        "senses.glosses",
-        "senses.sense_index",
-        "senses.id",
-        "senses.topics",
-        "senses.tags",
-        "senses.categories.name",
-        "senses.categories.kind",
-        "senses.categories.source",
-    ),
-    "obserwatorium_uw": (
-        "senses.fields.label",
-        "senses.fields.text",
-        "senses.fields.html",
-        "senses.tags.label",
-    ),
-    "unisegments_metamorphosis": tuple(
-        f"annotation_json.UD_feats.{feat}"
-        for feat in UD_FEATURES
-        if f"annotation_json.UD_feats.{feat}" not in UNISEGMENTS_SPARSE
-    ),
-}
+SINGLETON_LISTS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
+    "SINGLETON_LISTS",
+    {
+        "ccpl": ("lex.base", "lex.ctag"),
+        "kaikki_enwiktionary": (
+            "head_templates.name",
+            "head_templates.args",
+            "inflection_templates.name",
+            "inflection_templates.args",
+            "senses.tags",
+            "senses.id",
+            "senses.categories.name",
+            "senses.form_of.word",
+        ),
+        "kaikki_plwiktionary": (
+            "etymology_texts",
+            "senses.glosses",
+            "senses.sense_index",
+            "senses.id",
+            "senses.topics",
+            "senses.tags",
+            "senses.categories.name",
+            "senses.categories.kind",
+            "senses.categories.source",
+        ),
+        "obserwatorium_uw": (
+            "senses.fields.label",
+            "senses.fields.text",
+            "senses.fields.html",
+            "senses.tags.label",
+        ),
+        "unisegments_metamorphosis": tuple(
+            f"annotation_json.UD_feats.{feat}"
+            for feat in UD_FEATURES
+            if f"annotation_json.UD_feats.{feat}" not in UNISEGMENTS_SPARSE
+        ),
+    },
+)
 
 # Nested unwrapping depths (> 1) for singleton-list columns whose
 # single element is itself a singleton list (or null).
-SINGLETON_LIST_DEPTHS: dict[str, dict[str, int]] = {
-    "kaikki_enwiktionary": {
-        "senses.form_of.word": 2,
+SINGLETON_LIST_DEPTHS: SourceRegistry[dict[str, int]] = SourceRegistry(
+    "SINGLETON_LIST_DEPTHS",
+    {
+        "kaikki_enwiktionary": {
+            "senses.form_of.word": 2,
+        },
+        "kaikki_plwiktionary": {
+            "senses.glosses": 2,
+        },
     },
-    "kaikki_plwiktionary": {
-        "senses.glosses": 2,
-    },
-}
+)
 
 # Sparse or explicitly deferred columns (CCPL merged-token segments,
 # selected Kaikki EN fields, and sparse UniSegments UD_feats).
 # Non-null rows move to ``deferred/`` and the columns are omitted from
 # active tables.
-SPARSE_COLUMNS: dict[str, tuple[str, ...]] = {
-    "ccpl": SEGMENT_COLUMNS,
-    "kaikki_enwiktionary": KAIKKI_EN_SPARSE_COLUMNS,
-    "kaikki_plwiktionary": KAIKKI_PL_SPARSE_COLUMNS,
-    "obserwatorium_uw": (
-        "fields.Wymowa.html",
-        "fields.Warianty.text",
-        "fields.Warianty.html",
-        (
-            "fields.Informacja o przyczynie umieszczenia jednostki "
-            "w słowniku.text"
+SPARSE_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
+    "SPARSE_COLUMNS",
+    {
+        "ccpl": SEGMENT_COLUMNS,
+        "kaikki_enwiktionary": KAIKKI_EN_SPARSE_COLUMNS,
+        "kaikki_plwiktionary": KAIKKI_PL_SPARSE_COLUMNS,
+        "obserwatorium_uw": (
+            "fields.Wymowa.html",
+            "fields.Warianty.text",
+            "fields.Warianty.html",
+            (
+                "fields.Informacja o przyczynie umieszczenia jednostki "
+                "w słowniku.text"
+            ),
+            (
+                "fields.Informacja o przyczynie umieszczenia jednostki "
+                "w słowniku.html"
+            ),
+            "fields.Informacja gramatyczna.text",
+            "fields.Informacja gramatyczna.html",
+            "fields.Informacja o wartościowaniu.html",
+            "fields.Informacja o typie kontaktu.html",
+            "fields.Informacja frazeologiczna.text",
+            "fields.Informacja frazeologiczna.html",
+            "fields.Informacja o wartości ekspresywnej jednostki.text",
+            "fields.Informacja o wartości ekspresywnej jednostki.html",
+            "fields.Kolokacje.html",
+            "fields.Przykłady użycia.html",
+            "senses.fields.Informacja gramatyczna.text",
+            "senses.fields.Informacja gramatyczna.html",
+            "senses.fields.Wymowa.text",
+            "senses.fields.Wymowa.html",
+            "senses.fields.Kolokacje.text",
+            "senses.fields.Kolokacje.html",
+            "senses.tags.label",
         ),
-        (
-            "fields.Informacja o przyczynie umieszczenia jednostki "
-            "w słowniku.html"
+        "plwordnet": (
+            "record.children.children.attributes.note",
+            f"record.children.children.attributes.{PLWN_DC}identifier",
+            f"record.children.children.attributes.{PLWN_DC}relation",
+            "record.children.attributes.note",
+            f"record.children.attributes.{PLWN_DC}identifier",
+            f"record.children.attributes.{PLWN_DC}relation",
         ),
-        "fields.Informacja gramatyczna.text",
-        "fields.Informacja gramatyczna.html",
-        "fields.Informacja o wartościowaniu.html",
-        "fields.Informacja o typie kontaktu.html",
-        "fields.Informacja frazeologiczna.text",
-        "fields.Informacja frazeologiczna.html",
-        "fields.Informacja o wartości ekspresywnej jednostki.text",
-        "fields.Informacja o wartości ekspresywnej jednostki.html",
-        "fields.Kolokacje.html",
-        "fields.Przykłady użycia.html",
-        "senses.fields.Informacja gramatyczna.text",
-        "senses.fields.Informacja gramatyczna.html",
-        "senses.fields.Wymowa.text",
-        "senses.fields.Wymowa.html",
-        "senses.fields.Kolokacje.text",
-        "senses.fields.Kolokacje.html",
-        "senses.tags.label",
-    ),
-    "plwordnet": (
-        "record.children.children.attributes.note",
-        f"record.children.children.attributes.{PLWN_DC}identifier",
-        f"record.children.children.attributes.{PLWN_DC}relation",
-        "record.children.attributes.note",
-        f"record.children.attributes.{PLWN_DC}identifier",
-        f"record.children.attributes.{PLWN_DC}relation",
-    ),
-    "unisegments_metamorphosis": UNISEGMENTS_SPARSE,
-}
+        "unisegments_metamorphosis": UNISEGMENTS_SPARSE,
+    },
+)
 
 # Columns that must be populated in active tables; rows missing a
 # meaningful value move to ``deferred/``, while the columns stay in
 # active tables.
-REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
-    "kaikki_enwiktionary": KAIKKI_EN_REQUIRED_COLUMNS,
-    "kaikki_plwiktionary": KAIKKI_PL_REQUIRED_COLUMNS,
-    "obserwatorium_uw": ("headword", "tags.label"),
-}
+REQUIRED_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
+    "REQUIRED_COLUMNS",
+    {
+        "kaikki_enwiktionary": KAIKKI_EN_REQUIRED_COLUMNS,
+        "kaikki_plwiktionary": KAIKKI_PL_REQUIRED_COLUMNS,
+        "obserwatorium_uw": ("headword", "tags.label"),
+    },
+)
 
 # Columns expected to hold a constant JSON cell in active tables; rows
 # with any other value move to ``deferred/`` and the columns are
 # omitted from active TSVs (reconstructed in Stage 00c from metadata).
-CONSTANT_COLUMNS: dict[str, dict[str, str]] = {
-    "kaikki_enwiktionary": {"dataset": "kaikki_enwiktionary"},
-    "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
-    "nkjp1m": {"dataset": "nkjp1m"},
-    "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
-    "plwordnet": {"dataset": "plwordnet"},
-    "wiktionary_prefixes": {"dataset": "wiktionary_prefixes"},
-    "wiktionary_suffixes": {"dataset": "wiktionary_suffixes"},
-}
+CONSTANT_COLUMNS: SourceRegistry[dict[str, str]] = SourceRegistry(
+    "CONSTANT_COLUMNS",
+    {
+        "kaikki_enwiktionary": {"dataset": "kaikki_enwiktionary"},
+        "kaikki_plwiktionary": KAIKKI_PL_CONSTANT_COLUMNS,
+        "nkjp1m": {"dataset": "nkjp1m"},
+        "obserwatorium_uw": {"dataset": "obserwatorium_uw"},
+        "plwordnet": {"dataset": "plwordnet"},
+        "wiktionary_prefixes": {"dataset": "wiktionary_prefixes"},
+        "wiktionary_suffixes": {"dataset": "wiktionary_suffixes"},
+    },
+)
 
 # Sources whose exact duplicate lifted rows are skipped in Stage 00b,
 # keeping first occurrences in order.
-DEDUPLICATE_ROWS: frozenset[str] = frozenset({"obserwatorium_uw"})
+DEDUPLICATE_ROWS: SourceSet = SourceSet(
+    "DEDUPLICATE_ROWS", {"obserwatorium_uw"}
+)
 
 # ``(word_col, form_of_col)`` pairs whose identical non-empty values
 # indicate self-referential inflected-form errors deferred in 00b.
-SELF_FORM_OF_CHECKS: dict[str, tuple[str, str]] = {
-    "kaikki_enwiktionary": ("word", "senses.form_of.word"),
-}
+SELF_FORM_OF_CHECKS: SourceRegistry[tuple[str, str]] = SourceRegistry(
+    "SELF_FORM_OF_CHECKS",
+    {
+        "kaikki_enwiktionary": ("word", "senses.form_of.word"),
+    },
+)
 
 # Columns whose value is uniquely determined by another active column;
 # omitted from active TSV and reconstructed in Stage 00c from metadata.
-MAPPED_COLUMNS: dict[str, dict[str, str]] = {
-    "kaikki_plwiktionary": {"pos": "pos_title"},
-    "nkjp1m": {"cposes": "poses"},
-}
+MAPPED_COLUMNS: SourceRegistry[dict[str, str]] = SourceRegistry(
+    "MAPPED_COLUMNS",
+    {
+        "kaikki_plwiktionary": {"pos": "pos_title"},
+        "nkjp1m": {"cposes": "poses"},
+    },
+)
 
 # JSON booleans stored compactly as ``""`` (false) / ``"1"`` (true).
-COMPACT_BOOL_COLUMNS: dict[str, tuple[str, ...]] = {
-    "nkjp1m": ("nps",),
-}
+COMPACT_BOOL_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
+    "COMPACT_BOOL_COLUMNS",
+    {
+        "nkjp1m": ("nps",),
+    },
+)
 
 # JSON string scalar columns stored unquoted via TSV escaping.
-UNQUOTED_JSON_COLUMNS: dict[str, tuple[str, ...]] = {
-    "nkjp1m": ("tokens", "lemmas"),
-}
+UNQUOTED_JSON_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
+    "UNQUOTED_JSON_COLUMNS",
+    {
+        "nkjp1m": ("tokens", "lemmas"),
+    },
+)
 
 # Technical/maintenance values stripped from JSON list cells of active
 # rows (deferred rows keep original values).
-FILTERED_VALUES: dict[str, dict[str, tuple[str, ...]]] = {
-    "kaikki_enwiktionary": {
-        "senses.categories.name": KAIKKI_EN_ADMIN_CATEGORIES,
+FILTERED_VALUES: SourceRegistry[dict[str, tuple[str, ...]]] = SourceRegistry(
+    "FILTERED_VALUES",
+    {
+        "kaikki_enwiktionary": {
+            "senses.categories.name": KAIKKI_EN_ADMIN_CATEGORIES,
+        },
+        "kaikki_plwiktionary": {
+            "senses.categories.name": KAIKKI_PL_ADMIN_CATEGORIES,
+        },
     },
-    "kaikki_plwiktionary": {
-        "senses.categories.name": KAIKKI_PL_ADMIN_CATEGORIES,
-    },
-}
+)
 
 # Regex patterns of technical/maintenance values stripped from JSON
 # list cells of active rows (deferred rows keep original values).
-FILTERED_VALUE_PATTERNS: dict[str, dict[str, tuple[str, ...]]] = {
-    "kaikki_enwiktionary": {
-        "senses.categories.name": KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
-    },
-}
+FILTERED_VALUE_PATTERNS: SourceRegistry[dict[str, tuple[str, ...]]] = (
+    SourceRegistry(
+        "FILTERED_VALUE_PATTERNS",
+        {
+            "kaikki_enwiktionary": {
+                "senses.categories.name": KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
+            },
+        },
+    )
+)
 
 # List columns whose uniform non-empty lists collapse to a single scalar
 # value and expand back in Stage 00c using a sibling list's length.
-UNIFORM_LISTS: dict[str, tuple[str, ...]] = {
-    "kaikki_enwiktionary": ("forms.source",),
-    "kaikki_plwiktionary": ("forms.sense_index",),
-}
+UNIFORM_LISTS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
+    "UNIFORM_LISTS",
+    {
+        "kaikki_enwiktionary": ("forms.source",),
+        "kaikki_plwiktionary": ("forms.sense_index",),
+    },
+)
 
 # Active columns where JSON ``"null"`` is stored as ``""``.
-EMPTY_NULL_COLUMNS: dict[str, tuple[str, ...]] = {
-    "kaikki_enwiktionary": ("senses.form_of.word",),
-    "kaikki_plwiktionary": (
-        "senses.topics",
-        "senses.tags",
-        "senses.categories.name",
-        "forms.sense_index",
-    ),
-}
+EMPTY_NULL_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
+    "EMPTY_NULL_COLUMNS",
+    {
+        "kaikki_enwiktionary": ("senses.form_of.word",),
+        "kaikki_plwiktionary": (
+            "senses.topics",
+            "senses.tags",
+            "senses.categories.name",
+            "forms.sense_index",
+        ),
+    },
+)
 
 # Active columns where JSON ``"[]"`` is stored as an empty cell ``""``
 # (explicitly recorded in SUMMARY.yaml metadata).
-EMPTY_LIST_COLUMNS: dict[str, tuple[str, ...]] = {
-    "kaikki_plwiktionary": ("senses.categories.name",),
-}
+EMPTY_LIST_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
+    "EMPTY_LIST_COLUMNS",
+    {
+        "kaikki_plwiktionary": ("senses.categories.name",),
+    },
+)
 
 # Unwrapped singleton-list columns that become single JSON objects and
 # are lifted into per-key columns in active tables.
-UNWRAPPED_OBJECTS: dict[str, dict[str, tuple[str, ...]]] = {
-    "kaikki_enwiktionary": {
-        "head_templates.args": KAIKKI_EN_HEAD_TEMPLATE_ARGS,
-        "inflection_templates.args": KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+UNWRAPPED_OBJECTS: SourceRegistry[dict[str, tuple[str, ...]]] = SourceRegistry(
+    "UNWRAPPED_OBJECTS",
+    {
+        "kaikki_enwiktionary": {
+            "head_templates.args": KAIKKI_EN_HEAD_TEMPLATE_ARGS,
+            "inflection_templates.args": KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+        },
     },
-}
+)
 
 # Unwrapped singleton-list groups of ``{label, text, html}`` columns
 # spread into per-label ``<prefix>.<label>.{text,html}`` columns.
-UNWRAPPED_LABELLED: dict[str, dict[str, tuple[str, ...]]] = {
-    "obserwatorium_uw": {
-        "senses.fields": OBSERVATORIUM_SENSE_LABELS,
-    },
-}
+UNWRAPPED_LABELLED: SourceRegistry[dict[str, tuple[str, ...]]] = (
+    SourceRegistry(
+        "UNWRAPPED_LABELLED",
+        {
+            "obserwatorium_uw": {
+                "senses.fields": OBSERVATORIUM_SENSE_LABELS,
+            },
+        },
+    )
+)

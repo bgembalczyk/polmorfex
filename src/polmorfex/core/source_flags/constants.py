@@ -2,6 +2,9 @@
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.source_flags.enums import Capability, SourceFlag
+from polmorfex.core.source_flags.registry import (
+    SourceSet,
+)
 from polmorfex.core.source_flags.source_spec import SourceSpec
 
 # Every source the pipeline can read, with what it uses it for. A
@@ -151,7 +154,8 @@ NEVER_SAMPLED = frozenset(
 # Declared and fetchable, but left out when no allowlist is given
 # (``--all-sources``). Naming one in ``--config`` or ``--source`` still
 # selects it.
-DISABLED_BY_DEFAULT = frozenset(
+DISABLED_BY_DEFAULT: SourceSet = SourceSet(
+    "DISABLED_BY_DEFAULT",
     {
         "8tags",
         "ban_pl",
@@ -166,5 +170,5 @@ DISABLED_BY_DEFAULT = frozenset(
         "psychatog_mtg_slang",
         "slangu_pl",
         "zabawa_english_loans",
-    }
+    },
 )

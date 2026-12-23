@@ -22,6 +22,9 @@ from itertools import groupby
 from typing import TYPE_CHECKING, Any, cast, override
 
 from polmorfex.core.io import read_tsv_batches_arrow, read_tsv_header
+from polmorfex.core.source_flags.registry import (
+    SourceSet,
+)
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.singleton_lists import json_text
 
@@ -38,7 +41,9 @@ ETYMOLOGY_NODE_MODIFIER_COLUMNS: tuple[str, ...] = (
     "alt",
     "gloss",
 )
-ETYMOLOGY_CLEANUP_SOURCES = frozenset({"kaikki_enwiktionary"})
+ETYMOLOGY_CLEANUP_SOURCES: SourceSet = SourceSet(
+    "ETYMOLOGY_CLEANUP_SOURCES", {"kaikki_enwiktionary"}
+)
 ETYMON_TEMPLATES = frozenset({"ety", "etymon"})
 ETYMOLOGY_ARG_COLUMNS: tuple[str, ...] = (
     "etymology_templates.args.1",

@@ -15,6 +15,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.source_flags.registry import (
+    SourceRegistry,
+)
 from polmorfex.pipeline.form_cleanup import (
     TABLE_HEADER_TAGS,
     resolve_dictionary_path,
@@ -65,9 +68,12 @@ class FormHeaderRule:
     default_source: str = DEFAULT_HEADER_SOURCE
 
 
-FORM_HEADER_RULES: dict[str, FormHeaderRule] = {
-    "kaikki_enwiktionary": FormHeaderRule(),
-}
+FORM_HEADER_RULES: SourceRegistry[FormHeaderRule] = SourceRegistry(
+    "FORM_HEADER_RULES",
+    {
+        "kaikki_enwiktionary": FormHeaderRule(),
+    },
+)
 
 
 def form_header_rule_for(

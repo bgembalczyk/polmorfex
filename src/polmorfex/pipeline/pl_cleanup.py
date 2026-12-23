@@ -6,6 +6,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.source_flags.registry import (
+    SourceSet,
+)
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.singleton_lists import json_text
 
@@ -13,7 +16,9 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
 
-PL_CLEANUP_SOURCES = frozenset({"kaikki_plwiktionary"})
+PL_CLEANUP_SOURCES: SourceSet = SourceSet(
+    "PL_CLEANUP_SOURCES", {"kaikki_plwiktionary"}
+)
 PL_FORMS_CLEANUP_KEY = "cleaned_forms"
 PL_ETYMOLOGY_KEY = "etymology_tables"
 PL_ETYMOLOGY_COLUMNS: tuple[str, str] = ("record_row", "text")

@@ -5,6 +5,9 @@ import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.source_flags.registry import (
+    SourceRegistry,
+)
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
@@ -39,31 +42,34 @@ class TextCleanupSpec:
     noted_prefixes: tuple[tuple[str, str, str], ...] = ()
 
 
-TEXT_CLEANUP_SPECS: dict[str, TextCleanupSpec] = {
-    "obserwatorium_uw": TextCleanupSpec(
-        strip_zero_width=True,
-        normalize_newlines=True,
-    ),
-    "plwordnet": TextCleanupSpec(
-        normalize_newlines=True,
-        strip_plain_columns=("written_form",),
-        strip_nested_json_columns=(
-            "record.children.text",
-            "record.children.children.text",
+TEXT_CLEANUP_SPECS: SourceRegistry[TextCleanupSpec] = SourceRegistry(
+    "TEXT_CLEANUP_SPECS",
+    {
+        "obserwatorium_uw": TextCleanupSpec(
+            strip_zero_width=True,
+            normalize_newlines=True,
         ),
-    ),
-    "wiktionary_prefixes": TextCleanupSpec(
-        placeholder="-",
-        placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
-        leading_ellipsis_columns=("meaning_pl",),
-    ),
-    "wiktionary_suffixes": TextCleanupSpec(
-        placeholder="-",
-        placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
-        leading_ellipsis_columns=("meaning_pl",),
-        noted_prefixes=(("etymology_pl", "< (1.2) ", "broken_ety_1_2"),),
-    ),
-}
+        "plwordnet": TextCleanupSpec(
+            normalize_newlines=True,
+            strip_plain_columns=("written_form",),
+            strip_nested_json_columns=(
+                "record.children.text",
+                "record.children.children.text",
+            ),
+        ),
+        "wiktionary_prefixes": TextCleanupSpec(
+            placeholder="-",
+            placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
+            leading_ellipsis_columns=("meaning_pl",),
+        ),
+        "wiktionary_suffixes": TextCleanupSpec(
+            placeholder="-",
+            placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
+            leading_ellipsis_columns=("meaning_pl",),
+            noted_prefixes=(("etymology_pl", "< (1.2) ", "broken_ety_1_2"),),
+        ),
+    },
+)
 
 
 @dataclass(slots=True)

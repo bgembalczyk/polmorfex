@@ -16,6 +16,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.source_flags.registry import (
+    SourceRegistry,
+)
 from polmorfex.pipeline.form_cleanup import (
     ROW_KEY_COLUMNS,
     resolve_dictionary_path,
@@ -85,20 +88,25 @@ class DerivedHeadRule:
     columns: tuple[str, str, str] = DERIVED_HEAD_COLUMNS
 
 
-DERIVED_HEAD_RULES: dict[str, tuple[DerivedHeadRule, ...]] = {
-    "kaikki_enwiktionary": (
-        DerivedHeadRule(
-            table_part="inflected_forms",
-            exceptions_table=HEAD_ARGS2_EXCEPTION_TABLE,
-            key_column="inflected_row",
-        ),
-        DerivedHeadRule(
-            table_part="declinable_forms",
-            exceptions_table="declinable_forms_head_args2_exceptions",
-            key_column="record_row",
-        ),
-    ),
-}
+DERIVED_HEAD_RULES: SourceRegistry[tuple[DerivedHeadRule, ...]] = (
+    SourceRegistry(
+        "DERIVED_HEAD_RULES",
+        {
+            "kaikki_enwiktionary": (
+                DerivedHeadRule(
+                    table_part="inflected_forms",
+                    exceptions_table=HEAD_ARGS2_EXCEPTION_TABLE,
+                    key_column="inflected_row",
+                ),
+                DerivedHeadRule(
+                    table_part="declinable_forms",
+                    exceptions_table="declinable_forms_head_args2_exceptions",
+                    key_column="record_row",
+                ),
+            ),
+        },
+    )
+)
 
 
 def derived_head_rules_for(

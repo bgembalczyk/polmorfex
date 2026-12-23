@@ -5,6 +5,9 @@ import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
+from polmorfex.core.source_flags.registry import (
+    SourceRegistry,
+)
 from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
@@ -29,16 +32,19 @@ SENSE_ID_COLUMNS: tuple[str, ...] = (
     "senses.id.pos",
     SENSE_ID_HASH_COLUMN,
 )
-SENSE_ID_CONSTANTS: dict[str, dict[str, str]] = {
-    "kaikki_enwiktionary": {
-        "senses.id.edition": "en",
-        "senses.id.lang": "pl",
+SENSE_ID_CONSTANTS: SourceRegistry[dict[str, str]] = SourceRegistry(
+    "SENSE_ID_CONSTANTS",
+    {
+        "kaikki_enwiktionary": {
+            "senses.id.edition": "en",
+            "senses.id.lang": "pl",
+        },
+        "kaikki_plwiktionary": {
+            "senses.id.edition": "pl",
+            "senses.id.lang": "pl",
+        },
     },
-    "kaikki_plwiktionary": {
-        "senses.id.edition": "pl",
-        "senses.id.lang": "pl",
-    },
-}
+)
 SPLIT_ID_SOURCES = frozenset(SENSE_ID_CONSTANTS)
 INFLECTION_TEMPLATE_NAME_PARTS: tuple[str, ...] = (
     "inflection_templates.name.lang",
