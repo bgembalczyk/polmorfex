@@ -1,8 +1,9 @@
 """Reader for plWordNet 5.0 (Słowosieć) WN-LMF XML."""
 
 import gzip
-import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, ClassVar, override
+
+from defusedxml import ElementTree as DefusedET
 
 from polmorfex.readers.base import Entry, Reader, single_word
 from polmorfex.source_modules.plwordnet.constants import (
@@ -36,7 +37,7 @@ class PlWordNetReader(Reader):
         hypernyms: list[tuple[str, str]] = []
         with gzip.open(self.paths[0], "rb") as handle:
             # Archive integrity is verified by SHA-256.
-            for _, elem in ET.iterparse(handle, events=("end",)):  # noqa: S314
+            for _, elem in DefusedET.iterparse(handle, events=("end",)):
                 if elem.tag == "LexicalEntry":
                     lemma = elem.find("Lemma")
                     word = (

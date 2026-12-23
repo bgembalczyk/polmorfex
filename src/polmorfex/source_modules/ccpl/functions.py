@@ -5,6 +5,8 @@ import re
 import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING
 
+from defusedxml import ElementTree as DefusedET
+
 from polmorfex.readers.base import Entry
 
 if TYPE_CHECKING:
@@ -24,7 +26,7 @@ def ccl_document(xml: bytes) -> Iterator[Entry]:
     """Parse one CCL XML document, falling back to regex on errors."""
     try:
         # Archive integrity is verified by SHA-256.
-        root = ET.fromstring(xml)  # noqa: S314
+        root = DefusedET.fromstring(xml)
     except ET.ParseError:
         # A few hand-edited documents are broken: keep their words.
         for orth in re.findall(r"<orth>([^<]*)</orth>", xml.decode()):

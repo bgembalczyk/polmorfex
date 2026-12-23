@@ -1428,17 +1428,23 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 
 ### REF-271 — A4-4: `defusedxml` zamiast `xml.etree` — usunięcie `noqa: S314`
 
-- [ ] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add defusedxml` oraz `uv add --dev types-defusedxml`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
+- [x] Zależność: użytkownik zezwolił na jej dodanie (cel zadania). ``uv add defusedxml` oraz `uv add --dev types-defusedxml`` (zmiana `pyproject.toml` i `uv.lock` tylko w sekcjach zależności; nie ruszać `[tool.*]`).
   Wybór: `defusedxml` (podmiana importu `xml.etree.ElementTree` na
   `defusedxml.ElementTree`, minimalna zmiana); `lxml` odrzucone (inne
   API, gorsze typowanie).
-- [ ] W 12 plikach używających `xml.etree` (siedem miejsc z
+- [x] W 12 plikach używających `xml.etree` (siedem miejsc z
   `# noqa: S314`) parsować przez `defusedxml.ElementTree`
   (`iterparse`, `fromstring`, `parse`); typy `Element` można importować
   tylko pod `TYPE_CHECKING`. Usunąć wszystkie siedem `noqa: S314` (oraz
   powiązane `S405`/`S408`, jeśli występują).
 - Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów).
 - Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`), `uv lock --check`. Nie zmieniać konfiguracji ruff/mypy ani nie luzować hooków (nowy hook wolno dodać), nie dodawać `noqa`, `type: ignore` ani `ignore_missing_imports`; dla bibliotek bez adnotacji dodać pakiet `types-*`.
+- Wykonanie: parsowanie przez `defusedxml.ElementTree` w 5 plikach
+  (`xml_export`, `ccpl/functions`, `ccpl/table/functions`,
+  `korba/parsers`, `plwordnet/reader`); 7 × `noqa: S314` usunięto. Typy
+  `Element`/`ParseError`/`TreeBuilder` zostają z `xml.etree`
+  (defusedxml ich nie eksportuje); `fromstring` nie przyjmuje `parser`,
+  więc `xml_export` używa `XMLParser.feed`/`close`.
 
 ### REF-272 — A4-5: `msgspec` do walidacji manifestów `SOURCE.yaml`
 

@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "defusedxml>=0.7.1",
     "pyarrow>=26.0.1,<27",
     "PyYAML>=6,<7",
 ]
@@ -23,6 +24,7 @@ dev = [
     "import-linter>=2.18",
     "grimp>=3.21",
     "hypothesis>=6.177.3",
+    "types-defusedxml>=0.7.0.20260504",
 ]
 
 [project.scripts]

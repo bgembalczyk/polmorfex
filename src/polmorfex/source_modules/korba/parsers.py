@@ -1,7 +1,8 @@
 """Line parsers of ``korba``."""
 
-import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING
+
+from defusedxml import ElementTree as DefusedET
 
 from polmorfex.core.constants import XML_ID
 from polmorfex.readers.base import (
@@ -13,6 +14,7 @@ from polmorfex.readers.base import (
 from polmorfex.readers.lexical.constants import TEI_NS
 
 if TYPE_CHECKING:
+    import xml.etree.ElementTree as ET
     from collections.abc import Iterable, Iterator
 
 
@@ -102,7 +104,7 @@ def korba_segment_record(seg: ET.Element) -> RichRecord | None:
 def parse_korba_xml(xml_bytes: bytes) -> Iterator[RichRecord]:
     """Parse one KORBA TEI ``ann_morphosyntax.xml`` document."""
     # Archive integrity is verified by SHA-256 before reading.
-    root = ET.fromstring(xml_bytes)  # noqa: S314
+    root = DefusedET.fromstring(xml_bytes)
     for seg in root.iter(f"{TEI_NS}seg"):
         record = korba_segment_record(seg)
         if record is not None:
