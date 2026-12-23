@@ -12,6 +12,7 @@ from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME, SAMPLE_PREFIX
 from polmorfex.core.io.table_info import TableInfo
+from polmorfex.core.io.types import YAML_DUMPER
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
     ALL_SOURCES,
@@ -19,10 +20,6 @@ from polmorfex.core.source_flags import (
     mask_from_csv,
 )
 from polmorfex.sources import compute_sha256
-
-YAML_DUMPER: type[yaml.CSafeDumper | yaml.SafeDumper] = getattr(
-    yaml, "CSafeDumper", yaml.SafeDumper
-)
 
 if TYPE_CHECKING:
     from collections.abc import (

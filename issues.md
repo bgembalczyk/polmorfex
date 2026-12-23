@@ -607,9 +607,13 @@ Analiza (stan `HEAD` `4d91466`):
 
 ### REF-226 — przenieść `YAML_DUMPER` z `core/io/functions.py` do `core/io/types.py`
 
-- [ ] Przenieść definicję `YAML_DUMPER` z
+- [x] Przenieść definicję `YAML_DUMPER` z
   `src/polmorfex/core/io/functions.py` do nowego modułu
   `src/polmorfex/core/io/types.py`.
+  - Wykonane (2026-12-23): `YAML_DUMPER` przeniesiony do nowego
+    `core/io/types.py` z zachowaniem adnotacji i mechanizmu wyboru klasy;
+    `functions.py` importuje stałą z nowego modułu (import `yaml`
+    pozostaje). Bramki: ruff, mypy --strict, pytest (547 passed).
 
 Analiza (stan `HEAD` `ed5d9d0`):
 
