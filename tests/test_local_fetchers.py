@@ -33,7 +33,8 @@ from polmorfex.sources.manifest_update import (
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.sources.dataclasses import SourceFile, SourceManifest
+    from polmorfex.sources.source_file import SourceFile
+    from polmorfex.sources.source_manifest import SourceManifest
 
 MIN_EXPECTED_SLANGU_TAGS = 2
 

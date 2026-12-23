@@ -7,11 +7,7 @@ from polmorfex.sources.constants import (
     TIMEOUT_SECONDS,
     USER_AGENT,
 )
-from polmorfex.sources.dataclasses import (
-    SourceFile,
-    SourceManifest,
-    SyncResult,
-)
+from polmorfex.sources.dataclasses import SyncResult
 from polmorfex.sources.download import (
     compute_digest,
     compute_sha256,
@@ -35,6 +31,8 @@ from polmorfex.sources.manifest import (
     resolve_file_path,
 )
 from polmorfex.sources.source_error import SourceError
+from polmorfex.sources.source_file import SourceFile
+from polmorfex.sources.source_manifest import SourceManifest
 from polmorfex.sources.sync import select_manifests, sync_file, sync_sources
 from polmorfex.sources.types import StorageMode
 

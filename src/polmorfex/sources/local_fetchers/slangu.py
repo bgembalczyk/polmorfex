@@ -16,7 +16,8 @@ from polmorfex.sources.source_error import SourceError
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.sources.dataclasses import SourceFile, SourceManifest
+    from polmorfex.sources.source_file import SourceFile
+    from polmorfex.sources.source_manifest import SourceManifest
 
 SLANGU_HOME_URL = "https://www.slangu.pl/"
 SLANGU_ENTRY_URL = "https://www.slangu.pl/definicja,{entry_id},x"

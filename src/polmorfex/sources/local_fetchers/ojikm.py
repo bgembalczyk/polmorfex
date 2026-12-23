@@ -16,7 +16,8 @@ from polmorfex.sources.source_error import SourceError
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.sources.dataclasses import SourceFile, SourceManifest
+    from polmorfex.sources.source_file import SourceFile
+    from polmorfex.sources.source_manifest import SourceManifest
 
 OJIKM_SLOWNIK_API = (
     "https://obserwatorium-mlodziezy.ujk.edu.pl/wp-json/wp/v2/posts"

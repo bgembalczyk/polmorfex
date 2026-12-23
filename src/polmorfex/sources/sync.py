@@ -2,11 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.sources.dataclasses import (
-    SourceFile,
-    SourceManifest,
-    SyncResult,
-)
+from polmorfex.sources.dataclasses import SyncResult
 from polmorfex.sources.manifest import discover_manifests
 from polmorfex.sources.source_error import SourceError
 
@@ -15,6 +11,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.sources.enums import SyncStatus
+    from polmorfex.sources.source_file import SourceFile
+    from polmorfex.sources.source_manifest import SourceManifest
 
 
 def select_manifests(

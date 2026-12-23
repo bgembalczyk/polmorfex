@@ -505,7 +505,7 @@ Uwaga (wykonanie): moduł pomocniczy to tests/test_helpers.py zamiast tests/help
 
 ### REF-223 — wydzielić klasy z metodami z 11 plików `dataclasses.py` / `data_classes.py` do osobnych modułów
 
-- [ ] Wydzielić wskazane klasy (wszystkie klasy z metodami, po jednej
+- [x] Wydzielić wskazane klasy (wszystkie klasy z metodami, po jednej
   klasie na plik `snake_case.py` w ramach tego samego pakietu, z zachowaniem
   re-eksportów w `__init__.py` i zaktualizowaniem importów) z poniższych
   11 plików:

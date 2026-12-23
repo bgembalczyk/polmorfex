@@ -10,7 +10,8 @@ from polmorfex.sources.source_error import SourceError
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.sources.dataclasses import SourceFile, SourceManifest
+    from polmorfex.sources.source_file import SourceFile
+    from polmorfex.sources.source_manifest import SourceManifest
 
 PAGE_NUMBER_LINE_RE = re.compile(r"[ \t]*[0-9]+[ \t]*\r?\n?")
 KLAUZE_AUTHOR_HEADER_RE = re.compile(r"\d+\s+Małgorzata Klauze")
