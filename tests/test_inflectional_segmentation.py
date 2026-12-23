@@ -9,8 +9,8 @@ from polmorfex.pipeline.inflectional_segmentation import (
 from tests.test_helpers import (
     EXPECTED_DEFAULT_OPTIONS,
     load_yaml_mapping,
+    read_pair_table,
     read_single_table,
-    segmentation_read_table,
     write_test_tsv,
 )
 
@@ -134,12 +134,12 @@ def test_stage03d_segments_inflections_and_propagates_cuts(
         )
     )
 
-    seg = segmentation_read_table(result.segmentations_path)
-    prop = segmentation_read_table(result.propagated_path)
+    seg = read_pair_table(result.segmentations_path)
+    prop = read_pair_table(result.propagated_path)
     adv = read_single_table(result.adverbs_path)
     uninfl = read_single_table(result.uninflected_path)
-    alt = segmentation_read_table(result.alternations_path)
-    non_alpha = segmentation_read_table(result.non_alpha_path)
+    alt = read_pair_table(result.alternations_path)
+    non_alpha = read_pair_table(result.non_alpha_path)
 
     # Clean inflection & citation segmentations
     assert seg[("słownika", "słownik")] == [
@@ -279,7 +279,7 @@ def test_stage03d_handles_separators_and_removes_urls(
         )
     )
 
-    seg = segmentation_read_table(result.segmentations_path)
+    seg = read_pair_table(result.segmentations_path)
     assert seg[("abs-em", "abs")] == ["", "abs", "-", "em", "", "abs+-+em"]
     assert seg[(f"allemande{apos}a", "allemande")] == [
         "",
@@ -292,7 +292,7 @@ def test_stage03d_handles_separators_and_removes_urls(
     assert seg[("dj'ami", "dj")] == ["", "dj", "'", "ami", "", "dj+'+ami"]
     assert seg[("fam-ach", "fama")] == ["", "fam", "-", "ach", "", "fam+-+ach"]
 
-    assert segmentation_read_table(result.non_alpha_path) == {
+    assert read_pair_table(result.non_alpha_path) == {
         ("dwu-", "dwa"): ["", "dw", "u-"]
     }
     removed_urls = read_single_table(result.removed_urls_path)
@@ -374,10 +374,10 @@ def test_stage03d_peels_verb_clitics_and_segments_proper_names(
         )
     )
 
-    seg = segmentation_read_table(result.segmentations_path)
-    prop = segmentation_read_table(result.propagated_path)
-    proper = segmentation_read_table(result.proper_segmentations_path)
-    alt = segmentation_read_table(result.alternations_path)
+    seg = read_pair_table(result.segmentations_path)
+    prop = read_pair_table(result.propagated_path)
+    proper = read_pair_table(result.proper_segmentations_path)
+    alt = read_pair_table(result.alternations_path)
 
     assert seg[("czytałabym", "czytać")] == [
         "",

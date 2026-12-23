@@ -1267,15 +1267,6 @@ ROWS = [
 THREE = 3
 
 
-def segmentation_read_table(path: Path) -> dict[tuple[str, str], list[str]]:
-    """Read a table keyed by its first two columns."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in lines[1:])
-    }
-
-
 def read_single_table(path: Path) -> dict[str, list[str]]:
     """Read a table keyed by its first column."""
     lines = path.read_text(encoding="utf-8").splitlines()

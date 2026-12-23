@@ -1369,15 +1369,15 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
 
 ### REF-267 — testy: jedna kopia `token_node`/`analysed` i `read_pair_table`/`segmentation_read_table`
 
-- [ ] `tests/test_token_rows.py` (zagnieżdżona funkcja `analysed`, ok. l. 225)
+- [x] `tests/test_token_rows.py` (zagnieżdżona funkcja `analysed`, ok. l. 225)
   powiela `token_node` z `tests/test_helpers.py` (l. ok. 1395): zastąpić
   `analysed(...)` wywołaniem `token_node(...)` z `tests.test_helpers`
   (sprawdzić, jak inne testy importują z `test_helpers`).
-- [ ] W `tests/test_helpers.py` `segmentation_read_table` (l. ok. 1270) i
+- [x] W `tests/test_helpers.py` `segmentation_read_table` (l. ok. 1270) i
   `read_pair_table` (l. ok. 1730) są identyczne: zostawić `read_pair_table`,
   zamienić wszystkie użycia `segmentation_read_table`
   (`grep -rn "segmentation_read_table" tests`) i usunąć definicję.
-- [ ] W `tests/test_singleton_lists.py` dwie zagnieżdżone funkcje
+- [x] W `tests/test_singleton_lists.py` dwie zagnieżdżone funkcje
   `make_sense` (ok. l. 4103 i 4208) są identyczne: wynieść do jednej
   funkcji na poziomie modułu.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
