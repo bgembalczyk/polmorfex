@@ -1380,6 +1380,76 @@ Zadania z audytu A3 (powtórzenia kodu, 2026-12-23). Dwa skrypty AST/okienkowe (
   funkcji na poziomie modułu.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać `noqa`. Nie zmieniać zachowania: te same wyniki, te same nazwy publiczne tam, gdzie są importowane z zewnątrz (zaktualizować importy, nie dodawać aliasów „na zapas”).
 
+Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pełna analiza, mapa obszarów, rewizja dawnych decyzji i kolejność: `agents/wiki/audyt-gotowych-rozwiazan.md`. Zadania oznaczone „CZEKA NA DECYZJĘ” wymagają zmiany `pyproject.toml`/`uv.lock` lub konfiguracji hooków, czego agent nie może zrobić bez zgody użytkownika — nie wstawiać ich do kolejki Qwena bez niej.
+
+### REF-268 — A4-1: pomiar i spike — agregacje PyArrow zamiast `Counter` w etapie 04 (`morph_stats`)
+
+- [ ] Cel (bez nowej zależności): sprawdzić, czy `MorphCollector`
+  (`pipeline/morph_stats/`) można zastąpić agregacją PyArrow
+  (`list_flatten` + `Table.group_by`), co przy REF-156 dało 0,024 s
+  wobec 1,158 s na 200 tys. słów.
+- Wykonać wyłącznie spike: skrypt w `/tmp/opencode/` (poza repozytorium)
+  porównujący liczniki obu metod na wyjściu etapu 03d/04 i zapisać wynik
+  (zgodne/niezgodne, czasy) w `agents/wiki/audyt-gotowych-rozwiazan.md`.
+  Jeśli zgodne — dopisać zadanie wdrożeniowe do `issues.md` jako REF
+  z numerem kolejnym.
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+
+### REF-269 — A4-2: `import-linter` zamiast własnego `tests/test_import_graph.py` (CZEKA NA DECYZJĘ: nowa zależność deweloperska)
+
+- [ ] Dodać `import-linter` do grupy `dev` w `pyproject.toml` (przez
+  `uv add --dev import-linter`, potem `uv lock`), napisać plik
+  `.importlinter` z kontraktami `layers` odzwierciedlającymi
+  `docs/zaleznosci-importow.md` oraz `forbidden` (core nie importuje
+  `pipeline`), usunąć `tests/test_import_graph.py` (162 linie)
+  zachowując narzędzie do przeglądu zależności tylko jeśli ktoś go używa
+  (`docs/zaleznosci-importow.md` odwołuje się do `build_edges`), dodać
+  hook `lint-imports` do `.pre-commit-config.yaml`.
+- Wymaga zgody użytkownika na zmianę `pyproject.toml` i hooków.
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+
+### REF-270 — A4-3: `hypothesis` dla funkcji czystych (CZEKA NA DECYZJĘ: nowa zależność deweloperska)
+
+- [ ] Dodać `hypothesis` do `dev` i testy własności dla `escape`/`unescape`
+  (`core/io/escaping.py`), `canonical_word` oraz kodowania komórek
+  TSV (`unescape(escape(x)) == x`), zastępując ręczne listy przypadków.
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+
+### REF-271 — A4-4: `lxml` lub `defusedxml` zamiast `xml.etree` — usunięcie `noqa: S314` (CZEKA NA DECYZJĘ: nowa zależność uruchomieniowa)
+
+- [ ] W 12 plikach używających `xml.etree` (siedem miejsc z
+  `noqa: S314`) przejść na `lxml.etree` (`iterparse` z
+  `resolve_entities=False`, `no_network=True`) albo `defusedxml`;
+  usunąć siedem wyjątków `noqa`. REF-162: `lxml` 1,36× szybciej.
+- Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów) — bez tego nie zatwierdzać.
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+
+### REF-272 — A4-5: `msgspec` (lub `pydantic`) do walidacji manifestów i opcji (CZEKA NA DECYZJĘ: nowa zależność uruchomieniowa)
+
+- [ ] Zastąpić ręczną walidację `SOURCE.yaml`
+  (`sources/manifest.py`, `source_manifest.py`, `source_file.py`: ok. 450
+  linii `require_str` itp.) strukturami `msgspec.Struct` (parsowanie nadal
+  przez PyYAML), zachować komunikaty błędów używane w testach; wygenerować
+  JSON Schema manifestu do `docs/`.
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+
+### REF-273 — A4-6: `typer` lub `cyclopts` zamiast `argparse` w `cli/` (CZEKA NA DECYZJĘ: nowa zależność uruchomieniowa)
+
+- [ ] Przepisać `cli/` (973 linie) na `typer` albo `cyclopts`; zachować
+  nazwy podpoleceń, opcji i kody wyjścia, testy CLI bez zmian.
+- Bramki: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać konfiguracji ruff/mypy/hooków i nie dodawać `noqa`.
+
+### REF-274 — A4-7: pilot `doit` (lub `dvc`) zamiast własnego `runner`/`run_manifest` (CZEKA NA DECYZJĘ: nowa zależność, pilot na osobnej gałęzi)
+
+- [ ] Na gałęzi pilotażowej odwzorować DAG etapów (`pipeline/runner/`,
+  655 linii) i walidację zależności po skrótach
+  (`pipeline/run_manifest/`, 477 linii) jako `dodo.py` (`file_dep`,
+  `targets`, `uptodate`, `calc_dep`) zachowując funkcje etapów jako akcje
+  Pythona; porównać skróty wszystkich wyjść i czas pełnego przebiegu;
+  wynik zapisać w `agents/wiki/audyt-gotowych-rozwiazan.md`. Nie
+  zastępować produkcyjnego runnera przed decyzją.
+- Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów) — bez tego nie zatwierdzać.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
