@@ -1559,11 +1559,12 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-279 — A5-5: pozostałe duplikaty w `src/`
 
-- [ ] `pipeline/inflectional_segmentation/dataclasses.py` l. 71–87 ↔ `pipeline/word_relations/dataclasses.py` l. 24–40 (ok. 850 znaków): wspólna klasa bazowa lub mixin (patrz REF-258..260, tam już wspólne bazy opcji/wyników).
+- [x] `pipeline/inflectional_segmentation/dataclasses.py` l. 71–87 ↔ `pipeline/word_relations/dataclasses.py` l. 24–40 (ok. 850 znaków): wspólna klasa bazowa lub mixin (patrz REF-258..260, tam już wspólne bazy opcji/wyników).
   - 2026-12-23 (REF-279a): pozostawiono bez zmian — pola mają różne nazwy (7 i 11 różnych `*_sample_modulus`), wspólny jest tylko kształt; wyniesienie do bazy wymagałoby identycznych nazw pól i pogorszyłoby czytelność.
-- [ ] `pipeline/morph_stats/morph_recorder.py` l. 100–107 ↔ 115–122; `pipeline/sense_id.py` l. 359–362 ↔ 421–424; `pipeline/word_relations/functions.py` l. 223–227 ↔ 549–553.
+- [x] `pipeline/morph_stats/morph_recorder.py` l. 100–107 ↔ 115–122; `pipeline/sense_id.py` l. 359–362 ↔ 421–424; `pipeline/word_relations/functions.py` l. 223–227 ↔ 549–553.
   - 2026-12-23 (REF-279b): `morph_recorder.py` — wyniesiono wspólne wyliczanie sąsiednich morfemów do `_neighbour_morphs` (interfix/separator); `sense_id.py` — fragment 4 linii pozostawiono, bo wyniesienie czterech heterogenicznych wartości do jednej funkcji zasłoniłoby ich znaczenie w sygnaturze zwrotu i pogorszyło czytelność wywołań.
-- [ ] Wynieść wspólną funkcję albo uzasadnić pozostawienie (fragmenty ≤ 5 linii mogą zostać, jeśli wyniesienie pogorszy czytelność).
+  - 2026-12-23 (REF-279c): `word_relations/functions.py` — 5-liniowy fragment inicjalizacji akumulatorów (`dict[Pair, int]` ×4, `dict[Pair, str]` ×1) w `collect_inflections` i `merge_inflection_chunks` pozostawiono: wyniesienie do helpera zwracającego niejednorodną 5-tuple zasłoniłoby typy akumulatorów w obu miejscach, a pętle konsolidujące są strukturalnie różne (łączenie słowników po wyjściach równoległych vs. budowanie par ze spilli feather).
+- [x] Wynieść wspólną funkcję albo uzasadnić pozostawienie (fragmenty ≤ 5 linii mogą zostać, jeśli wyniesienie pogorszy czytelność).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
 
 ### REF-280 — A5-6: duplikaty w testach
