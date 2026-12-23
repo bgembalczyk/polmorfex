@@ -784,7 +784,8 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   a reeksport z `raw_sources` usunąć.
 - Podobnie `lifted_tables/constants.py` nie może importować etykiet
   Obserwatorium z modułu źródła: stałe `OBSERVATORIUM_*` i ich eksport
-  z `lifted_tables/__init__.py` przechodzą tam w całości.
+  z `lifted_tables/__init__.py` przechodzą tam w całości (REF-344,
+  wykonać najpierw).
 - W `core/constants.py` pozostawić wspólne stałe formatu tabel,
   próbkowania, semantyki relacji i standardu XML (`XML_NS`, `XML_ID`).
   Zachować wartości, kolejność kolumn, mapowanie relacji i kompatybilność
@@ -1929,6 +1930,39 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_kaikki_enwiktionary.py`
   i `test_source_words.py`.
+
+### REF-344 — przenieść stałe źródeł z `lifted_tables/constants.py`
+
+- [ ] Przenieść z `src/polmorfex/pipeline/lifted_tables/constants.py`
+  stałe pojedynczych źródeł do `constants.py` w pakietach
+  `src/polmorfex/source_modules/<id>/`. Decyzja użytkownika 2026-12-23.
+
+  | Stałe | Pakiet źródła |
+  | --- | --- |
+  | `NKJP_NS`, `KORBA_ATTRIBUTES`, `KORBA_CHILDREN` | `korba` (nowy plik) |
+  | `PLWN_SENSE_ATTRIBUTES`, `PLWN_RELATION_ATTRIBUTES` | `plwordnet` |
+  | `OBSERVATORIUM_LABELS`, `OBSERVATORIUM_SENSE_LABELS`, `OBSERVATORIUM_DROPPED_LABELS`, `OBSERVATORIUM_SKIP` | `obserwatorium_uw` |
+  | `UD_FEATURES` | `unisegments_metamorphosis` (nowy plik) |
+
+- `PLWN_DC` przenieść do `pipeline/plwordnet_cleanup.py`, a nie do pakietu
+  źródła. Używa jej ten moduł rdzenia, a import z `source_modules`
+  uruchamia rejestrację wszystkich źródeł i grozi cyklem. Pakiet
+  `plwordnet` ma ją stamtąd importować i użyć jej w `PLWN_DC_TYPE`
+  i `PLWN_DC_DESCRIPTION`, które dziś powtarzają cały adres.
+- W `lifted_tables/constants.py` zostają separatory, klucze podsumowania
+  (`*_KEY`) i `LABEL_VALUES`. Usunąć eksporty przeniesionych stałych
+  z `lifted_tables/__init__.py`, bez aliasów.
+- Etykiety `OBSERVATORIUM_SEE_ALSO_LABEL` i `OBSERVATORIUM_VARIANT_LABEL`
+  przenosi z `core/constants.py` REF-301. Do tego czasu importować je
+  z `core`.
+- Zachować wartości i kolejność, bo wyznaczają kolejność kolumn 00b.
+- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
+  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
+  przeszły; bez uproszczenia `PLWN_DC_TYPE` i `PLWN_DC_DESCRIPTION`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
+  `test_source_words.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
