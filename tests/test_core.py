@@ -13,9 +13,11 @@ from polmorfex.core.constants import (
     MIN_SAMPLE_ROWS,
 )
 from polmorfex.core.io import (
+    RUN_MANIFEST_FILENAME,
     SampledTsvWriter,
     TsvSampling,
     load_lemma_masks,
+    manifest_sha256,
     read_column_set,
     read_key_value_map,
     write_tsv_summary,
@@ -38,6 +40,7 @@ from polmorfex.core.source_flags import (
 from polmorfex.pipeline.relation_partition import partition_word_relations
 from polmorfex.readers import SourceInput, parse_tab
 from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
+from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -279,12 +282,6 @@ def test_sample_of_a_few_frequent_keys_keeps_a_hundred_rows(
 
 def test_streamed_sha256_matches_disk_bytes(tmp_path: Path) -> None:
     """Streamed SHA-256 matches disk bytes and manifest lookup."""
-    from polmorfex.core.io import (  # noqa: PLC0415
-        RUN_MANIFEST_FILENAME,
-        manifest_sha256,
-    )
-    from polmorfex.sources import compute_sha256  # noqa: PLC0415
-
     full = tmp_path / "words.tsv"
     sample = tmp_path / "sample_words.tsv"
     with ExitStack() as stack:

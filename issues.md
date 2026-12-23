@@ -1067,7 +1067,7 @@ testy) — bez błędów.
 
 ### REF-247 — usunąć `noqa: PLC0415` z `test_core.py`
 
-- [ ] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
+- [x] Usunąć 2 komentarz(e) `# noqa: PLC0415` (import wewnątrz
   funkcji) z `tests/test_core.py`: przenieść te importy na poziom modułu (typy używane
   tylko w adnotacjach — do bloku `if TYPE_CHECKING:`).
 - Jeśli przeniesienie powoduje import cykliczny (sprawdzić
@@ -1076,6 +1076,13 @@ testy) — bez błędów.
   komentarzu nad nim, który moduł tworzy cykl; w opisie commita wymienić
   pozostawione importy.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest -q`. Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków i nie dodawać nowych `noqa`.
+
+Wykonano 2026-12-23: przeniesiono oba importy z funkcji
+`test_streamed_sha256_matches_disk_bytes` na poziom modułu
+(`RUN_MANIFEST_FILENAME, manifest_sha256` do istniejącego bloku
+`polmorfex.core.io` oraz `compute_sha256` z `polmorfex.sources`) — bez
+cyklu importów, bez `noqa`. Bramki: `ruff check`, `ruff format`, `mypy
+--strict src tests`, `pytest` (534 testy) — bez błędów.
 
 ### REF-248 — usunąć `noqa: PLC0415` z `test_words.py`
 
