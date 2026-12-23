@@ -500,9 +500,9 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `RemovedRule[K]`, dodać klasę do eksportów `core/filters/__init__.py`.
 - Jedynym wywołującym jest `filter_inflections` w
   `pipeline/word_relations/functions.py`: zamiast rozpakowania krotki
-  odczytywać `result.kept` i `result.removed`. Ocenić, czy
-  `FilteredInflections` (te same dwa pola, `word_relations/named_tuples.py`)
-  można zastąpić przez `FilterResult[Pair]`.
+  odczytywać `result.kept` i `result.removed`. Klasa
+  `FilteredInflections` (`word_relations/named_tuples.py`) zostaje bez
+  zmian: jej `kept` to słownik po odjęciu skrótów, a nie lista.
 - Zachować kolejność zaakceptowanych elementów i reguł, puste listy
   dopasowań oraz możliwość przypisania elementu do kilku reguł naraz.
   Konsument nadal musi móc sortować dopasowania i dopisywać reguły.
