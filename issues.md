@@ -1496,8 +1496,18 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-276 — A5-2: duplikaty w `plwordnet_cleanup.py`
 
-- [ ] Pary w `pipeline/plwordnet_cleanup.py`: l. 204–210 ↔ 435–441; 222–228 ↔ 456–462; 640–655 ↔ 757–772; 679–689 ↔ 802–812. Wygląda na dwie niemal identyczne ścieżki (np. dla dwóch rodzajów tabel).
-- [ ] Wynieść wspólne funkcje (jedna implementacja, dwa wywołania z parametrem różniącym ścieżki) albo uzasadnić pozostawienie. Pamiętać, że `plwordnet_cleanup.py` należy do etapu 00b; po zmianie uruchomić tylko testy tego etapu i `tests/test_golden.py`.
+- [x] Pary w `pipeline/plwordnet_cleanup.py`: l. 204–210 ↔ 435–441; 222–228 ↔ 456–462; 640–655 ↔ 757–772; 679–689 ↔ 802–812. Wygląda na dwie niemal identyczne ścieżki (np. dla dwóch rodzajów tabel).
+- [x] Wynieść wspólne funkcje (jedna implementacja, dwa wywołania z parametrem różniącym ścieżki) albo uzasadnić pozostawienie. Pamiętać, że `plwordnet_cleanup.py` należy do etapu 00b; po zmianie uruchomić tylko testy tego etapu i `tests/test_golden.py`.
+
+> Wykonano 2026-12-23 (commit w tym repo): usunięto duplikaty iteratorów
+> `_iter_synset_relations`/`_iter_synset_examples` (teraz wywołania
+> `_iter_keyed_relations`/`_iter_keyed_examples` z odpowiednimi kolumnami);
+> wspólne pisanie tabel towarzyszących i metadane SUMMARY wyniesiono do
+> `PlWordNetWriterBase` (`_stream_relations`, `_stream_examples`,
+> `_companion_entries`, `open_sampled_tsv`, `PLWN_SOURCE`; nazwy plików i
+> kolumn jako `ClassVar` w podklasach). Bramki: ruff, mypy --strict,
+> lint-imports i `pytest` (543 testy) zielone; wynik działania bez zmian.
+
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
 
 ### REF-277 — A5-3: duplikaty w `source_words/table_writers.py` (część 1)
