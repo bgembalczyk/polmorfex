@@ -15,6 +15,7 @@ from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
+from polmorfex.pipeline.sense_coverage import covers, decode_sense
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     key_read_columns,
@@ -239,7 +240,6 @@ class CompanionTableSpec:
     context_columns: tuple[str, ...] = ()
     default_value: str = ""
     always_record: bool = False
-    long_field_column: str = ""
     long_format_column: str = ""
 
 
@@ -311,27 +311,6 @@ def _iter_long_companion_file(
         yield current_row, {val_col: json_text(items)}
 
 
-def _iter_long_field_companion_file(
-    path: Path, key_col: str, field_col: str, val_col: str
-) -> Iterator[tuple[int, dict[str, str]]]:
-    """Stream grouped ``(row_num, {field_name: raw_val})`` entries."""
-    current_row: int | None = None
-    mapping: dict[str, str] = {}
-    for batch in read_tsv_batches_arrow(path, [key_col, field_col, val_col]):
-        keys = str_column(batch, key_col)
-        fields = str_column(batch, field_col)
-        vals = str_column(batch, val_col)
-        for key_s, field_s, val_s in zip(keys, fields, vals, strict=True):
-            row_num = int(key_s)
-            if current_row is not None and row_num != current_row:
-                yield current_row, mapping
-                mapping = {}
-            current_row = row_num
-            mapping[field_s] = val_s
-    if current_row is not None:
-        yield current_row, mapping
-
-
 def _load_keyed_companion(
     path: Path,
     key_col: str,
@@ -384,12 +363,7 @@ class CompanionMerger:
                         table_path, table_rel, str(rel_path)
                     )
                     long_col = str(meta.get("long_format_column", ""))
-                    field_col = str(meta.get("long_field_column", ""))
-                    if long_col and field_col:
-                        stream = _iter_long_field_companion_file(
-                            comp_path, key_col, field_col, long_col
-                        )
-                    elif long_col and len(val_cols) == 1:
+                    if long_col and len(val_cols) == 1:
                         stream = _iter_long_companion_file(
                             comp_path, key_col, long_col, val_cols[0]
                         )
@@ -1192,6 +1166,16 @@ def forms_sense_index_rule_for(
     return rule
 
 
+def _covers_row_sense(target_cell: str, source_cell: str) -> bool:
+    """Tell whether every value of the list covers the row sense."""
+    sense = decode_sense(source_cell)
+    value = json.loads(target_cell)
+    values = value if isinstance(value, list) else [value]
+    return bool(sense) and all(
+        isinstance(item, str) and covers(item, sense) for item in values
+    )
+
+
 def extract_forms_sense_index_exception(
     row: Mapping[str, str], rule: FormsSenseIndexRule
 ) -> tuple[str | None, bool]:
@@ -1202,7 +1186,10 @@ def extract_forms_sense_index_exception(
     source_cell = row.get(rule.source_column, "")
     if target_cell == "null":
         target_cell = ""
-    if target_cell and target_cell == source_cell:
+    if target_cell and (
+        target_cell == source_cell
+        or _covers_row_sense(target_cell, source_cell)
+    ):
         return None, True
     if not target_cell:
         return "", False
@@ -1213,6 +1200,7 @@ def derived_forms_sense_index_summary(
     rule: FormsSenseIndexRule,
     matched_rows: int,
     exceptions_entry: dict[str, Any] | None,
+    range_replaced_rows: int = 0,
 ) -> dict[str, Any]:
     """Build ``derived_forms_sense_index`` metadata dictionary."""
     entry: dict[str, Any] = {
@@ -1220,6 +1208,7 @@ def derived_forms_sense_index_summary(
         "source_column": rule.source_column,
         "forms_column": rule.forms_column,
         "matched_rows": matched_rows,
+        "range_replaced_rows": range_replaced_rows,
     }
     if exceptions_entry is not None:
         entry["exceptions_file"] = exceptions_entry

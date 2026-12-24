@@ -21,6 +21,9 @@ from polmorfex.pipeline.text_cleanup import (
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules.wiktionary_suffixes.corrections import (
+    CORRECTIONS,
+)
 from polmorfex.source_modules.wiktionary_suffixes.reader import (
     WiktionarySuffixesReader,
 )
@@ -84,8 +87,13 @@ TEXT_CLEANUP_SPECS.register(
     TextCleanupSpec(
         placeholder="-",
         placeholder_columns=WIKTIONARY_PLACEHOLDER_COLS,
-        leading_ellipsis_columns=("meaning_pl",),
-        noted_prefixes=(("etymology_pl", "< (1.2) ", "broken_ety_1_2"),),
+        ellipsis_columns=("meaning_pl",),
+        correction_key="suffix",
+        corrections=CORRECTIONS,
+        noted_prefixes=(
+            ("etymology_pl", "< (1.2) ", "broken_ety_1_2"),
+            ("etymology_pl", "łac -ārius -āri!um", "broken_ety_arium"),
+        ),
     ),
 )
 

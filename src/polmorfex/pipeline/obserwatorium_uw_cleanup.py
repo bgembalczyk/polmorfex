@@ -1,0 +1,701 @@
+"""One value per cell for the ``obserwatorium_uw`` tables."""
+
+import json
+import re
+from collections import Counter
+from dataclasses import dataclass
+from html.parser import HTMLParser
+from typing import TYPE_CHECKING, Any, override
+
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
+from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator, Mapping, Sequence
+    from pathlib import Path
+
+UW_SOURCE = "obserwatorium_uw"
+UW_KEY = "uw_cleanup"
+UW_REDIRECTS_PART = "redirects"
+
+REFERENCES_TABLE = "references"
+VARIANTS_TABLE = "variants"
+EXAMPLES_TABLE = "examples"
+FORMS_TABLE = "attested_forms"
+UW_TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
+    REFERENCES_TABLE: (
+        "record_row",
+        "level",
+        "target",
+        "target_homonym",
+        "target_sense",
+        "label",
+    ),
+    VARIANTS_TABLE: ("record_row", "variant"),
+    EXAMPLES_TABLE: ("record_row", "example_index", "text", "source_url"),
+    FORMS_TABLE: ("record_row", "origin", "example_index", "form"),
+}
+UW_JSON_COLUMNS = (
+    "target",
+    "label",
+    "variant",
+    "text",
+    "source_url",
+    "form",
+)
+# Their examples stand under the label of the variants.
+MISLABELED_EXAMPLES = frozenset({"patourbanistyka", "spornoseksualizm"})
+
+ENTRY_LEVEL = "entry"
+SENSE_LEVEL = "sense"
+ENTRY_REFERENCES = "fields.Odsyłacze.text"
+SENSE_REFERENCES = "senses.fields.Odsyłacze.text"
+SENSE_VARIANTS = "senses.fields.Warianty.text"
+SENSE_EXAMPLES = "senses.fields.Przykłady użycia.text"
+SENSE_DEFINITION = "senses.fields.Definicja.text"
+TAGS = "tags.label"
+YEAR_COLUMNS = {
+    "Zarejestrowane w ": "registered_year",
+    "Opracowane w ": "developed_year",
+}
+# A notice of the site about its own failure, not about the word.
+_REWRITTEN = re.compile(
+    r"Hasło\s+zostało\s+opracowane\s+ponownie\s+w\s+2026\s+r\.\s+"
+    r"Wcześniejsza\s+wersja\s+hasła\s+została\s+utracona\s+w\s+2025\s+r\.\s+"
+    r"wskutek\s+awarii\s+witryny\s+OJ\s+UW\."
+)
+INFORMATION = "fields.Informacje dodatkowe.text"
+BACKGROUND = "fields.Informacje pozajęzykowe.text"
+_MOVED_COLUMNS = (
+    ENTRY_REFERENCES,
+    SENSE_REFERENCES,
+    SENSE_VARIANTS,
+    SENSE_EXAMPLES,
+)
+_REDIRECT_COLUMNS = {
+    ENTRY_REFERENCES: (
+        "target",
+        "target_homonym",
+        "target_sense",
+        "label",
+    ),
+    INFORMATION: ("note",),
+}
+
+HOMONYM = re.compile(r"^(.*?)(?: ([IVX]+))?$", re.DOTALL)
+_ZERO_WIDTH = re.compile("[\u200b\ufeff\xad]")
+_SPACE = re.compile(r"\s+")
+_CROSS_REFERENCE = re.compile(r"\b(?:[Pp]or|[Zz]ob)\.")
+_REFERENCE_CELL = re.compile(r"\s*(?:[Pp]or|[Zz]ob)\b")
+_SENSE = re.compile(
+    r"\(?\s*\bw\s+(?:(\d+)\.?\s*znaczeni\w*"
+    r"|(?:zn\.?|znaczeniu)\s*(\d+))\.?\s*\)?"
+)
+_ENTRY_ID = re.compile(r"/hasla/(\d+)-2/")
+# A link or a note that only names the source of an example.
+_SOURCE = re.compile(
+    r"\s*\(?\s*[źżz]r[óo]d[łl][o0]\s*\)?[.,;]?\s*", re.IGNORECASE
+)
+_AFTER_SOURCE = re.compile(r"[^\S\n]*[)\]]?[.,;]*")
+_BEFORE_SOURCE = re.compile(r"[(\[]\s*$")
+# A source that was written without its link.
+_UNLINKED_SOURCE = re.compile(r"\(\s*[źżz]r[óo]d[łl][o0]\s*\)", re.IGNORECASE)
+_LINE_BREAK = re.compile(r"[^\S\n\xa0]*\n\s*")
+# Punctuation and quotes around a bold form.
+_EDGE = (
+    " \t\r\n\xa0.,;:!?\"'()[]{}<>-*/|"
+    "\u2013\u2014\u2026\u00ab\u00bb\u2018\u2019\u201a\u201c\u201d\u201e"
+)
+_URL_TAIL = re.compile(r"[?#'].*$")
+# A line this long that ends with a period is a sentence.
+_LIST_WORDS = 4
+_POINTER = re.compile(r"\s*[Zz]ob\.[\s,;.]*")
+
+
+def split_homonym(headword: str) -> tuple[str, str]:
+    """Split a final roman homonym number off ``headword``."""
+    match = HOMONYM.match(headword)
+    return (match[1], match[2] or "") if match else (headword, "")
+
+
+def _plain(text: str) -> str:
+    """Drop zero-width characters and collapse white space."""
+    return _SPACE.sub(" ", _ZERO_WIDTH.sub("", text)).strip()
+
+
+def _url_key(url: str) -> str:
+    """Return ``url`` without its query and final slash."""
+    return _URL_TAIL.sub("", url).rstrip("/")
+
+
+@dataclass(frozen=True, slots=True)
+class UwIndex:
+    """Every headword of Stage 00a, deferred ones included."""
+
+    headwords: frozenset[str]
+    by_id: dict[str, str]
+    by_url: dict[str, str]
+    with_separator: re.Pattern[str] | None
+
+    def linked(self, href: str) -> str:
+        """Return the headword a link leads to, or nothing."""
+        if match := _ENTRY_ID.search(href):
+            return self.by_id.get(match[1], "")
+        return self.by_url.get(_url_key(href), "")
+
+
+def uw_index(records: Iterable[Mapping[str, str]]) -> UwIndex:
+    """Index the headwords of the Stage 00a cells of ``records``."""
+    headwords: set[str] = set()
+    by_id: dict[str, str] = {}
+    by_url: dict[str, str] = {}
+    for cells in records:
+        values: dict[str, Any] = {
+            name: json.loads(cells[name])
+            for name in ("headword", "id", "url", "lookup_url")
+            if cells.get(name)
+        }
+        if not (headword := _plain(str(values.get("headword") or ""))):
+            continue
+        headwords.add(headword)
+        if "id" in values:
+            by_id[str(values["id"])] = headword
+        for name in ("url", "lookup_url"):
+            if url := values.get(name):
+                by_url[_url_key(str(url))] = headword
+    joined = sorted(
+        (word for word in headwords if "," in word or ";" in word),
+        key=lambda word: (-len(word), word),
+    )
+    # A link may leave out the commas of the headword it names.
+    patterns = [
+        r"[,;]?\s*".join(map(re.escape, re.split(r"[,;]\s*", word)))
+        for word in joined
+    ]
+    return UwIndex(
+        frozenset(headwords),
+        by_id,
+        by_url,
+        re.compile("|".join(patterns)) if patterns else None,
+    )
+
+
+class _Cell(HTMLParser):
+    """The text of an HTML cell and the ranges of its elements."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.text = ""
+        # ``(start, end, href)`` of each link and source note.
+        self.anchors: list[tuple[int, int, str]] = []
+        self.notes: list[tuple[int, int]] = []
+        self.bold: list[tuple[int, int]] = []
+        self._anchor: tuple[int, str] | None = None
+        self._spans: list[int | None] = []
+        self._bold_depth = 0
+        self._bold_start = 0
+
+    @override
+    def handle_starttag(
+        self, tag: str, attrs: list[tuple[str, str | None]]
+    ) -> None:
+        if tag == "a":
+            self._anchor = (len(self.text), dict(attrs).get("href") or "")
+        elif tag == "span":
+            source = dict(attrs).get("class") == "source"
+            self._spans.append(len(self.text) if source else None)
+        elif tag in {"strong", "b"}:
+            if not self._bold_depth:
+                self._bold_start = len(self.text)
+            self._bold_depth += 1
+        elif tag in {"br", "p", "li", "div"}:
+            self.handle_data("\n")
+
+    @override
+    def handle_endtag(self, tag: str) -> None:
+        end = len(self.text)
+        if tag == "a" and self._anchor:
+            self.anchors.append((self._anchor[0], end, self._anchor[1]))
+            self._anchor = None
+        elif tag == "span" and self._spans:
+            if (start := self._spans.pop()) is not None:
+                self.notes.append((start, end))
+        elif tag in {"strong", "b"} and self._bold_depth:
+            self._bold_depth -= 1
+            if self._bold_depth or end == self._bold_start:
+                return
+            # Bold parts that touch are one word cut in two.
+            if self.bold and self.bold[-1][1] == self._bold_start:
+                self.bold[-1] = (self.bold[-1][0], end)
+            else:
+                self.bold.append((self._bold_start, end))
+
+    @override
+    def handle_data(self, data: str) -> None:
+        self.text += _ZERO_WIDTH.sub("", data)
+
+
+def _parse(text: str, html: str) -> _Cell:
+    """Parse the HTML of a cell, or take its text if it has none."""
+    parser = _Cell()
+    if html:
+        # Line breaks of the HTML source are only white space.
+        parser.feed(re.sub(r"[\r\n]+", " ", html))
+        parser.close()
+    else:
+        parser.handle_data(text.replace("\r", ""))
+    return parser
+
+
+def _cell_links(text: str, html: str) -> tuple[str, list[str]]:
+    """Return the text of a cell and the link of each character."""
+    cell = _parse(text, html)
+    links = [""] * len(cell.text)
+    for start, end, href in cell.anchors:
+        links[start:end] = [href] * (end - start)
+    return cell.text.replace("\xa0", " "), links
+
+
+@dataclass(frozen=True, slots=True)
+class _Example:
+    """One example, the range of the cell it spans and its source."""
+
+    start: int
+    end: int
+    text: str
+    url: str
+
+
+def _source_cuts(cell: _Cell) -> Iterator[tuple[int, int, str | None]]:
+    """Yield where examples end: ``(start, end, url)``.
+
+    The ``url`` of a note that stays in the text is ``None``.
+    """
+    for start, end, href in cell.anchors:
+        if _SOURCE.fullmatch(cell.text[start:end]):
+            yield start, end, href
+    for match in _UNLINKED_SOURCE.finditer(cell.text):
+        inside = any(
+            start < match.end() and match.start() < end
+            for start, end, _ in (
+                *cell.anchors,
+                *((*n, "") for n in cell.notes),
+            )
+        )
+        if not inside:
+            yield *match.span(), ""
+    for start, end in cell.notes:
+        if _SOURCE.fullmatch(cell.text[start:end]):
+            yield start, end, ""
+        else:
+            tail = _AFTER_SOURCE.match(cell.text, end)
+            cut = tail.end() if tail else end
+            yield cut, cut, None
+
+
+def _examples(cell: _Cell) -> Iterator[_Example]:
+    """Split the examples of a cell after each of their sources."""
+    position = 0
+    follows = False
+    cuts = [*sorted(_source_cuts(cell), key=lambda cut: cut[:2])]
+    for start, end, url in [*cuts, (len(cell.text), len(cell.text), None)]:
+        if start < position:
+            continue
+        text = cell.text[position:start]
+        if follows and (tail := _AFTER_SOURCE.match(text)):
+            text = text[tail.end() :]
+        if url is not None:
+            text = _BEFORE_SOURCE.sub("", text.rstrip())
+        text = _LINE_BREAK.sub("\n", text).strip()
+        if text or url:
+            yield _Example(position, start, text, url or "")
+            follows = True
+        position = end
+
+
+def _forms(cell: _Cell, start: int, end: int) -> Iterator[str]:
+    """Yield the distinct bold forms between ``start`` and ``end``."""
+    found = (
+        _plain(cell.text[first:last]).strip(_EDGE)
+        for first, last in cell.bold
+        if start <= first < end
+    )
+    yield from dict.fromkeys(filter(None, found))
+
+
+def _spans(
+    text: str, index: UwIndex, kept: set[int]
+) -> Iterator[tuple[int, int]]:
+    """Split at commas and semicolons, except those ``kept``."""
+    if index.with_separator:
+        for match in index.with_separator.finditer(text):
+            kept.update(range(*match.span()))
+    start = 0
+    for end, char in enumerate(f"{text};"):
+        if char in ",;" and end not in kept:
+            yield start, end
+            start = end + 1
+
+
+def _pieces(
+    text: str, links: Sequence[str], index: UwIndex
+) -> Iterator[tuple[str, str]]:
+    """Yield the ``(piece, link)`` pairs of a list of references."""
+    # ``por.`` and ``zob.`` separate too; keep the offsets.
+    text = _CROSS_REFERENCE.sub(
+        lambda m: m[0] if links[m.start()] else ";".ljust(len(m[0])), text
+    )
+    for start, end in _spans(text, index, set()):
+        if piece := _plain(text[start:end]):
+            found = Counter(
+                link for link in links[start:end] if link
+            ).most_common(1)
+            yield piece, found[0][0] if found else ""
+
+
+@dataclass(frozen=True, slots=True)
+class _Target:
+    """One referenced headword."""
+
+    target: str
+    homonym: str
+    sense: str
+    label: str
+
+    def cells(self) -> tuple[str, str, str, str]:
+        """Return the cells of the reference tables."""
+        return (
+            json_text(self.target),
+            self.homonym,
+            self.sense,
+            json_text(self.label) if self.label else "",
+        )
+
+
+def _target(piece: str, link: str, index: UwIndex) -> _Target | None:
+    """Resolve a piece by its text first, then by its link."""
+    sense = ""
+    if match := _SENSE.search(piece):
+        sense = match[1] or match[2]
+        piece = _plain(piece[: match.start()] + piece[match.end() :])
+    piece = piece.strip(" ,;")
+    if piece not in index.headwords:
+        piece = piece.rstrip(" .")
+    if not piece:
+        return None
+    found = piece
+    if piece not in index.headwords and link:
+        found = index.linked(link) or piece
+    target, homonym = split_homonym(found)
+    return _Target(target, homonym, sense, piece if piece != found else "")
+
+
+def _is_sentence(text: str) -> bool:
+    """Tell a sentence from a list of words."""
+    return text.endswith(".") and len(text.split()) > _LIST_WORDS
+
+
+def _references(text: str, html: str, index: UwIndex) -> list[_Target] | None:
+    """Return the references of a cell, or ``None`` if it is prose."""
+    plain, links = _cell_links(text, html)
+    if (
+        not any(links)
+        and not _REFERENCE_CELL.match(plain)
+        and _is_sentence(plain)
+    ):
+        return None
+    return [
+        target
+        for piece, link in _pieces(plain, links, index)
+        if (target := _target(piece, link, index))
+    ]
+
+
+def _pointer(text: str, html: str, index: UwIndex) -> list[_Target]:
+    """Return the targets of a cell that only says ``zob. X``."""
+    plain, links = _cell_links(text, html)
+    loose = "".join(
+        c for c, link in zip(plain, links, strict=True) if not link
+    )
+    if not any(links) or not _POINTER.fullmatch(loose):
+        return []
+    return _references(text, html, index) or []
+
+
+def _redirect(text: str, html: str, index: UwIndex) -> _Target:
+    """Return the only target of a redirect; never split it."""
+    plain, links = _cell_links(text, html)
+    piece = _plain(re.sub(r"^\s*[Zz]ob\.", "", plain))
+    link = next(filter(None, links), "")
+    if not (target := _target(piece, link, index)):
+        msg = f"Redirect without a target: {text!r}"
+        raise ValueError(msg)
+    return target
+
+
+def _parenthesized(text: str) -> set[int]:
+    """Return the positions inside parentheses."""
+    inside: set[int] = set()
+    depth = 0
+    for position, char in enumerate(text):
+        depth += (char == "(") - (char == ")")
+        if depth > 0:
+            inside.add(position)
+    return inside
+
+
+def _variants(text: str, html: str, index: UwIndex) -> Iterator[str]:
+    """Yield the variant cells of a variants cell."""
+    plain, _ = _cell_links(text, html)
+    for line in filter(None, map(_plain, plain.split("\n"))):
+        if _REFERENCE_CELL.match(line) or _is_sentence(line):
+            msg = f"No variant: {line!r}"
+            raise ValueError(msg)
+        for start, end in _spans(line, index, _parenthesized(line)):
+            if piece := line[start:end].strip():
+                yield json_text(piece)
+
+
+def uw_columns(part: str, columns: Sequence[str]) -> list[str]:
+    """Return the columns of a table after the cleanup.
+
+    The HTML stays in stage 00a; the tables keep what it said.
+    """
+    redirect = part == UW_REDIRECTS_PART
+    replaced = dict(_REDIRECT_COLUMNS) if redirect else {}
+    replaced[TAGS] = (TAGS, *YEAR_COLUMNS.values())
+    return [
+        new
+        for name in columns
+        if not name.endswith(".html")
+        and (redirect or name not in _MOVED_COLUMNS)
+        for new in replaced.get(name, (name,))
+    ]
+
+
+def _split_years(cells: dict[str, str]) -> None:
+    """Move the year tags of ``cells`` into columns of their own."""
+    cell = cells.get(TAGS, "")
+    labels: list[str] = []
+    cells.update(dict.fromkeys(YEAR_COLUMNS.values(), ""))
+    for label in json.loads(cell) if cell else ():
+        for prefix, column in YEAR_COLUMNS.items():
+            year = str(label).removeprefix(prefix)
+            if year != label and year.isdecimal():
+                if cells[column]:
+                    msg = f"Two {column} tags in {cell}"
+                    raise ValueError(msg)
+                cells[column] = year
+                break
+        else:
+            labels.append(label)
+    if cell:
+        cells[TAGS] = json_text(labels)
+
+
+def _drop_notice(cells: dict[str, str]) -> None:
+    """Remove the notice of the failure of the site."""
+    information = _value(cells, INFORMATION)
+    if not _REWRITTEN.search(information):
+        return
+    rest = _REWRITTEN.sub("", information).strip()
+    cells[INFORMATION] = json_text(rest) if rest else ""
+
+
+def _value(row: Mapping[str, str], column: str) -> str:
+    """Return the decoded string of a JSON cell, else nothing."""
+    cell = row.get(column, "")
+    return str(json.loads(cell) or "") if cell else ""
+
+
+def _cell(row: Mapping[str, str], column: str) -> tuple[str, str]:
+    """Return the text and HTML of the field of a ``.text`` column."""
+    html = column.removesuffix(".text") + ".html"
+    return _value(row, column), _value(row, html)
+
+
+def uw_redirect_row(row: Mapping[str, str], index: UwIndex) -> dict[str, str]:
+    """Return the cells of a redirect with its resolved target."""
+    cells = dict(row)
+    _split_years(cells)
+    _drop_notice(cells)
+    target, homonym, sense, label = _redirect(
+        *_cell(row, ENTRY_REFERENCES), index
+    ).cells()
+    return {
+        **cells,
+        "target": target,
+        "target_homonym": homonym,
+        "target_sense": sense,
+        "label": label,
+        "note": cells.get(INFORMATION, ""),
+    }
+
+
+def uw_record_row(
+    row: Mapping[str, str], index: UwIndex
+) -> tuple[dict[str, str], dict[str, list[tuple[str, ...]]]]:
+    """Return the cells of a record and its rows of long tables."""
+    cells = dict(row)
+    _split_years(cells)
+    _drop_notice(cells)
+    tables: dict[str, list[tuple[str, ...]]] = {}
+    for level, column in (
+        (ENTRY_LEVEL, ENTRY_REFERENCES),
+        (SENSE_LEVEL, SENSE_REFERENCES),
+    ):
+        text, html = _cell(row, column)
+        if not text and not html:
+            continue
+        targets = _references(text, html, index)
+        if targets is None:
+            information = _value(cells, INFORMATION)
+            cells[INFORMATION] = json_text(
+                "\n".join(filter(None, (information, text)))
+            )
+            continue
+        tables.setdefault(REFERENCES_TABLE, []).extend(
+            (level, *target.cells()) for target in targets
+        )
+    if targets := _pointer(*_cell(row, BACKGROUND), index):
+        tables.setdefault(REFERENCES_TABLE, []).extend(
+            (ENTRY_LEVEL, *target.cells()) for target in targets
+        )
+        cells[BACKGROUND] = ""
+    _add_variants_and_examples(row, index, tables)
+    return cells, tables
+
+
+def _add_variants_and_examples(
+    row: Mapping[str, str],
+    index: UwIndex,
+    tables: dict[str, list[tuple[str, ...]]],
+) -> None:
+    """Add the long tables of variants, examples and bold forms."""
+    text, html = _cell(row, SENSE_VARIANTS)
+    examples_text, examples_html = _cell(row, SENSE_EXAMPLES)
+    if (headword := _value(row, "headword")) in MISLABELED_EXAMPLES:
+        mislabeled = _parse(text, html)
+        if examples_text or not any(_source_cuts(mislabeled)):
+            msg = f"The examples of {headword!r} moved in the source"
+            raise ValueError(msg)
+        examples_text, examples_html = text, html
+    elif text or html:
+        tables[VARIANTS_TABLE] = [
+            (variant,) for variant in _variants(text, html, index)
+        ]
+    definition = _parse(*_cell(row, SENSE_DEFINITION))
+    forms: list[tuple[str, ...]] = [
+        ("definition", "", json_text(form))
+        for form in _forms(definition, 0, len(definition.text) + 1)
+    ]
+    cell = _parse(examples_text, examples_html)
+    for number, example in enumerate(_examples(cell), start=1):
+        tables.setdefault(EXAMPLES_TABLE, []).append(
+            (
+                str(number),
+                json_text(example.text),
+                json_text(example.url) if example.url else "",
+            )
+        )
+        forms.extend(
+            ("example", str(number), json_text(form))
+            for form in _forms(cell, example.start, example.end)
+        )
+    if forms:
+        tables[FORMS_TABLE] = forms
+
+
+def uw_metadata(
+    columns: Sequence[str], tables: Mapping[str, dict[str, Any]]
+) -> dict[str, Any]:
+    """Describe how to read a cleaned table back."""
+    if "target" in columns:
+        return {
+            "restored_columns": list(_REDIRECT_COLUMNS),
+            "replaced_columns": [
+                name for names in _REDIRECT_COLUMNS.values() for name in names
+            ],
+        }
+    for name, entry in tables.items():
+        entry["columns"] = list(UW_TABLE_COLUMNS[name])
+        entry["json_columns"] = [
+            column
+            for column in UW_TABLE_COLUMNS[name]
+            if column in UW_JSON_COLUMNS
+        ]
+        entry["key_column"] = "record_row"
+    return {"restored_columns": list(_MOVED_COLUMNS), "tables": dict(tables)}
+
+
+def _decoded(column: str, cell: str) -> str:
+    """Decode the cell of a long table."""
+    return (
+        str(json.loads(cell)) if cell and column in UW_JSON_COLUMNS else cell
+    )
+
+
+def _read_long(
+    path: Path, columns: Sequence[str]
+) -> dict[int, list[dict[str, str]]]:
+    """Read a long table, grouped by its ``record_row``."""
+    rows: dict[int, list[dict[str, str]]] = {}
+    for batch in read_tsv_batches_arrow(path, list(columns)):
+        for values in zip(
+            *(str_column(batch, name) for name in columns), strict=True
+        ):
+            item = {
+                name: _decoded(name, value)
+                for name, value in zip(columns, values, strict=True)
+            }
+            rows.setdefault(int(item.pop("record_row")), []).append(item)
+    return rows
+
+
+class UwMerger:
+    """Give the cells of a cleaned table back as lists of values."""
+
+    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
+        """Load the long tables named by the summary."""
+        meta: Mapping[str, Any] | None = summary.get(UW_KEY)
+        self.active = meta is not None
+        self._redirect = bool(meta and meta.get("replaced_columns"))
+        self._tables = {
+            name: _read_long(
+                resolve_dictionary_path(
+                    table_path, str(summary["path"]), str(entry["path"])
+                ),
+                UW_TABLE_COLUMNS[name],
+            )
+            for name, entry in (meta or {}).get("tables", {}).items()
+        }
+
+    def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
+        """Restore the cells of the 1-based ``row_num``."""
+        if not self.active:
+            return
+        if self._redirect:
+            target = {
+                "target": _value(cells, "target"),
+                "target_homonym": cells.pop("target_homonym", ""),
+                "target_sense": cells.pop("target_sense", ""),
+                "label": _value(cells, "label"),
+            }
+            cells.pop("target", None)
+            cells.pop("label", None)
+            cells[ENTRY_REFERENCES] = json_text([target])
+            cells[INFORMATION] = cells.pop("note", "")
+            return
+        references = self._tables.get(REFERENCES_TABLE, {}).get(row_num, [])
+        for level, column in (
+            (ENTRY_LEVEL, ENTRY_REFERENCES),
+            (SENSE_LEVEL, SENSE_REFERENCES),
+        ):
+            items = [item for item in references if item["level"] == level]
+            cells[column] = json_text(items) if items else ""
+        variants = self._tables.get(VARIANTS_TABLE, {}).get(row_num, [])
+        cells[SENSE_VARIANTS] = json_text(variants) if variants else ""
+        examples = self._tables.get(EXAMPLES_TABLE, {}).get(row_num, [])
+        cells[SENSE_EXAMPLES] = (
+            json_text([item["text"] for item in examples]) if examples else ""
+        )

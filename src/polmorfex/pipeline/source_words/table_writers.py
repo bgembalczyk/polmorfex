@@ -87,6 +87,14 @@ from polmorfex.pipeline.inflected_cleanup import (
     extract_inflected_head_templates,
     extract_lemma_head_args2,
 )
+from polmorfex.pipeline.item_deferral import (
+    DEFERRED_ITEMS_KEY,
+    ITEM_DEFERRAL_SPECS,
+    ITEMS_COLUMNS,
+    ITEMS_TABLE,
+    DeferredItem,
+    split_broken_items,
+)
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVE_COLUMNS,
     ALTERNATIVES_KEY,
@@ -129,19 +137,36 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    UW_JSON_COLUMNS,
+    UW_KEY,
+    UW_REDIRECTS_PART,
+    UW_TABLE_COLUMNS,
+    UwIndex,
+    uw_columns,
+    uw_metadata,
+    uw_record_row,
+    uw_redirect_row,
+)
 from polmorfex.pipeline.pl_cleanup import (
+    PL_DEFERRED_COLUMNS,
+    PL_DEFERRED_KEY,
     PL_ETYMOLOGY_COLUMNS,
     PL_ETYMOLOGY_JSON_COLUMNS,
     PL_ETYMOLOGY_KEY,
     PL_ETYMOLOGY_LINK_COLUMNS,
-    PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX,
-    PL_ETYMOLOGY_LINK_EQUAL_MARKER,
+    PL_ETYMOLOGY_LINK_DEFAULT_LANG,
     PL_ETYMOLOGY_LINK_JSON_COLUMNS,
     PL_FORMS_CLEANUP_KEY,
+    PlDeferred,
     PlFormCleanupStats,
     clean_pl_forms_row,
     encode_pl_etymology_links,
+    split_malformed_forms,
+    split_malformed_gloss,
+    split_pl_links,
 )
+from polmorfex.pipeline.pl_compaction import compact_pl_cells
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRY_COLUMNS,
     PLWN_SYNSET_COLUMNS,
@@ -149,20 +174,30 @@ from polmorfex.pipeline.plwordnet_cleanup import (
     PlWordNetSynsetWriter,
 )
 from polmorfex.pipeline.related_cleanup import (
+    COLLOCATION_SEPARATOR,
+    COLLOCATION_TEMPLATES_COLUMNS,
+    COLLOCATION_TEMPLATES_JSON_COLUMNS,
     DEFERRED_RELATED_COLLOCATIONS_COLUMNS,
     DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS,
+    MAX_REPEAT_DISTANCE,
     RELATED_COLLOCATIONS_COLUMNS,
     RELATED_COLLOCATIONS_JSON_COLUMNS,
     RELATED_COLUMNS,
     RELATED_EQUAL_SENSE_MARKER,
     RELATED_JSON_COLUMNS,
     RELATED_KEY,
+    RELATED_PHRASES_COLUMNS,
+    RELATED_REPEATS_COLUMNS,
     RELATED_SOURCE_COLUMNS,
     RELATED_TAGS_SCHEMA_COLUMNS,
     RELATED_TAGS_SCHEMA_JSON_COLUMNS,
     RelatedCollocationRow,
     RelatedNotes,
+    RelatedPhrase,
+    RelatedRow,
     collocation_deferral,
+    collocation_pattern,
+    collocation_template,
     extract_related_rows,
 )
 from polmorfex.pipeline.row_compaction import (
@@ -174,6 +209,7 @@ from polmorfex.pipeline.sample_words import (
     row_words,
     sample_key,
 )
+from polmorfex.pipeline.sense_coverage import decode_sense
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     SplitIdSpec,
@@ -243,6 +279,13 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
     clear_placeholders,
 )
+from polmorfex.pipeline.unisegments_cleanup import (
+    COMPACT_COLUMNS,
+    COMPACT_FEATURES_KEY,
+    UNISEGMENTS_SOURCE,
+    compact_row,
+    unisegments_deferral_hit,
+)
 
 if TYPE_CHECKING:
     import re
@@ -252,6 +295,9 @@ if TYPE_CHECKING:
 
     from polmorfex.pipeline.row_compaction import RowCompactor
     from polmorfex.pipeline.types import Row
+
+
+_ITEM_TABLE_COLUMNS = {**PL_DEFERRED_COLUMNS, ITEMS_TABLE: ITEMS_COLUMNS}
 
 
 def open_writer(
@@ -400,14 +446,7 @@ def companion_summary(
     splits = split_ids or {}
     if writer is not None:
         entry = writer.summary(root)
-        if spec.long_field_column and spec.long_format_column:
-            raw_cols = [
-                spec.key_column,
-                spec.long_field_column,
-                spec.long_format_column,
-            ]
-            raw_json = [spec.long_format_column]
-        elif spec.long_format_column:
+        if spec.long_format_column:
             raw_cols = [spec.key_column, spec.long_format_column]
             raw_json = [
                 *(
@@ -438,8 +477,6 @@ def companion_summary(
             entry[SPLIT_ID_COLUMNS_KEY] = comp_split
     entry["key_column"] = spec.key_column
     entry["value_columns"] = list(value_columns)
-    if spec.long_field_column:
-        entry["long_field_column"] = spec.long_field_column
     if spec.long_format_column:
         entry["long_format_column"] = spec.long_format_column
     if spec.default_value:
@@ -567,6 +604,7 @@ class TableWriters:
     forms_source_matched: dict[str, int]
     forms_si_exc_writers: dict[str, SampledTsvWriter]
     forms_si_matched: dict[str, int]
+    forms_si_replaced: dict[str, int]
     head_exc_writers: dict[str, SampledTsvWriter]
     head_matched: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
@@ -585,9 +623,15 @@ class TableWriters:
     inflection_exceptions: dict[str, SampledTsvWriter]
     related_writers: dict[str, SampledTsvWriter]
     related_rows_count: dict[str, int]
+    related_phrases_writers: dict[str, SampledTsvWriter]
+    related_repeats_writers: dict[str, SampledTsvWriter]
+    related_lists: dict[str, tuple[str, dict[str, int]]]
+    related_poorer: dict[str, int]
     related_tags_writers: dict[str, SampledTsvWriter]
     related_tags_ids: dict[str, dict[str, str]]
     related_colloc_writers: dict[str, SampledTsvWriter]
+    colloc_template_writers: dict[str, SampledTsvWriter]
+    colloc_template_ids: dict[str, dict[str, str]]
     related_colloc_affected: dict[str, int]
     related_colloc_items: dict[str, int]
     related_colloc_deferred_writers: dict[str, SampledTsvWriter]
@@ -599,6 +643,8 @@ class TableWriters:
     pl_ety_rows: dict[str, int]
     pl_ety_link_writers: dict[str, SampledTsvWriter]
     pl_ety_link_rows: dict[str, int]
+    pl_deferred: dict[tuple[str, str], SampledTsvWriter]
+    pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
     text_cleanup_stats: dict[str, TextCleanupStats]
     seen_rows: dict[str, set[bytes]]
     dropped_dup_rows: dict[str, int]
@@ -606,6 +652,10 @@ class TableWriters:
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
+    uw_index: UwIndex | None = None
+    uw_writers: dict[str, dict[str, SampledTsvWriter]] = field(
+        default_factory=dict
+    )
     ccpl_context: CcplTokenContext | None = None
     row_compactor: RowCompactor | None = None
     lexemes: dict[str, SampledTsvWriter] = field(default_factory=dict)
@@ -812,6 +862,13 @@ class TableWriters:
 
     def _columns_for(self, part: str) -> list[str]:
         """Return active TSV columns for ``part``."""
+        columns = self._kept_columns_for(part)
+        if self.uw_index is not None:
+            return uw_columns(part, columns)
+        return columns
+
+    def _kept_columns_for(self, part: str) -> list[str]:
+        """Return the columns of ``part`` before the UW cleanup."""
         dropped = self._derived_elsewhere(part)
         if self.forms_source_rule and self._part_has_col(
             part, self.forms_source_rule.source_column
@@ -884,6 +941,28 @@ class TableWriters:
             return list(PLWN_SYNSET_COLUMNS)
         return list(PLWN_ENTRY_COLUMNS)
 
+    def _compacts(self) -> bool:
+        """Return whether rows are stored without derivable values."""
+        return self.source == UNISEGMENTS_SOURCE
+
+    def _header(self, part_cols: list[str]) -> list[str]:
+        """Return the header of an active table with ``part_cols``."""
+        if self.plwn_writer is not None:
+            return self._plwn_columns()
+        if self._compacts():
+            return list(COMPACT_COLUMNS)
+        return expand_column_names(part_cols, self.split_ids)
+
+    def _source_deferral(
+        self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Run the checks which one source has of its own."""
+        if self.source == KAIKKI_EN_SOURCE:
+            return kaikki_en_deferral_hit(processed, nodes)
+        if self._compacts():
+            return unisegments_deferral_hit(processed, self.active_columns)
+        return "", ()
+
     def _check_post_prepare_deferral(
         self, part: str, processed: dict[str, str]
     ) -> tuple[tuple[EtymologyNode, ...], str, tuple[str, ...]]:
@@ -893,10 +972,9 @@ class TableWriters:
             return (), UNPARSABLE_ETYMOLOGY_REASON, bad_ety
         if mod_cols := deferred_etymology_modifier_columns(ety_nodes):
             return (), ETYMOLOGY_NODE_MODIFIER_REASON, mod_cols
-        if self.source == KAIKKI_EN_SOURCE:
-            reason, hits = kaikki_en_deferral_hit(processed, ety_nodes)
-            if hits:
-                return (), reason, hits
+        reason, hits = self._source_deferral(processed, ety_nodes)
+        if hits:
+            return (), reason, hits
         if bad_forms := self._paradigm_mismatch(processed):
             return (), PARADIGM_MISMATCH_REASON, bad_forms
         self._validate_derived_prefixes(processed)
@@ -952,12 +1030,10 @@ class TableWriters:
                 (sampled, word),
             )
             return
-        if self.row_compactor is not None:
-            compacted = self.row_compactor.compact(processed)
-            if compacted is None:
-                return
-            processed = compacted
-            self._write_lexeme(stack, (part, target), processed)
+        compacted = self._compact_row(stack, (part, target), processed)
+        if compacted is None:
+            return
+        processed = compacted
         active_part = part
         active_target = target
         if matched_split := self._matching_split(processed):
@@ -965,15 +1041,10 @@ class TableWriters:
             active_target = target.with_name(f"{active_part}{TSV_SUFFIX}")
         part_cols = self._columns_for(active_part)
         if active_part not in self.active:
-            cols_hdr = (
-                self._plwn_columns()
-                if self.plwn_writer is not None
-                else expand_column_names(part_cols, self.split_ids)
-            )
             self.active[active_part] = open_writer(
                 stack,
                 active_target,
-                cols_hdr,
+                self._header(part_cols),
             )
         writer = self.active[active_part]
         self._count_placeholders(active_part, row, part_cols)
@@ -1009,6 +1080,8 @@ class TableWriters:
             if self.plwn_writer is not None
             else expand_row_values(part_cols, processed, self.split_ids)
         )
+        if self._compacts():
+            values = tuple(compact_row(processed).values())
         writer.write_public(
             values,
             self._public_row(writer, values),
@@ -1016,13 +1089,19 @@ class TableWriters:
             key=word,
         )
 
-    def _write_lexeme(
+    def _compact_row(
         self, stack: ExitStack, location: tuple[str, Path], row: dict[str, str]
-    ) -> None:
-        """Store the lexeme of ``row``, if it is the first with it."""
+    ) -> dict[str, str] | None:
+        """Return the stored form of ``row``, or None if left out.
+
+        Its lexeme is written if this is the first row that has it.
+        """
         if self.row_compactor is None:
-            return
-        if lexeme := self.row_compactor.intern_lexeme(row):
+            return row
+        compacted = self.row_compactor.compact(row)
+        if compacted is None:
+            return None
+        if lexeme := self.row_compactor.intern_lexeme(compacted):
             rule = self.row_compactor.rules.lexemes
             writer = self._sidecar_writer(
                 stack,
@@ -1032,6 +1111,25 @@ class TableWriters:
             )
             lemma = lexeme[1]
             self._write_row(writer, lexeme, (in_sample([lemma]), lemma))
+        return compacted
+
+    def _apply_compaction_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach the rules of the row compactor and its lexemes."""
+        if self.row_compactor is None:
+            return
+        rule = self.row_compactor.rules.lexemes
+        summary[ROW_COMPACTION_KEY] = {
+            **self.row_compactor.summary(),
+            LEXEMES_KEY: {
+                **self.lexemes[part].summary(self.root),
+                "columns": [rule.key_column, *rule.columns],
+                "json_columns": [],
+                "key_column": rule.key_column,
+                "source_columns": self.active_columns,
+            },
+        }
 
     def _is_duplicate_row(self, part: str, row: Row) -> bool:
         """Return whether an identical row was seen for ``part``.
@@ -1106,6 +1204,12 @@ class TableWriters:
             processed = self._deduplicate_lists(
                 active_part, processed, part_cols_set
             )
+        processed = self._defer_pl_items(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
         if self.uniform_lists:
             processed = collapse_uniform_row(processed, self.uniform_lists)
         if self.forms_source_rule and self._part_has_col(
@@ -1135,6 +1239,8 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
+        # Last user of the full list of forms: it may shorten it.
+        self._compact_pl_cells(processed)
         self._compact_sense_index_cell(processed, part_cols_set)
         self._extract_derived_heads(
             stack,
@@ -1152,6 +1258,18 @@ class TableWriters:
         self._compact_scalars(processed, part_cols_set)
         processed = self._apply_text_cleanup(
             active_part, processed, part_cols_set
+        )
+        processed = self._clean_uw(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
+        processed = self._defer_listed_items(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
         )
         if self.dictionary_specs:
             processed = self._encode_dictionaries(
@@ -1222,6 +1340,31 @@ class TableWriters:
             )
             values = (str(record_row), *cells)
             self._write_row(writer, values, sampling)
+
+    def _clean_uw(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Resolve UW references and write their long tables."""
+        record_row, row = record
+        if self.uw_index is None:
+            return row
+        if location[0] == UW_REDIRECTS_PART:
+            return uw_redirect_row(row, self.uw_index)
+        cells, tables = uw_record_row(row, self.uw_index)
+        for name, rows in tables.items():
+            writer = self._sidecar_writer(
+                stack,
+                self.uw_writers.setdefault(name, {}),
+                location,
+                (name, UW_TABLE_COLUMNS[name]),
+            )
+            for values in rows:
+                self._write_row(writer, (str(record_row), *values), sampling)
+        return cells
 
     def _write_alternatives(
         self,
@@ -1399,14 +1542,6 @@ class TableWriters:
             ):
                 continue
             wkey = (part, spec.table_name)
-            if spec.long_field_column and spec.long_format_column:
-                self._write_long_field_companion(
-                    stack,
-                    (part, active_target, spec, val_cols),
-                    (record_row, processed),
-                    sampling,
-                )
-                continue
             if spec.long_format_column:
                 val_col = val_cols[0]
                 raw_items = processed.get(val_col, "")
@@ -1435,43 +1570,6 @@ class TableWriters:
             values = expand_row_values(comp_cols, comp_row, self.split_ids)
             self._write_row(writer, values, sampling)
 
-    def _write_long_field_companion(
-        self,
-        stack: ExitStack,
-        config: tuple[str, Path, CompanionTableSpec, tuple[str, ...]],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write non-empty cells as ``(key, field, value)`` rows."""
-        part, active_target, spec, val_cols = config
-        record_row, processed = record
-        wkey = (part, spec.table_name)
-        empty_vals = {"", spec.default_value}
-        row_key = (
-            str(record_row)
-            if spec.key_column in ROW_KEY_COLUMNS
-            else processed.get(spec.key_column, "")
-        )
-        comp_cols = [
-            spec.key_column,
-            spec.long_field_column,
-            spec.long_format_column,
-        ]
-        for col in val_cols:
-            cell = processed.get(col, "")
-            if cell in empty_vals:
-                continue
-            if wkey not in self.companion_writers:
-                target = active_target.with_name(
-                    f"{spec.table_name}{TSV_SUFFIX}"
-                )
-                self.companion_writers[wkey] = open_writer(
-                    stack, target, comp_cols
-                )
-            writer = self.companion_writers[wkey]
-            triple = (row_key, col, cell)
-            self._write_row(writer, triple, sampling)
-
     def _write_deferred(
         self,
         stack: ExitStack,
@@ -1484,14 +1582,8 @@ class TableWriters:
         processed, reason, defer_cols = payload
         sampled, word = sampling
         if part not in self.active:
-            cols_hdr = (
-                self._plwn_columns()
-                if self.plwn_writer is not None
-                else expand_column_names(
-                    self._columns_for(part), self.split_ids
-                )
-            )
-            self.active[part] = open_writer(stack, target, cols_hdr)
+            header = self._header(self._columns_for(part))
+            self.active[part] = open_writer(stack, target, header)
         if part not in self.deferred:
             deferred_target = (
                 self.root / DEFERRED_DIRNAME / target.relative_to(self.root)
@@ -1883,57 +1975,117 @@ class TableWriters:
             return
         part, active_target = location
         record_row, row = record
-        related, collocations, notes = extract_related_rows(row)
-        if not related and not collocations:
-            return
+        headword = row.get("word", "")
+        known_word, lists = self.related_lists.get(part, ("", {}))
+        if headword != known_word:
+            lists = {}
+            self.related_lists[part] = (headword, lists)
+        split = extract_related_rows(row)
+        if split.deferred:
+            self._write_pl_deferred(
+                stack, location, (record_row, split.deferred), sampling
+            )
+        self.related_poorer[part] = (
+            self.related_poorer.get(part, 0) + split.poorer
+        )
         acc = self.related_notes.setdefault(part, RelatedNotes())
-        acc.zob_prefix += notes.zob_prefix
-        acc.por_prefix += notes.por_prefix
-        acc.self_references += notes.self_references
-        if related:
-            rel_writer = self._sidecar_writer(
-                stack,
-                self.related_writers,
-                location,
-                ("related", RELATED_COLUMNS),
-            )
-            self.related_rows_count[part] = (
-                self.related_rows_count.get(part, 0) + 1
-            )
-            for item in related:
-                tags_id = (
-                    self._intern_related_tags(
-                        stack, part, active_target, item.tags_json
-                    )
-                    if item.tags_json
-                    else ""
-                )
-                values = item.to_cells(record_row, tags_id)
-                self._write_row(rel_writer, values, sampling)
-        if collocations:
+        acc.self_references += split.notes.self_references
+        if split.collocations:
             self._write_related_collocations(
                 stack,
                 (part, active_target),
-                (record_row, collocations),
+                (record_row, row, split.collocations),
                 sampling,
             )
+        if split.phrases:
+            self._write_related_phrases(
+                stack, location, (record_row, split.phrases), sampling
+            )
+        if not split.related:
+            return
+        source_row = lists.get(split.key)
+        if source_row is None:
+            lists[split.key] = record_row
+            self._write_related_list(
+                stack, location, (record_row, split.related), sampling
+            )
+            return
+        if record_row - source_row > MAX_REPEAT_DISTANCE:
+            msg = f"Repeated related list too far back at {record_row}"
+            raise ValueError(msg)
+        writer = self._sidecar_writer(
+            stack,
+            self.related_repeats_writers,
+            location,
+            ("related_repeats", RELATED_REPEATS_COLUMNS),
+        )
+        self._write_row(writer, (str(record_row), str(source_row)), sampling)
+
+    def _write_related_phrases(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, list[RelatedPhrase]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write the untagged phrases of one record."""
+        record_row, phrases = payload
+        writer = self._sidecar_writer(
+            stack,
+            self.related_phrases_writers,
+            location,
+            ("related_phrases", RELATED_PHRASES_COLUMNS),
+        )
+        for phrase in phrases:
+            self._write_row(writer, phrase.to_cells(record_row), sampling)
+
+    def _write_related_list(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, list[RelatedRow]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write the related words of one record."""
+        part, active_target = location
+        record_row, related = payload
+        rel_writer = self._sidecar_writer(
+            stack,
+            self.related_writers,
+            location,
+            ("related", RELATED_COLUMNS),
+        )
+        self.related_rows_count[part] = (
+            self.related_rows_count.get(part, 0) + 1
+        )
+        for item in related:
+            tags_id = (
+                self._intern_related_tags(
+                    stack, part, active_target, item.tags_json
+                )
+                if item.tags_json
+                else ""
+            )
+            values = item.to_cells(record_row, tags_id)
+            self._write_row(rel_writer, values, sampling)
 
     def _write_related_collocations(
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        payload: tuple[int, list[RelatedCollocationRow]],
+        payload: tuple[int, dict[str, str], list[RelatedCollocationRow]],
         sampling: tuple[bool, str],
     ) -> None:
         """Write active and deferred collocation sidecar rows."""
         part, active_target = location
-        record_row, collocations = payload
+        record_row, row, collocations = payload
+        row_sense = decode_sense(row.get("senses.sense_index", ""))
         active_items: list[RelatedCollocationRow] = []
         deferred_items: list[
             tuple[RelatedCollocationRow, str, tuple[str, ...]]
         ] = []
         for col_item in collocations:
-            reason, defer_cols = collocation_deferral(col_item)
+            reason, defer_cols = collocation_deferral(col_item, row_sense)
             if defer_cols:
                 deferred_items.append((col_item, reason, defer_cols))
             else:
@@ -1951,9 +2103,12 @@ class TableWriters:
             self.related_colloc_items[part] = self.related_colloc_items.get(
                 part, 0
             ) + len(active_items)
-            for col_item in active_items:
-                values = col_item.to_cells(record_row)
-                self._write_row(col_writer, values, sampling)
+            self._write_collocation_fragments(
+                stack,
+                location,
+                (record_row, row, active_items),
+                (col_writer, sampling),
+            )
         if deferred_items:
             if part not in self.related_colloc_deferred_writers:
                 fname = self._sidecar_name(
@@ -1980,6 +2135,63 @@ class TableWriters:
                 reasons[reason] = reasons.get(reason, 0) + 1
                 cols_text = ",".join(defer_cols)
                 by_cols[cols_text] = by_cols.get(cols_text, 0) + 1
+
+    def _write_collocation_fragments(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, dict[str, str], list[RelatedCollocationRow]],
+        output: tuple[SampledTsvWriter, tuple[bool, str]],
+    ) -> None:
+        """Write one template row per fragment of the collocations."""
+        record_row, row, items = payload
+        writer, sampling = output
+        headword = str(json.loads(row.get("word", "") or '""'))
+        forms = json.loads(row.get("forms.form", "") or "[]")
+        pattern = collocation_pattern([headword, *map(str, forms)])
+        for number, item in enumerate(items):
+            if number:
+                self._write_row(writer, (str(record_row), "", ""), sampling)
+            for fragment in item.text.split(COLLOCATION_SEPARATOR):
+                template, form = collocation_template(
+                    fragment, headword, pattern
+                )
+                template_id = self._intern_template(stack, location, template)
+                values = (
+                    str(record_row),
+                    template_id,
+                    json_text(form) if form else "",
+                )
+                self._write_row(writer, values, sampling)
+
+    def _intern_template(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        template: str,
+    ) -> str:
+        """Assign or return the ID of a collocation template."""
+        part, active_target = location
+        mapping = self.colloc_template_ids.setdefault(part, {})
+        item_id = mapping.get(template)
+        if item_id is not None:
+            return item_id
+        item_id = str(len(mapping) + 1)
+        mapping[template] = item_id
+        writer = self._sidecar_writer(
+            stack,
+            self.colloc_template_writers,
+            (part, active_target),
+            ("collocation_templates", COLLOCATION_TEMPLATES_COLUMNS),
+        )
+        pair = (item_id, json_text(template))
+        writer.write_public(
+            pair,
+            self._public_row(writer, pair),
+            sampled=True,
+            key=item_id,
+        )
+        return item_id
 
     def _intern_related_tags(
         self,
@@ -2022,6 +2234,99 @@ class TableWriters:
         self.pl_form_stats.setdefault(part, PlFormCleanupStats()).merge(stats)
         return updated
 
+    def _defer_pl_items(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Move broken Kaikki PL forms, glosses and links aside."""
+        record_row, row = record
+        if not self.clean_pl_forms:
+            return row
+        row, forms = split_malformed_forms(row)
+        row, glosses = split_malformed_gloss(row)
+        links: list[PlDeferred] = []
+        if self.clean_pl_etymology:
+            cell, links = split_pl_links(row.get("etymology_links", ""))
+            row = {**row, "etymology_links": cell}
+        if items := [*forms, *glosses, *links]:
+            self._write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
+        return row
+
+    def _defer_listed_items(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Move the broken values listed for the source aside."""
+        record_row, row = record
+        if (spec := ITEM_DEFERRAL_SPECS.get(self.source)) is None:
+            return row
+        row, items = split_broken_items(row, spec)
+        if items:
+            self._write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
+        return row
+
+    def _write_pl_deferred(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, Sequence[PlDeferred | DeferredItem]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Stream broken items to their deferred TSVs."""
+        part, active_target = location
+        record_row, items = payload
+        for item in items:
+            key = (part, item.table)
+            if key not in self.pl_deferred:
+                fname = self._sidecar_name(part, f"{item.table}{TSV_SUFFIX}")
+                target = (
+                    self.root
+                    / DEFERRED_DIRNAME
+                    / active_target.relative_to(self.root).with_name(fname)
+                )
+                self.pl_deferred[key] = open_writer(
+                    stack, target, list(_ITEM_TABLE_COLUMNS[item.table])
+                )
+            self._write_row(
+                self.pl_deferred[key], item.to_cells(record_row), sampling
+            )
+            reasons = self.pl_deferred_reasons.setdefault(key, {})
+            reasons[item.reason] = reasons.get(item.reason, 0) + 1
+
+    def _apply_pl_deferred_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach metadata of the tables of deferred items."""
+        entries: dict[str, Any] = {}
+        for (owner, table), writer in sorted(self.pl_deferred.items()):
+            if owner != part:
+                continue
+            entry = writer.summary(self.root)
+            columns = list(_ITEM_TABLE_COLUMNS[table])
+            entry["columns"] = columns
+            # Only the Kaikki PL items hold JSON values.
+            entry["json_columns"] = (
+                [] if table == ITEMS_TABLE else columns[1:-2]
+            )
+            entry["reasons"] = dict(
+                sorted(self.pl_deferred_reasons[owner, table].items())
+            )
+            entries[table] = entry
+        if items := entries.pop(ITEMS_TABLE, None):
+            summary[DEFERRED_ITEMS_KEY] = items
+        if entries:
+            summary[PL_DEFERRED_KEY] = entries
+
     def _write_pl_etymology(
         self,
         stack: ExitStack,
@@ -2056,9 +2361,14 @@ class TableWriters:
             self.pl_ety_link_rows[part] = (
                 self.pl_ety_link_rows.get(part, 0) + 1
             )
-            for display, target_enc in link_rows:
-                lvals = (str(record_row), display, target_enc)
+            for link in link_rows:
+                lvals = (str(record_row), *link)
                 self._write_row(lwriter, lvals, sampling)
+
+    def _compact_pl_cells(self, row: dict[str, str]) -> None:
+        """Shorten the Kaikki PL cells that can be rebuilt."""
+        if self.clean_pl_forms:
+            compact_pl_cells(row)
 
     def _compact_sense_index_cell(
         self, row: dict[str, str], part_cols: set[str]
@@ -2091,6 +2401,10 @@ class TableWriters:
             self.forms_si_matched[part] = (
                 self.forms_si_matched.get(part, 0) + 1
             )
+            if row[rule.target_column] != row[rule.source_column]:
+                self.forms_si_replaced[part] = (
+                    self.forms_si_replaced.get(part, 0) + 1
+                )
             return
         if exc_cell is None:
             return
@@ -2329,6 +2643,7 @@ class TableWriters:
         self._apply_etymology_links_metadata(summary, part)
         self._apply_related_metadata(summary, part)
         self._apply_pl_etymology_metadata(summary, part)
+        self._apply_pl_deferred_metadata(summary, part)
         if self.form_header_rule and (
             part in self.form_headers
             or self.form_headers_standard.get(part, 0) > 0
@@ -2344,8 +2659,33 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self._apply_paradigm_metadata(summary, part)
+        self._apply_compaction_metadata(summary, part)
+        self._apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary
+
+    def _apply_uw_metadata(self, summary: dict[str, Any], part: str) -> None:
+        """Attach the UW long tables and how to read them back."""
+        if self.uw_index is None:
+            return
+        columns = summary["columns"]
+        summary["json_columns"] = [
+            *summary["json_columns"],
+            *(
+                name
+                for name in columns
+                if name in UW_JSON_COLUMNS
+                and name not in summary["json_columns"]
+            ),
+        ]
+        summary[UW_KEY] = uw_metadata(
+            columns,
+            {
+                name: writers[part].summary(self.root)
+                for name, writers in self.uw_writers.items()
+                if part in writers
+            },
+        )
 
     def _apply_paradigm_metadata(
         self, summary: dict[str, Any], part: str
@@ -2531,18 +2871,11 @@ class TableWriters:
                 for name, labels in active_unwrapped_labelled.items()
             }
         self._apply_column_metadata(summary, part, part_cols_set)
-        if self.row_compactor is not None:
-            rule = self.row_compactor.rules.lexemes
-            compaction = self.row_compactor.summary()
-            compaction[LEXEMES_KEY] = {
-                **self.lexemes[part].summary(self.root),
-                "columns": [rule.key_column, *rule.columns],
-                "json_columns": [],
-                "key_column": rule.key_column,
-                "source_columns": self.active_columns,
-            }
-            summary[ROW_COMPACTION_KEY] = compaction
         summary.update(lifted_meta)
+        if self._compacts():
+            summary[COMPACT_FEATURES_KEY] = {"restored_columns": part_cols}
+            summary["columns"] = list(COMPACT_COLUMNS)
+            summary["json_columns"] = []
         return self._finish_active_summary(summary, part, part_cols_set)
 
     def _apply_derived_row_metadata(
@@ -2562,8 +2895,7 @@ class TableWriters:
         if not self.clean_pl_etymology:
             return
         entry: dict[str, Any] = {
-            "equal_target_marker": PL_ETYMOLOGY_LINK_EQUAL_MARKER,
-            "default_target_suffix": PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX,
+            "default_target_lang": PL_ETYMOLOGY_LINK_DEFAULT_LANG,
         }
         if t_writer := self.pl_ety_writers.get(part):
             t_entry = t_writer.summary(self.root)
@@ -2578,6 +2910,58 @@ class TableWriters:
             l_entry["affected_rows"] = self.pl_ety_link_rows.get(part, 0)
             entry["links_file"] = l_entry
         summary[PL_ETYMOLOGY_KEY] = entry
+
+    def _related_file(
+        self,
+        writer: SampledTsvWriter,
+        columns: tuple[str, ...],
+        json_columns: tuple[str, ...],
+    ) -> dict[str, Any]:
+        """Describe one sidecar table of ``related``."""
+        entry = writer.summary(self.root)
+        entry["columns"] = list(columns)
+        entry["json_columns"] = list(json_columns)
+        return entry
+
+    def _collocations_entry(self, part: str) -> dict[str, Any]:
+        """Describe the active and deferred collocation tables."""
+        colloc_writer = self.related_colloc_writers.get(part)
+        colloc_def_writer = self.related_colloc_deferred_writers.get(part)
+        colloc_entry: dict[str, Any] = {}
+        if colloc_writer is not None:
+            colloc_entry.update(colloc_writer.summary(self.root))
+            colloc_entry["columns"] = list(RELATED_COLLOCATIONS_COLUMNS)
+            colloc_entry["json_columns"] = list(
+                RELATED_COLLOCATIONS_JSON_COLUMNS
+            )
+            colloc_entry["affected_rows"] = self.related_colloc_affected.get(
+                part, 0
+            )
+            colloc_entry["items"] = self.related_colloc_items.get(part, 0)
+        if colloc_def_writer is not None:
+            def_entry = colloc_def_writer.summary(self.root)
+            def_entry["columns"] = list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS)
+            def_entry["json_columns"] = list(
+                DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS
+            )
+            def_entry["reasons"] = dict(
+                sorted(
+                    self.related_colloc_deferred_reasons.get(part, {}).items()
+                )
+            )
+            def_entry["by_columns"] = dict(
+                sorted(
+                    self.related_colloc_deferred_by_cols.get(part, {}).items()
+                )
+            )
+            colloc_entry["deferred_file"] = def_entry
+        if templates := self.colloc_template_writers.get(part):
+            colloc_entry["templates_file"] = self._related_file(
+                templates,
+                COLLOCATION_TEMPLATES_COLUMNS,
+                COLLOCATION_TEMPLATES_JSON_COLUMNS,
+            )
+        return colloc_entry
 
     def _apply_related_metadata(
         self, summary: dict[str, Any], part: str
@@ -2598,50 +2982,29 @@ class TableWriters:
             tags_entry["columns"] = list(RELATED_TAGS_SCHEMA_COLUMNS)
             tags_entry["json_columns"] = list(RELATED_TAGS_SCHEMA_JSON_COLUMNS)
             entry["tags_schemas_file"] = tags_entry
-        colloc_writer = self.related_colloc_writers.get(part)
-        colloc_def_writer = self.related_colloc_deferred_writers.get(part)
-        if colloc_writer is not None or colloc_def_writer is not None:
-            colloc_entry: dict[str, Any] = {}
-            if colloc_writer is not None:
-                colloc_entry.update(colloc_writer.summary(self.root))
-                colloc_entry["columns"] = list(RELATED_COLLOCATIONS_COLUMNS)
-                colloc_entry["json_columns"] = list(
-                    RELATED_COLLOCATIONS_JSON_COLUMNS
+        if collocations := self._collocations_entry(part):
+            entry["collocations_file"] = collocations
+        entry["removed_poorer_duplicates"] = self.related_poorer.get(part, 0)
+        for name, sidecars, columns, json_columns in (
+            (
+                "phrases_file",
+                self.related_phrases_writers,
+                RELATED_PHRASES_COLUMNS,
+                ("word",),
+            ),
+            (
+                "repeats_file",
+                self.related_repeats_writers,
+                RELATED_REPEATS_COLUMNS,
+                (),
+            ),
+        ):
+            if sidecar := sidecars.get(part):
+                entry[name] = self._related_file(
+                    sidecar, columns, json_columns
                 )
-                colloc_entry["affected_rows"] = (
-                    self.related_colloc_affected.get(part, 0)
-                )
-                colloc_entry["items"] = self.related_colloc_items.get(part, 0)
-            if colloc_def_writer is not None:
-                def_entry = colloc_def_writer.summary(self.root)
-                def_entry["columns"] = list(
-                    DEFERRED_RELATED_COLLOCATIONS_COLUMNS
-                )
-                def_entry["json_columns"] = list(
-                    DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS
-                )
-                def_entry["reasons"] = dict(
-                    sorted(
-                        self.related_colloc_deferred_reasons.get(
-                            part, {}
-                        ).items()
-                    )
-                )
-                def_entry["by_columns"] = dict(
-                    sorted(
-                        self.related_colloc_deferred_by_cols.get(
-                            part, {}
-                        ).items()
-                    )
-                )
-                colloc_entry["deferred_file"] = def_entry
-            entry["collocations_file"] = colloc_entry
         if notes := self.related_notes.get(part):
-            entry["kept_notes"] = {
-                "zob_prefix": notes.zob_prefix,
-                "por_prefix": notes.por_prefix,
-                "self_references": notes.self_references,
-            }
+            entry["kept_notes"] = {"self_references": notes.self_references}
         summary[RELATED_KEY] = entry
 
     def _apply_etymology_links_metadata(
@@ -2717,6 +3080,7 @@ class TableWriters:
                 rule,
                 self.forms_si_matched.get(part, 0),
                 exc_entry,
+                self.forms_si_replaced.get(part, 0),
             )
         )
 

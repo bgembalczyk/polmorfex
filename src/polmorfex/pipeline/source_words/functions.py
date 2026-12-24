@@ -40,9 +40,14 @@ from polmorfex.pipeline.form_headers import (
 from polmorfex.pipeline.inflected_cleanup import (
     derived_head_rules_for,
 )
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    UW_SOURCE,
+    uw_index,
+)
 from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
+from polmorfex.pipeline.pl_compaction import PL_SYNTHETIC_COLUMNS
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRIES_KEY,
     PLWN_ENTRY_SOURCE_COLUMNS,
@@ -223,6 +228,13 @@ def _write_table_rows(
         writers.row_compactor.finish()
 
 
+def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
+    """Add the columns that the Kaikki PL compaction fills in."""
+    if source in PL_CLEANUP_SOURCES and "forms.form" in columns:
+        return [*columns, *PL_SYNTHETIC_COLUMNS]
+    return columns
+
+
 def export_table(
     root: Path,
     raw: RawSource,
@@ -295,6 +307,7 @@ def export_table(
     derived_head_rules = derived_head_rules_for(source, active_columns)
     template_filters = template_filters_for(source, active_columns)
     dedup_groups = deduplicated_lists_for(source, kept_columns)
+    active_columns = _with_synthetic_columns(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
     split_ids = split_id_columns_for(source, active_columns, mapped=mapped)
     splits = {
@@ -392,6 +405,7 @@ def export_table(
         forms_source_matched={},
         forms_si_exc_writers={},
         forms_si_matched={},
+        forms_si_replaced={},
         head_exc_writers={},
         head_matched={},
         dedup_removed={},
@@ -410,9 +424,15 @@ def export_table(
         inflection_exceptions={},
         related_writers={},
         related_rows_count={},
+        related_phrases_writers={},
+        related_repeats_writers={},
+        related_lists={},
+        related_poorer={},
         related_tags_writers={},
         related_tags_ids={},
         related_colloc_writers={},
+        colloc_template_writers={},
+        colloc_template_ids={},
         related_colloc_affected={},
         related_colloc_items={},
         related_colloc_deferred_writers={},
@@ -424,6 +444,8 @@ def export_table(
         pl_ety_rows={},
         pl_ety_link_writers={},
         pl_ety_link_rows={},
+        pl_deferred={},
+        pl_deferred_reasons={},
         text_cleanup_stats={},
         seen_rows={},
         dropped_dup_rows={},
@@ -432,6 +454,11 @@ def export_table(
         dict_ids={},
         mapped_values={},
         row_compactor=RowCompactor.of(source, active_columns),
+        uw_index=(
+            uw_index(record.cells for record in raw.records_in(table, files))
+            if source == UW_SOURCE
+            else None
+        ),
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)

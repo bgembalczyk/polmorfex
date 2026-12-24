@@ -1,0 +1,355 @@
+"""Tests of the one-value-per-cell UW tables of Stages 00b and 00c."""
+
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+from polmorfex.core.functions import split_tsv_line
+from polmorfex.pipeline.normalized_words.registry import normalize_words
+from polmorfex.pipeline.source_words import (
+    SourceWordsOptions,
+    export_source_words,
+)
+from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from tests.test_helpers import (
+    load_yaml_mapping,
+    singleton_lists_write_manifest,
+    write_raw_jsonl,
+)
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from polmorfex.readers import Entry
+
+_URL = "https://obserwatoriumjezykowe.uw.edu.pl/hasla"
+
+
+def _link(path: str, text: str) -> str:
+    return f'<a href="{_URL}/{path}/">{text}</a>'
+
+
+def _record(
+    number: int,
+    headword: str,
+    fields: list[tuple[str, str, str]] | None = None,
+    senses: list[tuple[str, str, str]] | None = None,
+) -> dict[str, Any]:
+    def labelled(items: list[tuple[str, str, str]]) -> list[dict[str, str]]:
+        return [
+            {"label": label, "text": text, **({"html": html} if html else {})}
+            for label, text, html in items
+        ]
+
+    return {
+        "id": number,
+        "headword": headword,
+        "url": f"{_URL}/slug{number}/",
+        "fields": labelled(
+            fields or [("Informacja o pochodzeniu jednostki", "x", "")]
+        ),
+        "senses": [{"fields": labelled(senses)}] if senses else [],
+        "tags": [{"label": "Rzeczownik"}],
+        "dataset": "obserwatorium_uw",
+    }
+
+
+def _export(
+    tmp_path: Path, records: list[dict[str, Any]]
+) -> tuple[dict[str, list[dict[str, str]]], dict[str, Entry]]:
+    """Return the Stage 00b tables and the Stage 00c entries."""
+    sources = tmp_path / "sources"
+    singleton_lists_write_manifest(sources, "obserwatorium_uw")
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "obserwatorium_uw",
+        "uw.jsonl",
+        records,
+        json_columns=["id", "headword", "url", "fields", "senses", "tags"],
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=sources,
+            output_dir=out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    tables = {}
+    for path in (out / "obserwatorium_uw").glob("[!s]*.tsv"):
+        header, *lines = path.read_text("utf-8").splitlines()
+        names = split_tsv_line(header + "\n")
+        tables[path.stem] = [
+            dict(zip(names, split_tsv_line(line + "\n"), strict=True))
+            for line in lines
+        ]
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
+    extracted = tmp_path / "words"
+    extracted.mkdir()
+    words = extract_words(
+        RawSource(
+            out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
+        ),
+        extracted,
+    )
+    entries = {}
+    for entry, _ in normalize_words("obserwatorium_uw", words):
+        entries[entry.form or entry.analyses[0].form] = entry
+    return tables, entries
+
+
+def _references(
+    tables: dict[str, list[dict[str, str]]],
+) -> list[tuple[str, ...]]:
+    return [
+        (
+            row["target"],
+            row["target_homonym"],
+            row["target_sense"],
+            row["label"],
+        )
+        for row in tables["references"]
+    ]
+
+
+def test_references_become_one_target_a_row(tmp_path: Path) -> None:
+    """Comma, phrase, homonym, sense and typo targets stay whole."""
+    html = (
+        "por. "
+        + _link("slug2", "ten uczuć, gdy")
+        + ", "
+        + _link("slug3", "urlop psi")
+        + "; "
+        + _link("slug4", "as II")
+        + " w zn. 2., "
+        + _link("5-2", "cyberhondryk")
+        + ", "
+        + _link("slug6", "kultura de")
+        + _link("9-2", "j")
+        + ", bank żywności"
+    )
+    tables, entries = _export(
+        tmp_path,
+        [
+            _record(
+                1,
+                "kot",
+                senses=[("Definicja", "d", ""), ("Odsyłacze", "x", html)],
+            ),
+            _record(2, "ten uczuć, gdy"),
+            _record(3, "urlop psi"),
+            _record(4, "as II"),
+            _record(5, "cyberchondryk"),
+            _record(6, "kultura dej"),
+        ],
+    )
+    assert _references(tables) == [
+        ('"ten uczuć, gdy"', "", "", ""),
+        ('"urlop psi"', "", "", ""),
+        ('"as"', "II", "2", ""),
+        ('"cyberchondryk"', "", "", '"cyberhondryk"'),
+        ('"kultura dej"', "", "", ""),
+        ('"bank żywności"', "", "", ""),
+    ]
+    assert [r.other for r in entries["kot"].relations] == [
+        "ten uczuć, gdy",
+        "urlop psi",
+        "as",
+        "cyberchondryk",
+        "kultura dej",
+        "bank żywności",
+    ]
+    assert entries["kot"].senses[0].fields[0].value.startswith("por. ten")
+
+
+def test_pointer_and_prose_cells_move(tmp_path: Path) -> None:
+    """``zob. X`` is a reference; a sentence is information."""
+    sentence = "Znaleziono poświadczenia dwóch form tego wyrazu."
+    pointer = "Zob. " + _link("slug2", "leming") + "."
+    tables, entries = _export(
+        tmp_path,
+        [
+            _record(
+                1,
+                "kot",
+                fields=[
+                    ("Informacje pozajęzykowe", "Zob. leming.", pointer),
+                    ("Odsyłacze", sentence, sentence),
+                ],
+            ),
+            _record(2, "leming"),
+        ],
+    )
+    assert _references(tables) == [('"leming"', "", "", "")]
+    assert tables["references"][0]["level"] == "entry"
+    fields = dict(entries["kot"].fields)
+    assert fields["Informacje dodatkowe"] == sentence
+    assert "Informacje pozajęzykowe" not in fields
+
+
+def test_variants_keep_known_phrases_whole(tmp_path: Path) -> None:
+    """Known phrases and parentheses with commas are one variant."""
+    text = "sorry, mamy taki klimat; sheee(...s)sh (np. a, b)"
+    tables, entries = _export(
+        tmp_path,
+        [
+            _record(
+                1,
+                "kot",
+                senses=[("Definicja", "d", ""), ("Warianty", text, "")],
+            ),
+            _record(2, "sorry, mamy taki klimat"),
+        ],
+    )
+    assert [r["variant"] for r in tables["variants"]] == [
+        '"sorry, mamy taki klimat"',
+        '"sheee(...s)sh (np. a, b)"',
+    ]
+    assert [r.other for r in entries["kot"].relations] == [
+        "sorry, mamy taki klimat",
+        "sheeesh",
+    ]
+
+
+def test_redirects_are_never_split(tmp_path: Path) -> None:
+    """A redirect has one target, with or without HTML."""
+    name = "kozak w necie, pizda w świecie"
+    tables, entries = _export(
+        tmp_path,
+        [
+            _record(
+                1,
+                "kozak",
+                fields=[
+                    (
+                        "Odsyłacze",
+                        "zob.",
+                        "zob. "
+                        + _link("slug2", "kozak w necie pizda w świecie"),
+                    )
+                ],
+            ),
+            _record(2, name),
+            _record(3, "pies", fields=[("Odsyłacze", "zob. kozak", "")]),
+        ],
+    )
+    assert [r["target"] for r in tables["redirects"]] == [
+        f'"{name}"',
+        '"kozak"',
+    ]
+    assert [r.other for r in entries["kozak"].relations] == [name]
+
+
+def test_examples_end_at_their_source(tmp_path: Path) -> None:
+    """Sources cut examples, however they are spelled."""
+    html = (
+        "Mam <strong>ko</strong><strong>ta</strong>,\r<br/>i psa "
+        '(<a href="u1">Źródło</a>).\r<br/>\r<br/>... Kot <b>Kota</b> '
+        '<b> </b>(<a href="u2">Źródł0)</a>.\r<br/>„<b>kotem</b>!” '
+        '<b>kotem</b> (<a href="u3">(Żródło)</a>)'
+        '\r<br/>Dwa [<a href="u4">Źródło</a>].'
+        "\r<br/>Trzy (źródło)\r<br/>Bez źródła."
+    )
+    tables, entries = _export(
+        tmp_path,
+        [
+            _record(
+                1,
+                "kot",
+                senses=[
+                    ("Definicja", "Kot to.", "<strong>Kot</strong> to."),
+                    ("Przykłady użycia", "x", html),
+                ],
+            )
+        ],
+    )
+    texts = [
+        "Mam kota,\ni psa",
+        "... Kot Kota",
+        "„kotem!” kotem",
+        "Dwa",
+        "Trzy",
+        "Bez źródła.",
+    ]
+    assert entries["kot"].senses[0].examples == tuple(texts)
+    assert [r["source_url"] for r in tables["examples"]] == [
+        '"u1"',
+        '"u2"',
+        '"u3"',
+        '"u4"',
+        "",
+        "",
+    ]
+    assert [
+        (r["origin"], r["example_index"], r["form"])
+        for r in tables["attested_forms"]
+    ] == [
+        ("definition", "", '"Kot"'),
+        ("example", "1", '"kota"'),
+        ("example", "2", '"Kota"'),
+        ("example", "3", '"kotem"'),
+    ]
+
+
+@pytest.mark.parametrize("name", ["patourbanistyka", "spornoseksualizm"])
+def test_mislabeled_variants_are_examples(tmp_path: Path, name: str) -> None:
+    """Two headwords keep their examples under ``Warianty``."""
+    html = 'Jeden (<a href="u1">Źródło</a>)<br/>Dwa (<a href="u2">Źródło</a>)'
+    record = _record(1, name, senses=[("Warianty", "x", html)])
+    tables, entries = _export(tmp_path, [record])
+    assert "variants" not in tables
+    assert entries[name].senses[0].examples == ("Jeden", "Dwa")
+    assert not entries[name].relations
+
+
+def test_changed_mislabeled_source_is_refused(tmp_path: Path) -> None:
+    """The rule fails once the source puts variants there again."""
+    record = _record(1, "patourbanistyka", senses=[("Warianty", "a, b", "")])
+    with pytest.raises(ValueError, match="moved in the source"):
+        _export(tmp_path, [record])
+
+
+def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
+    """Homonym numbers and years have columns; the notice goes."""
+    notice = (
+        "Hasło zostało opracowane ponownie w 2026 r. Wcześniejsza wersja "
+        "hasła została utracona w 2025 r. wskutek awarii witryny OJ UW."
+    )
+    record = _record(
+        1,
+        "as II",
+        fields=[("Informacje dodatkowe", notice, f"<em>{notice}</em>")],
+    )
+    record["tags"] += [
+        {"label": "Zarejestrowane w 2021"},
+        {"label": "Opracowane w 2022"},
+    ]
+    redirect = _record(
+        2,
+        "pies I",
+        fields=[
+            ("Odsyłacze", "zob. as II", ""),
+            ("Informacje dodatkowe", f"{notice} Uwaga.", ""),
+        ],
+    )
+    tables, entries = _export(tmp_path, [record, redirect])
+    (row,) = tables["records"]
+    assert (row["headword"], row["homonym"]) == ('"as"', '"II"')
+    assert (row["registered_year"], row["developed_year"]) == ("2021", "2022")
+    assert [r["label"] for r in tables["tags_labels"]] == ['"Rzeczownik"']
+    (moved,) = tables["redirects"]
+    assert (moved["target"], moved["target_homonym"]) == ('"as"', "II")
+    assert moved["note"] == '"Uwaga."'
+    entry = entries["as"]
+    assert (entry.homonym, entry.labels) == ("II", ("Rzeczownik",))
+    assert not entry.fields
+    assert entries["pies"].homonym == "I"
+
+
+def test_a_remark_under_variants_is_refused(tmp_path: Path) -> None:
+    """A sentence is no variant, so the source has changed."""
+    text = "Wariant jest niezgodny z polską normą."
+    record = _record(1, "kot", senses=[("Warianty", text, "")])
+    with pytest.raises(ValueError, match="No variant"):
+        _export(tmp_path, [record])

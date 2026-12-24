@@ -124,11 +124,12 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   wiersze tokenów wprost, numerując rekord wartością `sentence`
   ([`token_rows/`](src/polmorfex/pipeline/token_rows/__init__.py)); układ opisuje
   w `SUMMARY.yaml` klucz `token_rows`.
-  Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`,
-  `obserwatorium_uw` i `unisegments_metamorphosis` mają klucze JSON jako
+  Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`
+  i `obserwatorium_uw` mają klucze JSON jako
   kolumny `kolumna.klucz` (lista wartości dla listy obiektów; w
-  obserwatorium pola `fields` są rozbite po etykietach, a w
-  UniSegments cechy UD po nazwach cech), a `ccpl`, `kaikki_*`,
+  obserwatorium pola `fields` są rozbite po etykietach), a
+  `unisegments_metamorphosis` cechy UD we własnych kolumnach, z cechami
+  czasownikowymi i spanami odtwarzanymi przy odczycie, a `ccpl`, `kaikki_*`,
   `nkjp1m`, `obserwatorium_uw`, `polish_wfn`, `unisegments_metamorphosis`
   i oba słowniki afiksów Wikisłownika nie mają części kolumn 00a
   ([`lifted_tables/`](src/polmorfex/pipeline/lifted_tables/__init__.py)); opis
@@ -140,8 +141,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   aktywne kolumny znaczeń `senses.glosses`, `senses.tags`, `senses.id`,
   `senses.categories.name`, `senses.form_of.word`;
   `kaikki_plwiktionary`: `etymology_texts`; `unisegments_metamorphosis`:
-  aktywne kolumny
-  `annotation_json.UD_feats.*` — 2/200 wierszy klitykowych), są upraszczane
+  wszystkie cechy UD — 2/200 wierszy klitykowych), są upraszczane
   przez usunięcie zewnętrznej listy przy zachowaniu typu jedynego elementu
   ([`singleton_lists/`](src/polmorfex/pipeline/singleton_lists/),
   metadane `unwrapped_lists` w `SUMMARY.yaml`). Wiersze zawierające listę
@@ -151,7 +151,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `defer_reason` i `defer_columns`, a etap 00c je pomija i bezstratnie
   odtwarza listy z kolumn aktywnych. Analogicznie dla kolumn o ponad 99%
   wynullowaniu (`kaikki_enwiktionary`, `kaikki_plwiktionary`,
-  `obserwatorium_uw`, `plwordnet`, `unisegments_metamorphosis`) wiersze z
+  `obserwatorium_uw`, `plwordnet`) wiersze z
   wartością trafiają do `deferred/<źródło>/<tabela>.tsv`, a same kolumny są
   usuwane z tabeli aktywnej (`dropped_sparse_columns` w `SUMMARY.yaml`).
   W CCPL ta sama reguła obejmuje wszystkie cztery kolumny `segments.*`,
