@@ -6,14 +6,13 @@ from typing import TYPE_CHECKING
 from polmorfex.readers.base import (
     Parser,
     RichRecord,
-    find_tab_data_offset,
     lines,
     plain_as_rich,
     split_byte_ranges,
 )
 from polmorfex.readers.lexical.parsers import (
+    DATA_OFFSETS,
     RICH_PARSERS,
-    parse_tab,
 )
 
 if TYPE_CHECKING:
@@ -22,6 +21,8 @@ if TYPE_CHECKING:
 
     from polmorfex.core.source_flags import SourceFlag
     from polmorfex.readers.base import Record
+
+__all__ = ["SourceInput"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,7 +45,8 @@ class SourceInput:
         """Prefer an unpacked copy, readable in byte ranges."""
         plain = packed.with_suffix("")
         if plain.is_file():
-            start = find_tab_data_offset(plain) if parser is parse_tab else 0
+            data_offset = DATA_OFFSETS.get(parser)
+            start = data_offset(plain) if data_offset is not None else 0
             return [
                 cls(source, parser, plain, span)
                 for span in split_byte_ranges(plain, start, chunks)

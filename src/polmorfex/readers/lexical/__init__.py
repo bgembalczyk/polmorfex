@@ -25,6 +25,7 @@ from polmorfex.readers.lexical.functions import (
 )
 from polmorfex.readers.lexical.kaikki_reader import KaikkiReader
 from polmorfex.readers.lexical.parsers import (
+    DATA_OFFSETS,
     RICH_PARSERS,
     parse_tab,
     parse_tab_rich,
@@ -41,6 +42,7 @@ from polmorfex.readers.lexical.wiktionary_affix_reader import (
 
 __all__ = [
     "CROSS_REFERENCE",
+    "DATA_OFFSETS",
     "KAIKKI_AFFIXED",
     "KAIKKI_BORROWED",
     "KAIKKI_INFLECTION",

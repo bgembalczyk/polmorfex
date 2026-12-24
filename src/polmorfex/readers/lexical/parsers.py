@@ -8,12 +8,21 @@ from polmorfex.readers.base import (
     Record,
     RichParser,
     RichRecord,
+    find_tab_data_offset,
     iter_tab_rows,
     tab_meta,
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Callable, Iterable, Iterator
+    from pathlib import Path
+
+__all__ = [
+    "DATA_OFFSETS",
+    "RICH_PARSERS",
+    "parse_tab",
+    "parse_tab_rich",
+]
 
 
 def parse_tab(lines_iter: Iterable[str]) -> Iterator[Record]:
@@ -31,4 +40,10 @@ def parse_tab_rich(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
 
 RICH_PARSERS: dict[Parser, RichParser] = {
     parse_tab: parse_tab_rich,
+}
+
+# Maps a parser to a function returning the byte offset of the start of
+# its data within a plain file; parsers absent from the dict start at 0.
+DATA_OFFSETS: dict[Parser, Callable[[Path], int]] = {
+    parse_tab: find_tab_data_offset,
 }
