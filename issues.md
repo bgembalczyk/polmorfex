@@ -3950,7 +3950,7 @@ Polecenie użytkownika 2026-12-24.
 kopia wyrażenia z `local_fetchers/http.py`, na `master` bez
 użytkowników.
 
-- [ ] Przenieść `EXAMPLES_HEADING_RE` do
+- [x] Przenieść `EXAMPLES_HEADING_RE` do
   `source_modules/ojikm_slownik/constants.py` (z `__all__`, REF-298)
   i poprawić import w `fetcher.py`. Wyrażenie bez zmian.
 - [ ] Na branchu `source/ojikm_korpus` zmienić w

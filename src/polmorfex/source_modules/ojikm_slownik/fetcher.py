@@ -4,8 +4,10 @@ import html
 import json
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.source_modules.ojikm_slownik.constants import (
+    EXAMPLES_HEADING_RE,
+)
 from polmorfex.sources.local_fetchers.http import fetch_json, html_to_lines
-from polmorfex.sources.local_fetchers.ojikm import EXAMPLES_HEADING_RE
 from polmorfex.sources.source_error import SourceError
 
 if TYPE_CHECKING:
