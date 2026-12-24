@@ -80,7 +80,6 @@ class PlWordNetWriterBase:
     public: bool = True
     rel_writer: SampledTsvWriter | None = None
     ex_writer: SampledTsvWriter | None = None
-    _seen_types: set[str] = field(default_factory=set)
     _deferred: dict[str, SampledTsvWriter] = field(default_factory=dict)
     id_prefix: ClassVar[str]
     rel_table: ClassVar[str]
@@ -183,17 +182,14 @@ class PlWordNetWriterBase:
             )
             self.rel_writer = rel_writer
         for relation in relations:
-            number = relation.record_type(self.rel_types)
-            if number:
-                self._seen_types.add(number)
+            relation_key = relation.record_type(self.rel_types)
             target = strip_prefix(
                 relation.target, self.id_prefix, "relation target"
             )
             vals = (
                 str(row_num),
-                escape(relation.rel_type),
+                escape(relation_key),
                 escape(target),
-                escape(number),
             )
             rel_writer.write_public(
                 vals,

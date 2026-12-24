@@ -67,9 +67,8 @@ PLWN_ENTRY_SOURCE_COLUMNS: frozenset[str] = frozenset(
 PLWN_SENSE_COLUMNS: tuple[str, ...] = ("entry_row", "sense_id", "synset_id")
 PLWN_SENSE_REL_COLUMNS: tuple[str, ...] = (
     "sense_row",
-    "rel_type",
+    "relation",
     "target_sense_id",
-    "number",
 )
 PLWN_SENSE_EX_COLUMNS: tuple[str, ...] = ("sense_row", "text")
 PLWN_SYNSET_SOURCE_COLUMNS: frozenset[str] = frozenset(
@@ -83,12 +82,11 @@ PLWN_SYNSET_SOURCE_COLUMNS: frozenset[str] = frozenset(
 )
 PLWN_SYNSET_REL_COLUMNS: tuple[str, ...] = (
     "synset_row",
-    "rel_type",
+    "relation",
     "target_synset_id",
-    "number",
 )
 PLWN_SYNSET_EX_COLUMNS: tuple[str, ...] = ("synset_row", "text")
-PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("number", *RelationType._fields)
+PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("relation", *RelationType._fields)
 
 
 def _is_malformed_definition(definition: str) -> bool:
@@ -149,12 +147,12 @@ def extract_plwn_synset(
 
 
 def load_relation_types(path: Path) -> dict[str, RelationType]:
-    """Load the ``dc`` attributes of each relation number."""
+    """Load the attributes of each relation key."""
     lookup: dict[str, RelationType] = {}
     for batch in read_tsv_batches_arrow(path, list(PLWN_REL_TYPE_COLUMNS)):
         columns = [str_column(batch, col) for col in PLWN_REL_TYPE_COLUMNS]
-        for number, *cells in zip(*columns, strict=True):
-            lookup[number] = RelationType(*(unescape(c) for c in cells))
+        for key, *cells in zip(*columns, strict=True):
+            lookup[unescape(key)] = RelationType(*(unescape(c) for c in cells))
     return lookup
 
 
@@ -167,10 +165,10 @@ class PlWordNetSynsetMerger:
         self._active = meta is not None
         self._prefix = PLWN_SYNSET_PREFIX
         self._rel_types: dict[str, RelationType] = {}
-        self._rel_stream: Iterator[tuple[int, list[tuple[str, str, str]]]] = (
-            iter(())
+        self._rel_stream: Iterator[tuple[int, list[tuple[str, str]]]] = iter(
+            ()
         )
-        self._rel_head: tuple[int, list[tuple[str, str, str]]] | None = None
+        self._rel_head: tuple[int, list[tuple[str, str]]] | None = None
         self._ex_stream: Iterator[tuple[int, list[str]]] = iter(())
         self._ex_head: tuple[int, list[str]] | None = None
         if meta is None:
@@ -217,13 +215,11 @@ class PlWordNetSynsetMerger:
         if definition:
             children.append({"tag": "Definition", "text": definition})
         if self._rel_head is not None and self._rel_head[0] == row_num:
-            for rel_type, target, number in self._rel_head[1]:
-                attrs: dict[str, str] = {
+            for relation, target in self._rel_head[1]:
+                attrs = {
                     "target": f"{self._prefix}{target}",
-                    "relType": rel_type,
+                    **self._rel_types[relation].attributes(),
                 }
-                if number:
-                    attrs |= self._rel_types[number].attributes()
                 children.append({"tag": "SynsetRelation", "attributes": attrs})
             self._rel_head = next(self._rel_stream, None)
         if self._ex_head is not None and self._ex_head[0] == row_num:
@@ -320,23 +316,22 @@ def _iter_senses(path: Path) -> Iterator[tuple[int, list[tuple[str, str]]]]:
 
 def _iter_keyed_relations(
     path: Path, columns: tuple[str, ...]
-) -> Iterator[tuple[int, list[tuple[str, str, str]]]]:
-    """Stream ``(row_num, [(rel_type, target, dc_type), ...])``."""
-    key_col, r_col, t_col, d_col = columns
+) -> Iterator[tuple[int, list[tuple[str, str]]]]:
+    """Stream ``(row_num, [(relation, target), ...])``."""
+    key_col, r_col, t_col = columns
     current: int | None = None
-    items: list[tuple[str, str, str]] = []
+    items: list[tuple[str, str]] = []
     for batch in read_tsv_batches_arrow(path, list(columns)):
         rows = str_column(batch, key_col)
         rtypes = str_column(batch, r_col)
         tgts = str_column(batch, t_col)
-        dtypes = str_column(batch, d_col)
-        for r_s, rt, tg, dt in zip(rows, rtypes, tgts, dtypes, strict=True):
+        for r_s, rt, tg in zip(rows, rtypes, tgts, strict=True):
             r_num = int(r_s)
             if current is not None and r_num != current:
                 yield current, items
                 items = []
             current = r_num
-            items.append((unescape(rt), unescape(tg), unescape(dt)))
+            items.append((unescape(rt), unescape(tg)))
     if current is not None:
         yield current, items
 
@@ -377,10 +372,10 @@ class PlWordNetEntryMerger:
             ()
         )
         self._sense_head: tuple[int, list[tuple[str, str]]] | None = None
-        self._rel_stream: Iterator[tuple[int, list[tuple[str, str, str]]]] = (
-            iter(())
+        self._rel_stream: Iterator[tuple[int, list[tuple[str, str]]]] = iter(
+            ()
         )
-        self._rel_head: tuple[int, list[tuple[str, str, str]]] | None = None
+        self._rel_head: tuple[int, list[tuple[str, str]]] | None = None
         self._ex_stream: Iterator[tuple[int, list[str]]] = iter(())
         self._ex_head: tuple[int, list[str]] | None = None
         if meta is None:
@@ -431,13 +426,11 @@ class PlWordNetEntryMerger:
         s_row = self._sense_row
         kids: list[dict[str, object]] = []
         if self._rel_head is not None and self._rel_head[0] == s_row:
-            for rel_type, target, number in self._rel_head[1]:
-                attrs: dict[str, str] = {
+            for relation, target in self._rel_head[1]:
+                attrs = {
                     "target": f"{self._unit_prefix}{target}",
-                    "relType": rel_type,
+                    **self._rel_types[relation].attributes(),
                 }
-                if number:
-                    attrs |= self._rel_types[number].attributes()
                 kids.append({"tag": "SenseRelation", "attributes": attrs})
             self._rel_head = next(self._rel_stream, None)
         if self._ex_head is not None and self._ex_head[0] == s_row:
@@ -482,13 +475,13 @@ def write_plwn_relation_types(
     target = directory / "relation_types.tsv"
     with ExitStack() as stack:
         writer = open_sampled_tsv(stack, target, PLWN_REL_TYPE_COLUMNS)
-        for number, found in sorted(rel_types.items()):
-            cells = (number, *(escape(cell) for cell in found))
+        for key, found in sorted(rel_types.items()):
+            cells = (escape(key), *(escape(cell) for cell in found))
             writer.write_public(
                 cells,
                 [*cells, PLWN_SOURCE] if public else None,
                 sampled=True,
-                key=number,
+                key=key,
             )
     entry = writer.summary(root)
     entry["columns"] = list(PLWN_REL_TYPE_COLUMNS)
@@ -554,7 +547,7 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
             "synset_id_prefix": PLWN_SYNSET_PREFIX,
             **self._companion_entries(self.rel_rows, self.ex_rows),
         }
-        if rel_types_summary is not None and self._seen_types:
+        if rel_types_summary is not None:
             entry["relation_types_file"] = rel_types_summary
         return entry
 
@@ -653,6 +646,6 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         entry.update(
             self._companion_entries(self.rel_affected, self.ex_affected)
         )
-        if rel_types_summary is not None and self._seen_types:
+        if rel_types_summary is not None:
             entry["relation_types_file"] = rel_types_summary
         return entry

@@ -11,6 +11,7 @@ from polmorfex.pipeline.plwordnet_relations import (
     PLWN_DC_ID_KEY,
     PLWN_DC_REL_KEY,
     PLWN_DC_TYPE_KEY,
+    inverse_of,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -250,3 +251,21 @@ def test_only_malformed_definitions_are_deferred(tmp_path: Path) -> None:
         *([] for _ in bad),
         *([{"tag": "Definition", "text": text}] for text in good),
     ]
+
+
+@pytest.mark.parametrize(
+    ("relation_key", "inverse"),
+    [
+        ("hyponym", "hypernym"),
+        ("hypernym", "hyponym"),
+        ("is_caused_by:plwn:80", "causes:plwn:80"),
+        ("causes:plwn:80", "is_caused_by:plwn:80"),
+        ("other:plwn:19", "other:plwn:19"),
+        ("other:plwn:80", ""),
+        ("other:plwn:3447", ""),
+        ("also", ""),
+    ],
+)
+def test_inverse_keeps_the_number(relation_key: str, inverse: str) -> None:
+    """Only listed relations have an inverse."""
+    assert inverse_of(relation_key) == inverse
