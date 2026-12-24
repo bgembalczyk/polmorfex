@@ -3382,6 +3382,53 @@ Polecenie użytkownika 2026-12-24 (`record_inflection_row` →
   `test_parsed_sources.py`, `test_manual_segmentations.py`
   i `test_golden.py`.
 
+### REF-376 — `words/functions.py`: martwy kod, `MergedWords` i `Removed`
+
+Polecenie użytkownika 2026-12-24.
+`collect_words` → `Words.collect` jest w REF-319.
+
+- [ ] Usunąć funkcje, których produkcja nie wywołuje od czasu odczytu
+  partiami Arrow:
+
+  | Funkcja | Kto ją jeszcze woła |
+  | --- | --- |
+  | `record` | `spill`, testy (`test_words.py`, `test_helpers.py`) |
+  | `record_analyses` | `record` |
+  | `spill` | `merge_sources` |
+  | `merge_sources` | nikt |
+  | `write_removed_tables` | nikt; tylko deleguje |
+  | `words_summary` | nikt |
+  | `word_of` | nikt |
+
+  Polecenie przypisywało `record` i `record_analyses` do `Entry`, a
+  `merge_sources` do `MergedWords`; jako martwe zostają usunięte.
+  Działający odpowiednik (`record_batch`, `record_analysis_items`)
+  czyta kolumny Arrow bez `Entry` i zostaje w `functions.py`.
+- [ ] Testy `record` przestawić na `record_batch`: pomoc
+  `batch_facts(entry, source)` w `test_helpers.py` buduje partię przez
+  `parquet_row` i `arrow_table`.
+- [ ] Zamienić na metody klasowe `MergedWords`:
+  `merge_source_batches` → `from_batches`,
+  `merge_buckets_and_write` → `from_buckets`. Usunąć
+  `MergedWords.build`, które po zmianie tylko wywołuje podany builder.
+- [ ] Alias `Removed` z `pipeline/types.py` zamienić na klasę
+  `Removed(dict[...])` w `words/removed.py` z metodami `empty()`
+  i `write_tables(opts)`. Ta druga przejmuje treść
+  `MergedWords.write_removed_tables`, która znika.
+- Wykonać razem z REF-319: dopóki `collect_words` jest w
+  `functions.py`, `merged_words.py` i `functions.py` importują się
+  nawzajem.
+- `test_base_lemmas_and_relations.py` podmienia `write_table` w
+  `words.functions`; po zmianie podmieniać w `words.merged_words`.
+- Po wcięciu i zmianie nazw skrócić dwa docstringi powyżej 72 znaków.
+- Prototyp całości z REF-319 (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  182 pliki były identyczne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_words.py`,
+  `test_base_lemmas_and_relations.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
