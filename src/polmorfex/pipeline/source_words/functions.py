@@ -389,6 +389,7 @@ def export_table(
         forms_source_matched={},
         forms_si_exc_writers={},
         forms_si_matched={},
+        forms_si_replaced={},
         head_exc_writers={},
         head_matched={},
         dedup_removed={},

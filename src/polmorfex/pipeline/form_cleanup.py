@@ -15,6 +15,7 @@ from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
+from polmorfex.pipeline.sense_coverage import covers, decode_sense
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     key_read_columns,
@@ -1188,6 +1189,16 @@ def forms_sense_index_rule_for(
     return rule
 
 
+def _covers_row_sense(target_cell: str, source_cell: str) -> bool:
+    """Tell whether every value of the list covers the row sense."""
+    sense = decode_sense(source_cell)
+    value = json.loads(target_cell)
+    values = value if isinstance(value, list) else [value]
+    return bool(sense) and all(
+        isinstance(item, str) and covers(item, sense) for item in values
+    )
+
+
 def extract_forms_sense_index_exception(
     row: Mapping[str, str], rule: FormsSenseIndexRule
 ) -> tuple[str | None, bool]:
@@ -1198,7 +1209,10 @@ def extract_forms_sense_index_exception(
     source_cell = row.get(rule.source_column, "")
     if target_cell == "null":
         target_cell = ""
-    if target_cell and target_cell == source_cell:
+    if target_cell and (
+        target_cell == source_cell
+        or _covers_row_sense(target_cell, source_cell)
+    ):
         return None, True
     if not target_cell:
         return "", False
@@ -1209,6 +1223,7 @@ def derived_forms_sense_index_summary(
     rule: FormsSenseIndexRule,
     matched_rows: int,
     exceptions_entry: dict[str, Any] | None,
+    range_replaced_rows: int = 0,
 ) -> dict[str, Any]:
     """Build ``derived_forms_sense_index`` metadata dictionary."""
     entry: dict[str, Any] = {
@@ -1216,6 +1231,7 @@ def derived_forms_sense_index_summary(
         "source_column": rule.source_column,
         "forms_column": rule.forms_column,
         "matched_rows": matched_rows,
+        "range_replaced_rows": range_replaced_rows,
     }
     if exceptions_entry is not None:
         entry["exceptions_file"] = exceptions_entry

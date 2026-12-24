@@ -545,6 +545,7 @@ class TableWriters:
     forms_source_matched: dict[str, int]
     forms_si_exc_writers: dict[str, SampledTsvWriter]
     forms_si_matched: dict[str, int]
+    forms_si_replaced: dict[str, int]
     head_exc_writers: dict[str, SampledTsvWriter]
     head_matched: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
@@ -1999,6 +2000,10 @@ class TableWriters:
             self.forms_si_matched[part] = (
                 self.forms_si_matched.get(part, 0) + 1
             )
+            if row[rule.target_column] != row[rule.source_column]:
+                self.forms_si_replaced[part] = (
+                    self.forms_si_replaced.get(part, 0) + 1
+                )
             return
         if exc_cell is None:
             return
@@ -2576,6 +2581,7 @@ class TableWriters:
                 rule,
                 self.forms_si_matched.get(part, 0),
                 exc_entry,
+                self.forms_si_replaced.get(part, 0),
             )
         )
 

@@ -4,6 +4,10 @@ import json
 
 import pytest
 
+from polmorfex.pipeline.form_cleanup import (
+    FormsSenseIndexRule,
+    extract_forms_sense_index_exception,
+)
 from polmorfex.pipeline.pl_cleanup import (
     split_malformed_forms,
     split_malformed_gloss,
@@ -107,3 +111,32 @@ def test_link_without_language_is_deferred() -> None:
     )
     assert json.loads(cell) == [good]
     assert [item.reason for item in items] == ["link_without_language"]
+
+
+@pytest.mark.parametrize(
+    ("value", "matched"),
+    [
+        ("1", True),
+        ("1-2", True),
+        ("1.1, 2.1", True),
+        ("1.1-", True),
+        (["1.1, 2.1", "1.1, 3.1"], True),
+        ("2", False),
+        ("1.2", False),
+        ("?", False),
+    ],
+)
+def test_covering_sense_range_is_no_exception(
+    value: object, *, matched: bool
+) -> None:
+    """Only ranges missing the row sense stay as exceptions."""
+    row = {
+        "forms.form": _cell(["a", "b"]),
+        "forms.sense_index": _cell(value),
+        "senses.sense_index": _cell("1.1"),
+    }
+    exc, found = extract_forms_sense_index_exception(
+        row, FormsSenseIndexRule()
+    )
+    assert found is matched
+    assert (exc is None) is matched

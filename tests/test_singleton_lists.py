@@ -3098,7 +3098,8 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
     )
     assert json.loads(read_back[0].cells["forms"]) == [
         records[0]["forms"][0],
-        records[0]["forms"][2],
+        # A list of ranges covering the row sense is not restored.
+        {**records[0]["forms"][2], "sense_index": "1.1"},
         records[0]["forms"][3],
     ]
     assert json.loads(read_back[0].cells["related"]) == [
