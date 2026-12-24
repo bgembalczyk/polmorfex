@@ -44,8 +44,9 @@ class InflectionInputs:
         opts: InflectionalSegmentationOptions,
     ) -> InflectionInputs:
         """Load the Stage 02 inputs and build the citation pairs."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
+        # Local import: functions.py imports InflectionInputs from
+        # this module at module level, so a top-level import would
+        # be circular.
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             group_paradigms,
             load_active_deriv_words,

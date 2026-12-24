@@ -6,8 +6,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.etymology_cleanup import (
+    _LANG_PREFIX_RE,
     ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
     UNPARSABLE_ETYMOLOGY_REASON,
@@ -34,6 +35,8 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
 )
 from polmorfex.pipeline.pl_cleanup import (
+    _QUAL_PREFIX_RE,
+    _SAFE_SLASH_RE,
     PL_ETYMOLOGY_KEY,
     PL_FORMS_CLEANUP_KEY,
 )
@@ -93,13 +96,38 @@ from polmorfex.pipeline.word_extraction import (
     read_raw_records,
 )
 from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
-from tests.test_helpers import TWO, write_raw_jsonl
+from tests.test_helpers import TWO, load_yaml_mapping, write_raw_jsonl
 from tests.test_helpers import (
     singleton_lists_write_manifest as write_manifest,
 )
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+
+def make_sense(word: str, pos: str) -> dict[str, Any]:
+    """Return the kaikki-en sense JSON of a form."""
+    slug = word.replace(" ", "_")
+    return {
+        "tags": ["masculine"],
+        "id": f"en-{slug}-pl-{pos}-AbCdEf18",
+        "categories": [{"name": "Polish nouns"}],
+    }
+
+
+def us_rec(form: str, feats: str) -> dict[str, Any]:
+    """Build a record dict with the given form and feats."""
+    payload = json.dumps(
+        {"UD_feats": feats, "segmentation": [{"span": [0, len(form)]}]}
+    )
+    return {
+        "form": form,
+        "lemma": form,
+        "upos": "VERB",
+        "segmentation": form,
+        "annotation_json": payload,
+        "dataset": "unisegments_metamorphosis",
+    }
 
 
 def test_list_column_stats_strict_one_percent_threshold() -> None:
@@ -272,7 +300,7 @@ def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
     )
     assert result.records == 1
     assert result.deferred == TWO
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["ccpl"]["a.xml"]["records"]
     assert table[UNWRAPPED_LISTS_KEY] == ["lex.base", "lex.ctag"]
     assert summary["stats"]["deferred_per_source"] == {"ccpl": TWO}
@@ -367,7 +395,7 @@ def test_stage00b_ccpl_defers_merged_tokens(tmp_path: Path) -> None:
         )
     )
     assert result.records == result.deferred == 1
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     tables = summary["tables"]["ccpl"]
     table = tables["a.xml"]["records"]
     assert table[SPARSE_COLUMNS_KEY] == list(SEGMENT_COLUMNS)
@@ -453,7 +481,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     assert result.records == TWO
     assert result.deferred == TWO
 
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"][
         "enwiktionary-pl.jsonl.gz"
     ]["records"]
@@ -463,7 +491,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         "inflection_templates.name",
         "inflection_templates.args",
     ]
-    sample_summary = load_yaml(
+    sample_summary = load_yaml_mapping(
         (out / "sample_SUMMARY.yaml").read_text("utf-8")
     )
     assert (
@@ -629,7 +657,9 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
                 sources=(src,),
             )
         )
-        summary = load_yaml((out_dir / "SUMMARY.yaml").read_text("utf-8"))
+        summary = load_yaml_mapping(
+            (out_dir / "SUMMARY.yaml").read_text("utf-8")
+        )
         table = summary["tables"][src][fname]["records"]
         read_back = list(
             read_raw_records(out_dir / table["path"], fname, "records", table)
@@ -678,6 +708,7 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
     write_manifest(sources, "unisegments_metamorphosis")
 
     def make_rec(form: str, lemma: str, feats: str) -> dict[str, Any]:
+        """Build a record dict with the given form, lemma and feats."""
         payload = json.dumps(
             {
                 "UD_feats": feats,
@@ -724,7 +755,7 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
     assert result.records == 1
     assert result.deferred == expected_deferred
 
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["unisegments_metamorphosis"][
         "pol-Metamorphosis.useg"
     ]["records"]
@@ -929,7 +960,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     expected_en_deferred = 4
     assert en_res.records == 1
     assert en_res.deferred == expected_en_deferred
-    en_sum = load_yaml((en_out / "SUMMARY.yaml").read_text("utf-8"))
+    en_sum = load_yaml_mapping((en_out / "SUMMARY.yaml").read_text("utf-8"))
     en_tbl = en_sum["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     for dropped in (
         "categories.name",
@@ -1101,7 +1132,7 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     expected_deferred = 3
     assert pl_res.records == 1
     assert pl_res.deferred == expected_deferred
-    pl_sum = load_yaml((pl_out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_sum = load_yaml_mapping((pl_out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = pl_sum["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     for dropped in (
         "categories.parents",
@@ -1173,7 +1204,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     write_manifest(sources, "obserwatorium_uw")
     write_manifest(sources, "plwordnet")
 
-    # Obserwatorium UW: sparse labelled html defers; active round-trips.
+    # Obserwatorium UW: sparse labeled html defers; active round-trips.
     uw_raw = tmp_path / "raw_uw"
     uw_out = tmp_path / "out_uw"
     write_raw_jsonl(
@@ -1210,7 +1241,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     )
     assert uw_res.records == 1
     assert uw_res.deferred == 1
-    uw_sum = load_yaml((uw_out / "SUMMARY.yaml").read_text("utf-8"))
+    uw_sum = load_yaml_mapping((uw_out / "SUMMARY.yaml").read_text("utf-8"))
     uw_tbl = uw_sum["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
     assert "fields.Wymowa.html" not in uw_tbl["columns"]
     uw_back = list(
@@ -1316,7 +1347,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     )
     assert wn_res.records == 1
     assert wn_res.deferred == 1
-    wn_sum = load_yaml((wn_out / "SUMMARY.yaml").read_text("utf-8"))
+    wn_sum = load_yaml_mapping((wn_out / "SUMMARY.yaml").read_text("utf-8"))
     wn_tbl = wn_sum["tables"]["plwordnet"]["wn.xml.gz"]["synsets"]
     assert "record.children.attributes.note" not in wn_tbl["columns"]
     wn_back = list(
@@ -1378,7 +1409,7 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
     )
     assert en_res.records == 1
     assert en_res.deferred == TWO
-    en_sum = load_yaml((en_out / "SUMMARY.yaml").read_text("utf-8"))
+    en_sum = load_yaml_mapping((en_out / "SUMMARY.yaml").read_text("utf-8"))
     en_tbl = en_sum["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     assert "categories.name" not in en_tbl["columns"]
     assert "categories.name" not in en_tbl.get(UNWRAPPED_LISTS_KEY, [])
@@ -1442,7 +1473,7 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
         )
     )
     assert (pl_res.records, pl_res.deferred) == (1, TWO)
-    pl_sum = load_yaml((pl_out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_sum = load_yaml_mapping((pl_out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = pl_sum["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert "raw_tags" not in pl_tbl["columns"]
     assert "raw_tags" not in pl_tbl[UNWRAPPED_LISTS_KEY]
@@ -1468,19 +1499,6 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
     us_raw = tmp_path / "raw_us_lists"
     us_out = tmp_path / "out_us_lists"
 
-    def us_rec(form: str, feats: str) -> dict[str, Any]:
-        payload = json.dumps(
-            {"UD_feats": feats, "segmentation": [{"span": [0, len(form)]}]}
-        )
-        return {
-            "form": form,
-            "lemma": form,
-            "upos": "VERB",
-            "segmentation": form,
-            "annotation_json": payload,
-            "dataset": "unisegments_metamorphosis",
-        }
-
     write_raw_jsonl(
         us_raw,
         "unisegments_metamorphosis",
@@ -1501,7 +1519,7 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
     )
     assert us_res.records == 1
     assert us_res.deferred == 1
-    us_sum = load_yaml((us_out / "SUMMARY.yaml").read_text("utf-8"))
+    us_sum = load_yaml_mapping((us_out / "SUMMARY.yaml").read_text("utf-8"))
     us_lines = (
         (us_out / "unisegments_metamorphosis" / "records.tsv")
         .read_text("utf-8")
@@ -1576,7 +1594,7 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
     assert result.records == 1
     assert result.deferred == TWO
 
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     required = [
         "head_templates.name",
@@ -1689,7 +1707,7 @@ def test_stage00b_uw_defers_sparse_and_missing_required(
         )
     )
     assert (result.records, result.deferred) == (1, TWO)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
     for dropped in (
         "fields.Warianty.text",
@@ -1828,7 +1846,7 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
         )
     )
     assert (result.records, result.deferred) == (TWO, 1)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     for skipped in (
         "senses.categories.kind",
@@ -1939,7 +1957,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
         )
     )
     assert (result.records, result.deferred) == (1, 1)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     for col in (
         "senses.tags",
@@ -2091,7 +2109,7 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     )
     expected_total = 3
     assert (result.records, result.deferred) == (expected_total, 0)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     file_tables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
     assert set(file_tables) == {"records", "inflected_forms"}
     rec_tbl = file_tables["records"]
@@ -2257,7 +2275,7 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
             sources=("kaikki_enwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     assert "forms.source" not in table["columns"]
     assert UNIFORM_LISTS_KEY not in table
@@ -2414,7 +2432,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
         )
     )
     assert (result.records, result.deferred) == (1, 0)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     df_meta = table[DEFERRED_FORMS_KEY]
     assert df_meta["path"] == "deferred/kaikki_enwiktionary/forms.tsv"
@@ -2422,7 +2440,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     assert df_meta["affected_rows"] == 1
     assert df_meta["reasons"] == {ERROR_FORM_REASON: TWO}
 
-    sample_summary = load_yaml(
+    sample_summary = load_yaml_mapping(
         (out / "sample_SUMMARY.yaml").read_text("utf-8")
     )
     assert (
@@ -2575,7 +2593,7 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
             sources=("kaikki_enwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     dict_meta = table[DICTIONARY_COLUMNS_KEY]["forms.tags"]
     assert dict_meta["path"] == "kaikki_enwiktionary/forms_tags_schemas.tsv"
@@ -2584,7 +2602,7 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
     assert dict_meta["value_column"] == "forms.tags"
     assert "forms.tags" not in table["json_columns"]
 
-    sample_summary = load_yaml(
+    sample_summary = load_yaml_mapping(
         (out / "sample_SUMMARY.yaml").read_text("utf-8")
     )
     assert (
@@ -2717,7 +2735,7 @@ def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
     )
     expected_active = 3
     assert (result.records, result.deferred) == (expected_active, TWO)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     for dropped in (
         "dataset",
@@ -2835,7 +2853,7 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
         )
     )
     assert (result.records, result.deferred) == (TWO, 1)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     for col in (
         "senses.glosses",
@@ -2946,7 +2964,7 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
             sources=("kaikki_plwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert table[DERIVED_FORMS_SENSE_INDEX_KEY]["matched_rows"] == 1
     assert (
@@ -3038,7 +3056,7 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
             sources=("kaikki_plwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert table[DEDUPLICATED_LISTS_KEY] == {
         "forms": {
@@ -3166,7 +3184,7 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
         )
     )
     assert (result.records, result.deferred) == (TWO, 1)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert table[FILTERED_VALUES_KEY] == {
         "senses.categories.name": [
@@ -3256,7 +3274,7 @@ def test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary(
             sources=("kaikki_plwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     dict_meta = table[DICTIONARY_COLUMNS_KEY]["forms.tags"]
     assert dict_meta["path"] == "kaikki_plwiktionary/forms_tags_schemas.tsv"
@@ -3354,7 +3372,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
     )
     expected_rows = 3
     assert (result.records, result.deferred) == (expected_rows, 0)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
     assert table[DEDUPLICATED_ROWS_KEY] == 1
     assert "dataset" not in table["columns"]
@@ -3478,7 +3496,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         )
     )
     assert (result.records, result.deferred) == (TWO, TWO)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
     assert table[UNWRAPPED_LABELLED_KEY] == {
         "senses.fields": [
@@ -3570,7 +3588,7 @@ def test_stage00b_uw_splits_html_into_companion_table(
             sources=("obserwatorium_uw",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
     assert not any(c.endswith(".html") for c in table["columns"])
     assert "fields.Odsyłacze.text" in table["columns"]
@@ -3669,7 +3687,7 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
             sources=("obserwatorium_uw",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
     dict_meta = table[DICTIONARY_COLUMNS_KEY]["tags.label"]
     expected_labels = 3
@@ -3794,7 +3812,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
             sources=("obserwatorium_uw",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     tables = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]
     assert tables["records"]["rows"] == TWO
     assert tables["redirects"]["rows"] == 1
@@ -3915,7 +3933,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
             sources=("plwordnet",),
         )
     )
-    summary = load_yaml((wn_out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((wn_out / "SUMMARY.yaml").read_text("utf-8"))
     wn_tbls = summary["tables"]["plwordnet"]["wn.xml.gz"]
     le_meta = wn_tbls["lexical_entries"]
     syn_meta = wn_tbls["synsets"]
@@ -4043,7 +4061,7 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
             sources=("wiktionary_suffixes",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     pref_meta = summary["tables"]["wiktionary_prefixes"]["prefixes.tsv"][
         "records"
     ]
@@ -4097,14 +4115,6 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     """Drop helper etymology templates and deduplicate entries."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
-
-    def make_sense(word: str, pos: str) -> dict[str, Any]:
-        slug = word.replace(" ", "_")
-        return {
-            "tags": ["masculine"],
-            "id": f"en-{slug}-pl-{pos}-AbCdEf18",
-            "categories": [{"name": "Polish nouns"}],
-        }
 
     records: list[dict[str, Any]] = [
         {
@@ -4163,7 +4173,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
             sources=("kaikki_enwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     removed_helpers = 6
     assert (
@@ -4202,14 +4212,6 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     """Clean HTML/refs/TEMPLATE, extract trees, defer unparsable."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
-
-    def make_sense(word: str, pos: str) -> dict[str, Any]:
-        slug = word.replace(" ", "_")
-        return {
-            "tags": ["masculine"],
-            "id": f"en-{slug}-pl-{pos}-AbCdEf18",
-            "categories": [{"name": "Polish nouns"}],
-        }
 
     records: list[dict[str, Any]] = [
         {
@@ -4323,7 +4325,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     )
     expected_active = 2
     assert (result.records, result.deferred) == (expected_active, 2)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     assert table["deferred_file"]["reasons"] == {
         ETYMOLOGY_NODE_MODIFIER_REASON: 1,
@@ -4510,7 +4512,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
     )
     expected_rows = 3
     assert (result.records, result.deferred) == (expected_rows, 0)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     hdr_meta = table[FORM_HEADERS_KEY]
     assert hdr_meta["path"] == "kaikki_enwiktionary/form_table_headers.tsv"
@@ -4619,7 +4621,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
         )
     )
     assert (result.records, result.deferred) == (TWO, 1)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     file_tables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
     # Self-referential row deferred with original categories intact.
     rec_tbl = file_tables["records"]
@@ -4814,7 +4816,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
         )
     )
     assert (result.records, result.deferred) == (len(records), 0)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     inf_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
         "inflected_forms"
     ]
@@ -4986,7 +4988,7 @@ def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
             sources=("kaikki_enwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     rec_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
         "records"
     ]
@@ -5110,7 +5112,7 @@ def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
             sources=("kaikki_enwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     rec_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
         "records"
     ]
@@ -5233,7 +5235,7 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
             sources=("kaikki_enwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     rec_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
         "records"
     ]
@@ -5425,7 +5427,7 @@ def test_stage00b_kaikki_en_defers_etymology_node_modifiers(
         )
     )
     assert (result.records, result.deferred) == (1, 2)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     rec_tbl = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"][
         "records"
     ]
@@ -5573,7 +5575,7 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
         )
     )
     assert (result.records, result.deferred) == (len(records), 0)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     ftables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
     assert set(ftables) == {"records", "declinable_forms"}
     dec_tbl = ftables["declinable_forms"]
@@ -5735,7 +5737,7 @@ def test_stage00b_kaikki_en_declinable_forms_deferral(
         )
     )
     assert (result.records, result.deferred) == (TWO, TWO)
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     ftables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
     rec_tbl = ftables["records"]
     dec_tbl = ftables["declinable_forms"]
@@ -5908,7 +5910,7 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
             sources=("kaikki_enwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     ftables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
     rec_tbl = ftables["records"]
     dec_tbl = ftables["declinable_forms"]
@@ -6052,7 +6054,7 @@ def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
             sources=("kaikki_plwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert "senses.id.hash" in pl_tbl["columns"]
     assert pl_tbl[DEDUPLICATED_LISTS_KEY]["etymology_links"] == {
@@ -6147,7 +6149,7 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
             sources=("kaikki_plwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert set(pl_tbl[DICTIONARY_COLUMNS_KEY]) == {
         "forms.tags",
@@ -6259,7 +6261,7 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
             sources=("kaikki_plwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     for col in ("related.word", "related.sense_index", "related.tags"):
         assert col not in pl_tbl["columns"]
@@ -6411,7 +6413,7 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
             sources=("kaikki_plwiktionary",),
         )
     )
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert "etymology_texts" not in pl_tbl["columns"]
     assert "etymology_links" not in pl_tbl["columns"]
@@ -6461,3 +6463,17 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
             "sense_index": "1.1",
         },
     ]
+
+
+def test_prefix_regex_groups_keep_results() -> None:
+    """Match results of the prefix/slash regexes stay unchanged."""
+    lang = _LANG_PREFIX_RE.match("fr: bouche")
+    assert lang is not None
+    assert (lang.group(1), lang.group(2)) == ("fr", " bouche")
+    assert _LANG_PREFIX_RE.match("fr") is None
+    qual = _QUAL_PREFIX_RE.match("przest. dawny")
+    assert qual is not None
+    assert (qual.group(1), qual.group(2)) == ("przest", "dawny")
+    assert _QUAL_PREFIX_RE.match("now. modny") is None
+    assert _SAFE_SLASH_RE.match("kot / przest. bywać") is not None
+    assert _SAFE_SLASH_RE.match("kot / kot, kota") is None

@@ -6,7 +6,6 @@ from polmorfex.readers import Entry
 from polmorfex.source_modules.ojikm_korpus.fetcher import (
     parse_ojikm_korpus_html,
 )
-from polmorfex.source_modules.ojikm_slownik.fetcher import parse_ojikm_post
 from tests.test_helpers import read
 
 if TYPE_CHECKING:
@@ -29,26 +28,8 @@ def test_running_text_drops_links_mentions_and_censored_words(
     ]
 
 
-def test_parse_ojikm_post_and_korpus_html() -> None:
-    """OJiKM dictionary and corpus parsers extract structured fields."""
-    post = {
-        "id": 62,
-        "title": {"rendered": "banan"},
-        "date": "2021-05-25T14:08:52",
-        "link": "https://example.org/slownik/banan/",
-        "content": {
-            "rendered": (
-                "<p>Definicja.</p>"
-                "<p><strong>Przykład użycia</strong></p>"
-                "<p><em>Ale banan!</em></p>"
-            )
-        },
-    }
-    parsed_post = parse_ojikm_post(post)
-    assert parsed_post["headword"] == "banan"
-    assert parsed_post["definition"] == "Definicja."
-    assert parsed_post["examples"] == "Ale banan!"
-
+def test_parse_korpus_html() -> None:
+    """The corpus parser extracts structured fields."""
     korpus_html = (
         "<table><thead><tr><th>Jednostka</th><th>Konteksty</th>"
         "<th>Dostęp</th><th>Źródło</th></tr></thead>"

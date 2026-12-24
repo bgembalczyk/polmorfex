@@ -91,17 +91,25 @@ class MorphRecorder:
             prev_morph=prev_morph,
         )
 
+    @staticmethod
+    def _neighbour_morphs(
+        rec: WordRecord,
+        idx: int,
+    ) -> tuple[str | None, str | None]:
+        """Return the morphs adjacent to piece ``idx``, if any."""
+        left = rec.pieces[idx - 1].morph if idx > 0 else None
+        right = (
+            rec.pieces[idx + 1].morph if idx + 1 < len(rec.pieces) else None
+        )
+        return left, right
+
     def _record_interfix(
         self,
         idx: int,
         piece: MorphPiece,
         rctx: RecordContext,
     ) -> None:
-        rec = rctx.rec
-        left_morph = rec.pieces[idx - 1].morph if idx > 0 else None
-        right_morph = (
-            rec.pieces[idx + 1].morph if idx + 1 < len(rec.pieces) else None
-        )
+        left_morph, right_morph = self._neighbour_morphs(rctx.rec, idx)
         self.stats.interfixes[intern(piece.morph)].record_occurrence(
             rctx, left_morph=left_morph, right_morph=right_morph
         )
@@ -112,11 +120,7 @@ class MorphRecorder:
         piece: MorphPiece,
         rctx: RecordContext,
     ) -> None:
-        rec = rctx.rec
-        prev_morph = rec.pieces[idx - 1].morph if idx > 0 else None
-        next_morph = (
-            rec.pieces[idx + 1].morph if idx + 1 < len(rec.pieces) else None
-        )
+        prev_morph, next_morph = self._neighbour_morphs(rctx.rec, idx)
         self.stats.separators[intern(piece.morph)].record_occurrence(
             rctx, prev_morph=prev_morph, next_morph=next_morph
         )

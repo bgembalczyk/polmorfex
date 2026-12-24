@@ -23,6 +23,7 @@ from polmorfex.pipeline.polish_wfn.functions import (
     read_links,
     write_wfn_deferred,
 )
+from polmorfex.pipeline.polish_wfn.merge_inputs import MergeInputs
 
 __all__ = [
     "AFFIX_LISTS",
@@ -30,6 +31,7 @@ __all__ = [
     "MIN_PL_ONLY_LENGTH",
     "NEGATION",
     "UNKNOWN_POS",
+    "MergeInputs",
     "affix_of",
     "merge_polish_wfn",
     "parsed_affixes",

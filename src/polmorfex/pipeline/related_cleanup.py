@@ -4,12 +4,11 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceSet,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
@@ -167,7 +166,8 @@ def extract_related_rows(
         raise ValueError(msg)
     row_sense = _decode_sense_index(row.get("senses.sense_index", ""))
     headword_raw = row.get("word", "")
-    headword = str(json.loads(headword_raw)) if headword_raw else ""
+    headword_val = json.loads(headword_raw) if headword_raw else None
+    headword = headword_val if isinstance(headword_val, str) else ""
 
     related: list[RelatedRow] = []
     collocations: list[RelatedCollocationRow] = []
@@ -175,13 +175,14 @@ def extract_related_rows(
     for word_val, si_val, tag_val in zip(
         words, sense_indices, tags_list, strict=True
     ):
-        word = "" if word_val is None else str(word_val)
+        word = word_val if isinstance(word_val, str) else ""
+        si_text = si_val if isinstance(si_val, str) else ""
         tags_json = "" if tag_val is None else json_text(tag_val)
         if COLLOCATION_BULLET in word:
             collocations.append(
                 RelatedCollocationRow(
                     text=word,
-                    sense_index="" if si_val is None else str(si_val),
+                    sense_index=si_text,
                     tags_json=tags_json,
                 )
             )
@@ -194,10 +195,10 @@ def extract_related_rows(
             notes.self_references += 1
         if si_val is None:
             si_code = ""
-        elif row_sense and str(si_val) == row_sense:
+        elif row_sense and si_text == row_sense:
             si_code = RELATED_EQUAL_SENSE_MARKER
         else:
-            si_code = str(si_val)
+            si_code = si_text
         related.append(
             RelatedRow(
                 word=word,
@@ -215,10 +216,10 @@ def _iter_related_groups(
     current_row: int | None = None
     items: list[tuple[str, str, str]] = []
     for batch in read_tsv_batches_arrow(path, list(RELATED_COLUMNS)):
-        row_nums = cast("list[str]", batch.column("record_row").to_pylist())
-        words = cast("list[str]", batch.column("word").to_pylist())
-        tags_ids = cast("list[str]", batch.column("tags_id").to_pylist())
-        si_codes = cast("list[str]", batch.column("sense_index").to_pylist())
+        row_nums = str_column(batch, "record_row")
+        words = str_column(batch, "word")
+        tags_ids = str_column(batch, "tags_id")
+        si_codes = str_column(batch, "sense_index")
         for r_s, w_s, t_s, s_s in zip(
             row_nums, words, tags_ids, si_codes, strict=True
         ):
@@ -238,8 +239,8 @@ def _load_related_tags(path: Path) -> dict[str, object]:
     for batch in read_tsv_batches_arrow(
         path, list(RELATED_TAGS_SCHEMA_COLUMNS)
     ):
-        ids = cast("list[str]", batch.column("schema_id").to_pylist())
-        vals = cast("list[str]", batch.column("tags").to_pylist())
+        ids = str_column(batch, "schema_id")
+        vals = str_column(batch, "tags")
         for sid, val in zip(ids, vals, strict=True):
             lookup[sid] = json.loads(val)
     return lookup
@@ -282,7 +283,8 @@ class RelatedMerger:
         """Return whether normalized ``related`` merging applies."""
         return self._active
 
-    def _row_sense_index(self, cells: Mapping[str, str]) -> str:
+    @staticmethod
+    def _row_sense_index(cells: Mapping[str, str]) -> str:
         """Return decoded ``senses.sense_index`` scalar."""
         raw = cells.get("senses.sense_index", "")
         if not raw or raw == "null":

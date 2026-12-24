@@ -38,7 +38,7 @@ def test_wfn_links_a_word_to_its_parent(tmp_path: Path) -> None:
 
 
 def test_polish_wfn_exports_only_the_network(tmp_path: Path) -> None:
-    """The README and sub-licences in the archive are not exported."""
+    """The README and sub-licenses in the archive are not exported."""
     sources = tmp_path / "sources"
     wfn = sources / "lexical" / "polish_wfn"
     write_manifest(wfn, ["wfn.zip"], "git")

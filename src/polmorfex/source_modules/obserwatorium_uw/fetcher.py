@@ -37,11 +37,15 @@ UW_GOOGLE_SKIP = frozenset(
         "informacja frekwencyjna w google",
     }
 )
-DIV_TOKEN_RE = re.compile(r"<(/?)div\b([^>]*)>", re.IGNORECASE)
-CLASS_ATTR_RE = re.compile(r'class\s*=\s*"([^"]*)"', re.IGNORECASE)
-BOLD_RE = re.compile(r"<b\b[^>]*>(.*?)</b>", re.IGNORECASE | re.DOTALL)
+DIV_TOKEN_RE = re.compile(
+    r"<(?P<slash>/?)div\b(?P<attrs>[^>]*)>", re.IGNORECASE
+)
+CLASS_ATTR_RE = re.compile(r'class\s*=\s*"(?P<value>[^"]*)"', re.IGNORECASE)
+BOLD_RE = re.compile(
+    r"<b\b[^>]*>(?P<content>.*?)</b>", re.IGNORECASE | re.DOTALL
+)
 STRONG_RE = re.compile(
-    r"<strong\b[^>]*>(.*?)</strong>", re.IGNORECASE | re.DOTALL
+    r"<strong\b[^>]*>(?P<content>.*?)</strong>", re.IGNORECASE | re.DOTALL
 )
 BAD_BR_RE = re.compile(r"</br\s*>", re.IGNORECASE)
 TAG_BLOCK_RE = re.compile(
@@ -53,8 +57,8 @@ class TagIconParser(HTMLParser):
     """Extract ``title`` attributes from ``<img class="tag-icon">``."""
 
     def __init__(self) -> None:
-        """Initialise tag label accumulator."""
-        super().__init__(convert_charrefs=True)
+        """Initialize tag label accumulator."""
+        super().__init__()
         self.labels: list[str] = []
 
     @override
@@ -313,11 +317,12 @@ def _list_uw_entries() -> list[tuple[int, str]]:
     ]
 
     def fetch_page(page: int) -> list[dict[str, Any]]:
-        batch, _ = fetch_json(UW_API_URL.format(page=page))
-        if not isinstance(batch, list):
-            msg = f"Unexpected non-list response on OJ UW API page {page}"
-            raise SourceError(msg)
-        return [item for item in batch if isinstance(item, dict)]
+        """Fetch one page of entries from the WP API."""
+        response, _ = fetch_json(UW_API_URL.format(page=page))
+        if not isinstance(response, list):
+            error = f"Unexpected non-list response on OJ UW API page {page}"
+            raise SourceError(error)
+        return [item for item in response if isinstance(item, dict)]
 
     if total_pages > 1:
         with ThreadPoolExecutor(max_workers=UW_API_WORKERS) as pool:

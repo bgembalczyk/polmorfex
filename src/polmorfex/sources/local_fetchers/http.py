@@ -82,7 +82,7 @@ def fetch_text(
     body, resp_headers, final_url = fetch_bytes(
         url, headers=headers, timeout=timeout, retries=retries
     )
-    return body.decode("utf-8", errors="replace"), resp_headers, final_url
+    return body.decode(errors="replace"), resp_headers, final_url
 
 
 def fetch_json(
@@ -107,8 +107,8 @@ class BlockTextExtractor(HTMLParser):
     """Extract plain text from an HTML fragment, one line per block."""
 
     def __init__(self) -> None:
-        """Initialise the fragment buffer."""
-        super().__init__(convert_charrefs=True)
+        """Initialize the fragment buffer."""
+        super().__init__()
         self._parts: list[str] = []
         self._skip_depth = 0
 
@@ -138,7 +138,7 @@ class BlockTextExtractor(HTMLParser):
             self._parts.append(data)
 
     def get_text(self) -> str:
-        """Return normalised lines joined with newlines."""
+        """Return normalized lines joined with newlines."""
         raw = "".join(self._parts)
         lines: list[str] = []
         for line in raw.splitlines():

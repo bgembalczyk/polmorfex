@@ -1,29 +1,16 @@
 """Dataclasses for the reproducible stage benchmark runner."""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
 
-from polmorfex.core.paths import (
-    DEFAULT_DOWNLOADS_DIR,
-    DEFAULT_SOURCES_DIR,
-    DEFAULT_STAGES_DIR,
-)
-
-if TYPE_CHECKING:
-    from pathlib import Path
+from polmorfex.pipeline.run_options import RunOptions
 
 
-@dataclass(frozen=True, slots=True)
-class BenchmarkOptions:
+@dataclass(frozen=True, slots=True, kw_only=True)
+class BenchmarkOptions(RunOptions):
     """Configuration for a reproducible pipeline benchmark run."""
 
-    sources_dir: Path = DEFAULT_SOURCES_DIR
-    downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
-    stages_dir: Path = DEFAULT_STAGES_DIR
     start: str = "00a"
     end: str = "04"
-    workers: int | None = None
-    source_ids: frozenset[str] | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -4,7 +4,9 @@ from typing import TYPE_CHECKING, override
 
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import Entry, InflectionMeta, Parser
-from polmorfex.readers.lexical.source_input_reader import SourceInputReader
+from polmorfex.readers.lexical.parsed_entries_reader import (
+    ParsedEntriesReader,
+)
 from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
     parse_metamorphosis,
     unisegments_pos,
@@ -14,7 +16,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
 
-class UnisegmentsMetamorphosisReader(SourceInputReader):
+class UnisegmentsMetamorphosisReader(ParsedEntriesReader):
     """Reader for UniSegments ``pol-Metamorphosis``."""
 
     source_id = "unisegments_metamorphosis"
@@ -28,6 +30,7 @@ class UnisegmentsMetamorphosisReader(SourceInputReader):
         return parse_metamorphosis
 
     @staticmethod
+    @override
     def parse_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
         """Read segmented entries from UniSegments pol-Metamorphosis."""
         for line in lines_iter:
@@ -44,8 +47,3 @@ class UnisegmentsMetamorphosisReader(SourceInputReader):
                     if i == 0
                     else None,
                 )
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield UniSegments entries from ``self.source_input``."""
-        return self.source_input.parse_with(self.parse_entries)

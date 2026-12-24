@@ -5,8 +5,7 @@ import re
 from html.parser import HTMLParser
 from typing import TYPE_CHECKING, Any, override
 
-from polmorfex.sources.local_fetchers.http import fetch_text
-from polmorfex.sources.local_fetchers.ojikm import MULTI_SPACE_RE
+from polmorfex.sources.local_fetchers.http import MULTI_SPACE_RE, fetch_text
 
 if TYPE_CHECKING:
     from pathlib import Path

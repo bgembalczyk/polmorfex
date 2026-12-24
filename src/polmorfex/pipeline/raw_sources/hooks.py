@@ -10,7 +10,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from polmorfex.core.source_registry import SourceRegistry, SourceSet
+from polmorfex.core.source_registry import SourceRegistry
 from polmorfex.pipeline.raw_sources.tables import Tables
 
 type ZipExporter = Callable[[Tables, Path, zipfile.ZipFile], None]
@@ -21,8 +21,6 @@ type FileExporter = Callable[[Tables, Path], None]
 class XmlArchiveRules:
     """How the XML documents of an archive become ``records``."""
 
-    # The layer is the member name (KORBA) instead of ``ccl``.
-    layer_from_name: bool = False
     # A document without sentences still gives one row of its root.
     root_row_when_empty: bool = False
 
@@ -41,10 +39,7 @@ ZIP_EXPORTERS: SourceRegistry[ZipExporter] = SourceRegistry("ZIP_EXPORTERS")
 XML_GZ_EXPORTERS: SourceRegistry[FileExporter] = SourceRegistry(
     "XML_GZ_EXPORTERS"
 )
-TEXT_EXPORTERS: SourceRegistry[FileExporter] = SourceRegistry("TEXT_EXPORTERS")
 XML_ARCHIVE_RULES: SourceRegistry[XmlArchiveRules] = SourceRegistry(
     "XML_ARCHIVE_RULES"
 )
 TABULAR_RULES: SourceRegistry[TabularRules] = SourceRegistry("TABULAR_RULES")
-# Sources whose JSON pages are exported as their paragraphs alone.
-PARAGRAPH_ONLY: SourceSet = SourceSet("PARAGRAPH_ONLY")

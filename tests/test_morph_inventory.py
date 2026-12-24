@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.core.io import load_yaml
 from polmorfex.pipeline import (
     PipelineOptions,
     build_morph_inventory,
@@ -17,6 +16,7 @@ from polmorfex.pipeline.typed_segments import (
 )
 from tests.test_helpers import (
     create_fixture_sources,
+    load_yaml_mapping,
     read_by_key,
     setup_fixture_stages,
 )
@@ -181,7 +181,9 @@ def test_morph_inventory_tables(tmp_path: Path) -> None:
     assert roles[("o",)]["suffix_words"] == "1"
     assert roles[("o",)]["clitic_words"] == "0"
 
-    summary = load_yaml(result.summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
     assert summary["stage"] == "04_morphs"
     assert summary["pipeline_coverage"]["supported_word_rows"] == len(words)
     assert summary["morph_inventory"]["interfixes"]["morphs"] == ["o"]
@@ -278,7 +280,9 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
     )
     assert tuple(result.stages) == ("00a", "00b", "00c")
     for stage in result.stages.values():
-        summary = load_yaml(stage.summary_path.read_text(encoding="utf-8"))
+        summary = load_yaml_mapping(
+            stage.summary_path.read_text(encoding="utf-8")
+        )
         assert set(summary["tables"]) == selected
     resumed = run_pipeline(
         PipelineOptions(

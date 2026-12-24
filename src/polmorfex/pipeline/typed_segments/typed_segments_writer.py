@@ -94,6 +94,6 @@ class TypedSegmentsWriter:
             if start < stop:
                 ranges.append([start, stop])
         self._writer.add_key_value_metadata(
-            {STREAM_RANGES_KEY: json.dumps(ranges).encode("utf-8")}
+            {STREAM_RANGES_KEY: json.dumps(ranges).encode()}
         )
         self._writer.close()

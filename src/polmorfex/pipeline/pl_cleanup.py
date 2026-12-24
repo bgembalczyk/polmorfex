@@ -5,12 +5,11 @@ import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceSet,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
@@ -36,9 +35,9 @@ QUALIFIER_TAGS: dict[str, str] = {
     "rzad.": "rare",
     "daw.": "archaic",
 }
-_QUAL_PREFIX_RE = re.compile(r"^(przest|rzad|daw)\.\s+(.+)$")
+_QUAL_PREFIX_RE = re.compile(r"^(?P<qual>przest|rzad|daw)\.\s+(?P<rest>.+)$")
 _SAFE_SLASH_RE = re.compile(
-    r"^(\S+)(?:\s+/\s+(?:(?:przest|rzad|daw)\.\s+)?\S+)+$"
+    r"^(?:\S+)(?:\s+/\s+(?:(?:przest|rzad|daw)\.\s+)?\S+)+$"
 )
 _MIN_SPLIT_PARTS = 2
 
@@ -88,8 +87,8 @@ def _strip_qualifier(text: str) -> tuple[str, str]:
     match = _QUAL_PREFIX_RE.match(text)
     if match is None:
         return text, ""
-    qual = f"{match.group(1)}."
-    return match.group(2).strip(), QUALIFIER_TAGS[qual]
+    qual = f"{match.group('qual')}."
+    return match.group("rest").strip(), QUALIFIER_TAGS[qual]
 
 
 def _split_form_value(
@@ -222,8 +221,8 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str]]:
 def _iter_pl_etymology_texts(path: Path) -> Iterator[tuple[int, str]]:
     """Stream ``(record_row, text_json)`` from ``etymology.tsv``."""
     for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_COLUMNS)):
-        rows = cast("list[str]", batch.column("record_row").to_pylist())
-        texts = cast("list[str]", batch.column("text").to_pylist())
+        rows = str_column(batch, "record_row")
+        texts = str_column(batch, "text")
         for r_s, t_s in zip(rows, texts, strict=True):
             yield int(r_s), t_s
 
@@ -235,9 +234,9 @@ def _iter_pl_etymology_links(
     current_row: int | None = None
     items: list[list[str]] = []
     for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_LINK_COLUMNS)):
-        rows = cast("list[str]", batch.column("record_row").to_pylist())
-        displays = cast("list[str]", batch.column("display").to_pylist())
-        targets = cast("list[str]", batch.column("target").to_pylist())
+        rows = str_column(batch, "record_row")
+        displays = str_column(batch, "display")
+        targets = str_column(batch, "target")
         for r_s, d_s, t_s in zip(rows, displays, targets, strict=True):
             r_num = int(r_s)
             if current_row is not None and r_num != current_row:

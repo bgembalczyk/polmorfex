@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class DeferredRow(NamedTuple):
-    """A pair set aside because its annotations conflict."""
+    """A pair that is set aside because its annotations conflict."""
 
     pair: Pair
     origin: str
@@ -52,13 +52,6 @@ class ParticipleChainResolution(NamedTuple):
     promoted: PairMasks
     remaining: PairMasks
     removed_shortcuts: PairMasks
-
-
-class KorbaArchaicSplit(NamedTuple):
-    """Result of splitting off the pairs that only KORBA lists."""
-
-    contemporary: PairMasks
-    korba_only: PairMasks
 
 
 class ContemporaryInflSplit(NamedTuple):

@@ -12,7 +12,13 @@ from typing import TYPE_CHECKING, cast
 import pyarrow as pa
 
 from polmorfex.core.constants import EMPTY_CELL
-from polmorfex.core.io import SampledTsvWriter, read_column_set, sample_path_of
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    bool_column,
+    read_column_set,
+    sample_path_of,
+    str_column,
+)
 from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
 from polmorfex.core.parallel import parallel_map
 from polmorfex.core.sampling import in_canary_sample
@@ -111,7 +117,7 @@ def record_batch_formations(
     batch: pa.RecordBatch, row_words: list[str | None], keys: set[Key]
 ) -> None:
     """Add derivation relations from ``formation`` to ``keys``."""
-    formations = cast("list[str]", batch["formation"].to_pylist())
+    formations = str_column(batch, "formation")
     for word, formation_col in zip(row_words, formations, strict=True):
         if not word or not formation_col:
             continue
@@ -145,7 +151,7 @@ def record_batch_analyses(
     batch: pa.RecordBatch, row_words: list[str | None], keys: set[Key]
 ) -> None:
     """Add analysis inflection relations from ``batch`` to ``keys``."""
-    forms = cast("list[str]", batch["form"].to_pylist())
+    forms = str_column(batch, "form")
     analyses_iter = cast(
         "Iterable[tuple[Analysis, ...]]",
         decode_nested(HINTS["analyses"], batch["analyses"]),
@@ -183,15 +189,9 @@ def record_batch_relations(
 ) -> None:
     """Extract relation ``keys`` and ``details`` directly from Arrow."""
     names = set(batch.schema.names)
-    words = cast("list[str]", batch["form_key"].to_pylist())
-    lemmas = (
-        cast("list[str]", batch["lemma_key"].to_pylist())
-        if "lemma_key" in names
-        else None
-    )
-    pos_col = (
-        cast("list[str]", batch["pos"].to_pylist()) if "pos" in names else None
-    )
+    words = str_column(batch, "form_key")
+    lemmas = str_column(batch, "lemma_key") if "lemma_key" in names else None
+    pos_col = str_column(batch, "pos") if "pos" in names else None
     row_words: list[str | None] = [None] * batch.num_rows
     for idx, word in enumerate(words):
         if pos_col is not None and pos_col[idx].startswith("aglt"):
@@ -294,11 +294,11 @@ def merge(directory: Path, public: frozenset[str], bucket: int) -> Path:
         found: defaultdict[Key, set[str]] = defaultdict(set)
         named: defaultdict[Key, set[str]] = defaultdict(set)
         for source_id, table in iter_bucket_tables(directory, bucket):
-            words = cast("list[str]", table["word"].to_pylist())
-            others = cast("list[str]", table["other"].to_pylist())
-            rels = cast("list[str]", table["relation"].to_pylist())
-            detail_names = cast("list[str]", table["name"].to_pylist())
-            flags = cast("list[bool]", table["is_detail"].to_pylist())
+            words = str_column(table, "word")
+            others = str_column(table, "other")
+            rels = str_column(table, "relation")
+            detail_names = str_column(table, "name")
+            flags = bool_column(table, "is_detail")
             for word, other, relation, name, is_detail in zip(
                 words, others, rels, detail_names, flags, strict=True
             ):
