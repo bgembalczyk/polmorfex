@@ -8,8 +8,6 @@ from polmorfex.core.source_registry import (
 )
 from polmorfex.readers import InflectionMeta
 
-ITEM_COLUMN = "lemma"
-
 # Canonical stage names and their order; the single source of truth
 # for every stage name used across the pipeline.
 STAGES: tuple[str, ...] = (
@@ -18,7 +16,6 @@ STAGES: tuple[str, ...] = (
     "00c",
     "01",
     "02",
-    "03a",
 )
 
 

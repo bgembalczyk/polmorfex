@@ -1387,7 +1387,7 @@ def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
             downloads_dir=downloads_dir,
             stages_dir=stages_dir,
             from_stage="00a",
-            to_stage="03a",
+            to_stage="02",
             workers=1,
             source_ids=None,
         )

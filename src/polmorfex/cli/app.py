@@ -3,7 +3,6 @@
 from cyclopts import App, Parameter
 
 from polmorfex.cli.commands import (
-    cmd_base_lemmas,
     cmd_fetch,
     cmd_parse_sources,
     cmd_raw_sources,
@@ -66,12 +65,6 @@ _COMMANDS = (
         "word-relations",
         ("stage02",),
         "Build inflection, derivation, and ambiguous tables.",
-    ),
-    (
-        cmd_base_lemmas,
-        "base-lemmas",
-        ("stage03a",),
-        "Collect the base lemmas from the word list.",
     ),
     (
         cmd_run,

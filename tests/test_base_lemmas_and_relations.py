@@ -6,10 +6,6 @@ import pytest
 
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.pipeline.base_lemmas import (
-    BaseLemmasOptions,
-    collect_base_lemmas,
-)
 from polmorfex.pipeline.relation_partition import (
     DerivMeta,
     is_abbreviation_only,
@@ -25,7 +21,6 @@ from tests.test_helpers import (
     assert_deferred_rows,
     assert_stage02_summary,
     create_fixture_sources,
-    load_yaml_mapping,
     parse_tab_annotated,
     read_pair_table,
     read_single_table,
@@ -35,120 +30,6 @@ from tests.test_helpers import (
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def test_stage03a_collects_only_base_lemmas_of_the_word_list(
-    tmp_path: Path,
-) -> None:
-    """Stage 01 collects only base lemmas and matches across workers."""
-    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
-    results = []
-    for name, workers in (("seq", 1), ("par", 4)):
-        words = collect_words(
-            WordsOptions(
-                parsed_sources_dir=stage_fixture(
-                    sources_dir, downloads_dir, tmp_path
-                ),
-                sources_dir=sources_dir,
-                downloads_dir=downloads_dir,
-                output_dir=tmp_path / f"words_{name}",
-                sample_modulus=10,
-                workers=workers,
-            )
-        )
-        lemmas = collect_base_lemmas(
-            BaseLemmasOptions(
-                words_dir=tmp_path / f"words_{name}",
-                sources_dir=sources_dir,
-                output_dir=tmp_path / f"out_{name}",
-                sample_modulus=10,
-            )
-        )
-        results.append((words, lemmas))
-    (words_seq, res_seq), (words_par, res_par) = results
-
-    for seq, par in (
-        (words_seq.data_path, words_par.data_path),
-        (words_seq.sample_path, words_par.sample_path),
-        (res_seq.data_path, res_par.data_path),
-        (res_seq.sample_path, res_par.sample_path),
-    ):
-        assert seq.read_bytes() == par.read_bytes()
-
-    lines = res_seq.data_path.read_text(encoding="utf-8").splitlines()
-    assert lines[0].split("\t") == [
-        "lemma",
-        "in_morphynet",
-        "in_metamorphosis",
-        "in_sgjp",
-        "in_polimorf",
-        "in_nkjp1m",
-        "source_count",
-    ]
-    rows = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
-
-    # Inflected forms and filtered non-Polish entries must be absent.
-    for excluded in (
-        "słowa",
-        "słowem",
-        "chciałabym",
-        "Dom",
-        "Domek",
-        "ekstry",
-        "tylkoforma",
-        ",",
-        "123",
-        "*kъrčь",
-        "-anka",
-        "слово",
-        "#tag",
-        "σκοπέω",
-        "+że",
-    ):
-        assert excluded not in rows
-
-    # Removed entries must be recorded per rule.
-    expected_cyr = {"*kъrčь", "слово"}
-    expected_non_latin = {"*kъrčь", "слово", "σκοπέω", "μm"}
-    expected_punct = {"*kъrčь", "-anka", "#tag", "(c)maciek", "(c)maćka"}
-    expected_sym = {"+że", "+ż"}
-    all_expected = (
-        expected_cyr | expected_non_latin | expected_punct | expected_sym
-    )
-    assert words_seq.total_removed == len(all_expected)
-    for rule_name, expected in (
-        ("contains_cyrillic", expected_cyr),
-        ("contains_non_latin_letter", expected_non_latin),
-        ("starts_with_punctuation", expected_punct),
-        ("starts_with_symbol", expected_sym),
-    ):
-        removed_lines = (
-            (tmp_path / "words_seq" / "removed" / f"{rule_name}.tsv")
-            .read_text(encoding="utf-8")
-            .splitlines()
-        )
-        assert {line.split("\t")[0] for line in removed_lines[1:]} == expected
-
-    # Base lemmas MUST be lowercase with merged source flags.
-    assert rows["słowo"][1:] == ["1", "1", "1", "1", "1", "5"]
-    assert rows["słownik"][1:] == ["1", "0", "1", "0", "0", "2"]
-    assert rows["chcieć"][1:] == ["0", "1", "0", "0", "1", "2"]
-    assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "3"]
-    assert rows["domek"][1:] == ["1", "0", "0", "0", "0", "1"]
-    assert rows["ekstra"][1:] == ["0", "0", "0", "1", "0", "1"]
-    assert rows["tylkolemat"][1:] == ["0", "0", "0", "0", "1", "1"]
-
-    # Sample uses stable 2-column format (lemma, sources).
-    sample_lines = res_seq.sample_path.read_text(encoding="utf-8").splitlines()
-    assert sample_lines[0] == "lemma\tsources"
-    sample_rows = dict(line.split("\t") for line in sample_lines[1:])
-    assert sample_rows.keys() == rows.keys()
-
-    summary = load_yaml_mapping(
-        res_seq.summary_path.read_text(encoding="utf-8")
-    )
-    assert summary["stage"] == "03a_base_lemmas"
-    assert summary["stats"]["total_unique"] == len(rows)
 
 
 def test_canary_sample_is_case_and_context_invariant() -> None:

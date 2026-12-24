@@ -8,7 +8,6 @@ import pytest
 
 from polmorfex.cli import main
 from polmorfex.cli.commands import (
-    cmd_base_lemmas,
     cmd_parse_sources,
     cmd_raw_sources,
     cmd_run,
@@ -110,7 +109,6 @@ def test_config_and_all_sources_exclude_each_other(
         ),
         (["words", "stage01"], cmd_words),
         (["word-relations", "stage02"], cmd_word_relations),
-        (["base-lemmas", "stage03a"], cmd_base_lemmas),
         (["run"], cmd_run),
     ],
 )
@@ -140,8 +138,8 @@ def test_options_left_out_take_the_default_paths() -> None:
 
 
 def test_stage_names_follow_the_pipeline_stages() -> None:
-    """``--from-stage`` accepts every stage and the two groups."""
-    assert get_args(StageName.__value__) == (*STAGES, "00", "03")
+    """``--from-stage`` accepts every stage and the group."""
+    assert get_args(StageName.__value__) == (*STAGES, "00")
 
 
 def test_package_is_runnable() -> None:

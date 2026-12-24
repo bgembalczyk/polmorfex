@@ -49,7 +49,6 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
         "parsed_parquet",
         "nested_columns.py",
     ),
-    "03a": ("base_lemmas",),
 }
 
 # Derive ``CODE_GROUPS`` from the canonical ``STAGES`` so the manifest

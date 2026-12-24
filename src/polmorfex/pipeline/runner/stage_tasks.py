@@ -5,16 +5,11 @@ from functools import partial
 from typing import TYPE_CHECKING
 
 from polmorfex.core.paths import (
-    BASE_LEMMAS_DIRNAME,
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
-)
-from polmorfex.pipeline.base_lemmas import (
-    BaseLemmasOptions,
-    collect_base_lemmas,
 )
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
@@ -56,7 +51,6 @@ class StagePaths:
     source_words_dir: Path
     parsed_sources_dir: Path
     words_dir: Path
-    base_lemmas_dir: Path
     relations_dir: Path
 
 
@@ -67,7 +61,6 @@ def _stage_paths(stages_dir: Path) -> StagePaths:
         source_words_dir=stages_dir / SOURCE_WORDS_DIRNAME,
         parsed_sources_dir=stages_dir / PARSED_SOURCES_DIRNAME,
         words_dir=stages_dir / WORDS_DIRNAME,
-        base_lemmas_dir=stages_dir / BASE_LEMMAS_DIRNAME,
         relations_dir=stages_dir / WORD_RELATIONS_DIRNAME,
     )
 
@@ -146,25 +139,12 @@ def _build_word_relations(
     )
 
 
-def _build_base_lemmas(opts: PipelineOptions, paths: StagePaths) -> StageTask:
-    """Bind stage 03a: collect base lemmas."""
-    return partial(
-        collect_base_lemmas,
-        BaseLemmasOptions(
-            words_dir=paths.words_dir,
-            sources_dir=opts.sources_dir,
-            output_dir=paths.base_lemmas_dir,
-        ),
-    )
-
-
 _BUILDERS: dict[str, StageBuilder] = {
     "00a": _build_raw_sources,
     "00b": _build_source_words,
     "00c": _build_parsed_sources,
     "01": _build_words,
     "02": _build_word_relations,
-    "03a": _build_base_lemmas,
 }
 
 

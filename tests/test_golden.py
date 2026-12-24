@@ -6,12 +6,10 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.pipeline import (
-    BaseLemmasOptions,
     ParsedSourcesOptions,
     RawSourcesOptions,
     WordRelationsOptions,
     build_word_relations,
-    collect_base_lemmas,
     export_raw_sources,
     parse_sources,
 )
@@ -118,15 +116,6 @@ def test_stage_outputs_match_golden_hashes(
             ambiguous_sample_modulus=1,
             workers=workers,
             parsed_sources_dir=parsed,
-        )
-    )
-
-    collect_base_lemmas(
-        BaseLemmasOptions(
-            words_dir=out / "01",
-            sources_dir=sources_dir,
-            output_dir=out / "03a",
-            sample_modulus=1,
         )
     )
 

@@ -1,10 +1,5 @@
 """Domain-named steps and runner of the polmorfex pipeline."""
 
-from polmorfex.pipeline.base_lemmas import (
-    BaseLemmasOptions,
-    BaseLemmasResult,
-    collect_base_lemmas,
-)
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
     ParsedSourcesResult,
@@ -40,8 +35,6 @@ from polmorfex.pipeline.words import (
 
 __all__ = [
     "SOURCE_BINDINGS",
-    "BaseLemmasOptions",
-    "BaseLemmasResult",
     "ParsedSourcesOptions",
     "ParsedSourcesResult",
     "PipelineOptions",
@@ -56,7 +49,6 @@ __all__ = [
     "binding_for",
     "bindings_with",
     "build_word_relations",
-    "collect_base_lemmas",
     "collect_words",
     "export_raw_sources",
     "parse_sources",

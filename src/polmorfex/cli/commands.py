@@ -7,7 +7,6 @@ from cyclopts import Parameter
 
 from polmorfex.cli.helpers import chosen_sources
 from polmorfex.cli.options import (
-    BaseLemmasArgs,
     ConfigSelection,
     DataDirArgs,
     NormalizeSourcesArgs,
@@ -20,14 +19,12 @@ from polmorfex.cli.options import (
 )
 from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline import (
-    BaseLemmasOptions,
     ParsedSourcesOptions,
     PipelineOptions,
     RawSourcesOptions,
     WordRelationsOptions,
     WordsOptions,
     build_word_relations,
-    collect_base_lemmas,
     collect_words,
     export_raw_sources,
     parse_sources,
@@ -172,24 +169,6 @@ def cmd_words(args: WordsArgs | None = None) -> None:
         f"words complete in {result.elapsed_seconds:.2f}s "
         f"({result.workers} workers): {result.total_words} unique words "
         f"(removed {result.total_removed}) -> {result.data_path}\n"
-        f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
-        f"Summary -> {result.summary_path}\n"
-    )
-
-
-def cmd_base_lemmas(args: BaseLemmasArgs | None = None) -> None:
-    """Run the base-lemma collection stage."""
-    args = args or BaseLemmasArgs()
-    result = collect_base_lemmas(
-        BaseLemmasOptions(
-            words_dir=args.words_dir,
-            sources_dir=args.sources_dir,
-            output_dir=args.output_dir,
-        )
-    )
-    sys.stdout.write(
-        f"base-lemmas complete in {result.elapsed_seconds:.2f}s: "
-        f"{result.total_unique} lemmas -> {result.data_path}\n"
         f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
         f"Summary -> {result.summary_path}\n"
     )

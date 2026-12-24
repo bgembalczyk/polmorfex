@@ -60,7 +60,7 @@ Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza,
 jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
-etapach 00a–03a
+etapach 00a–02
 ([`constants.py`](src/polmorfex/core/constants.py),
 [`sampling.py`](src/polmorfex/core/sampling.py)). Dzięki temu te same
 słowa są w próbkach wszystkich etapów i widać, co się z nimi dzieje
@@ -343,18 +343,13 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
     własne),
     `linguistic/` (konflikty morfów/POS oraz wielolematowe homografy) i trwałe
     odrzuty w `removed/`.
-- **03a — lematy bazowe (`data/stages/03a_base_lemmas/`)** (`base-lemmas`, alias `stage03a`):
-  słowa z etapu 01, które źródła lematów podają jako lematy
-  (`lemmas.tsv`,
-  [`sample_lemmas.tsv`](data/stages/03a_base_lemmas/sample_lemmas.tsv),
-  [`sample_SUMMARY.yaml`](data/stages/03a_base_lemmas/sample_SUMMARY.yaml)).
 
 Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
-uv run polmorfex run --from-stage 02 --to-stage 03a
-uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 03a
+uv run polmorfex run --from-stage 02 --to-stage 02
+uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 02
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
@@ -362,17 +357,17 @@ uv run polmorfex source-words # samodzielny etap 00b
 uv run polmorfex normalize-sources # czyta Stage 00b
 uv run polmorfex words
 uv run polmorfex word-relations
-uv run polmorfex base-lemmas
 ```
 
-Etapy 03b, 03c, 03d, 04 są poza `master`, na gałęziach
-`stage/03b_segmentations`, `stage/03c_words`, `stage/03d_inflections`,
-`stage/04_morphs`. Każda z nich zawiera też etapy wcześniejsze, więc
-scalenie gałęzi do `master` przywraca potok aż do jej etapu.
+Etapy 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
+`stage/03a_base_lemmas`, `stage/03b_segmentations`, `stage/03c_words`,
+`stage/03d_inflections`, `stage/04_morphs`. Każda z nich zawiera też etapy
+wcześniejsze, więc scalenie gałęzi do `master` przywraca potok aż do jej
+etapu.
 
-Domyślnie `run` wykonuje etapy 00a–03a, korzystając z lokalnych plików.
+Domyślnie `run` wykonuje etapy 00a–02, korzystając z lokalnych plików.
 Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
-`00` oznacza grupę 00a–00c, a `03` etap 03a. Wznowienie korzysta
+`00` oznacza grupę 00a–00c. Wznowienie korzysta
 z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
 
 Domyślnie `run`, `raw-sources` i `normalize-sources` korzystają ze wszystkich

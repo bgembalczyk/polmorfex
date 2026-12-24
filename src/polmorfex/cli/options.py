@@ -12,7 +12,6 @@ from typing import Annotated, Literal
 from cyclopts import Group, Parameter, validators
 
 from polmorfex.core.paths import (
-    DEFAULT_BASE_LEMMAS_DIR,
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_RAW_SOURCES_DIR,
@@ -29,9 +28,7 @@ type StageName = Literal[
     "00c",
     "01",
     "02",
-    "03a",
     "00",
-    "03",
 ]
 type OutputDir = Annotated[
     Path, Parameter(help="Output directory for stage artifacts.")
@@ -192,20 +189,11 @@ class WordRelationsArgs(DataDirArgs):
 
 @Parameter(name="*")
 @dataclass(frozen=True, kw_only=True)
-class BaseLemmasArgs(SourcesDirArgs):
-    """Options of Stage 03a."""
-
-    words_dir: WordsDir = DEFAULT_WORDS_DIR
-    output_dir: OutputDir = DEFAULT_BASE_LEMMAS_DIR
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
 class RunArgs(DataDirArgs):
     """Options of the whole-pipeline ``run`` command."""
 
     from_stage: StageName = "00"
-    to_stage: StageName = "03a"
+    to_stage: StageName = "02"
     stages_dir: Annotated[
         Path, Parameter(help="Root output directory for stage artifacts.")
     ] = DEFAULT_STAGES_DIR

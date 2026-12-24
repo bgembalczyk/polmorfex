@@ -75,9 +75,5 @@
   "02/sample_identity_forms.tsv": "65b299ffd8f4fef5e8ab40331890c4db66bb060e7de4bc261e48eaa1cf00efee",
   "02/sample_inflections.tsv": "a06f37a581893abc11b280fdfb2961e38eaf00db27739715add5722d15db68dc",
   "02/sample_proper_name_inflections.tsv": "cd163f0cc4146adb9bd502b646404049fbfa324df11d547171d90fb132bb126b",
-  "02/sample_relations.tsv": "7570315f2ef821e27530a665638be3eb749a7622519eed80407124b313751904",
-  "03a/SUMMARY.yaml": "fb6d2da025709c03960829f72447ef1f73188664f14f788f066c8bf2eb8630e0",
-  "03a/lemmas.tsv": "b4e60ce208b78f7fe1719c4edf439086d45fd839a06dd7be0c296dffb9f773cf",
-  "03a/sample_SUMMARY.yaml": "7c10c1559519bb87d5ae868665e66965ad570186604ab58388181f098f1f728f",
-  "03a/sample_lemmas.tsv": "4b60aa7c44296c54fbc7b29406ec7484d9c274511bb3bfd78bdd3cc0f366de97"
+  "02/sample_relations.tsv": "7570315f2ef821e27530a665638be3eb749a7622519eed80407124b313751904"
 }
