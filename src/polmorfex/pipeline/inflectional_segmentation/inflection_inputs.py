@@ -1,7 +1,7 @@
 """The ``InflectionInputs`` class."""
 
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import manifest_sha256
@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.inflectional_segmentation.dataclasses import (
         InflectionalSegmentationOptions,
     )
-    from polmorfex.pipeline.types import MaskedPair, RichMeta
+    from polmorfex.pipeline.types import MaskedPair
 
 
 @dataclass(slots=True)
@@ -34,9 +34,6 @@ class InflectionInputs:
     identity_sources: dict[tuple[str, ...], int]
     citation_pairs: list[MaskedPair]
     proper_citation_pairs: list[MaskedPair]
-    pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
-    proper_pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
-    identity_rich: dict[str, RichMeta] = field(default_factory=dict)
 
     @classmethod
     def load(
@@ -51,20 +48,17 @@ class InflectionInputs:
             group_paradigms,
             load_active_deriv_words,
             load_identity_forms,
-            load_tagged_pairs_with_meta,
+            load_tagged_pairs,
         )
 
         relations = opts.word_relations_dir
-        loaded = load_tagged_pairs_with_meta(relations / INFLECTIONS_FILENAME)
-        pairs = loaded.pairs
-        tags_by_pair = loaded.tags
-        pair_meta = loaded.meta
-        proper = load_tagged_pairs_with_meta(
+        pairs, tags_by_pair = load_tagged_pairs(
+            relations / INFLECTIONS_FILENAME
+        )
+        proper_pairs = load_tagged_pairs(
             relations / PROPER_NAME_INFLECTIONS_FILENAME,
             include_tags=False,
-        )
-        proper_pairs = proper.pairs
-        proper_pair_meta = proper.meta
+        ).pairs
 
         paradigms: defaultdict[str, set[str]] = defaultdict(set)
         active_words = load_active_deriv_words(relations)
@@ -100,9 +94,6 @@ class InflectionInputs:
             identity_sources=identity.sources,
             citation_pairs=citation_pairs,
             proper_citation_pairs=proper_citation_pairs,
-            pair_meta=pair_meta,
-            proper_pair_meta=proper_pair_meta,
-            identity_rich=identity.rich,
         )
 
     def upstream_summary(self, infl_path: Path) -> dict[str, object]:

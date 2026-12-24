@@ -5,7 +5,6 @@ from polmorfex.core.paths import (
     COMPOUNDS_DIRNAME,
     DERIVATIONAL_SEG_DIRNAME,
     INFLECTIONAL_SEG_DIRNAME,
-    MORPH_INVENTORY_DIRNAME,
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
@@ -33,11 +32,6 @@ STAGE_SPECS: tuple[StageDefinition, ...] = (
     StageDefinition("03b", DERIVATIONAL_SEG_DIRNAME, ("02",)),
     StageDefinition("03c", COMPOUNDS_DIRNAME, ("02", "03b")),
     StageDefinition("03d", INFLECTIONAL_SEG_DIRNAME, ("02", "03b", "03c")),
-    StageDefinition(
-        "04",
-        MORPH_INVENTORY_DIRNAME,
-        ("00c", "02", "03a", "03b", "03c", "03d"),
-    ),
 )
 
 # The stage names declared by STAGE_SPECS must match the canonical

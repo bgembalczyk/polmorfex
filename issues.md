@@ -13,6 +13,13 @@ jednego źródła w jego pakiecie, a haki rdzenia (`PARTITIONS`,
 `TEXT_EXPORTERS`, `PARAGRAPH_ONLY`, `SourceSpec.sampled`, licencja
 `GPL-3.0-only`) przywraca gałąź przez revert commita usuwającego.
 
+2026-12-24: etap 04 przeniesiono na gałąź `stage/04_morphs` razem
+z `morph_inventory`, `morph_stats`, `manual_segmentations`,
+`typed_segments` (w tym zapisem tego pliku w etapie 03d) i `spec_of`.
+Tam należą zadania REF-87, REF-188, REF-306, REF-314, REF-324,
+REF-333–REF-339 i REF-345–REF-350, a w pozostałych zadaniach punkty
+o tym kodzie nie dotyczą `master`.
+
 ### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
 
 - [x] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz

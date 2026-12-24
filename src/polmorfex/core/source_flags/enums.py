@@ -48,8 +48,6 @@ class Capability(StrEnum):
     DERIVATIONS = "derivations"
     # Its word relations are written by Stage 01.
     RELATIONS = "relations"
-    # It marks morph boundaries, which Stage 04 carries to its result.
-    BOUNDARIES = "boundaries"
     # It counts occurrences of the forms.
     FREQUENCIES = "frequencies"
     # Stage 02 reads its list of affixes to trust a Polish WFN cut.

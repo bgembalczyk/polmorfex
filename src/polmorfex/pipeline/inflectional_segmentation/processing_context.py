@@ -1,15 +1,12 @@
 """The ``ProcessingContext`` class."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Literal
 
-from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.morphology import join_morphs, render_cuts
 from polmorfex.core.paths import INFLECTIONAL_SEG_DIRNAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import format_sources
-from polmorfex.pipeline.morph_stats import MorphPiece, clip_spans
-from polmorfex.pipeline.typed_segments import TypedSegmentRow
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -26,8 +23,7 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.inflectional_segmentation.output_tables import (
         OutputTables,
     )
-    from polmorfex.pipeline.morph_stats import TypedSpan
-    from polmorfex.pipeline.types import RichMeta, VerbBuckets
+    from polmorfex.pipeline.types import VerbBuckets
 
     from .inflection_inputs import (
         InflectionInputs,
@@ -47,11 +43,6 @@ class ProcessingContext:
     tables: OutputTables
     counters: BuildCounters
     opts: InflectionalSegmentationOptions
-    lemma_spans: dict[str, tuple[TypedSpan, ...]] = field(default_factory=dict)
-    compounds: set[str] = field(default_factory=set)
-    pair_meta: dict[Pair, RichMeta] = field(default_factory=dict)
-    identity_rich: dict[str, RichMeta] = field(default_factory=dict)
-    identity_pos: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def for_proper_names(
@@ -89,13 +80,9 @@ class ProcessingContext:
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             discover_inflection_rules,
             load_base_cuts,
-            load_lemma_spans,
         )
 
         base_cuts = load_base_cuts(
-            opts.derivations_seg_dir, opts.compounds_dir
-        )
-        lemma_spans, compounds = load_lemma_spans(
             opts.derivations_seg_dir, opts.compounds_dir
         )
         rules, proper_rules = discover_inflection_rules(
@@ -114,11 +101,6 @@ class ProcessingContext:
             tables=tables,
             counters=counters,
             opts=opts,
-            lemma_spans=lemma_spans,
-            compounds=compounds,
-            pair_meta=inputs.pair_meta,
-            identity_rich=inputs.identity_rich,
-            identity_pos=inputs.identity_pos,
         )
         proper_ctx = cls.for_proper_names(
             stems_by_lemma=proper_rules.stems_by_lemma,
@@ -126,8 +108,6 @@ class ProcessingContext:
             counters=counters,
             opts=opts,
         )
-        proper_ctx.pair_meta = inputs.proper_pair_meta
-        proper_ctx.identity_rich = inputs.identity_rich
         return ctx, proper_ctx
 
     def process_all(
@@ -152,8 +132,6 @@ class ProcessingContext:
             self.process_pair(
                 (word, lemma), mask, is_proper=False, rules=rules
             )
-        if self.tables.typed_segments is not None:
-            self.tables.typed_segments.mark_stream_boundary()
         proper_rules = rules_from_context(proper_ctx)
         for word, lemma, mask in iter_sorted_pairs(
             inputs.proper_pairs, inputs.proper_citation_pairs
@@ -164,8 +142,6 @@ class ProcessingContext:
                 is_proper=True,
                 rules=proper_rules,
             )
-        if self.tables.typed_segments is not None:
-            self.tables.typed_segments.mark_stream_boundary()
         adj_by_stem = build_adj_stem_map(
             self.stems_by_lemma, inputs.identity_pos
         )
@@ -215,13 +191,6 @@ class ProcessingContext:
         is_proper: Literal[True, False],
     ) -> None:
         """Record a segmented pair to the table and counters."""
-        # Local import: functions.py imports ProcessingContext from
-        # this module at module level, so a top-level import would
-        # be circular.
-        from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
-            build_inflection_typed_row,
-        )
-
         word, lemma = pair
         prefix, stem, separator, ending, clitics = all_parts
         morphs = join_morphs((prefix, stem, separator, ending, *clitics))
@@ -252,12 +221,6 @@ class ProcessingContext:
         self.counters.record_clean_counters(pair, all_parts, sources)
         if not is_proper:
             self.write_propagated(pair, all_parts, sources)
-        if self.tables.typed_segments is not None:
-            self.tables.typed_segments.write(
-                build_inflection_typed_row(
-                    pair, all_parts, sources, self, is_proper=bool(is_proper)
-                )
-            )
 
     def process_pair(
         self,
@@ -346,18 +309,17 @@ class ProcessingContext:
                 min_adverb_stem_length=opts.min_adverb_stem_length,
             )
             if decision.kind == "adverb":
-                self._record_adverb(word, pos, decision, sources)
+                self._record_adverb(word, decision, sources)
             else:
                 self._record_uninflected(word, decision, sources)
 
     def _record_adverb(
         self,
         word: str,
-        pos: str,
         decision: IdentityClassification,
         sources: int,
     ) -> None:
-        """Write the adverb row and its typed segment row."""
+        """Write the adverb row."""
         morphs = join_morphs((decision.prefix, decision.stem, decision.suffix))
         self.tables.adverbs.write(
             (
@@ -372,58 +334,6 @@ class ProcessingContext:
             sources=sources,
             sampled=in_canary_sample(word, self.opts.adverb_sample_modulus),
         )
-        if self.tables.typed_segments is not None:
-            segments, analysis_source = self._adverb_segments(decision)
-            freq, tags = self.identity_rich.get(word, (0, ""))
-            self.tables.typed_segments.write(
-                TypedSegmentRow(
-                    word=word,
-                    base_lemma=decision.base_adj,
-                    analysis_source=analysis_source,
-                    is_citation=False,
-                    proper=False,
-                    pos=pos or "R",
-                    source_mask=sources,
-                    nkjp1m_freq=freq,
-                    tags=tags,
-                    zero_ending=False,
-                    has_infl_prefix=bool(decision.prefix),
-                    segments=segments,
-                )
-            )
-
-    def _adverb_segments(
-        self, decision: IdentityClassification
-    ) -> tuple[tuple[MorphPiece, ...], str]:
-        """Build the morph pieces and analysis source of an adverb."""
-        pieces: list[MorphPiece] = []
-        if decision.prefix:
-            pieces.append(
-                MorphPiece(
-                    morph=decision.prefix,
-                    role="prefix",
-                    origin="inflectional",
-                )
-            )
-        spans = self.lemma_spans.get(decision.base_adj)
-        if spans is not None:
-            clipped = clip_spans(decision.stem, spans, propagated=True)
-            analysis_source = (
-                "03d_adverb_propagated" if len(clipped) > 1 else "03d_adverb"
-            )
-            pieces.extend(clipped)
-        else:
-            pieces.append(MorphPiece(morph=decision.stem, role="stem"))
-            analysis_source = "03d_adverb"
-        pieces.append(
-            MorphPiece(
-                morph=decision.suffix,
-                role="suffix",
-                origin="adverbial",
-                canonical=decision.suffix,
-            )
-        )
-        return tuple(pieces), analysis_source
 
     def _record_uninflected(
         self,
@@ -431,7 +341,7 @@ class ProcessingContext:
         decision: IdentityClassification,
         sources: int,
     ) -> None:
-        """Write the uninflected row and its typed segment row."""
+        """Write the uninflected row."""
         self.tables.uninflected.write(
             (word, decision.pos),
             sources=sources,
@@ -439,24 +349,6 @@ class ProcessingContext:
                 word, self.opts.uninflected_sample_modulus
             ),
         )
-        if self.tables.typed_segments is not None:
-            freq, tags = self.identity_rich.get(word, (0, ""))
-            self.tables.typed_segments.write(
-                TypedSegmentRow(
-                    word=word,
-                    base_lemma=word,
-                    analysis_source="03d_uninflected",
-                    is_citation=True,
-                    proper=False,
-                    pos="" if decision.pos == EMPTY_CELL else decision.pos,
-                    source_mask=sources,
-                    nkjp1m_freq=freq,
-                    tags=tags,
-                    zero_ending=False,
-                    has_infl_prefix=False,
-                    segments=(MorphPiece(morph=word, role="stem"),),
-                )
-            )
 
     def discovered_sections(self) -> dict[str, object]:
         """Return the discovered prefix and clitic sections."""

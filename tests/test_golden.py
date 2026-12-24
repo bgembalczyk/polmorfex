@@ -10,11 +10,9 @@ from polmorfex.pipeline import (
     CompoundDetectionOptions,
     DerivationalSegmentationOptions,
     InflectionalSegmentationOptions,
-    MorphInventoryOptions,
     ParsedSourcesOptions,
     RawSourcesOptions,
     WordRelationsOptions,
-    build_morph_inventory,
     build_word_relations,
     collect_base_lemmas,
     detect_compounds,
@@ -174,21 +172,6 @@ def test_stage_outputs_match_golden_hashes(
             uninflected_sample_modulus=1,
             alternation_sample_modulus=1,
             non_alpha_sample_modulus=1,
-        )
-    )
-
-    build_morph_inventory(
-        MorphInventoryOptions(
-            sources_dir=sources_dir,
-            base_lemmas_dir=out / "03a",
-            word_relations_dir=out / "02",
-            derivations_seg_dir=out / "03b",
-            compounds_dir=out / "03c",
-            inflections_seg_dir=out / "03d",
-            parsed_sources_dir=parsed,
-            output_dir=out / "04",
-            word_sample_modulus=1,
-            stem_sample_modulus=1,
         )
     )
 

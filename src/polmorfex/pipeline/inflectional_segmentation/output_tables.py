@@ -9,7 +9,6 @@ from polmorfex.core.paths import (
     INFLECTION_SEGMENTATIONS_FILENAME,
     PROPAGATED_SEGMENTATIONS_FILENAME,
     PROPER_INFLECTION_SEGMENTATIONS_FILENAME,
-    TYPED_SEGMENTS_FILENAME,
     UNINFLECTED_WORDS_FILENAME,
 )
 from polmorfex.pipeline.inflectional_segmentation.constants import (
@@ -20,7 +19,6 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
     PROP_COLUMNS,
     UNINFLECTED_COLUMNS,
 )
-from polmorfex.pipeline.typed_segments import TypedSegmentsWriter
 
 if TYPE_CHECKING:
     from contextlib import ExitStack
@@ -38,7 +36,6 @@ class OutputTables:
     uninflected: SampledTsvWriter
     non_alpha: SampledTsvWriter
     alternations: SampledTsvWriter
-    typed_segments: TypedSegmentsWriter | None = None
 
     @classmethod
     def open(
@@ -61,8 +58,6 @@ class OutputTables:
                 public_sources=public_sources,
             )
 
-        typed_writer = TypedSegmentsWriter(out / TYPED_SEGMENTS_FILENAME)
-        stack.callback(typed_writer.close)
         return cls(
             segmentations=table(
                 INFLECTION_SEGMENTATIONS_FILENAME, INFL_COLUMNS
@@ -77,7 +72,6 @@ class OutputTables:
                 "non_alphabetic_endings.tsv", NON_ALPHA_COLUMNS, "deferred"
             ),
             alternations=table("alternations.tsv", ALT_COLUMNS, "linguistic"),
-            typed_segments=typed_writer,
         )
 
     def summary_tables(self, out: Path) -> dict[str, dict[str, object]]:

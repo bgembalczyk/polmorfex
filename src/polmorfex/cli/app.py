@@ -6,7 +6,6 @@ from polmorfex.cli.commands import (
     cmd_base_lemmas,
     cmd_detect_compounds,
     cmd_fetch,
-    cmd_morph_inventory,
     cmd_parse_sources,
     cmd_raw_sources,
     cmd_run,
@@ -96,15 +95,6 @@ _COMMANDS = (
         (
             "Segment inflections without stem alternations and propagate "
             "derivational/compound cuts."
-        ),
-    ),
-    (
-        cmd_morph_inventory,
-        "morph-inventory",
-        ("stage04",),
-        (
-            "Build unified word-to-morph decompositions and rich "
-            "per-morph-type inventory tables."
         ),
     ),
     (

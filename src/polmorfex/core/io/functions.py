@@ -27,8 +27,6 @@ from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import (
-        Callable,
-        Iterable,
         Iterator,
         Mapping,
         Sequence,
@@ -241,35 +239,6 @@ def bool_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[bool]:
 def int_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[int]:
     """Return one column of ``batch`` as a list of integers."""
     return cast("list[int]", batch.column(name).to_pylist())
-
-
-def require_order[T](
-    items: Iterable[T],
-    key: Callable[[T], tuple[str, ...]],
-    label: str,
-    *,
-    unique: bool = True,
-) -> Iterator[T]:
-    """Yield ``items``, which must be sorted by ``key``.
-
-    A join of sorted streams silently loses rows if one of them is not
-    sorted, so a row that does not follow its predecessor (or repeats
-    it, if ``unique``) stops the stage with its number.
-    """
-    previous: tuple[str, ...] | None = None
-    for number, item in enumerate(items, start=1):
-        current = key(item)
-        if previous is not None and (
-            current < previous or (unique and current == previous)
-        ):
-            kind = "not sorted" if current < previous else "repeated"
-            msg = (
-                f"{label}: row {number} {current!r} is {kind} "
-                f"(after {previous!r})"
-            )
-            raise ValueError(msg)
-        previous = current
-        yield item
 
 
 def read_key_value_map(

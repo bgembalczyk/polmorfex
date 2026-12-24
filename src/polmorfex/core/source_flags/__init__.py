@@ -9,7 +9,6 @@ from polmorfex.core.source_flags.constants import (
     MASK_BY_NAME,
     MASKS,
     PUBLIC_LICENSES,
-    SHORT_NAMES,
     SOURCES,
     SPECS_BY_ID,
 )
@@ -17,7 +16,6 @@ from polmorfex.core.source_flags.enums import Capability, SourceFlag
 from polmorfex.core.source_flags.functions import (
     flag_columns,
     format_flags,
-    format_short_sources,
     format_sources,
     load_public_manifest,
     mask_from_csv,
@@ -28,7 +26,6 @@ from polmorfex.core.source_flags.functions import (
     select_sources,
     source_names,
     sources_with,
-    spec_of,
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
 
@@ -41,7 +38,6 @@ __all__ = [
     "MASKS",
     "MASK_BY_NAME",
     "PUBLIC_LICENSES",
-    "SHORT_NAMES",
     "SOURCES",
     "SPECS_BY_ID",
     "Capability",
@@ -49,7 +45,6 @@ __all__ = [
     "SourceSpec",
     "flag_columns",
     "format_flags",
-    "format_short_sources",
     "format_sources",
     "load_public_manifest",
     "mask_from_csv",
@@ -60,5 +55,4 @@ __all__ = [
     "select_sources",
     "source_names",
     "sources_with",
-    "spec_of",
 ]

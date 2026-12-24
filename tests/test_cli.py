@@ -10,7 +10,6 @@ from polmorfex.cli import main
 from polmorfex.cli.commands import (
     cmd_base_lemmas,
     cmd_detect_compounds,
-    cmd_morph_inventory,
     cmd_parse_sources,
     cmd_raw_sources,
     cmd_run,
@@ -123,7 +122,6 @@ def test_config_and_all_sources_exclude_each_other(
         (["segment-derivations", "stage03b"], cmd_segment_derivations),
         (["detect-compounds", "stage03c"], cmd_detect_compounds),
         (["segment-inflections", "stage03d"], cmd_segment_inflections),
-        (["morph-inventory", "stage04"], cmd_morph_inventory),
         (["run"], cmd_run),
     ],
 )

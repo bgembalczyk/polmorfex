@@ -53,13 +53,6 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
     "03b": ("derivational_segmentation",),
     "03c": ("compound_detection",),
     "03d": ("inflectional_segmentation",),
-    "04": (
-        "morph_inventory",
-        "morph_stats",
-        "manual_segmentations",
-        "parsed_parquet",
-        "nested_columns.py",
-    ),
 }
 
 # Derive ``CODE_GROUPS`` from the canonical ``STAGES`` so the manifest

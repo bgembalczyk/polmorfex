@@ -11,7 +11,6 @@ from polmorfex.core.morphology.constants import (
     POLISH_VOWELS,
     RESERVED,
     TEMPLATE,
-    ZERO_ENDING,
 )
 from polmorfex.core.morphology.functions import (
     canonical_word,
@@ -39,7 +38,6 @@ __all__ = [
     "POLISH_VOWELS",
     "RESERVED",
     "TEMPLATE",
-    "ZERO_ENDING",
     "SplitReason",
     "canonical_word",
     "clean",

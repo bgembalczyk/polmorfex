@@ -9,7 +9,6 @@ from polmorfex.core.paths import (
     COMPOUNDS_DIRNAME,
     DERIVATIONAL_SEG_DIRNAME,
     INFLECTIONAL_SEG_DIRNAME,
-    MORPH_INVENTORY_DIRNAME,
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
@@ -31,10 +30,6 @@ from polmorfex.pipeline.derivational_segmentation import (
 from polmorfex.pipeline.inflectional_segmentation import (
     InflectionalSegmentationOptions,
     segment_inflections,
-)
-from polmorfex.pipeline.morph_inventory import (
-    MorphInventoryOptions,
-    build_morph_inventory,
 )
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
@@ -81,7 +76,6 @@ class StagePaths:
     derivations_dir: Path
     compounds_dir: Path
     infl_seg_dir: Path
-    inventory_dir: Path
 
 
 def _stage_paths(stages_dir: Path) -> StagePaths:
@@ -96,7 +90,6 @@ def _stage_paths(stages_dir: Path) -> StagePaths:
         derivations_dir=stages_dir / DERIVATIONAL_SEG_DIRNAME,
         compounds_dir=stages_dir / COMPOUNDS_DIRNAME,
         infl_seg_dir=stages_dir / INFLECTIONAL_SEG_DIRNAME,
-        inventory_dir=stages_dir / MORPH_INVENTORY_DIRNAME,
     )
 
 
@@ -225,23 +218,6 @@ def _build_inflections(opts: PipelineOptions, paths: StagePaths) -> StageTask:
     )
 
 
-def _build_inventory(opts: PipelineOptions, paths: StagePaths) -> StageTask:
-    """Bind stage 04: build the morph inventory."""
-    return partial(
-        build_morph_inventory,
-        MorphInventoryOptions(
-            sources_dir=opts.sources_dir,
-            base_lemmas_dir=paths.base_lemmas_dir,
-            word_relations_dir=paths.relations_dir,
-            derivations_seg_dir=paths.derivations_dir,
-            compounds_dir=paths.compounds_dir,
-            inflections_seg_dir=paths.infl_seg_dir,
-            parsed_sources_dir=paths.parsed_sources_dir,
-            output_dir=paths.inventory_dir,
-        ),
-    )
-
-
 _BUILDERS: dict[str, StageBuilder] = {
     "00a": _build_raw_sources,
     "00b": _build_source_words,
@@ -252,7 +228,6 @@ _BUILDERS: dict[str, StageBuilder] = {
     "03b": _build_derivations,
     "03c": _build_compounds,
     "03d": _build_inflections,
-    "04": _build_inventory,
 }
 
 

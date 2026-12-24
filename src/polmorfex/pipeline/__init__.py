@@ -21,11 +21,6 @@ from polmorfex.pipeline.inflectional_segmentation import (
     InflectionalSegmentationResult,
     segment_inflections,
 )
-from polmorfex.pipeline.morph_inventory import (
-    MorphInventoryOptions,
-    MorphInventoryResult,
-    build_morph_inventory,
-)
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
     ParsedSourcesResult,
@@ -70,8 +65,6 @@ __all__ = [
     "DerivationalSegmentationResult",
     "InflectionalSegmentationOptions",
     "InflectionalSegmentationResult",
-    "MorphInventoryOptions",
-    "MorphInventoryResult",
     "ParsedSourcesOptions",
     "ParsedSourcesResult",
     "PipelineOptions",
@@ -85,7 +78,6 @@ __all__ = [
     "WordsResult",
     "binding_for",
     "bindings_with",
-    "build_morph_inventory",
     "build_word_relations",
     "collect_base_lemmas",
     "collect_words",

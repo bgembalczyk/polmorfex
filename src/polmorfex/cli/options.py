@@ -17,7 +17,6 @@ from polmorfex.core.paths import (
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_INFLECTIONAL_SEG_DIR,
-    DEFAULT_MORPH_INVENTORY_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_RAW_SOURCES_DIR,
     DEFAULT_SOURCE_WORDS_DIR,
@@ -37,7 +36,6 @@ type StageName = Literal[
     "03b",
     "03c",
     "03d",
-    "04",
     "00",
     "03",
 ]
@@ -266,41 +264,11 @@ class SegmentInflectionsArgs(SourcesDirArgs):
 
 @Parameter(name="*")
 @dataclass(frozen=True, kw_only=True)
-class MorphInventoryArgs(SourcesDirArgs):
-    """Options of Stage 04."""
-
-    base_lemmas_dir: Annotated[
-        Path,
-        Parameter(
-            name=["--base-lemmas-dir", "--stage03a-dir"],
-            help="Directory containing lemmas.tsv.",
-        ),
-    ] = DEFAULT_BASE_LEMMAS_DIR
-    word_relations_dir: WordRelationsDir = DEFAULT_WORD_RELATIONS_DIR
-    derivations_seg_dir: DerivationsDir = DEFAULT_DERIVATIONAL_SEG_DIR
-    compounds_dir: CompoundsDir = DEFAULT_COMPOUNDS_DIR
-    inflections_seg_dir: Annotated[
-        Path,
-        Parameter(
-            name=["--inflections-dir", "--stage03d-dir"],
-            help="Directory containing inflectional segmentation tables.",
-        ),
-    ] = DEFAULT_INFLECTIONAL_SEG_DIR
-    parsed_sources_dir: ParsedSourcesDir = DEFAULT_PARSED_SOURCES_DIR
-    without_manual_segmentations: Annotated[
-        bool,
-        Parameter(help="Do not read the manual boundaries of Stage 00b."),
-    ] = False
-    output_dir: OutputDir = DEFAULT_MORPH_INVENTORY_DIR
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
 class RunArgs(DataDirArgs):
     """Options of the whole-pipeline ``run`` command."""
 
     from_stage: StageName = "00"
-    to_stage: StageName = "04"
+    to_stage: StageName = "03d"
     stages_dir: Annotated[
         Path, Parameter(help="Root output directory for stage artifacts.")
     ] = DEFAULT_STAGES_DIR

@@ -18,7 +18,6 @@ from polmorfex.core.source_flags import (
     SourceFlag,
     select_sources,
     sources_with,
-    spec_of,
 )
 from polmorfex.pipeline.normalized_words import ADAPTERS, normalize_words
 from polmorfex.pipeline.polish_wfn import AFFIX_LISTS, read_affixes
@@ -118,8 +117,6 @@ def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
     ]
     with pytest.raises(SourceError, match=r"Unknown source ID.*nope"):
         select_sources(sources_dir, {"nope"})
-    with pytest.raises(SourceError, match="not in the registry"):
-        spec_of("mystery")
 
 
 def test_source_without_a_package_is_skipped_or_refused(

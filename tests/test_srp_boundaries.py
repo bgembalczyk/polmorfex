@@ -5,8 +5,6 @@ from polmorfex.pipeline.inflectional_segmentation import (
     classify_identity,
     classify_pair,
 )
-from polmorfex.pipeline.morph_inventory import merge_word_streams
-from polmorfex.pipeline.morph_stats import MorphPiece, WordRecord
 
 
 def test_classify_pair_without_io() -> None:
@@ -101,27 +99,3 @@ def test_classify_identity_without_io() -> None:
     )
     assert uninfl.kind == "uninflected"
     assert uninfl.pos == "R"
-
-
-def test_merge_word_streams_without_io() -> None:
-    """Stage 04 stream merging orders records without touching disk."""
-    rec_b = WordRecord(
-        word="b",
-        base_lemma="b",
-        pieces=(MorphPiece(morph="b", role="stem"),),
-        analysis_source="03d_uninflected",
-        is_citation=True,
-        pos="N",
-        source_mask=1,
-    )
-    rec_a = WordRecord(
-        word="a",
-        base_lemma="a",
-        pieces=(MorphPiece(morph="a", role="stem"),),
-        analysis_source="03d_uninflected",
-        is_citation=True,
-        pos="N",
-        source_mask=1,
-    )
-    merged = list(merge_word_streams([iter([rec_b]), iter([rec_a])]))
-    assert [r.word for r in merged] == ["a", "b"]

@@ -32,9 +32,6 @@ from polmorfex.core.paths import (
     DERIV_SEGMENTATION_FILES,
     IDENTITY_FORMS_FILENAME,
     INFLECTIONS_FILENAME,
-    PREFIX_SEGMENTATIONS_FILENAME,
-    PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
-    SUFFIX_SEGMENTATIONS_FILENAME,
 )
 from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
@@ -42,13 +39,6 @@ from polmorfex.core.source_flags import (
     mask_from_flags,
     public_source_mask,
 )
-from polmorfex.pipeline.morph_stats import (
-    DerivationalSplits,
-    MorphPiece,
-    TypedSpan,
-    clip_spans,
-)
-from polmorfex.pipeline.typed_segments import TypedSegmentRow
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Sequence
@@ -56,9 +46,7 @@ if TYPE_CHECKING:
 
     from polmorfex.core.types import Pair
     from polmorfex.pipeline.types import (
-        CompoundSplit,
         MaskedPair,
-        RichMeta,
         SlotKey,
         VerbBuckets,
     )
@@ -84,7 +72,6 @@ from polmorfex.pipeline.inflectional_segmentation.inflection_inputs import (
 from polmorfex.pipeline.inflectional_segmentation.named_tuples import (
     IdentityForms,
     TaggedPairs,
-    TaggedPairsWithMeta,
 )
 from polmorfex.pipeline.inflectional_segmentation.output_tables import (
     OutputTables,
@@ -122,47 +109,35 @@ def load_base_cuts(
 
 
 def load_identity_forms(word_relations_dir: Path) -> IdentityForms:
-    """Load POS, source masks, and rich meta of identity forms once."""
+    """Load POS and source masks of identity forms in one pass."""
     path = word_relations_dir / IDENTITY_FORMS_FILENAME
     if not path.is_file():
-        return IdentityForms({}, {}, {})
+        return IdentityForms({}, {})
     header = read_tsv_header(path)
-    header_set = set(header)
-    has_rich = {"nkjp1m_freq", "tags"} <= header_set
     csv_cols, flag_cols = source_columns(header)
-    rich_cols = ("nkjp1m_freq", "tags") if has_rich else ()
     columns = (
         "word",
         "pos",
-        *rich_cols,
         *(header[i] for i in csv_cols),
         *(header[i] for i, _ in flag_cols),
     )
     identity_pos: dict[str, str] = {}
     identity_sources: dict[tuple[str, ...], int] = {}
-    identity_rich: dict[str, RichMeta] = {}
-    rich_offset = len(rich_cols)
-    csv_end = rich_offset + len(csv_cols)
+    csv_count = len(csv_cols)
     for word, pos, *values in read_columns(path, columns):
         identity_pos[word] = pos
-        if has_rich:
-            freq = int(values[0]) if values[0] else 0
-            raw_tags = values[1]
-            tags = "" if not raw_tags or raw_tags == EMPTY_CELL else raw_tags
-            if freq or tags:
-                identity_rich[word] = (freq, tags)
         if csv_cols or flag_cols:
             key = (word,)
             mask = identity_sources.get(key, 0)
-            for value in values[rich_offset:csv_end]:
+            for value in values[:csv_count]:
                 mask |= mask_from_csv(value)
             for (_, bit), value in zip(
-                flag_cols, values[csv_end:], strict=True
+                flag_cols, values[csv_count:], strict=True
             ):
                 if value == "1":
                     mask |= bit
             identity_sources[key] = mask
-    return IdentityForms(identity_pos, identity_sources, identity_rich)
+    return IdentityForms(identity_pos, identity_sources)
 
 
 def load_identity_pos(word_relations_dir: Path) -> dict[str, str]:
@@ -186,54 +161,30 @@ def load_active_deriv_words(word_relations_dir: Path) -> set[str]:
     return words
 
 
-def load_tagged_pairs_with_meta(
-    path: Path,
-    *,
-    include_tags: bool = True,
-) -> TaggedPairsWithMeta:
-    """Load inflection pairs with sources, tags, and frequency meta."""
-    if not path.is_file():
-        return TaggedPairsWithMeta([], {}, {})
-    header = read_tsv_header(path)
-    header_set = set(header)
-    sources = tuple(
-        source for source in INFLECTION_SOURCES if source.column in header
-    )
-    flags = tuple(source.column for source in sources)
-    has_freq = "nkjp1m_freq" in header_set
-    has_tags = "tags" in header_set
-    extra: list[str] = []
-    if has_tags:
-        extra.append("tags")
-    if has_freq:
-        extra.append("nkjp1m_freq")
-    columns = ("word", "base_lemma", *extra, *flags)
-    pairs: list[MaskedPair] = []
-    tags_by_pair: dict[Pair, str] = {}
-    pair_meta: dict[Pair, RichMeta] = {}
-    flag_offset = len(extra)
-    for word, lemma, *tail in read_columns(path, columns):
-        mask = mask_from_flags(tail[flag_offset:], sources)
-        pairs.append((word, lemma, mask))
-        raw_tag = tail[0] if has_tags else ""
-        tag = "" if not raw_tag or raw_tag == EMPTY_CELL else raw_tag
-        freq_idx = 1 if has_tags else 0
-        freq = int(tail[freq_idx]) if has_freq and tail[freq_idx] else 0
-        if include_tags and tag:
-            tags_by_pair[word, lemma] = tag
-        if freq or tag:
-            pair_meta[word, lemma] = (freq, tag)
-    return TaggedPairsWithMeta(pairs, tags_by_pair, pair_meta)
-
-
 def load_tagged_pairs(
     path: Path,
     *,
     include_tags: bool = True,
 ) -> TaggedPairs:
     """Load inflection pairs with their sources and optional tags."""
-    loaded = load_tagged_pairs_with_meta(path, include_tags=include_tags)
-    return TaggedPairs(loaded.pairs, loaded.tags)
+    if not path.is_file():
+        return TaggedPairs([], {})
+    header = read_tsv_header(path)
+    sources = tuple(
+        source for source in INFLECTION_SOURCES if source.column in header
+    )
+    flags = tuple(source.column for source in sources)
+    tags = ("tags",) if include_tags and "tags" in header else ()
+    columns = ("word", "base_lemma", *tags, *flags)
+    pairs: list[MaskedPair] = []
+    tags_by_pair: dict[Pair, str] = {}
+    tag_offset = len(tags)
+    for word, lemma, *tail in read_columns(path, columns):
+        mask = mask_from_flags(tail[tag_offset:], sources)
+        pairs.append((word, lemma, mask))
+        if tags and tail[0] and tail[0] != EMPTY_CELL:
+            tags_by_pair[word, lemma] = tail[0]
+    return TaggedPairs(pairs, tags_by_pair)
 
 
 def collect_verb_buckets(
@@ -542,86 +493,6 @@ def render_propagated(
     return render_cuts(word, combined_cuts)
 
 
-def classify_propagated_source(
-    clipped: list[MorphPiece],
-    lemma: str,
-    compounds: set[str],
-) -> str:
-    """Return the analysis source label of a propagated stem split."""
-    if len(clipped) <= 1:
-        return "03d_inflection"
-    if lemma in compounds and any(
-        piece.role == "interfix" for piece in clipped
-    ):
-        return "03d_propagated_compound"
-    has_prefix = any(piece.role == "prefix" for piece in clipped)
-    has_suffix = any(piece.role == "suffix" for piece in clipped)
-    if has_prefix and has_suffix:
-        return "03d_propagated_prefix_suffix"
-    if has_prefix:
-        return "03d_propagated_prefix"
-    return "03d_propagated_suffix"
-
-
-def build_inflection_typed_row(
-    pair: Pair,
-    all_parts: tuple[str, str, str, str, tuple[str, ...]],
-    sources: int,
-    ctx: ProcessingContext,
-    *,
-    is_proper: bool,
-) -> TypedSegmentRow:
-    """Build a typed segment row passed from Stage 03d to Stage 04."""
-    word, lemma = pair
-    prefix, stem, separator, ending, clitics = all_parts
-    pieces: list[MorphPiece] = []
-    if prefix:
-        pieces.append(
-            MorphPiece(morph=prefix, role="prefix", origin="inflectional")
-        )
-    if is_proper:
-        pieces.append(MorphPiece(morph=stem, role="stem"))
-        analysis_source = "03d_proper_inflection"
-    else:
-        spans = ctx.lemma_spans.get(lemma)
-        if spans is not None:
-            clipped = clip_spans(stem, spans, propagated=True)
-            analysis_source = classify_propagated_source(
-                clipped, lemma, ctx.compounds
-            )
-            pieces.extend(clipped)
-        else:
-            pieces.append(MorphPiece(morph=stem, role="stem"))
-            analysis_source = "03d_inflection"
-    if separator:
-        pieces.append(MorphPiece(morph=separator, role="separator"))
-    if ending:
-        pieces.append(MorphPiece(morph=ending, role="ending"))
-    if clitics:
-        pieces.extend(MorphPiece(morph=c, role="clitic") for c in clitics)
-    is_citation = word == lemma
-    freq, tags = (
-        ctx.identity_rich.get(word, (0, ""))
-        if is_citation
-        else ctx.pair_meta.get(pair, (0, ""))
-    )
-    pos = "proper" if is_proper else ctx.identity_pos.get(lemma, "")
-    return TypedSegmentRow(
-        word=word,
-        base_lemma=lemma,
-        analysis_source=analysis_source,
-        is_citation=is_citation,
-        proper=is_proper,
-        pos=pos,
-        source_mask=sources,
-        nkjp1m_freq=freq,
-        tags=tags,
-        zero_ending=not ending,
-        has_infl_prefix=bool(prefix),
-        segments=tuple(pieces),
-    )
-
-
 def classify_pair(
     pair: Pair,
     rules: InflectionRules,
@@ -721,55 +592,6 @@ def rules_from_context(ctx: ProcessingContext) -> InflectionRules:
         verb_buckets=ctx.verb_buckets,
         base_cuts=ctx.base_cuts,
     )
-
-
-def load_lemma_spans(
-    derivations_seg_dir: Path,
-    compounds_dir: Path,
-) -> tuple[dict[str, tuple[TypedSpan, ...]], set[str]]:
-    """Load Stage 03b/03c typed lemma spans and compound words."""
-    prefix = (
-        read_key_value_map(
-            derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME,
-            "word",
-            "morphs",
-        )
-        if (derivations_seg_dir / PREFIX_SEGMENTATIONS_FILENAME).is_file()
-        else {}
-    )
-    suffix = (
-        read_key_value_map(
-            derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME,
-            "word",
-            "morphs",
-        )
-        if (derivations_seg_dir / SUFFIX_SEGMENTATIONS_FILENAME).is_file()
-        else {}
-    )
-    prefix_suffix = (
-        read_key_value_map(
-            derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME,
-            "word",
-            "morphs",
-        )
-        if (
-            derivations_seg_dir / PREFIX_SUFFIX_SEGMENTATIONS_FILENAME
-        ).is_file()
-        else {}
-    )
-    splits = DerivationalSplits(prefix, suffix, prefix_suffix)
-    comp_path = compounds_dir / COMPOUNDS_O_FILENAME
-    compounds: dict[str, CompoundSplit] = {}
-    if comp_path.is_file():
-        for word, before, chain, after in read_columns(
-            comp_path, ("word", "before", "chain", "after")
-        ):
-            compounds[word] = (before, chain, after)
-    segmented = set(prefix) | set(suffix) | set(prefix_suffix) | set(compounds)
-    spans = {
-        word: splits.build_lemma_spans(word, compounds) for word in segmented
-    }
-    return spans, set(compounds)
 
 
 def group_paradigms(pairs: Iterable[Pair]) -> dict[str, set[str]]:

@@ -33,32 +33,6 @@ type MaskedPair = tuple[str, str, int]
 # Inflection pairs mapped to their source masks.
 type PairMasks = dict[Pair, int]
 
-# Corpus evidence for a form or pair: frequency and tags.
-type RichMeta = tuple[int, str]
-
-
-# Manual segmentation types
-# A word to its morphs, the analysis that gave them, and whether a
-# public sample may show it.
-type Heuristic = dict[str, list[tuple[str, str, bool]]]
-
-
-# Morph inventory types
-type IdentityMeta = tuple[int, str, int, str]
-
-
-type InflMeta = tuple[int, int, str]
-
-
-# Morph stats types
-type ExampleKey = tuple[int, int, int, str, int]
-
-
-# Compound split types
-# A compound as the part before the chain, the stem/interfix chain,
-# and the part after it, read from the compounds table.
-type CompoundSplit = tuple[str, str, str]  # before, chain, after
-
 # A word mapped to its two-part derivational split (head, tail), as
 # kept in the Stage 03b prefix and suffix segmentation tables.
 type MorphSplits = dict[str, tuple[str, str]]

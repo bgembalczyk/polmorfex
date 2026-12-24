@@ -14,7 +14,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.inflectional_segmentation import (
         InflectionalSegmentationResult,
     )
-    from polmorfex.pipeline.morph_inventory import MorphInventoryResult
     from polmorfex.pipeline.parsed_sources import ParsedSourcesResult
     from polmorfex.pipeline.runner.protocols import StageResult
     from polmorfex.pipeline.word_relations import WordRelationsResult
@@ -62,8 +61,3 @@ class PipelineResult:
     def inflections(self) -> InflectionalSegmentationResult:
         """Return the result of Stage 03d."""
         return cast("InflectionalSegmentationResult", self.stages["03d"])
-
-    @property
-    def morph_inventory(self) -> MorphInventoryResult:
-        """Return the result of Stage 04."""
-        return cast("MorphInventoryResult", self.stages["04"])

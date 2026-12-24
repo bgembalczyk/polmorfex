@@ -10,7 +10,6 @@ from polmorfex.core.source_flags.constants import (
     FULL_NAMES,
     MASK_BY_NAME,
     PUBLIC_LICENSES,
-    SHORT_NAMES,
     SOURCES,
     SPECS_BY_ID,
 )
@@ -26,7 +25,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.source_flags.enums import Capability, SourceFlag
-    from polmorfex.core.source_flags.source_spec import SourceSpec
     from polmorfex.sources import SourceManifest
 
 
@@ -38,11 +36,6 @@ def source_names(mask: int) -> list[str]:
 def format_sources(mask: int) -> str:
     """Format ``mask`` as the value of a ``sources`` column."""
     return FULL_NAMES[mask]
-
-
-def format_short_sources(mask: int) -> str:
-    """Format ``mask`` with short names and ``-`` for none."""
-    return SHORT_NAMES[mask]
 
 
 def flag_columns(sources: tuple[SourceFlag, ...]) -> list[str]:
@@ -113,15 +106,6 @@ def sources_with(capability: Capability) -> frozenset[str]:
     return frozenset(
         spec.source_id for spec in SOURCES if capability in spec.capabilities
     )
-
-
-def spec_of(source_id: str) -> SourceSpec:
-    """Return the registry entry of ``source_id``."""
-    try:
-        return SPECS_BY_ID[source_id]
-    except KeyError as exc:
-        msg = f"Unsupported source '{source_id}': not in the registry"
-        raise SourceError(msg) from exc
 
 
 def require_supported(source_ids: Iterable[str]) -> None:

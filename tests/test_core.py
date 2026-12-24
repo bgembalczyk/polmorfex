@@ -36,7 +36,6 @@ from polmorfex.core.source_flags import (
     INFLECTION_SOURCES,
     LEMMA_SOURCES,
     SourceFlag,
-    format_short_sources,
     format_sources,
     mask_from_csv,
     mask_from_flags,
@@ -116,9 +115,7 @@ def test_source_flags_formatting_and_parsing() -> None:
         | SourceFlag.NKJP1M
     )
     assert format_sources(mask) == "nkjp1m,sgjp,unisegments_metamorphosis"
-    assert format_short_sources(mask) == "metamorphosis,nkjp1m,sgjp"
     assert format_sources(0) == ""
-    assert format_short_sources(0) == "-"
     assert mask_from_csv("metamorphosis, sgjp") == (
         SourceFlag.UNISEGMENTS_METAMORPHOSIS | SourceFlag.SGJP
     )

@@ -11,7 +11,6 @@ from polmorfex.cli.options import (
     ConfigSelection,
     DataDirArgs,
     DetectCompoundsArgs,
-    MorphInventoryArgs,
     NormalizeSourcesArgs,
     RawSourcesArgs,
     RunArgs,
@@ -28,13 +27,11 @@ from polmorfex.pipeline import (
     CompoundDetectionOptions,
     DerivationalSegmentationOptions,
     InflectionalSegmentationOptions,
-    MorphInventoryOptions,
     ParsedSourcesOptions,
     PipelineOptions,
     RawSourcesOptions,
     WordRelationsOptions,
     WordsOptions,
-    build_morph_inventory,
     build_word_relations,
     collect_base_lemmas,
     collect_words,
@@ -347,38 +344,6 @@ def cmd_segment_inflections(
         f"{result.removed_urls_path}\n"
         f"  linguistic:   {result.linguistic} -> {result.alternations_path}\n"
         f"  -> {result.segmentations_path}\n"
-        f"Summary -> {result.summary_path}\n"
-    )
-
-
-def cmd_morph_inventory(args: MorphInventoryArgs | None = None) -> None:
-    """Run Stage 04: build the morph inventory."""
-    args = args or MorphInventoryArgs()
-    result = build_morph_inventory(
-        MorphInventoryOptions(
-            sources_dir=args.sources_dir,
-            base_lemmas_dir=args.base_lemmas_dir,
-            word_relations_dir=args.word_relations_dir,
-            derivations_seg_dir=args.derivations_seg_dir,
-            compounds_dir=args.compounds_dir,
-            inflections_seg_dir=args.inflections_seg_dir,
-            parsed_sources_dir=None
-            if args.without_manual_segmentations
-            else args.parsed_sources_dir,
-            output_dir=args.output_dir,
-        )
-    )
-    sys.stdout.write(
-        f"morph-inventory complete in {result.elapsed_seconds:.2f}s:\n"
-        f"  word_morphs: {result.word_rows} rows "
-        f"({result.unique_words} unique words, "
-        f"{result.dual_analysis_words} dual-analysis) -> "
-        f"{result.word_morphs_path}\n"
-        f"  morphs:      prefixes={result.prefixes}, "
-        f"suffixes={result.suffixes}, interfixes={result.interfixes}, "
-        f"separators={result.separators}, clitics={result.clitics}, "
-        f"endings={result.endings}, stems={result.stems}, "
-        f"multi_role={result.multi_role_morphs}\n"
         f"Summary -> {result.summary_path}\n"
     )
 

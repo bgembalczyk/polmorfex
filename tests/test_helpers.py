@@ -44,20 +44,17 @@ from polmorfex.core.io import (
     dump_yaml,
 )
 from polmorfex.core.io.functions import open_tsv
-from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
+from polmorfex.core.morphology import canonical_word
 from polmorfex.core.paths import (
-    MORPH_INVENTORY_DIRNAME,
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
 )
 from polmorfex.core.source_flags import (
+    SPECS_BY_ID,
     Capability,
     SourceFlag,
     public_source_ids,
-    spec_of,
 )
-from polmorfex.pipeline import MorphInventoryOptions, build_morph_inventory
-from polmorfex.pipeline.manual_segmentations import Annotation
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
     parse_sources,
@@ -114,7 +111,7 @@ def data_kinds(source_ids: Iterable[str]) -> dict[str, list[str]]:
         capability.value: [
             source_id
             for source_id in chosen
-            if capability in spec_of(source_id).capabilities
+            if capability in SPECS_BY_ID[source_id].capabilities
         ]
         for capability in Capability
     }
@@ -287,12 +284,11 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
 
 def collect_00c_facts(
     parsed_dir: Path,
-) -> tuple[set[str], Counter[str], set[str], set[str]]:
+) -> tuple[set[str], Counter[str], set[str]]:
     """Collect the Stage 00c facts checked by the contracts."""
     known_sources: set[str] = set()
     nkjp_freq: Counter[str] = Counter()
     sgjp_homonyms: set[str] = set()
-    manual_words: set[str] = set()
     for source_id, reader in parsed_word_inputs(parsed_dir, workers=1):
         known_sources.add(source_id)
         for entry in reader():
@@ -300,9 +296,7 @@ def collect_00c_facts(
                 nkjp_freq[entry.form.lower()] += 1
             if source_id == "sgjp" and entry.homonym:
                 sgjp_homonyms.add(entry.homonym)
-            if source_id == "unisegments_metamorphosis" and entry.segmentation:
-                manual_words.add(entry.form.lower())
-    return known_sources, nkjp_freq, sgjp_homonyms, manual_words
+    return known_sources, nkjp_freq, sgjp_homonyms
 
 
 def assert_relations_contract(rel_dir: Path, known_sources: set[str]) -> None:
@@ -316,53 +310,21 @@ def assert_relations_contract(rel_dir: Path, known_sources: set[str]) -> None:
     assert read_tsv(rel_dir / "derivations.tsv")
 
 
-def assert_morph_and_public_contract(
+def assert_public_contract(
     sources_dir: Path,
     stages_dir: Path,
     known_sources: set[str],
-    manual_words_00c: set[str],
 ) -> None:
-    """Check the morph and public-source contracts."""
-    morph_dir = stages_dir / MORPH_INVENTORY_DIRNAME
-    manual_rows = read_tsv(morph_dir / "manual_segmentations.tsv")
-    assert manual_words_00c <= {
-        word_row["word"].lower() for word_row in manual_rows
-    }
-
-    word_morphs = read_tsv(morph_dir / "word_morphs.tsv")
-    assert word_morphs
-    for morph_row in word_morphs:
-        assert (
-            morph_row["morphs"].replace(MORPH_SEPARATOR, "")
-            == morph_row["word"]
-        )
-    summary_04 = load_yaml_mapping(
-        (morph_dir / "SUMMARY.yaml").read_text(encoding="utf-8")
-    )
-    assert summary_04["integrity"].get("surface_differs_from_word") is None
-
+    """Check the public-source contract of the samples."""
     closed_ids = known_sources - public_source_ids(sources_dir)
     for dirname in (
         WORDS_DIRNAME,
         WORD_RELATIONS_DIRNAME,
-        MORPH_INVENTORY_DIRNAME,
     ):
         for sample in (stages_dir / dirname).glob("sample_*.tsv"):
             content = sample.read_text(encoding="utf-8")
             for closed in closed_ids:
                 assert closed not in content
-
-
-INFLECTIONS = "inflection_segmentations.tsv"
-RELATIONS = "inflections.tsv"
-
-
-def integrity(opts: MorphInventoryOptions) -> dict[str, dict[str, object]]:
-    """Build Stage 04 and return the integrity part of its summary."""
-    result = build_morph_inventory(opts)
-    summary = load_yaml_mapping(result.summary_path.read_text("utf-8"))
-    found: dict[str, dict[str, object]] = summary["integrity"]
-    return found
 
 
 def edit(path: Path, change: Callable[[list[str]], list[str]]) -> None:
@@ -800,7 +762,7 @@ CANARY_BASE = "kot"
 CANARY_CUT = f"{CANARY_BASE}+ek"
 
 
-def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
+def run_with_closed_link(root: Path) -> Path:
     """Run the pipeline on a word whose cut only WFN knows."""
     sources_dir, downloads = create_fixture_sources(root / "data")
     sgjp = downloads / "lexical" / "sgjp" / "sgjp-20261115.tab"
@@ -818,23 +780,6 @@ def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
             f"3\t{CANARY_BASE}\t{CANARY_BASE}\t\t\n"
             f"4\t{CANARY_WORD}\t{CANARY_WORD}\t\t3\n",
         )
-    useg = (
-        sources_dir
-        / "lexical"
-        / "unisegments_metamorphosis"
-        / "pol-Metamorphosis.useg"
-    )
-    useg.write_text(
-        useg.read_text(encoding="utf-8")
-        + (
-            ""
-            if not manual
-            else f"{CANARY_WORD}\t{CANARY_WORD}\tNOUN\tkot + ek\t"
-            '{"annot_name": "x", "segmentation": '
-            '[{"span": [0, 1, 2]}, {"span": [3, 4]}]}\n'
-        ),
-        encoding="utf-8",
-    )
     stages = root / "stages"
     run_pipeline(
         PipelineOptions(
@@ -845,18 +790,6 @@ def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
         )
     )
     return stages
-
-
-def heuristic_of(path: Path) -> str:
-    """Return the heuristic cell of the canary row of a manual table."""
-    lines = path.read_text("utf-8").splitlines()
-    header = lines[0].split("\t")
-    (canary_row,) = (
-        dict(zip(header, line.split("\t"), strict=True))
-        for line in lines[1:]
-        if line.startswith(f"{CANARY_WORD}\t")
-    )
-    return canary_row["heuristic"]
 
 
 # (word, parent node) in node order; the node id is the list index.
@@ -942,282 +875,6 @@ def full_entry() -> Entry:
 def write_test_tsv(path: Path, header: str, rows: list[str]) -> None:
     """Write a TSV with a tab-separated ``header``."""
     write_tsv(path, header.split("\t"), rows)
-
-
-def read_by_key(
-    path: Path,
-    key_cols: int = 1,
-) -> dict[tuple[str, ...], dict[str, str]]:
-    """Read a table as rows keyed by its first ``key_cols`` columns."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    header = lines[0].split("\t")
-    result: dict[tuple[str, ...], dict[str, str]] = {}
-    for line in lines[1:]:
-        cols = line.split("\t")
-        key = tuple(cols[:key_cols])
-        result[key] = dict(zip(header, cols, strict=True))
-    return result
-
-
-def setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
-    """Write the fixture stage outputs; return the options."""
-    s1 = tmp_path / "01"
-    s2 = tmp_path / "02"
-    s3a = tmp_path / "03b"
-    s3b = tmp_path / "03c"
-    s3c = tmp_path / "03d"
-    out = tmp_path / "04"
-
-    write_test_tsv(
-        s1 / "lemmas.tsv",
-        "lemma\tin_morphynet\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count",
-        [
-            "abak\t0\t0\t1\t1\t0\t2",
-            "abaka\t0\t0\t1\t1\t0\t2",
-            "aczkolwiek\t0\t0\t1\t1\t1\t3",
-            "anarchokapitalizm\t1\t0\t1\t1\t0\t3",
-            "antybiga\t1\t0\t0\t0\t0\t1",
-            "bez\t0\t0\t1\t1\t1\t3",
-            "bezdomny\t1\t0\t1\t1\t1\t4",
-            "bezczynność\t1\t0\t1\t1\t1\t4",
-            "domowy\t1\t0\t1\t1\t1\t4",
-            "nie\t0\t0\t1\t1\t1\t3",
-            "o\t0\t0\t1\t1\t1\t3",
-            "słownik\t1\t0\t1\t1\t1\t4",
-            "szybki\t0\t0\t1\t1\t1\t3",
-            "szybko\t0\t0\t1\t1\t1\t3",
-        ],
-    )
-    write_test_tsv(
-        s2 / "inflections.tsv",
-        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
-        [
-            "abak\tabaka\t0\t1\t1\t0\t2\t0\tsubst:pl:gen:f",
-            "abs-em\tabs\t0\t1\t1\t1\t3\t3\tsubst:sg:inst:m3",
-            (
-                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2\t0\t"
-                "subst:sg:gen:m3"
-            ),
-            "bezczynności\tbezczynność\t0\t1\t1\t1\t3\t7\tsubst:sg:gen:f",
-            "czytałabym\tczytać\t0\t1\t1\t1\t3\t42\tcond:sg:f:imperf:pri",
-            "domowego\tdomowy\t0\t1\t1\t1\t3\t12\tadj:sg:gen:m1:pos",
-            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t3\t2\tadj:sg:gen:m1:pos",
-            "słownikami\tsłownik\t0\t1\t1\t1\t3\t5\tsubst:pl:inst:m3",
-        ],
-    )
-    write_test_tsv(
-        s2 / "proper_name_inflections.tsv",
-        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
-        [
-            "warszawy\twarszawa\t0\t1\t1\t1\t3\t19\tsubst:sg:gen:f",
-        ],
-    )
-    write_test_tsv(
-        s2 / "identity_forms.tsv",
-        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
-        "source_count\tpos\tnkjp1m_freq\ttags",
-        [
-            "abak\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "abaka\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:f",
-            "abs\t0\t1\t1\t1\t3\tN\t1\tsubst:sg:nom:m3",
-            "aczkolwiek\t0\t1\t1\t1\t3\t\t9\tconj",
-            "anarchokapitalizm\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "bezczynność\t0\t1\t1\t1\t3\tN\t4\tsubst:sg:nom:f",
-            "bezdomny\t0\t1\t1\t1\t3\tJ\t6\tadj:sg:nom:m1:pos",
-            "czytać\t0\t1\t1\t1\t3\tV\t11\tinf:imperf",
-            "domowy\t0\t1\t1\t1\t3\tJ\t8\tadj:sg:nom:m1:pos",
-            "niebezdomnie\t0\t1\t1\t0\t2\tR\t0\tadv:pos",
-            "słownik\t0\t1\t1\t1\t3\tN\t10\tsubst:sg:nom:m3",
-            "szybko\t0\t1\t1\t1\t3\tR\t25\tadv:pos",
-            "warszawa\t0\t1\t1\t1\t3\tproper\t30\tsubst:sg:nom:f",
-        ],
-    )
-    write_test_tsv(
-        s2 / "derivations.tsv",
-        "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
-        "target_pos\tsources",
-        [
-            "anarchokapitalizm\tanarchokapital\tizm\tsuffix\tN\tN\tmorphynet",
-            "antybiga\tbiga\tanty\tprefix\tN\tN\tmorphynet",
-            "bezczynność\tczynność\tbez\tprefix\tN\tN\tmorphynet",
-            "bezczynność\tbezczynny\tość\tsuffix\tJ\tN\tmorphynet",
-            "bezdomny\tdomny\tbez\tprefix\tJ\tJ\tmorphynet",
-            "domowy\tdom\towy\tsuffix\tN\tJ\tmorphynet",
-            "słownik\tsłowo\tnik\tsuffix\tN\tN\tmorphynet",
-        ],
-    )
-    write_test_tsv(
-        s2 / "ambiguous.tsv",
-        "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
-        "target_pos\tinflection_sources\tderivation_sources",
-        [
-            "kociak\tkot\tak\tsuffix\tN\tN\tsgjp\tmorphynet",
-        ],
-    )
-    write_test_tsv(
-        s3a / "prefix_segmentations.tsv",
-        "word\tmorphs\tsources",
-        [
-            "antybiga\tanty+biga\tsgjp",
-            "bezdomny\tbez+domny\tsgjp",
-        ],
-    )
-    write_test_tsv(
-        s3a / "suffix_segmentations.tsv",
-        "word\tmorphs\tsources",
-        [
-            "anarchokapitalizm\tanarchokapital+izm\tsgjp",
-            "domowy\tdom+owy\tsgjp",
-            "kociak\tkoci+ak\tsgjp",
-            "słownik\tsłow+nik\tsgjp",
-        ],
-    )
-    write_test_tsv(
-        s3a / "prefix_suffix_segmentations.tsv",
-        "word\tmorphs\tsources",
-        [
-            "bezczynność\tbez+czynn+ość\tsgjp",
-        ],
-    )
-    write_test_tsv(
-        s3a / "no_cut.tsv",
-        "word\tsources",
-        ["abdruk\tsgjp"],
-    )
-    write_test_tsv(
-        s3b / "compounds_o.tsv",
-        "word\tbefore\tchain\tafter\tstems\tsources",
-        [
-            "anarchokapitalizm\t\tanarch+o+kapitalizm\t\t2\tsgjp",
-            "autostop\t\taut+o+stop\t\t2\tsgjp",
-        ],
-    )
-    write_test_tsv(
-        s3c / "inflection_segmentations.tsv",
-        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
-        [
-            "abak\tabak\t\tabak\t\t\t\tabak",
-            "abak\tabaka\t\tabak\t\t\t\tabak",
-            "abs-em\tabs\t\tabs\t-\tem\t\tabs+-+em",
-            (
-                "anarchokapitalizmu\tanarchokapitalizm\t\t"
-                "anarchokapitalizm\t\tu\t\tanarchokapitalizm+u"
-            ),
-            "bezczynności\tbezczynność\t\tbezczynnośc\t\ti\t\tbezczynnośc+i",
-            "czytałabym\tczytać\t\tczyt\t\tała\tby+m\tczyt+ała+by+m",
-            "domowego\tdomowy\t\tdomow\t\tego\t\tdomow+ego",
-            (
-                "niebezdomnego\tbezdomny\tnie\tbezdomn\t\tego\t\tnie+bezdomn+ego"
-            ),
-            "słownikami\tsłownik\t\tsłownik\t\tami\t\tsłownik+ami",
-        ],
-    )
-    write_test_tsv(
-        s3c / "proper_inflection_segmentations.tsv",
-        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
-        [
-            "warszawa\twarszawa\t\twarszaw\t\ta\t\twarszaw+a",
-            "warszawy\twarszawa\t\twarszaw\t\ty\t\twarszaw+y",
-        ],
-    )
-    write_test_tsv(
-        s3c / "adverb_segmentations.tsv",
-        "word\tbase_adj\tprefix\tstem\tsuffix\tmorphs\tpropagated_morphs",
-        [
-            (
-                "niebezdomnie\tbezdomny\tnie\tbezdomn\tie\t"
-                "nie+bezdomn+ie\tnie+bez+domn+ie"
-            ),
-            "szybko\tszybki\t\tszybk\to\tszybk+o\tszybk+o",
-        ],
-    )
-    write_test_tsv(
-        s3c / "uninflected_words.tsv",
-        "word\tpos",
-        ["aczkolwiek\t-"],
-    )
-    return MorphInventoryOptions(
-        base_lemmas_dir=s1,
-        word_relations_dir=s2,
-        derivations_seg_dir=s3a,
-        compounds_dir=s3b,
-        inflections_seg_dir=s3c,
-        output_dir=out,
-        word_sample_modulus=1,
-        stem_sample_modulus=1,
-    )
-
-
-SOURCE = "unisegments_metamorphosis"
-TOLERANCE = 100
-
-
-def record(
-    form: str,
-    lemma: str,
-    text: str,
-    groups: list[list[int]] | None,
-) -> list[Entry]:
-    """Build the Stage 00c rows of a manual record, one for a lemma."""
-    morphs = tuple(
-        Morph(
-            "".join(form[i] for i in group), group[0], group[-1] + 1
-        )._replace(span=tuple(group))
-        for group in groups or []
-    )
-    return [
-        Entry(
-            form,
-            lemma,
-            segmentation=text.replace(" ", ""),
-            inflection=((lemma,), 2, ""),
-            analyses=(
-                Analysis(
-                    lemma, pos="NOUN", features=(Feature("Case", "Nom"),)
-                ),
-            ),
-            morphs=morphs,
-        )
-    ]
-
-
-def annotation(
-    word: str,
-    lemma: str,
-    segments: tuple[str, ...],
-    reason: str = "",
-) -> Annotation:
-    """Build an ``Annotation`` of the fixture source."""
-    start = 0
-    found = []
-    for morph in segments:
-        found.append(((start, start + len(morph)),))
-        start += len(morph)
-    return Annotation(
-        SOURCE,
-        word,
-        (lemma,),
-        "NOUN",
-        "manual",
-        "tester",
-        "-",
-        segments,
-        tuple(found),
-        (),
-        reason,
-    )
-
-
-def read_rows(path: Path) -> list[dict[str, str]]:
-    """Read a TSV table as rows keyed by column name."""
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
-
-
-THREE = 3
 
 
 def read_single_table(path: Path) -> dict[str, list[str]]:
@@ -1797,7 +1454,7 @@ def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
             downloads_dir=downloads_dir,
             stages_dir=stages_dir,
             from_stage="00a",
-            to_stage="04",
+            to_stage="03d",
             workers=1,
             source_ids=None,
         )
