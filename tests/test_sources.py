@@ -4,14 +4,12 @@ import hashlib
 import io
 import json
 import shutil
-from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 import msgspec
 import pytest
 
-from polmorfex.core.source_flags import SPECS_BY_ID, public_source_ids
 from polmorfex.sources import (
     SourceError,
     SyncResult,
@@ -359,18 +357,6 @@ def test_find_manifest_rejects_id_present_in_two_groups(
 
     with pytest.raises(SourceError, match="found 2"):
         find_manifest(tmp_path, "demo")
-
-
-def test_public_samples_honor_the_source_sampling_policy(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """A source can opt out of samples despite an open license."""
-    assert {"sgjp", "plwordnet"} <= public_source_ids(SOURCES_DIR)
-    spec = replace(SPECS_BY_ID["sgjp"], sampled=False)
-    monkeypatch.setitem(SPECS_BY_ID, "sgjp", spec)
-    public = public_source_ids(SOURCES_DIR)
-    assert "sgjp" not in public
-    assert "plwordnet" in public
 
 
 def write_manifest_text(tmp_path: Path, files: str) -> Path:

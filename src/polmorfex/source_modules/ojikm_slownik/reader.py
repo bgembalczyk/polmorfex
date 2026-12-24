@@ -2,7 +2,9 @@
 
 from typing import ClassVar
 
-from polmorfex.readers.base import SlangDictionaryReader
+from polmorfex.source_modules._families.slang_dictionaries.reader import (
+    SlangDictionaryReader,
+)
 
 
 class OjikmSlownikReader(SlangDictionaryReader):

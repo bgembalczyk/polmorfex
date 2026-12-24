@@ -17,11 +17,9 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.pipeline.word_extraction import (
-    RawSource,
-    extract_words,
     read_raw_records,
 )
-from polmorfex.pipeline.word_extraction.native import token_words
+from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
 from tests.test_helpers import (
@@ -43,7 +41,7 @@ def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(
         SOURCE_READERS,
         "demo",
-        partial(token_words, field="sentence", json_cells=True),
+        partial(native_words, fields=("sentence",)),
     )
     monkeypatch.setitem(READERS_BY_ID, "demo", SimpleNamespace(files=()))
 
@@ -84,40 +82,6 @@ def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
     assert copied == original
     assert [row.cells["label"] for row in copied] == ["4", "null", ""]
     assert (directory / "demo" / "sample_records.tsv").is_file()
-
-
-def test_words_are_found_from_the_copied_table(tmp_path: Path) -> None:
-    """Stage 00c extracts the tokens of the text with their spans."""
-    directory = export(
-        tmp_path, [{"label": 4, "sentence": SENTENCE, "dataset": "demo"}]
-    )
-    summary = load_yaml_mapping(
-        (directory / "SUMMARY.yaml").read_text("utf-8")
-    )
-    scratch = tmp_path / "scratch"
-    scratch.mkdir()
-    table = extract_words(
-        RawSource(directory, "demo", summary["tables"]["demo"]), scratch
-    )
-    header, *lines = table.read_text(encoding="utf-8").splitlines()
-    rows = [
-        dict(zip(header.split("\t"), line.split("\t"), strict=True))
-        for line in lines
-    ]
-    assert [row["word"] for row in rows] == [
-        "Kot",
-        ",",
-        "@Konto",
-        "Foo-bar",
-        ".",
-    ]
-    assert all(
-        row["label"] == "4" and row["source_row"] == "1" for row in rows
-    )
-    assert all(
-        SENTENCE[int(row["start"]) : int(row["end"])] == row["word"]
-        for row in rows
-    )
 
 
 def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:

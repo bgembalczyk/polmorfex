@@ -6,6 +6,13 @@
 Punkty otwartych zadań o KORBA (klasa `KorbaArchaicSplit`, stałe
 `KORBA_*`, czytnik, ekstraktor, adapter) nie dotyczą `master`.
 
+2026-12-24: z `master` usunięto resztę kodu potrzebnego tylko źródłom
+z gałęzi `source/*`. Wspólny kod mają gałęzie w
+`source_modules/_families/{token_corpora,slang_dictionaries}/`, kod
+jednego źródła w jego pakiecie, a haki rdzenia (`PARTITIONS`,
+`TEXT_EXPORTERS`, `PARAGRAPH_ONLY`, `SourceSpec.sampled`, licencja
+`GPL-3.0-only`) przywraca gałąź przez revert commita usuwającego.
+
 ### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
 
 - [x] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz
@@ -2525,19 +2532,16 @@ ale nie usunął starych funkcji.
   | `morfeusz` | `morfeusz/adapter.py` | SGJP, PoliMorf |
   | `kaikki` | `kaikki/adapter.py` | Kaikki EN i PL |
   | `affixes`, `listed` | `wiktionary_affixes/adapter.py` | dwie listy afiksów |
-  | `slang` | `slang_dictionaries/adapter.py` | `ojikm_slownik` |
-  | `token` | `token_corpora/adapter.py` | tylko gałęzie `source/*` |
 
   `listed` służy tylko `affixes`, więc idzie razem z nią.
-- `slang` ma na `master` jednego użytkownika, ale trafia do rodziny, bo
-  SRC-22 wskazuje ją jako wspólną ze źródłem `slangu_pl` z gałęzi.
-- Katalog `_families/` jeszcze nie istnieje. `source_modules/__init__.py`
+- `slang` i `token` są już na gałęziach `source/*` w `_families/`
+  (2026-12-24).
+- Katalog `_families/` na `master` jeszcze nie istnieje. `source_modules/__init__.py`
   pomija nazwy zaczynające się od `_`, więc nie wymaga zmian.
 - Parametr `reader` funkcji `kaikki` typować jako `type[KaikkiReader]`
   z `readers/lexical` zamiast dwóch klas z pakietów źródeł, żeby rodzina
   od nich nie zależała.
 - Po przeniesieniu `adapters.py` jest pusty, więc go usunąć.
-  Przeniesienie `token` użytkownik zlecił osobno (2026-12-23).
 - Zaktualizować importy w pakietach źródeł i `test_rich_sources.py`,
   bez reeksportów.
 - Gałęzie `source/*` importują te funkcje z `adapters.py`; przy
@@ -2842,7 +2846,8 @@ Polecenia użytkownika 2026-12-24 dla modułów `pipeline/raw_sources/`:
 - [ ] Dodać testy trzech ścieżek, których dziś nie pokrywa żaden:
   eksport Parquet, akapity JSON (`PARAGRAPH_ONLY`, gałąź
   `source/psychatog_mtg_slang`) i eksporter z `TEXT_EXPORTERS`
-  (gałąź `source/mtg_sociolect_wojcik`). Po celowym zepsuciu
+  (gałąź `source/mtg_sociolect_wojcik`). Od 2026-12-24 oba haki są
+  tylko na tych gałęziach i tam należą ich testy. Po celowym zepsuciu
   wszystkich trzech nadal przeszło 557 testów.
 - Usunąć eksporty starych nazw, bez aliasów.
 - `tables.py` rośnie przy tym z 72 do ok. 420 linii i obejmuje cały
@@ -3802,12 +3807,12 @@ wyłączonych, które są na branchach:
 | `MTG_ENTRY`, `MTG_METADATA` | `mtg_sociolect_wojcik` | `source/mtg_sociolect_wojcik` |
 | `wordpress_tokens` | `psychatog_mtg_slang` | `source/psychatog_mtg_slang` |
 
-- [ ] Na branchach źródeł przenieść ten kod do pakietu źródła
+- [x] Na branchach źródeł przenieść ten kod do pakietu źródła
   (`source_modules/mtg_sociolect_wojcik/constants.py`,
   `source_modules/psychatog_mtg_slang/functions.py`) i poprawić importy
   w `reader.py`, `adapter.py`, `raw_export.py` i `extractor.py`. Commit
   na każdym z dwóch branchy, bez pushu.
-- [ ] Na `master` usunąć cały pakiet `readers/texts/` (także
+- [x] Na `master` usunąć cały pakiet `readers/texts/` (także
   `functions.py`, martwy tak samo jak stałe) oraz eksport `MTG_ENTRY`
   z `readers/__init__.py`.
 - Cel: ponowne włączenie źródła (SRC-00) nie może wymagać kodu
@@ -3816,8 +3821,8 @@ wyłączonych, które są na branchach:
   `readers/texts/`.
 - Pozostałe branche `source/*` też mają kopie obu pakietów (powstały
   później z `master`). Nie są branchami tych źródeł — nie zmieniać.
-- `tokens`, `TOKEN` i `NOT_TEXT` z `readers/base` zostają dla pakietów
-  źródłowych.
+- `tokens` i wyrażenia tokenów są na gałęziach w
+  `_families/token_corpora/` (2026-12-24).
 - Punkt inspekcji PyCharm o zbędnych ucieczkach wskazuje
   `readers/texts/constants.py` l. 6; po usunięciu pominąć go na `master`.
 - Weryfikacja: `uv run ruff check src tests`,
@@ -3863,13 +3868,13 @@ Polecenie użytkownika 2026-12-24.
 Polecenie użytkownika 2026-12-24: najpierw dla `obserwatorium_uw`, potem
 rozszerzone na wszystkie pakiety w `source_modules/`.
 
-14 pakietów wykonuje rejestracje wprost w `__init__.py`:
+13 pakietów wykonuje rejestracje wprost w `__init__.py`:
 
 | Pakiet | `register(...)` | Pakiet | `register(...)` |
 | --- | ---: | --- | ---: |
 | `kaikki_enwiktionary` | 29 | `unisegments_metamorphosis` | 9 + 1 |
 | `kaikki_plwiktionary` | 25 | | |
-| `obserwatorium_uw` | 17 | `ojikm_slownik`, `sgjp` | 7 |
+| `obserwatorium_uw` | 17 | `sgjp` | 7 |
 | `nkjp1m` | 14 + 1 | `polimorf`, `polish_wfn` | 6 |
 | `ccpl`, `plwordnet` | 11 | `morphynet` | 5 |
 | `wiktionary_suffixes` | 10 | `wiktionary_prefixes` | 9 |
@@ -3912,19 +3917,6 @@ i `ARCHIVE_MEMBER_PARSERS`.
   `test_source_registry.py`, `tests/source_modules/` i `test_golden.py`;
   zawartość rejestrów przed i po ma być taka sama.
 
-### REF-388 — `OJIKM_SLOWNIK_API` do `constants.py`
-
-Polecenie użytkownika 2026-12-24.
-
-- [ ] Przenieść `OJIKM_SLOWNIK_API` z
-  `source_modules/ojikm_slownik/fetcher.py` do nowego
-  `source_modules/ojikm_slownik/constants.py` (z `__all__`, REF-298)
-  i importować ją w `fetcher.py`. Wartość bez zmian.
-- Powiązane: REF-387 (`registrations.py` w tym samym pakiecie), SRC-22.
-- Weryfikacja: `uv run ruff check src tests`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`.
-
 ### REF-389 — `WFN_RAW_COLUMNS` do `constants.py`
 
 Polecenie użytkownika 2026-12-24.
@@ -3953,16 +3945,16 @@ użytkowników.
 - [x] Przenieść `EXAMPLES_HEADING_RE` do
   `source_modules/ojikm_slownik/constants.py` (z `__all__`, REF-298)
   i poprawić import w `fetcher.py`. Wyrażenie bez zmian.
-- [ ] Na branchu `source/ojikm_korpus` zmienić w
+- [x] Na branchu `source/ojikm_korpus` zmienić w
   `source_modules/ojikm_korpus/fetcher.py` import `MULTI_SPACE_RE` na
   `polmorfex.sources.local_fetchers.http`. Commit na branchu, bez pushu.
   Po REF-391 właściwym modułem jest
   `polmorfex.sources.local_fetchers.constants`.
   Inne branche `source/*` mają kopie tego pakietu, ale nie są branchami
   tego źródła — nie zmieniać.
-- [ ] Usunąć `sources/local_fetchers/ojikm.py` na `master`.
-- Powiązane: REF-388 (ten sam `constants.py`), REF-385 (podobne
-  porządkowanie branchy), SRC-22.
+- [x] Usunąć `sources/local_fetchers/ojikm.py` na `master`.
+- Powiązane: REF-385 (podobne porządkowanie branchy). Od 2026-12-24
+  `ojikm_slownik` jest na gałęzi `source/ojikm_slownik`.
 - Weryfikacja: `uv run ruff check src tests`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`; `grep -rn "local_fetchers.ojikm" src tests` nic
@@ -4770,7 +4762,7 @@ branchu, a na `master` nie ma go być.
   `source_modules/_families/<rodzina>/`: Morfeusz (SGJP, PoliMorf),
   Kaikki (EN, PL), listy afiksów Wiktionary (przedrostki, przyrostki),
   korpusy tokenów (ojikm_korpus), słowniki slangu
-  (ojikm_słownik, slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
+  (slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
   `parsers.py`). Rodzina, której użytkownikami są wyłącznie źródła
   wyłączone, przechodzi razem z nimi na branch; pierwszy branch rodziny
   jest bazą pozostałych (`source/<id2>` powstaje z `source/<id1>`).

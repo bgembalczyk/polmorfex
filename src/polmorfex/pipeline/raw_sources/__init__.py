@@ -23,7 +23,6 @@ from polmorfex.pipeline.raw_sources.json_export import (
     export_json,
     json_records,
     json_table,
-    write_json_paragraphs,
 )
 from polmorfex.pipeline.raw_sources.named_tuples import ExportedJob
 from polmorfex.pipeline.raw_sources.parquet_export import export_parquet
@@ -68,7 +67,6 @@ __all__ = [
     "tabular",
     "tag_name",
     "text_lines",
-    "write_json_paragraphs",
     "xml_data",
     "xml_name",
 ]

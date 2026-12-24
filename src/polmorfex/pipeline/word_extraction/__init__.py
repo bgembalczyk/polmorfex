@@ -4,14 +4,12 @@ from polmorfex.core.constants import XML_ID
 from polmorfex.pipeline.word_extraction.cells import cell_value
 from polmorfex.pipeline.word_extraction.constants import (
     BASE_COLUMNS,
-    TOKEN,
 )
 from polmorfex.pipeline.word_extraction.functions import extract_words
 from polmorfex.pipeline.word_extraction.kaikki import kaikki
 from polmorfex.pipeline.word_extraction.native import (
     native_names,
     native_words,
-    token_words,
 )
 from polmorfex.pipeline.word_extraction.raw_records import (
     native_columns,
@@ -32,7 +30,6 @@ from polmorfex.pipeline.word_extraction.xml_nodes import (
 __all__ = [
     "BASE_COLUMNS",
     "SOURCE_READERS",
-    "TOKEN",
     "XML_ID",
     "RawSource",
     "Record",
@@ -49,5 +46,4 @@ __all__ = [
     "read_tsv_records",
     "tag_name",
     "text",
-    "token_words",
 ]

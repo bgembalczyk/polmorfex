@@ -69,9 +69,6 @@ NON_DICT_SOURCES = SourceFlag.NKJP1M
 # with this suffix.
 TSV_SUFFIX = ".tsv"
 
-# A table of these sources has a table for each value of the column.
-PARTITIONS: SourceRegistry[str] = SourceRegistry("PARTITIONS", {})
-
 # Stage 00b token rows: key of the token summary within a record,
 # column with the position of the record, and column with the
 # number of the token in the record. The names are column names,
