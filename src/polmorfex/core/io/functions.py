@@ -40,11 +40,11 @@ if TYPE_CHECKING:
 def thinning_hash(key: str) -> int:
     """Return the stable hash that orders rows when a sample is cut."""
     digest = hashlib.blake2b(
-        key.lower().encode("utf-8"),
+        key.lower().encode(),
         digest_size=8,
         person=b"sample-thin",
     ).digest()
-    return int.from_bytes(digest, "big")
+    return int.from_bytes(digest)
 
 
 def sample_path_of(path: Path) -> Path:
@@ -142,7 +142,7 @@ def write_summary_yaml(
 
 def read_tsv_header(path: Path) -> list[str]:
     """Return the column names of a TSV file."""
-    with path.open("r", encoding="utf-8") as handle:
+    with path.open(encoding="utf-8") as handle:
         return split_tsv_line(handle.readline())
 
 
@@ -165,7 +165,6 @@ def _arrow_tsv_options(
     convert_opts = pacsv.ConvertOptions(
         include_columns=unique_names,
         column_types=dict.fromkeys(unique_names, pa.string()),
-        strings_can_be_null=False,
         null_values=[],
     )
     return parse_opts, convert_opts
@@ -213,10 +212,7 @@ def read_tsv_columns_arrow(
     try:
         return pacsv.read_csv(
             tsv_path,
-            read_options=pacsv.ReadOptions(
-                use_threads=True,
-                block_size=4 * 1024 * 1024,
-            ),
+            read_options=pacsv.ReadOptions(block_size=4 * 1024 * 1024),
             parse_options=parse_opts,
             convert_options=convert_opts,
         )

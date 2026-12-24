@@ -92,7 +92,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
             root = parser.close()
         except ET.ParseError as exc:
             error = str(exc)
-            raw_xml = data.decode("utf-8")
+            raw_xml = data.decode()
             tables.row(
                 records,
                 (
@@ -152,7 +152,7 @@ def export_wordnet(tables: Tables, path: Path) -> None:
     stack: list[ET.Element] = []
     lexicon = ""
     position = 0
-    with gzip.open(path, "rb") as handle:
+    with gzip.open(path) as handle:
         for event, elem in DefusedET.iterparse(
             handle, events=("start", "end")
         ):

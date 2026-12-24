@@ -113,12 +113,12 @@ def parse_korba_xml(xml_bytes: bytes) -> Iterator[RichRecord]:
 
 def parse_korba(lines_iter: Iterable[str]) -> Iterator[Record]:
     """Parse one KORBA TEI XML stream into plain ``(form, lemmas)``."""
-    payload = "\n".join(lines_iter).encode("utf-8")
+    payload = "\n".join(lines_iter).encode()
     for form, lemmas, _, _ in parse_korba_xml(payload):
         yield form, lemmas
 
 
 def parse_korba_rich(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
     """Parse one KORBA TEI XML stream with archaic metadata and tag."""
-    payload = "\n".join(lines_iter).encode("utf-8")
+    payload = "\n".join(lines_iter).encode()
     yield from parse_korba_xml(payload)

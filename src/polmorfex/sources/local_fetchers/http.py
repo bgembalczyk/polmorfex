@@ -82,7 +82,7 @@ def fetch_text(
     body, resp_headers, final_url = fetch_bytes(
         url, headers=headers, timeout=timeout, retries=retries
     )
-    return body.decode("utf-8", errors="replace"), resp_headers, final_url
+    return body.decode(errors="replace"), resp_headers, final_url
 
 
 def fetch_json(
@@ -108,7 +108,7 @@ class BlockTextExtractor(HTMLParser):
 
     def __init__(self) -> None:
         """Initialise the fragment buffer."""
-        super().__init__(convert_charrefs=True)
+        super().__init__()
         self._parts: list[str] = []
         self._skip_depth = 0
 
