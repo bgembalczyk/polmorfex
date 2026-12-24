@@ -3938,6 +3938,24 @@ Polecenie użytkownika 2026-12-24.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_local_fetchers.py`.
 
+### REF-392 — `PATH_LINE_RE` i `FIELD_LINE_RE` do `sources/constants.py`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `PATH_LINE_RE` i `FIELD_LINE_RE` z
+  `sources/manifest_update.py` do istniejącego `sources/constants.py`.
+  Wyrażenia bez zmian.
+- [ ] Zaimportować je w `manifest_update.py` i usunąć zbędny
+  `import re`. Poza tym plikiem nikt ich nie używa; bez reeksportów.
+- Powiązane: punkt inspekcji PyCharm o anonimowych grupach w wyrażeniach
+  wskazuje `manifest_update.py` l. 10–11; po przeniesieniu dotyczy
+  `sources/constants.py`. Zadanie wykonane później ma uwzględnić
+  wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_sources.py`
+  i `test_local_fetchers.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
