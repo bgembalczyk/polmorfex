@@ -1010,7 +1010,7 @@ tables:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 317
-    bytes: 43432
+    bytes: 43324
     columns:
     - prefix
     - variants
@@ -1024,7 +1024,7 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 445
-    bytes: 67814
+    bytes: 68058
     columns:
     - suffix
     - kind

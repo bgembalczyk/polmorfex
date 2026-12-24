@@ -12,9 +12,9 @@ stats:
     polish_wfn: 262887
     sgjp: 7458563
     unisegments_metamorphosis: 181
-    wiktionary_prefixes: 976
+    wiktionary_prefixes: 973
     wiktionary_suffixes: 4540
-  total_records: 20389190
+  total_records: 20389187
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -240,8 +240,8 @@ tables:
   wiktionary_prefixes/sample_entries.tsv:
     path: wiktionary_prefixes/sample_entries.tsv
     storage: git
-    rows: 976
-    bytes: 204880
+    rows: 973
+    bytes: 203326
     columns:
     - form
     - affix
@@ -256,7 +256,7 @@ tables:
     path: wiktionary_suffixes/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 17521
+    bytes: 17506
     columns:
     - form
     - affix
