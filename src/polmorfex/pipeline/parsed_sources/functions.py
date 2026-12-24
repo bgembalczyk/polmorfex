@@ -65,7 +65,7 @@ def encode_field(name: str, value: object) -> str:
         return json.dumps(value, ensure_ascii=False) if value else ""
     if name in NESTED:
         return render_json(value)
-    return escape(str(value))
+    return escape(value if isinstance(value, str) else repr(value))
 
 
 def encode(entry: Entry, source: str) -> tuple[str, ...]:
@@ -179,6 +179,15 @@ def export(
     }
 
 
+def _row_count(table: dict[str, object]) -> int:
+    """Return the row count recorded in one exported table summary."""
+    rows = table["rows"]
+    if not isinstance(rows, int):
+        msg = f"Table 'rows' is not an int: {rows!r}"
+        raise TypeError(msg)
+    return rows
+
+
 @atomic_stage(ParsedSourcesOptions)
 def parse_sources(
     options: ParsedSourcesOptions | None = None,
@@ -223,8 +232,7 @@ def parse_sources(
         )
     )
     counts = {
-        source: int(str(table["rows"]))
-        for source, table in sorted(tables.items())
+        source: _row_count(table) for source, table in sorted(tables.items())
     }
     write_summary_yaml(
         summary_path,
