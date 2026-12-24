@@ -16,7 +16,6 @@ if TYPE_CHECKING:
     import pyarrow as pa
 
 SENSE_ID_COLUMN = "senses.id"
-INFLECTION_TEMPLATE_NAME_COLUMN = "inflection_templates.name"
 SGJP_LEMMA_COLUMN = "lemma"
 SGJP_LEMMA_SEPARATOR = ":"
 SGJP_LEMMA_PARTS: tuple[str, ...] = ("lemma", "homonym")
@@ -37,25 +36,6 @@ SENSE_ID_CONSTANTS: SourceRegistry[dict[str, str]] = SourceRegistry(
     {},
 )
 SPLIT_ID_SOURCES = SENSE_ID_CONSTANTS.keys()
-INFLECTION_TEMPLATE_NAME_PARTS: tuple[str, ...] = (
-    "inflection_templates.name.lang",
-    "inflection_templates.name.kind",
-    "inflection_templates.name.pos",
-    "inflection_templates.name.gender",
-    "inflection_templates.name.subtype",
-)
-INFLECTION_TEMPLATE_NAME_CONSTANTS: dict[str, str] = {
-    "inflection_templates.name.lang": "pl",
-    "inflection_templates.name.kind": "decl",
-    "inflection_templates.name.pos": "noun",
-}
-INFLECTION_TEMPLATE_NAME_STORED: tuple[str, ...] = (
-    "inflection_templates.name.gender",
-    "inflection_templates.name.subtype",
-)
-INFLECTION_TEMPLATE_NAME_OPTIONAL: tuple[str, ...] = (
-    "inflection_templates.name.subtype",
-)
 
 # Wiktextract sense IDs join 5 fields with "-"; the word and hash may
 # contain hyphens, POS may contain underscores (e.g. adv_phrase), and
@@ -63,11 +43,6 @@ INFLECTION_TEMPLATE_NAME_OPTIONAL: tuple[str, ...] = (
 _SENSE_ID_RE = re.compile(
     r"^(?P<lang>[a-z]+)-(?P<word>.+)-(?P<kind>[a-z]+)"
     r"-(?P<pos>[a-z_]+)-(?P<hash>[A-Za-z0-9~-]{8,})$"
-)
-# Kaikki EN noun inflection template names have 4 or 5 hyphen parts.
-INFLECTION_TEMPLATE_NAME_RE = re.compile(
-    r"^(?P<lang>[a-z]+)-(?P<pos>[a-z]+)-(?P<kind>[a-z]+)"
-    r"-(?P<form>[a-z]+)(?:-(?P<variant>[a-z]+))?$"
 )
 # SGJP lemmas have an optional single-colon homonym suffix.
 SGJP_LEMMA_RE = re.compile(r"^(?P<lemma>[^:]+)(?::(?P<homonym>[^:]+))?$")

@@ -1,101 +1,101 @@
-record_row	link_index	display	target_page	anchor	sources
-89	0	"гыря"		"Old_East_Slavic"	kaikki_enwiktionary
-89	1	"ги́ря"	"гиря"	"Russian"	kaikki_enwiktionary
-123	0	"explicite"		"Latin"	kaikki_enwiktionary
-125	0	"Renāta"	"Renata"	"Latin"	kaikki_enwiktionary
-179	0	"macchia"		"Italian"	kaikki_enwiktionary
-187	0	"clip"		"English"	kaikki_enwiktionary
-187	1	"clippen"		"Middle_English"	kaikki_enwiktionary
-187	2	"klippa"		"Old_Norse"	kaikki_enwiktionary
-211	0	"*h₁er-"	"Reconstruction:Proto-Indo-European/h₁er-"	"Proto-Indo-European:_arrive"	kaikki_enwiktionary
-211	1	"*dʰeh₁-"	"Reconstruction:Proto-Indo-European/dʰeh₁-"	"Proto-Indo-European:_do"	kaikki_enwiktionary
-211	2	"*-dʰe"	"Reconstruction:Proto-Indo-European/-dʰe"		kaikki_enwiktionary
-211	3	"*h₁erdʰe"	"Reconstruction:Proto-Indo-European/h₁erdʰe"		kaikki_enwiktionary
-211	4	"*orz-"	"Reconstruction:Proto-Slavic/orz-"	"Proto-Slavic:_dis-"	kaikki_enwiktionary
-211	5	"roz-"		"Old_Polish:_dis-"	kaikki_enwiktionary
-211	6	"roz-"		"Polish"	kaikki_enwiktionary
-211	7	"*kʷeḱ-"	"Reconstruction:Proto-Indo-European/kʷeḱ-"	"Proto-Indo-European:_see"	kaikki_enwiktionary
-211	8	"*kāzàti"	"Reconstruction:Proto-Slavic/kazati"	"Proto-Slavic:_show"	kaikki_enwiktionary
-211	9	"kazać"		"Old_Polish:_order"	kaikki_enwiktionary
-211	10	"kazać"		"Polish"	kaikki_enwiktionary
-211	11	"rozkazać"		"Polish"	kaikki_enwiktionary
-222	0	"*leǵ-"	"Reconstruction:Proto-Indo-European/leǵ-"	"Proto-Indo-European:_to_collect"	kaikki_enwiktionary
-222	1	"*-os"	"Reconstruction:Proto-Indo-European/-os"	"Proto-Indo-European:_thematic"	kaikki_enwiktionary
-222	2	"*lógos"	"Reconstruction:Proto-Hellenic/lógos"		kaikki_enwiktionary
-222	3	"λόγος"		"Ancient_Greek"	kaikki_enwiktionary
-266	0	"*sem-"	"Reconstruction:Proto-Indo-European/sem-"	"Proto-Indo-European:_together"	kaikki_enwiktionary
-266	1	"*-os"	"Reconstruction:Proto-Indo-European/-os"	"Proto-Indo-European:_thematic"	kaikki_enwiktionary
-266	2	"*-ós"	"Reconstruction:Proto-Indo-European/-ós"	"Proto-Indo-European:_possessive"	kaikki_enwiktionary
-266	3	"*-ós"	"Reconstruction:Proto-Indo-European/-ós"	"Proto-Indo-European:_o-grade"	kaikki_enwiktionary
-266	4	"*somHós"	"Reconstruction:Proto-Indo-European/somHós"		kaikki_enwiktionary
-266	5	"*homós"	"Reconstruction:Proto-Hellenic/homós"		kaikki_enwiktionary
-266	6	"ὁμός"		"Ancient_Greek"	kaikki_enwiktionary
-266	7	"*-yós"	"Reconstruction:Proto-Indo-European/-yós"		kaikki_enwiktionary
-266	8	"-ιος"		"Ancient_Greek"	kaikki_enwiktionary
-266	9	"ὅμοιος"		"Ancient_Greek"	kaikki_enwiktionary
-434	0	"*peh₂-"	"Reconstruction:Proto-Indo-European/peh₂-"	"Proto-Indo-European:_protect"	kaikki_enwiktionary
-434	1	"*-tḗr"	"Reconstruction:Proto-Indo-European/-tḗr"	"Proto-Indo-European:_agent_noun"	kaikki_enwiktionary
-434	2	"*ph₂tḗr"	"Reconstruction:Proto-Indo-European/ph₂tḗr"	"Proto-Indo-European:_father"	kaikki_enwiktionary
-434	3	"*patēr"	"Reconstruction:Proto-Italic/patēr"	"Proto-Italic:_father"	kaikki_enwiktionary
-434	4	"pater, patris"	"pater"	"Latin"	kaikki_enwiktionary
-434	5	"colōnus"	"colonus"	"Latin"	kaikki_enwiktionary
-434	6	"patrōnus"	"patronus"	"Latin"	kaikki_enwiktionary
-434	7	"*-tus"	"Reconstruction:Proto-Indo-European/-tus"	"Proto-Indo-European:_action_noun"	kaikki_enwiktionary
-434	8	"*-tus"	"Reconstruction:Proto-Italic/-tus"		kaikki_enwiktionary
-434	9	"-tus, -tūs"	"-tus"	"Latin:_action_noun"	kaikki_enwiktionary
-434	10	"-ātus"	"-atus"	"Latin:_abstract_noun"	kaikki_enwiktionary
-434	11	"patrōnātus"	"patronatus"	"Latin"	kaikki_enwiktionary
-467	0	"*h₂ew-"	"Reconstruction:Proto-Indo-European/h₂ew-"		kaikki_enwiktionary
-467	1	"*avь"	"Reconstruction:Proto-Slavic/avь"		kaikki_enwiktionary
-515	0	"*-ťi"	"Reconstruction:Proto-Slavic/-ťi"		kaikki_enwiktionary
-524	0	"spierdolina"		"Polish"	kaikki_enwiktionary
-524	1	"spierdolić"		"Polish"	kaikki_enwiktionary
-593	0	"ciepłucha"		"Polish"	kaikki_enwiktionary
-593	1	"ciepelucha"		"Polish"	kaikki_enwiktionary
-601	0	"warzecha"		"Polish"	kaikki_enwiktionary
-601	1	"warzęcha"		"Polish"	kaikki_enwiktionary
-601	2	"warzucha"		"Polish"	kaikki_enwiktionary
-624	0	"Brictius"		"Latin"	kaikki_enwiktionary
-624	1	"Brzykczy"		"Old_Polish"	kaikki_enwiktionary
-727	0	"Kędziera"		"Polish"	kaikki_enwiktionary
-754	0	"plizga"		"Polish"	kaikki_enwiktionary
-877	0	"nędza"		"Polish"	kaikki_enwiktionary
-1141	3	"*-tus"	"Reconstruction:Proto-Italic/-tus"		kaikki_enwiktionary
-1141	4	"-tus"		"Latin:_action_noun"	kaikki_enwiktionary
-1141	5	"volātus"	"volatus"	"Latin"	kaikki_enwiktionary
-1141	6	"volta"		"Latin"	kaikki_enwiktionary
-1141	7	"volée"		"Middle_French"	kaikki_enwiktionary
-1141	8	"volley"		"English"	kaikki_enwiktionary
-1353	0	"Konsistenz"		"German"	kaikki_enwiktionary
-1363	0	"podmienić"		"Polish"	kaikki_enwiktionary
-1457	0	"moment"		"Polish"	kaikki_enwiktionary
-1571	0	"légitimer"		"French"	kaikki_enwiktionary
-1571	1	"legitimieren"		"German"	kaikki_enwiktionary
-1571	2	"-ować"		"Polish"	kaikki_enwiktionary
-1571	3	"legitimare"		"Latin"	kaikki_enwiktionary
-1571	4	"lēgitimus"	"legitimus"	"Latin"	kaikki_enwiktionary
-1606	0	"aveinie"		"Old_French:_avania"	kaikki_enwiktionary
-1606	1	"avanie"		"French"	kaikki_enwiktionary
-1664	0	"*sъklepiti"	"Reconstruction:Proto-Slavic/sъklepiti"		kaikki_enwiktionary
-1669	0	"bezgluten"		"Polish"	kaikki_enwiktionary
-1802	0	"pewnie"		"Polish"	kaikki_enwiktionary
-2020	0	"Му́соргский"	"Мусоргский"	"Russian"	kaikki_enwiktionary
-2079	0	"upędzić"		"Polish"	kaikki_enwiktionary
-2083	0	"Konstanty"		"Polish"	kaikki_enwiktionary
-2083	1	"Konstantyn"		"Polish"	kaikki_enwiktionary
-2083	2	"-ek"		"Polish"	kaikki_enwiktionary
-2092	0	"*upó"	"Reconstruction:Proto-Indo-European/upó"		kaikki_enwiktionary
-2092	1	"*supo"	"Reconstruction:Proto-Italic/supo"		kaikki_enwiktionary
-2092	2	"sub"		"Latin"	kaikki_enwiktionary
-2092	3	"sub-"		"Latin"	kaikki_enwiktionary
-2092	4	"*(s)ker-"	"Reconstruction:Proto-Indo-European/(s)ker-"	"Proto-Indo-European:_cut"	kaikki_enwiktionary
-2092	5	"*(s)kreybʰ-"	"Reconstruction:Proto-Indo-European/(s)kreybʰ-"		kaikki_enwiktionary
-2092	6	"*(s)kréybʰeti"	"Reconstruction:Proto-Indo-European/(s)kréybʰeti"		kaikki_enwiktionary
-2092	7	"*skreiβō"	"Reconstruction:Proto-Italic/skreiβō"		kaikki_enwiktionary
-2092	8	"scrībō"	"scribo"	"Latin"	kaikki_enwiktionary
-2092	9	"subscrībō"	"subscribo"	"Latin"	kaikki_enwiktionary
-2092	10	"*-tis"	"Reconstruction:Proto-Indo-European/-tis"		kaikki_enwiktionary
-2092	11	"*-Hō"	"Reconstruction:Proto-Indo-European/-Hō"		kaikki_enwiktionary
-2092	12	"*-tiō"	"Reconstruction:Proto-Italic/-tiō"		kaikki_enwiktionary
-2092	13	"-tiō"	"-tio"	"Latin"	kaikki_enwiktionary
-2092	14	"subscrīptiō"	"subscriptio"	"Latin"	kaikki_enwiktionary
+record_row	link_index	display	target_page	lang	sense	sources
+85	0	"гыря"		"Old East Slavic"		kaikki_enwiktionary
+85	1	"ги́ря"	"гиря"	"Russian"		kaikki_enwiktionary
+119	0	"explicite"		"Latin"		kaikki_enwiktionary
+121	0	"Renāta"	"Renata"	"Latin"		kaikki_enwiktionary
+172	0	"macchia"		"Italian"		kaikki_enwiktionary
+179	0	"clip"		"English"		kaikki_enwiktionary
+179	1	"clippen"		"Middle English"		kaikki_enwiktionary
+179	2	"klippa"		"Old Norse"		kaikki_enwiktionary
+201	0	"*h₁er-"		"Proto-Indo-European"	"arrive"	kaikki_enwiktionary
+201	1	"*dʰeh₁-"		"Proto-Indo-European"	"do"	kaikki_enwiktionary
+201	2	"*-dʰe"		"Proto-Indo-European"		kaikki_enwiktionary
+201	3	"*h₁erdʰe"		"Proto-Indo-European"		kaikki_enwiktionary
+201	4	"*orz-"		"Proto-Slavic"	"dis-"	kaikki_enwiktionary
+201	5	"roz-"		"Old Polish"	"dis-"	kaikki_enwiktionary
+201	6	"roz-"		"Polish"		kaikki_enwiktionary
+201	7	"*kʷeḱ-"		"Proto-Indo-European"	"see"	kaikki_enwiktionary
+201	8	"*kāzàti"	"Reconstruction:Proto-Slavic/kazati"	"Proto-Slavic"	"show"	kaikki_enwiktionary
+201	9	"kazać"		"Old Polish"	"order"	kaikki_enwiktionary
+201	10	"kazać"		"Polish"		kaikki_enwiktionary
+201	11	"rozkazać"		"Polish"		kaikki_enwiktionary
+211	0	"*leǵ-"		"Proto-Indo-European"	"to collect"	kaikki_enwiktionary
+211	1	"*-os"		"Proto-Indo-European"	"thematic"	kaikki_enwiktionary
+211	2	"*lógos"		"Proto-Hellenic"		kaikki_enwiktionary
+211	3	"λόγος"		"Ancient Greek"		kaikki_enwiktionary
+254	0	"*sem-"		"Proto-Indo-European"	"together"	kaikki_enwiktionary
+254	1	"*-os"		"Proto-Indo-European"	"thematic"	kaikki_enwiktionary
+254	2	"*-ós"		"Proto-Indo-European"	"possessive"	kaikki_enwiktionary
+254	3	"*-ós"		"Proto-Indo-European"	"o-grade"	kaikki_enwiktionary
+254	4	"*somHós"		"Proto-Indo-European"		kaikki_enwiktionary
+254	5	"*homós"		"Proto-Hellenic"		kaikki_enwiktionary
+254	6	"ὁμός"		"Ancient Greek"		kaikki_enwiktionary
+254	7	"*-yós"		"Proto-Indo-European"		kaikki_enwiktionary
+254	8	"-ιος"		"Ancient Greek"		kaikki_enwiktionary
+254	9	"ὅμοιος"		"Ancient Greek"		kaikki_enwiktionary
+300	0	"*peh₂-"		"Proto-Indo-European"	"protect"	kaikki_enwiktionary
+300	1	"*-tḗr"		"Proto-Indo-European"	"agent noun"	kaikki_enwiktionary
+300	2	"*ph₂tḗr"		"Proto-Indo-European"	"father"	kaikki_enwiktionary
+300	3	"*patēr"		"Proto-Italic"	"father"	kaikki_enwiktionary
+300	4	"pater, patris"	"pater"	"Latin"		kaikki_enwiktionary
+300	5	"colōnus"	"colonus"	"Latin"		kaikki_enwiktionary
+300	6	"patrōnus"	"patronus"	"Latin"		kaikki_enwiktionary
+300	7	"*-tus"		"Proto-Indo-European"	"action noun"	kaikki_enwiktionary
+300	8	"*-tus"		"Proto-Italic"		kaikki_enwiktionary
+300	9	"-tus, -tūs"	"-tus"	"Latin"	"action noun"	kaikki_enwiktionary
+300	10	"-ātus"	"-atus"	"Latin"	"abstract noun"	kaikki_enwiktionary
+300	11	"patrōnātus"	"patronatus"	"Latin"		kaikki_enwiktionary
+331	0	"*h₂ew-"		"Proto-Indo-European"		kaikki_enwiktionary
+331	1	"*avь"		"Proto-Slavic"		kaikki_enwiktionary
+372	0	"*-ťi"		"Proto-Slavic"		kaikki_enwiktionary
+379	0	"spierdolina"		"Polish"		kaikki_enwiktionary
+379	1	"spierdolić"		"Polish"		kaikki_enwiktionary
+382	0	"Sebastian"		"Polish"		kaikki_enwiktionary
+446	0	"ciepłucha"		"Polish"		kaikki_enwiktionary
+446	1	"ciepelucha"		"Polish"		kaikki_enwiktionary
+454	0	"warzecha"		"Polish"		kaikki_enwiktionary
+454	1	"warzęcha"		"Polish"		kaikki_enwiktionary
+454	2	"warzucha"		"Polish"		kaikki_enwiktionary
+477	0	"Brictius"		"Latin"		kaikki_enwiktionary
+477	1	"Brzykczy"		"Old Polish"		kaikki_enwiktionary
+580	0	"Kędziera"		"Polish"		kaikki_enwiktionary
+607	0	"plizga"		"Polish"		kaikki_enwiktionary
+726	0	"nędza"		"Polish"		kaikki_enwiktionary
+968	0	"*gʷelH-"		"Proto-Indo-European"	"throw"	kaikki_enwiktionary
+968	1	"volō"	"volo"	"Latin"	"fly"	kaikki_enwiktionary
+968	2	"*-tus"		"Proto-Indo-European"	"action noun"	kaikki_enwiktionary
+968	3	"*-tus"		"Proto-Italic"		kaikki_enwiktionary
+968	4	"-tus"		"Latin"	"action noun"	kaikki_enwiktionary
+968	5	"volātus"	"volatus"	"Latin"		kaikki_enwiktionary
+968	6	"volta"		"Latin"		kaikki_enwiktionary
+968	7	"volée"		"Middle French"		kaikki_enwiktionary
+968	8	"volley"		"English"		kaikki_enwiktionary
+1080	0	"Konsistenz"		"German"		kaikki_enwiktionary
+1090	0	"podmienić"		"Polish"		kaikki_enwiktionary
+1182	0	"moment"		"Polish"		kaikki_enwiktionary
+1295	0	"légitimer"		"French"		kaikki_enwiktionary
+1295	1	"legitimieren"		"German"		kaikki_enwiktionary
+1295	2	"-ować"		"Polish"		kaikki_enwiktionary
+1295	3	"legitimare"		"Latin"		kaikki_enwiktionary
+1295	4	"lēgitimus"	"legitimus"	"Latin"		kaikki_enwiktionary
+1329	0	"aveinie"		"Old French"	"avania"	kaikki_enwiktionary
+1329	1	"avanie"		"French"		kaikki_enwiktionary
+1389	0	"bezgluten"		"Polish"		kaikki_enwiktionary
+1509	0	"pewnie"		"Polish"		kaikki_enwiktionary
+1716	0	"Му́соргский"	"Мусоргский"	"Russian"		kaikki_enwiktionary
+1768	0	"upędzić"		"Polish"		kaikki_enwiktionary
+1778	0	"*upó"		"Proto-Indo-European"		kaikki_enwiktionary
+1778	1	"*supo"		"Proto-Italic"		kaikki_enwiktionary
+1778	2	"sub"		"Latin"		kaikki_enwiktionary
+1778	3	"sub-"		"Latin"		kaikki_enwiktionary
+1778	4	"*(s)ker-"		"Proto-Indo-European"	"cut"	kaikki_enwiktionary
+1778	5	"*(s)kreybʰ-"		"Proto-Indo-European"		kaikki_enwiktionary
+1778	6	"*(s)kréybʰeti"		"Proto-Indo-European"		kaikki_enwiktionary
+1778	7	"*skreiβō"		"Proto-Italic"		kaikki_enwiktionary
+1778	8	"scrībō"	"scribo"	"Latin"		kaikki_enwiktionary
+1778	9	"subscrībō"	"subscribo"	"Latin"		kaikki_enwiktionary
+1778	10	"*-tis"		"Proto-Indo-European"		kaikki_enwiktionary
+1778	11	"*-Hō"		"Proto-Indo-European"		kaikki_enwiktionary
+1778	12	"*-tiō"		"Proto-Italic"		kaikki_enwiktionary
+1778	13	"-tiō"	"-tio"	"Latin"		kaikki_enwiktionary
+1778	14	"subscrīptiō"	"subscriptio"	"Latin"		kaikki_enwiktionary

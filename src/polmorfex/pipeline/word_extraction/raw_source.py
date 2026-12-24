@@ -3,13 +3,18 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.word_extraction.raw_records import native_columns
+from polmorfex.pipeline.word_extraction.raw_records import (
+    native_columns,
+    read_scattered_rows,
+)
 from polmorfex.pipeline.word_extraction.record import Record
 from polmorfex.readers import READERS_BY_ID
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
     from pathlib import Path
+
+    from polmorfex.pipeline.types import Row
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,6 +68,17 @@ class RawSource:
     def records(self, table: str) -> Iterator[Record]:
         """Yield the records of ``table``, files in the source order."""
         yield from self.records_in(table, self.ordered_files())
+
+    def scattered_rows(
+        self, table: str, files: Sequence[str], key_column: str
+    ) -> dict[str, list[Row]]:
+        """Return the rows of keys whose rows do not stand together."""
+        tables = [
+            (self.root / raw_table["path"], file, raw_table)
+            for file in files
+            if (raw_table := self.files[file].get(table)) is not None
+        ]
+        return read_scattered_rows(tables, key_column)
 
     def records_in(self, table: str, files: Sequence[str]) -> Iterator[Record]:
         """Yield the records of ``table`` in ``files``, in their order.

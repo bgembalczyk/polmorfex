@@ -22,6 +22,9 @@ from polmorfex.source_modules.obserwatorium_uw.fetcher import (
     parse_uw_entry_page,
 )
 from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
+from polmorfex.source_modules.obserwatorium_uw.reader import (
+    ObserwatoriumUwReader,
+)
 from tests.test_helpers import read, uw_cells
 
 if TYPE_CHECKING:
@@ -67,27 +70,27 @@ def test_bold_and_strong_regexes_keep_positional_reads() -> None:
 
 
 def test_uw_links_cross_references_and_variants(tmp_path: Path) -> None:
-    """Fields of the entry and of its senses name other words."""
-    entries = read(
-        "obserwatorium_uw",
-        tmp_path,
+    """Fields of the entry and of its senses name other words.
+
+    The reader sees only text, so it keeps single words. Stage 00b
+    lists the variants, so there a phrase is a variant too.
+    """
+    path = tmp_path / "entries.jsonl"
+    path.write_text(
         '{"headword": "netoholizm", "tags": [{"label": "Jednostka ciągła"}],'
         ' "fields": [{"label": "Odsyłacze", "text":'
         ' "por. netoholik, netoholiczka (w zn. 1)"}], "senses": [{"fields":'
         ' [{"label": "Warianty", "text": "net-oholizm, Net Oholizm"}]}]}\n',
+        encoding="utf-8",
     )
-    assert entries == [
-        Entry(
-            "netoholizm",
-            "netoholizm",
-            qualifiers="neol.",
-            links=(
-                ("netoholizm", "netoholik", "see_also"),
-                ("netoholizm", "netoholiczka", "see_also"),
-                ("netoholizm", "net-oholizm", "variant"),
-            ),
-        )
-    ]
+    entries = list(ObserwatoriumUwReader((path,)).read())
+    (entry,) = entries
+    assert (entry.form, entry.qualifiers) == ("netoholizm", "neol.")
+    assert entry.links == (
+        ("netoholizm", "netoholik", "see_also"),
+        ("netoholizm", "netoholiczka", "see_also"),
+        ("netoholizm", "net-oholizm", "variant"),
+    )
 
 
 def test_uw_phrase_entries() -> None:

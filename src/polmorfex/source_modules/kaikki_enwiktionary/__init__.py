@@ -25,6 +25,7 @@ from polmorfex.pipeline.form_headers import FORM_HEADER_RULES, FormHeaderRule
 from polmorfex.pipeline.inflected_cleanup import (
     DERIVED_HEAD_RULES,
     HEAD_ARGS2_EXCEPTION_TABLE,
+    LEMMA_HEAD_COLUMNS,
     DerivedHeadRule,
 )
 from polmorfex.pipeline.lifted_tables.functions import kept_keys
@@ -46,15 +47,7 @@ from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import kaikki
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.sense_id import (
-    EXTRA_SPLIT_IDS,
-    INFLECTION_TEMPLATE_NAME_COLUMN,
-    INFLECTION_TEMPLATE_NAME_CONSTANTS,
-    INFLECTION_TEMPLATE_NAME_OPTIONAL,
-    INFLECTION_TEMPLATE_NAME_PARTS,
-    INFLECTION_TEMPLATE_NAME_RE,
-    INFLECTION_TEMPLATE_NAME_STORED,
     SENSE_ID_CONSTANTS,
-    SplitIdSpec,
 )
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
@@ -119,11 +112,6 @@ DICTIONARY_COLUMNS.register(
             table_part="inflected_forms",
             implicit_tag="form-of",
             sorted_list=True,
-        ),
-        DictionaryColumnSpec(
-            column="forms.tags",
-            table_name="declinable_forms_forms_tags_schemas",
-            table_part="declinable_forms",
         ),
         DictionaryColumnSpec(
             column="senses.tags",
@@ -220,6 +208,12 @@ DERIVED_HEAD_RULES.register(
             table_part="declinable_forms",
             exceptions_table="declinable_forms_head_args2_exceptions",
             key_column="record_row",
+        ),
+        DerivedHeadRule(
+            table_part="records",
+            exceptions_table="records_head_args2_exceptions",
+            key_column="record_row",
+            columns=LEMMA_HEAD_COLUMNS,
         ),
     ),
 )
@@ -327,6 +321,7 @@ TABLE_SPLITS.register(
             table_name="inflected_forms",
             required_column="senses.form_of.word",
             empty_columns=KAIKKI_EN_LEMMA_ONLY_COLUMNS,
+            alternative_columns=("forms.form", "forms.source", "forms.tags"),
             constant_columns=(("dataset", "kaikki_enwiktionary"),),
             column_order=(
                 "word",
@@ -347,8 +342,6 @@ TABLE_SPLITS.register(
                 "senses.form_of.word",
                 "senses.tags",
                 "senses.id",
-                "forms.form",
-                "forms.tags",
             ),
             defer_values=(("word", '"kopiący"'),),
             defer_non_null_columns=(
@@ -370,18 +363,4 @@ SOURCE_READERS.register(
 READERS_BY_ID.register(
     "kaikki_enwiktionary",
     KaikkiEnWiktionaryReader,
-)
-
-EXTRA_SPLIT_IDS.register(
-    "kaikki_enwiktionary",
-    {
-        INFLECTION_TEMPLATE_NAME_COLUMN: SplitIdSpec(
-            all_parts=INFLECTION_TEMPLATE_NAME_PARTS,
-            stored_parts=INFLECTION_TEMPLATE_NAME_STORED,
-            constants=dict(INFLECTION_TEMPLATE_NAME_CONSTANTS),
-            derived={},
-            pattern=INFLECTION_TEMPLATE_NAME_RE,
-            optional_parts=INFLECTION_TEMPLATE_NAME_OPTIONAL,
-        ),
-    },
 )

@@ -872,7 +872,7 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
     ).write_text(
         "chciałabym\tchcieć|by|być\tVERB|AUX|AUX\tchci + a\t{}\n"
         "słowem\tsłowo\tNOUN\tsłow + em\t"
-        '{"annot_name": "fixture", "segmentation": '
+        '{"UD_feats": "", "annot_name": "fixture", "segmentation": '
         '[{"span": [0, 1, 2, 3]}, {"span": [4, 5]}]}\n',
         encoding="utf-8",
     )
@@ -886,8 +886,11 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
         "słowa\tsłowo:s1\tsubst:pl:nom:n:ncol\t\t\n"
         "słownika\tsłownik\tsubst:sg:gen:m3\t\t\n"
         "pisanie\tpisać\tger:sg:nom:n:imperf:aff\t\t\n"
+        "niepisanie\tpisać\tger:sg:nom:n:imperf:neg\t\t\n"
         "bicie\tbić\tger:sg:nom:n:imperf:aff\t\t\n"
+        "niebicie\tbić\tger:sg:nom:n:imperf:neg\t\t\n"
         "badany\tbadać\tppas:sg:nom:m1:imperf:aff\t\t\n"
+        "niebadany\tbadać\tppas:sg:nom:m1:imperf:neg\t\t\n"
         "mamy\tmama\tsubst:pl:nom:f\t\t\n"
         "mamy\tmieć\tfin:pl:pri:imperf\t\t\n"
         "Dom\tdom\tsubst:sg:nom:m3\t\t\n",

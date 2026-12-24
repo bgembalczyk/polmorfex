@@ -77,6 +77,28 @@ HEAD_ARGS2_OVERRIDES: dict[str, tuple[tuple[tuple[str, ...], str], ...]] = {
 }
 
 
+# A lemma keeps its name and args.1; args.2 follows from ``pos``.
+LEMMA_HEAD_COLUMNS: tuple[str, ...] = ("head_templates.args.2",)
+LEMMA_HEAD_ARGS2: dict[str, str] = {
+    "intj": "interjection",
+    "conj": "conjunction",
+    "pron": "pronoun",
+    "num": "numeral",
+    "det": "determiner",
+    **{
+        pos: pos
+        for pos in (
+            "prefix",
+            "suffix",
+            "particle",
+            "prep",
+            "phrase",
+            "proverb",
+        )
+    },
+}
+
+
 @dataclass(frozen=True, slots=True)
 class DerivedHeadRule:
     """Rule omitting derivable ``head_templates.*`` on a split part."""
@@ -84,7 +106,7 @@ class DerivedHeadRule:
     table_part: str = "inflected_forms"
     exceptions_table: str = HEAD_ARGS2_EXCEPTION_TABLE
     key_column: str = "inflected_row"
-    columns: tuple[str, str, str] = DERIVED_HEAD_COLUMNS
+    columns: tuple[str, ...] = DERIVED_HEAD_COLUMNS
 
 
 DERIVED_HEAD_RULES: SourceRegistry[tuple[DerivedHeadRule, ...]] = (
@@ -106,6 +128,8 @@ def derived_head_rules_for(
     result: dict[str, DerivedHeadRule] = {}
     for rule in configured:
         required = {*rule.columns, "pos", "senses.tags"}
+        if rule.columns == LEMMA_HEAD_COLUMNS:
+            required |= {"head_templates.name", "senses.form_of.word"}
         if rule.key_column not in ROW_KEY_COLUMNS:
             required.add(rule.key_column)
         if required <= present:
@@ -136,6 +160,35 @@ def predict_head_args2(
         if set(required).issubset(tags):
             return value
     return defaults.get(pos, "")
+
+
+def predict_lemma_head_args2(
+    row: Mapping[str, str],
+    lemma_defaults: Mapping[str, str],
+    defaults: Mapping[str, str] | None = None,
+    overrides: Mapping[str, Sequence[tuple[Sequence[str], str]]] | None = None,
+) -> str:
+    """Predict ``args.2`` of a record which keeps its template name."""
+    name = row.get("head_templates.name", "")
+    if not name or json.loads(name) != "head":
+        return ""
+    pos = str(json.loads(row["pos"]))
+    lemma = row.get("senses.form_of.word", "")
+    if lemma and json.loads(lemma):
+        tags = cast("list[str]", json.loads(row["senses.tags"]))
+        return predict_head_args2(pos, tags, defaults, overrides)
+    return lemma_defaults.get(pos, "")
+
+
+def extract_lemma_head_args2(
+    row: Mapping[str, str],
+) -> tuple[str | None, bool]:
+    """Return ``(exception_cell, matched_prediction)`` for a lemma."""
+    raw_args2 = row.get("head_templates.args.2", "")
+    predicted = predict_lemma_head_args2(row, LEMMA_HEAD_ARGS2)
+    if raw_args2 == (json_text(predicted) if predicted else ""):
+        return None, True
+    return raw_args2, False
 
 
 def derive_head_name_and_arg1(
@@ -207,6 +260,8 @@ def derived_head_summary(
             for pos, overrides in HEAD_ARGS2_OVERRIDES.items()
         },
     }
+    if rule.columns == LEMMA_HEAD_COLUMNS:
+        entry["lemma_pos_defaults"] = dict(LEMMA_HEAD_ARGS2)
     if exceptions_entry is not None:
         entry["exceptions_file"] = exceptions_entry
     return entry
@@ -228,9 +283,11 @@ class HeadTemplateRestorer:
             HEAD_ARGS2_OVERRIDES
         )
         self._participles: Mapping[str, str] = PARTICIPLE_ARG1_MAP
+        self._lemma_defaults: Mapping[str, str] | None = None
         if meta is None:
             return
         self._key_column = str(meta.get("key_column", "inflected_row"))
+        self._lemma_defaults = meta.get("lemma_pos_defaults")
         self._defaults = meta.get("pos_defaults", POS_HEAD_ARGS2_DEFAULTS)
         self._participles = meta.get("participle_arg1", PARTICIPLE_ARG1_MAP)
         if "pos_tag_overrides" in meta:
@@ -274,6 +331,17 @@ class HeadTemplateRestorer:
             if self._key_column in ROW_KEY_COLUMNS and row_num is not None
             else cells.get(self._key_column, "")
         )
+        if self._lemma_defaults is not None:
+            predicted = predict_lemma_head_args2(
+                cells,
+                self._lemma_defaults,
+                self._defaults,
+                self._overrides,
+            )
+            cells["head_templates.args.2"] = self._exceptions.get(
+                key, json_text(predicted) if predicted else ""
+            )
+            return
         if key in self._exceptions:
             args2_cell = self._exceptions[key]
             args2_val = str(json.loads(args2_cell)) if args2_cell else ""

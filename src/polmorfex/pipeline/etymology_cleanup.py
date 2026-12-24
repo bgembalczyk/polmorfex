@@ -38,6 +38,9 @@ if TYPE_CHECKING:
 
 ETYMOLOGY_NODES_KEY = "etymology_nodes_file"
 ETYMOLOGY_LINKS_KEY = "etymology_links_file"
+DEFERRED_LINKS_KEY = "deferred_etymology_links_file"
+LINK_WITHOUT_LANGUAGE_REASON = "link_without_language"
+RECONSTRUCTION_PREFIX = "Reconstruction:"
 UNPARSABLE_ETYMOLOGY_REASON = "unparsable_etymology_arg"
 ETYMOLOGY_NODE_MODIFIER_REASON = "etymology_node_modifier"
 ETYMOLOGY_NODE_MODIFIER_COLUMNS: tuple[str, ...] = (
@@ -77,13 +80,35 @@ ETYMOLOGY_LINK_COLUMNS: tuple[str, ...] = (
     "link_index",
     "display",
     "target_page",
-    "anchor",
+    "lang",
+    "sense",
 )
 ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = (
     "display",
     "target_page",
+    "lang",
+    "sense",
+)
+# A deferred link keeps its anchor whole.
+DEFERRED_LINK_COLUMNS: tuple[str, ...] = (
+    "record_row",
+    "link_index",
+    "display",
+    "target_page",
     "anchor",
 )
+DEFERRED_LINK_JSON_COLUMNS: tuple[str, ...] = (
+    "display",
+    "target_page",
+    "anchor",
+)
+_ANCHOR_SEPARATOR = ":_"
+# Node columns left out of the table while they hold these cells.
+ETYMOLOGY_NODE_DEFAULTS: dict[str, str] = {
+    "template_index": "0",
+    "arg_index": "3",
+    "uncertain": "false",
+}
 _MERGE_ARG2 = 2
 _MERGE_ARG3 = 3
 
@@ -702,7 +727,10 @@ class EtymologyNodeMerger:
         node_path = resolve_dictionary_path(
             path, str(summary["path"]), str(meta["path"])
         )
-        default_tmpl_idx = str(meta.get("default_template_index", 0))
+        defaults = {
+            column: str(meta.get(f"default_{column}", cell)).lower()
+            for column, cell in ETYMOLOGY_NODE_DEFAULTS.items()
+        }
         json_cols = (
             *ETYMOLOGY_NODE_JSON_COLUMNS,
             *ETYMOLOGY_NODE_MODIFIER_COLUMNS,
@@ -716,8 +744,21 @@ class EtymologyNodeMerger:
                     else value
                     for key, value in raw.items()
                 }
-                row.setdefault("template_index", default_tmpl_idx)
+                for column, cell in defaults.items():
+                    row.setdefault(column, cell)
                 self._rows.setdefault(int(row["record_row"]), []).append(row)
+
+    def etymon_name(self, position: int) -> str:
+        """Return the name of the first template if it is ``ety``."""
+        return next(
+            (
+                str(node["template_name"])
+                for node in self._rows.get(position, ())
+                if node["template_index"] == "0"
+                and node["template_name"] in ETYMON_TEMPLATES
+            ),
+            "",
+        )
 
     @property
     def active(self) -> bool:
@@ -757,23 +798,70 @@ class EtymologyNodeMerger:
             _set_template_arg(cells, arg_num, tmpl_idx, root)
 
 
+def _default_link_page(display: str, lang: str) -> str:
+    """Return the page which a link with ``display`` usually names."""
+    if display.startswith("*"):
+        return f"{RECONSTRUCTION_PREFIX}{lang}/{display[1:]}"
+    return display
+
+
+def _link_anchor(page: str, lang: str, sense: str) -> str:
+    """Join ``lang`` and ``sense`` back into the anchor of ``page``."""
+    if not sense and page.startswith(RECONSTRUCTION_PREFIX):
+        return ""
+    parts = [lang, sense] if sense else [lang]
+    return _ANCHOR_SEPARATOR.join(part.replace(" ", "_") for part in parts)
+
+
 @dataclass(frozen=True, slots=True)
 class EtymologyLinkRow:
     """One relational row extracted from ``etymology_links``."""
 
     link_index: int
     display: str
-    target_page: str
+    page: str
     anchor: str
+
+    @property
+    def without_language(self) -> bool:
+        """Return whether neither anchor nor page name a language."""
+        return not self.anchor and not self.page.startswith(
+            RECONSTRUCTION_PREFIX
+        )
+
+    def split_anchor(self) -> tuple[str, str]:
+        """Return the language and sense which the link names."""
+        if self.anchor:
+            lang, _, sense = self.anchor.partition(_ANCHOR_SEPARATOR)
+            lang, sense = lang.replace("_", " "), sense.replace("_", " ")
+        else:
+            name = self.page.removeprefix(RECONSTRUCTION_PREFIX)
+            lang, sense = name.partition("/")[0], ""
+        if _link_anchor(self.page, lang, sense) != self.anchor:
+            msg = f"Anchor {self.anchor!r} of {self.page!r} is not splittable"
+            raise ValueError(msg)
+        return lang, sense
 
     def to_cells(self, record_row: int) -> tuple[str, ...]:
         """Format this link entry as a TSV row tuple."""
+        lang, sense = self.split_anchor()
+        default = _default_link_page(self.display, lang)
+        page = "" if self.display and self.page == default else self.page
         return (
             str(record_row),
             str(self.link_index),
             json_text(self.display),
-            json_text(self.target_page) if self.target_page else "",
-            json_text(self.anchor) if self.anchor else "",
+            *(json_text(v) if v else "" for v in (page, lang, sense)),
+        )
+
+    def to_deferred_cells(self, record_row: int) -> tuple[str, ...]:
+        """Format this link entry with its anchor left whole."""
+        page = "" if self.display == self.page else self.page
+        return (
+            str(record_row),
+            str(self.link_index),
+            json_text(self.display),
+            *(json_text(v) if v else "" for v in (page, self.anchor)),
         )
 
 
@@ -795,14 +883,10 @@ def extract_etymology_links(cell: str) -> tuple[EtymologyLinkRow, ...]:
             msg = f"Unexpected etymology_links item: {item!r}"
             raise ValueError(msg)
         display, target = item
-        page, sep, anchor = target.partition("#")
-        target_page = "" if (display and page == display) else page
+        page, _, anchor = target.partition("#")
         rows.append(
             EtymologyLinkRow(
-                link_index=idx,
-                display=display,
-                target_page=target_page,
-                anchor=anchor if sep else "",
+                link_index=idx, display=display, page=page, anchor=anchor
             )
         )
     return tuple(rows)
@@ -819,21 +903,20 @@ class EtymologyLinkMerger:
         links_path = resolve_dictionary_path(
             path, str(summary["path"]), str(meta["path"])
         )
-        for batch in read_tsv_batches_arrow(
-            links_path, list(ETYMOLOGY_LINK_COLUMNS)
-        ):
+        columns = list(ETYMOLOGY_LINK_COLUMNS)
+        for batch in read_tsv_batches_arrow(links_path, columns):
             row_nums = cast(
                 "list[str]", batch.column("record_row").to_pylist()
             )
-            displays = str_column(batch, "display")
-            pages = str_column(batch, "target_page")
-            anchors = str_column(batch, "anchor")
-            for r_s, d_s, p_s, a_s in zip(
-                row_nums, displays, pages, anchors, strict=True
-            ):
-                display = str(json.loads(d_s))
-                page = str(json.loads(p_s)) if p_s else display
-                anchor = str(json.loads(a_s)) if a_s else ""
+            cells = [
+                str_column(batch, name) for name in ETYMOLOGY_LINK_JSON_COLUMNS
+            ]
+            for r_s, *values in zip(row_nums, *cells, strict=True):
+                display, page, lang, sense = (
+                    str(json.loads(v)) if v else "" for v in values
+                )
+                page = page or _default_link_page(display, lang)
+                anchor = _link_anchor(page, lang, sense)
                 target = f"{page}#{anchor}" if anchor else page
                 self._rows.setdefault(int(r_s), []).append([display, target])
 

@@ -2,19 +2,19 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 542336
-    kaikki_enwiktionary: 98887
+    kaikki_enwiktionary: 97680
     kaikki_plwiktionary: 1373843
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 1888
     plwordnet: 807314
-    polimorf: 8505685
+    polimorf: 8273601
     polish_wfn: 262887
     sgjp: 7458563
     unisegments_metamorphosis: 181
-    wiktionary_prefixes: 976
+    wiktionary_prefixes: 973
     wiktionary_suffixes: 4540
-  total_records: 20390397
+  total_records: 20157103
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -124,7 +124,7 @@ tables:
     path: obserwatorium_uw/sample_entries.tsv
     storage: git
     rows: 0
-    bytes: 144
+    bytes: 152
     columns:
     - form
     - lemma
@@ -132,6 +132,7 @@ tables:
     - token
     - origin
     - links
+    - homonym
     - analyses
     - senses
     - etymology
@@ -167,8 +168,8 @@ tables:
   polimorf/sample_entries.tsv:
     path: polimorf/sample_entries.tsv
     storage: git
-    rows: 514
-    bytes: 79713
+    rows: 501
+    bytes: 77851
     columns:
     - form
     - lemma
@@ -240,8 +241,8 @@ tables:
   wiktionary_prefixes/sample_entries.tsv:
     path: wiktionary_prefixes/sample_entries.tsv
     storage: git
-    rows: 976
-    bytes: 204880
+    rows: 973
+    bytes: 203326
     columns:
     - form
     - affix
@@ -256,7 +257,7 @@ tables:
     path: wiktionary_suffixes/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 17521
+    bytes: 17506
     columns:
     - form
     - affix

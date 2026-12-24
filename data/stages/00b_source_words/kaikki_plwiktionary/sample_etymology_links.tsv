@@ -1,101 +1,101 @@
-record_row	display	target	sources
-1210	"caddie"	"caddie#caddie (język angielski)"	kaikki_plwiktionary
-2713	"mięso"		kaikki_plwiktionary
-2713	"-eń"		kaikki_plwiktionary
-3070	"niem."	"Słownik języka niemieckiego"	kaikki_plwiktionary
-3070	"Gardinenstange"	"Gardinenstange#Gardinenstange (język niemiecki)"	kaikki_plwiktionary
-6962	"ocarina"	"ocarina#ocarina (język włoski)"	kaikki_plwiktionary
-6962	"gąsiątko"	=	kaikki_plwiktionary
-6993	"pod"		kaikki_plwiktionary
-6993	"ciśnienie"	=	kaikki_plwiktionary
-7947	"filtrować"		kaikki_plwiktionary
-7947	"filtration"	"filtration#filtration (język francuski)"	kaikki_plwiktionary
-7947	"filtre"	"filtre#filtre (język francuski)"	kaikki_plwiktionary
-7947	"filtrum"	"filtrum#filtrum (język łaciński)"	kaikki_plwiktionary
-11655	"niem."	"Słownik języka niemieckiego"	kaikki_plwiktionary
-11655	"Zirkler"	"Zirkler#Zirkler (język niemiecki)"	kaikki_plwiktionary
-11655	"nocny"	=	kaikki_plwiktionary
-11655	"stróż"	=	kaikki_plwiktionary
-11655	"miejski"	=	kaikki_plwiktionary
-11655	"circator"	"circator#circator (język łaciński)"	kaikki_plwiktionary
-11655	"circo"	"circo#circo (język łaciński)"	kaikki_plwiktionary
-11655	"krążyć"	=	kaikki_plwiktionary
-13413	"George Town"	"George Town#George Town (język angielski)"	kaikki_plwiktionary
-13413	"miasto"	=	kaikki_plwiktionary
-13413	"Jerzego"	"Jerzy"	kaikki_plwiktionary
-14696	"niem."	"Słownik języka niemieckiego"	kaikki_plwiktionary
-17656	"macchia"	"macchia#macchia (język włoski)"	kaikki_plwiktionary
-18447	"szary"		kaikki_plwiktionary
-18447	"-awy"		kaikki_plwiktionary
-21092	"τιμή"	"τιμή#τιμή (język starogrecki)"	kaikki_plwiktionary
-21092	"κρατέω"	"κρατέω#κρατέω (język starogrecki)"	kaikki_plwiktionary
-21092	"cena"	=	kaikki_plwiktionary
-21092	"rządzić"	=	kaikki_plwiktionary
-27223	"winglet"	"winglet#winglet (język angielski)"	kaikki_plwiktionary
-27223	"skrzydełko"	=	kaikki_plwiktionary
-27223	"wing"	"wing#wing (język angielski)"	kaikki_plwiktionary
-27223	"-let"	"-let#-let (język angielski)"	kaikki_plwiktionary
-29780	"pra-"	=	kaikki_plwiktionary
-29780	"babka"	=	kaikki_plwiktionary
-35531	"stola"	"stola#stola (język łaciński)"	kaikki_plwiktionary
-35531	"στολή"	"στολή#στολή (język starogrecki)"	kaikki_plwiktionary
-35531	"ubranie"	=	kaikki_plwiktionary
-35683	"odprawiać"		kaikki_plwiktionary
-35683	"-anie"		kaikki_plwiktionary
-38385	"rzecz. odczas."	"rzeczownik odczasownikowy"	kaikki_plwiktionary
-38385	"kartkować"	=	kaikki_plwiktionary
-39317	"zalogowywać"		kaikki_plwiktionary
-39317	"-anie"		kaikki_plwiktionary
-41535	"przyćmiewać"		kaikki_plwiktionary
-41535	"-anie"		kaikki_plwiktionary
-41998	"kontrastować"		kaikki_plwiktionary
-41998	"-anie"		kaikki_plwiktionary
-43820	"fatalny"		kaikki_plwiktionary
-43820	"-ość"		kaikki_plwiktionary
-45093	"nie-"		kaikki_plwiktionary
-45093	"pożądany"		kaikki_plwiktionary
-45300	"narkoman"		kaikki_plwiktionary
-45300	"-stwo"		kaikki_plwiktionary
-45663	"Εὐτυχής"	"Εὐτυχής#Εὐτυχής (język starogrecki)"	kaikki_plwiktionary
-46285	"vaječina"	"vaječina#vaječina (język czeski)"	kaikki_plwiktionary
-50829	"блин"	"блин#блин (język rosyjski)"	kaikki_plwiktionary
-55023	"powrot"		kaikki_plwiktionary
-55023	"-ik"		kaikki_plwiktionary
-56071	"bezwolny"		kaikki_plwiktionary
-56071	"-ość"		kaikki_plwiktionary
-56810	"przegenialny"		kaikki_plwiktionary
-56810	"-ość"		kaikki_plwiktionary
-65014	"friend with benefits"	"friend with benefits#friend with benefits (język angielski)"	kaikki_plwiktionary
-65014	"przyjaciel"	=	kaikki_plwiktionary
-65014	"z"	=	kaikki_plwiktionary
-65014	"korzyściami"	"korzyść"	kaikki_plwiktionary
-66546	"mili-"		kaikki_plwiktionary
-66546	"litr"		kaikki_plwiktionary
-66546	"litre"	"litre#litre (język francuski)"	kaikki_plwiktionary
-66634	"Salernitanus"	"Salernitanus#Salernitanus (język łaciński)"	kaikki_plwiktionary
-66634	"-ski"		kaikki_plwiktionary
-67730	"Hetyta"		kaikki_plwiktionary
-67730	"-o-"		kaikki_plwiktionary
-67730	"-logia"		kaikki_plwiktionary
-67978	"Szymanów"		kaikki_plwiktionary
-67978	"-ski"		kaikki_plwiktionary
-69779	"Władysław"		kaikki_plwiktionary
-69779	"-anin"		kaikki_plwiktionary
-70125	"lubelski"		kaikki_plwiktionary
-70125	"-e"		kaikki_plwiktionary
-73651	"Stefania"		kaikki_plwiktionary
-76640	"mielo-"		kaikki_plwiktionary
-76640	"-cyt"		kaikki_plwiktionary
-77972	"tabellaire"	"tabellaire#tabellaire (język francuski)"	kaikki_plwiktionary
-77972	"-yczny"		kaikki_plwiktionary
-79389	"przed-"		kaikki_plwiktionary
-79389	"sprzedaż"		kaikki_plwiktionary
-79389	"niem."	"Słownik języka niemieckiego"	kaikki_plwiktionary
-79389	"Vorverkauf"	"Vorverkauf#Vorverkauf (język niemiecki)"	kaikki_plwiktionary
-81171	"hiper-"		kaikki_plwiktionary
-81171	"sześcian"		kaikki_plwiktionary
-86424	"Brandt"	"Brandt#Brandt_(język_niemiecki)"	kaikki_plwiktionary
-86424	"Breite"	"Breite#Breite_(język_niemiecki)"	kaikki_plwiktionary
-86424	"Brede"	"Brede#Brede(język_niemiecki)"	kaikki_plwiktionary
-86873	"mędrek"		kaikki_plwiktionary
-86873	"-ować"		kaikki_plwiktionary
+record_row	display	page	lang	sources
+642	"Schnuppe"		język niemiecki	kaikki_plwiktionary
+642	"snupe"		język średnio-dolno-niemiecki	kaikki_plwiktionary
+642	"schnuppen"		język średnio-dolno-niemiecki	kaikki_plwiktionary
+642	"schneuzen"		język niemiecki	kaikki_plwiktionary
+1210	"caddie"		język angielski	kaikki_plwiktionary
+1229	"coda"		język włoski	kaikki_plwiktionary
+2713	"mięso"			kaikki_plwiktionary
+2713	"-eń"			kaikki_plwiktionary
+2884	"φιλία"		język starogrecki	kaikki_plwiktionary
+3070	"Gardinenstange"		język niemiecki	kaikki_plwiktionary
+6962	"ocarina"		język włoski	kaikki_plwiktionary
+6993	"pod"			kaikki_plwiktionary
+7947	"filtrować"			kaikki_plwiktionary
+7947	"filtration"		język francuski	kaikki_plwiktionary
+7947	"filtre"		język francuski	kaikki_plwiktionary
+7947	"filtrum"		język łaciński	kaikki_plwiktionary
+10151	"-owy"			kaikki_plwiktionary
+11655	"Zirkler"		język niemiecki	kaikki_plwiktionary
+11655	"circator"		język łaciński	kaikki_plwiktionary
+11655	"circo"		język łaciński	kaikki_plwiktionary
+13413	"George Town"		język angielski	kaikki_plwiktionary
+13548	"coșcodan"		język rumuński	kaikki_plwiktionary
+13549	"coșcodan"		język rumuński	kaikki_plwiktionary
+17656	"macchia"		język włoski	kaikki_plwiktionary
+18447	"szary"			kaikki_plwiktionary
+18447	"-awy"			kaikki_plwiktionary
+21092	"τιμή"		język starogrecki	kaikki_plwiktionary
+21092	"κρατέω"		język starogrecki	kaikki_plwiktionary
+22032	"balconing"		język angielski	kaikki_plwiktionary
+22032	"balcony"		język angielski	kaikki_plwiktionary
+22032	"-ing"		język angielski	kaikki_plwiktionary
+27223	"winglet"		język angielski	kaikki_plwiktionary
+27223	"wing"		język angielski	kaikki_plwiktionary
+27223	"-let"		język angielski	kaikki_plwiktionary
+29000	"parzyć"			kaikki_plwiktionary
+29000	"gnat"			kaikki_plwiktionary
+35011	"Wełnowiec"			kaikki_plwiktionary
+35011	"-ki"			kaikki_plwiktionary
+35409	"lumpenproletariat"			kaikki_plwiktionary
+35531	"stola"		język łaciński	kaikki_plwiktionary
+35531	"στολή"		język starogrecki	kaikki_plwiktionary
+35683	"odprawiać"			kaikki_plwiktionary
+35683	"-anie"			kaikki_plwiktionary
+39317	"zalogowywać"			kaikki_plwiktionary
+39317	"-anie"			kaikki_plwiktionary
+41535	"przyćmiewać"			kaikki_plwiktionary
+41535	"-anie"			kaikki_plwiktionary
+41998	"kontrastować"			kaikki_plwiktionary
+41998	"-anie"			kaikki_plwiktionary
+43820	"fatalny"			kaikki_plwiktionary
+43820	"-ość"			kaikki_plwiktionary
+44691	"νόσος"		język starogrecki	kaikki_plwiktionary
+44691	"λόγος"		język starogrecki	kaikki_plwiktionary
+45093	"nie-"			kaikki_plwiktionary
+45093	"pożądany"			kaikki_plwiktionary
+45300	"narkoman"			kaikki_plwiktionary
+45300	"-stwo"			kaikki_plwiktionary
+45663	"Εὐτυχής"		język starogrecki	kaikki_plwiktionary
+46285	"vaječina"		język czeski	kaikki_plwiktionary
+49868	"hipster"			kaikki_plwiktionary
+49868	"-ski"			kaikki_plwiktionary
+50829	"блин"		język rosyjski	kaikki_plwiktionary
+55023	"powrot"			kaikki_plwiktionary
+55023	"-ik"			kaikki_plwiktionary
+56071	"bezwolny"			kaikki_plwiktionary
+56071	"-ość"			kaikki_plwiktionary
+56810	"przegenialny"			kaikki_plwiktionary
+56810	"-ość"			kaikki_plwiktionary
+57302	"anty-"			kaikki_plwiktionary
+57302	"żydowski"			kaikki_plwiktionary
+65014	"friend with benefits"		język angielski	kaikki_plwiktionary
+66546	"mili-"			kaikki_plwiktionary
+66546	"litr"			kaikki_plwiktionary
+66546	"litre"		język francuski	kaikki_plwiktionary
+66634	"Salernitanus"		język łaciński	kaikki_plwiktionary
+66634	"-ski"			kaikki_plwiktionary
+67730	"Hetyta"			kaikki_plwiktionary
+67730	"-o-"			kaikki_plwiktionary
+67730	"-logia"			kaikki_plwiktionary
+67978	"Szymanów"			kaikki_plwiktionary
+67978	"-ski"			kaikki_plwiktionary
+69779	"Władysław"			kaikki_plwiktionary
+69779	"-anin"			kaikki_plwiktionary
+70125	"lubelski"			kaikki_plwiktionary
+70125	"-e"			kaikki_plwiktionary
+73651	"Stefania"			kaikki_plwiktionary
+76640	"mielo-"			kaikki_plwiktionary
+76640	"-cyt"			kaikki_plwiktionary
+77972	"tabellaire"		język francuski	kaikki_plwiktionary
+77972	"-yczny"			kaikki_plwiktionary
+79389	"przed-"			kaikki_plwiktionary
+79389	"sprzedaż"			kaikki_plwiktionary
+79389	"Vorverkauf"		język niemiecki	kaikki_plwiktionary
+81171	"hiper-"			kaikki_plwiktionary
+81171	"sześcian"			kaikki_plwiktionary
+86424	"Brandt"		#Brandt_(język_niemiecki)	kaikki_plwiktionary
+86424	"Breite"		#Breite_(język_niemiecki)	kaikki_plwiktionary
+86424	"Brede"		#Brede(język_niemiecki)	kaikki_plwiktionary
+86873	"mędrek"			kaikki_plwiktionary
+86873	"-ować"			kaikki_plwiktionary

@@ -5,7 +5,6 @@ from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables.constants import (
-    PLWN_DC,
     PLWN_RELATION_ATTRIBUTES,
     PLWN_SENSE_ATTRIBUTES,
 )
@@ -16,7 +15,6 @@ from polmorfex.pipeline.raw_sources.hooks import XML_GZ_EXPORTERS
 from polmorfex.pipeline.raw_sources.xml_export import export_wordnet
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
-    SPARSE_COLUMNS,
 )
 from polmorfex.pipeline.singleton_lists.dataclasses import DerivedTemplateSpec
 from polmorfex.pipeline.singleton_lists.registry import (
@@ -114,18 +112,6 @@ LIFTS.register(
 ADAPTERS.register(
     "plwordnet",
     plwn,
-)
-
-SPARSE_COLUMNS.register(
-    "plwordnet",
-    (
-        "record.children.children.attributes.note",
-        f"record.children.children.attributes.{PLWN_DC}identifier",
-        f"record.children.children.attributes.{PLWN_DC}relation",
-        "record.children.attributes.note",
-        f"record.children.attributes.{PLWN_DC}identifier",
-        f"record.children.attributes.{PLWN_DC}relation",
-    ),
 )
 
 CONSTANT_COLUMNS.register(

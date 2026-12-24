@@ -1,5 +1,6 @@
 """Dataclasses for Stage 00b singleton-list unwrapping."""
 
+import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -42,6 +43,17 @@ class CompactSenseIndexSpec:
     suffix: str = ".1"
 
 
+def _only_alternatives(row: Mapping[str, str]) -> bool:
+    """Return whether every form of ``row`` is a sourceless variant."""
+    tags = json.loads(row.get("forms.tags") or "[]") or []
+    sources = json.loads(row.get("forms.source") or "[]") or []
+    return (
+        bool(tags)
+        and all("alternative" in (item or ()) for item in tags)
+        and not any(sources)
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class TableSplit:
     """Rule routing matching active rows to a narrower sub-table."""
@@ -54,6 +66,7 @@ class TableSplit:
     column_order: tuple[str, ...] = ()
     defer_values: tuple[tuple[str, str], ...] = ()
     defer_non_null_columns: tuple[str, ...] = ()
+    alternative_columns: tuple[str, ...] = ()
 
     def matches(self, row: Mapping[str, str]) -> bool:
         """Return whether ``row`` belongs to this sub-table."""
@@ -67,7 +80,16 @@ class TableSplit:
 
         if not cell_has_value(row.get(self.required_column, "")):
             return False
-        if any(row.get(col, "") for col in self.empty_columns):
+        allowed = (
+            self.alternative_columns
+            if self.alternative_columns and _only_alternatives(row)
+            else ()
+        )
+        if any(
+            row.get(col, "")
+            for col in self.empty_columns
+            if col not in allowed
+        ):
             return False
         return all(row.get(col, "") == val for col, val in self.exact_values)
 
