@@ -6,6 +6,9 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_LINK_COLUMNS,
+    ETYMOLOGY_LINKS_KEY,
+    EtymologyLinkMerger,
     EtymologyNode,
     extract_etymology_links,
 )
@@ -362,3 +365,58 @@ def test_compact_records_round_trip(tmp_path: Path) -> None:
         for column in columns[2:]:
             got = json.loads(cells.get(column) or "null")
             assert got == original.get(column), (original["word"], column)
+
+
+@pytest.mark.parametrize(
+    ("link", "cells"),
+    [
+        (
+            ["ψεύδω", "ψεύδω#Ancient_Greek"],
+            ('"ψεύδω"', "", '"Ancient Greek"', ""),
+        ),
+        (
+            ["actio", "actio#Latin:_action_noun"],
+            ('"actio"', "", '"Latin"', '"action noun"'),
+        ),
+        (
+            ["*-os", "Reconstruction:Proto-Indo-European/-os"],
+            ('"*-os"', "", '"Proto-Indo-European"', ""),
+        ),
+        (
+            ["*zima", "Reconstruction:Proto-Slavic/zìma#Proto-Slavic:_cold"],
+            (
+                '"*zima"',
+                '"Reconstruction:Proto-Slavic/zìma"',
+                '"Proto-Slavic"',
+                '"cold"',
+            ),
+        ),
+    ],
+)
+def test_link_cells_round_trip(
+    tmp_path: Path, link: list[str], cells: tuple[str, ...]
+) -> None:
+    """``lang`` and ``sense`` replace the anchor without any loss."""
+    (row,) = extract_etymology_links(json.dumps([link]))
+    values = row.to_cells(1)
+    assert values[2:] == cells
+    path = tmp_path / "etymology_links.tsv"
+    header = "\t".join(ETYMOLOGY_LINK_COLUMNS)
+    path.write_text(f"{header}\n" + "\t".join(values) + "\n", "utf-8")
+    merger = EtymologyLinkMerger(
+        tmp_path / "records.tsv",
+        {
+            "path": "records.tsv",
+            ETYMOLOGY_LINKS_KEY: {"path": "etymology_links.tsv"},
+        },
+    )
+    restored: dict[str, str] = {}
+    merger.merge_into(1, restored)
+    assert json.loads(restored["etymology_links"]) == [link]
+
+
+def test_link_anchor_which_cannot_be_split() -> None:
+    """An anchor which would not survive the split is refused."""
+    (row,) = extract_etymology_links('[["a","a#Old Polish"]]')
+    with pytest.raises(ValueError, match="not splittable"):
+        row.to_cells(1)

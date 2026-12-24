@@ -398,7 +398,7 @@ def export_table(
         etymology_nodes={},
         etymology_nodes_rows={},
         etymology_nodes_paths={},
-        etymology_nodes_multi_tmpl={},
+        etymology_nodes_varying={},
         etymology_links={},
         etymology_links_rows={},
         deferred_links={},

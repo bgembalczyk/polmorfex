@@ -4387,9 +4387,9 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     for col in ("sense_id", "alt", "gloss"):
         assert col not in n_hdr
 
-    wolej_arg3 = [
-        r for r in n_rows if r["record_row"] == "1" and r["arg_index"] == "3"
-    ]
+    # Every node comes from argument 3, so the column is a constant.
+    assert table[ETYMOLOGY_NODES_KEY]["default_arg_index"] == len("abc")
+    wolej_arg3 = [r for r in n_rows if r["record_row"] == "1"]
     assert len(wolej_arg3) == TWO
     assert wolej_arg3[0]["term"] == '"volley"'
     assert (
@@ -5276,24 +5276,23 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
     assert nhdr == [
         "record_row",
         "template_name",
-        "arg_index",
         "node_id",
         "parent_node_id",
         "relation",
         "lang",
         "term",
-        "uncertain",
     ]
+    assert rec_tbl[ETYMOLOGY_NODES_KEY]["default_arg_index"] == len("abc")
+    assert rec_tbl[ETYMOLOGY_NODES_KEY]["default_uncertain"] is False
     nrows = [
         dict(zip(nhdr, ln.split("\t"), strict=True)) for ln in node_lines[1:]
     ]
     assert len(nrows) == 1
     assert (
-        nrows[0]["arg_index"],
         nrows[0]["relation"],
         nrows[0]["lang"],
         nrows[0]["term"],
-    ) == ("3", '"bor"', '"en"', '"volley"')
+    ) == ('"bor"', '"en"', '"volley"')
 
     # records.tsv does not duplicate ety args.2/3.
     rec_lines = (
@@ -5317,9 +5316,9 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
         .splitlines()
     )
     assert link_lines == [
-        "record_row\tlink_index\tdisplay\ttarget_page\tanchor",
-        '1\t0\t"volley"\t\t"English"',
-        '1\t1\t"English"\t"en"\t"Language"',
+        "record_row\tlink_index\tdisplay\ttarget_page\tlang\tsense",
+        '1\t0\t"volley"\t\t"English"\t',
+        '1\t1\t"English"\t"en"\t"Language"\t',
     ]
 
     read_back = list(

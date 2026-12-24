@@ -18,11 +18,14 @@ from polmorfex.pipeline.ccpl_cleanup import (
 )
 from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
+    DEFERRED_LINK_COLUMNS,
+    DEFERRED_LINK_JSON_COLUMNS,
     DEFERRED_LINKS_KEY,
     ETYMOLOGY_LINK_COLUMNS,
     ETYMOLOGY_LINK_JSON_COLUMNS,
     ETYMOLOGY_LINKS_KEY,
     ETYMOLOGY_NODE_COLUMNS,
+    ETYMOLOGY_NODE_DEFAULTS,
     ETYMOLOGY_NODE_JSON_COLUMNS,
     ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
@@ -443,21 +446,21 @@ def etymology_nodes_summary(
     writer: SampledTsvWriter,
     affected_rows: int,
     *,
-    drop_template_index: bool = False,
+    constant: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Return the summary dictionary of ``etymology_nodes.tsv``."""
     entry = writer.summary(root)
-    cols = list(ETYMOLOGY_NODE_COLUMNS)
-    if drop_template_index:
-        cols.remove("template_index")
-        entry["default_template_index"] = 0
+    cols = [col for col in ETYMOLOGY_NODE_COLUMNS if col not in constant]
+    for column in constant:
+        entry[f"default_{column}"] = json.loads(
+            ETYMOLOGY_NODE_DEFAULTS[column]
+        )
+    if constant:
         entry["bytes"] = writer.path.stat().st_size
         sample_entry = entry["sample_file"]
         if isinstance(sample_entry, dict):
             sample_entry["columns"] = [
-                col
-                for col in sample_entry["columns"]
-                if col != "template_index"
+                col for col in sample_entry["columns"] if col not in constant
             ]
             sample_entry["bytes"] = writer.sample_path.stat().st_size
     entry["columns"] = cols
@@ -567,7 +570,7 @@ class TableWriters:
     etymology_nodes: dict[str, SampledTsvWriter]
     etymology_nodes_rows: dict[str, int]
     etymology_nodes_paths: dict[str, Path]
-    etymology_nodes_multi_tmpl: dict[str, bool]
+    etymology_nodes_varying: dict[str, set[str]]
     etymology_links: dict[str, SampledTsvWriter]
     etymology_links_rows: dict[str, int]
     deferred_links: dict[str, SampledTsvWriter]
@@ -1576,10 +1579,15 @@ class TableWriters:
         self.etymology_nodes_rows[part] = (
             self.etymology_nodes_rows.get(part, 0) + 1
         )
+        varying = self.etymology_nodes_varying.setdefault(part, set())
         for node in nodes:
-            if node.template_index != 0:
-                self.etymology_nodes_multi_tmpl[part] = True
             values = node.to_cells(record_row)
+            cells = dict(zip(ETYMOLOGY_NODE_COLUMNS, values, strict=True))
+            varying.update(
+                column
+                for column, default in ETYMOLOGY_NODE_DEFAULTS.items()
+                if cells[column] != default
+            )
             self._write_row(writer, values, sampling)
 
     def _write_etymology_links(
@@ -1637,12 +1645,12 @@ class TableWriters:
             (part, deferred_target),
             (
                 "etymology_links",
-                (*ETYMOLOGY_LINK_COLUMNS, *DEFER_METADATA_COLUMNS),
+                (*DEFERRED_LINK_COLUMNS, *DEFER_METADATA_COLUMNS),
             ),
         )
         for link in links:
             values = (
-                *link.to_cells(record_row),
+                *link.to_deferred_cells(record_row),
                 LINK_WITHOUT_LANGUAGE_REASON,
                 "anchor",
             )
@@ -2277,9 +2285,7 @@ class TableWriters:
                 self.root,
                 self.etymology_nodes[part],
                 self.etymology_nodes_rows[part],
-                drop_template_index=not self.etymology_nodes_multi_tmpl.get(
-                    part, False
-                ),
+                constant=self._constant_node_columns(part),
             )
         self._apply_etymology_links_metadata(summary, part)
         self._apply_related_metadata(summary, part)
@@ -2601,21 +2607,25 @@ class TableWriters:
         if writer := self.deferred_links.get(part):
             entry = writer.summary(self.root)
             entry["columns"] = [
-                *ETYMOLOGY_LINK_COLUMNS,
+                *DEFERRED_LINK_COLUMNS,
                 *DEFER_METADATA_COLUMNS,
             ]
-            entry["json_columns"] = list(ETYMOLOGY_LINK_JSON_COLUMNS)
+            entry["json_columns"] = list(DEFERRED_LINK_JSON_COLUMNS)
             entry["reasons"] = {LINK_WITHOUT_LANGUAGE_REASON: writer.rows}
             summary[DEFERRED_LINKS_KEY] = entry
 
+    def _constant_node_columns(self, part: str) -> tuple[str, ...]:
+        """Return node columns holding only their default cell."""
+        varying = self.etymology_nodes_varying.get(part, set())
+        return tuple(c for c in ETYMOLOGY_NODE_DEFAULTS if c not in varying)
+
     def finalize_etymology_nodes(self) -> None:
-        """Strip constant ``template_index`` after writers close."""
+        """Strip constant node columns after writers close."""
         for part, node_path in self.etymology_nodes_paths.items():
-            if not self.etymology_nodes_multi_tmpl.get(part, False):
-                strip_tsv_column(node_path, "template_index")
+            for column in self._constant_node_columns(part):
+                strip_tsv_column(node_path, column)
                 strip_tsv_column(
-                    node_path.with_name(f"sample_{node_path.name}"),
-                    "template_index",
+                    node_path.with_name(f"sample_{node_path.name}"), column
                 )
 
     def _apply_forms_source_metadata(
