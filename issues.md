@@ -2666,12 +2666,23 @@ w etapie 02 zostaje w rdzeniu.
   etap 01 ich nie czyta (reguła o martwym kodzie; niezależne od
   reszty zadania). `WordsArgs` i `WordRelationsArgs` mają dziedziczyć
   po `SourcesDirArgs`; poprawić `runner` i wywołania w testach.
-- **Skutek uboczny:** kontrola nakładania katalogów w
-  `core/io/utils.py` obejmuje każde pole `*_dir`. Bez tych pól
-  `words` i `word-relations` z `--output-dir data/downloads` nie
-  zostaną odrzucone, a publikacja wyniku zastąpi cały katalog i
-  skasuje pobrane pliki (sprawdzone na danych testowych). Inne etapy
-  bez `downloads_dir` już dziś nie mają tej ochrony.
+- [ ] Każdy etap ma zawsze odmawiać publikacji wyniku, który nachodzi
+  na domyślny katalog pobrań `DEFAULT_DOWNLOADS_DIR`: sam katalog,
+  jego podkatalog lub katalog nadrzędny (decyzja użytkownika
+  2026-12-24). Dodać to w `roots()` w `core/io/utils.py`, po pętli po
+  polach, żeby dotychczasowe komunikaty się nie zmieniły. Test
+  w `tests/test_downloads_guard.py`: trzy takie ścieżki, plik
+  w pobraniach zostaje.
+  - Powód: bez powyższych pól `words` i `word-relations`
+    z `--output-dir data/downloads` skasowałyby pobrane pliki
+    (sprawdzone na danych testowych).
+  - Ścieżka jest względna wobec katalogu roboczego, tak jak wartość
+    domyślna. Katalog pobrań w innym miejscu chronią tylko etapy, które
+    mają pole `downloads_dir`.
+  - Prototyp (2026-12-24, razem z usunięciem opcji): Ruff,
+    `mypy --strict src tests`, `lint-imports` i testy (z trzema nowymi)
+    przeszły, a 182 pliki były identyczne. Bez nowego warunku trzy
+    nowe testy padają.
 - Powiązane: REF-351 (`UnifiedScanResult.run` woła `merge`), REF-320
   (`build_word_relations` woła `write_deferred`), SRC-13 (reszta kodu
   WFN). Zadanie wykonane później ma uwzględnić wcześniejsze.
@@ -3093,34 +3104,124 @@ Polecenie użytkownika 2026-12-24.
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_singleton_lists.py` i `test_golden.py`.
 
-### REF-369 — `source_registry`: usunąć nieużywane powiązania źródeł
+### REF-369 — `source_registry`: nowy układ modułów
 
-Polecenie użytkownika 2026-12-24 dla `source_registry/registry.py`
-(`SOURCE_BINDINGS` do `types.py`, `binding_for` jako metoda
-`SourceBinding`). Oba są martwym kodem, więc zgodnie z regułą
-domyślną usuwamy je zamiast przenosić.
+Polecenia użytkownika 2026-12-24: `SOURCE_BINDINGS` do `types.py`,
+`binding_for` jako metoda `SourceBinding`, a `dataclasses.py` na
+`source_bindings.py`. Zastępuje wcześniejszą wersję, która usuwała
+`SourceBinding` jako nieużywany.
 
-- [ ] Usunąć `SOURCE_BINDINGS`, `binding_for`, `bindings_with`,
-  `build_source_bindings` i `SourceBinding` (moduły `registry.py`
-  i `dataclasses.py`) oraz ich eksporty z pakietów
-  `source_registry` i `pipeline`.
-- [ ] Zachować walidację rejestrów, która jest żywa: dziś uruchamia ją
-  import pakietu przez budowę `SOURCE_BINDINGS`. Wywołać
-  `validate_source_registry()` w `source_registry/__init__.py`.
-- [ ] W `test_source_registry.py` zastąpić test powiązań testem, że
-  `validate_source_registry()` przechodzi.
-- [ ] Poprawić wzmianki w `agents/wiki/`.
-- Stan 2026-12-24: powyższe nazwy czyta tylko
-  `test_source_registry.py`. `SourceBinding` pochodzi z AUD-18;
-  SRC-00 wymienia go w kryterium ukończenia, ale mechanizm powstał na
-  rejestrach `SourceRegistry`.
-- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 556 testów przeszły,
-  182 pliki były identyczne, a błędny wpis w `ADAPTERS` nadal
-  przerywa import `polmorfex.pipeline`.
+- [ ] Zmienić nazwę `source_registry/dataclasses.py` na
+  `source_bindings.py`.
+- [ ] Przenieść `SOURCE_BINDINGS` do nowego `source_registry/types.py`
+  jako pusty słownik (import `SourceBinding` tylko pod
+  `TYPE_CHECKING`), a w `__init__.py` wypełnić go:
+  `SOURCE_BINDINGS.update(build_source_bindings())`. Budowa w
+  `types.py` dałaby cykl importów.
+- [ ] `binding_for` zamienić na metodę klasową
+  `SourceBinding.binding_for`.
+- [ ] Usunąć `registry.py`, a w nim `bindings_with`, oraz
+  `SourceBinding.has` i `source_id`, które służyły tylko jej (martwy
+  kod). Poprawić eksporty `source_registry` i `pipeline`.
+- [ ] Zaktualizować `test_source_registry.py` i wzmianki
+  w `agents/wiki/`.
+- Stan 2026-12-24: `SourceBinding` i `SOURCE_BINDINGS` czyta tylko
+  test; produkcja korzysta z walidacji przy ich budowie.
+- Prototyp (kopia repozytorium, 2026-12-24, razem z REF-370): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  182 pliki były identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_registry.py`.
+
+### REF-370 — `table_writers.py`: funkcje jako metody pisarza tabel
+
+Polecenia użytkownika 2026-12-24 dla
+`pipeline/source_words/table_writers.py`.
+
+- [ ] `_prune_lifted_mappings` → `prune_lifted_mappings`.
+- [ ] `open_writer` → metoda klasowa `SampledTsvWriter.open` w
+  `core/io/sampled_tsv_writer.py`.
+- [ ] Siedem funkcji `*_summary` jako metody nowej klasy
+  `TableTsvWriter(SampledTsvWriter)` w
+  `source_words/table_tsv_writer.py`. Nie mogą trafić wprost do
+  `SampledTsvWriter`, bo potrzebują stałych kolumn z `pipeline`, a
+  `core` nie może go importować (kontrakt `lint-imports`).
+  `companion_summary` i `form_headers_summary` są statyczne, bo
+  dostają też `writer=None`.
+- [ ] `TableWriters` otwiera i przechowuje `TableTsvWriter`. Usunąć
+  eksporty `open_writer` i `deferred_summary` z `source_words`.
+  Bez aliasów.
+- Prototyp (kopia repozytorium, 2026-12-24, razem z REF-369): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  182 pliki były identyczne, a `SUMMARY.yaml` różniły się tylko
+  ścieżkami tymczasowymi i skrótami archiwów testowych.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_words.py`
+  i `test_golden.py`.
+
+### REF-371 — podzielić `TableWriters` na mniejsze klasy
+
+Polecenie użytkownika 2026-12-24: `TableWriters` to god object (92
+pola, 70 metod, ok. 2100 linii). Przenieść do osobnego pliku i
+podzielić na części o mniejszej odpowiedzialności. Po REF-370.
+
+Pakiet `source_words/table_writers/`, po jednej klasie na moduł.
+`TableWriters` w `table_writers.py` zostaje koordynatorem. Każda część
+ma własny stan, zapis i fragment streszczenia. Liczniki i słowniki
+pisarzy dostają `field(default_factory=dict)`, więc znika ponad 50
+pustych argumentów w `export_table`.
+
+| Klasa | Zakres (dzisiejsze pola i metody) |
+| --- | --- |
+| `ColumnLayout` | układ kolumn i podziały: `_matching_split`, `_sidecar_name`, `_part_has_col`, `_columns_for`, `_omitted_for`, `_companions_for`, `_constants_for`, `_dict_specs_for`, `_derived_head_cols_for`, `_dedup_available_cols` |
+| `TableFiles` | `root`, `source`, `public`: `_public_row`, `_write_row`, `_sidecar_writer`, ścieżki `deferred/` |
+| `RowChecks` | decyzja o odłożeniu: `_prepare_row`, `_deferral_trigger`, `_split_deferral`, `_check_post_prepare_deferral`, `_check_etymology`, `_validate_derived_prefixes`, `_check_mapped_for_row`, `_record_mapped` |
+| `DeferredRows` | `deferred*`: zapis z `_write_deferred` |
+| `DeferredForms` | `deferred_forms*`: `_deferred_forms_writer`, `_write_deferred_forms` |
+| `FormHeaders` | `form_header*`: `_extract_form_headers`, `_write_form_headers` |
+| `FormExceptions` | `forms_source*`, `forms_si*`: `_extract_forms_source`, `_extract_forms_sense_index`, `_apply_forms_*_metadata` |
+| `DerivedHeads` | `head_*`: `_extract_derived_heads`, `_apply_head_metadata` |
+| `EtymologySidecars` | `etymology_*`: węzły, linki, `_clean_etymology_active`, `finalize_etymology_nodes` |
+| `RelatedSidecars` | `related_*`: `_write_related`, `_intern_related_tags`, `_apply_related_metadata` |
+| `RelatedCollocations` | `related_colloc*`: `_write_related_collocations` i ich część streszczenia |
+| `PlCleanup` | `pl_*`: `_clean_pl_forms`, `_write_pl_etymology`, `_apply_pl_etymology_metadata` |
+| `ListCleanup` | `template_filters`, `tmpl_filtered_*`, `dedup_*`, `uniform_lists`, `seen_rows`, `dropped_dup_rows`: `_filter_templates`, `_deduplicate_lists`, `_is_duplicate_row` |
+| `CellCleanup` | `compact_*`, `unquoted_json`, `text_cleanup*`: `_compact_scalars`, `_clear_null_cells`, `_compact_sense_index_cell`, `_apply_text_cleanup`, `_count_placeholders` |
+| `Dictionaries` | `dict_*`: `_dict_key`, `_intern_dict_value`, `_encode_dictionaries` |
+| `Companions` | `companion_*`: `_write_companions`, `_write_long_field_companion`, `_companion_writer`, `_companion_row_key` |
+
+Kroki, każdy osobnym commitem z zielonymi bramkami:
+
+- [ ] 1. Utworzyć pakiet i przenieść `TableWriters` bez zmian.
+- [ ] 2. `ColumnLayout` i `TableFiles` (używają ich pozostałe części).
+- [ ] 3. `RowChecks` i `DeferredRows`.
+- [ ] 4. `CellCleanup` i `ListCleanup`.
+- [ ] 5. `Dictionaries` i `Companions`.
+- [ ] 6. `DeferredForms`, `FormHeaders`, `FormExceptions`,
+  `DerivedHeads`.
+- [ ] 7. `EtymologySidecars`, `RelatedSidecars`,
+  `RelatedCollocations`, `PlCleanup`.
+
+Zasady:
+
+- Kolejność kroków w `_transform_active_row` bez zmian.
+- Kolejność kluczy w `SUMMARY.yaml` bez zmian. Fragmenty różnych części
+  się przeplatają, więc części dają małe metody, a koordynator woła je
+  w dzisiejszej kolejności.
+- Po każdym kroku porównać wyniki etapu 00b na danych testowych
+  i rzeczywistych: tabele bajt w bajt, `SUMMARY.yaml` bez czasów.
+- Bez aliasów, nowych `noqa` i `type: ignore`.
+- Powiązane: REF-367 (`CompactSenseIndexSpec.compact_cell`), REF-284
+  (metody statyczne `_split_deferral`, `_dict_key`), REF-317.
+- Podział nie był prototypowany. Tabela pochodzi z analizy pól
+  używanych przez metody (stan 2026-12-24); przydział można
+  skorygować, jeśli zmniejszy to zależności między częściami.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_words.py`,
+  `test_token_rows.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
@@ -3616,8 +3717,6 @@ czytników, adapterów, ekstraktorów, testów i dokumentacji — w SRC-01…26.
 Kryterium ukończenia — jest jeden udokumentowany sposób dodania i
 usunięcia źródła bez edycji rdzenia, rdzeń nie zawiera identyfikatorów
 źródeł, a `SourceBinding` jest budowany z pakietów.
-(REF-369 usuwa nieużywany `SourceBinding`; ta część kryterium
-przestaje obowiązywać).
 
 ### SRC-01 — `morphynet` (domyślne)
 
