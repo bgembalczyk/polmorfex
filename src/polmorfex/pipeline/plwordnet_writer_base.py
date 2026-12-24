@@ -67,7 +67,6 @@ def open_sampled_tsv(
         stack,
         (target, target.with_name(f"sample_{target.name}")),
         list(columns),
-        public_sources=0,
     )
 
 

@@ -3,12 +3,27 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import records, tabular
-from polmorfex.source_modules.morphynet.reader import MorphyNetReader
+from polmorfex.readers.base.entry import Entry
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
     from polmorfex.pipeline.types import Normalized, Row
+
+
+def morphynet_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
+    """Read base and derived entries from MorphyNet TSV rows."""
+    for line in lines_iter:
+        base, word, base_pos, word_pos, affix, affix_type = line.split("\t")
+        yield Entry(base, base, base_pos)
+        yield Entry(
+            word,
+            word,
+            word_pos,
+            affix=f"{affix}:{affix_type}",
+            links=((word, base, "derivation"),),
+            base_pos=base_pos,
+        )
 
 
 def morphynet(rows: Iterable[Row]) -> Iterator[Normalized]:
@@ -24,7 +39,7 @@ def morphynet(rows: Iterable[Row]) -> Iterator[Normalized]:
                 "morpheme",
                 "affix_type",
             ),
-            MorphyNetReader.parse_entries,
+            morphynet_entries,
         )
         for entry, field in zip(
             entries, ("source_word", "target_word"), strict=True

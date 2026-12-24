@@ -16,20 +16,11 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical.parsers import RICH_PARSERS
-from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
     unisegments,
 )
 from polmorfex.source_modules.unisegments_metamorphosis.constants import (
     UNISEGMENTS_COLUMNS,
-)
-from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
-    parse_metamorphosis,
-    parse_metamorphosis_rich,
-)
-from polmorfex.source_modules.unisegments_metamorphosis.reader import (
-    UnisegmentsMetamorphosisReader,
 )
 
 SAMPLE_FIELDS.register(
@@ -73,13 +64,6 @@ SOURCE_READERS.register(
     partial(native_words, fields=("form",)),
 )
 
-READERS_BY_ID.register(
-    "unisegments_metamorphosis",
-    UnisegmentsMetamorphosisReader,
-)
-
 TABULAR_RULES.register(
     "unisegments_metamorphosis", TabularRules(annotated=True)
 )
-
-RICH_PARSERS[parse_metamorphosis] = parse_metamorphosis_rich

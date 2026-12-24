@@ -27,8 +27,6 @@ from polmorfex.pipeline.singleton_lists.constants import (
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.base.constants import COMMON_NAME
-from polmorfex.readers.registry import READERS_BY_ID
-from polmorfex.source_modules.polimorf.reader import PolimorfReader
 
 SAMPLE_FIELDS.register(
     "polimorf",
@@ -48,11 +46,6 @@ HEADERLESS.register(
 SOURCE_READERS.register(
     "polimorf",
     partial(native_words, fields=("form",)),
-)
-
-READERS_BY_ID.register(
-    "polimorf",
-    PolimorfReader,
 )
 
 CONSTANT_COLUMNS.register(

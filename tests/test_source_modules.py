@@ -15,12 +15,10 @@ def test_registry_registers_once() -> None:
         registry.register("a", 3)
 
 
-def test_source_set_behaves_like_a_set() -> None:
-    """Membership, iteration and operators work on registered ids."""
+def test_source_set_knows_registered_ids() -> None:
+    """Initial and registered ids are members, others are not."""
     ids = SourceSet("TEST", {"a"})
     ids.register("b")
     assert "a" in ids
-    assert len(ids) == len({"a", "b"})
-    assert sorted(ids) == ["a", "b"]
-    assert frozenset({"a", "z"}) - ids == frozenset({"z"})
-    assert ids & {"b", "q"} == {"b"}
+    assert "b" in ids
+    assert "z" not in ids

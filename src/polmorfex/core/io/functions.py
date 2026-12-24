@@ -1,22 +1,17 @@
 """Reading and writing helpers for stage TSV and YAML files."""
 
 import hashlib
-from typing import TYPE_CHECKING, TextIO, cast
+from typing import TYPE_CHECKING, cast
 
 import pyarrow as pa
 import pyarrow.csv as pacsv
-import pyarrow.parquet as pq
 import yaml
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io.arrow_tsv_options import ArrowTsvOptions
 from polmorfex.core.io.constants import SAMPLE_PREFIX
 from polmorfex.core.io.types import YAML_DUMPER, YamlValue
-from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
-from polmorfex.core.source_flags import (
-    LEMMA_SOURCES,
-    mask_from_csv,
-)
+from polmorfex.core.paths import SUMMARY_FILENAME
 
 if TYPE_CHECKING:
     from collections.abc import (
@@ -24,7 +19,6 @@ if TYPE_CHECKING:
         Mapping,
         Sequence,
     )
-    from contextlib import ExitStack
     from pathlib import Path
 
 
@@ -170,102 +164,6 @@ def read_columns(
         yield from zip(*cols, strict=True)
 
 
-def read_tsv_columns_arrow(
-    tsv_path: Path,
-    names: Sequence[str],
-) -> pa.Table:
-    """Read selected TSV columns as a PyArrow table of UTF-8 strings."""
-    options = arrow_tsv_options(tsv_path, names)
-    try:
-        return pacsv.read_csv(
-            tsv_path,
-            read_options=pacsv.ReadOptions(block_size=4 * 1024 * 1024),
-            parse_options=options.parse,
-            convert_options=options.convert,
-        )
-    except pa.ArrowInvalid as exc:
-        msg = f"Malformed row in {tsv_path}: {exc}"
-        raise ValueError(msg) from exc
-
-
-def read_column_set(tsv_path: Path, column: str) -> set[str]:
-    """Return the distinct values of one column."""
-    table = read_tsv_columns_arrow(tsv_path, (column,))
-    return set(str_column(table, column))
-
-
 def str_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[str]:
     """Return one column of ``batch`` as a list of strings."""
     return cast("list[str]", batch.column(name).to_pylist())
-
-
-def bool_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[bool]:
-    """Return one column of ``batch`` as a list of booleans."""
-    return cast("list[bool]", batch.column(name).to_pylist())
-
-
-def int_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[int]:
-    """Return one column of ``batch`` as a list of integers."""
-    return cast("list[int]", batch.column(name).to_pylist())
-
-
-def read_lemma_index(path: Path) -> dict[str, int]:
-    """Load accepted lemma masks from ``lemma_index.parquet``."""
-    table = pq.read_table(path, columns=["lemma", "lemma_mask"])
-    lemmas = str_column(table, "lemma")
-    masks = int_column(table, "lemma_mask")
-    return dict(zip(lemmas, masks, strict=True))
-
-
-def load_words_and_lemma_masks(
-    words_path: Path,
-) -> tuple[frozenset[str], dict[str, int]]:
-    """Read all words and accepted lemma masks in one pass."""
-    if not words_path.is_file():
-        msg = (
-            f"Required input stage file not found: {words_path}. "
-            "Run the preceding stage first."
-        )
-        raise FileNotFoundError(msg)
-    index_path = words_path.with_name(LEMMA_INDEX_FILENAME)
-    if index_path.is_file():
-        words = frozenset(read_column_set(words_path, "word"))
-        return words, read_lemma_index(index_path)
-    accepted = sum(LEMMA_SOURCES)
-    word_set: set[str] = set()
-    masks: dict[str, int] = {}
-    for word, listed in read_columns(words_path, ("word", "lemma_in")):
-        word_set.add(word)
-        mask = mask_from_csv(listed) & accepted
-        if mask:
-            masks[word] = mask
-    return frozenset(word_set), masks
-
-
-def load_lemma_masks(words_path: Path) -> dict[str, int]:
-    """Map words that lemma sources list as lemmas to those sources."""
-    if not words_path.is_file():
-        msg = (
-            f"Required input stage file not found: {words_path}. "
-            "Run the preceding stage first."
-        )
-        raise FileNotFoundError(msg)
-    index_path = words_path.with_name(LEMMA_INDEX_FILENAME)
-    if index_path.is_file():
-        return read_lemma_index(index_path)
-    _, masks = load_words_and_lemma_masks(words_path)
-    return masks
-
-
-def open_tsv(
-    stack: ExitStack,
-    path: Path,
-    columns: Sequence[str],
-) -> TextIO:
-    """Open ``path`` for writing in ``stack`` and write the header."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    handle = stack.enter_context(
-        path.open("w", encoding="utf-8", newline="\n")
-    )
-    handle.write("\t".join(columns) + "\n")
-    return handle

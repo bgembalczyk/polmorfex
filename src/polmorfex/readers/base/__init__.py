@@ -1,4 +1,4 @@
-"""Base class and shared parsing helpers for per-source readers."""
+"""Entries and the parsing helpers shared by the sources."""
 
 from polmorfex.readers.base.constants import (
     ARCHAIC_QUALIFIERS,
@@ -8,7 +8,6 @@ from polmorfex.readers.base.constants import (
     COMMON_NAME,
     DIALECT_QUALIFIERS,
     GER_TAG_MIN_PARTS,
-    MIN_PARALLEL_BYTES,
     NOMINAL_MODIFIER_POS,
     PARTICIPLE_GERUND_POS,
     PARTICIPLE_TAG_MIN_PARTS,
@@ -18,37 +17,18 @@ from polmorfex.readers.base.constants import (
     TAB_TAG_COL,
 )
 from polmorfex.readers.base.entry import Entry
-from polmorfex.readers.base.files import (
-    declared_files,
-    find_tab_data_offset,
-    iter_tab_rows,
-    lines,
-    split_byte_ranges,
-)
 from polmorfex.readers.base.functions import (
-    cells,
     joined,
     json_values,
-    plain_as_rich,
     single_word,
-    text_lines,
-    variants,
 )
 from polmorfex.readers.base.inflection_meta import InflectionMeta
-from polmorfex.readers.base.reader import Reader
 from polmorfex.readers.base.tags import (
     common_lemma_pos_flag,
     is_base_participle_gerund_tag,
     qualifier_meta,
     tab_meta,
     tag_pos_meta,
-)
-from polmorfex.readers.base.types import (
-    EntryReader,
-    Parser,
-    Record,
-    RichParser,
-    RichRecord,
 )
 
 __all__ = [
@@ -59,7 +39,6 @@ __all__ = [
     "COMMON_NAME",
     "DIALECT_QUALIFIERS",
     "GER_TAG_MIN_PARTS",
-    "MIN_PARALLEL_BYTES",
     "NOMINAL_MODIFIER_POS",
     "PARTICIPLE_GERUND_POS",
     "PARTICIPLE_TAG_MIN_PARTS",
@@ -68,28 +47,13 @@ __all__ = [
     "TAB_SEMANTIC_COL",
     "TAB_TAG_COL",
     "Entry",
-    "EntryReader",
     "InflectionMeta",
-    "Parser",
-    "Reader",
-    "Record",
-    "RichParser",
-    "RichRecord",
-    "cells",
     "common_lemma_pos_flag",
-    "declared_files",
-    "find_tab_data_offset",
     "is_base_participle_gerund_tag",
-    "iter_tab_rows",
     "joined",
     "json_values",
-    "lines",
-    "plain_as_rich",
     "qualifier_meta",
     "single_word",
-    "split_byte_ranges",
     "tab_meta",
     "tag_pos_meta",
-    "text_lines",
-    "variants",
 ]

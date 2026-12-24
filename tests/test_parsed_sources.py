@@ -2,31 +2,28 @@
 
 from typing import TYPE_CHECKING
 
-import pyarrow as pa
 import pyarrow.parquet as pq
-import pytest
 
 from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.parsed_parquet import (
     PARQUET_FILENAME,
     functions,
-    parquet_readers,
     write_parquet,
 )
 from polmorfex.pipeline.parsed_sources import (
-    COLUMNS,
     ParsedSourcesOptions,
     encode,
     parse_sources,
-    parsed_word_inputs,
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
-from polmorfex.readers import READERS_BY_ID, Entry
-from tests.test_helpers import load_yaml_mapping, write_manifest
+from polmorfex.readers import Entry
+from tests.test_helpers import load_yaml_mapping, read_entries, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+    import pytest
 
 
 def test_entry_export_round_trips_source_values(
@@ -55,33 +52,10 @@ def test_entry_export_round_trips_source_values(
     path = tmp_path / PARQUET_FILENAME
     monkeypatch.setattr(functions, "ROW_GROUP_SIZE", 1)
     records = [(entry, origin), (other, origin)]
-    written = write_parquet(path, "sgjp", records, threaded=True)
+    written = write_parquet(path, "sgjp", records)
     assert written.rows == len(records)
     assert not list(tmp_path.glob("*.full"))
-    full = parquet_readers(path, 4, Entry._fields)
-    assert len(full) == len(records)
-    assert [item for reader in full for item in reader()] == [entry, other]
-    projected = parquet_readers(path, 4, ("form", "inflection"))
-    assert [item for reader in projected for item in reader()] == [
-        Entry(entry.form, inflection=entry.inflection),
-        Entry(other.form),
-    ]
-
-
-def test_legacy_tsv_is_rejected(tmp_path: Path) -> None:
-    """Older normalized TSV tables are rejected with a clear error."""
-    entry = Entry("starsze", "stary")
-    path = tmp_path / "sgjp" / "entries.tsv"
-    path.parent.mkdir()
-    path.write_text(
-        "\t".join(COLUMNS) + "\n" + "\t".join(encode(entry, "sgjp")) + "\n",
-        encoding="utf-8",
-    )
-    (tmp_path / "SUMMARY.yaml").write_text(
-        "tables:\n  sgjp:\n    path: sgjp/entries.tsv\n", encoding="utf-8"
-    )
-    with pytest.raises(ValueError, match="Expected a Parquet source table"):
-        parsed_word_inputs(tmp_path, 1)
+    assert read_entries(path) == [entry, other]
 
 
 def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
@@ -155,9 +129,9 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert summary["tables"]["morphynet"]["sample_file"]["columns"] == kept
 
 
-def test_every_reader_has_a_native_normalization_adapter() -> None:
+def test_every_extractor_has_a_native_normalization_adapter() -> None:
     """No registered source can accidentally bypass Stage 00b."""
-    assert ADAPTERS.keys() == SOURCE_READERS.keys() == READERS_BY_ID.keys()
+    assert ADAPTERS.keys() == SOURCE_READERS.keys()
 
 
 def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:
@@ -180,8 +154,7 @@ def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:
         "source_field",
     )
     assert pq.read_schema(path).names == list(written.columns)
-    readers = parquet_readers(path, 1, Entry._fields)
-    assert [item for reader in readers for item in reader()] == [
+    assert read_entries(path) == [
         Entry("kot", "kot", token=True),
         Entry("pies", "pies", token=True),
     ]
@@ -215,16 +188,7 @@ def test_a_column_with_one_value_is_kept(tmp_path: Path) -> None:
     ]
     written = write_parquet(path, "x", records)
     assert {"inflection", "links"} <= set(written.columns)
-    readers = parquet_readers(path, 1, ("form", "inflection", "affix"))
-    assert [item for reader in readers for item in reader()] == [
+    assert read_entries(path) == [
         Entry("a"),
-        Entry("b", inflection=(("b",), 1, "x")),
+        Entry("b", inflection=(("b",), 1, "x"), links=(("b", "c", "r"),)),
     ]
-
-
-def test_a_table_with_a_foreign_column_is_refused(tmp_path: Path) -> None:
-    """Only the columns of the schema, with their types, are read."""
-    path = tmp_path / PARQUET_FILENAME
-    pq.write_table(pa.table({"form": ["a"], "other": ["b"]}), path)
-    with pytest.raises(ValueError, match="Unexpected Parquet schema"):
-        parquet_readers(path, 1, ("form",))

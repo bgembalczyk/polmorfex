@@ -36,18 +36,6 @@ def discover_manifests(sources_dir: Path) -> list[SourceManifest]:
     return [load_manifest(path) for path in paths]
 
 
-def find_manifest(sources_dir: Path, source_id: str) -> SourceManifest:
-    """Load the manifest of ``source_id``, whatever its group."""
-    paths = sorted(sources_dir.glob(f"*/{source_id}/SOURCE.yaml"))
-    if len(paths) != 1:
-        msg = (
-            f"Expected one SOURCE.yaml for '{source_id}' in {sources_dir}, "
-            f"found {len(paths)}"
-        )
-        raise SourceError(msg)
-    return load_manifest(paths[0])
-
-
 def resolve_file_path(
     manifest: SourceManifest,
     item: SourceFile,
@@ -62,3 +50,17 @@ def raw_source_path(path: Path) -> Path:
     if not path.is_file() and path.name.endswith((".tab.gz", ".jsonl.gz")):
         return path.with_suffix("")
     return path
+
+
+def select_manifests(
+    manifests: list[SourceManifest],
+    source_ids: set[str] | None,
+) -> list[SourceManifest]:
+    """Keep the requested manifests; ``None`` keeps all of them."""
+    if source_ids is None:
+        return manifests
+    unknown = sorted(source_ids - {m.source_id for m in manifests})
+    if unknown:
+        msg = f"Unknown source ID(s): {', '.join(unknown)}"
+        raise SourceError(msg)
+    return [m for m in manifests if m.source_id in source_ids]

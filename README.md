@@ -9,11 +9,8 @@ dla każdego źródła w [`data/sources/`](data/sources/README.md) w grupach
 plikami metadanych `SOURCE.yaml` (pochodzenie, commit/wersja, licencja,
 cytowanie i sumy kontrolne).
 
-Zbiory zewnętrzne pobierz lokalnie i zweryfikuj ich sumy kontrolne poleceniem:
-
-```sh
-uv run polmorfex fetch
-```
+Zbiory zewnętrzne trzeba pobrać ręcznie do `data/downloads/` (adresy i sumy
+są w `SOURCE.yaml`, zob. [`data/sources/README.md`](data/sources/README.md)).
 
 Źródłem jest także
 [Polish Word-Formation Network](https://ufal.mff.cuni.cz/derinet)
@@ -70,8 +67,7 @@ choć jedno z jego słów (hasło, a w korpusach token; dla
 bez słowa (synset wordnetu) wybiera hasz jego `id`. Próbka większej
 tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
 
-- **00a — źródła surowe (`data/stages/00a_raw_sources/`)** (`raw-sources`,
-  alias `stage00a`): eksport wszystkich plików zadeklarowanych w manifestach
+- **00a — źródła surowe (`data/stages/00a_raw_sources/`)**: eksport wszystkich plików zadeklarowanych w manifestach
   w formacie właściwym danemu źródłu. Katalog `<id>/<nazwa pliku>/` zawiera
   pliki JSONL, ich publiczne próbki i, zależnie od formatu, dodatkowe pliki.
   Każda linia JSONL jest obiektem reprezentującym jeden rekord źródłowy.
@@ -90,7 +86,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   czytane są z plików tabelarycznych i tekstowych obok nich.
   Etap 00a uruchamia się samodzielnie.
 - **00b — tabele źródeł (`data/stages/00b_source_words/`)**
-  (`source-words`, alias `stage00b`): tabele 00a zapisane jako TSV bez tego,
+  tabele 00a zapisane jako TSV bez tego,
   co odczyt potrafi odtworzyć. Znaczenie każdej kolumny, reguły odtwarzania
   i powody odłożenia opisuje [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
   - Wiersz tabeli głównej to jeden rekord 00a, a w `ccpl` i `nkjp1m` jeden
@@ -117,10 +113,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
     są scalane w jeden wiersz z tagiem SGJP; te wiersze są na razie
     w `deferred/`
     ([`source_modules/ccpl/table/`](src/polmorfex/source_modules/ccpl/table/__init__.py)).
-  - Jedno źródło przelicza np. `uv run polmorfex stage00b --source nkjp1m`;
-    tabele pozostałych zostają bez zmian.
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
-  (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
+  osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,
   lemat, tagi, kwalifikatory, segmentacje, formanty, relacje, powtórzenia
   i kolejność rekordów. Jawny schemat Arrow przechowuje `links` jako
@@ -164,13 +158,8 @@ Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
-uv run polmorfex run --to-stage 00c
-uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 00c
-
-# lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
-uv run polmorfex raw-sources # samodzielny etap 00a
-uv run polmorfex source-words # samodzielny etap 00b
-uv run polmorfex normalize-sources # czyta Stage 00b
+uv run polmorfex run --to-stage 00a
+uv run polmorfex run --from-stage 00c
 ```
 
 Etapy 01, 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
@@ -184,18 +173,14 @@ Manifesty przebiegu (`RUN_MANIFEST.yaml`) i hashe plików etapów są na gałęz
 `feature/manifests`.
 
 Domyślnie `run` wykonuje etapy 00a–00c, korzystając z lokalnych plików.
-Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
+Granice zakresu są włączne;
 `00` oznacza grupę 00a–00c. Wznowienie korzysta
 z zapisanych wyników wymaganych etapów; 00c zgłasza błąd, gdy w wynikach 00b
 brakuje wybranego źródła.
 
-Domyślnie `run`, `raw-sources` i `normalize-sources` korzystają ze wszystkich
-zadeklarowanych źródeł poza wyłączonymi w `DISABLED_BY_DEFAULT`
-([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)); ten
-sam wybór oznacza jawna flaga `--all-sources`. Opcja `--config` pozwala
-wskazać plik z listą `sources` (np. [pipeline.yaml](pipeline.yaml) dla
-minimalnego podzbioru morfologicznego). Polecenia `fetch` i `verify` biorą
-wszystkie zadeklarowane źródła, dopóki nie podamy `--config` albo `--source`.
+`run` korzysta ze wszystkich zadeklarowanych źródeł poza wyłączonymi w
+`DISABLED_BY_DEFAULT`
+([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)).
 Każde źródło ma wpis w rejestrze
 ([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)):
 jego możliwości (słowa, słowniki, lematy, fleksja, derywacja, relacje,

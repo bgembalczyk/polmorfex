@@ -4,9 +4,11 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.readers.base import (
+    COMMON_NAME,
     Entry,
     joined,
     single_word,
+    tab_meta,
 )
 from polmorfex.readers.base.entry import (
     Analysis,
@@ -242,15 +244,33 @@ def kaikki_entries(
                 yield Entry(word), name
 
 
-def kaikki_entry(
-    data: dict[str, Any], form_source: str | None, lists: tuple[str, ...]
-) -> Iterator[Entry]:
-    """Convert one Kaikki JSON object into ``Entry`` records."""
-    for entry, _ in kaikki_entries(data, form_source, lists):
-        yield entry
-
-
 # ------------------------------------------- Loanwords, affixes & slang
+
+
+def tab_entry(parts: list[str]) -> Entry:
+    """Normalize a single native Morfeusz data row."""
+    form, lemma, tag, names, quals = (
+        *(part.strip() for part in parts),
+        "",
+        "",
+        "",
+    )[:5]
+    base, _, homonym = lemma.partition(":")
+    category = "" if names == COMMON_NAME else names
+    qualifiers = quals.replace(",", "|")
+    return Entry(
+        form,
+        base,
+        tag,
+        category,
+        qualifiers,
+        inflection=((parts[1].split(":", 1)[0],), tab_meta(parts), tag),
+        homonym=homonym,
+        # Only where normalizing lost something: ``nazwa_pospolita``
+        # is not the same as no category, ``a,b`` not as ``a|b``.
+        source_category=names if names != category else "",
+        source_qualifiers=quals if quals != qualifiers else "",
+    )
 
 
 def wiktionary_affix_entries(

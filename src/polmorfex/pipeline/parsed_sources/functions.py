@@ -38,7 +38,6 @@ from polmorfex.pipeline.parsed_parquet import (
     NESTED,
     PARQUET_FILENAME,
     PROVENANCE,
-    parquet_readers,
     write_parquet,
 )
 from polmorfex.pipeline.parsed_sources.constants import COLUMNS
@@ -49,10 +48,10 @@ from polmorfex.pipeline.parsed_sources.dataclasses import (
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Iterator, Sequence
+    from collections.abc import Iterator, Sequence
 
     from polmorfex.pipeline.types import Normalized
-    from polmorfex.readers import Entry, EntryReader
+    from polmorfex.readers import Entry
 
 
 def encode_field(name: str, value: object) -> str:
@@ -142,8 +141,6 @@ def export(
     output: Path,
     public: frozenset[str],
     item: tuple[str, RawSource],
-    *,
-    threaded: bool = False,
 ) -> tuple[str, dict[str, object]]:
     """Write the parsed table of one source and return its summary."""
     source, native = item
@@ -164,7 +161,6 @@ def export(
             path,
             source,
             sample_rows(sampler, source, items) if source in public else items,
-            threaded=threaded,
         )
     keep_sample_columns(sampler, columns, written.columns)
     return source, {
@@ -223,7 +219,6 @@ def parse_sources(
                 export,
                 opts.output_dir,
                 public,
-                threaded=workers >= 2 * processes,
             ),
             inputs,
             processes,
@@ -253,39 +248,3 @@ def parse_sources(
         records=sum(counts.values()),
         elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
-
-
-def parsed_table_paths(
-    directory: Path, source_ids: Collection[str] | None
-) -> list[tuple[str, Path]]:
-    """Resolve Stage 00c Parquet paths listed in ``SUMMARY.yaml``."""
-    summary_path = directory / SUMMARY_FILENAME
-    summary = cast(
-        "dict[str, Any]",
-        load_yaml(summary_path.read_text(encoding="utf-8")),
-    )
-    paths: list[tuple[str, Path]] = []
-    for source, table in summary["tables"].items():
-        if source_ids is not None and source not in source_ids:
-            continue
-        path = directory / table.get("path", f"{source}/{PARQUET_FILENAME}")
-        if path.suffix != ".parquet":
-            msg = f"Expected a Parquet source table: {path}"
-            raise ValueError(msg)
-        paths.append((source, path))
-    return paths
-
-
-def parsed_word_inputs(
-    directory: Path,
-    workers: int,
-    *,
-    columns: Sequence[str] = ENTRY_COLUMNS,
-    source_ids: Collection[str] | None = None,
-) -> list[tuple[str, EntryReader]]:
-    """Read selected columns of Stage 00c tables in ordered ranges."""
-    inputs: list[tuple[str, EntryReader]] = []
-    for source, path in parsed_table_paths(directory, source_ids):
-        readers = parquet_readers(path, workers, columns)
-        inputs.extend((source, reader) for reader in readers)
-    return inputs

@@ -22,10 +22,8 @@ from polmorfex.pipeline.singleton_lists.registry import (
 )
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.plwordnet.extractor import wordnet
 from polmorfex.source_modules.plwordnet.normalizer import plwn
-from polmorfex.source_modules.plwordnet.reader import PlWordNetReader
 
 # The non-standard license of plWordNet; only this source accepts it.
 PLWORDNET_LICENSE = "LicenseRef-plWordNet"
@@ -139,11 +137,6 @@ TEXT_CLEANUP_SPECS.register(
 SOURCE_READERS.register(
     "plwordnet",
     wordnet,
-)
-
-READERS_BY_ID.register(
-    "plwordnet",
-    PlWordNetReader,
 )
 
 XML_GZ_EXPORTERS.register("plwordnet", export_wordnet)

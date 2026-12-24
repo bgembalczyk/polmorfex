@@ -25,7 +25,6 @@ from polmorfex.pipeline.related_cleanup import (
     collocation_pattern,
     collocation_template,
     related_defer_reason,
-    restore_collocations,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -268,16 +267,6 @@ def test_collocation_template(fragment: str, template: str, form: str) -> None:
         template,
         form,
     )
-
-
-def test_collocations_round_trip() -> None:
-    """Blocks of one record are rebuilt from templates and forms."""
-    rows = [("1", ""), ("2", '"Bugu"'), ("", ""), ("2", "")]
-    templates = {"1": "rzeka {}", "2": "nad {}"}
-    assert restore_collocations(rows, templates, "Buga") == [
-        "rzeka Buga • nad Bugu",
-        "nad Buga",
-    ]
 
 
 @pytest.mark.parametrize(

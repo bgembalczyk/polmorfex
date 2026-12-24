@@ -37,8 +37,6 @@ from polmorfex.pipeline.shared_cells import SHARED_CELLS, SharedCells
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.registry import READERS_BY_ID
-from polmorfex.source_modules.sgjp.reader import SgjpReader
 
 SAMPLE_FIELDS.register(
     "sgjp",
@@ -58,11 +56,6 @@ HEADERLESS.register(
 SOURCE_READERS.register(
     "sgjp",
     partial(native_words, fields=("form",)),
-)
-
-READERS_BY_ID.register(
-    "sgjp",
-    SgjpReader,
 )
 
 TABULAR_RULES.register("sgjp", TabularRules(morfeusz=True))

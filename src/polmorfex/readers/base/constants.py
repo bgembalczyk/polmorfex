@@ -1,8 +1,7 @@
-"""Constants shared by the reader base helpers and readers."""
+"""Constants shared by the parsing helpers."""
 
 from polmorfex.core.constants import MORFEUSZ_COLUMNS
 
-MIN_PARALLEL_BYTES = 4 * 1024 * 1024
 # Column indices of the Morfeusz rows, derived from the canonical
 # schema so the row order is defined in a single place.
 TAB_TAG_COL = MORFEUSZ_COLUMNS.index("tag")
@@ -46,7 +45,6 @@ __all__ = [
     "COMMON_NAME",
     "DIALECT_QUALIFIERS",
     "GER_TAG_MIN_PARTS",
-    "MIN_PARALLEL_BYTES",
     "NOMINAL_MODIFIER_POS",
     "PARTICIPLE_GERUND_POS",
     "PARTICIPLE_TAG_MIN_PARTS",

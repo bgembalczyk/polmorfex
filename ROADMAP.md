@@ -27,8 +27,6 @@ manifest; wszystkie są w `lexical/`. Poza `master` albo poza potokiem są:
 
 ### Porządki techniczne
 
-- `fetch` i `verify` kończą się na pierwszym błędnym pliku. Jedno niedostępne
-  źródło nie powinno blokować pozostałych.
 - Wspólne wyciąganie czystego tekstu dla `texts/`, żeby świeży klon dawał te
   same pliki `.txt`.
 

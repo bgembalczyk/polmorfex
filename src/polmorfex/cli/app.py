@@ -2,14 +2,7 @@
 
 from cyclopts import App, Parameter
 
-from polmorfex.cli.commands import (
-    cmd_fetch,
-    cmd_parse_sources,
-    cmd_raw_sources,
-    cmd_run,
-    cmd_source_words,
-    cmd_verify,
-)
+from polmorfex.cli.commands import cmd_run
 from polmorfex.constants import PATHS_NOTE
 
 app = App(
@@ -20,51 +13,9 @@ app = App(
     result_action="return_value",
 )
 
-# (handler, command name, legacy aliases, help text)
-_COMMANDS = (
-    (
-        cmd_fetch,
-        "fetch",
-        (),
-        "Download external sources and verify checksums.",
-    ),
-    (
-        cmd_verify,
-        "verify",
-        (),
-        "Verify checksums of declared source files.",
-    ),
-    (
-        cmd_raw_sources,
-        "raw-sources",
-        ("stage00a",),
-        "Export source-native records with all available fields.",
-    ),
-    (
-        cmd_source_words,
-        "source-words",
-        ("stage00b",),
-        "Copy the Stage 00a tables as tab-separated tables.",
-    ),
-    (
-        cmd_parse_sources,
-        "normalize-sources",
-        ("stage00c", "parse-sources", "stage00", "stage0"),
-        "Normalize the native Stage 00b word tables.",
-    ),
-    (
-        cmd_run,
-        "run",
-        (),
-        "Run an inclusive range of pipeline stages.",
-    ),
+app.command(
+    cmd_run,
+    name="run",
+    help="Run an inclusive range of pipeline stages.",
+    help_epilogue=PATHS_NOTE,
 )
-
-for _handler, _name, _aliases, _help in _COMMANDS:
-    app.command(
-        _handler,
-        name=_name,
-        alias=_aliases,
-        help=_help,
-        help_epilogue=PATHS_NOTE,
-    )

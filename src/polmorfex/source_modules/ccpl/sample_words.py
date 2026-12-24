@@ -6,18 +6,7 @@ from typing import TYPE_CHECKING, Any
 from polmorfex.source_modules.ccpl.table import split_record
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
-
-
-def orth_texts(node: object) -> Iterable[str]:
-    """Yield the text of the ``orth`` elements of a CCL tree."""
-    stack = [node]
-    while stack:
-        item = stack.pop()
-        if isinstance(item, dict):
-            if item.get("tag") == "orth" and isinstance(item.get("text"), str):
-                yield item["text"]
-            stack.extend(reversed(item.get("children") or []))
+    from collections.abc import Mapping
 
 
 def ccpl_words(record: Mapping[str, Any]) -> list[str]:
@@ -36,7 +25,6 @@ def ccpl_words(record: Mapping[str, Any]) -> list[str]:
     try:
         row = split_record(cells)
     except ValueError:
-        # Stage 00b refuses such a sentence; here it only has to be
-        # sampled, so it keeps the forms of its tokens as they are.
-        return list(orth_texts(tree))
+        # Stage 00b refuses such a sentence; no word samples it here.
+        return []
     return [orth for orth in json.loads(row["orth"] or "[]") if orth]

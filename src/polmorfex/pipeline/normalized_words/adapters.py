@@ -14,8 +14,8 @@ from polmorfex.readers.base.entry import (
     Relation,
 )
 from polmorfex.readers.lexical import (
-    TabReader,
     kaikki_entries,
+    tab_entry,
     wiktionary_affix_entries,
 )
 
@@ -23,27 +23,22 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
     from polmorfex.pipeline.types import Normalized, Row
-    from polmorfex.source_modules.kaikki_enwiktionary.reader import (
-        KaikkiEnWiktionaryReader,
-    )
-    from polmorfex.source_modules.kaikki_plwiktionary.reader import (
-        KaikkiPlWiktionaryReader,
-    )
 
 
 def morfeusz(row: Row) -> Iterator[Entry]:
     """Parse a Morfeusz row into an entry."""
-    yield TabReader.parse_entry([text(row, key) for key in MORFEUSZ_COLUMNS])
+    yield tab_entry([text(row, key) for key in MORFEUSZ_COLUMNS])
 
 
 def kaikki(
     rows: Iterable[Row],
-    reader: type[KaikkiPlWiktionaryReader | KaikkiEnWiktionaryReader],
+    form_source: str | None,
+    lists: tuple[str, ...],
 ) -> Iterator[Normalized]:
     """Normalize the rows of a Kaikki Wiktionary dump."""
     for row in records(rows):
         for entry, field in kaikki_entries(
-            json_fields(row), reader.form_source, reader.lists
+            json_fields(row), form_source, lists
         ):
             yield entry, {**row, "source_field": field}
 

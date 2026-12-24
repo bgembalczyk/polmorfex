@@ -18,12 +18,13 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.source_words.reshape import Reshape
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.pipeline.word_extraction.registry import (
+    FILE_ORDER,
+    SOURCE_READERS,
+)
 from polmorfex.source_modules.ccpl import table as ccpl_table
 from polmorfex.source_modules.ccpl.adapter import ccpl
 from polmorfex.source_modules.ccpl.extractor import ccpl as ccpl_
-from polmorfex.source_modules.ccpl.reader import CcplReader
 from polmorfex.source_modules.ccpl.sample_words import ccpl_words
 from polmorfex.source_modules.ccpl.table.constants import SEGMENT_COLUMNS
 
@@ -68,10 +69,8 @@ RESHAPED.register(
     ),
 )
 
-READERS_BY_ID.register(
-    "ccpl",
-    CcplReader,
-)
+# The newer release first.
+FILE_ORDER.register("ccpl", ("CCPL_rev_2.zip", "ccpl-3.05.zip"))
 
 ZIP_EXPORTERS.register("ccpl", export_xml_zip)
 XML_ARCHIVE_RULES.register("ccpl", XmlArchiveRules(root_row_when_empty=True))

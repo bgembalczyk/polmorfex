@@ -96,7 +96,6 @@ from polmorfex.pipeline.singleton_lists import (
     expand_mapped_cells,
     expand_sense_index_cell,
     expand_shape_constants,
-    expand_uniform_cells,
     join_unwrapped_labelled,
     join_unwrapped_objects,
     rewrap_cells,
@@ -245,8 +244,9 @@ def _restore_cells(
         )
     if shape_constants := summary.get(SHAPE_CONSTANT_COLUMNS_KEY):
         cells = expand_shape_constants(cells, shape_constants)
-    if uniform_lists := summary.get(UNIFORM_LISTS_KEY):
-        cells = expand_uniform_cells(cells, uniform_lists, list_cols)
+    if summary.get(UNIFORM_LISTS_KEY):
+        msg = "Collapsed uniform lists cannot be restored"
+        raise ValueError(msg)
     return cells
 
 

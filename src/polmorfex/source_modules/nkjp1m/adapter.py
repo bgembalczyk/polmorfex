@@ -4,14 +4,27 @@ import json
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import text
+from polmorfex.readers.base import Entry, tag_pos_meta
 from polmorfex.readers.base.entry import Analysis, Context
-from polmorfex.source_modules.nkjp1m.reader import Nkjp1mReader
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from polmorfex.pipeline.types import Row
-    from polmorfex.readers import Entry
+
+
+def nkjp_entry(form: str, lemma: str, tag: str, rich_tag: str | None) -> Entry:
+    """Normalize one token and its optional rich annotation."""
+    base, _, homonym = lemma.partition(":")
+    meta = tag_pos_meta(rich_tag) if rich_tag is not None else 0
+    return Entry(
+        form,
+        base,
+        tag,
+        token=True,
+        inflection=((base,), meta, tag if rich_tag is None else rich_tag),
+        homonym=homonym,
+    )
 
 
 def nkjp(row: Row) -> Iterator[Entry]:
@@ -21,7 +34,7 @@ def nkjp(row: Row) -> Iterator[Entry]:
     pos = json.loads(row.get("poses") or "null")
     coarse = json.loads(row.get("cposes") or "null")
     nps = json.loads(row.get("nps") or "null")
-    entry = Nkjp1mReader.parse_entry(
+    entry = nkjp_entry(
         text(row, "word"),
         lemma,
         tag if isinstance(tag, str) else "",

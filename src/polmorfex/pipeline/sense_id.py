@@ -35,7 +35,6 @@ SENSE_ID_CONSTANTS: SourceRegistry[dict[str, str]] = SourceRegistry(
     "SENSE_ID_CONSTANTS",
     {},
 )
-SPLIT_ID_SOURCES = SENSE_ID_CONSTANTS.keys()
 
 # Wiktextract sense IDs join 5 fields with "-"; the word and hash may
 # contain hyphens, POS may contain underscores (e.g. adv_phrase), and
@@ -120,7 +119,7 @@ def split_id_columns_for(
     """Return ``{source_col: spec}`` rules for ``source``."""
     present = set(columns)
     specs: dict[str, SplitIdSpec] = {}
-    if source in SPLIT_ID_SOURCES and SENSE_ID_COLUMN in present:
+    if source in SENSE_ID_CONSTANTS and SENSE_ID_COLUMN in present:
         constants = SENSE_ID_CONSTANTS[source]
         mapped_cols = mapped or {}
         derived: dict[str, DerivedIdPart] = {}
@@ -165,14 +164,6 @@ def _split_id_parts(
         msg = f"Unexpected {column} format: {value!r}"
         raise ValueError(msg)
     return tuple("" if part is None else str(part) for part in match.groups())
-
-
-def split_sense_id_cell(cell: str) -> tuple[str, ...]:
-    """Split a JSON-encoded ``senses.id`` cell into five JSON cells."""
-    parts = _split_id_parts(cell, SENSE_ID_COLUMN, _SENSE_ID_RE)
-    if parts is None:
-        return ("",) * len(SENSE_ID_COLUMNS)
-    return tuple(json_text(part) for part in parts)
 
 
 def _split_plain_parts(
@@ -306,14 +297,6 @@ def split_id_metadata(
     return {
         col: spec.metadata() for col, spec in splits.items() if col in present
     }
-
-
-def _join_json_parts(parts: Sequence[str], separator: str) -> str:
-    """Rejoin JSON-encoded string parts into one JSON-encoded cell."""
-    if not any(parts):
-        return ""
-    decoded = [str(json.loads(part)) for part in parts]
-    return json_text(separator.join(decoded))
 
 
 def _derive_part_value(
@@ -466,12 +449,7 @@ def key_values_from_batch(
     key_meta: Mapping[str, Any] | None,
 ) -> list[str]:
     """Read or rejoin logical key values from one PyArrow batch."""
-    if not key_meta:
-        return str_column(batch, key_col)
-    part_cols = [str(col) for col in key_meta["columns"]]
-    separator = str(key_meta.get("separator", SENSE_ID_SEPARATOR))
-    columns = [str_column(batch, col) for col in part_cols]
-    return [
-        _join_json_parts(parts, separator)
-        for parts in zip(*columns, strict=True)
-    ]
+    if key_meta:
+        msg = f"Split key column is not supported: {key_col!r}"
+        raise ValueError(msg)
+    return str_column(batch, key_col)

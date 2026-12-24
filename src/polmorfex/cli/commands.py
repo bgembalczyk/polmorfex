@@ -1,159 +1,20 @@
 """Handlers of the ``polmorfex`` command-line subcommands."""
 
 import sys
-from typing import Annotated
 
-from cyclopts import Parameter
-
-from polmorfex.cli.helpers import chosen_sources
-from polmorfex.cli.options import (
-    ConfigSelection,
-    DataDirArgs,
-    NormalizeSourcesArgs,
-    RawSourcesArgs,
-    RunArgs,
-    SourceSelection,
-    SourceWordsArgs,
-)
-from polmorfex.core.source_flags import select_sources
+from polmorfex.cli.options import RunArgs
 from polmorfex.pipeline import (
-    ParsedSourcesOptions,
     PipelineOptions,
-    RawSourcesOptions,
-    export_raw_sources,
-    parse_sources,
     run_pipeline,
 )
-from polmorfex.pipeline.source_words import (
-    SourceWordsOptions,
-    export_source_words,
-)
-from polmorfex.sources import sync_sources
-
-
-def _sync(
-    dirs: DataDirArgs | None,
-    selection: SourceSelection | None,
-    *,
-    verify_only: bool,
-    allow_shrink: bool = False,
-) -> None:
-    """Fetch or verify the declared source files."""
-    dirs = dirs or DataDirArgs()
-    source_ids = chosen_sources(selection)
-    select_sources(dirs.sources_dir, source_ids)
-    results = sync_sources(
-        dirs.sources_dir,
-        dirs.downloads_dir,
-        source_ids=None if source_ids is None else set(source_ids),
-        verify_only=verify_only,
-        allow_shrink=allow_shrink,
-    )
-    for result in results:
-        sys.stdout.write(
-            f"{result.status}: {result.source_id}/{result.path}\n"
-        )
-        sys.stdout.flush()
-
-
-def cmd_fetch(
-    dirs: DataDirArgs | None = None,
-    selection: SourceSelection | None = None,
-    *,
-    allow_shrink: Annotated[
-        bool,
-        Parameter(
-            help=(
-                "Accept a live web snapshot with fewer rows than "
-                "recorded in SOURCE.yaml."
-            )
-        ),
-    ] = False,
-) -> None:
-    """Download external sources and verify checksums."""
-    _sync(dirs, selection, verify_only=False, allow_shrink=allow_shrink)
-
-
-def cmd_verify(
-    dirs: DataDirArgs | None = None,
-    selection: SourceSelection | None = None,
-) -> None:
-    """Verify checksums of declared source files."""
-    _sync(dirs, selection, verify_only=True)
-
-
-def cmd_parse_sources(
-    args: NormalizeSourcesArgs | None = None,
-    selection: ConfigSelection | None = None,
-) -> None:
-    """Run Stage 00c: normalize the source words."""
-    args = args or NormalizeSourcesArgs()
-    result = parse_sources(
-        ParsedSourcesOptions(
-            sources_dir=args.sources_dir,
-            source_words_dir=args.source_words_dir,
-            output_dir=args.output_dir,
-            workers=args.workers,
-            source_ids=chosen_sources(selection),
-        )
-    )
-    sys.stdout.write(
-        f"normalize-sources complete in {result.elapsed_seconds:.2f}s: "
-        f"{result.records} records from {result.sources} sources\n"
-        f"Summary -> {result.summary_path}\n"
-    )
-
-
-def cmd_raw_sources(
-    args: RawSourcesArgs | None = None,
-    selection: ConfigSelection | None = None,
-) -> None:
-    """Run Stage 00a: export the raw source records."""
-    args = args or RawSourcesArgs()
-    result = export_raw_sources(
-        RawSourcesOptions(
-            sources_dir=args.sources_dir,
-            downloads_dir=args.downloads_dir,
-            output_dir=args.output_dir,
-            workers=args.workers,
-            source_ids=chosen_sources(selection),
-        )
-    )
-    sys.stdout.write(
-        f"raw-sources complete in {result.elapsed_seconds:.2f}s: "
-        f"{result.records} records from {result.sources} sources\n"
-        f"Summary -> {result.summary_path}\n"
-    )
-
-
-def cmd_source_words(args: SourceWordsArgs | None = None) -> None:
-    """Run Stage 00b: copy the Stage 00a tables as TSV."""
-    args = args or SourceWordsArgs()
-    result = export_source_words(
-        SourceWordsOptions(
-            raw_dir=args.raw_dir,
-            sources_dir=args.sources_dir,
-            output_dir=args.output_dir,
-            sources=tuple(args.sources or ()),
-            workers=args.workers,
-        )
-    )
-    deferred_note = f" ({result.deferred} deferred)" if result.deferred else ""
-    sys.stdout.write(
-        f"source-words complete in {result.elapsed_seconds:.2f}s: "
-        f"{result.records} records{deferred_note} from "
-        f"{result.sources} sources\n"
-        f"Summary -> {result.summary_path}\n"
-    )
 
 
 def cmd_run(
     args: RunArgs | None = None,
-    selection: ConfigSelection | None = None,
 ) -> None:
     """Run the whole pipeline, or a range of its stages."""
     args = args or RunArgs()
-    result = run_pipeline(
+    stages, elapsed = run_pipeline(
         PipelineOptions(
             sources_dir=args.sources_dir,
             downloads_dir=args.downloads_dir,
@@ -161,12 +22,11 @@ def cmd_run(
             workers=args.workers,
             from_stage=args.from_stage,
             to_stage=args.to_stage,
-            source_ids=chosen_sources(selection),
         )
     )
-    for stage, stage_result in result.stages.items():
+    for stage, stage_result in stages.items():
         sys.stdout.write(
             f"Stage {stage}: {stage_result.elapsed_seconds:.2f}s -> "
             f"{stage_result.summary_path}\n"
         )
-    sys.stdout.write(f"Pipeline complete in {result.elapsed_seconds:.2f}s\n")
+    sys.stdout.write(f"Pipeline complete in {elapsed:.2f}s\n")

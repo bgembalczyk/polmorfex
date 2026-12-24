@@ -1,7 +1,5 @@
 """Constants shared by the lexical readers."""
 
-import re
-
 from polmorfex.core.constants import (
     SYMMETRIC_RELATIONS,
 )
@@ -72,6 +70,8 @@ KAIKKI_HISTORICAL_TAGS = frozenset(
 KAIKKI_REGIONAL_TAGS = frozenset({"dialectal", "regional", "Łowicz", "Poznań"})
 KAIKKI_WORD_LISTS = ("derived", "related", "synonyms", "antonyms")
 PL_LISTS = ("related", "synonyms", "antonyms", "hypernyms", "hyponyms")
+# English Wiktionary also lists derivatives and variants.
+EN_LISTS = (*PL_LISTS, "derived", "alt_of")
 # Word lists naming a relation, and whether the listed word is the
 # first of the pair.
 KAIKKI_LISTS = {
@@ -100,14 +100,6 @@ KAIKKI_MIN_ETY_PARTS = 2
 # Etymology templates naming the Polish base and formants of a word.
 KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
 KAIKKI_BORROWED = frozenset({"bor", "bor+", "lbor", "ubor", "slbor"})
-# ------------------------------------------------------------ plWordNet
-# Artificial all-caps roots of the plWordNet taxonomy, not Polish words.
-# Sense relations mapped to Stage 02 relation names; symmetric
-# ``derivation`` and aspect pairs belong to ``family``.
-# Relations of plWordNet that read the same from either end.
-# ``Pochodzenie ...`` tags of the UW observatory.
-# Fields of the observatory naming other words, and their relation.
-CROSS_REFERENCE = re.compile(r"\b(?:por|zob)\.(?: też)?")
 # ----------------------------------------------------------- Polish WFN
 # ---------------------------------------- Lemma & parallel core sources
 UPOS = {
@@ -120,7 +112,7 @@ UPOS = {
 }
 
 __all__ = [
-    "CROSS_REFERENCE",
+    "EN_LISTS",
     "KAIKKI_AFFIXED",
     "KAIKKI_AFFIX_POS",
     "KAIKKI_ASPECT_TAGS",

@@ -21,7 +21,7 @@ from polmorfex.pipeline.lifted_tables import (
     splitter,
 )
 from polmorfex.readers import Entry
-from tests.test_helpers import DC, ENTRY, SYNSET, assert_staged, get_reader
+from tests.test_helpers import DC, ENTRY, SYNSET, staged
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -92,8 +92,7 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
     path = tmp_path / "plwordnet.xml.gz"
     with gzip.open(path, "wt", encoding="utf-8") as handle:
         handle.write(xml)
-    reader = get_reader("plwordnet")
-    entries = assert_staged(reader((path,)), tmp_path)
+    entries = staged("plwordnet", (path,), tmp_path)
     words = [entry for entry in entries if entry.form]
     links = [link for entry in entries for link in entry.links]
     assert words == [

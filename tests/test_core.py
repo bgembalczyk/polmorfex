@@ -15,106 +15,33 @@ from polmorfex.core.constants import (
 )
 from polmorfex.core.io import (
     SampledTsvWriter,
-    TsvSampling,
-    bool_column,
-    int_column,
-    load_lemma_masks,
-    read_column_set,
     str_column,
-    write_tsv_summary,
 )
 from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
-from polmorfex.core.morphology import (
-    lcp_len,
-)
-from polmorfex.core.source_flags import (
-    SourceFlag,
-    format_sources,
-    mask_from_csv,
-)
-from polmorfex.readers import SourceInput, parse_tab
-from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 from tests.test_helpers import (
-    EXPECTED_LCP,
     EXPECTED_SAMPLE_ROWS,
     sample_after,
     sample_words,
 )
 
 
-def test_plain_jsonl_keeps_unicode_line_separator(tmp_path: Path) -> None:
-    """U+2028 inside a JSON string does not split the record."""
-    path = tmp_path / "data.jsonl"
-    record = {"tokens": ["a\u2028b"], "lemmas": ["x"]}
-    line = json.dumps(record, ensure_ascii=False) + "\r\n"
-    path.write_bytes(line.encode())
-    source = SourceInput(
-        SourceFlag.NKJP1M, parse_nkjp, path, (0, path.stat().st_size)
-    )
-
-    assert list(source.records()) == [("a\u2028b", ["x"])]
-
-
-@pytest.mark.parametrize(
-    "content",
-    ["x\ty\nfoo\t1\n", "lemma\tin_sgjp\nfoo\n"],
-)
-def test_load_lemma_masks_rejects_malformed_file(
-    content: str,
-    tmp_path: Path,
-) -> None:
-    """A wrong header or short row is an error, not empty masks."""
-    path = tmp_path / "lemmas.tsv"
-    path.write_text(content, encoding="utf-8")
-
-    with pytest.raises(ValueError, match=r"lemmas\.tsv"):
-        load_lemma_masks(path)
-
-
-def test_broken_source_row_names_the_file(tmp_path: Path) -> None:
-    """A row without enough columns reports which file is broken."""
-    path = tmp_path / "broken.tab"
-    path.write_text("onlyform\n", encoding="utf-8")
-    source = SourceInput(SourceFlag.SGJP, parse_tab, path)
-
-    with pytest.raises(ValueError, match=r"broken\.tab"):
-        list(source.records())
-
-
-def test_source_flags_formatting_and_parsing() -> None:
-    """Round-trip source masks via flags, CSV, and formatters."""
-    mask = (
-        SourceFlag.UNISEGMENTS_METAMORPHOSIS
-        | SourceFlag.SGJP
-        | SourceFlag.NKJP1M
-    )
-    assert format_sources(mask) == "nkjp1m,sgjp,unisegments_metamorphosis"
-    assert format_sources(0) == ""
-    assert mask_from_csv("metamorphosis, sgjp") == (
-        SourceFlag.UNISEGMENTS_METAMORPHOSIS | SourceFlag.SGJP
-    )
-
-
 def test_morphology_and_io_helpers(tmp_path: Path) -> None:
     """Verify prefix length and sampled TSV helpers."""
-    assert lcp_len("kotek", "kotka") == EXPECTED_LCP
-
     out = tmp_path / "out"
     with ExitStack() as stack:
         writer = SampledTsvWriter(
             stack,
             (out / "items.tsv", out / "sample_items.tsv"),
             ["word", "morphs"],
-            public_sources=SourceFlag.SGJP,
         )
-        writer.write(("kot", "kot"), sampled=False, sources=SourceFlag.SGJP)
-        writer.write(
-            ("pies", "pies"), sampled=True, sources=SourceFlag.POLISH_WFN
+        writer.write_public(
+            ("kot", "kot"), ["kot", "kot", "sgjp"], sampled=False
         )
+        writer.write_public(("pies", "pies"), None, sampled=True)
 
     summary = writer.summary(out)
     sample_info = summary["sample_file"]
@@ -127,31 +54,16 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         "bytes": (out / "sample_items.tsv").stat().st_size,
         "columns": ["word", "morphs", "sources"],
     }
-    assert read_column_set(out / "items.tsv", "word") == {"kot", "pies"}
-    plain = write_tsv_summary(
-        out,
-        out / "list.tsv",
-        ["word"],
-        [("kot", SourceFlag.SGJP)],
-        TsvSampling(SourceFlag.SGJP),
-    )
-    assert plain["rows"] == EXPECTED_SAMPLE_ROWS
 
 
 def test_typed_column_readers() -> None:
-    """The typed column helpers read values from tables and batches."""
+    """The column helper reads values from tables and batches."""
     table = pa.table(
         {"word": ["kot", "pies"], "flag": [True, False], "count": [1, 2]}
     )
     assert str_column(table, "word") == ["kot", "pies"]
-    assert bool_column(table, "flag") == [True, False]
-    assert int_column(table, "count") == [1, 2]
-    batch = pa.RecordBatch.from_pydict(
-        {"word": ["kot"], "flag": [True], "count": [7]}
-    )
+    batch = pa.RecordBatch.from_pydict({"word": ["kot"]})
     assert str_column(batch, "word") == ["kot"]
-    assert bool_column(batch, "flag") == [True]
-    assert int_column(batch, "count") == [7]
 
 
 @pytest.mark.parametrize(
@@ -166,10 +78,9 @@ def test_sample_keeps_every_row_up_to_the_limit(
             stack,
             (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
             ["word"],
-            public_sources=SourceFlag.SGJP,
         )
         for i in range(rows):
-            writer.write((str(i),), sampled=False, sources=SourceFlag.SGJP)
+            writer.write_public((str(i),), [str(i), "sgjp"], sampled=False)
     assert writer.sample_rows == expected
 
 
@@ -192,11 +103,10 @@ def test_sample_is_capped_in_bytes(tmp_path: Path) -> None:
             stack,
             (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
             ["word", "text"],
-            public_sources=SourceFlag.SGJP,
         )
         for i in range(900):
-            writer.write(
-                (f"w{i}", wide), sampled=True, sources=SourceFlag.SGJP
+            writer.write_public(
+                (f"w{i}", wide), [f"w{i}", wide, "sgjp"], sampled=True
             )
     assert 0 < writer.sample_rows < MAX_SAMPLE_ROWS
     assert (tmp_path / "sample_t.tsv").stat().st_size <= MAX_SAMPLE_BYTES
@@ -251,11 +161,12 @@ def test_sample_of_a_few_frequent_keys_keeps_a_hundred_rows(
             stack,
             (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
             ["word", "n"],
-            public_sources=SourceFlag.SGJP,
         )
         for i in range(6000):
-            writer.write(
-                (f"w{i % 3}", str(i)), sampled=True, sources=SourceFlag.SGJP
+            writer.write_public(
+                (f"w{i % 3}", str(i)),
+                [f"w{i % 3}", str(i), "sgjp"],
+                sampled=True,
             )
     assert MIN_SAMPLE_ROWS <= writer.sample_rows <= MAX_SAMPLE_ROWS
 
@@ -269,10 +180,11 @@ def test_summary_bytes_match_disk(tmp_path: Path) -> None:
             stack,
             (full, sample),
             ["word", "note"],
-            public_sources=SourceFlag.SGJP,
         )
         for word in ("zażółć", "gęślą", "jaźń"):
-            writer.write((word, "ok"), sampled=True, sources=SourceFlag.SGJP)
+            writer.write_public(
+                (word, "ok"), [word, "ok", "sgjp"], sampled=True
+            )
     summary = writer.summary(tmp_path)
     assert summary["bytes"] == full.stat().st_size
     sample_info = summary["sample_file"]
