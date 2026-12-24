@@ -6212,7 +6212,9 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
             "word": "Jan",
             "pos": "name",
             "pos_title": "nazwa własna",
-            "related": [{"word": "pan Jan • święty Jan"}],
+            "related": [
+                {"word": "pan Jan • święty Jan", "sense_index": "1.1"}
+            ],
             "senses": [{"glosses": ["imię męskie"], "sense_index": "1.1"}],
             "dataset": "kaikki_plwiktionary",
         },
@@ -6273,7 +6275,7 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     assert colloc_meta["items"] == TWO
     assert colloc_meta["affected_rows"] == TWO
     assert colloc_meta["columns"] == list(RELATED_COLLOCATIONS_COLUMNS)
-    assert colloc_meta["json_columns"] == ["text"]
+    assert colloc_meta["json_columns"] == ["form"]
     def_meta = colloc_meta["deferred_file"]
     assert def_meta["path"] == (
         "deferred/kaikki_plwiktionary/related_collocations.tsv"
@@ -6292,8 +6294,9 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
         .read_text("utf-8")
         .splitlines()
     )
-    assert colloc_lines[0].split("\t") == ["record_row", "text", "sense_index"]
-    assert len(colloc_lines) == 1 + TWO
+    assert colloc_lines[0].split("\t") == ["record_row", "template_id", "form"]
+    # Both headwords share the templates ``pan {}`` and ``święty {}``.
+    assert colloc_lines[1:] == ["1\t1\t", "1\t2\t", "2\t1\t", "2\t2\t"]
     def_lines = (
         (out / "deferred" / "kaikki_plwiktionary" / "related_collocations.tsv")
         .read_text("utf-8")
@@ -6335,7 +6338,8 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
         collocation_deferral(
             RelatedCollocationRow(
                 text="x • y", sense_index="1.1", tags_json='["other"]'
-            )
+            ),
+            "1.1",
         )
 
 

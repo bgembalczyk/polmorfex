@@ -413,6 +413,8 @@ def export_table(
         related_tags_writers={},
         related_tags_ids={},
         related_colloc_writers={},
+        colloc_template_writers={},
+        colloc_template_ids={},
         related_colloc_affected={},
         related_colloc_items={},
         related_colloc_deferred_writers={},

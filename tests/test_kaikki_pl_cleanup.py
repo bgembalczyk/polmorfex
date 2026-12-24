@@ -16,7 +16,12 @@ from polmorfex.pipeline.pl_cleanup import (
     split_malformed_gloss,
     split_pl_links,
 )
-from polmorfex.pipeline.related_cleanup import related_defer_reason
+from polmorfex.pipeline.related_cleanup import (
+    collocation_pattern,
+    collocation_template,
+    related_defer_reason,
+    restore_collocations,
+)
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -240,3 +245,31 @@ def test_related_split_and_repeats_round_trip(tmp_path: Path) -> None:
     assert repeats.read_text("utf-8").splitlines()[1] == "2\t1"
     for restored in read_back:
         assert json.loads(restored["related"]) == related[:3]
+
+
+@pytest.mark.parametrize(
+    ("fragment", "template", "form"),
+    [
+        ("pan January", "pan {}", ""),
+        ("imieniny Januarego", "imieniny {}", "Januarego"),
+        ("January od Januarego", "January od Januarego", ""),
+        ("Januaryk", "Januaryk", ""),
+    ],
+)
+def test_collocation_template(fragment: str, template: str, form: str) -> None:
+    """Exactly one form of the record becomes a slot."""
+    pattern = collocation_pattern(["January", "Januarego"])
+    assert collocation_template(fragment, "January", pattern) == (
+        template,
+        form,
+    )
+
+
+def test_collocations_round_trip() -> None:
+    """Blocks of one record are rebuilt from templates and forms."""
+    rows = [("1", ""), ("2", '"Bugu"'), ("", ""), ("2", "")]
+    templates = {"1": "rzeka {}", "2": "nad {}"}
+    assert restore_collocations(rows, templates, "Buga") == [
+        "rzeka Buga • nad Bugu",
+        "nad Buga",
+    ]

@@ -131,6 +131,9 @@ from polmorfex.pipeline.plwordnet_cleanup import (
     PlWordNetSynsetWriter,
 )
 from polmorfex.pipeline.related_cleanup import (
+    COLLOCATION_SEPARATOR,
+    COLLOCATION_TEMPLATES_COLUMNS,
+    COLLOCATION_TEMPLATES_JSON_COLUMNS,
     DEFERRED_RELATED_COLLOCATIONS_COLUMNS,
     DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS,
     MAX_REPEAT_DISTANCE,
@@ -150,6 +153,8 @@ from polmorfex.pipeline.related_cleanup import (
     RelatedPhrase,
     RelatedRow,
     collocation_deferral,
+    collocation_pattern,
+    collocation_template,
     extract_related_rows,
 )
 from polmorfex.pipeline.sample_words import (
@@ -157,6 +162,7 @@ from polmorfex.pipeline.sample_words import (
     row_words,
     sample_key,
 )
+from polmorfex.pipeline.sense_coverage import decode_sense
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     SplitIdSpec,
@@ -573,6 +579,8 @@ class TableWriters:
     related_tags_writers: dict[str, SampledTsvWriter]
     related_tags_ids: dict[str, dict[str, str]]
     related_colloc_writers: dict[str, SampledTsvWriter]
+    colloc_template_writers: dict[str, SampledTsvWriter]
+    colloc_template_ids: dict[str, dict[str, str]]
     related_colloc_affected: dict[str, int]
     related_colloc_items: dict[str, int]
     related_colloc_deferred_writers: dict[str, SampledTsvWriter]
@@ -1747,7 +1755,7 @@ class TableWriters:
             self._write_related_collocations(
                 stack,
                 (part, active_target),
-                (record_row, split.collocations),
+                (record_row, row, split.collocations),
                 sampling,
             )
         if split.phrases:
@@ -1826,18 +1834,19 @@ class TableWriters:
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        payload: tuple[int, list[RelatedCollocationRow]],
+        payload: tuple[int, dict[str, str], list[RelatedCollocationRow]],
         sampling: tuple[bool, str],
     ) -> None:
         """Write active and deferred collocation sidecar rows."""
         part, active_target = location
-        record_row, collocations = payload
+        record_row, row, collocations = payload
+        row_sense = decode_sense(row.get("senses.sense_index", ""))
         active_items: list[RelatedCollocationRow] = []
         deferred_items: list[
             tuple[RelatedCollocationRow, str, tuple[str, ...]]
         ] = []
         for col_item in collocations:
-            reason, defer_cols = collocation_deferral(col_item)
+            reason, defer_cols = collocation_deferral(col_item, row_sense)
             if defer_cols:
                 deferred_items.append((col_item, reason, defer_cols))
             else:
@@ -1855,9 +1864,12 @@ class TableWriters:
             self.related_colloc_items[part] = self.related_colloc_items.get(
                 part, 0
             ) + len(active_items)
-            for col_item in active_items:
-                values = col_item.to_cells(record_row)
-                self._write_row(col_writer, values, sampling)
+            self._write_collocation_fragments(
+                stack,
+                location,
+                (record_row, row, active_items),
+                (col_writer, sampling),
+            )
         if deferred_items:
             if part not in self.related_colloc_deferred_writers:
                 fname = self._sidecar_name(
@@ -1884,6 +1896,63 @@ class TableWriters:
                 reasons[reason] = reasons.get(reason, 0) + 1
                 cols_text = ",".join(defer_cols)
                 by_cols[cols_text] = by_cols.get(cols_text, 0) + 1
+
+    def _write_collocation_fragments(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, dict[str, str], list[RelatedCollocationRow]],
+        output: tuple[SampledTsvWriter, tuple[bool, str]],
+    ) -> None:
+        """Write one template row per fragment of the collocations."""
+        record_row, row, items = payload
+        writer, sampling = output
+        headword = str(json.loads(row.get("word", "") or '""'))
+        forms = json.loads(row.get("forms.form", "") or "[]")
+        pattern = collocation_pattern([headword, *map(str, forms)])
+        for number, item in enumerate(items):
+            if number:
+                self._write_row(writer, (str(record_row), "", ""), sampling)
+            for fragment in item.text.split(COLLOCATION_SEPARATOR):
+                template, form = collocation_template(
+                    fragment, headword, pattern
+                )
+                template_id = self._intern_template(stack, location, template)
+                values = (
+                    str(record_row),
+                    template_id,
+                    json_text(form) if form else "",
+                )
+                self._write_row(writer, values, sampling)
+
+    def _intern_template(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        template: str,
+    ) -> str:
+        """Assign or return the ID of a collocation template."""
+        part, active_target = location
+        mapping = self.colloc_template_ids.setdefault(part, {})
+        item_id = mapping.get(template)
+        if item_id is not None:
+            return item_id
+        item_id = str(len(mapping) + 1)
+        mapping[template] = item_id
+        writer = self._sidecar_writer(
+            stack,
+            self.colloc_template_writers,
+            (part, active_target),
+            ("collocation_templates", COLLOCATION_TEMPLATES_COLUMNS),
+        )
+        pair = (item_id, json_text(template))
+        writer.write_public(
+            pair,
+            self._public_row(writer, pair),
+            sampled=True,
+            key=item_id,
+        )
+        return item_id
 
     def _intern_related_tags(
         self,
@@ -2514,6 +2583,58 @@ class TableWriters:
             entry["links_file"] = l_entry
         summary[PL_ETYMOLOGY_KEY] = entry
 
+    def _related_file(
+        self,
+        writer: SampledTsvWriter,
+        columns: tuple[str, ...],
+        json_columns: tuple[str, ...],
+    ) -> dict[str, Any]:
+        """Describe one sidecar table of ``related``."""
+        entry = writer.summary(self.root)
+        entry["columns"] = list(columns)
+        entry["json_columns"] = list(json_columns)
+        return entry
+
+    def _collocations_entry(self, part: str) -> dict[str, Any]:
+        """Describe the active and deferred collocation tables."""
+        colloc_writer = self.related_colloc_writers.get(part)
+        colloc_def_writer = self.related_colloc_deferred_writers.get(part)
+        colloc_entry: dict[str, Any] = {}
+        if colloc_writer is not None:
+            colloc_entry.update(colloc_writer.summary(self.root))
+            colloc_entry["columns"] = list(RELATED_COLLOCATIONS_COLUMNS)
+            colloc_entry["json_columns"] = list(
+                RELATED_COLLOCATIONS_JSON_COLUMNS
+            )
+            colloc_entry["affected_rows"] = self.related_colloc_affected.get(
+                part, 0
+            )
+            colloc_entry["items"] = self.related_colloc_items.get(part, 0)
+        if colloc_def_writer is not None:
+            def_entry = colloc_def_writer.summary(self.root)
+            def_entry["columns"] = list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS)
+            def_entry["json_columns"] = list(
+                DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS
+            )
+            def_entry["reasons"] = dict(
+                sorted(
+                    self.related_colloc_deferred_reasons.get(part, {}).items()
+                )
+            )
+            def_entry["by_columns"] = dict(
+                sorted(
+                    self.related_colloc_deferred_by_cols.get(part, {}).items()
+                )
+            )
+            colloc_entry["deferred_file"] = def_entry
+        if templates := self.colloc_template_writers.get(part):
+            colloc_entry["templates_file"] = self._related_file(
+                templates,
+                COLLOCATION_TEMPLATES_COLUMNS,
+                COLLOCATION_TEMPLATES_JSON_COLUMNS,
+            )
+        return colloc_entry
+
     def _apply_related_metadata(
         self, summary: dict[str, Any], part: str
     ) -> None:
@@ -2533,64 +2654,27 @@ class TableWriters:
             tags_entry["columns"] = list(RELATED_TAGS_SCHEMA_COLUMNS)
             tags_entry["json_columns"] = list(RELATED_TAGS_SCHEMA_JSON_COLUMNS)
             entry["tags_schemas_file"] = tags_entry
-        colloc_writer = self.related_colloc_writers.get(part)
-        colloc_def_writer = self.related_colloc_deferred_writers.get(part)
-        if colloc_writer is not None or colloc_def_writer is not None:
-            colloc_entry: dict[str, Any] = {}
-            if colloc_writer is not None:
-                colloc_entry.update(colloc_writer.summary(self.root))
-                colloc_entry["columns"] = list(RELATED_COLLOCATIONS_COLUMNS)
-                colloc_entry["json_columns"] = list(
-                    RELATED_COLLOCATIONS_JSON_COLUMNS
-                )
-                colloc_entry["affected_rows"] = (
-                    self.related_colloc_affected.get(part, 0)
-                )
-                colloc_entry["items"] = self.related_colloc_items.get(part, 0)
-            if colloc_def_writer is not None:
-                def_entry = colloc_def_writer.summary(self.root)
-                def_entry["columns"] = list(
-                    DEFERRED_RELATED_COLLOCATIONS_COLUMNS
-                )
-                def_entry["json_columns"] = list(
-                    DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS
-                )
-                def_entry["reasons"] = dict(
-                    sorted(
-                        self.related_colloc_deferred_reasons.get(
-                            part, {}
-                        ).items()
-                    )
-                )
-                def_entry["by_columns"] = dict(
-                    sorted(
-                        self.related_colloc_deferred_by_cols.get(
-                            part, {}
-                        ).items()
-                    )
-                )
-                colloc_entry["deferred_file"] = def_entry
-            entry["collocations_file"] = colloc_entry
+        if collocations := self._collocations_entry(part):
+            entry["collocations_file"] = collocations
         entry["removed_poorer_duplicates"] = self.related_poorer.get(part, 0)
-        for name, sidecars, columns in (
+        for name, sidecars, columns, json_columns in (
             (
                 "phrases_file",
                 self.related_phrases_writers,
                 RELATED_PHRASES_COLUMNS,
+                ("word",),
             ),
             (
                 "repeats_file",
                 self.related_repeats_writers,
                 RELATED_REPEATS_COLUMNS,
+                (),
             ),
         ):
             if sidecar := sidecars.get(part):
-                side_entry = sidecar.summary(self.root)
-                side_entry["columns"] = list(columns)
-                side_entry["json_columns"] = (
-                    ["word"] if "word" in columns else []
+                entry[name] = self._related_file(
+                    sidecar, columns, json_columns
                 )
-                entry[name] = side_entry
         if notes := self.related_notes.get(part):
             entry["kept_notes"] = {"self_references": notes.self_references}
         summary[RELATED_KEY] = entry

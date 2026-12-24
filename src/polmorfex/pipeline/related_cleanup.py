@@ -1,6 +1,7 @@
 """Normalization and extraction of Kaikki PL ``related.*`` columns."""
 
 import json
+import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
@@ -47,10 +48,14 @@ RELATED_TAGS_SCHEMA_COLUMNS: tuple[str, ...] = ("schema_id", "tags")
 RELATED_TAGS_SCHEMA_JSON_COLUMNS: tuple[str, ...] = ("tags",)
 RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
     "record_row",
-    "text",
-    "sense_index",
+    "template_id",
+    "form",
 )
-RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("text",)
+RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("form",)
+COLLOCATION_TEMPLATES_COLUMNS: tuple[str, ...] = ("template_id", "template")
+COLLOCATION_TEMPLATES_JSON_COLUMNS: tuple[str, ...] = ("template",)
+COLLOCATION_SEPARATOR = " • "
+COLLOCATION_SLOT = "{}"
 DEFERRED_RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
     "record_row",
     "text",
@@ -130,14 +135,6 @@ class RelatedCollocationRow:
     sense_index: str
     tags_json: str
 
-    def to_cells(self, record_row: int) -> tuple[str, ...]:
-        """Format this active collocation row as a TSV tuple."""
-        return (
-            str(record_row),
-            json_text(self.text),
-            self.sense_index,
-        )
-
     def to_deferred_cells(
         self, record_row: int, reason: str, cols: tuple[str, ...]
     ) -> tuple[str, ...]:
@@ -154,10 +151,11 @@ class RelatedCollocationRow:
 
 def collocation_deferral(
     item: RelatedCollocationRow,
+    row_sense: str,
 ) -> tuple[str, tuple[str, ...]]:
     """Return ``(reason, columns)`` when a collocation must defer."""
     cols: list[str] = []
-    if item.sense_index == "1":
+    if item.sense_index != row_sense:
         cols.append("sense_index")
     if item.tags_json == DEFERRED_COLLOCATION_TAG:
         cols.append("tags")
@@ -172,6 +170,53 @@ def collocation_deferral(
         else COLLOCATION_TAGS_REASON
     )
     return reason, tuple(cols)
+
+
+def collocation_pattern(words: list[str]) -> re.Pattern[str]:
+    """Match any of ``words`` as a whole word, the longest first."""
+    ordered = sorted(set(words) - {""}, key=lambda word: (-len(word), word))
+    alternatives = "|".join(map(re.escape, ordered))
+    return re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)")
+
+
+def collocation_template(
+    fragment: str, headword: str, pattern: re.Pattern[str]
+) -> tuple[str, str]:
+    """Return ``(template, form)`` of one collocation fragment.
+
+    The word found becomes ``{}`` if the fragment has only one form of
+    the record. An empty ``form`` stands for the headword.
+    """
+    if COLLOCATION_SLOT in fragment:
+        msg = f"Collocation contains {COLLOCATION_SLOT}: {fragment!r}"
+        raise ValueError(msg)
+    found = set(pattern.findall(fragment))
+    if len(found) != 1:
+        return fragment, ""
+    word = found.pop()
+    template = pattern.sub(COLLOCATION_SLOT, fragment)
+    return template, "" if word == headword else word
+
+
+def restore_collocations(
+    rows: list[tuple[str, str]],
+    templates: Mapping[str, str],
+    headword: str,
+) -> list[str]:
+    """Rebuild the collocation blocks of one record.
+
+    ``rows`` are the ``(template_id, form)`` rows of the record; a row
+    without a template starts the next block.
+    """
+    blocks: list[list[str]] = [[]]
+    for template_id, form_json in rows:
+        if not template_id:
+            blocks.append([])
+            continue
+        form = json.loads(form_json) if form_json else headword
+        template = templates[template_id]
+        blocks[-1].append(template.replace(COLLOCATION_SLOT, form))
+    return [COLLOCATION_SEPARATOR.join(block) for block in blocks]
 
 
 @dataclass(slots=True)
