@@ -3617,6 +3617,98 @@ Polecenie użytkownika 2026-12-24.
   `uv run pytest -q`, zwłaszcza `test_ccpl_cleanup.py`,
   `source_modules/test_ccpl.py` i `test_golden.py`.
 
+### REF-381 — flagi z `readers/base/tags.py` jako metody `InflectionMeta`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść do `InflectionMeta`
+  (`readers/base/inflection_meta.py`) jako metody klasowe
+  i usunąć funkcje:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `common_lemma_pos_flag(pos)` | `InflectionMeta.from_lemma_pos(pos)` |
+  | `qualifier_meta(raw_qual)` | `InflectionMeta.from_qualifiers(raw_qual)` |
+
+- [ ] Zaktualizować wywołania w `coarse_pos` i `tab_meta` (jedyni
+  użytkownicy) oraz usunąć eksporty z `readers/base/__init__.py`, bez
+  aliasów.
+- `InflectionMeta` to `IntEnum`; metody klasowe nie stają się elementami
+  wyliczenia. Stałe `COARSE_*` i `*_QUALIFIERS` importować
+  z `readers/base/constants.py`, które nie importuje `inflection_meta`,
+  więc cykl nie powstaje.
+- Zachować kolejność sprawdzania: części mowy (`N`, `J`, `R`, `V`)
+  i kwalifikatory (dawne, gwarowe, rzadkie, bez kwalifikatora).
+- Powiązane: REF-301 przenosi `tab_meta` i stałe `TAB_*` do rodziny
+  Morfeusz; zadanie wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
+
+### REF-382 — usunąć `declared_files` na rzecz metody `SourceManifest`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Usunąć funkcję `declared_files` z `readers/base/files.py`. Metoda
+  `SourceManifest.declared_files(downloads_dir, suffix)` już istnieje,
+  a funkcja tylko do niej deleguje.
+- [ ] Zamienić wywołania na `manifest.declared_files(...)`:
+  `readers/base/reader.py`, `readers/lexical/source_input_reader.py`
+  i dwa w `pipeline/polish_wfn/functions.py`.
+- [ ] Usunąć eksporty z `readers/__init__.py`
+  i `readers/base/__init__.py` oraz zbędny import `SourceManifest`
+  w `files.py`, bez aliasów.
+- Zachować `ValueError` dla źródła bez pliku o danym rozszerzeniu.
+- Powiązane: REF-357 usuwa oba wywołania z `polish_wfn`.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
+
+### REF-383 — czytniki i funkcje Kaikki oraz list afiksów do rodzin źródeł
+
+Polecenie użytkownika 2026-12-24. Każdy kod obsługuje dwa źródła, więc
+trafia do `source_modules/_families/` (SRC-00), a nie do pakietu jednego
+źródła.
+
+- [ ] Przenieść, bez reeksportów w `readers`:
+
+  | Dziś w `readers/lexical/` | Nowe miejsce w `source_modules/_families/` |
+  | --- | --- |
+  | `kaikki_reader.py` | `kaikki/reader.py` |
+  | `kaikki_rich/` | `kaikki/rich/` |
+  | z `functions.py`: `_kaikki_holder_links`, `kaikki_links`, `kaikki_tags`, `kaikki_affix_entry`, `kaikki_entries`, `kaikki_entry` | `kaikki/entries.py` |
+  | `wiktionary_affix_reader.py` | `wiktionary_affixes/reader.py` |
+  | z `functions.py`: `wiktionary_affix_entries` | `wiktionary_affixes/entries.py` |
+
+- [ ] `qualifiers`, `affix_kind` i `etymology` z `functions.py` służą
+  tylko przenoszonemu kodowi Kaikki, więc idą razem z nim; po tym
+  `readers/lexical/functions.py` jest pusty i należy go usunąć.
+- [ ] Stałe `KAIKKI_*` i `PL_LISTS` z `readers/lexical/constants.py`
+  przenieść do `_families/kaikki/constants.py`; nic poza tym kodem,
+  pakietami Kaikki i testem ich nie używa.
+- [ ] Zaktualizować importy w pakietach `kaikki_enwiktionary`,
+  `kaikki_plwiktionary`, `wiktionary_prefixes`, `wiktionary_suffixes`
+  i w testach (`test_rich_sources.py`, `test_kaikki_rich_00c.py`),
+  usunąć eksporty z `readers/__init__.py` i `readers/lexical/__init__.py`.
+- [ ] Poprawić odnośniki w `docs/00c-audyt.md` i wiki.
+- **Najpierw REF-353** (albo w tym samym zadaniu):
+  `pipeline/normalized_words/adapters.py` importuje w czasie działania
+  `kaikki_entries` i `wiktionary_affix_entries`, a `pipeline` nie może
+  importować pakietów źródeł.
+- `readers` też nie mogą importować `source_modules`. `lint-imports`
+  tego nie wykryje, bo kontrakt warstw pomija `source_modules`, więc
+  sprawdzić `grep -rn "source_modules" src/polmorfex/readers`.
+- `source_modules/__init__.py` pomija nazwy zaczynające się od `_`;
+  katalog `_families/` jeszcze nie istnieje.
+- Powiązane: REF-374 (`_families/kaikki/extractor.py`, ta sama rodzina),
+  REF-341 i REF-343 (klucze Kaikki), SRC-04, SRC-05, SRC-07, SRC-08.
+  Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_rich_sources.py`,
+  `test_kaikki_rich_00c.py`, `tests/source_modules/`
+  i `test_source_modules.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
