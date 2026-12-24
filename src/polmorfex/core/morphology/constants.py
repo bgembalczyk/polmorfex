@@ -10,3 +10,11 @@ GLUED = '?!…:;,)]}/("'
 TEMPLATE = "{{"
 # Joiners of the later tables (morphs, lists); no word may hold them.
 RESERVED = frozenset({MORPH_SEPARATOR, "|"})
+
+__all__ = [
+    "GLUED",
+    "INVISIBLE",
+    "MORPH_SEPARATOR",
+    "RESERVED",
+    "TEMPLATE",
+]

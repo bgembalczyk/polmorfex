@@ -25,3 +25,14 @@ ROMAN = re.compile(
     r"(?=[ivxlcdm]{2})m{0,3}(?:cm|cd|d?c{0,3})"
     r"(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})"
 )
+
+__all__ = [
+    "LEET_DIGITS",
+    "LEET_MIN_LETTERS",
+    "NUMBER",
+    "NUMBER_WITH_UNIT",
+    "NUMBER_WORD",
+    "ROMAN",
+    "UNITS",
+    "URL",
+]

@@ -7,3 +7,5 @@ BASE_COLUMNS = (
     "source_row",
     "source_field",
 )
+
+__all__ = ["BASE_COLUMNS"]

@@ -102,3 +102,16 @@ DISABLED_BY_DEFAULT: SourceSet = SourceSet(
     "DISABLED_BY_DEFAULT",
     set(),
 )
+
+__all__ = [
+    "ALL_SOURCES",
+    "DISABLED_BY_DEFAULT",
+    "FULL_NAMES",
+    "INFLECTION_SOURCES",
+    "LEMMA_SOURCES",
+    "MASKS",
+    "MASK_BY_NAME",
+    "PUBLIC_LICENSES",
+    "SOURCES",
+    "SPECS_BY_ID",
+]

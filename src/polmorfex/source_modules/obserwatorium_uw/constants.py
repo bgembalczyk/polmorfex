@@ -20,3 +20,8 @@ UW_LINKS = {
     OBSERVATORIUM_SEE_ALSO_LABEL: "see_also",
     OBSERVATORIUM_VARIANT_LABEL: "variant",
 }
+
+__all__ = [
+    "UW_LINKS",
+    "UW_ORIGINS",
+]

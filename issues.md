@@ -780,7 +780,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-298 — dodać `__all__` do modułów `constants.py` i `core/paths.py`
 
-- [ ] Dodać lub uzupełnić `__all__` we wszystkich modułach
+- [x] Dodać lub uzupełnić `__all__` we wszystkich modułach
   `src/**/constants.py` (rekurencyjnie, również dla `source_modules/`).
   Każdy moduł ma jawnie eksportować wszystkie zdefiniowane w nim
   stałe, także stałe z adnotacją typu i nazwą zaczynającą się od `_`.
@@ -788,10 +788,17 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `pipeline/runner/constants.py` ma już `__all__` (`STAGES`, celowy
   reeksport). Pozostałe 32 wymagają dodania listy. Uwzględnić m.in.
   wszystkie stałe `core/io/constants.py`, w tym `LEMMA_INDEX_SCHEMA`.
+- Stan 2026-12-24: w bieżącym drzewie 21 moduły `constants.py`
+  (20 bez `__all__`); `core/paths.py` ma 11 stałych, a
+  `LEMMA_INDEX_SCHEMA` nie występuje w `src/` — liczebności z
+  2026-12-23 są nieaktualne. Dodano `__all__` do 20 modułów i
+  `paths.py` (tylko stałe zdefiniowane w danym module);
+  `runner/constants.py` bez zmian (REF-366). Bramki zielone:
+  ruff check/format, mypy --strict (280 plików), pytest (405).
 - REF-366 (polecenie z 2026-12-24) usuwa reeksport `STAGES`
   z `runner/constants.py`; jego `__all__` ma po nim zawierać tylko
   aliasy zakresu etapów.
-- [ ] Dodać `__all__` także do `src/polmorfex/core/paths.py`
+- [x] Dodać `__all__` także do `src/polmorfex/core/paths.py`
   (polecenie użytkownika 2026-12-23): wszystkie 48 zdefiniowane tam
   stałe, bez importowanego `Path`.
 - Zachować alfabetyczną kolejność nazw w `__all__`, istniejące celowe

@@ -46,3 +46,19 @@ OBSERVATORIUM_VARIANT_LABEL = "Warianty"
 # it, as ``ElementTree`` spells them in attribute keys.
 XML_NS = "{http://www.w3.org/XML/1998/namespace}"
 XML_ID = f"{XML_NS}id"
+
+__all__ = [
+    "EMPTY_CELL",
+    "FULL_SAMPLE_LIMIT",
+    "MAX_SAMPLE_BYTES",
+    "MAX_SAMPLE_ROWS",
+    "MIN_SAMPLE_ROWS",
+    "MORFEUSZ_COLUMNS",
+    "OBSERVATORIUM_SEE_ALSO_LABEL",
+    "OBSERVATORIUM_VARIANT_LABEL",
+    "SAMPLE_MODULUS",
+    "SYMMETRIC_RELATIONS",
+    "UNISEGMENTS_COLUMNS",
+    "XML_ID",
+    "XML_NS",
+]
