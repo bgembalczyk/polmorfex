@@ -2,8 +2,8 @@
 
 import html
 import json
-import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Any
+from xml.etree.ElementTree import Element, ParseError
 
 from defusedxml import ElementTree as DefusedET
 
@@ -208,7 +208,7 @@ def merge_verbs(
     ]
 
 
-def tree_of(element: ET.Element) -> dict[str, Any]:
+def tree_of(element: Element) -> dict[str, Any]:
     """Return ``element`` as the 00a record of an XML node."""
     node: dict[str, Any] = {"tag": element.tag}
     if element.attrib:
@@ -242,7 +242,7 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
         try:
             tree = DefusedET.fromstring(attempt)
             return split_token(tree_of(tree)), True
-        except ET.ParseError, ValueError:
+        except ParseError, ValueError:
             continue
     found = ORTH.search(body)
     if found is None:

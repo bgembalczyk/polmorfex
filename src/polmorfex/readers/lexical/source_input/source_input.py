@@ -1,9 +1,9 @@
 """The ``SourceInput`` class."""
 
-import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
+from xml.etree.ElementTree import ParseError
 
 from polmorfex.readers.base import (
     Parser,
@@ -112,7 +112,7 @@ class SourceInput:
                     yield from ARCHIVE_MEMBER_PARSERS[self.parser](
                         archive.read(member)
                     )
-                except (ET.ParseError, KeyError, ValueError) as exc:
+                except (ParseError, KeyError, ValueError) as exc:
                     where = f"{self.path}:{member}"
                     msg = f"Malformed input in {where}: {exc!r}"
                     raise ValueError(msg) from exc

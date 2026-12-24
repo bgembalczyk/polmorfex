@@ -1,9 +1,9 @@
 """XML exporters of the ``raw_sources`` stage."""
 
 import gzip
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import TYPE_CHECKING
+from xml.etree.ElementTree import Comment, Element, ParseError, TreeBuilder
 
 from defusedxml import ElementTree as DefusedET
 
@@ -23,22 +23,22 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.raw_sources.tables import Tables
 
 
-def xml_name(element: ET.Element) -> str:
+def xml_name(element: Element) -> str:
     """Return the tag of ``element``, naming comments too."""
     tag: object = element.tag
     if isinstance(tag, str):
         return tag
-    return "#comment" if tag is ET.Comment else "#processing_instruction"
+    return "#comment" if tag is Comment else "#processing_instruction"
 
 
-def tag_name(element: ET.Element) -> str:
+def tag_name(element: Element) -> str:
     """Return the tag of ``element`` without its namespace."""
     return xml_name(element).rsplit("}", 1)[-1]
 
 
 def xml_data(
-    element: ET.Element,
-    records: list[tuple[str, ET.Element]] | None = None,
+    element: Element,
+    records: list[tuple[str, Element]] | None = None,
     split: str = "",
     path: str = "0",
 ) -> dict[str, object]:
@@ -86,11 +86,11 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
         data = archive.read(member)
         try:
             parser = DefusedET.XMLParser(
-                target=ET.TreeBuilder(insert_comments=True, insert_pis=True)
+                target=TreeBuilder(insert_comments=True, insert_pis=True)
             )
             parser.feed(data)
             root = parser.close()
-        except ET.ParseError as exc:
+        except ParseError as exc:
             error = str(exc)
             raw_xml = data.decode()
             tables.row(
@@ -111,7 +111,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
             "text.xml": "ab",
             "ccl": "sentence",
         }.get(layer, "")
-        found: list[tuple[str, ET.Element]] = []
+        found: list[tuple[str, Element]] = []
         document = xml_data(root, found, split)
         if not found and rules.root_row_when_empty:
             tables.row(
@@ -149,7 +149,7 @@ def export_wordnet(tables: Tables, path: Path) -> None:
     synsets = tables.jsonl(
         "synsets", ("lexicon", "position", "id", "record"), ("record",)
     )
-    stack: list[ET.Element] = []
+    stack: list[Element] = []
     lexicon = ""
     position = 0
     with gzip.open(path) as handle:
