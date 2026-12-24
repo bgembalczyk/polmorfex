@@ -2,6 +2,8 @@
 
 from typing import TYPE_CHECKING, Any
 
+import pytest
+
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.normalized_words.registry import normalize_words
 from polmorfex.pipeline.source_words import (
@@ -241,3 +243,72 @@ def test_redirects_are_never_split(tmp_path: Path) -> None:
         '"kozak"',
     ]
     assert [r.other for r in entries["kozak"].relations] == [name]
+
+
+def test_examples_end_at_their_source(tmp_path: Path) -> None:
+    """Sources cut examples, however they are spelled."""
+    html = (
+        "Mam <strong>ko</strong><strong>ta</strong>,\r<br/>i psa "
+        '(<a href="u1">Źródło</a>).\r<br/>\r<br/>... Kot <b>Kota</b> '
+        '<b> </b>(<a href="u2">Źródł0)</a>.\r<br/>„<b>kotem</b>!” '
+        '<b>kotem</b> (<a href="u3">(Żródło)</a>)'
+        '\r<br/>Dwa [<a href="u4">Źródło</a>].'
+        "\r<br/>Trzy (źródło)\r<br/>Bez źródła."
+    )
+    tables, entries = _export(
+        tmp_path,
+        [
+            _record(
+                1,
+                "kot",
+                senses=[
+                    ("Definicja", "Kot to.", "<strong>Kot</strong> to."),
+                    ("Przykłady użycia", "x", html),
+                ],
+            )
+        ],
+    )
+    texts = [
+        "Mam kota,\ni psa",
+        "... Kot Kota",
+        "„kotem!” kotem",
+        "Dwa",
+        "Trzy",
+        "Bez źródła.",
+    ]
+    assert entries["kot"].senses[0].examples == tuple(texts)
+    assert [r["source_url"] for r in tables["examples"]] == [
+        '"u1"',
+        '"u2"',
+        '"u3"',
+        '"u4"',
+        "",
+        "",
+    ]
+    assert [
+        (r["origin"], r["example_index"], r["form"])
+        for r in tables["attested_forms"]
+    ] == [
+        ("definition", "", '"Kot"'),
+        ("example", "1", '"kota"'),
+        ("example", "2", '"Kota"'),
+        ("example", "3", '"kotem"'),
+    ]
+
+
+@pytest.mark.parametrize("name", ["patourbanistyka", "spornoseksualizm"])
+def test_mislabeled_variants_are_examples(tmp_path: Path, name: str) -> None:
+    """Two headwords keep their examples under ``Warianty``."""
+    html = 'Jeden (<a href="u1">Źródło</a>)<br/>Dwa (<a href="u2">Źródło</a>)'
+    record = _record(1, name, senses=[("Warianty", "x", html)])
+    tables, entries = _export(tmp_path, [record])
+    assert "variants" not in tables
+    assert entries[name].senses[0].examples == ("Jeden", "Dwa")
+    assert not entries[name].relations
+
+
+def test_changed_mislabeled_source_is_refused(tmp_path: Path) -> None:
+    """The rule fails once the source puts variants there again."""
+    record = _record(1, "patourbanistyka", senses=[("Warianty", "a, b", "")])
+    with pytest.raises(ValueError, match="moved in the source"):
+        _export(tmp_path, [record])

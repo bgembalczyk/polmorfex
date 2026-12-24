@@ -20,6 +20,8 @@ UW_REDIRECTS_PART = "redirects"
 
 REFERENCES_TABLE = "references"
 VARIANTS_TABLE = "variants"
+EXAMPLES_TABLE = "examples"
+FORMS_TABLE = "attested_forms"
 UW_TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
     REFERENCES_TABLE: (
         "record_row",
@@ -30,17 +32,36 @@ UW_TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
         "label",
     ),
     VARIANTS_TABLE: ("record_row", "variant", "note"),
+    EXAMPLES_TABLE: ("record_row", "example_index", "text", "source_url"),
+    FORMS_TABLE: ("record_row", "origin", "example_index", "form"),
 }
-UW_JSON_COLUMNS = ("target", "label", "variant", "note")
+UW_JSON_COLUMNS = (
+    "target",
+    "label",
+    "variant",
+    "note",
+    "text",
+    "source_url",
+    "form",
+)
+# Their examples stand under the label of the variants.
+MISLABELED_EXAMPLES = frozenset({"patourbanistyka", "spornoseksualizm"})
 
 ENTRY_LEVEL = "entry"
 SENSE_LEVEL = "sense"
 ENTRY_REFERENCES = "fields.Odsyłacze.text"
 SENSE_REFERENCES = "senses.fields.Odsyłacze.text"
 SENSE_VARIANTS = "senses.fields.Warianty.text"
+SENSE_EXAMPLES = "senses.fields.Przykłady użycia.text"
+SENSE_DEFINITION = "senses.fields.Definicja.text"
 INFORMATION = "fields.Informacje dodatkowe.text"
 BACKGROUND = "fields.Informacje pozajęzykowe.text"
-_MOVED_COLUMNS = (ENTRY_REFERENCES, SENSE_REFERENCES, SENSE_VARIANTS)
+_MOVED_COLUMNS = (
+    ENTRY_REFERENCES,
+    SENSE_REFERENCES,
+    SENSE_VARIANTS,
+    SENSE_EXAMPLES,
+)
 _REDIRECT_COLUMNS = {
     ENTRY_REFERENCES: ("target", "target_homonym", "target_sense"),
     INFORMATION: ("note",),
@@ -56,6 +77,20 @@ _SENSE = re.compile(
     r"|(?:zn\.?|znaczeniu)\s*(\d+))\.?\s*\)?"
 )
 _ENTRY_ID = re.compile(r"/hasla/(\d+)-2/")
+# A link or a note that only names the source of an example.
+_SOURCE = re.compile(
+    r"\s*\(?\s*[źżz]r[óo]d[łl][o0]\s*\)?[.,;]?\s*", re.IGNORECASE
+)
+_AFTER_SOURCE = re.compile(r"[^\S\n]*[)\]]?[.,;]*")
+_BEFORE_SOURCE = re.compile(r"[(\[]\s*$")
+# A source that was written without its link.
+_UNLINKED_SOURCE = re.compile(r"\(\s*[źżz]r[óo]d[łl][o0]\s*\)", re.IGNORECASE)
+_LINE_BREAK = re.compile(r"[^\S\n\xa0]*\n\s*")
+# Punctuation and quotes around a bold form.
+_EDGE = (
+    " \t\r\n\xa0.,;:!?\"'()[]{}<>-*/|"
+    "\u2013\u2014\u2026\u00ab\u00bb\u2018\u2019\u201a\u201c\u201d\u201e"
+)
 _URL_TAIL = re.compile(r"[?#'].*$")
 # A line this long that ends with a period is a sentence.
 _LIST_WORDS = 4
@@ -131,44 +166,146 @@ def uw_index(records: Iterable[Mapping[str, str]]) -> UwIndex:
 
 
 class _Cell(HTMLParser):
-    """The text of an HTML cell with the link of each character."""
+    """The text of an HTML cell and the ranges of its elements."""
 
     def __init__(self) -> None:
         super().__init__()
-        self.text: list[str] = []
-        self.links: list[str] = []
-        self._href = ""
+        self.text = ""
+        # ``(start, end, href)`` of each link and source note.
+        self.anchors: list[tuple[int, int, str]] = []
+        self.notes: list[tuple[int, int]] = []
+        self.bold: list[tuple[int, int]] = []
+        self._anchor: tuple[int, str] | None = None
+        self._spans: list[int | None] = []
+        self._bold_depth = 0
+        self._bold_start = 0
 
     @override
     def handle_starttag(
         self, tag: str, attrs: list[tuple[str, str | None]]
     ) -> None:
         if tag == "a":
-            self._href = dict(attrs).get("href") or ""
+            self._anchor = (len(self.text), dict(attrs).get("href") or "")
+        elif tag == "span":
+            source = dict(attrs).get("class") == "source"
+            self._spans.append(len(self.text) if source else None)
+        elif tag in {"strong", "b"}:
+            if not self._bold_depth:
+                self._bold_start = len(self.text)
+            self._bold_depth += 1
         elif tag in {"br", "p", "li", "div"}:
             self.handle_data("\n")
 
     @override
     def handle_endtag(self, tag: str) -> None:
-        if tag == "a":
-            self._href = ""
+        end = len(self.text)
+        if tag == "a" and self._anchor:
+            self.anchors.append((self._anchor[0], end, self._anchor[1]))
+            self._anchor = None
+        elif tag == "span" and self._spans:
+            if (start := self._spans.pop()) is not None:
+                self.notes.append((start, end))
+        elif tag in {"strong", "b"} and self._bold_depth:
+            self._bold_depth -= 1
+            if self._bold_depth or end == self._bold_start:
+                return
+            # Bold parts that touch are one word cut in two.
+            if self.bold and self.bold[-1][1] == self._bold_start:
+                self.bold[-1] = (self.bold[-1][0], end)
+            else:
+                self.bold.append((self._bold_start, end))
 
     @override
     def handle_data(self, data: str) -> None:
-        data = _ZERO_WIDTH.sub("", data).replace("\xa0", " ")
-        self.text.append(data)
-        self.links.extend([self._href] * len(data))
+        self.text += _ZERO_WIDTH.sub("", data)
+
+
+def _parse(text: str, html: str) -> _Cell:
+    """Parse the HTML of a cell, or take its text if it has none."""
+    parser = _Cell()
+    if html:
+        # Line breaks of the HTML source are only white space.
+        parser.feed(re.sub(r"[\r\n]+", " ", html))
+        parser.close()
+    else:
+        parser.handle_data(text.replace("\r", ""))
+    return parser
 
 
 def _cell_links(text: str, html: str) -> tuple[str, list[str]]:
     """Return the text of a cell and the link of each character."""
-    parser = _Cell()
-    if html:
-        parser.feed(html)
-        parser.close()
-    else:
-        parser.handle_data(text)
-    return "".join(parser.text), parser.links
+    cell = _parse(text, html)
+    links = [""] * len(cell.text)
+    for start, end, href in cell.anchors:
+        links[start:end] = [href] * (end - start)
+    return cell.text.replace("\xa0", " "), links
+
+
+@dataclass(frozen=True, slots=True)
+class _Example:
+    """One example, the range of the cell it spans and its source."""
+
+    start: int
+    end: int
+    text: str
+    url: str
+
+
+def _source_cuts(cell: _Cell) -> Iterator[tuple[int, int, str | None]]:
+    """Yield where examples end: ``(start, end, url)``.
+
+    The ``url`` of a note that stays in the text is ``None``.
+    """
+    for start, end, href in cell.anchors:
+        if _SOURCE.fullmatch(cell.text[start:end]):
+            yield start, end, href
+    for match in _UNLINKED_SOURCE.finditer(cell.text):
+        inside = any(
+            start < match.end() and match.start() < end
+            for start, end, _ in (
+                *cell.anchors,
+                *((*n, "") for n in cell.notes),
+            )
+        )
+        if not inside:
+            yield *match.span(), ""
+    for start, end in cell.notes:
+        if _SOURCE.fullmatch(cell.text[start:end]):
+            yield start, end, ""
+        else:
+            tail = _AFTER_SOURCE.match(cell.text, end)
+            cut = tail.end() if tail else end
+            yield cut, cut, None
+
+
+def _examples(cell: _Cell) -> Iterator[_Example]:
+    """Split the examples of a cell after each of their sources."""
+    position = 0
+    follows = False
+    cuts = [*sorted(_source_cuts(cell), key=lambda cut: cut[:2])]
+    for start, end, url in [*cuts, (len(cell.text), len(cell.text), None)]:
+        if start < position:
+            continue
+        text = cell.text[position:start]
+        if follows and (tail := _AFTER_SOURCE.match(text)):
+            text = text[tail.end() :]
+        if url is not None:
+            text = _BEFORE_SOURCE.sub("", text.rstrip())
+        text = _LINE_BREAK.sub("\n", text).strip()
+        if text or url:
+            yield _Example(position, start, text, url or "")
+            follows = True
+        position = end
+
+
+def _forms(cell: _Cell, start: int, end: int) -> Iterator[str]:
+    """Yield the distinct bold forms between ``start`` and ``end``."""
+    found = (
+        _plain(cell.text[first:last]).strip(_EDGE)
+        for first, last in cell.bold
+        if start <= first < end
+    )
+    yield from dict.fromkeys(filter(None, found))
 
 
 def _spans(
@@ -371,10 +508,46 @@ def uw_record_row(
         )
         cells[BACKGROUND] = ""
         cells[BACKGROUND.removesuffix(".text") + ".html"] = ""
-    text, html = _cell(row, SENSE_VARIANTS)
-    if text or html:
-        tables[VARIANTS_TABLE] = list(_variants(text, html, index))
+    _add_variants_and_examples(row, index, tables)
     return cells, tables
+
+
+def _add_variants_and_examples(
+    row: Mapping[str, str],
+    index: UwIndex,
+    tables: dict[str, list[tuple[str, ...]]],
+) -> None:
+    """Add the long tables of variants, examples and bold forms."""
+    text, html = _cell(row, SENSE_VARIANTS)
+    examples_text, examples_html = _cell(row, SENSE_EXAMPLES)
+    if (headword := _value(row, "headword")) in MISLABELED_EXAMPLES:
+        mislabeled = _parse(text, html)
+        if examples_text or not any(_source_cuts(mislabeled)):
+            msg = f"The examples of {headword!r} moved in the source"
+            raise ValueError(msg)
+        examples_text, examples_html = text, html
+    elif text or html:
+        tables[VARIANTS_TABLE] = list(_variants(text, html, index))
+    definition = _parse(*_cell(row, SENSE_DEFINITION))
+    forms: list[tuple[str, ...]] = [
+        ("definition", "", json_text(form))
+        for form in _forms(definition, 0, len(definition.text) + 1)
+    ]
+    cell = _parse(examples_text, examples_html)
+    for number, example in enumerate(_examples(cell), start=1):
+        tables.setdefault(EXAMPLES_TABLE, []).append(
+            (
+                str(number),
+                json_text(example.text),
+                json_text(example.url) if example.url else "",
+            )
+        )
+        forms.extend(
+            ("example", str(number), json_text(form))
+            for form in _forms(cell, example.start, example.end)
+        )
+    if forms:
+        tables[FORMS_TABLE] = forms
 
 
 def uw_metadata(
@@ -464,3 +637,7 @@ class UwMerger:
             cells[column] = json_text(items) if items else ""
         variants = self._tables.get(VARIANTS_TABLE, {}).get(row_num, [])
         cells[SENSE_VARIANTS] = json_text(variants) if variants else ""
+        examples = self._tables.get(EXAMPLES_TABLE, {}).get(row_num, [])
+        cells[SENSE_EXAMPLES] = (
+            json_text([item["text"] for item in examples]) if examples else ""
+        )

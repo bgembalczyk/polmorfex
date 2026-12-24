@@ -106,18 +106,21 @@ def uw_relations(entry: dict[str, Any], word: str) -> Iterator[Relation]:
 
 def uw_sense(number: int, sense: dict[str, Any]) -> Sense:
     """Return a sense of a UW entry with its fields and labels."""
-    fields = {
-        field["label"]: uw_field(field) for field in sense.get("fields", [])
-    }
+    examples: tuple[str, ...] = ()
+    fields = {}
+    for field in sense.get("fields", []):
+        label, value = field["label"], field.get("text")
+        if label != "Przykłady użycia":
+            fields[label] = uw_field(field)
+        elif isinstance(value, list):
+            examples = tuple(value)
+        else:
+            examples = (uw_field(field),)
     return Sense(
         number=str(number),
         glosses=(fields.pop("Definicja"),) if "Definicja" in fields else (),
         qualifiers=tuple(tag["label"] for tag in sense.get("tags", [])),
-        examples=(
-            (fields.pop("Przykłady użycia"),)
-            if "Przykłady użycia" in fields
-            else ()
-        ),
+        examples=examples,
         fields=tuple(Feature(label, text) for label, text in fields.items()),
     )
 

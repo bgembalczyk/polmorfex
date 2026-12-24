@@ -3546,7 +3546,10 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
     )
     assert len(read_back) == TWO
     assert json.loads(read_back[0].cells["senses"]) == []
-    assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
+    definition, examples = records[1]["senses"][0]["fields"]
+    assert json.loads(read_back[1].cells["senses"]) == [
+        {"fields": [definition, {**examples, "text": ["Mam kota."]}]}
+    ]
     (reference,) = json.loads(read_back[1].cells["fields"])
     assert [item["target"] for item in reference["text"]] == ["kotek"]
 
