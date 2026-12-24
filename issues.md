@@ -3303,6 +3303,38 @@ Polecenie użytkownika 2026-12-24.
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_singleton_lists.py`, `test_token_rows.py` i `test_golden.py`.
 
+### REF-374 — ekstraktory 00b: metody `RawSource`, kod w pakietach
+
+Polecenia użytkownika 2026-12-24.
+
+- [ ] `native_words`, `token_words` i `extract_words` jako metody
+  `RawSource`. Pakiety źródeł rejestrują
+  `partial(RawSource.native_words, …)` i
+  `partial(RawSource.token_words, …)`, a `parsed_sources` i testy wołają
+  `raw.extract_words(directory)`.
+- [ ] Usunąć `word_extraction/functions.py`. W `native.py` zostaje tylko
+  `native_names`, której polecenie nie obejmuje (używają jej też
+  ekstraktory Kaikki, `polish_wfn` i `nkjp1m`); zmienić docstring.
+- [ ] Przenieść `word_extraction/kaikki.py` do
+  `source_modules/_families/kaikki/extractor.py`, bo używają go oba
+  źródła Kaikki. To rodzina, do której REF-353 przenosi adapter 00c.
+  Katalog `_families/` jeszcze nie istnieje.
+- [ ] `KORBA_MORPHOLOGY` i `KORBA_SEGMENTATION` →
+  `source_modules/korba/constants.py` (ten sam nowy plik co w REF-344).
+- [ ] Usunąć eksporty przeniesionych nazw z
+  `word_extraction/__init__.py`, bez aliasów.
+- Metody trafiają tam, gdzie jest `RawSource`: po REF-372 do
+  `source_words/raw_source.py`.
+- Po wcięciu w klasie dwa docstringi przekraczają 72 znaki; skrócić.
+- Prototyp (kopia repozytorium, 2026-12-24) na obecnym kodzie oraz po
+  REF-372 i REF-373: Ruff, `mypy --strict src tests`, `lint-imports`
+  i 557 testów przeszły, 182 pliki były identyczne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
+  `test_source_words.py`, `test_token_rows.py`,
+  `test_source_modules.py` i `test_golden.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
