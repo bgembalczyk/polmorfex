@@ -2038,6 +2038,8 @@ a przycinanie pojedynczego przedziału jest już metodą
 - Prototyp (kopia repozytorium, 2026-12-23): Ruff,
   `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
   przeszły; bez uproszczenia `PLWN_DC_TYPE` i `PLWN_DC_DESCRIPTION`.
+- REF-379 przenosi `plwordnet_cleanup` do pakietu źródła; wtedy
+  `PLWN_DC` trafia do `source_modules/plwordnet/constants.py`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
@@ -3484,6 +3486,136 @@ Polecenie użytkownika 2026-12-24.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+
+### REF-378 — podzielić 10 modułów `pipeline/` na pakiety
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Zamienić każdy z poniższych modułów w pakiet o tej samej nazwie,
+  z układem: `constants.py`, `functions.py`, `types.py`, `errors.py`
+  (tylko gdy jest co w nich umieścić) i po jednym module na klasę.
+
+  | Moduł w `pipeline/` | Linie | Klasy | Poza `constants`/`functions` |
+  | --- | ---: | ---: | --- |
+  | `form_cleanup` | 1277 | 14 | — |
+  | `etymology_cleanup` | 847 | 6 | `errors.py` (`EtymologyParseError`) |
+  | `sense_id` | 502 | 2 | — |
+  | `form_headers` | 434 | 3 | — |
+  | `related_cleanup` | 319 | 4 | — |
+  | `pl_cleanup` | 314 | 2 | — |
+  | `inflected_cleanup` | 289 | 2 | — |
+  | `text_cleanup` | 267 | 2 | — |
+  | `nested_columns` | 156 | 2 | bez `constants.py` |
+  | `sample_words` | 96 | 0 | `types.py` (`RecordWords`) |
+
+- `__init__.py` każdego pakietu eksportuje publiczne nazwy, więc importy
+  `from polmorfex.pipeline.<nazwa> import …` działają bez zmian
+  (w prototypie nie zmienił się żaden import poza pakietami ani test).
+- Nazwy prywatne używane po podziale przez inny moduł stają się
+  publiczne, bez aliasów (jak w REF-363 i REF-367), m.in. klasy
+  `_ExceptionStreamRestorer`, `_SectionState` i `_HtmlTextStripper`
+  oraz wyrażenia regularne i funkcje pomocnicze. `HtmlTextStripper`
+  potrzebuje wtedy docstringa `__init__` (D107).
+- `RecordType` i `RecordValue` są dziś protokołami zdefiniowanymi pod
+  `TYPE_CHECKING` w `nested_columns.py`. We własnych modułach mają być
+  zwykłymi klasami (`Protocol` importowany w czasie działania).
+- Nowe `constants.py` mają mieć `__all__` (REF-298).
+- [ ] W `run_manifest/constants.py` zmienić `"sample_words.py"`
+  i `"nested_columns.py"` na nazwy pakietów.
+- [ ] Dopisać do `CODE_GROUPS` brakujące pakiety. To istniejąca luka:
+  etapy je importują, ale zmiana w nich nie unieważnia wyników.
+
+  | Etapy | Brakuje |
+  | --- | --- |
+  | 00b | `etymology_cleanup`, `form_cleanup`, `form_headers`, `inflected_cleanup`, `pl_cleanup`, `related_cleanup`, `sense_id`, `text_cleanup` |
+  | 00c, 01, 02, 04 | to samo bez `text_cleanup` |
+
+  `ccpl_cleanup` i oba moduły plWordNet też tam brakuje; REF-379
+  i REF-380 przenoszą je do `source_modules`, objętego odciskiem
+  wszystkich etapów. Jeśli to zadanie będzie pierwsze, dopisać je także.
+- [ ] Poprawić odnośniki w `README.md`, `docs/00c-audyt.md`, wiki
+  i komentarz w `pipeline/constants.py`.
+- `form_cleanup/functions.py` (ok. 770 linii)
+  i `etymology_cleanup/functions.py` (ok. 610) pozostaną duże; polecenie
+  nie obejmuje ich dalszego podziału.
+- Powiązane: REF-354 przenosi `to_arrow`, `pruned` i `render_json`
+  z `nested_columns` do `core/`, a REF-290 poprawia `to_arrow`. REF-281,
+  REF-283–286 i REF-291 wskazują linie w tych plikach; po podziale
+  szukać po treści. Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Prototyp (kopia repozytorium, 2026-12-24, podział skryptem): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, każdy
+  nowy moduł importuje się osobno, bez cykli i nowych `noqa`. Wszystkie
+  5671 plików TSV, Parquet i JSONL z testów było identycznych jak przed
+  zmianą (`SUMMARY.yaml` nie porównywano poza testami golden).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_singleton_lists.py`,
+  `test_nested_columns.py`, `test_source_words.py` i `test_golden.py`.
+
+### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `pipeline/plwordnet_cleanup.py`
+  i `pipeline/plwordnet_writer_base.py` do
+  `source_modules/plwordnet/`, bez reeksportów. Proponowany układ, jak
+  w REF-378: podpakiet `cleanup/` z `constants.py`, `functions.py`
+  i modułem na każdą z pięciu klas.
+- [ ] `pipeline` nie importuje pakietów źródeł, więc dodać rejestry:
+  - `source_words/hooks.py`: `TABLE_EXPORTS` — fabryka kodera tabeli
+    (protokół `TableEncoder`: `columns`, `summary_key`, `rel_types`,
+    `write_row`, `summary`), zapis `relation_types.tsv` i klucze
+    streszczenia, do których dopisać jego metadane,
+  - `word_extraction/hooks.py`: `ROW_RESTORES` — klasy scalające tabele
+    towarzyszące w 00c i nazwy kolumn natywnych.
+- [ ] W rdzeniu nazwy `plwn_*` zastąpić ogólnymi (np. `plwn_writer` →
+  `encoder`, `_plwn_columns` → `_encoded_columns`, `_plwn_summary` →
+  `_encoded_summary`), a `_make_plwn_writer` przenieść do pakietu jako
+  `make_plwn_writer`.
+- W `read_tsv_records` pętla po klasach scalających przekracza limit
+  złożoności (C901); wydzielić ją do funkcji (`merge_companions`).
+- Bez pakietu `plwordnet` etap 00b zapisuje tabele bez normalizacji.
+- Zachować kolejność kluczy w `SUMMARY.yaml`, nazwy plików i kolumn.
+- [ ] Dodać test `relation_types.tsv` (opisany też w REF-372).
+- Powiązane: REF-372 (ta sama `source_words/hooks.py`; dołączanie
+  `relation_types.tsv` przez `AFTER_EXPORT`), REF-371 (`TableWriters`),
+  REF-373 (`Record.read_tsv`), REF-344 (`PLWN_DC` ma trafić do
+  `source_modules/plwordnet/constants.py`, nie do usuwanego modułu),
+  SRC-11. Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Prototyp (kopia repozytorium, 2026-12-24, razem z REF-380, moduły
+  przeniesione w całości): po wydzieleniu `merge_companions` Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  a 5671 plików TSV, Parquet i JSONL z testów było identycznych.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `source_modules/test_plwordnet.py`,
+  `test_source_words.py` i `test_golden.py`.
+
+### REF-380 — kod CCPL z `pipeline/` do pakietu źródła
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `pipeline/ccpl_cleanup.py` do `source_modules/ccpl/`,
+  bez reeksportu. Proponowany układ, jak w REF-378: podpakiet
+  `cleanup/` z `constants.py`, `functions.py` i `token_context.py`
+  (`CcplTokenContext`).
+- [ ] Dodać w `source_words/hooks.py` rejestry:
+  - `ROW_ITERATORS` — wiersze tabeli z kontekstem kontroli; tu trafia
+    `_iter_ccpl_rows` jako `iter_ccpl_rows` w
+    `source_modules/ccpl/rows.py` (także w REF-372),
+  - `DEFERRAL_CHECKS` — zależne od źródła powody odłożenia wiersza.
+- [ ] `TableWriters.ccpl_context` zastąpić przez
+  `row_context: object`. `ccpl_deferral_hit` ma przyjmować
+  `context: object` i zawężać go przez `isinstance`; węższy typ
+  parametru odrzuca `mypy`.
+- [ ] Zmienić import w `tests/test_ccpl_cleanup.py`.
+- Powiązane: REF-372, REF-371, SRC-06. Zadanie wykonane później ma
+  uwzględnić wcześniejsze.
+- Prototyp: jak w REF-379 (wykonany razem).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_ccpl_cleanup.py`,
+  `source_modules/test_ccpl.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
