@@ -17,7 +17,20 @@ from polmorfex.pipeline.ccpl_cleanup import (
     CcplTokenContext,
     ccpl_deferral_hit,
 )
+from polmorfex.pipeline.conditional_defaults import (
+    CONDITIONAL_DEFAULTS_KEY,
+    ConditionalDefault,
+    encode_defaults,
+)
 from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
+from polmorfex.pipeline.derived_rows import (
+    DERIVED_ROWS_KEY,
+    EXCEPTIONS_COLUMNS,
+    EXCEPTIONS_FILE_KEY,
+    EXCEPTIONS_TABLE,
+    KeptRow,
+    RowFolder,
+)
 from polmorfex.pipeline.etymology_cleanup import (
     DEFERRED_LINK_COLUMNS,
     DEFERRED_LINK_JSON_COLUMNS,
@@ -216,6 +229,11 @@ from polmorfex.pipeline.sense_id import (
     expand_column_names,
     expand_row_values,
     split_id_metadata,
+)
+from polmorfex.pipeline.shared_cells import (
+    SHARED_CELLS_KEY,
+    SharedCells,
+    fold_names,
 )
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
@@ -587,6 +605,9 @@ class TableWriters:
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
+    conditional_defaults: tuple[ConditionalDefault, ...]
+    row_folder: RowFolder | None
+    shared_cells: SharedCells | None
     split_ids: dict[str, SplitIdSpec]
     splits: dict[str, TableSplit]
     public: bool
@@ -650,6 +671,9 @@ class TableWriters:
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
+    derived_exceptions: dict[str, SampledTsvWriter]
+    shared_writers: dict[str, SampledTsvWriter]
+    shared_ids: dict[tuple[str, ...], str]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
     uw_index: UwIndex | None = None
@@ -951,7 +975,7 @@ class TableWriters:
             return self._plwn_columns()
         if self._compacts():
             return list(COMPACT_COLUMNS)
-        return expand_column_names(part_cols, self.split_ids)
+        return self._stored_names(part_cols)
 
     def _source_deferral(
         self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
@@ -1078,7 +1102,9 @@ class TableWriters:
                 key=word,
             )
             if self.plwn_writer is not None
-            else expand_row_values(part_cols, processed, self.split_ids)
+            else self._stored_values(
+                stack, (active_part, active_target), part_cols, processed
+            )
         )
         if self._compacts():
             values = tuple(compact_row(processed).values())
@@ -1130,6 +1156,70 @@ class TableWriters:
                 "source_columns": self.active_columns,
             },
         }
+
+    def _stored_names(self, columns: list[str]) -> list[str]:
+        """Return the names of the written ``columns``."""
+        names = expand_column_names(columns, self.split_ids)
+        if self.shared_cells is None:
+            return names
+        return fold_names(names, self.shared_cells)
+
+    def _stored_values(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        columns: list[str],
+        row: dict[str, str],
+    ) -> tuple[str, ...]:
+        """Return the written cells, storing the shared ones once."""
+        values = expand_row_values(columns, row, self.split_ids)
+        spec = self.shared_cells
+        if spec is None:
+            return values
+        names = expand_column_names(columns, self.split_ids)
+        cells = dict(zip(names, values, strict=True))
+        shared = tuple(cells[name] for name in spec.columns)
+        number = self.shared_ids.get(shared)
+        if number is None:
+            number = self.shared_ids[shared] = str(len(self.shared_ids) + 1)
+            writer = self._sidecar_writer(
+                stack,
+                self.shared_writers,
+                location,
+                (spec.table_name, (spec.key_column, *spec.columns)),
+            )
+            word = cells[spec.word_column]
+            self._write_row(
+                writer, (number, *shared), (in_sample([word]), word)
+            )
+        cells[spec.key_column] = number
+        return tuple(cells[name] for name in fold_names(names, spec))
+
+    def write_kept(
+        self, stack: ExitStack, part: str, target: Path, kept: KeptRow
+    ) -> None:
+        """Write a row and the derived rows the source does not have."""
+        before = self.active[part].rows if part in self.active else 0
+        self.write(stack, part, target, kept.row, kept.key)
+        if not kept.is_base:
+            return
+        if part not in self.active or self.active[part].rows == before:
+            msg = f"Base row is not in the table {part!r}: {kept.row}"
+            raise ValueError(msg)
+        for tag in kept.missing:
+            values = (str(before + 1), tag)
+            writer = self._sidecar_writer(
+                stack,
+                self.derived_exceptions,
+                (part, target),
+                (EXCEPTIONS_TABLE, EXCEPTIONS_COLUMNS),
+            )
+            words = row_words(self.source, kept.row, self.json_columns)
+            self._write_row(
+                writer,
+                values,
+                (in_sample(words), sample_key(words, kept.key)),
+            )
 
     def _is_duplicate_row(self, part: str, row: Row) -> bool:
         """Return whether an identical row was seen for ``part``.
@@ -1442,7 +1532,8 @@ class TableWriters:
     def _compact_scalars(
         self, row: dict[str, str], part_cols: set[str]
     ) -> None:
-        """Compact boolean flags and unquote scalar JSON strings."""
+        """Compact boolean flags, JSON strings, and default values."""
+        encode_defaults(self.conditional_defaults, row)
         for col in self.compact_bools:
             if col not in part_cols:
                 continue
@@ -2845,7 +2936,7 @@ class TableWriters:
         summary = self.active[part].summary(self.root)
         if self.plwn_writer is not None:
             return self._plwn_summary(summary, part, part_cols_set)
-        summary["columns"] = expand_column_names(part_cols, self.split_ids)
+        summary["columns"] = self._stored_names(part_cols)
         summary["json_columns"] = expand_column_names(
             active_json, self.split_ids
         )
@@ -2870,6 +2961,7 @@ class TableWriters:
                 name: list(labels)
                 for name, labels in active_unwrapped_labelled.items()
             }
+        self._apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
         if self._compacts():
@@ -2878,10 +2970,34 @@ class TableWriters:
             summary["json_columns"] = []
         return self._finish_active_summary(summary, part, part_cols_set)
 
+    def _apply_shared_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach the table of the shared cells."""
+        spec = self.shared_cells
+        if spec is None or part not in self.shared_writers:
+            return
+        entry = self.shared_writers[part].summary(self.root)
+        entry["columns"] = [spec.key_column, *spec.columns]
+        entry["json_columns"] = [
+            name for name in spec.columns if name in summary["json_columns"]
+        ]
+        entry["key_column"] = spec.key_column
+        entry["value_columns"] = list(spec.columns)
+        summary[SHARED_CELLS_KEY] = entry
+
     def _apply_derived_row_metadata(
         self, summary: dict[str, Any], part: str
     ) -> None:
-        """Attach forms.source, forms.sense_index and head metadata."""
+        """Attach metadata of left out rows and derived columns."""
+        if self.row_folder is not None:
+            entry = self.row_folder.metadata()
+            if exc_writer := self.derived_exceptions.get(part):
+                exc = exc_writer.summary(self.root)
+                exc["columns"] = list(EXCEPTIONS_COLUMNS)
+                exc["json_columns"] = []
+                entry[EXCEPTIONS_FILE_KEY] = exc
+            summary[DERIVED_ROWS_KEY] = entry
         self._apply_forms_source_metadata(summary, part)
         self._apply_forms_sense_index_metadata(summary, part)
         self._apply_head_metadata(summary, part)
@@ -3265,6 +3381,11 @@ class TableWriters:
         }
         if part_dedup:
             summary[DEDUPLICATED_LISTS_KEY] = part_dedup
+        if self.conditional_defaults:
+            summary[CONDITIONAL_DEFAULTS_KEY] = {
+                rule.column: rule.metadata()
+                for rule in self.conditional_defaults
+            }
         part_dicts = {
             spec.column: dictionary_summary(
                 self.root,

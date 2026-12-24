@@ -226,7 +226,7 @@ def test_00b_sample_does_not_duplicate_dataset_with_sources(
         .splitlines()
     )
     assert sgjp_lines == [
-        "form\tlemma\thomonym\tdataset",
+        "form\tlemma\thomonym\tsources",
         "kota\tkot\t\tsgjp",
     ]
     pref_lines = (

@@ -10,11 +10,11 @@ stats:
     plwordnet: 425515
     polimorf: 7401844
     polish_wfn: 262887
-    sgjp: 7458563
+    sgjp: 5708373
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 17511576
+  total_records: 15761386
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 149184
@@ -1121,19 +1121,46 @@ tables:
     - word
     - parent_id
     - dataset
+  sgjp/sample_derived_rows_exceptions.tsv:
+    path: sgjp/sample_derived_rows_exceptions.tsv
+    storage: git
+    rows: 164
+    bytes: 5701
+    columns:
+    - record_row
+    - tag
+    - sources
+  sgjp/sample_lexemes.tsv:
+    path: sgjp/sample_lexemes.tsv
+    storage: git
+    rows: 100
+    bytes: 3148
+    columns:
+    - lexeme_id
+    - lemma
+    - homonym
+    - name_category
+    - qualifier
+    - sources
   sgjp/sample_records.tsv:
     path: sgjp/sample_records.tsv
     storage: git
-    rows: 456
-    bytes: 28045
+    rows: 368
+    bytes: 10386
     columns:
     - form
-    - lemma
-    - homonym
+    - lexeme_id
     - tag
-    - name_category
-    - qualifier
-    - dataset
+    - sources
+  sgjp/sample_tags_schemas.tsv:
+    path: sgjp/sample_tags_schemas.tsv
+    storage: git
+    rows: 509
+    bytes: 17628
+    columns:
+    - tag_id
+    - tag
+    - sources
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
