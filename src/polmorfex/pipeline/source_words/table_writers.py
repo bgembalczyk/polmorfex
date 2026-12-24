@@ -22,6 +22,14 @@ from polmorfex.pipeline.conditional_defaults import (
     encode_defaults,
 )
 from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
+from polmorfex.pipeline.derived_rows import (
+    DERIVED_ROWS_KEY,
+    EXCEPTIONS_COLUMNS,
+    EXCEPTIONS_FILE_KEY,
+    EXCEPTIONS_TABLE,
+    KeptRow,
+    RowFolder,
+)
 from polmorfex.pipeline.etymology_cleanup import (
     DEFERRED_LINK_COLUMNS,
     DEFERRED_LINK_JSON_COLUMNS,
@@ -587,6 +595,7 @@ class TableWriters:
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
     conditional_defaults: tuple[ConditionalDefault, ...]
+    row_folder: RowFolder | None
     split_ids: dict[str, SplitIdSpec]
     splits: dict[str, TableSplit]
     public: bool
@@ -650,6 +659,7 @@ class TableWriters:
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
+    derived_exceptions: dict[str, SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
     uw_index: UwIndex | None = None
@@ -1079,6 +1089,32 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
+
+    def write_kept(
+        self, stack: ExitStack, part: str, target: Path, kept: KeptRow
+    ) -> None:
+        """Write a row and the derived rows the source does not have."""
+        before = self.active[part].rows if part in self.active else 0
+        self.write(stack, part, target, kept.row, kept.key)
+        if not kept.is_base:
+            return
+        if part not in self.active or self.active[part].rows == before:
+            msg = f"Base row is not in the table {part!r}: {kept.row}"
+            raise ValueError(msg)
+        for tag in kept.missing:
+            values = (str(before + 1), tag)
+            writer = self._sidecar_writer(
+                stack,
+                self.derived_exceptions,
+                (part, target),
+                (EXCEPTIONS_TABLE, EXCEPTIONS_COLUMNS),
+            )
+            words = row_words(self.source, kept.row, self.json_columns)
+            self._write_row(
+                writer,
+                values,
+                (in_sample(words), sample_key(words, kept.key)),
+            )
 
     def _is_duplicate_row(self, part: str, row: Row) -> bool:
         """Return whether an identical row was seen for ``part``."""
@@ -2825,7 +2861,15 @@ class TableWriters:
     def _apply_derived_row_metadata(
         self, summary: dict[str, Any], part: str
     ) -> None:
-        """Attach forms.source, forms.sense_index and head metadata."""
+        """Attach metadata of left out rows and derived columns."""
+        if self.row_folder is not None:
+            entry = self.row_folder.metadata()
+            if exc_writer := self.derived_exceptions.get(part):
+                exc = exc_writer.summary(self.root)
+                exc["columns"] = list(EXCEPTIONS_COLUMNS)
+                exc["json_columns"] = []
+                entry[EXCEPTIONS_FILE_KEY] = exc
+            summary[DERIVED_ROWS_KEY] = entry
         self._apply_forms_source_metadata(summary, part)
         self._apply_forms_sense_index_metadata(summary, part)
         self._apply_head_metadata(summary, part)

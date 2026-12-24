@@ -8,6 +8,13 @@ from polmorfex.pipeline.conditional_defaults import (
     ConditionalDefault,
 )
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
+from polmorfex.pipeline.derived_rows import (
+    DERIVED_ROWS,
+    BaseRule,
+    DerivedFamily,
+    DerivedRow,
+    DerivedRowsSpec,
+)
 from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
@@ -71,6 +78,24 @@ DICTIONARY_COLUMNS.register(
             value_column="tag",
             plain_text=True,
         ),
+    ),
+)
+
+# Every negated form is ``nie`` and the affirmative form.
+NEGATION = DerivedFamily(
+    name="negation",
+    derived_pattern=r".+:neg",
+    rules=(BaseRule(r"(.+):aff", (DerivedRow(r"\1:neg", prefix="nie"),)),),
+    strict=True,
+)
+
+DERIVED_ROWS.register(
+    "sgjp",
+    DerivedRowsSpec(
+        form_column="form",
+        tag_column="tag",
+        key_column="lemma",
+        families=(NEGATION,),
     ),
 )
 

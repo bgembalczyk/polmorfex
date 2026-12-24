@@ -242,3 +242,67 @@ def test_sgjp_rejects_ambiguous_category(
     """A category that could not be read back stops the export."""
     with pytest.raises(ValueError, match=message):
         export_sgjp(tmp_path, [line])
+
+
+NEGATED = [
+    "robiony robić ppas:sg:nom.voc:m1.m2.m3:imperf:aff _ daw.",
+    "nierobiony robić ppas:sg:nom.voc:m1.m2.m3:imperf:neg _ daw.",
+    "robienie robić ger:sg:nom.acc:n:imperf:aff",
+    "nierobienie robić ger:sg:nom.acc:n:imperf:neg",
+    # Not a negated form: an adjective with a lemma of its own.
+    "nierobotny nierobotny adj:sg:nom.voc:m1.m2.m3:pos",
+]
+
+
+def test_sgjp_negated_rows_are_restored(tmp_path: Path) -> None:
+    """Negated forms are left out and made from the affirmative ones."""
+    out = export_sgjp(tmp_path, NEGATED)
+    assert [row[0] for row in stored_rows(out)] == [
+        "robiony",
+        "robienie",
+        "nierobotny",
+    ]
+    meta = table_summary(out)["derived_rows"]
+    assert meta["rows"] + len(stored_rows(out)) == len(NEGATED)
+    assert meta["families"]["negation"]["rules"] == [
+        {
+            "pattern": "(.+):aff",
+            "rows": [{"tag": "\\1:neg", "prefix": "nie"}],
+        }
+    ]
+    assert "exceptions_file" not in meta
+    assert_round_trip(out, NEGATED)
+
+
+def test_sgjp_scattered_lemma_has_no_false_exceptions(tmp_path: Path) -> None:
+    """The rows of a lemma are paired even if they stand apart."""
+    lines = [
+        NEGATED[1],
+        "kot kot subst:sg:nom:m2 nazwa_pospolita",
+        NEGATED[0],
+        "pies pies subst:sg:nom:m2 nazwa_pospolita",
+        *NEGATED[2:4],
+    ]
+    out = export_sgjp(tmp_path, lines)
+    assert [row[0] for row in stored_rows(out)] == [
+        "kot",
+        "robiony",
+        "pies",
+        "robienie",
+    ]
+    assert_round_trip(out, lines)
+
+
+@pytest.mark.parametrize(
+    ("line", "message"),
+    [
+        (NEGATED[0], "No '.*:neg' row of 'negation'"),
+        (NEGATED[1], "No base row of 'negation'"),
+    ],
+)
+def test_sgjp_unpaired_negation_stops_export(
+    tmp_path: Path, line: str, message: str
+) -> None:
+    """An affirmative or negated form alone is an error."""
+    with pytest.raises(ValueError, match=message):
+        export_sgjp(tmp_path, [line, *NEGATED[2:]])

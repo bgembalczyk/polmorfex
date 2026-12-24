@@ -16,6 +16,11 @@ from polmorfex.pipeline.conditional_defaults import (
     load_conditional_defaults,
 )
 from polmorfex.pipeline.constants import TOKEN_RECORD_COLUMN
+from polmorfex.pipeline.derived_rows import (
+    DERIVED_ROWS_KEY,
+    DerivedRowRestorer,
+    scattered_lines,
+)
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINKS_KEY,
     EtymologyLinkMerger,
@@ -102,34 +107,57 @@ from polmorfex.pipeline.unisegments_cleanup import (
 from polmorfex.pipeline.word_extraction.record import Record
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
+    from collections.abc import Callable, Iterable, Iterator, Sequence
     from pathlib import Path
+
+
+def _parse_jsonl_rows(
+    lines: Iterable[str | bytes], file: str, summary: dict[str, Any]
+) -> Iterator[dict[str, str]]:
+    """Return the cells of each of the Stage 00a JSON ``lines``."""
+    structured = set(summary["json_columns"])
+    defaults = dict.fromkeys(summary["columns"], "")
+    for line in lines:
+        values = json.loads(line)
+        cells = defaults.copy()
+        for key, value in values.items():
+            cells[key] = (
+                json_text(value) if key in structured else escape(str(value))
+            )
+        if file.endswith(".useg") and "annotation_json" in values:
+            annotation = values["annotation_json"]
+            cells["annotation_json"] = escape(
+                annotation
+                if isinstance(annotation, str)
+                else json.dumps(annotation, ensure_ascii=False)
+            )
+        yield cells
 
 
 def read_jsonl_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
     """Read Stage 00a JSONL rows as ``Record``s."""
-    structured = set(summary["json_columns"])
-    defaults = dict.fromkeys(summary["columns"], "")
     with path.open(encoding="utf-8") as handle:
-        for number, line in enumerate(handle, start=1):
-            values = json.loads(line)
-            cells = defaults.copy()
-            for key, value in values.items():
-                cells[key] = (
-                    json_text(value)
-                    if key in structured
-                    else escape(str(value))
-                )
-            if file.endswith(".useg") and "annotation_json" in values:
-                annotation = values["annotation_json"]
-                cells["annotation_json"] = escape(
-                    annotation
-                    if isinstance(annotation, str)
-                    else json.dumps(annotation, ensure_ascii=False)
-                )
+        rows = _parse_jsonl_rows(handle, file, summary)
+        for number, cells in enumerate(rows, start=1):
             yield Record(file, table, number, cells)
+
+
+def read_scattered_rows(
+    tables: Sequence[tuple[Path, str, dict[str, Any]]], key_column: str
+) -> dict[str, list[dict[str, str]]]:
+    """Return the rows of the keys that stand in several places.
+
+    ``tables`` are the path, file and summary of Stage 00a tables read
+    one after the other.
+    """
+    found: dict[str, list[dict[str, str]]] = {}
+    described = {path: (file, summary) for path, file, summary in tables}
+    for path, line in scattered_lines(tuple(described), key_column):
+        for row in _parse_jsonl_rows((line,), *described[path]):
+            found.setdefault(row[key_column], []).append(row)
+    return found
 
 
 def _restore_derived_prefixes(
@@ -384,6 +412,21 @@ def _restore_defaults(
         yield record
 
 
+def _restore_derived_rows(
+    records: Iterator[Record], path: Path, summary: dict[str, Any]
+) -> Iterator[Record]:
+    """Add the left out derived rows after their base records.
+
+    A derived record has the number of its base row, which is the row
+    of the table it comes from.
+    """
+    restorer = DerivedRowRestorer(path, summary)
+    for record in records:
+        yield record
+        for cells in restorer.rows_of(record.number, record.cells):
+            yield Record(record.file, record.table, record.number, cells)
+
+
 def read_raw_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
@@ -394,6 +437,8 @@ def read_raw_records(
     records = read_tsv_records(path, file, table, summary)
     if CONDITIONAL_DEFAULTS_KEY in summary:
         records = _restore_defaults(records, summary)
+    if DERIVED_ROWS_KEY in summary:
+        records = _restore_derived_rows(records, path, summary)
     yield from records
 
 

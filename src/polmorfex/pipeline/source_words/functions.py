@@ -23,6 +23,7 @@ from polmorfex.pipeline.ccpl_cleanup import (
 )
 from polmorfex.pipeline.conditional_defaults import conditional_defaults_for
 from polmorfex.pipeline.constants import TSV_SUFFIX
+from polmorfex.pipeline.derived_rows import RowFolder, derived_rows_for
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_CLEANUP_SOURCES,
 )
@@ -222,7 +223,12 @@ def _write_table_rows(
             writers.ccpl_context = ctx
             writers.write(stack, table, path, row, key)
         return
-    for key, row in table_rows(raw, table, files, reshaped):
+    rows = table_rows(raw, table, files, reshaped)
+    if writers.row_folder is not None:
+        for kept in writers.row_folder.fold(rows):
+            writers.write_kept(stack, table, path, kept)
+        return
+    for key, row in rows:
         writers.write(stack, table, path, row, key)
 
 
@@ -231,6 +237,18 @@ def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
     if source in PL_CLEANUP_SOURCES and "forms.form" in columns:
         return [*columns, *PL_SYNTHETIC_COLUMNS]
     return columns
+
+
+def _row_folder(
+    raw: RawSource, table: str, files: list[str], columns: list[str]
+) -> RowFolder | None:
+    """Prepare the folding of derived rows, if the source has any."""
+    spec = derived_rows_for(raw.source, columns)
+    if spec is None:
+        return None
+    return RowFolder(
+        spec, columns, raw.scattered_rows(table, files, spec.key_column)
+    )
 
 
 def export_table(
@@ -386,6 +404,7 @@ def export_table(
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
         dictionary_specs=dictionary_specs,
+        row_folder=_row_folder(raw, table, files, columns),
         conditional_defaults=conditional_defaults_for(source, active_columns),
         split_ids=split_ids,
         splits=splits,
@@ -450,6 +469,7 @@ def export_table(
         dropped_dup_rows={},
         companion_writers={},
         dict_writers={},
+        derived_exceptions={},
         dict_ids={},
         mapped_values={},
         uw_index=(
