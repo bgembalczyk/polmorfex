@@ -168,12 +168,19 @@ def _attach_plwn_links(
     *,
     public: bool,
 ) -> None:
-    """Write the plWordNet tables of all rows and link them."""
+    """Write the plWordNet tables of all rows and link them.
+
+    Each main table also gets the path of the other one.
+    """
     entries = write_plwn_links(root, root / PLWN_SOURCE, state, public=public)
     for file_tables in tables.values():
         for table in file_tables.values():
             for key in table.keys() & entries.keys():
-                table[key] |= entries[key]
+                table[key] |= entries[key] | {
+                    f"{name}_file": {"path": other["path"]}
+                    for name, other in file_tables.items()
+                    if other is not table
+                }
 
 
 def _iter_ccpl_rows(

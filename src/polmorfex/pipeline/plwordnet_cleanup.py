@@ -8,7 +8,6 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 from polmorfex.core.io import (
-    SampledTsvWriter,
     escape,
     json_text,
     read_tsv_batches_arrow,
@@ -17,11 +16,14 @@ from polmorfex.core.io import (
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.plwordnet_relations import (
+    PLWN_ID_SUFFIXES,
     PLWN_RELATION_KEYS,
     PlwnNodes,
     PlwnRelation,
     PlwnState,
     RelationType,
+    expand_id,
+    shorten_id,
     with_inverses,
     without_inverses,
 )
@@ -70,11 +72,11 @@ PLWN_ENTRY_SOURCE_COLUMNS: frozenset[str] = frozenset(
         "record.children.children.text",
     }
 )
-PLWN_SENSE_COLUMNS: tuple[str, ...] = ("entry_row", "sense_id", "synset_id")
+PLWN_SENSE_COLUMNS: tuple[str, ...] = ("entry_row", "sense_id", "synset_row")
 PLWN_SENSE_REL_COLUMNS: tuple[str, ...] = (
     "sense_row",
     "relation",
-    "target_sense_id",
+    "target_row",
 )
 PLWN_SENSE_EX_COLUMNS: tuple[str, ...] = ("sense_row", "text")
 PLWN_SYNSET_SOURCE_COLUMNS: frozenset[str] = frozenset(
@@ -89,7 +91,7 @@ PLWN_SYNSET_SOURCE_COLUMNS: frozenset[str] = frozenset(
 PLWN_SYNSET_REL_COLUMNS: tuple[str, ...] = (
     "synset_row",
     "relation",
-    "target_synset_id",
+    "target_row",
 )
 PLWN_SYNSET_EX_COLUMNS: tuple[str, ...] = ("synset_row", "text")
 PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("relation", *RelationType._fields)
@@ -185,6 +187,18 @@ def _companion_paths(
     }
 
 
+def _read_ids(
+    path: Path, column: str, meta: Mapping[str, Any], level: str
+) -> list[str]:
+    """Return the full identifier of each sense ("unit") or synset."""
+    prefix = str(meta[f"{level}_id_prefix"])
+    suffixes = cast("Mapping[str, str]", meta["id_suffixes"])
+    return [
+        f"{prefix}{expand_id(cell, suffixes)}"
+        for (cell,) in _read_columns(path, (column,))
+    ]
+
+
 class _NodeChildren:
     """The relations and examples of the senses or synsets by row.
 
@@ -206,11 +220,9 @@ class _NodeChildren:
         if path := paths.get("relation_types_file"):
             self._types = load_relation_types(path)
         if path := paths.get("relations_file"):
-            rows = {node_id: row for row, node_id in enumerate(ids, start=1)}
-            prefix = ids[0][: len(PLWN_UNIT_PREFIX)]
             self._relations = with_inverses(
                 (
-                    (int(row), relation, rows[f"{prefix}{target}"])
+                    (int(row), relation, int(target))
                     for row, relation, target in _read_columns(
                         path, rel_columns
                     )
@@ -251,7 +263,7 @@ class PlWordNetSynsetMerger:
         self._active = meta is not None
         if meta is None:
             return
-        self._prefix = str(meta["synset_id_prefix"])
+        self._ids = _read_ids(table_path, "id", meta, "synset")
         self._children = _NodeChildren(
             _companion_paths(table_path, summary, meta),
             (
@@ -259,10 +271,7 @@ class PlWordNetSynsetMerger:
                 PLWN_SYNSET_REL_COLUMNS,
                 PLWN_SYNSET_EX_COLUMNS,
             ),
-            [
-                f"{self._prefix}{cell}"
-                for (cell,) in _read_columns(table_path, ("id",))
-            ],
+            self._ids,
         )
 
     @property
@@ -277,7 +286,7 @@ class PlWordNetSynsetMerger:
         ili = unescape(cells.pop("ili", ""))
         pos = cells.pop("part_of_speech", "")
         definition = unescape(cells.pop("definition", ""))
-        cells["id"] = f"{self._prefix}{cells['id']}"
+        cells["id"] = self._ids[row_num - 1]
 
         children = self._children.take(row_num)
         if definition:
@@ -385,15 +394,15 @@ class PlWordNetEntryMerger:
         paths = _companion_paths(table_path, summary, meta)
         ids: list[str] = []
         if path := paths.get("senses_file"):
-            for entry_row, sense, synset in _read_columns(
-                path, PLWN_SENSE_COLUMNS
-            ):
-                ids.append(f"{meta['unit_id_prefix']}{sense}")
+            ids = _read_ids(path, "sense_id", meta, "unit")
+            synsets = _read_ids(paths["synsets_file"], "id", meta, "synset")
+            links = _read_columns(path, ("entry_row", "synset_row"))
+            for row, (entry_row, synset_row) in enumerate(links, start=1):
                 attributes = {
-                    "id": ids[-1],
-                    "synset": f"{meta['synset_id_prefix']}{synset}",
+                    "id": ids[row - 1],
+                    "synset": synsets[int(synset_row) - 1],
                 }
-                self._senses[int(entry_row)].append((len(ids), attributes))
+                self._senses[int(entry_row)].append((row, attributes))
         self._children = _NodeChildren(
             paths,
             ("SenseRelation", PLWN_SENSE_REL_COLUMNS, PLWN_SENSE_EX_COLUMNS),
@@ -457,11 +466,10 @@ def _write_relations(
     relations = without_inverses(nodes)
     if not relations:
         return {}
-    ids = [node_id[len(PLWN_UNIT_PREFIX) :] for node_id in nodes.rows]
     with ExitStack() as stack:
         writer = open_sampled_tsv(stack, target, columns)
         for row, relation, target_row in relations:
-            cells = (str(row), escape(relation), escape(ids[target_row - 1]))
+            cells = (str(row), escape(relation), str(target_row))
             sampled, key = nodes.sampling[row - 1]
             writer.write_public(
                 cells,
@@ -472,6 +480,37 @@ def _write_relations(
     meta = file_meta(root, writer, columns)
     meta["affected_rows"] = len({row for row, _, _ in relations})
     return {"relations_file": meta}
+
+
+def _write_senses(
+    root: Path, target: Path, state: PlwnState, *, public: bool
+) -> dict[str, Any]:
+    """Write ``senses.tsv`` with the rows of the entries and synsets."""
+    if not state.links:
+        return {}
+    with ExitStack() as stack:
+        writer = open_sampled_tsv(stack, target, PLWN_SENSE_COLUMNS)
+        for sense_id, (entry_row, synset_id), (sampled, key) in zip(
+            state.senses.rows, state.links, state.senses.sampling, strict=True
+        ):
+            if synset_id not in state.synsets.rows:
+                msg = f"Sense {sense_id!r} of unknown {synset_id!r}"
+                raise ValueError(msg)
+            short_id = shorten_id(sense_id.removeprefix(PLWN_UNIT_PREFIX))
+            cells = (
+                str(entry_row),
+                escape(short_id),
+                str(state.synsets.rows[synset_id]),
+            )
+            writer.write_public(
+                cells,
+                [*cells, PLWN_SOURCE] if public else None,
+                sampled=sampled,
+                key=key,
+            )
+    meta = file_meta(root, writer, PLWN_SENSE_COLUMNS)
+    meta["affected_rows"] = len({entry_row for entry_row, _ in state.links})
+    return {"senses_file": meta}
 
 
 def write_plwn_links(
@@ -486,7 +525,10 @@ def write_plwn_links(
     )
     shared = {} if types is None else {"relation_types_file": types}
     return {
-        PLWN_ENTRIES_KEY: _write_relations(
+        PLWN_ENTRIES_KEY: _write_senses(
+            root, directory / "senses.tsv", state, public=public
+        )
+        | _write_relations(
             root,
             directory / "sense_relations.tsv",
             PLWN_SENSE_REL_COLUMNS,
@@ -550,12 +592,19 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
             self._stream_examples(
                 stack, row_num, examples, sampled=sampled, key=key
             )
-        return (position, short_id, escape(ili), pos, escape(definition))
+        return (
+            position,
+            escape(shorten_id(short_id)),
+            escape(ili),
+            pos,
+            escape(definition),
+        )
 
     def summary(self) -> dict[str, Any]:
         """Build ``plwordnet_synsets`` SUMMARY metadata."""
         return {
             "synset_id_prefix": PLWN_SYNSET_PREFIX,
+            "id_suffixes": dict(PLWN_ID_SUFFIXES),
             **self._examples_entry(self.ex_rows),
         }
 
@@ -564,8 +613,6 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
 class PlWordNetEntryWriter(PlWordNetWriterBase):
     """Write normalized plWordNet lexical entry companion tables."""
 
-    sense_writer: SampledTsvWriter | None = None
-    sense_affected: int = 0
     ex_affected: int = 0
     rel_table: ClassVar[str] = "sense_relations.tsv"
     ex_table: ClassVar[str] = "sense_examples.tsv"
@@ -582,13 +629,6 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
     ) -> tuple[str, str, str]:
         """Extract one entry and stream senses, relations, examples."""
         flat, senses = extract_plwn_entry(row)
-        if not senses:
-            return flat
-        if self.sense_writer is None:
-            self.sense_writer = open_sampled_tsv(
-                stack, self.directory / "senses.tsv", PLWN_SENSE_COLUMNS
-            )
-        self.sense_affected += 1
         for sense_id, synset_id, relations, examples in senses:
             sense_row = self._add_node(
                 stack,
@@ -597,12 +637,8 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
                 relations,
                 sampling=(sampled, key),
             )
-            svals = (str(row_num), escape(sense_id), escape(synset_id))
-            self.sense_writer.write_public(
-                svals,
-                [*svals, PLWN_SOURCE] if self.public else None,
-                sampled=sampled,
-                key=key,
+            self.state.links.append(
+                (row_num, f"{PLWN_SYNSET_PREFIX}{synset_id}")
             )
             if examples:
                 self.ex_affected += 1
@@ -613,14 +649,9 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
 
     def summary(self) -> dict[str, Any]:
         """Build ``plwordnet_entries`` SUMMARY metadata."""
-        entry: dict[str, Any] = {
+        return {
             "unit_id_prefix": PLWN_UNIT_PREFIX,
             "synset_id_prefix": PLWN_SYNSET_PREFIX,
+            "id_suffixes": dict(PLWN_ID_SUFFIXES),
             **self._examples_entry(self.ex_affected),
         }
-        if self.sense_writer is not None:
-            entry["senses_file"] = file_meta(
-                self.root, self.sense_writer, PLWN_SENSE_COLUMNS
-            )
-            entry["senses_file"]["affected_rows"] = self.sense_affected
-        return entry

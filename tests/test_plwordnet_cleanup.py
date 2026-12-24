@@ -11,7 +11,10 @@ from polmorfex.pipeline.plwordnet_relations import (
     PLWN_DC_ID_KEY,
     PLWN_DC_REL_KEY,
     PLWN_DC_TYPE_KEY,
+    PLWN_ID_SUFFIXES,
+    expand_id,
     inverse_of,
+    shorten_id,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -351,3 +354,37 @@ def test_relation_that_cannot_come_back_is_refused(
             [synset(2, "x", children), synset(3, "y", [])],
         )
     assert "'plwn-syn-x'" in str(error.value)
+
+
+def test_sense_of_unknown_synset_is_refused(tmp_path: Path) -> None:
+    """``synset_row`` must point to a row of ``synsets.tsv``."""
+    with pytest.raises(ValueError, match="'plwn-unt-b' of unknown 'plwn-syn"):
+        export(
+            tmp_path,
+            [entry(1, {"a": ("x", []), "b": ("y", [])})],
+            [synset(2, "x", [])],
+        )
+
+
+@pytest.mark.parametrize(
+    ("node_id", "cell"),
+    [
+        ("f2642d44-aac4-11ed-aae5-0242ac130002", "f2642d44"),
+        ("01511d72-aac5-11ed-aae5-0242ac130002", "01511d72+"),
+        (
+            "0a1b2c3d-1111-4222-8333-444455556666",
+            "0a1b2c3d-1111-4222-8333-444455556666",
+        ),
+        ("7", "7"),
+    ],
+)
+def test_short_identifier_comes_back(node_id: str, cell: str) -> None:
+    """Only the two common endings are shortened."""
+    assert shorten_id(node_id) == cell
+    assert expand_id(cell, PLWN_ID_SUFFIXES) == node_id
+
+
+def test_identifier_like_a_short_one_is_refused() -> None:
+    """A source identifier must not read back as another one."""
+    with pytest.raises(ValueError, match="Ambiguous"):
+        shorten_id("f2642d44")

@@ -167,6 +167,35 @@ class PlwnRelation(NamedTuple):
         return key
 
 
+# Almost every identifier is a UUID that ends in one of these. It is
+# stored as its first eight characters and the mark of the ending.
+PLWN_ID_SUFFIXES: dict[str, str] = {
+    "": "-aac4-11ed-aae5-0242ac130002",
+    "+": "-aac5-11ed-aae5-0242ac130002",
+}
+_ID_HEAD = 8
+
+
+def expand_id(cell: str, suffixes: Mapping[str, str]) -> str:
+    """Return the identifier that ``shorten_id`` stored as ``cell``."""
+    mark = cell[_ID_HEAD:]
+    if len(cell) < _ID_HEAD or mark not in suffixes:
+        return cell
+    return f"{cell[:_ID_HEAD]}{suffixes[mark]}"
+
+
+def shorten_id(node_id: str) -> str:
+    """Return the short form of an identifier without its prefix."""
+    cell = node_id
+    for mark, suffix in PLWN_ID_SUFFIXES.items():
+        if node_id[_ID_HEAD:] == suffix:
+            cell = f"{node_id[:_ID_HEAD]}{mark}"
+    if expand_id(cell, PLWN_ID_SUFFIXES) != node_id:
+        msg = f"Ambiguous plWordNet identifier {node_id!r}"
+        raise ValueError(msg)
+    return cell
+
+
 @dataclass(slots=True)
 class PlwnNodes:
     """The senses or synsets by row, and their active relations."""
@@ -195,6 +224,8 @@ class PlwnState:
     types: dict[str, RelationType] = field(default_factory=dict)
     senses: PlwnNodes = field(default_factory=PlwnNodes)
     synsets: PlwnNodes = field(default_factory=PlwnNodes)
+    # The entry row and the full synset identifier of each sense.
+    links: list[tuple[int, str]] = field(default_factory=list)
 
 
 def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
