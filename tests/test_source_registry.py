@@ -16,7 +16,6 @@ from polmorfex.core.source_flags import (
     SPECS_BY_ID,
     Capability,
     SourceFlag,
-    public_source_ids,
     select_sources,
     sources_with,
     spec_of,
@@ -86,7 +85,6 @@ def test_flag_tables_follow_the_capabilities() -> None:
         "SGJP",
         "POLIMORF",
         "NKJP1M",
-        "KORBA",
     ]
     assert LEMMA_SOURCES[1:] == INFLECTION_SOURCES
     assert sources_with(Capability.DERIVATIONS) == {
@@ -100,9 +98,7 @@ def test_flag_tables_follow_the_capabilities() -> None:
 def test_stage_lists_come_from_the_registry() -> None:
     """No stage keeps its own copy of a list of source ids."""
     assert set(AFFIX_LISTS) == sources_with(Capability.AFFIX_LISTS)
-    assert {s.source_id for s in SOURCES if not s.sampled} == {"ban_pl"}
     assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT
-    assert "ban_pl" not in public_source_ids(SOURCES_DIR)
 
 
 def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:

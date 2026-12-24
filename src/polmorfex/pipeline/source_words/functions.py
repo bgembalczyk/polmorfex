@@ -135,15 +135,6 @@ def table_rows(
             yield key, row
 
 
-def partition_name(value: str) -> str:
-    """Return the name of the table of the rows with a ``value``."""
-    name = value.removesuffix(".xml")
-    if not name or "/" in name or name.startswith("."):
-        msg = f"Cannot name a Stage 00b table after {value!r}"
-        raise ValueError(msg)
-    return name
-
-
 def _make_plwn_writer(
     location: tuple[Path, Path],
     identity: tuple[str, str],
@@ -216,24 +207,17 @@ def _write_table_rows(
     writers: TableWriters,
     raw: RawSource,
     location: tuple[str, list[str], Path],
-    layout: tuple[Reshape | None, str | None],
+    reshaped: Reshape | None,
 ) -> None:
     """Stream rows of one table into ``writers``."""
     table, files, path = location
-    reshaped, partition = layout
     if raw.source == CCPL_SOURCE and reshaped is not None:
         for key, row, ctx in _iter_ccpl_rows(raw, table, files, reshaped):
-            part = partition_name(row[partition]) if partition else table
-            target = (
-                path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
-            )
             writers.ccpl_context = ctx
-            writers.write(stack, part, target, row, key)
+            writers.write(stack, table, path, row, key)
         return
     for key, row in table_rows(raw, table, files, reshaped):
-        part = partition_name(row[partition]) if partition else table
-        target = path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
-        writers.write(stack, part, target, row, key)
+        writers.write(stack, table, path, row, key)
 
 
 def export_table(
@@ -244,26 +228,20 @@ def export_table(
     *,
     options: tuple[bool, dict[str, str] | None] = (False, None),
 ) -> dict[str, dict[str, Any]]:
-    """Copy the ``table`` of ``files`` to TSVs and summarize them.
-
-    The result has the table, or a table for each value of its
-    partition column, in the order of their first rows.
-    """
+    """Copy the ``table`` of ``files`` to TSVs and summarize them."""
     public, plwn_rel_types = options
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = reshape_of(source)
     if reshaped is None:
-        columns, json_list, partition = (
+        columns, json_list = (
             list(first["columns"]),
             list(first["json_columns"]),
-            None,
         )
     else:
-        columns, json_list, partition = (
+        columns, json_list = (
             reshaped.export_columns(first),
             reshaped.json_columns(first),
-            reshaped.partition,
         )
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
@@ -448,9 +426,7 @@ def export_table(
         mapped_values={},
     )
     with ExitStack() as stack:
-        _write_table_rows(
-            stack, writers, raw, (table, files, path), (reshaped, partition)
-        )
+        _write_table_rows(stack, writers, raw, (table, files, path), reshaped)
     writers.finalize_etymology_nodes()
     base_lifted = reshaped.describe(first) if reshaped else {}
     return _collect_table_summaries(

@@ -2,6 +2,17 @@
 
 ## Zadania refaktoryzacyjne (2026-12-21)
 
+2026-12-24: źródło `korba` przeniesiono na gałąź `source/korba` (SRC-19).
+Punkty otwartych zadań o KORBA (klasa `KorbaArchaicSplit`, stałe
+`KORBA_*`, czytnik, ekstraktor, adapter) nie dotyczą `master`.
+
+2026-12-24: z `master` usunięto resztę kodu potrzebnego tylko źródłom
+z gałęzi `source/*`. Wspólny kod mają gałęzie w
+`source_modules/_families/{token_corpora,slang_dictionaries}/`, kod
+jednego źródła w jego pakiecie, a haki rdzenia (`PARTITIONS`,
+`TEXT_EXPORTERS`, `PARAGRAPH_ONLY`, `SourceSpec.sampled`, licencja
+`GPL-3.0-only`) przywraca gałąź przez revert commita usuwającego.
+
 ### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
 
 - [x] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz
@@ -2521,19 +2532,16 @@ ale nie usunął starych funkcji.
   | `morfeusz` | `morfeusz/adapter.py` | SGJP, PoliMorf |
   | `kaikki` | `kaikki/adapter.py` | Kaikki EN i PL |
   | `affixes`, `listed` | `wiktionary_affixes/adapter.py` | dwie listy afiksów |
-  | `slang` | `slang_dictionaries/adapter.py` | `ojikm_slownik` |
-  | `token` | `token_corpora/adapter.py` | `ban_pl`, `8tags` |
 
   `listed` służy tylko `affixes`, więc idzie razem z nią.
-- `slang` ma na `master` jednego użytkownika, ale trafia do rodziny, bo
-  SRC-22 wskazuje ją jako wspólną ze źródłem `slangu_pl` z gałęzi.
-- Katalog `_families/` jeszcze nie istnieje. `source_modules/__init__.py`
+- `slang` i `token` są już na gałęziach `source/*` w `_families/`
+  (2026-12-24).
+- Katalog `_families/` na `master` jeszcze nie istnieje. `source_modules/__init__.py`
   pomija nazwy zaczynające się od `_`, więc nie wymaga zmian.
 - Parametr `reader` funkcji `kaikki` typować jako `type[KaikkiReader]`
   z `readers/lexical` zamiast dwóch klas z pakietów źródeł, żeby rodzina
   od nich nie zależała.
 - Po przeniesieniu `adapters.py` jest pusty, więc go usunąć.
-  Przeniesienie `token` użytkownik zlecił osobno (2026-12-23).
 - Zaktualizować importy w pakietach źródeł i `test_rich_sources.py`,
   bez reeksportów.
 - Gałęzie `source/*` importują te funkcje z `adapters.py`; przy
@@ -2838,7 +2846,8 @@ Polecenia użytkownika 2026-12-24 dla modułów `pipeline/raw_sources/`:
 - [ ] Dodać testy trzech ścieżek, których dziś nie pokrywa żaden:
   eksport Parquet, akapity JSON (`PARAGRAPH_ONLY`, gałąź
   `source/psychatog_mtg_slang`) i eksporter z `TEXT_EXPORTERS`
-  (gałąź `source/mtg_sociolect_wojcik`). Po celowym zepsuciu
+  (gałąź `source/mtg_sociolect_wojcik`). Od 2026-12-24 oba haki są
+  tylko na tych gałęziach i tam należą ich testy. Po celowym zepsuciu
   wszystkich trzech nadal przeszło 557 testów.
 - Usunąć eksporty starych nazw, bez aliasów.
 - `tables.py` rośnie przy tym z 72 do ok. 420 linii i obejmuje cały
@@ -3784,33 +3793,6 @@ trafia do `source_modules/_families/` (SRC-00), a nie do pakietu jednego
   `test_kaikki_rich_00c.py`, `tests/source_modules/`
   i `test_source_modules.py`.
 
-### REF-384 — `KORBA_MORPH_SUFFIX` do pakietu `korba`
-
-Polecenie użytkownika 2026-12-24.
-
-- [ ] Przenieść `KORBA_MORPH_SUFFIX` z `readers/lexical/constants.py` do
-  nowego `source_modules/korba/constants.py` (z `__all__`) i usunąć
-  eksport z `readers/lexical/__init__.py`, bez aliasu.
-- [ ] Stałej używa dziś wspólne `SourceInput.from_zip_members`,
-  a `readers` nie mogą importować `source_modules`. Przekazać końcówkę
-  z czytnika:
-  - `SourceInputReader` deklaruje `member_suffix: ClassVar[str]`,
-  - `KorbaReader` ustawia `member_suffix = KORBA_MORPH_SUFFIX`,
-  - `from_manifest` przekazuje ją przez `split_zip_members` do
-    `from_zip_members`, który filtruje i opisuje błąd tą wartością.
-- `KorbaReader` to jedyny `SourceInputReader` z archiwum `.zip`
-  (`PolishWfnReader` dziedziczy wprost po `Reader`).
-- [ ] Przy okazji usunąć z ogólnego kodu nazwy KORBA: docstringi
-  `split_zip_members` i `from_zip_members`, komunikat w `_iter_korba_zip`
-  i samą nazwę metody (np. `_iter_members`).
-- Powiązane: SRC-19 (kod tylko dla `korba`; wymienia `source_input.py`),
-  REF-344. Zadanie wykonane później ma uwzględnić wcześniejsze.
-- Weryfikacja: `uv run ruff check src tests`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `source_modules/test_korba.py`
-  i `test_core.py`; `grep -rn KORBA src/polmorfex/readers` nie pokazuje
-  stałej.
-
 ### REF-385 — usunąć `readers/texts/`; kod do pakietów źródeł
 
 Polecenie użytkownika 2026-12-24 (`readers/texts/constants.py` →
@@ -3825,12 +3807,12 @@ wyłączonych, które są na branchach:
 | `MTG_ENTRY`, `MTG_METADATA` | `mtg_sociolect_wojcik` | `source/mtg_sociolect_wojcik` |
 | `wordpress_tokens` | `psychatog_mtg_slang` | `source/psychatog_mtg_slang` |
 
-- [ ] Na branchach źródeł przenieść ten kod do pakietu źródła
+- [x] Na branchach źródeł przenieść ten kod do pakietu źródła
   (`source_modules/mtg_sociolect_wojcik/constants.py`,
   `source_modules/psychatog_mtg_slang/functions.py`) i poprawić importy
   w `reader.py`, `adapter.py`, `raw_export.py` i `extractor.py`. Commit
   na każdym z dwóch branchy, bez pushu.
-- [ ] Na `master` usunąć cały pakiet `readers/texts/` (także
+- [x] Na `master` usunąć cały pakiet `readers/texts/` (także
   `functions.py`, martwy tak samo jak stałe) oraz eksport `MTG_ENTRY`
   z `readers/__init__.py`.
 - Cel: ponowne włączenie źródła (SRC-00) nie może wymagać kodu
@@ -3839,8 +3821,8 @@ wyłączonych, które są na branchach:
   `readers/texts/`.
 - Pozostałe branche `source/*` też mają kopie obu pakietów (powstały
   później z `master`). Nie są branchami tych źródeł — nie zmieniać.
-- `tokens`, `TOKEN` i `NOT_TEXT` z `readers/base` zostają (używa ich
-  `ban_pl`).
+- `tokens` i wyrażenia tokenów są na gałęziach w
+  `_families/token_corpora/` (2026-12-24).
 - Punkt inspekcji PyCharm o zbędnych ucieczkach wskazuje
   `readers/texts/constants.py` l. 6; po usunięciu pominąć go na `master`.
 - Weryfikacja: `uv run ruff check src tests`,
@@ -3886,15 +3868,15 @@ Polecenie użytkownika 2026-12-24.
 Polecenie użytkownika 2026-12-24: najpierw dla `obserwatorium_uw`, potem
 rozszerzone na wszystkie pakiety w `source_modules/`.
 
-17 pakietów wykonuje rejestracje wprost w `__init__.py`:
+13 pakietów wykonuje rejestracje wprost w `__init__.py`:
 
 | Pakiet | `register(...)` | Pakiet | `register(...)` |
 | --- | ---: | --- | ---: |
 | `kaikki_enwiktionary` | 29 | `unisegments_metamorphosis` | 9 + 1 |
-| `kaikki_plwiktionary` | 25 | `korba` | 8 + 2 |
-| `obserwatorium_uw` | 17 | `ojikm_slownik`, `sgjp` | 7 |
-| `nkjp1m` | 14 + 1 | `ban_pl`, `polimorf`, `polish_wfn` | 6 |
-| `ccpl`, `plwordnet` | 11 | `eight_tags`, `morphynet` | 5 |
+| `kaikki_plwiktionary` | 25 | | |
+| `obserwatorium_uw` | 17 | `sgjp` | 7 |
+| `nkjp1m` | 14 + 1 | `polimorf`, `polish_wfn` | 6 |
+| `ccpl`, `plwordnet` | 11 | `morphynet` | 5 |
 | `wiktionary_suffixes` | 10 | `wiktionary_prefixes` | 9 |
 
 „+ 1”, „+ 2” to przypisania do `RICH_PARSERS`
@@ -3927,26 +3909,13 @@ i `ARCHIVE_MEMBER_PARSERS`.
   po ich ponownym włączeniu przenieść rejestracje tak samo (zapisać to
   na tej samej stronie wiki).
 - Powiązane: REF-386 (podział `fetcher.py`; importy rejestracji działają
-  po nim bez zmian), REF-379, REF-380, REF-383, REF-384. Zadanie
+  po nim bez zmian), REF-379, REF-380, REF-383. Zadanie
   wykonane później ma uwzględnić wcześniejsze.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_modules.py`,
   `test_source_registry.py`, `tests/source_modules/` i `test_golden.py`;
   zawartość rejestrów przed i po ma być taka sama.
-
-### REF-388 — `OJIKM_SLOWNIK_API` do `constants.py`
-
-Polecenie użytkownika 2026-12-24.
-
-- [ ] Przenieść `OJIKM_SLOWNIK_API` z
-  `source_modules/ojikm_slownik/fetcher.py` do nowego
-  `source_modules/ojikm_slownik/constants.py` (z `__all__`, REF-298)
-  i importować ją w `fetcher.py`. Wartość bez zmian.
-- Powiązane: REF-387 (`registrations.py` w tym samym pakiecie), SRC-22.
-- Weryfikacja: `uv run ruff check src tests`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`.
 
 ### REF-389 — `WFN_RAW_COLUMNS` do `constants.py`
 
@@ -3973,19 +3942,19 @@ Polecenie użytkownika 2026-12-24.
 kopia wyrażenia z `local_fetchers/http.py`, na `master` bez
 użytkowników.
 
-- [ ] Przenieść `EXAMPLES_HEADING_RE` do
+- [x] Przenieść `EXAMPLES_HEADING_RE` do
   `source_modules/ojikm_slownik/constants.py` (z `__all__`, REF-298)
   i poprawić import w `fetcher.py`. Wyrażenie bez zmian.
-- [ ] Na branchu `source/ojikm_korpus` zmienić w
+- [x] Na branchu `source/ojikm_korpus` zmienić w
   `source_modules/ojikm_korpus/fetcher.py` import `MULTI_SPACE_RE` na
   `polmorfex.sources.local_fetchers.http`. Commit na branchu, bez pushu.
   Po REF-391 właściwym modułem jest
   `polmorfex.sources.local_fetchers.constants`.
   Inne branche `source/*` mają kopie tego pakietu, ale nie są branchami
   tego źródła — nie zmieniać.
-- [ ] Usunąć `sources/local_fetchers/ojikm.py` na `master`.
-- Powiązane: REF-388 (ten sam `constants.py`), REF-385 (podobne
-  porządkowanie branchy), SRC-22.
+- [x] Usunąć `sources/local_fetchers/ojikm.py` na `master`.
+- Powiązane: REF-385 (podobne porządkowanie branchy). Od 2026-12-24
+  `ojikm_slownik` jest na gałęzi `source/ojikm_slownik`.
 - Weryfikacja: `uv run ruff check src tests`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`; `grep -rn "local_fetchers.ojikm" src tests` nic
@@ -4792,8 +4761,8 @@ branchu, a na `master` nie ma go być.
 - Kod wspólny kilku źródeł zostaje w pakiecie rodziny
   `source_modules/_families/<rodzina>/`: Morfeusz (SGJP, PoliMorf),
   Kaikki (EN, PL), listy afiksów Wiktionary (przedrostki, przyrostki),
-  korpusy tokenów (8tags, ban_pl, ojikm_korpus), słowniki slangu
-  (ojikm_słownik, slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
+  korpusy tokenów (ojikm_korpus), słowniki slangu
+  (slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
   `parsers.py`). Rodzina, której użytkownikami są wyłącznie źródła
   wyłączone, przechodzi razem z nimi na branch; pierwszy branch rodziny
   jest bazą pozostałych (`source/<id2>` powstaje z `source/<id1>`).
@@ -4827,7 +4796,7 @@ branchu, a na `master` nie ma go być.
 
 Wykonanie (2026-12-23, `opencode`, commity SRC-00a…h): mechanizm jest
 gotowy — rejestry `SourceRegistry`/`SourceSet` w `core/source_registry.py`,
-pakiety `source_modules/<id>/` (`eight_tags` dla `8tags`) z rejestracjami
+pakiety `source_modules/<id>/` z rejestracjami
 26 źródeł, haczyki `raw_sources/hooks.py`, `RECORD_WORDS`,
 `EXTRA_SPLIT_IDS`, tolerancja braku pakietu. Pełny potok z tego kodu daje
 tabele bajt w bajt takie same jak `master`. Decyzje (wiki
@@ -5093,76 +5062,6 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
 Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
-
-### SRC-14 — `8tags` (wyłączone)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `8tags` do pakietu `src/polmorfex/source_modules/8tags/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/texts/eight_tags_reader.py` (`EightTagsReader`)
-  - ekstraktor 00b `token_words(field="sentence")` i adapter 00c `adapters.token` (wspólne z `ban_pl`, `ojikm_korpus`)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): `token_words`, `token` — rodzina `_families/token_corpora/` wspólna z `ban_pl` i `ojikm_korpus` (branch rodziny: pierwszy z trzech, pozostałe z niego).
-- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_source_words.py`.
-- Dokumentacja: sekcja 8tags w `docs/00b-kolumny.md`.
-- Manifest: `data/sources/texts/8tags/SOURCE.yaml` (grupa `texts`).
-- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/8tags`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `8tags` poza rejestracją pakietu; branch `source/8tags` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
-
-Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `8tags` są w `source_modules/8tags/`, test w `tests/source_modules/`. Zostaje na master: dane `8tags` są wzorcowym źródłem JSONL w testach ogólnych (`test_source_words.py`, `test_helpers.py`); usunięcie wymaga najpierw źródła-atrapy w testach.
-
-### SRC-15 — `ban_pl` (wyłączone)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `ban_pl` do pakietu `src/polmorfex/source_modules/ban_pl/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/texts/ban_pl_reader.py` (`BanPlReader`; archiwum ZIP z hasłem)
-  - ekstraktor 00b `token_words(field="Text")`, adapter 00c `adapters.token`
-  - obsługa archiwum w `src/polmorfex/pipeline/raw_sources/functions.py` (ok. linii 70)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): rodzina `_families/token_corpora/` (zob. `8tags`).
-- Testy do przeniesienia lub rozdzielenia: `tests/test_sources.py`, `tests/test_word_readers.py`, `tests/test_source_registry.py`.
-- Dokumentacja: sekcja ban_pl w `docs/00b-kolumny.md`; licencja i zasady próbkowania w manifeście.
-- Manifest: `data/sources/texts/ban_pl/SOURCE.yaml` (grupa `texts`).
-- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ban_pl`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ban_pl` poza rejestracją pakietu; branch `source/ban_pl` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
-
-Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `ban_pl` są w `source_modules/ban_pl/`, test w `tests/source_modules/`. Zostaje na master: `ban_pl` jest jedynym źródłem z `sampled=False` i wzorcem reguły `public`/`sampled` (`test_sources.py`, `test_source_registry.py`); usunięcie wymaga atrapy w testach.
-
-### SRC-19 — `korba` (wyłączone)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `korba` do pakietu `src/polmorfex/source_modules/korba/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/korba_reader.py` (`KorbaReader`), `korba_segment_record` w `src/polmorfex/readers/lexical/parsers.py`, `source_input.py`
-  - ekstraktor 00b `korba`, `korba_document(s)` i stałe `KORBA_MORPHOLOGY`, `KORBA_SEGMENTATION` (`word_extraction/constants.py`)
-  - adapter 00c `adapters.korba`; `KORBA_ATTRIBUTES`, `KORBA_CHILDREN` i wpis `Lift` w `lifted_tables/`; `PARTITIONS = {"korba": "layer"}` w `source_words.py`
-  - eksport XML w `src/polmorfex/pipeline/raw_sources/xml_export.py` (ok. linii 79) i `raw_sources/functions.py` (ok. linii 54)
-  - bit `SourceFlag.KORBA`, kolumna `in_korba`, `NON_DICT_SOURCES` w `src/polmorfex/pipeline/constants.py`, reguła `split_korba_archaic` w `relation_partition/` (kolejka `deferred/archaic_inflections.tsv`), opis w `relation_tables/functions.py`
-  - regułę `split_korba_archaic` przenosi REF-359
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): eksport XML wspólny z CCPL (`_families/xml/`). **Uwaga:** usunięcie KORBA z `master` zmienia schemat tabel 02/03d/04 (kolumna `in_korba`) i `golden.json` — wymaga decyzji z SRC-00 i przeliczenia próbek.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_korba_layers.py`, `tests/test_source_words.py`, `tests/test_raw_sources.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_morph_inventory.py`.
-- Dokumentacja: sekcja KORBA w `docs/00b-kolumny.md`; strony `etapy/02.md`, `etapy/04.md` w wiki.
-- Manifest: `data/sources/lexical/korba/SOURCE.yaml` (grupa `lexical`).
-- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/korba`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `korba` poza rejestracją pakietu; branch `source/korba` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
-
-Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `korba` są w `source_modules/korba/`, test w `tests/source_modules/`. Zostaje na master: ma bit `SourceFlag` i kolumnę `in_korba`; wyłączenie zmienia schemat tabel 02/03d/04 i `golden.json` (decyzja SRC-00, wymaga zgody użytkownika). Kod czytnika, parserów, adaptera i ekstraktora jest już w pakiecie.
-
-### SRC-22 — `ojikm_slownik` (wyłączone)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `ojikm_slownik` do pakietu `src/polmorfex/source_modules/ojikm_slownik/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/ojikm_slownik_reader.py` (`OjikmSlownikReader`)
-  - ekstraktor 00b `native_words(headword)`, adapter 00c `adapters.slang` (wspólny ze `slangu_pl`)
-  - kolumny próbki w `sample_words.py`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): `src/polmorfex/readers/base/slang_dictionary_reader.py` i `adapters.slang` — rodzina `_families/slang_dictionaries/` wspólna ze `slangu_pl`.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_raw_sources.py`.
-- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
-- Manifest: `data/sources/lexical/ojikm_slownik/SOURCE.yaml` (grupa `lexical`).
-- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ojikm_slownik`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ojikm_slownik` poza rejestracją pakietu; branch `source/ojikm_slownik` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
-
-Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `ojikm_slownik` są w `source_modules/ojikm_slownik/`, test w `tests/source_modules/`. Zostaje na master: `test_raw_sources.py::test_raw_export_preserves_native_fields` używa go jako drugiego źródła obok SGJP; usunięcie wymaga atrapy w teście.
 
 ## Globalny audyt potoku (2026-12-18)
 

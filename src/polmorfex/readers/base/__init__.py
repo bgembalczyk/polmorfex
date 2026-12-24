@@ -10,14 +10,12 @@ from polmorfex.readers.base.constants import (
     GER_TAG_MIN_PARTS,
     MIN_PARALLEL_BYTES,
     NOMINAL_MODIFIER_POS,
-    NOT_TEXT,
     PARTICIPLE_GERUND_POS,
     PARTICIPLE_TAG_MIN_PARTS,
     RARE_QUALIFIERS,
     TAB_QUALIFIER_COL,
     TAB_SEMANTIC_COL,
     TAB_TAG_COL,
-    TOKEN,
 )
 from polmorfex.readers.base.entry import Entry
 from polmorfex.readers.base.files import (
@@ -33,16 +31,11 @@ from polmorfex.readers.base.functions import (
     json_values,
     plain_as_rich,
     single_word,
-    slang_headword,
     text_lines,
-    tokens,
     variants,
 )
 from polmorfex.readers.base.inflection_meta import InflectionMeta
 from polmorfex.readers.base.reader import Reader
-from polmorfex.readers.base.slang_dictionary_reader import (
-    SlangDictionaryReader,
-)
 from polmorfex.readers.base.tags import (
     coarse_pos,
     common_lemma_pos_flag,
@@ -69,14 +62,12 @@ __all__ = [
     "GER_TAG_MIN_PARTS",
     "MIN_PARALLEL_BYTES",
     "NOMINAL_MODIFIER_POS",
-    "NOT_TEXT",
     "PARTICIPLE_GERUND_POS",
     "PARTICIPLE_TAG_MIN_PARTS",
     "RARE_QUALIFIERS",
     "TAB_QUALIFIER_COL",
     "TAB_SEMANTIC_COL",
     "TAB_TAG_COL",
-    "TOKEN",
     "Entry",
     "EntryReader",
     "InflectionMeta",
@@ -85,7 +76,6 @@ __all__ = [
     "Record",
     "RichParser",
     "RichRecord",
-    "SlangDictionaryReader",
     "cells",
     "coarse_pos",
     "common_lemma_pos_flag",
@@ -99,11 +89,9 @@ __all__ = [
     "plain_as_rich",
     "qualifier_meta",
     "single_word",
-    "slang_headword",
     "split_byte_ranges",
     "tab_meta",
     "tag_pos_meta",
     "text_lines",
-    "tokens",
     "variants",
 ]

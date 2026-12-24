@@ -7,7 +7,7 @@ become columns named ``column.key``. Two kinds of columns are lifted:
 * a list of objects, such as ``forms``: ``[{"form": "kota"}, ...]``.
   Each key gets a column with the list of its values, one for each
   object (``null`` where the object has no such key).
-* an object, such as the KORBA ``record``, which every row has. Each
+* an object, such as a ``record``, which every row has. Each
   key gets a column with its value (an empty cell where the object has
   no such key, so ``{}`` has only empty cells). Such a column of Stage
   00a may hold the JSON as escaped text (``escaped``).
@@ -25,7 +25,7 @@ become columns named ``column.key``. Two kinds of columns are lifted:
   order of the objects is not kept, a label occurs once, and a label
   that is not listed is refused.
 
-A key column may be lifted again when its name is listed too (KORBA:
+A key column may be lifted again when its name is listed too (as in:
 ``record`` gives ``record.attributes``, which gives
 ``record.attributes.corresp``). Anything below a listed level stays
 JSON. The order of the keys inside an object is not kept. A key that is
@@ -40,8 +40,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
     FEATURE_SEPARATOR,
     FEATURES_KEY,
     GROUP_SEPARATOR,
-    KORBA_ATTRIBUTES,
-    KORBA_CHILDREN,
     LABEL_VALUES,
     LABELLED_KEY,
     LISTS_KEY,
@@ -80,8 +78,6 @@ __all__ = [
     "FEATURES_KEY",
     "FEATURE_SEPARATOR",
     "GROUP_SEPARATOR",
-    "KORBA_ATTRIBUTES",
-    "KORBA_CHILDREN",
     "LABELLED_KEY",
     "LABEL_VALUES",
     "LIFTS",
