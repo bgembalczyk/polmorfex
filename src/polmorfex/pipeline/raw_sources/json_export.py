@@ -85,7 +85,9 @@ def write_json_paragraphs(
     ):
         text = html.unescape(re.sub(r"<[^>]+>", "", block))
         bold = re.findall(
-            r"<strong\b[^>]*>(.*?)</strong>", block, re.DOTALL | re.IGNORECASE
+            r"<strong\b[^>]*>(?P<text>.*?)</strong>",
+            block,
+            re.DOTALL | re.IGNORECASE,
         )
         tables.row(
             paragraphs, (record.get("id", ""), number, block, text, bold)

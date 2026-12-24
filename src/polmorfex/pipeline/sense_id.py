@@ -61,14 +61,16 @@ INFLECTION_TEMPLATE_NAME_OPTIONAL: tuple[str, ...] = (
 # contain hyphens, POS may contain underscores (e.g. adv_phrase), and
 # collision hashes exceed 8 characters (e.g. ~TxGyYXK1).
 _SENSE_ID_RE = re.compile(
-    r"^([a-z]+)-(.+)-([a-z]+)-([a-z_]+)-([A-Za-z0-9~-]{8,})$"
+    r"^(?P<lang>[a-z]+)-(?P<word>.+)-(?P<kind>[a-z]+)"
+    r"-(?P<pos>[a-z_]+)-(?P<hash>[A-Za-z0-9~-]{8,})$"
 )
 # Kaikki EN noun inflection template names have 4 or 5 hyphen parts.
 INFLECTION_TEMPLATE_NAME_RE = re.compile(
-    r"^([a-z]+)-([a-z]+)-([a-z]+)-([a-z]+)(?:-([a-z]+))?$"
+    r"^(?P<lang>[a-z]+)-(?P<pos>[a-z]+)-(?P<kind>[a-z]+)"
+    r"-(?P<form>[a-z]+)(?:-(?P<variant>[a-z]+))?$"
 )
 # SGJP lemmas have an optional single-colon homonym suffix.
-SGJP_LEMMA_RE = re.compile(r"^([^:]+)(?::([^:]+))?$")
+SGJP_LEMMA_RE = re.compile(r"^(?P<lemma>[^:]+)(?::(?P<homonym>[^:]+))?$")
 
 
 @dataclass(frozen=True, slots=True)
