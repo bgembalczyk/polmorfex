@@ -18,7 +18,10 @@ from polmorfex.pipeline.row_compaction import (
     DefaultValue,
     RowCompaction,
 )
-from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
+from polmorfex.pipeline.singleton_lists.constants import (
+    CONSTANT_COLUMNS,
+    DEDUPLICATE_ROWS,
+)
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.base.constants import COMMON_NAME
@@ -54,6 +57,8 @@ CONSTANT_COLUMNS.register(
     "polimorf",
     {"dataset": "polimorf"},
 )
+
+DEDUPLICATE_ROWS.register("polimorf")
 
 DICTIONARY_COLUMNS.register(
     "polimorf",

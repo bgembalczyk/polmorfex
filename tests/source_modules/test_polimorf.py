@@ -119,6 +119,14 @@ def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
     assert restored(out, tables) == [escaped(row) for row in rows]
 
 
+def test_distant_duplicates_are_dropped(tmp_path: Path) -> None:
+    """The first of equal rows stays, wherever the others are."""
+    archaic = (*KOT[:4], "daw.")
+    out, tables = export(tmp_path, [KOT, KTO, archaic, KOT, KTO, KOT])
+    assert tables["p.tab"]["records"]["deduplicated_rows"] == len("KOT")
+    assert restored(out, tables) == [KOT, KTO, archaic]
+
+
 @pytest.mark.parametrize(
     ("row", "message"),
     [

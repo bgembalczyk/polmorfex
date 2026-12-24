@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import dataclass
+from hashlib import blake2b
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
@@ -595,7 +596,7 @@ class TableWriters:
     pl_ety_link_writers: dict[str, SampledTsvWriter]
     pl_ety_link_rows: dict[str, int]
     text_cleanup_stats: dict[str, TextCleanupStats]
-    seen_rows: dict[str, set[tuple[str, ...]]]
+    seen_rows: dict[str, set[bytes]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
@@ -1004,8 +1005,13 @@ class TableWriters:
         )
 
     def _is_duplicate_row(self, part: str, row: Row) -> bool:
-        """Return whether an identical row was seen for ``part``."""
-        sig = tuple(row[col] for col in self.columns)
+        """Return whether an identical row was seen for ``part``.
+
+        Only 128-bit digests are kept, as the rows of a dictionary of
+        forms take gigabytes. Cells are escaped, so they have no tabs.
+        """
+        line = "\t".join([row[col] for col in self.columns])
+        sig = blake2b(line.encode(), digest_size=16).digest()
         seen = self.seen_rows.setdefault(part, set())
         if sig in seen:
             self.dropped_dup_rows[part] = (
