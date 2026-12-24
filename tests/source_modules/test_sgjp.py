@@ -306,3 +306,107 @@ def test_sgjp_unpaired_negation_stops_export(
     """An affirmative or negated form alone is an error."""
     with pytest.raises(ValueError, match=message):
         export_sgjp(tmp_path, [line, *NEGATED[2:]])
+
+
+def past_rows(
+    form: str, tag: str, endings: list[tuple[str, str]], rest: str = ""
+) -> list[str]:
+    """Return the rows of a base past form and of its ``endings``."""
+    return [
+        f"{form} x {tag}{rest}",
+        *(f"{form}{end} x {derived}{rest}" for derived, end in endings),
+    ]
+
+
+# The tags, by number and gender, and endings of the personal forms.
+SG_BY = [("cond:{}:pri:perf", "bym"), ("cond:{}:sec:perf", "byś")]
+PL_BY = [("cond:{}:pri:perf", "byśmy"), ("cond:{}:sec:perf", "byście")]
+TER = [("praet:{}:ter:perf", ""), ("cond:{}:ter:perf", "by")]
+MASC = [("praet:{}:pri:perf", "em"), ("praet:{}:sec:perf", "eś")]
+OTHER = [("praet:{}:pri:perf", "m"), ("praet:{}:sec:perf", "ś")]
+PLURAL = [("praet:{}:pri:perf", "śmy"), ("praet:{}:sec:perf", "ście")]
+
+
+@pytest.mark.parametrize(
+    ("base", "endings"),
+    [
+        (("robił", "sg:m1.m2.m3", ""), [*TER, *SG_BY, *MASC]),
+        (("bodł", "sg:m1.m2.m3", ":agl"), MASC),
+        (("bódł", "sg:m1.m2.m3", ":nagl"), [*TER, *SG_BY]),
+        (("robiła", "sg:f", ""), [*TER, *SG_BY, *OTHER]),
+        (("robiło", "sg:n", ""), [*TER, *SG_BY, *OTHER]),
+        (("robili", "pl:m1", ""), [*TER, *PL_BY, *PLURAL]),
+        (("robiły", "pl:m2.m3.f.n", ""), [*TER, *PL_BY, *PLURAL]),
+    ],
+)
+@pytest.mark.parametrize("aspect", ["perf", "imperf", "imperf.perf"])
+def test_sgjp_personal_past_rows_are_restored(
+    tmp_path: Path,
+    base: tuple[str, str, str],
+    endings: list[tuple[str, str]],
+    aspect: str,
+) -> None:
+    """Only the base past forms are stored."""
+    form, group, mark = base
+    lines = past_rows(
+        form,
+        f"praet:{group}:{aspect}{mark}",
+        [
+            (tag.format(group).replace("perf", aspect), end)
+            for tag, end in endings
+        ],
+        " _ daw.",
+    )
+    out = export_sgjp(tmp_path, lines)
+    assert [row[0] for row in stored_rows(out)] == [form]
+    meta = table_summary(out)["derived_rows"]
+    assert meta["rows"] == len(endings)
+    assert "exceptions_file" not in meta
+    assert_round_trip(out, lines)
+
+
+def test_sgjp_agl_pair(tmp_path: Path) -> None:
+    """The two base forms of a verb give different personal forms."""
+    lines = [
+        "bodł bość praet:sg:m1.m2.m3:imperf:agl _ przest.",
+        "bodłem bość praet:sg:m1.m2.m3:pri:imperf _ przest.",
+        "bodłeś bość praet:sg:m1.m2.m3:sec:imperf _ przest.",
+        "bódł bość praet:sg:m1.m2.m3:imperf:nagl _ przest.",
+        "bódł bość praet:sg:m1.m2.m3:ter:imperf _ przest.",
+        "bódłby bość cond:sg:m1.m2.m3:ter:imperf _ przest.",
+        "bódłbym bość cond:sg:m1.m2.m3:pri:imperf _ przest.",
+        "bódłbyś bość cond:sg:m1.m2.m3:sec:imperf _ przest.",
+    ]
+    out = export_sgjp(tmp_path, lines)
+    assert [row[0] for row in stored_rows(out)] == ["bodł", "bódł"]
+    assert_round_trip(out, lines)
+
+
+def test_sgjp_past_exceptions(tmp_path: Path) -> None:
+    """Missing forms are listed, and forms without a base are kept."""
+    lines = [
+        "kot kot subst:sg:nom:m2 nazwa_pospolita",
+        "dniało dnieć praet:sg:n:imperf",
+        "dniało dnieć praet:sg:n:ter:imperf",
+        "dniałoby dnieć cond:sg:n:ter:imperf",
+        "mdliło mdlić:V1 praet:sg:n:imperf",
+        "mdliło mdlić:V1 praet:sg:n:ter:imperf",
+        "mdliłoby mdlić:V1 cond:sg:n:ter:imperf",
+        "mdliłom mdlić:V1 praet:sg:n:pri:imperf _ daw.",
+    ]
+    out = export_sgjp(tmp_path, lines)
+    summary = table_summary(out)
+    family = summary["derived_rows"]["families"]["personal_past"]
+    assert [
+        family[name] for name in ("rows", "exceptions", "rows_without_base")
+    ] == [4, 8, 1]
+    exceptions = summary["derived_rows"]["exceptions_file"]
+    assert exceptions["path"] == "sgjp/derived_rows_exceptions.tsv"
+    # Row 2 is ``dniało`` and row 3 ``mdliło`` in the stored table.
+    assert stored_rows(out, "derived_rows_exceptions") == [
+        [str(row), f"{pos}:sg:n:{person}:imperf"]
+        for row in (2, 3)
+        for pos in ("cond", "praet")
+        for person in ("pri", "sec")
+    ]
+    assert_round_trip(out, lines)
