@@ -11,6 +11,14 @@ zrobione). `run_pipeline` zwraca parę `(etapy, sekundy)`, kolejność
 plików źródła daje `FILE_ORDER`, a adaptery wołają funkcje (`tab_entry`,
 `nkjp_entry`, `morphynet_entries`, `unisegments_entries`).
 
+2026-12-24: na polecenie użytkownika usunięto też metody. Kontrole
+`SourceFile` to funkcje `verify_file`, `is_valid`, `fetch_verified`
+w `sources/download`, a synchronizacja manifestu jest w
+`sources/sync`. `SampledTsvWriter` ma tylko `write_public` (wywołujący
+sam filtruje próbkę). `SourceSet` odpowiada tylko na `in`,
+a `SourceRegistry` nie jest już `MutableMapping` (testy podmieniają
+`_items`). Punkty otwartych zadań o tych metodach są nieaktualne.
+
 2026-12-24: manifesty przebiegu (`pipeline/run_manifest`, `RUN_MANIFEST.yaml`,
 `tests/test_run_manifest.py`) i hashe SHA-256 plików etapów przeniesiono na
 gałąź `feature/manifests`. Punkty dotyczące tylko tego kodu usunięto

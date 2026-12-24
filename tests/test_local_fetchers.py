@@ -102,7 +102,7 @@ def test_ratchet_accepts_growth_and_updates_manifest(
         destination.write_bytes(grown)
 
     monkeypatch.setitem(
-        LOCAL_FETCHERS,
+        LOCAL_FETCHERS._items,  # noqa: SLF001
         "live_demo",
         {"entries.jsonl": LocalFetcher(build=build_grown, ratchet=True)},
     )
@@ -162,7 +162,7 @@ def test_ratchet_blocks_shrink_until_explicitly_allowed(
         destination.write_bytes(shrunk)
 
     monkeypatch.setitem(
-        LOCAL_FETCHERS,
+        LOCAL_FETCHERS._items,  # noqa: SLF001
         "shrink_demo",
         {"entries.jsonl": LocalFetcher(build=build_shrunk, ratchet=True)},
     )
@@ -209,7 +209,7 @@ def test_ratchet_always_rejects_empty_snapshot(
         destination.write_bytes(b"")
 
     monkeypatch.setitem(
-        LOCAL_FETCHERS,
+        LOCAL_FETCHERS._items,  # noqa: SLF001
         "empty_demo",
         {"entries.jsonl": LocalFetcher(build=build_empty, ratchet=True)},
     )
@@ -243,7 +243,7 @@ def test_deterministic_local_fetcher_verifies_exact_checksum(
         destination.write_bytes(expected)
 
     monkeypatch.setitem(
-        LOCAL_FETCHERS,
+        LOCAL_FETCHERS._items,  # noqa: SLF001
         "pdf_demo",
         {"entries.jsonl": LocalFetcher(build=build_exact, ratchet=False)},
     )

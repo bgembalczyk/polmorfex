@@ -36,9 +36,6 @@ from polmorfex.core.io import (
     dump_yaml,
 )
 from polmorfex.core.io.functions import open_tsv
-from polmorfex.core.source_flags import (
-    SourceFlag,
-)
 from polmorfex.pipeline.runner import PipelineOptions
 from polmorfex.readers.base.entry import (
     Analysis,
@@ -622,10 +619,9 @@ def sample_words(path: Path, order: list[int]) -> list[str]:
             stack,
             (path / "t.tsv", path / "sample_t.tsv"),
             ["word"],
-            public_sources=SourceFlag.SGJP,
         )
         for i in order:
-            writer.write((f"w{i}",), sampled=True, sources=SourceFlag.SGJP)
+            writer.write_public((f"w{i}",), [f"w{i}", "sgjp"], sampled=True)
     assert writer.sample_rows <= MAX_SAMPLE_ROWS
     lines = (path / "sample_t.tsv").read_text(encoding="utf-8").splitlines()
     return [line.split("\t")[0] for line in lines[1:]]
@@ -638,10 +634,9 @@ def sample_after(path: Path, order: list[int]) -> tuple[int, set[str]]:
             stack,
             (path / "t.tsv", path / "sample_t.tsv"),
             ["word"],
-            public_sources=SourceFlag.SGJP,
         )
         for i in order:
-            writer.write((f"w{i}",), sampled=False, sources=SourceFlag.SGJP)
+            writer.write_public((f"w{i}",), [f"w{i}", "sgjp"], sampled=False)
     lines = (path / "sample_t.tsv").read_text(encoding="utf-8").splitlines()
     return writer.sample_rows, {line.split("\t")[0] for line in lines[1:]}
 

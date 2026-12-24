@@ -35,9 +35,13 @@ if TYPE_CHECKING:
 @pytest.fixture(autouse=True)
 def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
     """Register a stand-in corpus of sentences in JSON cells."""
-    monkeypatch.setitem(SPECS_BY_ID, "demo", SourceSpec.of("demo"))
     monkeypatch.setitem(
-        SOURCE_READERS,
+        SPECS_BY_ID._items,  # noqa: SLF001
+        "demo",
+        SourceSpec.of("demo"),
+    )
+    monkeypatch.setitem(
+        SOURCE_READERS._items,  # noqa: SLF001
         "demo",
         partial(native_words, fields=("sentence",)),
     )

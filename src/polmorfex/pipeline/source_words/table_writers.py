@@ -326,7 +326,6 @@ def open_writer(
         stack,
         (target, target.with_name(f"sample_{target.name}")),
         columns,
-        public_sources=0,
     )
 
 

@@ -413,7 +413,7 @@ class PlEtymologyMerger:
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
         """Open streaming iterators for Kaikki PL etymology tables."""
         meta: Mapping[str, Any] | None = summary.get(PL_ETYMOLOGY_KEY)
-        self._active = meta is not None
+        self.active = meta is not None
         self._text_stream: Iterator[tuple[int, str]] = iter(())
         self._text_head: tuple[int, str] | None = None
         self._link_stream: Iterator[tuple[int, list[list[str]]]] = iter(())
@@ -436,14 +436,9 @@ class PlEtymologyMerger:
             self._link_stream = _iter_pl_etymology_links(link_path)
             self._link_head = next(self._link_stream, None)
 
-    @property
-    def active(self) -> bool:
-        """Return whether Kaikki PL etymology merging applies."""
-        return self._active
-
     def merge_texts_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Restore ``etymology_texts`` cell at 1-based ``row_num``."""
-        if not self._active:
+        if not self.active:
             return
         if self._text_head is not None and self._text_head[0] == row_num:
             _, text_val = self._text_head
@@ -454,7 +449,7 @@ class PlEtymologyMerger:
 
     def merge_links_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Restore ``etymology_links`` cell at 1-based ``row_num``."""
-        if not self._active:
+        if not self.active:
             return
         if self._link_head is not None and self._link_head[0] == row_num:
             _, links = self._link_head

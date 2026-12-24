@@ -55,7 +55,6 @@ SPECS_BY_ID: SourceRegistry[SourceSpec] = SourceRegistry(
         ),
     },
 )
-SOURCES = SPECS_BY_ID.values()
 
 
 ALL_SOURCES: tuple[SourceFlag, ...] = tuple(SourceFlag)
@@ -112,6 +111,5 @@ __all__ = [
     "MASKS",
     "MASK_BY_NAME",
     "PUBLIC_LICENSES",
-    "SOURCES",
     "SPECS_BY_ID",
 ]

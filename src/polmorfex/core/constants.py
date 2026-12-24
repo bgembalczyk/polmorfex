@@ -1,8 +1,5 @@
 """Constants shared by several ``polmorfex`` packages."""
 
-# Placeholder of a table cell that has no value.
-EMPTY_CELL = "-"
-
 # Native table schema shared by the raw_sources export, the Stage
 # 00c word adapters and the lexical readers.
 MORFEUSZ_COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier")
@@ -40,7 +37,6 @@ XML_NS = "{http://www.w3.org/XML/1998/namespace}"
 XML_ID = f"{XML_NS}id"
 
 __all__ = [
-    "EMPTY_CELL",
     "FULL_SAMPLE_LIMIT",
     "MAX_SAMPLE_BYTES",
     "MAX_SAMPLE_ROWS",

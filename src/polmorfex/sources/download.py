@@ -3,8 +3,10 @@
 import hashlib
 import re
 import shutil
+import tempfile
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from polmorfex.sources.constants import (
@@ -16,8 +18,6 @@ from polmorfex.sources.constants import (
 from polmorfex.sources.source_error import SourceError
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     from polmorfex.sources.source_file import SourceFile
 
 
@@ -101,18 +101,44 @@ def fetch_verified(
     url: str, target: Path, item: SourceFile, algorithm: str, digest: str
 ) -> None:
     """Download ``url`` to ``target`` after the file checks."""
-    item.fetch_verified(url, target, algorithm, digest)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as temporary:
+        part_path = Path(temporary) / target.name
+        download_file(url, part_path)
+        verify_file(part_path, item, algorithm, digest)
+        part_path.replace(target)
 
 
 def verify_file(
     file_path: Path, item: SourceFile, algorithm: str, digest: str
 ) -> None:
     """Raise ``SourceError`` if ``file_path`` fails its checks."""
-    item.verify(file_path, algorithm, digest)
+    if not file_path.is_file():
+        msg = f"Missing source file: {file_path}"
+        raise SourceError(msg)
+    if item.expected_bytes is not None:
+        actual_bytes = file_path.stat().st_size
+        if actual_bytes != item.expected_bytes:
+            msg = (
+                f"Size mismatch for {file_path}: "
+                f"expected {item.expected_bytes}, got {actual_bytes}"
+            )
+            raise SourceError(msg)
+    actual = compute_digest(file_path, algorithm)
+    if actual != digest:
+        msg = (
+            f"SHA-{algorithm[3:]} mismatch for {file_path}: "
+            f"expected {digest}, got {actual}"
+        )
+        raise SourceError(msg)
 
 
 def is_valid(
     file_path: Path, item: SourceFile, algorithm: str, digest: str
 ) -> bool:
     """Return True if ``file_path`` passes its checks."""
-    return item.is_valid(file_path, algorithm, digest)
+    try:
+        verify_file(file_path, item, algorithm, digest)
+    except SourceError:
+        return False
+    return True

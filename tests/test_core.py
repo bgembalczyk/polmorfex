@@ -82,12 +82,11 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
             stack,
             (out / "items.tsv", out / "sample_items.tsv"),
             ["word", "morphs"],
-            public_sources=SourceFlag.SGJP,
         )
-        writer.write(("kot", "kot"), sampled=False, sources=SourceFlag.SGJP)
-        writer.write(
-            ("pies", "pies"), sampled=True, sources=SourceFlag.POLISH_WFN
+        writer.write_public(
+            ("kot", "kot"), ["kot", "kot", "sgjp"], sampled=False
         )
+        writer.write_public(("pies", "pies"), None, sampled=True)
 
     summary = writer.summary(out)
     sample_info = summary["sample_file"]
@@ -131,10 +130,9 @@ def test_sample_keeps_every_row_up_to_the_limit(
             stack,
             (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
             ["word"],
-            public_sources=SourceFlag.SGJP,
         )
         for i in range(rows):
-            writer.write((str(i),), sampled=False, sources=SourceFlag.SGJP)
+            writer.write_public((str(i),), [str(i), "sgjp"], sampled=False)
     assert writer.sample_rows == expected
 
 
@@ -157,11 +155,10 @@ def test_sample_is_capped_in_bytes(tmp_path: Path) -> None:
             stack,
             (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
             ["word", "text"],
-            public_sources=SourceFlag.SGJP,
         )
         for i in range(900):
-            writer.write(
-                (f"w{i}", wide), sampled=True, sources=SourceFlag.SGJP
+            writer.write_public(
+                (f"w{i}", wide), [f"w{i}", wide, "sgjp"], sampled=True
             )
     assert 0 < writer.sample_rows < MAX_SAMPLE_ROWS
     assert (tmp_path / "sample_t.tsv").stat().st_size <= MAX_SAMPLE_BYTES
@@ -216,11 +213,12 @@ def test_sample_of_a_few_frequent_keys_keeps_a_hundred_rows(
             stack,
             (tmp_path / "t.tsv", tmp_path / "sample_t.tsv"),
             ["word", "n"],
-            public_sources=SourceFlag.SGJP,
         )
         for i in range(6000):
-            writer.write(
-                (f"w{i % 3}", str(i)), sampled=True, sources=SourceFlag.SGJP
+            writer.write_public(
+                (f"w{i % 3}", str(i)),
+                [f"w{i % 3}", str(i), "sgjp"],
+                sampled=True,
             )
     assert MIN_SAMPLE_ROWS <= writer.sample_rows <= MAX_SAMPLE_ROWS
 
@@ -234,10 +232,11 @@ def test_summary_bytes_match_disk(tmp_path: Path) -> None:
             stack,
             (full, sample),
             ["word", "note"],
-            public_sources=SourceFlag.SGJP,
         )
         for word in ("zażółć", "gęślą", "jaźń"):
-            writer.write((word, "ok"), sampled=True, sources=SourceFlag.SGJP)
+            writer.write_public(
+                (word, "ok"), [word, "ok", "sgjp"], sampled=True
+            )
     summary = writer.summary(tmp_path)
     assert summary["bytes"] == full.stat().st_size
     sample_info = summary["sample_file"]

@@ -11,7 +11,6 @@ from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
     LEMMA_SOURCES,
-    SOURCES,
     SPECS_BY_ID,
     Capability,
     SourceFlag,
@@ -38,8 +37,8 @@ if TYPE_CHECKING:
 
 def test_registry_covers_every_adapter_and_manifest() -> None:
     """One entry per source, whichever table names the source."""
-    ids = {spec.source_id for spec in SOURCES}
-    assert len(ids) == len(SOURCES)
+    ids = {spec.source_id for spec in SPECS_BY_ID.values()}
+    assert len(ids) == len(SPECS_BY_ID.values())
     assert ids == set(ADAPTERS)
     assert ids == set(SOURCE_READERS)
     assert ids == {m.source_id for m in discover_manifests(SOURCES_DIR)}
@@ -48,7 +47,7 @@ def test_registry_covers_every_adapter_and_manifest() -> None:
 def test_every_flag_has_an_entry_and_every_entry_with_a_flag_a_mask() -> None:
     """Bits and registry entries name the same sources."""
     assert {flag.source_id for flag in SourceFlag} <= SPECS_BY_ID.keys()
-    for spec in SOURCES:
+    for spec in SPECS_BY_ID.values():
         by_name = SourceFlag.__members__.get(spec.source_id.upper())
         assert spec.flag == by_name
         needs_flag = {
@@ -79,7 +78,7 @@ def test_flag_tables_follow_the_capabilities() -> None:
 
 def test_stage_lists_come_from_the_registry() -> None:
     """No stage keeps its own copy of a list of source ids."""
-    assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT
+    assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT._items  # noqa: SLF001
 
 
 def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
@@ -92,7 +91,7 @@ def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
         path.parent.name for path in sources_dir.glob("*/*/SOURCE.yaml")
     }
     assert {m.source_id for m in select_sources(sources_dir)} == (
-        declared - DISABLED_BY_DEFAULT
+        {name for name in declared if name not in DISABLED_BY_DEFAULT}
     )
     assert [m.source_id for m in select_sources(sources_dir, {"sgjp"})] == [
         "sgjp"

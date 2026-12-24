@@ -9,7 +9,6 @@ from polmorfex.core.source_flags.constants import (
     FULL_NAMES,
     MASK_BY_NAME,
     PUBLIC_LICENSES,
-    SOURCES,
     SPECS_BY_ID,
 )
 from polmorfex.sources import (
@@ -68,7 +67,9 @@ def public_source_ids(sources_dir: Path) -> frozenset[str]:
 def sources_with(capability: Capability) -> frozenset[str]:
     """Return the ids of the sources that have ``capability``."""
     return frozenset(
-        spec.source_id for spec in SOURCES if capability in spec.capabilities
+        spec.source_id
+        for spec in SPECS_BY_ID.values()
+        if capability in spec.capabilities
     )
 
 

@@ -35,7 +35,6 @@ SENSE_ID_CONSTANTS: SourceRegistry[dict[str, str]] = SourceRegistry(
     "SENSE_ID_CONSTANTS",
     {},
 )
-SPLIT_ID_SOURCES = SENSE_ID_CONSTANTS.keys()
 
 # Wiktextract sense IDs join 5 fields with "-"; the word and hash may
 # contain hyphens, POS may contain underscores (e.g. adv_phrase), and
@@ -120,7 +119,7 @@ def split_id_columns_for(
     """Return ``{source_col: spec}`` rules for ``source``."""
     present = set(columns)
     specs: dict[str, SplitIdSpec] = {}
-    if source in SPLIT_ID_SOURCES and SENSE_ID_COLUMN in present:
+    if source in SENSE_ID_CONSTANTS and SENSE_ID_COLUMN in present:
         constants = SENSE_ID_CONSTANTS[source]
         mapped_cols = mapped or {}
         derived: dict[str, DerivedIdPart] = {}

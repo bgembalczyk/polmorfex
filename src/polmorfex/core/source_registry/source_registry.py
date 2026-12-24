@@ -1,12 +1,20 @@
 """The mapping ``source id -> T`` filled by source modules."""
 
-from collections.abc import Iterator, Mapping, MutableMapping
-from typing import override
+from typing import TYPE_CHECKING, overload
 
 from polmorfex.core.source_registry.functions import ensure_loaded
 
+if TYPE_CHECKING:
+    from collections.abc import (
+        ItemsView,
+        Iterator,
+        KeysView,
+        Mapping,
+        ValuesView,
+    )
 
-class SourceRegistry[T](MutableMapping[str, T]):
+
+class SourceRegistry[T]:
     """Mapping ``source id -> T`` filled by source modules."""
 
     def __init__(
@@ -23,7 +31,6 @@ class SourceRegistry[T](MutableMapping[str, T]):
             raise ValueError(msg)
         self._items[source_id] = value
 
-    @override
     def __getitem__(self, key: str) -> T:
         """Return the entry of ``key``."""
         if key in self._items:
@@ -31,28 +38,41 @@ class SourceRegistry[T](MutableMapping[str, T]):
         ensure_loaded()
         return self._items[key]
 
-    @override
-    def __setitem__(self, key: str, value: T) -> None:
-        """Replace the entry of ``key`` (tests swap entries)."""
-        self._items[key] = value
+    def __contains__(self, key: object) -> bool:
+        """Return whether ``key`` has an entry."""
+        if key not in self._items:
+            ensure_loaded()
+        return key in self._items
 
-    @override
-    def __delitem__(self, key: str) -> None:
-        """Remove the entry of ``key``."""
-        ensure_loaded()
-        del self._items[key]
-
-    @override
     def __iter__(self) -> Iterator[str]:
         """Iterate over the registered source ids."""
         ensure_loaded()
         return iter(self._items)
 
-    @override
-    def __len__(self) -> int:
-        """Return the number of registered sources."""
+    @overload
+    def get(self, key: str) -> T | None: ...
+    @overload
+    def get[D](self, key: str, default: D) -> T | D: ...
+    def get(self, key: str, default: object = None) -> object:
+        """Return the entry of ``key``, or ``default``."""
+        if key in self:
+            return self[key]
+        return default
+
+    def keys(self) -> KeysView[str]:
+        """Return the registered source ids."""
         ensure_loaded()
-        return len(self._items)
+        return self._items.keys()
+
+    def values(self) -> ValuesView[T]:
+        """Return the entries."""
+        ensure_loaded()
+        return self._items.values()
+
+    def items(self) -> ItemsView[str, T]:
+        """Return the source ids with their entries."""
+        ensure_loaded()
+        return self._items.items()
 
 
 __all__ = ["SourceRegistry"]

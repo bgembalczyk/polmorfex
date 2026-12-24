@@ -3,7 +3,6 @@
 from polmorfex.core.io.arrow_tsv_options import ArrowTsvOptions
 from polmorfex.core.io.constants import (
     EMAIL,
-    PROJECT_SOURCE,
     SAMPLE_PREFIX,
 )
 from polmorfex.core.io.context_managers import (
@@ -49,7 +48,6 @@ from polmorfex.core.io.source_columns import SourceColumns
 
 __all__ = [
     "EMAIL",
-    "PROJECT_SOURCE",
     "SAMPLE_PREFIX",
     "ArrowTsvOptions",
     "AtomicStage",

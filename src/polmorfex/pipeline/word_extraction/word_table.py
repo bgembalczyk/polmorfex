@@ -41,7 +41,6 @@ class WordTable:
                 self.directory / "sample_words.tsv",
             ),
             names,
-            public_sources=0,
         )
 
     def write(

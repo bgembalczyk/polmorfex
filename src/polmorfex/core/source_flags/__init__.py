@@ -9,7 +9,6 @@ from polmorfex.core.source_flags.constants import (
     MASK_BY_NAME,
     MASKS,
     PUBLIC_LICENSES,
-    SOURCES,
     SPECS_BY_ID,
 )
 from polmorfex.core.source_flags.enums import Capability, SourceFlag
@@ -33,7 +32,6 @@ __all__ = [
     "MASKS",
     "MASK_BY_NAME",
     "PUBLIC_LICENSES",
-    "SOURCES",
     "SPECS_BY_ID",
     "Capability",
     "SourceFlag",
