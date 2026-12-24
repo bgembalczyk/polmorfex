@@ -461,14 +461,18 @@ def _variants(
 
 
 def uw_columns(part: str, columns: Sequence[str]) -> list[str]:
-    """Return the columns of a table after the cleanup."""
+    """Return the columns of a table after the cleanup.
+
+    The HTML stays in stage 00a; the tables keep what it said.
+    """
     redirect = part == UW_REDIRECTS_PART
     replaced = dict(_REDIRECT_COLUMNS) if redirect else {}
     replaced[TAGS] = (TAGS, *YEAR_COLUMNS.values())
     return [
         new
         for name in columns
-        if redirect or name not in _MOVED_COLUMNS
+        if not name.endswith(".html")
+        and (redirect or name not in _MOVED_COLUMNS)
         for new in replaced.get(name, (name,))
     ]
 
@@ -500,7 +504,6 @@ def _drop_notice(cells: dict[str, str]) -> None:
         return
     rest = _REWRITTEN.sub("", information).strip()
     cells[INFORMATION] = json_text(rest) if rest else ""
-    cells[INFORMATION.removesuffix(".text") + ".html"] = ""
 
 
 def _value(row: Mapping[str, str], column: str) -> str:
@@ -563,7 +566,6 @@ def uw_record_row(
             (ENTRY_LEVEL, *target.cells()) for target in targets
         )
         cells[BACKGROUND] = ""
-        cells[BACKGROUND.removesuffix(".text") + ".html"] = ""
     _add_variants_and_examples(row, index, tables)
     return cells, tables
 

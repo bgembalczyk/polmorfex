@@ -7,9 +7,7 @@ from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.form_cleanup import (
-    COMPANION_TABLES,
     DICTIONARY_COLUMNS,
-    CompanionTableSpec,
     DictionaryColumnSpec,
 )
 from polmorfex.pipeline.lifted_tables.constants import (
@@ -63,25 +61,6 @@ DICTIONARY_COLUMNS.register(
             element_wise=True,
             sort_element_ids=True,
             share_with_splits=True,
-        ),
-    ),
-)
-
-COMPANION_TABLES.register(
-    "obserwatorium_uw",
-    (
-        CompanionTableSpec(
-            table_name="html_fields",
-            column_suffix=".html",
-            long_field_column="field",
-            long_format_column="html",
-        ),
-        CompanionTableSpec(
-            table_name="redirects_html_fields",
-            column_suffix=".html",
-            table_part="redirects",
-            long_field_column="field",
-            long_format_column="html",
         ),
     ),
 )

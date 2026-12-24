@@ -405,14 +405,7 @@ def companion_summary(
     splits = split_ids or {}
     if writer is not None:
         entry = writer.summary(root)
-        if spec.long_field_column and spec.long_format_column:
-            raw_cols = [
-                spec.key_column,
-                spec.long_field_column,
-                spec.long_format_column,
-            ]
-            raw_json = [spec.long_format_column]
-        elif spec.long_format_column:
+        if spec.long_format_column:
             raw_cols = [spec.key_column, spec.long_format_column]
             raw_json = [
                 *(
@@ -443,8 +436,6 @@ def companion_summary(
             entry[SPLIT_ID_COLUMNS_KEY] = comp_split
     entry["key_column"] = spec.key_column
     entry["value_columns"] = list(value_columns)
-    if spec.long_field_column:
-        entry["long_field_column"] = spec.long_field_column
     if spec.long_format_column:
         entry["long_format_column"] = spec.long_format_column
     if spec.default_value:
@@ -1413,14 +1404,6 @@ class TableWriters:
             ):
                 continue
             wkey = (part, spec.table_name)
-            if spec.long_field_column and spec.long_format_column:
-                self._write_long_field_companion(
-                    stack,
-                    (part, active_target, spec, val_cols),
-                    (record_row, processed),
-                    sampling,
-                )
-                continue
             if spec.long_format_column:
                 val_col = val_cols[0]
                 raw_items = processed.get(val_col, "")
@@ -1448,43 +1431,6 @@ class TableWriters:
             }
             values = expand_row_values(comp_cols, comp_row, self.split_ids)
             self._write_row(writer, values, sampling)
-
-    def _write_long_field_companion(
-        self,
-        stack: ExitStack,
-        config: tuple[str, Path, CompanionTableSpec, tuple[str, ...]],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write non-empty cells as ``(key, field, value)`` rows."""
-        part, active_target, spec, val_cols = config
-        record_row, processed = record
-        wkey = (part, spec.table_name)
-        empty_vals = {"", spec.default_value}
-        row_key = (
-            str(record_row)
-            if spec.key_column in ROW_KEY_COLUMNS
-            else processed.get(spec.key_column, "")
-        )
-        comp_cols = [
-            spec.key_column,
-            spec.long_field_column,
-            spec.long_format_column,
-        ]
-        for col in val_cols:
-            cell = processed.get(col, "")
-            if cell in empty_vals:
-                continue
-            if wkey not in self.companion_writers:
-                target = active_target.with_name(
-                    f"{spec.table_name}{TSV_SUFFIX}"
-                )
-                self.companion_writers[wkey] = open_writer(
-                    stack, target, comp_cols
-                )
-            writer = self.companion_writers[wkey]
-            triple = (row_key, col, cell)
-            self._write_row(writer, triple, sampling)
 
     def _write_deferred(
         self,

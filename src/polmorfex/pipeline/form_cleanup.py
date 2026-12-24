@@ -235,7 +235,6 @@ class CompanionTableSpec:
     context_columns: tuple[str, ...] = ()
     default_value: str = ""
     always_record: bool = False
-    long_field_column: str = ""
     long_format_column: str = ""
 
 
@@ -307,27 +306,6 @@ def _iter_long_companion_file(
         yield current_row, {val_col: json_text(items)}
 
 
-def _iter_long_field_companion_file(
-    path: Path, key_col: str, field_col: str, val_col: str
-) -> Iterator[tuple[int, dict[str, str]]]:
-    """Stream grouped ``(row_num, {field_name: raw_val})`` entries."""
-    current_row: int | None = None
-    mapping: dict[str, str] = {}
-    for batch in read_tsv_batches_arrow(path, [key_col, field_col, val_col]):
-        keys = str_column(batch, key_col)
-        fields = str_column(batch, field_col)
-        vals = str_column(batch, val_col)
-        for key_s, field_s, val_s in zip(keys, fields, vals, strict=True):
-            row_num = int(key_s)
-            if current_row is not None and row_num != current_row:
-                yield current_row, mapping
-                mapping = {}
-            current_row = row_num
-            mapping[field_s] = val_s
-    if current_row is not None:
-        yield current_row, mapping
-
-
 def _load_keyed_companion(
     path: Path,
     key_col: str,
@@ -380,12 +358,7 @@ class CompanionMerger:
                         table_path, table_rel, str(rel_path)
                     )
                     long_col = str(meta.get("long_format_column", ""))
-                    field_col = str(meta.get("long_field_column", ""))
-                    if long_col and field_col:
-                        stream = _iter_long_field_companion_file(
-                            comp_path, key_col, field_col, long_col
-                        )
-                    elif long_col and len(val_cols) == 1:
+                    if long_col and len(val_cols) == 1:
                         stream = _iter_long_companion_file(
                             comp_path, key_col, long_col, val_cols[0]
                         )
