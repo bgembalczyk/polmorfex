@@ -106,7 +106,7 @@ class PartitionedRelations:
             deferred_polimorf_conflicts=conflicts.removed_polimorf,
             deferred_multi_lemma_infl=promotion.multi_lemma,
             removed_nkjp_conflicts=conflicts.removed_nkjp,
-            removed_participle_gerund_shortcuts=(promotion.removed_shortcuts),
+            removed_participle_gerund_shortcuts=promotion.removed_shortcuts,
         )
 
     def related_words(self) -> set[str]:

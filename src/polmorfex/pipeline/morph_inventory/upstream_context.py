@@ -155,7 +155,7 @@ class UpstreamContext:
         missing = (
             "missing_proper_inflection_row"
             if proper
-            else ("missing_inflection_row")
+            else "missing_inflection_row"
         )
 
         rows = require_order(

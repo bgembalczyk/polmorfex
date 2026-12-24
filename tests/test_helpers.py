@@ -395,10 +395,6 @@ def sources_write_manifest(
     return manifest_path
 
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-SOURCES_DIR = REPO_ROOT / "data" / "sources"
-
-
 DC = "{https://globalwordnet.github.io/schemas/dc/}"
 ENTRY: dict[str, Any] = {
     "tag": "LexicalEntry",

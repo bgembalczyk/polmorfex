@@ -95,7 +95,7 @@ def _kaikki_holder_links(
         for item in holder.get(name, []):
             if word := single_word(item.get("word", "")):
                 pair = (word, headword) if listed_first else (headword, word)
-                yield (*pair, relation)
+                yield *pair, relation
 
 
 def kaikki_links(

@@ -223,7 +223,7 @@ def _split_plain_parts(
                     f"{column}: {cell!r}"
                 )
                 raise ValueError(msg)
-        return (head, tail)
+        return head, tail
     match = spec.pattern.match(cell)
     if match is None:
         msg = f"Unexpected {column} format: {cell!r}"

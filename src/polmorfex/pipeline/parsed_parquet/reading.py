@@ -71,7 +71,7 @@ def decode_inflection(
         array.field("tag").to_pylist(),
         strict=True,
     ):
-        yield (cast("Inflection", (group, meta, tag)) if valid else None)
+        yield cast("Inflection", (group, meta, tag)) if valid else None
 
 
 def decode_nested(

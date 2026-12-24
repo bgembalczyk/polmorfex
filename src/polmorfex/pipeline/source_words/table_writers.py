@@ -1465,8 +1465,8 @@ class TableWriters:
     def _dict_key(part: str, spec: DictionaryColumnSpec) -> tuple[str, str]:
         """Return writer/ID map key for ``spec`` in ``part``."""
         if spec.share_with_splits:
-            return ("", spec.column)
-        return (part, spec.column)
+            return "", spec.column
+        return part, spec.column
 
     def _intern_dict_value(
         self,

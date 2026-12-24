@@ -312,7 +312,7 @@ def test_failed_download_leaves_no_file(
     """A corrupt or interrupted download never reaches the target."""
     write_external_manifest(tmp_path / "sources", "https://example.test/x")
 
-    def fake_download(url: str, destination: Path) -> None:
+    def fake_download(_url: str, destination: Path) -> None:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(b"bad")
         if error is not None:
@@ -334,7 +334,7 @@ def test_download_network_error_is_source_error(
     """Network failures surface as SourceError with a timeout set."""
     seen: list[float] = []
 
-    def fake_urlopen(request: Request, timeout: float) -> None:
+    def fake_urlopen(_request: Request, timeout: float) -> None:
         seen.append(timeout)
         raise TimeoutError
 

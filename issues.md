@@ -503,10 +503,21 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-284 — A5-10: drobne czyszczenie (metody statyczne, nieużywane parametry, nawiasy, redeklaracje)
 
-- [ ] `PyMethodMayBeStatic` (5): `table_writers.py` `_split_deferral` (l. ok. 595) i `_dict_key` (l. ok. 1475), `related_cleanup.py` `_row_sense_index` (l. ok. 284), `relation_tables/writer.py` `queued_inflections` (l. ok. 120) i `conflict_file` (l. ok. 148): jeśli metoda nie używa `self` i nie jest przesłaniana — `@staticmethod` (lub funkcja modułu); jeśli nadpisują ją podklasy lub jest częścią interfejsu — pominąć.
-- [ ] `PyUnusedParameter` (2): `tests/test_sources.py` l. 312 (`url`) i 334 (`request`) — usunąć parametr lub zmienić nazwę na `_url`/`_request`, jeśli podpis narzuca wywołujący.
-- [ ] `PyRedeclaration` (1): `tests/test_helpers.py` l. ok. 668 — `SOURCES_DIR` zdefiniowane dwukrotnie; usunąć pierwszą definicję.
-- [ ] `PyRedundantParentheses` (7): `parsed_parquet/reading.py` l. 74, `table_writers.py` l. 1480–1481, `relation_partition/partitioned_relations.py` l. 109, `readers/lexical/functions.py` l. 98, `morph_inventory/upstream_context.py` l. 158, `sense_id.py` l. 226 — usunąć zbędne nawiasy, o ile `ruff format` tego nie cofa.
+- [x] `PyMethodMayBeStatic` (5): `table_writers.py` `_split_deferral` (l. ok. 595) i `_dict_key` (l. ok. 1475), `related_cleanup.py` `_row_sense_index` (l. ok. 284), `relation_tables/writer.py` `queued_inflections` (l. ok. 120) i `conflict_file` (l. ok. 148): jeśli metoda nie używa `self` i nie jest przesłaniana — `@staticmethod` (lub funkcja modułu); jeśli nadpisują ją podklasy lub jest częścią interfejsu — pominąć.
+- [x] `PyUnusedParameter` (2): `tests/test_sources.py` l. 312 (`url`) i 334 (`request`) — usunąć parametr lub zmienić nazwę na `_url`/`_request`, jeśli podpis narzuca wywołujący.
+- [x] `PyRedeclaration` (1): `tests/test_helpers.py` l. ok. 668 — `SOURCES_DIR` zdefiniowane dwukrotnie; usunąć pierwszą definicję.
+- [x] `PyRedundantParentheses` (7): `parsed_parquet/reading.py` l. 74, `table_writers.py` l. 1480–1481, `relation_partition/partitioned_relations.py` l. 109, `readers/lexical/functions.py` l. 98, `morph_inventory/upstream_context.py` l. 158, `sense_id.py` l. 226 — usunąć zbędne nawiasy, o ile `ruff format` tego nie cofa.
+- Wykonanie (2026-12-24, REF-284b): krok a — wszystkie 5 metod miało już
+  `@staticmethod` w kodzie (tylko odhaczone); krok b — w
+  `tests/test_sources.py` parametry `fake_download`/`fake_urlopen`
+  przemianowane na `_url`/`_request` (podpisy narzuca wywołujący), w
+  `tests/test_helpers.py` usunięto pierwszą, nieużywaną parę
+  `REPO_ROOT`/`SOURCES_DIR` (druga definicja zostaje), w 7 miejscach
+  usunięto zbędne nawiasy (`upstream_context.py`, `parsed_parquet/reading.py`,
+  `partitioned_relations.py`, `sense_id.py`, `table_writers.py` ×2,
+  `readers/lexical/functions.py` — `yield *pair, relation`); `ruff format`
+  niczego nie cofnął, wynik programu bez zmian. Bramki zielone: ruff,
+  mypy --strict, lint-imports, pytest (558 passed).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
 
 ### REF-285 — A5-11: ujednolicenie nazw (zasłanianie) i dokumentacja funkcji zagnieżdżonych
