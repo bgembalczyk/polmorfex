@@ -435,6 +435,18 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/wiktionary_prefixes/sample_records_items.tsv:
+    path: deferred/wiktionary_prefixes/sample_records_items.tsv
+    storage: git
+    rows: 16
+    bytes: 1756
+    columns:
+    - record_row
+    - item
+    - value
+    - defer_reason
+    - defer_columns
+    - sources
   kaikki_enwiktionary/sample_declinable_forms.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
@@ -998,7 +1010,7 @@ tables:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 317
-    bytes: 44260
+    bytes: 43432
     columns:
     - prefix
     - variants
