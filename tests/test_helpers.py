@@ -542,9 +542,9 @@ FULL_TOKEN = {
 
 
 def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
-    """Run Stage 00b over several files of 8tags."""
+    """Run Stage 00b over several files of demo."""
     sources_dir = tmp_path / "sources"
-    write_manifest(sources_dir / "texts" / "8tags", list(files), "git")
+    write_manifest(sources_dir / "texts" / "demo", list(files), "git")
     write_files(tmp_path / "raw", files)
     result = export_source_words(
         SourceWordsOptions(
@@ -557,10 +557,10 @@ def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
 
 
 def write_files(root: Path, files: dict[str, list[str]]) -> None:
-    """Write a Stage 00a export of 8tags with several files."""
+    """Write a Stage 00a export of demo with several files."""
     tables = {}
     for name, columns in files.items():
-        path = root / "8tags" / name / "records.jsonl"
+        path = root / "demo" / name / "records.jsonl"
         path.parent.mkdir(parents=True)
         cells = {column: f"{name}-{column}" for column in columns}
         path.write_text(json.dumps(cells) + "\n", encoding="utf-8")
@@ -572,14 +572,14 @@ def write_files(root: Path, files: dict[str, list[str]]) -> None:
             }
         }
     (root / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"8tags": tables}}), encoding="utf-8"
+        dump_yaml({"tables": {"demo": tables}}), encoding="utf-8"
     )
 
 
 def export(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
     """Run Stage 00b over ``rows`` and return its output directory."""
     sources_dir = tmp_path / "sources"
-    write_manifest(sources_dir / "texts" / "8tags", ["train.jsonl"], "git")
+    write_manifest(sources_dir / "texts" / "demo", ["train.jsonl"], "git")
     raw = tmp_path / "raw"
     write_raw(raw, rows)
     result = export_source_words(
@@ -587,15 +587,15 @@ def export(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
             raw_dir=raw,
             sources_dir=sources_dir,
             output_dir=tmp_path / "words",
-            sources=("8tags",),
+            sources=("demo",),
         )
     )
     return result.summary_path.parent
 
 
 def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
-    """Write a Stage 00a export of the 8tags source."""
-    path = root / "8tags" / "records.jsonl"
+    """Write a Stage 00a export of the demo source."""
+    path = root / "demo" / "records.jsonl"
     path.parent.mkdir(parents=True)
     path.write_text(
         "".join(json.dumps(item) + "\n" for item in rows), encoding="utf-8"
@@ -604,7 +604,7 @@ def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
         dump_yaml(
             {
                 "tables": {
-                    "8tags": {
+                    "demo": {
                         "train.jsonl": {
                             "records": {
                                 "path": path.relative_to(root).as_posix(),

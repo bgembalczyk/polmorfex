@@ -1,9 +1,14 @@
 """Tests for the tabular copy of Stage 00a in Stage 00b."""
 
 import json
+from functools import partial
+from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
+import pytest
+
 from polmorfex.core.io import dump_yaml
+from polmorfex.core.source_flags import SPECS_BY_ID, SourceSpec
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
 )
@@ -16,6 +21,9 @@ from polmorfex.pipeline.word_extraction import (
     extract_words,
     read_raw_records,
 )
+from polmorfex.pipeline.word_extraction.native import token_words
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.registry import READERS_BY_ID
 from tests.test_helpers import (
     SENTENCE,
     export,
@@ -28,22 +36,34 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
+@pytest.fixture(autouse=True)
+def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Register a stand-in corpus of sentences in JSON cells."""
+    monkeypatch.setitem(SPECS_BY_ID, "demo", SourceSpec.of("demo"))
+    monkeypatch.setitem(
+        SOURCE_READERS,
+        "demo",
+        partial(token_words, field="sentence", json_cells=True),
+    )
+    monkeypatch.setitem(READERS_BY_ID, "demo", SimpleNamespace(files=()))
+
+
 def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
     """One row per record, with the cells exactly as 00a has them."""
     rows: list[dict[str, Any]] = [
-        {"label": 4, "sentence": SENTENCE, "dataset": "8tags"},
-        {"label": None, "sentence": "a\tb\n", "dataset": "8tags"},
-        {"dataset": "8tags"},
+        {"label": 4, "sentence": SENTENCE, "dataset": "demo"},
+        {"label": None, "sentence": "a\tb\n", "dataset": "demo"},
+        {"dataset": "demo"},
     ]
     directory = export(tmp_path, rows)
-    table = directory / "8tags" / "records.tsv"
+    table = directory / "demo" / "records.tsv"
     header, *lines = table.read_text(encoding="utf-8").splitlines()
     assert header.split("\t") == ["label", "sentence", "dataset"]
     assert len(lines) == len(rows)
     summary = load_yaml_mapping(
         (directory / "SUMMARY.yaml").read_text("utf-8")
     )
-    entry = summary["tables"]["8tags"]["train.jsonl"]["records"]
+    entry = summary["tables"]["demo"]["train.jsonl"]["records"]
     assert entry["rows"] == len(rows)
     assert entry["columns"] == ["label", "sentence", "dataset"]
     assert entry["json_columns"] == ["label", "sentence"]
@@ -54,7 +74,7 @@ def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
     }
     original = list(
         read_raw_records(
-            tmp_path / "raw" / "8tags" / "records.jsonl",
+            tmp_path / "raw" / "demo" / "records.jsonl",
             "train.jsonl",
             "records",
             raw_entry,
@@ -63,13 +83,13 @@ def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
     copied = list(read_raw_records(table, "train.jsonl", "records", entry))
     assert copied == original
     assert [row.cells["label"] for row in copied] == ["4", "null", ""]
-    assert (directory / "8tags" / "sample_records.tsv").is_file()
+    assert (directory / "demo" / "sample_records.tsv").is_file()
 
 
 def test_words_are_found_from_the_copied_table(tmp_path: Path) -> None:
     """Stage 00c extracts the tokens of the text with their spans."""
     directory = export(
-        tmp_path, [{"label": 4, "sentence": SENTENCE, "dataset": "8tags"}]
+        tmp_path, [{"label": 4, "sentence": SENTENCE, "dataset": "demo"}]
     )
     summary = load_yaml_mapping(
         (directory / "SUMMARY.yaml").read_text("utf-8")
@@ -77,7 +97,7 @@ def test_words_are_found_from_the_copied_table(tmp_path: Path) -> None:
     scratch = tmp_path / "scratch"
     scratch.mkdir()
     table = extract_words(
-        RawSource(directory, "8tags", summary["tables"]["8tags"]), scratch
+        RawSource(directory, "demo", summary["tables"]["demo"]), scratch
     )
     header, *lines = table.read_text(encoding="utf-8").splitlines()
     rows = [
@@ -106,12 +126,12 @@ def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
     directory = export_files(
         tmp_path, {"a.jsonl": columns, "b.jsonl": columns}
     )
-    assert sorted(path.name for path in (directory / "8tags").iterdir()) == [
+    assert sorted(path.name for path in (directory / "demo").iterdir()) == [
         "records.tsv",
         "sample_records.tsv",
     ]
     header, *lines = (
-        (directory / "8tags" / "records.tsv")
+        (directory / "demo" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
@@ -119,16 +139,16 @@ def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
     summary = load_yaml_mapping(
         (directory / "SUMMARY.yaml").read_text("utf-8")
     )
-    assert list(summary["tables"]["8tags"]) == ["8tags"]
-    table = summary["tables"]["8tags"]["8tags"]["records"]
+    assert list(summary["tables"]["demo"]) == ["demo"]
+    table = summary["tables"]["demo"]["demo"]["records"]
     assert table["rows"] == len(lines)
     assert table["columns"] == columns
     records = list(
-        read_raw_records(directory / table["path"], "8tags", "records", table)
+        read_raw_records(directory / table["path"], "demo", "records", table)
     )
     assert [(row.file, row.number) for row in records] == [
-        ("8tags", 1),
-        ("8tags", 2),
+        ("demo", 1),
+        ("demo", 2),
     ]
 
 
@@ -140,8 +160,8 @@ def test_files_with_different_columns_keep_their_own_tables(
         tmp_path,
         {"a.jsonl": ["sentence", "dataset"], "b.jsonl": ["text", "dataset"]},
     )
-    assert (directory / "8tags" / "a.jsonl" / "records.tsv").is_file()
-    assert (directory / "8tags" / "b.jsonl" / "records.tsv").is_file()
+    assert (directory / "demo" / "a.jsonl" / "records.tsv").is_file()
+    assert (directory / "demo" / "b.jsonl" / "records.tsv").is_file()
 
 
 def test_dropped_columns_are_not_in_the_tables() -> None:
