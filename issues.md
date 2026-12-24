@@ -1270,7 +1270,7 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `pipeline/__init__.py`, `runner/stage_tasks.py`,
   `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
   starych nazw) oraz testy: `source_modules/test_ccpl.py`,
-  `source_modules/test_korba.py`, `source_modules/test_nkjp1m.py`,
+  `source_modules/test_nkjp1m.py`,
   `source_modules/test_polish_wfn.py`, `test_golden.py`,
   `test_helpers.py`, `test_raw_sources.py`. Nie zostawiać aliasów
   starych nazw.
@@ -1979,8 +1979,8 @@ a przycinanie pojedynczego przedziału jest już metodą
   W `registry.py` ustawić `LIFTS = Lift.registry`. Nazwa `LIFTS` i jej
   eksport zostają, bo używają jej moduły źródeł.
 - Zaktualizować wywołania w `source_words/reshape.py` oraz
-  w `test_korba.py`, `test_kaikki_enwiktionary.py`
-  i `test_plwordnet.py` z `tests/source_modules/`.
+  w `test_kaikki_enwiktionary.py` i `test_plwordnet.py`
+  z `tests/source_modules/`.
 - Pole `Reshape.splitter` i typ `Splitter` zostają: pole wybiera funkcję
   podziału dla tabeli i używa go `source_words/functions.py`.
 - Zachować wybór ustawień tabeli po nazwie pliku bez rozszerzenia
@@ -2121,7 +2121,6 @@ a przycinanie pojedynczego przedziału jest już metodą
 
   | Stałe | Pakiet źródła |
   | --- | --- |
-  | `NKJP_NS`, `KORBA_ATTRIBUTES`, `KORBA_CHILDREN` | `korba` (nowy plik) |
   | `PLWN_SENSE_ATTRIBUTES`, `PLWN_RELATION_ATTRIBUTES` | `plwordnet` |
   | `OBSERVATORIUM_LABELS`, `OBSERVATORIUM_SENSE_LABELS`, `OBSERVATORIUM_DROPPED_LABELS`, `OBSERVATORIUM_SKIP` | `obserwatorium_uw` |
   | `UD_FEATURES` | `unisegments_metamorphosis` (nowy plik) |
@@ -2854,7 +2853,7 @@ Polecenia użytkownika 2026-12-24 dla modułów `pipeline/raw_sources/`:
   `tag_name` i `xml_data`, a w `json_export.py` tylko `json_records`.
   W `functions.py` zostaje `export_raw_sources`, więc po REF-316
   usunąć też ten plik.
-- [ ] Pakiety `ccpl`, `korba` i `plwordnet` rejestrują
+- [ ] Pakiety `ccpl` i `plwordnet` rejestrują
   `Tables.export_xml_zip` i `Tables.export_wordnet`, a
   `polish_wfn/raw_export.py` woła `tables.tabular(…)`.
 - `tables.py` zacznie importować `hooks.py`, więc `hooks.py` ma
@@ -2892,29 +2891,20 @@ Polecenia użytkownika 2026-12-24 dla modułów `pipeline/raw_sources/`:
 
 Polecenie użytkownika 2026-12-24:
 `relation_partition/partitioned_relations.py` nie powinien zależeć od
-źródeł. Dziś woła `split_korba_archaic` i `resolve_source_conflicts`
-z nazwami KORBA, NKJP1M, PoliMorf i SGJP, ma pola
+źródeł. Dziś woła `resolve_source_conflicts` z nazwami NKJP1M,
+PoliMorf i SGJP, ma pola
 `removed_nkjp_conflicts` i `deferred_polimorf_conflicts` oraz opis
 reguły NKJP1M.
 
 - [ ] Dodać `relation_partition/hooks.py`:
   - `ConflictRule(order, source, yields_to, name, removed_because)`
     i rejestr `CONFLICT_RULES`: para tylko ze źródła `source` przegrywa,
-    gdy słowo ma parę ze źródła z maski `yields_to`,
-  - rejestr `ARCHAIC_SPLITS`: funkcja źródła dzieląca pary na
-    współczesne i dawne; reguły konfliktów pomijają bity źródeł
-    z tego rejestru.
+    gdy słowo ma parę ze źródła z maski `yields_to`.
 - [ ] Zarejestrować reguły w pakietach źródeł:
-  - `korba` w `ARCHAIC_SPLITS`: `KorbaArchaicSplit.split`,
   - `nkjp1m`: `order=1`, ustępuje źródłom z `Capability.DICTIONARY`,
     z `removed_because`, czyli trafia do logu usuniętych,
   - `polimorf`: `order=2`, ustępuje SGJP, bez `removed_because`, czyli
     trafia do kolejki.
-- [ ] Przenieść `KorbaArchaicSplit` z
-  `relation_partition/named_tuples.py` do
-  `source_modules/korba/archaic_split.py`, a `split_korba_archaic`
-  zamienić na jego metodę klasową `split` (polecenie użytkownika
-  2026-12-24).
 - [ ] `resolve_source_conflicts` ma stosować reguły z rejestru.
   Usunąć `NON_DICT_SOURCES`; zastępuje je `Capability.DICTIONARY`.
 - [ ] W `PartitionedRelations` zastąpić oba pola przez
@@ -2946,8 +2936,7 @@ reguły NKJP1M.
 
 ### REF-360 — `relation_partition`: funkcje jako metody klas wyników
 
-Polecenie użytkownika 2026-12-24. Po REF-359, które przenosi
-`split_korba_archaic` do `KorbaArchaicSplit.split` w pakiecie `korba`.
+Polecenie użytkownika 2026-12-24. Po REF-359.
 
 - [ ] Zamienić funkcje z `relation_partition/functions.py`:
 
@@ -2985,8 +2974,7 @@ Polecenie użytkownika 2026-12-24. Po REF-359, które przenosi
   Ruff, `mypy --strict src tests`, `lint-imports` i 557 testów
   przeszły, 182 pliki z etapów 00b–04 były identyczne, a podział
   339 401 par (prawdziwych i z przemieszanymi maskami) identyczny,
-  razem z kolejnością. Po usunięciu rejestracji `korba` pary tylko
-  z KORBA zostają wśród aktywnych, bez błędu. `functions.py` skrócił
+  razem z kolejnością. `functions.py` skrócił
   się z 587 do 267 linii.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
@@ -3444,8 +3432,6 @@ Polecenia użytkownika 2026-12-24.
   `source_modules/_families/kaikki/extractor.py`, bo używają go oba
   źródła Kaikki. To rodzina, do której REF-353 przenosi adapter 00c.
   Katalog `_families/` jeszcze nie istnieje.
-- [ ] `KORBA_MORPHOLOGY` i `KORBA_SEGMENTATION` →
-  `source_modules/korba/constants.py` (ten sam nowy plik co w REF-344).
 - [ ] Usunąć eksporty przeniesionych nazw z
   `word_extraction/__init__.py`, bez aliasów.
 - Metody trafiają tam, gdzie jest `RawSource`: po REF-372 do
@@ -3474,8 +3460,8 @@ Polecenie użytkownika 2026-12-24 (`record_inflection_row` →
   przechodzi do wywołującego.
 - [ ] `core` nie importuje `pipeline`, więc `acc` typować protokołem
   `PairRecorder` obok klasy.
-- [ ] Zamiast krotek tworzyć `Inflection`: czytniki `nkjp1m`, `korba`
-  (czytnik i adapter) i `unisegments_metamorphosis`, `tab_reader.py`,
+- [ ] Zamiast krotek tworzyć `Inflection`: czytniki `nkjp1m`
+  i `unisegments_metamorphosis`, `tab_reader.py`,
   `decode_inflection` (`Inflection._make`, znika `cast`) oraz testy.
 - Koszt: utworzenie obiektu trwa 93–96 ns zamiast 14 ns, czyli ok. 0,8 s
   więcej na 10 mln wierszy z fleksją.
@@ -4224,17 +4210,17 @@ Katalog `tests/helpers/` jeszcze nie istnieje.
 
 Polecenie użytkownika 2026-12-24.
 
-Plik ma 2047 linii, żadnego testu i
-112 definicji na poziomie modułu.
+Plik ma 1912 linii, żadnego testu i
+105 definicji na poziomie modułu.
 
 - [ ] Rozłożyć go na moduły pakietu `tests/helpers/` i usunąć
   `tests/test_helpers.py`. Ciał funkcji i nazw nie zmieniać.
 
 - `constants.py`: `NKJP_COLUMNS`, `INFLECTIONS`, `RELATIONS`,
-  `REPO_ROOT`, `SOURCES_DIR`, `DC`, `ENTRY`, `SYNSET`, `KORBA_RECORD`,
+  `REPO_ROOT`, `SOURCES_DIR`, `DC`, `ENTRY`, `SYNSET`,
   `FULL_TOKEN`, `SENTENCE`, `TWO`, `CANARY_WORD`, `CANARY_BASE`,
-  `CANARY_CUT`, `NODES`, `ORIGIN`, `SOURCE`, `TOLERANCE`, `FILE`,
-  `LAYERS`, `EXPECTED_DEFAULT_OPTIONS`, `GOLDEN`, `EXPECTED_LCP`,
+  `CANARY_CUT`, `NODES`, `ORIGIN`, `SOURCE`, `TOLERANCE`,
+  `EXPECTED_DEFAULT_OPTIONS`, `GOLDEN`, `EXPECTED_LCP`,
   `EXPECTED_SAMPLE_ROWS`, `USAGE_ERROR`, `PRAET`, `AGLT`, `Token`,
   `JSON_COLUMNS`, `CASES`, `UNCHANGED`
 - `tables.py`: `write_tsv`, `write_test_tsv`, `read_tsv`, `read_jsonl`,
@@ -4260,7 +4246,6 @@ Plik ma 2047 linii, żadnego testu i
   `extract`, `write_ccpl`, `token_node`, `ccpl_merge_sentence`, `merge`,
   `ccpl_merge_forms`, `tok`, `ccpl_recovery_forms`
 - `nkjp.py`: `write_nkjp`, `export_nkjp`
-- `korba.py`: `row`, `ROWS`, `korba_cells`, `korba_export`
 - `cells.py`: `uw_cells`, `unisegments_cells`, `kaikki_cells`
 - `manual_segmentations.py`: `record`, `annotation`
 - `sampling.py`: `sample_words`, `sample_after`, `sample_words_sentence`
@@ -4273,9 +4258,8 @@ Plik ma 2047 linii, żadnego testu i
   `tests/golden.json`.
 - `REPO_ROOT` i `SOURCES_DIR` są dziś zdefiniowane dwa razy — zostawić po
   jednej definicji. `THREE` nie ma użytkowników — usunąć.
-- `ROWS` zostaje w `korba.py`, bo wywołuje `row`; w `constants.py`
-  powodowałoby cykl importów. Dla przydziału powyżej cykli nie ma
-  (sprawdzone na zależnościach nazw).
+- Dla przydziału powyżej cykli importów nie ma (sprawdzone na
+  zależnościach nazw).
 - Powiązane: REF-396 (ten sam pakiet), REF-357 (usuwa `sources`), REF-395.
   Inne zadania i punkty inspekcji PyCharm wskazują `test_helpers.py`
   i jego linie — po przeniesieniu szukać po nazwie. Zadanie wykonane

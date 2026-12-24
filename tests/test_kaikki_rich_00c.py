@@ -42,13 +42,14 @@ def test_kaikki_preserves_affixes_with_forms_and_metadata() -> None:
     assert entry.form == ""
     assert entry.pos == "suffix"
     assert entry.affix == "owy:suffix"
-    assert entry.affix_info is not None
-    assert entry.affix_info.name == "-owy"
-    assert entry.affix_info.kind == "suffix"
-    assert entry.affix_info.variants == ("-ewy",)
-    assert entry.affix_info.meaning_en == "forms relational adjectives"
-    assert entry.affix_info.examples == ("domowy",)
-    assert entry.affix_info.editions == ("en",)
+    affix_info = entry.affix_info
+    assert affix_info is not None
+    assert affix_info.name == "-owy"
+    assert affix_info.kind == "suffix"
+    assert affix_info.variants == ("-ewy",)
+    assert affix_info.meaning_en == "forms relational adjectives"
+    assert affix_info.examples == ("domowy",)
+    assert affix_info.editions == ("en",)
     assert entry.labels == ("Polish suffixes",)
     assert [a.form for a in entry.analyses] == ["-owy", "-ewy", "-owego"]
     assert any(

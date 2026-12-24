@@ -44,9 +44,10 @@ def test_nkjp_token_keeps_its_levels_place_and_spacing() -> None:
     (analysis,) = entry.analyses
     assert (analysis.pos, analysis.coarse_pos) == ("subst", "N")
     assert analysis.tag == "subst:pl:acc:n:pt"
-    assert entry.context is not None
-    assert (entry.context.sentence, entry.context.position) == (7, 2)
-    assert entry.context.no_space_before is True
+    context = entry.context
+    assert context is not None
+    assert (context.sentence, context.position) == (7, 2)
+    assert context.no_space_before is True
 
 
 def test_ccpl_token_keeps_every_analysis_with_its_tag() -> None:
@@ -69,8 +70,9 @@ def test_ccpl_token_keeps_every_analysis_with_its_tag() -> None:
         ("mamić", "fin:sg:ter"),
     ]
     assert entry.lemma == "mama"
-    assert entry.context is not None
-    assert entry.context.no_space_after is False
+    context = entry.context
+    assert context is not None
+    assert context.no_space_after is False
 
 
 def test_unisegments_keeps_features_upos_and_character_spans() -> None:
@@ -130,8 +132,9 @@ def test_kaikki_keeps_senses_templates_forms_and_phrases() -> None:
     assert head.senses[0].id == "pl-kot-1"
     assert head.senses[0].number == "1.1"
     assert head.senses[0].topics == ("zoology",)
-    assert head.etymology is not None
-    assert head.etymology.links == (Feature("kot", "kot#pl"),)
+    etymology = head.etymology
+    assert etymology is not None
+    assert etymology.links == (Feature("kot", "kot#pl"),)
     # The phrase is no entry of its own, but it is not lost.
     assert [a.form for a in head.analyses] == ["", "bardziej kot"]
     assert [entry.form for entry, _ in pairs] == ["kot", "kota", "kotek"]
@@ -180,8 +183,9 @@ def test_observatory_keeps_senses_labels_and_notes() -> None:
     (entry,) = uw_entries(data)
     assert entry.labels == ("Derywat prosty",)
     assert entry.fields == (Feature("Informacja słowotwórcza", "od fanfic"),)
-    assert entry.etymology is not None
-    assert entry.etymology.text == "ang."
+    etymology = entry.etymology
+    assert etymology is not None
+    assert etymology.text == "ang."
     assert entry.senses[0].glosses == ("opowiadanie",)
     assert entry.senses[0].qualifiers == ("pot.",)
 
@@ -223,8 +227,9 @@ def test_an_affix_without_examples_is_still_an_entry() -> None:
         "prefix",
     )
     assert entry.form == ""
-    assert entry.affix_info is not None
-    assert entry.affix_info.variants == ("an", "ar")
-    assert entry.affix_info.meaning_pl == ""
-    assert entry.affix_info.examples == ()
+    affix_info = entry.affix_info
+    assert affix_info is not None
+    assert affix_info.variants == ("an", "ar")
+    assert affix_info.meaning_pl == ""
+    assert affix_info.examples == ()
     assert origin["source_field"] == "prefix"
