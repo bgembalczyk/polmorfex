@@ -1189,9 +1189,10 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   bo dekorator obsługuje tylko argument `options`, bez `cls`.
 - Zachować wariant `preserve=lambda opts: bool(opts.sources)`
   dekoratora.
-- `tests/test_run_manifest.py` podmienia
-  `source_words.functions.export_source`; po przeniesieniu punktu
-  wejścia podmieniać tę nazwę w module `source_words/source_words.py`.
+- Użytkownik powtórzył to polecenie 2026-12-24. `export_source`
+  staje się metodą `RawSource` (REF-372), więc
+  `tests/test_run_manifest.py` ma po nim podmieniać
+  `RawSource.export_source`.
 - Zaktualizować eksporty `source_words/__init__.py` i
   `pipeline/__init__.py`, `runner/stage_tasks.py`,
   `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
@@ -3222,6 +3223,48 @@ Zasady:
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_token_rows.py` i `test_golden.py`.
+
+### REF-372 — `source_words/functions.py`: metody i kod źródeł w pakietach
+
+Polecenia użytkownika 2026-12-24.
+`export_source_words` → `SourceWords.export` jest w REF-317.
+
+- [ ] `table_rows`, `export_table`, `export_source` jako metody
+  `RawSource`. Przenieść przy tym klasę z `word_extraction/` do
+  `source_words/raw_source.py`: w starym miejscu import kodu etapu 00b
+  daje cykl (sprawdzone). Bez reeksportu; poprawić importy w
+  `parsed_sources`, `types.py`, ekstraktorach i testach.
+- [ ] Zamiast krotek zwracać klasy `SourceRow(key, row, context)`
+  (`table_rows` i wiersze CCPL) oraz
+  `ExportedSource(source, tables, rows, deferred)` (`export_source`),
+  w osobnych modułach. `export_table` nadal zwraca słownik tabel.
+- [ ] `_make_plwn_writer` → `make_plwn_writer`.
+- [ ] `_write_table_rows` → `TableWriters.write_rows`,
+  `_collect_table_summaries` → `TableWriters.collect_summaries`
+  (bez parametrów `root`, `public` i pisarza, które są polami klasy).
+- [ ] `_iter_ccpl_rows` → `iter_ccpl_rows` w
+  `source_modules/ccpl/rows.py`, `_attach_plwn_relation_types` →
+  `attach_plwn_relation_types` w
+  `source_modules/plwordnet/relation_types.py`. `pipeline` nie importuje
+  pakietów źródeł, więc dodać `source_words/hooks.py` z rejestrami
+  `ROW_ITERATORS` i `AFTER_EXPORT`, wypełnianymi przez oba pakiety.
+- [ ] Dopisać `source_words` do grupy `00c` w `CODE_GROUPS`, żeby
+  odcisk kodu etapu 00c obejmował `RawSource`.
+- [ ] Dodać test eksportu `relation_types.tsv` plWordNet (relacje
+  z atrybutami `dc:type`): dziś usunięcie tego kroku przechodzi
+  wszystkie testy.
+- Powiązane: REF-317, REF-370, REF-371 (`write_rows`
+  i `collect_summaries` zostają w koordynatorze). Zadanie wykonane
+  później ma uwzględnić wcześniejsze.
+- Prototyp całości z REF-317 (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  182 pliki były identyczne. Te dane nie obejmują CCPL ani plWordNet:
+  brak haka CCPL wykrywa `test_ccpl_cleanup.py`, a eksport plWordNet
+  porównano osobno i był identyczny.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_words.py`,
+  `test_ccpl_cleanup.py`, `test_run_manifest.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
