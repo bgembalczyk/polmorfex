@@ -699,7 +699,7 @@ def form_deferral_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormDeferralRule | None:
     """Return the form-deferral rule for ``source`` if columns exist."""
-    rule = FORM_DEFERRAL_RULES.get(source)
+    rule: FormDeferralRule | None = FORM_DEFERRAL_RULES.get(source)
     if rule is None:
         return None
     present = set(columns)
@@ -943,7 +943,7 @@ def forms_source_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormsSourceRule | None:
     """Return the derived ``forms.source`` rule if columns exist."""
-    rule = DERIVED_FORMS_SOURCE_RULES.get(source)
+    rule: FormsSourceRule | None = DERIVED_FORMS_SOURCE_RULES.get(source)
     if rule is None:
         return None
     required = {
@@ -1176,7 +1176,9 @@ def forms_sense_index_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormsSenseIndexRule | None:
     """Return the derived ``forms.sense_index`` rule if present."""
-    rule = DERIVED_FORMS_SENSE_INDEX_RULES.get(source)
+    rule: FormsSenseIndexRule | None = DERIVED_FORMS_SENSE_INDEX_RULES.get(
+        source
+    )
     if rule is None:
         return None
     required = {rule.target_column, rule.source_column, rule.forms_column}
