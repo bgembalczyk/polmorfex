@@ -29,12 +29,25 @@ WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
 
 
 @dataclass(frozen=True, slots=True)
+class CellCorrection:
+    """An explicit fix of one cell, and where the new value is from."""
+
+    key: str
+    column: str
+    old: str
+    new: str
+    source: str
+
+
+@dataclass(frozen=True, slots=True)
 class TextCleanupSpec:
     """Declarative text normalization rules for one Stage 00b source."""
 
     placeholder: str = ""
     placeholder_columns: tuple[str, ...] = ()
     leading_ellipsis_columns: tuple[str, ...] = ()
+    correction_key: str = ""
+    corrections: tuple[CellCorrection, ...] = ()
     strip_zero_width: bool = False
     normalize_newlines: bool = False
     strip_plain_columns: tuple[str, ...] = ()
@@ -53,6 +66,7 @@ class TextCleanupStats:
     """Accumulated counters for Stage 00b text normalization."""
 
     placeholders_cleared: int = 0
+    corrections_applied: int = 0
     leading_ellipsis_stripped: int = 0
     zero_width_cleaned_cells: int = 0
     newlines_normalized_cells: int = 0
@@ -62,6 +76,7 @@ class TextCleanupStats:
     def merge(self, other: TextCleanupStats) -> None:
         """Add counters from ``other`` into ``self``."""
         self.placeholders_cleared += other.placeholders_cleared
+        self.corrections_applied += other.corrections_applied
         self.leading_ellipsis_stripped += other.leading_ellipsis_stripped
         self.zero_width_cleaned_cells += other.zero_width_cleaned_cells
         self.newlines_normalized_cells += other.newlines_normalized_cells
@@ -87,6 +102,8 @@ class TextCleanupStats:
                 "replaced_cells": self.placeholders_cleared,
             }
         entry: dict[str, Any] = {}
+        if self.corrections_applied:
+            entry["corrections_applied"] = self.corrections_applied
         if self.leading_ellipsis_stripped:
             entry["leading_ellipsis_stripped"] = self.leading_ellipsis_stripped
         if self.zero_width_cleaned_cells:
@@ -233,6 +250,28 @@ def _apply_strip_cleanup(
             )
 
 
+def _apply_corrections(
+    updated: dict[str, str],
+    spec: TextCleanupSpec,
+    part_cols: set[str],
+    stats: TextCleanupStats,
+) -> None:
+    """Fix the listed cells; fail if a cell is not the expected one."""
+    key = updated.get(spec.correction_key, "")
+    for fix in spec.corrections:
+        if fix.key != key or fix.column not in part_cols:
+            continue
+        val = updated.get(fix.column, "")
+        if val != fix.old:
+            msg = (
+                f"Correction of {fix.column!r} for {key!r} expects "
+                f"{fix.old!r}, got {val!r}"
+            )
+            raise ValueError(msg)
+        updated[fix.column] = fix.new
+        stats.corrections_applied += 1
+
+
 def clean_text_row(
     row: Mapping[str, str],
     spec: TextCleanupSpec | None,
@@ -245,6 +284,7 @@ def clean_text_row(
     if spec is None:
         return dict(row), stats
     updated = dict(row)
+    _apply_corrections(updated, spec, part_cols, stats)
     for col in spec.leading_ellipsis_columns:
         if col not in part_cols:
             continue

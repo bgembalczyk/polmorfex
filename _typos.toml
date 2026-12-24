@@ -11,8 +11,9 @@ extend-exclude = [
 ]
 
 [default]
-# SPDX ids of Creative Commons licences are not words.
-extend-ignore-re = ["spdx: CC-[A-Za-z0-9.-]+"]
+# SPDX ids of Creative Commons licences are not words. The Latin suffix
+# is quoted from a damaged source cell.
+extend-ignore-re = ["spdx: CC-[A-Za-z0-9.-]+", "łac -alis -ālis"]
 
 [default.extend-words]
 Nowe = "Nowe"

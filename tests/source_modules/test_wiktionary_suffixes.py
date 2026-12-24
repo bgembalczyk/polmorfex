@@ -2,6 +2,12 @@
 
 from typing import TYPE_CHECKING
 
+import pytest
+
+from polmorfex.pipeline.text_cleanup import (
+    TEXT_CLEANUP_SPECS,
+    clean_text_row,
+)
 from polmorfex.readers import Entry
 from tests.test_helpers import read
 
@@ -17,3 +23,16 @@ def test_suffix_examples_name_their_suffix(tmp_path: Path) -> None:
         "suffix\tkind\texamples\nka\tsuffix\tkotka\nach\tsuffix_form\t-\n",
     )
     assert entries == [Entry("kotka", affix="ka:suffix")]
+
+
+def test_correction_replaces_only_the_expected_cell() -> None:
+    """A listed cell is fixed; another old value stops the export."""
+    spec = TEXT_CLEANUP_SPECS["wiktionary_suffixes"]
+    cols = {"suffix", "meaning_en"}
+    row, stats = clean_text_row(
+        {"suffix": "iec", "meaning_en": ""}, spec, cols
+    )
+    assert row["meaning_en"] == "alternative form of -ec"
+    assert stats.corrections_applied == 1
+    with pytest.raises(ValueError, match="'iec' expects '', got 'new'"):
+        clean_text_row({"suffix": "iec", "meaning_en": "new"}, spec, cols)
