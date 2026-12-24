@@ -10,7 +10,6 @@ from polmorfex.pipeline.constants import (
     TOKEN_RECORD_COLUMN,
     TOKEN_ROWS_SUMMARY_KEY,
 )
-from polmorfex.pipeline.token_rows.functions import refuse
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -76,7 +75,11 @@ class TokenRows:
         }
         sizes = {len(values) for values in lists.values()}
         if len(sizes) != 1:
-            refuse(f"tokens of unequal numbers in sentence {number}")
+            msg = (
+                "Row cannot be written as token rows: "
+                f"tokens of unequal numbers in sentence {number}"
+            )
+            raise ValueError(msg)
         size = sizes.pop()
         marked = {
             name: self.marked(cells, name, size)
@@ -125,7 +128,11 @@ class TokenRows:
             return []
         values = json.loads(cells[name])
         if not isinstance(values, list) or not values:
-            refuse(f"{name} is not a list with elements")
+            msg = (
+                "Row cannot be written as token rows: "
+                f"{name} is not a list with elements"
+            )
+            raise ValueError(msg)
         return values
 
     @classmethod
@@ -138,5 +145,9 @@ class TokenRows:
             type(number) is not int or not 0 <= number < size
             for number in found
         ):
-            refuse(f"{name} marks a token twice or outside the sentence")
+            msg = (
+                "Row cannot be written as token rows: "
+                f"{name} marks a token twice or outside the sentence"
+            )
+            raise ValueError(msg)
         return set(found)

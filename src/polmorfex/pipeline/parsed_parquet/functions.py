@@ -1,6 +1,5 @@
 """Writing normalized records to Parquet files."""
 
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from functools import partial
 from itertools import batched
@@ -22,7 +21,7 @@ from polmorfex.pipeline.parsed_parquet.constants import (
 from polmorfex.pipeline.parsed_parquet.named_tuples import Written
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator, Sequence
+    from collections.abc import Iterable, Sequence
     from pathlib import Path
 
     from polmorfex.pipeline.types import Normalized
@@ -65,8 +64,6 @@ def write_parquet(
     path: Path,
     source: str,
     items: Iterable[Normalized],
-    *,
-    threaded: bool = False,
 ) -> Written:
     """Write normalized records in ordered, bounded row groups.
 
@@ -83,15 +80,7 @@ def write_parquet(
             writer = stack.enter_context(
                 pq.ParquetWriter(full, SCHEMA, compression="zstd")
             )
-            tables = (
-                encode_batches(
-                    batches,
-                    stack.enter_context(ThreadPoolExecutor(max_workers=1)),
-                )
-                if threaded
-                else map(arrow_table, batches)
-            )
-            for table in tables:
+            for table in map(arrow_table, batches):
                 writer.write_table(table)
                 count += table.num_rows
                 used.update(
@@ -116,13 +105,6 @@ def keep_columns(source: Path, target: Path, columns: Sequence[str]) -> None:
         for group in range(table.num_row_groups):
             rows = table.read_row_group(group, columns=list(columns))
             writer.write_table(rows.cast(schema))
-
-
-def encode_batches(
-    batches: Iterable[Sequence[tuple[object, ...]]], pool: ThreadPoolExecutor
-) -> Iterator[pa.Table]:
-    """Overlap bounded Arrow encoding and ordered Parquet writes."""
-    yield from pool.map(arrow_table, batches, buffersize=2)
 
 
 def arrow_table(rows: Sequence[tuple[object, ...]]) -> pa.Table:

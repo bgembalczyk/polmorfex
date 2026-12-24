@@ -82,7 +82,6 @@ from polmorfex.pipeline.singleton_lists import (
     cell_has_non_null,
     cell_has_value,
     collapse_uniform_cell,
-    expand_uniform_cells,
     fill_json_shape,
     missing_required_hits,
     rewrap_cell,
@@ -2158,8 +2157,8 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     assert inf_words == [("kota", "word"), ("kot", "senses.form_of")]
 
 
-def test_collapse_and_expand_uniform_lists() -> None:
-    """Uniform lists collapse to a scalar and expand via a sibling."""
+def test_collapse_uniform_lists() -> None:
+    """Uniform lists collapse to a scalar."""
     assert collapse_uniform_cell('["declension","declension"]') == (
         '"declension"'
     )
@@ -2169,18 +2168,6 @@ def test_collapse_and_expand_uniform_lists() -> None:
     )
     assert collapse_uniform_cell("[]") == "[]"
     assert collapse_uniform_cell("") == ""
-    expanded = expand_uniform_cells(
-        {"forms.form": '["a","b"]', "forms.source": '"declension"'},
-        ("forms.source",),
-        {"forms": ("form", "source")},
-    )
-    assert expanded["forms.source"] == '["declension","declension"]'
-    mixed = expand_uniform_cells(
-        {"forms.form": '["a","b"]', "forms.source": '["declension",null]'},
-        ("forms.source",),
-        {"forms": ("form", "source")},
-    )
-    assert mixed["forms.source"] == '["declension",null]'
 
 
 def test_stage00b_kaikki_en_collapses_uniform_forms_source(

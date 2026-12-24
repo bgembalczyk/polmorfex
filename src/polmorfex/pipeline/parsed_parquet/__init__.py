@@ -1,7 +1,6 @@
 """Columnar storage for normalized source records."""
 
 from polmorfex.pipeline.parsed_parquet.constants import (
-    EMPTY_ENTRY,
     ENTRY_COLUMNS,
     FIELD_TYPES,
     HINTS,
@@ -11,7 +10,6 @@ from polmorfex.pipeline.parsed_parquet.constants import (
     NESTED,
     PARQUET_FILENAME,
     PROVENANCE,
-    READ_BATCH_SIZE,
     REQUIRED,
     ROW_GROUP_SIZE,
     SCHEMA,
@@ -19,29 +17,15 @@ from polmorfex.pipeline.parsed_parquet.constants import (
 from polmorfex.pipeline.parsed_parquet.functions import (
     COMPUTE,
     arrow_table,
-    encode_batches,
     has_values,
     keep_columns,
     parquet_row,
     write_parquet,
 )
 from polmorfex.pipeline.parsed_parquet.named_tuples import Written
-from polmorfex.pipeline.parsed_parquet.reading import (
-    batch_entries,
-    check_schema,
-    decode_inflection,
-    decode_links,
-    decode_nested,
-    grouped_values,
-    parquet_ranges,
-    parquet_readers,
-    read_parquet,
-    read_parquet_batches,
-)
 
 __all__ = [
     "COMPUTE",
-    "EMPTY_ENTRY",
     "ENTRY_COLUMNS",
     "FIELD_TYPES",
     "HINTS",
@@ -51,25 +35,13 @@ __all__ = [
     "NESTED",
     "PARQUET_FILENAME",
     "PROVENANCE",
-    "READ_BATCH_SIZE",
     "REQUIRED",
     "ROW_GROUP_SIZE",
     "SCHEMA",
     "Written",
     "arrow_table",
-    "batch_entries",
-    "check_schema",
-    "decode_inflection",
-    "decode_links",
-    "decode_nested",
-    "encode_batches",
-    "grouped_values",
     "has_values",
     "keep_columns",
-    "parquet_ranges",
-    "parquet_readers",
     "parquet_row",
-    "read_parquet",
-    "read_parquet_batches",
     "write_parquet",
 ]

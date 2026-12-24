@@ -1,10 +1,13 @@
 """Helpers for building and checking test fixtures."""
 
 import shutil
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, get_args, get_origin, get_type_hints
+
+import pyarrow.parquet as pq
 
 from polmorfex.cli import app
 from polmorfex.core.io import load_yaml
+from polmorfex.pipeline.nested_columns import is_record, unwrapped
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
@@ -35,7 +38,6 @@ from polmorfex.core.io import (
     SampledTsvWriter,
     dump_yaml,
 )
-from polmorfex.core.io.functions import open_tsv
 from polmorfex.pipeline.runner import PipelineOptions
 from polmorfex.readers.base.entry import (
     Analysis,
@@ -47,7 +49,7 @@ from polmorfex.readers.base.entry import (
     Sense,
 )
 from polmorfex.source_modules.ccpl.table import TOKEN_ROWS, Found, split_record
-from polmorfex.sources import find_manifest
+from polmorfex.sources import load_manifest
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -55,9 +57,8 @@ if TYPE_CHECKING:
 
 def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
     """Write a header and tab-separated rows."""
-    with ExitStack() as stack:
-        out = open_tsv(stack, path, columns)
-        out.writelines(f"{line}\n" for line in rows)
+    lines = ("\t".join(columns), *rows)
+    path.write_text("".join(f"{line}\n" for line in lines), "utf-8")
 
 
 NKJP_COLUMNS = ["cposes", "lemmas", "nps", "poses", "tags", "tokens"]
@@ -1075,9 +1076,47 @@ def staged(
 
 def read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
     """Read the entries of ``source_id`` from the given ``contents``."""
-    files = find_manifest(SOURCES_DIR, source_id).files
+    (manifest,) = SOURCES_DIR.glob(f"*/{source_id}/SOURCE.yaml")
+    files = load_manifest(manifest).files
     paths = []
     for item, content in zip(files, contents, strict=True):
         paths.append(tmp_path / item.path)
         paths[-1].write_text(content, encoding="utf-8")
     return staged(source_id, paths, tmp_path)
+
+
+def decoded(kind: object, value: object) -> object:
+    """Rebuild a value of ``kind`` from what Arrow gives back."""
+    base, optional = unwrapped(kind)
+    if value is None:
+        return None if optional else ()
+    if get_origin(base) is tuple:
+        item = get_args(base)[0]
+        return tuple(decoded(item, v) for v in cast("list[object]", value))
+    if is_record(base):
+        hints = get_type_hints(base)
+        data = cast("dict[str, object]", value)
+        return base(
+            **{
+                name: decoded(hint, data[name])
+                for name, hint in hints.items()
+                if data.get(name) is not None
+            }
+        )
+    return value
+
+
+def read_entries(path: Path) -> list[Entry]:
+    """Return the entries of ``path``, absent columns as defaults."""
+    entries = []
+    for row in pq.read_table(path).to_pylist():
+        # ``links`` and ``inflection`` are stored as structs of names.
+        if "links" in row:
+            row["links"] = tuple(
+                tuple(link.values()) for link in row["links"] or ()
+            )
+        if meta := row.get("inflection"):
+            lemmas = tuple(meta["lemmas"])
+            row["inflection"] = (lemmas, meta["meta"], meta["tag"])
+        entries.append(cast("Entry", decoded(Entry, row)))
+    return entries

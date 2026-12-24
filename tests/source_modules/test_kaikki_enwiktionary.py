@@ -20,85 +20,8 @@ if TYPE_CHECKING:
 
 from typing import TYPE_CHECKING
 
-from polmorfex.readers import Entry
-from polmorfex.readers.lexical import EN_LISTS, kaikki_entry
-
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
-    """A diminutive is no inflection; etymology gives the formants.
-
-    Rows with ``etymology_templates.args.4`` are deferred in Stage 00b,
-    so this tests the parser alone.
-    """
-    data = {
-        "word": "słownik",
-        "pos": "noun",
-        "etymology_templates": [
-            {
-                "name": "ety",
-                "args": {
-                    "1": "pl",
-                    "2": ":af",
-                    "3": "słowo",
-                    "4": "-nik<i:1>",
-                },
-            },
-            {"name": "bor", "args": {"1": "pl", "2": "de", "3": "Wort"}},
-            {"name": "af", "args": {"1": "sla-pro", "2": "a", "3": "-b"}},
-        ],
-        "forms": [
-            {"form": "słownika", "source": "declension"},
-            {"form": "słowniczek", "tags": ["diminutive"]},
-        ],
-    }
-    flat = Entry._fields.index("homonym") + 1
-    assert [entry[:flat] for entry in kaikki_entry(data, None, EN_LISTS)] == [
-        entry[:flat]
-        for entry in (
-            Entry(
-                "słownik",
-                "słownik",
-                "N",
-                affix="nik:suffix",
-                formation="słowo+-nik",
-                origin="de",
-            ),
-            Entry("słownika", "słownik", "N"),
-            Entry("słowniczek", qualifiers="zdrobn."),
-        )
-    ]
-
-
-def test_english_kaikki_links_derivatives_and_variants() -> None:
-    """Word lists of entry and senses name derivation and variants.
-
-    Rows with ``derived``, ``related`` or ``senses.alt_of`` are
-    deferred in Stage 00b, so this tests the parser alone.
-    """
-    data = {
-        "word": "kot",
-        "pos": "noun",
-        "senses": [{"alt_of": [{"word": "kotek"}]}],
-        "derived": [{"word": "kotka"}],
-    }
-    entries = list(kaikki_entry(data, None, EN_LISTS))
-    assert [
-        (entry.form, entry.lemma, entry.pos, entry.links) for entry in entries
-    ] == [
-        (
-            "kot",
-            "kot",
-            "N",
-            (
-                ("kotka", "kot", "derivation"),
-                ("kot", "kotek", "variant"),
-            ),
-        ),
-        ("kotka", "", "", ()),
-    ]
 
 
 def test_jsonl_records_preserve_null_and_missing_cells(tmp_path: Path) -> None:

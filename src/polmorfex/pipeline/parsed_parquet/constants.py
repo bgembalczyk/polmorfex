@@ -19,7 +19,6 @@ REQUIRED = (
     *PROVENANCE,
 )
 ROW_GROUP_SIZE = 65_536
-READ_BATCH_SIZE = 16_384
 LINK = pa.struct(
     [
         pa.field(name, pa.string(), nullable=False)
@@ -91,10 +90,8 @@ SCHEMA = pa.schema(
         for name in (*ENTRY_COLUMNS, *KEY_COLUMNS, "sources", *PROVENANCE)
     ]
 )
-EMPTY_ENTRY = Entry("")
 
 __all__ = [
-    "EMPTY_ENTRY",
     "ENTRY_COLUMNS",
     "FIELD_TYPES",
     "HINTS",
@@ -104,7 +101,6 @@ __all__ = [
     "NESTED",
     "PARQUET_FILENAME",
     "PROVENANCE",
-    "READ_BATCH_SIZE",
     "REQUIRED",
     "ROW_GROUP_SIZE",
     "SCHEMA",

@@ -86,8 +86,7 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   `deferred/` i bezstratnie odtwarza obiekty z `unwrapped_objects`
   oraz listy z `unwrapped_lists`.
 
-Źródła wyłączone domyślnie (`DISABLED_BY_DEFAULT`) nie mają tabel w 00b,
-dopóki nie wskaże się ich w `--config`.
+Źródła wyłączone domyślnie (`DISABLED_BY_DEFAULT`) nie mają tabel w 00b.
 
 ## Słowniki fleksyjne
 

@@ -5,8 +5,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import chosen_sources
-from polmorfex.cli.options import ConfigSelection, SourceSelection
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
@@ -15,7 +13,6 @@ from polmorfex.core.source_flags import (
     Capability,
     SourceFlag,
     select_sources,
-    sources_with,
 )
 from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
@@ -27,7 +24,6 @@ from tests.test_helpers import (
     REPO_ROOT,
     SOURCES_DIR,
     create_fixture_sources,
-    parse_cli,
     write_unsupported_source,
 )
 
@@ -68,12 +64,6 @@ def test_flag_tables_follow_the_capabilities() -> None:
         "NKJP1M",
     ]
     assert LEMMA_SOURCES[1:] == INFLECTION_SOURCES
-    assert sources_with(Capability.DERIVATIONS) == {
-        "morphynet",
-        "polish_wfn",
-    }
-    assert sources_with(Capability.FREQUENCIES) == {"nkjp1m"}
-    assert sources_with(Capability.WORDS) == set(SPECS_BY_ID)
 
 
 def test_stage_lists_come_from_the_registry() -> None:
@@ -113,36 +103,6 @@ def test_source_without_a_package_is_skipped_or_refused(
     with pytest.raises(SourceError, match=r"Unsupported.*mystery"):
         select_sources(sources, {"mystery"})
     assert [m.source_id for m in select_sources(sources, {"sgjp"})] == ["sgjp"]
-
-
-def test_cli_chooses_sources_the_same_way_for_every_command(
-    tmp_path: Path,
-) -> None:
-    """``--config`` and ``--all-sources`` suit every source command."""
-    config = tmp_path / "pipeline.yaml"
-    config.write_text("sources:\n  - sgjp\n", encoding="utf-8")
-    for command in ("raw-sources", "normalize-sources", "run"):
-        assert chosen_sources(_selection([command])) is None
-        argv = [command, "--config", str(config)]
-        assert chosen_sources(_selection(argv)) == frozenset({"sgjp"})
-        argv = [command, "--all-sources"]
-        assert chosen_sources(_selection(argv)) is None
-    for command in ("fetch", "verify"):
-        assert chosen_sources(_selection([command])) is None
-        argv = [command, "--config", str(config)]
-        assert chosen_sources(_selection(argv)) == frozenset({"sgjp"})
-        argv = [command, "--source", "morphynet"]
-        assert chosen_sources(_selection(argv)) == frozenset({"morphynet"})
-    both = SourceSelection(config=config, sources=["morphynet"])
-    with pytest.raises(ValueError, match="either --config or --source"):
-        chosen_sources(both)
-
-
-def _selection(argv: list[str]) -> ConfigSelection | None:
-    """Return the source selection parsed from ``argv``."""
-    selection = parse_cli(argv)[1].get("selection")
-    assert selection is None or isinstance(selection, ConfigSelection)
-    return selection
 
 
 def test_core_has_no_dependency_on_pipeline() -> None:

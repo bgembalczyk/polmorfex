@@ -16,11 +16,6 @@ from polmorfex.core.source_registry import (
     SourceRegistry,
 )
 from polmorfex.pipeline.sense_coverage import covers, decode_sense
-from polmorfex.pipeline.sense_id import (
-    SPLIT_ID_COLUMNS_KEY,
-    key_read_columns,
-    key_values_from_batch,
-)
 from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
 
 if TYPE_CHECKING:
@@ -276,21 +271,6 @@ def companion_tables_for(
     return tuple(result)
 
 
-def _iter_companion_file(
-    path: Path, key_col: str, val_cols: tuple[str, ...]
-) -> Iterator[tuple[int, dict[str, str]]]:
-    """Stream ``(record_row, values)`` pairs from a companion TSV."""
-    names = [key_col, *val_cols]
-    for batch in read_tsv_batches_arrow(path, names):
-        keys = str_column(batch, key_col)
-        cols = [str_column(batch, col) for col in val_cols]
-        for idx, key in enumerate(keys):
-            yield (
-                int(key),
-                {col: cols[c_i][idx] for c_i, col in enumerate(val_cols)},
-            )
-
-
 def _iter_long_companion_file(
     path: Path, key_col: str, long_col: str, val_col: str
 ) -> Iterator[tuple[int, dict[str, str]]]:
@@ -311,30 +291,11 @@ def _iter_long_companion_file(
         yield current_row, {val_col: json_text(items)}
 
 
-def _load_keyed_companion(
-    path: Path,
-    key_col: str,
-    val_cols: tuple[str, ...],
-    key_meta: Mapping[str, Any] | None = None,
-) -> dict[str, dict[str, str]]:
-    """Load a sparse key-indexed companion TSV into a lookup dict."""
-    names = [*key_read_columns(key_col, key_meta), *val_cols]
-    lookup: dict[str, dict[str, str]] = {}
-    for batch in read_tsv_batches_arrow(path, names):
-        keys = key_values_from_batch(batch, key_col, key_meta)
-        cols = [str_column(batch, col) for col in val_cols]
-        for idx, key in enumerate(keys):
-            lookup[key] = {
-                col: cols[c_i][idx] for c_i, col in enumerate(val_cols)
-            }
-    return lookup
-
-
 class CompanionMerger:
-    """Join row-streamed or key-indexed companion TSVs onto rows."""
+    """Join row-streamed companion TSVs onto rows."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Open streaming iterators and load keyed companion tables."""
+        """Open the streaming iterators of the companion tables."""
         self._streams: list[
             tuple[
                 tuple[str, ...],
@@ -342,9 +303,6 @@ class CompanionMerger:
                 Iterator[tuple[int, dict[str, str]]],
                 tuple[int, dict[str, str]] | None,
             ]
-        ] = []
-        self._keyed: list[
-            tuple[str, tuple[str, ...], str, dict[str, dict[str, str]]]
         ] = []
         raw_tables: Mapping[str, Mapping[str, Any]] = summary.get(
             COMPANION_TABLES_KEY, {}
@@ -357,44 +315,29 @@ class CompanionMerger:
             val_cols = tuple(str(c) for c in meta["value_columns"])
             default_val = str(meta.get("default_value", ""))
             rel_path = meta.get("path")
-            if key_col in ROW_KEY_COLUMNS:
-                if rel_path:
-                    comp_path = resolve_dictionary_path(
-                        table_path, table_rel, str(rel_path)
-                    )
-                    long_col = str(meta.get("long_format_column", ""))
-                    if long_col and len(val_cols) == 1:
-                        stream = _iter_long_companion_file(
-                            comp_path, key_col, long_col, val_cols[0]
-                        )
-                    else:
-                        stream = _iter_companion_file(
-                            comp_path, key_col, val_cols
-                        )
-                    head = next(stream, None)
-                else:
-                    stream = iter(())
-                    head = None
-                self._streams.append((val_cols, default_val, stream, head))
+            long_col = str(meta.get("long_format_column", ""))
+            if key_col not in ROW_KEY_COLUMNS or (
+                rel_path and not (long_col and len(val_cols) == 1)
+            ):
+                msg = f"Unsupported companion table of {key_col!r}"
+                raise ValueError(msg)
+            if rel_path:
+                comp_path = resolve_dictionary_path(
+                    table_path, table_rel, str(rel_path)
+                )
+                stream = _iter_long_companion_file(
+                    comp_path, key_col, long_col, val_cols[0]
+                )
+                head = next(stream, None)
             else:
-                lookup: dict[str, dict[str, str]] = {}
-                if rel_path:
-                    comp_path = resolve_dictionary_path(
-                        table_path, table_rel, str(rel_path)
-                    )
-                    key_meta = cast(
-                        "Mapping[str, Any] | None",
-                        meta.get(SPLIT_ID_COLUMNS_KEY, {}).get(key_col),
-                    )
-                    lookup = _load_keyed_companion(
-                        comp_path, key_col, val_cols, key_meta
-                    )
-                self._keyed.append((key_col, val_cols, default_val, lookup))
+                stream = iter(())
+                head = None
+            self._streams.append((val_cols, default_val, stream, head))
 
     @property
     def active(self) -> bool:
         """Return whether at least one companion table is attached."""
-        return bool(self._streams or self._keyed)
+        return bool(self._streams)
 
     def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Inject companion column values for 1-based ``row_num``."""
@@ -411,14 +354,6 @@ class CompanionMerger:
                     stream,
                     next(stream, None),
                 )
-            else:
-                for col in val_cols:
-                    cells.setdefault(col, default_val)
-        for key_col, val_cols, default_val, lookup in self._keyed:
-            key = cells.get(key_col, "")
-            matched = lookup.get(key)
-            if matched is not None:
-                cells.update(matched)
             else:
                 for col in val_cols:
                     cells.setdefault(col, default_val)

@@ -7,7 +7,6 @@ from polmorfex.pipeline.runner.dataclasses import (
 )
 from polmorfex.pipeline.runner.functions import (
     execute,
-    load_source_config,
     run_pipeline,
     stage_range,
     validate_stage_specs,
@@ -32,7 +31,6 @@ __all__ = [
     "StageResult",
     "StageTask",
     "execute",
-    "load_source_config",
     "run_pipeline",
     "stage_range",
     "stage_tasks",

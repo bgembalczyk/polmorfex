@@ -10,7 +10,9 @@ from polmorfex.pipeline.lifted_tables.constants import (
     LABEL_VALUES,
     SEPARATOR,
 )
-from polmorfex.pipeline.lifted_tables.functions import part, refuse
+from polmorfex.pipeline.lifted_tables.functions import (
+    part,
+)
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import Row
@@ -37,10 +39,12 @@ def check_objects(
             or not value.keys() <= allowed
             or None in value.values()
         ):
-            refuse(value)
+            msg = f"JSON value has content outside the columns: {value!r}"
+            raise ValueError(msg)
         return
     if not isinstance(value, list):
-        refuse(value)
+        msg = f"JSON value has content outside the columns: {value!r}"
+        raise ValueError(msg)  # noqa: TRY004
     for item in value:
         if item is not None or depth == 1:
             check_objects(item, allowed, depth - 1, nullable=nullable)
@@ -68,7 +72,8 @@ def check_labelled(
         or not item.keys() & set(LABEL_VALUES)
         or None in item.values()
     ):
-        refuse(item)
+        msg = f"JSON value has content outside the columns: {item!r}"
+        raise ValueError(msg)
 
 
 def spread_labelled(
@@ -91,9 +96,11 @@ def spread_labelled(
     try:
         items = json.loads(cell)
     except json.JSONDecodeError:
-        refuse(cell)
+        msg = f"JSON value has content outside the columns: {cell!r}"
+        raise ValueError(msg) from None
     if not isinstance(items, list) or not items:
-        refuse(items)
+        msg = f"JSON value has content outside the columns: {items!r}"
+        raise ValueError(msg)
     seen: set[str] = set()
     for item in items:
         check_labelled(item, labels, seen)
@@ -111,9 +118,11 @@ def spread_features(
     try:
         text = json.loads(cell)
     except json.JSONDecodeError:
-        refuse(cell)
+        msg = f"JSON value has content outside the columns: {cell!r}"
+        raise ValueError(msg) from None
     if not isinstance(text, str):
-        refuse(text)
+        msg = f"JSON value has content outside the columns: {text!r}"
+        raise ValueError(msg)  # noqa: TRY004
     groups = []
     for group in text.split(GROUP_SEPARATOR):
         found: dict[str, str] = {}
@@ -127,7 +136,8 @@ def spread_features(
                 or key in found
                 or keys.index(key) < last
             ):
-                refuse(text)
+                msg = f"JSON value has content outside the columns: {text!r}"
+                raise ValueError(msg)
             found[key] = value
         groups.append(found)
     for key in keys:
@@ -145,12 +155,14 @@ def spread_object(
     try:
         item = json.loads(cell)
     except json.JSONDecodeError:
-        refuse(cell)
+        msg = f"JSON value has content outside the columns: {cell!r}"
+        raise ValueError(msg) from None
     if (
         not isinstance(item, dict)
         or not item.keys() <= {*keys, *skipped}
         or None in item.values()
     ):
-        refuse(item)
+        msg = f"JSON value has content outside the columns: {item!r}"
+        raise ValueError(msg)
     for key in keys:
         row[part(name, key)] = json_text(item[key]) if key in item else ""

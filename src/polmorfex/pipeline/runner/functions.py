@@ -2,11 +2,9 @@
 
 import time
 from graphlib import CycleError, TopologicalSorter
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
-import yaml
-
-from polmorfex.core.io import load_yaml, locked_roots
+from polmorfex.core.io import locked_roots
 from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline.runner.constants import STAGES
 from polmorfex.pipeline.runner.dataclasses import (
@@ -20,30 +18,7 @@ from polmorfex.pipeline.runner.registry import (
 from polmorfex.pipeline.runner.stage_tasks import stage_tasks
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     from polmorfex.pipeline.runner.protocols import StageResult
-
-
-def load_source_config(path: Path) -> frozenset[str]:
-    """Load a nonempty allowlist of source IDs from YAML."""
-    try:
-        data = load_yaml(path.read_text(encoding="utf-8"))
-    except yaml.YAMLError as exc:
-        msg = f"Invalid YAML in {path}: {exc}"
-        raise ValueError(msg) from exc
-    if not isinstance(data, dict) or set(data) != {"sources"}:
-        msg = "Expected a YAML mapping with a sources list"
-        raise ValueError(msg)
-    sources = data["sources"]
-    if (
-        not isinstance(sources, list)
-        or not sources
-        or not all(isinstance(source, str) and source for source in sources)
-    ):
-        msg = "sources must be a nonempty list of source IDs"
-        raise ValueError(msg)
-    return frozenset(cast("list[str]", sources))
 
 
 def validate_stage_specs(

@@ -53,12 +53,3 @@ def canonical_word(value: str) -> str:
 def is_word(token: str) -> bool:
     """Return True if ``token`` has at least one alphabetic char."""
     return any(ch.isalpha() for ch in token)
-
-
-def lcp_len(left: str, right: str) -> int:
-    """Return the length of the longest common prefix."""
-    limit = min(len(left), len(right))
-    index = 0
-    while index < limit and left[index] == right[index]:
-        index += 1
-    return index

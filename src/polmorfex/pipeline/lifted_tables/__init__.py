@@ -52,7 +52,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
 from polmorfex.pipeline.lifted_tables.functions import (
     kept_keys,
     part,
-    refuse,
 )
 from polmorfex.pipeline.lifted_tables.join import (
     join_cells,
@@ -100,7 +99,6 @@ __all__ = [
     "lifted_columns",
     "original_columns",
     "part",
-    "refuse",
     "splitter",
     "spread_features",
     "spread_labelled",

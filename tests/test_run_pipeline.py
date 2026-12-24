@@ -181,7 +181,6 @@ def test_concurrent_process_cannot_write_into_locked_root(
                 "-m",
                 "polmorfex",
                 "run",
-                "--all-sources",
                 "--stages-dir",
                 str(opts.stages_dir),
                 "--sources-dir",

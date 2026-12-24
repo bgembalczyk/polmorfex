@@ -42,8 +42,8 @@ files:
       unique_lemmas: 387401
 notes:
   - >-
-    Stored externally (downloaded into data/downloads/lexical/sgjp/ via
-    `uv run polmorfex fetch --source sgjp`) because the compressed archive
+    Stored externally (downloaded by hand into
+    data/downloads/lexical/sgjp/) because the compressed archive
     is 42.7 MB and several hundred MB uncompressed.
   - >-
     Contains flat inflected word forms mapped to homonym-disambiguated lemmas

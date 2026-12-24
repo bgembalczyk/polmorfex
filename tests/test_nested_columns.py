@@ -6,17 +6,18 @@ import pyarrow as pa
 
 from polmorfex.pipeline.nested_columns import (
     arrow_type,
-    from_arrow,
     render_json,
     to_arrow,
 )
-from polmorfex.pipeline.parsed_parquet import parquet_readers, write_parquet
+from polmorfex.pipeline.parsed_parquet import (
+    write_parquet,
+)
 from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import (
     Context,
     Feature,
 )
-from tests.test_helpers import ORIGIN, full_entry
+from tests.test_helpers import ORIGIN, decoded, full_entry, read_entries
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -41,7 +42,7 @@ def test_values_survive_arrow_encoding() -> None:
     for name in ("analyses", "parts", "context", "morphs", "senses"):
         value = getattr(entry, name)
         hint = Entry.__annotations__[name]
-        assert from_arrow(hint, to_arrow(value)) == value
+        assert decoded(hint, to_arrow(value)) == value
 
 
 def test_nested_columns_round_trip_through_parquet(tmp_path: Path) -> None:
@@ -52,8 +53,7 @@ def test_nested_columns_round_trip_through_parquet(tmp_path: Path) -> None:
     )
     assert {"analyses", "parts", "context", "morphs"} <= set(written.columns)
     assert "templates" not in written.columns
-    readers = parquet_readers(path, 1, Entry._fields)
-    entries = [entry for reader in readers for entry in reader()]
+    entries = read_entries(path)
     assert entries[0] == full_entry()
     assert entries[1] == Entry("kot")
 

@@ -19,6 +19,17 @@ sam filtruje próbkę). `SourceSet` odpowiada tylko na `in`,
 a `SourceRegistry` nie jest już `MutableMapping` (testy podmieniają
 `_items`). Punkty otwartych zadań o tych metodach są nieaktualne.
 
+2026-12-25: na polecenie użytkownika usunięto funkcje, których `run` nie
+wykonuje (według raportu coverage). Nie ma już poleceń `fetch`, `verify`,
+`raw-sources`, `source-words`, `normalize-sources` ani opcji `--config`
+i `--all-sources`; zostaje `run`. Nie ma pobierania, kontroli sum,
+aktualizacji manifestów, parsera obserwatorium_uw ani odczytu Parquet
+(testy czytają przez `tests/test_helpers.py`; gałęzie `stage/*` mają
+własny kod). Ścieżki, których dane nie używają, zgłaszają teraz błąd:
+towarzyszące tabele kluczowane, rozbite klucze, zwinięte listy
+jednorodne, odsyłacze UW bez listy celów. Punkty otwartych zadań o
+usuniętym kodzie są nieaktualne.
+
 2026-12-24: manifesty przebiegu (`pipeline/run_manifest`, `RUN_MANIFEST.yaml`,
 `tests/test_run_manifest.py`) i hashe SHA-256 plików etapów przeniesiono na
 gałąź `feature/manifests`. Punkty dotyczące tylko tego kodu usunięto

@@ -15,28 +15,21 @@ haseł lub etykiety pozalingwistyczne, np. sentyment). Podkatalog źródła zawi
 - pliki zapisane w repozytorium (`storage: git`, domyślne) albo dane spoza
   Gita w `data/downloads/<grupa>/<id>/`. `storage: external` oznacza plik
   pobierany z URL. `storage: local` oznacza lokalnie przygotowany zbiór,
-  np. plik złożony z wielu stron HTML. `fetch` sprawdza jego sumę, gdy plik
-  jest dostępny. `verify` zgłasza brak zadeklarowanego pliku.
+  np. plik złożony z wielu stron HTML.
 
 ## Pobieranie i weryfikacja źródeł
 
+Potok nie pobiera plików i nie sprawdza sum. Plik `storage: external` pobierz
+spod `url` z `SOURCE.yaml` do `data/downloads/<grupa>/<id>/` i porównaj sumę:
+
 ```sh
-# Pobierz brakujące lub zaktualizowane źródła i zweryfikuj sumy:
-uv run polmorfex fetch
-
-# Pobierz tylko wybrane źródło:
-uv run polmorfex fetch --source sgjp
-
-# Zweryfikuj sumy obecnych plików bez pobierania zbiorów:
-uv run polmorfex verify
+shasum -a 256 data/downloads/lexical/sgjp/sgjp-20261115.tab.gz
 ```
 
 ## Gdy pliki Kaikki znikną lub się zmienią
 
 Kaikki nadpisuje pliki pod tym samym adresem, a oba pliki z samymi
-polskimi hasłami oznacza jako przeznaczone do usunięcia. Polecenie
-`fetch` zatrzymuje się na pierwszym błędzie, a `kaikki_*` są na początku
-listy, więc pozostałe źródła pobieraj wtedy z `--source`.
+polskimi hasłami oznacza jako przeznaczone do usunięcia.
 
 **Suma się nie zgadza (nowa wersja pod tym samym adresem).** Pobierz plik
 ręcznie i wpisz nowe `sha256`, `bytes` i daty w `SOURCE.yaml`:
@@ -70,8 +63,7 @@ for line in sys.stdin:
 ```
 
 Potem wpisz nowe `sha256` i `bytes`, a w `url` adres surowego pliku.
-`fetch` nie filtruje, więc na świeżym klonie trzeba najpierw wykonać to
-polecenie.
+Surowy plik trzeba przefiltrować tym poleceniem na każdym świeżym klonie.
 
 - Dla polskiego Wikisłownika surowy zrzut z 2026-12-01 miał tyle samo
   polskich haseł, etymologii, powiązań, form i przykładów co plik

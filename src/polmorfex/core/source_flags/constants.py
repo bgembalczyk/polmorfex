@@ -71,16 +71,6 @@ INFLECTION_SOURCES: tuple[SourceFlag, ...] = tuple(
     if Capability.INFLECTIONS in SPECS_BY_ID[flag.source_id].capabilities
 )
 
-MASKS = range(1 << len(ALL_SOURCES))
-FULL_NAMES = tuple(
-    ",".join(sorted(s.source_id for s in ALL_SOURCES if mask & s))
-    for mask in MASKS
-)
-MASK_BY_NAME: dict[str, SourceFlag] = {
-    name: source
-    for source in ALL_SOURCES
-    for name in (source.source_id, source.short_name)
-}
 
 # SPDX IDs of open licenses used by project sources. Non-standard
 # licenses are declared by the source modules in their ``SourceSpec``.
@@ -105,11 +95,8 @@ DISABLED_BY_DEFAULT: SourceSet = SourceSet(
 __all__ = [
     "ALL_SOURCES",
     "DISABLED_BY_DEFAULT",
-    "FULL_NAMES",
     "INFLECTION_SOURCES",
     "LEMMA_SOURCES",
-    "MASKS",
-    "MASK_BY_NAME",
     "PUBLIC_LICENSES",
     "SPECS_BY_ID",
 ]

@@ -244,14 +244,6 @@ def kaikki_entries(
                 yield Entry(word), name
 
 
-def kaikki_entry(
-    data: dict[str, Any], form_source: str | None, lists: tuple[str, ...]
-) -> Iterator[Entry]:
-    """Convert one Kaikki JSON object into ``Entry`` records."""
-    for entry, _ in kaikki_entries(data, form_source, lists):
-        yield entry
-
-
 # ------------------------------------------- Loanwords, affixes & slang
 
 

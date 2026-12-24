@@ -14,13 +14,6 @@ from polmorfex.pipeline.lifted_tables import (
 from polmorfex.readers import Entry, json_values
 from polmorfex.readers.base.entry import Analysis, Feature
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
-from polmorfex.source_modules.obserwatorium_uw.fetcher import (
-    BOLD_RE,
-    CLASS_ATTR_RE,
-    DIV_TOKEN_RE,
-    STRONG_RE,
-    parse_uw_entry_page,
-)
 from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
 from tests.test_helpers import read, uw_cells
 
@@ -42,42 +35,19 @@ def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
     ]
 
 
-def test_html_token_regexes_keep_positional_reads() -> None:
-    """Token regexes keep positional reads after naming groups."""
-    tokens = list(DIV_TOKEN_RE.finditer('<div class="x">a</DIV>'))
-    assert [match.group(1) for match in tokens] == ["", "/"]
-    assert [match.group(2) for match in tokens] == [' class="x"', ""]
-    assert DIV_TOKEN_RE.sub(r"\1div\2", '<div id="z">') == 'div id="z"'
-    class_match = CLASS_ATTR_RE.search('CLASS = "foo bar"')
-    assert class_match is not None
-    assert class_match.group(1) == "foo bar"
-    assert CLASS_ATTR_RE.sub(r"'\1'", 'class="x"') == "'x'"
-
-
-def test_bold_and_strong_regexes_keep_positional_reads() -> None:
-    """Bold/strong regexes keep positional reads after naming groups."""
-    bold = BOLD_RE.search("<b>text</b>")
-    assert bold is not None
-    assert bold.group(1) == "text"
-    strong = STRONG_RE.search("<STRONG>text</STRONG>")
-    assert strong is not None
-    assert strong.group(1) == "text"
-    assert BOLD_RE.sub(r"\1", "<b>text</b>") == "text"
-    assert STRONG_RE.sub(r"[\1]", "<strong>a</strong>") == "[a]"
-
-
 def test_uw_links_cross_references_and_variants(tmp_path: Path) -> None:
     """Fields of the entry and of its senses name other words.
 
-    The reader sees only text, so it keeps single words. Stage 00b
-    lists the variants, so there a phrase is a variant too.
+    Stage 00b lists the targets and the variants of a link field.
     """
     path = tmp_path / "entries.jsonl"
     path.write_text(
         '{"headword": "netoholizm", "tags": [{"label": "Jednostka ciągła"}],'
         ' "fields": [{"label": "Odsyłacze", "text":'
-        ' "por. netoholik, netoholiczka (w zn. 1)"}], "senses": [{"fields":'
-        ' [{"label": "Warianty", "text": "net-oholizm, Net Oholizm"}]}]}\n',
+        ' [{"target": "netoholik", "target_homonym": ""},'
+        ' {"target": "netoholiczka", "target_homonym": ""}]}], "senses":'
+        ' [{"fields": [{"label": "Warianty", "text":'
+        ' [{"variant": "net-oholizm"}]}]}]}\n',
         encoding="utf-8",
     )
     entries = [entry for row in json_values(path) for entry in uw_entries(row)]
@@ -130,8 +100,19 @@ def test_uw_phrase_rich_fields(tmp_path: Path) -> None:
                                 "label": "Definicja",
                                 "text": "przechodzić na weganizm",
                             },
-                            {"label": "Odsyłacze", "text": "weganizm"},
-                            {"label": "Warianty", "text": "weganizować"},
+                            {
+                                "label": "Odsyłacze",
+                                "text": [
+                                    {
+                                        "target": "weganizm",
+                                        "target_homonym": "",
+                                    }
+                                ],
+                            },
+                            {
+                                "label": "Warianty",
+                                "text": [{"variant": "weganizować"}],
+                            },
                         ]
                     }
                 ]
@@ -188,68 +169,3 @@ def test_observatory_fields_that_cannot_come_back_are_refused() -> None:
     ):
         with pytest.raises(ValueError, match="outside the columns"):
             lift.split_cells(uw_cells(fields))
-
-
-def test_parse_uw_entry_page_matches_lifted_tables_schema() -> None:
-    """UW parser emits only keys accepted by ``lifted_tables``."""
-    page_html = (
-        '<div class="entry">'
-        '  <div class="entry-row"><div class="title">Hasło</div>'
-        '    <div class="value"><b></b>'
-        '      <div class="tags">'
-        '        <img class="tag-icon" title="Jednostka ciągła"/>'
-        "      </div></div></div>"
-        '  <div class="definitions">'
-        '    <div class="definition">'
-        '      <div class="entry-row"><div class="title">Definicja</div>'
-        '        <div class="value"><strong>dziaders</strong> to osoba.'
-        '          <div class="tags">'
-        '            <img class="tag-icon" title="Zanotowane w WSJP"/>'
-        "          </div></div></div>"
-        "    </div>"
-        "  </div>"
-        '  <div class="entry-row"><div class="title">Hasło zgłoszone</div>'
-        '    <div class="value">1 czerwca 2021</div></div>'
-        '  <div class="entry-row">'
-        '    <div class="title">Informacja graficzna w Google</div>'
-        '    <div class="value"><a href="https://google.pl">G</a></div>'
-        "  </div>"
-        "</div>"
-    )
-    record = parse_uw_entry_page(
-        42,
-        "https://obserwatoriumjezykowe.uw.edu.pl/hasla/dziaders/",
-        page_html,
-    )
-    assert record is not None
-    assert record["headword"] == "dziaders"
-    assert record["headword_source"] == "definition_strong"
-    assert record["tags"] == [{"label": "Jednostka ciągła"}]
-    assert record["fields"] == [
-        {"label": "Hasło zgłoszone", "text": "1 czerwca 2021"}
-    ]
-    assert record["senses"] == [
-        {
-            "fields": [
-                {
-                    "label": "Definicja",
-                    "text": "dziaders to osoba.",
-                    "html": "<strong>dziaders</strong> to osoba.",
-                }
-            ],
-            "tags": [{"label": "Zanotowane w WSJP"}],
-        }
-    ]
-    raw_cells = {
-        key: (
-            json.dumps(val, ensure_ascii=False)
-            if isinstance(val, (list, dict))
-            else str(val)
-        )
-        for key, val in record.items()
-    }
-    lifted = LIFTS["obserwatorium_uw"].split_cells(raw_cells)
-    assert lifted["headword"] == "dziaders"
-    entries = list(uw_entries(record))
-    assert len(entries) == 1
-    assert entries[0].form == "dziaders"

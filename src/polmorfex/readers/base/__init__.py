@@ -21,7 +21,6 @@ from polmorfex.readers.base.functions import (
     joined,
     json_values,
     single_word,
-    variants,
 )
 from polmorfex.readers.base.inflection_meta import InflectionMeta
 from polmorfex.readers.base.tags import (
@@ -31,7 +30,6 @@ from polmorfex.readers.base.tags import (
     tab_meta,
     tag_pos_meta,
 )
-from polmorfex.readers.base.types import EntryReader
 
 __all__ = [
     "ARCHAIC_QUALIFIERS",
@@ -49,7 +47,6 @@ __all__ = [
     "TAB_SEMANTIC_COL",
     "TAB_TAG_COL",
     "Entry",
-    "EntryReader",
     "InflectionMeta",
     "common_lemma_pos_flag",
     "is_base_participle_gerund_tag",
@@ -59,5 +56,4 @@ __all__ = [
     "single_word",
     "tab_meta",
     "tag_pos_meta",
-    "variants",
 ]

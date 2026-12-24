@@ -1,7 +1,6 @@
 """Parsing helpers shared by the per-source readers."""
 
 import json
-import re
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
@@ -18,13 +17,6 @@ def single_word(text: str) -> str:
 def joined(values: set[str]) -> str:
     """Join non-empty values sorted and separated by ``|``."""
     return "|".join(sorted(values - {""}))
-
-
-def variants(cell: str, separators: str = "/,") -> Iterator[str]:
-    """Split a cell listing spellings; leave out remarks and phrases."""
-    for variant in re.split(f"[{separators}]", re.sub(r"\(.*?\)", "", cell)):
-        if word := single_word(variant.strip(" ?")):
-            yield word
 
 
 def json_values(path: Path) -> Iterator[Any]:

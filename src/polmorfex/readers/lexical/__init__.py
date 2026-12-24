@@ -1,7 +1,6 @@
 """Parsing of the ``data/sources/lexical/`` sources."""
 
 from polmorfex.readers.lexical.constants import (
-    CROSS_REFERENCE,
     EN_LISTS,
     KAIKKI_AFFIXED,
     KAIKKI_BORROWED,
@@ -19,7 +18,6 @@ from polmorfex.readers.lexical.functions import (
     affix_kind,
     etymology,
     kaikki_entries,
-    kaikki_entry,
     kaikki_links,
     qualifiers,
     tab_entry,
@@ -27,7 +25,6 @@ from polmorfex.readers.lexical.functions import (
 )
 
 __all__ = [
-    "CROSS_REFERENCE",
     "EN_LISTS",
     "KAIKKI_AFFIXED",
     "KAIKKI_BORROWED",
@@ -43,7 +40,6 @@ __all__ = [
     "affix_kind",
     "etymology",
     "kaikki_entries",
-    "kaikki_entry",
     "kaikki_links",
     "qualifiers",
     "tab_entry",

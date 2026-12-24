@@ -35,11 +35,6 @@ from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
-from polmorfex.source_modules.obserwatorium_uw.fetcher import (
-    fetch_obserwatorium_uw,
-)
-from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher
-from polmorfex.sources.local_fetchers.registry import LOCAL_FETCHERS
 
 SAMPLE_FIELDS.register(
     "obserwatorium_uw",
@@ -191,15 +186,6 @@ SOURCE_READERS.register(
 SPECS_BY_ID.register(
     "obserwatorium_uw",
     SourceSpec.of("obserwatorium_uw", Capability.RELATIONS),
-)
-
-LOCAL_FETCHERS.register(
-    "obserwatorium_uw",
-    {
-        "entries.jsonl": LocalFetcher(
-            build=fetch_obserwatorium_uw, ratchet=True
-        ),
-    },
 )
 
 EXTRA_SPLIT_IDS.register(

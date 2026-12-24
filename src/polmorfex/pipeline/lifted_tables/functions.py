@@ -1,6 +1,6 @@
 """Functions of the ``lifted_tables`` stage."""
 
-from typing import TYPE_CHECKING, NoReturn
+from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables.constants import SEPARATOR
 
@@ -8,12 +8,6 @@ if TYPE_CHECKING:
     from collections.abc import Collection
 
     from polmorfex.pipeline.types import Keys
-
-
-def refuse(value: object) -> NoReturn:
-    """Refuse a value that the columns would not keep."""
-    msg = f"JSON value has content outside the columns: {value!r}"
-    raise ValueError(msg)
 
 
 def part(name: str, key: str) -> str:

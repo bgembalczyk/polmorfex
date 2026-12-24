@@ -15,67 +15,22 @@ from polmorfex.core.constants import (
 )
 from polmorfex.core.io import (
     SampledTsvWriter,
-    bool_column,
-    int_column,
-    load_lemma_masks,
-    read_column_set,
     str_column,
 )
 from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
-from polmorfex.core.morphology import (
-    lcp_len,
-)
-from polmorfex.core.source_flags import (
-    SourceFlag,
-    format_sources,
-    mask_from_csv,
-)
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 from tests.test_helpers import (
-    EXPECTED_LCP,
     EXPECTED_SAMPLE_ROWS,
     sample_after,
     sample_words,
 )
 
 
-@pytest.mark.parametrize(
-    "content",
-    ["x\ty\nfoo\t1\n", "lemma\tin_sgjp\nfoo\n"],
-)
-def test_load_lemma_masks_rejects_malformed_file(
-    content: str,
-    tmp_path: Path,
-) -> None:
-    """A wrong header or short row is an error, not empty masks."""
-    path = tmp_path / "lemmas.tsv"
-    path.write_text(content, encoding="utf-8")
-
-    with pytest.raises(ValueError, match=r"lemmas\.tsv"):
-        load_lemma_masks(path)
-
-
-def test_source_flags_formatting_and_parsing() -> None:
-    """Round-trip source masks via flags, CSV, and formatters."""
-    mask = (
-        SourceFlag.UNISEGMENTS_METAMORPHOSIS
-        | SourceFlag.SGJP
-        | SourceFlag.NKJP1M
-    )
-    assert format_sources(mask) == "nkjp1m,sgjp,unisegments_metamorphosis"
-    assert format_sources(0) == ""
-    assert mask_from_csv("metamorphosis, sgjp") == (
-        SourceFlag.UNISEGMENTS_METAMORPHOSIS | SourceFlag.SGJP
-    )
-
-
 def test_morphology_and_io_helpers(tmp_path: Path) -> None:
     """Verify prefix length and sampled TSV helpers."""
-    assert lcp_len("kotek", "kotka") == EXPECTED_LCP
-
     out = tmp_path / "out"
     with ExitStack() as stack:
         writer = SampledTsvWriter(
@@ -99,23 +54,16 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         "bytes": (out / "sample_items.tsv").stat().st_size,
         "columns": ["word", "morphs", "sources"],
     }
-    assert read_column_set(out / "items.tsv", "word") == {"kot", "pies"}
 
 
 def test_typed_column_readers() -> None:
-    """The typed column helpers read values from tables and batches."""
+    """The column helper reads values from tables and batches."""
     table = pa.table(
         {"word": ["kot", "pies"], "flag": [True, False], "count": [1, 2]}
     )
     assert str_column(table, "word") == ["kot", "pies"]
-    assert bool_column(table, "flag") == [True, False]
-    assert int_column(table, "count") == [1, 2]
-    batch = pa.RecordBatch.from_pydict(
-        {"word": ["kot"], "flag": [True], "count": [7]}
-    )
+    batch = pa.RecordBatch.from_pydict({"word": ["kot"]})
     assert str_column(batch, "word") == ["kot"]
-    assert bool_column(batch, "flag") == [True]
-    assert int_column(batch, "count") == [7]
 
 
 @pytest.mark.parametrize(

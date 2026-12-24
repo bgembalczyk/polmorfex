@@ -5,7 +5,11 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import OBSERVATORIUM_SEE_ALSO_LABEL
 from polmorfex.pipeline.obserwatorium_uw_cleanup import split_homonym
-from polmorfex.readers.base import Entry, joined, single_word, variants
+from polmorfex.readers.base import (
+    Entry,
+    joined,
+    single_word,
+)
 from polmorfex.readers.base.entry import (
     Analysis,
     Etymology,
@@ -13,7 +17,6 @@ from polmorfex.readers.base.entry import (
     Relation,
     Sense,
 )
-from polmorfex.readers.lexical.constants import CROSS_REFERENCE
 from polmorfex.source_modules.obserwatorium_uw.constants import (
     UW_LINKS,
     UW_ORIGINS,
@@ -54,14 +57,12 @@ def _rendered(label: str, items: list[dict[str, str]]) -> str:
 def uw_targets(field: dict[str, Any]) -> Iterator[str]:
     """Yield the words a link field names.
 
-    A field of Stage 00b lists its targets; the text of a raw field
-    is split, and only its single words are kept.
+    A field of Stage 00b lists its targets.
     """
     value = field.get("text")
     if not isinstance(value, list):
-        text = CROSS_REFERENCE.sub(" ", uw_field(field))
-        yield from variants(text, ",;")
-        return
+        msg = f"Link field has no list of targets: {field.get('label')!r}"
+        raise TypeError(msg)
     for item in value:
         if "target" in item:
             yield item["target"]
