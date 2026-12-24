@@ -98,7 +98,7 @@ from polmorfex.pipeline.text_cleanup import (
 from polmorfex.pipeline.word_extraction import RawSource
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
 
     from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.types import Row
@@ -524,9 +524,8 @@ def export_source_words(
             (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
         ),
     )
-    selected = tuple(dict.fromkeys(opts.sources)) or tuple(
-        sorted(raw_summary["tables"])
-    )
+    table_names: Iterable[str] = raw_summary["tables"]
+    selected = tuple(dict.fromkeys(opts.sources)) or tuple(sorted(table_names))
     require_supported(selected)
     opts.output_dir.mkdir(parents=True, exist_ok=True)
     summary_path = opts.output_dir / SUMMARY_FILENAME
