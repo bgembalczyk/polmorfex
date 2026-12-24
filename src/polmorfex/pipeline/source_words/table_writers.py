@@ -2322,9 +2322,10 @@ class TableWriters:
             return
         exc_entry: dict[str, Any] | None = None
         if exc_writer := self.forms_source_exc_writers.get(part):
-            exc_entry = exc_writer.summary(self.root)
-            exc_entry["columns"] = list(FORMS_SOURCE_EXCEPTION_COLUMNS)
-            exc_entry["json_columns"] = [self.forms_source_rule.source_column]
+            entry: dict[str, Any] = exc_writer.summary(self.root)
+            entry["columns"] = list(FORMS_SOURCE_EXCEPTION_COLUMNS)
+            entry["json_columns"] = [self.forms_source_rule.source_column]
+            exc_entry = entry
         summary[DERIVED_FORMS_SOURCE_KEY] = derived_forms_source_summary(
             self.forms_source_rule,
             self.forms_source_matched.get(part, 0),
@@ -2340,9 +2341,10 @@ class TableWriters:
             return
         exc_entry: dict[str, Any] | None = None
         if exc_writer := self.forms_si_exc_writers.get(part):
-            exc_entry = exc_writer.summary(self.root)
-            exc_entry["columns"] = list(FORMS_SENSE_INDEX_EXCEPTION_COLUMNS)
-            exc_entry["json_columns"] = [rule.target_column]
+            entry: dict[str, Any] = exc_writer.summary(self.root)
+            entry["columns"] = list(FORMS_SENSE_INDEX_EXCEPTION_COLUMNS)
+            entry["json_columns"] = [rule.target_column]
+            exc_entry = entry
         summary[DERIVED_FORMS_SENSE_INDEX_KEY] = (
             derived_forms_sense_index_summary(
                 rule,
@@ -2358,18 +2360,17 @@ class TableWriters:
             return
         exc_entry: dict[str, Any] | None = None
         if exc_writer := self.head_exc_writers.get(part):
-            exc_entry = exc_writer.summary(self.root)
+            entry: dict[str, Any] = exc_writer.summary(self.root)
             exc_cols = [rule.key_column, "head_templates.args.2"]
             exc_json = [c for c in exc_cols if c not in ROW_KEY_COLUMNS]
-            exc_entry["columns"] = expand_column_names(
-                exc_cols, self.split_ids
-            )
-            exc_entry["json_columns"] = expand_column_names(
+            entry["columns"] = expand_column_names(exc_cols, self.split_ids)
+            entry["json_columns"] = expand_column_names(
                 exc_json, self.split_ids
             )
             exc_split = split_id_metadata(exc_cols, self.split_ids)
-            if exc_split and exc_entry is not None:
-                exc_entry[SPLIT_ID_COLUMNS_KEY] = exc_split
+            if exc_split:
+                entry[SPLIT_ID_COLUMNS_KEY] = exc_split
+            exc_entry = entry
         summary[DERIVED_HEAD_TEMPLATES_KEY] = derived_head_summary(
             rule,
             self.head_matched.get(part, 0),
