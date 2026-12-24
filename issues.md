@@ -3906,6 +3906,8 @@ użytkowników.
 - [ ] Na branchu `source/ojikm_korpus` zmienić w
   `source_modules/ojikm_korpus/fetcher.py` import `MULTI_SPACE_RE` na
   `polmorfex.sources.local_fetchers.http`. Commit na branchu, bez pushu.
+  Po REF-391 właściwym modułem jest
+  `polmorfex.sources.local_fetchers.constants`.
   Inne branche `source/*` mają kopie tego pakietu, ale nie są branchami
   tego źródła — nie zmieniać.
 - [ ] Usunąć `sources/local_fetchers/ojikm.py` na `master`.
@@ -3916,6 +3918,25 @@ użytkowników.
   `uv run pytest -q`; `grep -rn "local_fetchers.ojikm" src tests` nic
   nie zwraca. Próbny merge `source/ojikm_korpus` do kopii `master`:
   pakiet źródła ma się importować.
+
+### REF-391 — stałe z `local_fetchers/http.py` do `constants.py`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `DEFAULT_RETRIES`, `RETRY_BACKOFF_SECONDS`,
+  `RETRYABLE_HTTP_CODES`, `BLOCK_TAGS` i `MULTI_SPACE_RE` z
+  `sources/local_fetchers/http.py` do nowego
+  `sources/local_fetchers/constants.py` (z `__all__`, REF-298).
+  Wartości bez zmian.
+- [ ] Zaimportować je w `http.py` i usunąć zbędny `import re`. Poza tym
+  plikiem nikt ich dziś nie importuje; bez reeksportów.
+- Istniejące `sources/constants.py` zostaje bez zmian.
+- Powiązane: REF-390 (branch `source/ojikm_korpus` ma importować
+  `MULTI_SPACE_RE`; po tym zadaniu z `local_fetchers/constants.py`).
+  Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_local_fetchers.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
