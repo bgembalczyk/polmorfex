@@ -16,7 +16,6 @@ from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
-    WORDS_DIRNAME,
 )
 from polmorfex.pipeline import source_words
 from polmorfex.pipeline.constants import STAGES
@@ -34,7 +33,6 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
 )
-from polmorfex.pipeline.words import WordsOptions
 from tests.test_helpers import manifest, morphynet, options
 
 if TYPE_CHECKING:
@@ -54,7 +52,6 @@ def test_stage_manifest_records_dependencies_and_hashes(
     run_pipeline(opts)
     raw = manifest(opts, RAW_SOURCES_DIRNAME)
     parsed = manifest(opts, PARSED_SOURCES_DIRNAME)
-    words = manifest(opts, WORDS_DIRNAME)
     assert raw["state"] == "complete"
     assert raw["schema_version"] == 1
     assert set(raw["sources"]) == {"morphynet", "sgjp"}
@@ -65,32 +62,28 @@ def test_stage_manifest_records_dependencies_and_hashes(
     assert parsed["dependencies"] == {
         "00b": manifest(opts, SOURCE_WORDS_DIRNAME)["fingerprint"]
     }
-    assert words["dependencies"] == {"00c": parsed["fingerprint"]}
-    assert {"words.tsv", "SUMMARY.yaml", "sample_words.tsv"} <= words[
-        "outputs"
-    ].keys()
     run_pipeline(replace(opts, from_stage="00c", to_stage="00c"))
     assert (
         manifest(opts, PARSED_SOURCES_DIRNAME)["fingerprint"]
         == parsed["fingerprint"]
     )
-    run_pipeline(replace(opts, from_stage="02", to_stage="02"))
+    run_pipeline(replace(opts, from_stage="00c", to_stage="00c"))
 
 
 def test_changed_source_invalidates_transitive_results(tmp_path: Path) -> None:
     """Detect changed content and stale descendants for equal IDs."""
     opts = options(tmp_path)
     run_pipeline(opts)
-    old_words = manifest(opts, WORDS_DIRNAME)
+    old_words = manifest(opts, SOURCE_WORDS_DIRNAME)
     with morphynet(opts).open("a", encoding="utf-8") as handle:
         handle.write("kot\tkotek\tN\tN\tek\tsuffix\n")
     with pytest.raises(ValueError, match="Stage 00a source changed"):
-        run_pipeline(replace(opts, from_stage="02", to_stage="02"))
-    run_pipeline(replace(opts, to_stage="00c"))
-    with pytest.raises(ValueError, match="Stale Stage 01: dependencies"):
-        run_pipeline(replace(opts, from_stage="02", to_stage="02"))
-    assert manifest(opts, WORDS_DIRNAME) == old_words
-    run_pipeline(replace(opts, from_stage="01", to_stage="02"))
+        run_pipeline(replace(opts, from_stage="00c", to_stage="00c"))
+    run_pipeline(replace(opts, to_stage="00a"))
+    with pytest.raises(ValueError, match="Stale Stage 00b: dependencies"):
+        run_pipeline(replace(opts, from_stage="00c", to_stage="00c"))
+    assert manifest(opts, SOURCE_WORDS_DIRNAME) == old_words
+    run_pipeline(replace(opts, from_stage="00b", to_stage="00c"))
 
 
 @pytest.mark.parametrize(
@@ -100,8 +93,8 @@ def test_corrupt_output_blocks_resume(tmp_path: Path, problem: str) -> None:
     """Reject damaged or additional stage files."""
     opts = options(tmp_path)
     run_pipeline(opts)
-    path = opts.stages_dir / PARSED_SOURCES_DIRNAME
-    table = path / "morphynet" / "entries.parquet"
+    path = opts.stages_dir / SOURCE_WORDS_DIRNAME
+    table = path / "morphynet" / "records.tsv"
     if problem == "missing":
         table.unlink()
     elif problem == "modified":
@@ -110,13 +103,13 @@ def test_corrupt_output_blocks_resume(tmp_path: Path, problem: str) -> None:
     elif problem == "extra":
         (path / "stale.tsv").write_text("old", encoding="utf-8")
     else:
-        record = manifest(opts, PARSED_SOURCES_DIRNAME)
+        record = manifest(opts, SOURCE_WORDS_DIRNAME)
         record["state"] = "running"
         (path / RUN_MANIFEST_FILENAME).write_text(
             dump_yaml(record), encoding="utf-8"
         )
-    with pytest.raises(ValueError, match="Stage 00c"):
-        run_pipeline(replace(opts, from_stage="01"))
+    with pytest.raises(ValueError, match="Stage 00b"):
+        run_pipeline(replace(opts, from_stage="00c"))
 
 
 def test_changed_code_and_parameters_block_resume(
@@ -130,22 +123,24 @@ def test_changed_code_and_parameters_block_resume(
         patch.setattr(
             manifest_dataclasses,
             "code_fingerprint",
-            lambda stage: "changed" if stage == "01" else original_code(stage),
+            lambda stage: (
+                "changed" if stage == "00b" else original_code(stage)
+            ),
         )
-        with pytest.raises(ValueError, match="Stage 01: code mismatch"):
-            run_pipeline(replace(opts, from_stage="02", to_stage="02"))
+        with pytest.raises(ValueError, match="Stage 00b: code mismatch"):
+            run_pipeline(replace(opts, from_stage="00c", to_stage="00c"))
     original_parameters = stage_parameters
 
     def changed(params: DataclassInstance) -> dict[str, object]:
         """Return the original parameters with one value changed."""
         result = original_parameters(params)
-        if isinstance(params, WordsOptions):
+        if isinstance(params, SourceWordsOptions):
             result["sample_modulus"] = 999
         return result
 
     monkeypatch.setattr(manifest_dataclasses, "stage_parameters", changed)
-    with pytest.raises(ValueError, match="Stage 01: parameters mismatch"):
-        run_pipeline(replace(opts, from_stage="02", to_stage="02"))
+    with pytest.raises(ValueError, match="Stage 00b: parameters mismatch"):
+        run_pipeline(replace(opts, from_stage="00c", to_stage="00c"))
 
 
 def test_changed_source_manifest_blocks_resume(tmp_path: Path) -> None:
@@ -156,7 +151,7 @@ def test_changed_source_manifest_blocks_resume(tmp_path: Path) -> None:
     with path.open("a", encoding="utf-8") as handle:
         handle.write("# updated source version\n")
     with pytest.raises(ValueError, match="00a: source_manifests mismatch"):
-        run_pipeline(replace(opts, from_stage="02", to_stage="02"))
+        run_pipeline(replace(opts, from_stage="00c", to_stage="00c"))
 
 
 def test_interruption_preserves_old_stage_and_retry_cleans_work(

@@ -8,14 +8,8 @@ import pyarrow.csv as pacsv
 import pyarrow.parquet as pq
 import yaml
 
-from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io.constants import (
-    LEMMA_INDEX_SCHEMA,
-    RUN_MANIFEST_FILENAME,
-    SAMPLE_PREFIX,
-)
-from polmorfex.core.io.table_info import TableInfo
+from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME, SAMPLE_PREFIX
 from polmorfex.core.io.types import YAML_DUMPER, YamlValue
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
@@ -27,8 +21,6 @@ from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import (
-        Callable,
-        Iterable,
         Iterator,
         Mapping,
         Sequence,
@@ -70,11 +62,6 @@ def manifest_sha256(path: Path) -> str:
             ):
                 return digest
     return compute_sha256(path)
-
-
-def table_info(path: Path, rows: int) -> TableInfo:
-    """Describe the already written table at ``path``."""
-    return TableInfo.from_file(path, rows)
 
 
 def prepare_output_dir(output_dir: Path) -> Path:
@@ -243,83 +230,12 @@ def int_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[int]:
     return cast("list[int]", batch.column(name).to_pylist())
 
 
-def require_order[T](
-    items: Iterable[T],
-    key: Callable[[T], tuple[str, ...]],
-    label: str,
-    *,
-    unique: bool = True,
-) -> Iterator[T]:
-    """Yield ``items``, which must be sorted by ``key``.
-
-    A join of sorted streams silently loses rows if one of them is not
-    sorted, so a row that does not follow its predecessor (or repeats
-    it, if ``unique``) stops the stage with its number.
-    """
-    previous: tuple[str, ...] | None = None
-    for number, item in enumerate(items, start=1):
-        current = key(item)
-        if previous is not None and (
-            current < previous or (unique and current == previous)
-        ):
-            kind = "not sorted" if current < previous else "repeated"
-            msg = (
-                f"{label}: row {number} {current!r} is {kind} "
-                f"(after {previous!r})"
-            )
-            raise ValueError(msg)
-        previous = current
-        yield item
-
-
-def read_key_value_map(
-    tsv_path: Path, key_column: str, value_column: str
-) -> dict[str, str]:
-    """Map one column of a TSV file to another."""
-    table = read_tsv_columns_arrow(tsv_path, (key_column, value_column))
-    keys = str_column(table, key_column)
-    values = str_column(table, value_column)
-    return dict(zip(keys, values, strict=True))
-
-
-def write_lemma_index(
-    path: Path,
-    rows: Sequence[tuple[str, int, str]],
-) -> int:
-    """Write the accepted lemma index as a Zstd Parquet file."""
-    lemmas = [row[0] for row in rows]
-    masks = [row[1] for row in rows]
-    homonyms = [row[2] for row in rows]
-    table = pa.table(
-        {
-            "lemma": pa.array(lemmas, type=pa.string()),
-            "lemma_mask": pa.array(masks, type=pa.int64()),
-            "homonyms": pa.array(homonyms, type=pa.string()),
-        },
-        schema=LEMMA_INDEX_SCHEMA,
-    )
-    pq.write_table(table, path, compression="zstd")
-    return len(rows)
-
-
 def read_lemma_index(path: Path) -> dict[str, int]:
     """Load accepted lemma masks from ``lemma_index.parquet``."""
     table = pq.read_table(path, columns=["lemma", "lemma_mask"])
     lemmas = str_column(table, "lemma")
     masks = int_column(table, "lemma_mask")
     return dict(zip(lemmas, masks, strict=True))
-
-
-def read_lemma_homonyms(path: Path) -> dict[str, tuple[str, ...]]:
-    """Load homonym marks of accepted lemmas from the index."""
-    table = pq.read_table(path, columns=["lemma", "homonyms"])
-    lemmas = str_column(table, "lemma")
-    homonyms = str_column(table, "homonyms")
-    return {
-        lemma: tuple(item for item in raw.split("|") if item)
-        for lemma, raw in zip(lemmas, homonyms, strict=True)
-        if raw and raw != EMPTY_CELL
-    }
 
 
 def load_words_and_lemma_masks(
@@ -391,33 +307,3 @@ def source_columns(
         if source.column in columns
     )
     return csv, flags
-
-
-def read_source_masks(
-    path: Path,
-    keys: tuple[str, ...],
-) -> dict[tuple[str, ...], int]:
-    """Read row provenance keyed by columns, with legacy TSV support."""
-    if not path.is_file():
-        return {}
-    header = read_tsv_header(path)
-    csv, flags = source_columns(header)
-    if not csv and not flags:
-        return {}
-    columns = (
-        keys
-        + tuple(header[i] for i in csv)
-        + tuple(header[i] for i, _ in flags)
-    )
-    masks: dict[tuple[str, ...], int] = {}
-    for row in read_columns(path, columns):
-        key = row[: len(keys)]
-        mask = masks.get(key, 0)
-        values = row[len(keys) :]
-        for value in values[: len(csv)]:
-            mask |= mask_from_csv(value)
-        for (_, bit), value in zip(flags, values[len(csv) :], strict=True):
-            if value == "1":
-                mask |= bit
-        masks[key] = mask
-    return masks

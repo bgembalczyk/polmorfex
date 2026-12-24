@@ -32,34 +32,6 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
         "singleton_lists",
         "token_rows",
     ),
-    "01": (
-        "words",
-        "parsed_sources",
-        "parsed_parquet",
-        "nested_columns.py",
-    ),
-    "02": (
-        "word_relations",
-        "relations",
-        "relation_partition",
-        "relation_tables",
-        "polish_wfn",
-        "words",
-        "parsed_sources",
-        "parsed_parquet",
-        "nested_columns.py",
-    ),
-    "03a": ("base_lemmas",),
-    "03b": ("derivational_segmentation",),
-    "03c": ("compound_detection",),
-    "03d": ("inflectional_segmentation",),
-    "04": (
-        "morph_inventory",
-        "morph_stats",
-        "manual_segmentations",
-        "parsed_parquet",
-        "nested_columns.py",
-    ),
 }
 
 # Derive ``CODE_GROUPS`` from the canonical ``STAGES`` so the manifest

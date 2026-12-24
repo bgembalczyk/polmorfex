@@ -15,13 +15,13 @@ Zbiory zewnętrzne pobierz lokalnie i zweryfikuj ich sumy kontrolne poleceniem:
 uv run polmorfex fetch
 ```
 
-Pełne wyniki od etapu 02 korzystają także z
+Źródłem jest także
 [Polish Word-Formation Network](https://ufal.mff.cuni.cz/derinet)
 (Mateusz Lango, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)).
 Tabele prefiksów i sufiksów pochodzą z
 [angielskiego](https://en.wiktionary.org/wiki/Category:Polish_prefixes)
 i polskiego Wikisłownika (CC BY-SA 4.0).
-Etapy 01 i 02 (`relations.tsv`) korzystają ponadto ze
+Korzystamy ponadto ze
 [Słowosieci (plWordNet 5.0)](https://slowosiec.pl)
 ([plWordNet License](data/sources/lexical/plwordnet/LICENSE.txt),
 dystrybucja [CLARIN-PL](https://hdl.handle.net/11321/1019)):
@@ -56,20 +56,15 @@ identyfikatory SPDX w manifestach `SOURCE.yaml`. W próbce podawane są
 tylko źródła spełniające ten warunek, zgodnie z
 [definicją otwartości](https://opendefinition.org/od/). Stałe zdefiniowane
 w projekcie (np. interfiksy) też są publiczne i mają źródło `polmorfex`.
-W Stage 04 wiersz trafia do próbki tylko wtedy, gdy każdy fakt, na którym
-opiera się jego rozkład (np. cięcie lematu), ma wsparcie w otwartym
-źródle; dotyczy to także przykładów i źródeł w tabelach morfów. Stage 04
-sprawdza kolejność i unikalność kluczy wejść złączenia fleksji i liczy
-niespójności w sekcji `integrity` pliku `SUMMARY.yaml`.
 Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
-Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza (w tabelach
-morfów: morfu), jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
-etapach 00a–04
+Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza,
+jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
+etapach 00a–00c
 ([`constants.py`](src/polmorfex/core/constants.py),
 [`sampling.py`](src/polmorfex/core/sampling.py)). Dzięki temu te same
 słowa są w próbkach wszystkich etapów i widać, co się z nimi dzieje
-od rekordu źródła do tabel morfów. W 00a i 00b rekord jest w próbce, gdy
+od rekordu źródła dalej. W 00a i 00b rekord jest w próbce, gdy
 choć jedno z jego słów (hasło, a w korpusach token; dla
 `wiktionary_*` także warianty i przykłady) wpada do próbki
 ([`sample_words.py`](src/polmorfex/pipeline/sample_words.py)). Rekord
@@ -265,10 +260,9 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `form_key`, `sources`, `source_table` i `source_field`; każda inna
   kolumna jest w tabeli i w jej próbce tylko wtedy, gdy ma wartość w
   choć jednym wierszu źródła (np. CCPL ma 9 z 19 kolumn, a
-  `wiktionary_prefixes` 7). Brakująca kolumna ma dla etapów 01 i 02
+  `wiktionary_prefixes` 7). Brakująca kolumna ma przy odczycie
   wartość domyślną pola `Entry`
   ([`parsed_parquet/`](src/polmorfex/pipeline/parsed_parquet/)).
-  Etapy 01 i 02 czytają potrzebne kolumny Parquet w grupach wierszy.
   Starszy format `entries.tsv` nie jest obsługiwany. Po zmianie kodu
   zarządzany `run` weryfikuje
   manifesty i wskazuje etapy wymagające przebudowy.
@@ -284,139 +278,29 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `lemma_key`, czyli kanoniczny klucz słowa
   ([`canonical_word`](src/polmorfex/core/morphology/functions.py): NFC,
   bez znaków niewidocznych, małe litery), którego używają wszystkie etapy.
-- **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
-  każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
-  `data/sources/` (słowników i tekstów), z połączonymi metadanymi w
-  `words.tsv`
-  ([`sample_words.tsv`](data/stages/01_words/sample_words.tsv),
-  [`sample_SUMMARY.yaml`](data/stages/01_words/sample_SUMMARY.yaml)).
-  Jedna kolumna na rodzaj informacji, wartości łączone `|`: `sources`,
-  `lemma_in` (źródła, które podają słowo jako lemat), `lemmas`, `pos`
-  (pełne tagi Morfeusza; samo `N`/`J`/`R`/`V`, gdy żadne źródło nie ma
-  pełnego), `name_types`, `qualifiers`, `segmentations` (UniSegments),
-  `affixes` (formanty: MorphyNet, Wikisłowniki, nazwy ras psów),
-  `formations` (baza i formanty z etymologii angielskiego Wikisłownika,
-  np. `słowo+-nik`), `origin` (kod języka, z którego zapożyczono),
-  `homonyms` (lemat z numerem homonimu), `source_pos` (części mowy w
-  zapisie źródła, np. UPOS), `casing` i `freq` (wystąpienia w korpusach). Segmenty aglutynacyjne
-  (`m`, `śmy`) nie są słowami i nie trafiają na listę. Z tekstów brane są
-  słowa, bez adresów, wzmianek `@konto` i wyrazów z gwiazdką; ze słowników
-  hasła i formy, bez definicji i przykładów. `SUMMARY.yaml` podaje liczbę
-  słów z każdego źródła (`per_source`) i znanych tylko z niego
-  (`only_in_source`). Tabele morfologiczne etapów 02–04 korzystają
-  z lematów 6 źródeł, a ogólne relacje etapu 02 z całej listy słów.
-
-  Z listy usuwane są (z zapisem w `removed/`) adresy, e-maile i wzmianki
-  `@konto`, kody i identyfikatory (`tl-wn322g`, `top10`), liczby z
-  jednostką (`200m`), liczby rzymskie, człony z łącznikiem na brzegu
-  (`krwio-`), wpisy wielowyrazowe oraz znaki spoza alfabetu łacińskiego.
-  Zostają liczby z końcówką (`10-latek`, `5ty`) i leetspeak (`p0lski`).
-  Kody, adresy, liczby z jednostką i liczby rzymskie nie są usuwane, gdy
-  podaje je słownik. Logi adresów i kodów mogą zawierać dane osobowe, więc
-  nie trafiają do próbek.
-- **02 — relacje słów (`data/stages/02_word_relations/`)** (`word-relations`, alias `stage02`):
-  rozłączne tabele par na bazie lematów z listy słów etapu 01
-  (kolumna `lemma_in`, 6 źródeł lematów), wzbogacone o frekwencje
-  NKJP1M i pełne tagi gramatyczne:
-  - `inflections.tsv` — jednoznaczne, nietożsamościowe pary fleksyjne
-    wyrazów pospolitych (próbka [`sample_inflections.tsv`](data/stages/02_word_relations/sample_inflections.tsv)),
-  - `proper_name_inflections.tsv` — jednoznaczne, niekolidujące pary fleksyjne
-    nazw własnych (próbka [`sample_proper_name_inflections.tsv`](data/stages/02_word_relations/sample_proper_name_inflections.tsv)),
-  - `identity_forms.tsv` — formy tożsamościowe `word == base_lemma` z grubym
-    POS (próbka [`sample_identity_forms.tsv`](data/stages/02_word_relations/sample_identity_forms.tsv)),
-  - `derivations.tsv` — czyste pary słowotwórcze z MorphyNet i Polish WFN
-    (próbka
-    [`sample_derivations.tsv`](data/stages/02_word_relations/sample_derivations.tsv)),
-  - `ambiguous.tsv` — pary obecne jednocześnie w źródłach fleksyjnych
-    i słowotwórczych (próbka [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),
-  - `relations.tsv` — osobno od tabel powyżej, wszystkie relacje między
-    dowolnymi dwoma słowami z etapu 01, ze wszystkich źródeł z `lexical/`:
-    kolumny `word`, `other`, `relation`, `sources`, `detail` (nazwa relacji
-    w źródle, np. `plwordnet:diminutive`, `plwordnet:simple_aspect_pi`,
-    `kaikki_enwiktionary:alt_of`). Rodzaje: `inflection`
-    (forma → lemat), `derivation` (pochodne → baza, z MorphyNet, Polish WFN,
-    etymologii i list Wiktionary, nazw psów, Słowosieci), `family` (słowa
-    pokrewne), `synonym`, `antonym`, `hypernym` (słowo → nadrzędne), `variant`
-    (warianty zapisu) i `see_also` (odsyłacze UW). Rodzaje bez kierunku
-    zapisane są raz, w kolejności alfabetycznej. Etapy 03 i 04 jej nie
-    czytają. Liczby słów z relacją, rodzajów i źródeł są w
-    `sample_SUMMARY.yaml` (próbka
-    [`sample_relations.tsv`](data/stages/02_word_relations/sample_relations.tsv)).
-    Relacje ze słowem spoza listy etapu 01 trafiają do `removed/`,
-  - oraz [`sample_SUMMARY.yaml`](data/stages/02_word_relations/sample_SUMMARY.yaml), kolejki
-    `deferred/` (m.in. formy dawne oraz gwarowe, rzadkie i kolidujące nazwy
-    własne),
-    `linguistic/` (konflikty morfów/POS oraz wielolematowe homografy) i trwałe
-    odrzuty w `removed/`.
-- **03a — lematy bazowe (`data/stages/03a_base_lemmas/`)** (`base-lemmas`, alias `stage03a`):
-  słowa z etapu 01, które źródła lematów podają jako lematy
-  (`lemmas.tsv`,
-  [`sample_lemmas.tsv`](data/stages/03a_base_lemmas/sample_lemmas.tsv),
-  [`sample_SUMMARY.yaml`](data/stages/03a_base_lemmas/sample_SUMMARY.yaml)).
-- **03b — segmentacja słowotwórcza (`data/stages/03b_segmentations/`)** (`segment-derivations`, alias `stage03b`):
-  cięcie par z `derivations.tsv` i `ambiguous.tsv` po jawnych afiksach (bez
-  oboczności) na `prefix_segmentations.tsv`, `suffix_segmentations.tsv`,
-  `prefix_suffix_segmentations.tsv` i `no_cut.tsv`, listy morfów
-  ([`sample_prefixes.tsv`](data/stages/03b_segmentations/sample_prefixes.tsv),
-  [`sample_suffixes.tsv`](data/stages/03b_segmentations/sample_suffixes.tsv),
-  [`sample_stems.tsv`](data/stages/03b_segmentations/sample_stems.tsv),
-  [`sample_interfixes.tsv`](data/stages/03b_segmentations/sample_interfixes.tsv)) oraz
-  [`sample_SUMMARY.yaml`](data/stages/03b_segmentations/sample_SUMMARY.yaml). Cięcia
-  wielokrotne są odkładane do `deferred/several_cuts.tsv` (próbka
-  [`sample_several_cuts.tsv`](data/stages/03b_segmentations/deferred/sample_several_cuts.tsv)),
-  niecięte słowa bazowe znane tylko z Polish WFN do
-  `deferred/wfn_only_bases.tsv` (próbka
-  [`sample_wfn_only_bases.tsv`](data/stages/03b_segmentations/deferred/sample_wfn_only_bases.tsv)),
-  a oboczności i niejednoznaczne cięcia do `linguistic/`.
-- **03c — złożenia (`data/stages/03c_words/`)** (`detect-compounds`, alias `stage03c`):
-  lista słów z etapu 03b oraz złożenia z interfiksami zgodne z granicami
-  morfologicznymi 03b/02: [`sample_compounds_o.tsv`](data/stages/03c_words/sample_compounds_o.tsv)
-  (wrostek `-o-`) i [`deferred/sample_compounds_other.tsv`](data/stages/03c_words/deferred/sample_compounds_other.tsv)
-  ([`sample_SUMMARY.yaml`](data/stages/03c_words/sample_SUMMARY.yaml)).
-- **03d — segmentacja fleksyjna (`data/stages/03d_inflections/`)** (`segment-inflections`, alias `stage03d`):
-  segmentacja bezobocznościowa z `inflections.tsv`, `proper_name_inflections.tsv`
-  i `identity_forms.tsv` z wykrywaniem prefiksów (`nie+`, `naj+`), separatorów
-  ortograficznych (`-`, `'`, `’`), klityk czasownikowych (`+by`, `+m`, `+ś`,
-  `+em`, `+eś`, `+śmy`, `+ście`), przysłówków odprzymiotnikowych oraz
-  propagacją cięć 03b/03c (`propagated_segmentations.tsv`,
-  [`sample_SUMMARY.yaml`](data/stages/03d_inflections/sample_SUMMARY.yaml)).
-- **04 — inwentarz morfów (`data/stages/04_morphs/`)** (`morph-inventory`, alias `stage04`):
-  ujednolicona tabela rozkładów obsługiwanych słów (`word_morphs.tsv`, próbka
-  [`sample_word_morphs.tsv`](data/stages/04_morphs/sample_word_morphs.tsv))
-  oraz bogate tabele typów morfów (`prefixes.tsv`, `suffixes.tsv`,
-  `interfixes.tsv`, `separators.tsv`, `clitics.tsv`, `endings.tsv`, `stems.tsv`,
-  `morph_roles.tsv`) i [`sample_SUMMARY.yaml`](data/stages/04_morphs/sample_SUMMARY.yaml).
-  Ręczne granice morfów (źródła z możliwością `boundaries`, dziś
-  Metamorphosis; czytane z etapu 00c) trafiają jawnie do
-  `manual_segmentations.tsv`: lista segmentów, części mowy i cechy UD, przedziały Unicode, etykiety, źródło, annotator, alternatywne
-  analizy, porównanie z rozkładem heurystycznym oraz podział `eval`/`train`
-  po rodzinach lematów (bez przecieku). Adnotacje, których nie da się
-  przenieść, dostają przyczynę odłożenia, a `SUMMARY.yaml` zawiera pokrycie
-  per źródło. `--without-manual-segmentations` pomija tę ścieżkę.
 
 Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
-uv run polmorfex run --from-stage 02 --to-stage 03d
-uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 04
+uv run polmorfex run --to-stage 00c
+uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 00c
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
 uv run polmorfex source-words # samodzielny etap 00b
 uv run polmorfex normalize-sources # czyta Stage 00b
-uv run polmorfex words
-uv run polmorfex word-relations
-uv run polmorfex base-lemmas
-uv run polmorfex segment-derivations
-uv run polmorfex detect-compounds
-uv run polmorfex segment-inflections
-uv run polmorfex morph-inventory
 ```
 
-Domyślnie `run` wykonuje etapy 00a–04, korzystając z lokalnych plików.
+Etapy 01, 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
+`stage/01_words`, `stage/02_word_relations`, `stage/03a_base_lemmas`,
+`stage/03b_segmentations`, `stage/03c_words`, `stage/03d_inflections`,
+`stage/04_morphs`. Każda z nich zawiera też etapy wcześniejsze, więc
+scalenie gałęzi do `master` przywraca potok aż do jej etapu.
+
+Domyślnie `run` wykonuje etapy 00a–00c, korzystając z lokalnych plików.
 Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
-`00` oznacza grupę 00a–00c, a `03` grupę 03a–03d. Wznowienie korzysta
+`00` oznacza grupę 00a–00c. Wznowienie korzysta
 z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
 
 Domyślnie `run`, `raw-sources` i `normalize-sources` korzystają ze wszystkich
@@ -429,7 +313,7 @@ wszystkie zadeklarowane źródła, dopóki nie podamy `--config` albo `--source`
 Każde źródło ma wpis w rejestrze
 ([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)):
 jego możliwości (słowa, słowniki, lematy, fleksja, derywacja, relacje,
-granice morfów, frekwencje, listy afiksów), bit w maskach i zgodę na
+frekwencje, listy afiksów), bit w maskach i zgodę na
 próbki. Manifest bez wpisu w rejestrze oraz nieznany identyfikator
 zatrzymują polecenie, zanim cokolwiek zostanie zapisane. Do niezależnych
 eksperymentów można używać osobnego `--stages-dir`. Po ukończeniu potoku

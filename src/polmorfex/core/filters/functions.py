@@ -13,20 +13,10 @@ from polmorfex.core.filters.constants import (
     ROMAN,
     URL,
 )
-from polmorfex.core.filters.rules import RemovedRule
 from polmorfex.core.morphology import RESERVED
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
-
-    from polmorfex.core.filters.rules import FilterRule
-
-
-# Cached per character: looking names up for every word is slow.
-@cache
-def is_cyrillic_letter(ch: str) -> bool:
-    """Return True if ``ch`` is a Cyrillic character."""
-    return not ch.isascii() and "CYRILLIC" in unicodedata.name(ch, "")
+    from collections.abc import Callable
 
 
 @cache
@@ -46,29 +36,9 @@ def any_char(item: str, test: Callable[[str], bool]) -> bool:
     return any(map(test, item))
 
 
-def starts_with_category(item: str, category: str) -> bool:
-    """Return True if ``item`` starts in Unicode ``category``."""
-    return bool(item) and unicodedata.category(item[0]).startswith(category)
-
-
-def contains_cyrillic(item: str) -> bool:
-    """Return True if ``item`` contains any Cyrillic character."""
-    return any_char(item, is_cyrillic_letter)
-
-
 def contains_non_latin_letter(item: str) -> bool:
     """Return True if ``item`` contains any non-Latin letter."""
     return any_char(item, is_non_latin_letter)
-
-
-def starts_with_punctuation(item: str) -> bool:
-    """Return True if ``item`` starts with Unicode punctuation."""
-    return starts_with_category(item, "P")
-
-
-def starts_with_symbol(item: str) -> bool:
-    """Return True if ``item`` starts with a Unicode symbol."""
-    return starts_with_category(item, "S")
 
 
 def is_url_or_email(item: str) -> bool:
@@ -124,25 +94,3 @@ def is_multiword(item: str) -> bool:
 def has_reserved_character(item: str) -> bool:
     """Return True if ``item`` holds a joiner of the later tables."""
     return not RESERVED.isdisjoint(item)
-
-
-def apply_filters[K](
-    ordered: Iterable[tuple[K, int]],
-    filters: tuple[FilterRule, ...],
-    word_of: Callable[[K], str],
-) -> tuple[list[tuple[K, int]], list[RemovedRule[K]]]:
-    """Split items into kept ones and per-rule removed ones."""
-    removed: list[RemovedRule[K]] = [
-        RemovedRule(rule.name, rule.description, []) for rule in filters
-    ]
-    kept: list[tuple[K, int]] = []
-    for item, mask in ordered:
-        word = word_of(item)
-        excluded = False
-        for rule, bucket in zip(filters, removed, strict=True):
-            if rule.excludes(word):
-                bucket.matches.append((item, mask))
-                excluded = True
-        if not excluded:
-            kept.append((item, mask))
-    return kept, removed

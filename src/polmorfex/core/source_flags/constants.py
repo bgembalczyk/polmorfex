@@ -1,6 +1,5 @@
 """The source registry and the lookup tables derived from it."""
 
-from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.source_flags.enums import Capability, SourceFlag
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.core.source_registry import (
@@ -26,8 +25,6 @@ SPECS_BY_ID: SourceRegistry[SourceSpec] = SourceRegistry(
             Capability.LEMMAS,
             Capability.INFLECTIONS,
             Capability.RELATIONS,
-            Capability.BOUNDARIES,
-            annotation="manual",
         ),
         "sgjp": SourceSpec.of(
             "sgjp",
@@ -78,11 +75,6 @@ INFLECTION_SOURCES: tuple[SourceFlag, ...] = tuple(
 MASKS = range(1 << len(ALL_SOURCES))
 FULL_NAMES = tuple(
     ",".join(sorted(s.source_id for s in ALL_SOURCES if mask & s))
-    for mask in MASKS
-)
-SHORT_NAMES = tuple(
-    ",".join(sorted(s.short_name for s in ALL_SOURCES if mask & s))
-    or EMPTY_CELL
     for mask in MASKS
 )
 MASK_BY_NAME: dict[str, SourceFlag] = {

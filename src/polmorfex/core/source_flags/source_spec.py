@@ -14,20 +14,16 @@ class SourceSpec:
     capabilities: frozenset[Capability]
     # The bit of the source in the masks, if it has one.
     flag: SourceFlag | None = None
-    # How its morph boundaries were annotated, e.g. ``manual``.
-    annotation: str = ""
 
     @classmethod
     def of(
         cls,
         source_id: str,
         *capabilities: Capability,
-        annotation: str = "",
     ) -> Self:
         """Build the entry of ``source_id``; every source has words."""
         return cls(
             source_id,
             frozenset({Capability.WORDS, *capabilities}),
             SourceFlag.__members__.get(source_id.upper()),
-            annotation=annotation,
         )

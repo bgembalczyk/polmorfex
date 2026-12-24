@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 from polmorfex.core.io import dump_yaml
 from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME
 from polmorfex.core.paths import SUMMARY_FILENAME
-from polmorfex.core.source_flags import Capability, sources_with
 from polmorfex.pipeline.run_manifest.constants import (
     SCHEMA_VERSION,
 )
@@ -17,7 +16,6 @@ from polmorfex.pipeline.run_manifest.functions import (
     output_hashes,
     raw_files,
     read_yaml,
-    source_fingerprints,
     value_digest,
 )
 
@@ -111,31 +109,17 @@ class RunLedger:
             raise ValueError(msg)
         self._validated[index] = fingerprint
 
-    def _check_current_inputs(self, index: int) -> None:
+    def _check_current_inputs(self) -> None:
         if manifest_fingerprints(self.manifests) != self.source_manifests:
             msg = (
                 "Source manifests changed during execution; rerun the pipeline"
             )
             raise ValueError(msg)
-        if self.specs[index].stage == "02":
-            affix_sources = sources_with(Capability.AFFIX_LISTS)
-            selected = [
-                manifest
-                for manifest in self.manifests
-                if manifest.source_id in affix_sources
-            ]
-            current = source_fingerprints(selected, self.downloads_dir)
-            if any(
-                self.source_files[name] != digest
-                for name, digest in current.items()
-            ):
-                msg = "Affix source changed during Stage 02; rerun Stage 00a"
-                raise ValueError(msg)
 
     def finalize(self, index: int, pending: Path) -> None:
         """Write the completed manifest inside the unpublished stage."""
         spec = self.specs[index]
-        self._check_current_inputs(index)
+        self._check_current_inputs()
         if code_fingerprint(spec.stage) != spec.code:
             msg = f"Code changed while running Stage {spec.stage}; rerun it"
             raise ValueError(msg)

@@ -13,6 +13,25 @@ jednego źródła w jego pakiecie, a haki rdzenia (`PARTITIONS`,
 `TEXT_EXPORTERS`, `PARAGRAPH_ONLY`, `SourceSpec.sampled`, licencja
 `GPL-3.0-only`) przywraca gałąź przez revert commita usuwającego.
 
+2026-12-24: etap 04 przeniesiono na gałąź `stage/04_morphs` razem
+z `morph_inventory`, `morph_stats`, `manual_segmentations`,
+`typed_segments` (w tym zapisem tego pliku w etapie 03d) i `spec_of`.
+Tam należą zadania REF-87, REF-188, REF-306, REF-314, REF-324,
+REF-333–REF-339 i REF-345–REF-350, a w pozostałych zadaniach punkty
+o tym kodzie nie dotyczą `master`.
+
+2026-12-24: `master` kończy się na etapie 00c. Etapy 01, 02, 03a, 03b
+i 03c są na gałęziach `stage/01_words`, `stage/02_word_relations`,
+`stage/03a_base_lemmas`, `stage/03b_segmentations` i `stage/03c_words`;
+każda zawiera etapy wcześniejsze. Zadania o tych etapach należą do
+gałęzi i nie dotyczą `master`.
+
+2026-12-24: etap 03d przeniesiono na gałąź `stage/03d_inflections` razem
+z `inflectional_segmentation` i pomocnikami używanymi tylko przez niego;
+`stage/04_morphs` zawiera tę gałąź. Tam należą zadania REF-183, REF-304,
+REF-305, REF-307, REF-323 i REF-329–REF-332, a w pozostałych zadaniach
+punkty o tym kodzie nie dotyczą `master`.
+
 ### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
 
 - [x] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz

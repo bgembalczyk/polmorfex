@@ -38,7 +38,6 @@ from polmorfex.pipeline.parsed_parquet import (
     NESTED,
     PARQUET_FILENAME,
     PROVENANCE,
-    parquet_batch_readers,
     parquet_readers,
     write_parquet,
 )
@@ -53,7 +52,7 @@ from polmorfex.sources import compute_sha256
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
 
-    from polmorfex.pipeline.types import BatchReader, Normalized
+    from polmorfex.pipeline.types import Normalized
     from polmorfex.readers import Entry, EntryReader
 
 
@@ -291,20 +290,5 @@ def parsed_word_inputs(
     inputs: list[tuple[str, EntryReader]] = []
     for source, path in parsed_table_paths(directory, source_ids):
         readers = parquet_readers(path, workers, columns)
-        inputs.extend((source, reader) for reader in readers)
-    return inputs
-
-
-def parsed_word_batch_inputs(
-    directory: Path,
-    workers: int,
-    *,
-    columns: Sequence[str],
-    source_ids: Collection[str] | None = None,
-) -> list[tuple[str, BatchReader]]:
-    """Read selected Stage 00c columns directly as Arrow batches."""
-    inputs: list[tuple[str, BatchReader]] = []
-    for source, path in parsed_table_paths(directory, source_ids):
-        readers = parquet_batch_readers(path, workers, columns)
         inputs.extend((source, reader) for reader in readers)
     return inputs

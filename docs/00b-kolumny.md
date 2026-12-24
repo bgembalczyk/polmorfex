@@ -142,8 +142,7 @@ Polska sieć słowotwórcza 0.5: drzewo „słowo pochodzi od słowa”. Z pliku
 Ręczna segmentacja morfologiczna 200 form (UniSegments 1.5). Obiekt
 `annotation_json` z 00a jest rozbity na kolumny `annotation_json.klucz`
 (tabela odmawia obiektu z innym kluczem lub bez obiektu). Kluczy `PPM`
-i `annot_name` nie zachowano, więc wynik etapu 04 nie ma już nazwy
-anotacji (jego kolumna `annotator` jest pusta).
+i `annot_name` nie zachowano.
 
 Cechy `UD_feats` (zapis `Case=Nom|Number=Sing`) mają kolumnę dla każdej
 z 22 cech. Komórka to lista JSON wartości, po jednej na grupę cech;

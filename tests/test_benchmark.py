@@ -27,7 +27,7 @@ def test_run_benchmark_on_deterministic_fixture(tmp_path: Path) -> None:
             downloads_dir=downloads_dir,
             stages_dir=stages_dir,
             start="00a",
-            end="04",
+            end="00c",
             workers=1,
             source_ids=frozenset({"sgjp", "morphynet"}),
         )
@@ -36,13 +36,6 @@ def test_run_benchmark_on_deterministic_fixture(tmp_path: Path) -> None:
         "00a",
         "00b",
         "00c",
-        "01",
-        "02",
-        "03a",
-        "03b",
-        "03c",
-        "03d",
-        "04",
     ]
     assert report.sources == ["morphynet", "sgjp"]
     assert report.total_wall_seconds >= 0.0
@@ -57,7 +50,7 @@ def test_run_benchmark_on_deterministic_fixture(tmp_path: Path) -> None:
     write_benchmark_report(report, out_path)
     loaded = json.loads(out_path.read_text(encoding="utf-8"))
     assert loaded["start"] == "00a"
-    assert loaded["end"] == "04"
+    assert loaded["end"] == "00c"
     assert len(loaded["stages"]) == len(report.stages)
 
 
@@ -67,7 +60,7 @@ def test_run_benchmark_rejects_inverted_range(tmp_path: Path) -> None:
         run_benchmark(
             BenchmarkOptions(
                 stages_dir=tmp_path / "stages",
-                start="04",
-                end="01",
+                start="00c",
+                end="00a",
             )
         )

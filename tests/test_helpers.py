@@ -23,20 +23,15 @@ if TYPE_CHECKING:
 
     from polmorfex.readers.base import Reader
 
-import csv
 import gzip
-import hashlib
 import json
 import zipfile
-from collections import Counter, defaultdict
 from contextlib import ExitStack
 from pathlib import Path
-from tempfile import mkdtemp
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.constants import (
     MAX_SAMPLE_ROWS,
-    SAMPLE_MODULUS,
 )
 from polmorfex.core.io import (
     RUN_MANIFEST_FILENAME,
@@ -44,34 +39,11 @@ from polmorfex.core.io import (
     dump_yaml,
 )
 from polmorfex.core.io.functions import open_tsv
-from polmorfex.core.morphology import MORPH_SEPARATOR, canonical_word
-from polmorfex.core.paths import (
-    MORPH_INVENTORY_DIRNAME,
-    WORD_RELATIONS_DIRNAME,
-    WORDS_DIRNAME,
-)
 from polmorfex.core.source_flags import (
-    Capability,
     SourceFlag,
-    public_source_ids,
-    spec_of,
 )
-from polmorfex.pipeline import MorphInventoryOptions, build_morph_inventory
-from polmorfex.pipeline.manual_segmentations import Annotation
-from polmorfex.pipeline.parsed_sources import (
-    ParsedSourcesOptions,
-    parse_sources,
-    parsed_word_inputs,
-)
-from polmorfex.pipeline.relations import SYMMETRIC, entry_relations
-from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
-from polmorfex.pipeline.word_relations import (
-    WORKER_STATE,
-    collect_pairs,
-    load_morphynet_derivations,
-)
-from polmorfex.pipeline.words import record as words_record
-from polmorfex.readers import READERS_BY_ID, RichRecord, readers
+from polmorfex.pipeline.runner import PipelineOptions
+from polmorfex.readers import READERS_BY_ID, readers
 from polmorfex.readers.base.entry import (
     Analysis,
     Context,
@@ -81,12 +53,11 @@ from polmorfex.readers.base.entry import (
     Relation,
     Sense,
 )
-from polmorfex.readers.lexical.parsers import parse_tab_rich
 from polmorfex.source_modules.ccpl.table import TOKEN_ROWS, Found, split_record
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator, Sequence
+    from collections.abc import Iterable, Sequence
 
     from polmorfex.readers import Reader
 
@@ -105,62 +76,6 @@ def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
     with ExitStack() as stack:
         out = open_tsv(stack, path, columns)
         out.writelines(f"{line}\n" for line in rows)
-
-
-def data_kinds(source_ids: Iterable[str]) -> dict[str, list[str]]:
-    """Map each kind of data to the chosen sources that provide it."""
-    chosen = sorted(source_ids)
-    return {
-        capability.value: [
-            source_id
-            for source_id in chosen
-            if capability in spec_of(source_id).capabilities
-        ]
-        for capability in Capability
-    }
-
-
-def parse_tab_annotated(
-    lines_iter: Iterable[str],
-) -> Iterator[tuple[str, list[str], int]]:
-    """Parse Morfeusz rows with POS and proper-name metadata flags."""
-    for form, lemmas, meta, _ in parse_tab_rich(lines_iter):
-        yield form, lemmas, meta
-
-
-def stage_fixture(sources_dir: Path, downloads: Path, root: Path) -> Path:
-    """Build normalized input from fixture source files."""
-    work = Path(mkdtemp(prefix="stage-fixture-", dir=root))
-    ids = frozenset(
-        path.parent.name for path in sources_dir.glob("*/*/SOURCE.yaml")
-    )
-    export_raw_sources(
-        RawSourcesOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads,
-            output_dir=work / "raw",
-            workers=1,
-            source_ids=ids,
-        )
-    )
-    export_source_words(
-        SourceWordsOptions(
-            sources_dir=sources_dir,
-            raw_dir=work / "raw",
-            output_dir=work / "native",
-            workers=1,
-        )
-    )
-    parse_sources(
-        ParsedSourcesOptions(
-            sources_dir=sources_dir,
-            source_words_dir=work / "native",
-            output_dir=work / "parsed",
-            workers=1,
-            source_ids=ids,
-        )
-    )
-    return work / "parsed"
 
 
 def reader_inputs(
@@ -277,99 +192,6 @@ def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
         dump_yaml({"tables": {"ccpl": {name: {"records": table}}}}),
         encoding="utf-8",
     )
-
-
-def read_tsv(path: Path) -> list[dict[str, str]]:
-    """Read the rows of the TSV file at ``path``."""
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
-
-
-def collect_00c_facts(
-    parsed_dir: Path,
-) -> tuple[set[str], Counter[str], set[str], set[str]]:
-    """Collect the Stage 00c facts checked by the contracts."""
-    known_sources: set[str] = set()
-    nkjp_freq: Counter[str] = Counter()
-    sgjp_homonyms: set[str] = set()
-    manual_words: set[str] = set()
-    for source_id, reader in parsed_word_inputs(parsed_dir, workers=1):
-        known_sources.add(source_id)
-        for entry in reader():
-            if source_id == "nkjp1m" and entry.form:
-                nkjp_freq[entry.form.lower()] += 1
-            if source_id == "sgjp" and entry.homonym:
-                sgjp_homonyms.add(entry.homonym)
-            if source_id == "unisegments_metamorphosis" and entry.segmentation:
-                manual_words.add(entry.form.lower())
-    return known_sources, nkjp_freq, sgjp_homonyms, manual_words
-
-
-def assert_relations_contract(rel_dir: Path, known_sources: set[str]) -> None:
-    """Check the Stage 03 relation tables contract."""
-    relations_rows = read_tsv(rel_dir / "relations.tsv")
-    assert relations_rows
-    for rel_row in relations_rows:
-        assert set(rel_row["sources"].split(",")) <= known_sources
-        if rel_row["relation"] in SYMMETRIC:
-            assert rel_row["word"] <= rel_row["other"]
-    assert read_tsv(rel_dir / "derivations.tsv")
-
-
-def assert_morph_and_public_contract(
-    sources_dir: Path,
-    stages_dir: Path,
-    known_sources: set[str],
-    manual_words_00c: set[str],
-) -> None:
-    """Check the morph and public-source contracts."""
-    morph_dir = stages_dir / MORPH_INVENTORY_DIRNAME
-    manual_rows = read_tsv(morph_dir / "manual_segmentations.tsv")
-    assert manual_words_00c <= {
-        word_row["word"].lower() for word_row in manual_rows
-    }
-
-    word_morphs = read_tsv(morph_dir / "word_morphs.tsv")
-    assert word_morphs
-    for morph_row in word_morphs:
-        assert (
-            morph_row["morphs"].replace(MORPH_SEPARATOR, "")
-            == morph_row["word"]
-        )
-    summary_04 = load_yaml_mapping(
-        (morph_dir / "SUMMARY.yaml").read_text(encoding="utf-8")
-    )
-    assert summary_04["integrity"].get("surface_differs_from_word") is None
-
-    closed_ids = known_sources - public_source_ids(sources_dir)
-    for dirname in (
-        WORDS_DIRNAME,
-        WORD_RELATIONS_DIRNAME,
-        MORPH_INVENTORY_DIRNAME,
-    ):
-        for sample in (stages_dir / dirname).glob("sample_*.tsv"):
-            content = sample.read_text(encoding="utf-8")
-            for closed in closed_ids:
-                assert closed not in content
-
-
-INFLECTIONS = "inflection_segmentations.tsv"
-RELATIONS = "inflections.tsv"
-
-
-def integrity(opts: MorphInventoryOptions) -> dict[str, dict[str, object]]:
-    """Build Stage 04 and return the integrity part of its summary."""
-    result = build_morph_inventory(opts)
-    summary = load_yaml_mapping(result.summary_path.read_text("utf-8"))
-    found: dict[str, dict[str, object]] = summary["integrity"]
-    return found
-
-
-def edit(path: Path, change: Callable[[list[str]], list[str]]) -> None:
-    """Rewrite the rows of ``path`` (not its header) by ``change``."""
-    lines = path.read_text("utf-8").splitlines()
-    body = change(lines[1:])
-    path.write_text("\n".join([lines[0], *body]) + "\n", encoding="utf-8")
 
 
 def write_external_manifest(sources_dir: Path, url: str) -> None:
@@ -600,38 +422,6 @@ def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
 SENTENCE = "Kot, @Konto Foo-bar."
 
 
-def run_to_relations(
-    tmp_path: Path, source_ids: frozenset[str]
-) -> tuple[Path, dict[str, int]]:
-    """Run the fixture pipeline up to Stage 02 for ``source_ids``."""
-    sources_dir, downloads = create_fixture_sources(tmp_path / "data")
-    stages = tmp_path / "stages"
-    run_pipeline(
-        PipelineOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads,
-            stages_dir=stages,
-            workers=1,
-            source_ids=source_ids,
-            to_stage="02",
-        )
-    )
-    directory = stages / WORD_RELATIONS_DIRNAME
-    summary = load_yaml_mapping(
-        (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
-    )
-    rows = {
-        name: int(info["rows"]) for name, info in summary["tables"].items()
-    }
-    return directory, rows
-
-
-def read_table(path: Path) -> list[dict[str, str]]:
-    """Read a TSV table as rows keyed by column name."""
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
-
-
 def write_unsupported_source(sources_dir: Path) -> None:
     """Declare a source the registry has never heard of."""
     directory = sources_dir / "lexical" / "mystery"
@@ -731,7 +521,7 @@ def options(tmp_path: Path) -> PipelineOptions:
         stages_dir=tmp_path / "stages",
         workers=1,
         source_ids=frozenset({"morphynet", "sgjp"}),
-        to_stage="01",
+        to_stage="00c",
     )
 
 
@@ -793,70 +583,6 @@ def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
         )
     )
     return result.summary_path.parent / "plwordnet"
-
-
-CANARY_WORD = "kotek"
-CANARY_BASE = "kot"
-CANARY_CUT = f"{CANARY_BASE}+ek"
-
-
-def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
-    """Run the pipeline on a word whose cut only WFN knows."""
-    sources_dir, downloads = create_fixture_sources(root / "data")
-    sgjp = downloads / "lexical" / "sgjp" / "sgjp-20261115.tab"
-    sgjp.write_text(
-        sgjp.read_text(encoding="utf-8")
-        + f"{CANARY_WORD}\t{CANARY_WORD}\tsubst:sg:nom:m2\t\t\n"
-        + f"{CANARY_BASE}\t{CANARY_BASE}\tsubst:sg:nom:m2\t\t\n",
-        encoding="utf-8",
-    )
-    wfn = downloads / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip"
-    with zipfile.ZipFile(wfn, "w") as archive:
-        archive.writestr(
-            "polish-wfn-0.5/polish-wfn.tsv",
-            "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n"
-            f"3\t{CANARY_BASE}\t{CANARY_BASE}\t\t\n"
-            f"4\t{CANARY_WORD}\t{CANARY_WORD}\t\t3\n",
-        )
-    useg = (
-        sources_dir
-        / "lexical"
-        / "unisegments_metamorphosis"
-        / "pol-Metamorphosis.useg"
-    )
-    useg.write_text(
-        useg.read_text(encoding="utf-8")
-        + (
-            ""
-            if not manual
-            else f"{CANARY_WORD}\t{CANARY_WORD}\tNOUN\tkot + ek\t"
-            '{"annot_name": "x", "segmentation": '
-            '[{"span": [0, 1, 2]}, {"span": [3, 4]}]}\n'
-        ),
-        encoding="utf-8",
-    )
-    stages = root / "stages"
-    run_pipeline(
-        PipelineOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads,
-            stages_dir=stages,
-            workers=1,
-        )
-    )
-    return stages
-
-
-def heuristic_of(path: Path) -> str:
-    """Return the heuristic cell of the canary row of a manual table."""
-    lines = path.read_text("utf-8").splitlines()
-    header = lines[0].split("\t")
-    (canary_row,) = (
-        dict(zip(header, line.split("\t"), strict=True))
-        for line in lines[1:]
-        if line.startswith(f"{CANARY_WORD}\t")
-    )
-    return canary_row["heuristic"]
 
 
 # (word, parent node) in node order; the node id is the list index.
@@ -937,345 +663,6 @@ def full_entry() -> Entry:
         relations=(Relation("a", "b", "synonym", sense="1.1"),),
         source_qualifiers="a,b|c",
     )
-
-
-def write_test_tsv(path: Path, header: str, rows: list[str]) -> None:
-    """Write a TSV with a tab-separated ``header``."""
-    write_tsv(path, header.split("\t"), rows)
-
-
-def read_by_key(
-    path: Path,
-    key_cols: int = 1,
-) -> dict[tuple[str, ...], dict[str, str]]:
-    """Read a table as rows keyed by its first ``key_cols`` columns."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    header = lines[0].split("\t")
-    result: dict[tuple[str, ...], dict[str, str]] = {}
-    for line in lines[1:]:
-        cols = line.split("\t")
-        key = tuple(cols[:key_cols])
-        result[key] = dict(zip(header, cols, strict=True))
-    return result
-
-
-def setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
-    """Write the fixture stage outputs; return the options."""
-    s1 = tmp_path / "01"
-    s2 = tmp_path / "02"
-    s3a = tmp_path / "03b"
-    s3b = tmp_path / "03c"
-    s3c = tmp_path / "03d"
-    out = tmp_path / "04"
-
-    write_test_tsv(
-        s1 / "lemmas.tsv",
-        "lemma\tin_morphynet\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count",
-        [
-            "abak\t0\t0\t1\t1\t0\t2",
-            "abaka\t0\t0\t1\t1\t0\t2",
-            "aczkolwiek\t0\t0\t1\t1\t1\t3",
-            "anarchokapitalizm\t1\t0\t1\t1\t0\t3",
-            "antybiga\t1\t0\t0\t0\t0\t1",
-            "bez\t0\t0\t1\t1\t1\t3",
-            "bezdomny\t1\t0\t1\t1\t1\t4",
-            "bezczynność\t1\t0\t1\t1\t1\t4",
-            "domowy\t1\t0\t1\t1\t1\t4",
-            "nie\t0\t0\t1\t1\t1\t3",
-            "o\t0\t0\t1\t1\t1\t3",
-            "słownik\t1\t0\t1\t1\t1\t4",
-            "szybki\t0\t0\t1\t1\t1\t3",
-            "szybko\t0\t0\t1\t1\t1\t3",
-        ],
-    )
-    write_test_tsv(
-        s2 / "inflections.tsv",
-        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
-        [
-            "abak\tabaka\t0\t1\t1\t0\t2\t0\tsubst:pl:gen:f",
-            "abs-em\tabs\t0\t1\t1\t1\t3\t3\tsubst:sg:inst:m3",
-            (
-                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2\t0\t"
-                "subst:sg:gen:m3"
-            ),
-            "bezczynności\tbezczynność\t0\t1\t1\t1\t3\t7\tsubst:sg:gen:f",
-            "czytałabym\tczytać\t0\t1\t1\t1\t3\t42\tcond:sg:f:imperf:pri",
-            "domowego\tdomowy\t0\t1\t1\t1\t3\t12\tadj:sg:gen:m1:pos",
-            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t3\t2\tadj:sg:gen:m1:pos",
-            "słownikami\tsłownik\t0\t1\t1\t1\t3\t5\tsubst:pl:inst:m3",
-        ],
-    )
-    write_test_tsv(
-        s2 / "proper_name_inflections.tsv",
-        "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
-        [
-            "warszawy\twarszawa\t0\t1\t1\t1\t3\t19\tsubst:sg:gen:f",
-        ],
-    )
-    write_test_tsv(
-        s2 / "identity_forms.tsv",
-        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
-        "source_count\tpos\tnkjp1m_freq\ttags",
-        [
-            "abak\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "abaka\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:f",
-            "abs\t0\t1\t1\t1\t3\tN\t1\tsubst:sg:nom:m3",
-            "aczkolwiek\t0\t1\t1\t1\t3\t\t9\tconj",
-            "anarchokapitalizm\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "bezczynność\t0\t1\t1\t1\t3\tN\t4\tsubst:sg:nom:f",
-            "bezdomny\t0\t1\t1\t1\t3\tJ\t6\tadj:sg:nom:m1:pos",
-            "czytać\t0\t1\t1\t1\t3\tV\t11\tinf:imperf",
-            "domowy\t0\t1\t1\t1\t3\tJ\t8\tadj:sg:nom:m1:pos",
-            "niebezdomnie\t0\t1\t1\t0\t2\tR\t0\tadv:pos",
-            "słownik\t0\t1\t1\t1\t3\tN\t10\tsubst:sg:nom:m3",
-            "szybko\t0\t1\t1\t1\t3\tR\t25\tadv:pos",
-            "warszawa\t0\t1\t1\t1\t3\tproper\t30\tsubst:sg:nom:f",
-        ],
-    )
-    write_test_tsv(
-        s2 / "derivations.tsv",
-        "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
-        "target_pos\tsources",
-        [
-            "anarchokapitalizm\tanarchokapital\tizm\tsuffix\tN\tN\tmorphynet",
-            "antybiga\tbiga\tanty\tprefix\tN\tN\tmorphynet",
-            "bezczynność\tczynność\tbez\tprefix\tN\tN\tmorphynet",
-            "bezczynność\tbezczynny\tość\tsuffix\tJ\tN\tmorphynet",
-            "bezdomny\tdomny\tbez\tprefix\tJ\tJ\tmorphynet",
-            "domowy\tdom\towy\tsuffix\tN\tJ\tmorphynet",
-            "słownik\tsłowo\tnik\tsuffix\tN\tN\tmorphynet",
-        ],
-    )
-    write_test_tsv(
-        s2 / "ambiguous.tsv",
-        "word\tbase_lemma\tmorpheme\taffix_type\tsource_pos\t"
-        "target_pos\tinflection_sources\tderivation_sources",
-        [
-            "kociak\tkot\tak\tsuffix\tN\tN\tsgjp\tmorphynet",
-        ],
-    )
-    write_test_tsv(
-        s3a / "prefix_segmentations.tsv",
-        "word\tmorphs\tsources",
-        [
-            "antybiga\tanty+biga\tsgjp",
-            "bezdomny\tbez+domny\tsgjp",
-        ],
-    )
-    write_test_tsv(
-        s3a / "suffix_segmentations.tsv",
-        "word\tmorphs\tsources",
-        [
-            "anarchokapitalizm\tanarchokapital+izm\tsgjp",
-            "domowy\tdom+owy\tsgjp",
-            "kociak\tkoci+ak\tsgjp",
-            "słownik\tsłow+nik\tsgjp",
-        ],
-    )
-    write_test_tsv(
-        s3a / "prefix_suffix_segmentations.tsv",
-        "word\tmorphs\tsources",
-        [
-            "bezczynność\tbez+czynn+ość\tsgjp",
-        ],
-    )
-    write_test_tsv(
-        s3a / "no_cut.tsv",
-        "word\tsources",
-        ["abdruk\tsgjp"],
-    )
-    write_test_tsv(
-        s3b / "compounds_o.tsv",
-        "word\tbefore\tchain\tafter\tstems\tsources",
-        [
-            "anarchokapitalizm\t\tanarch+o+kapitalizm\t\t2\tsgjp",
-            "autostop\t\taut+o+stop\t\t2\tsgjp",
-        ],
-    )
-    write_test_tsv(
-        s3c / "inflection_segmentations.tsv",
-        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
-        [
-            "abak\tabak\t\tabak\t\t\t\tabak",
-            "abak\tabaka\t\tabak\t\t\t\tabak",
-            "abs-em\tabs\t\tabs\t-\tem\t\tabs+-+em",
-            (
-                "anarchokapitalizmu\tanarchokapitalizm\t\t"
-                "anarchokapitalizm\t\tu\t\tanarchokapitalizm+u"
-            ),
-            "bezczynności\tbezczynność\t\tbezczynnośc\t\ti\t\tbezczynnośc+i",
-            "czytałabym\tczytać\t\tczyt\t\tała\tby+m\tczyt+ała+by+m",
-            "domowego\tdomowy\t\tdomow\t\tego\t\tdomow+ego",
-            (
-                "niebezdomnego\tbezdomny\tnie\tbezdomn\t\tego\t\tnie+bezdomn+ego"
-            ),
-            "słownikami\tsłownik\t\tsłownik\t\tami\t\tsłownik+ami",
-        ],
-    )
-    write_test_tsv(
-        s3c / "proper_inflection_segmentations.tsv",
-        "word\tbase_lemma\tprefix\tstem\tseparator\tending\tclitics\tmorphs",
-        [
-            "warszawa\twarszawa\t\twarszaw\t\ta\t\twarszaw+a",
-            "warszawy\twarszawa\t\twarszaw\t\ty\t\twarszaw+y",
-        ],
-    )
-    write_test_tsv(
-        s3c / "adverb_segmentations.tsv",
-        "word\tbase_adj\tprefix\tstem\tsuffix\tmorphs\tpropagated_morphs",
-        [
-            (
-                "niebezdomnie\tbezdomny\tnie\tbezdomn\tie\t"
-                "nie+bezdomn+ie\tnie+bez+domn+ie"
-            ),
-            "szybko\tszybki\t\tszybk\to\tszybk+o\tszybk+o",
-        ],
-    )
-    write_test_tsv(
-        s3c / "uninflected_words.tsv",
-        "word\tpos",
-        ["aczkolwiek\t-"],
-    )
-    return MorphInventoryOptions(
-        base_lemmas_dir=s1,
-        word_relations_dir=s2,
-        derivations_seg_dir=s3a,
-        compounds_dir=s3b,
-        inflections_seg_dir=s3c,
-        output_dir=out,
-        word_sample_modulus=1,
-        stem_sample_modulus=1,
-    )
-
-
-SOURCE = "unisegments_metamorphosis"
-TOLERANCE = 100
-
-
-def record(
-    form: str,
-    lemma: str,
-    text: str,
-    groups: list[list[int]] | None,
-) -> list[Entry]:
-    """Build the Stage 00c rows of a manual record, one for a lemma."""
-    morphs = tuple(
-        Morph(
-            "".join(form[i] for i in group), group[0], group[-1] + 1
-        )._replace(span=tuple(group))
-        for group in groups or []
-    )
-    return [
-        Entry(
-            form,
-            lemma,
-            segmentation=text.replace(" ", ""),
-            inflection=((lemma,), 2, ""),
-            analyses=(
-                Analysis(
-                    lemma, pos="NOUN", features=(Feature("Case", "Nom"),)
-                ),
-            ),
-            morphs=morphs,
-        )
-    ]
-
-
-def annotation(
-    word: str,
-    lemma: str,
-    segments: tuple[str, ...],
-    reason: str = "",
-) -> Annotation:
-    """Build an ``Annotation`` of the fixture source."""
-    start = 0
-    found = []
-    for morph in segments:
-        found.append(((start, start + len(morph)),))
-        start += len(morph)
-    return Annotation(
-        SOURCE,
-        word,
-        (lemma,),
-        "NOUN",
-        "manual",
-        "tester",
-        "-",
-        segments,
-        tuple(found),
-        (),
-        reason,
-    )
-
-
-def read_rows(path: Path) -> list[dict[str, str]]:
-    """Read a TSV table as rows keyed by column name."""
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
-
-
-THREE = 3
-
-
-def read_single_table(path: Path) -> dict[str, list[str]]:
-    """Read a table keyed by its first column."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
-    }
-
-
-# Expected default thresholds of ``InflectionalSegmentationOptions``,
-# pinned after REF-32 moved the ``DEFAULT_*`` constants to
-# ``inflectional_segmentation/constants.py``; every sample modulus is
-# the one of all the stages.
-EXPECTED_DEFAULT_OPTIONS = {
-    "min_prefix_lemmas": 3,
-    "min_clitic_lemmas": 3,
-    "min_stem_length": 2,
-    "min_adverb_stem_length": 3,
-    "segmentation_sample_modulus": SAMPLE_MODULUS,
-    "proper_sample_modulus": SAMPLE_MODULUS,
-    "propagated_sample_modulus": SAMPLE_MODULUS,
-    "adverb_sample_modulus": SAMPLE_MODULUS,
-    "uninflected_sample_modulus": SAMPLE_MODULUS,
-    "alternation_sample_modulus": SAMPLE_MODULUS,
-    "non_alpha_sample_modulus": SAMPLE_MODULUS,
-}
-
-
-GOLDEN = Path(__file__).with_name("golden.json")
-
-
-def digest(path: Path) -> str:
-    """Return the SHA-256 of ``path``, ignoring absolute paths."""
-    data = path.read_bytes()
-    if path.name == "SUMMARY.yaml":
-        summary = load_yaml_mapping(data)
-        # The only absolute path in any artifact.
-        summary.get("upstream_stage", {}).pop("file", None)
-        data = json.dumps(summary, ensure_ascii=False).encode()
-    return hashlib.sha256(data).hexdigest()
-
-
-def set_compression(downloads_dir: Path, *, compressed: bool) -> None:
-    """Compress or decompress the downloads in place."""
-    for path in sorted(downloads_dir.rglob("*")):
-        if not path.is_file() or path.suffix == ".zip":
-            continue
-        if (path.suffix == ".gz") == compressed:
-            continue
-        if compressed:
-            target = path.with_name(f"{path.name}.gz")
-            target.write_bytes(gzip.compress(path.read_bytes()))
-        else:
-            path.with_suffix("").write_bytes(
-                gzip.decompress(path.read_bytes())
-            )
-        path.unlink()
 
 
 EXPECTED_LCP = 3
@@ -1622,103 +1009,6 @@ def write_manifest(directory: Path, names: list[str], storage: str) -> None:
     )
 
 
-def read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
-    """Read a table keyed by its first two columns."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in lines[1:])
-    }
-
-
-def assert_deferred_rows(
-    morph_rows: dict[tuple[str, str], list[str]],
-    pos_rows: dict[tuple[str, str], list[str]],
-    deriv_rows: dict[tuple[str, str], list[str]],
-    ambig_rows: dict[tuple[str, str], list[str]],
-) -> None:
-    """Assert the rows of the deferred and ambiguous tables."""
-    assert ("dołeczek", "dołek") not in deriv_rows
-    assert ("bednarski", "bednarz") not in deriv_rows
-    assert ambig_rows[("bicie", "bić")] == [
-        "cie",
-        "suffix",
-        "V",
-        "N",
-        "sgjp",
-        "morphynet",
-    ]
-    assert ambig_rows[("badany", "badać")] == [
-        "any",
-        "suffix",
-        "V",
-        "N",
-        "sgjp",
-        "morphynet",
-    ]
-    assert morph_rows[("dołeczek", "dołek")] == [
-        "derivations",
-        "eczek,ek",
-        "suffix",
-        "N",
-        "N",
-        "",
-        "morphynet",
-    ]
-    assert pos_rows[("bednarski", "bednarz")] == [
-        "derivations",
-        "ski",
-        "suffix",
-        "N",
-        "J,N",
-        "",
-        "morphynet",
-    ]
-
-
-def assert_stage02_summary(
-    summary_path: Path,
-    counts: dict[str, int],
-) -> None:
-    """Assert the counts in the Stage 02 summary."""
-    summary = load_yaml_mapping(summary_path.read_text(encoding="utf-8"))
-    assert summary["stage"] == "02_word_relations"
-    assert summary["upstream_stage"]["stage"] == "01_words"
-    assert summary["tables"]["inflections"]["rows"] == counts["infl"]
-    assert (
-        summary["tables"]["proper_name_inflections"]["rows"]
-        == counts["proper_active"]
-    )
-    assert summary["tables"]["identity_forms"]["rows"] == counts["ident"]
-    assert (
-        summary["tables"]["identity_forms"]["isolated_without_other_relations"]
-        == 1
-    )
-    assert summary["tables"]["identity_forms"]["also_in_relations"] == 1
-    assert summary["tables"]["derivations"]["rows"] == counts["deriv"]
-    assert summary["tables"]["ambiguous"]["rows"] == counts["ambig"]
-    deferred_rules = summary["deferred"]["rules"]
-    assert deferred_rules[0]["deferred_count"] == counts["proper"]
-    assert deferred_rules[1]["deferred_count"] == counts["archaic"]
-    assert deferred_rules[2]["deferred_count"] == counts["dialect"]
-    assert deferred_rules[3]["deferred_count"] == counts["rare"]
-    assert deferred_rules[4]["deferred_count"] == counts["polimorf"]
-    linguistic_rules = summary["linguistic"]["rules"]
-    assert linguistic_rules[0]["rows"] == counts["morph"]
-    assert linguistic_rules[1]["rows"] == counts["pos"]
-    assert linguistic_rules[2]["rows"] == counts["multi"]
-    assert linguistic_rules[2]["unique_words"] == counts["multi_words"]
-
-
-def snapshot(directory: Path) -> dict[str, bytes]:
-    """Map every file under ``directory`` to its bytes."""
-    return {
-        path.relative_to(directory).as_posix(): path.read_bytes()
-        for path in sorted(directory.rglob("*"))
-        if path.is_file()
-    }
-
-
 CASES = [
     ("Dom", "dom"),
     ("  dom  ", "dom"),
@@ -1741,68 +1031,6 @@ CASES = [
     ("Ó", "ó"),
     ("İ", "i̇"),
 ]
-
-
-def keys_of_entries(raw: str) -> dict[str, set[str]]:
-    """Return the keys each stage derives from one raw form."""
-    facts: defaultdict[str, set[tuple[str, str]]] = defaultdict(set)
-    words_record(Entry(raw, raw), "test", facts, Counter())
-    words = {
-        word for word, found in facts.items() if ("sources", "test") in found
-    }
-    relation = {word for word, _, _ in entry_relations(Entry(raw, "zzz"))}
-    WORKER_STATE["allowed"] = frozenset({"zzz"})
-
-    def reader() -> Iterator[RichRecord]:
-        """Yield one record for the raw form under test."""
-        yield raw, ["zzz"], 0, ""
-
-    _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
-    pairs = {word for word, _ in (*kept, *rejected)}
-    derivations, rejected_derivations = load_morphynet_derivations(
-        [("zzz", raw, "N", "N", "x", "prefix")],
-        frozenset({"zzz", canonical_word(raw)}),
-    )
-    morphynet_words = {
-        word for word, _ in (*derivations, *rejected_derivations)
-    }
-    return {
-        "words": words,
-        "relations": relation,
-        "pairs": pairs,
-        "morphynet": morphynet_words,
-    }
-
-
-def pairs_of(
-    lemmas: list[str], allowed: set[str]
-) -> tuple[dict[tuple[str, str], int], set[tuple[str, str]]]:
-    """Collect the pairs of one form with ``lemmas``."""
-    WORKER_STATE["allowed"] = frozenset(allowed)
-
-    def reader() -> Iterator[RichRecord]:
-        """Yield one record pairing the form with the lemmas."""
-        yield "Chciałabym", lemmas, 1, ""
-
-    _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
-    return kept, rejected
-
-
-def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
-    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
-    stages_dir = tmp_path / "stages"
-    run_pipeline(
-        PipelineOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
-            stages_dir=stages_dir,
-            from_stage="00a",
-            to_stage="04",
-            workers=1,
-            source_ids=None,
-        )
-    )
-    return sources_dir, stages_dir
 
 
 def export_nkjp(
