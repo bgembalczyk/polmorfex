@@ -172,9 +172,9 @@ def test_e_mail_addresses_never_reach_a_sample(tmp_path: Path) -> None:
     """Every stage samples through the same writer."""
     paths = (tmp_path / "full.tsv", tmp_path / "sample.tsv")
     with ExitStack() as stack:
-        table = SampledTsvWriter(stack, paths, ("word",), public_sources=0)
+        writer = SampledTsvWriter(stack, paths, ("word",), public_sources=0)
         for word in ("kot", "a@b.pl"):
-            table.write_public((word,), [word], sampled=True)
+            writer.write_public((word,), [word], sampled=True)
     assert paths[0].read_text().splitlines()[1:] == ["kot", "a@b.pl"]
     assert paths[1].read_text().splitlines()[1:] == ["kot"]
 

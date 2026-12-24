@@ -136,9 +136,9 @@ def test_changed_code_and_parameters_block_resume(
             run_pipeline(replace(opts, from_stage="02", to_stage="02"))
     original_parameters = stage_parameters
 
-    def changed(options: DataclassInstance) -> dict[str, object]:
-        result = original_parameters(options)
-        if isinstance(options, WordsOptions):
+    def changed(params: DataclassInstance) -> dict[str, object]:
+        result = original_parameters(params)
+        if isinstance(params, WordsOptions):
             result["sample_modulus"] = 999
         return result
 
