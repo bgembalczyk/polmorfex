@@ -550,9 +550,22 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-289 — A5-15: bez aliasu `ET` dla `xml.etree.ElementTree` (`PyPep8Naming`, 12)
 
-- [ ] Inspekcja zgłasza `import xml.etree.ElementTree as ET` / `from xml.etree import ElementTree as ET` jako „CamelCase variable imported as constant” w 12 plikach: `pipeline/types.py`, `pipeline/normalized_words/functions.py`, `pipeline/raw_sources/xml_export.py`, `readers/lexical/source_input/source_input.py`, `source_modules/plwordnet/{sense_params,normalizer,functions}.py`, `source_modules/ccpl/functions.py`, `source_modules/ccpl/table/functions.py`, `source_modules/korba/{parsers,adapter}.py` (po REF-271 niektóre mają już tylko import do adnotacji).
-- [ ] Zamienić na importy nazw: `from xml.etree.ElementTree import Element, ParseError, SubElement, TreeBuilder, Comment` (tylko używane), a odwołania `ET.Element` → `Element` itd. Importy używane wyłącznie w adnotacjach zostawić pod `TYPE_CHECKING`. Parsowanie nadal przez `defusedxml` (REF-271). Uwaga: w `xml_export.py` istnieje alias `DefusedET` — nazwa jest już zgodna z regułą.
+- [x] Inspekcja zgłasza `import xml.etree.ElementTree as ET` / `from xml.etree import ElementTree as ET` jako „CamelCase variable imported as constant” w 12 plikach: `pipeline/types.py`, `pipeline/normalized_words/functions.py`, `pipeline/raw_sources/xml_export.py`, `readers/lexical/source_input/source_input.py`, `source_modules/plwordnet/{sense_params,normalizer,functions}.py`, `source_modules/ccpl/functions.py`, `source_modules/ccpl/table/functions.py`, `source_modules/korba/{parsers,adapter}.py` (po REF-271 niektóre mają już tylko import do adnotacji).
+- [x] Zamienić na importy nazw: `from xml.etree.ElementTree import Element, ParseError, SubElement, TreeBuilder, Comment` (tylko używane), a odwołania `ET.Element` → `Element` itd. Importy używane wyłącznie w adnotacjach zostawić pod `TYPE_CHECKING`. Parsowanie nadal przez `defusedxml` (REF-271). Uwaga: w `xml_export.py` istnieje alias `DefusedET` — nazwa jest już zgodna z regułą.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+- Wykonanie (REF-289b, 2026-12-24): w 5 plikach z drugiej połowy listy
+  (`korba/adapter.py`,
+  `korba/parsers.py`, `plwordnet/{functions,normalizer,sense_params}.py`) alias
+  `ET` zastąpiony importami nazw (`from xml.etree.ElementTree import Element`
+  albo `Element, SubElement` — tylko używane); importy pozostały pod
+  `TYPE_CHECKING` tam, gdzie używane wyłącznie w adnotacjach.
+  `plwordnet/reader.py` nie wymagał zmian (ma już tylko `DefusedET`), alias
+  `DefusedET` zostawiono (nazwa zgodna z regułą, parsowanie przez `defusedxml`
+  bez zmian). Wariant `from xml.etree import ElementTree` bez aliasu
+  odpartiony: ruff `ICN001` wymaga aliasu `ET` dla importu modułowego, a
+  importy nazw spełniają jednocześnie ruff i inspekcję IDE. Bramki zielone:
+  ruff, mypy --strict, lint-imports, pytest (558).
 
 ### REF-290 — A5-16: `_fields` bez dostępu do składowej chronionej (`PyProtectedMember`, 3)
 

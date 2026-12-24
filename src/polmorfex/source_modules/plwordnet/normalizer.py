@@ -31,7 +31,7 @@ from polmorfex.source_modules.plwordnet.sense_params import SenseParams
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
-    from xml.etree import ElementTree as ET
+    from xml.etree.ElementTree import Element
 
     from polmorfex.pipeline.types import Normalized, Row, SenseRelation
 
@@ -40,7 +40,7 @@ def relation_of(
     word: str,
     other: str,
     mapped: str,
-    elem: ET.Element,
+    elem: Element,
     ids: tuple[str, str],
 ) -> Relation:
     """Return a relation of plWordNet with the type the source gives.

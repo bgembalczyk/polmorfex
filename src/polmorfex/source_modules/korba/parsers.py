@@ -14,12 +14,12 @@ from polmorfex.readers.base import (
 from polmorfex.readers.lexical.constants import TEI_NS
 
 if TYPE_CHECKING:
-    import xml.etree.ElementTree as ET
     from collections.abc import Iterable, Iterator
+    from xml.etree.ElementTree import Element
 
 
 def collect_korba_msds(
-    interps_elem: ET.Element,
+    interps_elem: Element,
 ) -> dict[str, tuple[str, str, str]]:
     """Map KORBA MSD symbol ids to ``(base, ctag, msd)`` tuples."""
     msds: dict[str, tuple[str, str, str]] = {}
@@ -48,7 +48,9 @@ def collect_korba_msds(
     return msds
 
 
-def parse_korba_disamb(disamb_elem: ET.Element) -> tuple[str | None, str]:
+def parse_korba_disamb(
+    disamb_elem: Element,
+) -> tuple[str | None, str]:
     """Read the disambiguated MSD id and interpretation string."""
     choice_id: str | None = None
     interp = ""
@@ -68,7 +70,7 @@ def parse_korba_disamb(disamb_elem: ET.Element) -> tuple[str | None, str]:
     return choice_id, interp
 
 
-def korba_segment_record(seg: ET.Element) -> RichRecord | None:
+def korba_segment_record(seg: Element) -> RichRecord | None:
     """Parse one KORBA TEI ``<seg>`` element into a ``RichRecord``."""
     fs = seg.find(f"{TEI_NS}fs")
     if fs is None:

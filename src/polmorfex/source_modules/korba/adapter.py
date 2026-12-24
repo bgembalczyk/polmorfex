@@ -2,7 +2,7 @@
 
 import json
 from typing import TYPE_CHECKING
-from xml.etree import ElementTree as ET
+from xml.etree.ElementTree import Element, SubElement
 
 from polmorfex.pipeline.normalized_words.functions import element, text
 from polmorfex.readers import Entry
@@ -19,10 +19,10 @@ def korba(row: Row) -> Iterator[Entry]:
     """Parse the ``orth`` row of a KORBA token into entries."""
     if row["source_field"] != "orth":
         return
-    seg = ET.Element(f"{TEI_NS}seg")
-    fs = ET.SubElement(seg, f"{TEI_NS}fs")
-    orth = ET.SubElement(fs, f"{TEI_NS}f", {"name": "orth"})
-    ET.SubElement(orth, f"{TEI_NS}string").text = text(row, "orth")
+    seg = Element(f"{TEI_NS}seg")
+    fs = SubElement(seg, f"{TEI_NS}fs")
+    orth = SubElement(fs, f"{TEI_NS}f", {"name": "orth"})
+    SubElement(orth, f"{TEI_NS}string").text = text(row, "orth")
     for field in ("interps", "disamb"):
         if row[field]:
             fs.append(element(json.loads(row[field])))

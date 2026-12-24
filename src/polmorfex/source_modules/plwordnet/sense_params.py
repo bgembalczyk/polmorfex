@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from xml.etree import ElementTree as ET
+    from xml.etree.ElementTree import Element
 
     from polmorfex.pipeline.types import Row, SenseRelation
 
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 class SenseParams:
     """Every input of one ``collect_senses`` call."""
 
-    elem: ET.Element
+    elem: Element
     word: str
     written: str
     origin: Row
