@@ -305,6 +305,7 @@ def export_table(
         active_columns,
         options=options,
     )
+    compact_index = COMPACT_SENSE_INDEX.get(source)
     writers = TableWriters(
         root=root,
         source=source,
@@ -346,9 +347,9 @@ def export_table(
             source, active_columns
         ),
         compact_sense_index=(
-            s
-            if (s := COMPACT_SENSE_INDEX.get(source))
-            and s.column in active_columns
+            compact_index
+            if compact_index is not None
+            and compact_index.column in active_columns
             else None
         ),
         derived_head_rules=derived_head_rules,

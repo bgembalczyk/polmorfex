@@ -96,13 +96,15 @@ def sample_key(entry: Entry) -> str:
     """
     if entry.form:
         return entry.form
-    if entry.affix_info:
-        return entry.affix_info.name
+    affix_info = entry.affix_info
+    if affix_info:
+        return affix_info.name
+    node = entry.node
     keys = (
         *(analysis.form for analysis in entry.analyses),
         *(relation.word for relation in entry.relations),
         *(link[0] for link in entry.links),
-        *((entry.node.id,) if entry.node else ()),
+        *((node.id,) if node else ()),
     )
     return next(filter(None, keys), "")
 
