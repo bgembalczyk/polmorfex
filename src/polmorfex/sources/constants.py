@@ -12,3 +12,12 @@ REFERENCE_STEMS = frozenset(
     {"license", "licence", "copying", "readme", "upstream-readme"}
 )
 USER_AGENT = "polmorfex (https://github.com/bgembalczyk/polmorfex)"
+
+__all__ = [
+    "ALLOWED_SCHEMES",
+    "CHUNK_SIZE",
+    "REFERENCE_STEMS",
+    "SHA256_RE",
+    "TIMEOUT_SECONDS",
+    "USER_AGENT",
+]

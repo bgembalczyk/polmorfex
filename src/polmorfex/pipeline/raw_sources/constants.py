@@ -15,3 +15,11 @@ HEADERLESS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
 # Sources whose files are the splits of one dataset: they are exported
 # as a single table with a ``split`` column.
 SPLIT_SOURCES: SourceSet = SourceSet("SPLIT_SOURCES", set())
+
+__all__ = [
+    "HEADERLESS",
+    "LEXICON_DEPTH",
+    "LEXICON_RECORD_DEPTH",
+    "MORFEUSZ_REQUIRED_COLUMNS",
+    "SPLIT_SOURCES",
+]

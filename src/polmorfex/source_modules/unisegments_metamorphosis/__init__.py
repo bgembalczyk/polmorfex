@@ -2,7 +2,6 @@
 
 from functools import partial
 
-from polmorfex.core.constants import UNISEGMENTS_COLUMNS
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables.constants import UD_FEATURES
 from polmorfex.pipeline.lifted_tables.lift import Lift
@@ -21,6 +20,9 @@ from polmorfex.readers.lexical.parsers import RICH_PARSERS
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
     unisegments,
+)
+from polmorfex.source_modules.unisegments_metamorphosis.constants import (
+    UNISEGMENTS_COLUMNS,
 )
 from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
     parse_metamorphosis,

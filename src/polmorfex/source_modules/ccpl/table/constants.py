@@ -52,3 +52,33 @@ PAST_FIELDS = (4, 5)
 AGLT_FIELDS = 3  # aglt:number:person, then aspect and "wok"
 PAST_MARKS = frozenset({"agl", "nagl"})
 CONDITIONAL_PERSON = "ter"
+
+__all__ = [
+    "AGLT_FIELDS",
+    "AGLUTINANTS",
+    "CHILD_KEYS",
+    "CHUNK_ATTRIBUTES",
+    "CHUNK_KEYS",
+    "COLUMNS",
+    "CONDITIONAL_PERSON",
+    "CONTENT_COLUMNS",
+    "DISAMBIGUATED",
+    "ERROR_KEYS",
+    "JSON_COLUMNS",
+    "LISTED",
+    "MARKS",
+    "NS",
+    "NS_MARK",
+    "NUMBERS",
+    "ORTH",
+    "PAST_FIELDS",
+    "PAST_MARKS",
+    "RECORD_KEYS",
+    "SEGMENTS",
+    "SEGMENT_COLUMNS",
+    "SEGMENT_KEYS",
+    "SENTENCE_COLUMNS",
+    "TOKEN_COLUMNS",
+    "TOKEN_KEYS",
+    "TOKEN_ROWS",
+]

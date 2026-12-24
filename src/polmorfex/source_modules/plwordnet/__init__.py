@@ -27,12 +27,16 @@ from polmorfex.source_modules.plwordnet.extractor import wordnet
 from polmorfex.source_modules.plwordnet.normalizer import plwn
 from polmorfex.source_modules.plwordnet.reader import PlWordNetReader
 
+# The non-standard license of plWordNet; only this source accepts it.
+PLWORDNET_LICENSE = "LicenseRef-plWordNet"
+
 SPECS_BY_ID.register(
     "plwordnet",
     SourceSpec.of(
         "plwordnet",
         Capability.DICTIONARY,
         Capability.RELATIONS,
+        extra_licenses=frozenset({PLWORDNET_LICENSE}),
     ),
 )
 

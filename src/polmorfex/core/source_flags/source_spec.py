@@ -14,12 +14,15 @@ class SourceSpec:
     capabilities: frozenset[Capability]
     # The bit of the source in the masks, if it has one.
     flag: SourceFlag | None = None
+    # Non-standard licenses this source alone declares acceptable.
+    extra_licenses: frozenset[str] = frozenset()
 
     @classmethod
     def of(
         cls,
         source_id: str,
         *capabilities: Capability,
+        extra_licenses: frozenset[str] = frozenset(),
     ) -> Self:
         """Build the entry of ``source_id``; every source has words."""
         all_caps: set[Capability] = set(capabilities)
@@ -28,4 +31,5 @@ class SourceSpec:
             source_id,
             frozenset(all_caps),
             SourceFlag.__members__.get(source_id.upper()),
+            extra_licenses,
         )

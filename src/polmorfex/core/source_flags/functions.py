@@ -45,7 +45,11 @@ def mask_from_csv(sources: str) -> int:
 def load_public_manifest(path: Path) -> SourceManifest | None:
     """Load the manifest at ``path`` if its license is accepted."""
     manifest = load_manifest(path)
-    if manifest.license_spdx in PUBLIC_LICENSES:
+    license_spdx = manifest.license_spdx
+    if license_spdx in PUBLIC_LICENSES:
+        return manifest
+    spec = SPECS_BY_ID.get(manifest.source_id)
+    if spec is not None and license_spdx in spec.extra_licenses:
         return manifest
     return None
 

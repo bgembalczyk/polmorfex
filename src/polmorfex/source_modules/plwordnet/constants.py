@@ -46,3 +46,14 @@ PLWN_OTHER_FAMILY = frozenset({"plwn:3425", "plwn:3426", "plwn:3587"})
 
 
 PLWN_HYPERNYM = frozenset({"hypernym", "instance_hypernym"})
+
+__all__ = [
+    "PLWN_DC_DESCRIPTION",
+    "PLWN_DC_TYPE",
+    "PLWN_HYPERNYM",
+    "PLWN_OTHER_FAMILY",
+    "PLWN_POS",
+    "PLWN_SENSE_RELATIONS",
+    "PLWN_SKIP",
+    "PLWN_SYMMETRIC",
+]

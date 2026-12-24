@@ -92,3 +92,20 @@ SCHEMA = pa.schema(
     ]
 )
 EMPTY_ENTRY = Entry("")
+
+__all__ = [
+    "EMPTY_ENTRY",
+    "ENTRY_COLUMNS",
+    "FIELD_TYPES",
+    "HINTS",
+    "INFLECTION",
+    "KEY_COLUMNS",
+    "LINK",
+    "NESTED",
+    "PARQUET_FILENAME",
+    "PROVENANCE",
+    "READ_BATCH_SIZE",
+    "REQUIRED",
+    "ROW_GROUP_SIZE",
+    "SCHEMA",
+]
