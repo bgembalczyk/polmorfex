@@ -63,7 +63,7 @@ def test_words_merge_metadata_and_keep_closed_sources_local(
     full = table(result.data_path)
     sample = table(result.sample_path)
 
-    # Forms and lemmas are both words; a lemma says who lists it.
+    # Forms and lemmas are both words; a lemma says who list it.
     assert full["słowa"]["lemmas"] == "słowo"
     assert full["słowa"]["lemma_in"] == "-"
     assert "sgjp" in full["słowo"]["lemma_in"]

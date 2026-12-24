@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class DeferredRow(NamedTuple):
-    """A pair set aside because its annotations conflict."""
+    """A pair that is set aside because its annotations conflict."""
 
     pair: Pair
     origin: str
