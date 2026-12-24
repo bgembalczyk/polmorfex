@@ -6,24 +6,12 @@ na dwóch poziomach: pakiety najwyższego poziomu (`core`, `sources`,
 `pipeline/`. Służy jako punkt odniesienia dla ustalania dozwolonych
 kierunków importów (zadanie REF-179).
 
-Graf odtworzysz jednorazowym skryptem wykorzystującym funkcję
-`build_edges` z `tests/test_import_graph.py` (lekki test AST z
-REF-179a), np.:
-
-```bash
-uv run python - <<'EOF'
-import importlib.util
-from pathlib import Path
-
-root = Path('.').resolve()
-spec = importlib.util.spec_from_file_location(
-    'tig', root / 'tests' / 'test_import_graph.py')
-mod = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(mod)
-for edge in mod.build_edges(root):
-    print(edge.source, '->', edge.target, edge.kind)
-EOF
-```
+Kontrakty warstw weryfikuje `import-linter` (plik `.importlinter`,
+hook `lint-imports` w `.pre-commit-config.yaml`, ręcznie:
+`uv run lint-imports`); wcześniejszy własny test AST
+`tests/test_import_graph.py` (REF-179a) zastąpiono nim w REF-269.
+Graf krawędzi można wypisać poleceniem `uv run lint-imports --verbose`
+albo biblioteką `grimp`, od której zależy `import-linter`.
 
 Każdą krawędź klasyfikuje się jako:
 
@@ -293,8 +281,8 @@ Rozstrzygnięcie dla `constants.py` (propozycja):
 
 ## Odchylenia od schematu
 
-Stan na `HEAD` po REF-179c; krawędzie wyliczone `build_edges` z
-`tests/test_import_graph.py`. Każde odchylenie ma decyzję: wymaga
+Stan na `HEAD` po REF-179c; krawędzie wyliczone wcześniej własnym testem AST
+(usuniętym w REF-269). Każde odchylenie ma decyzję: wymaga
 refaktoryzacji (propozycja nowego zadania REF) albo jest akceptowalne.
 
 ### Odchylenia wymagające refaktoryzacji
@@ -361,3 +349,5 @@ testu egzekwującego reguły):
   pakietów), z listą znanych wyjątków z sekcji „Odchylenia”, a do
   `import-linter` wrócić, jeśli reguł przybędzie. Po akceptacji
   schematu przez użytkownika.
+- Decyzja z 2026-12-23 (REF-269, audyt A4): zamiast własnego testu
+  AST wdrożono `import-linter`; powyższą rekomendację zastąpiono nim.

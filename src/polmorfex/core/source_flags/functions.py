@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 
 
 def source_names(mask: int) -> list[str]:
-    """Return ids of the sources set in ``mask``, in bit order."""
+    """Return ids of the sources set in ``mask``, in the bit order."""
     return [source.source_id for source in ALL_SOURCES if mask & source]
 
 
@@ -104,11 +104,7 @@ def public_source_ids(sources_dir: Path) -> frozenset[str]:
         manifest = load_public_manifest(path)
         if manifest is not None:
             found.add(manifest.source_id)
-    return frozenset(
-        source_id
-        for source_id in found
-        if source_id not in SPECS_BY_ID or SPECS_BY_ID[source_id].sampled
-    )
+    return frozenset(found)
 
 
 @cache

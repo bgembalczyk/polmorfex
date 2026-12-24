@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.word_extraction.cells import json_text
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.word_extraction.xml_nodes import children, text
 from polmorfex.source_modules.ccpl.table import build_token
 

@@ -2,8 +2,11 @@
 
 from typing import TYPE_CHECKING, override
 
-from polmorfex.readers.base.functions import json_values, slang_headword
+from polmorfex.readers.base.functions import json_values
 from polmorfex.readers.base.reader import Reader
+from polmorfex.source_modules._families.slang_dictionaries.adapter import (
+    slang_headword,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

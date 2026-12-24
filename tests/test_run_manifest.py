@@ -136,9 +136,10 @@ def test_changed_code_and_parameters_block_resume(
             run_pipeline(replace(opts, from_stage="02", to_stage="02"))
     original_parameters = stage_parameters
 
-    def changed(options: DataclassInstance) -> dict[str, object]:
-        result = original_parameters(options)
-        if isinstance(options, WordsOptions):
+    def changed(params: DataclassInstance) -> dict[str, object]:
+        """Return the original parameters with one value changed."""
+        result = original_parameters(params)
+        if isinstance(params, WordsOptions):
             result["sample_modulus"] = 999
         return result
 
@@ -175,6 +176,7 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
     def interrupted(
         root: Path, public: frozenset[str], raw: RawSource
     ) -> tuple[str, dict[str, dict[str, dict[str, Any]]], int, int]:
+        """Export a source, raising after the morphynet export."""
         result = original(root, public, raw)
         if raw.source == "morphynet":
             msg = "interrupted after writing a source"

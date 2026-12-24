@@ -18,7 +18,9 @@ from polmorfex.core.io.escaping import (
     unescape,
 )
 from polmorfex.core.io.functions import (
+    bool_column,
     dump_yaml,
+    int_column,
     load_lemma_masks,
     load_words_and_lemma_masks,
     load_yaml,
@@ -37,12 +39,14 @@ from polmorfex.core.io.functions import (
     require_order,
     sample_path_of,
     source_columns,
+    str_column,
     table_info,
     thinning_hash,
     write_lemma_index,
     write_summary_yaml,
     write_yaml,
 )
+from polmorfex.core.io.json_text import json_text
 from polmorfex.core.io.sampled_tsv_writer import (
     SampledTsvWriter,
 )
@@ -68,8 +72,11 @@ __all__ = [
     "TableInfo",
     "TsvSampling",
     "atomic_stage",
+    "bool_column",
     "dump_yaml",
     "escape",
+    "int_column",
+    "json_text",
     "load_lemma_masks",
     "load_words_and_lemma_masks",
     "load_yaml",
@@ -91,6 +98,7 @@ __all__ = [
     "sample_path_of",
     "source_columns",
     "stage_finalizer",
+    "str_column",
     "table_info",
     "thinning_hash",
     "unescape",

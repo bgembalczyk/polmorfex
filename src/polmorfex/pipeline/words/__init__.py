@@ -16,7 +16,6 @@ from polmorfex.pipeline.words.dataclasses import WordsOptions, WordsResult
 from polmorfex.pipeline.words.functions import (
     casing,
     collect_words,
-    counts_with_prefix,
     dump,
     merge_bucket,
     merge_buckets_and_write,
@@ -42,7 +41,6 @@ __all__ = [
     "WordsResult",
     "casing",
     "collect_words",
-    "counts_with_prefix",
     "dump",
     "merge_bucket",
     "merge_buckets_and_write",

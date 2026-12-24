@@ -9,6 +9,7 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCES_DIR,
     DEFAULT_WORDS_DIR,
 )
+from polmorfex.pipeline.stage_result import StageResult
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -25,12 +26,10 @@ class BaseLemmasOptions:
 
 
 @dataclass(frozen=True, slots=True)
-class BaseLemmasResult:
+class BaseLemmasResult(StageResult):
     """Summary of a completed base-lemma collection."""
 
     data_path: Path
     sample_path: Path
-    summary_path: Path
     total_unique: int
     sample_rows: int
-    elapsed_seconds: float

@@ -117,8 +117,8 @@ class RelationTablesWriter:
             "per_source": per_source(forms.values()),
         }
 
+    @staticmethod
     def queued_inflections(
-        self,
         queue_dir: Path,
         name: str,
         description: str,
@@ -145,8 +145,8 @@ class RelationTablesWriter:
             "per_source": per_source(pairs.values()),
         }
 
+    @staticmethod
     def conflict_file(
-        self,
         queue_dir: Path,
         name: str,
         description: str,
@@ -263,10 +263,9 @@ class RelationTablesWriter:
             deferred_dir,
             "archaic_inflections",
             (
-                "Historical KORBA-only pairs and multi-lemma inflectional "
-                "pairs marked exclusively with archaic/obsolete Morfeusz "
-                "qualifiers (daw., przest., arch., niezal.) conflicting "
-                "with a contemporary lemma."
+                "Multi-lemma inflectional pairs marked exclusively with "
+                "archaic/obsolete Morfeusz qualifiers (daw., przest., arch., "
+                "niezal.) conflicting with a contemporary lemma."
             ),
             part.deferred_archaic_infl,
             pair_sampling(

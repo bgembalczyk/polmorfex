@@ -2,7 +2,7 @@
 
 from typing import ClassVar
 
-from polmorfex.readers.base.slang_dictionary_reader import (
+from polmorfex.source_modules._families.slang_dictionaries.reader import (
     SlangDictionaryReader,
 )
 

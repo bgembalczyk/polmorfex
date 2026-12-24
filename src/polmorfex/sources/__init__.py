@@ -24,17 +24,14 @@ from polmorfex.sources.manifest import (
     find_manifest,
     is_reference_file,
     load_manifest,
-    parse_checksums,
-    parse_file_entry,
     raw_source_path,
-    require_str,
     resolve_file_path,
 )
+from polmorfex.sources.manifest_schema import StorageMode
 from polmorfex.sources.source_error import SourceError
 from polmorfex.sources.source_file import SourceFile
 from polmorfex.sources.source_manifest import SourceManifest
 from polmorfex.sources.sync import select_manifests, sync_file, sync_sources
-from polmorfex.sources.types import StorageMode
 
 __all__ = [
     "ALLOWED_SCHEMES",
@@ -58,10 +55,7 @@ __all__ = [
     "is_valid",
     "latest_sha1",
     "load_manifest",
-    "parse_checksums",
-    "parse_file_entry",
     "raw_source_path",
-    "require_str",
     "resolve_file_path",
     "select_manifests",
     "source_request",

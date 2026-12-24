@@ -3,6 +3,7 @@
 import json
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import escape, json_text
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
     ESCAPED_KEY,
@@ -16,7 +17,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     OBJECTS_KEY,
     SEPARATOR,
 )
-from polmorfex.pipeline.lifted_tables.functions import escape, json_text, part
+from polmorfex.pipeline.lifted_tables.functions import part
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -96,7 +97,7 @@ def join_column(
 
 
 def join_labelled(cells: Row, name: str, labels: Sequence[str]) -> str:
-    """Rebuild the labelled objects, in the order of the labels."""
+    """Rebuild the labeled objects, in the order of the labels."""
     items = []
     for label in labels:
         item: dict[str, Any] = {"label": label}

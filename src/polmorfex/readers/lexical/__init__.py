@@ -11,9 +11,7 @@ from polmorfex.readers.lexical.constants import (
     KAIKKI_QUALIFIERS,
     KAIKKI_SKIPPED,
     KAIKKI_WORD_LISTS,
-    KORBA_MORPH_SUFFIX,
     PL_LISTS,
-    TEI_NS,
     UPOS,
 )
 from polmorfex.readers.lexical.functions import (
@@ -34,7 +32,6 @@ from polmorfex.readers.lexical.parsers import (
 from polmorfex.readers.lexical.source_input import (
     SourceInput,
     split_input,
-    split_zip_members,
 )
 from polmorfex.readers.lexical.source_input_reader import SourceInputReader
 from polmorfex.readers.lexical.tab_reader import TabReader
@@ -53,10 +50,8 @@ __all__ = [
     "KAIKKI_QUALIFIERS",
     "KAIKKI_SKIPPED",
     "KAIKKI_WORD_LISTS",
-    "KORBA_MORPH_SUFFIX",
     "PL_LISTS",
     "RICH_PARSERS",
-    "TEI_NS",
     "UPOS",
     "KaikkiReader",
     "SourceInput",
@@ -72,6 +67,5 @@ __all__ = [
     "parse_tab_rich",
     "qualifiers",
     "split_input",
-    "split_zip_members",
     "wiktionary_affix_entries",
 ]

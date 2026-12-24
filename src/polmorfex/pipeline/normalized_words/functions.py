@@ -3,7 +3,7 @@
 import json
 from itertools import groupby
 from typing import TYPE_CHECKING, Any
-from xml.etree import ElementTree as ET
+from xml.etree.ElementTree import Element
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -80,9 +80,9 @@ def tabular(
     yield from parser(("\t".join(text(row, key) for key in columns),))
 
 
-def element(data: dict[str, Any]) -> ET.Element:
+def element(data: dict[str, Any]) -> Element:
     """Rebuild an XML element from its JSON data."""
-    elem = ET.Element(data["tag"], data.get("attributes", {}))
+    elem = Element(data["tag"], data.get("attributes", {}))
     elem.text = data.get("text")
     elem.tail = data.get("tail")
     for child in data.get("children", []):

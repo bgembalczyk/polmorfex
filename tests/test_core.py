@@ -4,6 +4,7 @@ import json
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
+import pyarrow as pa
 import pytest
 
 from polmorfex.core.constants import (
@@ -13,11 +14,16 @@ from polmorfex.core.constants import (
     MIN_SAMPLE_ROWS,
 )
 from polmorfex.core.io import (
+    RUN_MANIFEST_FILENAME,
     SampledTsvWriter,
     TsvSampling,
+    bool_column,
+    int_column,
     load_lemma_masks,
+    manifest_sha256,
     read_column_set,
     read_key_value_map,
+    str_column,
     write_tsv_summary,
 )
 from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
@@ -38,6 +44,7 @@ from polmorfex.core.source_flags import (
 from polmorfex.pipeline.relation_partition import partition_word_relations
 from polmorfex.readers import SourceInput, parse_tab
 from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
+from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -102,7 +109,7 @@ def test_identity_pair_does_not_make_word_ambiguous() -> None:
 
 def test_source_flags_formatting_and_parsing() -> None:
     """Round-trip source masks via flags, CSV, and formatters."""
-    mask = mask_from_flags(("0", "1", "1", "0", "1", "0"), LEMMA_SOURCES)
+    mask = mask_from_flags(("0", "1", "1", "0", "1"), LEMMA_SOURCES)
     assert mask == (
         SourceFlag.UNISEGMENTS_METAMORPHOSIS
         | SourceFlag.SGJP
@@ -115,10 +122,8 @@ def test_source_flags_formatting_and_parsing() -> None:
     assert mask_from_csv("metamorphosis, sgjp") == (
         SourceFlag.UNISEGMENTS_METAMORPHOSIS | SourceFlag.SGJP
     )
-    assert mask_from_flags(("1", "0", "1", "0", "1"), INFLECTION_SOURCES) == (
-        SourceFlag.UNISEGMENTS_METAMORPHOSIS
-        | SourceFlag.POLIMORF
-        | SourceFlag.KORBA
+    assert mask_from_flags(("1", "0", "1", "0"), INFLECTION_SOURCES) == (
+        SourceFlag.UNISEGMENTS_METAMORPHOSIS | SourceFlag.POLIMORF
     )
 
 
@@ -169,6 +174,22 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         TsvSampling(SourceFlag.SGJP),
     )
     assert plain["rows"] == EXPECTED_SAMPLE_ROWS
+
+
+def test_typed_column_readers() -> None:
+    """The typed column helpers read values from tables and batches."""
+    table = pa.table(
+        {"word": ["kot", "pies"], "flag": [True, False], "count": [1, 2]}
+    )
+    assert str_column(table, "word") == ["kot", "pies"]
+    assert bool_column(table, "flag") == [True, False]
+    assert int_column(table, "count") == [1, 2]
+    batch = pa.RecordBatch.from_pydict(
+        {"word": ["kot"], "flag": [True], "count": [7]}
+    )
+    assert str_column(batch, "word") == ["kot"]
+    assert bool_column(batch, "flag") == [True]
+    assert int_column(batch, "count") == [7]
 
 
 @pytest.mark.parametrize(
@@ -279,12 +300,6 @@ def test_sample_of_a_few_frequent_keys_keeps_a_hundred_rows(
 
 def test_streamed_sha256_matches_disk_bytes(tmp_path: Path) -> None:
     """Streamed SHA-256 matches disk bytes and manifest lookup."""
-    from polmorfex.core.io import (  # noqa: PLC0415
-        RUN_MANIFEST_FILENAME,
-        manifest_sha256,
-    )
-    from polmorfex.sources import compute_sha256  # noqa: PLC0415
-
     full = tmp_path / "words.tsv"
     sample = tmp_path / "sample_words.tsv"
     with ExitStack() as stack:

@@ -1,4 +1,4 @@
-"""Synchronising declared source files with local copies."""
+"""Synchronizing declared source files with local copies."""
 
 from typing import TYPE_CHECKING
 

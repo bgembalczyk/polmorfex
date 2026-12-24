@@ -8,12 +8,12 @@ from polmorfex.core.source_flags.constants import (
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
-from polmorfex.pipeline.normalized_words.adapters import slang
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules._families.slang_dictionaries.adapter import slang
 from polmorfex.source_modules.slangu_pl.fetcher import fetch_slangu_pl
 from polmorfex.source_modules.slangu_pl.reader import SlanguPlReader
 from polmorfex.sources.local_fetchers.dataclasses import LocalFetcher

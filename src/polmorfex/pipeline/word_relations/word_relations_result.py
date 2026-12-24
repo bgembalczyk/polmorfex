@@ -3,9 +3,9 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from pathlib import Path
+from polmorfex.pipeline.stage_result import StageResult
 
+if TYPE_CHECKING:
     from polmorfex.core.io import TableInfo
     from polmorfex.pipeline.relation_tables.written_relation_tables import (
         WrittenRelationTables,
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True)
-class WordRelationsResult:
+class WordRelationsResult(StageResult):
     """Summary of a completed word-relations build."""
 
     inflections: TableInfo
@@ -30,10 +30,8 @@ class WordRelationsResult:
     deferred_dialect: TableInfo
     deferred_rare: TableInfo
     deferred_polimorf_conflicts: TableInfo
-    summary_path: Path
     removed_by_rule: dict[str, int]
     relations: dict[str, object]
-    elapsed_seconds: float
     workers: int
 
     @classmethod
