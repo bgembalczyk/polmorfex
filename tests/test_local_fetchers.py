@@ -96,6 +96,7 @@ def test_ratchet_accepts_growth_and_updates_manifest(
         _downloads: Path,
         destination: Path,
     ) -> None:
+        """Write the grown snapshot to the destination."""
         destination.write_bytes(grown)
 
     monkeypatch.setitem(
@@ -155,6 +156,7 @@ def test_ratchet_blocks_shrink_until_explicitly_allowed(
         _downloads: Path,
         destination: Path,
     ) -> None:
+        """Write the shrunk snapshot to the destination."""
         destination.write_bytes(shrunk)
 
     monkeypatch.setitem(
@@ -201,6 +203,7 @@ def test_ratchet_always_rejects_empty_snapshot(
         _downloads: Path,
         destination: Path,
     ) -> None:
+        """Write an empty snapshot to the destination."""
         destination.write_bytes(b"")
 
     monkeypatch.setitem(
@@ -234,6 +237,7 @@ def test_deterministic_local_fetcher_verifies_exact_checksum(
         _downloads: Path,
         destination: Path,
     ) -> None:
+        """Write the expected bytes to the destination."""
         destination.write_bytes(expected)
 
     monkeypatch.setitem(

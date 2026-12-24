@@ -363,6 +363,7 @@ def test_interrupted_build_keeps_previous_generation(
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
 
     def run_both() -> None:
+        """Run collect_words and build_word_relations in order."""
         collect_words(
             WordsOptions(
                 parsed_sources_dir=stage_fixture(
@@ -388,6 +389,7 @@ def test_interrupted_build_keeps_previous_generation(
         )
 
     def interrupt(*_: object) -> None:
+        """Raise KeyboardInterrupt to abort the rerun."""
         raise KeyboardInterrupt
 
     run_both()

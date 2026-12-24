@@ -112,6 +112,21 @@ def make_sense(word: str, pos: str) -> dict[str, Any]:
     }
 
 
+def us_rec(form: str, feats: str) -> dict[str, Any]:
+    """Build a record dict with the given form and feats."""
+    payload = json.dumps(
+        {"UD_feats": feats, "segmentation": [{"span": [0, len(form)]}]}
+    )
+    return {
+        "form": form,
+        "lemma": form,
+        "upos": "VERB",
+        "segmentation": form,
+        "annotation_json": payload,
+        "dataset": "unisegments_metamorphosis",
+    }
+
+
 def test_list_column_stats_strict_one_percent_threshold() -> None:
     """Only columns strictly below 1% multi-element lists qualify."""
     assert ListColumnStats(single_lists=100, multi_lists=1).qualifies
@@ -690,6 +705,7 @@ def test_stage00b_unisegments_defers_and_drops_sparse_ud_feats(
     write_manifest(sources, "unisegments_metamorphosis")
 
     def make_rec(form: str, lemma: str, feats: str) -> dict[str, Any]:
+        """Build a record dict with the given form, lemma and feats."""
         payload = json.dumps(
             {
                 "UD_feats": feats,
@@ -1479,19 +1495,6 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
     # 3. UniSegments: single-token UD_feats unwrap; multi-token defers.
     us_raw = tmp_path / "raw_us_lists"
     us_out = tmp_path / "out_us_lists"
-
-    def us_rec(form: str, feats: str) -> dict[str, Any]:
-        payload = json.dumps(
-            {"UD_feats": feats, "segmentation": [{"span": [0, len(form)]}]}
-        )
-        return {
-            "form": form,
-            "lemma": form,
-            "upos": "VERB",
-            "segmentation": form,
-            "annotation_json": payload,
-            "dataset": "unisegments_metamorphosis",
-        }
 
     write_raw_jsonl(
         us_raw,

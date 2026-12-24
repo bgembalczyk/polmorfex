@@ -311,6 +311,7 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
     write_manifest(sources, "ccpl")
 
     def lex(base: str, ctag: str) -> dict[str, Any]:
+        """Build a lex element with the given base and ctag."""
         return {
             "tag": "lex",
             "attributes": {"disamb": "1"},

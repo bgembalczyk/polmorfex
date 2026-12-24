@@ -94,6 +94,7 @@ def test_sync_sources_downloads_and_caches_external_file(
     calls: list[str] = []
 
     def fake_download(url: str, destination: Path) -> None:
+        """Record the URL and write the payload to the destination."""
         calls.append(url)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(payload)
@@ -179,6 +180,7 @@ def test_sync_sources_refreshes_latest_dump(
     published = archive = b"first dump"
 
     def fake_urlopen(request: Request, *, timeout: float) -> io.BytesIO:
+        """Serve a fake response and record the requested URL."""
         assert timeout > 0
         assert request.get_header("User-agent", "").startswith("polmorfex ")
         url = request.full_url
@@ -313,6 +315,7 @@ def test_failed_download_leaves_no_file(
     write_external_manifest(tmp_path / "sources", "https://example.test/x")
 
     def fake_download(_url: str, destination: Path) -> None:
+        """Write corrupt bytes, optionally raising an error."""
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(b"bad")
         if error is not None:
@@ -335,6 +338,7 @@ def test_download_network_error_is_source_error(
     seen: list[float] = []
 
     def fake_urlopen(_request: Request, timeout: float) -> None:
+        """Record the timeout and raise TimeoutError."""
         seen.append(timeout)
         raise TimeoutError
 

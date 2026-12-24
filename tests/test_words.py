@@ -116,6 +116,7 @@ def test_flushing_early_does_not_change_the_words(
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
 
     def run(name: str) -> str:
+        """Collect words into the named dir and return its data."""
         result = collect_words(
             WordsOptions(
                 parsed_sources_dir=stage_fixture(

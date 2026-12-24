@@ -1864,6 +1864,7 @@ def keys_of_entries(raw: str) -> dict[str, set[str]]:
     WORKER_STATE["allowed"] = frozenset({"zzz"})
 
     def reader() -> Iterator[RichRecord]:
+        """Yield one record for the raw form under test."""
         yield raw, ["zzz"], 0, ""
 
     _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
@@ -1890,6 +1891,7 @@ def pairs_of(
     WORKER_STATE["allowed"] = frozenset(allowed)
 
     def reader() -> Iterator[RichRecord]:
+        """Yield one record pairing the form with the lemmas."""
         yield "Chciałabym", lemmas, 1, ""
 
     _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
