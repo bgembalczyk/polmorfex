@@ -5058,6 +5058,15 @@ Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` 
 
 Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
 
+## Globalny audyt potoku (2026-12-18)
+
+Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
+obsługę źródeł, wejścia i wyjścia, reguły morfologiczne, testy oraz narzędzia
+zewnętrzne. Dotychczasowy rejestr z 14 grudnia znajduje się niżej jako
+historia wcześniejszych prac. Zadania poniżej są uporządkowane według
+priorytetu: P0 — poprawność i spójność danych, P1 — największy potencjał
+redukcji kosztów, P2 — utrzymanie i dalsza optymalizacja.
+
 ### Przebieg referencyjny
 
 ```sh
