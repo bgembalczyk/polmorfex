@@ -3686,6 +3686,8 @@ trafia do `source_modules/_families/` (SRC-00), a nie do pakietu jednego
 - [ ] Stałe `KAIKKI_*` i `PL_LISTS` z `readers/lexical/constants.py`
   przenieść do `_families/kaikki/constants.py`; nic poza tym kodem,
   pakietami Kaikki i testem ich nie używa.
+  Wyjątek: `KAIKKI_NOT_FORMS` nie ma żadnego użytkownika — usunąć
+  zamiast przenosić (razem z eksportem).
 - [ ] Zaktualizować importy w pakietach `kaikki_enwiktionary`,
   `kaikki_plwiktionary`, `wiktionary_prefixes`, `wiktionary_suffixes`
   i w testach (`test_rich_sources.py`, `test_kaikki_rich_00c.py`),
@@ -3708,6 +3710,33 @@ trafia do `source_modules/_families/` (SRC-00), a nie do pakietu jednego
   `uv run pytest -q`, zwłaszcza `test_rich_sources.py`,
   `test_kaikki_rich_00c.py`, `tests/source_modules/`
   i `test_source_modules.py`.
+
+### REF-384 — `KORBA_MORPH_SUFFIX` do pakietu `korba`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `KORBA_MORPH_SUFFIX` z `readers/lexical/constants.py` do
+  nowego `source_modules/korba/constants.py` (z `__all__`) i usunąć
+  eksport z `readers/lexical/__init__.py`, bez aliasu.
+- [ ] Stałej używa dziś wspólne `SourceInput.from_zip_members`,
+  a `readers` nie mogą importować `source_modules`. Przekazać końcówkę
+  z czytnika:
+  - `SourceInputReader` deklaruje `member_suffix: ClassVar[str]`,
+  - `KorbaReader` ustawia `member_suffix = KORBA_MORPH_SUFFIX`,
+  - `from_manifest` przekazuje ją przez `split_zip_members` do
+    `from_zip_members`, który filtruje i opisuje błąd tą wartością.
+- `KorbaReader` to jedyny `SourceInputReader` z archiwum `.zip`
+  (`PolishWfnReader` dziedziczy wprost po `Reader`).
+- [ ] Przy okazji usunąć z ogólnego kodu nazwy KORBA: docstringi
+  `split_zip_members` i `from_zip_members`, komunikat w `_iter_korba_zip`
+  i samą nazwę metody (np. `_iter_members`).
+- Powiązane: SRC-19 (kod tylko dla `korba`; wymienia `source_input.py`),
+  REF-344. Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `source_modules/test_korba.py`
+  i `test_core.py`; `grep -rn KORBA src/polmorfex/readers` nie pokazuje
+  stałej.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
