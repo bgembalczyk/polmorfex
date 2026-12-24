@@ -2522,7 +2522,7 @@ ale nie usunął starych funkcji.
   | `kaikki` | `kaikki/adapter.py` | Kaikki EN i PL |
   | `affixes`, `listed` | `wiktionary_affixes/adapter.py` | dwie listy afiksów |
   | `slang` | `slang_dictionaries/adapter.py` | `ojikm_slownik` |
-  | `token` | `token_corpora/adapter.py` | `8tags` |
+  | `token` | `token_corpora/adapter.py` | tylko gałęzie `source/*` |
 
   `listed` służy tylko `affixes`, więc idzie razem z nią.
 - `slang` ma na `master` jednego użytkownika, ale trafia do rodziny, bo
@@ -3886,7 +3886,7 @@ Polecenie użytkownika 2026-12-24.
 Polecenie użytkownika 2026-12-24: najpierw dla `obserwatorium_uw`, potem
 rozszerzone na wszystkie pakiety w `source_modules/`.
 
-16 pakietów wykonuje rejestracje wprost w `__init__.py`:
+15 pakietów wykonuje rejestracje wprost w `__init__.py`:
 
 | Pakiet | `register(...)` | Pakiet | `register(...)` |
 | --- | ---: | --- | ---: |
@@ -3894,7 +3894,7 @@ rozszerzone na wszystkie pakiety w `source_modules/`.
 | `kaikki_plwiktionary` | 25 | `korba` | 8 + 2 |
 | `obserwatorium_uw` | 17 | `ojikm_slownik`, `sgjp` | 7 |
 | `nkjp1m` | 14 + 1 | `polimorf`, `polish_wfn` | 6 |
-| `ccpl`, `plwordnet` | 11 | `eight_tags`, `morphynet` | 5 |
+| `ccpl`, `plwordnet` | 11 | `morphynet` | 5 |
 | `wiktionary_suffixes` | 10 | `wiktionary_prefixes` | 9 |
 
 „+ 1”, „+ 2” to przypisania do `RICH_PARSERS`
@@ -4792,7 +4792,7 @@ branchu, a na `master` nie ma go być.
 - Kod wspólny kilku źródeł zostaje w pakiecie rodziny
   `source_modules/_families/<rodzina>/`: Morfeusz (SGJP, PoliMorf),
   Kaikki (EN, PL), listy afiksów Wiktionary (przedrostki, przyrostki),
-  korpusy tokenów (8tags, ojikm_korpus), słowniki slangu
+  korpusy tokenów (ojikm_korpus), słowniki slangu
   (ojikm_słownik, slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
   `parsers.py`). Rodzina, której użytkownikami są wyłącznie źródła
   wyłączone, przechodzi razem z nimi na branch; pierwszy branch rodziny
@@ -4827,7 +4827,7 @@ branchu, a na `master` nie ma go być.
 
 Wykonanie (2026-12-23, `opencode`, commity SRC-00a…h): mechanizm jest
 gotowy — rejestry `SourceRegistry`/`SourceSet` w `core/source_registry.py`,
-pakiety `source_modules/<id>/` (`eight_tags` dla `8tags`) z rejestracjami
+pakiety `source_modules/<id>/` z rejestracjami
 26 źródeł, haczyki `raw_sources/hooks.py`, `RECORD_WORDS`,
 `EXTRA_SPLIT_IDS`, tolerancja braku pakietu. Pełny potok z tego kodu daje
 tabele bajt w bajt takie same jak `master`. Decyzje (wiki
@@ -5093,22 +5093,6 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
 Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
-
-### SRC-14 — `8tags` (wyłączone)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `8tags` do pakietu `src/polmorfex/source_modules/8tags/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/texts/eight_tags_reader.py` (`EightTagsReader`)
-  - ekstraktor 00b `token_words(field="sentence")` i adapter 00c `adapters.token` (wspólne z `ojikm_korpus`)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): `token_words`, `token` — rodzina `_families/token_corpora/` wspólna z `ojikm_korpus` (branch rodziny: pierwszy z trzech, pozostałe z niego).
-- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_source_words.py`.
-- Dokumentacja: sekcja 8tags w `docs/00b-kolumny.md`.
-- Manifest: `data/sources/texts/8tags/SOURCE.yaml` (grupa `texts`).
-- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/8tags`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `8tags` poza rejestracją pakietu; branch `source/8tags` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
-
-Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `8tags` są w `source_modules/8tags/`, test w `tests/source_modules/`. Zostaje na master: dane `8tags` są wzorcowym źródłem JSONL w testach ogólnych (`test_source_words.py`, `test_helpers.py`); usunięcie wymaga najpierw źródła-atrapy w testach.
 
 ### SRC-19 — `korba` (wyłączone)
 
