@@ -847,7 +847,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   zmian w ścieżkach importów konsumentów i bez cykli importów.
   Bramki (ruff, mypy --strict — 284 pliki, pytest — 406 testów)
   przeszły.
-- [ ] Zmienić przy tym nazwę prywatnego `_STATE` na publiczne `STATE`
+- [x] Zmienić przy tym nazwę prywatnego `_STATE` na publiczne `STATE`
   (decyzja użytkownika 2026-12-23) i zaktualizować wszystkie użycia
   w `ensure_loaded`. Nie zostawiać aliasu. Stan pozostaje jednym
   współdzielonym słownikiem, zmienianym tylko przez `ensure_loaded`.
