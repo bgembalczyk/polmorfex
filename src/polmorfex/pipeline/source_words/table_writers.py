@@ -165,6 +165,7 @@ from polmorfex.pipeline.related_cleanup import (
     collocation_deferral,
     extract_related_rows,
 )
+from polmorfex.pipeline.row_compaction import ROW_COMPACTION_KEY
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -2506,7 +2507,7 @@ class TableWriters:
             }
         self._apply_column_metadata(summary, part, part_cols_set)
         if self.row_compactor is not None:
-            summary.update(self.row_compactor.summary())
+            summary[ROW_COMPACTION_KEY] = self.row_compactor.summary()
         summary.update(lifted_meta)
         return self._finish_active_summary(summary, part, part_cols_set)
 

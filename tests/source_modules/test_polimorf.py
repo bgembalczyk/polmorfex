@@ -113,7 +113,7 @@ def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
     table = tables["p.tab"]["records"]
     assert table["constant_columns"] == {"dataset": "polimorf"}
     assert table["dictionary_columns"]["tag"]["json_columns"] == []
-    assert table["default_values"] == {
+    assert table["row_compaction"]["default_values"] == {
         "name_category": {
             "value": COMMON,
             "tag_column": "tag",
@@ -175,7 +175,7 @@ def test_negated_rows_are_derived(tmp_path: Path) -> None:
     ]
     table = tables["p.tab"]["records"]
     assert table["deduplicated_rows"] == 1
-    assert table["derived_rows"] == {
+    assert table["row_compaction"]["derived_rows"] == {
         "form_column": "form",
         "prefix": "nie",
         "tag_column": "tag",

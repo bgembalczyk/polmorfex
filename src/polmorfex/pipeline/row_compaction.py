@@ -13,6 +13,8 @@ from polmorfex.core.source_registry import SourceRegistry
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
+# One key of the summary holds all the rules of this module.
+ROW_COMPACTION_KEY = "row_compaction"
 DEFAULT_VALUES_KEY = "default_values"
 DERIVED_ROWS_KEY = "derived_rows"
 _SHOWN_ROWS = 5
@@ -59,9 +61,9 @@ class DefaultValue:
         return {entry.pop("column"): entry}
 
     @classmethod
-    def from_summary(cls, summary: Mapping[str, Any]) -> Self:
-        """Return the rule stored in the ``summary`` of a table."""
-        ((column, entry),) = summary[DEFAULT_VALUES_KEY].items()
+    def from_metadata(cls, rules: Mapping[str, Any]) -> Self:
+        """Return the rule from the stored ``rules`` of a table."""
+        ((column, entry),) = rules[DEFAULT_VALUES_KEY].items()
         fields = {**entry, "tag_classes": tuple(entry["tag_classes"])}
         return cls(column=column, **fields)
 
@@ -87,11 +89,9 @@ class DerivedRow:
         return "" if stem == tag else stem + self.derived_suffix
 
     @classmethod
-    def from_summary(cls, summary: Mapping[str, Any]) -> Self | None:
-        """Return the rule in the ``summary`` of a table, if any."""
-        if DERIVED_ROWS_KEY not in summary:
-            return None
-        entry = dict(summary[DERIVED_ROWS_KEY])
+    def from_metadata(cls, rules: Mapping[str, Any]) -> Self:
+        """Return the rule from the stored ``rules`` of a table."""
+        entry = dict(rules[DERIVED_ROWS_KEY])
         del entry["rows"]
         return cls(**entry)
 

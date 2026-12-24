@@ -12,8 +12,7 @@ from polmorfex.pipeline.form_cleanup import (
     load_column_dictionaries,
 )
 from polmorfex.pipeline.row_compaction import (
-    DEFAULT_VALUES_KEY,
-    DERIVED_ROWS_KEY,
+    ROW_COMPACTION_KEY,
     DefaultValue,
     DerivedRow,
 )
@@ -41,16 +40,15 @@ _SUPPORTED_KEYS = frozenset(
         "deferred_file",
         CONSTANT_COLUMNS_KEY,
         DEDUPLICATED_ROWS_KEY,
-        DEFAULT_VALUES_KEY,
-        DERIVED_ROWS_KEY,
         DICTIONARY_COLUMNS_KEY,
+        ROW_COMPACTION_KEY,
     }
 )
 
 
 def is_compacted(summary: dict[str, Any]) -> bool:
     """Return whether the rows of the table need this reader."""
-    return DEFAULT_VALUES_KEY in summary or DERIVED_ROWS_KEY in summary
+    return ROW_COMPACTION_KEY in summary
 
 
 def read_compacted_records(
@@ -64,8 +62,9 @@ def read_compacted_records(
     if unknown := summary.keys() - _SUPPORTED_KEYS:
         msg = f"Compacted table {path} also has {sorted(unknown)}"
         raise ValueError(msg)
-    default = DefaultValue.from_summary(summary)
-    derived = DerivedRow.from_summary(summary)
+    rules = summary[ROW_COMPACTION_KEY]
+    default = DefaultValue.from_metadata(rules)
+    derived = DerivedRow.from_metadata(rules)
     column, tag_column, missing = (
         default.column,
         default.tag_column,
@@ -79,7 +78,7 @@ def read_compacted_records(
         key: (
             tag,
             default.value if default.applies_to(tag) else "",
-            derived.tag_of(tag) if derived else "",
+            derived.tag_of(tag),
         )
         for key, tag in dictionaries[tag_column].lookup.items()
     }
@@ -104,7 +103,7 @@ def read_compacted_records(
                 cells[column] = ""
             number += 1
             yield Record(file, table, number, cells)
-            if derived and derived_tag:
+            if derived_tag:
                 number += 1
                 form = derived.prefix + cells[derived.form_column]
                 changed = {
