@@ -1,101 +1,101 @@
-sense_row	rel_type	target_sense_id	dc_type	sources
-16151	anto_gradable	d47d941e-aac4-11ed-aae5-0242ac130002		plwordnet
-16151	anto_gradable	dc2e48fb-aac4-11ed-aae5-0242ac130002		plwordnet
-16151	anto_gradable	dd5dba2b-aac4-11ed-aae5-0242ac130002		plwordnet
-16152	anto_gradable	d4649047-aac4-11ed-aae5-0242ac130002		plwordnet
-16153	anto_gradable	d49f8aad-aac4-11ed-aae5-0242ac130002		plwordnet
-16153	anto_gradable	d51a8a58-aac4-11ed-aae5-0242ac130002		plwordnet
-16154	other	d4e66c50-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-16155	other	d4e3ab9c-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-16157	anto_gradable	f1c9a15a-aac4-11ed-aae5-0242ac130002		plwordnet
-16157	anto_gradable	f1cb32dd-aac4-11ed-aae5-0242ac130002		plwordnet
-21263	derivation	f2ea2a6f-aac4-11ed-aae5-0242ac130002		plwordnet
-24011	other	d7297186-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-24012	other	d50f2bc9-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-29106	derivation	d6ebfae9-aac4-11ed-aae5-0242ac130002		plwordnet
-31568	feminine	d7137734-aac4-11ed-aae5-0242ac130002		plwordnet
-33354	derivation	d53106ee-aac4-11ed-aae5-0242ac130002		plwordnet
-40345	derivation	f29ba1c4-aac4-11ed-aae5-0242ac130002		plwordnet
-40346	derivation	f29b9f8e-aac4-11ed-aae5-0242ac130002		plwordnet
-59936	similar	d5d82b59-aac4-11ed-aae5-0242ac130002		plwordnet
-67394	has_feminine	d70fe099-aac4-11ed-aae5-0242ac130002		plwordnet
-74902	derivation	dd43ac42-aac4-11ed-aae5-0242ac130002		plwordnet
-74902	has_feminine	ef320c7e-aac4-11ed-aae5-0242ac130002		plwordnet
-74902	derivation	f269d712-aac4-11ed-aae5-0242ac130002		plwordnet
-74902	derivation	f269e508-aac4-11ed-aae5-0242ac130002		plwordnet
-78206	simple_aspect_ip	f2e2b7ea-aac4-11ed-aae5-0242ac130002		plwordnet
-78207	simple_aspect_ip	f2e2117b-aac4-11ed-aae5-0242ac130002		plwordnet
-78208	simple_aspect_ip	d766ac64-aac4-11ed-aae5-0242ac130002		plwordnet
-78209	simple_aspect_ip	f2e2bb46-aac4-11ed-aae5-0242ac130002		plwordnet
-78210	simple_aspect_ip	f2e2bdf1-aac4-11ed-aae5-0242ac130002		plwordnet
-80182	other	dc143b43-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-80183	other	dc144cef-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-83233	derivation	d4b27c00-aac4-11ed-aae5-0242ac130002		plwordnet
-87373	derivation	d49efcc0-aac4-11ed-aae5-0242ac130002		plwordnet
-87373	derivation	d73b30ae-aac4-11ed-aae5-0242ac130002		plwordnet
-91598	simple_aspect_ip	d766e476-aac4-11ed-aae5-0242ac130002		plwordnet
-91598	secondary_aspect_ip	d90acf88-aac4-11ed-aae5-0242ac130002		plwordnet
-113177	other	d9f73cb3-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-113997	anto_gradable	d50400c3-aac4-11ed-aae5-0242ac130002		plwordnet
-113997	anto_gradable	d71ab49b-aac4-11ed-aae5-0242ac130002		plwordnet
-116009	derivation	d4894ccc-aac4-11ed-aae5-0242ac130002		plwordnet
-127815	other	d48d66ce-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-127816	other	d4b4afa8-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-133405	derivation	d48b1d85-aac4-11ed-aae5-0242ac130002		plwordnet
-133988	other	d515dc0d-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-133988	anto_gradable	dc7f2f8d-aac4-11ed-aae5-0242ac130002		plwordnet
-133989	anto_gradable	d4ebce65-aac4-11ed-aae5-0242ac130002		plwordnet
-138882	derivation	69fa508c-cecd-43a1-b6ed-28bc813c368f		plwordnet
-144936	other	d8d2bdb3-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-144939	other	d5356e94-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-159240	simple_aspect_pi	d895ddcb-aac4-11ed-aae5-0242ac130002		plwordnet
-180055	derivation	eebc692d-aac4-11ed-aae5-0242ac130002		plwordnet
-180056	derivation	eebc6662-aac4-11ed-aae5-0242ac130002		plwordnet
-180057	derivation	eebc74d4-aac4-11ed-aae5-0242ac130002		plwordnet
-180059	derivation	eebc6544-aac4-11ed-aae5-0242ac130002		plwordnet
-195337	other	d73a313b-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-195337	secondary_aspect_pi	d90f0b57-aac4-11ed-aae5-0242ac130002		plwordnet
-195338	secondary_aspect_pi	d90f08d4-aac4-11ed-aae5-0242ac130002		plwordnet
-195339	secondary_aspect_pi	d90f0e50-aac4-11ed-aae5-0242ac130002		plwordnet
-217497	simple_aspect_pi	d8976a40-aac4-11ed-aae5-0242ac130002		plwordnet
-217497	anto_gradable	d8ef0e41-aac4-11ed-aae5-0242ac130002		plwordnet
-217508	simple_aspect_pi	d92f6862-aac4-11ed-aae5-0242ac130002		plwordnet
-217509	simple_aspect_pi	d7609218-aac4-11ed-aae5-0242ac130002		plwordnet
-223928	derivation	d4b3ba51-aac4-11ed-aae5-0242ac130002		plwordnet
-232877	anto_simple	d462a3db-aac4-11ed-aae5-0242ac130002		plwordnet
-232877	diminutive	d47dd985-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232877	has_diminutive	d47dda7b-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232877	anto_simple	d51dfb01-aac4-11ed-aae5-0242ac130002		plwordnet
-232877	anto_converse	d51f125b-aac4-11ed-aae5-0242ac130002		plwordnet
-232877	anto_converse	d51f12ed-aac4-11ed-aae5-0242ac130002		plwordnet
-232877	anto_converse	d51f137e-aac4-11ed-aae5-0242ac130002		plwordnet
-232877	has_diminutive	d53dfb19-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232877	other	d5b1d2f9-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-232877	anto_converse	d5cf7667-aac4-11ed-aae5-0242ac130002		plwordnet
-232877	has_diminutive	dc84ed09-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232877	has_diminutive	dc974103-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232880	diminutive	d50f245e-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232880	has_diminutive	d978bf55-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232880	has_diminutive	dc84ec7f-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232880	has_diminutive	dd56c609-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232880	other	edcfe78d-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-232880	has_diminutive	f2fe6bf3-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-232880	derivation	f301653f-aac4-11ed-aae5-0242ac130002		plwordnet
-232881	diminutive	d50f24d3-aac4-11ed-aae5-0242ac130002	plwn:56	plwordnet
-242354	simple_aspect_ip	d768fba1-aac4-11ed-aae5-0242ac130002		plwordnet
-242355	simple_aspect_ip	d76985fe-aac4-11ed-aae5-0242ac130002		plwordnet
-262948	simple_aspect_ip	dc32a0a6-aac4-11ed-aae5-0242ac130002		plwordnet
-273572	other	d49f79a1-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-273574	other	d48c9f04-aac4-11ed-aae5-0242ac130002	plwn:3447	plwordnet
-285107	feminine	f2a821cf-aac4-11ed-aae5-0242ac130002		plwordnet
-287974	other	db94979b-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-287975	other	d9f254ed-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-287976	other	db931450-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-287977	other	d9ef5891-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-287978	other	d9d94b49-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-287979	other	d9b7e818-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-287980	other	da097845-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-287981	other	da0dd6f3-aac4-11ed-aae5-0242ac130002	plwn:19	plwordnet
-293812	derivation	d44d16d8-aac4-11ed-aae5-0242ac130002		plwordnet
-293813	derivation	d50e8748-aac4-11ed-aae5-0242ac130002		plwordnet
-293814	derivation	f1d133f8-aac4-11ed-aae5-0242ac130002		plwordnet
+sense_row	relation	target_row	sources
+2173	derivation	295354	plwordnet
+2174	derivation	295359	plwordnet
+2175	derivation	295355	plwordnet
+2176	derivation	295354	plwordnet
+2177	derivation	295353	plwordnet
+4506	other:plwn:3447	161307	plwordnet
+4507	other:plwn:3447	28831	plwordnet
+4507	derivation	31648	plwordnet
+4507	derivation	137553	plwordnet
+16235	anto_gradable	146038	plwordnet
+16235	anto_gradable	133692	plwordnet
+16235	anto_gradable	204610	plwordnet
+16236	anto_gradable	205597	plwordnet
+16237	anto_gradable	204612	plwordnet
+16237	anto_gradable	133691	plwordnet
+16238	other:plwn:3447	181108	plwordnet
+16239	other:plwn:3447	226200	plwordnet
+16241	anto_gradable	133695	plwordnet
+16241	anto_gradable	204608	plwordnet
+21370	derivation	63017	plwordnet
+24126	other:plwn:3447	156726	plwordnet
+24127	other:plwn:3447	144252	plwordnet
+31727	feminine	31685	plwordnet
+33519	derivation	158585	plwordnet
+33796	derivation	114354	plwordnet
+35522	simple_aspect_pi	35286	plwordnet
+35523	simple_aspect_pi	35285	plwordnet
+38063	derivation	94049	plwordnet
+40538	derivation	89018	plwordnet
+40539	derivation	89017	plwordnet
+40609	derivation	257718	plwordnet
+49596	feminine	49637	plwordnet
+52624	derivation	223755	plwordnet
+53108	derivation	53110	plwordnet
+53109	anto_gradable	138187	plwordnet
+53110	derivation	262036	plwordnet
+53953	other:plwn:3447	127028	plwordnet
+60235	similar	86461	plwordnet
+75279	derivation	102015	plwordnet
+80563	other:plwn:19	207373	plwordnet
+80564	other:plwn:19	207372	plwordnet
+83659	derivation	237634	plwordnet
+87818	derivation	121183	plwordnet
+87818	derivation	121181	plwordnet
+105172	anto_gradable	214492	plwordnet
+105173	anto_gradable	214490	plwordnet
+105173	other:plwn:3447	39472	plwordnet
+105174	other:plwn:3447	156726	plwordnet
+105174	anto_gradable	214491	plwordnet
+114555	anto_gradable	259569	plwordnet
+114555	anto_gradable	280508	plwordnet
+116590	derivation	170275	plwordnet
+127572	anto_gradable	257987	plwordnet
+127572	derivation	264134	plwordnet
+128431	other:plwn:3447	80327	plwordnet
+128432	other:plwn:3447	167920	plwordnet
+132028	other:plwn:19	132623	plwordnet
+134621	other:plwn:3447	57511	plwordnet
+134621	anto_gradable	212089	plwordnet
+134622	anto_gradable	212090	plwordnet
+144857	feminine	107313	plwordnet
+145607	other:plwn:3447	107697	plwordnet
+145610	other:plwn:3447	41353	plwordnet
+146146	other:plwn:3447	292439	plwordnet
+146146	derivation	244043	plwordnet
+146146	derivation	244044	plwordnet
+146146	derivation	177853	plwordnet
+146146	derivation	202670	plwordnet
+149324	anto_simple	224268	plwordnet
+149324	derivation	267342	plwordnet
+156849	other:plwn:19	198499	plwordnet
+159994	simple_aspect_pi	162168	plwordnet
+176848	other:plwn:3447	172670	plwordnet
+176849	derivation	282709	plwordnet
+180879	derivation	292923	plwordnet
+180880	derivation	292926	plwordnet
+180881	derivation	292924	plwordnet
+180883	derivation	292927	plwordnet
+191521	augmentative:plwn:57	226213	plwordnet
+196254	other:plwn:3447	277086	plwordnet
+196254	secondary_aspect_pi	226856	plwordnet
+196255	secondary_aspect_pi	226852	plwordnet
+196256	secondary_aspect_pi	226855	plwordnet
+218523	simple_aspect_pi	276741	plwordnet
+218534	simple_aspect_pi	77683	plwordnet
+218535	simple_aspect_pi	77684	plwordnet
+224986	derivation	293050	plwordnet
+233969	anto_simple	246703	plwordnet
+233969	diminutive:plwn:56	166759	plwordnet
+233969	anto_converse	280545	plwordnet
+233972	diminutive:plwn:56	166754	plwordnet
+233972	other:plwn:3447	286657	plwordnet
+233973	diminutive:plwn:56	166755	plwordnet
+235592	simple_aspect_pi	270206	plwordnet
+248263	diminutive:plwn:56	285580	plwordnet
+255676	derivation	278363	plwordnet
+257489	derivation	277574	plwordnet
+274816	other:plwn:3447	274130	plwordnet
+274818	other:plwn:3447	135432	plwordnet
+286427	feminine	286438	plwordnet

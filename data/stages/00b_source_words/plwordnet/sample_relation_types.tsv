@@ -1,49 +1,113 @@
-dc_type	dc_description	sources
-plwn:183	Domain_of_synset_-_TOPIC	plwordnet
-plwn:19	fuzzynimia	plwordnet
-plwn:195	Pertainym (pertains to noun)	plwordnet
-plwn:210	Hipo_plWN-PWN	plwordnet
-plwn:213	Hiper_PWN-plWN	plwordnet
-plwn:230	sumo_instance	plwordnet
-plwn:3419	presupozycja_z_tożsamością_podmiotu	plwordnet
-plwn:3421	presupozycja_bez_tożsamości_podmiotów	plwordnet
-plwn:3422	uprzedniość	plwordnet
-plwn:3423	uprzedniość_z_tożsamością_podmiotu	plwordnet
-plwn:3431	uprzedniość_bez_tożsamości_podmiotu	plwordnet
-plwn:3447	kolokacyjność	plwordnet
-plwn:3450	międzyjęzykowa_procesualność_międzyparadygmatyczna_plWN-PWN_V-Adj	plwordnet
-plwn:3462	międzyjęzykowa_antykauzatywność_plWN-PWN	plwordnet
-plwn:3475	Theme	plwordnet
-plwn:3476	Condition	plwordnet
-plwn:3477	Path	plwordnet
-plwn:3478	Manner	plwordnet
-plwn:3479	msc	plwordnet
-plwn:3480	cel	plwordnet
-plwn:3481	Initiator	plwordnet
-plwn:3482	Recipient	plwordnet
-plwn:3483	Attribute	plwordnet
-plwn:3484	Stimulus	plwordnet
-plwn:3485	Instrument	plwordnet
-plwn:3486	Result	plwordnet
-plwn:3487	Measure	plwordnet
-plwn:3488	czas	plwordnet
-plwn:3489	Experiencer	plwordnet
-plwn:3490	Factor	plwordnet
-plwn:3492	strong equivalence	plwordnet
-plwn:3493	regular equivalence	plwordnet
-plwn:3494	weak equivalence	plwordnet
-plwn:3514	Initiator_Background	plwordnet
-plwn:3515	Initiator_Foreground	plwordnet
-plwn:3524	Location_Goal	plwordnet
-plwn:3525	Location_Source	plwordnet
-plwn:3532	Measure_Goal	plwordnet
-plwn:3548	Stimulus_Background	plwordnet
-plwn:3549	Stimulus_Foreground	plwordnet
-plwn:3552	Theme_Background	plwordnet
-plwn:3553	Theme_Foreground	plwordnet
-plwn:3554	Theme_Goal	plwordnet
-plwn:3555	Theme_Source	plwordnet
-plwn:3587	męskość	plwordnet
-plwn:56	deminutywność	plwordnet
-plwn:57	ekspresywność | augmentatywność	plwordnet
-plwn:80	kauzacja	plwordnet
+relation	rel_type	dc_type	dc_identifier	dc_description	inverse	sources
+agent	agent				involved_agent	plwordnet
+also	also					plwordnet
+anto_converse	anto_converse				anto_converse	plwordnet
+anto_gradable	anto_gradable				anto_gradable	plwordnet
+anto_simple	anto_simple				anto_simple	plwordnet
+attribute	attribute				attribute	plwordnet
+augmentative:plwn:57	augmentative	plwn:57		ekspresywność | augmentatywność	has_augmentative:plwn:57	plwordnet
+be_in_state	be_in_state				state_of	plwordnet
+causes:plwn:3419	causes	plwn:3419		presupozycja_z_tożsamością_podmiotu	is_caused_by:plwn:3419	plwordnet
+causes:plwn:3421	causes	plwn:3421		presupozycja_bez_tożsamości_podmiotów	is_caused_by:plwn:3421	plwordnet
+causes:plwn:3422	causes	plwn:3422		uprzedniość	is_caused_by:plwn:3422	plwordnet
+causes:plwn:3423	causes	plwn:3423		uprzedniość_z_tożsamością_podmiotu	is_caused_by:plwn:3423	plwordnet
+causes:plwn:3431	causes	plwn:3431		uprzedniość_bez_tożsamości_podmiotu	is_caused_by:plwn:3431	plwordnet
+causes:plwn:80	causes	plwn:80		kauzacja	is_caused_by:plwn:80	plwordnet
+derivation	derivation				derivation	plwordnet
+diminutive:plwn:56	diminutive	plwn:56		deminutywność	has_diminutive:plwn:56	plwordnet
+eq_synonym	eq_synonym				eq_synonym	plwordnet
+feminine	feminine				has_feminine	plwordnet
+has_augmentative:plwn:57	has_augmentative	plwn:57		ekspresywność | augmentatywność	augmentative:plwn:57	plwordnet
+has_diminutive:plwn:56	has_diminutive	plwn:56		deminutywność	diminutive:plwn:56	plwordnet
+has_feminine	has_feminine				feminine	plwordnet
+has_young	has_young				young	plwordnet
+holo_location	holo_location				mero_location	plwordnet
+holo_member	holo_member				mero_member	plwordnet
+holo_part	holo_part				mero_part	plwordnet
+holo_portion	holo_portion				mero_portion	plwordnet
+holo_substance	holo_substance				mero_substance	plwordnet
+holonym	holonym				meronym	plwordnet
+hypernym	hypernym				hyponym	plwordnet
+hyponym	hyponym				hypernym	plwordnet
+instance_hypernym	instance_hypernym				instance_hyponym	plwordnet
+instance_hyponym	instance_hyponym				instance_hypernym	plwordnet
+instrument	instrument				involved_instrument	plwordnet
+involved	involved				role	plwordnet
+involved_agent	involved_agent				agent	plwordnet
+involved_instrument	involved_instrument				instrument	plwordnet
+involved_location	involved_location				location	plwordnet
+involved_patient	involved_patient				patient	plwordnet
+involved_result	involved_result				result	plwordnet
+is_caused_by:plwn:3419	is_caused_by	plwn:3419		presupozycja_z_tożsamością_podmiotu	causes:plwn:3419	plwordnet
+is_caused_by:plwn:3421	is_caused_by	plwn:3421		presupozycja_bez_tożsamości_podmiotów	causes:plwn:3421	plwordnet
+is_caused_by:plwn:3422	is_caused_by	plwn:3422		uprzedniość	causes:plwn:3422	plwordnet
+is_caused_by:plwn:3423	is_caused_by	plwn:3423		uprzedniość_z_tożsamością_podmiotu	causes:plwn:3423	plwordnet
+is_caused_by:plwn:3431	is_caused_by	plwn:3431		uprzedniość_bez_tożsamości_podmiotu	causes:plwn:3431	plwordnet
+is_caused_by:plwn:80	is_caused_by	plwn:80		kauzacja	causes:plwn:80	plwordnet
+location	location				involved_location	plwordnet
+mero_location	mero_location				holo_location	plwordnet
+mero_member	mero_member				holo_member	plwordnet
+mero_part	mero_part				holo_part	plwordnet
+mero_portion	mero_portion				holo_portion	plwordnet
+mero_substance	mero_substance				holo_substance	plwordnet
+meronym	meronym				holonym	plwordnet
+other:plwn:183	other	plwn:183		Domain_of_synset_-_TOPIC		plwordnet
+other:plwn:19	other	plwn:19		fuzzynimia	other:plwn:19	plwordnet
+other:plwn:195	other	plwn:195		Pertainym (pertains to noun)		plwordnet
+other:plwn:210	other	plwn:210		Hipo_plWN-PWN		plwordnet
+other:plwn:213	other	plwn:213		Hiper_PWN-plWN		plwordnet
+other:plwn:230	other	plwn:230		sumo_instance		plwordnet
+other:plwn:3419	other	plwn:3419		presupozycja_z_tożsamością_podmiotu		plwordnet
+other:plwn:3421	other	plwn:3421		presupozycja_bez_tożsamości_podmiotów		plwordnet
+other:plwn:3423	other	plwn:3423		uprzedniość_z_tożsamością_podmiotu		plwordnet
+other:plwn:3431	other	plwn:3431		uprzedniość_bez_tożsamości_podmiotu		plwordnet
+other:plwn:3440	other	derivation	plwn:3440	subiekt_N-V		plwordnet
+other:plwn:3441	other	derivation	plwn:3441	subiekt_V-N		plwordnet
+other:plwn:3444	other	derivation	plwn:3444	obiekt_N-V		plwordnet
+other:plwn:3446	other	derivation	plwn:3446	obiekt_V-N		plwordnet
+other:plwn:3447	other	plwn:3447		kolokacyjność		plwordnet
+other:plwn:3450	other	plwn:3450		międzyjęzykowa_procesualność_międzyparadygmatyczna_plWN-PWN_V-Adj		plwordnet
+other:plwn:3462	other	plwn:3462		międzyjęzykowa_antykauzatywność_plWN-PWN		plwordnet
+other:plwn:3475	other	plwn:3475		Theme		plwordnet
+other:plwn:3476	other	plwn:3476		Condition		plwordnet
+other:plwn:3477	other	plwn:3477		Path		plwordnet
+other:plwn:3478	other	plwn:3478		Manner		plwordnet
+other:plwn:3479	other	plwn:3479		msc		plwordnet
+other:plwn:3480	other	plwn:3480		cel		plwordnet
+other:plwn:3481	other	plwn:3481		Initiator		plwordnet
+other:plwn:3482	other	plwn:3482		Recipient		plwordnet
+other:plwn:3483	other	plwn:3483		Attribute		plwordnet
+other:plwn:3484	other	plwn:3484		Stimulus		plwordnet
+other:plwn:3485	other	plwn:3485		Instrument		plwordnet
+other:plwn:3486	other	plwn:3486		Result		plwordnet
+other:plwn:3487	other	plwn:3487		Measure		plwordnet
+other:plwn:3488	other	plwn:3488		czas		plwordnet
+other:plwn:3489	other	plwn:3489		Experiencer		plwordnet
+other:plwn:3490	other	plwn:3490		Factor		plwordnet
+other:plwn:3492	other	plwn:3492		strong equivalence	other:plwn:3492	plwordnet
+other:plwn:3493	other	plwn:3493		regular equivalence	other:plwn:3493	plwordnet
+other:plwn:3494	other	plwn:3494		weak equivalence	other:plwn:3494	plwordnet
+other:plwn:3514	other	plwn:3514		Initiator_Background		plwordnet
+other:plwn:3515	other	plwn:3515		Initiator_Foreground		plwordnet
+other:plwn:3524	other	plwn:3524		Location_Goal		plwordnet
+other:plwn:3525	other	plwn:3525		Location_Source		plwordnet
+other:plwn:3532	other	plwn:3532		Measure_Goal		plwordnet
+other:plwn:3548	other	plwn:3548		Stimulus_Background		plwordnet
+other:plwn:3549	other	plwn:3549		Stimulus_Foreground		plwordnet
+other:plwn:3552	other	plwn:3552		Theme_Background		plwordnet
+other:plwn:3553	other	plwn:3553		Theme_Foreground		plwordnet
+other:plwn:3554	other	plwn:3554		Theme_Goal		plwordnet
+other:plwn:3555	other	plwn:3555		Theme_Source		plwordnet
+other:plwn:3587	other	plwn:3587		męskość		plwordnet
+other:plwn:58	other	derivation	plwn:58	mieszkaniec		plwordnet
+other:plwn:80	other	plwn:80		kauzacja		plwordnet
+patient	patient				involved_patient	plwordnet
+result	result				involved_result	plwordnet
+role	role				involved	plwordnet
+secondary_aspect_ip	secondary_aspect_ip				secondary_aspect_pi	plwordnet
+secondary_aspect_pi	secondary_aspect_pi				secondary_aspect_ip	plwordnet
+similar	similar				similar	plwordnet
+simple_aspect_ip	simple_aspect_ip				simple_aspect_pi	plwordnet
+simple_aspect_pi	simple_aspect_pi				simple_aspect_ip	plwordnet
+state_of	state_of				be_in_state	plwordnet
+young	young				has_young	plwordnet
