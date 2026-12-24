@@ -3738,6 +3738,43 @@ Polecenie użytkownika 2026-12-24.
   i `test_core.py`; `grep -rn KORBA src/polmorfex/readers` nie pokazuje
   stałej.
 
+### REF-385 — usunąć `readers/texts/`; kod do pakietów źródeł
+
+Polecenie użytkownika 2026-12-24 (`readers/texts/constants.py` →
+`source_modules`).
+
+Na `master` kodu pakietu `readers/texts/` nie używa żadne źródło ani
+test (są tylko reeksporty). Używają go wyłącznie pakiety źródeł
+wyłączonych, które są na branchach:
+
+| Nazwa | Źródło | Branch |
+| --- | --- | --- |
+| `MTG_ENTRY`, `MTG_METADATA` | `mtg_sociolect_wojcik` | `source/mtg_sociolect_wojcik` |
+| `wordpress_tokens` | `psychatog_mtg_slang` | `source/psychatog_mtg_slang` |
+
+- [ ] Na branchach źródeł przenieść ten kod do pakietu źródła
+  (`source_modules/mtg_sociolect_wojcik/constants.py`,
+  `source_modules/psychatog_mtg_slang/functions.py`) i poprawić importy
+  w `reader.py`, `adapter.py`, `raw_export.py` i `extractor.py`. Commit
+  na każdym z dwóch branchy, bez pushu.
+- [ ] Na `master` usunąć cały pakiet `readers/texts/` (także
+  `functions.py`, martwy tak samo jak stałe) oraz eksport `MTG_ENTRY`
+  z `readers/__init__.py`.
+- Cel: ponowne włączenie źródła (SRC-00) nie może wymagać kodu
+  usuniętego z rdzenia. Sprawdzić to próbnym merge'em brancha do kopii
+  `master`: pakiet źródła ma się importować, bez przywracania
+  `readers/texts/`.
+- Pozostałe branche `source/*` też mają kopie obu pakietów (powstały
+  później z `master`). Nie są branchami tych źródeł — nie zmieniać.
+- `tokens`, `TOKEN` i `NOT_TEXT` z `readers/base` zostają (używa ich
+  `ban_pl`).
+- Punkt inspekcji PyCharm o zbędnych ucieczkach wskazuje
+  `readers/texts/constants.py` l. 6; po usunięciu pominąć go na `master`.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`; `grep -rn "readers.texts\|MTG_" src tests` na
+  `master` nic nie zwraca.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
