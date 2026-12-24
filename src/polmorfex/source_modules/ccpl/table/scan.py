@@ -39,8 +39,9 @@ class Scan:
         else:
             self.finish(mark.start())
             if name == "<tok>":
-                self.opened = Span(mark.start(), self.sentence)
-                self.spans.append(self.opened)
+                span = Span(mark.start(), self.sentence)
+                self.opened = span
+                self.spans.append(span)
             elif name == "</sentence>":
                 if self.sentence is not None:
                     self.closed.add(self.sentence)
