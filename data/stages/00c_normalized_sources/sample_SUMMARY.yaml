@@ -3,18 +3,18 @@ stats:
   per_source:
     ccpl: 542336
     kaikki_enwiktionary: 97680
-    kaikki_plwiktionary: 1373843
+    kaikki_plwiktionary: 1372797
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 1888
-    plwordnet: 807314
+    plwordnet: 815656
     polimorf: 8273601
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 181
+    unisegments_metamorphosis: 198
     wiktionary_prefixes: 973
     wiktionary_suffixes: 4540
-  total_records: 20157103
+  total_records: 20164416
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -62,7 +62,7 @@ tables:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 99871
+    bytes: 98893
     columns:
     - form
     - lemma
@@ -222,8 +222,8 @@ tables:
   unisegments_metamorphosis/sample_entries.tsv:
     path: unisegments_metamorphosis/sample_entries.tsv
     storage: git
-    rows: 181
-    bytes: 73274
+    rows: 198
+    bytes: 80083
     columns:
     - form
     - lemma
