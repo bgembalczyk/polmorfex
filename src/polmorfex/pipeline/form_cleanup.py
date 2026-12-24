@@ -1125,10 +1125,11 @@ class FormsSourceRestorer(_ExceptionStreamRestorer):
             exc_path = resolve_dictionary_path(
                 table_path, str(summary["path"]), str(exc_meta["path"])
             )
-            self._stream = _iter_forms_source_exceptions(
+            stream = _iter_forms_source_exceptions(
                 exc_path, self._rule.source_column
             )
-            self._head = next(self._stream, None)
+            self._stream = stream
+            self._head = next(stream, None)
 
     def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Reconstruct ``forms.source`` for 1-based ``row_num``."""
@@ -1245,10 +1246,11 @@ class FormsSenseIndexRestorer(_ExceptionStreamRestorer):
             exc_path = resolve_dictionary_path(
                 table_path, str(summary["path"]), str(exc_meta["path"])
             )
-            self._stream = _iter_forms_source_exceptions(
+            stream = _iter_forms_source_exceptions(
                 exc_path, self._rule.target_column
             )
-            self._head = next(self._stream, None)
+            self._stream = stream
+            self._head = next(stream, None)
 
     def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Reconstruct ``forms.sense_index`` for 1-based ``row_num``."""

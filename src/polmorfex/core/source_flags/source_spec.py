@@ -22,8 +22,10 @@ class SourceSpec:
         *capabilities: Capability,
     ) -> Self:
         """Build the entry of ``source_id``; every source has words."""
+        all_caps: set[Capability] = set(capabilities)
+        all_caps.add(Capability.WORDS)
         return cls(
             source_id,
-            frozenset({Capability.WORDS, *capabilities}),
+            frozenset(all_caps),
             SourceFlag.__members__.get(source_id.upper()),
         )
