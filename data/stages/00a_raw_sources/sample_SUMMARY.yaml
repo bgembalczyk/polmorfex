@@ -21,7 +21,6 @@ tables:
     storage: git
     rows: 18
     bytes: 296518
-    sha256: bbb83ddd1fdc7f01fb04635f07c616baaf32f46bd977f59c0a6dbb821de98aa5
     columns:
     - member
     - layer
@@ -36,7 +35,6 @@ tables:
     storage: git
     rows: 20
     bytes: 297862
-    sha256: 33c41bc4059175525ec3e085b78d2576edec0a197435f5d303852143df9556b5
     columns:
     - member
     - layer
@@ -51,7 +49,6 @@ tables:
     storage: git
     rows: 46
     bytes: 299735
-    sha256: 22d7e5a1645264568de4d6d911e9c2fd805df2a3eee9baf0f87a6a9621eae7c2
     columns:
     - antonyms
     - categories
@@ -89,7 +86,6 @@ tables:
     storage: git
     rows: 56
     bytes: 299537
-    sha256: 6875bb52ab963776335bcaee066af16ba1b1bed16de4025454d20a1b41474e03
     columns:
     - antonyms
     - categories
@@ -121,7 +117,6 @@ tables:
     storage: git
     rows: 100
     bytes: 20456
-    sha256: 480518d24beeae6a064a1a3821cbc89a1bfe2014f0956f23dfc96c156ab56cf1
     columns:
     - source_word
     - target_word
@@ -136,7 +131,6 @@ tables:
     storage: git
     rows: 100
     bytes: 201070
-    sha256: aee2b62d7d54e10030470adba57264a3dd08c6843bfcc53cde67d0cb2ab47c96
     columns:
     - cposes
     - lemmas
@@ -156,7 +150,6 @@ tables:
     storage: git
     rows: 0
     bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - fields
     - headword
@@ -173,7 +166,6 @@ tables:
     storage: git
     rows: 100
     bytes: 152021
-    sha256: db0b466a17ab3decc53829cb65651ad0d4091e1dd70f305215fc4c38816c0d94
     columns:
     - lexicon
     - position
@@ -188,7 +180,6 @@ tables:
     storage: git
     rows: 100
     bytes: 125866
-    sha256: f0585057d4b3c48ce9b2eb8ee9d1c70b2759eeb56f49812ae9ce7a528d7ed9a7
     columns:
     - lexicon
     - position
@@ -201,7 +192,6 @@ tables:
     storage: git
     rows: 514
     bytes: 96196
-    sha256: 3968fb396e0720b358b0df01f29ffabb26f3f46bbda0bc11a335a23f81ed9507
     columns:
     - form
     - lemma
@@ -215,7 +205,6 @@ tables:
     storage: git
     rows: 0
     bytes: 0
-    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
     columns:
     - node_id
     - word
@@ -229,7 +218,6 @@ tables:
     storage: git
     rows: 456
     bytes: 81834
-    sha256: 47e509eecd74750d3ba5b92232f2a4a3bdd5e907037bd4a159a6081ec2c2fba2
     columns:
     - form
     - lemma
@@ -243,7 +231,6 @@ tables:
     storage: git
     rows: 200
     bytes: 118378
-    sha256: c313f31ef4542f768eb9c6b1dcb8066be5c27a7c4ada3e62abafebc1e2850cce
     columns:
     - form
     - lemma
@@ -257,7 +244,6 @@ tables:
     storage: git
     rows: 317
     bytes: 119593
-    sha256: 34e59bc693d8f9a0d7380cdbb87c811ad39fd693ae622617a88c4d8decfc1870
     columns:
     - prefix
     - variants
@@ -275,7 +261,6 @@ tables:
     storage: git
     rows: 100
     bytes: 31864
-    sha256: 2ba6c79e0238d4ce1708efc42328958391a7395659456eeb659c30dcc6912f5f
     columns:
     - suffix
     - kind

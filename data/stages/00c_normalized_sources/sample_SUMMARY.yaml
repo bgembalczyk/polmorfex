@@ -21,7 +21,6 @@ tables:
     storage: git
     rows: 100
     bytes: 16738
-    sha256: d9448718ad8dcb0c4d70d1cdf26c41e672fc46980b6e1531a943a8329f009550
     columns:
     - form
     - lemma
@@ -39,7 +38,6 @@ tables:
     storage: git
     rows: 100
     bytes: 52533
-    sha256: bdbbdfb0a62141a4298ac2c27cdccab4a3286ac91b192643441069314838e495
     columns:
     - form
     - lemma
@@ -65,7 +63,6 @@ tables:
     storage: git
     rows: 100
     bytes: 99871
-    sha256: b804eec1481ff9136179ea85e0f506cf6d880ca74fddef13376040ecb93382bb
     columns:
     - form
     - lemma
@@ -91,7 +88,6 @@ tables:
     storage: git
     rows: 100
     bytes: 10413
-    sha256: c328215565cf771bd00b457ad8baba9d4e52800a8d941bb258a34090be7ab456
     columns:
     - form
     - lemma
@@ -110,7 +106,6 @@ tables:
     storage: git
     rows: 100
     bytes: 25580
-    sha256: 03f9b5402ed17d68d0de8ba1fb90b4425f5b184be213ff42cda5d293d156874c
     columns:
     - form
     - lemma
@@ -130,7 +125,6 @@ tables:
     storage: git
     rows: 0
     bytes: 144
-    sha256: 97536239830653275da8c166d5fcb175111e5ec0f95affe4e4ba0de8f9846a5b
     columns:
     - form
     - lemma
@@ -154,7 +148,6 @@ tables:
     storage: git
     rows: 100
     bytes: 52668
-    sha256: f705f8ce04b4a09eef7a68dfd4065f656390855965e6253f5632a9b461c58637
     columns:
     - form
     - lemma
@@ -176,7 +169,6 @@ tables:
     storage: git
     rows: 514
     bytes: 79713
-    sha256: be42f6b9f013f2d07d7c931fae30fa0c31e193f24f2d3f1e3347585a1bd1f5f2
     columns:
     - form
     - lemma
@@ -196,7 +188,6 @@ tables:
     storage: git
     rows: 0
     bytes: 65
-    sha256: 06714621c63bd6192772752711839ed288dfd1a41179d228ed6101f79487a228
     columns:
     - form
     - token
@@ -211,7 +202,6 @@ tables:
     storage: git
     rows: 456
     bytes: 70145
-    sha256: 580cccd7355e925ac6fa15dcf4d0a626226a9c29490c82cc5cc7c705bfe3023e
     columns:
     - form
     - lemma
@@ -233,7 +223,6 @@ tables:
     storage: git
     rows: 181
     bytes: 73274
-    sha256: b3f340fddcb197451448f3a2b1e66b543e6289bb5067c6b62f1d87abedc605ba
     columns:
     - form
     - lemma
@@ -253,7 +242,6 @@ tables:
     storage: git
     rows: 976
     bytes: 204880
-    sha256: c1d7f3f55e7b0904a5c01ae68302173c370f302e8f2e0d64bd24f5e9301fbc58
     columns:
     - form
     - affix
@@ -269,7 +257,6 @@ tables:
     storage: git
     rows: 100
     bytes: 17521
-    sha256: bf80141e16a13dfcfce1a2f2dc90050a81a19f569aafbd663dab61c5b6ca7b76
     columns:
     - form
     - affix

@@ -1,6 +1,5 @@
 """Shared bounded sampling for line-oriented stage files."""
 
-import hashlib
 import heapq
 from typing import TYPE_CHECKING
 
@@ -12,7 +11,6 @@ from polmorfex.core.constants import (
 )
 from polmorfex.core.io.constants import EMAIL
 from polmorfex.core.io.functions import thinning_hash
-from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
@@ -42,22 +40,12 @@ class LineSampler:
         self.rows = 0
         self.sample_rows = 0
         self._buffer: list[tuple[str, bool, int]] = []
-        self._sample_hasher = hashlib.sha256()
-        self._sample_written_bytes = 0
-        self._sample_hash_valid = True
         self.sample_path.parent.mkdir(parents=True, exist_ok=True)
         self._sample = stack.enter_context(self.sample_path.open("wb"))
         stack.callback(self._finish_sample)
 
     def _write_sample_line(self, line: str) -> None:
-        data = line.encode()
-        self._sample.write(data)
-        self._sample_hasher.update(data)
-        self._sample_written_bytes += len(data)
-
-    def invalidate_sample_hash(self) -> None:
-        """Mark the streamed sample hash stale after external edits."""
-        self._sample_hash_valid = False
+        self._sample.write(line.encode())
 
     def render_line(self, line: str) -> str:
         """Return ``line`` as the sample writes and measures it.
@@ -176,18 +164,11 @@ class LineSampler:
 
     def sample_summary(self, root: Path) -> dict[str, object]:
         """Describe the closed sample for the stage summary."""
-        if self._sample_hash_valid:
-            size = self._sample_written_bytes
-            sha256 = self._sample_hasher.hexdigest()
-        else:
-            size = self.sample_path.stat().st_size
-            sha256 = compute_sha256(self.sample_path)
         return {
             "path": self.sample_path.relative_to(root).as_posix(),
             "storage": "git",
             "rows": self.sample_rows,
-            "bytes": size,
-            "sha256": sha256,
+            "bytes": self.sample_path.stat().st_size,
             "columns": self.sample_columns,
         }
 
@@ -205,7 +186,6 @@ class SampledLineWriter(LineSampler):
         """Open the full file and its sample."""
         self.path, sample_path = paths
         self.columns = list(columns)
-        self._full_hasher = hashlib.sha256()
         self._full_written_bytes = 0
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._full = stack.enter_context(self.path.open("wb"))
@@ -214,7 +194,6 @@ class SampledLineWriter(LineSampler):
     def _write_full_line(self, line: str) -> None:
         data = line.encode()
         self._full.write(data)
-        self._full_hasher.update(data)
         self._full_written_bytes += len(data)
 
     def _line_hash(self, line: str) -> int:
@@ -240,7 +219,6 @@ class SampledLineWriter(LineSampler):
             "storage": "local",
             "rows": self.rows,
             "bytes": self._full_written_bytes,
-            "sha256": self._full_hasher.hexdigest(),
             "columns": self.columns,
             "sample_file": self.sample_summary(root),
         }

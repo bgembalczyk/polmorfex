@@ -8,7 +8,6 @@ from polmorfex.core.io.context_managers import (
     locked_roots,
     pending_directory,
 )
-from polmorfex.core.io.types import FINALIZER
 from polmorfex.core.io.utils import relocate, roots
 
 if TYPE_CHECKING:
@@ -49,8 +48,6 @@ def atomic_stage[O: StageOptions, R](
                 ) as pending,
             ):
                 result = build(cast("O", replace(data, output_dir=pending)))
-                if finalize := FINALIZER.get():
-                    finalize(pending)
                 return cast("R", relocate(result, pending, opts.output_dir))
 
         return run

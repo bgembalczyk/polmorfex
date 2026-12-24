@@ -8,8 +8,6 @@ from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
 )
-from polmorfex.pipeline.run_manifest import source_fingerprints
-from polmorfex.sources import discover_manifests
 from tests.test_helpers import (
     read_jsonl,
     write_manifest,
@@ -83,14 +81,3 @@ def test_reference_files_are_not_exported(tmp_path: Path) -> None:
         "records.jsonl",
         "sample_records.jsonl",
     ]
-
-
-def test_run_manifest_fingerprints_skip_reference_files(
-    tmp_path: Path,
-) -> None:
-    """Inputs that Stage 00a does not read are not fingerprinted."""
-    sources = write_reference_source(tmp_path)
-    prints = source_fingerprints(
-        discover_manifests(sources), tmp_path / "downloads"
-    )
-    assert list(prints) == ["sgjp/dict.tsv"]

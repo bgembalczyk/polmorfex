@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 import yaml
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
     from pathlib import Path
 
 YAML_DUMPER: type[yaml.CSafeDumper | yaml.SafeDumper] = getattr(
@@ -22,7 +21,4 @@ type YamlValue = (
 # Context variables for atomic publication of stage directories.
 HELD_ROOTS: ContextVar[frozenset[Path]] = ContextVar(
     "held_stage_roots", default=frozenset()
-)
-FINALIZER: ContextVar[Callable[[Path], None] | None] = ContextVar(
-    "stage_finalizer", default=None
 )

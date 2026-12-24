@@ -12,12 +12,11 @@ from polmorfex.core.io.constants import (
     AT_FDCWD,
     RENAME_EXCHANGE,
     RENAME_SWAP,
-    RUN_MANIFEST_FILENAME,
 )
-from polmorfex.core.io.types import FINALIZER, HELD_ROOTS
+from polmorfex.core.io.types import HELD_ROOTS
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
 
@@ -40,16 +39,6 @@ def locked_roots(roots: Iterable[Path]) -> Iterator[None]:
             yield
         finally:
             HELD_ROOTS.reset(token)
-
-
-@contextmanager
-def stage_finalizer(finalize: Callable[[Path], None]) -> Iterator[None]:
-    """Add runner metadata before a stage directory becomes visible."""
-    token = FINALIZER.set(finalize)
-    try:
-        yield
-    finally:
-        FINALIZER.reset(token)
 
 
 def exchange(left: Path, right: Path) -> None:
@@ -103,7 +92,6 @@ def pending_directory(target: Path, *, preserve: bool) -> Iterator[Path]:
     try:
         if preserve and target.is_dir():
             shutil.copytree(target, pending, dirs_exist_ok=True)
-        (pending / RUN_MANIFEST_FILENAME).unlink(missing_ok=True)
         yield pending
         if target.exists():
             exchange(pending, target)

@@ -14,13 +14,11 @@ from polmorfex.core.constants import (
     MIN_SAMPLE_ROWS,
 )
 from polmorfex.core.io import (
-    RUN_MANIFEST_FILENAME,
     SampledTsvWriter,
     TsvSampling,
     bool_column,
     int_column,
     load_lemma_masks,
-    manifest_sha256,
     read_column_set,
     str_column,
     write_tsv_summary,
@@ -36,7 +34,6 @@ from polmorfex.core.source_flags import (
 )
 from polmorfex.readers import SourceInput, parse_tab
 from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
-from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -127,7 +124,6 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         "path": "sample_items.tsv",
         "storage": "git",
         "rows": EXPECTED_SAMPLE_ROWS,
-        "sha256": sample_info["sha256"],
         "bytes": (out / "sample_items.tsv").stat().st_size,
         "columns": ["word", "morphs", "sources"],
     }
@@ -264,8 +260,8 @@ def test_sample_of_a_few_frequent_keys_keeps_a_hundred_rows(
     assert MIN_SAMPLE_ROWS <= writer.sample_rows <= MAX_SAMPLE_ROWS
 
 
-def test_streamed_sha256_matches_disk_bytes(tmp_path: Path) -> None:
-    """Streamed SHA-256 matches disk bytes and manifest lookup."""
+def test_summary_bytes_match_disk(tmp_path: Path) -> None:
+    """Summary sizes match the files on disk."""
     full = tmp_path / "words.tsv"
     sample = tmp_path / "sample_words.tsv"
     with ExitStack() as stack:
@@ -279,14 +275,6 @@ def test_streamed_sha256_matches_disk_bytes(tmp_path: Path) -> None:
             writer.write((word, "ok"), sampled=True, sources=SourceFlag.SGJP)
     summary = writer.summary(tmp_path)
     assert summary["bytes"] == full.stat().st_size
-    assert summary["sha256"] == compute_sha256(full)
     sample_info = summary["sample_file"]
     assert isinstance(sample_info, dict)
     assert sample_info["bytes"] == sample.stat().st_size
-    assert sample_info["sha256"] == compute_sha256(sample)
-
-    assert manifest_sha256(full) == compute_sha256(full)
-    (tmp_path / RUN_MANIFEST_FILENAME).write_text(
-        "outputs:\n  words.tsv: deadbeef\n", encoding="utf-8"
-    )
-    assert manifest_sha256(full) == "deadbeef"
