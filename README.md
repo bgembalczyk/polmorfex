@@ -225,16 +225,17 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   z identyfikatorami znaczeń i relacjami zagnieżdżonymi wydzielane do
   `etymology_nodes.tsv`. Przypadki niejednoznaczne trafiają do `deferred/`.
   Aktywne wpisy form fleksyjnych są wydzielane do pięciokolumnowej tabeli
-  `kaikki_enwiktionary/inflected_forms.tsv`. Słownik schematów tagów,
-  reguły rekonstrukcji nagłówków, wyjątki według `senses.id` i osobna
-  tabela kategorii pozwalają etapowi 00c odtworzyć pełne aktywne rekordy.
-  W `records.tsv` błędnie zinterpretowane formy trafiają do
-  `deferred/kaikki_enwiktionary/forms.tsv`, a nagłówki tabel fleksyjnych
-  do metadanych i `form_table_headers.tsv`. Jednolite listy
-  `forms.source` są upraszczane, a powtarzalne listy `forms.tags`
-  normalizowane do `forms_tags_schemas.tsv`. Etap 00c odtwarza
-  uporządkowane listy form wraz z nagłówkami i argumenty etymologiczne
-  z zachowanymi modyfikatorami.
+  `kaikki_enwiktionary/inflected_forms.tsv`, a odmienne formy
+  przymiotników do `declinable_forms.tsv`, której paradygmat odtwarza
+  odczyt. `records.tsv` ma tylko kolumny, których nie da się odtworzyć:
+  tagi i nazwy szablonów wynikające z `head_templates.args.1`, `pos`
+  i form są wyliczane, a wyjątki zapisane w tabelach pomocniczych.
+  Szablony etymologii trafiają do `etymology_templates.tsv`, a linki
+  mają kolumny `lang` i `sense`. Błędnie zinterpretowane formy, rekordy
+  ze sprzecznymi lub niepełnymi danymi i linki bez języka trafiają
+  niezmienione do `deferred/`. Nagłówki tabel fleksyjnych są w metadanych
+  i `form_table_headers.tsv`. Etap 00c odtwarza pełne aktywne rekordy.
+  Opis reguł w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
   (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,

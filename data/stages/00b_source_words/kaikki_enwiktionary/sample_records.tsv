@@ -1,101 +1,101 @@
-etymology_templates.name	etymology_templates.args.1	etymology_templates.args.2	etymology_templates.args.3	forms.form	forms.tags	head_templates.name	head_templates.args.1	head_templates.args.2	inflection_templates.name.gender	inflection_templates.name.subtype	pos	senses.tags	senses.id.hash	senses.form_of.word	word	sources
-["onom"]	["pl"]	[null]	[null]	["gaga","gagi","gagi","gag","gadze","gagom","gagę","gagi","gagą","gagami","gadze","gagach","gago","gagi"]	1	"pl-noun"	"f"		"f"		"noun"	22	"A3BXHx3O"		"gaga"	kaikki_enwiktionary
-["ety"]	["pl"]			["gira","giry","giry","gir","girze","girom","girę","giry","girą","girami","girze","girach","giro","giry"]	1	"pl-noun"	"f"		"f"		"noun"	7	"UAnkQaEH"		"gira"	kaikki_enwiktionary
-["ety"]	["pl"]			["kapa","kapy","kapy","kap","kapie","kapom","kapę","kapy","kapą","kapami","kapie","kapach","kapo","kapy"]	1	"pl-noun"	"f"		"f"		"noun"	31	"-6XRZG1f"		"kapa"	kaikki_enwiktionary
-["ety"]	["pl"]			["kapa","kapy","kapy","kap","kapie","kapom","kapę","kapy","kapą","kapami","kapie","kapach","kapo","kapy"]	1	"pl-noun"	"f"		"f"		"noun"	30	"hoB3VjOf"		"kapa"	kaikki_enwiktionary
-["ety"]	["pl"]			["eksplicite"]	6	"pl-adv"	"-"				"adv"	12	"gqJiMq3k"		"explicite"	kaikki_enwiktionary
-["ety"]	["pl"]			["Renata","Renaty","Renaty","Renat","Renacie","Renatom","Renatę","Renaty","Renatą","Renatami","Renacie","Renatach","Renato","Renaty"]	1	"pl-prop"	"f"		"f"		"name"	7	"1gbiMnW~"		"Renata"	kaikki_enwiktionary
-["ety"]	["pl"]			["makia","makie","makii","makii","makij","makii","makiom","makię","makie","makią","makiami","makii","makiach","makio","makie"]	8	"pl-noun"	"f"		"f"		"noun"	7	"gMtfOo9g"		"makia"	kaikki_enwiktionary
-				["nikog","nikóg","nikug","nikogój"]	14	"head"	"pl"	"pronoun form"			"pron"	50	"yoUemgLH"	"nikt"	"nikogo"	kaikki_enwiktionary
-["bor+","der","der"]	["pl","pl","pl"]	["en","enm","non"]	["clip","clippen","klippa"]	["klip","klipy","klipu","klipów","klipowi","klipom","klip","klipy","klipem","klipami","klipie","klipach","klipie","klipy","clip"]	2	"pl-noun"	"m-in"		"m"	"in"	"noun"	9	"skt8mbuY"		"klip"	kaikki_enwiktionary
-["ety"]	["pl"]			["rozkaz","rozkazy","rozkazu","rozkazów","rozkazowi","rozkazom","rozkaz","rozkazy","rozkazem","rozkazami","rozkazie","rozkazach","rozkazie","rozkazy"]	1	"pl-noun"	"m-in"		"m"	"in"	"noun"	9	"O4WEoiZa"		"rozkaz"	kaikki_enwiktionary
-["ety"]	["pl"]					"head"	"pl"	"prefix"			"prefix"	1	"V-2OOCR1"		"logo-"	kaikki_enwiktionary
-				["Dorotka","Dorotki","Dorotki","Dorotek","Dorotce","Dorotkom","Dorotkę","Dorotki","Dorotką","Dorotkami","Dorotce","Dorotkach","Dorotko","Dorotki"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"cIY3YCBl"		"Dorotka"	kaikki_enwiktionary
-["ety"]	["pl"]					"head"	"pl"	"prefix"			"prefix"	1	"E-KMv6uP"		"homeo-"	kaikki_enwiktionary
-				["funkcji"]	6	"head"	"pl"	"noun form"			"noun"	18	"S8mYuROn"	"funkcja"	"funkcyj"	kaikki_enwiktionary
-				["konstelacji"]	6	"head"	"pl"	"noun form"			"noun"	18	"7nTfe2T-"	"konstelacja"	"konstelacyj"	kaikki_enwiktionary
-				["rosyjsku"]	6	"head"	"pl"	"adjective form"			"adj"	63	"JnGUs4Cx"	"rosyjski"	"rosyjskiemu"	kaikki_enwiktionary
-				["decyzji"]	6	"head"	"pl"	"noun form"			"noun"	18	"OexOW1Tf"	"decyzja"	"decyzyj"	kaikki_enwiktionary
-["ety"]	["pl"]			["patronat","patronaty","patronatu","patronatów","patronatowi","patronatom","patronat","patronaty","patronatem","patronatami","patronacie","patronatach","patronacie","patronaty"]	1	"pl-noun"	"m-in"		"m"	"in"	"noun"	9	"0fOtBB-m"		"patronat"	kaikki_enwiktionary
-["ety"]	["pl"]			["jawa","jawy","jawy","jaw","jawie","jawom","jawę","jawy","jawą","jawami","jawie","jawach","jawo","jawy"]	1	"pl-noun"	"f"		"f"		"noun"	7	"9tJWEG5~"		"jawa"	kaikki_enwiktionary
-				["partja","partje","partji","partji","partyj","partji","partjom","partję","partje","partją","partjami","partji","partjach","partjo","partje"]	8	"pl-noun"	"f"		"f"		"noun"	7	"srwpXFKR"		"partja"	kaikki_enwiktionary
-				["łap"]	6	"head"	"pl"	"verb form"			"verb"	96	"T2ydNpN9"	"łapać"	"łapaj"	kaikki_enwiktionary
-["ety"]	["pl"]					"head"	"pl"	"suffix"			"suffix"	104	"Hc6GZUnE"		"-c"	kaikki_enwiktionary
-				["spierdon","spierdony","spierdona","spierdonów","spierdonowi","spierdonom","spierdona","spierdony","spierdonem","spierdonami","spierdonie","spierdonach","spierdonie","spierdony"]	1	"pl-noun"	"m-anml"		"m"	"anml"	"noun"	108	"6spYu9Nh"		"spierdon"	kaikki_enwiktionary
-				["Basta","Basty","Basty","Bast","Baście","Bastom","Bastę","Basty","Bastą","Bastami","Baście","Bastach","Basto","Basty"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Basta"	kaikki_enwiktionary
-				["Nalepa","Nalepowie","Nalepy","Nalepy","Nalepów","Nalepie","Nalepom","Nalepę","Nalepów","Nalepą","Nalepami","Nalepie","Nalepach","Nalepo","Nalepowie"]	4	"pl-proper noun"	"m-pr"		"m"	"pr"	"name"	14	"IRlLAcDj"		"Nalepa"	kaikki_enwiktionary
-				["Cieplucha","Ciepluchowie","Ciepluchy","Ciepluchy","Ciepluchów","Cieplusze","Ciepluchom","Ciepluchę","Ciepluchów","Ciepluchą","Ciepluchami","Cieplusze","Ciepluchach","Cieplucho","Ciepluchowie"]	4	"pl-proper noun"	"m-pr"		"m"	"pr"	"name"	14	"IRlLAcDj"		"Cieplucha"	kaikki_enwiktionary
-				["Warzycha","Warzychowie","Warzychy","Warzychy","Warzychów","Warzysze","Warzychom","Warzychę","Warzychów","Warzychą","Warzychami","Warzysze","Warzychach","Warzycho","Warzychowie"]	4	"pl-proper noun"	"m-pr"		"m"	"pr"	"name"	14	"IRlLAcDj"		"Warzycha"	kaikki_enwiktionary
-["ety"]	["pl"]			["Brychcy","Brzychcy","Brzychczy","Brzykcy","Brzykczy"]	26	"pl-prop"	"f"				"name"	7	"yitEyztR"		"Brychczy"	kaikki_enwiktionary
-				["Gużda","Gużdy","Gużdy","Gużd","Gużdzie","Gużdom","Gużdę","Gużdy","Gużdą","Gużdami","Gużdzie","Gużdach","Gużdo","Gużdy"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Gużda"	kaikki_enwiktionary
-["onom"]	["pl"]	[null]	[null]			"pl-noun"	"m-in"				"noun"	9	"q7Xm0nHA"		"pyk"	kaikki_enwiktionary
-				["Kendziera","Kendziery","Kendziery","Kendzier","Kendzierze","Kendzierom","Kendzierę","Kendziery","Kendzierą","Kendzierami","Kendzierze","Kendzierach","Kendziero","Kendziery"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Kendziera"	kaikki_enwiktionary
-				["Galica","Galice","Galicy","Galic","Galicy","Galicom","Galicę","Galice","Galicą","Galicami","Galicy","Galicach","Galico","Galice"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Galica"	kaikki_enwiktionary
-				["Sapeta","Sapety","Sapety","Sapet","Sapecie","Sapetom","Sapetę","Sapety","Sapetą","Sapetami","Sapecie","Sapetach","Sapeto","Sapety"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Sapeta"	kaikki_enwiktionary
-				["Plizga","Plizgi","Plizgi","Plizg","Plizdze","Plizgom","Plizgę","Plizgi","Plizgą","Plizgami","Plizdze","Plizgach","Plizgo","Plizgi","Pliżga"]	24	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Plizga"	kaikki_enwiktionary
-				["Mierzwa","Mierzwy","Mierzwy","Mierzw","Mierzwie","Mierzwom","Mierzwę","Mierzwy","Mierzwą","Mierzwami","Mierzwie","Mierzwach","Mierzwo","Mierzwy"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Mierzwa"	kaikki_enwiktionary
-				["Salachna","Salachny","Salachny","Salachn","Salachnie","Salachnom","Salachnę","Salachny","Salachną","Salachnami","Salachnie","Salachnach","Salachno","Salachny"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Salachna"	kaikki_enwiktionary
-["bf","af"]	["pl","pl"]	["Bogdan","-uś"]	[null,null]			"pl-proper noun"	"m-pr"				"name"	14	"mtL4s~09"		"Boguś"	kaikki_enwiktionary
-["bf","af"]	["pl","pl"]	["Bogumił","-uś"]	[null,null]			"pl-proper noun"	"m-pr"				"name"	14	"ohpDZ21I"		"Boguś"	kaikki_enwiktionary
-				["Sławenta","Sławenty","Sławenty","Sławent","Sławencie","Sławentom","Sławentę","Sławenty","Sławentą","Sławentami","Sławencie","Sławentach","Sławento","Sławenty","Sławęta"]	24	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Sławenta"	kaikki_enwiktionary
-				["Nowosada","Nowosady","Nowosady","Nowosad","Nowosadzie","Nowosadom","Nowosadę","Nowosady","Nowosadą","Nowosadami","Nowosadzie","Nowosadach","Nowosado","Nowosady"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Nowosada"	kaikki_enwiktionary
-				["Nendza","Nendze","Nendzy","Nendz","Nendzy","Nendzom","Nendzę","Nendze","Nendzą","Nendzami","Nendzy","Nendzach","Nendzo","Nendze","Nędza","Nendsa"]	33	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Nendza"	kaikki_enwiktionary
-				["Songała"]	25	"pl-proper noun"	"m-pr"				"name"	14	"IRlLAcDj"		"Sągała"	kaikki_enwiktionary
-				["Kużydło"]	25	"pl-proper noun"	"m-pr"				"name"	14	"IRlLAcDj"		"Kurzydło"	kaikki_enwiktionary
-				["Kużydło"]	25	"pl-proper noun"	"f"				"name"	7	"yitEyztR"		"Kurzydło"	kaikki_enwiktionary
-				["Palenta","Palenty","Palenty","Palent","Palencie","Palentom","Palentę","Palenty","Palentą","Palentami","Palencie","Palentach","Palento","Palenty","Palęta"]	24	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Palenta"	kaikki_enwiktionary
-				["Jendro"]	25	"pl-proper noun"	"m-pr"				"name"	14	"IRlLAcDj"		"Jędro"	kaikki_enwiktionary
-				["Jendro"]	25	"pl-proper noun"	"f"				"name"	7	"yitEyztR"		"Jędro"	kaikki_enwiktionary
-["cog"]	["pl"]	["Chorąży"]	[null]			"pl-prop"	"m-pr"				"name"	14	"v2O7m9sM"		"Choruży"	kaikki_enwiktionary
-				["Szczębara","Szczębary","Szczębary","Szczębar","Szczębarze","Szczębarom","Szczębarę","Szczębary","Szczębarą","Szczębarami","Szczębarze","Szczębarach","Szczębaro","Szczębary","Szczembara"]	24	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Szczębara"	kaikki_enwiktionary
-				["rysopis","rysopisy","rysopisu","rysopisów","rysopisowi","rysopisom","rysopis","rysopisy","rysopisem","rysopisami","rysopisie","rysopisach","rysopisie","rysopisy"]	1	"pl-noun"	"m-in"		"m"	"in"	"noun"	9	"gJKY94k-"		"rysopis"	kaikki_enwiktionary
-				["Mamla","Mamle","Mamli","Mamli","Mamli","Mamlom","Mamlę","Mamle","Mamlą","Mamlami","Mamli","Mamlach","Mamlo","Mamle"]	1	"pl-noun"	"f"		"f"		"name"	7	"yitEyztR"		"Mamla"	kaikki_enwiktionary
-				["wygól"]	6	"head"	"pl"	"verb form"			"verb"	32	"DK4ROgp3"	"wygolić"	"wygol"	kaikki_enwiktionary
-["ety"]	["pl"]			["volley"]	6	"head"	"pl"	"adjective form"			"adj"	74	"4u9aDNjg"	"woli"	"wolej"	kaikki_enwiktionary
-				["klaskam"]	6	"head"	"pl"	"verb form"			"verb"	33	"NLjaRldj"	"klaskać"	"klaszczę"	kaikki_enwiktionary
-				["głaskają"]	6	"head"	"pl"	"verb form"			"verb"	134	"FTSdwyDR"	"głaskać"	"głaszczą"	kaikki_enwiktionary
-				["rosyjskiemu"]	6	"head"	"pl"	"adjective form"			"adj"	69	"ZigIvGWV"	"rosyjski"	"rosyjsku"	kaikki_enwiktionary
-				["bódź"]	6	"head"	"pl"	"verb form"			"verb"	32	"EOqHepe5"	"bóść"	"bodź"	kaikki_enwiktionary
-						"pl-adv"	"-"				"adv"	3	"0BXfG9N7"		"głosem"	kaikki_enwiktionary
-						"head"	"pl"	"noun form"			"noun"	80	"9-BAuSln"	"głos"	"głosem"	kaikki_enwiktionary
-				["ostruż"]	6	"head"	"pl"	"verb form"			"verb"	32	"iu7mNCUc"	"ostrugać"	"ostrugaj"	kaikki_enwiktionary
-				["ostrugam"]	6	"head"	"pl"	"verb form"			"verb"	140	"u64hDL42"	"ostrugać"	"ostrużę"	kaikki_enwiktionary
-["ety"]	["pl"]			["obiór","obiory","obioru","obiorów","obiorowi","obiorom","obiór","obiory","obiorem","obiorami","obiorze","obiorach","obiorze","obiory","obór"]	2	"pl-noun"	"m-in"		"m"	"in"	"noun"	141	"93jNR6BJ"		"obiór"	kaikki_enwiktionary
-				["wytrzęś"]	6	"head"	"pl"	"verb form"			"verb"	32	"LEgucoRK"	"wytrząść"	"wytrząś"	kaikki_enwiktionary
-				["zapłodnienie","zapłodnienia","zapłodnienia","zapłodnień","zapłodnieniu","zapłodnieniom","zapłodnienie","zapłodnienia","zapłodnieniem","zapłodnieniami","zapłodnieniu","zapłodnieniach","zapłodnienie","zapłodnienia"]	1	"pl-noun"	"n"		"n"		"noun"	15	"T7G8D2Db"		"zapłodnienie"	kaikki_enwiktionary
-["ety"]	["pl"]			["konsystencja","konsystencje","konsystencji","konsystencji","konsystencyj","konsystencji","konsystencjom","konsystencję","konsystencje","konsystencją","konsystencjami","konsystencji","konsystencjach","konsystencjo","konsystencje"]	8	"pl-noun"	"f"		"f"		"noun"	7	"gF2nP08A"		"konsystencja"	kaikki_enwiktionary
-["ety"]	["pl"]			["podmiana","podmiany","podmiany","podmian","podmianie","podmianom","podmianę","podmiany","podmianą","podmianami","podmianie","podmianach","podmiano","podmiany"]	1	"pl-noun"	"f"		"f"		"noun"	7	"5K-xkoBn"		"podmiana"	kaikki_enwiktionary
-				["szczodrzeniec","szczodrzeńce","szczodrzeńca","szczodrzeńców","szczodrzeńcowi","szczodrzeńcom","szczodrzeniec","szczodrzeńce","szczodrzeńcem","szczodrzeńcami","szczodrzeńcu","szczodrzeńcach","szczodrzeńcu","szczodrzeńce"]	1	"pl-noun"	"m-in"		"m"	"in"	"noun"	9	"rvsEwbyM"		"szczodrzeniec"	kaikki_enwiktionary
-						"pl-adv"	"-"				"adv"	56	"WDYeGmoI"		"na temat"	kaikki_enwiktionary
-						"head"	"pl"	"prep"			"prep"	8	"1kVHfGNh"		"na temat"	kaikki_enwiktionary
-						"head"	"pl"	"particle"			"particle"	8	"h7623GUN"		"na poważnie"	kaikki_enwiktionary
-						"head"	"pl"	"particle"			"particle"	8	"hOs2qG1X"		"co prawda"	kaikki_enwiktionary
-						"pl-adv"	"-"				"adv"	3	"th3-h-p7"		"momentami"	kaikki_enwiktionary
-						"head"	"pl"	"conjunction"			"conj"	8	"lZvkLzhe"		"gdy tylko"	kaikki_enwiktionary
-				["Kurzyca","Kurzyce","Kurzycy","Kurzyc","Kurzycy","Kurzycom","Kurzycę","Kurzyce","Kurzycą","Kurzycami","Kurzycy","Kurzycach","Kurzyco","Kurzyce"]	1	"pl-proper noun"	"f"		"f"		"name"	7	"yitEyztR"		"Kurzyca"	kaikki_enwiktionary
-						"pl-adv"	"-"				"adv"	56	"RVFGS6qH"		"nad wyraz"	kaikki_enwiktionary
-["bor+","bor","af","der","der"]	["pl","pl","pl","pl","pl"]	["fr","de","-ować","la-med","la"]	["légitimer","legitimieren",null,"legitimare","lēgitimus"]			"pl-verb"	"impf"				"verb"	158	"6kfL66Wg"		"legitymować"	kaikki_enwiktionary
-["ety"]	["pl"]			["wychwyt","wychwyty","wychwytu","wychwytów","wychwytowi","wychwytom","wychwyt","wychwyty","wychwytem","wychwytami","wychwycie","wychwytach","wychwycie","wychwyty"]	1	"pl-noun"	"m-in"		"m"	"in"	"noun"	9	"1jKW~tvM"		"wychwyt"	kaikki_enwiktionary
-["ety"]	["pl"]			["awania","awanie","awanii","awanii","awanij","awanii","awaniom","awanię","awanie","awanią","awaniami","awanii","awaniach","awanio","awanie"]	8	"pl-noun"	"f"		"f"		"noun"	153	"7MWtisJh"		"awania"	kaikki_enwiktionary
-						"head"	"pl"	"pronoun form"			"pron"	183	"bw4DKGw1"		"cóżem"	kaikki_enwiktionary
-						"head"	"pl"	"proverb"			"proverb"	8	"81ZxQdgV"		"Pan Bóg nierychliwy, ale sprawiedliwy"	kaikki_enwiktionary
-["ety"]	["pl"]			["sklepić","sklepię","sklepimy","sklepisz","sklepicie","sklepi","sklepią","sklepi się","sklepiłem","-(e)m sklepił","sklepiłam","-(e)m sklepiła","sklepiłom","-(e)m sklepiło","sklepiliśmy","-(e)śmy sklepili","sklepiłyśmy","-(e)śmy sklepiły","sklepiłeś","-(e)ś sklepił","sklepiłaś","-(e)ś sklepiła","sklepiłoś","-(e)ś sklepiło","sklepiliście","-(e)ście sklepili","sklepiłyście","-(e)ście sklepiły","sklepił","sklepiła","sklepiło","sklepili","sklepiły","sklepiono","będę sklepił","będę sklepić","będę sklepiła","będę sklepić","będę sklepiło","będę sklepić","będziemy sklepili","będziemy sklepić","będziemy sklepiły","będziemy sklepić","będziesz sklepił","będziesz sklepić","będziesz sklepiła","będziesz sklepić","będziesz sklepiło","będziesz sklepić","będziecie sklepili","będziecie sklepić","będziecie sklepiły","będziecie sklepić","będzie sklepił","będzie sklepić","będzie sklepiła","będzie sklepić","będzie sklepiło","będzie sklepić","będą sklepili","będą sklepić","będą sklepiły","będą sklepić","będzie sklepić się","sklepiłbym","bym sklepił","sklepiłabym","bym sklepiła","sklepiłobym","bym sklepiło","sklepilibyśmy","byśmy sklepili","sklepiłybyśmy","byśmy sklepiły","sklepiłbyś","byś sklepił","sklepiłabyś","byś sklepiła","sklepiłobyś","byś sklepiło","sklepilibyście","byście sklepili","sklepiłybyście","byście sklepiły","sklepiłby","by sklepił","sklepiłaby","by sklepiła","sklepiłoby","by sklepiło","sklepiliby","by sklepili","sklepiłyby","by sklepiły","sklepiono by","niech sklepię","sklepmy","sklep","sklepcie","niech sklepi","niech sklepią","sklepiący","sklepiąca","sklepiące","sklepiący","sklepiące","sklepiony","sklepiona","sklepione","sklepieni","sklepione","sklepiąc","sklepienie"]	38	"pl-verb"	"impf"				"verb"	158	"6HURg5EA"		"sklepić"	kaikki_enwiktionary
-["ety"]	["pl"]			["bezglut","bezgluty","bezglutu","bezglutów","bezglutowi","bezglutom","bezglut","bezgluty","bezglutem","bezglutami","bezglucie","bezglutach","bezglucie","bezgluty"]	1	"pl-noun"	"m-in"		"m"	"in"	"noun"	191	"~Xo8jfiB"		"bezglut"	kaikki_enwiktionary
-						"pl-verb"	"pf"				"verb"	196	"eRSjBagH"		"policzyć na palcach jednej ręki"	kaikki_enwiktionary
-				["kłaść na sercu"]	6	"pl-verb"	"impf"				"verb"	172	"BLKQxBR9"		"kłaść na serce"	kaikki_enwiktionary
-						"head"	"pl"	"particle"			"particle"	73	"-RLLPXUG"		"bo nie"	kaikki_enwiktionary
-						"head"	"pl"	"superlative adverb"			"adv"	65	"bW7lNt4m"	"pewnie"	"najpewniej"	kaikki_enwiktionary
-						"head"	"pl"	"prep"			"prep"	8	"JrOjNWJ2"		"na korzyść"	kaikki_enwiktionary
-				["czemu by nie"]	6	"head"	"pl"	"particle"			"particle"	73	"waBr3ZnM"		"czemu nie"	kaikki_enwiktionary
-						"head"	"pl"	"pronoun"			"pron"	5	"QZOQYfXS"		"na co"	kaikki_enwiktionary
-["cog"]	["en"]	["wassup"]	[null]			"head"	"pl"	"interjection"			"intj"	26	"tiGpp~bb"		"siemasz"	kaikki_enwiktionary
-				["o żabi skok"]	6	"pl-adv"	"-"				"adv"	56	"qA-ob5tH"		"żabi skok"	kaikki_enwiktionary
-						"pl-noun"	"m-in"				"noun"	9	"0pRIvZEn"		"orzołek"	kaikki_enwiktionary
-						"head"	"pl"	"suffix form"			"suffix"	1	"ElgvvbCg"		"-łymi"	kaikki_enwiktionary
-["transliteration"]	["pl"]	["ru"]	["Му́соргский"]	["Musorgski","Musorgscy","Musorgskiego","Musorgskich","Musorgskiemu","Musorgskim","Musorgskiego","Musorgskich","Musorgskim","Musorgskimi","Musorgskim","Musorgskich","Musorgski","Musorgscy"]	1	"pl-proper noun"	"m-pr"		"m"	"pr"	"name"	14	"QA50700L"		"Musorgski"	kaikki_enwiktionary
-				["Radzyński","Radzyńscy","Radzyńskiego","Radzyńskich","Radzyńskiemu","Radzyńskim","Radzyńskiego","Radzyńskich","Radzyńskim","Radzyńskimi","Radzyńskim","Radzyńskich","Radzyński","Radzyńscy"]	1	"pl-prop"	"m-pr"		"m"	"pr"	"name"	14	"BEg-Bcc6"		"Radzyński"	kaikki_enwiktionary
-["ety"]	["pl"]					"pl-noun"	"m-in"				"noun"	68	"VHvvPIUx"		"ûpęd"	kaikki_enwiktionary
-["clip","af"]	["pl","pl"]	["Konstanty//Konstantyn","-ek"]	[null,null]	["Kostek","Kostkowie","Kostki","Kostka","Kostków","Kostkowi","Kostkom","Kostka","Kostków","Kostkiem","Kostkami","Kostku","Kostkach","Kostku","Kostkowie"]	4	"pl-proper noun"	"m-pr"		"m"	"pr"	"name"	14	"4xgioS3y"		"Kostek"	kaikki_enwiktionary
-["ety"]	["pl"]			["Koleta","Kolety","Kolety","Kolet","Kolecie","Koletom","Koletę","Kolety","Koletą","Koletami","Kolecie","Koletach","Koleto","Kolety"]	1	"pl-prop"	"f"		"f"		"name"	7	"oVUItKOh"		"Koleta"	kaikki_enwiktionary
-				["buwało"]	6	"head"	"pl"	"verb form"			"verb"	143	"U1k2w1MV"	"bywać"	"bywało"	kaikki_enwiktionary
-["ety"]	["pl"]			["subskrypcja","subskrypcje","subskrypcji","subskrypcji","subskrypcyj","subskrypcji","subskrypcjom","subskrypcję","subskrypcje","subskrypcją","subskrypcjami","subskrypcji","subskrypcjach","subskrypcjo","subskrypcje"]	8	"pl-noun"	"f"		"f"		"noun"	7	"-4yfw1GY"		"subskrypcja"	kaikki_enwiktionary
+forms.form	forms.tags	head_templates.name	head_templates.args.1	pos	senses.tags	senses.id.hash	senses.form_of.word	word	sources
+		"head"	"pl"	"prefix"	1	"5y4YF13S"		"pseudo-"	kaikki_enwiktionary
+		"head"	"pl"	"prefix"	1	"67no6PxT"		"psycho-"	kaikki_enwiktionary
+["gaga","gagi","gagi","gag","gadze","gagom","gagę","gagi","gagą","gagami","gadze","gagach","gago","gagi"]	1	"pl-noun"	"f"	"noun"	12	"A3BXHx3O"		"gaga"	kaikki_enwiktionary
+["gira","giry","giry","gir","girze","girom","girę","giry","girą","girami","girze","girach","giro","giry"]	1	"pl-noun"	"f"	"noun"	3	"UAnkQaEH"		"gira"	kaikki_enwiktionary
+["kapa","kapy","kapy","kap","kapie","kapom","kapę","kapy","kapą","kapami","kapie","kapach","kapo","kapy"]	1	"pl-noun"	"f"	"noun"	14	"-6XRZG1f"		"kapa"	kaikki_enwiktionary
+["kapa","kapy","kapy","kap","kapie","kapom","kapę","kapy","kapą","kapami","kapie","kapach","kapo","kapy"]	1	"pl-noun"	"f"	"noun"	5	"hoB3VjOf"		"kapa"	kaikki_enwiktionary
+["kod","kody","kodu","kodów","kodowi","kodom","kod","kody","kodem","kodami","kodzie","kodach","kodzie","kody"]	1	"pl-noun"	"m-in"	"noun"	3	"VpTQii5T"		"kod"	kaikki_enwiktionary
+["eksplicite"]	5	"pl-adv"	"-"	"adv"	9	"gqJiMq3k"		"explicite"	kaikki_enwiktionary
+["Renata","Renaty","Renaty","Renat","Renacie","Renatom","Renatę","Renaty","Renatą","Renatami","Renacie","Renatach","Renato","Renaty"]	1	"pl-prop"	"f"	"name"	3	"1gbiMnW~"		"Renata"	kaikki_enwiktionary
+["makia","makie","makii","makii","makij","makii","makiom","makię","makie","makią","makiami","makii","makiach","makio","makie"]	7	"pl-noun"	"f"	"noun"	3	"gMtfOo9g"		"makia"	kaikki_enwiktionary
+["klip","klipy","klipu","klipów","klipowi","klipom","klip","klipy","klipem","klipami","klipie","klipach","klipie","klipy","clip"]	2	"pl-noun"	"m-in"	"noun"	3	"skt8mbuY"		"klip"	kaikki_enwiktionary
+["rozkaz","rozkazy","rozkazu","rozkazów","rozkazowi","rozkazom","rozkaz","rozkazy","rozkazem","rozkazami","rozkazie","rozkazach","rozkazie","rozkazy"]	1	"pl-noun"	"m-in"	"noun"	3	"O4WEoiZa"		"rozkaz"	kaikki_enwiktionary
+		"head"	"pl"	"prefix"	1	"V-2OOCR1"		"logo-"	kaikki_enwiktionary
+["Dorotka","Dorotki","Dorotki","Dorotek","Dorotce","Dorotkom","Dorotkę","Dorotki","Dorotką","Dorotkami","Dorotce","Dorotkach","Dorotko","Dorotki"]	1	"pl-proper noun"	"f"	"name"	3	"cIY3YCBl"		"Dorotka"	kaikki_enwiktionary
+		"head"	"pl"	"prefix"	1	"E-KMv6uP"		"homeo-"	kaikki_enwiktionary
+["socynianin","socynianie","socynianina","socynian","socynianinowi","socynianom","socynianina","socynian","socynianinem","socynianami","socynianinie","socynianach","socynianinie","socynianie"]	1	"pl-noun"	"m-pr"	"noun"	3	"iLW9XhaC"		"socynianin"	kaikki_enwiktionary
+["patronat","patronaty","patronatu","patronatów","patronatowi","patronatom","patronat","patronaty","patronatem","patronatami","patronacie","patronatach","patronacie","patronaty"]	1	"pl-noun"	"m-in"	"noun"	3	"0fOtBB-m"		"patronat"	kaikki_enwiktionary
+		"head"	"pl"	"verb"	47	"gtXctjWv"	"znaczyć"	"znaczy"	kaikki_enwiktionary
+["jawa","jawy","jawy","jaw","jawie","jawom","jawę","jawy","jawą","jawami","jawie","jawach","jawo","jawy"]	1	"pl-noun"	"f"	"noun"	3	"9tJWEG5~"		"jawa"	kaikki_enwiktionary
+["partja","partje","partji","partji","partyj","partji","partjom","partję","partje","partją","partjami","partji","partjach","partjo","partje"]	7	"pl-noun"	"f"	"noun"	3	"srwpXFKR"		"partja"	kaikki_enwiktionary
+["roleta","rolety","rolety","rolet","rolecie","roletom","roletę","rolety","roletą","roletami","rolecie","roletach","roleto","rolety"]	1	"pl-noun"	"f"	"noun"	3	"DHj720Vr"		"roleta"	kaikki_enwiktionary
+		"head"	"pl"	"suffix"	62	"Hc6GZUnE"		"-c"	kaikki_enwiktionary
+["spierdon","spierdony","spierdona","spierdonów","spierdonowi","spierdonom","spierdona","spierdony","spierdonem","spierdonami","spierdonie","spierdonach","spierdonie","spierdony"]	1	"pl-noun"	"m-anml"	"noun"	64	"6spYu9Nh"		"spierdon"	kaikki_enwiktionary
+["Basta","Basty","Basty","Bast","Baście","Bastom","Bastę","Basty","Bastą","Bastami","Baście","Bastach","Basto","Basty"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Basta"	kaikki_enwiktionary
+["Szczurek","Szczurkowie","Szczurki","Szczurka","Szczurków","Szczurkowi","Szczurkom","Szczurka","Szczurków","Szczurkiem","Szczurkami","Szczurku","Szczurkach","Szczurku","Szczurkowie"]	4	"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Szczurek"	kaikki_enwiktionary
+["Nalepa","Nalepowie","Nalepy","Nalepy","Nalepów","Nalepie","Nalepom","Nalepę","Nalepów","Nalepą","Nalepami","Nalepie","Nalepach","Nalepo","Nalepowie"]	4	"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Nalepa"	kaikki_enwiktionary
+["Cieplucha","Ciepluchowie","Ciepluchy","Ciepluchy","Ciepluchów","Cieplusze","Ciepluchom","Ciepluchę","Ciepluchów","Ciepluchą","Ciepluchami","Cieplusze","Ciepluchach","Cieplucho","Ciepluchowie"]	4	"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Cieplucha"	kaikki_enwiktionary
+["Warzycha","Warzychowie","Warzychy","Warzychy","Warzychów","Warzysze","Warzychom","Warzychę","Warzychów","Warzychą","Warzychami","Warzysze","Warzychach","Warzycho","Warzychowie"]	4	"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Warzycha"	kaikki_enwiktionary
+["Brychcy","Brzychcy","Brzychczy","Brzykcy","Brzykczy"]	20	"pl-prop"	"f"	"name"	3	"yitEyztR"		"Brychczy"	kaikki_enwiktionary
+["Kuropatwa","Kuropatwy","Kuropatwy","Kuropatw","Kuropatwie","Kuropatwom","Kuropatwę","Kuropatwy","Kuropatwą","Kuropatwami","Kuropatwie","Kuropatwach","Kuropatwo","Kuropatwy"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Kuropatwa"	kaikki_enwiktionary
+["Gużda","Gużdy","Gużdy","Gużd","Gużdzie","Gużdom","Gużdę","Gużdy","Gużdą","Gużdami","Gużdzie","Gużdach","Gużdo","Gużdy"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Gużda"	kaikki_enwiktionary
+		"pl-noun"	"m-in"	"noun"	3	"q7Xm0nHA"		"pyk"	kaikki_enwiktionary
+["Kendziera","Kendziery","Kendziery","Kendzier","Kendzierze","Kendzierom","Kendzierę","Kendziery","Kendzierą","Kendzierami","Kendzierze","Kendzierach","Kendziero","Kendziery"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Kendziera"	kaikki_enwiktionary
+["Galica","Galice","Galicy","Galic","Galicy","Galicom","Galicę","Galice","Galicą","Galicami","Galicy","Galicach","Galico","Galice"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Galica"	kaikki_enwiktionary
+["Sapeta","Sapety","Sapety","Sapet","Sapecie","Sapetom","Sapetę","Sapety","Sapetą","Sapetami","Sapecie","Sapetach","Sapeto","Sapety"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Sapeta"	kaikki_enwiktionary
+["Plizga","Plizgi","Plizgi","Plizg","Plizdze","Plizgom","Plizgę","Plizgi","Plizgą","Plizgami","Plizdze","Plizgach","Plizgo","Plizgi","Pliżga"]	18	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Plizga"	kaikki_enwiktionary
+["Mierzwa","Mierzwy","Mierzwy","Mierzw","Mierzwie","Mierzwom","Mierzwę","Mierzwy","Mierzwą","Mierzwami","Mierzwie","Mierzwach","Mierzwo","Mierzwy"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Mierzwa"	kaikki_enwiktionary
+["Salachna","Salachny","Salachny","Salachn","Salachnie","Salachnom","Salachnę","Salachny","Salachną","Salachnami","Salachnie","Salachnach","Salachno","Salachny"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Salachna"	kaikki_enwiktionary
+		"pl-proper noun"	"m-pr"	"name"	3	"mtL4s~09"		"Boguś"	kaikki_enwiktionary
+		"pl-proper noun"	"m-pr"	"name"	3	"ohpDZ21I"		"Boguś"	kaikki_enwiktionary
+["Sławenta","Sławenty","Sławenty","Sławent","Sławencie","Sławentom","Sławentę","Sławenty","Sławentą","Sławentami","Sławencie","Sławentach","Sławento","Sławenty","Sławęta"]	18	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Sławenta"	kaikki_enwiktionary
+["Nowosada","Nowosady","Nowosady","Nowosad","Nowosadzie","Nowosadom","Nowosadę","Nowosady","Nowosadą","Nowosadami","Nowosadzie","Nowosadach","Nowosado","Nowosady"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Nowosada"	kaikki_enwiktionary
+["Nendza","Nendze","Nendzy","Nendz","Nendzy","Nendzom","Nendzę","Nendze","Nendzą","Nendzami","Nendzy","Nendzach","Nendzo","Nendze","Nędza","Nendsa"]	25	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Nendza"	kaikki_enwiktionary
+["Songała"]	19	"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Sągała"	kaikki_enwiktionary
+["Kużydło"]	19	"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Kurzydło"	kaikki_enwiktionary
+["Kużydło"]	19	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Kurzydło"	kaikki_enwiktionary
+["Palenta","Palenty","Palenty","Palent","Palencie","Palentom","Palentę","Palenty","Palentą","Palentami","Palencie","Palentach","Palento","Palenty","Palęta"]	18	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Palenta"	kaikki_enwiktionary
+		"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Maćko"	kaikki_enwiktionary
+		"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Maćko"	kaikki_enwiktionary
+["Jendro"]	19	"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Jędro"	kaikki_enwiktionary
+["Jendro"]	19	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Jędro"	kaikki_enwiktionary
+		"pl-prop"	"m-pr"	"name"	3	"v2O7m9sM"		"Choruży"	kaikki_enwiktionary
+["Szczębara","Szczębary","Szczębary","Szczębar","Szczębarze","Szczębarom","Szczębarę","Szczębary","Szczębarą","Szczębarami","Szczębarze","Szczębarach","Szczębaro","Szczębary","Szczembara"]	18	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Szczębara"	kaikki_enwiktionary
+["rysopis","rysopisy","rysopisu","rysopisów","rysopisowi","rysopisom","rysopis","rysopisy","rysopisem","rysopisami","rysopisie","rysopisach","rysopisie","rysopisy"]	1	"pl-noun"	"m-in"	"noun"	3	"gJKY94k-"		"rysopis"	kaikki_enwiktionary
+		"head"	"pl"	"intj"	48	"g68SC2DT"		"jebudu"	kaikki_enwiktionary
+["bryzg","bryzgi","bryzgu","bryzgów","bryzgowi","bryzgom","bryzg","bryzgi","bryzgiem","bryzgami","bryzgu","bryzgach","bryzgu","bryzgi"]	1	"pl-noun"	"m-in"	"noun"	3	"cJcHxKMg"		"bryzg"	kaikki_enwiktionary
+["Mamla","Mamle","Mamli","Mamli","Mamli","Mamlom","Mamlę","Mamle","Mamlą","Mamlami","Mamli","Mamlach","Mamlo","Mamle"]	1	"pl-noun"	"f"	"name"	3	"yitEyztR"		"Mamla"	kaikki_enwiktionary
+["Kłeczek","Kłeczkowie","Kłeczki","Kłeczka","Kłeczków","Kłeczkowi","Kłeczkom","Kłeczka","Kłeczków","Kłeczkiem","Kłeczkami","Kłeczku","Kłeczkach","Kłeczku","Kłeczkowie"]	4	"pl-proper noun"	"m-pr"	"name"	3	"IRlLAcDj"		"Kłeczek"	kaikki_enwiktionary
+["volley"]	5	"head"	"pl"	"adj"	75	"4u9aDNjg"	"woli"	"wolej"	kaikki_enwiktionary
+		"pl-adv"	"-"	"adv"	3	"0BXfG9N7"		"głosem"	kaikki_enwiktionary
+		"head"	"pl"	"noun"	46	"9-BAuSln"	"głos"	"głosem"	kaikki_enwiktionary
+["Lemieszka","Lemieszki","Lemieszki","Lemieszek","Lemieszce","Lemieszkom","Lemieszkę","Lemieszki","Lemieszką","Lemieszkami","Lemieszce","Lemieszkach","Lemieszko","Lemieszki"]	1	"pl-prop"	"f"	"name"	3	"yitEyztR"		"Lemieszka"	kaikki_enwiktionary
+["obiór","obiory","obioru","obiorów","obiorowi","obiorom","obiór","obiory","obiorem","obiorami","obiorze","obiorach","obiorze","obiory","obór"]	2	"pl-noun"	"m-in"	"noun"	27	"93jNR6BJ"		"obiór"	kaikki_enwiktionary
+["zapłodnienie","zapłodnienia","zapłodnienia","zapłodnień","zapłodnieniu","zapłodnieniom","zapłodnienie","zapłodnienia","zapłodnieniem","zapłodnieniami","zapłodnieniu","zapłodnieniach","zapłodnienie","zapłodnienia"]	1	"pl-noun"	"n"	"noun"	3	"T7G8D2Db"		"zapłodnienie"	kaikki_enwiktionary
+["czarter","czartery","czarteru","czarterów","czarterowi","czarterom","czarter","czartery","czarterem","czarterami","czarterze","czarterach","czarterze","czartery"]	1	"pl-noun"	"m-in"	"noun"	3	"2WokfgVh"		"czarter"	kaikki_enwiktionary
+["konsystencja","konsystencje","konsystencji","konsystencji","konsystencyj","konsystencji","konsystencjom","konsystencję","konsystencje","konsystencją","konsystencjami","konsystencji","konsystencjach","konsystencjo","konsystencje"]	7	"pl-noun"	"f"	"noun"	3	"gF2nP08A"		"konsystencja"	kaikki_enwiktionary
+["podmiana","podmiany","podmiany","podmian","podmianie","podmianom","podmianę","podmiany","podmianą","podmianami","podmianie","podmianach","podmiano","podmiany"]	1	"pl-noun"	"f"	"noun"	3	"5K-xkoBn"		"podmiana"	kaikki_enwiktionary
+["szczodrzeniec","szczodrzeńce","szczodrzeńca","szczodrzeńców","szczodrzeńcowi","szczodrzeńcom","szczodrzeniec","szczodrzeńce","szczodrzeńcem","szczodrzeńcami","szczodrzeńcu","szczodrzeńcach","szczodrzeńcu","szczodrzeńce"]	1	"pl-noun"	"m-in"	"noun"	3	"rvsEwbyM"		"szczodrzeniec"	kaikki_enwiktionary
+		"pl-adv"	"-"	"adv"	7	"WDYeGmoI"		"na temat"	kaikki_enwiktionary
+		"head"	"pl"	"prep"	7	"1kVHfGNh"		"na temat"	kaikki_enwiktionary
+		"head"	"pl"	"particle"	7	"h7623GUN"		"na poważnie"	kaikki_enwiktionary
+		"head"	"pl"	"particle"	7	"hOs2qG1X"		"co prawda"	kaikki_enwiktionary
+		"pl-adv"	"-"	"adv"	3	"th3-h-p7"		"momentami"	kaikki_enwiktionary
+		"head"	"pl"	"conj"	7	"lZvkLzhe"		"gdy tylko"	kaikki_enwiktionary
+["Kurzyca","Kurzyce","Kurzycy","Kurzyc","Kurzycy","Kurzycom","Kurzycę","Kurzyce","Kurzycą","Kurzycami","Kurzycy","Kurzycach","Kurzyco","Kurzyce"]	1	"pl-proper noun"	"f"	"name"	3	"yitEyztR"		"Kurzyca"	kaikki_enwiktionary
+		"pl-adv"	"-"	"adv"	7	"RVFGS6qH"		"nad wyraz"	kaikki_enwiktionary
+		"pl-verb"	"impf"	"verb"	81	"6kfL66Wg"		"legitymować"	kaikki_enwiktionary
+		"head"	"pl"	"prefix"	1	"nrDOmk-f"		"higro-"	kaikki_enwiktionary
+["wychwyt","wychwyty","wychwytu","wychwytów","wychwytowi","wychwytom","wychwyt","wychwyty","wychwytem","wychwytami","wychwycie","wychwytach","wychwycie","wychwyty"]	1	"pl-noun"	"m-in"	"noun"	3	"1jKW~tvM"		"wychwyt"	kaikki_enwiktionary
+["awania","awanie","awanii","awanii","awanij","awanii","awaniom","awanię","awanie","awanią","awaniami","awanii","awaniach","awanio","awanie"]	7	"pl-noun"	"f"	"noun"	40	"7MWtisJh"		"awania"	kaikki_enwiktionary
+["pocieszenie","pocieszenia","pocieszenia","pocieszeń","pocieszeniu","pocieszeniom","pocieszenie","pocieszenia","pocieszeniem","pocieszeniami","pocieszeniu","pocieszeniach","pocieszenie","pocieszenia"]	1	"pl-noun"	"n"	"noun"	74	"ck8ev~g~"		"pocieszenie"	kaikki_enwiktionary
+		"head"	"pl"	"proverb"	7	"81ZxQdgV"		"Pan Bóg nierychliwy, ale sprawiedliwy"	kaikki_enwiktionary
+["bezglut","bezgluty","bezglutu","bezglutów","bezglutowi","bezglutom","bezglut","bezgluty","bezglutem","bezglutami","bezglucie","bezglutach","bezglucie","bezgluty"]	1	"pl-noun"	"m-in"	"noun"	104	"~Xo8jfiB"		"bezglut"	kaikki_enwiktionary
+		"pl-verb"	"pf"	"verb"	93	"eRSjBagH"		"policzyć na palcach jednej ręki"	kaikki_enwiktionary
+["kłaść na sercu"]	5	"pl-verb"	"impf"	"verb"	93	"BLKQxBR9"		"kłaść na serce"	kaikki_enwiktionary
+		"head"	"pl"	"particle"	43	"-RLLPXUG"		"bo nie"	kaikki_enwiktionary
+		"head"	"pl"	"adv"	73	"bW7lNt4m"	"pewnie"	"najpewniej"	kaikki_enwiktionary
+		"head"	"pl"	"prep"	7	"JrOjNWJ2"		"na korzyść"	kaikki_enwiktionary
+["czemu by nie"]	5	"head"	"pl"	"particle"	43	"waBr3ZnM"		"czemu nie"	kaikki_enwiktionary
+		"head"	"pl"	"pron"	5	"QZOQYfXS"		"na co"	kaikki_enwiktionary
+		"head"	"pl"	"intj"	14	"tiGpp~bb"		"siemasz"	kaikki_enwiktionary
+		"pl-noun"	"m-in"	"noun"	3	"cX1UYAbV"		"anksel"	kaikki_enwiktionary
+["o żabi skok"]	5	"pl-adv"	"-"	"adv"	7	"qA-ob5tH"		"żabi skok"	kaikki_enwiktionary
+		"pl-noun"	"m-in"	"noun"	3	"0pRIvZEn"		"orzołek"	kaikki_enwiktionary
+["Musorgski","Musorgscy","Musorgskiego","Musorgskich","Musorgskiemu","Musorgskim","Musorgskiego","Musorgskich","Musorgskim","Musorgskimi","Musorgskim","Musorgskich","Musorgski","Musorgscy"]	1	"pl-proper noun"	"m-pr"	"name"	3	"QA50700L"		"Musorgski"	kaikki_enwiktionary
+["Radzyński","Radzyńscy","Radzyńskiego","Radzyńskich","Radzyńskiemu","Radzyńskim","Radzyńskiego","Radzyńskich","Radzyńskim","Radzyńskimi","Radzyńskim","Radzyńskich","Radzyński","Radzyńscy"]	1	"pl-prop"	"m-pr"	"name"	3	"BEg-Bcc6"		"Radzyński"	kaikki_enwiktionary
+		"pl-noun"	"m-in"	"noun"	23	"VHvvPIUx"		"ûpęd"	kaikki_enwiktionary
+["Koleta","Kolety","Kolety","Kolet","Kolecie","Koletom","Koletę","Kolety","Koletą","Koletami","Kolecie","Koletach","Koleto","Kolety"]	1	"pl-prop"	"f"	"name"	3	"oVUItKOh"		"Koleta"	kaikki_enwiktionary
+		"pl-prop"	"f"	"name"	3	"Fm3iK~JF"		"Biała Noga"	kaikki_enwiktionary
+["subskrypcja","subskrypcje","subskrypcji","subskrypcji","subskrypcyj","subskrypcji","subskrypcjom","subskrypcję","subskrypcje","subskrypcją","subskrypcjami","subskrypcji","subskrypcjach","subskrypcjo","subskrypcje"]	7	"pl-noun"	"f"	"noun"	3	"-4yfw1GY"		"subskrypcja"	kaikki_enwiktionary

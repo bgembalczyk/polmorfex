@@ -576,41 +576,70 @@ dodatkowo: `categories.name`, `categories.kind`, `categories.source`,
 ### kaikki_enwiktionary (200 176 wierszy źródłowych)
 
 Polskie hasła angielskiego Wikisłownika. Aktywne rekordy są podzielone
-na dwie tabele główne:
+na trzy tabele główne:
 
-- `records.tsv` (19 kolumn, 3 820 wierszy) obejmuje lematy i wpisy
-  z etymologią, listami form lub szablonem odmiany.
-- `inflected_forms.tsv` (5 kolumn, 47 281 wierszy) obejmuje wpisy
-  z niepustym `senses.form_of.word` i bez pól lematowych. Kolumny
-  w kolejności zapisu to `word`, `pos`, `senses.form_of.word`,
-  `senses.tags`, `senses.id`.
+- `records.tsv` (9 kolumn, 1 808 wierszy): lematy i wpisy z etymologią,
+  listami form lub szablonem odmiany. Kolumny: `forms.form`,
+  `forms.tags`, `head_templates.name`, `head_templates.args.1`, `pos`,
+  `senses.tags`, `senses.id.hash`, `senses.form_of.word`, `word`.
+- `inflected_forms.tsv` (5 kolumn, 47 537 wierszy): wpisy z niepustym
+  `senses.form_of.word` i bez pól lematowych, także te, których jedyne
+  formy to warianty (tag `alternative`, bez `forms.source`).
+- `declinable_forms.tsv` (4 kolumny, 1 647 wierszy): formy
+  przymiotników, które same się odmieniają. `forms.form`, `forms.tags`
+  i `pos` wynikają z `word` i `senses.tags`.
 
-Tabele pomocnicze w katalogu `kaikki_enwiktionary/`:
+Wiersze tabel pomocniczych są związane z tabelą główną numerem wiersza
+(`record_row` lub `inflected_row`). Tabele w `kaikki_enwiktionary/`:
 
-- `forms_tags_schemas.tsv` przechowuje 60 schematów list tagów
-  poprawnych form z `records.tsv`.
-- `inflected_forms_tags_schemas.tsv` przechowuje 290 schematów
-  znaczeń form fleksyjnych. Wspólny tag `form-of` jest zapisany
-  w metadanych, a odczyt przywraca oryginalną kolejność tagów.
-- `inflected_forms_categories.tsv` przechowuje zachowane kategorie
-  powiązane przez `senses.id` (139 wierszy).
-- `inflected_forms_head_args2_exceptions.tsv` przechowuje 255
-  wyjątków od deterministycznych reguł zależnych od `pos` i
-  `senses.tags`, powiązanych przez `senses.id`.
-- `etymology_nodes.tsv` zapisuje drzewa argumentów etymologicznych
-  z indeksami szablonu i argumentu, identyfikatorami węzłów i rodziców,
-  rodzajem relacji, językiem, terminem, identyfikatorem znaczenia,
-  wariantem tekstu, glosą i oznaczeniem niepewności.
+- `forms_tags_schemas.tsv`, `records_tags_schemas.tsv`,
+  `inflected_forms_tags_schemas.tsv`, `declinable_forms_tags_schemas.tsv`
+  to słowniki schematów list tagów.
+- `records_categories.tsv`, `inflected_forms_categories.tsv`,
+  `declinable_forms_categories.tsv` przechowują zachowane kategorie.
+- `inflected_forms_alternatives.tsv` (261 wierszy) i
+  `declinable_forms_alternatives.tsv` (40 wierszy) to warianty form
+  (`form`, `tags`), których nie wyznacza żadna reguła.
+- `records_head_args2_exceptions.tsv` (3 wiersze),
+  `inflected_forms_head_args2_exceptions.tsv` (255) i
+  `declinable_forms_head_args2_exceptions.tsv` (8) to wyjątki od reguł
+  `head_templates.args.2`.
+- `records_inflection_template_exceptions.tsv` (7 wierszy) to wyjątki od
+  reguły `inflection_templates.name`.
+- `etymology_templates.tsv` (332 wiersze): `record_row`,
+  `template_index`, `name`, `args.1`–`args.3` szablonów, których nie
+  wyznacza tabela węzłów. Komórka pusta oznacza brak kolumny `args.*`
+  w rekordzie, a `null` brak argumentu w tym szablonie.
+- `etymology_nodes.tsv` (501 węzłów): `record_row`, `template_name`,
+  `node_id`, `parent_node_id`, `relation`, `lang`, `term`. Stałe
+  `template_index`, `arg_index` i `uncertain` są w `SUMMARY.yaml`.
+- `etymology_links.tsv` (2 507 wierszy): `record_row`, `link_index`,
+  `display`, `target_page`, `lang`, `sense`.
 - `form_table_headers.tsv` zapisuje nagłówki niestandardowe i ich
-  pozycje, podczas gdy standardowa para nagłówków w 2 491 wierszach
-  jest odtwarzana z metadanych i nazwy szablonu odmiany.
+  pozycje; standardowa para nagłówków jest odtwarzana z metadanych
+  i nazwy szablonu odmiany.
 
-Metadane `derived_head_templates` zawierają reguły i wyjątki
-`head_templates.args.2`, z którego odtwarza się `head_templates.name`
-oraz `head_templates.args.1` (dla imiesłowów także na podstawie
-tagów). Stałą `dataset` zapisano w `constant_columns`.
-Etap 00c odczytuje obie tabele, rozwija identyfikatory słowników,
-dołącza kategorie, odtwarza nagłówki oraz modyfikatory etymologiczne.
+Reguły odtwarzania (parametry w `SUMMARY.yaml`):
+
+- `senses.tags` w `records.tsv` nie zawiera tagów wynikających z
+  `head_templates.args.1` (`f`, `n`, `m-in`, `m-pr`, `m-anml`, `impf`,
+  `pf`, `-`; klucz `head_arg_tags`).
+- `head_templates.args.2` jest puste, gdy nazwa szablonu to nie `head`;
+  dla form wynika z `pos` i `senses.tags`, a dla lematów z `pos`
+  (klucz `derived_head_templates`).
+- `inflection_templates.name` to `pl-decl-noun-<args.1>`, gdy któraś
+  forma bez tagu `alternative` ma tag `nominative`
+  (klucz `derived_inflection_template`).
+- Szablon `ety`/`etymon` o indeksie 0 i `args.1` = `pl` odtwarzany jest
+  z `etymology_nodes.tsv` (klucz `etymology_templates_file`).
+- `lang` i `sense` linku to części kotwicy rozdzielone pierwszym `:_`,
+  ze spacjami zamiast `_`. Bez kotwicy `lang` pochodzi ze strony
+  `Reconstruction:<język>/…`; taka strona z pustym `sense` nie miała
+  kotwicy. Puste `target_page` to `display`, a dla `display` z `*`
+  strona `Reconstruction:<lang>/<display bez *>`.
+
+Pozostałe metadane (`derived_head_templates`, `constant_columns`,
+słowniki) pozwalają etapowi 00c odtworzyć pełne aktywne rekordy.
 
 Z aktywnej etymologii usuwane są identyczne szablony oraz pary
 tekst–cel w `etymology_links`, z zachowaniem pierwszego wystąpienia.
@@ -625,33 +654,41 @@ Kategorie administracyjne są usuwane według nazw i wzorców
 `Pages with N entries`, `Pages with etymology trees` i
 `Pages using catfix`. Kategorie językowe pozostają aktywne.
 
-Pozostałe 149 075 rekordów trafia do
-`deferred/kaikki_enwiktionary/records.tsv` (36 394 z powodu list
-wieloelementowych, 111 029 z powodu rzadkich pól, 1 626 z powodu
-brakujących pól wymaganych i 26 samoodsyłaczy fleksyjnych).
-Ponadto 16 570 błędnie zinterpretowanych form trafia do
-`deferred/kaikki_enwiktionary/forms.tsv` wraz z pozycjami
-i kontekstem tabeli. Aktywne listy `forms.{form,source,tags}`
-pozostają zsynchronizowane; jednolite `forms.source` mają postać
-skalaru, a `forms.tags` identyfikatora schematu.
+Pozostałe 149 184 rekordy trafiają do
+`deferred/kaikki_enwiktionary/records.tsv`:
 
-Pomiar z 2026-12-22 względem przebiegu z kodem `b68c36d`:
+| `defer_reason` | Wiersze |
+| --- | --- |
+| `sparse_column` | 111 029 |
+| `multi_element_list` | 36 394 |
+| `missing_required_column` | 1 626 |
+| `etymology_node_modifier` | 32 |
+| `self_referential_form_of` | 26 |
+| `form_without_lemma` | 21 |
+| `incomplete_etymology` | 21 |
+| `malformed_conjugation` | 20 |
+| `deferred_split_column` | 6 |
+| `malformed_head_arg` | 4 |
+| `deferred_split_value` | 2 |
+| `inconsistent_degree` | 2 |
+| `inconsistent_head_tags` | 1 |
 
-| Tabela | Wiersze przed i po | Kolumny przed i po | Bajty przed i po |
+Powód `paradigm_mismatch` (formy `declinable_forms` niezgodne
+z paradygmatem) nie dotyczy dziś żadnego wiersza. Ponadto
+`deferred/kaikki_enwiktionary/etymology_links.tsv` zawiera 15 linków
+bez języka (`link_without_language`; wiersz rekordu zostaje aktywny),
+a `declinable_forms_forms.tsv` 16 470 błędnie zinterpretowanych form.
+
+Pomiar z 2026-12-24 (przed i po oczyszczeniu tabel):
+
+| Tabela | Wiersze | Kolumny | Bajty |
 | --- | --- | --- | --- |
-| `records.tsv` | 3 820 → 3 820 | 19 → 19 | 1 836 014 → 1 602 885 |
-| `inflected_forms.tsv` | 47 307 → 47 281 | 10 → 5 | 7 593 483 → 3 155 082 |
-| Słowniki i pozostałe tabele aktywne | | | 42 710 → 135 126 |
-| Łącznie aktywne | 51 127 → 51 101 | | 9 472 207 → 4 893 093 |
-| Tabele odłożone (wraz z formami) | | | 515 580 714 → 515 598 736 |
-
-Usunięto 1 053 szablony pomocnicze, 538 powtórzeń szablonów po
-oczyszczeniu argumentów, 286 duplikatów odnośników oraz 2 665 kategorii
-administracyjnych z 822 wierszy `records.tsv`. Tabela węzłów zawiera
-1 100 węzłów, a niestandardowe nagłówki 46 wierszy. Pełne porównanie
-rekonstrukcji wszystkich 51 101 aktywnych rekordów wykazało zero
-rozbieżności względem oczekiwanych transformacji. Etap 00c wygenerował
-99 348 rekordów znormalizowanych.
+| `records.tsv` | 2 131 → 1 808 | 16 → 9 | 335 071 → 229 994 |
+| `inflected_forms.tsv` | 47 281 → 47 537 | 5 → 5 | 2 134 211 → 2 145 215 |
+| `declinable_forms.tsv` | 1 649 → 1 647 | 7 → 4 | 622 956 → 63 581 |
+| `etymology_nodes.tsv` | 540 → 501 | 9 → 7 | 24 594 → 18 961 |
+| `etymology_links.tsv` | 2 608 → 2 507 | 5 → 6 | 118 840 → 90 683 |
+| Łącznie aktywne (z pomocniczymi) | 57 358 → 57 610 | | 3 368 791 → 2 664 546 |
 
 Wiersze w `deferred/kaikki_enwiktionary/records.tsv` zachowują
 oryginalne kolumny przed rozpakowaniem list i obiektów oraz oryginalne
@@ -680,6 +717,9 @@ relacji znaczeniowych ani słów. Od 2026-12-20 wracają klucze, które czyta et
 `tags` i `raw_tags`. Nie ma też `expansion` w `etymology_templates` i
 `head_templates` oraz większości kluczy `senses`. Zapis te klucze
 przyjmuje, ale ich nie zapisuje.
+
+Poniższe kolumny opisują rekord odtworzony przez odczyt; nie wszystkie
+są zapisane w `records.tsv` (zob. reguły wyżej).
 
 **Kolumny `kolumna.klucz`.** Komórka to lista JSON wartości jednego
 klucza, po jednej na każdy obiekt listy z 00a, w tej samej kolejności
@@ -710,7 +750,7 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `inflection_templates.name` | JSON, tekst | Rozpakowana nazwa pojedynczego szablonu odmiany, np. `"pl-decl-noun-m-in"` (pusta komórka przy braku szablonu; wielokrotne szablony i szablony z niepustym `args` trafiają do `deferred/`). |
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |
 | `senses.tags` | JSON, lista tekstów | Rozpakowana lista cech jedynego znaczenia po angielsku, np. `["inanimate", "masculine"]`. |
-| `senses.id` | JSON, tekst lub `null` | Rozpakowany identyfikator jedynego znaczenia. |
+| `senses.id` | JSON, tekst lub `null` | Identyfikator jedynego znaczenia; w tabelach zapisany jest tylko `senses.id.hash`, resztę wyznaczają `word` i `pos`. |
 | `senses.categories.name` | JSON, lista tekstów lub `null` | Rozpakowane nazwy merytorycznych kategorii jedynego znaczenia po usunięciu trzech technicznych kategorii administracyjnych Wikisłownika (`kind`, `source`, `_dis` są pomijane, a `parents`, `orig` i `langcode` tylko w `deferred/`). |
 | `senses.form_of.word` | JSON, lista tekstów lub `null` | Rozpakowane hasła bazowe w odesłaniach jedynego znaczenia (`senses.form_of.extra` tylko w `deferred/`). |
 | `word` | JSON, tekst | Hasło. |

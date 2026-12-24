@@ -2,7 +2,7 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 542336
-    kaikki_enwiktionary: 51061
+    kaikki_enwiktionary: 50992
     kaikki_plwiktionary: 88989
     morphynet: 58711
     nkjp1m: 1215875
@@ -14,21 +14,22 @@ stats:
     unisegments_metamorphosis: 181
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18615469
+  total_records: 18615400
   deferred_per_source:
     ccpl: 249641
-    kaikki_enwiktionary: 149115
+    kaikki_enwiktionary: 149184
     kaikki_plwiktionary: 37826
     obserwatorium_uw: 1002
     plwordnet: 2462
     unisegments_metamorphosis: 19
-  total_deferred: 440065
+  total_deferred: 440134
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 100
     bytes: 5380
+    sha256: cab4436c180a5b6137abb9adf2623686d043d12bd903afe87f5037f542dd9e65
     columns:
     - orth
     - lex.base
@@ -40,6 +41,7 @@ tables:
     storage: git
     rows: 100
     bytes: 13635
+    sha256: 9b1d2f17e67a36c501f36353d6fd179c97de7dc9c3a5cf2d7eca4829730dad87
     columns:
     - orth
     - lex.base
@@ -70,6 +72,20 @@ tables:
     - inflection_template
     - table_class
     - defer_reason
+    - sources
+  deferred/kaikki_enwiktionary/sample_etymology_links.tsv:
+    path: deferred/kaikki_enwiktionary/sample_etymology_links.tsv
+    storage: git
+    rows: 15
+    bytes: 1133
+    columns:
+    - record_row
+    - link_index
+    - display
+    - target_page
+    - anchor
+    - defer_reason
+    - defer_columns
     - sources
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
@@ -247,6 +263,7 @@ tables:
     storage: git
     rows: 100
     bytes: 235618
+    sha256: cf05c913f3954639282654fff75f3b40aef21c8e425489a9cffc13a8adb039b9
     columns:
     - categories.name
     - categories.kind
@@ -288,6 +305,7 @@ tables:
     storage: git
     rows: 2
     bytes: 1198
+    sha256: b0a935e94bcbe2df327cf78187d2a9909a4e3c8f16c74b0340d632a6d996aff5
     columns:
     - record_row
     - text
@@ -301,6 +319,7 @@ tables:
     storage: git
     rows: 0
     bytes: 1198
+    sha256: f33167d8a0a25fb7448a8c2431f89ac8a2dcdeaab5312928c423b32fe53f5ef5
     columns:
     - fields.Odsyłacze.text
     - fields.Odsyłacze.html
@@ -343,6 +362,7 @@ tables:
     storage: git
     rows: 66
     bytes: 209670
+    sha256: 7cd7522021954696a9acbd27285b54cbf39d32c82aa42d5d30c1afc1ce199fe5
     columns:
     - position
     - id
@@ -368,6 +388,7 @@ tables:
     storage: git
     rows: 100
     bytes: 102729
+    sha256: e5061f0b3cfb22b20e3e3d07297cf453124e8547bf0fe4a4bf067283022bf9a2
     columns:
     - position
     - id
@@ -390,6 +411,7 @@ tables:
     storage: git
     rows: 19
     bytes: 7382
+    sha256: 2e9a0cd611f33b2e552a024bac366244a2ca014e44bb7b3921404dbca2462c95
     columns:
     - form
     - lemma
@@ -425,15 +447,22 @@ tables:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
     rows: 100
-    bytes: 40996
+    bytes: 5976
     columns:
     - word
-    - pos
     - senses.form_of.word
     - senses.tags
     - senses.id.hash
-    - forms.form
-    - forms.tags
+    - sources
+  kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv:
+    path: kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv
+    storage: git
+    rows: 40
+    bytes: 2279
+    columns:
+    - record_row
+    - form
+    - tags
     - sources
   kaikki_enwiktionary/sample_declinable_forms_categories.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms_categories.tsv
@@ -444,20 +473,11 @@ tables:
     - record_row
     - category
     - sources
-  kaikki_enwiktionary/sample_declinable_forms_forms_tags_schemas.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms_forms_tags_schemas.tsv
-    storage: git
-    rows: 7
-    bytes: 5671
-    columns:
-    - schema_id
-    - forms.tags
-    - sources
   kaikki_enwiktionary/sample_declinable_forms_head_args2_exceptions.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms_head_args2_exceptions.tsv
     storage: git
-    rows: 10
-    bytes: 481
+    rows: 8
+    bytes: 385
     columns:
     - record_row
     - head_templates.args.2
@@ -475,35 +495,47 @@ tables:
     path: kaikki_enwiktionary/sample_etymology_links.tsv
     storage: git
     rows: 100
-    bytes: 6743
+    bytes: 5765
     columns:
     - record_row
     - link_index
     - display
     - target_page
-    - anchor
+    - lang
+    - sense
     - sources
   kaikki_enwiktionary/sample_etymology_nodes.tsv:
     path: kaikki_enwiktionary/sample_etymology_nodes.tsv
     storage: git
-    rows: 540
-    bytes: 35402
+    rows: 501
+    bytes: 28989
     columns:
     - record_row
     - template_name
-    - arg_index
     - node_id
     - parent_node_id
     - relation
     - lang
     - term
-    - uncertain
+    - sources
+  kaikki_enwiktionary/sample_etymology_templates.tsv:
+    path: kaikki_enwiktionary/sample_etymology_templates.tsv
+    storage: git
+    rows: 332
+    bytes: 18149
+    columns:
+    - record_row
+    - template_index
+    - name
+    - args.1
+    - args.2
+    - args.3
     - sources
   kaikki_enwiktionary/sample_form_table_headers.tsv:
     path: kaikki_enwiktionary/sample_form_table_headers.tsv
     storage: git
-    rows: 15
-    bytes: 738
+    rows: 12
+    bytes: 573
     columns:
     - record_row
     - form_index
@@ -511,20 +543,11 @@ tables:
     - source
     - tags
     - sources
-  kaikki_enwiktionary/sample_forms_source_exceptions.tsv:
-    path: kaikki_enwiktionary/sample_forms_source_exceptions.tsv
-    storage: git
-    rows: 1
-    bytes: 70
-    columns:
-    - record_row
-    - forms.source
-    - sources
   kaikki_enwiktionary/sample_forms_tags_schemas.tsv:
     path: kaikki_enwiktionary/sample_forms_tags_schemas.tsv
     storage: git
-    rows: 52
-    bytes: 36072
+    rows: 38
+    bytes: 9682
     columns:
     - schema_id
     - forms.tags
@@ -533,7 +556,7 @@ tables:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 6559
+    bytes: 6560
     columns:
     - word
     - pos
@@ -541,11 +564,21 @@ tables:
     - senses.tags
     - senses.id.hash
     - sources
+  kaikki_enwiktionary/sample_inflected_forms_alternatives.tsv:
+    path: kaikki_enwiktionary/sample_inflected_forms_alternatives.tsv
+    storage: git
+    rows: 261
+    bytes: 13888
+    columns:
+    - inflected_row
+    - form
+    - tags
+    - sources
   kaikki_enwiktionary/sample_inflected_forms_categories.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms_categories.tsv
     storage: git
-    rows: 157
-    bytes: 7180
+    rows: 160
+    bytes: 7307
     columns:
     - inflected_row
     - category
@@ -562,8 +595,8 @@ tables:
   kaikki_enwiktionary/sample_inflected_forms_tags_schemas.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms_tags_schemas.tsv
     storage: git
-    rows: 290
-    bytes: 19971
+    rows: 293
+    bytes: 20193
     columns:
     - schema_id
     - senses.tags
@@ -572,19 +605,12 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 19161
+    bytes: 16154
     columns:
-    - etymology_templates.name
-    - etymology_templates.args.1
-    - etymology_templates.args.2
-    - etymology_templates.args.3
     - forms.form
     - forms.tags
     - head_templates.name
     - head_templates.args.1
-    - head_templates.args.2
-    - inflection_templates.name.gender
-    - inflection_templates.name.subtype
     - pos
     - senses.tags
     - senses.id.hash
@@ -595,16 +621,34 @@ tables:
     path: kaikki_enwiktionary/sample_records_categories.tsv
     storage: git
     rows: 100
-    bytes: 4744
+    bytes: 4685
     columns:
     - record_row
     - category
     - sources
+  kaikki_enwiktionary/sample_records_head_args2_exceptions.tsv:
+    path: kaikki_enwiktionary/sample_records_head_args2_exceptions.tsv
+    storage: git
+    rows: 3
+    bytes: 163
+    columns:
+    - record_row
+    - head_templates.args.2
+    - sources
+  kaikki_enwiktionary/sample_records_inflection_template_exceptions.tsv:
+    path: kaikki_enwiktionary/sample_records_inflection_template_exceptions.tsv
+    storage: git
+    rows: 7
+    bytes: 334
+    columns:
+    - record_row
+    - inflection_templates.name
+    - sources
   kaikki_enwiktionary/sample_records_tags_schemas.tsv:
     path: kaikki_enwiktionary/sample_records_tags_schemas.tsv
     storage: git
-    rows: 239
-    bytes: 14820
+    rows: 133
+    bytes: 7253
     columns:
     - schema_id
     - senses.tags
@@ -614,6 +658,7 @@ tables:
     storage: git
     rows: 100
     bytes: 5911
+    sha256: 9b380296cfd955e44f3f5afeb1240623e2f282d656b29afb46017b2e9d0bd5ab
     columns:
     - record_row
     - text
@@ -623,6 +668,7 @@ tables:
     storage: git
     rows: 100
     bytes: 5063
+    sha256: 28c5f1575bb76e471a87f71889f637b916c19179bd32643f89f9f56e6b2a3f01
     columns:
     - record_row
     - display
@@ -633,6 +679,7 @@ tables:
     storage: git
     rows: 964
     bytes: 31838
+    sha256: 999232b25ffe00f2d6145d6bd34dab2085dddac07c9b16e925514edc34e56622
     columns:
     - record_row
     - forms.sense_index
@@ -642,6 +689,7 @@ tables:
     storage: git
     rows: 118
     bytes: 169680
+    sha256: b7866041dde31b0b76768f50888e8365912e5ade36a193009f7ba3b3ecd8d5ea
     columns:
     - schema_id
     - forms.tags
@@ -651,6 +699,7 @@ tables:
     storage: git
     rows: 100
     bytes: 48428
+    sha256: 06900fab0137b8121fc4a3622cab3a7b73a7a442a9c0bd8bc579903145ea37fc
     columns:
     - forms.form
     - forms.tags
@@ -668,6 +717,7 @@ tables:
     storage: git
     rows: 100
     bytes: 6249
+    sha256: eab5d28fef175c777fb57a16c10eb38bd2523174b3255c2bb8dc7af6da445280
     columns:
     - record_row
     - category
@@ -677,6 +727,7 @@ tables:
     storage: git
     rows: 100
     bytes: 4354
+    sha256: e98d5c2eea102c794a81ecfaf9f3fc0b9811768f82af9a3530d9eb22be2c9794
     columns:
     - record_row
     - word
@@ -688,6 +739,7 @@ tables:
     storage: git
     rows: 100
     bytes: 56665
+    sha256: d37046172d4167a502f7859e2b985016ae3e047e17da1ca5ca60b36e42124f0c
     columns:
     - record_row
     - text
@@ -698,6 +750,7 @@ tables:
     storage: git
     rows: 182
     bytes: 8611
+    sha256: aaa716315c27adefa5858da32f854094fd102494530d8396bcda82af2d12fe62
     columns:
     - schema_id
     - tags
@@ -707,6 +760,7 @@ tables:
     storage: git
     rows: 430
     bytes: 21312
+    sha256: 4776049904b5f1c9616491d8157134da9cb2a9a9912f71d434ac8bc1ec8b220b
     columns:
     - schema_id
     - senses.tags
@@ -716,6 +770,7 @@ tables:
     storage: git
     rows: 870
     bytes: 43267
+    sha256: 345a94bf046776556c59b3fa3bb4fa9e2355bd46d2732ab6111c3e21a83e8ca5
     columns:
     - schema_id
     - senses.topics
@@ -725,6 +780,7 @@ tables:
     storage: git
     rows: 77
     bytes: 3827
+    sha256: fea328b3d1941529bc720a23eccea3eb742653e4a38b1b82054f38436335aecf
     columns:
     - schema_id
     - tags
@@ -734,6 +790,7 @@ tables:
     storage: git
     rows: 100
     bytes: 4630
+    sha256: f996b1973510e0ab42a83e8f926fe4535174243ee536a4089718fccac9f64fc8
     columns:
     - source_word
     - target_word
@@ -747,6 +804,7 @@ tables:
     storage: git
     rows: 100
     bytes: 3944
+    sha256: 8437b7afba77568294c1ba1ab9ddc880c799489cad094077c1dfd61caea4a16a
     columns:
     - sentence
     - token_index
@@ -760,6 +818,7 @@ tables:
     storage: git
     rows: 489
     bytes: 17030
+    sha256: db8b8e6de3d3360e013ba6c53e0829ad71e279bdc3d1099c377efa90085bcd48
     columns:
     - tag_id
     - tags
@@ -769,6 +828,7 @@ tables:
     storage: git
     rows: 0
     bytes: 30
+    sha256: 73900394fb0330258a0b6ed0e12413ff812e7d8c71f54754f16e849d89596812
     columns:
     - record_row
     - field
@@ -779,6 +839,7 @@ tables:
     storage: git
     rows: 0
     bytes: 387
+    sha256: 35532d6bb3824ad524bc8bd746bd565460674189cb1e19772168a9eeafe1eb6a
     columns:
     - fields.Odsyłacze.text
     - fields.Informacje dodatkowe.text
@@ -798,6 +859,7 @@ tables:
     storage: git
     rows: 0
     bytes: 84
+    sha256: 028b3f20c7665c91f43f4d68dfd61b521ef82b5323d93dd8ec189b8497275332
     columns:
     - headword
     - fields.Odsyłacze.text
@@ -809,6 +871,7 @@ tables:
     storage: git
     rows: 0
     bytes: 30
+    sha256: 73900394fb0330258a0b6ed0e12413ff812e7d8c71f54754f16e849d89596812
     columns:
     - record_row
     - field
@@ -819,6 +882,7 @@ tables:
     storage: git
     rows: 0
     bytes: 23
+    sha256: db52da6f11981e2d612449f4ce0bce9ddf80157414573a4daf33c75e4a0ea606
     columns:
     - label_id
     - label
@@ -828,6 +892,7 @@ tables:
     storage: git
     rows: 100
     bytes: 3215
+    sha256: 14231394bbff99558f405254a18c6503207fa8c93ae20fca9afb3d217b94cba1
     columns:
     - position
     - written_form
@@ -838,6 +903,7 @@ tables:
     storage: git
     rows: 48
     bytes: 1828
+    sha256: 0ea969ee559a23b331ba2d319ab2d2e451dcc965af77c9c2d89aed4163c32c32
     columns:
     - dc_type
     - dc_description
@@ -847,6 +913,7 @@ tables:
     storage: git
     rows: 100
     bytes: 12058
+    sha256: 26dd6fa55d8d1f92c51c61c2b330a0c74d4f44fcf7eddae84987ea8c5e67741c
     columns:
     - sense_row
     - text
@@ -856,6 +923,7 @@ tables:
     storage: git
     rows: 100
     bytes: 6964
+    sha256: 68b4bd0d8e570e1e9dc5d3d77fb41f0d552623cb92fb99055094a3bc6554172c
     columns:
     - sense_row
     - rel_type
@@ -867,6 +935,7 @@ tables:
     storage: git
     rows: 100
     bytes: 9078
+    sha256: 0f4d9daaceb9e024e0d83cad7a748acc3daba09fdf5a6adf6e312aa0462c31b0
     columns:
     - entry_row
     - sense_id
@@ -877,6 +946,7 @@ tables:
     storage: git
     rows: 26
     bytes: 3300
+    sha256: 818ad2f7b3ff7f84425b387af2aea47a062474e252250cddb2ed093f32a484f5
     columns:
     - synset_row
     - text
@@ -886,6 +956,7 @@ tables:
     storage: git
     rows: 100
     bytes: 6407
+    sha256: f94347f95186c820057ed75147a21ac826dad9b848ad6532d4f1ca7d02a8dbd5
     columns:
     - synset_row
     - rel_type
@@ -897,6 +968,7 @@ tables:
     storage: git
     rows: 100
     bytes: 11665
+    sha256: b1cb4a1e15d14b3c73b4f6fbbe6bb2a62033cf9704b15645e8c7365f5c8f5c2c
     columns:
     - position
     - id
@@ -909,6 +981,7 @@ tables:
     storage: git
     rows: 514
     bytes: 33021
+    sha256: d664bdf89ce1aeedd3c0d5c2c4d2275ec288420f8fef5b3c1477188ce630ca90
     columns:
     - form
     - lemma
@@ -921,6 +994,7 @@ tables:
     storage: git
     rows: 0
     bytes: 31
+    sha256: 21fe53028e6adc61d8c548cdc09a9405e83dad10fa48be0563cc03bfcf7b7e3d
     columns:
     - node_id
     - word
@@ -931,6 +1005,7 @@ tables:
     storage: git
     rows: 456
     bytes: 28045
+    sha256: 68848591ca0f025daf0b8f0451136a18dd8c8102130797ccb9e796b85045b4cf
     columns:
     - form
     - lemma
@@ -944,6 +1019,7 @@ tables:
     storage: git
     rows: 181
     bytes: 26635
+    sha256: 72ed475183e3cbdbb2df5fbb64e1455a69059b7aac141feb3bce6333fd933768
     columns:
     - form
     - lemma
@@ -968,6 +1044,7 @@ tables:
     storage: git
     rows: 317
     bytes: 44260
+    sha256: 5d7d05d7444efb3d06b8948dac21957aa0fbf6a05352d9b2a9db8150a1c512b2
     columns:
     - prefix
     - variants
@@ -982,6 +1059,7 @@ tables:
     storage: git
     rows: 445
     bytes: 67814
+    sha256: 2f7b8492f4ceac0c2bc5ea3c0a976ac14ade6d9829eb3bce0c21803c2b714e1a
     columns:
     - suffix
     - kind
@@ -997,6 +1075,7 @@ tables:
     storage: git
     rows: 100
     bytes: 4869
+    sha256: e5c3ab033ac4627cb2aa047ca4d0750aff44d27851b65a6417fc0e9bce9b9a34
     columns:
     - suffix
     - meaning_en
