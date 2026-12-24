@@ -3846,11 +3846,15 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
     assert tables["redirects"]["rows"] == 1
     assert tables["redirects"]["columns"] == [
         "headword",
+        "homonym",
         "target",
         "target_homonym",
         "target_sense",
+        "label",
         "note",
         "tags.label",
+        "registered_year",
+        "developed_year",
     ]
     raw = RawSource(
         out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
@@ -3867,7 +3871,8 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
         "text": "znaczenie",
         "html": "<p>znaczenie\nkoniec</p>",
     }
-    target = {"target": "cel", "target_homonym": "", "target_sense": ""}
+    target = dict.fromkeys(("target_homonym", "target_sense", "label"), "")
+    target = {"target": "cel", **target}
     assert json.loads(red_back[0].cells["fields"]) == [
         {"label": "Odsyłacze", "text": [target], "html": "<p>zob.\ncel</p>"}
     ]

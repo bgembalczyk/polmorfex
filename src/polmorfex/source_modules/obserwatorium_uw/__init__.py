@@ -21,6 +21,8 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.obserwatorium_uw_cleanup import HOMONYM
+from polmorfex.pipeline.sense_id import EXTRA_SPLIT_IDS, SplitIdSpec
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     DEDUPLICATE_ROWS,
@@ -226,6 +228,21 @@ LOCAL_FETCHERS.register(
     {
         "entries.jsonl": LocalFetcher(
             build=fetch_obserwatorium_uw, ratchet=True
+        ),
+    },
+)
+
+EXTRA_SPLIT_IDS.register(
+    "obserwatorium_uw",
+    {
+        "headword": SplitIdSpec(
+            all_parts=("headword", "homonym"),
+            stored_parts=("headword", "homonym"),
+            constants={},
+            derived={},
+            separator=" ",
+            pattern=HOMONYM,
+            optional_parts=("homonym",),
         ),
     },
 )

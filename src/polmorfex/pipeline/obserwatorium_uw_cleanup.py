@@ -54,6 +54,17 @@ SENSE_REFERENCES = "senses.fields.Odsyłacze.text"
 SENSE_VARIANTS = "senses.fields.Warianty.text"
 SENSE_EXAMPLES = "senses.fields.Przykłady użycia.text"
 SENSE_DEFINITION = "senses.fields.Definicja.text"
+TAGS = "tags.label"
+YEAR_COLUMNS = {
+    "Zarejestrowane w ": "registered_year",
+    "Opracowane w ": "developed_year",
+}
+# A notice of the site about its own failure, not about the word.
+_REWRITTEN = re.compile(
+    r"Hasło\s+zostało\s+opracowane\s+ponownie\s+w\s+2026\s+r\.\s+"
+    r"Wcześniejsza\s+wersja\s+hasła\s+została\s+utracona\s+w\s+2025\s+r\.\s+"
+    r"wskutek\s+awarii\s+witryny\s+OJ\s+UW\."
+)
 INFORMATION = "fields.Informacje dodatkowe.text"
 BACKGROUND = "fields.Informacje pozajęzykowe.text"
 _MOVED_COLUMNS = (
@@ -63,11 +74,16 @@ _MOVED_COLUMNS = (
     SENSE_EXAMPLES,
 )
 _REDIRECT_COLUMNS = {
-    ENTRY_REFERENCES: ("target", "target_homonym", "target_sense"),
+    ENTRY_REFERENCES: (
+        "target",
+        "target_homonym",
+        "target_sense",
+        "label",
+    ),
     INFORMATION: ("note",),
 }
 
-_HOMONYM = re.compile(r"^(.*?)(?: ([IVX]+))?$", re.DOTALL)
+HOMONYM = re.compile(r"^(.*?)(?: ([IVX]+))?$", re.DOTALL)
 _ZERO_WIDTH = re.compile("[\u200b\ufeff\xad]")
 _SPACE = re.compile(r"\s+")
 _CROSS_REFERENCE = re.compile(r"\b(?:[Pp]or|[Zz]ob)\.")
@@ -99,7 +115,7 @@ _POINTER = re.compile(r"\s*[Zz]ob\.[\s,;.]*")
 
 def split_homonym(headword: str) -> tuple[str, str]:
     """Split a final roman homonym number off ``headword``."""
-    match = _HOMONYM.match(headword)
+    match = HOMONYM.match(headword)
     return (match[1], match[2] or "") if match else (headword, "")
 
 
@@ -446,11 +462,45 @@ def _variants(
 
 def uw_columns(part: str, columns: Sequence[str]) -> list[str]:
     """Return the columns of a table after the cleanup."""
-    if part != UW_REDIRECTS_PART:
-        return [name for name in columns if name not in _MOVED_COLUMNS]
+    redirect = part == UW_REDIRECTS_PART
+    replaced = dict(_REDIRECT_COLUMNS) if redirect else {}
+    replaced[TAGS] = (TAGS, *YEAR_COLUMNS.values())
     return [
-        new for name in columns for new in _REDIRECT_COLUMNS.get(name, (name,))
+        new
+        for name in columns
+        if redirect or name not in _MOVED_COLUMNS
+        for new in replaced.get(name, (name,))
     ]
+
+
+def _split_years(cells: dict[str, str]) -> None:
+    """Move the year tags of ``cells`` into columns of their own."""
+    cell = cells.get(TAGS, "")
+    labels: list[str] = []
+    cells.update(dict.fromkeys(YEAR_COLUMNS.values(), ""))
+    for label in json.loads(cell) if cell else ():
+        for prefix, column in YEAR_COLUMNS.items():
+            year = str(label).removeprefix(prefix)
+            if year != label and year.isdecimal():
+                if cells[column]:
+                    msg = f"Two {column} tags in {cell}"
+                    raise ValueError(msg)
+                cells[column] = year
+                break
+        else:
+            labels.append(label)
+    if cell:
+        cells[TAGS] = json_text(labels)
+
+
+def _drop_notice(cells: dict[str, str]) -> None:
+    """Remove the notice of the failure of the site."""
+    information = _value(cells, INFORMATION)
+    if not _REWRITTEN.search(information):
+        return
+    rest = _REWRITTEN.sub("", information).strip()
+    cells[INFORMATION] = json_text(rest) if rest else ""
+    cells[INFORMATION.removesuffix(".text") + ".html"] = ""
 
 
 def _value(row: Mapping[str, str], column: str) -> str:
@@ -467,15 +517,19 @@ def _cell(row: Mapping[str, str], column: str) -> tuple[str, str]:
 
 def uw_redirect_row(row: Mapping[str, str], index: UwIndex) -> dict[str, str]:
     """Return the cells of a redirect with its resolved target."""
-    target, homonym, sense, _ = _redirect(
+    cells = dict(row)
+    _split_years(cells)
+    _drop_notice(cells)
+    target, homonym, sense, label = _redirect(
         *_cell(row, ENTRY_REFERENCES), index
     ).cells()
     return {
-        **row,
+        **cells,
         "target": target,
         "target_homonym": homonym,
         "target_sense": sense,
-        "note": row.get(INFORMATION, ""),
+        "label": label,
+        "note": cells.get(INFORMATION, ""),
     }
 
 
@@ -484,6 +538,8 @@ def uw_record_row(
 ) -> tuple[dict[str, str], dict[str, list[tuple[str, ...]]]]:
     """Return the cells of a record and its rows of long tables."""
     cells = dict(row)
+    _split_years(cells)
+    _drop_notice(cells)
     tables: dict[str, list[tuple[str, ...]]] = {}
     for level, column in (
         (ENTRY_LEVEL, ENTRY_REFERENCES),
@@ -623,8 +679,10 @@ class UwMerger:
                 "target": _value(cells, "target"),
                 "target_homonym": cells.pop("target_homonym", ""),
                 "target_sense": cells.pop("target_sense", ""),
+                "label": _value(cells, "label"),
             }
             cells.pop("target", None)
+            cells.pop("label", None)
             cells[ENTRY_REFERENCES] = json_text([target])
             cells[INFORMATION] = cells.pop("note", "")
             return

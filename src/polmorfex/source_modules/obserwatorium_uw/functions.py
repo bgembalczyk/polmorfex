@@ -4,6 +4,7 @@ import re
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import OBSERVATORIUM_SEE_ALSO_LABEL
+from polmorfex.pipeline.obserwatorium_uw_cleanup import split_homonym
 from polmorfex.readers.base import Entry, joined, single_word, variants
 from polmorfex.readers.base.entry import (
     Analysis,
@@ -127,7 +128,7 @@ def uw_sense(number: int, sense: dict[str, Any]) -> Sense:
 
 def uw_entries(entry: dict[str, Any]) -> Iterator[Entry]:
     """Normalize an observatory headword and its lexical relations."""
-    title = entry["headword"].strip()
+    title, homonym = split_homonym(entry["headword"].strip())
     if not title:
         return
     word = single_word(title)
@@ -146,7 +147,8 @@ def uw_entries(entry: dict[str, Any]) -> Iterator[Entry]:
         qualifiers="neol.",
         origin=code,
         links=tuple(uw_links(entry, word)) if word else (),
-        analyses=() if word else (Analysis(form=title),),
+        homonym=homonym,
+        analyses=() if word else (Analysis(form=title, homonym=homonym),),
         senses=tuple(
             uw_sense(number, sense)
             for number, sense in enumerate(entry.get("senses", []), start=1)

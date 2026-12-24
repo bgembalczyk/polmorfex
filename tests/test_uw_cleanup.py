@@ -312,3 +312,40 @@ def test_changed_mislabeled_source_is_refused(tmp_path: Path) -> None:
     record = _record(1, "patourbanistyka", senses=[("Warianty", "a, b", "")])
     with pytest.raises(ValueError, match="moved in the source"):
         _export(tmp_path, [record])
+
+
+def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
+    """Homonym numbers and years have columns; the notice goes."""
+    notice = (
+        "Hasło zostało opracowane ponownie w 2026 r. Wcześniejsza wersja "
+        "hasła została utracona w 2025 r. wskutek awarii witryny OJ UW."
+    )
+    record = _record(
+        1,
+        "as II",
+        fields=[("Informacje dodatkowe", notice, f"<em>{notice}</em>")],
+    )
+    record["tags"] += [
+        {"label": "Zarejestrowane w 2021"},
+        {"label": "Opracowane w 2022"},
+    ]
+    redirect = _record(
+        2,
+        "pies I",
+        fields=[
+            ("Odsyłacze", "zob. as II", ""),
+            ("Informacje dodatkowe", f"{notice} Uwaga.", ""),
+        ],
+    )
+    tables, entries = _export(tmp_path, [record, redirect])
+    (row,) = tables["records"]
+    assert (row["headword"], row["homonym"]) == ('"as"', '"II"')
+    assert (row["registered_year"], row["developed_year"]) == ("2021", "2022")
+    assert [r["label"] for r in tables["tags_labels"]] == ['"Rzeczownik"']
+    (moved,) = tables["redirects"]
+    assert (moved["target"], moved["target_homonym"]) == ('"as"', "II")
+    assert moved["note"] == '"Uwaga."'
+    entry = entries["as"]
+    assert (entry.homonym, entry.labels) == ("II", ("Rzeczownik",))
+    assert not entry.fields
+    assert entries["pies"].homonym == "I"
