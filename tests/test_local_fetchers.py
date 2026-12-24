@@ -15,6 +15,8 @@ from polmorfex.sources import (
 )
 from polmorfex.sources.local_fetchers import LOCAL_FETCHERS, LocalFetcher
 from polmorfex.sources.manifest_update import (
+    FIELD_LINE_RE,
+    PATH_LINE_RE,
     count_and_validate_jsonl,
     update_manifest_file_entry,
 )
@@ -281,6 +283,19 @@ def test_manifest_update_and_jsonl_validation(tmp_path: Path) -> None:
     assert f"sha256: {'a' * 64}" in updated
     assert "bytes: 20" in updated
     assert "rows: 2" in updated
+
+
+def test_manifest_line_regexes_keep_positional_reads() -> None:
+    """Manifest line regexes keep positional reads."""
+    path_match = PATH_LINE_RE.match("  - path: entries.jsonl")
+    assert path_match is not None
+    assert path_match.group(1) == "  "
+    assert path_match.group(2) == "entries.jsonl"
+    assert PATH_LINE_RE.sub(r"\2", "  - path: x.jsonl") == "x.jsonl"
+    field_match = FIELD_LINE_RE.match("  sha256: abc")
+    assert field_match is not None
+    assert field_match.groups() == ("  ", "sha256", " abc")
+    assert FIELD_LINE_RE.sub(r"\1\2", "  key: val") == "  key"
 
 
 def test_cli_fetch_accepts_allow_shrink() -> None:

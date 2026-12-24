@@ -590,6 +590,20 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `sources/download.py`: grupy przechwytujące tam zmieniają wynik
   `findall`, a zamiana na `(?:` zmieniłaby wynik programu. Bramki: ruff,
   mypy --strict, lint-imports i pytest (561) — bez błędów.
+- Wykonanie (REF-291b2, 2026-12-24): nazwano grupy wzorca w
+  `source_modules/obserwatorium_uw/fetcher.py` (`DIV_TOKEN_RE` →
+  `(?P<slash>...)` i `(?P<attrs>...)`, `CLASS_ATTR_RE` → `(?P<value>...)`,
+  `BOLD_RE` i `STRONG_RE` → `(?P<content>...)`) oraz w
+  `sources/manifest_update.py` (`PATH_LINE_RE` → `(?P<indent>...)` i
+  `(?P<path>...)`, `FIELD_LINE_RE` → `(?P<indent>...)`, `(?P<key>...)` i
+  `(?P<rest>...)`). Wszystkie te grupy są odczytywane pozycyjnie
+  (`group(n)`, `groups()`, `finditer` + `group`), więc zgodnie z regułą
+  nadano im tylko nazwy i nie zmieniano kodu odczytującego; żadnego
+  wyrażenia nie zamieniano na `(?:`. Przed zmianą dopisano testy
+  dopasowania i podstawienia przez `\1`/`\2` do
+  `tests/source_modules/test_obserwatorium_uw.py` i
+  `tests/test_local_fetchers.py`. Bramki: ruff, mypy --strict,
+  lint-imports i pytest (564) — bez błędów.
 
 ### REF-292 — A5-18: pisownia amerykańska w komentarzach i docstringach (`GrazieStyle`, 29)
 

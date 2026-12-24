@@ -37,11 +37,15 @@ UW_GOOGLE_SKIP = frozenset(
         "informacja frekwencyjna w google",
     }
 )
-DIV_TOKEN_RE = re.compile(r"<(/?)div\b([^>]*)>", re.IGNORECASE)
-CLASS_ATTR_RE = re.compile(r'class\s*=\s*"([^"]*)"', re.IGNORECASE)
-BOLD_RE = re.compile(r"<b\b[^>]*>(.*?)</b>", re.IGNORECASE | re.DOTALL)
+DIV_TOKEN_RE = re.compile(
+    r"<(?P<slash>/?)div\b(?P<attrs>[^>]*)>", re.IGNORECASE
+)
+CLASS_ATTR_RE = re.compile(r'class\s*=\s*"(?P<value>[^"]*)"', re.IGNORECASE)
+BOLD_RE = re.compile(
+    r"<b\b[^>]*>(?P<content>.*?)</b>", re.IGNORECASE | re.DOTALL
+)
 STRONG_RE = re.compile(
-    r"<strong\b[^>]*>(.*?)</strong>", re.IGNORECASE | re.DOTALL
+    r"<strong\b[^>]*>(?P<content>.*?)</strong>", re.IGNORECASE | re.DOTALL
 )
 BAD_BR_RE = re.compile(r"</br\s*>", re.IGNORECASE)
 TAG_BLOCK_RE = re.compile(
