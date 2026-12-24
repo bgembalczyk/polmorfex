@@ -32,10 +32,10 @@ def json_table(
     names = ("split", *columns) if tables.split else tuple(columns)
     table = tables.jsonl("records", names, columns)
     for record in records:
-        tables.record(
-            table,
-            {"split": tables.split, **record} if tables.split else record,
+        row: dict[str, object] = (
+            {"split": tables.split, **record} if tables.split else record
         )
+        tables.record(table, row)
 
 
 def export_json(tables: Tables, path: Path) -> None:
@@ -43,7 +43,7 @@ def export_json(tables: Tables, path: Path) -> None:
     table = tables.jsonl("records", ())
     columns: set[str] = set()
     for raw_record in json_records(path):
-        record = (
+        record: dict[str, object] = (
             {"split": tables.split, **raw_record}
             if tables.split
             else raw_record
