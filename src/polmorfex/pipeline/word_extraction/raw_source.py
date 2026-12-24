@@ -8,7 +8,7 @@ from polmorfex.pipeline.word_extraction.raw_records import (
     read_scattered_rows,
 )
 from polmorfex.pipeline.word_extraction.record import Record
-from polmorfex.readers import READERS_BY_ID
+from polmorfex.pipeline.word_extraction.registry import FILE_ORDER
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
@@ -39,7 +39,7 @@ class RawSource:
 
     def ordered_files(self) -> list[str]:
         """Return the files of the source in its declared order."""
-        order = READERS_BY_ID[self.source].files
+        order = FILE_ORDER.get(self.source, ())
         return sorted(
             self.files,
             key=lambda file: (

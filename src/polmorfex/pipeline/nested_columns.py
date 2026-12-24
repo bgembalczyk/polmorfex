@@ -1,7 +1,6 @@
 """Nested Arrow columns derived from the types of ``Entry`` fields."""
 
 import json
-from functools import cache
 from types import UnionType
 from typing import (
     TYPE_CHECKING,
@@ -17,7 +16,7 @@ import pyarrow as pa
 from polmorfex.pipeline.types import SCALARS
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Iterable, Iterator
     from typing import Protocol, TypeGuard
 
     class RecordType(Protocol):
@@ -79,60 +78,6 @@ def to_arrow(value: object) -> object:
             )
         }
     return [to_arrow(item) for item in cast("Iterable[object]", value)]
-
-
-@cache
-def decoder_for(kind: object) -> Callable[[object], object]:
-    """Build a cached decoder that rebuilds values of ``kind``."""
-    base, optional = unwrapped(kind)
-    none_value: object = None if optional else ()
-    if get_origin(base) is tuple:
-        item_decoder = decoder_for(get_args(base)[0])
-
-        def decode_tuple(value: object) -> object:
-            """Rebuild a tuple value, decoding each of its elements."""
-            if value is None:
-                return none_value
-            if not value:
-                return ()
-            return tuple(
-                item_decoder(element)
-                for element in cast("Iterable[object]", value)
-            )
-
-        return decode_tuple
-    if is_record(base):
-        hints = get_type_hints(base)
-        record = base
-        fields = tuple(
-            (name, decoder_for(hint)) for name, hint in hints.items()
-        )
-
-        def decode_record(value: object) -> object:
-            """Rebuild a record value, decoding each of its fields."""
-            if value is None:
-                return none_value
-            data = cast("dict[str, object]", value)
-            return record(
-                **{
-                    name: field_decoder(raw)
-                    for name, field_decoder in fields
-                    if (raw := data.get(name)) is not None
-                }
-            )
-
-        return decode_record
-
-    def decode_scalar(value: object) -> object:
-        """Return the value, mapping ``None`` to its empty form."""
-        return none_value if value is None else value
-
-    return decode_scalar
-
-
-def from_arrow(kind: object, value: object) -> object:
-    """Rebuild a value of ``kind`` from what Arrow gives back."""
-    return decoder_for(kind)(value)
 
 
 def pruned(value: object) -> object:

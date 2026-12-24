@@ -198,27 +198,6 @@ def collocation_template(
     return template, "" if word == headword else word
 
 
-def restore_collocations(
-    rows: list[tuple[str, str]],
-    templates: Mapping[str, str],
-    headword: str,
-) -> list[str]:
-    """Rebuild the collocation blocks of one record.
-
-    ``rows`` are the ``(template_id, form)`` rows of the record; a row
-    without a template starts the next block.
-    """
-    blocks: list[list[str]] = [[]]
-    for template_id, form_json in rows:
-        if not template_id:
-            blocks.append([])
-            continue
-        form = json.loads(form_json) if form_json else headword
-        template = templates[template_id]
-        blocks[-1].append(template.replace(COLLOCATION_SLOT, form))
-    return [COLLOCATION_SEPARATOR.join(block) for block in blocks]
-
-
 @dataclass(slots=True)
 class RelatedNotes:
     """Counters for retained edge-case references in ``related``."""
@@ -429,7 +408,7 @@ class RelatedMerger:
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
         """Open the streams and load the tags schema dictionary."""
         meta: Mapping[str, Any] | None = summary.get(RELATED_KEY)
-        self._active = meta is not None
+        self.active = meta is not None
         self._tags: dict[str, object] = {}
         self._marker = RELATED_EQUAL_SENSE_MARKER
         self._headword = ""
@@ -467,11 +446,6 @@ class RelatedMerger:
             meta.get("repeats_file"), RELATED_REPEATS_COLUMNS
         )
 
-    @property
-    def active(self) -> bool:
-        """Return whether normalized ``related`` merging applies."""
-        return self._active
-
     @staticmethod
     def _row_sense_index(cells: Mapping[str, str]) -> str:
         """Return decoded ``senses.sense_index`` scalar."""
@@ -479,7 +453,7 @@ class RelatedMerger:
 
     def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Restore ``related.*`` cells at 1-based ``row_num``."""
-        if not self._active:
+        if not self.active:
             return
         headword = cells.get("word", "")
         if headword != self._headword:

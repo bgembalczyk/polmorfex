@@ -24,12 +24,8 @@ from polmorfex.pipeline.singleton_lists.registry import DERIVED_PREFIX_COLUMNS
 from polmorfex.pipeline.source_words.registry import TOKEN_ROWS
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical.parsers import RICH_PARSERS
-from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.nkjp1m.adapter import nkjp
 from polmorfex.source_modules.nkjp1m.extractor import nkjp as native_nkjp
-from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp, parse_nkjp_rich
-from polmorfex.source_modules.nkjp1m.reader import Nkjp1mReader
 from polmorfex.source_modules.nkjp1m.sample_words import nkjp_words
 
 SAMPLE_TOKEN_COLUMNS.register(
@@ -101,11 +97,4 @@ SOURCE_READERS.register(
     native_nkjp,
 )
 
-READERS_BY_ID.register(
-    "nkjp1m",
-    Nkjp1mReader,
-)
-
 RECORD_WORDS.register("nkjp1m", nkjp_words)
-
-RICH_PARSERS[parse_nkjp] = parse_nkjp_rich

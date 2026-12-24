@@ -1,46 +1,29 @@
 """Tests for the source registry and the shared source selection."""
 
 import ast
-import gzip
 from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import chosen_sources
-from polmorfex.cli.options import ConfigSelection, SourceSelection
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
     LEMMA_SOURCES,
-    SOURCES,
     SPECS_BY_ID,
     Capability,
     SourceFlag,
     select_sources,
-    sources_with,
 )
-from polmorfex.pipeline.normalized_words import ADAPTERS, normalize_words
-from polmorfex.pipeline.source_registry import (
-    SOURCE_BINDINGS,
-    binding_for,
-    bindings_with,
-    validate_source_registry,
-)
+from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
-from polmorfex.readers import READERS_BY_ID
-from polmorfex.readers.lexical import SourceInput
-from polmorfex.source_modules.sgjp.reader import SgjpReader
 from polmorfex.sources import (
     SourceError,
-    SourceFile,
-    SourceManifest,
     discover_manifests,
 )
 from tests.test_helpers import (
     REPO_ROOT,
     SOURCES_DIR,
     create_fixture_sources,
-    parse_cli,
     write_unsupported_source,
 )
 
@@ -48,11 +31,10 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def test_registry_covers_every_reader_adapter_and_manifest() -> None:
+def test_registry_covers_every_adapter_and_manifest() -> None:
     """One entry per source, whichever table names the source."""
-    ids = {spec.source_id for spec in SOURCES}
-    assert len(ids) == len(SOURCES)
-    assert ids == set(READERS_BY_ID)
+    ids = {spec.source_id for spec in SPECS_BY_ID.values()}
+    assert len(ids) == len(SPECS_BY_ID.values())
     assert ids == set(ADAPTERS)
     assert ids == set(SOURCE_READERS)
     assert ids == {m.source_id for m in discover_manifests(SOURCES_DIR)}
@@ -61,7 +43,7 @@ def test_registry_covers_every_reader_adapter_and_manifest() -> None:
 def test_every_flag_has_an_entry_and_every_entry_with_a_flag_a_mask() -> None:
     """Bits and registry entries name the same sources."""
     assert {flag.source_id for flag in SourceFlag} <= SPECS_BY_ID.keys()
-    for spec in SOURCES:
+    for spec in SPECS_BY_ID.values():
         by_name = SourceFlag.__members__.get(spec.source_id.upper())
         assert spec.flag == by_name
         needs_flag = {
@@ -82,17 +64,11 @@ def test_flag_tables_follow_the_capabilities() -> None:
         "NKJP1M",
     ]
     assert LEMMA_SOURCES[1:] == INFLECTION_SOURCES
-    assert sources_with(Capability.DERIVATIONS) == {
-        "morphynet",
-        "polish_wfn",
-    }
-    assert sources_with(Capability.FREQUENCIES) == {"nkjp1m"}
-    assert sources_with(Capability.WORDS) == set(SPECS_BY_ID)
 
 
 def test_stage_lists_come_from_the_registry() -> None:
     """No stage keeps its own copy of a list of source ids."""
-    assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT
+    assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT._items  # noqa: SLF001
 
 
 def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
@@ -105,7 +81,7 @@ def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
         path.parent.name for path in sources_dir.glob("*/*/SOURCE.yaml")
     }
     assert {m.source_id for m in select_sources(sources_dir)} == (
-        declared - DISABLED_BY_DEFAULT
+        {name for name in declared if name not in DISABLED_BY_DEFAULT}
     )
     assert [m.source_id for m in select_sources(sources_dir, {"sgjp"})] == [
         "sgjp"
@@ -129,52 +105,6 @@ def test_source_without_a_package_is_skipped_or_refused(
     assert [m.source_id for m in select_sources(sources, {"sgjp"})] == ["sgjp"]
 
 
-def test_cli_chooses_sources_the_same_way_for_every_command(
-    tmp_path: Path,
-) -> None:
-    """``--config`` and ``--all-sources`` suit every source command."""
-    config = tmp_path / "pipeline.yaml"
-    config.write_text("sources:\n  - sgjp\n", encoding="utf-8")
-    for command in ("raw-sources", "normalize-sources", "run"):
-        assert chosen_sources(_selection([command])) is None
-        argv = [command, "--config", str(config)]
-        assert chosen_sources(_selection(argv)) == frozenset({"sgjp"})
-        argv = [command, "--all-sources"]
-        assert chosen_sources(_selection(argv)) is None
-    for command in ("fetch", "verify"):
-        assert chosen_sources(_selection([command])) is None
-        argv = [command, "--config", str(config)]
-        assert chosen_sources(_selection(argv)) == frozenset({"sgjp"})
-        argv = [command, "--source", "morphynet"]
-        assert chosen_sources(_selection(argv)) == frozenset({"morphynet"})
-    both = SourceSelection(config=config, sources=["morphynet"])
-    with pytest.raises(ValueError, match="either --config or --source"):
-        chosen_sources(both)
-
-
-def _selection(argv: list[str]) -> ConfigSelection | None:
-    """Return the source selection parsed from ``argv``."""
-    selection = parse_cli(argv)[1].get("selection")
-    assert selection is None or isinstance(selection, ConfigSelection)
-    return selection
-
-
-def test_unified_source_bindings_and_completeness() -> None:
-    """``SOURCE_BINDINGS`` maps every spec to its pipeline adapters."""
-    validate_source_registry()
-    assert set(SOURCE_BINDINGS) == set(SPECS_BY_ID)
-    for spec in SOURCES:
-        binding = binding_for(spec.source_id)
-        assert binding.spec == spec
-        assert binding.reader is READERS_BY_ID[spec.source_id]
-        assert binding.extractor is SOURCE_READERS[spec.source_id]
-        assert binding.adapter is ADAPTERS[spec.source_id]
-    infl_ids = {b.source_id for b in bindings_with(Capability.INFLECTIONS)}
-    assert infl_ids == {flag.source_id for flag in INFLECTION_SOURCES}
-    with pytest.raises(KeyError, match="unknown_src"):
-        binding_for("unknown_src")
-
-
 def test_core_has_no_dependency_on_pipeline() -> None:
     """DIP check: ``polmorfex.core`` never imports ``pipeline``."""
     core_dir = REPO_ROOT / "src" / "polmorfex" / "core"
@@ -191,49 +121,3 @@ def test_core_has_no_dependency_on_pipeline() -> None:
                 assert not node.module.startswith("polmorfex.pipeline"), (
                     f"{path} imports from {node.module}"
                 )
-
-
-def test_reader_compressed_uncompressed_lsp_equivalence(
-    tmp_path: Path,
-) -> None:
-    """LSP check: plain, gzipped, and 00b inputs yield equal entries."""
-    payload = "kota\tkot\tsubst:sg:gen:m2\npsy\tpies\tsubst:pl:nom:m2\n"
-    plain_dir = tmp_path / "plain" / "sgjp"
-    gz_dir = tmp_path / "gz" / "sgjp"
-    plain_dir.mkdir(parents=True)
-    gz_dir.mkdir(parents=True)
-    (plain_dir / "sgjp.tab").write_text(payload, encoding="utf-8")
-    with gzip.open(gz_dir / "sgjp.tab.gz", "wt", encoding="utf-8") as handle:
-        handle.write(payload)
-
-    gz_manifest = SourceManifest(
-        source_id="sgjp",
-        name="SGJP",
-        directory=gz_dir,
-        files=(SourceFile(path="sgjp.tab.gz", sha256="0" * 64),),
-    )
-    plain_entries = list(
-        SgjpReader(
-            SourceInput(
-                SourceFlag.SGJP,
-                SgjpReader.input_parser(),
-                plain_dir / "sgjp.tab",
-            )
-        ).read()
-    )
-    gz_entries = [
-        entry
-        for reader in SgjpReader.from_manifest(gz_manifest, tmp_path / "gz")
-        for entry in reader.read()
-    ]
-    tsv_path = tmp_path / "words.tsv"
-    tsv_path.write_text(
-        "word\tform\tlemma\ttag\tname_category\tqualifier\trecord_id\n"
-        "kota\tkota\tkot\tsubst:sg:gen:m2\t\t\t1\n"
-        "psy\tpsy\tpies\tsubst:pl:nom:m2\t\t\t2\n",
-        encoding="utf-8",
-    )
-    from_00b = [entry for entry, _ in normalize_words("sgjp", tsv_path)]
-    assert plain_entries == gz_entries
-    assert plain_entries == from_00b
-    assert [e.form for e in plain_entries] == ["kota", "psy"]

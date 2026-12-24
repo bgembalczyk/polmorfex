@@ -9,8 +9,6 @@ from polmorfex.pipeline.parsed_sources.functions import (
     encode,
     export,
     parse_sources,
-    parsed_table_paths,
-    parsed_word_inputs,
     sample_line,
     sample_rows,
 )
@@ -22,8 +20,6 @@ __all__ = [
     "encode",
     "export",
     "parse_sources",
-    "parsed_table_paths",
-    "parsed_word_inputs",
     "sample_line",
     "sample_rows",
 ]

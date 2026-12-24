@@ -1,27 +1,15 @@
-"""Unified pipeline-level source bindings and completeness validation.
+"""Completeness validation of the per-source registries.
 
-Connects each source's core capability declaration (``SourceSpec``) with
-its reader, Stage 00b extractor, Stage 00c adapter, and optional table
-configuration (headerless columns, lifted structures, singleton lists)
-without introducing any ``core -> pipeline`` dependency.
+Importing the package checks that each installed source has every table
+it needs, without introducing a ``core -> pipeline`` dependency.
 """
 
-from polmorfex.pipeline.source_registry.dataclasses import SourceBinding
 from polmorfex.pipeline.source_registry.functions import (
-    build_source_bindings,
     validate_source_registry,
 )
-from polmorfex.pipeline.source_registry.registry import (
-    SOURCE_BINDINGS,
-    binding_for,
-    bindings_with,
-)
+
+validate_source_registry()
 
 __all__ = [
-    "SOURCE_BINDINGS",
-    "SourceBinding",
-    "binding_for",
-    "bindings_with",
-    "build_source_bindings",
     "validate_source_registry",
 ]

@@ -24,7 +24,11 @@ def test_raw_export_preserves_native_fields(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Export all JSON fields and all native dictionary columns."""
-    monkeypatch.setitem(SPECS_BY_ID, "demo", SourceSpec.of("demo"))
+    monkeypatch.setitem(
+        SPECS_BY_ID._items,  # noqa: SLF001
+        "demo",
+        SourceSpec.of("demo"),
+    )
     sources = tmp_path / "sources"
     lexical = sources / "lexical"
     write_manifest(lexical / "sgjp", ["dict.tab.gz"], "git")

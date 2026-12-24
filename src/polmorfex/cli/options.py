@@ -6,16 +6,13 @@ one parameter per flag.
 """
 
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path  # noqa: TC003 - cyclopts reads it at run time
 from typing import Annotated, Literal
 
-from cyclopts import Group, Parameter, validators
+from cyclopts import Parameter, validators
 
 from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
-    DEFAULT_PARSED_SOURCES_DIR,
-    DEFAULT_RAW_SOURCES_DIR,
-    DEFAULT_SOURCE_WORDS_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_STAGES_DIR,
 )
@@ -26,9 +23,6 @@ type StageName = Literal[
     "00c",
     "00",
 ]
-type OutputDir = Annotated[
-    Path, Parameter(help="Output directory for stage artifacts.")
-]
 type Workers = Annotated[
     int | None,
     Parameter(
@@ -36,8 +30,6 @@ type Workers = Annotated[
         help="Number of worker processes (defaults to all CPU cores).",
     ),
 ]
-
-_SELECTION = Group("Source selection", validator=validators.mutually_exclusive)
 
 
 @Parameter(name="*")
@@ -64,84 +56,6 @@ class DataDirArgs(SourcesDirArgs):
         Path,
         Parameter(help="Directory for externally downloaded source files."),
     ] = DEFAULT_DOWNLOADS_DIR
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
-class ConfigSelection:
-    """Choice of the sources by ``--config`` or ``--all-sources``."""
-
-    config: Annotated[
-        Path | None,
-        Parameter(
-            group=_SELECTION,
-            help=(
-                "YAML source allowlist overriding the default enabled sources."
-            ),
-        ),
-    ] = None
-    all_sources: Annotated[
-        bool,
-        Parameter(
-            group=_SELECTION,
-            help=(
-                "Use every declared source except those disabled by "
-                "default (default)."
-            ),
-        ),
-    ] = False
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
-class SourceSelection(ConfigSelection):
-    """``ConfigSelection`` that also accepts repeated ``--source``."""
-
-    sources: Annotated[
-        list[str] | None,
-        Parameter(
-            name="--source",
-            help="Limit operation to one or more source IDs.",
-        ),
-    ] = None
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
-class RawSourcesArgs(DataDirArgs):
-    """Options of Stage 00a."""
-
-    output_dir: OutputDir = DEFAULT_RAW_SOURCES_DIR
-    workers: Workers = None
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
-class SourceWordsArgs(SourcesDirArgs):
-    """Options of Stage 00b."""
-
-    raw_dir: Annotated[
-        Path, Parameter(name=["--raw-sources-dir", "--stage00a-dir"])
-    ] = DEFAULT_RAW_SOURCES_DIR
-    output_dir: OutputDir = DEFAULT_SOURCE_WORDS_DIR
-    sources: Annotated[list[str] | None, Parameter(name="--source")] = None
-    workers: Workers = None
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
-class NormalizeSourcesArgs(SourcesDirArgs):
-    """Options of Stage 00c."""
-
-    source_words_dir: Annotated[
-        Path,
-        Parameter(
-            name=["--source-words-dir", "--stage00b-dir"],
-            help="Directory containing native Stage 00b word tables.",
-        ),
-    ] = DEFAULT_SOURCE_WORDS_DIR
-    output_dir: OutputDir = DEFAULT_PARSED_SOURCES_DIR
-    workers: Workers = None
 
 
 @Parameter(name="*")

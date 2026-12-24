@@ -9,11 +9,8 @@ dla każdego źródła w [`data/sources/`](data/sources/README.md) w grupach
 plikami metadanych `SOURCE.yaml` (pochodzenie, commit/wersja, licencja,
 cytowanie i sumy kontrolne).
 
-Zbiory zewnętrzne pobierz lokalnie i zweryfikuj ich sumy kontrolne poleceniem:
-
-```sh
-uv run polmorfex fetch
-```
+Zbiory zewnętrzne trzeba pobrać ręcznie do `data/downloads/` (adresy i sumy
+są w `SOURCE.yaml`, zob. [`data/sources/README.md`](data/sources/README.md)).
 
 Źródłem jest także
 [Polish Word-Formation Network](https://ufal.mff.cuni.cz/derinet)
@@ -70,8 +67,7 @@ choć jedno z jego słów (hasło, a w korpusach token; dla
 bez słowa (synset wordnetu) wybiera hasz jego `id`. Próbka większej
 tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
 
-- **00a — źródła surowe (`data/stages/00a_raw_sources/`)** (`raw-sources`,
-  alias `stage00a`): eksport wszystkich plików zadeklarowanych w manifestach
+- **00a — źródła surowe (`data/stages/00a_raw_sources/`)**: eksport wszystkich plików zadeklarowanych w manifestach
   w formacie właściwym danemu źródłu. Katalog `<id>/<nazwa pliku>/` zawiera
   pliki JSONL, ich publiczne próbki i, zależnie od formatu, dodatkowe pliki.
   Każda linia JSONL jest obiektem reprezentującym jeden rekord źródłowy.
@@ -84,165 +80,41 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   jako tekst wraz z błędem parsera. Zagnieżdżone pola, listy i typy JSON
   są zachowane bezpośrednio, przy czym brak klucza różni się od `null`.
   Tabulatory i znaki nowej linii są kodowane zgodnie z JSON.
-  `SUMMARY.yaml` podaje liczby
-  rekordów oraz rzeczywiste i deklarowane sumy kontrolne plików wejściowych.
+  `SUMMARY.yaml` podaje liczby rekordów i kolumny każdej tabeli.
   [Próbki i podsumowanie](data/stages/00a_raw_sources/sample_SUMMARY.yaml).
   Pliki referencyjne (licencje, README, PDF) nie są eksportowane; dane
   czytane są z plików tabelarycznych i tekstowych obok nich.
   Etap 00a uruchamia się samodzielnie.
 - **00b — tabele źródeł (`data/stages/00b_source_words/`)**
-  (`source-words`, alias `stage00b`): bezstratna kopia 00a w postaci
-  tabel TSV. Dla każdej tabeli 00a powstaje `<źródło>/<tabela>.tsv`
-  (przy kilku plikach źródła o różnych kolumnach
-  `<źródło>/<plik>/<tabela>.tsv`) oraz
-  `sample_<tabela>.tsv`. Jeden wiersz to jeden rekord 00a, w tej samej
-  kolejności, z kolumnami 00a (bez dodatkowych kolumn z numerem rekordu
-  lub plikiem); wyjątkiem są CCPL i NKJP1M, które mają wiersz na token
-  (NKJP1M ma pierwsze kolumny `sentence` i `token_index`, CCPL nie, zob.
-  niżej). Wartości zagnieżdżone są zwartym JSON-em w
-  komórce, pozostałe tekstem z ucieczką znaków sterujących, a brak
-  klucza pustą komórką. Nic nie jest pomijane ani interpretowane.
-  `SUMMARY.yaml` ma ten sam układ co w 00a (`columns`, `json_columns`). Każde źródło można przeliczyć osobno, np.
-  `uv run polmorfex stage00b --source nkjp1m`.
-  Wyjątek: tabela CCPL ma `record` rozbity na kolumny według tagów pod
-  zdaniem (`orth`, `lex.*` dla zawartości tokenów, `segments`, `ns`), a
-  tokeny dokumentów z błędem parsowania są odzyskiwane po jednym i mają
-  zwykłe wiersze (bez `chunk`, `parse_error` i `raw_xml`), a kolumny `member`, `layer`,
-  `node_path` i `tag` nie są zachowywane. Tokeny jednej formy czasownika
-  (`kupiła` + `m`, `chciał` + `by`, `chciał` + `by` + `m`) są scalane w
-  jeden wiersz z tagiem SGJP, a ich pierwotne tokeny zostają w
-  `segments`
-  ([`source_modules/ccpl/table/`](src/polmorfex/source_modules/ccpl/table/__init__.py)).
-  Tabele `polimorf` nie mają powtórzonych wierszy ani wierszy `:neg`
-  wynikających z `:aff`; lemat, kategoria i kwalifikator są w
-  `lexemes.tsv`, a tagi w `tags_schemas.tsv`. Pełne wiersze odtwarza
-  odczyt 00b
-  ([`row_compaction.py`](src/polmorfex/pipeline/row_compaction.py)).
-  Tabele `kaikki_enwiktionary` i `kaikki_plwiktionary` nie mają list
-  relacji `synonyms`, `antonyms`, `hypernyms` i `hyponyms` (ani
-  `holonyms`, `meronyms` i kluczy nieczytanych przez 00c); 00c nie
-  dostaje z nich relacji znaczeniowych.
-  Tabele CCPL i NKJP1M mają wiersz na token: w NKJP1M `sentence` to
-  numer rekordu (zdania) w 00a, liczony od 1 po wszystkich plikach
-  źródła, a `token_index` numer tokenu w zdaniu; komórki zdania, które
-  nie należą do tokenu, ma dodatkowy wiersz bez `token_index`. Etap 00c czyta
-  wiersze tokenów wprost, numerując rekord wartością `sentence`
-  ([`token_rows/`](src/polmorfex/pipeline/token_rows/__init__.py)); układ opisuje
-  w `SUMMARY.yaml` klucz `token_rows`.
-  Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`
-  i `obserwatorium_uw` mają klucze JSON jako
-  kolumny `kolumna.klucz` (lista wartości dla listy obiektów; w
-  obserwatorium pola `fields` są rozbite po etykietach), a
-  `unisegments_metamorphosis` cechy UD we własnych kolumnach, z cechami
-  czasownikowymi i spanami odtwarzanymi przy odczycie, a `ccpl`, `kaikki_*`,
-  `nkjp1m`, `obserwatorium_uw`, `polish_wfn`, `unisegments_metamorphosis`
-  i oba słowniki afiksów Wikisłownika nie mają części kolumn 00a
-  ([`lifted_tables/`](src/polmorfex/pipeline/lifted_tables/__init__.py)); opis
-  w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
-  Kolumny z listami JSON, w których udział wierszy z listą wieloelementową
-  jest mniejszy niż 1% (`ccpl`: `lex.base`, `lex.ctag`;
-  `kaikki_enwiktionary`: `head_templates.name`, `head_templates.args`,
-  `inflection_templates.name`, `inflection_templates.args`, oraz
-  aktywne kolumny znaczeń `senses.glosses`, `senses.tags`, `senses.id`,
-  `senses.categories.name`, `senses.form_of.word`;
-  `kaikki_plwiktionary`: `etymology_texts`; `unisegments_metamorphosis`:
-  wszystkie cechy UD — 2/200 wierszy klitykowych), są upraszczane
-  przez usunięcie zewnętrznej listy przy zachowaniu typu jedynego elementu
-  ([`singleton_lists/`](src/polmorfex/pipeline/singleton_lists/),
-  metadane `unwrapped_lists` w `SUMMARY.yaml`). Wiersze zawierające listę
-  wieloelementową w przynajmniej jednej z tych kolumn trafiają raz do
-  `deferred/<źródło>/<tabela>.tsv` (wraz z próbką
-  `deferred/<źródło>/sample_<tabela>.tsv`) z oryginalnymi kolumnami oraz
-  `defer_reason` i `defer_columns`, a etap 00c je pomija i bezstratnie
-  odtwarza listy z kolumn aktywnych. Analogicznie dla kolumn o ponad 99%
-  wynullowaniu (`kaikki_enwiktionary`, `kaikki_plwiktionary`,
-  `obserwatorium_uw`, `plwordnet`) wiersze z
-  wartością trafiają do `deferred/<źródło>/<tabela>.tsv`, a same kolumny są
-  usuwane z tabeli aktywnej (`dropped_sparse_columns` w `SUMMARY.yaml`).
-  W CCPL ta sama reguła obejmuje wszystkie cztery kolumny `segments.*`,
-  aby tymczasowo odłożyć scalone formy czasowników wraz z ich segmentami,
-  a w `kaikki_enwiktionary` także `categories.name`, górnopoziomowe i
-  znaczeniowe `derived.*`/`related.*`, `senses.alt_of.*`,
-  `etymology_templates.args.*` poza `1`–`3`/`text`/`tree`,
-  `head_templates.args.*` poza `1` i `2`, wszystkie
-  `inflection_templates.args.*`, `forms.raw_tags` oraz
-  `senses.categories.parents`, `senses.categories.orig`,
-  `senses.categories.langcode`, `senses.topics`, `senses.qualifier`,
-  `senses.form_of.extra`, `senses.raw_tags` i `senses.senseid`, a w
-  `kaikki_plwiktionary` kolumny `categories.parents`,
-  `senses.categories.parents`, `related.raw_tags`,
-  `senses.categories.orig`, `forms.raw_tags`, `raw_tags`,
-  `senses.form_of.word` i `senses.raw_tags`, a w `obserwatorium_uw`
-  także `fields.Warianty.{text,html}`,
-  `fields.Informacja o przyczynie umieszczenia jednostki w słowniku.{text,html}`,
-  `fields.Informacja gramatyczna.{text,html}`,
-  `fields.Informacja o wartościowaniu.html`,
-  `senses.fields.{Informacja gramatyczna,Wymowa,Kolokacje}.{text,html}`
-  oraz `senses.tags.label`. W `obserwatorium_uw` usuwane są ponadto
-  dokładne duplikaty wierszy (`deduplicated_rows`), stała kolumna
-  `dataset` jest zapisana w `constant_columns`, pierwszy poziom
-  `senses.*` jest rozpakowywany (wiersze wieloznaczeniowe trafiają do
-  `deferred/`, wiersze bez znaczeń zostają), pola `senses.fields.*` są
-  rozbijane według etykiet (`unwrapped_labelled`), wszystkie aktywne
-  kolumny `.html` trafiają do tabeli towarzyszącej
-  `obserwatorium_uw/html_fields.tsv` (`companion_tables`, łączonej
-  strumieniowo po `record_row` w 00c), a etykiety w `tags.label` są
-  normalizowane element po elemencie do słownika
-  `obserwatorium_uw/tags_labels.tsv` (`dictionary_columns`,
-  `element_wise: true`).
-  Dodatkowo wiersze bez wypełnionej choćby jednej z wymaganych kolumn
-  (`required_columns` w `SUMMARY.yaml`; w `kaikki_enwiktionary`:
-  `head_templates.name`, `head_templates.args.1`, `senses.tags`,
-  `senses.categories.name`; w `kaikki_plwiktionary`:
-  `pos_title`; w `obserwatorium_uw`: `headword`, `tags.label`) trafiają
-  do `deferred/` (`missing_required_column`), a same kolumny pozostają w
-  tabeli aktywnej. W `kaikki_plwiktionary` wiersze, w których kolumny
-  `categories.{name,kind,source,orig}` odbiegają od stałej kategorii
-  indeksowej (`["Polski (indeks)"]`, `["other"]`, `["w"]`,
-  `["polski (indeks)"]`), trafiają do `deferred/` (`non_constant_column`),
-  a same cztery stałe kolumny są usuwane z aktywnego TSV i zapisywane raz
-  w `SUMMARY.yaml` (`constant_columns`, razem ze stałą kolumną
-  `dataset: kaikki_plwiktionary`) z bezstratnym odtwarzaniem w 00c.
-  Ponadto w `kaikki_plwiktionary` kolumna `pos` jest odtwarzana z
-  `pos_title` (`mapped_columns`), `senses.categories.{kind,source}` są
-  odtwarzane ze struktury `senses.categories.name`
-  (`shape_constant_columns`), wszystkie aktywne kolumny `senses.*` mają
-  rozpakowany pierwszy poziom (wiersze wieloznaczeniowe trafiają do
-  `deferred/`), a `senses.glosses` jest rozpakowane dwupoziomowo do
-  wartości skalarnej (`unwrapped_list_depths`), z aktywnych
-  `senses.categories.name` usuwane są dwie kategorie techniczne
-  (`Cudzysłowy w parametrze „hasło”`, `Zerwane miękkie przekierowania`),
-  dokładne duplikaty elementów w `forms.*` i `related.*` są usuwane z
-  zachowaniem kolejności pierwszych wystąpień (`deduplicated_lists`),
-  jednolite listy `forms.sense_index` są upraszczane do pojedynczej
-  wartości (`collapsed_uniform_lists`), a powtarzalne listy `forms.tags`
-  są normalizowane do słownika
-  `kaikki_plwiktionary/forms_tags_schemas.tsv` (`dictionary_columns`).
-  W `kaikki_enwiktionary`
-  pomijane są dodatkowo nieczytane przez 00c kolumny metadanych kategorii
-  (`senses.categories.{kind,source,_dis}`). Kategorie administracyjne
-  są filtrowane na podstawie listy nazw i wzorców
-  (`filtered_values`, `filtered_value_patterns`), a samoodsyłacze
-  fleksyjne trafiają do `deferred/` wraz z oryginalnymi wartościami.
-  Pomijane są także `etymology_text`, `etymology_templates.args.{text,tree}`
-  oraz `senses.glosses`. Szablony i odnośniki etymologiczne są
-  deduplikowane, szablony pomocnicze filtrowane, a struktury argumentów
-  z identyfikatorami znaczeń i relacjami zagnieżdżonymi wydzielane do
-  `etymology_nodes.tsv`. Przypadki niejednoznaczne trafiają do `deferred/`.
-  Aktywne wpisy form fleksyjnych są wydzielane do pięciokolumnowej tabeli
-  `kaikki_enwiktionary/inflected_forms.tsv`, a odmienne formy
-  przymiotników do `declinable_forms.tsv`, której paradygmat odtwarza
-  odczyt. `records.tsv` ma tylko kolumny, których nie da się odtworzyć:
-  tagi i nazwy szablonów wynikające z `head_templates.args.1`, `pos`
-  i form są wyliczane, a wyjątki zapisane w tabelach pomocniczych.
-  Szablony etymologii trafiają do `etymology_templates.tsv`, a linki
-  mają kolumny `lang` i `sense`. Błędnie zinterpretowane formy, rekordy
-  ze sprzecznymi lub niepełnymi danymi i linki bez języka trafiają
-  niezmienione do `deferred/`. Nagłówki tabel fleksyjnych są w metadanych
-  i `form_table_headers.tsv`. Etap 00c odtwarza pełne aktywne rekordy.
-  Opis reguł w [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
+  tabele 00a zapisane jako TSV bez tego,
+  co odczyt potrafi odtworzyć. Znaczenie każdej kolumny, reguły odtwarzania
+  i powody odłożenia opisuje [`docs/00b-kolumny.md`](docs/00b-kolumny.md).
+  - Wiersz tabeli głównej to jeden rekord 00a, a w `ccpl` i `nkjp1m` jeden
+    token. Główna jest `<źródło>/records.tsv` (w `plwordnet`:
+    `lexical_entries.tsv` i `synsets.tsv`); `kaikki_enwiktionary`,
+    `obserwatorium_uw` i `wiktionary_suffixes` mają obok niej osobne tabele
+    form lub odesłań. Każda tabela ma publiczną próbkę `sample_<tabela>.tsv`.
+  - Wartości nie są interpretowane, ale układ jest zwarty: klucze JSON są
+    kolumnami, listy jednoelementowe są rozpakowane, powtarzalne wartości
+    trafiają do słowników (`*_schemas.tsv`, `lexemes.tsv`), a stałe i reguły
+    do `SUMMARY.yaml`. `sgjp` i `polimorf` nie mają wierszy wynikających
+    z innych. Pełne wiersze odtwarza odczyt
+    ([`word_extraction/`](src/polmorfex/pipeline/word_extraction/)).
+  - `deferred/<źródło>/` zawiera dane odłożone, z kolumnami `defer_reason`
+    i `defer_columns`: całe rekordy (`ccpl`, `kaikki_*`, `obserwatorium_uw`,
+    `unisegments_metamorphosis`) albo pojedyncze elementy (`kaikki_*`,
+    `plwordnet`, `wiktionary_prefixes`). Są to m.in. dane zepsute,
+    hasła z wieloma znaczeniami, wartości z kolumn prawie pustych oraz
+    interpunkcja i nazwy własne z `ccpl`; 00c ich nie czyta.
+  - Części pól 00a, których nie czyta żaden etap, 00b nie zachowuje.
+    W `kaikki_*` nie ma też list relacji znaczeniowych (`synonyms`,
+    `antonyms`, `hypernyms`, `hyponyms`). Komplet danych jest w 00a.
+  - Tokeny jednej formy czasownika w CCPL (`kupiła` + `m`, `chciał` + `by`)
+    są scalane w jeden wiersz z tagiem SGJP; te wiersze są na razie
+    w `deferred/`
+    ([`source_modules/ccpl/table/`](src/polmorfex/source_modules/ccpl/table/__init__.py)).
 - **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
-  (`normalize-sources`, alias `stage00c`): osobny `entries.parquet` dla
+  osobny `entries.parquet` dla
   każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,
   lemat, tagi, kwalifikatory, segmentacje, formanty, relacje, powtórzenia
   i kolejność rekordów. Jawny schemat Arrow przechowuje `links` jako
@@ -264,8 +136,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   i kolumny każdej tabeli. Obowiązkowe są tylko `form`, `token`,
   `form_key`, `sources`, `source_table` i `source_field`; każda inna
   kolumna jest w tabeli i w jej próbce tylko wtedy, gdy ma wartość w
-  choć jednym wierszu źródła (np. CCPL ma 9 z 19 kolumn, a
-  `wiktionary_prefixes` 7). Brakująca kolumna ma przy odczycie
+  choć jednym wierszu źródła (np. CCPL ma 11 z 33 kolumn, a
+  `wiktionary_prefixes` 9). Brakująca kolumna ma przy odczycie
   wartość domyślną pola `Entry`
   ([`parsed_parquet/`](src/polmorfex/pipeline/parsed_parquet/)).
   Starszy format `entries.tsv` nie jest obsługiwany.
@@ -286,13 +158,8 @@ Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
-uv run polmorfex run --to-stage 00c
-uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 00c
-
-# lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
-uv run polmorfex raw-sources # samodzielny etap 00a
-uv run polmorfex source-words # samodzielny etap 00b
-uv run polmorfex normalize-sources # czyta Stage 00b
+uv run polmorfex run --to-stage 00a
+uv run polmorfex run --from-stage 00c
 ```
 
 Etapy 01, 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
@@ -306,17 +173,14 @@ Manifesty przebiegu (`RUN_MANIFEST.yaml`) i hashe plików etapów są na gałęz
 `feature/manifests`.
 
 Domyślnie `run` wykonuje etapy 00a–00c, korzystając z lokalnych plików.
-Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
+Granice zakresu są włączne;
 `00` oznacza grupę 00a–00c. Wznowienie korzysta
-z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
+z zapisanych wyników wymaganych etapów; 00c zgłasza błąd, gdy w wynikach 00b
+brakuje wybranego źródła.
 
-Domyślnie `run`, `raw-sources` i `normalize-sources` korzystają ze wszystkich
-zadeklarowanych źródeł poza wyłączonymi w `DISABLED_BY_DEFAULT`
-([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)); ten
-sam wybór oznacza jawna flaga `--all-sources`. Opcja `--config` pozwala
-wskazać plik z listą `sources` (np. [pipeline.yaml](pipeline.yaml) dla
-minimalnego podzbioru morfologicznego). Polecenia `fetch` i `verify` biorą
-wszystkie zadeklarowane źródła, dopóki nie podamy `--config` albo `--source`.
+`run` korzysta ze wszystkich zadeklarowanych źródeł poza wyłączonymi w
+`DISABLED_BY_DEFAULT`
+([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)).
 Każde źródło ma wpis w rejestrze
 ([`core/source_flags/`](src/polmorfex/core/source_flags/constants.py)):
 jego możliwości (słowa, słowniki, lematy, fleksja, derywacja, relacje,
@@ -331,7 +195,7 @@ CLI wypisuje czas każdego wykonanego etapu.
 Każdy commit i push przechodzi przez [pre-commit](https://pre-commit.com/)
 (`.pre-commit-config.yaml`): higiena plików, wykrywanie sekretów i kluczy prywatnych
 (`detect-private-key`, gitleaks), `pyupgrade`, `ruff check` + `ruff format`, `mypy --strict`,
-`codespell`, `typos`, `yamllint --strict`, walidacja `compose.yaml`, `markdownlint-cli2`
+`codespell`, `typos`, `yamllint --strict`, `import-linter` (kierunek importów), walidacja `compose.yaml`, `markdownlint-cli2`
 oraz sprawdzenie zgodności `uv.lock`. Przy pushu uruchamiany jest dodatkowo `pytest`.
 
 ```sh

@@ -2,11 +2,13 @@
 
 from functools import partial
 
+from polmorfex.core.constants import MORFEUSZ_COLUMNS
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
 )
+from polmorfex.pipeline.normalized_words.adapters import morfeusz
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
@@ -25,12 +27,6 @@ from polmorfex.pipeline.singleton_lists.constants import (
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.base.constants import COMMON_NAME
-from polmorfex.readers.registry import READERS_BY_ID
-from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
-from polmorfex.source_modules._families.morfeusz.constants import (
-    MORFEUSZ_COLUMNS,
-)
-from polmorfex.source_modules.polimorf.reader import PolimorfReader
 
 SAMPLE_FIELDS.register(
     "polimorf",
@@ -50,11 +46,6 @@ HEADERLESS.register(
 SOURCE_READERS.register(
     "polimorf",
     partial(native_words, fields=("form",)),
-)
-
-READERS_BY_ID.register(
-    "polimorf",
-    PolimorfReader,
 )
 
 CONSTANT_COLUMNS.register(

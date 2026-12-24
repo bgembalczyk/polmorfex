@@ -4,8 +4,7 @@ import json
 
 from polmorfex.pipeline.normalized_words.adapters import affixes
 from polmorfex.readers.base.entry import Feature, Node
-from polmorfex.readers.lexical import kaikki_entries
-from polmorfex.source_modules._families.morfeusz import TabReader
+from polmorfex.readers.lexical import kaikki_entries, tab_entry
 from polmorfex.source_modules.ccpl.adapter import ccpl
 from polmorfex.source_modules.nkjp1m.adapter import nkjp
 from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
@@ -17,15 +16,13 @@ from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
 
 def test_dictionary_keeps_source_values_that_normalizing_loses() -> None:
     """``a,b`` is not ``a|b`` and ``nazwa_pospolita`` is not nothing."""
-    entry = TabReader.parse_entry(
+    entry = tab_entry(
         ["kot", "kot:s1", "subst:sg:nom:m2", "nazwa_pospolita", "daw.,pot."]
     )
     assert entry.qualifiers == "daw.|pot."
     assert entry.source_qualifiers == "daw.,pot."
     assert entry.source_category == "nazwa_pospolita"
-    plain = TabReader.parse_entry(
-        ["kot", "kot", "subst:sg:nom:m2", "", "pot."]
-    )
+    plain = tab_entry(["kot", "kot", "subst:sg:nom:m2", "", "pot."])
     assert plain.source_category == plain.source_qualifiers == ""
 
 

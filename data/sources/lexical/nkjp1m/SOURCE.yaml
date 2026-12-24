@@ -80,8 +80,8 @@ schema:
     - nkjp_ids
 notes:
   - >-
-    Stored externally (downloaded into data/downloads/lexical/nkjp1m/ via
-    `uv run polmorfex fetch --source nkjp1m`).
+    Stored externally (downloaded by hand into
+    data/downloads/lexical/nkjp1m/).
   - >-
     Manually disambiguated 1M-token balanced Polish corpus (NKJP1M-SGJP)
     aligned with the Morfeusz 2 / SGJP tagset (1,019 tags, 40 flexemic

@@ -16,8 +16,7 @@ if TYPE_CHECKING:
 from typing import TYPE_CHECKING
 
 from polmorfex.readers import Entry
-from polmorfex.source_modules.polish_wfn.reader import PolishWfnReader
-from tests.test_helpers import assert_staged
+from tests.test_helpers import staged
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -31,7 +30,7 @@ def test_wfn_links_a_word_to_its_parent(tmp_path: Path) -> None:
             "polish-wfn-0.5/polish-wfn.tsv",
             "1\tsłowo\tsłowo\t\t\n2\tsłownik\tsłownik\t\t1\n",
         )
-    assert assert_staged(PolishWfnReader((path,)), tmp_path) == [
+    assert staged("polish_wfn", (path,), tmp_path) == [
         Entry("słowo"),
         Entry("słownik", links=(("słownik", "słowo", "derivation"),)),
     ]

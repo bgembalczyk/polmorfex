@@ -3,11 +3,13 @@
 import json
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.parsed_parquet import parquet_readers, write_parquet
-from polmorfex.readers.base.entry import Entry, Feature
+from polmorfex.pipeline.parsed_parquet import (
+    write_parquet,
+)
+from polmorfex.readers.base.entry import Feature
 from polmorfex.readers.lexical import kaikki_entries
 from polmorfex.readers.lexical.constants import KAIKKI_LISTS, PL_LISTS
-from tests.test_helpers import TWO
+from tests.test_helpers import TWO, read_entries
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -276,11 +278,7 @@ def test_kaikki_keeps_categories_multiword_relations_and_extra(
         for entry, field in pairs
     ]
     write_parquet(parquet_path, "kaikki_plwiktionary", items)
-    loaded = [
-        entry
-        for reader in parquet_readers(parquet_path, 1, Entry._fields)
-        for entry in reader()
-    ]
+    loaded = read_entries(parquet_path)
     assert len(loaded) == len(pairs)
     assert loaded[0].labels == ("Język polski",)
     assert any(r.other == "kot w butach" for r in loaded[0].relations)

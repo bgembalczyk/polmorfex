@@ -1,14 +1,15 @@
-"""The read-only set of source ids filled by source packages."""
+"""The set of source ids filled by source packages."""
 
-from collections.abc import Iterable, Iterator
-from collections.abc import Set as AbstractSet
-from typing import override
+from typing import TYPE_CHECKING
 
 from polmorfex.core.source_registry.functions import ensure_loaded
 
+if TYPE_CHECKING:
+    from collections.abc import Set as AbstractSet
 
-class SourceSet(AbstractSet[str]):
-    """Read-only set of source ids filled by source packages."""
+
+class SourceSet:
+    """Source ids filled by source packages; asked for membership."""
 
     def __init__(
         self, name: str, initial: AbstractSet[str] | None = None
@@ -21,29 +22,10 @@ class SourceSet(AbstractSet[str]):
         """Add one source id."""
         self._items.add(source_id)
 
-    @override
     def __contains__(self, item: object) -> bool:
         """Return whether ``item`` is in the set."""
         ensure_loaded()
         return item in self._items
-
-    @override
-    def __iter__(self) -> Iterator[str]:
-        """Iterate over the ids in a stable order."""
-        ensure_loaded()
-        return iter(sorted(self._items))
-
-    @override
-    def __len__(self) -> int:
-        """Return the number of ids."""
-        ensure_loaded()
-        return len(self._items)
-
-    @classmethod
-    @override
-    def _from_iterable[S](cls, it: Iterable[S]) -> AbstractSet[S]:
-        """Return plain frozensets from set operations."""
-        return frozenset(it)
 
 
 __all__ = ["SourceSet"]

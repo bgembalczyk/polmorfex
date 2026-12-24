@@ -1,6 +1,6 @@
 # Dalszy rozwój
 
-Stan na 2026-12-17. Przegląd kodu i jego otwarte punkty są w
+Stan na 2026-12-25 (listy zasobów zewnętrznych: 2026-12-17). Przegląd kodu i jego otwarte punkty są w
 [`issues.md`](issues.md), a opis pobranych zbiorów w
 [`data/sources/README.md`](data/sources/README.md).
 
@@ -8,13 +8,17 @@ Stan na 2026-12-17. Przegląd kodu i jego otwarte punkty są w
 
 ### Źródła zebrane, a jeszcze niewykorzystane
 
-Pipeline czyta MorphyNet, UniSegments, SGJP, PoliMorf, NKJP1M, Polish WFN
-oraz listy prefiksów i sufiksów z Wikisłowników. Nie czyta jeszcze:
+Etapy 00a–00c na `master` czytają wszystkie 13 źródeł, które mają tu
+manifest; wszystkie są w `lexical/`. Poza `master` albo poza potokiem są:
 
-- `lexical/`: `plwiktionary`, `kaikki_plwiktionary`, `kaikki_enwiktionary`,
-  `ccpl`; źródła wyłączone z linii głównej (branche
-  `source/<id>`) opisuje wiki, strona „Moduły źródeł”;
-- `texts/`: żadnego źródła, bo nie ma czytnika tej grupy.
+- źródła wyłączone z linii głównej, w tym wszystkie z grupy `texts/`: każde
+  ma gałąź `source/<id>` (opis w wiki, strona „Moduły źródeł”);
+- etapy 01–04, które budują z 00c listę słów, relacje i segmentacje: są na
+  gałęziach `stage/*` (zob. [`README.md`](README.md));
+- dane odłożone w 00b (`data/stages/00b_source_words/deferred/`): 437 655
+  rekordów i pojedyncze elementy (formy, relacje, linki), których 00c nie
+  czyta. Trzeba je naprawić albo rozdzielić (np. rekordy Kaikki z wieloma
+  znaczeniami).
 
 ### Dane o słowach do wyciągnięcia
 
@@ -23,8 +27,6 @@ oraz listy prefiksów i sufiksów z Wikisłowników. Nie czyta jeszcze:
 
 ### Porządki techniczne
 
-- `fetch` i `verify` kończą się na pierwszym błędnym pliku. Jedno niedostępne
-  źródło nie powinno blokować pozostałych.
 - Wspólne wyciąganie czystego tekstu dla `texts/`, żeby świeży klon dawał te
   same pliki `.txt`.
 

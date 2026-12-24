@@ -3,7 +3,6 @@
 import re
 
 # Source name of rows defined by this project rather than imported.
-PROJECT_SOURCE = "polmorfex"
 EMAIL = re.compile(r"[\w.+-]@[\w-]+\.\w")
 # Characters that a tab-separated cell cannot hold raw.
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
@@ -19,7 +18,6 @@ __all__ = [
     "AT_FDCWD",
     "EMAIL",
     "ESCAPE",
-    "PROJECT_SOURCE",
     "RENAME_EXCHANGE",
     "RENAME_SWAP",
     "SAMPLE_PREFIX",

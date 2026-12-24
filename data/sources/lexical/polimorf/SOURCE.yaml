@@ -43,8 +43,8 @@ files:
       unique_lemmas: 389822
 notes:
   - >-
-    Stored externally (downloaded into data/downloads/lexical/polimorf/ via
-    `uv run polmorfex fetch --source polimorf`) because the compressed
+    Stored externally (downloaded by hand into
+    data/downloads/lexical/polimorf/) because the compressed
     archive is 47.4 MB and several hundred MB uncompressed.
   - >-
     Supersedes both the archival PoliMorf-0.6.7 (2014) and PoliMorfologik

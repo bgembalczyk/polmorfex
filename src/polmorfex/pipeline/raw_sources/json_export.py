@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from polmorfex.readers import json_values
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator, Sequence
+    from collections.abc import Iterator
     from pathlib import Path
     from typing import Any
 
@@ -23,19 +23,6 @@ def json_records(path: Path) -> Iterator[dict[str, Any]]:
                     yield json.loads(line)
     else:
         yield from json_values(path)
-
-
-def json_table(
-    tables: Tables, records: Iterable[dict[str, Any]], columns: Sequence[str]
-) -> None:
-    """Write JSON objects, preserving absent and null fields."""
-    names = ("split", *columns) if tables.split else tuple(columns)
-    table = tables.jsonl("records", names, columns)
-    for record in records:
-        row: dict[str, object] = (
-            {"split": tables.split, **record} if tables.split else record
-        )
-        tables.record(table, row)
 
 
 def export_json(tables: Tables, path: Path) -> None:

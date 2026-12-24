@@ -137,14 +137,6 @@ def derived_head_rules_for(
     return result
 
 
-def derived_head_rule_for(
-    source: str, columns: Sequence[str]
-) -> DerivedHeadRule | None:
-    """Return the first derived-head rule for ``source``, if any."""
-    rules = derived_head_rules_for(source, columns)
-    return next(iter(rules.values()), None)
-
-
 def predict_head_args2(
     pos: str,
     tags: Sequence[str],

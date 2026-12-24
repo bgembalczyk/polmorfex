@@ -344,55 +344,6 @@ def collapse_uniform_row(
     return updated
 
 
-def _sibling_list_length(
-    cells: Mapping[str, str],
-    column: str,
-    list_columns: Mapping[str, Sequence[str]],
-) -> int | None:
-    """Return the length of a sibling JSON list of ``column``."""
-    parent, sep, child = column.rpartition(SEPARATOR)
-    if not sep:
-        return None
-    for key in list_columns.get(parent, ()):
-        if key == child:
-            continue
-        sibling = cells.get(part(parent, key), "")
-        if not sibling:
-            continue
-        parsed = json.loads(sibling)
-        if isinstance(parsed, list):
-            return len(parsed)
-    return None
-
-
-def expand_uniform_cells(
-    cells: Mapping[str, str],
-    columns: Sequence[str],
-    list_columns: Mapping[str, Sequence[str]] | None = None,
-) -> dict[str, str]:
-    """Expand collapsed uniform-list scalars back to full JSON lists."""
-    if not columns:
-        return dict(cells)
-    updated = dict(cells)
-    lists = list_columns or {}
-    for column in columns:
-        cell = updated.get(column, "")
-        if not cell:
-            continue
-        parsed = json.loads(cell)
-        if isinstance(parsed, list):
-            continue
-        length = _sibling_list_length(updated, column, lists)
-        if length is None:
-            msg = (
-                f"Cannot expand uniform list column {column!r}: "
-                "no sibling list found"
-            )
-            raise ValueError(msg)
-        updated[column] = json_text([parsed] * length)
-    return updated
-
-
 def table_splits_for(
     source: str, active_columns: Sequence[str]
 ) -> tuple[TableSplit, ...]:
@@ -431,14 +382,6 @@ def table_splits_for(
             )
         )
     return tuple(result)
-
-
-def table_split_for(
-    source: str, active_columns: Sequence[str]
-) -> TableSplit | None:
-    """Return the first active sub-table split rule for ``source``."""
-    splits = table_splits_for(source, active_columns)
-    return splits[0] if splits else None
 
 
 def _is_excluded(

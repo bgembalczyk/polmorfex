@@ -390,11 +390,10 @@ class KaikkiEnFormRestorer:
                 table_path, summary, moved
             ):
                 self._templates.setdefault(row, {})[int(index)] = cells
-
-    @property
-    def active(self) -> bool:
-        """Return whether this table has columns to restore."""
-        return self._forms or self.decodes or self._etymology is not None
+        # Whether this table has columns to restore.
+        self.active = (
+            self._forms or self.decodes or self._etymology is not None
+        )
 
     @property
     def decodes(self) -> bool:

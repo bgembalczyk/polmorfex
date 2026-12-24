@@ -31,10 +31,8 @@ from polmorfex.pipeline.raw_sources.hooks import (
 )
 from polmorfex.pipeline.raw_sources.json_export import export_json
 from polmorfex.pipeline.raw_sources.named_tuples import ExportedJob
-from polmorfex.pipeline.raw_sources.parquet_export import export_parquet
 from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.raw_sources.tabular import tabular
-from polmorfex.pipeline.raw_sources.text_export import export_text
 from polmorfex.sources import (
     is_reference_file,
     raw_source_path,
@@ -59,8 +57,6 @@ def export_file(tables: Tables, path: Path) -> None:
     """Export ``path`` with the exporter that matches its type."""
     if path.name.endswith((".jsonl", ".jsonl.gz", ".json")):
         export_json(tables, path)
-    elif path.suffix == ".parquet":
-        export_parquet(tables, path)
     elif path.suffix == ".zip":
         export_zip(tables, path)
     elif (
@@ -74,8 +70,6 @@ def export_file(tables: Tables, path: Path) -> None:
     elif path.suffix in {".tsv", ".useg", ".tab"}:
         with path.open(encoding="utf-8") as handle:
             tabular(tables, handle, HEADERLESS.get(tables.source))
-    elif path.suffix == ".txt":
-        export_text(tables, path)
     else:
         msg = f"Unsupported raw source file: {path}"
         raise ValueError(msg)

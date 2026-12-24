@@ -12,7 +12,6 @@ from polmorfex.core.morphology.functions import (
     clean,
     clean_word,
     is_word,
-    lcp_len,
 )
 
 __all__ = [
@@ -25,5 +24,4 @@ __all__ = [
     "clean",
     "clean_word",
     "is_word",
-    "lcp_len",
 ]

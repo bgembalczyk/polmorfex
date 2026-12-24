@@ -20,12 +20,8 @@ from polmorfex.pipeline.text_cleanup import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules.wiktionary_suffixes.corrections import (
     CORRECTIONS,
-)
-from polmorfex.source_modules.wiktionary_suffixes.reader import (
-    WiktionarySuffixesReader,
 )
 
 SPECS_BY_ID.register(
@@ -105,9 +101,4 @@ SOURCE_READERS.register(
         tables=("records", "suffix_forms"),
         lists=("variants", "examples"),
     ),
-)
-
-READERS_BY_ID.register(
-    "wiktionary_suffixes",
-    WiktionarySuffixesReader,
 )

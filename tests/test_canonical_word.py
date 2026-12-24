@@ -11,12 +11,12 @@ from polmorfex.pipeline.parsed_sources import (
     encode,
 )
 from polmorfex.readers import Entry
-from polmorfex.source_modules._families.morfeusz import TabReader
+from polmorfex.readers.lexical import tab_entry
+from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
+    unisegments_entries,
+)
 from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
     unisegments_pos,
-)
-from polmorfex.source_modules.unisegments_metamorphosis.reader import (
-    UnisegmentsMetamorphosisReader,
 )
 from tests.test_helpers import CASES
 
@@ -48,7 +48,7 @@ def test_joiners_stay_in_the_key_and_are_removed_by_name() -> None:
 
 def test_a_source_entry_keeps_its_form_homonym_and_key() -> None:
     """00c stores the source's form and homonym, and the key."""
-    entry = TabReader.parse_entry(["Zamek", "zamek:s1", "subst:sg:nom:m3"])
+    entry = tab_entry(["Zamek", "zamek:s1", "subst:sg:nom:m3"])
     assert (entry.form, entry.lemma, entry.homonym) == (
         "Zamek",
         "zamek",
@@ -84,7 +84,7 @@ def test_unisegments_pos_follows_the_lemmas(
 def test_unisegments_entries_carry_the_pos_of_each_lemma() -> None:
     """The reader no longer loses the POS of multi-lemma forms."""
     line = "chciałabym\tchcieć|by|być\tVERB|AUX|AUX\tchci + a\t{}"
-    entries = list(UnisegmentsMetamorphosisReader.parse_entries([line]))
+    entries = list(unisegments_entries([line]))
     assert [(item.lemma, item.pos) for item in entries] == [
         ("chcieć", "V"),
         ("by", "V"),

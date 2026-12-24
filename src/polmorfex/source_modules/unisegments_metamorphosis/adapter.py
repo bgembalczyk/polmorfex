@@ -4,19 +4,42 @@ import json
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import tabular, text
-from polmorfex.readers.base.entry import Analysis, Feature, Morph
+from polmorfex.readers.base import InflectionMeta
+from polmorfex.readers.base.entry import (
+    Analysis,
+    Entry,
+    Feature,
+    Morph,
+)
 from polmorfex.source_modules.unisegments_metamorphosis.constants import (
     UNISEGMENTS_COLUMNS,
 )
-from polmorfex.source_modules.unisegments_metamorphosis.reader import (
-    UnisegmentsMetamorphosisReader,
+from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
+    unisegments_pos,
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
 
     from polmorfex.pipeline.types import Row
-    from polmorfex.readers import Entry
+
+
+def unisegments_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
+    """Read segmented entries from UniSegments pol-Metamorphosis."""
+    for line in lines_iter:
+        form, lemmas, upos, segmentation, *_ = line.split("\t")
+        group = tuple(lemmas.split("|"))
+        tags = unisegments_pos(upos, len(group))
+        for i, lemma in enumerate(group):
+            yield Entry(
+                form,
+                lemma,
+                tags[i],
+                segmentation=segmentation.replace(" ", ""),
+                inflection=(group, int(InflectionMeta.HAS_NON_BREV), "")
+                if i == 0
+                else None,
+            )
 
 
 def unisegments(row: Row) -> Iterator[Entry]:
@@ -29,7 +52,7 @@ def unisegments(row: Row) -> Iterator[Entry]:
         tabular(
             row,
             UNISEGMENTS_COLUMNS,
-            UnisegmentsMetamorphosisReader.parse_entries,
+            unisegments_entries,
         )
     )
     morphs = tuple(

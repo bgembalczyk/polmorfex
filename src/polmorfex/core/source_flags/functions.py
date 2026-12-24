@@ -1,15 +1,11 @@
 """Functions converting source bit masks to and from text."""
 
 import warnings
-from functools import cache
 from typing import TYPE_CHECKING
 
 from polmorfex.core.source_flags.constants import (
     DISABLED_BY_DEFAULT,
-    FULL_NAMES,
-    MASK_BY_NAME,
     PUBLIC_LICENSES,
-    SOURCES,
     SPECS_BY_ID,
 )
 from polmorfex.sources import (
@@ -23,23 +19,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-    from polmorfex.core.source_flags.enums import Capability
     from polmorfex.sources import SourceManifest
-
-
-def format_sources(mask: int) -> str:
-    """Format ``mask`` as the value of a ``sources`` column."""
-    return FULL_NAMES[mask]
-
-
-def mask_from_csv(sources: str) -> int:
-    """Pack a comma-separated source string into a bit mask."""
-    mask = 0
-    for token in sources.split(","):
-        source = MASK_BY_NAME.get(token.strip())
-        if source is not None:
-            mask |= source
-    return mask
 
 
 def load_public_manifest(path: Path) -> SourceManifest | None:
@@ -62,14 +42,6 @@ def public_source_ids(sources_dir: Path) -> frozenset[str]:
         if manifest is not None:
             found.add(manifest.source_id)
     return frozenset(found)
-
-
-@cache
-def sources_with(capability: Capability) -> frozenset[str]:
-    """Return the ids of the sources that have ``capability``."""
-    return frozenset(
-        spec.source_id for spec in SOURCES if capability in spec.capabilities
-    )
 
 
 def require_supported(source_ids: Iterable[str]) -> None:
