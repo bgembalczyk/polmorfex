@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceSet,
 )
@@ -214,10 +214,10 @@ def _iter_related_groups(
     current_row: int | None = None
     items: list[tuple[str, str, str]] = []
     for batch in read_tsv_batches_arrow(path, list(RELATED_COLUMNS)):
-        row_nums = cast("list[str]", batch.column("record_row").to_pylist())
-        words = cast("list[str]", batch.column("word").to_pylist())
-        tags_ids = cast("list[str]", batch.column("tags_id").to_pylist())
-        si_codes = cast("list[str]", batch.column("sense_index").to_pylist())
+        row_nums = str_column(batch, "record_row")
+        words = str_column(batch, "word")
+        tags_ids = str_column(batch, "tags_id")
+        si_codes = str_column(batch, "sense_index")
         for r_s, w_s, t_s, s_s in zip(
             row_nums, words, tags_ids, si_codes, strict=True
         ):
@@ -237,8 +237,8 @@ def _load_related_tags(path: Path) -> dict[str, object]:
     for batch in read_tsv_batches_arrow(
         path, list(RELATED_TAGS_SCHEMA_COLUMNS)
     ):
-        ids = cast("list[str]", batch.column("schema_id").to_pylist())
-        vals = cast("list[str]", batch.column("tags").to_pylist())
+        ids = str_column(batch, "schema_id")
+        vals = str_column(batch, "tags")
         for sid, val in zip(ids, vals, strict=True):
             lookup[sid] = json.loads(val)
     return lookup

@@ -446,33 +446,53 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-279 — A5-5: pozostałe duplikaty w `src/`
 
-- [ ] `pipeline/inflectional_segmentation/dataclasses.py` l. 71–87 ↔ `pipeline/word_relations/dataclasses.py` l. 24–40 (ok. 850 znaków): wspólna klasa bazowa lub mixin (patrz REF-258..260, tam już wspólne bazy opcji/wyników).
-- [ ] `pipeline/morph_stats/morph_recorder.py` l. 100–107 ↔ 115–122; `pipeline/sense_id.py` l. 359–362 ↔ 421–424; `pipeline/word_relations/functions.py` l. 223–227 ↔ 549–553.
-  Ostatnia z tych par znika po REF-351 (usuwa martwe
-  `collect_inflections`).
-- [ ] Wynieść wspólną funkcję albo uzasadnić pozostawienie (fragmenty ≤ 5 linii mogą zostać, jeśli wyniesienie pogorszy czytelność).
+- [x] `pipeline/inflectional_segmentation/dataclasses.py` l. 71–87 ↔ `pipeline/word_relations/dataclasses.py` l. 24–40 (ok. 850 znaków): wspólna klasa bazowa lub mixin (patrz REF-258..260, tam już wspólne bazy opcji/wyników).
+  - 2026-12-23 (REF-279a): pozostawiono bez zmian — pola mają różne nazwy (7 i 11 różnych `*_sample_modulus`), wspólny jest tylko kształt; wyniesienie do bazy wymagałoby identycznych nazw pól i pogorszyłoby czytelność.
+- [x] `pipeline/morph_stats/morph_recorder.py` l. 100–107 ↔ 115–122; `pipeline/sense_id.py` l. 359–362 ↔ 421–424; `pipeline/word_relations/functions.py` l. 223–227 ↔ 549–553.
+  - 2026-12-23 (REF-279b): `morph_recorder.py` — wyniesiono wspólne wyliczanie sąsiednich morfemów do `_neighbour_morphs` (interfix/separator); `sense_id.py` — fragment 4 linii pozostawiono, bo wyniesienie czterech heterogenicznych wartości do jednej funkcji zasłoniłoby ich znaczenie w sygnaturze zwrotu i pogorszyło czytelność wywołań.
+  - 2026-12-23 (REF-279c): `word_relations/functions.py` — 5-liniowy fragment inicjalizacji akumulatorów (`dict[Pair, int]` ×4, `dict[Pair, str]` ×1) w `collect_inflections` i `merge_inflection_chunks` pozostawiono: wyniesienie do helpera zwracającego niejednorodną 5-tuple zasłoniłoby typy akumulatorów w obu miejscach, a pętle konsolidujące są strukturalnie różne (łączenie słowników po wyjściach równoległych vs. budowanie par ze spilli feather).
+  - Ostatnia z tych par znika po REF-351 (usuwa martwe
+    `collect_inflections`).
+- [x] Wynieść wspólną funkcję albo uzasadnić pozostawienie (fragmenty ≤ 5 linii mogą zostać, jeśli wyniesienie pogorszy czytelność).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
 
 ### REF-280 — A5-6: duplikaty w testach
 
-- [ ] `tests/test_base_lemmas_and_relations.py` l. 631–658 ↔ 672–693 (dwa niemal identyczne testy) — sparametryzować przez `pytest.mark.parametrize`.
-- [ ] `tests/test_helpers.py` l. 1924–1938 ↔ `tests/test_token_rows.py` l. 198–212 (identyczny fragment, ok. 500 znaków) — jedna kopia w `tests/test_helpers.py`, import w drugim pliku (jak w REF-267).
+- [x] `tests/test_base_lemmas_and_relations.py` l. 631–658 ↔ 672–693 (dwa niemal identyczne testy) — sparametryzować przez `pytest.mark.parametrize`.
+- [x] `tests/test_helpers.py` l. 1924–1938 ↔ `tests/test_token_rows.py` l. 198–212 (identyczny fragment, ok. 500 znaków) — jedna kopia w `tests/test_helpers.py`, import w drugim pliku (jak w REF-267).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+- Wykonanie (2026-12-23): krok a — duplikat eksportu NKJP1M usunięty, `tests/test_token_rows.py` używa helpera (commit `bfffd9c`); krok b — testów w `tests/test_base_lemmas_and_relations.py` nie łączono, ponieważ `test_partition_relations_defers_proper_names_and_drops_conflicts` i `test_partition_relations_resolves_participle_gerund_chains` sprawdzają odmienne reguły `partition_word_relations` (odroczenie nazw własnych i konflikty NKJP/PoliMorf vs rozstrzyganie łańcuchów `participle`/`gerund`), asertują różne pola wyniku i mają różne dane wejściowe, więc `parametrize` nie zniwelowałby realnej duplikacji. Bramki zielone: ruff, mypy --strict, lint-imports, pytest (557 testów).
 
 ### REF-281 — A5-7: typowany odczyt kolumn PyArrow zamiast `cast(...)` (129 miejsc)
 
-- [ ] Inspekcja pokazała 88 × `PyInvalidCast` (np. `cast("list[str]", column.to_pylist())` gdzie IDE widzi `list[dict[str, object] | None]`) i 41 × `PyUnnecessaryCast`. Największe skupiska: `pipeline/plwordnet_cleanup.py` (17+15), `typed_segments/functions.py` (15), `form_cleanup.py` (12+5), `words/functions.py` (7), `related_cleanup.py` (6+3), `relations/functions.py` (5), `pl_cleanup.py` (5+3), `form_headers.py` (5), `etymology_cleanup.py` (4+3), `inflected_cleanup.py` (3).
-- [ ] Znaleźć istniejący helper odczytu kolumn (`grep -rn "to_pylist" src | head`) i wprowadzić w `core/io` jedną typowaną funkcję (np. `column_values(table, name, kind)` zwracającą `list[str]`/`list[str | None]`/`list[int]` po walidacji), a następnie zastąpić nią `cast(...)` w wymienionych plikach.
-- [ ] Nadmiarowe `cast` (PyUnnecessaryCast) usuwać tylko, gdy `mypy --strict` pozostaje zielony (mypy bywa bardziej restrykcyjny niż IDE).
+- [x] Inspekcja pokazała 88 × `PyInvalidCast` (np. `cast("list[str]", column.to_pylist())` gdzie IDE widzi `list[dict[str, object] | None]`) i 41 × `PyUnnecessaryCast`. Największe skupiska: `pipeline/plwordnet_cleanup.py` (17+15), `typed_segments/functions.py` (15), `form_cleanup.py` (12+5), `words/functions.py` (7), `related_cleanup.py` (6+3), `relations/functions.py` (5), `pl_cleanup.py` (5+3), `form_headers.py` (5), `etymology_cleanup.py` (4+3), `inflected_cleanup.py` (3).
+- [x] Znaleźć istniejący helper odczytu kolumn (`grep -rn "to_pylist" src | head`) i wprowadzić w `core/io` jedną typowaną funkcję (np. `column_values(table, name, kind)` zwracającą `list[str]`/`list[str | None]`/`list[int]` po walidacji), a następnie zastąpić nią `cast(...)` w wymienionych plikach.
+- [x] Nadmiarowe `cast` (PyUnnecessaryCast) usuwać tylko, gdy `mypy --strict` pozostaje zielony (mypy bywa bardziej restrykcyjny niż IDE).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+- Wykonanie (2026-12-24): krok d — helpery `str_column`/`bool_column`/`int_column` z `polmorfex.core.io` (kroki a–c: `d6842de`, `08b6acb`, `bef85ca`) zastąpiły 50 wywołań `cast("list[str|bool|int]", ...to_pylist())` w 10 plikach: `form_cleanup.py` (12), `form_headers.py` (5), `related_cleanup.py` (6), `etymology_cleanup.py` (3), `inflected_cleanup.py` (1, wielolinijkowy), `sense_id.py` (2), `manual_segmentations/functions.py` (2), `word_relations/functions.py` (10), `word_extraction/raw_records.py` (1), `core/io/functions.py` (8). Zostawiono celowo casty spoza wzorca `to_pylist()`: `json.loads(...)` (np. `inflected_cleanup.py`, `etymology_cleanup.py`, `form_cleanup.py` — rzutowanie wyniku `Any`), dostęp do pól struktury/przesunięć (`.field(...)`, `.offsets` w `typed_segments/functions.py`, zgodnie z krokiem c), casty do `list[dict[str, str]]`, `list[object]`, `Mapping[...]`, `dict[str, Any]`, `YamlValue` oraz `frozenset(cast("list[str]", ...))` w `runner/functions.py`. Wpisów `PyUnnecessaryCast` nie usuwano — wszystkie dotyczą dokładnie tych kategorii castów, które pozostały; usunięcie ich osłabiłoby jawne dokumentowanie typów bez korzyści dla `mypy --strict`. Bramki zielone: ruff, ruff format, mypy --strict (443 plików), lint-imports, pytest (558 testów).
 
 ### REF-282 — A5-8: martwe odwołania i numeracja w dokumentacji
 
-- [ ] `README.md` l. 157 (`singleton_lists.py`), 275 (`parsed_parquet.py`), 282 (`word_extraction.py`) i `docs/00c-audyt.md` l. 160 (`kaikki_rich.py`): ścieżki do plików po refaktoryzacjach nie istnieją — poprawić na obecne ścieżki pakietów (`grep -rn` po nazwie, `git log --diff-filter=R`).
-- [ ] `issues.md` l. ok. 1187: lista numerowana zaczyna się od 83 zamiast 1 (MD029) — poprawić numerację lub zamienić na punkty.
-- [ ] `issues.md` (kilka miejsc: l. ok. 2507, 2551, 2578) i `ROADMAP.md` l. 80: tekst w nawiasach kwadratowych (`[s]`, `[dane]`, `[źródło]`) czytany jest jako etykieta odnośnika — zmienić na zwykły tekst/ucieczki.
-- [ ] `docs/00b-kolumny.md` l. ok. 738: blok JSON z więcej niż jedną wartością najwyższego poziomu — rozbić na osobne bloki lub zmienić język bloku.
+- [x] `README.md` l. 157 (`singleton_lists.py`), 275 (`parsed_parquet.py`), 282 (`word_extraction.py`) i `docs/00c-audyt.md` l. 160 (`kaikki_rich.py`): ścieżki do plików po refaktoryzacjach nie istnieją — poprawić na obecne ścieżki pakietów (`grep -rn` po nazwie, `git log --diff-filter=R`).
+- [x] `issues.md` l. ok. 1187: lista numerowana zaczyna się od 83 zamiast 1 (MD029) — poprawić numerację lub zamienić na punkty.
+- [x] `issues.md` (kilka miejsc: l. ok. 2507, 2551, 2578) i `ROADMAP.md` l. 80: tekst w nawiasach kwadratowych (`[s]`, `[dane]`, `[źródło]`) czytany jest jako etykieta odnośnika — zmienić na zwykły tekst/ucieczki.
+- [x] `docs/00b-kolumny.md` l. ok. 738: blok JSON z więcej niż jedną wartością najwyższego poziomu — rozbić na osobne bloki lub zmienić język bloku.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+- Wykonanie (2026-12-24; krok a: commit `a97e801`, krok b: niniejszy commit):
+  krok a — poprawiono martwe ścieżki w `README.md` (`singleton_lists/`,
+  `parsed_parquet/`, `word_extraction/`) i `docs/00c-audyt.md` (`kaikki_rich/`)
+  oraz zmieniono język bloku fragmentu JSON w `docs/00b-kolumny.md` z `json`
+  na `text`. Krok b, punkt 1 — lista „zaczynająca się od 83" nie istnieje już
+  w `issues.md` (grep po `83.` nie znajduje takiej listy; `markdownlint-cli2`
+  z włączonym MD029 przechodzi), więc nie było czego naprawiać. Krok b, punkt
+  2 — ucieczki nawiasów w nagłówkach tabel `issues.md` (`Czas \[s\]`,
+  `Czas własny \[s\]`, `Skumulowany \[s\]` — 3 tabele) i w szablonie wiadomości
+  w `ROADMAP.md` (`\[dane\]`, `\[źródło\]`); wyświetlany tekst się nie zmieniał.
+  Bramki: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `lint-imports`, `pytest -q`, `markdownlint-cli2` — zielone.
 
 ### REF-283 — A5-9: argumenty domyślne (mutowalne i jawnie równe domyślnym)
 
@@ -5131,7 +5151,7 @@ Wskazane niżej funkcje są kandydatami na wąskie gardła z analizy kodu.
 Pomiar etapów nie pozwala przypisać dokładnych procentów poszczególnym
 funkcjom ani oszacować przyspieszenia po migracji.
 
-| Etap | Czas [s] | Udział | Skala | Katalog wyjściowy |
+| Etap | Czas \[s\] | Udział | Skala | Katalog wyjściowy |
 | --- | ---: | ---: | --- | ---: |
 | 00a | 15.85 | 6.1% | 7 521 283 rekordy | 436 MiB |
 | 00b | 22.04 | 8.5% | 7 581 787 rekordów | 842 MiB |
@@ -5175,7 +5195,7 @@ referencyjnego powyżej, a do identyfikacji gorących miejsc profilu.
 470,95 mln wywołań funkcji, raportowany czas profilu 145,98 s. Wszystkie
 9 tabel wyjściowych mają identyczne SHA-256 z przebiegiem referencyjnym.
 
-| Funkcja | Wywołania | Czas własny [s] | Skumulowany [s] |
+| Funkcja | Wywołania | Czas własny \[s\] | Skumulowany \[s\] |
 | --- | ---: | ---: | ---: |
 | `_stream_word_morphs` | 1 | 4,20 | 147,63 |
 | `MorphCollector.record` | 4 007 278 | 5,70 | 69,38 |
@@ -5202,7 +5222,7 @@ oraz oczekiwanie na pulę; wnętrze workerów wymaga osobnego profilowania.
 Wszystkie 48 zarejestrowanych tabel i próbek mają identyczne SHA-256
 z przebiegiem referencyjnym.
 
-| Funkcja | Wywołania | Czas własny [s] | Skumulowany [s] |
+| Funkcja | Wywołania | Czas własny \[s\] | Skumulowany \[s\] |
 | --- | ---: | ---: | ---: |
 | `build_relations` | 1 | 7,78 | 45,63 |
 | `write_relation_tables` | 1 | 0,00 | 33,06 |

@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceSet,
 )
@@ -221,8 +221,8 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str]]:
 def _iter_pl_etymology_texts(path: Path) -> Iterator[tuple[int, str]]:
     """Stream ``(record_row, text_json)`` from ``etymology.tsv``."""
     for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_COLUMNS)):
-        rows = cast("list[str]", batch.column("record_row").to_pylist())
-        texts = cast("list[str]", batch.column("text").to_pylist())
+        rows = str_column(batch, "record_row")
+        texts = str_column(batch, "text")
         for r_s, t_s in zip(rows, texts, strict=True):
             yield int(r_s), t_s
 
@@ -234,9 +234,9 @@ def _iter_pl_etymology_links(
     current_row: int | None = None
     items: list[list[str]] = []
     for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_LINK_COLUMNS)):
-        rows = cast("list[str]", batch.column("record_row").to_pylist())
-        displays = cast("list[str]", batch.column("display").to_pylist())
-        targets = cast("list[str]", batch.column("target").to_pylist())
+        rows = str_column(batch, "record_row")
+        displays = str_column(batch, "display")
+        targets = str_column(batch, "target")
         for r_s, d_s, t_s in zip(rows, displays, targets, strict=True):
             r_num = int(r_s)
             if current_row is not None and r_num != current_row:

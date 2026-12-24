@@ -734,7 +734,7 @@ przyjmuje, ale ich nie zapisuje.
 klucza, po jednej na każdy obiekt listy z 00a, w tej samej kolejności
 (`null`, gdy obiekt nie ma tego klucza). Na przykład z
 
-```json
+```text
 "forms": [{"form": "kota", "tags": ["genitive"], "source": "declension"},
           {"form": "kot"}]
 ```

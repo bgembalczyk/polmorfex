@@ -5,7 +5,12 @@ from contextlib import ExitStack
 from itertools import repeat
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import SampledTsvWriter, load_yaml, sample_path_of
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    load_yaml,
+    sample_path_of,
+    str_column,
+)
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
@@ -111,9 +116,9 @@ def batch_annotation_rows(
     """Yield annotation rows directly from an Arrow ``RecordBatch``."""
     names = set(batch.schema.names)
     n = batch.num_rows
-    forms = cast("list[str]", batch["form"].to_pylist())
+    forms = str_column(batch, "form")
     segmentations: Iterable[str] = (
-        cast("list[str]", batch["segmentation"].to_pylist())
+        str_column(batch, "segmentation")
         if "segmentation" in names
         else repeat("", n)
     )

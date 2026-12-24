@@ -4,6 +4,7 @@ import json
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
+import pyarrow as pa
 import pytest
 
 from polmorfex.core.constants import (
@@ -16,10 +17,13 @@ from polmorfex.core.io import (
     RUN_MANIFEST_FILENAME,
     SampledTsvWriter,
     TsvSampling,
+    bool_column,
+    int_column,
     load_lemma_masks,
     manifest_sha256,
     read_column_set,
     read_key_value_map,
+    str_column,
     write_tsv_summary,
 )
 from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
@@ -172,6 +176,22 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         TsvSampling(SourceFlag.SGJP),
     )
     assert plain["rows"] == EXPECTED_SAMPLE_ROWS
+
+
+def test_typed_column_readers() -> None:
+    """The typed column helpers read values from tables and batches."""
+    table = pa.table(
+        {"word": ["kot", "pies"], "flag": [True, False], "count": [1, 2]}
+    )
+    assert str_column(table, "word") == ["kot", "pies"]
+    assert bool_column(table, "flag") == [True, False]
+    assert int_column(table, "count") == [1, 2]
+    batch = pa.RecordBatch.from_pydict(
+        {"word": ["kot"], "flag": [True], "count": [7]}
+    )
+    assert str_column(batch, "word") == ["kot"]
+    assert bool_column(batch, "flag") == [True]
+    assert int_column(batch, "count") == [7]
 
 
 @pytest.mark.parametrize(

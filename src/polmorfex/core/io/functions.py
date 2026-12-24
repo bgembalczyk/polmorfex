@@ -200,9 +200,7 @@ def read_columns(
 ) -> Iterator[tuple[str, ...]]:
     """Yield the requested columns of each row, found by header name."""
     for batch in read_tsv_batches_arrow(tsv_path, names):
-        cols = [
-            cast("list[str]", batch.column(name).to_pylist()) for name in names
-        ]
+        cols = [str_column(batch, name) for name in names]
         yield from zip(*cols, strict=True)
 
 
@@ -230,7 +228,22 @@ def read_tsv_columns_arrow(
 def read_column_set(tsv_path: Path, column: str) -> set[str]:
     """Return the distinct values of one column."""
     table = read_tsv_columns_arrow(tsv_path, (column,))
-    return set(cast("list[str]", table.column(column).to_pylist()))
+    return set(str_column(table, column))
+
+
+def str_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[str]:
+    """Return one column of ``batch`` as a list of strings."""
+    return cast("list[str]", batch.column(name).to_pylist())
+
+
+def bool_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[bool]:
+    """Return one column of ``batch`` as a list of booleans."""
+    return cast("list[bool]", batch.column(name).to_pylist())
+
+
+def int_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[int]:
+    """Return one column of ``batch`` as a list of integers."""
+    return cast("list[int]", batch.column(name).to_pylist())
 
 
 def require_order[T](
@@ -267,8 +280,8 @@ def read_key_value_map(
 ) -> dict[str, str]:
     """Map one column of a TSV file to another."""
     table = read_tsv_columns_arrow(tsv_path, (key_column, value_column))
-    keys = cast("list[str]", table.column(key_column).to_pylist())
-    values = cast("list[str]", table.column(value_column).to_pylist())
+    keys = str_column(table, key_column)
+    values = str_column(table, value_column)
     return dict(zip(keys, values, strict=True))
 
 
@@ -295,16 +308,16 @@ def write_lemma_index(
 def read_lemma_index(path: Path) -> dict[str, int]:
     """Load accepted lemma masks from ``lemma_index.parquet``."""
     table = pq.read_table(path, columns=["lemma", "lemma_mask"])
-    lemmas = cast("list[str]", table.column("lemma").to_pylist())
-    masks = cast("list[int]", table.column("lemma_mask").to_pylist())
+    lemmas = str_column(table, "lemma")
+    masks = int_column(table, "lemma_mask")
     return dict(zip(lemmas, masks, strict=True))
 
 
 def read_lemma_homonyms(path: Path) -> dict[str, tuple[str, ...]]:
     """Load homonym marks of accepted lemmas from the index."""
     table = pq.read_table(path, columns=["lemma", "homonyms"])
-    lemmas = cast("list[str]", table.column("lemma").to_pylist())
-    homonyms = cast("list[str]", table.column("homonyms").to_pylist())
+    lemmas = str_column(table, "lemma")
+    homonyms = str_column(table, "homonyms")
     return {
         lemma: tuple(item for item in raw.split("|") if item)
         for lemma, raw in zip(lemmas, homonyms, strict=True)

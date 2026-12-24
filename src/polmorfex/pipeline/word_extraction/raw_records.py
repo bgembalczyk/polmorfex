@@ -8,6 +8,7 @@ from polmorfex.core.io import (
     json_text,
     read_tsv_batches_arrow,
     read_tsv_header,
+    str_column,
     unescape,
 )
 from polmorfex.pipeline.constants import TOKEN_RECORD_COLUMN
@@ -262,10 +263,7 @@ def read_tsv_records(
     mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     position = 0
     for batch in read_tsv_batches_arrow(path, header):
-        columns = [
-            cast("list[str]", batch.column(name).to_pylist())
-            for name in header
-        ]
+        columns = [str_column(batch, name) for name in header]
         for values in zip(*columns, strict=True):
             position += 1
             raw_cells = dict(zip(header, values, strict=True))

@@ -3,9 +3,9 @@
 import json
 import re
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import json_text
+from polmorfex.core.io import json_text, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
@@ -490,12 +490,10 @@ def key_values_from_batch(
 ) -> list[str]:
     """Read or rejoin logical key values from one PyArrow batch."""
     if not key_meta:
-        return cast("list[str]", batch.column(key_col).to_pylist())
+        return str_column(batch, key_col)
     part_cols = [str(col) for col in key_meta["columns"]]
     separator = str(key_meta.get("separator", SENSE_ID_SEPARATOR))
-    columns = [
-        cast("list[str]", batch.column(col).to_pylist()) for col in part_cols
-    ]
+    columns = [str_column(batch, col) for col in part_cols]
     return [
         _join_json_parts(parts, separator)
         for parts in zip(*columns, strict=True)

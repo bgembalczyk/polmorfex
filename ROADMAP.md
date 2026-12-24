@@ -77,7 +77,7 @@ Przed publikacją czegokolwiek na ich podstawie trzeba uzyskać zgodę.
 > Dzień dobry,
 >
 > pracuję nad projektem o budowie i słowotwórstwie polskich wyrazów i chcę
-> zapytać, czy można otrzymać [dane] z [źródło].
+> zapytać, czy można otrzymać \[dane\] z \[źródło\].
 >
 > Proszę też o informację, na jakich warunkach można z nich korzystać: czy do
 > analiz lokalnych, czy można publikować wyniki (np. listy wyrazów z podziałem

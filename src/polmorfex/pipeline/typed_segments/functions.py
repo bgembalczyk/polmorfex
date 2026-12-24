@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, cast
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from polmorfex.core.io import bool_column, int_column, str_column
 from polmorfex.pipeline.morph_stats import MorphPiece
 from polmorfex.pipeline.typed_segments.constants import (
     BATCH_SIZE,
@@ -28,23 +29,17 @@ def iter_row_groups(
         for batch in table.iter_batches(
             BATCH_SIZE, row_groups=row_groups, use_threads=False
         ):
-            words = cast("list[str]", batch.column("word").to_pylist())
-            lemmas = cast("list[str]", batch.column("base_lemma").to_pylist())
-            sources = cast(
-                "list[str]", batch.column("analysis_source").to_pylist()
-            )
-            citations = cast(
-                "list[bool]", batch.column("is_citation").to_pylist()
-            )
-            propers = cast("list[bool]", batch.column("proper").to_pylist())
-            poses = cast("list[str]", batch.column("pos").to_pylist())
-            masks = cast("list[int]", batch.column("source_mask").to_pylist())
-            freqs = cast("list[int]", batch.column("nkjp1m_freq").to_pylist())
-            tags = cast("list[str]", batch.column("tags").to_pylist())
-            zeros = cast("list[bool]", batch.column("zero_ending").to_pylist())
-            prefixes = cast(
-                "list[bool]", batch.column("has_infl_prefix").to_pylist()
-            )
+            words = str_column(batch, "word")
+            lemmas = str_column(batch, "base_lemma")
+            sources = str_column(batch, "analysis_source")
+            citations = bool_column(batch, "is_citation")
+            propers = bool_column(batch, "proper")
+            poses = str_column(batch, "pos")
+            masks = int_column(batch, "source_mask")
+            freqs = int_column(batch, "nkjp1m_freq")
+            tags = str_column(batch, "tags")
+            zeros = bool_column(batch, "zero_ending")
+            prefixes = bool_column(batch, "has_infl_prefix")
             seg_array = cast(
                 "pa.ListArray[pa.Scalar[pa.DataType]]",
                 batch.column("segments"),
