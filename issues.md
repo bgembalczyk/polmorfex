@@ -3808,6 +3808,37 @@ Polecenie użytkownika 2026-12-24.
   `source_modules/test_obserwatorium_uw.py`; każdy nowy moduł ma się
   importować osobno w świeżym interpreterze.
 
+### REF-387 — `obserwatorium_uw/__init__.py` tylko z importem i eksportem
+
+Polecenie użytkownika 2026-12-24.
+
+Plik ma 231 linii, w tym 16 wywołań `register(...)` wykonywanych przy
+imporcie pakietu.
+
+- [ ] Przenieść wszystkie rejestracje, z ich danymi i potrzebnymi
+  importami, do nowego
+  `source_modules/obserwatorium_uw/registrations.py`. Zachować
+  kolejność wywołań i ich argumenty.
+- [ ] W `__init__.py` zostawić tylko docstring, import i eksport:
+
+  ```python
+  from polmorfex.source_modules.obserwatorium_uw import registrations
+
+  __all__ = ["registrations"]
+  ```
+
+- Rejestracja musi nadal następować przy imporcie pakietu, bo
+  `source_modules/__init__.py` importuje tylko pakiety. Bez funkcji
+  `register()` wywoływanej z `__init__.py`.
+- Nikt nie importuje nazw wprost z pakietu, więc inne importy zostają.
+- Powiązane: REF-386 (podział `fetcher.py`; importy rejestracji działają
+  po nim bez zmian). Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_modules.py`,
+  `test_source_registry.py`
+  i `source_modules/test_obserwatorium_uw.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
