@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 
 
 def source_names(mask: int) -> list[str]:
-    """Return ids of the sources set in ``mask``, in bit order."""
+    """Return ids of the sources set in ``mask``, in the bit order."""
     return [source.source_id for source in ALL_SOURCES if mask & source]
 
 

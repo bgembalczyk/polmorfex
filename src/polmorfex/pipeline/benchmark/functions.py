@@ -78,7 +78,7 @@ def process_cpu_seconds() -> float:
 
 
 def run_benchmark(options: BenchmarkOptions | None = None) -> BenchmarkReport:
-    """Run each stage in ``start..end`` and collect runtime metrics."""
+    """Run each stage from ``start`` to ``end``, collecting metrics."""
     opts = options if options is not None else BenchmarkOptions()
     start_idx = STAGES.index(opts.start)
     end_idx = STAGES.index(opts.end)
