@@ -21,6 +21,7 @@ from polmorfex.pipeline.ccpl_cleanup import (
     CcplTokenContext,
     ccpl_sentence_contexts,
 )
+from polmorfex.pipeline.conditional_defaults import conditional_defaults_for
 from polmorfex.pipeline.constants import TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_CLEANUP_SOURCES,
@@ -385,6 +386,7 @@ def export_table(
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
         dictionary_specs=dictionary_specs,
+        conditional_defaults=conditional_defaults_for(source, active_columns),
         split_ids=split_ids,
         splits=splits,
         public=public,

@@ -3,7 +3,15 @@
 from functools import partial
 
 from polmorfex.core.constants import MORFEUSZ_COLUMNS
+from polmorfex.pipeline.conditional_defaults import (
+    CONDITIONAL_DEFAULTS,
+    ConditionalDefault,
+)
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
+from polmorfex.pipeline.form_cleanup import (
+    DICTIONARY_COLUMNS,
+    DictionaryColumnSpec,
+)
 from polmorfex.pipeline.normalized_words.adapters import morfeusz
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
@@ -18,6 +26,7 @@ from polmorfex.pipeline.sense_id import (
     SGJP_LEMMA_SEPARATOR,
     SplitIdSpec,
 )
+from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
@@ -49,6 +58,34 @@ READERS_BY_ID.register(
 )
 
 TABULAR_RULES.register("sgjp", TabularRules(morfeusz=True))
+
+CONSTANT_COLUMNS.register("sgjp", {"dataset": "sgjp"})
+
+DICTIONARY_COLUMNS.register(
+    "sgjp",
+    (
+        DictionaryColumnSpec(
+            column="tag",
+            table_name="tags_schemas",
+            key_column="tag_id",
+            value_column="tag",
+            plain_text=True,
+        ),
+    ),
+)
+
+# Only nouns have a name category; pronouns such as ``kto`` have none.
+CONDITIONAL_DEFAULTS.register(
+    "sgjp",
+    (
+        ConditionalDefault(
+            column="name_category",
+            from_column="tag",
+            classes=("subst", "depr"),
+            default="nazwa_pospolita",
+        ),
+    ),
+)
 
 EXTRA_SPLIT_IDS.register(
     "sgjp",

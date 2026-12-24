@@ -1,7 +1,7 @@
 """Tests of the sgjp source package."""
 
 import json
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -80,10 +80,10 @@ def test_sgjp_lemma_split_round_trip_and_errors(tmp_path: Path) -> None:
         (out / "sgjp" / "records.tsv").read_text(encoding="utf-8").splitlines()
     )
     assert lines == [
-        "form\tlemma\thomonym\ttag\tdataset",
-        "kota\tkot\t\tsubst\tsgjp",
-        "Abakanowicza\tAbakanowicz\tSm1\tsubst\tsgjp",
-        "zrobi\tzrobić\tVp~sę\tfin\tsgjp",
+        "form\tlemma\thomonym\ttag",
+        "kota\tkot\t\t1",
+        "Abakanowicza\tAbakanowicz\tSm1\t1",
+        "zrobi\tzrobić\tVp~sę\t2",
     ]
     out_summary = load_yaml_mapping(
         (out / "SUMMARY.yaml").read_text(encoding="utf-8")
@@ -95,6 +95,8 @@ def test_sgjp_lemma_split_round_trip_and_errors(tmp_path: Path) -> None:
         "Abakanowicz:Sm1",
         "zrobić:Vp~sę",
     ]
+    assert [r.cells["tag"] for r in restored] == ["subst", "subst", "fin"]
+    assert all(r.cells["dataset"] == "sgjp" for r in restored)
     assert all("homonym" not in r.cells for r in restored)
 
     specs = split_id_columns_for("sgjp", ["form", "lemma"])
@@ -103,3 +105,140 @@ def test_sgjp_lemma_split_round_trip_and_errors(tmp_path: Path) -> None:
             expand_row_values(
                 ["form", "lemma"], {"form": "x", "lemma": bad}, specs
             )
+
+
+COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier", "dataset")
+
+
+def cells_of(line: str) -> dict[str, str]:
+    """Return the cells of ``form lemma tag [category [qualifier]]``."""
+    values = [*line.split(), "", ""][: len(COLUMNS) - 1]
+    values = ["" if value == "_" else value for value in values]
+    return dict(zip(COLUMNS, (*values, "sgjp"), strict=True))
+
+
+def export_sgjp(tmp_path: Path, lines: list[str]) -> Path:
+    """Export the rows of ``lines`` in Stage 00b and return its root."""
+    sources = tmp_path / "sources"
+    write_manifest(sources / "lexical" / "sgjp", ["sgjp.tab"], "git")
+    raw = tmp_path / "raw"
+    (raw / "sgjp").mkdir(parents=True)
+    (raw / "sgjp" / "records.jsonl").write_text(
+        "".join(
+            json.dumps(cells_of(line), ensure_ascii=False) + "\n"
+            for line in lines
+        ),
+        encoding="utf-8",
+    )
+    table = {
+        "path": "sgjp/records.jsonl",
+        "columns": list(COLUMNS),
+        "json_columns": [],
+    }
+    (raw / "SUMMARY.yaml").write_text(
+        dump_yaml({"tables": {"sgjp": {"sgjp.tab": {"records": table}}}}),
+        encoding="utf-8",
+    )
+    out = tmp_path / "words"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=raw,
+            sources_dir=sources,
+            output_dir=out,
+            sources=("sgjp",),
+        )
+    )
+    return out
+
+
+def table_summary(out: Path) -> dict[str, Any]:
+    """Return the summary of the exported records table."""
+    summary = load_yaml_mapping(
+        (out / "SUMMARY.yaml").read_text(encoding="utf-8")
+    )
+    table: dict[str, Any] = summary["tables"]["sgjp"]["sgjp.tab"]["records"]
+    return table
+
+
+def stored_rows(out: Path, table: str = "records") -> list[list[str]]:
+    """Return the physical rows of a table without its header."""
+    text = (out / "sgjp" / f"{table}.tsv").read_text(encoding="utf-8")
+    return [line.split("\t") for line in text.splitlines()[1:]]
+
+
+def restored_rows(out: Path) -> list[dict[str, str]]:
+    """Return the rows Stage 00c sees."""
+    files = {"sgjp.tab": {"records": table_summary(out)}}
+    return [
+        record.cells
+        for record in RawSource(out, "sgjp", files).records("records")
+    ]
+
+
+def assert_round_trip(out: Path, lines: list[str]) -> None:
+    """Check that reading gives the rows of ``lines``, in any order."""
+
+    def ordered(rows: list[dict[str, str]]) -> list[list[str]]:
+        """Return the sorted cells of ``rows``."""
+        return sorted([row[name] for name in COLUMNS] for row in rows)
+
+    expected = [cells_of(line) for line in lines]
+    assert ordered(restored_rows(out)) == ordered(expected)
+
+
+def test_sgjp_tags_and_default_category(tmp_path: Path) -> None:
+    """Tags are plain text IDs and the usual category is left out."""
+    lines = [
+        "kot kot:Sm2 subst:sg:nom:m2 nazwa_pospolita",
+        "kota kot:Sm2 subst:sg:gen.acc:m2 nazwa_pospolita",
+        "koty kot:Sm2 depr:pl:nom:m2 nazwa_pospolita",
+        "Abel Abel:Sm1 subst:sg:nom:m1 imię",
+        "Abel Abel:Sm1~a subst:sg:nom:m1 nazwisko",
+        "Bór Bór subst:sg:nom:m3 nazwa_geograficzna|nazwisko",
+        "kto kto subst:sg:nom:m1",
+        "ale ale conj _ daw.",
+    ]
+    out = export_sgjp(tmp_path, lines)
+    summary = table_summary(out)
+    assert summary["constant_columns"] == {"dataset": "sgjp"}
+    tags = summary["dictionary_columns"]["tag"]
+    assert tags["path"] == "sgjp/tags_schemas.tsv"
+    assert tags["json_columns"] == []
+    assert stored_rows(out, "tags_schemas")[0] == ["1", "subst:sg:nom:m2"]
+    assert summary["conditional_defaults"] == {
+        "name_category": {
+            "from_column": "tag",
+            "separator": ":",
+            "classes": ["subst", "depr"],
+            "default": "nazwa_pospolita",
+            "missing": "-",
+        }
+    }
+    position = summary["columns"].index("name_category")
+    assert [row[position] for row in stored_rows(out)] == [
+        "",
+        "",
+        "",
+        "imię",
+        "nazwisko",
+        "nazwa_geograficzna|nazwisko",
+        "-",
+        "",
+    ]
+    assert_round_trip(out, lines)
+
+
+@pytest.mark.parametrize(
+    ("line", "message"),
+    [
+        ("kot kot subst:sg:nom:m2 -", "reserved"),
+        ("ale ale conj -", "reserved"),
+        ("ale ale conj nazwa_pospolita", "Unexpected 'name_category'"),
+    ],
+)
+def test_sgjp_rejects_ambiguous_category(
+    tmp_path: Path, line: str, message: str
+) -> None:
+    """A category that could not be read back stops the export."""
+    with pytest.raises(ValueError, match=message):
+        export_sgjp(tmp_path, [line])

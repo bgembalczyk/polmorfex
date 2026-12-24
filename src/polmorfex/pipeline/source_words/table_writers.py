@@ -16,6 +16,11 @@ from polmorfex.pipeline.ccpl_cleanup import (
     CcplTokenContext,
     ccpl_deferral_hit,
 )
+from polmorfex.pipeline.conditional_defaults import (
+    CONDITIONAL_DEFAULTS_KEY,
+    ConditionalDefault,
+    encode_defaults,
+)
 from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
     DEFERRED_LINK_COLUMNS,
@@ -412,7 +417,7 @@ def dictionary_summary(
     val_col = spec.dict_value_column
     entry = writer.summary(root)
     entry["columns"] = [spec.key_column, val_col]
-    entry["json_columns"] = [val_col]
+    entry["json_columns"] = [] if spec.plain_text else [val_col]
     entry["key_column"] = spec.key_column
     entry["value_column"] = val_col
     if spec.element_wise:
@@ -581,6 +586,7 @@ class TableWriters:
     deduplicate_rows: bool
     companions: tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
+    conditional_defaults: tuple[ConditionalDefault, ...]
     split_ids: dict[str, SplitIdSpec]
     splits: dict[str, TableSplit]
     public: bool
@@ -1380,7 +1386,8 @@ class TableWriters:
     def _compact_scalars(
         self, row: dict[str, str], part_cols: set[str]
     ) -> None:
-        """Compact boolean flags and unquote scalar JSON strings."""
+        """Compact boolean flags, JSON strings, and default values."""
+        encode_defaults(self.conditional_defaults, row)
         for col in self.compact_bools:
             if col not in part_cols:
                 continue
@@ -3202,6 +3209,11 @@ class TableWriters:
         }
         if part_dedup:
             summary[DEDUPLICATED_LISTS_KEY] = part_dedup
+        if self.conditional_defaults:
+            summary[CONDITIONAL_DEFAULTS_KEY] = {
+                rule.column: rule.metadata()
+                for rule in self.conditional_defaults
+            }
         part_dicts = {
             spec.column: dictionary_summary(
                 self.root,

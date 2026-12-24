@@ -11,6 +11,10 @@ from polmorfex.core.io import (
     str_column,
     unescape,
 )
+from polmorfex.pipeline.conditional_defaults import (
+    CONDITIONAL_DEFAULTS_KEY,
+    load_conditional_defaults,
+)
 from polmorfex.pipeline.constants import TOKEN_RECORD_COLUMN
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINKS_KEY,
@@ -369,14 +373,28 @@ def read_tsv_records(
             )
 
 
+def _restore_defaults(
+    records: Iterator[Record], summary: dict[str, Any]
+) -> Iterator[Record]:
+    """Put the left out default values back into the records."""
+    rules = load_conditional_defaults(summary)
+    for record in records:
+        for rule in rules:
+            rule.restore_into(record.cells)
+        yield record
+
+
 def read_raw_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
     """Read the rows of a Stage 00a or 00b table as records."""
     if path.suffix == ".jsonl":
         yield from read_jsonl_records(path, file, table, summary)
-    else:
-        yield from read_tsv_records(path, file, table, summary)
+        return
+    records = read_tsv_records(path, file, table, summary)
+    if CONDITIONAL_DEFAULTS_KEY in summary:
+        records = _restore_defaults(records, summary)
+    yield from records
 
 
 def native_columns(summary: dict[str, Any]) -> list[str]:
