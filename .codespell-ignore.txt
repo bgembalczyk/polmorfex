@@ -4,3 +4,4 @@ nowe
 tekst
 useg
 pres
+foto

@@ -16,6 +16,7 @@ extend-ignore-re = ["spdx: CC-[A-Za-z0-9.-]+"]
 
 [default.extend-words]
 Nowe = "Nowe"
+foto = "foto"
 ges = "ges"
 inh = "inh"
 tekst = "tekst"

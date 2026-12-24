@@ -1,0 +1,17 @@
+record_row	item	value	defer_reason	defer_columns	sources
+35	1	pierwszy człon wyrazów złożonych oznaczających jednostki miary trylion (10-18) razy mniejsze od podstawowych	lost_exponent	meaning_pl	wiktionary_prefixes
+35	2	wikipedia atto	template_residue	meaning_pl	wiktionary_prefixes
+37		(1.1,3) gr αὐτός (autós) → sam niem Auto z franc Auto jako skrót z franc Automobil	merged_etymologies	etymology_pl	wiktionary_prefixes
+67		pol cybernetyka < gr κυβερνητικός → dobrze sterujący, pilotujący < gr κυβερνάω → sterować łódź pol cyberprzestrzeń, wtórnie od pol cybernetyka	merged_etymologies	etymology_pl	wiktionary_prefixes
+122		gr φωτο- < gr φῶς, φωτός → światło skr od pol fotografia	merged_etymologies	etymology_pl	wiktionary_prefixes
+147	1	heksamtr	misspelled_example	examples	wiktionary_prefixes
+148	2	wikipedia hekto	template_residue	meaning_pl	wiktionary_prefixes
+165		gr ὁμο- < gr ὁμός pol homoseksualizm	merged_etymologies	etymology_pl	wiktionary_prefixes
+177	2	wikipedia kilo	template_residue	meaning_pl	wiktionary_prefixes
+192	1	fiz przedrostek układu SI oznaczający 106	lost_exponent	meaning_pl	wiktionary_prefixes
+192	2	inform przedrostek oznaczający 220	lost_exponent	meaning_pl	wiktionary_prefixes
+249		gr πολύς → liczny pol polimer < gr πολύς	merged_etymologies	etymology_pl	wiktionary_prefixes
+310	4	szokować	example_without_affix	examples	wiktionary_prefixes
+310	6	sypać	example_without_affix	examples	wiktionary_prefixes
+313	1	fiz pierwszy człon wyrazów złożonych oznaczających jednostki miary 1021 razy większe od podstawowych	lost_exponent	meaning_pl	wiktionary_prefixes
+313	2	wikipedia zetta	template_residue	meaning_pl	wiktionary_prefixes

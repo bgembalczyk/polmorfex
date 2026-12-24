@@ -186,21 +186,39 @@ z 00a nie zachowano.
 
 ### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 317 wierszy)
 
-Przedrostki wyciągnięte z angielskiego i polskiego Wikisłownika. Znak `-`
-oznacza pustą wartość. Numery wersji stron (`revid_en`, `revid_pl`) nie
-są zachowane.
+Przedrostki wyciągnięte z angielskiego i polskiego Wikisłownika. Brak
+wartości to pusta komórka (w pliku źródłowym `-`). Numery wersji stron
+(`revid_en`, `revid_pl`) nie są zachowane, a stała kolumna `dataset`
+(`wiktionary_prefixes`) jest zapisana tylko w `SUMMARY.yaml`.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `prefix` | tekst | Przedrostek, np. `a`, `aero`, `afro`. |
-| `variants` | tekst | Warianty przedrostka (`-` w ok. 91%). |
+| `variants` | tekst | Warianty przedrostka (puste w ok. 91%). |
 | `meaning_en` | tekst | Znaczenie z angielskiego Wikisłownika. |
-| `meaning_pl` | tekst | Znaczenie z polskiego Wikisłownika (`-` w ok. 59%). |
+| `meaning_pl` | tekst | Znaczenia z polskiego Wikisłownika, rozdzielone średnikiem i spacją (puste w ok. 60%). |
 | `source_languages` | tekst | Kody języków pochodzenia według angielskiego Wikisłownika, np. `grc`, `la`, `zlw-opl`. |
-| `etymology_pl` | tekst | Etymologia z polskiego Wikisłownika (`-` w ok. 70%). |
+| `etymology_pl` | tekst | Etymologia z polskiego Wikisłownika (puste w ok. 71%). |
 | `examples` | tekst | Słowa z przykładów użycia, rozdzielone przecinkami. |
 | `sources` | tekst | Skąd pochodzi wpis: `en`, `pl` lub `en,pl`. |
-| `dataset` | tekst | `wiktionary_prefixes`. |
+
+Szesnaście wartości zepsutych przez import z Wikisłownika lub błędnych
+trafia do `deferred/wiktionary_prefixes/records_items.tsv` (z próbką
+`sample_records_items.tsv`); nic nie jest poprawiane, a wiersz zostaje.
+Kolumny: `record_row` (wiersz w `records.tsv`), `item` (pozycja elementu
+od 1; pusta, gdy odłożono całą komórkę), `value`, `defer_reason`,
+`defer_columns` (nazwa kolumny). Wstawienie elementów na ich pozycje
+odtwarza tabelę sprzed odłożenia. Lista wartości jest jawna
+(`source_modules/wiktionary_prefixes/broken_items.py`); gdy przedrostek
+jest w danych, a wartości brakuje, eksport kończy się błędem.
+
+| `defer_reason` | Liczba | Co odłożono |
+| --- | --- | --- |
+| `lost_exponent` | 4 | znaczenia ze zgubioną potęgą (`106` zamiast 10⁶) |
+| `template_residue` | 4 | resztki szablonu Wikipedii (`wikipedia kilo`) |
+| `merged_etymologies` | 5 | całe etymologie sklejone z kilku znaczeń |
+| `example_without_affix` | 2 | `szokować` i `sypać` przy przedrostku `z` |
+| `misspelled_example` | 1 | `heksamtr` przy przedrostku `heksa` |
 
 ### wiktionary_suffixes (`wiktionary_suffixes/records.tsv`, 3 461 wierszy)
 
