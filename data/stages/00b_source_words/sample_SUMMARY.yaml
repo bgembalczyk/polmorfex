@@ -812,55 +812,75 @@ tables:
     - tag_id
     - tags
     - sources
-  obserwatorium_uw/sample_html_fields.tsv:
-    path: obserwatorium_uw/sample_html_fields.tsv
+  obserwatorium_uw/sample_attested_forms.tsv:
+    path: obserwatorium_uw/sample_attested_forms.tsv
     storage: git
     rows: 0
-    bytes: 30
+    bytes: 45
     columns:
     - record_row
-    - field
-    - html
+    - origin
+    - example_index
+    - form
+    - sources
+  obserwatorium_uw/sample_examples.tsv:
+    path: obserwatorium_uw/sample_examples.tsv
+    storage: git
+    rows: 0
+    bytes: 49
+    columns:
+    - record_row
+    - example_index
+    - text
+    - source_url
     - sources
   obserwatorium_uw/sample_records.tsv:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 387
+    bytes: 307
     columns:
-    - fields.Odsyłacze.text
     - fields.Informacje dodatkowe.text
     - fields.Informacja o pochodzeniu jednostki.text
     - fields.Informacje pozajęzykowe.text
     - fields.Informacja o rodzimości/obcości jednostki.text
     - fields.Informacja słowotwórcza.text
     - headword
+    - homonym
     - senses.fields.Definicja.text
-    - senses.fields.Przykłady użycia.text
-    - senses.fields.Odsyłacze.text
-    - senses.fields.Warianty.text
     - tags.label
+    - registered_year
+    - developed_year
     - sources
   obserwatorium_uw/sample_redirects.tsv:
     path: obserwatorium_uw/sample_redirects.tsv
     storage: git
     rows: 0
-    bytes: 84
+    bytes: 113
     columns:
     - headword
-    - fields.Odsyłacze.text
-    - fields.Informacje dodatkowe.text
+    - homonym
+    - target
+    - target_homonym
+    - target_sense
+    - label
+    - note
     - tags.label
+    - registered_year
+    - developed_year
     - sources
-  obserwatorium_uw/sample_redirects_html_fields.tsv:
-    path: obserwatorium_uw/sample_redirects_html_fields.tsv
+  obserwatorium_uw/sample_references.tsv:
+    path: obserwatorium_uw/sample_references.tsv
     storage: git
     rows: 0
-    bytes: 30
+    bytes: 66
     columns:
     - record_row
-    - field
-    - html
+    - level
+    - target
+    - target_homonym
+    - target_sense
+    - label
     - sources
   obserwatorium_uw/sample_tags_labels.tsv:
     path: obserwatorium_uw/sample_tags_labels.tsv
@@ -870,6 +890,15 @@ tables:
     columns:
     - label_id
     - label
+    - sources
+  obserwatorium_uw/sample_variants.tsv:
+    path: obserwatorium_uw/sample_variants.tsv
+    storage: git
+    rows: 0
+    bytes: 27
+    columns:
+    - record_row
+    - variant
     - sources
   plwordnet/sample_lexical_entries.tsv:
     path: plwordnet/sample_lexical_entries.tsv

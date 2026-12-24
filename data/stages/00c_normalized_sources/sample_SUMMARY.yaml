@@ -124,7 +124,7 @@ tables:
     path: obserwatorium_uw/sample_entries.tsv
     storage: git
     rows: 0
-    bytes: 144
+    bytes: 152
     columns:
     - form
     - lemma
@@ -132,6 +132,7 @@ tables:
     - token
     - origin
     - links
+    - homonym
     - analyses
     - senses
     - etymology
