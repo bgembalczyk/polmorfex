@@ -8,13 +8,13 @@ stats:
     nkjp1m: 1215875
     obserwatorium_uw: 1888
     plwordnet: 425515
-    polimorf: 8505685
+    polimorf: 7401844
     polish_wfn: 262887
     sgjp: 7458563
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18615417
+  total_records: 17511576
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 149184
@@ -981,18 +981,36 @@ tables:
     - part_of_speech
     - definition
     - sources
+  polimorf/sample_lexemes.tsv:
+    path: polimorf/sample_lexemes.tsv
+    storage: git
+    rows: 100
+    bytes: 3347
+    columns:
+    - lexeme_id
+    - lemma
+    - name_category
+    - qualifier
+    - sources
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
-    rows: 514
-    bytes: 33021
+    rows: 464
+    bytes: 15157
     columns:
     - form
-    - lemma
+    - lexeme_id
     - tag
-    - name_category
-    - qualifier
-    - dataset
+    - sources
+  polimorf/sample_tags_schemas.tsv:
+    path: polimorf/sample_tags_schemas.tsv
+    storage: git
+    rows: 607
+    bytes: 23700
+    columns:
+    - tag_id
+    - tag
+    - sources
   polish_wfn/sample_records.tsv:
     path: polish_wfn/sample_records.tsv
     storage: git

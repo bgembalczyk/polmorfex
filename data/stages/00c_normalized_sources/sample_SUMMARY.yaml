@@ -8,13 +8,13 @@ stats:
     nkjp1m: 1215875
     obserwatorium_uw: 1888
     plwordnet: 807314
-    polimorf: 8505685
+    polimorf: 8273601
     polish_wfn: 262887
     sgjp: 7458563
     unisegments_metamorphosis: 181
     wiktionary_prefixes: 973
     wiktionary_suffixes: 4540
-  total_records: 20389187
+  total_records: 20157103
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -168,8 +168,8 @@ tables:
   polimorf/sample_entries.tsv:
     path: polimorf/sample_entries.tsv
     storage: git
-    rows: 514
-    bytes: 79713
+    rows: 501
+    bytes: 77851
     columns:
     - form
     - lemma

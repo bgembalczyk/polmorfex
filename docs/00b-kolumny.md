@@ -4,9 +4,9 @@ Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-20
 (14 źródeł, 15 tabel). Etap 00b nie interpretuje danych: każda tabela jest
 kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej kolejności
 (wyjątki: `ccpl` i `nkjp1m` mają wiersz na token).
-Tabele 11 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
+Tabele 12 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
 (`kaikki_enwiktionary`, `kaikki_plwiktionary`, `nkjp1m`,
-`obserwatorium_uw`, `polish_wfn`, `wiktionary_prefixes`,
+`obserwatorium_uw`, `polimorf`, `polish_wfn`, `wiktionary_prefixes`,
 `wiktionary_suffixes`), z kluczami JSON jako kolumnami (`kaikki_*`,
 `obserwatorium_uw`), z cechami we własnych kolumnach
 (`unisegments_metamorphosis`) albo z rozbitym
@@ -19,7 +19,8 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 - **Numer rekordu.** Tabela nie ma kolumny z numerem rekordu: wiersz
   *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
   kolejności. Tabele ze zmienionymi kolumnami mają tę samą liczbę wierszy w tej
-  samej kolejności. Wyjątkiem są `ccpl` i `nkjp1m`: mają wiersz na
+  samej kolejności. Wyjątkiem jest `polimorf` (bez duplikatów i wierszy
+  `:neg`, zob. niżej) oraz `ccpl` i `nkjp1m`: mają wiersz na
   token, więc ta reguła dla nich nie obowiązuje (zob. następny punkt).
 - **Wiersze tokenów (`ccpl`, `nkjp1m`).** `nkjp1m` ma na początku
   kolumnę `sentence` (numer rekordu, czyli zdania, w tabeli 00a,
@@ -101,13 +102,49 @@ Słownik gramatyczny języka polskiego: jedna forma wyrazu na wiersz.
 | `qualifier` | tekst | Kwalifikator użycia, np. `daw.`, `przest.`, `rzad.`, `pot.` (ponad 200 różnych wartości w próbce). Puste w ok. 86% wierszy. |
 | `dataset` | tekst | `sgjp`. |
 
-### polimorf (`polimorf/records.tsv`, 8 505 685 wierszy)
+### polimorf (`polimorf/records.tsv`, 7 401 844 wiersze)
 
-PoliMorf (SGJP z Morfologikiem) ma te same kolumny o tym samym znaczeniu co
-`sgjp`: `form`, `lemma`, `tag`, `name_category`
-(puste w ok. 62%), `qualifier` (puste w ok. 86%) i `dataset` (`polimorf`).
-Wszystkie mają typ tekst.
-Lematy PoliMorf są zapisane bez dodatków po dwukropku (w pierwszych 3 mln wierszy żaden nie ma dwukropka), w przeciwieństwie do SGJP.
+PoliMorf (SGJP z Morfologikiem). Tabele są skrócone, a odczyt etapu 00b
+(`RawSource`, `read_raw_records`) oddaje kolumny z 00a: `form`, `lemma`,
+`tag`, `name_category`, `qualifier` i `dataset`, w 8 273 601 wierszach.
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `form` | tekst | Forma wyrazu. |
+| `lexeme_id` | liczba całkowita | Numer wiersza w `lexemes.tsv`. |
+| `tag` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
+
+`lexemes.tsv` (428 831 wierszy) ma każdą trójkę `lemma`,
+`name_category`, `qualifier` raz:
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `lexeme_id` | liczba całkowita | Kolejny numer od 1. |
+| `lemma` | tekst | Lemat, bez dodatków po dwukropku (inaczej niż w `sgjp`). |
+| `name_category` | tekst | Kategoria nazwy, także złożona (`nazwa_pospolita\|nazwa_firmy`). Znaczenie pustej komórki i `-` zależy od tagu wiersza (niżej). |
+| `qualifier` | tekst | Kwalifikator użycia; `\"` to cudzysłów zapisany jak w JSON-ie. |
+
+`tags_schemas.tsv` (607 wierszy) ma kolumny `tag_id` i `tag`; tag jest
+zwykłym tekstem, nie JSON-em.
+
+Wiersz *n* tabeli nie jest rekordem *n* z 00a. Reguły są w `SUMMARY.yaml`
+tej tabeli i stamtąd bierze je odczyt:
+
+- `constant_columns`: `dataset` ma zawsze wartość `polimorf`.
+- `deduplicated_rows`: 232 084 pełne duplikaty pominięte; zostaje
+  pierwsze wystąpienie. Wiersze różniące się kwalifikatorem lub kategorią
+  nie są duplikatami.
+- `row_compaction.default_values`: przy tagach `subst` i `depr` pusta
+  `name_category` oznacza `nazwa_pospolita`, a `-` brak kategorii w
+  źródle (192 wiersze, głównie zaimki). Przy innych tagach pusta
+  komórka to brak kategorii. Dosłowne `-` w źródle albo kategoria przy
+  innym tagu przerywa eksport.
+- `row_compaction.derived_rows`: 871 757 wierszy `:neg` nie jest
+  zapisanych. Odczyt dodaje po każdym wierszu `:aff` wiersz z formą
+  `nie` + `form` i tagiem `:neg`. `:neg` bez `:aff` albo `:aff` bez
+  `:neg` przerywa eksport. Przymiotniki i przysłówki na `nie-` z własnym
+  lematem są zwykłymi wierszami.
+- `row_compaction.lexemes`: opis `lexemes.tsv` i kolejność kolumn źródła.
 
 ## Słowotwórstwo i morfologia
 
