@@ -1,13 +1,21 @@
 """Loading, selection, and execution helpers for pipeline runs."""
 
 import time
+from functools import partial
 from graphlib import CycleError, TopologicalSorter
 from typing import TYPE_CHECKING, cast
 
 import yaml
 
-from polmorfex.core.io import load_yaml, locked_roots
+from polmorfex.core.io import load_yaml, locked_roots, stage_finalizer
 from polmorfex.core.source_flags import select_sources
+from polmorfex.pipeline.run_manifest import (
+    RunLedger,
+    StageSpec,
+    manifest_fingerprints,
+    runtime_fingerprint,
+    source_fingerprints,
+)
 from polmorfex.pipeline.runner.constants import STAGES
 from polmorfex.pipeline.runner.dataclasses import (
     PipelineOptions,
@@ -15,6 +23,7 @@ from polmorfex.pipeline.runner.dataclasses import (
 )
 from polmorfex.pipeline.runner.pipeline_result import PipelineResult
 from polmorfex.pipeline.runner.registry import (
+    DEPENDENCIES,
     STAGE_DIRS,
     STAGE_SPECS,
 )
@@ -24,6 +33,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.runner.protocols import StageResult
+    from polmorfex.sources import SourceManifest
 
 
 def load_source_config(path: Path) -> frozenset[str]:
@@ -81,13 +91,35 @@ def stage_range(opts: PipelineOptions) -> range:
 def execute(
     opts: PipelineOptions,
     indices: range,
+    manifests: list[SourceManifest],
 ) -> PipelineResult:
     """Run the selected stages and return the pipeline result."""
     t0 = time.perf_counter()
     tasks = stage_tasks(opts)
+    specs = tuple(
+        StageSpec.from_options(
+            stage, opts.stages_dir / directory, task.args[0]
+        )
+        for stage, directory, task in zip(
+            STAGES, STAGE_DIRS, tasks, strict=True
+        )
+    )
+    ledger = RunLedger(
+        specs,
+        DEPENDENCIES,
+        manifest_fingerprints(manifests),
+        source_fingerprints(manifests, opts.downloads_dir),
+        runtime_fingerprint(),
+        tuple(manifests),
+        opts.downloads_dir,
+    )
     results: dict[str, StageResult] = {}
     for index in indices:
-        results[STAGES[index]] = tasks[index]()
+        ledger.check_dependencies(index)
+        with stage_finalizer(partial(ledger.finalize, index)):
+            result = tasks[index]()
+        ledger.published(index)
+        results[STAGES[index]] = result
     return PipelineResult(results, round(time.perf_counter() - t0, 2))
 
 
@@ -107,4 +139,4 @@ def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
         (opts.stages_dir / name).resolve().parent for name in STAGE_DIRS
     )
     with locked_roots(roots):
-        return execute(opts, indices)
+        return execute(opts, indices, manifests)

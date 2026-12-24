@@ -3,11 +3,13 @@
 from polmorfex.core.io.constants import (
     EMAIL,
     PROJECT_SOURCE,
+    RUN_MANIFEST_FILENAME,
     SAMPLE_PREFIX,
 )
 from polmorfex.core.io.context_managers import (
     locked_roots,
     pending_directory,
+    stage_finalizer,
 )
 from polmorfex.core.io.decorators import atomic_stage
 from polmorfex.core.io.escaping import (
@@ -21,6 +23,7 @@ from polmorfex.core.io.functions import (
     load_lemma_masks,
     load_words_and_lemma_masks,
     load_yaml,
+    manifest_sha256,
     open_tsv,
     prepare_output_dir,
     read_column_set,
@@ -48,6 +51,7 @@ from polmorfex.core.io.tsv_sampling import (
 __all__ = [
     "EMAIL",
     "PROJECT_SOURCE",
+    "RUN_MANIFEST_FILENAME",
     "SAMPLE_PREFIX",
     "SampledTsvWriter",
     "TsvSampling",
@@ -61,6 +65,7 @@ __all__ = [
     "load_words_and_lemma_masks",
     "load_yaml",
     "locked_roots",
+    "manifest_sha256",
     "open_tsv",
     "pending_directory",
     "prepare_output_dir",
@@ -72,6 +77,7 @@ __all__ = [
     "read_tsv_header",
     "sample_path_of",
     "source_columns",
+    "stage_finalizer",
     "str_column",
     "thinning_hash",
     "unescape",

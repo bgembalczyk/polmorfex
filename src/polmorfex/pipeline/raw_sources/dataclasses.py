@@ -35,4 +35,5 @@ class Input:
     source: str
     declared_path: str
     path: Path
+    declared_sha256: str | None
     split: str = ""

@@ -548,6 +548,7 @@ def export_source_words(
             },
         }
     )
+    summary.pop("pipeline_sources", None)
     summary["stats"].setdefault("deferred_per_source", {})
     if not opts.sources:
         summary["tables"] = {}
