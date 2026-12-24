@@ -1,0 +1,55 @@
+id: ojikm_slownik
+name: Słownik Obserwatorium Języka i Kultury Młodzieży
+language: pl
+iso639_3: pol
+upstream:
+  website: https://obserwatorium-mlodziezy.ujk.edu.pl/slownik/
+  captured_at: "2026-12-17"
+license:
+  spdx: NOASSERTION
+  note: >-
+    No licence or terms of use were found on the site. Keep the data
+    local; do not commit it.
+citation:
+  authors: >-
+    Obserwatorium Języka i Kultury Młodzieży, Uniwersytet Jana
+    Kochanowskiego w Kielcach
+  title: Słownik
+  url: https://obserwatorium-mlodziezy.ujk.edu.pl/slownik/
+files:
+  - path: entries.jsonl
+    storage: local
+    sha256: 2000ea7682e633196d2b75e2989b048e36e67c1b6a00344a0ce0ff8237ae9bdf
+    bytes: 776056
+    kind: dictionary_snapshot
+    format: jsonl
+    encoding: utf-8
+    columns:
+      - id
+      - headword
+      - published_at
+      - url
+      - definition
+      - examples
+    stats:
+      rows: 514
+      rows_with_examples: 459
+notes:
+  - >-
+    All posts of the "Słownik" category (id 2) from the WordPress REST
+    API, /wp-json/wp/v2/posts?categories=2&per_page=100, sorted by id.
+    The site keeps adding entries, so this is a snapshot.
+  - >-
+    Plain text, one line per HTML block. The text is split at the "Przykład
+    użycia" heading into definition and examples; without the heading all
+    of it is in definition.
+  - >-
+    The site counts more words per entry than the text has; two entries
+    compared with their pages differ only by the omitted heading.
+  - >-
+    Origin and word formation are described in running prose, not in
+    fields. Only stage 01 (the word list) reads it.
+  - >-
+    Re-captured on 2026-12-18 after the local file was lost, by the same
+    API query. The heading splitting definition from examples is matched
+    as Przyklad(y) uzycia(:) with the Polish letters.

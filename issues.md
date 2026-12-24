@@ -2525,12 +2525,12 @@ ale nie usunął starych funkcji.
   | `morfeusz` | `morfeusz/adapter.py` | SGJP, PoliMorf |
   | `kaikki` | `kaikki/adapter.py` | Kaikki EN i PL |
   | `affixes`, `listed` | `wiktionary_affixes/adapter.py` | dwie listy afiksów |
-  | `slang` | `slang_dictionaries/adapter.py` | tylko gałęzie `source/*` |
+  | `slang` | `slang_dictionaries/adapter.py` | `ojikm_slownik` |
   | `token` | `token_corpora/adapter.py` | tylko gałęzie `source/*` |
 
   `listed` służy tylko `affixes`, więc idzie razem z nią.
-- `slang` nie ma na `master` użytkownika, ale trafia do rodziny, bo
-  importują go źródła z gałęzi (np. `slangu_pl`).
+- `slang` ma na `master` jednego użytkownika, ale trafia do rodziny, bo
+  SRC-22 wskazuje ją jako wspólną ze źródłem `slangu_pl` z gałęzi.
 - Katalog `_families/` jeszcze nie istnieje. `source_modules/__init__.py`
   pomija nazwy zaczynające się od `_`, więc nie wymaga zmian.
 - Parametr `reader` funkcji `kaikki` typować jako `type[KaikkiReader]`
@@ -3863,13 +3863,13 @@ Polecenie użytkownika 2026-12-24.
 Polecenie użytkownika 2026-12-24: najpierw dla `obserwatorium_uw`, potem
 rozszerzone na wszystkie pakiety w `source_modules/`.
 
-13 pakietów wykonuje rejestracje wprost w `__init__.py`:
+14 pakietów wykonuje rejestracje wprost w `__init__.py`:
 
 | Pakiet | `register(...)` | Pakiet | `register(...)` |
 | --- | ---: | --- | ---: |
 | `kaikki_enwiktionary` | 29 | `unisegments_metamorphosis` | 9 + 1 |
 | `kaikki_plwiktionary` | 25 | | |
-| `obserwatorium_uw` | 17 | `sgjp` | 7 |
+| `obserwatorium_uw` | 17 | `ojikm_slownik`, `sgjp` | 7 |
 | `nkjp1m` | 14 + 1 | `polimorf`, `polish_wfn` | 6 |
 | `ccpl`, `plwordnet` | 11 | `morphynet` | 5 |
 | `wiktionary_suffixes` | 10 | `wiktionary_prefixes` | 9 |
@@ -3912,6 +3912,19 @@ i `ARCHIVE_MEMBER_PARSERS`.
   `test_source_registry.py`, `tests/source_modules/` i `test_golden.py`;
   zawartość rejestrów przed i po ma być taka sama.
 
+### REF-388 — `OJIKM_SLOWNIK_API` do `constants.py`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `OJIKM_SLOWNIK_API` z
+  `source_modules/ojikm_slownik/fetcher.py` do nowego
+  `source_modules/ojikm_slownik/constants.py` (z `__all__`, REF-298)
+  i importować ją w `fetcher.py`. Wartość bez zmian.
+- Powiązane: REF-387 (`registrations.py` w tym samym pakiecie), SRC-22.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
+
 ### REF-389 — `WFN_RAW_COLUMNS` do `constants.py`
 
 Polecenie użytkownika 2026-12-24.
@@ -3948,8 +3961,8 @@ użytkowników.
   Inne branche `source/*` mają kopie tego pakietu, ale nie są branchami
   tego źródła — nie zmieniać.
 - [ ] Usunąć `sources/local_fetchers/ojikm.py` na `master`.
-- Powiązane: REF-385 (podobne porządkowanie branchy). Od 2026-12-24
-  `ojikm_slownik` jest na gałęzi `source/ojikm_slownik`.
+- Powiązane: REF-388 (ten sam `constants.py`), REF-385 (podobne
+  porządkowanie branchy), SRC-22.
 - Weryfikacja: `uv run ruff check src tests`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`; `grep -rn "local_fetchers.ojikm" src tests` nic
@@ -4757,7 +4770,7 @@ branchu, a na `master` nie ma go być.
   `source_modules/_families/<rodzina>/`: Morfeusz (SGJP, PoliMorf),
   Kaikki (EN, PL), listy afiksów Wiktionary (przedrostki, przyrostki),
   korpusy tokenów (ojikm_korpus), słowniki slangu
-  (slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
+  (ojikm_słownik, slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
   `parsers.py`). Rodzina, której użytkownikami są wyłącznie źródła
   wyłączone, przechodzi razem z nimi na branch; pierwszy branch rodziny
   jest bazą pozostałych (`source/<id2>` powstaje z `source/<id1>`).
@@ -5057,6 +5070,32 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
 Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
+### SRC-22 — `ojikm_slownik` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `ojikm_slownik` do pakietu `src/polmorfex/source_modules/ojikm_slownik/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/ojikm_slownik_reader.py` (`OjikmSlownikReader`)
+  - ekstraktor 00b `native_words(headword)`, adapter 00c `adapters.slang` (wspólny ze `slangu_pl`)
+  - kolumny próbki w `sample_words.py`
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): `src/polmorfex/readers/base/slang_dictionary_reader.py` i `adapters.slang` — rodzina `_families/slang_dictionaries/` wspólna ze `slangu_pl`.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_raw_sources.py`.
+- Dokumentacja: sekcja w `docs/00b-kolumny.md`.
+- Manifest: `data/sources/lexical/ojikm_slownik/SOURCE.yaml` (grupa `lexical`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ojikm_slownik`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ojikm_slownik` poza rejestracją pakietu; branch `source/ojikm_slownik` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `ojikm_slownik` są w `source_modules/ojikm_slownik/`, test w `tests/source_modules/`. Zostaje na master: `test_raw_sources.py::test_raw_export_preserves_native_fields` używa go jako drugiego źródła obok SGJP; usunięcie wymaga atrapy w teście.
+
+## Globalny audyt potoku (2026-12-18)
+
+Punkt odniesienia: commit `b11a1c7` (później `5cfcfc0` zachował API wyników). Przegląd obejmuje wszystkie etapy,
+obsługę źródeł, wejścia i wyjścia, reguły morfologiczne, testy oraz narzędzia
+zewnętrzne. Dotychczasowy rejestr z 14 grudnia znajduje się niżej jako
+historia wcześniejszych prac. Zadania poniżej są uporządkowane według
+priorytetu: P0 — poprawność i spójność danych, P1 — największy potencjał
+redukcji kosztów, P2 — utrzymanie i dalsza optymalizacja.
 
 ### Przebieg referencyjny
 
