@@ -89,6 +89,12 @@ DICTIONARY_COLUMNS.register(
             value_column="recipe",
         ),
         DictionaryColumnSpec(
+            column="gloss_label",
+            table_name="gloss_labels",
+            key_column="label_id",
+            value_column="label",
+        ),
+        DictionaryColumnSpec(
             column="tags",
             table_name="tags_schemas",
         ),

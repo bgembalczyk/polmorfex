@@ -16,7 +16,11 @@ from polmorfex.pipeline.pl_cleanup import (
     split_malformed_gloss,
     split_pl_links,
 )
-from polmorfex.pipeline.pl_compaction import decode_forms, encode_forms
+from polmorfex.pipeline.pl_compaction import (
+    decode_forms,
+    encode_forms,
+    split_gloss_label,
+)
 from polmorfex.pipeline.related_cleanup import (
     collocation_pattern,
     collocation_template,
@@ -332,3 +336,39 @@ def test_recipe_with_sense_index_exception(tmp_path: Path) -> None:
     assert exceptions["rows"] == 1
     assert json.loads(read_back[0]["forms"]) == forms
     assert "forms.recipe" not in read_back[0]
+
+
+@pytest.mark.parametrize(
+    ("gloss", "label"),
+    [
+        ("rzecz. odczas. od czytać", "rzecz. odczas. od"),
+        ("zdrobn. od: kot domowy", "zdrobn. od:"),
+        ("od bać się", "od"),
+        ("od strony lasu", ""),
+        ("zob. czytać", "zob."),
+        ("gw. (Górny Śląsk) kot", "gw. (Górny Śląsk)"),
+        ("reg. kot", "reg."),
+        ("ptak", ""),
+    ],
+)
+def test_split_gloss_label(gloss: str, label: str) -> None:
+    """A known opening of a gloss is split off."""
+    found, rest = split_gloss_label(gloss)
+    assert found == label
+    assert gloss == (f"{found} {rest}" if found else rest)
+
+
+def test_gloss_label_round_trip(tmp_path: Path) -> None:
+    """The label is stored in a dictionary and put back."""
+    record = {
+        "word": "czytanie",
+        "pos": "noun",
+        "pos_title": "rzeczownik",
+        "forms": [{"form": "czytania", "tags": ["genitive"]}],
+        "senses": [{"glosses": ["rzecz. odczas. od czytać"]}],
+    }
+    out, table, read_back = _round_trip(tmp_path, [record])
+    assert "gloss_label" in table["columns"]
+    labels = out / "kaikki_plwiktionary" / "gloss_labels.tsv"
+    assert "rzecz. odczas. od" in labels.read_text("utf-8")
+    assert json.loads(read_back[0]["senses"]) == record["senses"]

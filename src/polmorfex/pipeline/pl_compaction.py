@@ -9,12 +9,42 @@ form of the full list.
 """
 
 import json
+import re
 from typing import cast
 
 from polmorfex.core.io import json_text
 
 FORMS_RECIPE_COLUMN = "forms.recipe"
-PL_SYNTHETIC_COLUMNS: tuple[str, ...] = (FORMS_RECIPE_COLUMN,)
+GLOSS_LABEL_COLUMN = "gloss_label"
+PL_SYNTHETIC_COLUMNS: tuple[str, ...] = (
+    FORMS_RECIPE_COLUMN,
+    GLOSS_LABEL_COLUMN,
+)
+
+_DERIVATIONS = "|".join(
+    map(
+        re.escape,
+        (
+            "rzecz. odczas. od",
+            "rzecz. odprzym. od",
+            "aspekt dokonany od",
+            "aspekt niedokonany od",
+            "forma żeńska od",
+            "imię męskie od",
+            "imię żeńskie od",
+            "zdrobn. od",
+            "zgrub. od",
+        ),
+    )
+)
+# A bare ``od`` is a label only before a single word.
+_GLOSS_LABEL_RE = re.compile(
+    rf"(?P<label>(?:{_DERIVATIONS}):?"
+    r"|od:?(?= \S+(?: się)?\Z)"
+    r"|zob\."
+    r"|(?:gw|reg)\.(?: \([^()]*\))?) (?P<rest>.+)",
+    re.DOTALL,
+)
 
 _REFLEXIVE = " się"
 _PREFIXES = tuple(
@@ -116,8 +146,29 @@ def decode_forms(
     return full
 
 
+def split_gloss_label(gloss: str) -> tuple[str, str]:
+    """Split a gloss into its opening label and the rest."""
+    if found := _GLOSS_LABEL_RE.fullmatch(gloss):
+        return found["label"], found["rest"]
+    return "", gloss
+
+
+def _compact_gloss(row: dict[str, str]) -> None:
+    """Move the opening label of the gloss to its own column."""
+    row[GLOSS_LABEL_COLUMN] = ""
+    cell = row.get("senses.glosses", "")
+    gloss = json.loads(cell) if cell else None
+    if not isinstance(gloss, str):
+        return
+    label, rest = split_gloss_label(gloss)
+    if label:
+        row["senses.glosses"] = json_text(rest)
+        row[GLOSS_LABEL_COLUMN] = json_text(label)
+
+
 def compact_pl_cells(row: dict[str, str]) -> None:
-    """Replace compound forms of ``row`` by their recipe."""
+    """Shorten the gloss and the compound forms of ``row``."""
+    _compact_gloss(row)
     row[FORMS_RECIPE_COLUMN] = ""
     if not (cell := row.get("forms.form", "")):
         return
@@ -130,6 +181,9 @@ def compact_pl_cells(row: dict[str, str]) -> None:
 
 def restore_pl_cells(cells: dict[str, str]) -> None:
     """Rebuild the cells that ``compact_pl_cells`` shortened."""
+    if label := cells.get(GLOSS_LABEL_COLUMN, ""):
+        rest = json.loads(cells["senses.glosses"])
+        cells["senses.glosses"] = json_text(f"{json.loads(label)} {rest}")
     if recipe := cells.get(FORMS_RECIPE_COLUMN, ""):
         headword = str(json.loads(cells.get("word", "") or '""'))
         forms = decode_forms(
