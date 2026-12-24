@@ -4244,6 +4244,18 @@ Polecenie użytkownika 2026-12-24.
 - Weryfikacja: `uv run pytest -q` (ta sama liczba testów),
   `uv run ruff check src tests`, `uv run mypy --strict src tests`.
 
+### REF-399 — `STRINGS` z `test_escaping.py` do `tests/helpers/`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `STRINGS` z `tests/test_escaping.py` do
+  `tests/helpers/constants.py`, bez zmiany nazwy i wartości; dodać do
+  `__all__` i importować w teście z `tests.helpers`.
+- Powiązane: REF-397 (`constants.py` pakietu). Jeśli plik jeszcze nie
+  istnieje, to zadanie go tworzy.
+- Weryfikacja: `uv run pytest -q` (ta sama liczba testów),
+  `uv run ruff check src tests`, `uv run mypy --strict src tests`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
