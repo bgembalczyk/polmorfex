@@ -10,7 +10,6 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import affixes
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
-from polmorfex.pipeline.polish_wfn.constants import AFFIX_LISTS
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.singleton_lists.dataclasses import TableSplit
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
@@ -47,11 +46,6 @@ LIFTS.register(
 ADAPTERS.register(
     "wiktionary_suffixes",
     partial(affixes, kind="suffix"),
-)
-
-AFFIX_LISTS.register(
-    "wiktionary_suffixes",
-    "suffix",
 )
 
 CONSTANT_COLUMNS.register(

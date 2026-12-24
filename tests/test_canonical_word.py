@@ -10,9 +10,6 @@ from polmorfex.pipeline.parsed_sources import (
     COLUMNS,
     encode,
 )
-from polmorfex.pipeline.word_relations import (
-    parsed_wfn_links,
-)
 from polmorfex.readers import Entry
 from polmorfex.readers.lexical import TabReader
 from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
@@ -21,7 +18,7 @@ from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
 from polmorfex.source_modules.unisegments_metamorphosis.reader import (
     UnisegmentsMetamorphosisReader,
 )
-from tests.test_helpers import CASES, keys_of_entries, pairs_of
+from tests.test_helpers import CASES
 
 # Input and the key it must get; ``""`` means no key.
 
@@ -47,54 +44,6 @@ def test_joiners_stay_in_the_key_and_are_removed_by_name() -> None:
     assert has_reserved_character(canonical_word("c+a"))
     assert has_reserved_character(canonical_word("a|b"))
     assert not has_reserved_character(canonical_word("i/lub"))
-
-
-@pytest.mark.parametrize(
-    "raw",
-    [raw for raw, key in CASES if key],
-)
-def test_every_stage_derives_the_same_key(raw: str) -> None:
-    """Words, relations, pairs and MorphyNet agree on every input."""
-    key = canonical_word(raw)
-    for stage, found in keys_of_entries(raw).items():
-        assert found == {key}, stage
-
-
-@pytest.mark.parametrize("raw", [raw for raw, key in CASES if not key])
-def test_no_stage_keeps_an_empty_key(raw: str) -> None:
-    """What is no word gives no row in words, relations or pairs."""
-    found = keys_of_entries(raw)
-    assert found["words"] == found["relations"] == set()
-    assert found["pairs"] == found["morphynet"] == set()
-
-
-def test_wfn_links_use_the_same_key() -> None:
-    """Links of Polish WFN are keyed like words and lemmas."""
-    entry = Entry("Do­mu", links=(("Do­mu", "DOM", "derivation"),))
-    assert list(parsed_wfn_links([lambda: iter([entry])])) == [("domu", "dom")]
-
-
-def test_a_form_with_several_lemmas_needs_all_of_them() -> None:
-    """One lemma outside the list rejects the pair of every lemma."""
-    lemmas = ["Chcieć", " by ", "być"]
-    kept, rejected = pairs_of(lemmas, {"chcieć", "by", "być"})
-    assert set(kept) == {
-        ("chciałabym", "chcieć"),
-        ("chciałabym", "by"),
-        ("chciałabym", "być"),
-    }
-    assert not rejected
-    kept, rejected = pairs_of(lemmas, {"chcieć", "być"})
-    assert not kept
-    assert len(rejected) == len(lemmas)
-
-
-def test_a_lemma_that_is_no_word_is_rejected_by_name() -> None:
-    """A lemma without letters is reported, not dropped silently."""
-    kept, rejected = pairs_of(["dom", "10"], {"dom", "10"})
-    assert not kept
-    assert rejected == {("chciałabym", "dom"), ("chciałabym", "10")}
-    assert pairs_of([" ", ""], {"dom"}) == ({}, set())
 
 
 def test_a_source_entry_keeps_its_form_homonym_and_key() -> None:

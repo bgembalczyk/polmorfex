@@ -15,7 +15,6 @@ from polmorfex.core.io.constants import (
     RUN_MANIFEST_FILENAME,
     SAMPLE_PREFIX,
 )
-from polmorfex.core.io.table_info import TableInfo
 from polmorfex.core.io.types import YAML_DUMPER, YamlValue
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
@@ -68,11 +67,6 @@ def manifest_sha256(path: Path) -> str:
             ):
                 return digest
     return compute_sha256(path)
-
-
-def table_info(path: Path, rows: int) -> TableInfo:
-    """Describe the already written table at ``path``."""
-    return TableInfo.from_file(path, rows)
 
 
 def prepare_output_dir(output_dir: Path) -> Path:

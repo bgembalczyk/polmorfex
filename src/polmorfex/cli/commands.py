@@ -14,7 +14,6 @@ from polmorfex.cli.options import (
     RunArgs,
     SourceSelection,
     SourceWordsArgs,
-    WordRelationsArgs,
     WordsArgs,
 )
 from polmorfex.core.source_flags import select_sources
@@ -22,9 +21,7 @@ from polmorfex.pipeline import (
     ParsedSourcesOptions,
     PipelineOptions,
     RawSourcesOptions,
-    WordRelationsOptions,
     WordsOptions,
-    build_word_relations,
     collect_words,
     export_raw_sources,
     parse_sources,
@@ -171,54 +168,6 @@ def cmd_words(args: WordsArgs | None = None) -> None:
         f"(removed {result.total_removed}) -> {result.data_path}\n"
         f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
         f"Summary -> {result.summary_path}\n"
-    )
-
-
-def cmd_word_relations(args: WordRelationsArgs | None = None) -> None:
-    """Run Stage 02: build the word relations."""
-    args = args or WordRelationsArgs()
-    result = build_word_relations(
-        WordRelationsOptions(
-            words_dir=args.words_dir,
-            sources_dir=args.sources_dir,
-            downloads_dir=args.downloads_dir,
-            output_dir=args.output_dir,
-            workers=args.workers,
-            parsed_sources_dir=args.parsed_sources_dir,
-        )
-    )
-    sys.stdout.write(
-        f"word-relations complete in {result.elapsed_seconds:.2f}s "
-        f"({result.workers} workers):\n"
-        f"  inflections:        {result.inflections.rows} -> "
-        f"{result.inflections.path}\n"
-        f"  proper inflections: {result.proper_name_inflections.rows} -> "
-        f"{result.proper_name_inflections.path}\n"
-        f"  identity_forms:     {result.identity_forms.rows} -> "
-        f"{result.identity_forms.path}\n"
-        f"  derivations:        {result.derivations.rows} -> "
-        f"{result.derivations.path}\n"
-        f"  relations:          {result.relations}\n"
-        f"  ambiguous:          {result.ambiguous.rows} -> "
-        f"{result.ambiguous.path}\n"
-        f"  deferred proper names:  {result.deferred_proper_names.rows} -> "
-        f"{result.deferred_proper_names.path}\n"
-        f"  deferred archaic:       {result.deferred_archaic.rows} -> "
-        f"{result.deferred_archaic.path}\n"
-        f"  deferred dialect:       {result.deferred_dialect.rows} -> "
-        f"{result.deferred_dialect.path}\n"
-        f"  deferred rare:          {result.deferred_rare.rows} -> "
-        f"{result.deferred_rare.path}\n"
-        f"  deferred polimorf:      "
-        f"{result.deferred_polimorf_conflicts.rows} -> "
-        f"{result.deferred_polimorf_conflicts.path}\n"
-        f"  linguistic morphemes:   {result.linguistic_morphemes.rows} -> "
-        f"{result.linguistic_morphemes.path}\n"
-        f"  linguistic pos:         {result.linguistic_pos.rows} -> "
-        f"{result.linguistic_pos.path}\n"
-        f"  linguistic multi-lemma: {result.linguistic_multi_lemma.rows} -> "
-        f"{result.linguistic_multi_lemma.path}\n"
-        f"  summary:              {result.summary_path}\n"
     )
 
 

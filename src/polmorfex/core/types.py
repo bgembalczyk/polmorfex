@@ -1,6 +1,5 @@
 """Type aliases shared by the core packages."""
 
-type Pair = tuple[str, str]
 # Original groups of the lemmas of a word's analyses, their metadata
 # mask and the analysis tag (the ``inflection`` of an ``Entry``).
 type Inflection = tuple[tuple[str, ...], int, str]

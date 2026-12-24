@@ -4,7 +4,6 @@ from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
-    WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
 )
 from polmorfex.pipeline.constants import STAGES
@@ -23,7 +22,6 @@ STAGE_SPECS: tuple[StageDefinition, ...] = (
     StageDefinition("00b", SOURCE_WORDS_DIRNAME, ("00a",)),
     StageDefinition("00c", PARSED_SOURCES_DIRNAME, ("00b",)),
     StageDefinition("01", WORDS_DIRNAME, ("00c",)),
-    StageDefinition("02", WORD_RELATIONS_DIRNAME, ("00c", "01")),
 )
 
 # The stage names declared by STAGE_SPECS must match the canonical

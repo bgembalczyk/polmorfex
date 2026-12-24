@@ -15,13 +15,13 @@ Zbiory zewnętrzne pobierz lokalnie i zweryfikuj ich sumy kontrolne poleceniem:
 uv run polmorfex fetch
 ```
 
-Pełne wyniki od etapu 02 korzystają także z
+Źródłem jest także
 [Polish Word-Formation Network](https://ufal.mff.cuni.cz/derinet)
 (Mateusz Lango, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)).
 Tabele prefiksów i sufiksów pochodzą z
 [angielskiego](https://en.wiktionary.org/wiki/Category:Polish_prefixes)
 i polskiego Wikisłownika (CC BY-SA 4.0).
-Etapy 01 i 02 (`relations.tsv`) korzystają ponadto ze
+Korzystamy ponadto ze
 [Słowosieci (plWordNet 5.0)](https://slowosiec.pl)
 ([plWordNet License](data/sources/lexical/plwordnet/LICENSE.txt),
 dystrybucja [CLARIN-PL](https://hdl.handle.net/11321/1019)):
@@ -60,7 +60,7 @@ Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza,
 jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
-etapach 00a–02
+etapach 00a–01
 ([`constants.py`](src/polmorfex/core/constants.py),
 [`sampling.py`](src/polmorfex/core/sampling.py)). Dzięki temu te same
 słowa są w próbkach wszystkich etapów i widać, co się z nimi dzieje
@@ -260,10 +260,10 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `form_key`, `sources`, `source_table` i `source_field`; każda inna
   kolumna jest w tabeli i w jej próbce tylko wtedy, gdy ma wartość w
   choć jednym wierszu źródła (np. CCPL ma 9 z 19 kolumn, a
-  `wiktionary_prefixes` 7). Brakująca kolumna ma dla etapów 01 i 02
+  `wiktionary_prefixes` 7). Brakująca kolumna ma dla etapu 01
   wartość domyślną pola `Entry`
   ([`parsed_parquet/`](src/polmorfex/pipeline/parsed_parquet/)).
-  Etapy 01 i 02 czytają potrzebne kolumny Parquet w grupach wierszy.
+  Etap 01 czyta potrzebne kolumny Parquet w grupach wierszy.
   Starszy format `entries.tsv` nie jest obsługiwany. Po zmianie kodu
   zarządzany `run` weryfikuje
   manifesty i wskazuje etapy wymagające przebudowy.
@@ -309,63 +309,28 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   Kody, adresy, liczby z jednostką i liczby rzymskie nie są usuwane, gdy
   podaje je słownik. Logi adresów i kodów mogą zawierać dane osobowe, więc
   nie trafiają do próbek.
-- **02 — relacje słów (`data/stages/02_word_relations/`)** (`word-relations`, alias `stage02`):
-  rozłączne tabele par na bazie lematów z listy słów etapu 01
-  (kolumna `lemma_in`, 6 źródeł lematów), wzbogacone o frekwencje
-  NKJP1M i pełne tagi gramatyczne:
-  - `inflections.tsv` — jednoznaczne, nietożsamościowe pary fleksyjne
-    wyrazów pospolitych (próbka [`sample_inflections.tsv`](data/stages/02_word_relations/sample_inflections.tsv)),
-  - `proper_name_inflections.tsv` — jednoznaczne, niekolidujące pary fleksyjne
-    nazw własnych (próbka [`sample_proper_name_inflections.tsv`](data/stages/02_word_relations/sample_proper_name_inflections.tsv)),
-  - `identity_forms.tsv` — formy tożsamościowe `word == base_lemma` z grubym
-    POS (próbka [`sample_identity_forms.tsv`](data/stages/02_word_relations/sample_identity_forms.tsv)),
-  - `derivations.tsv` — czyste pary słowotwórcze z MorphyNet i Polish WFN
-    (próbka
-    [`sample_derivations.tsv`](data/stages/02_word_relations/sample_derivations.tsv)),
-  - `ambiguous.tsv` — pary obecne jednocześnie w źródłach fleksyjnych
-    i słowotwórczych (próbka [`sample_ambiguous.tsv`](data/stages/02_word_relations/sample_ambiguous.tsv)),
-  - `relations.tsv` — osobno od tabel powyżej, wszystkie relacje między
-    dowolnymi dwoma słowami z etapu 01, ze wszystkich źródeł z `lexical/`:
-    kolumny `word`, `other`, `relation`, `sources`, `detail` (nazwa relacji
-    w źródle, np. `plwordnet:diminutive`, `plwordnet:simple_aspect_pi`,
-    `kaikki_enwiktionary:alt_of`). Rodzaje: `inflection`
-    (forma → lemat), `derivation` (pochodne → baza, z MorphyNet, Polish WFN,
-    etymologii i list Wiktionary, nazw psów, Słowosieci), `family` (słowa
-    pokrewne), `synonym`, `antonym`, `hypernym` (słowo → nadrzędne), `variant`
-    (warianty zapisu) i `see_also` (odsyłacze UW). Rodzaje bez kierunku
-    zapisane są raz, w kolejności alfabetycznej. Etap 03 jej nie
-    czyta. Liczby słów z relacją, rodzajów i źródeł są w
-    `sample_SUMMARY.yaml` (próbka
-    [`sample_relations.tsv`](data/stages/02_word_relations/sample_relations.tsv)).
-    Relacje ze słowem spoza listy etapu 01 trafiają do `removed/`,
-  - oraz [`sample_SUMMARY.yaml`](data/stages/02_word_relations/sample_SUMMARY.yaml), kolejki
-    `deferred/` (m.in. formy dawne oraz gwarowe, rzadkie i kolidujące nazwy
-    własne),
-    `linguistic/` (konflikty morfów/POS oraz wielolematowe homografy) i trwałe
-    odrzuty w `removed/`.
 
 Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
-uv run polmorfex run --from-stage 02 --to-stage 02
-uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 02
+uv run polmorfex run --from-stage 00 --to-stage 01
+uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 01
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
 uv run polmorfex source-words # samodzielny etap 00b
 uv run polmorfex normalize-sources # czyta Stage 00b
 uv run polmorfex words
-uv run polmorfex word-relations
 ```
 
-Etapy 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
-`stage/03a_base_lemmas`, `stage/03b_segmentations`, `stage/03c_words`,
-`stage/03d_inflections`, `stage/04_morphs`. Każda z nich zawiera też etapy
-wcześniejsze, więc scalenie gałęzi do `master` przywraca potok aż do jej
-etapu.
+Etapy 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
+`stage/02_word_relations`, `stage/03a_base_lemmas`,
+`stage/03b_segmentations`, `stage/03c_words`, `stage/03d_inflections`,
+`stage/04_morphs`. Każda z nich zawiera też etapy wcześniejsze, więc
+scalenie gałęzi do `master` przywraca potok aż do jej etapu.
 
-Domyślnie `run` wykonuje etapy 00a–02, korzystając z lokalnych plików.
+Domyślnie `run` wykonuje etapy 00a–01, korzystając z lokalnych plików.
 Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
 `00` oznacza grupę 00a–00c. Wznowienie korzysta
 z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.

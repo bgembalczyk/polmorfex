@@ -1,17 +1,15 @@
-"""Cross-stage contract invariants between 00c and 01-03 (AUD-22)."""
+"""Cross-stage contract invariants between 00c and 01 (AUD-22)."""
 
 from typing import TYPE_CHECKING
 
 from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
-    WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
     WORDS_FILENAME,
 )
 from tests.test_helpers import (
     _build_full_fixture,
     assert_public_contract,
-    assert_relations_contract,
     collect_00c_facts,
     read_tsv,
 )
@@ -20,8 +18,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def test_stage_00c_to_03_invariants(tmp_path: Path) -> None:
-    """Verify key semantic invariants preserved from 00c through 03."""
+def test_stage_00c_to_01_invariants(tmp_path: Path) -> None:
+    """Verify key semantic invariants preserved from 00c through 01."""
     sources_dir, stages_dir = _build_full_fixture(tmp_path)
     known_sources, nkjp_freq, sgjp_homonyms = collect_00c_facts(
         stages_dir / PARSED_SOURCES_DIRNAME
@@ -40,7 +38,4 @@ def test_stage_00c_to_03_invariants(tmp_path: Path) -> None:
     for token in ("dom", "słowa", "że"):
         assert f"nkjp1m={nkjp_freq[token]}" in words_rows[token]["freq"]
 
-    assert_relations_contract(
-        stages_dir / WORD_RELATIONS_DIRNAME, known_sources
-    )
     assert_public_contract(sources_dir, stages_dir, known_sources)

@@ -20,7 +20,6 @@ from polmorfex.core.source_flags import (
     sources_with,
 )
 from polmorfex.pipeline.normalized_words import ADAPTERS, normalize_words
-from polmorfex.pipeline.polish_wfn import AFFIX_LISTS, read_affixes
 from polmorfex.pipeline.source_registry import (
     SOURCE_BINDINGS,
     binding_for,
@@ -41,10 +40,7 @@ from tests.test_helpers import (
     REPO_ROOT,
     SOURCES_DIR,
     create_fixture_sources,
-    data_kinds,
     parse_cli,
-    read_table,
-    run_to_relations,
     write_unsupported_source,
 )
 
@@ -96,7 +92,6 @@ def test_flag_tables_follow_the_capabilities() -> None:
 
 def test_stage_lists_come_from_the_registry() -> None:
     """No stage keeps its own copy of a list of source ids."""
-    assert set(AFFIX_LISTS) == sources_with(Capability.AFFIX_LISTS)
     assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT
 
 
@@ -132,58 +127,6 @@ def test_source_without_a_package_is_skipped_or_refused(
     with pytest.raises(SourceError, match=r"Unsupported.*mystery"):
         select_sources(sources, {"mystery"})
     assert [m.source_id for m in select_sources(sources, {"sgjp"})] == ["sgjp"]
-
-
-@pytest.mark.parametrize(
-    "chosen",
-    [
-        {"morphynet"},
-        {"sgjp"},
-        {"polimorf"},
-        {"sgjp", "nkjp1m"},
-        {"morphynet", "unisegments_metamorphosis", "sgjp", "polimorf"},
-    ],
-)
-def test_each_kind_of_data_follows_the_chosen_sources(
-    tmp_path: Path, chosen: set[str]
-) -> None:
-    """A kind of data is present exactly when a source provides it."""
-    kinds = data_kinds(chosen)
-    directory, rows = run_to_relations(tmp_path, frozenset(chosen))
-    assert (rows["inflections"] > 0) == bool(kinds["inflections"])
-    assert (rows["derivations"] > 0) == bool(kinds["derivations"])
-    assert (rows["relations"] > 0) == bool(kinds["relations"])
-    flags = {flag.column: flag for flag in SourceFlag}
-    for row in read_table(directory / "inflections.tsv"):
-        marked = {
-            flag.source_id
-            for column, flag in flags.items()
-            if row.get(column) == "1"
-        }
-        assert marked <= set(kinds["inflections"])
-    for row in read_table(directory / "derivations.tsv"):
-        assert set(row["sources"].split(",")) <= set(kinds["derivations"])
-    for row in read_table(directory / "relations.tsv"):
-        assert set(row["sources"].split(",")) <= set(kinds["relations"])
-    frequency = sum(
-        int(row["nkjp1m_freq"] or 0)
-        for row in read_table(directory / "inflections.tsv")
-    )
-    assert (frequency > 0) <= bool(kinds["frequencies"])
-
-
-def test_affix_lists_are_read_only_from_chosen_sources(
-    tmp_path: Path,
-) -> None:
-    """Stage 02 reads no affix list that the selection leaves out."""
-    sources, _ = create_fixture_sources(tmp_path / "data")
-    both = frozenset(sources_with(Capability.AFFIX_LISTS))
-    trusted, _ = read_affixes(sources, both)
-    assert {kind for _, kind in trusted} == {"prefix", "suffix"}
-    only_suffixes = frozenset({"wiktionary_suffixes"})
-    trusted, untrusted = read_affixes(sources, only_suffixes)
-    assert {kind for _, kind in trusted | set(untrusted)} == {"suffix"}
-    assert read_affixes(sources, frozenset({"sgjp"})) == (set(), {})
 
 
 def test_cli_chooses_sources_the_same_way_for_every_command(

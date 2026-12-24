@@ -1,7 +1,7 @@
 """The ``FilterRule`` dataclass and ``RemovedRule`` named tuple."""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -25,11 +25,3 @@ class FilterRule:
         A ``spares_listed`` rule keeps a word a dictionary lists.
         """
         return not (listed and self.spares_listed) and self.matches(word)
-
-
-class RemovedRule[K](NamedTuple):
-    """Items removed by one rule."""
-
-    name: str
-    description: str
-    matches: list[tuple[K, int]]

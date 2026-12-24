@@ -18,7 +18,6 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCE_WORDS_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_STAGES_DIR,
-    DEFAULT_WORD_RELATIONS_DIR,
     DEFAULT_WORDS_DIR,
 )
 
@@ -27,7 +26,6 @@ type StageName = Literal[
     "00b",
     "00c",
     "01",
-    "02",
     "00",
 ]
 type OutputDir = Annotated[
@@ -38,13 +36,6 @@ type Workers = Annotated[
     Parameter(
         validator=validators.Number(gte=1),
         help="Number of worker processes (defaults to all CPU cores).",
-    ),
-]
-type WordsDir = Annotated[
-    Path,
-    Parameter(
-        name=["--words-dir", "--stage01-dir"],
-        help="Directory containing words.tsv.",
     ),
 ]
 type ParsedSourcesDir = Annotated[
@@ -178,22 +169,11 @@ class WordsArgs(DataDirArgs):
 
 @Parameter(name="*")
 @dataclass(frozen=True, kw_only=True)
-class WordRelationsArgs(DataDirArgs):
-    """Options of Stage 02."""
-
-    words_dir: WordsDir = DEFAULT_WORDS_DIR
-    parsed_sources_dir: ParsedSourcesDir = DEFAULT_PARSED_SOURCES_DIR
-    output_dir: OutputDir = DEFAULT_WORD_RELATIONS_DIR
-    workers: Workers = None
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
 class RunArgs(DataDirArgs):
     """Options of the whole-pipeline ``run`` command."""
 
     from_stage: StageName = "00"
-    to_stage: StageName = "02"
+    to_stage: StageName = "01"
     stages_dir: Annotated[
         Path, Parameter(help="Root output directory for stage artifacts.")
     ] = DEFAULT_STAGES_DIR

@@ -23,7 +23,7 @@ class PipelineOptions(RunOptions):
     """Top-level paths and concurrency for a full pipeline run."""
 
     from_stage: str = "00"
-    to_stage: str = "02"
+    to_stage: str = "01"
 
     def stage_range(self) -> range:
         """Return the inclusive indexes of the selected stages."""

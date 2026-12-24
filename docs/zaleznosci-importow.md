@@ -80,17 +80,9 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `parsed_parquet` — runtime: 7; TC/local: 0
   - `word_extraction` — runtime: 2; TC/local: 0
 - `polish_wfn` importuje:
-  - `relation_partition` — runtime: 1; TC/local: 0
   - `types` — runtime: 1; TC/local: 0
 - `raw_sources` importuje:
   - `sample_words` — runtime: 3; TC/local: 0
-- `relation_partition` importuje:
-  - `constants` — runtime: 4; TC/local: 0
-- `relations` importuje:
-  - `bucket_spill` — runtime: 7; TC/local: 0
-  - `constants` — runtime: 1; TC/local: 0
-  - `parsed_parquet` — runtime: 3; TC/local: 0
-  - `parsed_sources` — runtime: 1; TC/local: 0
 - `run_manifest` importuje:
   - `constants` — runtime: 1; TC/local: 0
 - `runner` importuje:
@@ -99,7 +91,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `raw_sources` — runtime: 2; TC/local: 0
   - `run_manifest` — runtime: 5; TC/local: 0
   - `source_words` — runtime: 2; TC/local: 0
-  - `word_relations` — runtime: 2; TC/local: 0
   - `words` — runtime: 2; TC/local: 0
 - `sample_words` importuje:
   - `ccpl_table` — runtime: 1; TC/local: 0
@@ -135,14 +126,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `singleton_lists` — runtime: 14; TC/local: 0
   - `token_rows` — runtime: 4; TC/local: 0
   - `types` — runtime: 1; TC/local: 0
-- `word_relations` importuje:
-  - `bucket_spill` — runtime: 2; TC/local: 0
-  - `parsed_parquet` — runtime: 3; TC/local: 0
-  - `parsed_sources` — runtime: 2; TC/local: 0
-  - `polish_wfn` — runtime: 4; TC/local: 0
-  - `relation_partition` — runtime: 3; TC/local: 0
-  - `relation_tables` — runtime: 3; TC/local: 0
-  - `relations` — runtime: 6; TC/local: 0
 - `words` importuje:
   - `bucket_spill` — runtime: 9; TC/local: 0
   - `constants` — runtime: 1; TC/local: 0
@@ -191,22 +174,20 @@ importów potwierdzi SRC-00. Dziś żaden pakiet go nie importuje.
 ### Pakiety wewnątrz `pipeline/`
 
 Kierunek importów jest zgodny z kolejnością etapów z krotki `STAGES`
-(`00a`, `00b`, `00c`, `01`, `02`):
+(`00a`, `00b`, `00c`, `01`):
 moduły późniejszego etapu mogą importować moduły wcześniejszych etapów;
 import z etapu wcześniejszego do późniejszego jest wzbroniony.
 
 Mapowanie etapów na pakiety (zgodne z `STAGE_SPECS` w
 `src/polmorfex/pipeline/runner/constants.py`): `00a` -> `raw_sources`,
 `00b` -> `source_words`, `00c` -> `parsed_sources`, `01` -> `words`,
-`02` -> `word_relations`.
 
 Moduły współdzielone (`types`, `constants`, `token_rows`, `ccpl_table`,
 `lifted_tables`, `singleton_lists`, `bucket_spill`, `nested_columns`,
 `form_cleanup`, `form_headers`, `inflected_cleanup`,
 `etymology_cleanup`, `sample_words`, `normalized_words`,
-`word_extraction`, `parsed_parquet`, `relation_partition`,
-`relation_tables`, `polish_wfn`,
-`run_manifest`, `relations`, `source_registry`) stanowią warstwę niższą
+`word_extraction`, `parsed_parquet`, `polish_wfn`,
+`run_manifest`, `source_registry`) stanowią warstwę niższą
 niż etapy: moduły etapów mogą je importować swobodnie; moduły
 współdzielone nie importują modułów etapów. Importy między modułami
 współdzielonymi są dozwolone, dopóki nie tworzą cykli (dziś cykli

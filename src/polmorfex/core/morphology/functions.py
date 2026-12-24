@@ -1,19 +1,12 @@
 """Pure morph-cutting helpers."""
 
 import unicodedata
-from collections import defaultdict
-from typing import TYPE_CHECKING
 
 from polmorfex.core.morphology.constants import (
     GLUED,
     INVISIBLE,
     TEMPLATE,
 )
-
-if TYPE_CHECKING:
-    from collections.abc import Mapping
-
-    from polmorfex.core.types import Pair
 
 
 def clean(value: str) -> str:
@@ -69,13 +62,3 @@ def lcp_len(left: str, right: str) -> int:
     while index < limit and left[index] == right[index]:
         index += 1
     return index
-
-
-def group_pairs_by_word[V](
-    pairs: Mapping[Pair, V],
-) -> defaultdict[str, list[tuple[Pair, V]]]:
-    """Group ``(word, lemma) -> value`` items by their word."""
-    by_word: defaultdict[str, list[tuple[Pair, V]]] = defaultdict(list)
-    for pair, value in pairs.items():
-        by_word[pair[0]].append((pair, value))
-    return by_word

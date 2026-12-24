@@ -1,10 +1,8 @@
 """Tests of the obserwatorium_uw source package."""
 
 import json
-from collections import Counter, defaultdict
 from typing import TYPE_CHECKING
 
-import pyarrow.parquet as pq
 import pytest
 
 from polmorfex.pipeline.lifted_tables import (
@@ -13,12 +11,6 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
-from polmorfex.pipeline.parsed_parquet import write_parquet
-from polmorfex.pipeline.relations.functions import (
-    entry_relations,
-    record_batch_relations,
-)
-from polmorfex.pipeline.words.functions import record_batch
 from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import Analysis, Feature
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
@@ -34,8 +26,6 @@ from tests.test_helpers import read, uw_cells
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-    from polmorfex.pipeline.types import Counts, Detail, Facts, Key
 
 
 def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
@@ -112,7 +102,6 @@ def test_uw_phrase_entries() -> None:
         assert entry.form == entry.lemma == ""
         assert entry.analyses == (Analysis(form=phrase),)
         assert not entry.senses
-        assert not list(entry_relations(entry))
 
 
 def test_uw_phrase_rich_fields(tmp_path: Path) -> None:
@@ -159,27 +148,6 @@ def test_uw_phrase_rich_fields(tmp_path: Path) -> None:
         ("weganizować się", "weganizm", "see_also"),
         ("weganizować się", "weganizować", "variant"),
     ]
-    assert not list(entry_relations(entry))
-    # Exercise the Arrow projections used by Stages 01 and 02.
-    path = tmp_path / "entries.parquet"
-    origin = {
-        "source_file": "records.tsv",
-        "source_table": "records",
-        "source_row": "1",
-        "source_field": "headword",
-    }
-    written = write_parquet(path, "obserwatorium_uw", [(entry, origin)])
-    assert written.rows == 1
-    facts: Facts = defaultdict(set)
-    counts: Counts = Counter()
-    keys: set[Key] = set()
-    details: set[Detail] = set()
-    for batch in pq.ParquetFile(path).iter_batches():
-        record_batch(batch, "obserwatorium_uw", facts, counts)
-        record_batch_relations(batch, keys, details)
-    assert not facts
-    assert not counts
-    assert not keys
 
 
 def test_observatory_fields_get_columns_by_label() -> None:

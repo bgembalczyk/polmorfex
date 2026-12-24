@@ -9,7 +9,6 @@ from polmorfex.cli.commands import (
     cmd_run,
     cmd_source_words,
     cmd_verify,
-    cmd_word_relations,
     cmd_words,
 )
 from polmorfex.constants import PATHS_NOTE
@@ -59,12 +58,6 @@ _COMMANDS = (
         "words",
         ("stage01",),
         "Collect every word of every source with its metadata.",
-    ),
-    (
-        cmd_word_relations,
-        "word-relations",
-        ("stage02",),
-        "Build inflection, derivation, and ambiguous tables.",
     ),
     (
         cmd_run,

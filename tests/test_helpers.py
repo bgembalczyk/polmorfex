@@ -28,7 +28,7 @@ import gzip
 import hashlib
 import json
 import zipfile
-from collections import Counter, defaultdict
+from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
 from tempfile import mkdtemp
@@ -43,14 +43,11 @@ from polmorfex.core.io import (
     dump_yaml,
 )
 from polmorfex.core.io.functions import open_tsv
-from polmorfex.core.morphology import canonical_word
 from polmorfex.core.paths import (
     WORD_RELATIONS_DIRNAME,
     WORDS_DIRNAME,
 )
 from polmorfex.core.source_flags import (
-    SPECS_BY_ID,
-    Capability,
     SourceFlag,
     public_source_ids,
 )
@@ -59,15 +56,8 @@ from polmorfex.pipeline.parsed_sources import (
     parse_sources,
     parsed_word_inputs,
 )
-from polmorfex.pipeline.relations import SYMMETRIC, entry_relations
 from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
-from polmorfex.pipeline.word_relations import (
-    WORKER_STATE,
-    collect_pairs,
-    load_morphynet_derivations,
-)
-from polmorfex.pipeline.words import record as words_record
-from polmorfex.readers import READERS_BY_ID, RichRecord, readers
+from polmorfex.readers import READERS_BY_ID, readers
 from polmorfex.readers.base.entry import (
     Analysis,
     Context,
@@ -77,12 +67,11 @@ from polmorfex.readers.base.entry import (
     Relation,
     Sense,
 )
-from polmorfex.readers.lexical.parsers import parse_tab_rich
 from polmorfex.source_modules.ccpl.table import TOKEN_ROWS, Found, split_record
 from polmorfex.sources import find_manifest
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator, Sequence
+    from collections.abc import Iterable, Sequence
 
     from polmorfex.readers import Reader
 
@@ -101,27 +90,6 @@ def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
     with ExitStack() as stack:
         out = open_tsv(stack, path, columns)
         out.writelines(f"{line}\n" for line in rows)
-
-
-def data_kinds(source_ids: Iterable[str]) -> dict[str, list[str]]:
-    """Map each kind of data to the chosen sources that provide it."""
-    chosen = sorted(source_ids)
-    return {
-        capability.value: [
-            source_id
-            for source_id in chosen
-            if capability in SPECS_BY_ID[source_id].capabilities
-        ]
-        for capability in Capability
-    }
-
-
-def parse_tab_annotated(
-    lines_iter: Iterable[str],
-) -> Iterator[tuple[str, list[str], int]]:
-    """Parse Morfeusz rows with POS and proper-name metadata flags."""
-    for form, lemmas, meta, _ in parse_tab_rich(lines_iter):
-        yield form, lemmas, meta
 
 
 def stage_fixture(sources_dir: Path, downloads: Path, root: Path) -> Path:
@@ -296,17 +264,6 @@ def collect_00c_facts(
             if source_id == "sgjp" and entry.homonym:
                 sgjp_homonyms.add(entry.homonym)
     return known_sources, nkjp_freq, sgjp_homonyms
-
-
-def assert_relations_contract(rel_dir: Path, known_sources: set[str]) -> None:
-    """Check the Stage 03 relation tables contract."""
-    relations_rows = read_tsv(rel_dir / "relations.tsv")
-    assert relations_rows
-    for rel_row in relations_rows:
-        assert set(rel_row["sources"].split(",")) <= known_sources
-        if rel_row["relation"] in SYMMETRIC:
-            assert rel_row["word"] <= rel_row["other"]
-    assert read_tsv(rel_dir / "derivations.tsv")
 
 
 def assert_public_contract(
@@ -554,38 +511,6 @@ def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
 SENTENCE = "Kot, @Konto Foo-bar."
 
 
-def run_to_relations(
-    tmp_path: Path, source_ids: frozenset[str]
-) -> tuple[Path, dict[str, int]]:
-    """Run the fixture pipeline up to Stage 02 for ``source_ids``."""
-    sources_dir, downloads = create_fixture_sources(tmp_path / "data")
-    stages = tmp_path / "stages"
-    run_pipeline(
-        PipelineOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads,
-            stages_dir=stages,
-            workers=1,
-            source_ids=source_ids,
-            to_stage="02",
-        )
-    )
-    directory = stages / WORD_RELATIONS_DIRNAME
-    summary = load_yaml_mapping(
-        (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
-    )
-    rows = {
-        name: int(info["rows"]) for name, info in summary["tables"].items()
-    }
-    return directory, rows
-
-
-def read_table(path: Path) -> list[dict[str, str]]:
-    """Read a TSV table as rows keyed by column name."""
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
-
-
 def write_unsupported_source(sources_dir: Path) -> None:
     """Declare a source the registry has never heard of."""
     directory = sources_dir / "lexical" / "mystery"
@@ -827,14 +752,6 @@ def full_entry() -> Entry:
         relations=(Relation("a", "b", "synonym", sense="1.1"),),
         source_qualifiers="a,b|c",
     )
-
-
-def read_single_table(path: Path) -> dict[str, list[str]]:
-    """Read a table keyed by its first column."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
-    }
 
 
 GOLDEN = Path(__file__).with_name("golden.json")
@@ -1212,103 +1129,6 @@ def write_manifest(directory: Path, names: list[str], storage: str) -> None:
     )
 
 
-def read_pair_table(path: Path) -> dict[tuple[str, str], list[str]]:
-    """Read a table keyed by its first two columns."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in lines[1:])
-    }
-
-
-def assert_deferred_rows(
-    morph_rows: dict[tuple[str, str], list[str]],
-    pos_rows: dict[tuple[str, str], list[str]],
-    deriv_rows: dict[tuple[str, str], list[str]],
-    ambig_rows: dict[tuple[str, str], list[str]],
-) -> None:
-    """Assert the rows of the deferred and ambiguous tables."""
-    assert ("dołeczek", "dołek") not in deriv_rows
-    assert ("bednarski", "bednarz") not in deriv_rows
-    assert ambig_rows[("bicie", "bić")] == [
-        "cie",
-        "suffix",
-        "V",
-        "N",
-        "sgjp",
-        "morphynet",
-    ]
-    assert ambig_rows[("badany", "badać")] == [
-        "any",
-        "suffix",
-        "V",
-        "N",
-        "sgjp",
-        "morphynet",
-    ]
-    assert morph_rows[("dołeczek", "dołek")] == [
-        "derivations",
-        "eczek,ek",
-        "suffix",
-        "N",
-        "N",
-        "",
-        "morphynet",
-    ]
-    assert pos_rows[("bednarski", "bednarz")] == [
-        "derivations",
-        "ski",
-        "suffix",
-        "N",
-        "J,N",
-        "",
-        "morphynet",
-    ]
-
-
-def assert_stage02_summary(
-    summary_path: Path,
-    counts: dict[str, int],
-) -> None:
-    """Assert the counts in the Stage 02 summary."""
-    summary = load_yaml_mapping(summary_path.read_text(encoding="utf-8"))
-    assert summary["stage"] == "02_word_relations"
-    assert summary["upstream_stage"]["stage"] == "01_words"
-    assert summary["tables"]["inflections"]["rows"] == counts["infl"]
-    assert (
-        summary["tables"]["proper_name_inflections"]["rows"]
-        == counts["proper_active"]
-    )
-    assert summary["tables"]["identity_forms"]["rows"] == counts["ident"]
-    assert (
-        summary["tables"]["identity_forms"]["isolated_without_other_relations"]
-        == 1
-    )
-    assert summary["tables"]["identity_forms"]["also_in_relations"] == 1
-    assert summary["tables"]["derivations"]["rows"] == counts["deriv"]
-    assert summary["tables"]["ambiguous"]["rows"] == counts["ambig"]
-    deferred_rules = summary["deferred"]["rules"]
-    assert deferred_rules[0]["deferred_count"] == counts["proper"]
-    assert deferred_rules[1]["deferred_count"] == counts["archaic"]
-    assert deferred_rules[2]["deferred_count"] == counts["dialect"]
-    assert deferred_rules[3]["deferred_count"] == counts["rare"]
-    assert deferred_rules[4]["deferred_count"] == counts["polimorf"]
-    linguistic_rules = summary["linguistic"]["rules"]
-    assert linguistic_rules[0]["rows"] == counts["morph"]
-    assert linguistic_rules[1]["rows"] == counts["pos"]
-    assert linguistic_rules[2]["rows"] == counts["multi"]
-    assert linguistic_rules[2]["unique_words"] == counts["multi_words"]
-
-
-def snapshot(directory: Path) -> dict[str, bytes]:
-    """Map every file under ``directory`` to its bytes."""
-    return {
-        path.relative_to(directory).as_posix(): path.read_bytes()
-        for path in sorted(directory.rglob("*"))
-        if path.is_file()
-    }
-
-
 CASES = [
     ("Dom", "dom"),
     ("  dom  ", "dom"),
@@ -1333,51 +1153,6 @@ CASES = [
 ]
 
 
-def keys_of_entries(raw: str) -> dict[str, set[str]]:
-    """Return the keys each stage derives from one raw form."""
-    facts: defaultdict[str, set[tuple[str, str]]] = defaultdict(set)
-    words_record(Entry(raw, raw), "test", facts, Counter())
-    words = {
-        word for word, found in facts.items() if ("sources", "test") in found
-    }
-    relation = {word for word, _, _ in entry_relations(Entry(raw, "zzz"))}
-    WORKER_STATE["allowed"] = frozenset({"zzz"})
-
-    def reader() -> Iterator[RichRecord]:
-        """Yield one record for the raw form under test."""
-        yield raw, ["zzz"], 0, ""
-
-    _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
-    pairs = {word for word, _ in (*kept, *rejected)}
-    derivations, rejected_derivations = load_morphynet_derivations(
-        [("zzz", raw, "N", "N", "x", "prefix")],
-        frozenset({"zzz", canonical_word(raw)}),
-    )
-    morphynet_words = {
-        word for word, _ in (*derivations, *rejected_derivations)
-    }
-    return {
-        "words": words,
-        "relations": relation,
-        "pairs": pairs,
-        "morphynet": morphynet_words,
-    }
-
-
-def pairs_of(
-    lemmas: list[str], allowed: set[str]
-) -> tuple[dict[tuple[str, str], int], set[tuple[str, str]]]:
-    """Collect the pairs of one form with ``lemmas``."""
-    WORKER_STATE["allowed"] = frozenset(allowed)
-
-    def reader() -> Iterator[RichRecord]:
-        """Yield one record pairing the form with the lemmas."""
-        yield "Chciałabym", lemmas, 1, ""
-
-    _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
-    return kept, rejected
-
-
 def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     stages_dir = tmp_path / "stages"
@@ -1387,7 +1162,7 @@ def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
             downloads_dir=downloads_dir,
             stages_dir=stages_dir,
             from_stage="00a",
-            to_stage="02",
+            to_stage="01",
             workers=1,
             source_ids=None,
         )

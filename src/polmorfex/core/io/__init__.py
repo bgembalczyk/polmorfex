@@ -36,7 +36,6 @@ from polmorfex.core.io.functions import (
     sample_path_of,
     source_columns,
     str_column,
-    table_info,
     thinning_hash,
     write_lemma_index,
     write_summary_yaml,
@@ -46,13 +45,7 @@ from polmorfex.core.io.json_text import json_text
 from polmorfex.core.io.sampled_tsv_writer import (
     SampledTsvWriter,
 )
-from polmorfex.core.io.table_info import (
-    TableInfo,
-)
-from polmorfex.core.io.table_writers import (
-    write_removed_logs,
-    write_tsv_summary,
-)
+from polmorfex.core.io.table_writers import write_tsv_summary
 from polmorfex.core.io.tsv_sampling import (
     TsvSampling,
 )
@@ -63,7 +56,6 @@ __all__ = [
     "RUN_MANIFEST_FILENAME",
     "SAMPLE_PREFIX",
     "SampledTsvWriter",
-    "TableInfo",
     "TsvSampling",
     "atomic_stage",
     "bool_column",
@@ -90,11 +82,9 @@ __all__ = [
     "source_columns",
     "stage_finalizer",
     "str_column",
-    "table_info",
     "thinning_hash",
     "unescape",
     "write_lemma_index",
-    "write_removed_logs",
     "write_summary_yaml",
     "write_tsv_summary",
     "write_yaml",

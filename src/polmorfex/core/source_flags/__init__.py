@@ -14,16 +14,12 @@ from polmorfex.core.source_flags.constants import (
 )
 from polmorfex.core.source_flags.enums import Capability, SourceFlag
 from polmorfex.core.source_flags.functions import (
-    flag_columns,
-    format_flags,
     format_sources,
     load_public_manifest,
     mask_from_csv,
     public_source_ids,
-    public_source_mask,
     require_supported,
     select_sources,
-    source_names,
     sources_with,
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
@@ -42,15 +38,11 @@ __all__ = [
     "Capability",
     "SourceFlag",
     "SourceSpec",
-    "flag_columns",
-    "format_flags",
     "format_sources",
     "load_public_manifest",
     "mask_from_csv",
     "public_source_ids",
-    "public_source_mask",
     "require_supported",
     "select_sources",
-    "source_names",
     "sources_with",
 ]

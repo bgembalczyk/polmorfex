@@ -38,17 +38,6 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
         "parsed_parquet",
         "nested_columns.py",
     ),
-    "02": (
-        "word_relations",
-        "relations",
-        "relation_partition",
-        "relation_tables",
-        "polish_wfn",
-        "words",
-        "parsed_sources",
-        "parsed_parquet",
-        "nested_columns.py",
-    ),
 }
 
 # Derive ``CODE_GROUPS`` from the canonical ``STAGES`` so the manifest

@@ -20,6 +20,7 @@ from polmorfex.core.paths import (
 )
 from polmorfex.pipeline import source_words
 from polmorfex.pipeline.constants import STAGES
+from polmorfex.pipeline.parsed_sources import ParsedSourcesOptions
 from polmorfex.pipeline.run_manifest import (
     CODE_GROUPS,
     PACKAGE,
@@ -34,7 +35,6 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
 )
-from polmorfex.pipeline.words import WordsOptions
 from tests.test_helpers import manifest, morphynet, options
 
 if TYPE_CHECKING:
@@ -74,23 +74,23 @@ def test_stage_manifest_records_dependencies_and_hashes(
         manifest(opts, PARSED_SOURCES_DIRNAME)["fingerprint"]
         == parsed["fingerprint"]
     )
-    run_pipeline(replace(opts, from_stage="02", to_stage="02"))
+    run_pipeline(replace(opts, from_stage="01", to_stage="01"))
 
 
 def test_changed_source_invalidates_transitive_results(tmp_path: Path) -> None:
     """Detect changed content and stale descendants for equal IDs."""
     opts = options(tmp_path)
     run_pipeline(opts)
-    old_words = manifest(opts, WORDS_DIRNAME)
+    old_parsed = manifest(opts, PARSED_SOURCES_DIRNAME)
     with morphynet(opts).open("a", encoding="utf-8") as handle:
         handle.write("kot\tkotek\tN\tN\tek\tsuffix\n")
     with pytest.raises(ValueError, match="Stage 00a source changed"):
-        run_pipeline(replace(opts, from_stage="02", to_stage="02"))
-    run_pipeline(replace(opts, to_stage="00c"))
-    with pytest.raises(ValueError, match="Stale Stage 01: dependencies"):
-        run_pipeline(replace(opts, from_stage="02", to_stage="02"))
-    assert manifest(opts, WORDS_DIRNAME) == old_words
-    run_pipeline(replace(opts, from_stage="01", to_stage="02"))
+        run_pipeline(replace(opts, from_stage="01", to_stage="01"))
+    run_pipeline(replace(opts, to_stage="00b"))
+    with pytest.raises(ValueError, match="Stale Stage 00c: dependencies"):
+        run_pipeline(replace(opts, from_stage="01", to_stage="01"))
+    assert manifest(opts, PARSED_SOURCES_DIRNAME) == old_parsed
+    run_pipeline(replace(opts, from_stage="00c", to_stage="01"))
 
 
 @pytest.mark.parametrize(
@@ -130,22 +130,24 @@ def test_changed_code_and_parameters_block_resume(
         patch.setattr(
             manifest_dataclasses,
             "code_fingerprint",
-            lambda stage: "changed" if stage == "01" else original_code(stage),
+            lambda stage: (
+                "changed" if stage == "00c" else original_code(stage)
+            ),
         )
-        with pytest.raises(ValueError, match="Stage 01: code mismatch"):
-            run_pipeline(replace(opts, from_stage="02", to_stage="02"))
+        with pytest.raises(ValueError, match="Stage 00c: code mismatch"):
+            run_pipeline(replace(opts, from_stage="01", to_stage="01"))
     original_parameters = stage_parameters
 
     def changed(params: DataclassInstance) -> dict[str, object]:
         """Return the original parameters with one value changed."""
         result = original_parameters(params)
-        if isinstance(params, WordsOptions):
+        if isinstance(params, ParsedSourcesOptions):
             result["sample_modulus"] = 999
         return result
 
     monkeypatch.setattr(manifest_dataclasses, "stage_parameters", changed)
-    with pytest.raises(ValueError, match="Stage 01: parameters mismatch"):
-        run_pipeline(replace(opts, from_stage="02", to_stage="02"))
+    with pytest.raises(ValueError, match="Stage 00c: parameters mismatch"):
+        run_pipeline(replace(opts, from_stage="01", to_stage="01"))
 
 
 def test_changed_source_manifest_blocks_resume(tmp_path: Path) -> None:
@@ -156,7 +158,7 @@ def test_changed_source_manifest_blocks_resume(tmp_path: Path) -> None:
     with path.open("a", encoding="utf-8") as handle:
         handle.write("# updated source version\n")
     with pytest.raises(ValueError, match="00a: source_manifests mismatch"):
-        run_pipeline(replace(opts, from_stage="02", to_stage="02"))
+        run_pipeline(replace(opts, from_stage="01", to_stage="01"))
 
 
 def test_interruption_preserves_old_stage_and_retry_cleans_work(

@@ -5,50 +5,13 @@ from typing import TYPE_CHECKING
 
 import pyarrow as pa
 
-from polmorfex.core.types import Pair, RelationKey
-
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
     from xml.etree.ElementTree import Element
 
-    from polmorfex.core.io import TableInfo
-    from polmorfex.pipeline.relation_partition import DerivMeta
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
     from polmorfex.readers import Entry
-
-
-# Inflection pairs mapped to their source masks.
-type PairMasks = dict[Pair, int]
-
-
-# Polish WFN types
-type Derivations = dict[Pair, tuple[int, set[DerivMeta]]]
-
-
-# Relations types
-# A key of the stage 02 relation table; kept as an alias of the shared
-# normalized relation type.
-type Key = RelationKey
-# A key and the name the source gives to the relation.
-type Detail = tuple[str, str, str, str]
-
-
-type Outside = list[tuple[tuple[str, ...], list[str] | None, bool]]
-
-
-# Relation tables types
-type WrittenTable = tuple[TableInfo, dict[str, object]]
-
-
-# Word relations types
-type WorkerOutput = tuple[
-    int,
-    dict[Pair, int],
-    dict[Pair, int],
-    dict[Pair, str],
-    set[Pair],
-]
 
 
 # Words types

@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, cast
 if TYPE_CHECKING:
     from polmorfex.pipeline.parsed_sources import ParsedSourcesResult
     from polmorfex.pipeline.runner.protocols import StageResult
-    from polmorfex.pipeline.word_relations import WordRelationsResult
     from polmorfex.pipeline.words import WordsResult
 
 
@@ -26,8 +25,3 @@ class PipelineResult:
     def words(self) -> WordsResult:
         """Return the result of Stage 01."""
         return cast("WordsResult", self.stages["01"])
-
-    @property
-    def word_relations(self) -> WordRelationsResult:
-        """Return the result of Stage 02."""
-        return cast("WordRelationsResult", self.stages["02"])

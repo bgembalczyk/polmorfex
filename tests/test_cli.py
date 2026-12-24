@@ -12,10 +12,9 @@ from polmorfex.cli.commands import (
     cmd_raw_sources,
     cmd_run,
     cmd_source_words,
-    cmd_word_relations,
     cmd_words,
 )
-from polmorfex.cli.options import StageName, WordRelationsArgs, WordsArgs
+from polmorfex.cli.options import StageName, WordsArgs
 from polmorfex.pipeline.constants import STAGES
 
 if TYPE_CHECKING:
@@ -49,8 +48,8 @@ def test_out_of_range_numbers_are_usage_errors(
 @pytest.mark.parametrize(
     "command",
     [
-        ["word-relations", "--words-dir"],
-        ["stage02", "--stage01-dir"],
+        ["words", "--parsed-sources-dir"],
+        ["stage01", "--stage00c-dir"],
     ],
 )
 def test_missing_input_is_reported_without_traceback(
@@ -108,7 +107,6 @@ def test_config_and_all_sources_exclude_each_other(
             cmd_parse_sources,
         ),
         (["words", "stage01"], cmd_words),
-        (["word-relations", "stage02"], cmd_word_relations),
         (["run"], cmd_run),
     ],
 )
@@ -122,9 +120,9 @@ def test_every_command_name_and_alias_reaches_its_handler(
 
 def test_legacy_option_aliases_set_the_same_option() -> None:
     """Option spellings by stage number keep working."""
-    _, parsed = parse_cli(["stage02", "--stage00c-dir", "custom"])
+    _, parsed = parse_cli(["stage01", "--stage00c-dir", "custom"])
     options = parsed["args"]
-    assert isinstance(options, WordRelationsArgs)
+    assert isinstance(options, WordsArgs)
     assert str(options.parsed_sources_dir) == "custom"
 
 

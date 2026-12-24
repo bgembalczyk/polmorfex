@@ -22,11 +22,6 @@ from polmorfex.pipeline.source_registry import (
     bindings_with,
     validate_source_registry,
 )
-from polmorfex.pipeline.word_relations import (
-    WordRelationsOptions,
-    WordRelationsResult,
-    build_word_relations,
-)
 from polmorfex.pipeline.words import (
     WordsOptions,
     WordsResult,
@@ -42,13 +37,10 @@ __all__ = [
     "RawSourcesOptions",
     "RawSourcesResult",
     "SourceBinding",
-    "WordRelationsOptions",
-    "WordRelationsResult",
     "WordsOptions",
     "WordsResult",
     "binding_for",
     "bindings_with",
-    "build_word_relations",
     "collect_words",
     "export_raw_sources",
     "parse_sources",

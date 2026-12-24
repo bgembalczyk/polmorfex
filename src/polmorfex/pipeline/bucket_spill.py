@@ -6,15 +6,11 @@ import zlib
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any
 
-from pyarrow import feather
-
 from polmorfex.pipeline.constants import BUCKETS, PART_SEPARATOR
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
     from pathlib import Path
-
-    import pyarrow as pa
 
 
 def bucket_of(word: str) -> int:
@@ -63,31 +59,6 @@ def iter_bucket_payloads(
             payload = pickle.load(handle)  # noqa: S301
         path.unlink()
         yield source_id, payload
-
-
-def write_bucket_tables(
-    directory: Path,
-    name: str,
-    tables: Sequence[pa.Table],
-) -> None:
-    """Write one non-empty Arrow IPC (LZ4) file per bucket."""
-    for bucket, table in enumerate(tables):
-        if table.num_rows == 0:
-            continue
-        path = directory / f"{bucket:02}-{name}.feather"
-        feather.write_feather(table, path, compression="lz4")
-
-
-def iter_bucket_tables(
-    directory: Path,
-    bucket: int,
-) -> Iterator[tuple[str, pa.Table]]:
-    """Yield ``(source_id, table)`` for ``bucket`` and unlink each."""
-    for path in sorted(directory.glob(f"{bucket:02}-*.feather")):
-        source_id = path.stem.split("-", 2)[2]
-        table = feather.read_table(path)
-        path.unlink()
-        yield source_id, table
 
 
 def read_part_rows(part: Path) -> Iterator[list[str]]:

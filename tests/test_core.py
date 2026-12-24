@@ -34,7 +34,6 @@ from polmorfex.core.source_flags import (
     format_sources,
     mask_from_csv,
 )
-from polmorfex.pipeline.relation_partition import partition_word_relations
 from polmorfex.readers import SourceInput, parse_tab
 from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
 from polmorfex.sources import compute_sha256
@@ -87,17 +86,6 @@ def test_broken_source_row_names_the_file(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match=r"broken\.tab"):
         list(source.records())
-
-
-def test_identity_pair_does_not_make_word_ambiguous() -> None:
-    """Only non-identity pairs count towards multi-lemma deferral."""
-    pairs = {("rad", "rad"): 4, ("rad", "rada"): 4}
-
-    part = partition_word_relations(pairs, {})
-
-    assert part.inflections == {("rad", "rada"): 4}
-    assert part.identity_forms == {"rad": 4}
-    assert not part.deferred_multi_lemma_infl
 
 
 def test_source_flags_formatting_and_parsing() -> None:

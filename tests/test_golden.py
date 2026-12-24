@@ -8,8 +8,6 @@ import pytest
 from polmorfex.pipeline import (
     ParsedSourcesOptions,
     RawSourcesOptions,
-    WordRelationsOptions,
-    build_word_relations,
     export_raw_sources,
     parse_sources,
 )
@@ -94,26 +92,6 @@ def test_stage_outputs_match_golden_hashes(
             downloads_dir=tmp_path / "absent",
             output_dir=out / "01",
             sample_modulus=1,
-            workers=workers,
-            parsed_sources_dir=parsed,
-        )
-    )
-    build_word_relations(
-        WordRelationsOptions(
-            words_dir=out / "01",
-            sources_dir=sources_dir,
-            downloads_dir=tmp_path / "absent",
-            output_dir=out / "02",
-            inflection_sample_modulus=1,
-            identity_sample_modulus=1,
-            proper_name_sample_modulus=1,
-            archaic_sample_modulus=1,
-            dialect_sample_modulus=1,
-            rare_sample_modulus=1,
-            polimorf_conflict_sample_modulus=1,
-            multi_lemma_sample_modulus=1,
-            derivation_sample_modulus=1,
-            ambiguous_sample_modulus=1,
             workers=workers,
             parsed_sources_dir=parsed,
         )

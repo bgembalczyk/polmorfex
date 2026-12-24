@@ -11,7 +11,6 @@ from polmorfex.core.filters.constants import (
 )
 from polmorfex.core.filters.functions import (
     any_char,
-    apply_filters,
     contains_cyrillic,
     contains_non_latin_letter,
     has_reserved_character,
@@ -32,10 +31,7 @@ from polmorfex.core.filters.rule_sets import (
     STANDARD_FILTERS,
     WORD_LIST_FILTERS,
 )
-from polmorfex.core.filters.rules import (
-    FilterRule,
-    RemovedRule,
-)
+from polmorfex.core.filters.rules import FilterRule
 
 __all__ = [
     "LEET_DIGITS",
@@ -48,9 +44,7 @@ __all__ = [
     "URL",
     "WORD_LIST_FILTERS",
     "FilterRule",
-    "RemovedRule",
     "any_char",
-    "apply_filters",
     "contains_cyrillic",
     "contains_non_latin_letter",
     "has_reserved_character",

@@ -13,13 +13,10 @@ from polmorfex.core.filters.constants import (
     ROMAN,
     URL,
 )
-from polmorfex.core.filters.rules import RemovedRule
 from polmorfex.core.morphology import RESERVED
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
-
-    from polmorfex.core.filters.rules import FilterRule
+    from collections.abc import Callable
 
 
 # Cached per character: looking names up for every word is slow.
@@ -124,25 +121,3 @@ def is_multiword(item: str) -> bool:
 def has_reserved_character(item: str) -> bool:
     """Return True if ``item`` holds a joiner of the later tables."""
     return not RESERVED.isdisjoint(item)
-
-
-def apply_filters[K](
-    ordered: Iterable[tuple[K, int]],
-    filters: tuple[FilterRule, ...],
-    word_of: Callable[[K], str],
-) -> tuple[list[tuple[K, int]], list[RemovedRule[K]]]:
-    """Split items into kept ones and per-rule removed ones."""
-    removed: list[RemovedRule[K]] = [
-        RemovedRule(rule.name, rule.description, []) for rule in filters
-    ]
-    kept: list[tuple[K, int]] = []
-    for item, mask in ordered:
-        word = word_of(item)
-        excluded = False
-        for rule, bucket in zip(filters, removed, strict=True):
-            if rule.excludes(word):
-                bucket.matches.append((item, mask))
-                excluded = True
-        if not excluded:
-            kept.append((item, mask))
-    return kept, removed

@@ -2,7 +2,6 @@
 
 import re
 
-POLISH_VOWELS = frozenset("aąeęioóuy")
 MORPH_SEPARATOR = "+"
 # Soft hyphens and zero-width characters make look-alike duplicates.
 INVISIBLE = re.compile("[\u00ad\u200b-\u200f\ufe0f]")
