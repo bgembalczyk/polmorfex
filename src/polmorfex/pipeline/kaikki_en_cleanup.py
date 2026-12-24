@@ -18,7 +18,10 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.etymology_cleanup import EtymologyNode
+    from polmorfex.pipeline.etymology_cleanup import (
+        EtymologyNode,
+        EtymologyNodeMerger,
+    )
     from polmorfex.pipeline.form_cleanup import LoadedDictionary
 
 KAIKKI_EN_SOURCE = "kaikki_enwiktionary"
@@ -76,6 +79,32 @@ _PARADIGM = (
 )
 _PARADIGM_ENDINGS = tuple(ending for _, ending in _PARADIGM)
 _PARADIGM_TAGS = tuple(tags.split() for tags, _ in _PARADIGM)
+HEAD_ARG_TAGS_KEY = "head_arg_tags"
+INFLECTION_TEMPLATE_KEY = "derived_inflection_template"
+ETYMOLOGY_TEMPLATES_KEY = "etymology_templates_file"
+RECORDS_PART = "records"
+INFLECTED_PART = "inflected_forms"
+INFLECTION_TEMPLATE_COLUMN = "inflection_templates.name"
+INFLECTION_EXCEPTIONS_TABLE = "records_inflection_template_exceptions"
+INFLECTION_EXCEPTIONS_COLUMNS = ("record_row", INFLECTION_TEMPLATE_COLUMN)
+_INFLECTION_PREFIX = "pl-decl-noun-"
+_INFLECTION_TAG = "nominative"
+ETYMOLOGY_TEMPLATES_TABLE = "etymology_templates"
+ETYMOLOGY_TEMPLATE_COLUMNS = (
+    "etymology_templates.name",
+    "etymology_templates.args.1",
+    "etymology_templates.args.2",
+    "etymology_templates.args.3",
+)
+ETYMOLOGY_LONG_COLUMNS = (
+    "record_row",
+    "template_index",
+    "name",
+    "args.1",
+    "args.2",
+    "args.3",
+)
+_ETYMON_ARG1 = "pl"
 _TRUNCATED_ARGS2 = frozenset({"nf", "int", "pronouns"})
 _WIKIDATA_ID_RE = re.compile(r"\bQ\d+\b")
 _TEMPLATE_ARG_COLUMNS = tuple(
@@ -225,48 +254,177 @@ def paradigm_summary() -> dict[str, Any]:
     }
 
 
+def strip_head_arg_tags(row: Mapping[str, str]) -> str:
+    """Return ``senses.tags`` without what ``args.1`` implies.
+
+    The cell is returned whole if adding the tags back and sorting
+    would not rebuild it.
+    """
+    cell = row.get("senses.tags", "")
+    implied = HEAD_ARG1_TAGS.get(_value(row, "head_templates.args.1") or "")
+    if not implied or not cell:
+        return cell
+    tags = json.loads(cell)
+    kept = [tag for tag in tags if tag not in implied]
+    return json_text(kept) if sorted([*kept, *implied]) == tags else cell
+
+
+def predict_inflection_template(
+    row: Mapping[str, str],
+    prefix: str = _INFLECTION_PREFIX,
+    tag: str = _INFLECTION_TAG,
+) -> str:
+    """Return the template cell implied by the forms and ``args.1``."""
+    if not any(
+        tag in (tags or ()) and _ALTERNATIVE_TAG not in tags
+        for tags in _value(row, "forms.tags") or []
+    ):
+        return ""
+    arg1 = _value(row, "head_templates.args.1") or ""
+    return json_text(f"{prefix}{arg1}")
+
+
+def inflection_template_summary() -> dict[str, Any]:
+    """Return the rule restoring ``inflection_templates.name``."""
+    return {
+        "column": INFLECTION_TEMPLATE_COLUMN,
+        "prefix": _INFLECTION_PREFIX,
+        "form_tag": _INFLECTION_TAG,
+        "excluded_form_tag": _ALTERNATIVE_TAG,
+    }
+
+
+def long_etymology_cells(
+    row: Mapping[str, str], etymon_name: str
+) -> list[tuple[str, ...]]:
+    """Return ``(index, name, args.1, args.2, args.3)`` of templates.
+
+    The first template is left out if ``etymology_nodes`` holds all of
+    it: ``etymon_name`` is its node's template. An ``args`` cell is
+    ``""`` for an empty column and ``null`` for a missing item.
+    """
+    names = _value(row, ETYMOLOGY_TEMPLATE_COLUMNS[0]) or []
+    args = [_value(row, column) for column in ETYMOLOGY_TEMPLATE_COLUMNS[1:]]
+    out: list[tuple[str, ...]] = []
+    for index, name in enumerate(names):
+        items = [None if column is None else column[index] for column in args]
+        if (
+            index == 0
+            and name == etymon_name
+            and items == [_ETYMON_ARG1, None, None]
+        ):
+            continue
+        out.append(
+            (
+                str(index),
+                json_text(name),
+                *(
+                    "" if column is None else json_text(column[index])
+                    for column in args
+                ),
+            )
+        )
+    return out
+
+
+def etymology_templates_summary() -> dict[str, Any]:
+    """Return the rule restoring templates held by the node table."""
+    return {
+        "restored_columns": list(ETYMOLOGY_TEMPLATE_COLUMNS),
+        "omitted_index": 0,
+        "omitted_names": sorted(ETYMON_TEMPLATES),
+        "omitted_args_1": _ETYMON_ARG1,
+    }
+
+
+def _rows_by_position(
+    table_path: Path, summary: Mapping[str, Any], meta: Mapping[str, Any]
+) -> Iterator[tuple[int, list[str]]]:
+    """Yield ``(row, other cells)`` of a row-keyed sidecar TSV."""
+    path = resolve_dictionary_path(
+        table_path, str(summary["path"]), str(meta["path"])
+    )
+    columns = list(meta["columns"])
+    for batch in read_tsv_batches_arrow(path, columns):
+        for key, *cells in zip(
+            *(str_column(batch, column) for column in columns), strict=True
+        ):
+            yield int(key), cells
+
+
 class KaikkiEnFormRestorer:
-    """Restore paradigm columns and long-format alternative forms."""
+    """Restore the columns which Stage 00b derives or stores long."""
 
     def __init__(
         self,
         table_path: Path,
         summary: Mapping[str, Any],
         dictionaries: Mapping[str, LoadedDictionary],
+        nodes: EtymologyNodeMerger,
     ) -> None:
-        """Load the alternatives and keep the ``senses.tags`` ids."""
+        """Load the sidecar tables named by the table summary."""
         self._paradigm = summary.get(PARADIGM_KEY)
         schemas = dictionaries.get("senses.tags")
         self._tag_schemas = schemas.lookup if schemas else {}
+        self._nodes = nodes
+        self._head_tags = summary.get(HEAD_ARG_TAGS_KEY)
+        self._inflection = summary.get(INFLECTION_TEMPLATE_KEY)
+        self._etymology = summary.get(ETYMOLOGY_TEMPLATES_KEY)
         self._alternatives: dict[int, list[tuple[Any, Any]]] = {}
+        self._inflection_exceptions: dict[int, str] = {}
+        self._templates: dict[int, dict[int, list[str]]] = {}
         meta = summary.get(ALTERNATIVES_KEY)
-        self._active = self._paradigm is not None or meta is not None
-        if meta is None:
-            return
-        path = resolve_dictionary_path(
-            table_path, str(summary["path"]), str(meta["path"])
-        )
-        key = str(meta["key_column"])
-        for batch in read_tsv_batches_arrow(path, list(meta["columns"])):
-            for row, form, tags in zip(
-                str_column(batch, key),
-                str_column(batch, "form"),
-                str_column(batch, "tags"),
-                strict=True,
+        self._forms = self._paradigm is not None or meta is not None
+        if meta is not None:
+            for row, (form, tags) in _rows_by_position(
+                table_path, summary, meta
             ):
-                self._alternatives.setdefault(int(row), []).append(
+                self._alternatives.setdefault(row, []).append(
                     (json.loads(form), json.loads(tags))
                 )
+        if exc := (self._inflection or {}).get("exceptions_file"):
+            for row, (cell,) in _rows_by_position(table_path, summary, exc):
+                self._inflection_exceptions[row] = cell
+        if (moved := self._etymology) and moved.get("path"):
+            for row, (index, *cells) in _rows_by_position(
+                table_path, summary, moved
+            ):
+                self._templates.setdefault(row, {})[int(index)] = cells
 
     @property
     def active(self) -> bool:
         """Return whether this table has columns to restore."""
-        return self._active
+        return self._forms or self.decodes or self._etymology is not None
+
+    @property
+    def decodes(self) -> bool:
+        """Return whether ``restore_decoded`` has anything to do."""
+        return self._head_tags is not None or self._inflection is not None
 
     def restore_into(self, position: int, cells: dict[str, str]) -> None:
+        """Rebuild the columns held by other tables, before decoding."""
+        if self._etymology is not None:
+            self._restore_templates(position, cells)
+        if self._forms:
+            self._restore_forms(position, cells)
+
+    def restore_decoded(self, position: int, cells: dict[str, str]) -> None:
+        """Rebuild what follows from the dictionary-decoded cells."""
+        if self._head_tags is not None:
+            arg1 = _value(cells, "head_templates.args.1") or ""
+            tags = json.loads(cells["senses.tags"])
+            if missing := set(self._head_tags.get(arg1, ())) - set(tags):
+                cells["senses.tags"] = json_text(sorted([*tags, *missing]))
+        if rule := self._inflection:
+            cells[rule["column"]] = self._inflection_exceptions.get(
+                position,
+                predict_inflection_template(
+                    cells, rule["prefix"], rule["form_tag"]
+                ),
+            )
+
+    def _restore_forms(self, position: int, cells: dict[str, str]) -> None:
         """Rebuild ``forms.*`` (and ``pos``) of the 1-based row."""
-        if not self._active:
-            return
         forms: list[Any] = []
         tags: list[Any] = []
         if rule := self._paradigm:
@@ -283,8 +441,39 @@ class KaikkiEnFormRestorer:
             cells["pos"] = json_text(
                 rule["degree_pos" if degree else "default_pos"]
             )
+        else:
+            # Only records without sourced forms moved to this table.
+            cells["forms.source"] = ""
         for form, form_tags in self._alternatives.get(position, ()):
             forms.append(form)
             tags.append(form_tags)
         cells["forms.form"] = json_text(forms) if forms else ""
         cells["forms.tags"] = json_text(tags) if tags else ""
+
+    def _restore_templates(self, position: int, cells: dict[str, str]) -> None:
+        """Rebuild ``etymology_templates.*`` of the 1-based row."""
+        rows = self._templates.get(position, {})
+        etymon = self._nodes.etymon_name(position)
+        total = len(rows) + (1 if etymon and 0 not in rows else 0)
+        names: list[Any] = []
+        args: list[list[str | None]] = [[], [], []]
+        for index in range(total):
+            if index in rows:
+                name, *values = rows[index]
+                names.append(json.loads(name))
+            else:
+                names.append(etymon)
+                values = [json_text(_ETYMON_ARG1), "", ""]
+            for items, value in zip(args, values, strict=True):
+                items.append(value)
+        cells[ETYMOLOGY_TEMPLATE_COLUMNS[0]] = (
+            json_text(names) if names else ""
+        )
+        for column, items in zip(
+            ETYMOLOGY_TEMPLATE_COLUMNS[1:], args, strict=True
+        ):
+            cells[column] = (
+                json_text([json.loads(v) if v else None for v in items])
+                if any(items)
+                else ""
+            )

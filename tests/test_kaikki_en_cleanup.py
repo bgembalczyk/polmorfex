@@ -222,3 +222,143 @@ def test_paradigm_mismatch(
 ) -> None:
     """A row which could not be restored names its columns."""
     assert paradigm_mismatch(row) == columns
+
+
+def _record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
+    """Return one raw Kaikki EN record with defaults."""
+    tags = fields.pop("tags")
+    form_of = fields.pop("form_of", None)
+    pos = fields.pop("pos", "noun")
+    sense: dict[str, Any] = {
+        "tags": tags,
+        "id": f"en-{word.replace(' ', '_')}-pl-{pos}-AbCdEf11",
+        "categories": [{"name": "Polish nouns"}],
+    }
+    if form_of:
+        sense["form_of"] = [{"word": form_of}]
+    base: dict[str, Any] = {
+        "word": word,
+        "pos": pos,
+        "senses": [sense],
+        "dataset": "kaikki_enwiktionary",
+    }
+    return base | fields
+
+
+def test_compact_records_round_trip(tmp_path: Path) -> None:
+    """Every column dropped from ``records.tsv`` is restored."""
+    head = {"name": "pl-noun", "args": {"1": "m-anml"}}
+    ety = {"name": "ety", "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*x"}}
+    records = [
+        _record(
+            "kot",
+            tags=["animal-not-person", "masculine"],
+            head_templates=[head],
+            inflection_templates=[{"name": "pl-decl-noun-m-anml", "args": {}}],
+            forms=[
+                {
+                    "form": "kot",
+                    "source": "declension",
+                    "tags": ["nominative", "singular"],
+                }
+            ],
+            etymology_templates=[
+                ety,
+                {"name": "bor", "args": {"1": "pl", "2": "de", "3": "K"}},
+                {"name": "cog", "args": {}},
+            ],
+        ),
+        _record(
+            "bym",
+            pos="conj",
+            tags=["morpheme"],
+            head_templates=[
+                {"name": "head", "args": {"1": "pl", "2": "odd form"}}
+            ],
+            form_of="by",
+            # All-null ``args`` differ from missing ``args``.
+            etymology_templates=[{"name": "dbt", "args": {}}],
+        ),
+        _record(
+            "plask",
+            tags=["inanimate", "masculine"],
+            head_templates=[{"name": "pl-noun", "args": {"1": "m-in"}}],
+            inflection_templates=[
+                {"name": "pl-decl-noun-masc-inani", "args": {}}
+            ],
+            forms=[
+                {
+                    "form": "plask",
+                    "source": "declension",
+                    "tags": ["nominative"],
+                }
+            ],
+        ),
+        _record(
+            "policyj",
+            tags=["form-of", "genitive"],
+            head_templates=[
+                {"name": "head", "args": {"1": "pl", "2": "noun form"}}
+            ],
+            form_of="policja",
+            forms=[{"form": "policji", "tags": ["alternative"]}],
+        ),
+    ]
+    columns = [
+        "word",
+        "pos",
+        "head_templates",
+        "inflection_templates",
+        "etymology_templates",
+        "forms",
+        "senses",
+    ]
+    write_manifest(tmp_path / "sources", "kaikki_enwiktionary")
+    write_raw_jsonl(
+        tmp_path / "raw",
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        records,
+        json_columns=columns,
+    )
+    out = tmp_path / "00b"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=tmp_path / "sources",
+            output_dir=out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    directory = out / "kaikki_enwiktionary"
+    header = (directory / "records.tsv").read_text("utf-8").splitlines()[0]
+    assert not any(
+        name in header
+        for name in (
+            "etymology_templates",
+            "head_templates.args.2",
+            "inflection_templates",
+        )
+    )
+    for name in (
+        "etymology_templates",
+        "records_head_args2_exceptions",
+        "records_inflection_template_exceptions",
+        "inflected_forms_alternatives",
+    ):
+        assert (directory / f"{name}.tsv").is_file()
+    tables = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))[
+        "tables"
+    ]["kaikki_enwiktionary"]
+    raw = RawSource(out, "kaikki_enwiktionary", tables)
+    restored = {
+        json.loads(r.cells["word"]): r.cells
+        for part in ("records", "inflected_forms")
+        for r in raw.records(part)
+    }
+    assert len(restored) == len(records)
+    for original in records:
+        cells = restored[original["word"]]
+        for column in columns[2:]:
+            got = json.loads(cells.get(column) or "null")
+            assert got == original.get(column), (original["word"], column)

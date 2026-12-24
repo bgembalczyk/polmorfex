@@ -35,6 +35,8 @@ from polmorfex.pipeline.inflected_cleanup import (
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVES_KEY,
+    ETYMOLOGY_TEMPLATES_KEY,
+    INFLECTION_TEMPLATE_KEY,
     PARADIGM_KEY,
     KaikkiEnFormRestorer,
 )
@@ -165,11 +167,14 @@ def _restore_cells(
     cells: dict[str, str],
     summary: dict[str, Any],
     dictionaries: dict[str, LoadedDictionary],
-    head_restorer: HeadTemplateRestorer,
-    row_num: int | None = None,
+    restorers: tuple[KaikkiEnFormRestorer, HeadTemplateRestorer],
+    row_num: int,
 ) -> dict[str, str]:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
+    kaikki_forms, head_restorer = restorers
     cells = _restore_scalar_cells(cells, summary, dictionaries)
+    if kaikki_forms.decodes:
+        kaikki_forms.restore_decoded(row_num, cells)
     if head_restorer.active:
         head_restorer.restore_into(cells, row_num=row_num)
     list_cols = summary.get(LISTS_KEY, {})
@@ -258,9 +263,12 @@ def read_tsv_records(
     plwn_entries = PlWordNetEntryMerger(path, summary)
     related = RelatedMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
-    kaikki_forms = KaikkiEnFormRestorer(path, summary, dictionaries)
-    needs_restore_cells = _needs_restore_cells(
-        summary, dictionaries, head_restorer
+    kaikki_forms = KaikkiEnFormRestorer(
+        path, summary, dictionaries, etymology_nodes
+    )
+    needs_restore_cells = (
+        _needs_restore_cells(summary, dictionaries, head_restorer)
+        or kaikki_forms.decodes
     )
     need_join = has_lifted and (
         needs_restore_cells
@@ -297,7 +305,7 @@ def read_tsv_records(
                     raw_cells,
                     summary,
                     dictionaries,
-                    head_restorer,
+                    (kaikki_forms, head_restorer),
                     row_num=position,
                 )
                 if needs_restore_cells
@@ -394,6 +402,14 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
             (
                 *summary.get(PARADIGM_KEY, {}).get("columns", ()),
                 *summary.get(ALTERNATIVES_KEY, {}).get("restored_columns", ()),
+                *summary.get(ETYMOLOGY_TEMPLATES_KEY, {}).get(
+                    "restored_columns", ()
+                ),
+                *(
+                    (summary[INFLECTION_TEMPLATE_KEY]["column"],)
+                    if INFLECTION_TEMPLATE_KEY in summary
+                    else ()
+                ),
             )
         ),
         *([derived_source_col] if derived_source_col else []),

@@ -427,6 +427,7 @@ def table_splits_for(
                 spec.column_order,
                 defer_vals,
                 defer_cols,
+                tuple(c for c in spec.alternative_columns if c in present),
             )
         )
     return tuple(result)

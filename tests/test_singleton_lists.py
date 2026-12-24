@@ -29,7 +29,10 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.form_headers import FORM_HEADERS_KEY
 from polmorfex.pipeline.inflected_cleanup import DERIVED_HEAD_TEMPLATES_KEY
-from polmorfex.pipeline.kaikki_en_cleanup import paradigm_summary
+from polmorfex.pipeline.kaikki_en_cleanup import (
+    INFLECTION_TEMPLATE_KEY,
+    paradigm_summary,
+)
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -532,12 +535,11 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     assert active[0]["head_templates.name"] == '"pl-noun"'
     assert active[0]["head_templates.args.1"] == '"anim"'
     assert active[0]["head_templates.args.2"] == ""
-    assert active[0]["inflection_templates.name.gender"] == '"m"'
-    assert active[0]["inflection_templates.name.subtype"] == '"anml"'
+    # Without ``forms`` there is no rule to derive the name from.
+    assert active[0]["inflection_templates.name"] == '"pl-decl-noun-m-anml"'
     assert active[1]["head_templates.name"] == '"pl-prep"'
     assert active[1]["head_templates.args.1"] == '"gen"'
-    assert active[1]["inflection_templates.name.gender"] == ""
-    assert active[1]["inflection_templates.name.subtype"] == ""
+    assert active[1]["inflection_templates.name"] == ""
 
     # Check deferred rows: written once each, original lists intact.
     d_lines = (
@@ -5304,8 +5306,10 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
         dict(zip(rhdr, ln.split("\t"), strict=True)) for ln in rec_lines[1:]
     ]
     assert len(rrows) == 1
-    assert rrows[0]["etymology_templates.args.2"] == ""
-    assert rrows[0]["etymology_templates.args.3"] == ""
+    assert not any(c.startswith("etymology_templates") for c in rhdr)
+    assert not (
+        out / "kaikki_enwiktionary" / "etymology_templates.tsv"
+    ).exists()
 
     link_lines = (
         (out / "kaikki_enwiktionary" / "etymology_links.tsv")
@@ -5911,35 +5915,9 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     ftables = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]
     rec_tbl = ftables["records"]
-    dec_tbl = ftables["declinable_forms"]
     assert "inflection_templates.name" not in rec_tbl["columns"]
-    assert "inflection_templates.name.gender" in rec_tbl["columns"]
-    assert "inflection_templates.name.subtype" in rec_tbl["columns"]
-    assert "inflection_templates.name.gender" in rec_tbl["json_columns"]
-    assert "inflection_templates.name.subtype" in rec_tbl["json_columns"]
-    split_meta = rec_tbl["split_id_columns"]["inflection_templates.name"]
-    assert split_meta["optional_parts"] == [
-        "inflection_templates.name.subtype"
-    ]
-    assert "inflection_templates.name" not in dec_tbl.get(
-        "split_id_columns", {}
-    )
-    rec_lines = (
-        (out / "kaikki_enwiktionary" / "records.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    rhdr = rec_lines[0].split("\t")
-    rrows = [
-        dict(zip(rhdr, ln.split("\t"), strict=True)) for ln in rec_lines[1:]
-    ]
-    assert [
-        (
-            r["inflection_templates.name.gender"],
-            r["inflection_templates.name.subtype"],
-        )
-        for r in rrows
-    ] == [('"f"', ""), ('"m"', '"in"'), ("", "")]
+    # Neither noun has a nominative form, so both names are stored.
+    assert rec_tbl[INFLECTION_TEMPLATE_KEY]["exceptions_file"]["rows"] == TWO
 
     raw = RawSource(
         out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
@@ -5956,20 +5934,22 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
     assert rec_back[2].cells["inflection_templates"] == ""
     assert json.loads(rec_back[2].cells["forms"]) == records[2]["forms"]
 
-    # Unexpected format raises ValueError on export.
-    bad_raw = tmp_path / "bad_raw"
+    # A name which the rule does not predict is kept verbatim.
+    odd_raw = tmp_path / "odd_raw"
+    odd = [{"name": "pl-decl-noun", "args": {}}]
     write_raw_jsonl(
-        bad_raw,
+        odd_raw,
         "kaikki_enwiktionary",
         "en.jsonl.gz",
         [
             {
                 "word": "x",
                 "pos": "noun",
-                "inflection_templates": [{"name": "pl-decl-noun", "args": {}}],
+                "head_templates": [{"name": "pl-noun", "args": {"1": "f"}}],
+                "inflection_templates": odd,
                 "senses": [
                     {
-                        "tags": ["inanimate"],
+                        "tags": ["feminine"],
                         "id": "en-x-pl-noun-AbCdEf95",
                         "categories": [{"name": "Polish nouns"}],
                     }
@@ -5977,19 +5957,30 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
                 "dataset": "kaikki_enwiktionary",
             }
         ],
-        json_columns=["word", "pos", "inflection_templates", "senses"],
+        json_columns=[
+            "word",
+            "pos",
+            "head_templates",
+            "inflection_templates",
+            "senses",
+        ],
     )
-    with pytest.raises(
-        ValueError, match=r"Unexpected inflection_templates\.name format"
-    ):
-        export_source_words(
-            SourceWordsOptions(
-                raw_dir=bad_raw,
-                sources_dir=sources,
-                output_dir=tmp_path / "bad_out",
-                sources=("kaikki_enwiktionary",),
-            )
+    odd_out = tmp_path / "odd_out"
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=odd_raw,
+            sources_dir=sources,
+            output_dir=odd_out,
+            sources=("kaikki_enwiktionary",),
         )
+    )
+    tables = load_yaml_mapping((odd_out / "SUMMARY.yaml").read_text("utf-8"))[
+        "tables"
+    ]["kaikki_enwiktionary"]
+    (record,) = RawSource(odd_out, "kaikki_enwiktionary", tables).records(
+        "records"
+    )
+    assert json.loads(record.cells["inflection_templates"]) == odd
 
 
 def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:

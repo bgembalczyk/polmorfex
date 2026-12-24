@@ -722,6 +722,18 @@ class EtymologyNodeMerger:
                 row.setdefault("template_index", default_tmpl_idx)
                 self._rows.setdefault(int(row["record_row"]), []).append(row)
 
+    def etymon_name(self, position: int) -> str:
+        """Return the name of the first template if it is ``ety``."""
+        return next(
+            (
+                str(node["template_name"])
+                for node in self._rows.get(position, ())
+                if node["template_index"] == "0"
+                and node["template_name"] in ETYMON_TEMPLATES
+            ),
+            "",
+        )
+
     @property
     def active(self) -> bool:
         """Return whether the record table has structured etymology."""

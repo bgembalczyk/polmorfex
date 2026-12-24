@@ -403,6 +403,8 @@ def export_table(
         etymology_links_rows={},
         deferred_links={},
         alternatives={},
+        long_etymology={},
+        inflection_exceptions={},
         related_writers={},
         related_rows_count={},
         related_tags_writers={},
