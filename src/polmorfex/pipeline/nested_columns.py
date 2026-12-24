@@ -23,16 +23,12 @@ if TYPE_CHECKING:
     class RecordType(Protocol):
         """A ``NamedTuple`` class that builds its values from fields."""
 
-        _fields: tuple[str, ...]
-
         def __call__(self, **fields: object) -> object:
             """Build a record from its field values."""
             ...
 
     class RecordValue(Protocol):
         """A ``NamedTuple`` instance with named fields."""
-
-        _fields: tuple[str, ...]
 
         def __iter__(self) -> Iterator[object]:
             """Iterate over the field values in order."""
@@ -64,7 +60,7 @@ def arrow_type(kind: object) -> pa.DataType:
     if is_record(kind):
         hints = get_type_hints(kind)
         return pa.struct(
-            [pa.field(name, arrow_type(hints[name])) for name in kind._fields]
+            [pa.field(name, arrow_type(hint)) for name, hint in hints.items()]
         )
     # After the checks above, any remaining key is a plain type.
     return SCALARS[cast("type", kind)]
@@ -78,7 +74,9 @@ def to_arrow(value: object) -> object:
         record = cast("RecordValue", value)
         return {
             name: to_arrow(item)
-            for name, item in zip(record._fields, record, strict=True)
+            for name, item in zip(
+                get_type_hints(type(record)), record, strict=True
+            )
         }
     return [to_arrow(item) for item in cast("Iterable[object]", value)]
 
@@ -107,7 +105,7 @@ def decoder_for(kind: object) -> Callable[[object], object]:
         hints = get_type_hints(base)
         record = base
         fields = tuple(
-            (name, decoder_for(hints[name])) for name in record._fields
+            (name, decoder_for(hint)) for name, hint in hints.items()
         )
 
         def decode_record(value: object) -> object:
