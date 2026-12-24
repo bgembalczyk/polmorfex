@@ -313,11 +313,11 @@ def _list_uw_entries() -> list[tuple[int, str]]:
     ]
 
     def fetch_page(page: int) -> list[dict[str, Any]]:
-        batch, _ = fetch_json(UW_API_URL.format(page=page))
-        if not isinstance(batch, list):
-            msg = f"Unexpected non-list response on OJ UW API page {page}"
-            raise SourceError(msg)
-        return [item for item in batch if isinstance(item, dict)]
+        response, _ = fetch_json(UW_API_URL.format(page=page))
+        if not isinstance(response, list):
+            error = f"Unexpected non-list response on OJ UW API page {page}"
+            raise SourceError(error)
+        return [item for item in response if isinstance(item, dict)]
 
     if total_pages > 1:
         with ThreadPoolExecutor(max_workers=UW_API_WORKERS) as pool:

@@ -160,7 +160,7 @@ class UpstreamContext:
 
         rows = require_order(
             InflSegRow.from_table(path),
-            lambda row: (row.word, row.lemma),
+            lambda seg_row: (seg_row.word, seg_row.lemma),
             seg_name,
         )
         for row in rows:

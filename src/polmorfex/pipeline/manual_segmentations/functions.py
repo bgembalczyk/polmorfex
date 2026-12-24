@@ -81,7 +81,7 @@ def partition(form: str, raw: object) -> list[dict[str, Any]] | None:
         flat.extend(span)
     if sorted(flat) != list(range(len(form))):
         return None
-    return sorted(raw, key=lambda item: min(item["span"]))
+    return sorted(raw, key=lambda segment: min(segment["span"]))
 
 
 def annotation_of(

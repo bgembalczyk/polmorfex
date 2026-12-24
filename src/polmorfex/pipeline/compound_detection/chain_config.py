@@ -58,9 +58,9 @@ class ChainConfig:
                             start, end + len(interfix), (*parts, seg, interfix)
                         )
 
-        for start in sorted(boundaries.pref_ends):
-            if start < len(word):
-                walk(start, start, ())
+        for prefix_end in sorted(boundaries.pref_ends):
+            if prefix_end < len(word):
+                walk(prefix_end, prefix_end, ())
         return best
 
     @classmethod

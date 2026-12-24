@@ -728,7 +728,7 @@ class EtymologyNodeMerger:
         """Rebuild cleaned argument syntax from trees at this row."""
         nodes = self._rows.get(position, ())
         for (template, arg), group in groupby(
-            nodes, key=lambda node: (node["template_index"], node["arg_index"])
+            nodes, key=lambda item: (item["template_index"], item["arg_index"])
         ):
             parents: dict[str, list[dict[str, str]]] = {}
             root = ""
