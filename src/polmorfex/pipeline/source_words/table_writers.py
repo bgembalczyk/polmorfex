@@ -430,7 +430,7 @@ def dictionary_summary(
     val_col = spec.dict_value_column
     entry = writer.summary(root)
     entry["columns"] = [spec.key_column, val_col]
-    entry["json_columns"] = [] if spec.plain_text else [val_col]
+    entry["json_columns"] = [val_col] if spec.json_encoded else []
     entry["key_column"] = spec.key_column
     entry["value_column"] = val_col
     if spec.element_wise:

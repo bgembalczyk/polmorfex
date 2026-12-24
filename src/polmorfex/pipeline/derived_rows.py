@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
     from polmorfex.pipeline.types import Row
 
-DERIVED_ROWS_KEY = "derived_rows"
+DERIVED_ROWS_KEY = "derived_row_families"
 EXCEPTIONS_TABLE = "derived_rows_exceptions"
 EXCEPTIONS_COLUMNS = ("record_row", "tag")
 EXCEPTIONS_FILE_KEY = "exceptions_file"

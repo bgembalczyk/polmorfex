@@ -267,7 +267,7 @@ def test_sgjp_negated_rows_are_restored(tmp_path: Path) -> None:
         "robienie",
         "nierobotny",
     ]
-    meta = table_summary(out)["derived_rows"]
+    meta = table_summary(out)["derived_row_families"]
     assert meta["rows"] + len(stored_rows(out)) == len(NEGATED)
     assert meta["families"]["negation"]["rules"] == [
         {
@@ -364,7 +364,7 @@ def test_sgjp_personal_past_rows_are_restored(
     )
     out = export_sgjp(tmp_path, lines)
     assert [row[0] for row in stored_rows(out)] == [form]
-    meta = table_summary(out)["derived_rows"]
+    meta = table_summary(out)["derived_row_families"]
     assert meta["rows"] == len(endings)
     assert "exceptions_file" not in meta
     assert_round_trip(out, lines)
@@ -401,11 +401,11 @@ def test_sgjp_past_exceptions(tmp_path: Path) -> None:
     ]
     out = export_sgjp(tmp_path, lines)
     summary = table_summary(out)
-    family = summary["derived_rows"]["families"]["personal_past"]
+    family = summary["derived_row_families"]["families"]["personal_past"]
     assert [
         family[name] for name in ("rows", "exceptions", "rows_without_base")
     ] == [4, 8, 1]
-    exceptions = summary["derived_rows"]["exceptions_file"]
+    exceptions = summary["derived_row_families"]["exceptions_file"]
     assert exceptions["path"] == "sgjp/derived_rows_exceptions.tsv"
     # Row 2 is ``dniało`` and row 3 ``mdliło`` in the stored table.
     assert stored_rows(out, "derived_rows_exceptions") == [

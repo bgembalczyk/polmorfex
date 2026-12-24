@@ -77,7 +77,7 @@ DICTIONARY_COLUMNS.register(
             table_name="tags_schemas",
             key_column="tag_id",
             value_column="tag",
-            plain_text=True,
+            json_encoded=False,
         ),
     ),
 )
