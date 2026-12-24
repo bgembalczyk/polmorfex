@@ -3808,21 +3808,32 @@ Polecenie użytkownika 2026-12-24.
   `source_modules/test_obserwatorium_uw.py`; każdy nowy moduł ma się
   importować osobno w świeżym interpreterze.
 
-### REF-387 — `obserwatorium_uw/__init__.py` tylko z importem i eksportem
+### REF-387 — `__init__.py` pakietów źródeł tylko z importem i eksportem
 
-Polecenie użytkownika 2026-12-24.
+Polecenie użytkownika 2026-12-24: najpierw dla `obserwatorium_uw`, potem
+rozszerzone na wszystkie pakiety w `source_modules/`.
 
-Plik ma 231 linii, w tym 16 wywołań `register(...)` wykonywanych przy
-imporcie pakietu.
+17 pakietów wykonuje rejestracje wprost w `__init__.py`:
 
-- [ ] Przenieść wszystkie rejestracje, z ich danymi i potrzebnymi
-  importami, do nowego
-  `source_modules/obserwatorium_uw/registrations.py`. Zachować
-  kolejność wywołań i ich argumenty.
+| Pakiet | `register(...)` | Pakiet | `register(...)` |
+| --- | ---: | --- | ---: |
+| `kaikki_enwiktionary` | 29 | `unisegments_metamorphosis` | 9 + 1 |
+| `kaikki_plwiktionary` | 25 | `korba` | 8 + 2 |
+| `obserwatorium_uw` | 17 | `ojikm_slownik`, `sgjp` | 7 |
+| `nkjp1m` | 14 + 1 | `ban_pl`, `polimorf`, `polish_wfn` | 6 |
+| `ccpl`, `plwordnet` | 11 | `eight_tags`, `morphynet` | 5 |
+| `wiktionary_suffixes` | 10 | `wiktionary_prefixes` | 9 |
+
+„+ 1”, „+ 2” to przypisania do `RICH_PARSERS`
+i `ARCHIVE_MEMBER_PARSERS`.
+
+- [ ] W każdym z tych pakietów przenieść rejestracje i przypisania,
+  z ich danymi i potrzebnymi importami, do nowego `registrations.py`.
+  Zachować kolejność i argumenty.
 - [ ] W `__init__.py` zostawić tylko docstring, import i eksport:
 
   ```python
-  from polmorfex.source_modules.obserwatorium_uw import registrations
+  from polmorfex.source_modules.<id> import registrations
 
   __all__ = ["registrations"]
   ```
@@ -3830,14 +3841,26 @@ imporcie pakietu.
 - Rejestracja musi nadal następować przy imporcie pakietu, bo
   `source_modules/__init__.py` importuje tylko pakiety. Bez funkcji
   `register()` wywoływanej z `__init__.py`.
-- Nikt nie importuje nazw wprost z pakietu, więc inne importy zostają.
+- `ccpl/table/__init__.py` ma już tylko import i eksport.
+  `source_modules/__init__.py` nie jest pakietem źródła: jego pętla
+  odkrywająca pakiety zostaje.
+- Nikt spoza pakietów nie importuje nazw wprost z ich `__init__.py`,
+  więc inne importy zostają.
+- Reguła obejmuje też nowe pakiety (np. `_families/` z REF-383). Gdzie
+  inne zadania każą dopisać rejestrację w pakiecie źródła, trafia ona do
+  `registrations.py`.
+- [ ] Opisać układ na stronie wiki „Moduły źródeł”.
+- Na branchach `source/*` pakiety źródeł wyłączonych mają stary układ;
+  po ich ponownym włączeniu przenieść rejestracje tak samo (zapisać to
+  na tej samej stronie wiki).
 - Powiązane: REF-386 (podział `fetcher.py`; importy rejestracji działają
-  po nim bez zmian). Zadanie wykonane później ma uwzględnić wcześniejsze.
-- Weryfikacja: `uv run ruff check src tests`,
+  po nim bez zmian), REF-379, REF-380, REF-383, REF-384. Zadanie
+  wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_modules.py`,
-  `test_source_registry.py`
-  i `source_modules/test_obserwatorium_uw.py`.
+  `test_source_registry.py`, `tests/source_modules/` i `test_golden.py`;
+  zawartość rejestrów przed i po ma być taka sama.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
