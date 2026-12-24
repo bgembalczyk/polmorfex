@@ -17,6 +17,8 @@ from polmorfex.readers.lexical.parsers import parse_tab
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
+__all__ = ["TabReader"]
+
 
 class TabReader(ParsedEntriesReader):
     """Shared base for Morfeusz ``.tab`` / ``.tab.gz`` dictionaries."""

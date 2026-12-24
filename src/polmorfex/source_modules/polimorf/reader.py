@@ -1,7 +1,7 @@
 """The reader of polimorf."""
 
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.readers.lexical.tab_reader import TabReader
+from polmorfex.source_modules._families.morfeusz.tab_reader import TabReader
 
 
 class PolimorfReader(TabReader):

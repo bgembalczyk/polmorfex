@@ -2,7 +2,6 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import MORFEUSZ_COLUMNS
 from polmorfex.pipeline.normalized_words.functions import (
     json_fields,
     records,
@@ -14,7 +13,6 @@ from polmorfex.readers.base.entry import (
     Relation,
 )
 from polmorfex.readers.lexical import (
-    TabReader,
     kaikki_entries,
     wiktionary_affix_entries,
 )
@@ -30,10 +28,7 @@ if TYPE_CHECKING:
         KaikkiPlWiktionaryReader,
     )
 
-
-def morfeusz(row: Row) -> Iterator[Entry]:
-    """Parse a Morfeusz row into an entry."""
-    yield TabReader.parse_entry([text(row, key) for key in MORFEUSZ_COLUMNS])
+__all__ = ["affixes", "kaikki", "listed"]
 
 
 def kaikki(

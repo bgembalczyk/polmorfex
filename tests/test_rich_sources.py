@@ -4,7 +4,8 @@ import json
 
 from polmorfex.pipeline.normalized_words.adapters import affixes
 from polmorfex.readers.base.entry import Feature, Node
-from polmorfex.readers.lexical import TabReader, kaikki_entries
+from polmorfex.readers.lexical import kaikki_entries
+from polmorfex.source_modules._families.morfeusz import TabReader
 from polmorfex.source_modules.ccpl.adapter import ccpl
 from polmorfex.source_modules.nkjp1m.adapter import nkjp
 from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries

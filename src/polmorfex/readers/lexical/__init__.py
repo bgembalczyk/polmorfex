@@ -35,7 +35,6 @@ from polmorfex.readers.lexical.source_input import (
     split_input,
 )
 from polmorfex.readers.lexical.source_input_reader import SourceInputReader
-from polmorfex.readers.lexical.tab_reader import TabReader
 from polmorfex.readers.lexical.wiktionary_affix_reader import (
     WiktionaryAffixReader,
 )
@@ -58,7 +57,6 @@ __all__ = [
     "KaikkiReader",
     "SourceInput",
     "SourceInputReader",
-    "TabReader",
     "WiktionaryAffixReader",
     "affix_kind",
     "etymology",

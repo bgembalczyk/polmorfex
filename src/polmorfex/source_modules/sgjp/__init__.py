@@ -19,7 +19,6 @@ from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
 )
-from polmorfex.pipeline.normalized_words.adapters import morfeusz
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
@@ -38,6 +37,7 @@ from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
 from polmorfex.source_modules.sgjp.reader import SgjpReader
 
 SAMPLE_FIELDS.register(
