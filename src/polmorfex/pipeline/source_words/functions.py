@@ -401,6 +401,7 @@ def export_table(
         etymology_nodes_multi_tmpl={},
         etymology_links={},
         etymology_links_rows={},
+        deferred_links={},
         related_writers={},
         related_rows_count={},
         related_tags_writers={},

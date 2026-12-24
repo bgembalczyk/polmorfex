@@ -38,6 +38,9 @@ if TYPE_CHECKING:
 
 ETYMOLOGY_NODES_KEY = "etymology_nodes_file"
 ETYMOLOGY_LINKS_KEY = "etymology_links_file"
+DEFERRED_LINKS_KEY = "deferred_etymology_links_file"
+LINK_WITHOUT_LANGUAGE_REASON = "link_without_language"
+RECONSTRUCTION_PREFIX = "Reconstruction:"
 UNPARSABLE_ETYMOLOGY_REASON = "unparsable_etymology_arg"
 ETYMOLOGY_NODE_MODIFIER_REASON = "etymology_node_modifier"
 ETYMOLOGY_NODE_MODIFIER_COLUMNS: tuple[str, ...] = (
@@ -765,6 +768,12 @@ class EtymologyLinkRow:
     display: str
     target_page: str
     anchor: str
+
+    @property
+    def without_language(self) -> bool:
+        """Return whether neither anchor nor page name a language."""
+        page = self.target_page or self.display
+        return not self.anchor and not page.startswith(RECONSTRUCTION_PREFIX)
 
     def to_cells(self, record_row: int) -> tuple[str, ...]:
         """Format this link entry as a TSV row tuple."""

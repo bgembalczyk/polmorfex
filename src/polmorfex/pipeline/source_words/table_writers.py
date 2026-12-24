@@ -18,6 +18,7 @@ from polmorfex.pipeline.ccpl_cleanup import (
 )
 from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
 from polmorfex.pipeline.etymology_cleanup import (
+    DEFERRED_LINKS_KEY,
     ETYMOLOGY_LINK_COLUMNS,
     ETYMOLOGY_LINK_JSON_COLUMNS,
     ETYMOLOGY_LINKS_KEY,
@@ -25,7 +26,9 @@ from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_NODE_JSON_COLUMNS,
     ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
+    LINK_WITHOUT_LANGUAGE_REASON,
     UNPARSABLE_ETYMOLOGY_REASON,
+    EtymologyLinkRow,
     EtymologyNode,
     clean_etymology_row,
     deferred_etymology_modifier_columns,
@@ -77,6 +80,10 @@ from polmorfex.pipeline.inflected_cleanup import (
     DerivedHeadRule,
     derived_head_summary,
     extract_inflected_head_templates,
+)
+from polmorfex.pipeline.kaikki_en_cleanup import (
+    KAIKKI_EN_SOURCE,
+    kaikki_en_deferral_hit,
 )
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
@@ -533,6 +540,7 @@ class TableWriters:
     etymology_nodes_multi_tmpl: dict[str, bool]
     etymology_links: dict[str, SampledTsvWriter]
     etymology_links_rows: dict[str, int]
+    deferred_links: dict[str, SampledTsvWriter]
     related_writers: dict[str, SampledTsvWriter]
     related_rows_count: dict[str, int]
     related_tags_writers: dict[str, SampledTsvWriter]
@@ -785,6 +793,10 @@ class TableWriters:
             return (), UNPARSABLE_ETYMOLOGY_REASON, bad_ety
         if mod_cols := deferred_etymology_modifier_columns(ety_nodes):
             return (), ETYMOLOGY_NODE_MODIFIER_REASON, mod_cols
+        if self.source == KAIKKI_EN_SOURCE:
+            reason, hits = kaikki_en_deferral_hit(processed, ety_nodes)
+            if hits:
+                return (), reason, hits
         self._validate_derived_prefixes(processed)
         if bad_mapped := self._check_mapped_for_row(part, processed):
             return (), AMBIGUOUS_MAPPED_REASON, bad_mapped
@@ -1381,20 +1393,54 @@ class TableWriters:
             return
         record_row, cell = payload
         link_rows = extract_etymology_links(cell)
+        if deferred := [x for x in link_rows if x.without_language]:
+            self._write_deferred_links(
+                stack, (part, active_target), (record_row, deferred), sampling
+            )
+        link_rows = tuple(x for x in link_rows if not x.without_language)
         if not link_rows:
             return
-        if part not in self.etymology_links:
-            fname = self._sidecar_name(part, f"etymology_links{TSV_SUFFIX}")
-            target = active_target.with_name(fname)
-            self.etymology_links[part] = open_writer(
-                stack, target, list(ETYMOLOGY_LINK_COLUMNS)
-            )
-        writer = self.etymology_links[part]
+        writer = self._sidecar_writer(
+            stack,
+            self.etymology_links,
+            (part, active_target),
+            ("etymology_links", ETYMOLOGY_LINK_COLUMNS),
+        )
         self.etymology_links_rows[part] = (
             self.etymology_links_rows.get(part, 0) + 1
         )
         for link in link_rows:
             values = link.to_cells(record_row)
+            self._write_row(writer, values, sampling)
+
+    def _write_deferred_links(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, list[EtymologyLinkRow]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Stream links naming no language to the deferred TSV."""
+        part, active_target = location
+        record_row, links = payload
+        deferred_target = (
+            self.root / DEFERRED_DIRNAME / active_target.relative_to(self.root)
+        )
+        writer = self._sidecar_writer(
+            stack,
+            self.deferred_links,
+            (part, deferred_target),
+            (
+                "etymology_links",
+                (*ETYMOLOGY_LINK_COLUMNS, *DEFER_METADATA_COLUMNS),
+            ),
+        )
+        for link in links:
+            values = (
+                *link.to_cells(record_row),
+                LINK_WITHOUT_LANGUAGE_REASON,
+                "anchor",
+            )
             self._write_row(writer, values, sampling)
 
     def _filter_templates(
@@ -2297,6 +2343,15 @@ class TableWriters:
                 self.etymology_links[part],
                 self.etymology_links_rows[part],
             )
+        if writer := self.deferred_links.get(part):
+            entry = writer.summary(self.root)
+            entry["columns"] = [
+                *ETYMOLOGY_LINK_COLUMNS,
+                *DEFER_METADATA_COLUMNS,
+            ]
+            entry["json_columns"] = list(ETYMOLOGY_LINK_JSON_COLUMNS)
+            entry["reasons"] = {LINK_WITHOUT_LANGUAGE_REASON: writer.rows}
+            summary[DEFERRED_LINKS_KEY] = entry
 
     def finalize_etymology_nodes(self) -> None:
         """Strip constant ``template_index`` after writers close."""

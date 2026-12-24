@@ -104,11 +104,11 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def make_sense(word: str, pos: str) -> dict[str, Any]:
+def make_sense(word: str, pos: str, *tags: str) -> dict[str, Any]:
     """Return the kaikki-en sense JSON of a form."""
     slug = word.replace(" ", "_")
     return {
-        "tags": ["masculine"],
+        "tags": ["masculine", *tags],
         "id": f"en-{slug}-pl-{pos}-AbCdEf18",
         "categories": [{"name": "Polish nouns"}],
     }
@@ -428,7 +428,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     records = [
         {
             "word": "kot",
-            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
+            "head_templates": [{"name": "pl-noun", "args": {"1": "anim"}}],
             "inflection_templates": [
                 {"name": "pl-decl-noun-m-anml", "args": {}}
             ],
@@ -516,7 +516,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     assert table[UNWRAPPED_OBJECTS_KEY]["head_templates.args"] == ["1", "2"]
     assert table[UNWRAPPED_OBJECTS_KEY]["inflection_templates.args"] == []
     assert active[0]["head_templates.name"] == '"pl-noun"'
-    assert active[0]["head_templates.args.1"] == '"m-anml"'
+    assert active[0]["head_templates.args.1"] == '"anim"'
     assert active[0]["head_templates.args.2"] == ""
     assert active[0]["inflection_templates.name.gender"] == '"m"'
     assert active[0]["inflection_templates.name.subtype"] == '"anml"'
@@ -556,7 +556,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     )
     assert len(read_back) == TWO
     assert json.loads(read_back[0].cells["head_templates"]) == [
-        {"name": "pl-noun", "args": {"1": "m-anml"}}
+        {"name": "pl-noun", "args": {"1": "anim"}}
     ]
     assert json.loads(read_back[0].cells["inflection_templates"]) == [
         {"name": "pl-decl-noun-m-anml", "args": {}}
@@ -588,7 +588,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         ],
         "senses": [
             {
-                "tags": ["animate"],
+                "tags": ["animate", "masculine", "animal-not-person"],
                 "categories": [
                     {
                         "name": "Polish nouns",
@@ -873,7 +873,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
                 "senses": [
                     {
                         "glosses": ["cat"],
-                        "tags": ["masculine"],
+                        "tags": ["masculine", "animal-not-person"],
                         "categories": [
                             {
                                 "name": "Polish nouns",
@@ -1550,7 +1550,7 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
     write_manifest(sources, "kaikki_enwiktionary")
     full_sense = {
         "glosses": ["cat"],
-        "tags": ["masculine"],
+        "tags": ["masculine", "animal-not-person"],
         "categories": [
             {"name": "Polish nouns", "kind": "other", "source": "w"}
         ],
@@ -1803,7 +1803,7 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
             "senses": [
                 {
                     "glosses": ["cat"],
-                    "tags": ["masculine"],
+                    "tags": ["masculine", "animal-not-person"],
                     "categories": [
                         *admin_cats,
                         {"name": "Polish nouns", "kind": "other"},
@@ -1821,7 +1821,7 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
             "senses": [
                 {
                     "glosses": ["dog"],
-                    "tags": ["masculine"],
+                    "tags": ["masculine", "animal-not-person"],
                     "categories": admin_cats,
                 }
             ],
@@ -1912,7 +1912,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
             "senses": [
                 {
                     "glosses": ["castle"],
-                    "tags": ["masculine"],
+                    "tags": ["masculine", "inanimate"],
                     "id": "en-zamek-1",
                     "categories": [{"name": "Polish nouns"}],
                 },
@@ -1931,7 +1931,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
             "senses": [
                 {
                     "glosses": ["cat"],
-                    "tags": ["masculine"],
+                    "tags": ["masculine", "animal-not-person"],
                     "id": "en-kot-pl-noun-AbCdEf12",
                     "categories": [{"name": "Pages with 1 entry"}],
                 }
@@ -2007,7 +2007,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     )
     assert json.loads(read_back[0].cells["senses"]) == [
         {
-            "tags": ["masculine"],
+            "tags": ["masculine", "animal-not-person"],
             "id": "en-kot-pl-noun-AbCdEf12",
             "categories": [],
         }
@@ -2072,7 +2072,7 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
             "senses": [
                 {
                     "glosses": ["cat"],
-                    "tags": ["masculine"],
+                    "tags": ["masculine", "animal-not-person"],
                     "id": "en-kot-pl-noun-AbCdEf15",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -2197,19 +2197,19 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
     write_manifest(sources, "kaikki_enwiktionary")
     sense_kot = {
         "glosses": ["word"],
-        "tags": ["masculine"],
+        "tags": ["masculine", "animal-not-person"],
         "id": "en-kot-pl-noun-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
     sense_live = {
         "glosses": ["word"],
-        "tags": ["masculine"],
+        "tags": ["masculine", "not-comparable"],
         "id": "en-live-pl-adv-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
     sense_kosmos = {
         "glosses": ["word"],
-        "tags": ["masculine"],
+        "tags": ["masculine", "inanimate"],
         "id": "en-kosmos-pl-noun-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
@@ -2526,19 +2526,19 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
     write_manifest(sources, "kaikki_enwiktionary")
     sense_kot = {
         "glosses": ["word"],
-        "tags": ["masculine"],
+        "tags": ["masculine", "animal-not-person"],
         "id": "en-kot-pl-noun-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
     sense_pies = {
         "glosses": ["word"],
-        "tags": ["masculine"],
+        "tags": ["masculine", "animal-not-person"],
         "id": "en-pies-pl-noun-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
     sense_live = {
         "glosses": ["word"],
-        "tags": ["masculine"],
+        "tags": ["masculine", "not-comparable"],
         "id": "en-live-pl-adv-AbCdEf16",
         "categories": [{"name": "Polish nouns"}],
     }
@@ -4133,7 +4133,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
                 ["remonter", "remonter#French"],
                 ["French", "French#English"],
             ],
-            "senses": [make_sense("remonta", "noun")],
+            "senses": [make_sense("remonta", "noun", "feminine")],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -4145,7 +4145,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
                 {"name": "mdash", "args": {}},
                 {"name": "ref", "args": {"1": "a"}},
             ],
-            "senses": [make_sense("only_helper", "noun")],
+            "senses": [make_sense("only_helper", "noun", "inanimate")],
             "dataset": "kaikki_enwiktionary",
         },
     ]
@@ -4235,7 +4235,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     },
                 },
             ],
-            "senses": [make_sense("live", "adv")],
+            "senses": [make_sense("live", "adv", "not-comparable")],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -4247,7 +4247,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     "name": "ety",
                     "args": {
                         "1": "pl",
-                        "2": ":bor<unc>",
+                        "2": ":bor",
                         "3": (
                             "en:volley<ety:uder<frm:volée"
                             '<ref:<span class="x">Ref</span>>>>'
@@ -4258,7 +4258,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     "name": "ety",
                     "args": {
                         "1": "pl",
-                        "2": ":bor<unc>",
+                        "2": ":bor",
                         "3": (
                             "['en:volley<ety:uder<frm:volée<ref:', "
                             "<TEMPLATE(['R:pl:WSWO']){} >, '>>>']"
@@ -4266,7 +4266,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     },
                 },
             ],
-            "senses": [make_sense("wolej", "noun")],
+            "senses": [make_sense("wolej", "noun", "inanimate")],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -4283,7 +4283,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     },
                 },
             ],
-            "senses": [make_sense("na maksa", "adv")],
+            "senses": [make_sense("na maksa", "adv", "not-comparable")],
             "dataset": "kaikki_enwiktionary",
         },
         {
@@ -4296,7 +4296,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
                     "args": {"1": "pl", "2": ":bor", "3": "en:x<unknown:1>"},
                 },
             ],
-            "senses": [make_sense("bad_ety", "noun")],
+            "senses": [make_sense("bad_ety", "noun", "inanimate")],
             "dataset": "kaikki_enwiktionary",
         },
     ]
@@ -4348,7 +4348,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
             "name": "ety",
             "args": {
                 "1": "pl",
-                "2": ":bor<unc>",
+                "2": ":bor",
                 "3": "en:volley<ety:uder<frm:volée>>",
             },
         }
@@ -4447,7 +4447,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
             "forms": std_forms,
             "senses": [
                 {
-                    "tags": ["inanimate"],
+                    "tags": ["inanimate", "masculine"],
                     "id": "en-dom-pl-noun-AbCdEf19",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -4478,7 +4478,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
             "forms": no_hdr_forms,
             "senses": [
                 {
-                    "tags": ["animate"],
+                    "tags": ["animate", "masculine", "animal-not-person"],
                     "id": "en-kot-pl-noun-AbCdEf21",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -5077,7 +5077,7 @@ def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
             ],
             "senses": [
                 {
-                    "tags": ["animate"],
+                    "tags": ["animate", "masculine", "animal-not-person"],
                     "id": "en-kot-pl-noun-AbCdEf42",
                     "categories": [
                         {"name": "Polish nouns"},
@@ -5181,7 +5181,7 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
             ],
             "senses": [
                 {
-                    "tags": ["inanimate"],
+                    "tags": ["inanimate", "masculine"],
                     "id": "en-wolej-pl-noun-AbCdEf51",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -5345,7 +5345,7 @@ def test_stage00b_kaikki_en_defers_etymology_node_modifiers(
             ],
             "senses": [
                 {
-                    "tags": ["animate"],
+                    "tags": ["animate", "masculine", "animal-not-person"],
                     "id": "en-dziyrgój-pl-noun-AbCdEf71",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -5368,7 +5368,7 @@ def test_stage00b_kaikki_en_defers_etymology_node_modifiers(
             ],
             "senses": [
                 {
-                    "tags": ["inanimate"],
+                    "tags": ["inanimate", "masculine"],
                     "id": "en-flōs-pl-noun-AbCdEf72",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -5387,7 +5387,7 @@ def test_stage00b_kaikki_en_defers_etymology_node_modifiers(
             ],
             "senses": [
                 {
-                    "tags": ["inanimate"],
+                    "tags": ["inanimate", "masculine"],
                     "id": "en-wolej-pl-noun-AbCdEf73",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -5534,7 +5534,7 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
             ],
             "senses": [
                 {
-                    "tags": ["inanimate"],
+                    "tags": ["inanimate", "masculine"],
                     "id": "en-dom-pl-noun-AbCdEf63",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -5694,7 +5694,7 @@ def test_stage00b_kaikki_en_declinable_forms_deferral(
             ],
             "senses": [
                 {
-                    "tags": ["inanimate"],
+                    "tags": ["inanimate", "masculine"],
                     "id": "en-wolej-pl-noun-AbCdEf84",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -5803,7 +5803,7 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
             ],
             "senses": [
                 {
-                    "tags": ["uncountable"],
+                    "tags": ["uncountable", "feminine"],
                     "id": "en-kawa-pl-noun-AbCdEf91",
                     "categories": [{"name": "Polish nouns"}],
                 }
@@ -5826,7 +5826,7 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
             ],
             "senses": [
                 {
-                    "tags": ["inanimate"],
+                    "tags": ["inanimate", "masculine"],
                     "id": "en-dom-pl-noun-AbCdEf92",
                     "categories": [{"name": "Polish nouns"}],
                 }
