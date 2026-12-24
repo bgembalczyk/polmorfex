@@ -21,6 +21,7 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   kolejności. Tabele ze zmienionymi kolumnami mają tę samą liczbę wierszy w tej
   samej kolejności. Wyjątkiem są `ccpl` i `nkjp1m`: mają wiersz na
   token, więc ta reguła dla nich nie obowiązuje (zob. następny punkt).
+  Tabela `sgjp` nie ma wierszy, które wynikają z innych (zob. jej opis).
 - **Wiersze tokenów (`ccpl`, `nkjp1m`).** `nkjp1m` ma na początku
   kolumnę `sentence` (numer rekordu, czyli zdania, w tabeli 00a,
   liczony od 1 po wszystkich plikach źródła) i `token_index` (numer
@@ -37,7 +38,8 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
 - **`dataset`** jest ostatnią kolumną każdej tabeli i zawsze zawiera
-  identyfikator źródła (np. `sgjp`).
+  identyfikator źródła (np. `polimorf`). Kolumny nie ma, gdy stałą
+  wartość podaje `constant_columns` w `SUMMARY.yaml` (np. `sgjp`).
 - **Typ komórki.** Typ w tabelach jest typem wartości, którą komórka
   zapisuje. W kolumnach typu *tekst* komórka zawiera zwykły tekst, a
   znaki sterujące, cudzysłów i ukośnik są zapisane jak w JSON-ie (`\t`,
@@ -88,23 +90,77 @@ dopóki nie wskaże się ich w `--config`.
 
 ## Słowniki fleksyjne
 
-### sgjp (`sgjp/records.tsv`, 7 458 563 wierszy)
+### sgjp (`sgjp/records.tsv`, 5 708 373 wiersze, i 3 tabele pomocnicze)
 
-Słownik gramatyczny języka polskiego: jedna forma wyrazu na wiersz.
+Słownik gramatyczny języka polskiego: jedna forma wyrazu na wiersz. Tabela
+nie ma wierszy, które wynikają z innych (niżej). Etap 00c dostaje z niej
+wszystkie 7 458 563 wiersze 00a, więc nie obowiązuje tu reguła, że wiersz
+*n* to rekord *n* tabeli 00a.
+
+`records.tsv`:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `form` | tekst | Forma wyrazu, np. `Anatolkom`, `Jaworach`. |
-| `lemma` | tekst | Lemat, w razie potrzeby z dodatkiem po dwukropku (kod homonimu i klasy fleksyjnej SGJP), np. `Bedra:Sm1`, `AA:Sm1_pt`. Dodatek ma ok. 19% lematów w pierwszych 3 mln wierszy. |
-| `tag` | tekst | Tag morfosyntaktyczny SGJP/NKJP, np. `subst:pl:dat:m1`, `subst:sg:inst:m1`. W próbce ponad 480 różnych tagów. |
-| `name_category` | tekst | Kategoria nazwy: `nazwa_pospolita`, `nazwisko`, `nazwa_geograficzna`, `imię` i inne (ok. 30 wartości). Puste w ok. 64% wierszy. |
-| `qualifier` | tekst | Kwalifikator użycia, np. `daw.`, `przest.`, `rzad.`, `pot.` (ponad 200 różnych wartości w próbce). Puste w ok. 86% wierszy. |
-| `dataset` | tekst | `sgjp`. |
+| `lexeme_id` | liczba całkowita | Numer wiersza w `lexemes.tsv`. |
+| `tag` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
+
+`lexemes.tsv` (409 506 wierszy; klucz `shared_cells` w `SUMMARY.yaml`):
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `lexeme_id` | liczba całkowita | Numer kolejny od 1. |
+| `lemma` | tekst | Lemat bez dodatku po dwukropku, np. `Bedra`. |
+| `homonym` | tekst | Dodatek SGJP po dwukropku (kod homonimu i klasy fleksyjnej), np. `Sm1`, `Sm1_pt`. Pusty, gdy lemat nie ma homonimów. Odczyt skleja go z lematem (`Bedra:Sm1`). |
+| `name_category` | tekst | Kategoria nazwy, np. `nazwisko`, `imię`, `nazwa_geograficzna\|nazwisko`. Pusta i `-` mają znaczenie zależne od tagu (niżej). |
+| `qualifier` | tekst | Kwalifikator użycia, np. `daw.`, `przest.`, `rzad.`, `pot.`. Wartości łączy przecinek, a w 1 085 wierszach źródła `\|`. |
+
+Kluczem jest cała czwórka, bo formy jednego lematu mogą mieć różne
+kwalifikatory.
+
+`tags_schemas.tsv` (509 tagów): `tag_id` i `tag`, zwykły tekst, np.
+`subst:pl:dat:m1`. Nie ma w niej tagów, które mają tylko wiersze pominięte.
+
+`derived_rows_exceptions.tsv` (164 wiersze): `record_row` (numer wiersza
+podstawowego w `records.tsv`) i `tag` formy, której źródło nie ma, choć
+tworzy ją reguła.
+
+Co odtwarza odczyt, według reguł z `SUMMARY.yaml`:
+
+- `dataset` (`constant_columns`) ma zawsze wartość `sgjp`.
+- `name_category` (`conditional_defaults`): przy tagach `subst` i `depr`
+  pusta komórka to `nazwa_pospolita`, a `-` to brak kategorii w źródle (170
+  wierszy zaimków, np. `kto`). Przy innych tagach pusta komórka to brak
+  kategorii. Eksport przerywa dosłowne `-` w źródle i kategoria przy innym
+  tagu.
+- Wiersze `:neg` (`derived_row_families`, `negation`, 853 404 wiersze):
+  każdy wiersz z tagiem `…:aff` ma też wiersz z `nie` przed formą i tagiem
+  `…:neg`. Wiersz bez pary przerywa eksport.
+- Osobowe formy `praet` i `cond` (`personal_past`, 896 786 wierszy): forma
+  podstawowa z końcówką. Tag podstawowy to
+  `praet:<liczba>:<rodzaj>:<aspekt>`, czasem z `:agl` lub `:nagl`.
+
+| Tag wynikowy | Dopisek do formy | Z jakich wierszy |
+| --- | --- | --- |
+| `praet:…:ter:<aspekt>` | brak | bez `:agl` |
+| `cond:…:ter:<aspekt>` | `by` | bez `:agl` |
+| `cond:sg:…:pri`, `sec` | `bym`, `byś` | bez `:agl` |
+| `cond:pl:…:pri`, `sec` | `byśmy`, `byście` | bez `:agl` |
+| `praet:sg:m1.m2.m3:pri`, `sec` | `em`, `eś` | bez `:nagl` |
+| `praet:sg:f`/`n:pri`, `sec` | `m`, `ś` | bez `:nagl` |
+| `praet:pl:…:pri`, `sec` | `śmy`, `ście` | bez `:nagl` |
+
+Wiersze odtworzone mają pozostałe komórki wiersza podstawowego, stoją zaraz
+po nim i mają jego numer. Wyjątki od reguł form osobowych są dwojakie, a ich
+liczby są w `SUMMARY.yaml`: 164 formy, których źródło nie ma
+(`exceptions`, np. `dnieć` w 1. i 2. osobie), i 12 wierszy źródła z innym
+kwalifikatorem niż wiersz podstawowy (`rows_without_base`, np. `mdliłom`),
+które są zwykłymi wierszami `records.tsv`.
 
 ### polimorf (`polimorf/records.tsv`, 8 505 685 wierszy)
 
-PoliMorf (SGJP z Morfologikiem) ma te same kolumny o tym samym znaczeniu co
-`sgjp`: `form`, `lemma`, `tag`, `name_category`
+PoliMorf (SGJP z Morfologikiem) ma w jednej tabeli te same dane co `sgjp`,
+bez skracania: `form`, `lemma`, `tag`, `name_category`
 (puste w ok. 62%), `qualifier` (puste w ok. 86%) i `dataset` (`polimorf`).
 Wszystkie mają typ tekst.
 Lematy PoliMorf są zapisane bez dodatków po dwukropku (w pierwszych 3 mln wierszy żaden nie ma dwukropka), w przeciwieństwie do SGJP.
