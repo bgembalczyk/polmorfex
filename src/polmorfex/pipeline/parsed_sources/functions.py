@@ -47,7 +47,6 @@ from polmorfex.pipeline.parsed_sources.dataclasses import (
     ParsedSourcesResult,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
-from polmorfex.sources import compute_sha256
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Sequence
@@ -137,7 +136,6 @@ def keep_sample_columns(
         "".join(f"{line}\n" for line in projected), encoding="utf-8"
     )
     sampler.sample_columns = list(kept)
-    sampler.invalidate_sample_hash()
 
 
 def export(
@@ -174,7 +172,6 @@ def export(
         "storage": "local",
         "rows": written.rows,
         "bytes": path.stat().st_size,
-        "sha256": compute_sha256(path),
         "columns": list(written.columns),
         "sample_file": sampler.sample_summary(output),
     }

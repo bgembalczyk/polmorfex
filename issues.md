@@ -2,6 +2,16 @@
 
 ## Zadania refaktoryzacyjne (2026-12-21)
 
+2026-12-24: manifesty przebiegu (`pipeline/run_manifest`, `RUN_MANIFEST.yaml`,
+`tests/test_run_manifest.py`) i hashe SHA-256 plików etapów przeniesiono na
+gałąź `feature/manifests`. Punkty dotyczące tylko tego kodu usunięto
+z otwartych zadań REF-183, REF-300, REF-341, REF-353, REF-354, REF-363,
+REF-372, REF-378, SRC-06 i SRC-13; obowiązują na tej gałęzi.
+
+2026-12-24: narzędzie do benchmarkowania potoku (`pipeline/benchmark`,
+`tests/test_benchmark.py`) i klasę `RunOptions` przeniesiono na gałąź
+`feature/benchmark`. Tam należy zadanie REF-325.
+
 2026-12-24: źródło `korba` przeniesiono na gałąź `source/korba` (SRC-19).
 Punkty otwartych zadań o KORBA (klasa `KorbaArchaicSplit`, stałe
 `KORBA_*`, czytnik, ekstraktor, adapter) nie dotyczą `master`.
@@ -95,8 +105,8 @@ płaskiej strukturze. Ustalenie dotyczące opcji etapu pozostaje aktualne.
   wykonania.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_inflectional_segmentation.py`, `test_cli.py`,
-  `test_run_manifest.py` i `test_golden.py`.
+  `test_inflectional_segmentation.py`, `test_cli.py`
+  i `test_golden.py`.
 
 Analiza (stan `HEAD` po `cb726d8`):
 
@@ -118,21 +128,16 @@ Analiza (stan `HEAD` po `cb726d8`):
      `clitics`, `unique_stems`, `unique_endings`;
   4. czas wykonania (1): `elapsed_seconds`.
 - Zakres oceny i ewentualnej refaktoryzacji:
-  1. Sprawdzić wszystkich konsumentów obu klas (`cli/`, `pipeline/runner/`,
-     `pipeline/run_manifest/` — serializacja `stage_parameters`, oraz
-     `tests/test_inflectional_segmentation.py` i pozostałe testy), które
+  1. Sprawdzić wszystkich konsumentów obu klas (`cli/`, `pipeline/runner/`
+     oraz `tests/test_inflectional_segmentation.py` i pozostałe testy), które
      pola są faktycznie czytane poza etapem 03d.
   2. Rozstrzygnąć, czy pogrupować pola w małe zamrożone klasy danych (np.
      `Thresholds` / `SampleModuli` w opcjach oraz `OutputPaths` /
      `SegmentationCounts` lub `TableInfo` w wyniku), czy ograniczyć zmianę
      do uproszczenia konstruktora / usunięcia zbędnych pól wyniku.
-  3. Uwaga na zgodność `RUN_MANIFEST.yaml`: zmiana struktury pól
-     `InflectionalSegmentationOptions` wpływa na serializację parametrów
-     etapu w `run_manifest` (`stage_parameters`); upewnić się, że format
-     manifestu pozostaje czytelny i deterministyczny.
 - Weryfikacja: `ruff check --fix`, `ruff format`, `mypy --strict src tests`,
   `pytest` (`tests/test_inflectional_segmentation.py`, `tests/test_cli.py`,
-  `tests/test_run_manifest.py`, `tests/test_golden.py`).
+  `tests/test_golden.py`).
 
 ### REF-188 — ocena i grupowanie pól `MorphInventoryResult`
 
@@ -423,6 +428,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
   w `agents/wiki/audyt-gotowych-rozwiazan.md`. Nie zastępować
   produkcyjnego runnera przed decyzją użytkownika. Realizuje orkiestrator,
   nie agent Qwen (zbyt duża zmiana architektury).
+- 2026-12-24: `run_manifest` jest na gałęzi `feature/manifests`.
 - Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów).
 - Stan (2026-12-23): nie wykonano w ramach A4 — wymaga pełnego przebiegu potoku (godziny CPU) i osobnej decyzji; zostaje otwarte.
 
@@ -743,11 +749,11 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   potwierdzić, że żaden etap nie trafia do puli procesów.
 - Dodać testy wywołań z opcjami i bez nich oraz zachowania `__name__`
   i `__doc__`. Sprawdzić dziesięć punktów wejścia 00a–04 oraz wariant
-  `preserve` w `source_words`. Zachować blokady, atomową publikację,
-  finalizator i relokację ścieżek wyniku.
+  `preserve` w `source_words`. Zachować blokady, atomową publikację
+  i relokację ścieżek wyniku.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_run_manifest.py`, `test_stage_boundaries.py` i `test_golden.py`.
+  `test_run_pipeline.py`, `test_stage_boundaries.py` i `test_golden.py`.
 
 ### REF-298 — dodać `__all__` do modułów `constants.py` i `core/paths.py`
 
@@ -758,8 +764,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Stan 2026-12-23: 33 moduły, z których tylko
   `pipeline/runner/constants.py` ma już `__all__` (`STAGES`, celowy
   reeksport). Pozostałe 32 wymagają dodania listy. Uwzględnić m.in.
-  `_GROUP_FILES` w `pipeline/run_manifest/constants.py` i wszystkie
-  dziesięć stałych `core/io/constants.py`, w tym `LEMMA_INDEX_SCHEMA`.
+  wszystkie stałe `core/io/constants.py`, w tym `LEMMA_INDEX_SCHEMA`.
 - REF-366 (polecenie z 2026-12-24) usuwa reeksport `STAGES`
   z `runner/constants.py`; jego `__all__` ma po nim zawierać tylko
   aliasy zakresu etapów.
@@ -817,12 +822,12 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Zachować leniwe ładowanie, obsługę odczytów podczas importu, reset
   flagi `loading` po błędzie, walidację podwójnej rejestracji, kolejność
   iteracji i zachowanie operacji na zbiorach oraz mapowaniu.
-- Sprawdzić odcisk kodu etapów w `run_manifest` i zaktualizować
-  odnośniki do modułu w dokumentacji. Zadanie uzupełnia SRC-00.
+- Zaktualizować odnośniki do modułu w dokumentacji. Zadanie uzupełnia
+  SRC-00.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_source_modules.py`, `test_source_registry.py`,
-  `test_run_manifest.py` i `test_golden.py`.
+  `test_source_modules.py`, `test_source_registry.py`
+  i `test_golden.py`.
 
 ### REF-301 — przenieść stałe specyficzne dla źródeł z `core/constants.py`
 
@@ -987,14 +992,14 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   dekoratora.
 - Użytkownik powtórzył to polecenie 2026-12-24. `export_source`
   staje się metodą `RawSource` (REF-372), więc
-  `tests/test_run_manifest.py` ma po nim podmieniać
+  `tests/test_run_pipeline.py` ma po nim podmieniać
   `RawSource.export_source`.
 - Zaktualizować eksporty `source_words/__init__.py` i
   `pipeline/__init__.py`, `runner/stage_tasks.py`,
   `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
   starych nazw) oraz testy: `source_modules/test_sgjp.py`,
   `test_ccpl_cleanup.py`, `test_golden.py`, `test_helpers.py`,
-  `test_run_manifest.py`, `test_singleton_lists.py`,
+  `test_run_pipeline.py`, `test_singleton_lists.py`,
   `test_source_words.py`, `test_token_rows.py`. Nie zostawiać aliasów
   starych nazw.
 - Zachować pola i bazę klasy, atomową publikację, tabele, próbki
@@ -1025,36 +1030,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q` (w tym `test_golden.py`).
-
-### REF-325 — `run_benchmark` i `write_benchmark_report` jako metody `Benchmark`
-
-- [ ] Zmienić nazwę klasy `BenchmarkReport` na `Benchmark` i przenieść ją
-  z `dataclasses.py` do nowego modułu
-  `src/polmorfex/pipeline/benchmark/benchmark.py`. Decyzja użytkownika
-  2026-12-23. `BenchmarkOptions` i `StageMeasurement` zostają
-  w `dataclasses.py`.
-- [ ] Zamienić funkcje z `benchmark/functions.py` na metody klasy:
-  `run_benchmark` na metodę klasową `Benchmark.run(options=None)`,
-  a `write_benchmark_report(report, path)` na metodę instancji
-  `Benchmark.write(path)`.
-- [ ] Serializację `json.dumps(asdict(...), indent=2,
-  ensure_ascii=False)` z końcem linii, powtórzoną w zapisie raportu
-  i w `main`, wydzielić do jednej metody `to_json`.
-- Uwaga na cykl: `Benchmark.run` korzysta z funkcji pomocniczych
-  w `functions.py`, a `main` z tego samego pliku korzysta z `Benchmark`.
-  Przenieść `main` do osobnego modułu (np. `benchmark/cli.py`),
-  zachowując jego eksport i uruchamianie przez
-  `python -m polmorfex.pipeline.benchmark`.
-- Zaktualizować `benchmark/__init__.py`, `__main__.py`
-  i `tests/test_benchmark.py`. Poza pakietem i tym testem nikt nie używa
-  tych nazw. Nie zostawiać aliasów.
-- Zachować `ValueError` dla odwróconego zakresu etapów, pola i format
-  JSON, tworzenie katalogu docelowego, zwracanie ścieżki zapisu oraz
-  argumenty wiersza poleceń.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_benchmark.py`, oraz
-  `uv run python -m polmorfex.pipeline.benchmark --help`.
 
 ### REF-330 — wczytywanie danych 03d jako metody klas
 
@@ -1169,9 +1144,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Zaktualizować importy w `__init__.py` obu pakietów
   i w `tests/test_singleton_lists.py`. Nie zostawiać reeksportu
   w `lifted_tables`. Zachować nazwy, wartości, kolejność i komentarze.
-- Zmiana plików w `source_modules/` zmienia odcisk kodu wszystkich
-  etapów (`run_manifest.code_fingerprint`), więc następny przebieg uzna
-  je za nieaktualne. Dane się nie zmieniają.
 - Prototyp (kopia repozytorium, 2026-12-23): wartości wszystkich stałych
   identyczne; Ruff, `mypy --strict src tests`, `lint-imports` i `pytest`
   (557 testów) przeszły.
@@ -1387,8 +1359,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   uwzględnić wcześniejsze. REF-301 przenosi `MORFEUSZ_COLUMNS` do tej
   samej rodziny `morfeusz`; wymienia też `adapters.py`, a ten kod
   będzie już w `_families/morfeusz/adapter.py`.
-- Zmiana plików w `source_modules/` zmienia odcisk kodu wszystkich
-  etapów (`run_manifest.code_fingerprint`); dane się nie zmieniają.
 - Prototyp (kopia repozytorium, 2026-12-23): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
@@ -1416,7 +1386,7 @@ użytkownika o miejscu metod (2026-12-23/24). Wykonać po REF-352. Zastępuje wc
 
 - [ ] `export` ma zwracać klasę zamiast krotki `(źródło, słownik)`:
   `ExportedTable(NamedTuple)` w `parsed_sources/exported_table.py`
-  z polami `source`, `path`, `rows`, `size`, `sha256`, `columns`
+  z polami `source`, `path`, `rows`, `size`, `columns`
   i `sample_file` oraz metodą `summary()`. Metoda zwraca wpis do
   `SUMMARY.yaml` z tymi samymi kluczami co dziś (w tym `bytes`
   i `storage: local`).
@@ -1441,8 +1411,6 @@ użytkownika o miejscu metod (2026-12-23/24). Wykonać po REF-352. Zastępuje wc
 - Metody nie można nazwać `sample_rows`: `LineSampler` ma już atrybut
   o tej nazwie (licznik), który by ją przesłonił.
 - `keep_columns` bierze dotychczasowe kolumny z `self.sample_columns`.
-  `invalidate_sample_hash` traci wtedy jedynego użytkownika, więc ją
-  usunąć i ustawiać flagę wprost.
 - [ ] Usunąć `parsed_word_inputs` i `parsed_table_paths`. Po usunięciu
   etapów 01–04 z `master` (2026-12-24) nie woła ich nic w produkcji,
   tylko testy (`test_helpers.py`, `test_parsed_sources.py`), które mają
@@ -1640,20 +1608,16 @@ Polecenia użytkownika 2026-12-24 dla modułów `pipeline/raw_sources/`:
   `uv run pytest -q`, zwłaszcza `test_raw_sources.py`
   i `tests/source_modules/`.
 
-### REF-363 — `run_manifest` i `runner`: publiczne nazwy
+### REF-363 — `runner`: publiczne nazwy
 
 Polecenie użytkownika 2026-12-24.
 
-- [ ] Zmienić `_GROUP_FILES` na `GROUP_FILES`, `_missing` na `missing`
-  i `_extra` na `extra`. Bez aliasów.
 - [ ] W `runner/registry.py` zmienić `_spec_names` na `spec_names`.
-- Zadanie o `__all__` w modułach stałych wymienia `_GROUP_FILES`; po
-  zmianie obowiązują nowe nazwy.
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
 - Weryfikacja: `uv run ruff check src tests`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_run_manifest.py`.
+  `test_run_pipeline.py`.
 
 ### REF-364 — `runner`: budowanie etapów jako metody
 
@@ -1709,8 +1673,8 @@ Polecenie użytkownika 2026-12-24 dotyczące
 - [ ] W `functions.py` zostają `load_source_config`
   i `validate_stage_specs`.
 - [ ] Zaktualizować eksporty w `runner/__init__.py`
-  i `pipeline/__init__.py` oraz wywołania w `cli/commands.py`,
-  `benchmark/functions.py` i testach.
+  i `pipeline/__init__.py` oraz wywołania w `cli/commands.py`
+  i testach.
 - Powiązane: zadania o wydzielaniu klas, które wymieniają
   `PipelineResult`, mają używać nowej nazwy.
 - Prototyp (kopia repozytorium z REF-364, 2026-12-24): Ruff,
@@ -1718,7 +1682,7 @@ Polecenie użytkownika 2026-12-24 dotyczące
   a 182 pliki z etapów 00b–04 były identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_run_manifest.py`
+  `uv run pytest -q`, zwłaszcza `test_run_pipeline.py`
   i `test_morph_inventory.py`.
 
 ### REF-366 — `runner/constants.py`: aliasy zakresu zamiast reeksportu
@@ -1941,8 +1905,6 @@ Polecenia użytkownika 2026-12-24.
   `source_modules/plwordnet/relation_types.py`. `pipeline` nie importuje
   pakietów źródeł, więc dodać `source_words/hooks.py` z rejestrami
   `ROW_ITERATORS` i `AFTER_EXPORT`, wypełnianymi przez oba pakiety.
-- [ ] Dopisać `source_words` do grupy `00c` w `CODE_GROUPS`, żeby
-  odcisk kodu etapu 00c obejmował `RawSource`.
 - [ ] Dodać test eksportu `relation_types.tsv` plWordNet (relacje
   z atrybutami `dc:type`): dziś usunięcie tego kroku przechodzi
   wszystkie testy.
@@ -1957,7 +1919,7 @@ Polecenia użytkownika 2026-12-24.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
-  `test_ccpl_cleanup.py`, `test_run_manifest.py` i `test_golden.py`.
+  `test_ccpl_cleanup.py`, `test_run_pipeline.py` i `test_golden.py`.
 
 ### REF-373 — `word_extraction/raw_records.py`: metody `Record`
 
@@ -2135,19 +2097,6 @@ Polecenie użytkownika 2026-12-24.
   `TYPE_CHECKING` w `nested_columns.py`. We własnych modułach mają być
   zwykłymi klasami (`Protocol` importowany w czasie działania).
 - Nowe `constants.py` mają mieć `__all__` (REF-298).
-- [ ] W `run_manifest/constants.py` zmienić `"sample_words.py"`
-  i `"nested_columns.py"` na nazwy pakietów.
-- [ ] Dopisać do `CODE_GROUPS` brakujące pakiety. To istniejąca luka:
-  etapy je importują, ale zmiana w nich nie unieważnia wyników.
-
-  | Etapy | Brakuje |
-  | --- | --- |
-  | 00b | `etymology_cleanup`, `form_cleanup`, `form_headers`, `inflected_cleanup`, `pl_cleanup`, `related_cleanup`, `sense_id`, `text_cleanup` |
-  | 00c, 01, 02, 04 | to samo bez `text_cleanup` |
-
-  `ccpl_cleanup` i oba moduły plWordNet też tam brakuje; REF-379
-  i REF-380 przenoszą je do `source_modules`, objętego odciskiem
-  wszystkich etapów. Jeśli to zadanie będzie pierwsze, dopisać je także.
 - [ ] Poprawić odnośniki w `README.md`, `docs/00c-audyt.md`, wiki
   i komentarz w `pipeline/constants.py`.
 - `form_cleanup/functions.py` (ok. 770 linii)
@@ -3446,7 +3395,6 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - eksport XML 00a: `src/polmorfex/pipeline/raw_sources/xml_export.py` (ok. linii 114) i `raw_sources/functions.py` (ok. linii 54)
   - wpisy CCPL w `src/polmorfex/pipeline/singleton_lists.py` (`lex.base`, `lex.ctag`) i `sample_words.py` (`TOKEN_COLUMNS`)
   - adapter 00c `adapters.ccpl`, `ccpl_analyses`, `ccpl_parts`, `element` (src/polmorfex/pipeline/normalized_words/adapters.py)
-  - wpis `ccpl_table` w `CODE_GROUPS` (`run_manifest/constants.py`)
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): eksport XML (`xml_export.py`) wspólny z KORBA — rodzina `_families/xml/`; `token_rows` jest ogólny i zostaje w rdzeniu.
 - REF-358: eksport XML zostaje w rdzeniu jako metody `Tables`, bez
   rodziny `_families/xml/`.
@@ -3583,7 +3531,7 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
   - ekstraktor 00b `wfn`; adapter 00c `adapters.wfn`; wpis `Lift` (`field_3`, `field_4`)
   - pakiet `src/polmorfex/pipeline/polish_wfn/` (`constants`, `functions`, `__init__`): `parsed_affixes`, wiarygodność formantu, zależność od `AFFIX_LISTS`
   - ścieżki WFN w `src/polmorfex/pipeline/word_relations/functions.py` (ok. linii 99, 305–319, 434, 486), eksport w `raw_sources/functions.py` (ok. linii 56), kolumny próbki w `sample_words.py`
-  - wpis `polish_wfn` w `CODE_GROUPS` (`run_manifest/constants.py`); bit `SourceFlag.POLISH_WFN`; kolejka `deferred/polish_wfn.tsv`
+  - bit `SourceFlag.POLISH_WFN`; kolejka `deferred/polish_wfn.tsv`
 - Kod wspólny (zostaje w rdzeniu lub rodzinie): zależność od `wiktionary_prefixes` i `wiktionary_suffixes` (listy afiksów) musi być jawna w SRC-00.
 - Testy do przeniesienia lub rozdzielenia: `tests/test_polish_wfn.py`, `tests/test_public_projection.py`, `tests/test_raw_sources.py`, `tests/test_words.py`, `tests/test_golden.py`.
 - Dokumentacja: sekcja WFN w `docs/00b-kolumny.md`; strona `etapy/02.md` w wiki.

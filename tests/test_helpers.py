@@ -34,7 +34,6 @@ from polmorfex.core.constants import (
     MAX_SAMPLE_ROWS,
 )
 from polmorfex.core.io import (
-    RUN_MANIFEST_FILENAME,
     SampledTsvWriter,
     dump_yaml,
 )
@@ -528,22 +527,6 @@ def options(tmp_path: Path) -> PipelineOptions:
 def load_yaml_mapping(text: str | bytes) -> dict[str, Any]:
     """Parse YAML ``text`` as a plain mapping for fixture assertions."""
     return cast("dict[str, Any]", load_yaml(text))
-
-
-def manifest(opts: PipelineOptions, name: str) -> dict[str, Any]:
-    """Read the execution manifest of a completed stage."""
-    return load_yaml_mapping(
-        (opts.stages_dir / name / RUN_MANIFEST_FILENAME).read_text(
-            encoding="utf-8"
-        )
-    )
-
-
-def morphynet(opts: PipelineOptions) -> Path:
-    """Return the path to the small derivational source."""
-    return (
-        opts.sources_dir / "lexical" / "morphynet" / "pol.derivational.v1.tsv"
-    )
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:

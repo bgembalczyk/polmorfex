@@ -8,7 +8,7 @@ class ExportedJob(NamedTuple):
 
     ``label`` names the tables by the declared path of the input, or by
     the source for a split source. ``inputs`` maps each declared path
-    to its checksum, size, and declared checksum.
+    to its size.
     """
 
     source: str

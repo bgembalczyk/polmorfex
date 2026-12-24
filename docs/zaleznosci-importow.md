@@ -49,14 +49,12 @@ pakietów jest moduł `__main__.py`, który importuje `cli`
 ### Poziom 2: podpakiety i moduły w `pipeline/`
 
 Węzłami są podpakiety (katalogi) oraz pojedyncze moduły bezpośrednio
-w `pipeline/` (`benchmark`, `constants`,
+w `pipeline/` (`constants`,
 `etymology_cleanup`, `form_cleanup`, `form_headers`,
 `inflected_cleanup`, `nested_columns`, `sample_words`,
 `singleton_lists`, `source_registry`, `types`).
 Krawędzie liczone są bez importów wewnątrz jednego węzła.
 
-- `benchmark` importuje:
-  - `runner` — runtime: 4; TC/local: 0
 - `ccpl_table` importuje:
   - `token_rows` — runtime: 1; TC/local: 0
 - `etymology_cleanup` importuje:
@@ -81,13 +79,10 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `types` — runtime: 1; TC/local: 0
 - `raw_sources` importuje:
   - `sample_words` — runtime: 3; TC/local: 0
-- `run_manifest` importuje:
-  - `constants` — runtime: 1; TC/local: 0
 - `runner` importuje:
   - `constants` — runtime: 1; TC/local: 0
   - `parsed_sources` — runtime: 2; TC/local: 0
   - `raw_sources` — runtime: 2; TC/local: 0
-  - `run_manifest` — runtime: 5; TC/local: 0
   - `source_words` — runtime: 2; TC/local: 0
 - `sample_words` importuje:
   - `ccpl_table` — runtime: 1; TC/local: 0
@@ -179,7 +174,7 @@ Moduły współdzielone (`types`, `constants`, `token_rows`, `ccpl_table`,
 `form_cleanup`, `form_headers`, `inflected_cleanup`,
 `etymology_cleanup`, `sample_words`, `normalized_words`,
 `word_extraction`, `parsed_parquet`, `polish_wfn`,
-`run_manifest`, `source_registry`) stanowią warstwę niższą
+`source_registry`) stanowią warstwę niższą
 niż etapy: moduły etapów mogą je importować swobodnie; moduły
 współdzielone nie importują modułów etapów. Importy między modułami
 współdzielonymi są dozwolone, dopóki nie tworzą cykli (dziś cykli
@@ -187,8 +182,7 @@ brak).
 
 Warstwa orkiestracji: `runner` może importować dowolny moduł
 `pipeline/`; poza nim (i poza `cli` na poziomie 1) nic go nie
-importuje. `benchmark` należy do warstwy orkiestracji i może
-importować `runner`.
+importuje.
 
 Odchyłki obecne (wewnątrz `pipeline/`):
 
@@ -268,7 +262,7 @@ sprawdzenia po REF-223 i ewentualnego osobnego REF.
 
 - Cykle na poziomie pakietów najwyższego poziomu: brak.
 - Importy wsteczne między etapami względem `STAGES`: brak.
-- Import `runner`/`benchmark` spoza warstwy orkiestracji: tylko
+- Import `runner` spoza warstwy orkiestracji: tylko
   `pipeline/__init__.py` re-eksportuje `runner` (akceptowalne).
 
 ## Bramka importów

@@ -45,10 +45,9 @@ W Gicie znajdują się próbki `sample*.tsv`, `sample*.jsonl` i ich indeksy
 Etap publikuje wynik atomowo: buduje go w ukrytym katalogu
 `.polmorfex-<etap>-pending` i dopiero po ukończeniu podmienia katalog
 etapu, więc przerwane uruchomienie zostawia poprzednią kompletną wersję.
-`polmorfex run` zapisuje w `RUN_MANIFEST.yaml` (poza Gitem) odciski źródeł,
-kodu, środowiska i parametrów oraz SHA-256 plików wyniku, a przed każdym
-etapem sprawdza, czy jego zależności są kompletne i aktualne. Jednoczesny
-zapis do tych samych katalogów jest blokowany.
+Jednoczesny zapis do tych samych katalogów jest blokowany. `polmorfex run`
+nie sprawdza, czy wyniki wcześniejszych etapów są aktualne: przy
+`--from-stage` użytkownik sam za to odpowiada.
 
 Wiersz próbki musi mieć co najmniej jedno źródło ze znaną licencją
 dopuszczającą modyfikację i redystrybucję w dowolnym celu. Sprawdzane są
@@ -263,9 +262,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `wiktionary_prefixes` 7). Brakująca kolumna ma przy odczycie
   wartość domyślną pola `Entry`
   ([`parsed_parquet/`](src/polmorfex/pipeline/parsed_parquet/)).
-  Starszy format `entries.tsv` nie jest obsługiwany. Po zmianie kodu
-  zarządzany `run` weryfikuje
-  manifesty i wskazuje etapy wymagające przebudowy.
+  Starszy format `entries.tsv` nie jest obsługiwany.
   00c korzysta wyłącznie z tabel etapu 00b i manifestów licencji. Na
   początku każdego źródła wyciąga z nich słowa
   ([`word_extraction/`](src/polmorfex/pipeline/word_extraction/)):
@@ -297,6 +294,10 @@ Etapy 01, 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
 `stage/03b_segmentations`, `stage/03c_words`, `stage/03d_inflections`,
 `stage/04_morphs`. Każda z nich zawiera też etapy wcześniejsze, więc
 scalenie gałęzi do `master` przywraca potok aż do jej etapu.
+
+Narzędzie do benchmarkowania potoku jest na gałęzi `feature/benchmark`.
+Manifesty przebiegu (`RUN_MANIFEST.yaml`) i hashe plików etapów są na gałęzi
+`feature/manifests`.
 
 Domyślnie `run` wykonuje etapy 00a–00c, korzystając z lokalnych plików.
 Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;

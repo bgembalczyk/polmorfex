@@ -36,7 +36,6 @@ from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.raw_sources.tabular import tabular
 from polmorfex.pipeline.raw_sources.text_export import export_text
 from polmorfex.sources import (
-    compute_sha256,
     is_reference_file,
     raw_source_path,
     resolve_file_path,
@@ -119,9 +118,7 @@ def export(
             path = raw_source_path(item.path)
             export_file(tables, path)
             inputs[item.declared_path] = {
-                "sha256": compute_sha256(path),
                 "bytes": path.stat().st_size,
-                "declared_sha256": item.declared_sha256,
             }
     return ExportedJob(
         first.source,
@@ -146,7 +143,6 @@ def export_raw_sources(
             manifest.source_id,
             item.path,
             resolve_file_path(manifest, item, opts.downloads_dir),
-            item.sha256,
             item.split,
         )
         for manifest in manifests
