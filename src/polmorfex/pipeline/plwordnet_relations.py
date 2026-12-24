@@ -226,6 +226,34 @@ class PlwnState:
     synsets: PlwnNodes = field(default_factory=PlwnNodes)
     # The entry row and the full synset identifier of each sense.
     links: list[tuple[int, str]] = field(default_factory=list)
+    # The part of speech of each entry and of each synset.
+    entry_pos: list[str] = field(default_factory=list)
+    synset_pos: list[str] = field(default_factory=list)
+
+
+def synset_parts_of_speech(
+    links: Iterable[tuple[int, int]], entry_pos: list[str], ids: list[str]
+) -> list[str]:
+    """Return the part of speech of the entries of each synset.
+
+    ``links`` has the entry row and the synset row of each sense, and
+    ``ids`` the identifier of each synset.
+    """
+    found: list[str | None] = [None] * len(ids)
+    for entry_row, synset_row in links:
+        pos = entry_pos[entry_row - 1]
+        if found[synset_row - 1] not in {None, pos}:
+            msg = (
+                f"Synset {ids[synset_row - 1]!r} has senses of the parts"
+                f" of speech {found[synset_row - 1]!r} and {pos!r}"
+            )
+            raise ValueError(msg)
+        found[synset_row - 1] = pos
+    parts = [pos for pos in found if pos is not None]
+    if len(parts) != len(ids):
+        msg = f"Synset {ids[found.index(None)]!r} has no sense"
+        raise ValueError(msg)
+    return parts
 
 
 def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:

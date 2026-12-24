@@ -1336,6 +1336,32 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
         ),
         encoding="utf-8",
     )
+    entry_record = {
+        "position": 1,
+        "id": "plwn-ent-1",
+        "written_form": "kot",
+        "part_of_speech": "n",
+        "record": {
+            "tag": "LexicalEntry",
+            "children": [
+                {"tag": "Lemma"},
+                *(
+                    {
+                        "tag": "Sense",
+                        "attributes": {
+                            "id": f"plwn-unt-{number}",
+                            "synset": f"plwn-syn-{number}",
+                        },
+                    }
+                    for number in (1, 2)
+                ),
+            ],
+        },
+        "dataset": "plwordnet",
+    }
+    (syn_path.parent / "lexical_entries.jsonl").write_text(
+        json.dumps(entry_record) + "\n", encoding="utf-8"
+    )
     (wn_raw / "SUMMARY.yaml").write_text(
         dump_yaml(
             {
@@ -1343,6 +1369,11 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                 "tables": {
                     "plwordnet": {
                         "wn.xml.gz": {
+                            "lexical_entries": {
+                                "path": "plwordnet/lexical_entries.jsonl",
+                                "columns": list(entry_record),
+                                "json_columns": ["record"],
+                            },
                             "synsets": {
                                 "path": "plwordnet/synsets.jsonl",
                                 "rows": TWO,
@@ -1353,7 +1384,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                                     "dataset",
                                 ],
                                 "json_columns": ["record"],
-                            }
+                            },
                         }
                     }
                 },
@@ -1369,7 +1400,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
             sources=("plwordnet",),
         )
     )
-    assert wn_res.records == TWO
+    assert wn_res.records == TWO + 1
     assert wn_res.deferred == 0
     wn_sum = load_yaml_mapping((wn_out / "SUMMARY.yaml").read_text("utf-8"))
     wn_tbl = wn_sum["tables"]["plwordnet"]["wn.xml.gz"]["synsets"]
@@ -3977,13 +4008,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     }
     assert le_meta["plwordnet_entries"]["unit_id_prefix"] == "plwn-unt-"
     assert "dataset" not in syn_meta["columns"]
-    assert syn_meta["columns"] == [
-        "position",
-        "id",
-        "ili",
-        "part_of_speech",
-        "definition",
-    ]
+    assert syn_meta["columns"] == ["id", "ili", "definition"]
     assert syn_meta["plwordnet_synsets"]["synset_id_prefix"] == "plwn-syn-"
     raw = RawSource(wn_out, "plwordnet", summary["tables"]["plwordnet"])
     le_back = next(iter(raw.records("lexical_entries")))
@@ -4005,6 +4030,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
         ]
     }
     assert syn_back.cells["id"] == "plwn-syn-9"
+    assert syn_back.cells["position"] == "9"
     assert json.loads(syn_back.cells["record"]) == {
         "attributes": {"ili": "i1", "partOfSpeech": "a"},
         "children": [{"tag": "Definition", "text": "opis synsetu"}],

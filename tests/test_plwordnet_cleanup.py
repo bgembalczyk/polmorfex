@@ -388,3 +388,64 @@ def test_identifier_like_a_short_one_is_refused() -> None:
     """A source identifier must not read back as another one."""
     with pytest.raises(ValueError, match="Ambiguous"):
         shorten_id("f2642d44")
+
+
+@pytest.mark.parametrize(
+    ("synsets", "message"),
+    [
+        ([synset(2, "x", [], pos="v")], "'plwn-syn-x' is 'v', but .* 'n'"),
+        (
+            [synset(2, "x", []), synset(3, "y", [])],
+            "'plwn-syn-y' has no sense",
+        ),
+        (
+            [synset(2, "x", []), synset(4, "y", [])],
+            "Gap in the synset numbers before 'plwn-syn-y'",
+        ),
+    ],
+)
+def test_synset_that_other_tables_do_not_give_is_refused(
+    tmp_path: Path, synsets: list[dict[str, Any]], message: str
+) -> None:
+    """``position`` and ``part_of_speech`` must follow from the rows."""
+    with pytest.raises(ValueError, match=message):
+        export(tmp_path, [entry(1, {"a": ("x", [])})], synsets)
+
+
+def test_senses_of_two_parts_of_speech_are_refused(tmp_path: Path) -> None:
+    """All entries of a synset have its part of speech."""
+    with pytest.raises(ValueError, match="'plwn-syn-x' has senses of"):
+        export(
+            tmp_path,
+            [
+                entry(1, {"a": ("x", [])}),
+                entry(2, {"b": ("x", [])}, pos="v"),
+            ],
+            [synset(3, "x", [])],
+        )
+
+
+def test_derived_synset_columns_come_back(tmp_path: Path) -> None:
+    """``position`` and ``part_of_speech`` are not stored."""
+    out, tables = export(
+        tmp_path,
+        [
+            entry(1, {"a": ("y", [])}, pos="v"),
+            entry(2, {"b": ("x", [])}, pos="a"),
+        ],
+        [synset(3, "x", [], pos="a"), synset(4, "y", [], pos="v")],
+    )
+    assert tables["wn.xml.gz"]["synsets"]["columns"] == [
+        "id",
+        "ili",
+        "definition",
+    ]
+    rows = RawSource(out, "plwordnet", tables).records("synsets")
+    assert [
+        (
+            row.cells["position"],
+            row.cells["id"],
+            json.loads(row.cells["record"])["attributes"]["partOfSpeech"],
+        )
+        for row in rows
+    ] == [("3", "plwn-syn-x", "a"), ("4", "plwn-syn-y", "v")]
