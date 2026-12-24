@@ -1,46 +1,43 @@
 # Etap 00b: co zawiera każda kolumna
 
-Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-20
-(14 źródeł, 15 tabel). Etap 00b nie interpretuje danych: każda tabela jest
-kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej kolejności
-(wyjątki: `ccpl` i `nkjp1m` mają wiersz na token).
-Tabele 12 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
-(`kaikki_enwiktionary`, `kaikki_plwiktionary`, `nkjp1m`,
-`obserwatorium_uw`, `polimorf`, `polish_wfn`, `wiktionary_prefixes`,
-`wiktionary_suffixes`), z kluczami JSON jako kolumnami (`kaikki_*`,
-`obserwatorium_uw`), z cechami we własnych kolumnach
-(`unisegments_metamorphosis`) albo z rozbitym
-rekordem i wierszem na token (`ccpl`, `nkjp1m`). Zob. opisy źródeł niżej. Wartości kolumn pochodzą z
-oryginalnych źródeł, a liczby i odsetki z pomiaru na danych (dla dużych
-tabel z próbki co n-tego wiersza, oznaczone „ok.”).
+Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-24
+(13 źródeł). Etap 00b przepisuje tabele z 00a i usuwa z nich to, co odczyt
+potrafi odtworzyć. Rekordy i elementy zepsute albo niepasujące do układu
+tabeli aktywnej trafiają bez zmian do `deferred/`, z podanym powodem.
+
+- Tylko `morphynet` ma te same kolumny i wiersze co w 00a. W pozostałych
+  tabelach część kolumn pominięto, rozbito na osobne kolumny albo
+  przeniesiono do tabel pomocniczych.
+- Parametry odtwarzania (stałe, słowniki, reguły) są w `SUMMARY.yaml` przy
+  tabeli i tylko stamtąd bierze je odczyt.
+- Kolumny pominięte bez śladu są wymienione w opisach źródeł. Ich wartości
+  zostają w 00a.
+
+Wartości kolumn pochodzą z oryginalnych źródeł, a liczby i odsetki z pomiaru
+na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 
 ## Wspólne zasady
 
-- **Numer rekordu.** Tabela nie ma kolumny z numerem rekordu: wiersz
-  *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
-  kolejności. Tabele ze zmienionymi kolumnami mają tę samą liczbę wierszy w tej
-  samej kolejności. Wyjątkiem jest `polimorf` (bez duplikatów i wierszy
-  `:neg`, zob. niżej) oraz `ccpl` i `nkjp1m`: mają wiersz na
-  token, więc ta reguła dla nich nie obowiązuje (zob. następny punkt).
-  Tabela `sgjp` nie ma wierszy, które wynikają z innych (zob. jej opis).
-- **Wiersze tokenów (`ccpl`, `nkjp1m`).** `nkjp1m` ma na początku
-  kolumnę `sentence` (numer rekordu, czyli zdania, w tabeli 00a,
-  liczony od 1 po wszystkich plikach źródła) i `token_index` (numer
-  tokenu w zdaniu od 1); `ccpl` ich nie ma, a wiersze zdania stoją
-  tylko obok siebie w kolejności tokenów. Komórki tokenu to wartości
-  JSON (np. `"Kot"`, `false`), a kolumny wspólne dla zdania (`dataset`,
-  w NKJP1M też `id`) są powtórzone w każdym wierszu. Komórki, które
-  należą do zdania, a nie do tokenu, ma dodatkowy wiersz zdania z pustym
-  `token_index` (tylko w tabelach z numerami), ale tylko wtedy, gdy
-  zdanie ma takie komórki albo nie ma tokenów. Etap 00c czyta te wiersze
-  wprost, bez składania ich w zdanie (`SUMMARY.yaml` ma klucz
-  `token_rows` z polem `numbered`); numerem rekordu jest dla niego
-  `sentence`, a bez niego kolejny numer wiersza.
+- **Numer rekordu.** Tabele nie mają kolumny z numerem rekordu 00a. Wiersze
+  zachowują kolejność z 00a, ale numer wiersza jest numerem rekordu tylko
+  tam, gdzie żaden rekord nie został odłożony, usunięty ani przeniesiony do
+  innej tabeli (`morphynet`, `polish_wfn`, `wiktionary_prefixes`).
+- **Odwołania do wierszy.** Kolumny `record_row`, `inflected_row` i inne
+  `*_row` w tabelach pomocniczych to numery wierszy tabeli głównej, liczone
+  od 1 bez nagłówka.
+- **Wiersze tokenów (`ccpl`, `nkjp1m`).** Wiersz to token, a nie rekord 00a.
+  `nkjp1m` ma na początku kolumnę `sentence` (numer rekordu, czyli zdania,
+  w tabeli 00a, liczony od 1 po wszystkich plikach źródła) i `token_index`
+  (numer tokenu w zdaniu od 1). `ccpl` ich nie ma: wiersze zdania stoją
+  obok siebie w kolejności tokenów. Etap 00c czyta te wiersze wprost, bez
+  składania ich w zdanie (`SUMMARY.yaml` ma klucz `token_rows` z polem
+  `numbered`); numerem rekordu jest dla niego `sentence`, a bez niego
+  kolejny numer wiersza.
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
-- **`dataset`** jest ostatnią kolumną każdej tabeli i zawsze zawiera
-  identyfikator źródła. Kolumny nie ma, gdy stałą
-  wartość podaje `constant_columns` w `SUMMARY.yaml` (np. `sgjp`, `polimorf`).
+- **`dataset`** (identyfikator źródła) jest kolumną tylko w `ccpl`,
+  `morphynet` i `polish_wfn`. W pozostałych źródłach tę stałą podaje
+  `constant_columns` w `SUMMARY.yaml`.
 - **Typ komórki.** Typ w tabelach jest typem wartości, którą komórka
   zapisuje. W kolumnach typu *tekst* komórka zawiera zwykły tekst, a
   znaki sterujące, cudzysłów i ukośnik są zapisane jak w JSON-ie (`\t`,
@@ -51,10 +48,10 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   np. `lista tekstów`, `lista list tekstów` albo `lista (tekst lub
   `null`)`, gdy część elementów to `null`. W kolumnach `kolumna.klucz`
   `null` oznacza, że obiekt nie miał tego klucza.
-- **Pusta komórka** w kolumnie JSON oznacza, że rekord w 00a nie miał
-  tego klucza. Wartość `null` jest zapisana jako `null`. W kolumnach
-  tekstowych pusta komórka to pusty tekst. Brak klucza w kolumnie
-  tekstowej nie wystąpił w żadnej tabeli.
+- **Pusta komórka** w kolumnie JSON oznacza, że rekord w 00a nie miał tego
+  klucza, a `null` to zapisana wartość `null`. W kolumnach tekstowych to
+  pusty tekst albo brak wartości. Gdzie pusta komórka znaczy co innego (np.
+  wartość domyślną), mówi o tym opis kolumny.
 - **Typ liczb.** TSV nie ma typów: liczba z 00a (np. `position` w
   plWordNet, `node_id` w polish_wfn) jest w komórce cyframi. Typ *liczba
   całkowita* w tabelach znaczy, że wszystkie niepuste komórki kolumny są
@@ -65,29 +62,25 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 - **Układ plików.** Źródło z jednym plikiem ma `<źródło>/<tabela>.tsv`
   (np. `sgjp/records.tsv`). `plwordnet` ma osiem tabel, a `ccpl` jedną
   wspólną dla obu archiwów.
-- **Rozpakowywanie jednoelementowych list JSON, pojedynczych obiektów i
-  `deferred/`.** Kolumny list JSON o udziale list wieloelementowych
-  wśród niepustych list ściśle poniżej 1% (`ccpl`: `lex.base`,
-  `lex.ctag`; `kaikki_enwiktionary`: `head_templates.name`,
-  `head_templates.args`, `inflection_templates.name`,
-  `inflection_templates.args`) mają w tabelach aktywnych usuniętą
-  zewnętrzną listę przy zachowaniu typu JSON elementu (pusta lista
-  pozostaje `[]`, brak wartości pustą komórką; wykaz w
-  `unwrapped_lists` w `SUMMARY.yaml`). Powstałe po rozpakowaniu
-  pojedyncze obiekty JSON (`head_templates.args` — 55 kluczy,
-  `inflection_templates.args` — 70 kluczy) są dodatkowo rozbijane na
-  kolumny kluczy (`unwrapped_objects` w `SUMMARY.yaml`). Wiersze z
-  listą wieloelementową w co najmniej jednej z kolumn z
-  `unwrapped_lists` są przenoszone raz do
-  `deferred/<źródło>/<tabela>.tsv` (z próbką
-  `deferred/<źródło>/sample_<tabela>.tsv`), zachowując wszystkie
-  oryginalne kolumny (przed rozpakowaniem list i obiektów) oraz
-  kolumny `defer_reason` i `defer_columns`. Etap 00c pomija
-  `deferred/` i bezstratnie odtwarza obiekty z `unwrapped_objects`
-  oraz listy z `unwrapped_lists`.
+- **Listy jednoelementowe.** Kolumny, w których listy wieloelementowe są
+  bardzo rzadkie, a w Kaikki także kolumny znaczeń, mają w tabeli aktywnej
+  usuniętą zewnętrzną listę (`unwrapped_lists`, dla dwóch poziomów
+  `unwrapped_list_depths`), a pojedyncze obiekty JSON są rozbite na kolumny
+  kluczy (`unwrapped_objects`). Odczyt odtwarza listy i obiekty.
+- **`deferred/<źródło>/<tabela>.tsv`** zawiera odłożone rekordy
+  z oryginalnymi kolumnami (sprzed rozpakowania) oraz `defer_reason`
+  i `defer_columns`. Powody wspólne dla wielu źródeł:
+  `multi_element_list` (lista wieloelementowa w kolumnie z
+  `unwrapped_lists`), `sparse_column` (wartość w kolumnie pustej w ponad 99%
+  wierszy, usuniętej z tabeli aktywnej, `dropped_sparse_columns`),
+  `missing_required_column` (brak wartości w `required_columns`)
+  i `non_constant_column` (wartość inna niż stała z `constant_columns`).
+  Gdy zepsuty jest tylko element (forma, link, relacja), do osobnej tabeli
+  w `deferred/` trafia sam element, a rekord zostaje aktywny.
+- Etap 00c nie czyta `deferred/`.
 
-Źródła wyłączone domyślnie (`DISABLED_BY_DEFAULT`) nie mają tabel w 00b,
-dopóki nie wskaże się ich w `--config`.
+Źródła wyłączone z linii głównej są na gałęziach `source/<id>` i nie mają tu
+tabel.
 
 ## Słowniki fleksyjne
 
@@ -95,8 +88,7 @@ dopóki nie wskaże się ich w `--config`.
 
 Słownik gramatyczny języka polskiego: jedna forma wyrazu na wiersz. Tabela
 nie ma wierszy, które wynikają z innych (niżej). Etap 00c dostaje z niej
-wszystkie 7 458 563 wiersze 00a, więc nie obowiązuje tu reguła, że wiersz
-*n* to rekord *n* tabeli 00a.
+wszystkie 7 458 563 wiersze 00a.
 
 `records.tsv`:
 
@@ -315,19 +307,19 @@ jest w danych, a wartości brakuje, eksport kończy się błędem.
 
 ### wiktionary_suffixes (`records.tsv` 445 i `suffix_forms.tsv` 3 016 wierszy)
 
-Przyrostki z tych samych źródeł, z kolumnami jak w przedrostkach (też bez
-`revid_en` i `revid_pl`), ale zamiast `prefix` jest:
+Przyrostki z tych samych źródeł. `records.tsv` ma kolumny jak w przedrostkach
+(też bez `revid_en` i `revid_pl`), ale zamiast `prefix`:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `suffix` | tekst | Przyrostek, np. `a`, `ach`, `achna`. |
-| `kind` | tekst | `suffix`, `suffix_form` (odmieniona forma przyrostka) lub `suffix,suffix_form`. Większość to `suffix_form` (ok. 87%). |
+| `kind` | tekst | `suffix` (335 wierszy) lub `suffix,suffix_form` (110, zapis jest też odmienioną formą innego przyrostka). |
 
-Pozostałe kolumny (`variants`, `meaning_en`, `meaning_pl`,
-`source_languages`, `etymology_pl`, `examples`, `sources`, `dataset`)
-mają typ tekst i znaczą to samo co w przedrostkach. Prawie wszystkie
-pola z polskiego Wikisłownika są puste (`-`), bo tylko niewielka część
-wpisów pochodzi z tego źródła.
+Wiersze, które są tylko odmienionymi formami przyrostków, są
+w `suffix_forms.tsv` z kolumnami `suffix` i `meaning_en`; ich `kind`
+(`suffix_form`), `sources` (`en`) i `dataset` są w `constant_columns`.
+Z polskiego Wikisłownika pochodzi 179 wierszy `records.tsv`; w pozostałych
+`meaning_pl` i `etymology_pl` są puste.
 
 28 komórek `meaning_en` i `etymology_pl`, z których import z wiki zgubił
 treść szablonów, poprawia jawna tabela w
@@ -337,13 +329,11 @@ W przedrostkach i przyrostkach usuwane są wielokropki z początku
 
 ## Korpusy
 
-### nkjp1m (`nkjp1m/records.tsv`, 1 215 875 wierszy)
+### nkjp1m (`nkjp1m/records.tsv`, 1 215 875 wierszy, i `tags_schemas.tsv`)
 
 Jeden wiersz to jeden token (wszystkich zdań jest 85 662). Zdanie
 składa się z wierszy o tym samym `sentence`; jego tokeny to kolejne
-`token_index`. W 00a każda kolumna z wyjątkiem `dataset` jest listą o
-jednym elemencie na token; tu element tokenu jest wartością JSON
-komórki. Identyfikatory z oryginalnego korpusu (`nkjp_ids`,
+`token_index`. Identyfikatory z oryginalnego korpusu (`nkjp_ids`,
 `nkjp_par`, `nkjp_sent`, `nkjp_text`) i podział zbioru `split` (`train`,
 `validation`, `test`; dodany przez 00a) nie są zachowane, więc zdania nie
 da się już przypisać do tekstu ani podziału.
@@ -352,15 +342,20 @@ da się już przypisać do tekstu ani podziału.
 | --- | --- | --- |
 | `sentence` | liczba całkowita | Numer zdania, czyli rekordu 00a (od 1). |
 | `token_index` | liczba całkowita | Numer tokenu w zdaniu (od 1). |
-| `cposes` | JSON, tekst | Gruba część mowy tokenu: `N`, `V`, `A`, `Adv`, `Conj`, `Prep`, `Punct` itd. |
-| `lemmas` | JSON, tekst | Lemat tokenu. |
-| `nps` | JSON, wartość logiczna | `true`, gdy przed tokenem nie ma spacji (aglutynanty `-em`, `-eś`, partykuła `by`); 209 979 tokenów. |
-| `poses` | JSON, tekst | Klasa fleksyjna tokenu: `subst`, `praet`, `adj`, `interp` itd. |
-| `tags` | JSON, tekst | Pełny tag morfosyntaktyczny tokenu, np. `subst:sg:nom:m1`, `praet:sg:f:imperf`. |
-| `tokens` | JSON, tekst | Forma tokenu. |
-| `dataset` | tekst | `nkjp1m`. |
+| `lemmas` | tekst | Lemat tokenu. |
+| `nps` | `1` lub pusta | `1`, gdy przed tokenem nie ma spacji (aglutynanty `-em`, `-eś`, partykuła `by`); 209 979 tokenów. |
+| `tags` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
+| `tokens` | tekst | Forma tokenu. |
 
-### ccpl (`ccpl/records.tsv`, 791 977 wierszy)
+`tags_schemas.tsv` (1 019 wierszy) ma `tag_id` i `tags`: pełny tag
+morfosyntaktyczny, np. `subst:sg:nom:m1`.
+
+Odczyt odtwarza dwie kolumny 00a: `poses` (klasa fleksyjna, np. `subst`) to
+część tagu przed pierwszym `:` (`derived_prefix_columns`), a `cposes`
+(gruba część mowy: `N`, `V`, `A`, `Adv` itd.) wynika z `poses` według mapy
+40 klas (`mapped_columns`).
+
+### ccpl (`ccpl/records.tsv`, 542 336 wierszy)
 
 Korpus Colloquial Polish (CCPL), w formacie CCL XML. `record` z 00a jest
 rozbity na kolumny według tagów tuż pod zdaniem (`ns`),
@@ -372,10 +367,48 @@ nie widać. Kolumny `lex.*` to listy z jednym elementem na element
 zachowane. Nie są zachowane też adnotacje nazw własnych (`ann` w tokenie:
 `chan`, `head` i tekst) ani `lex` stojący pod zdaniem, bo nie czyta ich
 żaden etap. Zapis je przyjmuje (sprawdza ich układ), ale ich nie zapisuje.
-Aktywna tabela ma 5 kolumn i 780 715 wierszy. Do
-`deferred/ccpl/records.tsv` trafia 2 104 wierszy z wieloma analizami
-oraz 9 158 wierszy z niepustymi kolumnami `segments.*` (11 262 razem).
-Odłożone wiersze zachowują wszystkie oryginalne kolumny i wartości.
+Z 791 977 wierszy tokenów 542 336 jest w tabeli aktywnej (5 kolumn),
+a 249 641 w `deferred/ccpl/records.tsv`, z oryginalnymi kolumnami
+i wartościami oraz jednym powodem na wiersz.
+
+Powody odłożenia (reguły:
+[`ccpl_cleanup.py`](../src/polmorfex/pipeline/ccpl_cleanup.py)):
+
+| `defer_reason` | Wiersze | Co odłożono |
+| --- | --- | --- |
+| `ccpl_interp` | 141 573 | interpunkcja |
+| `ccpl_anonymization_placeholder` | 21 008 | znaczniki anonimizacji |
+| `ccpl_non_alphabetic` | 19 092 | tokeny lub lematy bez liter |
+| `ccpl_proper_name_base` | 14 052 | lemat wielką literą |
+| `sparse_column` | 9 158 | scalone formy czasownika (`segments.*`) |
+| `ccpl_blank` | 8 402 | tokeny z tagiem `blank` |
+| `ccpl_abbreviation` | 7 428 | skróty |
+| `ccpl_allcaps_base` | 6 227 | lemat samymi wielkimi literami |
+| `ccpl_truncated_blank_head` | 4 738 | token tuż przed `blank` |
+| `ccpl_hashtag_token` | 3 506 | hashtagi |
+| `ccpl_camelcase` | 2 505 | wielka litera po małej |
+| `multi_element_list` | 2 104 | wiele analiz |
+| `ccpl_code_or_id` | 1 785 | kody i identyfikatory |
+| `ccpl_foreign_xxx` | 1 582 | tag `xxx` |
+| `ccpl_multiword_or_punct_base` | 1 551 | lemat z odstępem lub znakiem innym niż litera |
+| `ccpl_single_letter_non_functional` | 1 300 | pojedyncze litery poza przyimkami, spójnikami itp. |
+| `ccpl_unknown_ign` | 740 | tag `ign` |
+| `ccpl_orth_punctuation_or_symbol` | 441 | znak inny niż litera w formie |
+| `ccpl_url_or_email` | 424 | adresy |
+| `ccpl_missing_diacritics` | 364 | forma bez polskich znaków lematu |
+| `ccpl_contains_digit` | 325 | cyfry w formie lub lemacie |
+| `ccpl_roman_numeral` | 320 | liczby rzymskie |
+| `ccpl_repeated_letters` | 284 | litera powtórzona co najmniej trzy razy |
+| `ccpl_number_with_unit` | 226 | liczby z jednostką |
+| `ccpl_emoticon` | 152 | emotikony literowe (`xd`) |
+| `ccpl_non_latin_script` | 114 | pismo inne niż łacińskie |
+| `ccpl_unlemmatized_past` | 110 | czas przeszły równy lematowi |
+| `ccpl_malformed_ctag` | 93 | zepsuty tag |
+| `ccpl_broken_token` | 25 | brak formy, lematu lub tagu |
+| `ccpl_control_or_combining_char` | 12 | znaki sterujące i łączące |
+
+Liczby w dalszej części opisu dotyczą wszystkich 791 977 wierszy, chyba że
+napisano inaczej.
 
 Tokeny jednej formy czasownika są scalone w jeden wiersz jeszcze przed
 rozbiciem na wiersze (`split_record`): `kupiła` + `m` (`praet` +
@@ -419,10 +452,10 @@ w tym 4 scalone), 7 tylko `orth` (`M`, `t`, `CO`, `co`, `Things`, `l`,
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `orth` | JSON, tekst lub `null` | Forma tokenu (element `orth`), np. `"Polecam"`. `null` w 10 tokenach, w których `orth` nie ma tekstu. |
-| `lex.base` | JSON, tekst lub `[]` | Lemat jedynej analizy tokenu (`base` z elementu `lex`); pusta lista w 15 tokenach bez analizy. W `deferred/` pozostaje lista wszystkich lematów. |
-| `lex.ctag` | JSON, tekst lub `[]` | Tag NKJP jedynej analizy (`ctag`), np. `subst:sg:nom:n`, `fin:sg:pri:imperf`. W `deferred/` pozostaje lista tagów w kolejności `lex.base`. Wszystkie analizy mają w źródle `disamb="1"`. |
-| `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (150 756 tokenów). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. |
+| `orth` | JSON, tekst | Forma tokenu (element `orth`), np. `"polecam"`. |
+| `lex.base` | JSON, tekst | Lemat jedynej analizy tokenu (`base` z elementu `lex`). W `deferred/` pozostaje lista wszystkich lematów. |
+| `lex.ctag` | JSON, tekst | Tag NKJP jedynej analizy (`ctag`), np. `subst:sg:nom:n`, `fin:sg:pri:imperf`. W `deferred/` pozostaje lista tagów w kolejności `lex.base`. Wszystkie analizy mają w źródle `disamb="1"`. |
+| `ns` | JSON, wartość logiczna | `true`, gdy po tokenie stoi znacznik `ns` („bez spacji”), czyli następny token nie jest oddzielony spacją (69 024 aktywne tokeny). W 00a to była lista numerów tokenów; zapis odmawia znacznika przed pierwszym tokenem i znacznika powtórzonego. |
 | `dataset` | tekst | `ccpl`. |
 
 Wyłącznie w tabeli `deferred/ccpl/records.tsv` występują dodatkowo:
@@ -444,86 +477,79 @@ kolejność, inny tag, `disamb` różne od `1`, atrybut `ann` poza `chan` i
 
 ## Słowniki i sieci semantyczne
 
-### obserwatorium_uw (`obserwatorium_uw/records.tsv`, `html_fields.tsv`, `tags_labels.tsv`, 2 903 wiersze)
+### obserwatorium_uw (`records.tsv` 1 349, `redirects.tsv` 539 i 5 tabel pomocniczych)
 
-Słownik neologizmów polskich Obserwatorium Językowego UW. Aktywne dane
-(1 741 wierszy, po usunięciu 13 dokładnych duplikatów z 00a przy
-zachowaniu obu różniących się rekordów hasła `szkiełkowiczka`) są
-zapisane w trzech powiązanych tabelach:
+Słownik neologizmów polskich Obserwatorium Językowego UW. Z 2 903 rekordów
+00a w tabelach aktywnych jest 1 888, 1 002 są
+w `deferred/obserwatorium_uw/records.tsv`, a 13 to usunięte dokładne
+duplikaty (`deduplicated_rows`). Tabele aktywne nie zawierają HTML: pełny
+HTML pól zostaje w 00a. Reguły są
+w [`obserwatorium_uw_cleanup.py`](../src/polmorfex/pipeline/obserwatorium_uw_cleanup.py).
 
-- `obserwatorium_uw/records.tsv` (12 kolumn, 1 741 wierszy, 2,05 MiB) —
-  tabela główna z polami tekstowymi (w tym zachowanymi podziałami wierszy
-  `\n`), hasłem i znormalizowanymi etykietami; wszystkie kolumny mają
-  wypełnienie powyżej 10% (472 wiersze bez znaczeń i 1 269 z jednym
-  znaczeniem),
-- `obserwatorium_uw/html_fields.tsv` (12 kolumn, 1 740 wierszy,
-  3,32 MiB) — tabela towarzysząca (`companion_tables`) ze wszystkimi 10
-  aktywnymi kolumnami `.html` (6 górnopoziomowych `fields.*.html` oraz
-  4 znaczeniowe `senses.fields.*.html`), powiązana jednoznacznie z
-  `records.tsv` przez `record_row` (z kontekstową kolumną `headword`) i
-  strumieniowo łączona z powrotem w etapie 00c,
-- `obserwatorium_uw/tags_labels.tsv` (2 kolumny: `label_id`, `label`,
-  44 unikalne etykiety aktywne, 1,45 KiB) — słownik etykiet dla kolumny
-  `tags.label` (`dictionary_columns`, `element_wise: true`); w
-  `records.tsv` kolumna `tags.label` przechowuje uporządkowane listy
-  identyfikatorów JSON (np. `[1,2,3]`), odtwarzane bezstratnie w 00c.
+`records.tsv` (hasła opracowane):
 
-Pozostałe 1 149 wierszy trafia do
-`deferred/obserwatorium_uw/records.tsv` (950 z powodu niepustych kolumn
-z `dropped_sparse_columns`, w tym kolumn `senses.fields.*` wypełnionych w
-<10%: `Informacja gramatyczna`, `Wymowa`, `Kolokacje`; 191 z powodu
-wieloznaczeniowych `senses.*`; 8 z powodu braku wartości w wymaganych
-kolumnach `headword` lub `tags.label`). Stała kolumna `dataset`
-(`obserwatorium_uw`) jest usunięta z aktywnego TSV i zapisana raz w
-`SUMMARY.yaml` (`constant_columns`) z bezstratnym odtwarzaniem w 00c.
-Numer hasła (`id`), adres hasła (`url`) i adres pomocniczy
-(`lookup_url`) nie są zachowane.
-
-Pola redakcyjne hasła (`fields`) oraz pola rozpakowanego pojedynczego
-znaczenia (`senses.fields`, `unwrapped_labelled` w `SUMMARY.yaml`) są
-rozbite po etykietach na kolumny `<prefiks>.<etykieta>.text` (w
-`records.tsv`) i `<prefiks>.<etykieta>.html` (w `html_fields.tsv`). Nie
-ma kolumn `.text` jedenastu etykiet górnopoziomowych (`Hasło
-opublikowane`, `Opracowanie hasła`, `Zgłoszenie hasła`, `Hasło
-zgłoszone`, `Hasło zaktualizowane`, `Aktualizacja hasła`, `Wymowa`,
-`Informacja o wartościowaniu`, `Informacja o typie kontaktu`,
-`Kolokacje`, `Przykłady użycia`), a pierwszych sześciu z nich (pola
-redakcyjne) nie ma też `.html`. Nie ma też `headword_source`. Zapis te
-wartości przyjmuje, ale ich nie zapisuje. Etykieta występuje w haśle i w
-znaczeniu co najwyżej raz, a zapis odmawia etykiety spoza listy.
-Kolejność pól w haśle nie jest zachowana (w 00a miała 391 układów), co
-zmienia w 106 hasłach kolejność `links` w etapie 00c (te same
-powiązania).
-
-| Kolumna (`records.tsv`) | Typ | Zawartość |
+| Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `fields.Odsyłacze.text` | JSON, tekst | Odsyłacze do innych haseł jako zwykły tekst (52,0% aktywnych); HTML w `html_fields.tsv`. |
-| `fields.Informacje dodatkowe.text` | JSON, tekst | Dodatkowe informacje o haśle jako zwykły tekst (23,7%); HTML w `html_fields.tsv`. |
-| `fields.Informacja o pochodzeniu jednostki.text` | JSON, tekst | Pochodzenie jednostki jako zwykły tekst (17,9%); HTML w `html_fields.tsv`. |
-| `fields.Informacje pozajęzykowe.text` | JSON, tekst | Informacje pozajęzykowe o jednostce jako zwykły tekst (12,5%); HTML w `html_fields.tsv`. |
-| `fields.Informacja o rodzimości/obcości jednostki.text` | JSON, tekst | Ocena rodzimości lub obcości jednostki jako zwykły tekst (12,6%); HTML w `html_fields.tsv`. |
-| `fields.Informacja słowotwórcza.text` | JSON, tekst | Informacja o budowie słowotwórczej jako zwykły tekst (10,7%); HTML w `html_fields.tsv`. |
-| `headword` | JSON, tekst | Hasło, np. `"smartfonistka"`; wymagane w tabeli aktywnej. |
-| `senses.fields.Definicja.text` | JSON, tekst | Definicja jedynego znaczenia jako zwykły tekst (72,9%; puste dla 472 haseł bez znaczeń); HTML w `html_fields.tsv`. |
-| `senses.fields.Przykłady użycia.text` | JSON, tekst | Przykłady użycia dla jedynego znaczenia (72,8%); HTML w `html_fields.tsv`. |
-| `senses.fields.Odsyłacze.text` | JSON, tekst | Odsyłacze przypisane do jedynego znaczenia (28,1%); HTML w `html_fields.tsv`. |
-| `senses.fields.Warianty.text` | JSON, tekst | Warianty przypisane do jedynego znaczenia (11,6%); HTML w `html_fields.tsv`. |
-| `tags.label` | JSON, lista liczb całkowitych | Uporządkowana lista identyfikatorów `label_id` ze słownika `tags_labels.tsv` (44 aktywne etykiety); wymagana w tabeli aktywnej. |
+| `fields.Informacje dodatkowe.text` | JSON, tekst | Dodatkowe informacje o haśle (335 wierszy), bez zdania o awarii witryny. |
+| `fields.Informacja o pochodzeniu jednostki.text` | JSON, tekst | Pochodzenie jednostki (362). |
+| `fields.Informacje pozajęzykowe.text` | JSON, tekst | Informacje pozajęzykowe (213). |
+| `fields.Informacja o rodzimości/obcości jednostki.text` | JSON, tekst | Ocena rodzimości lub obcości (235). |
+| `fields.Informacja słowotwórcza.text` | JSON, tekst | Budowa słowotwórcza (196). |
+| `headword` | JSON, tekst | Hasło, np. `"smartfonistka"`. |
+| `homonym` | tekst | Numer homonimu oddzielony od hasła, np. `I` (24). |
+| `senses.fields.Definicja.text` | JSON, tekst | Definicja jedynego znaczenia (1 348). |
+| `tags.label` | JSON, lista liczb całkowitych | Identyfikatory `label_id` z `tags_labels.tsv`, np. `[1,2,3]`. |
+| `registered_year`, `developed_year` | liczba całkowita | Rok z etykiet „Zarejestrowane w …” i „Opracowane w …” (1 343 i 1 345). |
 
-Wyłącznie w tabeli `deferred/obserwatorium_uw/records.tsv` występują
-dodatkowo: `dataset` (w tabeli aktywnej stałe w `constant_columns`),
-`senses.fields.{label,text,html}` (w tabeli aktywnej rozpakowane i
-rozbite po etykietach), `fields.Wymowa.html`, `fields.Warianty.{text,html}`,
-`fields.Informacja o przyczynie umieszczenia jednostki w słowniku.{text,html}`,
-`fields.Informacja gramatyczna.{text,html}`,
-`fields.Informacja o wartościowaniu.html`,
-`fields.Informacja o typie kontaktu.html`,
-`fields.Informacja frazeologiczna.{text,html}`,
-`fields.Informacja o wartości ekspresywnej jednostki.{text,html}`,
-`fields.Kolokacje.html`, `fields.Przykłady użycia.html`,
-`senses.fields.Informacja gramatyczna.{text,html}`,
-`senses.fields.Wymowa.{text,html}`, `senses.fields.Kolokacje.{text,html}`
-oraz `senses.tags.label`.
+`redirects.tsv` (hasła, które tylko odsyłają do innego hasła) ma `headword`,
+`homonym`, `tags.label` i lata jak wyżej oraz:
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `target` | JSON, tekst | Hasło docelowe, np. `"preppers"`. |
+| `target_homonym` | tekst | Numer homonimu celu (17 wierszy). |
+| `target_sense` | tekst | Numer znaczenia celu z dopisku `w zn. N` (1). |
+| `label` | JSON, tekst | Tekst odsyłacza, gdy różni się od hasła docelowego (1). |
+| `note` | JSON, tekst | Treść pola `Informacje dodatkowe` (1). |
+
+Tabele pomocnicze, związane z `records.tsv` przez `record_row`:
+
+| Tabela | Wiersze | Kolumny |
+| --- | --- | --- |
+| `references.tsv` | 5 316 | `level` (`entry`: odsyłacz hasła, `sense`: znaczenia), `target`, `target_homonym`, `target_sense`, `label` jak w `redirects.tsv` |
+| `examples.tsv` | 6 143 | `example_index` (od 1), `text`, `source_url` (pusty w 42) |
+| `variants.tsv` | 318 | `variant` |
+| `attested_forms.tsv` | 8 152 | `origin` (`definition` lub `example`), `example_index` (tylko dla przykładu), `form`: forma wyróżniona pogrubieniem |
+
+`tags_labels.tsv` (32 wiersze: `label_id`, `label`) to słownik etykiet obu
+tabel głównych.
+
+Zasady:
+
+- Cel odsyłacza to znane hasło z tekstu odnośnika, w drugiej kolejności
+  hasło z jego adresu, a na końcu sam tekst. 31 odsyłaczy wskazuje poza
+  znane hasła.
+- Etap 00c dostaje pola `Odsyłacze` i `Warianty` odtworzone w jednym układzie
+  (`por. a, b w zn. 2`), a nie z oryginalną interpunkcją.
+- Hasła `patourbanistyka` i `spornoseksualizm` mają w źródle przykłady pod
+  etykietą `Warianty`; są w `examples.tsv`.
+
+Powody odłożenia: `sparse_column` 803, `multi_element_list` 191 (wiele
+znaczeń), `missing_required_column` 8 (brak `headword` lub `tags.label`).
+Odłożone rekordy zachowują kolumny `.text` i `.html` wszystkich zapisywanych
+etykiet, w tym rzadkich, których tabele aktywne nie mają:
+`fields.{Warianty,Informacja gramatyczna,Informacja frazeologiczna}`,
+`fields.Informacja o przyczynie umieszczenia jednostki w słowniku`,
+`fields.Informacja o wartości ekspresywnej jednostki`,
+`senses.fields.{Informacja gramatyczna,Wymowa,Kolokacje}`, sam `.html`
+etykiet `fields.{Wymowa,Informacja o wartościowaniu,Informacja o typie
+kontaktu,Kolokacje,Przykłady użycia}` oraz `senses.tags.label`.
+
+Nie są zachowane nigdzie w 00b: `id`, `url`, `lookup_url`,
+`headword_source`, pola redakcyjne (`Hasło opublikowane`, `Opracowanie
+hasła`, `Zgłoszenie hasła`, `Hasło zgłoszone`, `Hasło zaktualizowane`,
+`Aktualizacja hasła`), kolumny `.text` pięciu etykiet zapisywanych tylko jako
+`.html` i kolejność pól w haśle. Zapis odmawia etykiety spoza listy.
 
 ### plwordnet (`plwordnet/`)
 
@@ -616,106 +642,107 @@ pochodzą, są w tabelach aktywnych:
 ## Słowniki Wikisłownika (Kaikki)
 
 Kaikki to wyciągi z Wikisłownika (Wiktextract). Jeden wiersz to jedno
-hasło w jednej części mowy. Wszystkie kolumny z wyjątkiem
-`dataset` to JSON. Klucz, którego rekord nie miał, daje pustą komórkę.
-Odsetki pustych komórek są z próbki co n-tego wiersza.
+hasło w jednej części mowy. Kolumny `kolumna.klucz` to wartości jednego
+klucza z listy obiektów (zasady przy `kaikki_enwiktionary`), a powtarzalne
+listy zastępują numery wierszy w słownikach `*_schemas.tsv`.
 
-### kaikki_plwiktionary (`kaikki_plwiktionary/records.tsv`, `forms_tags_schemas.tsv`, 126 815 wierszy)
+### kaikki_plwiktionary (`records.tsv` 88 989 wierszy i 16 tabel pomocniczych)
 
-Aktywna tabela główna `kaikki_plwiktionary/records.tsv` ma 17 kolumn i
-88 989 jednoznaczeniowych wierszy (52,9 MiB), a towarzyszący jej słownik
-`kaikki_plwiktionary/forms_tags_schemas.tsv` ma 2 kolumny (`schema_id`,
-`forms.tags`) i 485 unikalnych schematów fleksyjnych (677 KiB).
-Pozostałe 37 826 wierszy trafia do
-`deferred/kaikki_plwiktionary/records.tsv` (28 817 z powodu list
-wieloelementowych w `etymology_texts` lub wieloznaczeniowych `senses.*`,
-7 621 z powodu niepustych kolumn z `dropped_sparse_columns`, 1 358 z
-powodu wartości innej niż stała w `categories.*` oraz 30 z powodu braku
-wartości w wymaganej kolumnie `pos_title`).
+Polskie hasła polskiego Wikisłownika. Ze 126 815 rekordów 00a 88 989 (po
+jednym znaczeniu) jest w tabelach aktywnych, a 37 826 w
+`deferred/kaikki_plwiktionary/records.tsv`.
 
-Redundantne kolumny usunięte z aktywnego TSV i odtwarzane bezstratnie w
-etapie 00c na podstawie `SUMMARY.yaml`:
-
-- `categories.name` (`["Polski (indeks)"]`), `categories.kind`
-  (`["other"]`), `categories.source` (`["w"]`), `categories.orig`
-  (`["polski (indeks)"]`) oraz `dataset` (`kaikki_plwiktionary`) —
-  zapisane raz w `constant_columns`;
-- `pos` — odtwarzane jednoznacznie z `pos_title` (40 par w
-  `mapped_columns`);
-- `senses.categories.kind` (`"other"`) i `senses.categories.source`
-  (`"w"`) — odtwarzane ze struktury zagnieżdżonych list i wartości
-  `null` kolumny `senses.categories.name` (`shape_constant_columns`).
-
-Dodatkowe oczyszczanie aktywnej tabeli `kaikki_plwiktionary/records.tsv`:
-
-- pierwszy poziom wszystkich aktywnych kolumn `senses.*`
-  (`senses.glosses`, `senses.sense_index`, `senses.id`, `senses.topics`,
-  `senses.tags`, `senses.categories.name`) jest rozpakowany (24 844
-  wiersze wieloznaczeniowe trafiają do `deferred/` z pełną oryginalną
-  strukturą), a `senses.glosses` jest rozpakowane dwupoziomowo do
-  wartości skalarnej (`unwrapped_list_depths: {senses.glosses: 2}`);
-- z aktywnej kolumny `senses.categories.name` usuwane są dwie techniczne
-  kategorie Wikisłownika (`Cudzysłowy w parametrze „hasło”`, `Zerwane
-  miękkie przekierowania`; wykaz w `filtered_values`), z zachowaniem
-  pozostałych kategorii językowych i leksykalnych oraz oryginału w
-  `deferred/`;
-- dokładne duplikaty całych elementów list `forms.*` (24 115 elementów w
-  2 409 aktywnych wierszach) i `related.*` (366 elementów w 265
-  aktywnych wierszach) są usuwane z zachowaniem kolejności pierwszych
-  wystąpień i pełnej synchronizacji kolumn (`deduplicated_lists`);
-- jednolite niepuste listy `forms.sense_index` (62 864 z jedną wartością
-  i 50 z samym `null`) są upraszczane do pojedynczej wartości
-  (`collapsed_uniform_lists`), natomiast 2 przypadki mieszane zachowują
-  pełną listę (etap 00c rozwija je bezstratnie z długości `forms.form`);
-- powtarzalne listy `forms.tags` są zastępowane deterministycznymi
-  identyfikatorami `schema_id` (`1`–`485`) ze słownika
-  `kaikki_plwiktionary/forms_tags_schemas.tsv` (`dictionary_columns`),
-  skąd etap 00c odtwarza oryginalne listy bezstratnie.
-
-Kolumny `lang` (zawsze `język polski`), `lang_code` (zawsze `pl`),
-`proverbs`, `translations`, `holonyms`, `meronyms`, `hyphenations`,
-`sounds`, `antonyms`, `hypernyms`, `hyponyms` i `synonyms` nie są
-zachowane. Dwie ostatnie grupy (cztery listy relacji) usunięto na wyraźną
-prośbę, więc etap 00c nie dostaje już z nich słów ani powiązań. Z kluczy
-pozostałych list zostają te, które czyta etap 00c: z `related` wszystkie
-poza `translation` i `topics`, z `senses` wszystkie poza `examples`,
-`notes` i `attestations` (od 2026-12-20 są też `id` i `topics`), a
-`categories` w aktywnych wierszach ma stałe `name`, `kind`, `source` i
-`orig` (zapisane w `constant_columns`; `parents` tylko w `deferred/`). Pominięte klucze zapis przyjmuje, ale ich nie zapisuje.
-Każda z kolumn z listą obiektów (`categories`, `forms`, `related`,
-`senses`) jest rozbita na kolumny `kolumna.klucz`, a komórka to lista JSON
-wartości danego klucza, po jednej na obiekt, w tej samej kolejności
-(`null`, gdy obiekt nie ma klucza; pusta komórka, gdy hasło nie miało
-kolumny; `[]` przy pustej liście). Zasady są takie same jak w
-`kaikki_enwiktionary`.
+`records.tsv`:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `etymology_links` | JSON, lista list tekstów | Odnośniki z etymologii: para tekst i cel, np. `["czytać","czytać#czytać (język polski)"]`. |
-| `etymology_texts` | JSON, tekst | Rozpakowany pojedynczy fragment etymologii, np. `"prasł. *čitati < prasł. *čisti"` (wieloelementowe trafiają do `deferred/`). |
-| `forms.form` | JSON, lista tekstów | Zdeduplikowana forma odmieniona hasła (zapis wyrazu), np. `"czytam"`; dla czasowników także złożone `"będę trącić"`. |
-| `forms.tags` | liczba całkowita (`schema_id`) | Identyfikator schematu tagów fleksyjnych ze słownika `forms_tags_schemas.tsv` (`1`–`485`) albo puste pole przy braku form. |
-| `forms.sense_index` | JSON, tekst / `null` / lista | Uproszczony numer znaczenia dla jednolitych form (np. `"1.1"` lub `null`) albo pełna lista JSON w przypadkach mieszanych. |
-| `pos_title` | JSON, tekst | Część mowy po polsku jak na stronie (np. `"rzeczownik"`, `"przymiotnik"`, `"czasownik"`); wymagana w tabeli aktywnej, wyznacza jednoznacznie `pos` (`mapped_columns`). |
-| `related.word` | JSON, lista tekstów | Zdeduplikowane hasło wyrazu pokrewnego, po jednym na element listy. |
-| `related.sense_index` | JSON, lista (tekst lub `null`) | Numer znaczenia hasła, którego dotyczy wyraz pokrewny, np. `"1.1"`. |
-| `related.tags` | JSON, lista (lista tekstów lub `null`) | Cechy wyrazu pokrewnego: część mowy, rodzaj lub cecha stylistyczna, np. `["noun", "neuter"]`. |
-| `senses.glosses` | JSON, tekst | Rozpakowana dwupoziomowo pojedyncza definicja znaczenia, np. `"wypowiadać na głos zapisane słowa"`. |
-| `senses.sense_index` | JSON, tekst | Rozpakowany numer znaczenia, np. `"1.1"`. |
-| `senses.id`, `senses.topics` | JSON, tekst / lista lub `null` | Rozpakowane identyfikatory i tematy jedynego znaczenia. |
-| `senses.tags` | JSON, lista tekstów lub `null` | Rozpakowane cechy znaczenia po angielsku, np. `["offensive", "slang"]`. |
-| `senses.categories.name` | JSON, lista tekstów lub `null` | Rozpakowane nazwy kategorii znaczenia po odfiltrowaniu kategorii technicznych (`kind` i `source` odtwarzane z `shape_constant_columns`). |
-| `tags` | JSON, lista tekstów | Cechy hasła po angielsku: rodzaj, aspekt, przechodniość itp. |
+| `forms.form` | JSON, lista tekstów | Formy odmiany bez powtórzeń i bez form zapisanych przepisem (62 916 wierszy). |
+| `forms.tags` | liczba całkowita | `schema_id` z `forms_tags_schemas.tsv`: lista tagów wszystkich form, także tych z przepisu. |
+| `pos_title` | JSON, tekst | Część mowy po polsku, np. `"rzeczownik"`; wyznacza `pos` (`mapped_columns`). |
+| `senses.glosses` | JSON, tekst | Definicja bez etykiety z `gloss_label`; pusta w 102 rekordach z definicją w `deferred/`. |
+| `senses.sense_index` | tekst | Skrócony numer znaczenia: pusty to `1.1`, `2` to `2.1`, `-` to brak w źródle (`compact_sense_index`). |
+| `senses.id.hash` | JSON, tekst | Hash z identyfikatora znaczenia; resztę wyznaczają `word` i `pos` (`split_id_columns`). |
+| `senses.topics` | liczba całkowita | `schema_id` z `senses_topics_schemas.tsv` (27 436 wierszy). |
+| `senses.tags` | liczba całkowita | `schema_id` z `senses_tags_schemas.tsv` (15 122). |
+| `tags` | liczba całkowita | `schema_id` z `tags_schemas.tsv`: rodzaj, aspekt, przechodniość itp. (75 293). |
 | `word` | JSON, tekst | Hasło. |
+| `forms.recipe` | liczba całkowita | `recipe_id` z `forms_recipes.tsv` (5 714). |
+| `gloss_label` | liczba całkowita | `label_id` z `gloss_labels.tsv` (17 388). |
 
-Wyłącznie w tabeli `deferred/kaikki_plwiktionary/records.tsv` występują
-dodatkowo: `categories.name`, `categories.kind`, `categories.source`,
-`categories.orig`, `dataset` (w tabeli aktywnej stałe w
-`constant_columns`), `pos` (odtwarzane w `mapped_columns`),
-`senses.categories.kind` i `senses.categories.source` (odtwarzane w
-`shape_constant_columns`), `categories.parents`, `forms.raw_tags`,
-`raw_tags`, `related.raw_tags`, `senses.raw_tags`, `senses.form_of.word`,
+Słowniki (numer i wartość):
+
+| Tabela | Wiersze | Wartość |
+| --- | --- | --- |
+| `forms_tags_schemas.tsv` | 526 | lista list tagów form |
+| `forms_recipes.tsv` | 132 | przepis na formy złożone |
+| `gloss_labels.tsv` | 251 | początek definicji, np. `"zob."`, `"aspekt dokonany od:"` |
+| `tags_schemas.tsv` | 77 | lista cech hasła |
+| `senses_tags_schemas.tsv` | 430 | lista cech znaczenia |
+| `senses_topics_schemas.tsv` | 870 | lista tematów znaczenia |
+| `related_tags_schemas.tsv` | 180 | lista cech wyrazu pokrewnego |
+| `collocation_templates.tsv` | 1 193 | szablon kolokacji z `{}` w miejscu formy |
+
+Przepis to lista tak długa jak pełna lista form rekordu: `null` przy formie
+zapisanej w `forms.form`, a przy formie złożonej `[przed, po, baza]`, gdzie
+`baza` to 0 dla hasła albo numer formy na pełnej liście. `["niech ","",3]`
+daje `niech` i trzecią formę.
+
+Tabele związane z rekordem przez `record_row`:
+
+| Tabela | Wiersze | Kolumny |
+| --- | --- | --- |
+| `records_categories.tsv` | 16 784 | `category`: kategoria znaczenia, bez czterech technicznych (`filtered_values`) |
+| `etymology.tsv` | 32 077 | `text`: jedyny fragment etymologii |
+| `etymology_links.tsv` | 55 425 | `display`, `page` (pusta, gdy równa `display`), `lang` (pusty to `język polski`; `#…` to nietypowa kotwica bez zmian) |
+| `related.tsv` | 222 778 | `relation` (`forma żeńska`, `forma męska` lub pusta), `word`, `tags_id`, `sense_index` (`=` to numer znaczenia rekordu, pusty to brak) |
+| `related_phrases.tsv` | 50 020 | wyrażenia bez cech: `word`, `sense_index` (pusty to numer znaczenia rekordu) |
+| `related_repeats.tsv` | 2 959 | `source_row`: wcześniejszy rekord z tą samą listą w `related.tsv` |
+| `related_collocations.tsv` | 25 330 | `template_id`, `form` (pusta to hasło); wiersz bez `template_id` zaczyna kolejny blok |
+| `forms_sense_index_exceptions.tsv` | 50 | rekordy, których formy nie mają numeru znaczenia |
+
+Pozostałe reguły (kod:
+[`pl_cleanup.py`](../src/polmorfex/pipeline/pl_cleanup.py),
+[`pl_compaction.py`](../src/polmorfex/pipeline/pl_compaction.py),
+[`related_cleanup.py`](../src/polmorfex/pipeline/related_cleanup.py)):
+
+- `forms.sense_index` to `senses.sense_index` rekordu, poza wyjątkami
+  z tabeli. W 913 wierszach zastąpiło to zakres obejmujący to znaczenie
+  i zakres nie jest zachowany.
+- Formy rozdzielone znakiem nowej linii i jednoznaczne warianty ` / ` są
+  osobnymi formami, a skróty `przest.`, `rzad.` i `daw.` stają się tagami
+  (`cleaned_forms`).
+- Powtórzone formy, linki i wyrazy pokrewne są usuwane
+  (`deduplicated_lists`), podobnie 881 wyrazów pokrewnych, których cechy
+  zawiera inny wpis tego samego słowa.
+- `categories.{name,kind,source,orig}` i `dataset` są stałe
+  (`constant_columns`), a `senses.categories.{kind,source}` wynikają
+  z układu kategorii (`shape_constant_columns`).
+- Etap 00c nie czyta kolokacji.
+
+Odłożone rekordy: `multi_element_list` 28 817 (wiele znaczeń lub fragmentów
+etymologii), `sparse_column` 7 621, `non_constant_column` 1 358 (inne
+`categories.*`), `missing_required_column` 30 (brak `pos_title`). Mają
+oryginalne kolumny, także `categories.parents`, `forms.raw_tags`, `raw_tags`,
+`related.raw_tags`, `senses.raw_tags`, `senses.form_of.word`,
 `senses.categories.parents` i `senses.categories.orig`.
+
+Odłożone elementy (`deferred/kaikki_plwiktionary/`), których rekord zostaje
+aktywny:
+
+| Tabela | `defer_reason` i liczba |
+| --- | --- |
+| `forms.tsv` | `malformed_form` 442, `form_of_other_sense` 95 |
+| `glosses.tsv` | `malformed_gloss` 102 |
+| `related.tsv` | `ellipsis` 574, `cross_reference` 302, `truncated` 99, `citation` 2 |
+| `related_collocations.tsv` | `collocation_tags` 1, `unexpected_collocation_sense_index` 1 |
+| `etymology_links.tsv` | `link_without_language` 11 788 |
+
+Nie są zachowane: `lang` (zawsze `język polski`), `lang_code` (zawsze `pl`),
+`proverbs`, `translations`, `holonyms`, `meronyms`, `hyphenations`,
+`sounds`, `antonyms`, `hypernyms`, `hyponyms` i `synonyms`, w `related`
+klucze `translation` i `topics`, a w `senses` klucze `examples`, `notes`
+i `attestations`. Cztery listy relacji znaczeniowych usunięto na wyraźną
+prośbę, więc etap 00c nie dostaje z nich słów ani powiązań.
 
 ### kaikki_enwiktionary (200 176 wierszy źródłowych)
 
@@ -788,7 +815,7 @@ słowniki) pozwalają etapowi 00c odtworzyć pełne aktywne rekordy.
 Z aktywnej etymologii usuwane są identyczne szablony oraz pary
 tekst–cel w `etymology_links`, z zachowaniem pierwszego wystąpienia.
 Filtrowane są pomocnicze szablony `m-g`, `lit`, `yesno`, `ref`,
-`mdash` i `etydate`. Argumenty są oczyszczane z HTML i przypisów,
+`mdash`, `etydate`, `glossary`, `lg` i `nonlemma`. Argumenty są oczyszczane z HTML i przypisów,
 a język, termin, identyfikatory i relacje zagnieżdżone zachowywane
 w tabeli węzłów. Różne drzewa etymologiczne pozostają odrębnymi
 szablonami. Przypadki nieinterpretowalne trafiają do `deferred/`.
@@ -838,12 +865,10 @@ Wiersze w `deferred/kaikki_enwiktionary/records.tsv` zachowują
 oryginalne kolumny przed rozpakowaniem list i obiektów oraz oryginalne
 nazwy kategorii (w tym `categories.name`, `derived.*`, `related.*`,
 `head_templates.args`, `inflection_templates.args`, wszystkie klucze
-`etymology_templates.args.*` i odkładane kolumny `senses.*`). W aktywnej tabeli zostają m.in. `etymology_templates.args` (`1`–`3`),
-`head_templates.args.1` i `head_templates.args.2` (dla
-`inflection_templates.args` aktywna lista kluczy jest pusta, a wiersze z
-pustym `{}` odtwarzają obiekt bezstratnie), zaś pozostałe odkładane
-kolumny występują wyłącznie w `deferred/`. Aktywna tabela nie zawiera
-żadnej kolumny z obiektami JSON.
+`etymology_templates.args.*` i odkładane kolumny `senses.*`). Z argumentów szablonów aktywne są tylko `etymology_templates.args.1`–`3`
+(w `etymology_templates.tsv`) i `head_templates.args.1`; `args.2` wynika
+z reguł wyżej, a pozostałe klucze występują wyłącznie w `deferred/`. Tabele
+aktywne nie zawierają kolumn z obiektami JSON.
 
 Nie są zachowane: `lang` (zawsze `Polish`), `lang_code` (zawsze `pl`),
 `wikipedia`, `meronyms`, `coordinate_terms`, `descendants`,
@@ -895,7 +920,7 @@ gdyby obiekt miał klucz bez kolumny lub jawną wartość `null`.
 | `pos` | JSON, tekst | Część mowy: `noun`, `verb`, `name`, `adj` i inne (ok. 20 wartości). |
 | `senses.tags` | JSON, lista tekstów | Rozpakowana lista cech jedynego znaczenia po angielsku, np. `["inanimate", "masculine"]`. |
 | `senses.id` | JSON, tekst lub `null` | Identyfikator jedynego znaczenia; w tabelach zapisany jest tylko `senses.id.hash`, resztę wyznaczają `word` i `pos`. |
-| `senses.categories.name` | JSON, lista tekstów lub `null` | Rozpakowane nazwy merytorycznych kategorii jedynego znaczenia po usunięciu trzech technicznych kategorii administracyjnych Wikisłownika (`kind`, `source`, `_dis` są pomijane, a `parents`, `orig` i `langcode` tylko w `deferred/`). |
+| `senses.categories.name` | JSON, lista tekstów lub `null` | Rozpakowane nazwy merytorycznych kategorii jedynego znaczenia po usunięciu kategorii administracyjnych Wikisłownika (`filtered_values`, `filtered_value_patterns`) (`kind`, `source`, `_dis` są pomijane, a `parents`, `orig` i `langcode` tylko w `deferred/`). |
 | `senses.form_of.word` | JSON, lista tekstów lub `null` | Rozpakowane hasła bazowe w odesłaniach jedynego znaczenia (`senses.form_of.extra` tylko w `deferred/`). |
 | `word` | JSON, tekst | Hasło. |
 | `dataset` | tekst | `kaikki_enwiktionary`. |
