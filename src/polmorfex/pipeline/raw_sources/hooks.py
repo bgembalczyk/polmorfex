@@ -10,7 +10,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from polmorfex.core.source_registry import SourceRegistry, SourceSet
+from polmorfex.core.source_registry import SourceRegistry
 from polmorfex.pipeline.raw_sources.tables import Tables
 
 type ZipExporter = Callable[[Tables, Path, zipfile.ZipFile], None]
@@ -43,5 +43,3 @@ XML_ARCHIVE_RULES: SourceRegistry[XmlArchiveRules] = SourceRegistry(
     "XML_ARCHIVE_RULES"
 )
 TABULAR_RULES: SourceRegistry[TabularRules] = SourceRegistry("TABULAR_RULES")
-# Sources whose JSON pages are exported as their paragraphs alone.
-PARAGRAPH_ONLY: SourceSet = SourceSet("PARAGRAPH_ONLY")
