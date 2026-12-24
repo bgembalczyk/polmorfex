@@ -238,7 +238,8 @@ def test_unified_source_bindings_and_completeness() -> None:
 def test_core_has_no_dependency_on_pipeline() -> None:
     """DIP check: ``polmorfex.core`` never imports ``pipeline``."""
     core_dir = REPO_ROOT / "src" / "polmorfex" / "core"
-    for path in sorted(core_dir.rglob("*.py")):
+    paths: list[Path] = sorted(core_dir.rglob("*.py"))
+    for path in paths:
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
