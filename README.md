@@ -154,7 +154,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   aktywne kolumny
   `annotation_json.UD_feats.*` — 2/200 wierszy klitykowych), są upraszczane
   przez usunięcie zewnętrznej listy przy zachowaniu typu jedynego elementu
-  ([`singleton_lists.py`](src/polmorfex/pipeline/singleton_lists.py),
+  ([`singleton_lists/`](src/polmorfex/pipeline/singleton_lists/),
   metadane `unwrapped_lists` w `SUMMARY.yaml`). Wiersze zawierające listę
   wieloelementową w przynajmniej jednej z tych kolumn trafiają raz do
   `deferred/<źródło>/<tabela>.tsv` (wraz z próbką
@@ -272,14 +272,14 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   choć jednym wierszu źródła (np. CCPL ma 9 z 19 kolumn, a
   `wiktionary_prefixes` 7). Brakująca kolumna ma dla etapów 01 i 02
   wartość domyślną pola `Entry`
-  ([`parsed_parquet.py`](src/polmorfex/pipeline/parsed_parquet.py)).
+  ([`parsed_parquet/`](src/polmorfex/pipeline/parsed_parquet/)).
   Etapy 01 i 02 czytają potrzebne kolumny Parquet w grupach wierszy.
   Starszy format `entries.tsv` nie jest obsługiwany. Po zmianie kodu
   zarządzany `run` weryfikuje
   manifesty i wskazuje etapy wymagające przebudowy.
   00c korzysta wyłącznie z tabel etapu 00b i manifestów licencji. Na
   początku każdego źródła wyciąga z nich słowa
-  ([`word_extraction.py`](src/polmorfex/pipeline/word_extraction.py)):
+  ([`word_extraction/`](src/polmorfex/pipeline/word_extraction/)):
   natywne hasła, formy, relacje do słów lub wystąpienia korpusowe, z
   polami źródła, a dla tekstów z indeksem i zakresem znaków tokenu.
   Pusty wpis zachowuje rekord bez słowa. Tymczasowa tabela słów nie
