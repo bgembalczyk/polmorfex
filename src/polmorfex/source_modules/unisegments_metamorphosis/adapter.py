@@ -3,9 +3,11 @@
 import json
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import UNISEGMENTS_COLUMNS
 from polmorfex.pipeline.normalized_words.functions import tabular, text
 from polmorfex.readers.base.entry import Analysis, Feature, Morph
+from polmorfex.source_modules.unisegments_metamorphosis.constants import (
+    UNISEGMENTS_COLUMNS,
+)
 from polmorfex.source_modules.unisegments_metamorphosis.reader import (
     UnisegmentsMetamorphosisReader,
 )
