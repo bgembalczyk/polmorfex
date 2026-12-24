@@ -158,7 +158,8 @@ def merge_polish_wfn(inputs: MergeInputs) -> list[tuple[Pair, str]]:
         elif word not in inputs.allowed or base not in inputs.allowed:
             reason = "lemma_not_in_stage01"
         elif affix is None:
-            reason = "no_concatenation"
+            deferred.append((pair, "no_concatenation"))
+            continue
         elif affix == (NEGATION, "prefix"):
             reason = "negation"
         elif affix not in known:

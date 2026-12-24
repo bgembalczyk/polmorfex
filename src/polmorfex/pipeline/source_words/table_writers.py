@@ -2367,7 +2367,8 @@ class TableWriters:
             exc_entry["json_columns"] = expand_column_names(
                 exc_json, self.split_ids
             )
-            if exc_split := split_id_metadata(exc_cols, self.split_ids):
+            exc_split = split_id_metadata(exc_cols, self.split_ids)
+            if exc_split and exc_entry is not None:
                 exc_entry[SPLIT_ID_COLUMNS_KEY] = exc_split
         summary[DERIVED_HEAD_TEMPLATES_KEY] = derived_head_summary(
             rule,
