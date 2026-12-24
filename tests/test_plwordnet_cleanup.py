@@ -269,3 +269,85 @@ def test_only_malformed_definitions_are_deferred(tmp_path: Path) -> None:
 def test_inverse_keeps_the_number(relation_key: str, inverse: str) -> None:
     """Only listed relations have an inverse."""
     assert inverse_of(relation_key) == inverse
+
+
+def test_inverse_relations_come_back_in_order(tmp_path: Path) -> None:
+    """One side of a pair is stored and both sides are read."""
+    number = {
+        PLWN_DC_DESC_KEY: "fuzzynimia",
+        PLWN_DC_TYPE_KEY: "plwn:19",
+    }
+    senses = {
+        "a": [
+            relation("unt", "b", "has_feminine"),
+            relation("unt", "b", "other", **number),
+            relation("unt", "c", "derivation"),
+        ],
+        "b": [
+            relation("unt", "a", "feminine"),
+            relation("unt", "a", "other", **number),
+            {"tag": "Example", "text": "przykład"},
+        ],
+        "c": [relation("unt", "a", "derivation")],
+    }
+    # The rows are not in the order of the identifiers.
+    synsets = {
+        "z": [
+            {"tag": "Definition", "text": "opis"},
+            relation("syn", "x", "also"),
+            relation("syn", "x", "hypernym"),
+            relation("syn", "y", "eq_synonym"),
+        ],
+        "x": [relation("syn", "z", "hyponym")],
+        "y": [
+            relation("syn", "x", "also"),
+            relation("syn", "z", "eq_synonym"),
+        ],
+    }
+    out, tables = export(
+        tmp_path,
+        [
+            entry(1, {"a": ("z", senses["a"])}),
+            entry(2, {"b": ("x", senses["b"]), "c": ("y", senses["c"])}),
+        ],
+        [
+            synset(position, name, children)
+            for position, (name, children) in enumerate(
+                synsets.items(), start=3
+            )
+        ],
+    )
+    assert read_children(out, tables) == {
+        **{f"plwn-unt-{name}": found for name, found in senses.items()},
+        **{f"plwn-syn-{name}": found for name, found in synsets.items()},
+    }
+    assert [
+        line[1] for line in table_lines(out / "plwordnet/sense_relations.tsv")
+    ] == ["other:plwn:19", "derivation", "feminine"]
+    assert [
+        line[1] for line in table_lines(out / "plwordnet/synset_relations.tsv")
+    ] == ["also", "hypernym", "eq_synonym", "also"]
+
+
+@pytest.mark.parametrize(
+    ("children", "message"),
+    [
+        ([relation("syn", "y", "hypernym")], "has no inverse"),
+        ([relation("syn", "y", "hyponym")], "has no inverse"),
+        ([relation("syn", "y", "similar")], "has no inverse"),
+        ([relation("syn", "x", "similar")], "has no inverse"),
+        ([relation("syn", "q", "also")], "unknown 'plwn-syn-q'"),
+        ([relation("syn", "y", "also")] * 2, "Repeated or unsorted"),
+    ],
+)
+def test_relation_that_cannot_come_back_is_refused(
+    tmp_path: Path, children: list[Child], message: str
+) -> None:
+    """The writer names the synset whose relation breaks a rule."""
+    with pytest.raises(ValueError, match=message) as error:
+        export(
+            tmp_path,
+            [entry(1, {"a": ("x", []), "b": ("y", [])})],
+            [synset(2, "x", children), synset(3, "y", [])],
+        )
+    assert "'plwn-syn-x'" in str(error.value)

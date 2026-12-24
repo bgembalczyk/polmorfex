@@ -1317,7 +1317,14 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                             "note": "Export compatibility: rare",
                             f"{PLWN_DC}relation": "other",
                         },
-                    }
+                    },
+                    {
+                        "tag": "SynsetRelation",
+                        "attributes": {
+                            "target": "plwn-syn-1",
+                            "relType": "hyponym",
+                        },
+                    },
                 ],
             },
             "dataset": "plwordnet",
@@ -1374,8 +1381,13 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
         )
     )
     assert [row.cells["id"] for row in wn_back] == ["plwn-syn-1", "plwn-syn-2"]
-    assert "children" in json.loads(wn_back[0].cells["record"])
-    assert "children" not in json.loads(wn_back[1].cells["record"])
+    assert [
+        [
+            child["attributes"]["relType"]
+            for child in json.loads(row.cells["record"])["children"]
+        ]
+        for row in wn_back
+    ] == [["hypernym"], ["hyponym"]]
 
 
 def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(

@@ -15,8 +15,9 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.plwordnet_relations import (
+        PlwnNodes,
         PlwnRelation,
-        RelationType,
+        PlwnState,
     )
 
 PLWN_SOURCE = "plwordnet"
@@ -70,35 +71,29 @@ def open_sampled_tsv(
     )
 
 
+def file_meta(
+    root: Path, writer: SampledTsvWriter, columns: tuple[str, ...]
+) -> dict[str, Any]:
+    """Build SUMMARY metadata for one companion table file."""
+    meta: dict[str, Any] = writer.summary(root)
+    meta["columns"] = list(columns)
+    meta["json_columns"] = []
+    return meta
+
+
 @dataclass(slots=True)
 class PlWordNetWriterBase:
     """Common fields for plWordNet companion-table writers."""
 
     root: Path
     directory: Path
-    rel_types: dict[str, RelationType]
+    state: PlwnState
     public: bool = True
-    rel_writer: SampledTsvWriter | None = None
     ex_writer: SampledTsvWriter | None = None
     _deferred: dict[str, SampledTsvWriter] = field(default_factory=dict)
-    id_prefix: ClassVar[str]
     rel_table: ClassVar[str]
-    rel_columns: ClassVar[tuple[str, ...]]
     ex_table: ClassVar[str]
     ex_columns: ClassVar[tuple[str, ...]]
-
-    def _file_meta(
-        self,
-        writer: SampledTsvWriter,
-        columns: tuple[str, ...],
-        affected_rows: int,
-    ) -> dict[str, Any]:
-        """Build SUMMARY metadata for one companion table file."""
-        meta: dict[str, Any] = writer.summary(self.root)
-        meta["columns"] = list(columns)
-        meta["json_columns"] = []
-        meta["affected_rows"] = affected_rows
-        return meta
 
     def _defer(
         self,
@@ -158,45 +153,29 @@ class PlWordNetWriterBase:
         entries: dict[str, Any] = {}
         for table, writer in self._deferred.items():
             columns, reason = _DEFERRED_TABLES[table]
-            meta = writer.summary(self.root)
-            meta["columns"] = list(columns)
-            meta["json_columns"] = []
+            meta = file_meta(self.root, writer, columns)
             meta["reasons"] = {reason: writer.rows}
             entries[f"deferred_{table}_file"] = meta
         return entries
 
-    def _stream_relations(
+    def _add_node(
         self,
         stack: ExitStack,
-        row_num: int,
+        nodes: PlwnNodes,
+        node_id: str,
         relations: list[PlwnRelation],
         *,
-        sampled: bool,
-        key: str,
-    ) -> None:
-        """Open the relations file on demand and stream its rows."""
-        rel_writer = self.rel_writer
-        if rel_writer is None:
-            rel_writer = open_sampled_tsv(
-                stack, self.directory / self.rel_table, self.rel_columns
-            )
-            self.rel_writer = rel_writer
-        for relation in relations:
-            relation_key = relation.record_type(self.rel_types)
-            target = strip_prefix(
-                relation.target, self.id_prefix, "relation target"
-            )
-            vals = (
-                str(row_num),
-                escape(relation_key),
-                escape(target),
-            )
-            rel_writer.write_public(
-                vals,
-                [*vals, PLWN_SOURCE] if self.public else None,
-                sampled=sampled,
-                key=key,
-            )
+        sampling: tuple[bool, str],
+    ) -> int:
+        """Add a node with its active relations; return its row."""
+        row_num = nodes.add(node_id, sampling)
+        sampled, key = sampling
+        for relation in self._defer_noted(
+            stack, node_id, relations, sampled=sampled, key=key
+        ):
+            relation_key = relation.record_type(self.state.types)
+            nodes.relations.append((row_num, relation_key, relation.target))
+        return row_num
 
     def _stream_examples(
         self,
@@ -223,17 +202,9 @@ class PlWordNetWriterBase:
                 key=key,
             )
 
-    def _companion_entries(
-        self, rel_count: int, ex_count: int
-    ) -> dict[str, Any]:
-        """Build relations/examples SUMMARY entries for the tables."""
-        entries: dict[str, Any] = {}
-        if self.rel_writer is not None:
-            entries["relations_file"] = self._file_meta(
-                self.rel_writer, self.rel_columns, rel_count
-            )
-        if self.ex_writer is not None:
-            entries["examples_file"] = self._file_meta(
-                self.ex_writer, self.ex_columns, ex_count
-            )
-        return entries
+    def _examples_entry(self, affected_rows: int) -> dict[str, Any]:
+        """Build the SUMMARY entry for the examples table."""
+        if self.ex_writer is None:
+            return {}
+        meta = file_meta(self.root, self.ex_writer, self.ex_columns)
+        return {"examples_file": {**meta, "affected_rows": affected_rows}}

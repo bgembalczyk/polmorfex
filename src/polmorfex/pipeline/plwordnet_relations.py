@@ -1,11 +1,13 @@
 """Relations of plWordNet as Stage 00b stores them."""
 
+from collections import defaultdict
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, NamedTuple
 
 from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Mapping
 
 PLWN_DC_TYPE_KEY = f"{PLWN_DC}type"
 PLWN_DC_DESC_KEY = f"{PLWN_DC}description"
@@ -163,3 +165,98 @@ class PlwnRelation(NamedTuple):
             msg = f"Conflicting attributes of {key!r}: {known} {found}"
             raise ValueError(msg)
         return key
+
+
+@dataclass(slots=True)
+class PlwnNodes:
+    """The senses or synsets by row, and their active relations."""
+
+    # The 1-based row of each full identifier.
+    rows: dict[str, int] = field(default_factory=dict)
+    # Whether the row may be in a sample, and its sample key.
+    sampling: list[tuple[bool, str]] = field(default_factory=list)
+    # The source row, the relation key and the full target identifier.
+    relations: list[tuple[int, str, str]] = field(default_factory=list)
+
+    def add(self, node_id: str, sampling: tuple[bool, str]) -> int:
+        """Give the next row to a node and return the row."""
+        row = len(self.rows) + 1
+        if self.rows.setdefault(node_id, row) != row:
+            msg = f"Repeated plWordNet identifier {node_id!r}"
+            raise ValueError(msg)
+        self.sampling.append(sampling)
+        return row
+
+
+@dataclass(slots=True)
+class PlwnState:
+    """What the tables of plWordNet share until all rows are known."""
+
+    types: dict[str, RelationType] = field(default_factory=dict)
+    senses: PlwnNodes = field(default_factory=PlwnNodes)
+    synsets: PlwnNodes = field(default_factory=PlwnNodes)
+
+
+def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
+    """Return ``(row, relation, target row)`` without inverses.
+
+    A relation is left out only if ``with_inverses`` restores it, so
+    every inverse must exist and the source order must be the order
+    ``with_inverses`` sorts by.
+    """
+    names = list(nodes.rows)
+    numbered: list[tuple[int, str, int]] = []
+    previous: tuple[int, str, str, str] = (0, "", "", "")
+    for row, relation, target in nodes.relations:
+        name = names[row - 1]
+        if target not in nodes.rows:
+            msg = f"Relation {relation} of {name!r} to unknown {target!r}"
+            raise ValueError(msg)
+        order = (row, target, relation.partition(":")[0], relation)
+        if order <= previous:
+            msg = f"Repeated or unsorted relation {relation} of {name!r}"
+            raise ValueError(msg)
+        previous = order
+        numbered.append((row, relation, nodes.rows[target]))
+    known = set(numbered)
+    kept: list[tuple[int, str, int]] = []
+    for row, relation, target_row in numbered:
+        inverse = inverse_of(relation)
+        symmetric = inverse == relation
+        if inverse and (
+            (target_row, inverse, row) not in known
+            or (symmetric and row == target_row)
+        ):
+            msg = (
+                f"Relation {relation} of {names[row - 1]!r} to"
+                f" {names[target_row - 1]!r} has no inverse"
+            )
+            raise ValueError(msg)
+        if relation.partition(":")[0] in PLWN_INVERSES or (
+            symmetric and target_row < row
+        ):
+            continue
+        kept.append((row, relation, target_row))
+    return kept
+
+
+def with_inverses(
+    relations: Iterable[tuple[int, str, int]],
+    types: Mapping[str, RelationType],
+    ids: list[str],
+) -> dict[int, list[tuple[str, str, str]]]:
+    """Return ``(target, relType, relation)`` lists in source order.
+
+    ``ids`` has the identifier of each row.
+    """
+    found: defaultdict[int, list[tuple[str, str, str]]] = defaultdict(list)
+    for row, relation, target_row in relations:
+        kind = types[relation]
+        found[row].append((ids[target_row - 1], kind.rel_type, relation))
+        if kind.inverse:
+            found[target_row].append(
+                (ids[row - 1], types[kind.inverse].rel_type, kind.inverse)
+            )
+    for items in found.values():
+        items.sort()
+    return dict(found)
