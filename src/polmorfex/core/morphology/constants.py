@@ -13,4 +13,3 @@ TEMPLATE = "{{"
 RESERVED = frozenset({MORPH_SEPARATOR, "|"})
 # The Polish interfixes; ``0`` is the empty one.
 INTERFIXES = ("o", "i", "y", "u", "0")
-O_INTERFIX = "o"

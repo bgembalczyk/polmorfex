@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
-    COMPOUNDS_DIRNAME,
     DERIVATIONAL_SEG_DIRNAME,
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
@@ -17,10 +16,6 @@ from polmorfex.core.paths import (
 from polmorfex.pipeline.base_lemmas import (
     BaseLemmasOptions,
     collect_base_lemmas,
-)
-from polmorfex.pipeline.compound_detection import (
-    CompoundDetectionOptions,
-    detect_compounds,
 )
 from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationOptions,
@@ -69,7 +64,6 @@ class StagePaths:
     base_lemmas_dir: Path
     relations_dir: Path
     derivations_dir: Path
-    compounds_dir: Path
 
 
 def _stage_paths(stages_dir: Path) -> StagePaths:
@@ -82,7 +76,6 @@ def _stage_paths(stages_dir: Path) -> StagePaths:
         base_lemmas_dir=stages_dir / BASE_LEMMAS_DIRNAME,
         relations_dir=stages_dir / WORD_RELATIONS_DIRNAME,
         derivations_dir=stages_dir / DERIVATIONAL_SEG_DIRNAME,
-        compounds_dir=stages_dir / COMPOUNDS_DIRNAME,
     )
 
 
@@ -184,19 +177,6 @@ def _build_derivations(opts: PipelineOptions, paths: StagePaths) -> StageTask:
     )
 
 
-def _build_compounds(opts: PipelineOptions, paths: StagePaths) -> StageTask:
-    """Bind stage 03c: detect compound words."""
-    return partial(
-        detect_compounds,
-        CompoundDetectionOptions(
-            sources_dir=opts.sources_dir,
-            derivations_seg_dir=paths.derivations_dir,
-            word_relations_dir=paths.relations_dir,
-            output_dir=paths.compounds_dir,
-        ),
-    )
-
-
 _BUILDERS: dict[str, StageBuilder] = {
     "00a": _build_raw_sources,
     "00b": _build_source_words,
@@ -205,7 +185,6 @@ _BUILDERS: dict[str, StageBuilder] = {
     "02": _build_word_relations,
     "03a": _build_base_lemmas,
     "03b": _build_derivations,
-    "03c": _build_compounds,
 }
 
 

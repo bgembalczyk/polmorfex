@@ -4,7 +4,6 @@ from cyclopts import App, Parameter
 
 from polmorfex.cli.commands import (
     cmd_base_lemmas,
-    cmd_detect_compounds,
     cmd_fetch,
     cmd_parse_sources,
     cmd_raw_sources,
@@ -80,12 +79,6 @@ _COMMANDS = (
         "segment-derivations",
         ("stage03b",),
         "Split derivational word pairs into morphs.",
-    ),
-    (
-        cmd_detect_compounds,
-        "detect-compounds",
-        ("stage03c",),
-        "List segmented words and detect interfix compounds.",
     ),
     (
         cmd_run,

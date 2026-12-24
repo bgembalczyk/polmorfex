@@ -350,33 +350,3 @@ def source_columns(
         if source.column in columns
     )
     return csv, flags
-
-
-def read_source_masks(
-    path: Path,
-    keys: tuple[str, ...],
-) -> dict[tuple[str, ...], int]:
-    """Read row provenance keyed by columns, with legacy TSV support."""
-    if not path.is_file():
-        return {}
-    header = read_tsv_header(path)
-    csv, flags = source_columns(header)
-    if not csv and not flags:
-        return {}
-    columns = (
-        keys
-        + tuple(header[i] for i in csv)
-        + tuple(header[i] for i, _ in flags)
-    )
-    masks: dict[tuple[str, ...], int] = {}
-    for row in read_columns(path, columns):
-        key = row[: len(keys)]
-        mask = masks.get(key, 0)
-        values = row[len(keys) :]
-        for value in values[: len(csv)]:
-            mask |= mask_from_csv(value)
-        for (_, bit), value in zip(flags, values[len(csv) :], strict=True):
-            if value == "1":
-                mask |= bit
-        masks[key] = mask
-    return masks

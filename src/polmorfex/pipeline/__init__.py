@@ -5,12 +5,6 @@ from polmorfex.pipeline.base_lemmas import (
     BaseLemmasResult,
     collect_base_lemmas,
 )
-from polmorfex.pipeline.compound_detection import (
-    CompoundDetectionOptions,
-    CompoundDetectionResult,
-    detect_compounds,
-)
-from polmorfex.pipeline.compound_detection.types import Chain
 from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationOptions,
     DerivationalSegmentationResult,
@@ -53,9 +47,6 @@ __all__ = [
     "SOURCE_BINDINGS",
     "BaseLemmasOptions",
     "BaseLemmasResult",
-    "Chain",
-    "CompoundDetectionOptions",
-    "CompoundDetectionResult",
     "DerivationalSegmentationOptions",
     "DerivationalSegmentationResult",
     "ParsedSourcesOptions",
@@ -74,7 +65,6 @@ __all__ = [
     "build_word_relations",
     "collect_base_lemmas",
     "collect_words",
-    "detect_compounds",
     "export_raw_sources",
     "parse_sources",
     "run_pipeline",

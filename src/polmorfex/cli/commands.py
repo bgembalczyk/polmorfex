@@ -10,7 +10,6 @@ from polmorfex.cli.options import (
     BaseLemmasArgs,
     ConfigSelection,
     DataDirArgs,
-    DetectCompoundsArgs,
     NormalizeSourcesArgs,
     RawSourcesArgs,
     RunArgs,
@@ -23,7 +22,6 @@ from polmorfex.cli.options import (
 from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline import (
     BaseLemmasOptions,
-    CompoundDetectionOptions,
     DerivationalSegmentationOptions,
     ParsedSourcesOptions,
     PipelineOptions,
@@ -33,7 +31,6 @@ from polmorfex.pipeline import (
     build_word_relations,
     collect_base_lemmas,
     collect_words,
-    detect_compounds,
     export_raw_sources,
     parse_sources,
     run_pipeline,
@@ -275,30 +272,6 @@ def cmd_segment_derivations(
         f"  -> {result.prefixes_path}\n"
         f"  -> {result.suffixes_path}\n"
         f"  -> {result.prefix_suffix_path}\n"
-        f"Summary -> {result.summary_path}\n"
-    )
-
-
-def cmd_detect_compounds(args: DetectCompoundsArgs | None = None) -> None:
-    """Run the compound detection stage."""
-    args = args or DetectCompoundsArgs()
-    result = detect_compounds(
-        CompoundDetectionOptions(
-            sources_dir=args.sources_dir,
-            derivations_seg_dir=args.derivations_seg_dir,
-            word_relations_dir=args.word_relations_dir,
-            output_dir=args.output_dir,
-            min_stem_length=args.min_stem_length,
-            zero_interfix=args.zero_interfix,
-        )
-    )
-    sys.stdout.write(
-        f"detect-compounds complete in {result.elapsed_seconds:.2f}s:\n"
-        f"  words: {result.words}\n"
-        f"  compounds: {result.compounds}\n"
-        f"  -> {result.words_path}\n"
-        f"  -> {result.compounds_o_path}\n"
-        f"  -> {result.compounds_other_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
 

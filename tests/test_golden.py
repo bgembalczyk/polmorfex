@@ -7,14 +7,12 @@ import pytest
 
 from polmorfex.pipeline import (
     BaseLemmasOptions,
-    CompoundDetectionOptions,
     DerivationalSegmentationOptions,
     ParsedSourcesOptions,
     RawSourcesOptions,
     WordRelationsOptions,
     build_word_relations,
     collect_base_lemmas,
-    detect_compounds,
     export_raw_sources,
     parse_sources,
     segment_derivations,
@@ -141,16 +139,6 @@ def test_stage_outputs_match_golden_hashes(
             output_dir=out / "03b",
             sample_modulus=1,
             alternation_sample_modulus=1,
-        )
-    )
-
-    detect_compounds(
-        CompoundDetectionOptions(
-            sources_dir=sources_dir,
-            derivations_seg_dir=out / "03b",
-            word_relations_dir=out / "02",
-            output_dir=out / "03c",
-            sample_modulus=1,
         )
     )
 

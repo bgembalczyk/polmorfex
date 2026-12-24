@@ -2,9 +2,6 @@
 
 import re
 
-from polmorfex.core.paths import (
-    DERIV_SEGMENTATION_FILES,
-)
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.core.source_registry import (
     SourceRegistry,
@@ -23,12 +20,8 @@ STAGES: tuple[str, ...] = (
     "02",
     "03a",
     "03b",
-    "03c",
 )
 
-PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE = DERIV_SEGMENTATION_FILES
-
-COMPOUND_COLUMNS = ["word", "before", "chain", "after", "stems"]
 
 # The number of buckets of the spill files of Stages 01 and 02.
 BUCKETS = 64

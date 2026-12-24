@@ -13,7 +13,6 @@ from cyclopts import Group, Parameter, validators
 
 from polmorfex.core.paths import (
     DEFAULT_BASE_LEMMAS_DIR,
-    DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
@@ -33,7 +32,6 @@ type StageName = Literal[
     "02",
     "03a",
     "03b",
-    "03c",
     "00",
     "03",
 ]
@@ -70,13 +68,6 @@ type WordRelationsDir = Annotated[
     Parameter(
         name=["--word-relations-dir", "--stage02-dir"],
         help="Directory containing word-relation TSV tables.",
-    ),
-]
-type DerivationsDir = Annotated[
-    Path,
-    Parameter(
-        name=["--derivations-dir", "--stage03b-dir"],
-        help="Directory containing derivational segmentation tables.",
     ),
 ]
 
@@ -228,27 +219,11 @@ class SegmentDerivationsArgs(SourcesDirArgs):
 
 @Parameter(name="*")
 @dataclass(frozen=True, kw_only=True)
-class DetectCompoundsArgs(SourcesDirArgs):
-    """Options of Stage 03c."""
-
-    min_stem_length: Annotated[
-        int, Parameter(help="Shortest stem counted in a compound.")
-    ] = 3
-    zero_interfix: Annotated[
-        bool, Parameter(help="Also accept stems joined without an interfix.")
-    ] = False
-    derivations_seg_dir: DerivationsDir = DEFAULT_DERIVATIONAL_SEG_DIR
-    word_relations_dir: WordRelationsDir = DEFAULT_WORD_RELATIONS_DIR
-    output_dir: OutputDir = DEFAULT_COMPOUNDS_DIR
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
 class RunArgs(DataDirArgs):
     """Options of the whole-pipeline ``run`` command."""
 
     from_stage: StageName = "00"
-    to_stage: StageName = "03c"
+    to_stage: StageName = "03b"
     stages_dir: Annotated[
         Path, Parameter(help="Root output directory for stage artifacts.")
     ] = DEFAULT_STAGES_DIR

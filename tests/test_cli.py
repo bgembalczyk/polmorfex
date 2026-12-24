@@ -9,7 +9,6 @@ import pytest
 from polmorfex.cli import main
 from polmorfex.cli.commands import (
     cmd_base_lemmas,
-    cmd_detect_compounds,
     cmd_parse_sources,
     cmd_raw_sources,
     cmd_run,
@@ -18,12 +17,7 @@ from polmorfex.cli.commands import (
     cmd_word_relations,
     cmd_words,
 )
-from polmorfex.cli.options import (
-    DetectCompoundsArgs,
-    StageName,
-    WordRelationsArgs,
-    WordsArgs,
-)
+from polmorfex.cli.options import StageName, WordRelationsArgs, WordsArgs
 from polmorfex.pipeline.constants import STAGES
 
 if TYPE_CHECKING:
@@ -119,7 +113,6 @@ def test_config_and_all_sources_exclude_each_other(
         (["word-relations", "stage02"], cmd_word_relations),
         (["base-lemmas", "stage03a"], cmd_base_lemmas),
         (["segment-derivations", "stage03b"], cmd_segment_derivations),
-        (["detect-compounds", "stage03c"], cmd_detect_compounds),
         (["run"], cmd_run),
     ],
 )
@@ -137,11 +130,6 @@ def test_legacy_option_aliases_set_the_same_option() -> None:
     options = parsed["args"]
     assert isinstance(options, WordRelationsArgs)
     assert str(options.parsed_sources_dir) == "custom"
-
-    _, parsed = parse_cli(["stage03c", "--stage03b-dir", "custom_dir"])
-    options = parsed["args"]
-    assert isinstance(options, DetectCompoundsArgs)
-    assert str(options.derivations_seg_dir) == "custom_dir"
 
 
 def test_options_left_out_take_the_default_paths() -> None:

@@ -63,8 +63,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `constants` — runtime: 1; TC/local: 0
 - `ccpl_table` importuje:
   - `token_rows` — runtime: 1; TC/local: 0
-- `compound_detection` importuje:
-  - `constants` — runtime: 4; TC/local: 0
 - `etymology_cleanup` importuje:
   - `form_cleanup` — runtime: 1; TC/local: 0
   - `singleton_lists` — runtime: 1; TC/local: 0
@@ -99,7 +97,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `constants` — runtime: 1; TC/local: 0
 - `runner` importuje:
   - `base_lemmas` — runtime: 2; TC/local: 0
-  - `compound_detection` — runtime: 2; TC/local: 0
   - `constants` — runtime: 1; TC/local: 0
   - `derivational_segmentation` — runtime: 2; TC/local: 0
   - `parsed_sources` — runtime: 2; TC/local: 0
@@ -198,7 +195,7 @@ importów potwierdzi SRC-00. Dziś żaden pakiet go nie importuje.
 ### Pakiety wewnątrz `pipeline/`
 
 Kierunek importów jest zgodny z kolejnością etapów z krotki `STAGES`
-(`00a`, `00b`, `00c`, `01`, `02`, `03a`, `03b`, `03c`):
+(`00a`, `00b`, `00c`, `01`, `02`, `03a`, `03b`):
 moduły późniejszego etapu mogą importować moduły wcześniejszych etapów;
 import z etapu wcześniejszego do późniejszego jest wzbroniony.
 
@@ -206,7 +203,7 @@ Mapowanie etapów na pakiety (zgodne z `STAGE_SPECS` w
 `src/polmorfex/pipeline/runner/constants.py`): `00a` -> `raw_sources`,
 `00b` -> `source_words`, `00c` -> `parsed_sources`, `01` -> `words`,
 `02` -> `word_relations`, `03a` -> `base_lemmas`,
-`03b` -> `derivational_segmentation`, `03c` -> `compound_detection`.
+`03b` -> `derivational_segmentation`.
 
 Moduły współdzielone (`types`, `constants`, `token_rows`, `ccpl_table`,
 `lifted_tables`, `singleton_lists`, `bucket_spill`, `nested_columns`,
@@ -289,7 +286,7 @@ Pary modułów z importami w obu kierunkach (jeden kierunek jest zwykle
 lokalnym importem w funkcji, `# noqa: PLC0415`):
 
 - `ccpl_table`: `functions` <-> `tokens`;
-- `compound_detection`, `relation_partition`: `dataclasses` <-> `functions`;
+- `relation_partition`: `dataclasses` <-> `functions`;
 - `word_extraction`: `dataclasses` <-> `raw_records`;
 - `sources`: `dataclasses` <-> `manifest` (oraz lokalne importy
   `dataclasses` -> `download`).

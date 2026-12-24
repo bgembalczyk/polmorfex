@@ -33,7 +33,6 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
         "02",
         "03a",
         "03b",
-        "03c",
     )
     assert all(
         stage.summary_path.is_file() for stage in result.stages.values()
@@ -78,7 +77,6 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
         "02",
         "03a",
         "03b",
-        "03c",
     )
     with pytest.raises(ValueError, match="configuration mismatch"):
         run_pipeline(

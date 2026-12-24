@@ -18,15 +18,8 @@ if TYPE_CHECKING:
     from polmorfex.readers import Entry
 
 
-type ParentRel = tuple[str, str, str]  # base_lemma, morpheme, affix_type
-
-
 # Inflection pairs mapped to their source masks.
 type PairMasks = dict[Pair, int]
-
-# A word mapped to its two-part derivational split (head, tail), as
-# kept in the Stage 03b prefix and suffix segmentation tables.
-type MorphSplits = dict[str, tuple[str, str]]
 
 
 # Polish WFN types
