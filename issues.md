@@ -642,53 +642,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
 - Wykonanie (REF-292b, 2026-12-24): krok a (commit `e721f43`) poprawił pisownię w `src/` i rozbił dwa długie zdania (`pipeline/sample_words.py`, `source_modules/ccpl/table/__init__.py`). Krok b poprawił wyłącznie komentarze i docstringi w testach: `sub-licences`→`sub-licenses` (`test_polish_wfn.py`), `Licences`→`Licenses` (`test_raw_sources.py`), `neighbours`→`neighbors` (`test_ccpl_cleanup.py`, `test_ccpl_recovery.py`), `labelled`→`labeled` (`test_singleton_lists.py`, tylko komentarz — nazwa funkcji `..._labelled_fields` to identyfikator, bez zmian), `outside of`→`outside` (`test_token_rows.py`). `_typos.toml` bez zmian — wpis `licence` (l. 14) to celowy wyjątek na liście. Bramki: ruff check/format, mypy --strict, lint-imports, pytest (564 passed) — zielone.
 
-### REF-293 — uprościć typ wyniku `apply_filters`
-
-- [ ] Zastąpić wynik `apply_filters[K]` w
-  `src/polmorfex/core/filters/functions.py`, obecnie
-  `tuple[list[tuple[K, int]], list[RemovedRule[K]]]`, klasą.
-- Decyzja użytkownika 2026-12-23: ma to być klasa, a nie krotka ani
-  sam alias typu. Dodać generyczną klasę danych `FilterResult[K]`
-  (`frozen=True, slots=True`) z polami `kept: list[tuple[K, int]]`
-  i `removed: list[RemovedRule[K]]` w nowym module
-  `core/filters/filter_result.py`. Wykorzystać istniejące
-  `RemovedRule[K]`, dodać klasę do eksportów `core/filters/__init__.py`.
-- Jedynym wywołującym jest `filter_inflections` w
-  `pipeline/word_relations/functions.py`: zamiast rozpakowania krotki
-  odczytywać `result.kept` i `result.removed`. Klasa
-  `FilteredInflections` (`word_relations/named_tuples.py`) zostaje bez
-  zmian: jej `kept` to słownik po odjęciu skrótów, a nie lista.
-  Po REF-351 wywołującym jest `FilteredInflections.filter`.
-- Zachować kolejność zaakceptowanych elementów i reguł, puste listy
-  dopasowań oraz możliwość przypisania elementu do kilku reguł naraz.
-  Konsument nadal musi móc sortować dopasowania i dopisywać reguły.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
-  testy relacji, projekcji publicznej i golden.
-
-### REF-294 — uprościć typ wyniku `write_removed_logs`
-
-- [ ] Zastąpić wynik `write_removed_logs[K]` w
-  `src/polmorfex/core/io/table_writers.py`, obecnie
-  `tuple[dict[str, int], list[dict[str, object]]]`, klasą.
-- Decyzja użytkownika 2026-12-23: ma to być klasa, tak jak w REF-293.
-  Dodać klasę danych `RemovedLogsResult` (`frozen=True, slots=True`)
-  z polami `counts: dict[str, int]` i
-  `summaries: list[dict[str, object]]` w nowym module
-  `core/io/removed_logs_result.py` oraz w eksportach
-  `core/io/__init__.py`. Klasa nie musi być generyczna, bo `K`
-  występuje tylko w argumentach funkcji.
-- Jedynym wywołującym jest `build_word_relations` w
-  `pipeline/word_relations/functions.py`: zamiast rozpakowania krotki
-  przekazywać `result.counts` do `RunSummary.from_run`, a
-  `result.summaries` do `write_relations_summary`.
-- Zachować możliwość dopisania podsumowania `write_outside_log`,
-  liczniki, kolejność i strukturę podsumowań YAML, pełne logi,
-  publiczne próbki i usuwanie nieaktualnych plików TSV.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
-  testy relacji, projekcji publicznej i golden.
-
 ### REF-295 — publiczne `arrow_tsv_options` zwracające klasę
 
 - [ ] Zmienić nazwę `_arrow_tsv_options` w
@@ -717,19 +670,16 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Pola: `csv_indices: tuple[int, ...]` oraz `flags` jako krotka
   nazwanych par (indeks kolumny, bit źródła). Funkcję `source_columns`
   zamienić na fabrykę klasy (np. `SourceColumns.of(columns)`).
-- [ ] Przenieść do metod klasy kod powtórzony w `read_source_masks`
-  i `load_identity_forms` (`pipeline/inflectional_segmentation/`):
-  listę nazw kolumn źródeł z nagłówka oraz obliczanie maski z ich
-  wartości (`mask_from_csv` dla kolumn CSV, bit dla flag równych `1`).
-- Trzeci konsument, `SampledTsvWriter`, liczy maskę inaczej (ogranicza
-  ją do źródeł publicznych i zmienia wartości), więc korzysta tylko z pól.
+- Jedynym konsumentem jest `SampledTsvWriter`; liczy maskę po swojemu
+  (ogranicza ją do źródeł publicznych i zmienia wartości), więc
+  korzysta tylko z pól. Wcześniejsi konsumenci (`read_source_masks`
+  i `load_identity_forms` z etapów 01–04) są poza `master`.
 - Zachować kolejność indeksów i par, obsługę pustych zbiorów kolumn,
   rozpoznawanie `sources` i `*_sources` oraz kolumn flag źródeł
   w starszych tabelach. Zachować maski i publiczną projekcję danych.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, w szczególności
-  `test_core.py`, `test_helpers.py`, `test_public_projection.py`,
-  `test_inflectional_segmentation.py` i `test_golden.py`.
+  `test_core.py` i `test_helpers.py`.
 
 ### REF-297 — klasa jako wynik dekoratora `atomic_stage`
 
@@ -907,143 +857,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   testy czytników, rejestru źródeł, `test_raw_sources.py`,
   `test_source_words.py` i `test_golden.py`.
 
-### REF-302 — uprościć `BoundaryAcc.expand` i przechodzenie po granicach słowa
-
-- [ ] Uprościć argumenty, typ wyniku i działanie metody `expand` w
-  `src/polmorfex/pipeline/compound_detection/boundary_acc.py`.
-  Obecnie przyjmuje `state: tuple[str, int, int]` oraz `WordIndex`,
-  modyfikuje cztery kolekcje akumulatora i zwraca listę kolejnych
-  nieopisanych stanów `list[tuple[str, int, int]]`.
-- Ocenić uproszczenie reprezentacji stanu `(cur, off, end)`.
-  `end` jest przekazywany do kolejnych stanów prefiksowych i stanowi
-  część klucza `visited`, lecz nie uczestniczy w obliczaniu cięć.
-  Jeśli można wykazać równoważność przeszukiwania, usunąć zbędne pole;
-  w pozostałym przypadku zastosować nazwany typ stanu. Rozważyć
-  przekazanie indeksu raz do kontekstu przechodzenia po granicach.
-- Usunąć powtórzenia aktualizacji `pref_ends`/`pref_cuts` oraz
-  `suf_starts`/`suf_at` w gałęziach cięć z 03b i relacji z 02.
-  Ocenić podział na małe metody obsługujące prefiksy, sufiksy i
-  poprawność relacji, wykorzystując istniejące `split_prefix` i
-  `split_suffix`. Uprościć również budowę kolejnych stanów oraz
-  rozważyć, czy można uprościć listę wyników i pętlę w `WordIndex`.
-- Zaktualizować `WordIndex.boundaries_for` (kolejka, `visited`,
-  wynik `Boundaries`) oraz delegujące publiczne `expand_boundary_state`
-  w `functions.py` i jego eksport.
-- Zachować rozróżnienie bezpośrednich cięć i relacji rodzica,
-  warunek `head in index.known` dla bezpośredniego sufiksu, walidację
-  `SplitReason`, pozycje cięć w oryginalnym słowie, zbiory sufiksów
-  i ochronę przed cyklami. Sprawdzić również relacje sufiksowe, w których
-  długość bazy różni się od pozycji cięcia.
-- Zadanie rozwija REF-35 i REF-62. Weryfikacja: `uv run ruff check src tests`,
-  `uv run ruff format`, `uv run mypy --strict src tests`,
-  `uv run pytest -q`, zwłaszcza `test_compound_detection.py` i
-  `test_golden.py`; porównać granice i wyniki etapu 03c przed i po.
-
-### REF-303 — uprościć typ wyniku `write_morph_tables` etapu 03b
-
-- [ ] Uprościć typ zwracany przez metodę `SortContext.write_morph_tables`
-  w `src/polmorfex/pipeline/derivational_segmentation/sort_context.py`,
-  obecnie `dict[str, dict[str, object]]`. Nieużywaną funkcję
-  delegującą o tej samej nazwie w `functions.py` usuwa REF-328,
-  dlatego wykonać to zadanie po nim.
-- Rozważyć nazwany typ podsumowań (np. `MorphTableSummaries`) zgodny
-  z `DeferredSummaries` z tego samego pakietu. Standardowy przebieg
-  zapisuje trzy tabele z `MORPH_LISTS`: `prefixes`, `suffixes`, `stems`.
-  Ocenić nazwane pola dla tych tabel lub alias mapowania.
-- Zaktualizować metodę, `segment_derivations` oraz pole
-  `SegmentationContext.morph_summaries` i jego użycie w `summary()`.
-  Zachować `write_count_table`, kolejność zapisu tabel, liczniki,
-  maski źródeł, metadane pełnych tabel i próbek, a także dotychczasową
-  strukturę `SUMMARY.yaml` i jej publiczną projekcję.
-- Zakres dotyczy etapu 03b; REF-87 dotyczy innego writera w etapie 04.
-  Uwzględnić wzorzec z REF-56 i REF-58.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_derivational_segmentation.py`, `test_public_projection.py`
-  i `test_golden.py`; porównać TSV i podsumowania 03b przed i po.
-
-### REF-304 — uprościć typy wyników metod `OutputTables.summary_*`
-
-- [ ] Uprościć typy zwracane przez `summary_tables`, `summary_deferred`
-  i `summary_linguistic` w klasie `OutputTables` w
-  `src/polmorfex/pipeline/inflectional_segmentation/output_tables.py`.
-  Wszystkie obecnie zwracają `dict[str, dict[str, object]]`.
-- Rozważyć wspólny nazwany typ mapowania podsumowań tabel
-  (np. `TableSummaries`) w `core/io/types.py`, skoordynowany z REF-303.
-  Metody przekazują podsumowania bezpośrednio do YAML, więc ocenić,
-  czy alias wystarcza zamiast wprowadzania trzech osobnych klas.
-  W przypadku metod z jedną tabelą rozważyć zwracanie bezpośredniego
-  podsumowania i nadanie klucza dopiero przy składaniu YAML, jeśli
-  upraszcza to kod i zachowuje kontrakt konsumentów.
-- Zaktualizować `ProcessingContext.build_summary`, który składa sekcje
-  `tables`, `deferred` i `linguistic`. Zachować nazwy i kolejność pięciu
-  aktywnych tabel, `non_alphabetic_endings`, `alternations`, metadane
-  tabel i publicznych próbek oraz format obu podsumowań YAML.
-- Zadanie rozwija REF-31 i jest analogiczne do REF-303.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_inflectional_segmentation.py`, `test_public_projection.py`
-  i `test_golden.py`; porównać podsumowania etapu 03d przed i po.
-
-### REF-305 — uprościć typ wyniku `discover_clitics`
-
-- [ ] Zastąpić anonimowy wynik `tuple[tuple[str, ...], tuple[str, ...]]`
-  funkcji `discover_clitics` w
-  `src/polmorfex/pipeline/inflectional_segmentation/functions.py`
-  nazwanym typem (np. `DiscoveredClitics` z polami `conditional`
-  i `personal`, zgodnie z konwencją istniejących named tuples).
-- Funkcję zamienić na metodę klasową tego typu, np.
-  `DiscoveredClitics.discover(verb_buckets, min_lemmas)`
-  (polecenie użytkownika 2026-12-23).
-- Zaktualizować `discover_inflection_rules`, który przekazuje obie
-  kolekcje do `InflectionRules`, oraz publiczny eksport. Zachować
-  zliczanie wystąpień raz na lemat, próg `min_lemmas`, niezmienność
-  kolekcji i kolejność klityk według malejącej długości i nazwy.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_inflectional_segmentation.py` i `test_golden.py`.
-
-### REF-306 — uprościć typ wyniku `load_lemma_spans`
-
-- [ ] Zastąpić anonimowy wynik `tuple[dict[str, tuple[TypedSpan, ...]],
-  set[str]]` funkcji `load_lemma_spans` w
-  `src/polmorfex/pipeline/inflectional_segmentation/functions.py`
-  nazwanym typem (np. `LemmaSpans` z polami `spans` i `compounds`).
-  Wykorzystać istniejące `TypedSpan` i `DerivationalSplits`.
-- Funkcję zamienić na metodę klasową tego typu:
-  `LemmaSpans.load(derivations_seg_dir, compounds_dir)`
-  (polecenie użytkownika 2026-12-23).
-- Zaktualizować `ProcessingContext.build` oraz odpowiednie adnotacje
-  i dostęp do danych w `ProcessingContext`. Zachować obsługę brakujących
-  plików 03b/03c, komplet słów z różnych typów segmentacji, kolejność
-  przedziałów oraz rozpoznawanie złożeń niezależnie od innych cięć.
-- Powiązanie z REF-239: uniknąć wprowadzania nowych cykli importów.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_inflectional_segmentation.py`, `test_morph_inventory.py`
-  i `test_golden.py`.
-
-### REF-307 — uprościć typ wyniku `BuildCounters.write_count_tables`
-
-- [ ] Uprościć typ wyniku metody `write_count_tables` w klasie
-  `BuildCounters` w
-  `src/polmorfex/pipeline/inflectional_segmentation/build_counters.py`,
-  obecnie `dict[str, dict[str, object]]`.
-- Wykorzystać rozwiązanie ustalone w REF-303 i REF-304, np. wspólny
-  typ `TableSummaries`. Ponieważ metoda zawsze zapisuje cztery tabele
-  (`prefixes`, `clitics`, `endings`, `stems`), rozważyć też nazwany typ
-  wyniku z polami odpowiadającymi tym tabelom, jeśli poprawi czytelność
-  i bezpieczeństwo dostępu do danych.
-- Zaktualizować `segment_inflections` i parametr `count_summaries`
-  metody `ProcessingContext.build_summary`.
-- Zachować `write_count_table`, kolejność zapisu czterech tabel,
-  maski źródeł, `uninflected_sample_modulus`, wartości liczników
-  i kolejność oraz strukturę sekcji `tables` w `SUMMARY.yaml`.
-- Zadanie rozwija REF-51. Weryfikacja: `uv run ruff check src tests`,
-  `uv run ruff format`, `uv run mypy --strict src tests`,
-  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
-  `test_public_projection.py` i `test_golden.py`.
-
 ### REF-308 — publiczne nazwy `SELECTION` i `sync` oraz usunięcie `_COMMANDS` w `cli/`
 
 - [ ] Zmienić nazwę stałej `_SELECTION` na `SELECTION` w
@@ -1079,19 +892,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_cli.py`.
 
-### REF-309 — usunąć funkcję `table_info` na rzecz `TableInfo.from_file`
-
-- [ ] Usunąć funkcję `table_info` z `src/polmorfex/core/io/functions.py`
-  oraz jej import i wpis w `__all__` w `core/io/__init__.py`.
-- Stan 2026-12-23: metoda klasy `TableInfo.from_file` już istnieje i ma
-  pięć bezpośrednich wywołań w `pipeline/relation_tables/`. Funkcja
-  tylko do niej deleguje i nikt jej nie wywołuje w `src` ani `tests`.
-- Nie usuwać modułu `core/io/table_info.py` ani klasy `TableInfo`.
-  Usunąć import `TableInfo` z `functions.py`, jeśli stanie się zbędny.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`.
-
 ### REF-310 — przenieść `open_tsv` z `src` do testów
 
 - [ ] Przenieść funkcję `open_tsv` z `src/polmorfex/core/io/functions.py`
@@ -1105,51 +905,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   (np. `TextIO`, `ExitStack`).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
-
-### REF-311 — uprościć klucz wyniku `read_source_masks`
-
-- [ ] Zmienić `read_source_masks` w `src/polmorfex/core/io/functions.py`
-  tak, aby przyjmowała nazwę jednej kolumny klucza (`key: str`)
-  i zwracała `dict[str, int]` zamiast `dict[tuple[str, ...], int]`.
-- [ ] Zaktualizować jedyne wywołanie, w
-  `pipeline/compound_detection/morphology_data.py`: przekazać `"word"`
-  zamiast `("word",)` i usunąć rozpakowanie `(word,)` w pętli.
-- Zachować pusty wynik dla brakującego pliku i tabeli bez kolumn źródeł,
-  sumowanie masek powtórzonych kluczy oraz obsługę starszych tabel
-  z kolumnami flag.
-- Wykonać po REF-296, które przenosi obliczanie maski do
-  `SourceColumns`. Funkcja nie ma dziś bezpośredniego testu, więc
-  dodać krótki test dla obu formatów kolumn źródeł.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_compound_detection.py` i `test_golden.py`.
-
-### REF-312 — klasa `PairsByWord` jako wynik `group_pairs_by_word`
-
-- [ ] Zastąpić wynik `group_pairs_by_word` w
-  `src/polmorfex/core/morphology/functions.py`, obecnie
-  `defaultdict[str, list[tuple[Pair, V]]]`, klasą. Decyzja użytkownika
-  2026-12-23.
-- Dodać klasę danych `PairsByWord` (`frozen=True, slots=True`) w nowym
-  module `core/morphology/pairs_by_word.py` i wyeksportować ją z
-  `core/morphology/__init__.py`. Klasa przechowuje grupy według słowa,
-  a `__iter__` zwraca kolejno listy `(para, maska)` każdego słowa.
-  Funkcję zamienić na fabrykę klasy (np. `PairsByWord.of(pairs)`).
-- Stan 2026-12-23: wszystkie trzy wywołania są w
-  `pipeline/relation_partition/` (`QualifiedSplit.resolve`,
-  `resolve_source_conflicts`, `resolve_participle_gerund_chains`)
-  i każde używa tylko `by_word.values()`. Zamienić je na
-  `for entries in PairsByWord.of(...)`.
-- Wartością jest wszędzie maska `int`, więc parametr typu `V` można
-  usunąć. Nie udostępniać `defaultdict`, w którym odczyt brakującego
-  słowa dodaje pustą grupę.
-- Nie tworzyć osobnego obiektu dla każdego słowa: etap 02 grupuje
-  miliony par, więc zwiększyłoby to czas i pamięć.
-- Zachować kolejność słów według pierwszego wystąpienia i kolejność
-  par w grupie, bo wpływają na kolejność wyników podziału.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_base_lemmas_and_relations.py` i `test_golden.py`.
 
 ### REF-313 — `load_public_manifest` jako metoda `SourceManifest`
 
@@ -1182,79 +937,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_sources.py`,
   `test_source_registry.py` i `test_public_projection.py`.
-
-### REF-314 — `spec_of` jako metoda klasowa `SourceSpec`
-
-- [ ] Zamienić funkcję `spec_of` z
-  `src/polmorfex/core/source_flags/functions.py` na metodę klasową
-  `SourceSpec.by_id` w `core/source_flags/source_spec.py`. Decyzja
-  użytkownika 2026-12-23.
-- [ ] Usunąć starą funkcję oraz jej import i wpis w `__all__`
-  w `core/source_flags/__init__.py`. Nie zostawiać aliasu.
-- `constants.py` importuje `SourceSpec`, żeby zbudować `SPECS_BY_ID`,
-  więc import tego rejestru w `source_spec.py` utworzyłby cykl.
-  Rejestr ma należeć do klasy:
-
-  ```python
-  registry: ClassVar[SourceRegistry[SourceSpec]] = SourceRegistry("SPECS_BY_ID")
-  ```
-
-  W `constants.py` ustawić `SPECS_BY_ID = SourceSpec.registry`
-  i dodać siedem obecnych wpisów przez `register`, w tej samej
-  kolejności. Nazwa `SPECS_BY_ID` i jej eksport zostają, bo używają
-  jej moduły źródeł.
-- Zaktualizować wywołania: `manual_segmentations/annotation.py`
-  i `functions.py`, `tests/test_manual_segmentations.py`,
-  `tests/test_source_registry.py` i `tests/test_helpers.py`.
-- Zachować `SourceError` z obecną treścią dla nieznanego źródła, leniwe
-  ładowanie pakietów źródeł i kolejność iteracji rejestru.
-- Prototyp tej postaci (kopia repozytorium, 2026-12-23): Ruff,
-  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
-  przeszły; import głównych pakietów osobno nie ujawnił cyklu.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_source_registry.py`,
-  `test_source_modules.py` i `test_manual_segmentations.py`.
-
-### REF-315 — `collect_base_lemmas` jako metoda klasy `BaseLemmas`
-
-- [ ] Zmienić nazwę klasy wyniku etapu 03a `BaseLemmasResult` na
-  `BaseLemmas` i zamienić funkcję `collect_base_lemmas` na jej metodę
-  `BaseLemmas.collect`. Decyzja użytkownika 2026-12-23.
-- [ ] Klasę z metodą przenieść z `dataclasses.py` do nowego modułu
-  `src/polmorfex/pipeline/base_lemmas/base_lemmas.py`, a pusty już
-  `functions.py` usunąć. `BaseLemmasOptions` zostaje w `dataclasses.py`.
-- Metoda ma być statyczna, bo `atomic_stage` obsługuje wyłącznie
-  sygnaturę z jednym argumentem `options`, bez `cls`:
-
-  ```python
-  @staticmethod
-  @atomic_stage(BaseLemmasOptions)
-  def collect(options: BaseLemmasOptions | None = None) -> BaseLemmas: ...
-  ```
-
-- Zaktualizować eksporty `base_lemmas/__init__.py`
-  i `pipeline/__init__.py`, `runner/stage_tasks.py`,
-  `runner/pipeline_result.py`, `cli/commands.py` oraz
-  `tests/test_base_lemmas_and_relations.py` i `tests/test_golden.py`.
-  Nie zostawiać aliasów starych nazw.
-- Zachować bazę `StageResult`, pola wyniku, atomową publikację,
-  `lemmas.tsv`, próbkę i `SUMMARY.yaml`. Zmiana kodu etapu zmienia jego
-  odcisk w `run_manifest`, więc 03a wykona się ponownie.
-- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
-  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
-  przeszły zarówno z obecnym `atomic_stage`, jak i z klasą z REF-297,
-  więc kolejność obu zadań jest dowolna.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
-  `test_cli.py` i `test_golden.py`.
-
-Zadania REF-316–324 stosują układ z REF-315 do pozostałych etapów
-(decyzja użytkownika 2026-12-23). Wykonywać je po kolei, po jednym na
-commit, bo zmieniają te same pliki wspólne. Prototyp wszystkich dziewięciu
-naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
-`lint-imports` i `pytest` (557 testów).
 
 ### REF-316 — `export_raw_sources` jako metoda klasy `RawSources` (etap 00a)
 
@@ -1333,162 +1015,6 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q` (w tym `test_golden.py`).
 
-### REF-319 — `collect_words` jako metoda klasy `Words` (etap 01)
-
-- [ ] W `src/polmorfex/pipeline/words/` zmienić nazwę klasy
-  `WordsResult` na `Words` i zamienić funkcję `collect_words` na jej
-  metodę `Words.collect`.
-- [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
-  `words/words.py`. `WordsOptions` zostaje w `dataclasses.py`, a funkcje
-  pomocnicze w `functions.py`.
-- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
-  bo dekorator obsługuje tylko argument `options`, bez `cls`.
-- Zaktualizować eksporty `words/__init__.py` i `pipeline/__init__.py`,
-  `runner/stage_tasks.py`, `runner/pipeline_result.py`,
-  `cli/commands.py` (tam, gdzie używają starych nazw) oraz testy:
-  `test_base_lemmas_and_relations.py`, `test_golden.py`,
-  `test_relations.py`, `test_words.py`. Nie zostawiać aliasów starych
-  nazw.
-- Zachować pola i bazę klasy, atomową publikację, tabele, próbki
-  i `SUMMARY.yaml`. Wzorzec: REF-315.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q` (w tym `test_golden.py`).
-
-### REF-320 — `build_word_relations` jako metoda klasy `WordRelations` (etap 02)
-
-- [ ] W `src/polmorfex/pipeline/word_relations/` zmienić nazwę klasy
-  `WordRelationsResult` na `WordRelations` i zamienić funkcję
-  `build_word_relations` na jej metodę `WordRelations.build`.
-- [ ] Przenieść klasę z `word_relations_result.py` do
-  `word_relations/word_relations.py` (zmiana nazwy pliku).
-  `WordRelationsOptions` zostaje w `dataclasses.py`, a funkcje
-  pomocnicze w `functions.py`.
-  REF-351 przenosi te funkcje do klas; po obu zadaniach
-  `functions.py` znika.
-- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
-  bo dekorator obsługuje tylko argument `options`, bez `cls`.
-- Zaktualizować eksporty `word_relations/__init__.py` i
-  `pipeline/__init__.py`, `runner/stage_tasks.py`,
-  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
-  starych nazw) oraz testy: `test_base_lemmas_and_relations.py`,
-  `test_golden.py`, `test_relations.py`. Nie zostawiać aliasów starych
-  nazw.
-- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
-  i `SUMMARY.yaml`. Wzorzec: REF-315.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q` (w tym `test_golden.py`).
-
-### REF-321 — `segment_derivations` jako metoda klasy `DerivationalSegmentation` (etap 03b)
-
-- [ ] W `src/polmorfex/pipeline/derivational_segmentation/` zmienić
-  nazwę klasy `DerivationalSegmentationResult` na
-  `DerivationalSegmentation` i zamienić funkcję `segment_derivations` na
-  jej metodę `DerivationalSegmentation.segment`.
-- [ ] Przenieść klasę z `derivational_segmentation_result.py` do
-  `derivational_segmentation/derivational_segmentation.py` (zmiana nazwy
-  pliku). `DerivationalSegmentationOptions` zostaje w `dataclasses.py`,
-  a funkcje pomocnicze w `functions.py`.
-- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
-  bo dekorator obsługuje tylko argument `options`, bez `cls`.
-- Usunąć funkcję `segmentation_result` z `functions.py` i jej eksport: tylko
-  deleguje do `from_run`, nikt jej nie wywołuje, a zostawiona
-  utworzyłaby cykl importów z nowym modułem klasy.
-- Zaktualizować eksporty `derivational_segmentation/__init__.py` i
-  `pipeline/__init__.py`, `runner/stage_tasks.py`,
-  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
-  starych nazw) oraz testy: `test_derivational_segmentation.py`,
-  `test_golden.py`, `test_polish_wfn.py`. Nie zostawiać aliasów starych
-  nazw.
-- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
-  i `SUMMARY.yaml`. Wzorzec: REF-315.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q` (w tym `test_golden.py`).
-
-### REF-322 — `detect_compounds` jako metoda klasy `CompoundDetection` (etap 03c)
-
-- [ ] W `src/polmorfex/pipeline/compound_detection/` zmienić nazwę klasy
-  `CompoundDetectionResult` na `CompoundDetection` i zamienić funkcję
-  `detect_compounds` na jej metodę `CompoundDetection.detect`.
-- [ ] Przenieść klasę z `compound_detection_result.py` do
-  `compound_detection/compound_detection.py` (zmiana nazwy pliku).
-  `CompoundDetectionOptions` zostaje w `dataclasses.py`, a funkcje
-  pomocnicze w `functions.py`.
-- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
-  bo dekorator obsługuje tylko argument `options`, bez `cls`.
-- Funkcja `compound_detection_result` też ma być metodą klasy (polecenie
-  użytkownika 2026-12-23). Tę rolę pełni już `from_run`: funkcja tylko do
-  niej deleguje, licząc czas z `t0`, i nikt jej nie wywołuje. Usunąć ją
-  z `functions.py` razem z eksportem, bez drugiej metody o tej samej
-  treści. Zostawiona utworzyłaby cykl importów z modułem klasy.
-- Zaktualizować eksporty `compound_detection/__init__.py` i
-  `pipeline/__init__.py`, `runner/stage_tasks.py`,
-  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
-  starych nazw) oraz testy: `test_compound_detection.py`,
-  `test_golden.py`. Nie zostawiać aliasów starych nazw.
-- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
-  i `SUMMARY.yaml`. Wzorzec: REF-315.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q` (w tym `test_golden.py`).
-
-### REF-323 — `segment_inflections` jako metoda klasy `InflectionalSegmentation` (etap 03d)
-
-- [ ] W `src/polmorfex/pipeline/inflectional_segmentation/` zmienić
-  nazwę klasy `InflectionalSegmentationResult` na
-  `InflectionalSegmentation` i zamienić funkcję `segment_inflections` na
-  jej metodę `InflectionalSegmentation.segment`.
-- [ ] Przenieść klasę z `inflectional_segmentation_result.py` do
-  `inflectional_segmentation/inflectional_segmentation.py` (zmiana nazwy
-  pliku). `InflectionalSegmentationOptions` zostaje w `dataclasses.py`,
-  a funkcje pomocnicze w `functions.py`.
-- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
-  bo dekorator obsługuje tylko argument `options`, bez `cls`.
-- Usunąć funkcję `inflection_result` z `functions.py` i jej eksport: tylko
-  deleguje do `from_run`, nikt jej nie wywołuje, a zostawiona
-  utworzyłaby cykl importów z nowym modułem klasy.
-- REF-183 grupuje pola tej samej klasy; drugie wykonywane z tych zadań
-  ma użyć nazw i plików po pierwszym.
-- Zaktualizować eksporty `inflectional_segmentation/__init__.py` i
-  `pipeline/__init__.py`, `runner/stage_tasks.py`,
-  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
-  starych nazw) oraz testy: `test_golden.py`,
-  `test_inflectional_segmentation.py`. Nie zostawiać aliasów starych
-  nazw.
-- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
-  i `SUMMARY.yaml`. Wzorzec: REF-315.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q` (w tym `test_golden.py`).
-
-### REF-324 — `build_morph_inventory` jako metoda klasy `MorphInventory` (etap 04)
-
-- [ ] W `src/polmorfex/pipeline/morph_inventory/` zmienić nazwę klasy
-  `MorphInventoryResult` na `MorphInventory` i zamienić funkcję
-  `build_morph_inventory` na jej metodę `MorphInventory.build`.
-  Zmianę nazwy klasy użytkownik potwierdził osobnym poleceniem
-  2026-12-23.
-- [ ] Przenieść klasę z `morph_inventory_result.py` do
-  `morph_inventory/morph_inventory.py` (zmiana nazwy pliku).
-  `MorphInventoryOptions` zostaje w `dataclasses.py`.
-- Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
-  bo dekorator obsługuje tylko argument `options`, bez `cls`.
-- `morph_inventory/functions.py` zawiera tylko punkt wejścia, więc
-  po przeniesieniu usunąć ten plik.
-- Zaktualizować eksporty `morph_inventory/__init__.py` i
-  `pipeline/__init__.py`, `runner/stage_tasks.py`,
-  `runner/pipeline_result.py`, `cli/commands.py` (tam, gdzie używają
-  starych nazw) oraz testy: `test_golden.py`, `test_helpers.py`,
-  `test_morph_inventory.py`, `test_stage_boundaries.py`. Nie zostawiać
-  aliasów starych nazw.
-- Zachować pola i bazę klasy, `from_run`, atomową publikację, tabele, próbki
-  i `SUMMARY.yaml`. Wzorzec: REF-315.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q` (w tym `test_golden.py`).
-
 ### REF-325 — `run_benchmark` i `write_benchmark_report` jako metody `Benchmark`
 
 - [ ] Zmienić nazwę klasy `BenchmarkReport` na `Benchmark` i przenieść ją
@@ -1518,159 +1044,6 @@ naraz (kopia repozytorium, 2026-12-23) przeszedł `mypy --strict`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_benchmark.py`, oraz
   `uv run python -m polmorfex.pipeline.benchmark --help`.
-
-### REF-326 — `read_splits` jako metoda klasy `MorphSplits`
-
-- [ ] Zamienić alias `MorphSplits` (`dict[str, tuple[str, str]]`,
-  `src/polmorfex/pipeline/types.py`) na klasę w nowym module
-  `pipeline/compound_detection/morph_splits.py`. Używa go tylko pakiet
-  `compound_detection`. Decyzja użytkownika 2026-12-23.
-- [ ] Zamienić funkcję `read_splits` z `compound_detection/functions.py`
-  na metodę klasową `MorphSplits.read(path)`. Usunąć starą funkcję
-  i alias wraz z eksportami.
-- Wybrana postać: podklasa słownika, dzięki czemu odczyt, `len`,
-  przypisanie i zbiory kluczy działają w obecnym kodzie bez zmian:
-
-  ```python
-  class MorphSplits(dict[str, tuple[str, str]]):
-      @classmethod
-      def read(cls, path: Path) -> MorphSplits: ...
-  ```
-
-- Zaktualizować importy typu w `boundaries.py`, `chain_config.py`,
-  `functions.py`, `morphology_data.py` i `word_index.py` oraz wywołania
-  w `MorphologyData._load_splits`. Miejsca, które przekazują zwykły
-  słownik (także w testach), opakować w `MorphSplits(...)`.
-- `read_prefix_suffix_splits` uzupełnia dwa obiekty naraz, więc zostaje
-  funkcją i dalej przyjmuje oba jako argumenty.
-- Zachować `ValueError` dla wiersza, który nie ma dokładnie dwóch
-  morfów, oraz wyniki etapu 03c.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
-  i `test_golden.py`.
-
-### REF-327 — `Chain` jako klasa z metodami `pick_longer`, `find` i `format_row`
-
-- [ ] Zamienić alias `Chain` (`tuple[int, int, tuple[str, ...]]`,
-  `src/polmorfex/pipeline/compound_detection/types.py`) na klasę w nowym
-  module `compound_detection/chain.py`. Decyzja użytkownika 2026-12-23.
-- [ ] Zamienić funkcję `pick_longer` z `compound_detection/chains.py`
-  na metodę tej klasy i usunąć pliki `chains.py` oraz `types.py`, które
-  nie zawierają nic więcej.
-- [ ] Przenieść metodę `ChainConfig.find_chain` do `Chain` jako metodę
-  klasową `Chain.find` (polecenie użytkownika 2026-12-23). Konfigurację
-  przekazywać argumentem, a odwołania `self.<pole>` do rdzeni,
-  interfiksów i minimalnej długości zamienić na `config.<pole>`.
-  `ChainConfig` zostaje klasą danych z fabrykami `for_o`
-  i `for_other_interfixes`.
-- [ ] Zamienić funkcję `format_compound_row(word, match)` z
-  `compound_detection/functions.py` na metodę `Chain.format_row(word)`
-  (polecenie użytkownika 2026-12-23). Zaktualizować oba wywołania
-  w `process_word_for_compounds` i usunąć stary eksport. Zachować
-  kolejność kolumn, `MORPH_SEPARATOR` i liczbę rdzeni
-  `(len(parts) + 1) // 2`.
-- Wybrana postać:
-
-  ```python
-  class Chain(NamedTuple):
-      start: int
-      end: int
-      parts: tuple[str, ...]
-
-      def pick_longer(self, best: Chain | None) -> Chain: ...
-
-      @classmethod
-      def find(
-          cls,
-          word: str,
-          boundaries: Boundaries,
-          config: ChainConfig,
-          suf_splits: MorphSplits,
-      ) -> Chain | None: ...
-
-      def format_row(self, word: str) -> str: ...
-  ```
-
-  Metodę wywołuje się na kandydacie, bo dotychczasowy najlepszy łańcuch
-  może być `None`: `best = candidate.pick_longer(best)`.
-  `NamedTuple` zachowuje porównywanie z krotką i rozpakowanie.
-- W `Chain.find` tworzyć `cls(...)` i używać nazw pól zamiast indeksów.
-  Moduł `chain_config.py` nie importuje już `Chain`, a `chain.py`
-  importuje `ChainConfig` tylko do adnotacji, więc cykl nie powstaje.
-- Zaktualizować oba wywołania `find_chain`
-  w `process_word_for_compounds` i import w
-  `compound_detection/functions.py`, eksport `Chain`
-  w `pipeline/__init__.py` oraz `compound_detection/__init__.py`
-  (dodać `Chain`, usunąć `pick_longer`). Nie zostawiać aliasów.
-- Dostosować testy `pick_longer` i `find_chain`
-  w `tests/test_compound_detection.py`.
-- Zachować regułę remisu: przy równej długości wygrywa dotychczasowy
-  najlepszy łańcuch. Zachować wynik `None` bez interfiksów i kolejność
-  przeszukiwania. Wyniki etapu 03c mają być identyczne.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_compound_detection.py`
-  i `test_golden.py`.
-
-### REF-328 — funkcje etapu 03b na rzecz istniejących metod klas
-
-- [ ] Usunąć z `src/polmorfex/pipeline/derivational_segmentation/functions.py`
-  osiem funkcji, które tylko delegują do istniejących metod klas
-  (polecenie użytkownika 2026-12-23):
-
-  | Funkcja | Istniejąca metoda |
-  | --- | --- |
-  | `affixed_pairs` | `Pair.from_table` |
-  | `write_deferred_tables` | `DeferredSummaries.write` |
-  | `sort_words` | `SortContext.sort_words` (zwraca `SortedOutputs`) |
-  | `segmentation_summary` | `SegmentationContext.summary` |
-  | `classify_direct_word` | `SortContext.classify_direct_word` |
-  | `write_morph_tables` | `SortContext.write_morph_tables` |
-  | `record_cuts` | `CutSets.record` |
-  | `collect_cuts` | `CutSets.collect` |
-
-- Stan 2026-12-23: żadna z tych funkcji nie jest wywoływana w `src` ani
-  `tests`, a `segment_derivations` korzysta wprost z metod. Nie dodawać
-  drugich metod o tej samej treści.
-- `sort_words` zostaje w `SortContext`, a nie w `SortedOutputs`:
-  zapisuje do tabel i liczników kontekstu, a `SortedOutputs`
-  to tylko jego wynik. `sort_context.py` importuje `SortedOutputs`,
-  więc odwrotna zależność utworzyłaby cykl.
-- Usunąć eksporty z `derivational_segmentation/__init__.py` i importy,
-  które staną się zbędne w `functions.py`. Nie zostawiać aliasów.
-- W `functions.py` zostają `open_segmentation_tables`
-  i `write_interfix_table`, używane przez punkt wejścia etapu.
-  `segmentation_result` i `segment_derivations` obejmuje REF-321.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_derivational_segmentation.py`
-  i `test_golden.py`.
-
-Zadania REF-329–332 to wynik przeglądu 32 funkcji z
-`src/polmorfex/pipeline/inflectional_segmentation/functions.py`
-(polecenie użytkownika 2026-12-23). Wykonywać je po kolei, po REF-323,
-REF-305 i REF-306. Czyste funkcje działające na napisach i słownikach
-(m.in. `base_stem`, `split_inflection`, `peel_clitics`,
-`render_propagated`, `iter_sorted_pairs`) zostają funkcjami, bo nie mają
-klasy, do której by należały.
-
-### REF-329 — usunąć nieużywane funkcje etapu 03d
-
-- [ ] Usunąć z `inflectional_segmentation/functions.py` funkcje
-  `load_identity_pos` i `load_tagged_pairs` oraz ich eksporty.
-  Nikt ich nie wywołuje w `src` ani `tests`: mapę POS zwraca
-  `load_identity_forms`, a pary `load_tagged_pairs_with_meta`.
-- [ ] Usunąć klasę `TaggedPairs` z `named_tuples.py`, bo tworzy ją
-  tylko `load_tagged_pairs`.
-- [ ] Zamienić bezargumentową funkcję `description` na stałą
-  `STAGE_DESCRIPTION` w `constants.py`, tak jak w etapie 03b.
-  Zachować treść w `SUMMARY.yaml` znak w znak.
-- Nieużywaną `inflection_result` usuwa REF-323.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
-  `test_srp_boundaries.py` i `test_golden.py`.
 
 ### REF-330 — wczytywanie danych 03d jako metody klas
 
@@ -1734,229 +1107,6 @@ klasy, do której by należały.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
   `test_srp_boundaries.py` i `test_golden.py`.
-
-### REF-333 — klasa jako wynik `ProcessingContext._adverb_segments`
-
-- [ ] Zastąpić wynik metody `_adverb_segments` w
-  `src/polmorfex/pipeline/inflectional_segmentation/processing_context.py`,
-  obecnie `tuple[tuple[MorphPiece, ...], str]`, klasą. Decyzja
-  użytkownika 2026-12-23.
-- Dodać klasę danych `AnalyzedSegments` (`frozen=True, slots=True`)
-  z polami `pieces: tuple[MorphPiece, ...]` i `analysis_source: str`
-  w nowym module `pipeline/morph_stats/analyzed_segments.py`
-  i wyeksportować ją z pakietu `morph_stats`, bo użyje jej też etap 04
-  (REF-337).
-- Jedynym wywołującym jest `_record_adverb`: zamiast rozpakowania krotki
-  odczytywać pola przy budowie `TypedSegmentRow`.
-- Tę samą parę (segmenty i źródło analizy) wylicza lokalnie
-  `build_inflection_typed_row`, po REF-331 metoda
-  `ProcessingContext.inflection_typed_row`. Przejście na tę klasę
-  opisuje REF-337.
-- Zachować kolejność segmentów (prefiks, temat, sufiks), wartości
-  `03d_adverb` i `03d_adverb_propagated` oraz zawartość
-  `typed_segments.parquet`.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_inflectional_segmentation.py` i `test_golden.py`.
-
-Zadania REF-334–336 to wynik przeglądu 17 funkcji z
-`src/polmorfex/pipeline/morph_inventory/` (polecenie użytkownika
-2026-12-23). Punkt wejścia `build_morph_inventory` obejmuje REF-324.
-Funkcjami zostają: `iter_relation_infl_meta` (zwraca iterator),
-`clean_tags` (czysta funkcja pomocnicza) oraz
-`stream_word_morphs` (łączy opcje, kontekst, kolektor i zapis, więc nie
-należy do jednej klasy). Funkcje wczytujące, które przegląd też
-zostawiał, użytkownik przeniósł do `StreamAudit` (REF-335), a
-`upstream_digests` do `MorphInventoryOptions` (REF-349).
-
-### REF-334 — usunąć nieużywane funkcje etapu 04
-
-- [ ] Usunąć z `morph_inventory/loading.py` funkcję
-  `find_seen_deriv_in_infl` i jej eksport z `__init__.py`. Nikt jej nie
-  wywołuje w `src` ani `tests`. Słowa bez wpisu fleksyjnego wykrywa
-  `iter_with_deriv_fallback` podczas scalania strumieni.
-- Drugą nieużywaną funkcję, `read_split_map`, usuwa REF-335.
-- Usunąć importy, które przestaną być potrzebne.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
-  `test_stage_boundaries.py`, `test_srp_boundaries.py`
-  i `test_golden.py`.
-
-### REF-335 — wczytywanie danych etapu 04 jako metody `StreamAudit` i `DerivationMetadata`
-
-- [ ] Zamienić funkcje z `morph_inventory/loading.py` na metody.
-  Decyzja użytkownika 2026-12-23. Zastępuje wcześniejszą wersję, która
-  przenosiła scalone wczytywanie do `LoadedSegmentations`, a trzy
-  funkcje zostawiała.
-
-  | Funkcja | Metoda |
-  | --- | --- |
-  | `put_once` | `StreamAudit.put_once(target, key, value, label)` |
-  | `load_base_lemma_masks` | `StreamAudit.load_base_lemma_masks(base_lemmas_dir)` |
-  | `load_identity_meta` | `StreamAudit.load_identity_meta(word_relations_dir)` |
-  | `read_splits_and_masks` | `StreamAudit.read_splits_and_masks(path, cut_masks)` |
-  | `load_derivations_compounds_and_masks` | `StreamAudit.load_derivations_compounds_and_masks(derivations_seg_dir, compounds_dir)` |
-  | `load_deriv_meta` | `DerivationMetadata.load(word_relations_dir)` (klasowa) |
-
-- [ ] Usunąć `read_split_map` i jej eksport zamiast przenosić: nie ma
-  wywołań w `src` ani `tests` (decyzja użytkownika 2026-12-24).
-- Parametr `audit` znika razem z domyślnym `None`
-  i `audit or StreamAudit()`. Jedyny wywołujący,
-  `UpstreamContext.load`, zawsze go przekazuje.
-- `DerivationMetadata` przenieść do
-  `morph_inventory/derivation_metadata.py`. `LoadedSegmentations`
-  zostaje w `named_tuples.py`.
-- W `loading.py` zostają `clean_tags` i `iter_relation_infl_meta`
-  (oraz `find_seen_deriv_in_infl` do REF-334). `stream_audit.py`
-  importuje `clean_tags` z `loading.py`, więc `loading.py` nie może
-  importować `StreamAudit`.
-- Zaktualizować docstring `StreamAudit`: klasa będzie też wczytywać
-  dane, nie tylko liczyć niezgodności (po zmianie około 190 linii).
-- `put_once` ma pozostać generyczna i nadal zapisywać ostatnią wartość
-  powtórzonego klucza oraz notować go jako `duplicate_key:<etykieta>`.
-- Zaktualizować `UpstreamContext.load` i eksporty, bez aliasów. Zachować
-  puste wyniki dla brakujących plików i obsługę tabel bez `sources`.
-- Prototyp 2026-12-23 przeszedł `ruff check`, `mypy --strict`,
-  `lint-imports` i 557 testów, sam i razem z REF-336 i REF-348. Po
-  wcięciu dwa docstringi trzeba było skrócić.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
-  `test_stage_boundaries.py`, `test_srp_boundaries.py`
-  i `test_golden.py`.
-
-### REF-336 — strumienie rekordów etapu 04 jako metody `WordRecord`
-
-- [ ] Zamienić funkcje z `morph_inventory/streaming.py` na metody
-  `WordRecord` (`pipeline/morph_stats/word_record.py`). Decyzja
-  użytkownika 2026-12-23. Zastępuje wcześniejszą wersję zadania, która
-  przenosiła trzy z nich do `UpstreamContext`, a `merge_word_streams`
-  zostawiała jako funkcję.
-
-  | Funkcja | Metoda |
-  | --- | --- |
-  | `merge_word_streams` | `merge(streams)` (klasowa) |
-  | `iter_typed_segment_records` | `iter_typed(typed_path, ctx)` (klasowa) |
-  | `iter_with_deriv_fallback` | `iter_with_deriv_fallback(primary, ctx)` (statyczna) |
-  | `iter_merged_word_records` | `iter_merged(opts, ctx)` (klasowa) |
-
-- Metody klasowe tworzą rekordy przez `cls(...)`.
-- Dodać metodę `sort_key()` zwracającą `(word, base_lemma,
-  analysis_source)`. Zastępuje trzy takie same wyrażenia `lambda`.
-- Usunąć parametr `deriv_compound_only` ze `stream_word_morphs`
-  i przenoszonych funkcji oraz zmienną o tej nazwie
-  z `build_morph_inventory`. Wartość zawsze pochodzi
-  z `ctx.deriv_compound_words()`, a po drodze jest sortowana, zamieniana
-  na zbiór i sortowana ponownie. `iter_with_deriv_fallback` ma wywołać
-  tę metodę raz i raz posortować wynik.
-- `stream_word_morphs` zostaje w `streaming.py`. Usunąć eksporty
-  `iter_merged_word_records` i `merge_word_streams`, bez aliasów;
-  w `test_srp_boundaries.py` użyć `WordRecord.merge`.
-- Klasa zostaje w `morph_stats`. `UpstreamContext`
-  i `MorphInventoryOptions` importować tylko pod `TYPE_CHECKING`.
-  Moduł importuje w czasie działania `iter_typed_segments`,
-  a `typed_segments` importuje `MorphPiece` z `morph_stats` (po
-  REF-348 ten import to `TypedSegmentRow`). Działa to,
-  bo `morph_stats/__init__.py` ładuje `dataclasses` przed
-  `word_record`; tej kolejności nie zmieniać.
-- Prototyp 2026-12-23 (bez zmiany innych zadań) przeszedł `ruff check`,
-  `mypy --strict`, `lint-imports` i 557 testów. Docstringi po wcięciu
-  trzeba było skrócić do 72 znaków.
-- Zachować leniwe przetwarzanie, kontrolę kolejności, notatki audytu
-  i kolejność rekordów.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`,
-  `test_stage_boundaries.py`, `test_srp_boundaries.py`
-  i `test_golden.py`.
-
-### REF-337 — wspólna klasyfikacja i `AnalyzedSegments` w etapach 03d i 04
-
-- [ ] Zastąpić powtórzony kod składania segmentów w etapach 03d i 04
-  jedną implementacją w `src/polmorfex/pipeline/morph_stats/`. Decyzja
-  użytkownika 2026-12-23. Wykonać po REF-331 i REF-333.
-
-| Wspólny kod | Zastępuje w 03d | Zastępuje w 04 |
-| --- | --- | --- |
-| funkcja `classify_propagated(clipped, *, is_compound)` | `classify_propagated_source` | `UpstreamContext.classify_propagated` |
-| `AnalyzedSegments.from_inflection(parts, spans, *, is_compound, proper)` | składanie w `inflection_typed_row` | `InflSegRow.assemble_pieces` |
-| `AnalyzedSegments.from_adverb(prefix, stem, suffix, spans)` | `ProcessingContext._adverb_segments` | składanie w `UpstreamContext.iter_adverbs` |
-
-- `parts` to krotka `(prefix, stem, separator, ending, clitics)`, której
-  03d już używa. `spans` to przedziały lematu albo `None`, gdy lemat nie
-  ma podziału. `is_compound` oznacza, że lemat jest w `compounds`.
-  Dzięki temu `morph_stats` nie zależy od kontekstów obu etapów.
-- Klityki etapu 04 pochodzą z kolumny tekstowej: rozdzielić je przez
-  `MORPH_SEPARATOR` i pominąć puste przed przekazaniem.
-- Zamiast napisów używać stałych `ANALYSIS_*` z `pipeline/constants.py`.
-  Dodać brakujące `ANALYSIS_ADVERB`, `ANALYSIS_ADVERB_PROPAGATED`
-  i `ANALYSIS_UNINFLECTED` oraz użyć ich także w `streaming.py` (po
-  REF-336 `morph_stats/word_record.py`),
-  `upstream_context.py`, `processing_context.py`
-  i `morph_stats/record_context.py`. Wartości się nie zmieniają.
-- Usunąć zastąpione funkcje i metody bez aliasów. Jeśli któraś metoda
-  ma zostać, nie może tylko delegować do wspólnego kodu.
-- Etap 04 składa segmenty sam tylko wtedy, gdy brakuje
-  `typed_segments.parquet`; zachować tę ścieżkę. Dodać testy
-  jednostkowe wspólnego kodu: nazwa własna, lemat bez podziału, każda
-  etykieta propagacji, separator, klityki i przysłówek w obu wariantach.
-- Zachować kolejność i pola `MorphPiece` oraz wyniki obu etapów.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_inflectional_segmentation.py`,
-  `test_morph_inventory.py` i `test_golden.py`.
-
-Zadania REF-338–339 to wynik przeglądu 7 funkcji z
-`src/polmorfex/pipeline/morph_stats/` (polecenie użytkownika
-2026-12-23). Wszystkie są używane. Funkcjami zostają `format_counter`,
-`add_pos` i `add_gram_classes`, bo działają na dowolnym liczniku
-`Counter[str]`, oraz `clip_spans`, bo działa na krotce przedziałów,
-a przycinanie pojedynczego przedziału jest już metodą
-`TypedSpan.clip_to`.
-
-### REF-338 — klasa `RoleSets` zamiast słownika ról morfów
-
-- [ ] Dodać w `src/polmorfex/pipeline/morph_stats/role_sets.py`
-  zamrożoną klasę danych `RoleSets` z polem
-  `by_role: dict[str, set[str]]` i metodami:
-
-  | Metoda | Zastępuje |
-  | --- | --- |
-  | `others(morph, own_role)` | funkcję `other_roles` z `functions.py` |
-  | `roles_of(morph)` | wybór ról morfu w `_write_morph_roles` i ich liczenie w `inventory_summary` |
-  | `all_morphs()` | sumę zbiorów powtórzoną w tych samych dwóch miejscach |
-
-- `RoleStats.role_sets()` ma zwracać `RoleSets`. Zbiory nadal budować
-  raz na zapis tabel i przekazywać gotowy obiekt, a nie liczyć ich przy
-  każdym morfie.
-- Zaktualizować typ parametru `role_sets` w `RoleStats.inventory_summary`
-  i metodach `MorphTableWriter` oraz eksporty; usunąć `other_roles` bez
-  aliasu.
-- Zachować kolejność `ROLE_ORDER`, pominięcie końcówki zerowej
-  i separatorów, pustą komórkę dla morfu bez innych ról i wyniki tabel.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_morph_inventory.py` i `test_golden.py`.
-
-### REF-339 — `format_examples` jako metoda `BaseMorphStats`
-
-- [ ] Zamienić `format_examples(examples)` z `morph_stats/counters.py`
-  na metodę `BaseMorphStats.format_examples(public_sources=None)`.
-  `add_example`, wcześniej też tutaj, przechodzi do `ExampleKey`
-  (REF-345, polecenie użytkownika 2026-12-23).
-- `format_examples` wywołuje osiem razy `MorphTableWriter`: siedem razy
-  dla wszystkich przykładów i raz, w `_write_role_table`, dla próbki.
-  Podana maska `public_sources` ma zostawiać tylko przykłady
-  z publicznych źródeł, co zastąpi filtr w `_write_role_table`.
-- Próbka nie może ujawnić przykładu z zamkniętego źródła. Maska `0` to
-  brak publicznych źródeł, a nie brak filtra, więc sprawdzać
-  `is None`, nie prawdziwość.
-- Zachować kolejność przykładów. Zaktualizować eksporty, nie zostawiać
-  aliasów.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
-  `test_morph_inventory.py` i `test_golden.py`.
 
 ### REF-340 — `lift_of` jako metoda klasowa `Lift`, bez `splitter`
 
@@ -2147,351 +1297,6 @@ a przycinanie pojedynczego przedziału jest już metodą
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
   `test_source_words.py` i `test_golden.py`.
 
-### REF-345 — `ExampleKey` jako klasa z metodą `add_to`
-
-- [ ] Zamienić alias `ExampleKey` z `src/polmorfex/pipeline/types.py` na
-  klasę w nowym pliku `morph_stats/example_key.py`, a funkcję
-  `add_example` z `morph_stats/counters.py` na jej metodę (polecenia
-  użytkownika 2026-12-23). Klasa jest `NamedTuple`, bo kolejność pól
-  wyznacza ranking. Używa jej tylko `morph_stats`.
-
-  ```python
-  class ExampleKey(NamedTuple):
-      """An example word; the field order is the ranking order."""
-
-      outside_nkjp: bool
-      negated_freq: int
-      word_len: int
-      morphs: str
-      shown_mask: int
-
-      def add_to(self, examples: list[ExampleKey], limit: int) -> None:
-          """Add this example to ``examples``, up to ``limit``."""
-  ```
-
-- Metoda `candidate.add_to(examples, limit)` zastępuje
-  `add_example(examples, candidate, limit)`. Nazwa `add_to`, bo
-  `example.add_example(examples)` czyta się na odwrót. Jedynym
-  wywołującym jest `BaseMorphStats.record_common`.
-- Nie zmieniać kolejności pól: sortowanie i porównanie krotek wybiera
-  przykłady, najpierw z NKJP, potem częstsze i krótsze.
-- Zastąpić odczyty po numerach nazwami pól: `[3]` to `morphs`, a `[4]` to
-  `shown_mask`. Są w `add_example`, `format_examples`,
-  `BaseMorphStats.record_common` i `MorphTableWriter._write_role_table`.
-- W `add_to` łączyć źródła powtórzonego przykładu przez `_replace`,
-  a w `RecordContext.from_record` tworzyć `ExampleKey` z
-  `outside_nkjp=not in_nkjp`.
-- Usunąć alias z `pipeline/types.py` i eksport `add_example`,
-  a wyeksportować `ExampleKey` z `morph_stats`. REF-339 przenosi
-  `format_examples`; zadanie wykonane jako drugie ma uwzględnić
-  pierwsze.
-- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
-  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
-  przeszły, a dla 20 000 sztucznych kandydatów lista przykładów była
-  taka sama. Jedno wywołanie trwa 234 ns zamiast 179 ns (odczyt po
-  nazwach i `_replace`); utworzenie klucza 121 ns zamiast 23 ns.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
-  i `test_golden.py`.
-
-### REF-346 — `manual_segmentations`: klasy zamiast krotek i metody klas
-
-Zmiany dotyczą funkcji z
-`src/polmorfex/pipeline/manual_segmentations/functions.py`. Decyzja
-użytkownika 2026-12-23.
-
-- [ ] Zastąpić zagnieżdżone krotki i parę słowników zamrożonymi klasami
-  danych (`frozen=True, slots=True`), każda w osobnym module pakietu:
-
-  | Funkcja | Zmiana | Pola klasy |
-  | --- | --- | --- |
-  | `intervals` | wynikiem jest `Intervals` | `runs: tuple[tuple[int, int], ...]` |
-  | `format_spans` | argumentem jest `SegmentSpans` | `segments: tuple[Intervals, ...] = ()` |
-  | `write_manual_segmentations` | zwraca `ManualSegmentations` | `table`, `coverage`: `dict[str, object]` |
-
-- [ ] Pole `Annotation.spans` opisać typem `SegmentSpans`
-  z `field(default_factory=SegmentSpans)`; samo `SegmentSpans()` jako
-  wartość domyślną odrzuca Ruff (RUF009).
-- [ ] Zamienić na metody nowych klas (decyzja użytkownika 2026-12-23):
-
-  | Funkcja | Metoda |
-  | --- | --- |
-  | `intervals(indexes)` | klasowa `Intervals.from_indexes(indexes)` |
-  | `format_spans(spans)` | `SegmentSpans.format()` |
-
-- [ ] Przenieść funkcje do klasy `Annotation`:
-
-  | Funkcja | Metoda |
-  | --- | --- |
-  | `annotation_of(source, rows)` | istniejąca `Annotation.from_row`; funkcja tylko do niej deleguje |
-  | `batch_annotation_rows(batch)` | statyczna `Annotation.rows_of(batch)` |
-  | `read_annotations(parsed_sources_dir)` | klasowa `Annotation.read(parsed_sources_dir)` |
-
-- [ ] Usunąć stare funkcje i ich eksporty z `__init__.py`, bez aliasów.
-  Wyeksportować trzy nowe klasy.
-- `functions.py` nie będzie już tworzyć `Annotation`, więc ma importować
-  ją tylko pod `TYPE_CHECKING`. Dzięki temu znika cykl: w `annotation.py`
-  usunąć oba lokalne importy z `noqa: PLC0415`, a `partition`
-  importować na początku pliku.
-- Zaktualizować `morph_inventory/functions.py` (`Annotation.read` oraz
-  `result.table` i `result.coverage` zamiast rozpakowania),
-  `tests/test_manual_segmentations.py` i `annotation` w
-  `tests/test_helpers.py`.
-- Zachować zapis przedziałów (`0:2,3:4+2:3`), grupowanie wierszy rekordu,
-  tabelę, próbkę publiczną i podsumowanie YAML.
-- REF-314 zmienia `spec_of`, a REF-324 punkt wejścia etapu 04 w tych
-  samych plikach; użyć nazw obowiązujących w chwili wykonania.
-- Prototyp tej postaci (kopia repozytorium, 2026-12-23): Ruff,
-  `mypy --strict src tests`, `lint-imports` i `pytest` (557 testów)
-  przeszły; import modułów pakietu osobno nie ujawnił cyklu.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_manual_segmentations.py`,
-  `test_morph_inventory.py` i `test_golden.py`.
-
-### REF-347 — pozostałe funkcje `manual_segmentations` jako metody klas
-
-Wynik przeglądu pozostałych 7 funkcji z
-`src/polmorfex/pipeline/manual_segmentations/functions.py` (polecenie
-użytkownika 2026-12-23). Wszystkie są używane, ale żadna nie musi zostać
-funkcją. Wykonać po REF-346.
-
-| Funkcja | Zmiana |
-| --- | --- |
-| `partition` | klasowa `SegmentSpans.partition(word, spans)` |
-| `boundary_tables` | usunąć; powtarza `parsed_table_paths` z etapu 00c |
-| `find`, `lemma_families`, `split_of` | nowa klasa `LemmaFamilies` |
-| `write_manual_segmentations` | klasowa `ManualSegmentations.write(...)` |
-| `coverage_of` | nowa klasa `SourceCoverage` |
-
-- [ ] `SegmentSpans.partition(word, spans)` ma przyjmować
-  `Sequence[Sequence[int]]`, czyli wprost `morph.span`, i zwracać
-  `SegmentSpans | None`. Usunąć opakowywanie w `{"span": [...]}`
-  i sprawdzanie typów surowego JSON-a: dane pochodzą z typowanej tabeli
-  00c. Pusty przedział nadal daje `None`. Tekst segmentu ma zwracać
-  nowa metoda `Intervals.cut(word)`.
-- [ ] Zamiast `boundary_tables` przekazywać
-  `sources_with(Capability.BOUNDARIES)` do `parsed_word_batch_inputs`
-  w `Annotation.read` i do `parsed_table_paths`
-  w `morph_inventory/digests.py` (po REF-349 w
-  `MorphInventoryOptions.upstream_digests`). `SUMMARY.yaml` etapu 00c będzie
-  czytany w `Annotation.read` raz, a nie dwa razy. Czytelny
-  `ValueError` o braku tego pliku przenieść do `parsed_table_paths`.
-- [ ] Dodać `LemmaFamilies` (`lemma_families.py`) z polem
-  `parents: dict[str, str]`, metodą klasową `from_groups(groups)`
-  i metodami `find(lemma)`, `split_of(lemma)` oraz `count()`.
-  `split_of` przyjmuje lemat i sama znajduje jego rodzinę. `find` nie
-  dodaje nieznanych lematów, tylko zgłasza `KeyError`.
-- [ ] Dodać `SourceCoverage` (`source_coverage.py`) z licznikami
-  `status`, `reasons` i `split`, metodą `add(status, reason, split)`
-  i `summary()`. Zastępuje jeden licznik z kluczami `status:…`,
-  `reason:…` i `split:…`. `counts_with_prefix` zostaje, bo używa go
-  etap 01.
-- [ ] W `ManualSegmentations.write` otwierać pliki przez
-  `with ExitStack() as stack`, jak w innych etapach. Dziś
-  `stack.close()` nie wykona się po wyjątku.
-- [ ] Naprawić kontrolę `lemmas_in_both_splits`. Dziś zawsze daje 0, bo
-  porównuje wartość ze słownika lematów z nią samą. Dla każdego lematu
-  adnotacji zbierać podział przypisany całej adnotacji, czyli ten, który
-  trafia do tabeli. Poprawny wynik nadal wynosi 0.
-- [ ] Usunąć `functions.py`, bo zostanie pusty, oraz eksporty
-  i wywołania starych nazw, bez aliasów. Zaktualizować
-  `morph_inventory/functions.py`, `morph_inventory/digests.py`
-  i `tests/test_manual_segmentations.py`.
-- Zachować tabelę, próbkę publiczną, kolejność i strukturę
-  `SUMMARY.yaml`.
-- Prototyp tej postaci razem z REF-346 (kopia repozytorium,
-  2026-12-23): Ruff, `mypy --strict src tests`, `lint-imports`
-  i `pytest` (557 testów) przeszły. Dla 181 adnotacji z obecnego 00c
-  i sztucznych podziałów heurystycznych tabela, próbka i podsumowanie
-  były identyczne jak przed zmianą.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_manual_segmentations.py`,
-  `test_morph_inventory.py`, `test_parsed_sources.py`
-  i `test_golden.py`.
-
-### REF-348 — odczyt `typed_segments.parquet` jako metody `TypedSegmentRow`
-
-Wynik przeglądu 2 funkcji z `src/polmorfex/pipeline/typed_segments/`
-(polecenie użytkownika 2026-12-23). Obie są używane, żadna nie musi
-zostać funkcją.
-
-- [ ] Zamienić funkcje z `typed_segments/functions.py` na metody klasowe:
-
-  | Funkcja | Metoda | Uzasadnienie |
-  | --- | --- | --- |
-  | `iter_typed_segments` | `TypedSegmentRow.read(path)` | tworzy wiersze tej klasy, jak `Annotation.read` |
-  | `iter_row_groups` | `TypedSegmentRow.read_row_groups(path, row_groups)` | wywołuje ją tylko powyższa; eksport nie ma użytkowników |
-
-- Dekodowanie kolumny `segments` wydzielić do statycznej
-  `_decode_segments(column)`.
-- Przenieść klasę z `named_tuples.py` do
-  `typed_segments/typed_segment_row.py`; usunąć `named_tuples.py`
-  i `functions.py`. Usunąć eksporty obu funkcji, bez aliasów.
-- Uprościć dekodowanie: czytać kolumny w kolejności
-  `cls._fields[:-1]` i budować wiersze przez `cls._make`. Liczba `cast`
-  spada z 18 do 3. `segments` musi zostać ostatnim polem, a nazwy
-  i kolejność pól muszą zgadzać się z `TYPED_SEGMENTS_SCHEMA`; dodać
-  test porównujący `TYPED_SEGMENTS_SCHEMA.names` z
-  `TypedSegmentRow._fields`.
-- Zaktualizować wywołanie w `morph_inventory/streaming.py` (po REF-336
-  w `morph_stats/word_record.py`) i `test_morph_inventory.py`.
-- Pomiar 2026-12-23 na `data/stages/03d_inflections`: wszystkie
-  4 385 820 wierszy identyczne jak w obecnym kodzie; odczyt 322 588
-  wierszy z sześciu grup trwa 0,62 s zamiast 0,70 s (mediana z 5 prób).
-- Prototyp przeszedł `ruff check`, `mypy --strict`, `lint-imports`
-  i 557 testów, sam i razem z REF-336.
-- Zadanie usuwa plik `typed_segments/functions.py`, więc dotyczące go
-  pozycje REF-281 i REF-283 sprawdzić w nowym module.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
-  i `test_golden.py`.
-
-### REF-349 — `upstream_digests` jako metoda `MorphInventoryOptions`
-
-- [ ] Przenieść funkcję `upstream_digests(opts)` z
-  `pipeline/morph_inventory/digests.py` do klasy
-  `MorphInventoryOptions` w `dataclasses.py` jako metodę
-  `upstream_digests(self)` (polecenie użytkownika 2026-12-23).
-  Zastępuje to wcześniejszy werdykt z przeglądu REF-334–336, że zostaje
-  funkcją.
-- Usunąć `digests.py` (nie ma w nim nic więcej) i eksport
-  `upstream_digests` z `morph_inventory/__init__.py`, bez aliasu.
-- W `morph_inventory/functions.py` (po REF-324 w
-  `MorphInventory.build`) wywoływać `opts.upstream_digests()`.
-- `dataclasses.py` będzie importować w czasie działania
-  `manifest_sha256`, nazwy plików z `core.paths` oraz
-  `boundary_tables` z `pipeline.manual_segmentations`. Jeśli najpierw
-  zostanie wykonane REF-347, w miejsce `boundary_tables` użyć jego
-  `parsed_table_paths`.
-- Zachować kolejność, etykiety i skróty w `upstream_inputs`.
-- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
-  cyklu importów. `dataclasses.py` ma po zmianie 146 linii. Po
-  przesunięciu kodu do klasy trzeba zawinąć jedną ścieżkę
-  (`PREFIX_SUFFIX_SEGMENTATIONS_FILENAME`) i skrócić docstring do
-  „Return digests of the upstream tables the inventory used.”.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
-  i `test_golden.py`.
-
-### REF-350 — uprościć `TypedSegmentsWriter` (etap 03d)
-
-Wynik przeglądu `typed_segments/typed_segments_writer.py` (polecenie
-użytkownika 2026-12-23). Plik nie ma funkcji poza klasą, a wszystkie
-pięć metod jest używanych i zostaje.
-
-- [ ] Usunąć atrybuty `path` i `rows` (z inkrementacją w `write`). Nikt
-  ich nie czyta w `src` ani `tests`.
-- [ ] W `_flush` zamiast jedenastu list kolumn zbudować słownik
-  z `zip(TypedSegmentRow._fields, zip(*self._buffer, strict=True),
-  strict=True)`, a tylko kolumnę `segments` złożyć osobno, z krotkami
-  `(morph, role, origin, canonical)` w miejsce słowników. To
-  odpowiednik dekodowania z REF-348.
-- [ ] W `close` zastąpić pętlę wyrażeniem listowym:
-  `[[a, b] for a, b in pairwise(starts) if a < b]`.
-- `TypedSegmentRow` importować w czasie działania (potrzebne `_fields`),
-  po REF-348 z `typed_segment_row.py`.
-- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły. Dla
-  393 216 wierszy z obecnego `typed_segments.parquet` plik wynikowy był
-  identyczny bajt w bajt, zapis trwał 0,76 s zamiast 1,34 s (mediana
-  z 5 przebiegów), a moduł skrócił się z 99 do 76 linii.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_morph_inventory.py`
-  i `test_inflectional_segmentation.py`.
-
-### REF-351 — `word_relations`: usunąć martwy kod i przenieść funkcje do klas
-
-Wynik przeglądu funkcji z `src/polmorfex/pipeline/word_relations/`
-(polecenie użytkownika 2026-12-23), uzupełniony poleceniami
-z 2026-12-24. AUD-11 (commit `4a6e70a`) zastąpił osobne skany jednym,
-ale nie usunął starych funkcji.
-
-- [ ] Usunąć siedem funkcji, których produkcja nie wywołuje:
-
-  | Funkcja | Kto ją jeszcze woła |
-  | --- | --- |
-  | `collect_inflections` | nikt |
-  | `load_derivations` | nikt |
-  | `partition_removed_rules` | nikt; tylko deleguje |
-  | `rich_records` | `collect_inflections` |
-  | `collect_pairs` | `collect_inflections`, dwie pomoce testowe |
-  | `parsed_morphynet_rows` | `load_derivations` |
-  | `parsed_wfn_links` | `load_derivations`, jeden test |
-
-  Razem z nimi usunąć `PairAccumulator.collect` i `worker_output`, typ
-  `WorkerOutput` z `pipeline/types.py`, `WORKER_STATE` i eksporty.
-  Polecenie z 2026-12-24 przypisywało martwe funkcje do klas i pakietów
-  (m.in. `rich_records` do `EntryReader`); zamiast tego zostają
-  usunięte. `PartitionedRelations.removed_rules` już istnieje.
-- [ ] Pozostałe funkcje zamienić na metody:
-
-  | Funkcja | Metoda |
-  | --- | --- |
-  | `record_inflection_row` | `Inflection.record_into` (REF-375) |
-  | `write_inflection_spill` | `PairAccumulator.write_spill(path, flag)` |
-  | `init_allowed_lemmas` | `UnifiedWorkerChunk.init_worker` |
-  | `columns_for_source` | `UnifiedWorkerChunk.columns_for_source` |
-  | `unified_stage02_inputs` | `UnifiedWorkerChunk.inputs` |
-  | `scan_unified_chunk` | `UnifiedWorkerChunk.scan` |
-  | `record_batch_derivations` | `UnifiedWorkerChunk.record_batch` |
-  | `merge_inflection_chunks` | `CollectedInflections.from_spills` |
-  | `merge_tag_strings` | `CollectedInflections._merge_tags` |
-  | `split_abbreviations` | `SplitAbbreviations.split` |
-  | `filter_inflections` | `FilteredInflections.filter` |
-  | `run_unified_scan` | `UnifiedScanResult.run` |
-  | `merge_rejected` | `UnifiedScanResult.merged_rejected` |
-
-- [ ] Kod źródeł przenieść do ich pakietów:
-
-  | Kod | Nowe miejsce w `source_modules/` |
-  | --- | --- |
-  | `load_morphynet_derivations` | `morphynet/derivations.py` |
-  | gałąź `morphynet` z `record_batch_derivations` | tamże, jako `parsed_morphynet_rows` |
-  | gałąź `polish_wfn` | `polish_wfn/links.py`, jako `parsed_wfn_links` |
-
-  `pipeline` nie importuje pakietów źródeł, więc dodać
-  `word_relations/hooks.py` z rejestrami `DERIVATION_ROWS`,
-  `DERIVATION_LINKS` i `DERIVATION_LOADERS`. Bez pakietu `morphynet`
-  pochodne z niego są puste.
-- `stage02_sources` z `constants.py` wstawić do
-  `UnifiedWorkerChunk.inputs`. Ma jedno wywołanie na przebieg, więc
-  `@cache` nie jest potrzebny.
-- `PairAccumulator.record` zostaje jako prywatne `_record`.
-- `UnifiedWorkerChunk.allowed` (`ClassVar`) zastępuje słownik
-  `WORKER_STATE`.
-- Klasy z metodami przenieść do własnych modułów:
-  `unified_worker_chunk.py`, `unified_scan_result.py`,
-  `collected_inflections.py`, `filtered_inflections.py`
-  i `split_abbreviations.py`. W `named_tuples.py` zostają
-  `LoadedDerivations` i `MorphyNetDerivations`.
-- `build_word_relations` obejmuje REF-320. Po obu zadaniach usunąć
-  `functions.py`.
-- Testy: `keys_of_entries` i `pairs_of` w `test_helpers.py` mają używać
-  `Inflection.record_into`, a `load_morphynet_derivations` importować
-  z pakietu źródła. Test linków WFN w `test_canonical_word.py` ma
-  wołać `parsed_wfn_links` na partii z `parquet_row` i `arrow_table`.
-- SRC-01 i SRC-02 wskazują linie `word_relations/functions.py`; po tym
-  zadaniu ten kod jest w `unified_worker_chunk.py`.
-- Prototyp (kopia repozytorium, 2026-12-23): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
-  Dla danych testowych i dwóch procesów 48 plików TSV i logów etapu 02
-  było identycznych. Pakiet skrócił się z 1140 do 948 linii. Trzeba
-  zawinąć opis reguły `abbreviation` i skrócić dwa docstringi.
-- Prototyp przeniesienia do pakietów razem z REF-375 (kopia
-  repozytorium, 2026-12-24): Ruff, `mypy --strict src tests`,
-  `lint-imports` i 557 testów przeszły, 182 pliki były identyczne.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
-  `test_relations.py`, `test_canonical_word.py` i `test_golden.py`.
-
 ### REF-352 — `Normalized` jako klasa z metodą `normalize_words` (etap 00c)
 
 - [ ] Zamienić alias `type Normalized = tuple[Entry, Row]` z
@@ -2583,8 +1388,7 @@ ale nie usunął starych funkcji.
 ### REF-354 — funkcje `parsed_sources` jako metody klas
 
 Wynik przeglądu `pipeline/parsed_sources/functions.py` i polecenie
-użytkownika o miejscu metod (2026-12-23/24). Wykonać po REF-351
-i REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
+użytkownika o miejscu metod (2026-12-23/24). Wykonać po REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
 
 | Funkcja | Werdykt |
 | --- | --- |
@@ -2596,8 +1400,7 @@ i REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
 | `sample_line` | `Normalized.sample_line(source)` |
 | `sample_rows` | `LineSampler.sample_items` |
 | `keep_sample_columns` | `LineSampler.keep_columns(kept)` |
-| `parsed_table_paths` | `ParsedTables.paths(source_ids)` |
-| `parsed_word_batch_inputs` | `ParsedTables.batch_inputs(workers, …)` |
+| `parsed_table_paths` | usunąć (razem z `parsed_word_inputs`) |
 | `parsed_word_inputs` | usunąć |
 
 - [ ] `export` ma zwracać klasę zamiast krotki `(źródło, słownik)`:
@@ -2629,13 +1432,10 @@ i REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
 - `keep_columns` bierze dotychczasowe kolumny z `self.sample_columns`.
   `invalidate_sample_hash` traci wtedy jedynego użytkownika, więc ją
   usunąć i ustawiać flagę wprost.
-- [ ] Dodać `ParsedTables` (`parsed_tables.py`, pole `directory`):
-  odczyt katalogu wyjściowego 00c. Używają go etapy 01 i 02,
-  `manual_segmentations` i (po REF-347) `upstream_digests`.
-- [ ] Usunąć `parsed_word_inputs`. W produkcji wywołują ją tylko dwie
-  martwe funkcje z `word_relations` (REF-351). Testy
-  (`test_helpers.py`, `test_parsed_sources.py`) mają czytać przez
-  `ParsedTables.paths` i `parquet_readers`.
+- [ ] Usunąć `parsed_word_inputs` i `parsed_table_paths`. Po usunięciu
+  etapów 01–04 z `master` (2026-12-24) nie woła ich nic w produkcji,
+  tylko testy (`test_helpers.py`, `test_parsed_sources.py`), które mają
+  czytać przez `parquet_readers`.
 - Testy: `test_parsed_sources.py` i `test_canonical_word.py` wołają
   `entry.encode(…)`, a `test_nested_columns.py` importuje `to_arrow`
   i `render_json` z `core.nested_values`.
@@ -2643,12 +1443,11 @@ i REF-352. Zastępuje wcześniejszą wersję z klasą `ParsedSampler`.
   `functions.py`.
 - `parquet_readers` i `read_parquet`, używane potem tylko w testach,
   usuwa REF-355.
-- Powiązane: REF-347 i REF-349 (`parsed_table_paths` to odtąd
-  `ParsedTables.paths`), REF-355 i REF-356 (`NESTED` i `to_arrow`
-  z nowych miejsc), REF-290 (`to_arrow` zmienia moduł). Zadanie
-  wykonane później ma uwzględnić wcześniejsze.
-- Prototyp (kopia repozytorium z wykonanym REF-352, 2026-12-24):
-  przeniesienia, `ExportedTable.export` i `ParsedTables` razem. Ruff,
+- Powiązane: REF-355 i REF-356 (`NESTED` i `to_arrow` z nowych
+  miejsc), REF-290 (`to_arrow` zmienia moduł). Zadanie wykonane później
+  ma uwzględnić wcześniejsze.
+- Prototyp (kopia repozytorium z wykonanym REF-352, 2026-12-24, przed
+  usunięciem etapów 01–04): przeniesienia i `ExportedTable.export`. Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły, bez
   cyklu importów. Dla danych testowych i czterech procesów 182 pliki
   TSV, Parquet i logów z etapów 00b–04 były identyczne. Usunięcie
@@ -2680,9 +1479,9 @@ REF-354.
 | `parquet_readers`, `read_parquet` | usunąć |
 
 - [ ] Dodać `ParsedBatch` (`parsed_batch.py`, pole
-  `batch: pa.RecordBatch`). Wywołania w etapach 01 i 02 oraz
-  `manual_segmentations` to np. `ParsedBatch(batch).analyses()`. Znika
-  przy tym 10 `cast` w miejscach wywołań.
+  `batch: pa.RecordBatch`). Wywołania w `batch_entries` to np.
+  `ParsedBatch(batch).analyses()`; konsumenci z etapów 01–04 są poza
+  `master`. Znikają przy tym `cast` w miejscach wywołań.
 - [ ] Dodać `ParquetRanges(NamedTuple)` (`parquet_ranges.py`) z polami
   `path`, `columns` i `groups`. Zastępuje krotkę zwracaną przez
   `parquet_ranges`.
@@ -2690,11 +1489,10 @@ REF-354.
   w testach. Testy dostają małą funkcję pomocniczą w `tests/`, która
   buduje czytniki z `batch_readers()` i `ParsedBatch.entries()`.
 - Usunąć `reading.py` i eksporty starych nazw, bez aliasów.
-- Powiązane: REF-351 (`record_batch` używa `ParsedBatch`), REF-354
-  (`ParsedTables.batch_inputs` woła
-  `ParquetRanges.load(…).batch_readers()`).
-- Prototyp (kopia repozytorium z wykonanymi REF-351 i REF-354,
-  2026-12-23): Ruff, `mypy --strict src tests`, `lint-imports`
+- Powiązane: REF-354 (po usunięciu `parsed_word_inputs` czytniki
+  budują tylko testy).
+- Prototyp (kopia repozytorium z wykonanym REF-354, 2026-12-23, przed
+  usunięciem etapów 01–04): Ruff, `mypy --strict src tests`, `lint-imports`
   i 557 testów przeszły. Dla danych testowych i czterech procesów
   182 pliki TSV, Parquet i logów z etapów 00b–04 były identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
@@ -2745,52 +1543,15 @@ z tego samego dnia. Wykonać po REF-352, które tworzy klasę
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
   `test_nested_columns.py` i `test_golden.py`.
 
-### REF-357 — `polish_wfn`: usunąć ścieżki zapasowe, kod do źródła
+### REF-357 — etapy odmawiają publikacji wyniku nachodzącego na `DEFAULT_DOWNLOADS_DIR`
 
-Polecenia użytkownika 2026-12-24 dla `pipeline/polish_wfn/`. Dla
-przenoszonych funkcji zastępują decyzję z SRC-00, że logika WFN
-w etapie 02 zostaje w rdzeniu.
+Polecenie użytkownika 2026-12-24. Wcześniejsza treść zadania
+(`polish_wfn`: ścieżki zapasowe, `merge_polish_wfn`, `LINK_HOOKS`,
+`WordsOptions.downloads_dir`, `WordRelationsOptions.downloads_dir`)
+dotyczyła etapów 01–02 i została wycięta, bo ich kod jest poza `master`
+od 2026-12-24 (gałęzie `stage/*`; tekst w
+`agents/narzedzia/zadania-etapow-poza-master.md`).
 
-- [ ] Usunąć `read_affixes`, `read_links` i obie ścieżki zapasowe
-  w `merge_polish_wfn`. Produkcja zawsze podaje `links` i `affixes`.
-- [ ] W `MergeInputs` zostawić cztery wymagane pola: `derivations`,
-  `allowed`, `links` i `affixes`. Usunąć `sources_dir`,
-  `downloads_dir`, `source_ids`, dwie zmienne lokalne `source_ids`
-  w `word_relations` oraz nieużywaną odtąd stałą `COLUMNS`.
-- [ ] `parsed_affixes` ma zwracać `Affixes(NamedTuple)` z polami
-  `trusted` i `untrusted` (`pipeline/polish_wfn/affixes.py`).
-- [ ] Przenieść do `source_modules/polish_wfn/`:
-  - `merge_polish_wfn` do `links.py`, razem z `affix_of`,
-  - `write_wfn_deferred` do `deferred.py`,
-  - `WFN_MEMBER`, `WFN_PARENT` (polecone osobno), `NEGATION`
-    i `UNKNOWN_POS` do `constants.py`. `AFFIX_LISTS`
-    i `MIN_PL_ONLY_LENGTH` zostają.
-- [ ] `pipeline` nie importuje pakietów źródeł, więc dodać rejestr
-  `LINK_HOOKS` w `pipeline/polish_wfn/hooks.py` z wpisem
-  `LinkHooks(merge, write_deferred)`. Rejestruje go pakiet
-  `polish_wfn`, a `word_relations` wywołuje przez
-  `LINK_HOOKS.get(…)`.
-- Bez pakietu `polish_wfn` nie ma odłożonych linków, pliku
-  `deferred/polish_wfn.tsv` ani wpisu w `SUMMARY.yaml`, więc
-  `deferred_queues_section` musi przyjmować `None`.
-- Testy:
-  - `test_polish_wfn.py` buduje `links` z `NODES`, a afiksy przez
-    `parsed_affixes` z czterech wierszy `AffixInfo`. Dziś
-    `parsed_affixes` nie ma bezpośredniego testu.
-  - Usunąć pomoc `sources` z `test_helpers.py` i test
-    `test_affix_lists_are_read_only_from_chosen_sources`; wybór źródeł
-    wynika teraz z tego, co jest w 00c.
-  - `source_modules/test_polish_wfn.py` importuje `WFN_MEMBER`
-    z nowego miejsca.
-- Bez aliasów i reeksportów. Po wykonaniu poprawić
-  w `agents/wiki/moduly-zrodel.md` zdanie o logice WFN.
-- [ ] Usunąć `WordRelationsOptions.downloads_dir` i opcję
-  `word-relations --downloads-dir` (decyzja użytkownika 2026-12-24):
-  po usunięciu ścieżek zapasowych nic ich nie czyta.
-- [ ] Usunąć też `WordsOptions.downloads_dir` i `words --downloads-dir`:
-  etap 01 ich nie czyta (reguła o martwym kodzie; niezależne od
-  reszty zadania). `WordsArgs` i `WordRelationsArgs` mają dziedziczyć
-  po `SourcesDirArgs`; poprawić `runner` i wywołania w testach.
 - [ ] Każdy etap ma zawsze odmawiać publikacji wyniku, który nachodzi
   na domyślny katalog pobrań `DEFAULT_DOWNLOADS_DIR`: sam katalog,
   jego podkatalog lub katalog nadrzędny (decyzja użytkownika
@@ -2798,31 +1559,12 @@ w etapie 02 zostaje w rdzeniu.
   polach, żeby dotychczasowe komunikaty się nie zmieniły. Test
   w `tests/test_downloads_guard.py`: trzy takie ścieżki, plik
   w pobraniach zostaje.
-  - Powód: bez powyższych pól `words` i `word-relations`
-    z `--output-dir data/downloads` skasowałyby pobrane pliki
-    (sprawdzone na danych testowych).
   - Ścieżka jest względna wobec katalogu roboczego, tak jak wartość
     domyślna. Katalog pobrań w innym miejscu chronią tylko etapy, które
     mają pole `downloads_dir`.
-  - Prototyp (2026-12-24, razem z usunięciem opcji): Ruff,
-    `mypy --strict src tests`, `lint-imports` i testy (z trzema nowymi)
-    przeszły, a 182 pliki były identyczne. Bez nowego warunku trzy
-    nowe testy padają.
-- Powiązane: REF-351 (`UnifiedScanResult.run` woła `merge`), REF-320
-  (`build_word_relations` woła `write_deferred`), SRC-13 (reszta kodu
-  WFN). Zadanie wykonane później ma uwzględnić wcześniejsze.
-- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 556 testów przeszły (o
-  jeden mniej przez usunięty test). Dla danych testowych i czterech
-  procesów 182 pliki TSV, Parquet i logów z etapów 00b–04 były
-  identyczne. Po wyrejestrowaniu pakietu etap 02 przechodzi bez
-  kolejki WFN (sprawdzone na wersji przed usunięciem ścieżek).
-  Po usunięciu opcji pobrań te same bramki i 556 testów przeszły,
-  a 182 pliki pozostały identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_polish_wfn.py`,
-  `test_source_registry.py` i `test_golden.py`.
+  `uv run pytest -q`.
 
 ### REF-358 — eksport 00a jako metody `Tables` i `ExportedJob`
 
@@ -2886,180 +1628,6 @@ Polecenia użytkownika 2026-12-24 dla modułów `pipeline/raw_sources/`:
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_raw_sources.py`
   i `tests/source_modules/`.
-
-### REF-359 — `relation_partition`: podział par bez wiedzy o źródłach
-
-Polecenie użytkownika 2026-12-24:
-`relation_partition/partitioned_relations.py` nie powinien zależeć od
-źródeł. Dziś woła `resolve_source_conflicts` z nazwami NKJP1M,
-PoliMorf i SGJP, ma pola
-`removed_nkjp_conflicts` i `deferred_polimorf_conflicts` oraz opis
-reguły NKJP1M.
-
-- [ ] Dodać `relation_partition/hooks.py`:
-  - `ConflictRule(order, source, yields_to, name, removed_because)`
-    i rejestr `CONFLICT_RULES`: para tylko ze źródła `source` przegrywa,
-    gdy słowo ma parę ze źródła z maski `yields_to`.
-- [ ] Zarejestrować reguły w pakietach źródeł:
-  - `nkjp1m`: `order=1`, ustępuje źródłom z `Capability.DICTIONARY`,
-    z `removed_because`, czyli trafia do logu usuniętych,
-  - `polimorf`: `order=2`, ustępuje SGJP, bez `removed_because`, czyli
-    trafia do kolejki.
-- [ ] `resolve_source_conflicts` ma stosować reguły z rejestru.
-  Usunąć `NON_DICT_SOURCES`; zastępuje je `Capability.DICTIONARY`.
-- [ ] W `PartitionedRelations` zastąpić oba pola przez
-  `removed_conflicts` (lista `RemovedRule`) i `deferred_conflicts`
-  (słownik według nazwy reguły).
-- `order` jest jawny, żeby kolejność reguł nie zależała od kolejności
-  importu pakietów.
-- Bez pakietu `nkjp1m` nie ma logu `nkjp1m_only_conflict` (dziś byłby
-  pusty).
-- `writer.py` czyta
-  `deferred_conflicts.get("polimorf_only_conflict", {})`. Ta nazwa
-  oraz PoliMorf w `relation_tables/`, `WordRelationsResult`, CLI
-  i opcji próbkowania zostają do SRC-12.
-- Testy: `test_base_lemmas_and_relations.py` czyta nowe pola.
-- Po wykonaniu poprawić `agents/wiki/moduly-zrodel.md`.
-- Powiązane: REF-312 (`group_pairs_by_word` → `PairsByWord`), SRC-09,
-  SRC-12, SRC-19. Zadanie wykonane później ma uwzględnić wcześniejsze.
-- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
-  a 182 pliki z etapów 00b–04 były identyczne. Na 339 401 parach
-  z obecnych wyników etapu 02, także z losowo przemieszanymi maskami,
-  wynik podziału był identyczny, razem z kolejnością. Czas (najlepszy
-  z trzech): 1,10 → 1,07 s na parach prawdziwych i 0,92 → 1,00 s na
-  przemieszanych.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
-  `test_core.py` i `test_golden.py`.
-
-### REF-360 — `relation_partition`: funkcje jako metody klas wyników
-
-Polecenie użytkownika 2026-12-24. Po REF-359.
-
-- [ ] Zamienić funkcje z `relation_partition/functions.py`:
-
-  | Funkcja | Metoda |
-  | --- | --- |
-  | `resolve_source_conflicts` | `SourceConflictResolution.resolve` |
-  | `partition_derivations` | `DerivationPartition.build` |
-  | `resolve_participle_gerund_chains` | `ParticipleChainResolution.resolve` |
-  | `split_contemporary_infl` | `ContemporaryInflSplit.split` |
-  | `split_by_lemma_count` | `LemmaCountSplit.split` |
-  | `promote_multi_lemma_infl` | `MultiLemmaPromotion.promote` |
-  | `split_proper_names` | `ProperNameSplit.split` |
-
-- [ ] Usunąć trzy delegacje do istniejących metod:
-  `resolve_qualified_multi_lemma` (`QualifiedSplit.resolve`),
-  `partition_word_relations` (`PartitionedRelations.build`)
-  i `collect_related_words` (`PartitionedRelations.related_words`).
-  Testy w `test_core.py` i `test_base_lemmas_and_relations.py` mają
-  wołać `PartitionedRelations.build`.
-- [ ] Każdą klasę z metodą przenieść z `named_tuples.py` do własnego
-  modułu, jak `QualifiedSplit`; w `named_tuples.py` zostają
-  `DeferredRow` i `DerivMeta`. Bez tego `named_tuples.py`
-  i `functions.py` importowałyby się nawzajem.
-- [ ] Usunąć lokalny import w `PartitionedRelations.build` razem z jego
-  `noqa: PLC0415` (REF-236); cykl znika.
-- [ ] W `functions.py` zostają funkcje pomocnicze (morfemy, części
-  mowy, maski `meta`, `participle_shortcuts_for_word`); polecenie ich
-  nie obejmuje.
-- Ciała funkcji przenieść bez zmian, z zachowaniem kolejności par.
-- Powiązane: REF-312 (wywołania `group_pairs_by_word` trafiają do
-  `SourceConflictResolution.resolve`
-  i `ParticipleChainResolution.resolve`), REF-351
-  (`partition_removed_rules`).
-- Prototyp REF-359 i REF-360 razem (kopia repozytorium, 2026-12-24):
-  Ruff, `mypy --strict src tests`, `lint-imports` i 557 testów
-  przeszły, 182 pliki z etapów 00b–04 były identyczne, a podział
-  339 401 par (prawdziwych i z przemieszanymi maskami) identyczny,
-  razem z kolejnością. `functions.py` skrócił
-  się z 587 do 267 linii.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
-  `test_core.py` i `test_golden.py`.
-
-### REF-361 — `relation_tables`: klasa `Derivations` i `TsvSampling`
-
-Polecenie użytkownika 2026-12-24 dotyczące
-`pipeline/relation_tables/functions.py`: `write_derivations_table` jako
-metoda `Derivations`, `pair_sampling` jako metoda `TsvSampling`.
-
-- [ ] `Derivations` to dziś alias słownika w `pipeline/types.py`.
-  Zamienić go na klasę `Derivations(dict[...])` w
-  `relation_partition/derivations.py`, obok `DerivMeta`. Moduł
-  w `pipeline/` tworzyłby cykl importów.
-- [ ] `write_derivations_table` przenieść do metody
-  `Derivations.write(output_dir, sampling)`; przyjmuje gotowe
-  `TsvSampling` zamiast `modulus` i `public_sources`.
-- [ ] Tworzyć `Derivations()` zamiast `{}` w
-  `load_morphynet_derivations` i podziale pochodnych.
-- [ ] Usunąć `pair_sampling`: woła tylko `TsvSampling(public_sources,
-  modulus)`, więc tą metodą jest już konstruktor. W `writer.py` wołać
-  go bezpośrednio. Docstring funkcji („by its word and lemma”) był
-  błędny: `key_columns` ma wartość 1.
-- [ ] Usunąć obie nazwy z `relation_tables/__init__.py`, a w testach
-  (`test_base_lemmas_and_relations.py`, `test_polish_wfn.py`) budować
-  `Derivations`.
-- [ ] Usunąć `write_linguistic_queues`, `write_deferred_queues`
-  i `write_active_tables` z `relation_tables/functions.py` i ich
-  eksporty (decyzja użytkownika 2026-12-24). Nikt ich nie woła;
-  delegują do `RelationTablesWriter`, a każda ma lokalny import
-  z `noqa: PLC0415`. Po usunięciu zbędne są też importy typów, których
-  używały.
-- `write_ambiguous_table` i `format_deriv_meta` zostają funkcjami;
-  polecenie ich nie obejmuje.
-- Niezależne od REF-359 i REF-360, ale zmienia te same miejsca
-  w podziale pochodnych. REF-357 (scalanie WFN) zmienia ten sam obiekt
-  w miejscu i nie może go kopiować.
-- Prototyp (kopia repozytorium z REF-359 i REF-360, 2026-12-24): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
-  a 182 pliki z etapów 00b–04 były identyczne. Po usunięciu trzech
-  funkcji `write_*` te same bramki i testy przeszły.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
-  `test_polish_wfn.py` i `test_golden.py`.
-
-### REF-362 — `relations`: funkcje jako metody `Entry` i `Relations`
-
-Polecenie użytkownika 2026-12-24 dotyczące
-`pipeline/relations/functions.py`.
-
-- [ ] Przenieść do `Entry` (`readers/base/entry.py`):
-
-  | Funkcja | Metoda |
-  | --- | --- |
-  | `analysis_relations(entry, word)` | `Entry.analysis_relations(word)` |
-  | `entry_relations` | `Entry.relation_keys()` |
-  | `entry_details` | `Entry.relation_details()` |
-
-  Nazwa `relations` jest już polem `Entry`.
-- [ ] Przenieść typ `Detail` z `pipeline/types.py` do `core/types.py`,
-  bo `readers` nie może importować `pipeline`. Metody używają
-  `SYMMETRIC_RELATIONS` z `core/constants.py`.
-- [ ] Przenieść `merge_relation_buckets` do `relations/relations.py`
-  jako `Relations.merge_buckets`; `word_relations` ma ją wołać.
-- [ ] Usunąć `build_relations`, `spill_batches` i `spill` oraz ich
-  eksporty i zbędne importy (decyzja użytkownika 2026-12-24, zastępuje
-  `Relations.build`). `build_relations` i `spill` nie mają wywołań od
-  AUD-11 (commit `4a6e70a`), a `spill_batches` woła tylko
-  `build_relations`.
-- [ ] Usunąć alias `rows = read_part_rows`; używać `read_part_rows`.
-- [ ] Zaktualizować eksporty i testy (`test_relations.py`,
-  `test_helpers.py`, `source_modules/test_obserwatorium_uw.py`).
-- Po usunięciu `spill` metody `Entry` wołają już tylko testy; etap 02
-  liczy relacje funkcjami `record_batch_*` na tabelach Arrow.
-- Powiązane: REF-354 dodaje do `Entry` `encode` i `sample_key`.
-- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
-  a 182 pliki z etapów 00b–04 były identyczne.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_relations.py`,
-  `source_modules/test_obserwatorium_uw.py` i `test_golden.py`.
 
 ### REF-363 — `run_manifest` i `runner`: publiczne nazwy
 
@@ -3475,67 +2043,19 @@ Polecenie użytkownika 2026-12-24 (`record_inflection_row` →
   `test_parsed_sources.py`, `test_manual_segmentations.py`
   i `test_golden.py`.
 
-### REF-376 — `words/functions.py`: martwy kod, `MergedWords` i `Removed`
-
-Polecenie użytkownika 2026-12-24.
-`collect_words` → `Words.collect` jest w REF-319.
-
-- [ ] Usunąć funkcje, których produkcja nie wywołuje od czasu odczytu
-  partiami Arrow:
-
-  | Funkcja | Kto ją jeszcze woła |
-  | --- | --- |
-  | `record` | `spill`, testy (`test_words.py`, `test_helpers.py`) |
-  | `record_analyses` | `record` |
-  | `spill` | `merge_sources` |
-  | `merge_sources` | nikt |
-  | `write_removed_tables` | nikt; tylko deleguje |
-  | `words_summary` | nikt |
-  | `word_of` | nikt |
-
-  Polecenie przypisywało `record` i `record_analyses` do `Entry`, a
-  `merge_sources` do `MergedWords`; jako martwe zostają usunięte.
-  Działający odpowiednik (`record_batch`, `record_analysis_items`)
-  czyta kolumny Arrow bez `Entry` i zostaje w `functions.py`.
-- [ ] Testy `record` przestawić na `record_batch`: pomoc
-  `batch_facts(entry, source)` w `test_helpers.py` buduje partię przez
-  `parquet_row` i `arrow_table`.
-- [ ] Zamienić na metody klasowe `MergedWords`:
-  `merge_source_batches` → `from_batches`,
-  `merge_buckets_and_write` → `from_buckets`. Usunąć
-  `MergedWords.build`, które po zmianie tylko wywołuje podany builder.
-- [ ] Alias `Removed` z `pipeline/types.py` zamienić na klasę
-  `Removed(dict[...])` w `words/removed.py` z metodami `empty()`
-  i `write_tables(opts)`. Ta druga przejmuje treść
-  `MergedWords.write_removed_tables`, która znika.
-- Wykonać razem z REF-319: dopóki `collect_words` jest w
-  `functions.py`, `merged_words.py` i `functions.py` importują się
-  nawzajem.
-- `test_base_lemmas_and_relations.py` podmienia `write_table` w
-  `words.functions`; po zmianie podmieniać w `words.merged_words`.
-- Po wcięciu i zmianie nazw skrócić dwa docstringi powyżej 72 znaków.
-- Prototyp całości z REF-319 (kopia repozytorium, 2026-12-24): Ruff,
-  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
-  182 pliki były identyczne.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_words.py`,
-  `test_base_lemmas_and_relations.py` i `test_golden.py`.
-
 ### REF-377 — `pipeline/types.py` bez importów z modułów `pipeline/`
 
 Polecenie użytkownika 2026-12-24.
 
 - [ ] `src/polmorfex/pipeline/types.py` nie może importować niczego
   z `polmorfex.pipeline`, także pod `TYPE_CHECKING`. Dziś importuje
-  `DerivMeta`, `RawSource` i `WordTable` (wszystkie pod
-  `TYPE_CHECKING`). Importy z `core` i `readers` zostają.
-- [ ] Przenieść dwa aliasy, które z nich korzystają, do pakietów, do
-  których należą te typy:
+  `RawSource` i `WordTable` (oba pod `TYPE_CHECKING`; import `DerivMeta`
+  zniknął z etapem 02). Importy z `core` i `readers` zostają.
+- [ ] Przenieść alias, który z nich korzysta, do pakietu, do którego
+  należą te typy:
 
   | Alias | Nowy moduł w `pipeline/` | Użytkownicy |
   | --- | --- | --- |
-  | `Derivations` | `relation_partition/types.py` | `relation_partition`, `relation_tables`, `word_relations`, `polish_wfn` |
   | `Extractor` | `word_extraction/types.py` | `word_extraction/registry.py`, `source_registry` |
 
 - [ ] Zaktualizować importy, bez reeksportu w `types.py`.
@@ -3553,9 +2073,6 @@ Polecenie użytkownika 2026-12-24.
   ```
 
 - Reguła obowiązuje też zadania, które zmieniają typy z `types.py`:
-  - REF-361 zamienia `Derivations` na klasę w
-    `relation_partition/derivations.py`; wykonane wcześniej załatwia tę
-    część, wykonane później zastępuje `relation_partition/types.py`.
   - REF-352 (`Normalized`): alias `Adapter` odwołuje się do tej klasy,
     więc ma przejść razem z nią do `normalized_words/types.py`.
   - REF-342 (`Row`): `RowAdapter`, `SenseRelation` i `Splitter`
@@ -3568,8 +2085,8 @@ Polecenie użytkownika 2026-12-24.
   - REF-369 zmienia nazwę `source_registry/dataclasses.py`.
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
   `mypy --strict src tests`, `lint-imports` (z nowym kontraktem) i 557
-  testów przeszły. Po dodaniu z powrotem importu `DerivMeta` kontrakt
-  zgłasza naruszenie.
+  testów przeszły (przed usunięciem etapów 01–04). Po dodaniu z powrotem
+  importu `DerivMeta` kontrakt zgłasza naruszenie.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
