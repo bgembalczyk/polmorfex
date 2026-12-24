@@ -3862,6 +3862,35 @@ i `ARCHIVE_MEMBER_PARSERS`.
   `test_source_registry.py`, `tests/source_modules/` i `test_golden.py`;
   zawartość rejestrów przed i po ma być taka sama.
 
+### REF-388 — `OJIKM_SLOWNIK_API` do `constants.py`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `OJIKM_SLOWNIK_API` z
+  `source_modules/ojikm_slownik/fetcher.py` do nowego
+  `source_modules/ojikm_slownik/constants.py` (z `__all__`, REF-298)
+  i importować ją w `fetcher.py`. Wartość bez zmian.
+- Powiązane: REF-387 (`registrations.py` w tym samym pakiecie), SRC-22.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
+
+### REF-389 — `WFN_RAW_COLUMNS` do `constants.py`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `WFN_RAW_COLUMNS` z
+  `source_modules/polish_wfn/raw_export.py` do
+  `source_modules/polish_wfn/constants.py` (z `__all__`, REF-298)
+  i importować ją w `raw_export.py`. Wartość i kolejność kolumn bez
+  zmian.
+- Powiązane: REF-357 przenosi do tego samego `constants.py` stałe `WFN_*`
+  z `pipeline/polish_wfn/`. Jeśli plik już istnieje, dopisać do niego.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `source_modules/test_polish_wfn.py`
+  i `test_raw_sources.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
