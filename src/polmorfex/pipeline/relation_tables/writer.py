@@ -117,8 +117,8 @@ class RelationTablesWriter:
             "per_source": per_source(forms.values()),
         }
 
+    @staticmethod
     def queued_inflections(
-        self,
         queue_dir: Path,
         name: str,
         description: str,
@@ -145,8 +145,8 @@ class RelationTablesWriter:
             "per_source": per_source(pairs.values()),
         }
 
+    @staticmethod
     def conflict_file(
-        self,
         queue_dir: Path,
         name: str,
         description: str,

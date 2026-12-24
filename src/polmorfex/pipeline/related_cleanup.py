@@ -281,7 +281,8 @@ class RelatedMerger:
         """Return whether normalized ``related`` merging applies."""
         return self._active
 
-    def _row_sense_index(self, cells: Mapping[str, str]) -> str:
+    @staticmethod
+    def _row_sense_index(cells: Mapping[str, str]) -> str:
         """Return decoded ``senses.sense_index`` scalar."""
         raw = cells.get("senses.sense_index", "")
         if not raw or raw == "null":

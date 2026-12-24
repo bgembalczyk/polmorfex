@@ -593,8 +593,9 @@ class TableWriters:
             return ccpl_deferral_hit(processed, ccpl_context)
         return "", ()
 
+    @staticmethod
     def _split_deferral(
-        self, processed: dict[str, str], split: TableSplit
+        processed: dict[str, str], split: TableSplit
     ) -> tuple[str, tuple[str, ...]]:
         """Check split-level constants, deferred values, and columns."""
         if bad_const := non_constant_hits(
@@ -1460,9 +1461,8 @@ class TableWriters:
             self.dedup_affected[key] = self.dedup_affected.get(key, 0) + 1
         return updated
 
-    def _dict_key(
-        self, part: str, spec: DictionaryColumnSpec
-    ) -> tuple[str, str]:
+    @staticmethod
+    def _dict_key(part: str, spec: DictionaryColumnSpec) -> tuple[str, str]:
         """Return writer/ID map key for ``spec`` in ``part``."""
         if spec.share_with_splits:
             return ("", spec.column)
