@@ -42,8 +42,8 @@ def test_kaikki_preserves_affixes_with_forms_and_metadata() -> None:
     assert entry.form == ""
     assert entry.pos == "suffix"
     assert entry.affix == "owy:suffix"
-    assert entry.affix_info is not None
     affix_info = entry.affix_info
+    assert affix_info is not None
     assert affix_info.name == "-owy"
     assert affix_info.kind == "suffix"
     assert affix_info.variants == ("-ewy",)

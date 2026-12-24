@@ -44,9 +44,10 @@ def test_nkjp_token_keeps_its_levels_place_and_spacing() -> None:
     (analysis,) = entry.analyses
     assert (analysis.pos, analysis.coarse_pos) == ("subst", "N")
     assert analysis.tag == "subst:pl:acc:n:pt"
-    assert entry.context is not None
-    assert (entry.context.sentence, entry.context.position) == (7, 2)
-    assert entry.context.no_space_before is True
+    context = entry.context
+    assert context is not None
+    assert (context.sentence, context.position) == (7, 2)
+    assert context.no_space_before is True
 
 
 def test_ccpl_token_keeps_every_analysis_with_its_tag() -> None:
