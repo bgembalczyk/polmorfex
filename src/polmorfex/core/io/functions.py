@@ -14,7 +14,6 @@ from polmorfex.core.io.constants import SAMPLE_PREFIX
 from polmorfex.core.io.types import YAML_DUMPER, YamlValue
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
-    ALL_SOURCES,
     LEMMA_SOURCES,
     mask_from_csv,
 )
@@ -270,20 +269,3 @@ def open_tsv(
     )
     handle.write("\t".join(columns) + "\n")
     return handle
-
-
-def source_columns(
-    columns: Sequence[str],
-) -> tuple[tuple[int, ...], tuple[tuple[int, int], ...]]:
-    """Return CSV source indices and flag ``(index, bit)`` pairs."""
-    csv = tuple(
-        i
-        for i, col in enumerate(columns)
-        if col == "sources" or col.endswith("_sources")
-    )
-    flags = tuple(
-        (columns.index(source.column), int(source))
-        for source in ALL_SOURCES
-        if source.column in columns
-    )
-    return csv, flags

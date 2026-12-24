@@ -32,7 +32,6 @@ from polmorfex.core.io.functions import (
     read_tsv_columns_arrow,
     read_tsv_header,
     sample_path_of,
-    source_columns,
     str_column,
     thinning_hash,
     write_summary_yaml,
@@ -42,6 +41,7 @@ from polmorfex.core.io.json_text import json_text
 from polmorfex.core.io.sampled_tsv_writer import (
     SampledTsvWriter,
 )
+from polmorfex.core.io.source_columns import SourceColumns
 from polmorfex.core.io.table_writers import write_tsv_summary
 from polmorfex.core.io.tsv_sampling import (
     TsvSampling,
@@ -53,6 +53,7 @@ __all__ = [
     "SAMPLE_PREFIX",
     "ArrowTsvOptions",
     "SampledTsvWriter",
+    "SourceColumns",
     "TsvSampling",
     "arrow_tsv_options",
     "atomic_stage",
@@ -75,7 +76,6 @@ __all__ = [
     "read_tsv_columns_arrow",
     "read_tsv_header",
     "sample_path_of",
-    "source_columns",
     "str_column",
     "thinning_hash",
     "unescape",

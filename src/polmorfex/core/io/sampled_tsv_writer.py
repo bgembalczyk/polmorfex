@@ -4,8 +4,9 @@ from typing import TYPE_CHECKING, override
 
 from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.io.constants import PROJECT_SOURCE
-from polmorfex.core.io.functions import source_columns, thinning_hash
+from polmorfex.core.io.functions import thinning_hash
 from polmorfex.core.io.sampled_line_writer import SampledLineWriter
+from polmorfex.core.io.source_columns import SourceColumns
 from polmorfex.core.source_flags import format_sources, mask_from_csv
 
 if TYPE_CHECKING:
@@ -38,14 +39,16 @@ class SampledTsvWriter(SampledLineWriter):
     ) -> None:
         """Open both TSVs and set their columns."""
         self.key_columns = 1
-        csv, flags = source_columns(columns)
-        self._csv = csv
-        self._flags = flags
+        sources = SourceColumns.of(columns)
+        self._csv = sources.csv_indices
+        self._flags = sources.flags
         self._public = public_sources
         self.constants = False
         self._compact = tuple(columns.index(col) for col in compact)
         sample_columns = list(compact or columns)
-        has_provenance = bool(csv or flags) or "dataset" in columns
+        has_provenance = (
+            bool(sources.csv_indices or sources.flags) or "dataset" in columns
+        )
         if compact or not has_provenance:
             sample_columns.append("sources")
         super().__init__(stack, paths, columns, sample_columns)

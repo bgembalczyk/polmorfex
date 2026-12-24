@@ -688,11 +688,17 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-296 — klasa `SourceColumns` jako wynik `source_columns`
 
-- [ ] Zastąpić wynik `source_columns` w
+- [x] Zastąpić wynik `source_columns` w
   `src/polmorfex/core/io/functions.py`, obecnie
   `tuple[tuple[int, ...], tuple[tuple[int, int], ...]]`, klasą danych
   `SourceColumns` (`frozen=True, slots=True`) w nowym module
   `core/io/source_columns.py`. Decyzja użytkownika 2026-12-23.
+
+  Wykonano 2026-12-24: nowa klasa `SourceColumns` z fabryką `of`
+  (pary flag jako `NamedTuple` `SourceFlagColumn(column_index, bit)`);
+  funkcja `source_columns` usunięta z `functions.py`, zaktualizowano
+  `SampledTsvWriter` i eksporty `core/io`. Bramki (ruff, mypy
+  --strict, pytest — 402 testy) przeszły.
 - Pola: `csv_indices: tuple[int, ...]` oraz `flags` jako krotka
   nazwanych par (indeks kolumny, bit źródła). Funkcję `source_columns`
   zamienić na fabrykę klasy (np. `SourceColumns.of(columns)`).
