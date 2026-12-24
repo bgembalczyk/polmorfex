@@ -3997,6 +3997,145 @@ Polecenie użytkownika 2026-12-24.
 - Weryfikacja: `uv run pytest -q` (ta sama liczba testów przed i po);
   `grep -rn "test_word_readers" tests` nic nie zwraca.
 
+### REF-395 — rozdzielić `tests/test_singleton_lists.py`
+
+Polecenie użytkownika 2026-12-24.
+
+Plik ma 6459 linii i 56 testów. Tylko kilka
+testuje sam `pipeline/singleton_lists`; reszta sprawdza etap 00b
+konkretnych źródeł, więc trafia obok ich testów.
+
+- [ ] Rozłożyć testy na poniższe pliki (liczby linii bez importów). Ciał
+  testów i nazw nie zmieniać; każdy nowy plik dostaje docstring modułu
+  i tylko potrzebne importy.
+
+| Plik w `tests/` | Testów | Ok. linii |
+| --- | ---: | ---: |
+| `test_singleton_lists.py` | 8 | 100 |
+| `test_singleton_lists_sources.py` | 3 | 460 |
+| `source_modules/test_ccpl_stage00b.py` | 3 | 210 |
+| `source_modules/test_unisegments_metamorphosis_stage00b.py` | 1 | 150 |
+| `source_modules/test_plwordnet_stage00b.py` | 1 | 130 |
+| `source_modules/test_wiktionary_affixes_stage00b.py` | 1 | 130 |
+| `source_modules/test_obserwatorium_uw_stage00b.py` | 6 | 640 |
+| `source_modules/test_kaikki_plwiktionary_forms.py` | 7 | 790 |
+| `source_modules/test_kaikki_plwiktionary_rounds.py` | 4 | 460 |
+| `source_modules/test_kaikki_enwiktionary_deferral.py` | 6 | 870 |
+| `source_modules/test_kaikki_enwiktionary_forms.py` | 6 | 700 |
+| `source_modules/test_kaikki_enwiktionary_etymology.py` | 5 | 740 |
+| `source_modules/test_kaikki_enwiktionary_inflection.py` | 5 | 840 |
+
+- [ ] Funkcję pomocniczą `make_sense` przenieść do
+  `test_kaikki_enwiktionary_etymology.py` (korzystają z niej tylko dwa
+  testy z tej grupy).
+- Istniejących plików w `tests/source_modules/` nie rozbudowywać; nowe
+  testy mają osobne pliki, żeby żaden nie urósł ponownie.
+- Powiązane: zadania SRC (testy źródeł idą razem z pakietem źródła).
+  Inne zadania wymieniają `test_singleton_lists.py` w zakresie zmian lub
+  weryfikacji — po podziale szukać testów po nazwie. Zadanie wykonane
+  później ma uwzględnić wcześniejsze.
+- Weryfikacja: nazwy testów z `uv run pytest --collect-only -q` są przed
+  i po te same (porównać bez ścieżek plików), `uv run pytest -q`,
+  `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`.
+
+Przydział testów:
+
+`test_singleton_lists.py`:
+
+- `test_list_column_stats_strict_one_percent_threshold`
+- `test_unwrap_and_rewrap_cell_preserves_types`
+- `test_unwrap_and_rewrap_cell_nested_depth`
+- `test_unwrap_cell_flags_multi_element_and_rejects_non_list`
+- `test_unwrap_row_preserves_all_original_columns_when_deferred`
+- `test_cell_has_non_null_and_sparse_hits`
+- `test_collapse_and_expand_uniform_lists`
+- `test_fill_json_shape_preserves_nesting_and_nulls`
+
+`test_singleton_lists_sources.py`:
+
+- `test_stage00b_nested_objects_roundtrip_all_sources`
+- `test_stage00b_sparse_deferral_for_uw_and_plwordnet`
+- `test_stage00b_unwraps_new_singleton_lists_and_defers_multi`
+
+`source_modules/test_ccpl_stage00b.py`:
+
+- `test_ccpl_build_token_accepts_unwrapped_lex_cells`
+- `test_stage00b_ccpl_unwraps_and_defers_multi_lex`
+- `test_stage00b_ccpl_defers_merged_tokens`
+
+`source_modules/test_unisegments_metamorphosis_stage00b.py`:
+
+- `test_stage00b_unisegments_defers_and_drops_sparse_ud_feats`
+
+`source_modules/test_plwordnet_stage00b.py`:
+
+- `test_stage00b_plwordnet_stage4_constants_id_and_strip`
+
+`source_modules/test_wiktionary_affixes_stage00b.py`:
+
+- `test_stage00b_wiktionary_affixes_cleanup_and_split`
+
+`source_modules/test_obserwatorium_uw_stage00b.py`:
+
+- `test_stage00b_uw_defers_sparse_and_missing_required`
+- `test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset`
+- `test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields`
+- `test_stage00b_uw_splits_html_into_companion_table`
+- `test_stage00b_uw_normalizes_tags_label_dictionary`
+- `test_stage00b_uw_redirects_and_noise_cleanup`
+
+`source_modules/test_kaikki_plwiktionary_forms.py`:
+
+- `test_stage00b_sparse_deferral_for_kaikki_pl`
+- `test_stage00b_kaikki_pl_drops_redundant_columns_losslessly`
+- `test_stage00b_kaikki_pl_unwraps_senses_and_glosses`
+- `test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index`
+- `test_stage00b_kaikki_pl_deduplicates_forms_and_related`
+- `test_stage00b_kaikki_pl_strips_technical_categories`
+- `test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary`
+
+`source_modules/test_kaikki_plwiktionary_rounds.py`:
+
+- `test_stage00b_kaikki_pl_stage1_round_trip`
+- `test_stage00b_kaikki_pl_stage2_round_trip`
+- `test_stage00b_kaikki_pl_stage3_related_round_trip`
+- `test_stage00b_kaikki_pl_stage4_round_trip`
+
+`source_modules/test_kaikki_enwiktionary_deferral.py`:
+
+- `test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred`
+- `test_stage00b_sparse_deferral_for_kaikki`
+- `test_stage00b_kaikki_en_defers_missing_required_columns`
+- `test_stage00b_kaikki_en_unwraps_singleton_senses`
+- `test_stage00b_kaikki_en_splits_inflected_forms`
+- `test_stage00b_kaikki_en_declinable_forms_deferral`
+
+`source_modules/test_kaikki_enwiktionary_forms.py`:
+
+- `test_stage00b_kaikki_en_collapses_uniform_forms_source`
+- `test_split_deferred_forms_handles_headers_and_roundtrips`
+- `test_stage00b_kaikki_en_defers_error_forms_to_separate_table`
+- `test_stage00b_kaikki_en_normalizes_forms_tags_dictionary`
+- `test_stage00b_kaikki_en_stage3_categories_and_forms_source`
+- `test_stage00b_kaikki_en_stage5_declinable_forms_split`
+
+`source_modules/test_kaikki_enwiktionary_etymology.py`:
+
+- `test_stage00b_kaikki_en_strips_admin_categories`
+- `test_stage00b_kaikki_en_filters_and_deduplicates_etymology`
+- `test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes`
+- `test_stage00b_kaikki_en_stage4_etymology_nodes_and_links`
+- `test_stage00b_kaikki_en_defers_etymology_node_modifiers`
+
+`source_modules/test_kaikki_enwiktionary_inflection.py`:
+
+- `test_stage00b_kaikki_en_extracts_form_table_headers`
+- `test_stage00b_kaikki_en_self_links_and_inflected_categories`
+- `test_stage00b_kaikki_en_normalizes_inflected_forms_schema`
+- `test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup`
+- `test_stage00b_kaikki_en_splits_inflection_template_name`
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
