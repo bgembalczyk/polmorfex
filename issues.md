@@ -715,7 +715,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-297 — klasa jako wynik dekoratora `atomic_stage`
 
-- [ ] Zastąpić domknięcia `decorate` i `run` w `atomic_stage`
+- [x] Zastąpić domknięcia `decorate` i `run` w `atomic_stage`
   (`src/polmorfex/core/io/decorators.py`) klasami, tak aby funkcja nie
   zwracała już
   `Callable[[Callable[[O | None], R]], Callable[[O | None], R]]`.
@@ -769,6 +769,14 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_run_pipeline.py`, `test_stage_boundaries.py` i `test_golden.py`.
+- Wykonanie (REF-297b, 2026-12-24): dodano `tests/test_decorators.py`
+  (wywołania bez opcji, z `None`, pozycyjnie i `options=...`;
+  `__name__`/`__doc__` przez `vars(stage)`; wariant `preserve`);
+  pickle: punkty wejścia etapów nie trafiają do `ProcessPoolExecutor`
+  (`parallel_map` w `core/parallel.py` dostaje wyłącznie
+  `partial(export/...)` wewnątrz buildów), więc nie dodano `__reduce__`
+  i nie zmieniano kodu; bramki zielone: ruff check/format,
+  mypy --strict, pytest.
 
 ### REF-298 — dodać `__all__` do modułów `constants.py` i `core/paths.py`
 
