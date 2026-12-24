@@ -87,7 +87,7 @@ ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = (
 _MERGE_ARG2 = 2
 _MERGE_ARG3 = 3
 
-_LANG_PREFIX_RE = re.compile(r"^([A-Za-z][A-Za-z0-9-]*):(.+)$")
+_LANG_PREFIX_RE = re.compile(r"^(?P<lang>[A-Za-z][A-Za-z0-9-]*):(?P<rest>.+)$")
 _HTML_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s+[^>]*)?>")
 _KNOWN_MOD_RE = re.compile(r"<(?:id|alt|t|ety):|<unc>")
 _RAW_OBJ_RE = re.compile(r"<(?:TEMPLATE|LINK|URL)\(")
@@ -318,7 +318,7 @@ def _parse_head(head: str) -> tuple[str, str, str]:
         return head[1:].strip(), "", ""
     match = _LANG_PREFIX_RE.match(head)
     if match:
-        return "", match.group(1), match.group(2).strip()
+        return "", match.group("lang"), match.group("rest").strip()
     return "", "", head
 
 

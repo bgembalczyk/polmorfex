@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.pipeline.ccpl_cleanup import (
+    _CTAG_RE,
+    _REPEATED_RE,
     CcplTokenContext,
     ccpl_deferral_hit,
     ccpl_sentence_contexts,
@@ -445,3 +447,14 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
         for ln in w_lines
     ]
     assert [r["word"] for r in w_rows] == ["m", "mi", "byłem"]
+
+
+def test_cleanup_regex_groups_keep_results() -> None:
+    """Match/sub results of the regexes stay unchanged."""
+    assert _CTAG_RE.match("abc") is not None
+    assert _CTAG_RE.match("abc:sub") is not None
+    assert _CTAG_RE.match("Abc") is None
+    assert _REPEATED_RE.search("aaa") is not None
+    assert _REPEATED_RE.search("zaaaaz") is not None
+    assert _REPEATED_RE.search("aab") is None
+    assert _REPEATED_RE.sub(r"[\1]", "zaaaaz") == "z[a]z"

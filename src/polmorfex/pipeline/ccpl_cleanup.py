@@ -28,9 +28,9 @@ if TYPE_CHECKING:
 CCPL_SOURCE = "ccpl"
 
 _BAD_UNICODE_CATEGORIES = frozenset({"Cf", "Cc", "Cs", "Co", "Mn", "Mc", "Me"})
-_CTAG_RE = re.compile(r"^[a-z0-9]+(:|$)")
+_CTAG_RE = re.compile(r"^[a-z0-9]+(?::|$)")
 _EMOTICON_RE = re.compile(r"x+d+|d+x+")
-_REPEATED_RE = re.compile(r"([a-ząćęłńóśźż])\1{2,}")
+_REPEATED_RE = re.compile(r"(?P<znak>[a-ząćęłńóśźż])(?P=znak){2,}")
 _CAMELCASE_RE = re.compile(r"[a-ząćęłńóśźż][A-ZĄĆĘŁŃÓŚŹŻ]")
 _PAST_ENDINGS_RE = re.compile(
     r"(?:ałem|ałam|iłem|iłam|yłem|yłam|ełem|ełam|"

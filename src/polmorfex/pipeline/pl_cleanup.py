@@ -35,9 +35,9 @@ QUALIFIER_TAGS: dict[str, str] = {
     "rzad.": "rare",
     "daw.": "archaic",
 }
-_QUAL_PREFIX_RE = re.compile(r"^(przest|rzad|daw)\.\s+(.+)$")
+_QUAL_PREFIX_RE = re.compile(r"^(?P<qual>przest|rzad|daw)\.\s+(?P<rest>.+)$")
 _SAFE_SLASH_RE = re.compile(
-    r"^(\S+)(?:\s+/\s+(?:(?:przest|rzad|daw)\.\s+)?\S+)+$"
+    r"^(?:\S+)(?:\s+/\s+(?:(?:przest|rzad|daw)\.\s+)?\S+)+$"
 )
 _MIN_SPLIT_PARTS = 2
 
@@ -87,8 +87,8 @@ def _strip_qualifier(text: str) -> tuple[str, str]:
     match = _QUAL_PREFIX_RE.match(text)
     if match is None:
         return text, ""
-    qual = f"{match.group(1)}."
-    return match.group(2).strip(), QUALIFIER_TAGS[qual]
+    qual = f"{match.group('qual')}."
+    return match.group("rest").strip(), QUALIFIER_TAGS[qual]
 
 
 def _split_form_value(
