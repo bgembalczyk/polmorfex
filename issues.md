@@ -4256,6 +4256,22 @@ Polecenie użytkownika 2026-12-24.
 - Weryfikacja: `uv run pytest -q` (ta sama liczba testów),
   `uv run ruff check src tests`, `uv run mypy --strict src tests`.
 
+### REF-400 — `_tok` z `test_ccpl_cleanup.py` do `tests/helpers/`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `_tok` z `tests/test_ccpl_cleanup.py` do
+  `tests/helpers/ccpl.py` pod nazwą `ccpl_token_row`, dodać do `__all__`
+  i zaktualizować wszystkie wywołania w teście. Ciała nie zmieniać.
+- Nie nazywać go `tok`: w pomocnikach jest już `tok` (dziś
+  w `test_helpers.py`), który zwraca XML tokenu.
+- `import json` w teście zostaje tylko, jeśli coś innego go używa.
+- Powiązane: REF-397 (moduł `ccpl.py`; jeśli jeszcze nie istnieje, to
+  zadanie go tworzy), REF-380 (zmienia import w tym samym teście).
+- Weryfikacja: `uv run pytest -q` (ta sama liczba testów),
+  `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
