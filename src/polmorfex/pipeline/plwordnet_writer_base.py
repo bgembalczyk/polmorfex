@@ -63,10 +63,12 @@ class PlWordNetWriterBase:
         key: str,
     ) -> None:
         """Open the relations file on demand and stream its rows."""
-        if self.rel_writer is None:
-            self.rel_writer = open_sampled_tsv(
+        rel_writer = self.rel_writer
+        if rel_writer is None:
+            rel_writer = open_sampled_tsv(
                 stack, self.directory / self.rel_table, self.rel_columns
             )
+            self.rel_writer = rel_writer
         for rel_type, target, dc_type in relations:
             if dc_type:
                 self._seen_types.add(dc_type)
@@ -76,7 +78,7 @@ class PlWordNetWriterBase:
                 escape(target),
                 escape(dc_type),
             )
-            self.rel_writer.write_public(
+            rel_writer.write_public(
                 vals,
                 [*vals, PLWN_SOURCE] if self.public else None,
                 sampled=sampled,
@@ -93,13 +95,15 @@ class PlWordNetWriterBase:
         key: str,
     ) -> None:
         """Open the examples file on demand and stream its rows."""
-        if self.ex_writer is None:
-            self.ex_writer = open_sampled_tsv(
+        ex_writer = self.ex_writer
+        if ex_writer is None:
+            ex_writer = open_sampled_tsv(
                 stack, self.directory / self.ex_table, self.ex_columns
             )
+            self.ex_writer = ex_writer
         for text in texts:
             vals = (str(row_num), escape(text))
-            self.ex_writer.write_public(
+            ex_writer.write_public(
                 vals,
                 [*vals, PLWN_SOURCE] if self.public else None,
                 sampled=sampled,
