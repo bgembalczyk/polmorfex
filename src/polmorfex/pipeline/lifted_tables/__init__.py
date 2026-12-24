@@ -18,7 +18,7 @@ become columns named ``column.key``. Two kinds of columns are lifted:
   (``null`` where the group lacks it). The features must come in the
   order of the listed keys, so that the string can be put back.
 
-* a list of labelled objects, such as the fields of an entry of the
+* a list of labeled objects, such as the fields of an entry of the
   Observatory dictionary: ``[{"label": "Wymowa", "text": ..., "html":
   ...}]``. Each listed label gets the columns ``column.label.text`` and
   ``column.label.html``, empty where the entry has no such label. The

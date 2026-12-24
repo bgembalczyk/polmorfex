@@ -191,7 +191,7 @@ def export_wordnet(tables: Tables, path: Path) -> None:
                     raise ValueError(msg)
                 stack[-2].remove(elem)
             elif len(stack) == LEXICON_DEPTH:
-                # The lexicon description (label, licence, citation)
+                # The lexicon description (label, license, citation)
                 # is metadata, so it is not exported.
                 stack[-2].remove(elem)
             stack.pop()

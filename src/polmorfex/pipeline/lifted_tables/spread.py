@@ -58,7 +58,7 @@ def pick(value: object, key: str, depth: int) -> object:
 def check_labelled(
     item: object, labels: tuple[str, ...], seen: set[str]
 ) -> None:
-    """Refuse a labelled object that the columns would not keep."""
+    """Refuse a labeled object that the columns would not keep."""
     if (
         not isinstance(item, dict)
         or not isinstance(item.get("label"), str)
@@ -78,7 +78,7 @@ def spread_labelled(
     skipped: tuple[str, ...],
     row: Row,
 ) -> None:
-    """Spread the labelled objects of a column over its columns.
+    """Spread the labeled objects of a column over its columns.
 
     The ``label.value`` pairs in ``skipped`` are accepted, not kept.
     """

@@ -97,7 +97,7 @@ def join_column(
 
 
 def join_labelled(cells: Row, name: str, labels: Sequence[str]) -> str:
-    """Rebuild the labelled objects, in the order of the labels."""
+    """Rebuild the labeled objects, in the order of the labels."""
     items = []
     for label in labels:
         item: dict[str, Any] = {"label": label}

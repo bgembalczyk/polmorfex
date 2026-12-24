@@ -18,7 +18,7 @@ from polmorfex.source_modules.ban_pl.raw_export import export_ban_pl_archive
 from polmorfex.source_modules.ban_pl.reader import BanPlReader
 
 # Openly licensed, but its manifest forbids committing any of
-# its text: offensive posts, anonymised only partly.
+# its text: offensive posts, anonymized only partly.
 SPECS_BY_ID.register(
     "ban_pl",
     SourceSpec.of("ban_pl", sampled=False),

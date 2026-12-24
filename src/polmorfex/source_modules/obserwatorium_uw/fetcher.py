@@ -57,7 +57,7 @@ class TagIconParser(HTMLParser):
     """Extract ``title`` attributes from ``<img class="tag-icon">``."""
 
     def __init__(self) -> None:
-        """Initialise tag label accumulator."""
+        """Initialize tag label accumulator."""
         super().__init__()
         self.labels: list[str] = []
 
