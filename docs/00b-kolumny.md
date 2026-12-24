@@ -201,7 +201,7 @@ są zachowane.
 | `sources` | tekst | Skąd pochodzi wpis: `en`, `pl` lub `en,pl`. |
 | `dataset` | tekst | `wiktionary_prefixes`. |
 
-### wiktionary_suffixes (`wiktionary_suffixes/records.tsv`, 3 461 wierszy)
+### wiktionary_suffixes (`records.tsv` 445 i `suffix_forms.tsv` 3 016 wierszy)
 
 Przyrostki z tych samych źródeł, z kolumnami jak w przedrostkach (też bez
 `revid_en` i `revid_pl`), ale zamiast `prefix` jest:
@@ -216,6 +216,12 @@ Pozostałe kolumny (`variants`, `meaning_en`, `meaning_pl`,
 mają typ tekst i znaczą to samo co w przedrostkach. Prawie wszystkie
 pola z polskiego Wikisłownika są puste (`-`), bo tylko niewielka część
 wpisów pochodzi z tego źródła.
+
+28 komórek `meaning_en` i `etymology_pl`, z których import z wiki zgubił
+treść szablonów, poprawia jawna tabela w
+`source_modules/wiktionary_suffixes/corrections.py` (źródła: glosy Kaikki).
+W przedrostkach i przyrostkach usuwane są wielokropki z początku
+`meaning_pl` i każdego jego znaczenia; wielokropek po słowie zostaje.
 
 ## Korpusy
 

@@ -241,7 +241,7 @@ tables:
     path: wiktionary_prefixes/sample_entries.tsv
     storage: git
     rows: 976
-    bytes: 204880
+    bytes: 204772
     columns:
     - form
     - affix
@@ -256,7 +256,7 @@ tables:
     path: wiktionary_suffixes/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 17521
+    bytes: 17506
     columns:
     - form
     - affix
