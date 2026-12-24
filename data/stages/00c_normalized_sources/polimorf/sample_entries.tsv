@@ -71,7 +71,6 @@ eksportowałobym	eksportować	cond:sg:n:pri:imperf.perf			0	[["eksportować"], 3
 esmańskościami	esmańskość	subst:pl:inst:f			0	[["esmańskość"], 33130, "subst:pl:inst:f"]	nazwa_pospolita	esmańskościami	esmańskość	polimorf	records	form
 fosforyzowałem	fosforyzować	praet:sg:m1.m2.m3:pri:imperf			0	[["fosforyzować"], 34858, "praet:sg:m1.m2.m3:pri:imperf"]		fosforyzowałem	fosforyzować	polimorf	records	form
 Frańczakami	Frańczak	subst:pl:inst:m1	nazwisko		0	[["Frańczak"], 32870, "subst:pl:inst:m1"]		frańczakami	frańczak	polimorf	records	form
-Frańczakami	Frańczak	subst:pl:inst:m1	nazwisko		0	[["Frańczak"], 32870, "subst:pl:inst:m1"]		frańczakami	frańczak	polimorf	records	form
 fraserowskich	fraserowski	adj:pl:acc:m1:pos			0	[["fraserowski"], 33386, "adj:pl:acc:m1:pos"]		fraserowskich	fraserowski	polimorf	records	form
 fraserowskich	fraserowski	adj:pl:gen:m1.m2.m3.f.n:pos			0	[["fraserowski"], 33386, "adj:pl:gen:m1.m2.m3.f.n:pos"]		fraserowskich	fraserowski	polimorf	records	form
 fraserowskich	fraserowski	adj:pl:loc:m1.m2.m3.f.n:pos			0	[["fraserowski"], 33386, "adj:pl:loc:m1.m2.m3.f.n:pos"]		fraserowskich	fraserowski	polimorf	records	form
@@ -104,7 +103,6 @@ instrumentalizacji	instrumentalizacja	subst:sg:gen:f			0	[["instrumentalizacja"]
 Jaskierscy	Jaskierski	subst:pl:nom.voc:m1	nazwisko		0	[["Jaskierski"], 32870, "subst:pl:nom.voc:m1"]		jaskierscy	jaskierski	polimorf	records	form
 jeżach	jeż	subst:pl:loc:m2		zool.	0	[["jeż"], 33130, "subst:pl:loc:m2"]	nazwa_pospolita	jeżach	jeż	polimorf	records	form
 jeżach	jeż	subst:pl:loc:m3			0	[["jeż"], 33130, "subst:pl:loc:m3"]	nazwa_pospolita	jeżach	jeż	polimorf	records	form
-Jeżach	Jeż	subst:pl:loc:m1	nazwisko		0	[["Jeż"], 32870, "subst:pl:loc:m1"]		jeżach	jeż	polimorf	records	form
 Jeżach	Jeż	subst:pl:loc:m1	nazwisko		0	[["Jeż"], 32870, "subst:pl:loc:m1"]		jeżach	jeż	polimorf	records	form
 Jeżach	Jeże	subst:pl:loc:n:pt	nazwa_geograficzna		0	[["Jeże"], 32870, "subst:pl:loc:n:pt"]		jeżach	jeże	polimorf	records	form
 Jeżach	Jeże	subst:pl:loc:n:pt	nazwa_geograficzna	rzad.	0	[["Jeże"], 16486, "subst:pl:loc:n:pt"]		jeżach	jeże	polimorf	records	form
@@ -143,8 +141,6 @@ Lizińskich	Liziński	subst:pl:gen.acc:m1	nazwisko		0	[["Liziński"], 32870, "su
 Lizińskich	Liziński	subst:pl:loc:m1	nazwisko		0	[["Liziński"], 32870, "subst:pl:loc:m1"]		lizińskich	liziński	polimorf	records	form
 lotnielibyście	lotnieć	cond:pl:m1:sec:imperf		rzad.	0	[["lotnieć"], 18474, "cond:pl:m1:sec:imperf"]		lotnielibyście	lotnieć	polimorf	records	form
 Łobaczewskie	Łobaczewska	subst:pl:nom.acc.voc:f	nazwisko		0	[["Łobaczewska"], 32870, "subst:pl:nom.acc.voc:f"]		łobaczewskie	łobaczewska	polimorf	records	form
-Łobaczewskie	Łobaczewska	subst:pl:nom.acc.voc:f	nazwisko		0	[["Łobaczewska"], 32870, "subst:pl:nom.acc.voc:f"]		łobaczewskie	łobaczewska	polimorf	records	form
-Łobaczewskie	Łobaczewski	depr:pl:nom.acc.voc:m2	nazwisko		0	[["Łobaczewski"], 32806, "depr:pl:nom.acc.voc:m2"]		łobaczewskie	łobaczewski	polimorf	records	form
 Łobaczewskie	Łobaczewski	depr:pl:nom.acc.voc:m2	nazwisko		0	[["Łobaczewski"], 32806, "depr:pl:nom.acc.voc:m2"]		łobaczewskie	łobaczewski	polimorf	records	form
 majtka	majtek	subst:sg:gen.acc:m1		przest.|żegl.	0	[["majtek"], 4458, "subst:sg:gen.acc:m1"]	nazwa_pospolita	majtka	majtek	polimorf	records	form
 Majtka	Majtka	subst:sg:nom:m1	nazwisko		0	[["Majtka"], 32870, "subst:sg:nom:m1"]		majtka	majtka	polimorf	records	form
@@ -181,7 +177,6 @@ nażerając	nażerać	pcon:imperf			0	[["nażerać"], 34858, "pcon:imperf"]		na�
 neotypie	neotyp	subst:sg:loc:m3			0	[["neotyp"], 33130, "subst:sg:loc:m3"]	nazwa_pospolita	neotypie	neotyp	polimorf	records	form
 neotypie	neotyp	subst:sg:voc:m3			0	[["neotyp"], 33130, "subst:sg:voc:m3"]	nazwa_pospolita	neotypie	neotyp	polimorf	records	form
 Nicewiczem	Nicewicz	subst:sg:inst:m1	nazwisko		0	[["Nicewicz"], 32870, "subst:sg:inst:m1"]		nicewiczem	nicewicz	polimorf	records	form
-Nicewiczem	Nicewicz	subst:sg:inst:m1	nazwisko		0	[["Nicewicz"], 32870, "subst:sg:inst:m1"]		nicewiczem	nicewicz	polimorf	records	form
 nieargonowemu	nieargonowy	adj:sg:dat:m1.m2.m3.n:pos			0	[["nieargonowy"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]		nieargonowemu	nieargonowy	polimorf	records	form
 niebimetalowymi	niebimetalowy	adj:pl:inst:m1.m2.m3.f.n:pos			0	[["niebimetalowy"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]		niebimetalowymi	niebimetalowy	polimorf	records	form
 niebistrowościami	niebistrowość	subst:pl:inst:f			0	[["niebistrowość"], 33130, "subst:pl:inst:f"]	nazwa_pospolita	niebistrowościami	niebistrowość	polimorf	records	form
@@ -208,8 +203,6 @@ niekępowościach	niekępowość	subst:pl:loc:f			0	[["niekępowość"], 33130, 
 nielokowskiej	nielokowski	adj:sg:dat:f:pos			0	[["nielokowski"], 33386, "adj:sg:dat:f:pos"]		nielokowskiej	nielokowski	polimorf	records	form
 nielokowskiej	nielokowski	adj:sg:gen:f:pos			0	[["nielokowski"], 33386, "adj:sg:gen:f:pos"]		nielokowskiej	nielokowski	polimorf	records	form
 nielokowskiej	nielokowski	adj:sg:loc:f:pos			0	[["nielokowski"], 33386, "adj:sg:loc:f:pos"]		nielokowskiej	nielokowski	polimorf	records	form
-niełącki	niełącki	adj:sg:acc:m3:pos			0	[["niełącki"], 33386, "adj:sg:acc:m3:pos"]		niełącki	niełącki	polimorf	records	form
-niełącki	niełącki	adj:sg:nom.voc:m1.m2.m3:pos			0	[["niełącki"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]		niełącki	niełącki	polimorf	records	form
 niełącki	niełącki	adj:sg:acc:m3:pos			0	[["niełącki"], 33386, "adj:sg:acc:m3:pos"]		niełącki	niełącki	polimorf	records	form
 niełącki	niełącki	adj:sg:nom.voc:m1.m2.m3:pos			0	[["niełącki"], 33386, "adj:sg:nom.voc:m1.m2.m3:pos"]		niełącki	niełącki	polimorf	records	form
 niełęgowatość	niełęgowatość	subst:sg:acc:f			0	[["niełęgowatość"], 33130, "subst:sg:acc:f"]	nazwa_pospolita	niełęgowatość	niełęgowatość	polimorf	records	form
@@ -251,7 +244,6 @@ niezakładowym	niezakładowy	adj:sg:loc:m1.m2.m3.n:pos			0	[["niezakładowy"], 3
 niezawrotnymi	niezawrotny	adj:pl:inst:m1.m2.m3.f.n:pos			0	[["niezawrotny"], 33386, "adj:pl:inst:m1.m2.m3.f.n:pos"]		niezawrotnymi	niezawrotny	polimorf	records	form
 nitrozowałaś	nitrozować	praet:sg:f:sec:imperf			0	[["nitrozować"], 34858, "praet:sg:f:sec:imperf"]		nitrozowałaś	nitrozować	polimorf	records	form
 nota	nota	subst:sg:nom:f			0	[["nota"], 33130, "subst:sg:nom:f"]	nazwa_pospolita	nota	nota	polimorf	records	form
-Nowaczkami	Nowaczek	subst:pl:inst:m1	nazwisko		0	[["Nowaczek"], 32870, "subst:pl:inst:m1"]		nowaczkami	nowaczek	polimorf	records	form
 Nowaczkami	Nowaczek	subst:pl:inst:m1	nazwisko		0	[["Nowaczek"], 32870, "subst:pl:inst:m1"]		nowaczkami	nowaczek	polimorf	records	form
 nowokorczyniance	nowokorczynianka	subst:sg:dat.loc:f			0	[["nowokorczynianka"], 33130, "subst:sg:dat.loc:f"]	nazwa_pospolita	nowokorczyniance	nowokorczynianka	polimorf	records	form
 obchodowość	obchodowość	subst:sg:acc:f			0	[["obchodowość"], 33130, "subst:sg:acc:f"]	nazwa_pospolita	obchodowość	obchodowość	polimorf	records	form
@@ -338,7 +330,6 @@ Pustułem	Pustuł	subst:sg:inst:m1	nazwisko		0	[["Pustuł"], 32870, "subst:sg:in
 rabiałyśmy	rabiać	praet:pl:m2.m3.f.n:pri:imperf		daw.	0	[["rabiać"], 6186, "praet:pl:m2.m3.f.n:pri:imperf"]		rabiałyśmy	rabiać	polimorf	records	form
 radioźródle	radioźródło	subst:sg:loc:n:ncol			0	[["radioźródło"], 33130, "subst:sg:loc:n:ncol"]	nazwa_pospolita	radioźródle	radioźródło	polimorf	records	form
 radłowianką	radłowianka	subst:sg:inst:f			0	[["radłowianka"], 33130, "subst:sg:inst:f"]	nazwa_pospolita	radłowianką	radłowianka	polimorf	records	form
-radłowianką	radłowianka	subst:sg:inst:f			0	[["radłowianka"], 33130, "subst:sg:inst:f"]	nazwa_pospolita	radłowianką	radłowianka	polimorf	records	form
 radżkocku	radżkocki	adjp:dat			0	[["radżkocki"], 33322, "adjp:dat"]		radżkocku	radżkocki	polimorf	records	form
 randzie	rand	subst:sg:loc:m2		monet.	0	[["rand"], 33130, "subst:sg:loc:m2"]	nazwa_pospolita	randzie	rand	polimorf	records	form
 randzie	rand	subst:sg:voc:m2		monet.	0	[["rand"], 33130, "subst:sg:voc:m2"]	nazwa_pospolita	randzie	rand	polimorf	records	form
@@ -387,7 +378,6 @@ Stenderowie	Stendera	subst:pl:nom.voc:m1	nazwisko		0	[["Stendera"], 32870, "subs
 najstraszliwszemu	straszliwy	adj:sg:dat:m1.m2.m3.n:sup			0	[["straszliwy"], 33386, "adj:sg:dat:m1.m2.m3.n:sup"]		najstraszliwszemu	straszliwy	polimorf	records	form
 strycharskiemu	strycharski	adj:sg:dat:m1.m2.m3.n:pos			0	[["strycharski"], 33386, "adj:sg:dat:m1.m2.m3.n:pos"]		strycharskiemu	strycharski	polimorf	records	form
 Strycharskiemu	Strycharski	subst:sg:dat:m1	nazwisko		0	[["Strycharski"], 32870, "subst:sg:dat:m1"]		strycharskiemu	strycharski	polimorf	records	form
-Strycharskiemu	Strycharski	subst:sg:dat:m1	nazwisko		0	[["Strycharski"], 32870, "subst:sg:dat:m1"]		strycharskiemu	strycharski	polimorf	records	form
 SUDANAIR-ach	SUDANAIR	subst:pl:loc:m3	nazwa_firmy		0	[["SUDANAIR"], 32870, "subst:pl:loc:m3"]		sudanair-ach	sudanair	polimorf	records	form
 sysuni	sysun	subst:pl:nom.voc:m1		daw.	0	[["sysun"], 4458, "subst:pl:nom.voc:m1"]	nazwa_pospolita	sysuni	sysun	polimorf	records	form
 szerokootworowy	szerokootworowy	adj:sg:acc:m3:pos			0	[["szerokootworowy"], 33386, "adj:sg:acc:m3:pos"]		szerokootworowy	szerokootworowy	polimorf	records	form
@@ -429,8 +419,6 @@ wmyślono	wmyślić	imps:perf			0	[["wmyślić"], 34858, "imps:perf"]		wmyślono
 wodniaczkom	wodniaczka	subst:pl:dat:f			0	[["wodniaczka"], 33130, "subst:pl:dat:f"]	nazwa_pospolita	wodniaczkom	wodniaczka	polimorf	records	form
 Wodnickiej	Wodnicka	subst:sg:dat.loc:f	nazwisko		0	[["Wodnicka"], 32870, "subst:sg:dat.loc:f"]		wodnickiej	wodnicka	polimorf	records	form
 Wodnickiej	Wodnicka	subst:sg:gen:f	nazwisko		0	[["Wodnicka"], 32870, "subst:sg:gen:f"]		wodnickiej	wodnicka	polimorf	records	form
-Wodnickiej	Wodnicka	subst:sg:dat.loc:f	nazwisko		0	[["Wodnicka"], 32870, "subst:sg:dat.loc:f"]		wodnickiej	wodnicka	polimorf	records	form
-Wodnickiej	Wodnicka	subst:sg:gen:f	nazwisko		0	[["Wodnicka"], 32870, "subst:sg:gen:f"]		wodnickiej	wodnicka	polimorf	records	form
 woltoamperomierzom	woltoamperomierz	subst:pl:dat:m3		elektr.	0	[["woltoamperomierz"], 33130, "subst:pl:dat:m3"]	nazwa_pospolita	woltoamperomierzom	woltoamperomierz	polimorf	records	form
 woltoamperomierzom	woltoamperomierz	subst:pl:dat:m3		rzad.|elektr.	0	[["woltoamperomierz"], 16746, "subst:pl:dat:m3"]	nazwa_pospolita	woltoamperomierzom	woltoamperomierz	polimorf	records	form
 woltoamperomierzów	woltoamperomierz	subst:pl:gen:m3		rzad.|elektr.	0	[["woltoamperomierz"], 16746, "subst:pl:gen:m3"]	nazwa_pospolita	woltoamperomierzów	woltoamperomierz	polimorf	records	form
@@ -460,7 +448,6 @@ wymarzaniu	wymarzać	ger:sg:dat.loc:n:imperf:aff			0	[["wymarzać"], 34842, "ger
 wyplewianym	wyplewiać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff		reg.	0	[["wyplewiać"], 10266, "ppas:pl:dat:m1.m2.m3.f.n:imperf:aff"]		wyplewianym	wyplewiać	polimorf	records	form
 wyplewianym	wyplewiać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff		reg.	0	[["wyplewiać"], 10266, "ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff"]		wyplewianym	wyplewiać	polimorf	records	form
 wyskarżeniem	wyskarżyć	ger:sg:inst:n:perf:aff			0	[["wyskarżyć"], 34842, "ger:sg:inst:n:perf:aff"]		wyskarżeniem	wyskarżyć	polimorf	records	form
-wysoczan	wysoczanin	subst:pl:gen.acc:m1			0	[["wysoczanin"], 33130, "subst:pl:gen.acc:m1"]	nazwa_pospolita	wysoczan	wysoczanin	polimorf	records	form
 wysoczan	wysoczanin	subst:pl:gen.acc:m1			0	[["wysoczanin"], 33130, "subst:pl:gen.acc:m1"]	nazwa_pospolita	wysoczan	wysoczanin	polimorf	records	form
 Wysoczan	Wysoczany	subst:pl:gen:n:pt	nazwa_geograficzna		0	[["Wysoczany"], 32870, "subst:pl:gen:n:pt"]		wysoczan	wysoczany	polimorf	records	form
 Wysoczan	Wysoczany	subst:pl:gen:n:pt	nazwa_geograficzna	rzad.	0	[["Wysoczany"], 16486, "subst:pl:gen:n:pt"]		wysoczan	wysoczany	polimorf	records	form

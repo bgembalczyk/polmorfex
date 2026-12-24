@@ -62,6 +62,7 @@ from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_SOURCE_COLUMNS,
 )
+from polmorfex.pipeline.row_compaction import RowCompactor
 from polmorfex.pipeline.sense_id import (
     split_id_columns_for,
 )
@@ -223,6 +224,8 @@ def _write_table_rows(
         return
     for key, row in table_rows(raw, table, files, reshaped):
         writers.write(stack, table, path, row, key)
+    if writers.row_compactor is not None:
+        writers.row_compactor.finish()
 
 
 def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
@@ -450,6 +453,7 @@ def export_table(
         dict_writers={},
         dict_ids={},
         mapped_values={},
+        row_compactor=RowCompactor.of(source, active_columns),
         uw_index=(
             uw_index(record.cells for record in raw.records_in(table, files))
             if source == UW_SOURCE

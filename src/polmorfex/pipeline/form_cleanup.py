@@ -98,7 +98,10 @@ FORM_DEFERRAL_RULES: SourceRegistry[FormDeferralRule] = SourceRegistry(
 
 @dataclass(frozen=True, slots=True)
 class DictionaryColumnSpec:
-    """Rule replacing repeated JSON values with dictionary IDs."""
+    """Rule replacing repeated values with dictionary IDs.
+
+    The values are JSON, or plain text if ``json_encoded`` is false.
+    """
 
     column: str
     table_name: str
@@ -111,6 +114,7 @@ class DictionaryColumnSpec:
     implicit_tag: str = ""
     sorted_list: bool = False
     dedup_slot_tags: bool = False
+    json_encoded: bool = True
 
     @property
     def dict_value_column(self) -> str:

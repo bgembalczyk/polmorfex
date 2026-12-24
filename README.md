@@ -113,6 +113,11 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   jeden wiersz z tagiem SGJP, a ich pierwotne tokeny zostają w
   `segments`
   ([`source_modules/ccpl/table/`](src/polmorfex/source_modules/ccpl/table/__init__.py)).
+  Tabele `polimorf` nie mają powtórzonych wierszy ani wierszy `:neg`
+  wynikających z `:aff`; lemat, kategoria i kwalifikator są w
+  `lexemes.tsv`, a tagi w `tags_schemas.tsv`. Pełne wiersze odtwarza
+  odczyt 00b
+  ([`row_compaction.py`](src/polmorfex/pipeline/row_compaction.py)).
   Tabele `kaikki_enwiktionary` i `kaikki_plwiktionary` nie mają list
   relacji `synonyms`, `antonyms`, `hypernyms` i `hyponyms` (ani
   `holonyms`, `meronyms` i kluczy nieczytanych przez 00c); 00c nie

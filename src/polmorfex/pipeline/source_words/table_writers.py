@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import dataclass, field
+from hashlib import blake2b
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
@@ -199,6 +200,10 @@ from polmorfex.pipeline.related_cleanup import (
     collocation_template,
     extract_related_rows,
 )
+from polmorfex.pipeline.row_compaction import (
+    LEXEMES_KEY,
+    ROW_COMPACTION_KEY,
+)
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -288,6 +293,7 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
+    from polmorfex.pipeline.row_compaction import RowCompactor
     from polmorfex.pipeline.types import Row
 
 
@@ -412,7 +418,7 @@ def dictionary_summary(
     val_col = spec.dict_value_column
     entry = writer.summary(root)
     entry["columns"] = [spec.key_column, val_col]
-    entry["json_columns"] = [val_col]
+    entry["json_columns"] = [val_col] if spec.json_encoded else []
     entry["key_column"] = spec.key_column
     entry["value_column"] = val_col
     if spec.element_wise:
@@ -640,7 +646,7 @@ class TableWriters:
     pl_deferred: dict[tuple[str, str], SampledTsvWriter]
     pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
     text_cleanup_stats: dict[str, TextCleanupStats]
-    seen_rows: dict[str, set[tuple[str, ...]]]
+    seen_rows: dict[str, set[bytes]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
@@ -651,6 +657,8 @@ class TableWriters:
         default_factory=dict
     )
     ccpl_context: CcplTokenContext | None = None
+    row_compactor: RowCompactor | None = None
+    lexemes: dict[str, SampledTsvWriter] = field(default_factory=dict)
 
     def _deferral_trigger(
         self,
@@ -912,6 +920,9 @@ class TableWriters:
             return cols
         if dropped:
             return drop_columns(self.active_columns, tuple(dropped))
+        if self.row_compactor is not None:
+            rule = self.row_compactor.rules.lexemes
+            return rule.stored_columns(self.active_columns)
         return self.active_columns
 
     def _omitted_for(self, part: str) -> tuple[str, ...]:
@@ -1019,6 +1030,10 @@ class TableWriters:
                 (sampled, word),
             )
             return
+        compacted = self._compact_row(stack, (part, target), processed)
+        if compacted is None:
+            return
+        processed = compacted
         active_part = part
         active_target = target
         if matched_split := self._matching_split(processed):
@@ -1074,9 +1089,56 @@ class TableWriters:
             key=word,
         )
 
+    def _compact_row(
+        self, stack: ExitStack, location: tuple[str, Path], row: dict[str, str]
+    ) -> dict[str, str] | None:
+        """Return the stored form of ``row``, or None if left out.
+
+        Its lexeme is written if this is the first row that has it.
+        """
+        if self.row_compactor is None:
+            return row
+        compacted = self.row_compactor.compact(row)
+        if compacted is None:
+            return None
+        if lexeme := self.row_compactor.intern_lexeme(compacted):
+            rule = self.row_compactor.rules.lexemes
+            writer = self._sidecar_writer(
+                stack,
+                self.lexemes,
+                location,
+                (rule.name, (rule.key_column, *rule.columns)),
+            )
+            lemma = lexeme[1]
+            self._write_row(writer, lexeme, (in_sample([lemma]), lemma))
+        return compacted
+
+    def _apply_compaction_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach the rules of the row compactor and its lexemes."""
+        if self.row_compactor is None:
+            return
+        rule = self.row_compactor.rules.lexemes
+        summary[ROW_COMPACTION_KEY] = {
+            **self.row_compactor.summary(),
+            LEXEMES_KEY: {
+                **self.lexemes[part].summary(self.root),
+                "columns": [rule.key_column, *rule.columns],
+                "json_columns": [],
+                "key_column": rule.key_column,
+                "source_columns": self.active_columns,
+            },
+        }
+
     def _is_duplicate_row(self, part: str, row: Row) -> bool:
-        """Return whether an identical row was seen for ``part``."""
-        sig = tuple(row[col] for col in self.columns)
+        """Return whether an identical row was seen for ``part``.
+
+        Only 128-bit digests are kept, as the rows of a dictionary of
+        forms take gigabytes. Cells are escaped, so they have no tabs.
+        """
+        line = "\t".join([row[col] for col in self.columns])
+        sig = blake2b(line.encode(), digest_size=16).digest()
         seen = self.seen_rows.setdefault(part, set())
         if sig in seen:
             self.dropped_dup_rows[part] = (
@@ -2597,6 +2659,7 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self._apply_paradigm_metadata(summary, part)
+        self._apply_compaction_metadata(summary, part)
         self._apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary
