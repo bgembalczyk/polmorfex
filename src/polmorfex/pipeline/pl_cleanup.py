@@ -22,14 +22,14 @@ PL_FORMS_CLEANUP_KEY = "cleaned_forms"
 PL_ETYMOLOGY_KEY = "etymology_tables"
 PL_ETYMOLOGY_COLUMNS: tuple[str, str] = ("record_row", "text")
 PL_ETYMOLOGY_JSON_COLUMNS: tuple[str, ...] = ("text",)
-PL_ETYMOLOGY_LINK_COLUMNS: tuple[str, str, str] = (
+PL_ETYMOLOGY_LINK_COLUMNS: tuple[str, ...] = (
     "record_row",
     "display",
-    "target",
+    "page",
+    "lang",
 )
-PL_ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = ("display", "target")
-PL_ETYMOLOGY_LINK_EQUAL_MARKER = "="
-PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX = " (język polski)"
+PL_ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = ("display", "page", "lang")
+PL_ETYMOLOGY_LINK_DEFAULT_LANG = "język polski"
 
 PL_DEFERRED_KEY = "pl_deferred"
 MALFORMED_FORM_REASON = "malformed_form"
@@ -313,15 +313,39 @@ def split_pl_links(cell: str) -> tuple[str, list[PlDeferred]]:
     return (json_text(kept) if kept else ""), deferred
 
 
-def encode_pl_etymology_links(cell: str) -> list[tuple[str, str]]:
-    """Encode ``etymology_links`` into ``(display, target)`` pairs."""
+def split_link_target(target: str) -> tuple[str, str]:
+    """Split a ``page#anchor`` target into ``(page, lang)``.
+
+    ``lang`` is empty for the Polish anchor, the text in brackets for
+    ``page (lang)``, and otherwise the raw anchor after a ``#``.
+    """
+    page, _, anchor = target.partition("#")
+    if anchor == f"{page} ({PL_ETYMOLOGY_LINK_DEFAULT_LANG})":
+        return page, ""
+    prefix = f"{page} ("
+    if anchor.startswith(prefix) and anchor.endswith(")"):
+        lang = anchor[len(prefix) : -1]
+        if lang and not lang.startswith("#"):
+            return page, lang
+    return page, f"#{anchor}"
+
+
+def join_link_target(page: str, lang: str) -> str:
+    """Rebuild the target that ``split_link_target`` split."""
+    if lang.startswith("#"):
+        return f"{page}{lang}"
+    return f"{page}#{page} ({lang or PL_ETYMOLOGY_LINK_DEFAULT_LANG})"
+
+
+def encode_pl_etymology_links(cell: str) -> list[tuple[str, str, str]]:
+    """Encode ``etymology_links`` into ``(display, page, lang)``."""
     if not cell or cell == "[]":
         return []
     items = json.loads(cell)
     if not isinstance(items, list):
         msg = f"Expected JSON list for etymology_links, got {cell!r}"
         raise TypeError(msg)
-    rows: list[tuple[str, str]] = []
+    rows: list[tuple[str, str, str]] = []
     for item in items:
         if (
             not isinstance(item, list)
@@ -331,16 +355,17 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str]]:
             msg = f"Unexpected etymology_links item: {item!r}"
             raise ValueError(msg)
         display, target = item
-        default_target = (
-            f"{display}#{display}{PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX}"
+        page, lang = split_link_target(target)
+        if "#" not in target or (not page and display):
+            msg = f"Unsupported etymology_links target: {item!r}"
+            raise ValueError(msg)
+        rows.append(
+            (
+                json_text(display),
+                "" if page == display else json_text(page),
+                json_text(lang) if lang else "",
+            )
         )
-        if target == default_target:
-            encoded_target = ""
-        elif target == display:
-            encoded_target = PL_ETYMOLOGY_LINK_EQUAL_MARKER
-        else:
-            encoded_target = json_text(target)
-        rows.append((json_text(display), encoded_target))
     return rows
 
 
@@ -360,25 +385,19 @@ def _iter_pl_etymology_links(
     current_row: int | None = None
     items: list[list[str]] = []
     for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_LINK_COLUMNS)):
-        rows = str_column(batch, "record_row")
-        displays = str_column(batch, "display")
-        targets = str_column(batch, "target")
-        for r_s, d_s, t_s in zip(rows, displays, targets, strict=True):
+        columns = [
+            str_column(batch, name) for name in PL_ETYMOLOGY_LINK_COLUMNS
+        ]
+        for r_s, d_s, p_s, l_s in zip(*columns, strict=True):
             r_num = int(r_s)
             if current_row is not None and r_num != current_row:
                 yield current_row, items
                 items = []
             current_row = r_num
             display = str(json.loads(d_s))
-            if not t_s:
-                target = (
-                    f"{display}#{display}{PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX}"
-                )
-            elif t_s == PL_ETYMOLOGY_LINK_EQUAL_MARKER:
-                target = display
-            else:
-                target = str(json.loads(t_s))
-            items.append([display, target])
+            page = str(json.loads(p_s)) if p_s else display
+            lang = str(json.loads(l_s)) if l_s else ""
+            items.append([display, join_link_target(page, lang)])
     if current_row is not None:
         yield current_row, items
 

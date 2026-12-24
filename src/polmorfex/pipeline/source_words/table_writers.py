@@ -113,8 +113,7 @@ from polmorfex.pipeline.pl_cleanup import (
     PL_ETYMOLOGY_JSON_COLUMNS,
     PL_ETYMOLOGY_KEY,
     PL_ETYMOLOGY_LINK_COLUMNS,
-    PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX,
-    PL_ETYMOLOGY_LINK_EQUAL_MARKER,
+    PL_ETYMOLOGY_LINK_DEFAULT_LANG,
     PL_ETYMOLOGY_LINK_JSON_COLUMNS,
     PL_FORMS_CLEANUP_KEY,
     PlDeferred,
@@ -1965,8 +1964,8 @@ class TableWriters:
             self.pl_ety_link_rows[part] = (
                 self.pl_ety_link_rows.get(part, 0) + 1
             )
-            for display, target_enc in link_rows:
-                lvals = (str(record_row), display, target_enc)
+            for link in link_rows:
+                lvals = (str(record_row), *link)
                 self._write_row(lwriter, lvals, sampling)
 
     def _compact_sense_index_cell(
@@ -2434,8 +2433,7 @@ class TableWriters:
         if not self.clean_pl_etymology:
             return
         entry: dict[str, Any] = {
-            "equal_target_marker": PL_ETYMOLOGY_LINK_EQUAL_MARKER,
-            "default_target_suffix": PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX,
+            "default_target_lang": PL_ETYMOLOGY_LINK_DEFAULT_LANG,
         }
         if t_writer := self.pl_ety_writers.get(part):
             t_entry = t_writer.summary(self.root)

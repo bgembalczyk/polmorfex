@@ -9,6 +9,8 @@ from polmorfex.pipeline.form_cleanup import (
     extract_forms_sense_index_exception,
 )
 from polmorfex.pipeline.pl_cleanup import (
+    join_link_target,
+    split_link_target,
     split_malformed_forms,
     split_malformed_gloss,
     split_pl_links,
@@ -140,3 +142,23 @@ def test_covering_sense_range_is_no_exception(
     )
     assert found is matched
     assert (exc is None) is matched
+
+
+@pytest.mark.parametrize(
+    ("target", "page", "lang"),
+    [
+        ("kot#kot (język polski)", "kot", ""),
+        ("Dogge#Dogge (język niemiecki)", "Dogge", "język niemiecki"),
+        (
+            "hytte#hytte (język norweski (bokmål))",
+            "hytte",
+            "język norweski (bokmål)",
+        ),
+        ("canis#la", "canis", "#la"),
+        ("Buddha# Buddha", "Buddha", "# Buddha"),
+    ],
+)
+def test_link_target_round_trip(target: str, page: str, lang: str) -> None:
+    """Every anchor is split and rebuilt without repairs."""
+    assert split_link_target(target) == (page, lang)
+    assert join_link_target(page, lang) == target
