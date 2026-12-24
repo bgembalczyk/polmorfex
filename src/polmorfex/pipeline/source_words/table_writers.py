@@ -225,6 +225,11 @@ from polmorfex.pipeline.sense_id import (
     expand_row_values,
     split_id_metadata,
 )
+from polmorfex.pipeline.shared_cells import (
+    SHARED_CELLS_KEY,
+    SharedCells,
+    fold_names,
+)
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     COMPACT_BOOL_COLUMNS_KEY,
@@ -596,6 +601,7 @@ class TableWriters:
     dictionary_specs: tuple[DictionaryColumnSpec, ...]
     conditional_defaults: tuple[ConditionalDefault, ...]
     row_folder: RowFolder | None
+    shared_cells: SharedCells | None
     split_ids: dict[str, SplitIdSpec]
     splits: dict[str, TableSplit]
     public: bool
@@ -660,6 +666,8 @@ class TableWriters:
     companion_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     derived_exceptions: dict[str, SampledTsvWriter]
+    shared_writers: dict[str, SampledTsvWriter]
+    shared_ids: dict[tuple[str, ...], str]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
     uw_index: UwIndex | None = None
@@ -956,7 +964,7 @@ class TableWriters:
             return self._plwn_columns()
         if self._compacts():
             return list(COMPACT_COLUMNS)
-        return expand_column_names(part_cols, self.split_ids)
+        return self._stored_names(part_cols)
 
     def _source_deferral(
         self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
@@ -1079,7 +1087,9 @@ class TableWriters:
                 key=word,
             )
             if self.plwn_writer is not None
-            else expand_row_values(part_cols, processed, self.split_ids)
+            else self._stored_values(
+                stack, (active_part, active_target), part_cols, processed
+            )
         )
         if self._compacts():
             values = tuple(compact_row(processed).values())
@@ -1089,6 +1099,44 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
+
+    def _stored_names(self, columns: list[str]) -> list[str]:
+        """Return the names of the written ``columns``."""
+        names = expand_column_names(columns, self.split_ids)
+        if self.shared_cells is None:
+            return names
+        return fold_names(names, self.shared_cells)
+
+    def _stored_values(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        columns: list[str],
+        row: dict[str, str],
+    ) -> tuple[str, ...]:
+        """Return the written cells, storing the shared ones once."""
+        values = expand_row_values(columns, row, self.split_ids)
+        spec = self.shared_cells
+        if spec is None:
+            return values
+        names = expand_column_names(columns, self.split_ids)
+        cells = dict(zip(names, values, strict=True))
+        shared = tuple(cells[name] for name in spec.columns)
+        number = self.shared_ids.get(shared)
+        if number is None:
+            number = self.shared_ids[shared] = str(len(self.shared_ids) + 1)
+            writer = self._sidecar_writer(
+                stack,
+                self.shared_writers,
+                location,
+                (spec.table_name, (spec.key_column, *spec.columns)),
+            )
+            word = cells[spec.word_column]
+            self._write_row(
+                writer, (number, *shared), (in_sample([word]), word)
+            )
+        cells[spec.key_column] = number
+        return tuple(cells[name] for name in fold_names(names, spec))
 
     def write_kept(
         self, stack: ExitStack, part: str, target: Path, kept: KeptRow
@@ -2825,7 +2873,7 @@ class TableWriters:
         summary = self.active[part].summary(self.root)
         if self.plwn_writer is not None:
             return self._plwn_summary(summary, part, part_cols_set)
-        summary["columns"] = expand_column_names(part_cols, self.split_ids)
+        summary["columns"] = self._stored_names(part_cols)
         summary["json_columns"] = expand_column_names(
             active_json, self.split_ids
         )
@@ -2850,6 +2898,7 @@ class TableWriters:
                 name: list(labels)
                 for name, labels in active_unwrapped_labelled.items()
             }
+        self._apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
         if self._compacts():
@@ -2857,6 +2906,22 @@ class TableWriters:
             summary["columns"] = list(COMPACT_COLUMNS)
             summary["json_columns"] = []
         return self._finish_active_summary(summary, part, part_cols_set)
+
+    def _apply_shared_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach the table of the shared cells."""
+        spec = self.shared_cells
+        if spec is None or part not in self.shared_writers:
+            return
+        entry = self.shared_writers[part].summary(self.root)
+        entry["columns"] = [spec.key_column, *spec.columns]
+        entry["json_columns"] = [
+            name for name in spec.columns if name in summary["json_columns"]
+        ]
+        entry["key_column"] = spec.key_column
+        entry["value_columns"] = list(spec.columns)
+        summary[SHARED_CELLS_KEY] = entry
 
     def _apply_derived_row_metadata(
         self, summary: dict[str, Any], part: str

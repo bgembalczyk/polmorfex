@@ -65,8 +65,10 @@ from polmorfex.pipeline.related_cleanup import (
     RELATED_SOURCE_COLUMNS,
 )
 from polmorfex.pipeline.sense_id import (
+    expand_column_names,
     split_id_columns_for,
 )
+from polmorfex.pipeline.shared_cells import shared_cells_for
 from polmorfex.pipeline.singleton_lists import (
     COMPACT_BOOL_COLUMNS,
     COMPACT_SENSE_INDEX,
@@ -404,6 +406,9 @@ def export_table(
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         companions=companions,
         dictionary_specs=dictionary_specs,
+        shared_cells=shared_cells_for(
+            source, expand_column_names(active_columns, split_ids)
+        ),
         row_folder=_row_folder(raw, table, files, columns),
         conditional_defaults=conditional_defaults_for(source, active_columns),
         split_ids=split_ids,
@@ -470,6 +475,8 @@ def export_table(
         companion_writers={},
         dict_writers={},
         derived_exceptions={},
+        shared_writers={},
+        shared_ids={},
         dict_ids={},
         mapped_values={},
         uw_index=(

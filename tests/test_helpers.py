@@ -888,7 +888,9 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
         "pisanie\tpisać\tger:sg:nom:n:imperf:aff\t\t\n"
         "niepisanie\tpisać\tger:sg:nom:n:imperf:neg\t\t\n"
         "bicie\tbić\tger:sg:nom:n:imperf:aff\t\t\n"
+        "niebicie\tbić\tger:sg:nom:n:imperf:neg\t\t\n"
         "badany\tbadać\tppas:sg:nom:m1:imperf:aff\t\t\n"
+        "niebadany\tbadać\tppas:sg:nom:m1:imperf:neg\t\t\n"
         "mamy\tmama\tsubst:pl:nom:f\t\t\n"
         "mamy\tmieć\tfin:pl:pri:imperf\t\t\n"
         "Dom\tdom\tsubst:sg:nom:m3\t\t\n",

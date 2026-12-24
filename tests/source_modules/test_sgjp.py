@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.core.io import dump_yaml
+from polmorfex.core.io import dump_yaml, escape
 from polmorfex.pipeline.sense_id import expand_row_values, split_id_columns_for
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -182,7 +182,10 @@ def assert_round_trip(out: Path, lines: list[str]) -> None:
         """Return the sorted cells of ``rows``."""
         return sorted([row[name] for name in COLUMNS] for row in rows)
 
-    expected = [cells_of(line) for line in lines]
+    expected = [
+        {name: escape(value) for name, value in cells_of(line).items()}
+        for line in lines
+    ]
     assert ordered(restored_rows(out)) == ordered(expected)
 
 
@@ -214,10 +217,12 @@ def test_sgjp_tags_and_default_category(tmp_path: Path) -> None:
             "missing": "-",
         }
     }
-    position = summary["columns"].index("name_category")
-    assert [row[position] for row in stored_rows(out)] == [
-        "",
-        "",
+    assert summary["columns"] == ["form", "lexeme_id", "tag"]
+    assert [row[1] for row in stored_rows(out)] == list("11123456")
+    lexemes = summary["shared_cells"]
+    assert lexemes["path"] == "sgjp/lexemes.tsv"
+    position = lexemes["columns"].index("name_category")
+    assert [row[position] for row in stored_rows(out, "lexemes")] == [
         "",
         "imię",
         "nazwisko",
@@ -408,5 +413,32 @@ def test_sgjp_past_exceptions(tmp_path: Path) -> None:
         for row in (2, 3)
         for pos in ("cond", "praet")
         for person in ("pri", "sec")
+    ]
+    assert_round_trip(out, lines)
+
+
+def test_sgjp_lexemes_differ_by_qualifier(tmp_path: Path) -> None:
+    """A lexeme is a lemma, homonym, category and qualifier."""
+    lines = [
+        "zamek zamek:Sm3~a subst:sg:nom:m3 nazwa_pospolita",
+        "zamku zamek:Sm3~a subst:sg:loc:m3 nazwa_pospolita",
+        "zamka zamek:Sm3~a subst:sg:gen:m3 nazwa_pospolita daw.",
+        "zamek zamek:Sm3~b subst:sg:nom:m3 nazwa_pospolita",
+        'ku ku prep:dat _ arch._(tylko_po_"ku")',
+    ]
+    out = export_sgjp(tmp_path, lines)
+    assert [row[:-1] for row in stored_rows(out)] == [
+        ["zamek", "1"],
+        ["zamku", "1"],
+        ["zamka", "2"],
+        ["zamek", "3"],
+        ["ku", "4"],
+    ]
+    assert stored_rows(out, "lexemes")[1] == [
+        "2",
+        "zamek",
+        "Sm3~a",
+        "",
+        "daw.",
     ]
     assert_round_trip(out, lines)

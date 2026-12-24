@@ -6,9 +6,6 @@ from typing import TYPE_CHECKING, Any, cast
 from polmorfex.core.io import (
     escape,
     json_text,
-    read_tsv_batches_arrow,
-    read_tsv_header,
-    str_column,
     unescape,
 )
 from polmorfex.pipeline.conditional_defaults import (
@@ -77,6 +74,7 @@ from polmorfex.pipeline.sense_id import (
     collapse_column_names,
     compile_split_id_restorer,
 )
+from polmorfex.pipeline.shared_cells import SharedCellsReader, unfold_names
 from polmorfex.pipeline.singleton_lists import (
     COMPACT_BOOL_COLUMNS_KEY,
     COMPACT_SENSE_INDEX_KEY,
@@ -313,7 +311,8 @@ def read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
     """Read Stage 00b TSV rows via PyArrow streaming CSV."""
-    header = read_tsv_header(path)
+    shared = SharedCellsReader(path, summary)
+    header = shared.header
     split_ids = cast("dict[str, Any]", summary.get(SPLIT_ID_COLUMNS_KEY, {}))
     restore_ids = compile_split_id_restorer(split_ids) if split_ids else None
     has_lifted = bool(lifted_columns(summary))
@@ -355,50 +354,46 @@ def read_tsv_records(
     )
     rows = TokenRows.from_summary(summary)
     numbered = rows is not None and rows.numbered
-    position = 0
-    for batch in read_tsv_batches_arrow(path, header):
-        columns = [str_column(batch, name) for name in header]
-        for values in zip(*columns, strict=True):
-            position += 1
-            raw_cells = _stored_cells(header, values, summary)
-            _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
-            _merge_side_tables(position, raw_cells, companions, uw)
-            pl_etymology.merge_texts_into(position, raw_cells)
-            cells = (
-                _restore_cells(
-                    raw_cells,
-                    summary,
-                    dictionaries,
-                    (kaikki_forms, head_restorer),
-                    row_num=position,
-                )
-                if needs_restore_cells
-                else raw_cells
+    for position, values in enumerate(shared.rows(), start=1):
+        raw_cells = _stored_cells(header, values, summary)
+        _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
+        _merge_side_tables(position, raw_cells, companions, uw)
+        pl_etymology.merge_texts_into(position, raw_cells)
+        cells = (
+            _restore_cells(
+                raw_cells,
+                summary,
+                dictionaries,
+                (kaikki_forms, head_restorer),
+                row_num=position,
             )
-            if forms_source.active:
-                forms_source.restore_into(position, cells)
-            forms_sense_index.restore_into(position, cells)
-            if form_headers.active:
-                form_headers.merge_into(position, cells)
-            if etymology_nodes.active:
-                etymology_nodes.merge_into(position, cells)
-            if etymology_links.active or ETYMOLOGY_LINKS_KEY in summary:
-                etymology_links.merge_into(position, cells)
-            pl_etymology.merge_links_into(position, cells)
-            plwn_synsets.merge_into(position, cells)
-            plwn_entries.merge_into(position, cells)
-            related.merge_into(position, cells)
-            out_cells = (
-                cells
-                if plwn_synsets.active or plwn_entries.active or not need_join
-                else join_cells(cells, names, summary)
-            )
-            yield Record(
-                file,
-                table,
-                int(cells[TOKEN_RECORD_COLUMN]) if numbered else position,
-                out_cells,
-            )
+            if needs_restore_cells
+            else raw_cells
+        )
+        if forms_source.active:
+            forms_source.restore_into(position, cells)
+        forms_sense_index.restore_into(position, cells)
+        if form_headers.active:
+            form_headers.merge_into(position, cells)
+        if etymology_nodes.active:
+            etymology_nodes.merge_into(position, cells)
+        if etymology_links.active or ETYMOLOGY_LINKS_KEY in summary:
+            etymology_links.merge_into(position, cells)
+        pl_etymology.merge_links_into(position, cells)
+        plwn_synsets.merge_into(position, cells)
+        plwn_entries.merge_into(position, cells)
+        related.merge_into(position, cells)
+        out_cells = (
+            cells
+            if plwn_synsets.active or plwn_entries.active or not need_join
+            else join_cells(cells, names, summary)
+        )
+        yield Record(
+            file,
+            table,
+            int(cells[TOKEN_RECORD_COLUMN]) if numbered else position,
+            out_cells,
+        )
 
 
 def _restore_defaults(
@@ -488,7 +483,10 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         "restored_columns", summary["columns"]
     )
     columns = [
-        *collapse_column_names(stored, summary.get(SPLIT_ID_COLUMNS_KEY, {})),
+        *collapse_column_names(
+            unfold_names(stored, summary),
+            summary.get(SPLIT_ID_COLUMNS_KEY, {}),
+        ),
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
         *summary.get(DERIVED_PREFIX_COLUMNS_KEY, ()),

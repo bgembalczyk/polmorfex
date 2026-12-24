@@ -33,6 +33,7 @@ from polmorfex.pipeline.sense_id import (
     SGJP_LEMMA_SEPARATOR,
     SplitIdSpec,
 )
+from polmorfex.pipeline.shared_cells import SHARED_CELLS, SharedCells
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
@@ -136,6 +137,17 @@ DERIVED_ROWS.register(
         tag_column="tag",
         key_column="lemma",
         families=(NEGATION, PERSONAL_PAST),
+    ),
+)
+
+# The qualifier may differ between the forms of one lemma and homonym.
+SHARED_CELLS.register(
+    "sgjp",
+    SharedCells(
+        table_name="lexemes",
+        key_column="lexeme_id",
+        columns=("lemma", "homonym", "name_category", "qualifier"),
+        word_column="lemma",
     ),
 )
 
