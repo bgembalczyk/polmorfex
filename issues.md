@@ -4136,7 +4136,7 @@ Przydział testów:
 - `test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup`
 - `test_stage00b_kaikki_en_splits_inflection_template_name`
 
-### REF-396 — `VulgarWordsReader` do `tests/helpers/`
+### REF-396 — `VulgarWordsReader` i `json_values` do `tests/helpers/`
 
 Polecenie użytkownika 2026-12-24.
 
@@ -4150,10 +4150,79 @@ Katalog `tests/helpers/` jeszcze nie istnieje.
   `override`, `text_lines`, `Iterator`).
 - Klasa musi zostać zdefiniowana na poziomie modułu, bo test ją
   serializuje przez `pickle`.
-- `tests/test_helpers.py` zostaje bez zmian — polecenie dotyczy tylko tej
-  klasy.
+- [ ] Przenieść strategię `json_values` z `tests/test_properties.py` do
+  `tests/helpers/strategies.py`, a używaną przez nią stałą `TEXT` do
+  `tests/helpers/constants.py`; test importuje obie z `tests.helpers`.
+- `polmorfex.readers.base.json_values` to inna funkcja (czyta plik) —
+  nie łączyć ich.
+- `tests/test_helpers.py` przenosi REF-397.
 - Weryfikacja: `uv run pytest -q` (ta sama liczba testów),
   `uv run ruff check src tests`, `uv run mypy --strict src tests`.
+
+### REF-397 — `tests/test_helpers.py` do pakietu `tests/helpers/`
+
+Polecenie użytkownika 2026-12-24.
+
+Plik ma 2047 linii, żadnego testu i
+112 definicji na poziomie modułu.
+
+- [ ] Rozłożyć go na moduły pakietu `tests/helpers/` i usunąć
+  `tests/test_helpers.py`. Ciał funkcji i nazw nie zmieniać.
+
+- `constants.py`: `NKJP_COLUMNS`, `INFLECTIONS`, `RELATIONS`,
+  `REPO_ROOT`, `SOURCES_DIR`, `DC`, `ENTRY`, `SYNSET`, `KORBA_RECORD`,
+  `FULL_TOKEN`, `SENTENCE`, `TWO`, `CANARY_WORD`, `CANARY_BASE`,
+  `CANARY_CUT`, `NODES`, `ORIGIN`, `SOURCE`, `TOLERANCE`, `FILE`,
+  `LAYERS`, `EXPECTED_DEFAULT_OPTIONS`, `GOLDEN`, `EXPECTED_LCP`,
+  `EXPECTED_SAMPLE_ROWS`, `USAGE_ERROR`, `PRAET`, `AGLT`, `Token`,
+  `JSON_COLUMNS`, `CASES`, `UNCHANGED`
+- `tables.py`: `write_tsv`, `write_test_tsv`, `read_tsv`, `read_jsonl`,
+  `read_table`, `read_rows`, `read_single_table`, `read_pair_table`,
+  `read_by_key`, `snapshot`
+- `manifests.py`: `write_manifest`, `load_yaml_mapping`, `manifest`,
+  `write_external_manifest`, `sources_write_manifest`,
+  `singleton_lists_write_manifest`, `write_unsupported_source`
+- `fixtures.py`: `create_fixture_sources`, `stage_fixture`,
+  `get_reader`, `reader_inputs`, `data_kinds`, `parse_tab_annotated`,
+  `assert_staged`, `read`
+- `raw_exports.py`: `write_files`, `write_raw`, `write_raw_jsonl`,
+  `export`, `export_files`, `write_reference_source`,
+  `export_wordnet_xml`
+- `stages.py`: `setup_fixture_stages`, `run_to_relations`,
+  `_build_full_fixture`, `options`, `morphynet`, `collect_00c_facts`,
+  `assert_relations_contract`, `assert_morph_and_public_contract`,
+  `integrity`, `edit`, `digest`, `set_compression`
+- `relations.py`: `assert_deferred_rows`, `assert_stage02_summary`,
+  `keys_of_entries`, `pairs_of`, `full_entry`, `sources`,
+  `run_with_closed_link`, `heuristic_of`
+- `ccpl.py`: `token`, `ccpl_record`, `sentence`, `error_record`,
+  `extract`, `write_ccpl`, `token_node`, `ccpl_merge_sentence`, `merge`,
+  `ccpl_merge_forms`, `tok`, `ccpl_recovery_forms`
+- `nkjp.py`: `write_nkjp`, `export_nkjp`
+- `korba.py`: `row`, `ROWS`, `korba_cells`, `korba_export`
+- `cells.py`: `uw_cells`, `unisegments_cells`, `kaikki_cells`
+- `manual_segmentations.py`: `record`, `annotation`
+- `sampling.py`: `sample_words`, `sample_after`, `sample_words_sentence`
+- `cli.py`: `parse_cli`
+
+- [ ] `tests/helpers/__init__.py`: tylko importy i `__all__`. Testy
+  zmieniają jedynie `tests.test_helpers` na `tests.helpers`.
+- [ ] **Uwaga na ścieżki z `__file__`:** w `tests/helpers/constants.py`
+  `REPO_ROOT` to `parents[2]`, a `GOLDEN` ma nadal wskazywać
+  `tests/golden.json`.
+- `REPO_ROOT` i `SOURCES_DIR` są dziś zdefiniowane dwa razy — zostawić po
+  jednej definicji. `THREE` nie ma użytkowników — usunąć.
+- `ROWS` zostaje w `korba.py`, bo wywołuje `row`; w `constants.py`
+  powodowałoby cykl importów. Dla przydziału powyżej cykli nie ma
+  (sprawdzone na zależnościach nazw).
+- Powiązane: REF-396 (ten sam pakiet), REF-357 (usuwa `sources`), REF-395.
+  Inne zadania i punkty inspekcji PyCharm wskazują `test_helpers.py`
+  i jego linie — po przeniesieniu szukać po nazwie. Zadanie wykonane
+  później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run pytest -q` (ta sama liczba testów, także
+  `test_golden.py`), `uv run ruff check src tests`,
+  `uv run ruff format`, `uv run mypy --strict src tests`;
+  `grep -rn "test_helpers" tests` nic nie zwraca.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
