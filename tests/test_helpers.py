@@ -749,41 +749,6 @@ def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
     return result.summary_path.parent / "plwordnet"
 
 
-CANARY_WORD = "kotek"
-CANARY_BASE = "kot"
-CANARY_CUT = f"{CANARY_BASE}+ek"
-
-
-def run_with_closed_link(root: Path) -> Path:
-    """Run the pipeline on a word whose cut only WFN knows."""
-    sources_dir, downloads = create_fixture_sources(root / "data")
-    sgjp = downloads / "lexical" / "sgjp" / "sgjp-20261115.tab"
-    sgjp.write_text(
-        sgjp.read_text(encoding="utf-8")
-        + f"{CANARY_WORD}\t{CANARY_WORD}\tsubst:sg:nom:m2\t\t\n"
-        + f"{CANARY_BASE}\t{CANARY_BASE}\tsubst:sg:nom:m2\t\t\n",
-        encoding="utf-8",
-    )
-    wfn = downloads / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip"
-    with zipfile.ZipFile(wfn, "w") as archive:
-        archive.writestr(
-            "polish-wfn-0.5/polish-wfn.tsv",
-            "0\tdom\tdom\t\t\n1\tdomek\tdomek\t\t0\n2\tmama\tmama\t\t0\n"
-            f"3\t{CANARY_BASE}\t{CANARY_BASE}\t\t\n"
-            f"4\t{CANARY_WORD}\t{CANARY_WORD}\t\t3\n",
-        )
-    stages = root / "stages"
-    run_pipeline(
-        PipelineOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads,
-            stages_dir=stages,
-            workers=1,
-        )
-    )
-    return stages
-
-
 # (word, parent node) in node order; the node id is the list index.
 NODES = (
     ("dom", ""),
@@ -1422,7 +1387,7 @@ def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
             downloads_dir=downloads_dir,
             stages_dir=stages_dir,
             from_stage="00a",
-            to_stage="03b",
+            to_stage="03a",
             workers=1,
             source_ids=None,
         )

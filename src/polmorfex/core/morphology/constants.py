@@ -11,5 +11,3 @@ GLUED = '?!…:;,)]}/("'
 TEMPLATE = "{{"
 # Joiners of the later tables (morphs, lists); no word may hold them.
 RESERVED = frozenset({MORPH_SEPARATOR, "|"})
-# The Polish interfixes; ``0`` is the empty one.
-INTERFIXES = ("o", "i", "y", "u", "0")

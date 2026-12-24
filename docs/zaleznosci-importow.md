@@ -98,7 +98,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
 - `runner` importuje:
   - `base_lemmas` — runtime: 2; TC/local: 0
   - `constants` — runtime: 1; TC/local: 0
-  - `derivational_segmentation` — runtime: 2; TC/local: 0
   - `parsed_sources` — runtime: 2; TC/local: 0
   - `raw_sources` — runtime: 2; TC/local: 0
   - `run_manifest` — runtime: 5; TC/local: 0
@@ -195,15 +194,14 @@ importów potwierdzi SRC-00. Dziś żaden pakiet go nie importuje.
 ### Pakiety wewnątrz `pipeline/`
 
 Kierunek importów jest zgodny z kolejnością etapów z krotki `STAGES`
-(`00a`, `00b`, `00c`, `01`, `02`, `03a`, `03b`):
+(`00a`, `00b`, `00c`, `01`, `02`, `03a`):
 moduły późniejszego etapu mogą importować moduły wcześniejszych etapów;
 import z etapu wcześniejszego do późniejszego jest wzbroniony.
 
 Mapowanie etapów na pakiety (zgodne z `STAGE_SPECS` w
 `src/polmorfex/pipeline/runner/constants.py`): `00a` -> `raw_sources`,
 `00b` -> `source_words`, `00c` -> `parsed_sources`, `01` -> `words`,
-`02` -> `word_relations`, `03a` -> `base_lemmas`,
-`03b` -> `derivational_segmentation`.
+`02` -> `word_relations`, `03a` -> `base_lemmas`.
 
 Moduły współdzielone (`types`, `constants`, `token_rows`, `ccpl_table`,
 `lifted_tables`, `singleton_lists`, `bucket_spill`, `nested_columns`,

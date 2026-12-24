@@ -2,7 +2,6 @@
 
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
-    DERIVATIONAL_SEG_DIRNAME,
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
@@ -27,7 +26,6 @@ STAGE_SPECS: tuple[StageDefinition, ...] = (
     StageDefinition("01", WORDS_DIRNAME, ("00c",)),
     StageDefinition("02", WORD_RELATIONS_DIRNAME, ("00c", "01")),
     StageDefinition("03a", BASE_LEMMAS_DIRNAME, ("01",)),
-    StageDefinition("03b", DERIVATIONAL_SEG_DIRNAME, ("02",)),
 )
 
 # The stage names declared by STAGE_SPECS must match the canonical

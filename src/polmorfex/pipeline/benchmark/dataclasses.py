@@ -10,7 +10,7 @@ class BenchmarkOptions(RunOptions):
     """Configuration for a reproducible pipeline benchmark run."""
 
     start: str = "00a"
-    end: str = "03b"
+    end: str = "03a"
 
 
 @dataclass(frozen=True, slots=True)

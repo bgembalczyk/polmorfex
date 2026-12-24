@@ -13,7 +13,6 @@ from cyclopts import Group, Parameter, validators
 
 from polmorfex.core.paths import (
     DEFAULT_BASE_LEMMAS_DIR,
-    DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_RAW_SOURCES_DIR,
@@ -31,7 +30,6 @@ type StageName = Literal[
     "01",
     "02",
     "03a",
-    "03b",
     "00",
     "03",
 ]
@@ -61,13 +59,6 @@ type ParsedSourcesDir = Annotated[
             "--stage00-dir",
         ],
         help="Directory containing Stage 00c normalized exports.",
-    ),
-]
-type WordRelationsDir = Annotated[
-    Path,
-    Parameter(
-        name=["--word-relations-dir", "--stage02-dir"],
-        help="Directory containing word-relation TSV tables.",
     ),
 ]
 
@@ -210,20 +201,11 @@ class BaseLemmasArgs(SourcesDirArgs):
 
 @Parameter(name="*")
 @dataclass(frozen=True, kw_only=True)
-class SegmentDerivationsArgs(SourcesDirArgs):
-    """Options of Stage 03b."""
-
-    word_relations_dir: WordRelationsDir = DEFAULT_WORD_RELATIONS_DIR
-    output_dir: OutputDir = DEFAULT_DERIVATIONAL_SEG_DIR
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
 class RunArgs(DataDirArgs):
     """Options of the whole-pipeline ``run`` command."""
 
     from_stage: StageName = "00"
-    to_stage: StageName = "03b"
+    to_stage: StageName = "03a"
     stages_dir: Annotated[
         Path, Parameter(help="Root output directory for stage artifacts.")
     ] = DEFAULT_STAGES_DIR

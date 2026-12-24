@@ -58,13 +58,13 @@ tylko źródła spełniające ten warunek, zgodnie z
 w projekcie (np. interfiksy) też są publiczne i mają źródło `polmorfex`.
 Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
-Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza (w tabelach
-morfów: morfu), jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
-etapach 00a–03b
+Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza,
+jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
+etapach 00a–03a
 ([`constants.py`](src/polmorfex/core/constants.py),
 [`sampling.py`](src/polmorfex/core/sampling.py)). Dzięki temu te same
 słowa są w próbkach wszystkich etapów i widać, co się z nimi dzieje
-od rekordu źródła do tabel segmentacji. W 00a i 00b rekord jest w próbce, gdy
+od rekordu źródła dalej. W 00a i 00b rekord jest w próbce, gdy
 choć jedno z jego słów (hasło, a w korpusach token; dla
 `wiktionary_*` także warianty i przykłady) wpada do próbki
 ([`sample_words.py`](src/polmorfex/pipeline/sample_words.py)). Rekord
@@ -348,28 +348,13 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   (`lemmas.tsv`,
   [`sample_lemmas.tsv`](data/stages/03a_base_lemmas/sample_lemmas.tsv),
   [`sample_SUMMARY.yaml`](data/stages/03a_base_lemmas/sample_SUMMARY.yaml)).
-- **03b — segmentacja słowotwórcza (`data/stages/03b_segmentations/`)** (`segment-derivations`, alias `stage03b`):
-  cięcie par z `derivations.tsv` i `ambiguous.tsv` po jawnych afiksach (bez
-  oboczności) na `prefix_segmentations.tsv`, `suffix_segmentations.tsv`,
-  `prefix_suffix_segmentations.tsv` i `no_cut.tsv`, listy morfów
-  ([`sample_prefixes.tsv`](data/stages/03b_segmentations/sample_prefixes.tsv),
-  [`sample_suffixes.tsv`](data/stages/03b_segmentations/sample_suffixes.tsv),
-  [`sample_stems.tsv`](data/stages/03b_segmentations/sample_stems.tsv),
-  [`sample_interfixes.tsv`](data/stages/03b_segmentations/sample_interfixes.tsv)) oraz
-  [`sample_SUMMARY.yaml`](data/stages/03b_segmentations/sample_SUMMARY.yaml). Cięcia
-  wielokrotne są odkładane do `deferred/several_cuts.tsv` (próbka
-  [`sample_several_cuts.tsv`](data/stages/03b_segmentations/deferred/sample_several_cuts.tsv)),
-  niecięte słowa bazowe znane tylko z Polish WFN do
-  `deferred/wfn_only_bases.tsv` (próbka
-  [`sample_wfn_only_bases.tsv`](data/stages/03b_segmentations/deferred/sample_wfn_only_bases.tsv)),
-  a oboczności i niejednoznaczne cięcia do `linguistic/`.
 
 Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
-uv run polmorfex run --from-stage 02 --to-stage 03b
-uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 03b
+uv run polmorfex run --from-stage 02 --to-stage 03a
+uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 03a
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
@@ -378,17 +363,16 @@ uv run polmorfex normalize-sources # czyta Stage 00b
 uv run polmorfex words
 uv run polmorfex word-relations
 uv run polmorfex base-lemmas
-uv run polmorfex segment-derivations
 ```
 
-Etapy 03c, 03d, 04 są poza `master`, na gałęziach `stage/03c_words`,
-`stage/03d_inflections`, `stage/04_morphs`. Każda z nich zawiera też etapy
-wcześniejsze, więc scalenie gałęzi do `master` przywraca potok aż do jej
-etapu.
+Etapy 03b, 03c, 03d, 04 są poza `master`, na gałęziach
+`stage/03b_segmentations`, `stage/03c_words`, `stage/03d_inflections`,
+`stage/04_morphs`. Każda z nich zawiera też etapy wcześniejsze, więc
+scalenie gałęzi do `master` przywraca potok aż do jej etapu.
 
-Domyślnie `run` wykonuje etapy 00a–03b, korzystając z lokalnych plików.
+Domyślnie `run` wykonuje etapy 00a–03a, korzystając z lokalnych plików.
 Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
-`00` oznacza grupę 00a–00c, a `03` grupę 03a–03b. Wznowienie korzysta
+`00` oznacza grupę 00a–00c, a `03` etap 03a. Wznowienie korzysta
 z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
 
 Domyślnie `run`, `raw-sources` i `normalize-sources` korzystają ze wszystkich

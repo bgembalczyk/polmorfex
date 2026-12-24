@@ -3,13 +3,13 @@
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
-from polmorfex.core.io.constants import COUNT_COLUMNS, SAMPLE_PREFIX
+from polmorfex.core.io.constants import SAMPLE_PREFIX
 from polmorfex.core.io.functions import sample_path_of
 from polmorfex.core.io.sampled_tsv_writer import SampledTsvWriter
 from polmorfex.core.source_flags import format_sources
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Mapping, Sequence
+    from collections.abc import Callable, Iterable, Sequence
     from pathlib import Path
 
     from polmorfex.core.filters import RemovedRule
@@ -41,21 +41,6 @@ def write_tsv_summary(
                 sources=mask,
             )
     return table.summary(root)
-
-
-def write_count_table(
-    root: Path,
-    path: Path,
-    counts: Mapping[str, int],
-    masks: Mapping[str, int],
-    sampling: TsvSampling,
-) -> dict[str, object]:
-    """Write sorted morph counts with contributing sources."""
-    rows = (
-        (f"{morph}\t{count}", masks.get(morph, 0))
-        for morph, count in sorted(counts.items())
-    )
-    return write_tsv_summary(root, path, COUNT_COLUMNS, rows, sampling)
 
 
 def write_removed_logs[K](

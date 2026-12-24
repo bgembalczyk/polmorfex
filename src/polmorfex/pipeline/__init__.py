@@ -5,11 +5,6 @@ from polmorfex.pipeline.base_lemmas import (
     BaseLemmasResult,
     collect_base_lemmas,
 )
-from polmorfex.pipeline.derivational_segmentation import (
-    DerivationalSegmentationOptions,
-    DerivationalSegmentationResult,
-    segment_derivations,
-)
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
     ParsedSourcesResult,
@@ -47,8 +42,6 @@ __all__ = [
     "SOURCE_BINDINGS",
     "BaseLemmasOptions",
     "BaseLemmasResult",
-    "DerivationalSegmentationOptions",
-    "DerivationalSegmentationResult",
     "ParsedSourcesOptions",
     "ParsedSourcesResult",
     "PipelineOptions",
@@ -68,6 +61,5 @@ __all__ = [
     "export_raw_sources",
     "parse_sources",
     "run_pipeline",
-    "segment_derivations",
     "validate_source_registry",
 ]

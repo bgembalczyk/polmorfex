@@ -5,9 +5,6 @@ from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.base_lemmas import BaseLemmasResult
-    from polmorfex.pipeline.derivational_segmentation import (
-        DerivationalSegmentationResult,
-    )
     from polmorfex.pipeline.parsed_sources import ParsedSourcesResult
     from polmorfex.pipeline.runner.protocols import StageResult
     from polmorfex.pipeline.word_relations import WordRelationsResult
@@ -40,8 +37,3 @@ class PipelineResult:
     def base_lemmas(self) -> BaseLemmasResult:
         """Return the result of Stage 03a."""
         return cast("BaseLemmasResult", self.stages["03a"])
-
-    @property
-    def derivations(self) -> DerivationalSegmentationResult:
-        """Return the result of Stage 03b."""
-        return cast("DerivationalSegmentationResult", self.stages["03b"])

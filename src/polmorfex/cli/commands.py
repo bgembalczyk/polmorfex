@@ -13,7 +13,6 @@ from polmorfex.cli.options import (
     NormalizeSourcesArgs,
     RawSourcesArgs,
     RunArgs,
-    SegmentDerivationsArgs,
     SourceSelection,
     SourceWordsArgs,
     WordRelationsArgs,
@@ -22,7 +21,6 @@ from polmorfex.cli.options import (
 from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline import (
     BaseLemmasOptions,
-    DerivationalSegmentationOptions,
     ParsedSourcesOptions,
     PipelineOptions,
     RawSourcesOptions,
@@ -34,7 +32,6 @@ from polmorfex.pipeline import (
     export_raw_sources,
     parse_sources,
     run_pipeline,
-    segment_derivations,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -243,36 +240,6 @@ def cmd_word_relations(args: WordRelationsArgs | None = None) -> None:
         f"  linguistic multi-lemma: {result.linguistic_multi_lemma.rows} -> "
         f"{result.linguistic_multi_lemma.path}\n"
         f"  summary:              {result.summary_path}\n"
-    )
-
-
-def cmd_segment_derivations(
-    args: SegmentDerivationsArgs | None = None,
-) -> None:
-    """Run the derivational segmentation stage."""
-    args = args or SegmentDerivationsArgs()
-    result = segment_derivations(
-        DerivationalSegmentationOptions(
-            sources_dir=args.sources_dir,
-            word_relations_dir=args.word_relations_dir,
-            output_dir=args.output_dir,
-        )
-    )
-    sys.stdout.write(
-        f"segment-derivations complete in {result.elapsed_seconds:.2f}s:\n"
-        f"  words:      {result.prefix_words} prefix, "
-        f"{result.suffix_words} suffix, "
-        f"{result.prefix_suffix_words} prefix+suffix, "
-        f"{result.words_with_no_cut} uncut (deferred several cuts: "
-        f"{result.words_with_several_cuts}, linguistic ambiguous cuts: "
-        f"{result.ambiguous_cuts})\n"
-        f"  morphs:     {result.morphs}\n"
-        f"  pairs used: {result.segmented}\n"
-        f"  linguistic: {result.linguistic}\n"
-        f"  -> {result.prefixes_path}\n"
-        f"  -> {result.suffixes_path}\n"
-        f"  -> {result.prefix_suffix_path}\n"
-        f"Summary -> {result.summary_path}\n"
     )
 
 

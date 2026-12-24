@@ -1,7 +1,6 @@
 """Reading and writing the TSV and YAML files stages hand around."""
 
 from polmorfex.core.io.constants import (
-    COUNT_COLUMNS,
     EMAIL,
     PROJECT_SOURCE,
     RUN_MANIFEST_FILENAME,
@@ -51,7 +50,6 @@ from polmorfex.core.io.table_info import (
     TableInfo,
 )
 from polmorfex.core.io.table_writers import (
-    write_count_table,
     write_removed_logs,
     write_tsv_summary,
 )
@@ -60,7 +58,6 @@ from polmorfex.core.io.tsv_sampling import (
 )
 
 __all__ = [
-    "COUNT_COLUMNS",
     "EMAIL",
     "PROJECT_SOURCE",
     "RUN_MANIFEST_FILENAME",
@@ -96,7 +93,6 @@ __all__ = [
     "table_info",
     "thinning_hash",
     "unescape",
-    "write_count_table",
     "write_lemma_index",
     "write_removed_logs",
     "write_summary_yaml",

@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
-    DERIVATIONAL_SEG_DIRNAME,
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
@@ -16,10 +15,6 @@ from polmorfex.core.paths import (
 from polmorfex.pipeline.base_lemmas import (
     BaseLemmasOptions,
     collect_base_lemmas,
-)
-from polmorfex.pipeline.derivational_segmentation import (
-    DerivationalSegmentationOptions,
-    segment_derivations,
 )
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
@@ -63,7 +58,6 @@ class StagePaths:
     words_dir: Path
     base_lemmas_dir: Path
     relations_dir: Path
-    derivations_dir: Path
 
 
 def _stage_paths(stages_dir: Path) -> StagePaths:
@@ -75,7 +69,6 @@ def _stage_paths(stages_dir: Path) -> StagePaths:
         words_dir=stages_dir / WORDS_DIRNAME,
         base_lemmas_dir=stages_dir / BASE_LEMMAS_DIRNAME,
         relations_dir=stages_dir / WORD_RELATIONS_DIRNAME,
-        derivations_dir=stages_dir / DERIVATIONAL_SEG_DIRNAME,
     )
 
 
@@ -165,18 +158,6 @@ def _build_base_lemmas(opts: PipelineOptions, paths: StagePaths) -> StageTask:
     )
 
 
-def _build_derivations(opts: PipelineOptions, paths: StagePaths) -> StageTask:
-    """Bind stage 03b: segment derivational forms."""
-    return partial(
-        segment_derivations,
-        DerivationalSegmentationOptions(
-            sources_dir=opts.sources_dir,
-            word_relations_dir=paths.relations_dir,
-            output_dir=paths.derivations_dir,
-        ),
-    )
-
-
 _BUILDERS: dict[str, StageBuilder] = {
     "00a": _build_raw_sources,
     "00b": _build_source_words,
@@ -184,7 +165,6 @@ _BUILDERS: dict[str, StageBuilder] = {
     "01": _build_words,
     "02": _build_word_relations,
     "03a": _build_base_lemmas,
-    "03b": _build_derivations,
 }
 
 

@@ -50,7 +50,6 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
         "nested_columns.py",
     ),
     "03a": ("base_lemmas",),
-    "03b": ("derivational_segmentation",),
 }
 
 # Derive ``CODE_GROUPS`` from the canonical ``STAGES`` so the manifest

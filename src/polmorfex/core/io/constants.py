@@ -9,7 +9,6 @@ PROJECT_SOURCE = "polmorfex"
 EMAIL = re.compile(r"[\w.+-]@[\w-]+\.\w")
 # Characters that a tab-separated cell cannot hold raw.
 ESCAPE = re.compile(r'[\x00-\x1f"\\]')
-COUNT_COLUMNS = ("morph", "words")
 # Prefix of the public sample file kept beside a full table.
 SAMPLE_PREFIX = "sample_"
 

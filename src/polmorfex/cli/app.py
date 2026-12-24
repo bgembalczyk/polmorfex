@@ -8,7 +8,6 @@ from polmorfex.cli.commands import (
     cmd_parse_sources,
     cmd_raw_sources,
     cmd_run,
-    cmd_segment_derivations,
     cmd_source_words,
     cmd_verify,
     cmd_word_relations,
@@ -73,12 +72,6 @@ _COMMANDS = (
         "base-lemmas",
         ("stage03a",),
         "Collect the base lemmas from the word list.",
-    ),
-    (
-        cmd_segment_derivations,
-        "segment-derivations",
-        ("stage03b",),
-        "Split derivational word pairs into morphs.",
     ),
     (
         cmd_run,

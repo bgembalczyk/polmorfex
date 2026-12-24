@@ -7,7 +7,6 @@ import pytest
 
 from polmorfex.pipeline import (
     BaseLemmasOptions,
-    DerivationalSegmentationOptions,
     ParsedSourcesOptions,
     RawSourcesOptions,
     WordRelationsOptions,
@@ -15,7 +14,6 @@ from polmorfex.pipeline import (
     collect_base_lemmas,
     export_raw_sources,
     parse_sources,
-    segment_derivations,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -129,16 +127,6 @@ def test_stage_outputs_match_golden_hashes(
             sources_dir=sources_dir,
             output_dir=out / "03a",
             sample_modulus=1,
-        )
-    )
-
-    segment_derivations(
-        DerivationalSegmentationOptions(
-            sources_dir=sources_dir,
-            word_relations_dir=out / "02",
-            output_dir=out / "03b",
-            sample_modulus=1,
-            alternation_sample_modulus=1,
         )
     )
 

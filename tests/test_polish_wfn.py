@@ -3,10 +3,6 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.core.source_flags import SourceFlag
-from polmorfex.pipeline.derivational_segmentation import (
-    DerivationalSegmentationOptions,
-    segment_derivations,
-)
 from polmorfex.pipeline.polish_wfn import MergeInputs, merge_polish_wfn
 from polmorfex.pipeline.relation_partition import DerivMeta
 from tests.test_helpers import NODES, sources
@@ -55,36 +51,3 @@ def test_only_known_affixes_are_added(tmp_path: Path) -> None:
         ("niedomek", "domek"): "negation",
         ("perdom", "dom"): "pl_only_short_affix",
     }
-
-
-def test_wfn_only_base_is_not_reported_as_uncut(tmp_path: Path) -> None:
-    """A WFN link says nothing about the structure of its base."""
-    header = "word\tbase_lemma\tmorpheme\taffix_type\t"
-    relations = tmp_path / "relations"
-    relations.mkdir()
-    (relations / "derivations.tsv").write_text(
-        f"{header}sources\n"
-        "pobudynek\tbudynek\tpo\tprefix\tpolish_wfn\n"
-        "domek\tdom\tek\tsuffix\tmorphynet,polish_wfn\n",
-        encoding="utf-8",
-    )
-    (relations / "ambiguous.tsv").write_text(
-        f"{header}derivation_sources\n", encoding="utf-8"
-    )
-
-    segment_derivations(
-        DerivationalSegmentationOptions(
-            word_relations_dir=relations, output_dir=tmp_path / "03a"
-        )
-    )
-
-    no_cut = (tmp_path / "03a" / "no_cut.tsv").read_text(encoding="utf-8")
-    assert no_cut.splitlines() == [
-        "word\tsources",
-        "dom\tmorphynet,polish_wfn",
-    ]
-    deferred = tmp_path / "03a" / "deferred" / "wfn_only_bases.tsv"
-    assert deferred.read_text(encoding="utf-8").splitlines() == [
-        "word\tsources",
-        "budynek\tpolish_wfn",
-    ]
