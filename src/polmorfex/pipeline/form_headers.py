@@ -371,8 +371,9 @@ class FormHeaderMerger:
             hdr_path = resolve_dictionary_path(
                 table_path, str(summary["path"]), str(rel_path)
             )
-            self._stream = _iter_header_groups(hdr_path)
-            self._head = next(self._stream, None)
+            stream = _iter_header_groups(hdr_path)
+            self._stream = stream
+            self._head = next(stream, None)
 
     @property
     def active(self) -> bool:
