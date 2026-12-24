@@ -3775,6 +3775,39 @@ wyłączonych, które są na branchach:
   `uv run pytest -q`; `grep -rn "readers.texts\|MTG_" src tests` na
   `master` nic nie zwraca.
 
+### REF-386 — podzielić `obserwatorium_uw/fetcher.py` na pakiet
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Zamienić `source_modules/obserwatorium_uw/fetcher.py` (390 linii)
+  w podpakiet `fetcher/`, z układem jak w REF-378:
+
+  | Moduł w `fetcher/` | Zawartość |
+  | --- | --- |
+  | `constants.py` | stałe `UW_*` i wyrażenia regularne `*_RE`, z `__all__` (REF-298) |
+  | `tag_icon_parser.py` | klasa `TagIconParser` |
+  | `functions.py` | wszystkie funkcje, od `_extract_tags` po `fetch_obserwatorium_uw` |
+  | `__init__.py` | eksport `fetch_obserwatorium_uw` i `parse_uw_entry_page` |
+
+- `errors.py` nie jest potrzebny: moduł nie definiuje wyjątków, a
+  `SourceError` pochodzi z `sources/`.
+- Importy w `obserwatorium_uw/__init__.py`
+  i `tests/source_modules/test_obserwatorium_uw.py` zostają bez zmian.
+  Test nie podmienia żadnej nazwy z modułu (`monkeypatch`).
+- Nie łączyć z istniejącymi `constants.py` i `functions.py` pakietu
+  `obserwatorium_uw`, które obsługują czytnik i adapter.
+- Wszystkie funkcje prywatne trafiają do jednego modułu, więc ich nazwy
+  zostają bez zmian.
+- Powiązane: punkty inspekcji PyCharm (`PyArgumentEqualDefault`,
+  `PyShadowingNames`, `PyMissingOrEmptyDocstring`, grupy regex,
+  pisownia) wskazują `fetcher.py` i jego linie; po podziale szukać po
+  treści. Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza
+  `source_modules/test_obserwatorium_uw.py`; każdy nowy moduł ma się
+  importować osobno w świeżym interpreterze.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
