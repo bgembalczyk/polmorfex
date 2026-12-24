@@ -263,9 +263,10 @@ class PlWordNetSynsetMerger:
                 children.append({"tag": "SynsetRelation", "attributes": attrs})
             self._rel_head = next(self._rel_stream, None)
         if self._ex_head is not None and self._ex_head[0] == row_num:
-            children.extend(
+            examples: list[dict[str, object]] = [
                 {"tag": "Example", "text": text} for text in self._ex_head[1]
-            )
+            ]
+            children.extend(examples)
             self._ex_head = next(self._ex_stream, None)
 
         node: dict[str, object] = {
@@ -511,9 +512,10 @@ class PlWordNetEntryMerger:
                 kids.append({"tag": "SenseRelation", "attributes": attrs})
             self._rel_head = next(self._rel_stream, None)
         if self._ex_head is not None and self._ex_head[0] == s_row:
-            kids.extend(
+            examples: list[dict[str, object]] = [
                 {"tag": "Example", "text": text} for text in self._ex_head[1]
-            )
+            ]
+            kids.extend(examples)
             self._ex_head = next(self._ex_stream, None)
         node: dict[str, object] = {
             "tag": "Sense",
