@@ -574,9 +574,20 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-288 — A5-14: przegląd ostrzeżeń typów IDE (krokami a, b, c)
 
-- [ ] `PyTypeChecker` (49), `PyUnresolvedReferences` (49), `PyCallingNonCallable` (2), `PyArgumentList` (5), `PyDataclass` (5). Wstępny przegląd próbek (`polish_wfn/functions.py` l. 165–169, `form_headers.py` l. 85–88, `table_writers.py` l. 2381, `parsed_sources/functions.py` l. 100, `runner/stage_tasks.py` l. 105–191 `functools.partial` wobec `StageTask`, `manual_segmentations/annotation.py` l. 100–112, `run_manifest/functions.py` l. 79, `core/io/utils.py`): to w większości zawężanie typów (walrus, `partial`, wartownik `None`) niewidoczne dla IDE, przy zielonym `mypy --strict`.
-- [ ] Zadanie dzielone na kroki, bo wpisów jest ok. 110: `REF-288a` (`PyUnresolvedReferences`), `REF-288b` (`PyTypeChecker`), `REF-288c` (reszta, kończy zadanie). Listy wpisów: `agents/narzedzia/pycharm-inspect/ostrzezenia-*.txt` (wyciąg z `wyniki-bede9db.tar.gz`). Dla każdego wpisu: ocenić, czy to usterka (naprawić), czy ograniczenie IDE; jeśli kod da się prosto, bez zmiany zachowania, uczynić zrozumiałym dla IDE (zmienna lokalna po zawężeniu, jawna adnotacja, `isinstance` zamiast `cast`) — zrobić to; w przeciwnym razie nie zmieniać kodu i dopisać wpis do `agents/narzedzia/pycharm-inspect/falszywe-alarmy-typow.md` (plik:fragment — powód w jednym zdaniu). Prawdziwa usterka wymagająca większej zmiany: dopisać do wpisu notkę, orkiestrator założy osobne zadanie REF.
+- [x] `PyTypeChecker` (49), `PyUnresolvedReferences` (49), `PyCallingNonCallable` (2), `PyArgumentList` (5), `PyDataclass` (5). Wstępny przegląd próbek (`polish_wfn/functions.py` l. 165–169, `form_headers.py` l. 85–88, `table_writers.py` l. 2381, `parsed_sources/functions.py` l. 100, `runner/stage_tasks.py` l. 105–191 `functools.partial` wobec `StageTask`, `manual_segmentations/annotation.py` l. 100–112, `run_manifest/functions.py` l. 79, `core/io/utils.py`): to w większości zawężanie typów (walrus, `partial`, wartownik `None`) niewidoczne dla IDE, przy zielonym `mypy --strict`.
+- [x] Zadanie dzielone na kroki, bo wpisów jest ok. 110: `REF-288a` (`PyUnresolvedReferences`), `REF-288b` (`PyTypeChecker`), `REF-288c` (reszta, kończy zadanie). Listy wpisów: `agents/narzedzia/pycharm-inspect/ostrzezenia-*.txt` (wyciąg z `wyniki-bede9db.tar.gz`). Dla każdego wpisu: ocenić, czy to usterka (naprawić), czy ograniczenie IDE; jeśli kod da się prosto, bez zmiany zachowania, uczynić zrozumiałym dla IDE (zmienna lokalna po zawężeniu, jawna adnotacja, `isinstance` zamiast `cast`) — zrobić to; w przeciwnym razie nie zmieniać kodu i dopisać wpis do `agents/narzedzia/pycharm-inspect/falszywe-alarmy-typow.md` (plik:fragment — powód w jednym zdaniu). Prawdziwa usterka wymagająca większej zmiany: dopisać do wpisu notkę, orkiestrator założy osobne zadanie REF.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`, nie osłabiać typów (`Any`, `cast` tylko pod IDE); wynik działania programu nie może się zmienić.
+- Wykonanie (REF-288c3, 2026-12-24): przegląd 12 wpisów kroku c
+  (2 `PyCallingNonCallable`, 5 `PyArgumentList`, 5 `PyDataclass`) — 0
+  naprawionych w kodzie, 12 fałszywych alarmów / wpisów nieaktualnych
+  (lista w `agents/narzedzia/pycharm-inspect/falszywe-alarmy-typow.md`):
+  PyCharm nie rozpoznaje protokołu `_typeshed.DataclassInstance` w
+  `replace`/`fields`, nie zawęża po `is_dataclass` i nie wyprowadza typu
+  generycznego `SourceRegistry[T].get` (stąd `Unknown | None`), a 6 wpisów
+  dotyczy kodu nieistniejącego już w repozytorium (m.in.
+  `manual_segmentations/annotation.py`, usunięty w `6830141`). Bramki
+  zielone: ruff check/format, mypy --strict (289 plików), pytest
+  (416 passed).
 
 ### REF-289 — A5-15: bez aliasu `ET` dla `xml.etree.ElementTree` (`PyPep8Naming`, 12)
 
