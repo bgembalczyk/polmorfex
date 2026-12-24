@@ -33,6 +33,7 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     INFLECTION_TEMPLATE_KEY,
     paradigm_summary,
 )
+from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -805,6 +806,562 @@ def test_stage00b_unisegments_keeps_rare_ud_feats_active(
         for record in raw_00b.records("records")
     }
     assert restored == feats
+
+
+def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
+    """Kaikki EN defers sparse rows and round-trips active ones."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_enwiktionary")
+
+    # Kaikki EN: only head_templates.args 1/2 stay active; other head
+    # args, all inflection args, categories, derived, related defer.
+    en_raw = tmp_path / "raw_en"
+    en_out = tmp_path / "out_en"
+    write_raw_jsonl(
+        en_raw,
+        "kaikki_enwiktionary",
+        "en.jsonl.gz",
+        [
+            {
+                "word": "kot",
+                "head_templates": [
+                    {"name": "pl-noun", "args": {"1": "m-anml", "2": "kota"}}
+                ],
+                "inflection_templates": [
+                    {"name": "pl-decl-noun-m-anml", "args": {}}
+                ],
+                "senses": [
+                    {
+                        "glosses": ["cat"],
+                        "tags": ["masculine", "animal-not-person"],
+                        "categories": [
+                            {
+                                "name": "Polish nouns",
+                                "kind": "other",
+                                "source": "w",
+                            }
+                        ],
+                    }
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
+            {
+                "word": "pies",
+                "head_templates": [
+                    {"name": "pl-noun", "args": {"1": "m-anml", "dim": "p"}}
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
+            {
+                "word": "lis",
+                "inflection_templates": [
+                    {"name": "pl-decl-noun-m-anml", "args": {"1": "lisa"}}
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
+            {
+                "word": "wilk",
+                "categories": [{"name": "Polish nouns"}],
+                "derived": [{"word": "wilczek", "tags": ["noun"]}],
+                "related": [{"word": "wilczy", "sense": "of a wolf"}],
+                "dataset": "kaikki_enwiktionary",
+            },
+            {
+                "word": "kuna",
+                "etymology_templates": [
+                    {
+                        "name": "af",
+                        "args": {"1": "pl", "4": "four", "5": "extra"},
+                    }
+                ],
+                "senses": [
+                    {
+                        "glosses": ["marten"],
+                        "categories": [
+                            {
+                                "name": "Polish nouns",
+                                "parents": ["Polish"],
+                                "orig": "Polish nouns",
+                                "langcode": "pl",
+                            }
+                        ],
+                        "derived": [{"word": "kunka"}],
+                        "related": [{"word": "kuni"}],
+                        "form_of": [{"word": "kuna", "extra": "note"}],
+                        "alt_of": [{"word": "kun"}],
+                        "topics": ["zoology"],
+                        "qualifier": "rare",
+                        "raw_tags": ["archaic"],
+                    }
+                ],
+                "dataset": "kaikki_enwiktionary",
+            },
+        ],
+        json_columns=[
+            "word",
+            "categories",
+            "derived",
+            "etymology_templates",
+            "related",
+            "head_templates",
+            "inflection_templates",
+            "senses",
+        ],
+    )
+    en_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=en_raw,
+            sources_dir=sources,
+            output_dir=en_out,
+            sources=("kaikki_enwiktionary",),
+        )
+    )
+    expected_en_deferred = 4
+    assert en_res.records == 1
+    assert en_res.deferred == expected_en_deferred
+    en_sum = load_yaml_mapping((en_out / "SUMMARY.yaml").read_text("utf-8"))
+    en_tbl = en_sum["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
+    for dropped in (
+        "categories.name",
+        "derived.tags",
+        "derived.word",
+        "derived.sense",
+        "etymology_templates.args.4",
+        "etymology_templates.args.5",
+        "head_templates.args.dim",
+        "head_templates.args.aug",
+        "inflection_templates.args.1",
+        "inflection_templates.args.tantum",
+        "related.tags",
+        "related.word",
+        "related.sense",
+        "senses.derived.word",
+        "senses.categories.parents",
+        "senses.categories.orig",
+        "senses.categories.langcode",
+        "senses.topics",
+        "senses.qualifier",
+        "senses.related.word",
+        "senses.form_of.extra",
+        "senses.alt_of.word",
+        "senses.raw_tags",
+    ):
+        assert dropped not in en_tbl["columns"]
+        assert dropped in en_tbl[SPARSE_COLUMNS_KEY]
+    for pruned in ("senses.derived", "senses.related", "senses.alt_of"):
+        assert pruned not in en_tbl["list_columns"]
+        assert pruned not in en_tbl["list_depths"]
+    assert not (
+        {"derived", "related", "alt_of"}
+        & set(en_tbl["list_columns"]["senses"])
+    )
+    assert en_tbl[UNWRAPPED_OBJECTS_KEY]["head_templates.args"] == ["1", "2"]
+    assert en_tbl[UNWRAPPED_OBJECTS_KEY]["inflection_templates.args"] == []
+    en_back = list(
+        RawSource(
+            en_out,
+            "kaikki_enwiktionary",
+            en_sum["tables"]["kaikki_enwiktionary"],
+        ).records("records")
+    )
+    assert len(en_back) == 1
+    assert json.loads(en_back[0].cells["word"]) == "kot"
+    assert json.loads(en_back[0].cells["head_templates"]) == [
+        {"name": "pl-noun", "args": {"1": "m-anml", "2": "kota"}}
+    ]
+    assert json.loads(en_back[0].cells["inflection_templates"]) == [
+        {"name": "pl-decl-noun-m-anml", "args": {}}
+    ]
+    en_def = (
+        (en_out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    en_dhdr = en_def[0].split("\t")
+    en_drows = [
+        dict(zip(en_dhdr, ln.split("\t"), strict=True)) for ln in en_def[1:]
+    ]
+    assert [row["word"] for row in en_drows] == [
+        '"pies"',
+        '"lis"',
+        '"wilk"',
+        '"kuna"',
+    ]
+    assert all(
+        row[DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON for row in en_drows
+    )
+    assert en_drows[0][DEFER_COLUMNS_COLUMN] == "head_templates.args.dim"
+    assert en_drows[1][DEFER_COLUMNS_COLUMN] == "inflection_templates.args.1"
+    assert en_drows[2][DEFER_COLUMNS_COLUMN] == (
+        "categories.name,derived.tags,derived.word,related.word,related.sense"
+    )
+    assert en_drows[2]["categories.name"] == '["Polish nouns"]'
+    assert en_drows[2]["derived.word"] == '["wilczek"]'
+    assert en_drows[2]["related.sense"] == '["of a wolf"]'
+    assert en_drows[3][DEFER_COLUMNS_COLUMN] == (
+        "etymology_templates.args.4,etymology_templates.args.5,"
+        "senses.derived.word,senses.categories.parents,"
+        "senses.categories.orig,senses.categories.langcode,"
+        "senses.topics,senses.qualifier,senses.related.word,"
+        "senses.form_of.extra,senses.alt_of.word,senses.raw_tags"
+    )
+
+
+def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
+    """Defer sparse, missing-required and non-constant PL rows."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "kaikki_plwiktionary")
+    pl_raw = tmp_path / "raw_pl"
+    pl_out = tmp_path / "out_pl"
+    std_cat = {
+        "name": "Polski (indeks)",
+        "kind": "other",
+        "source": "w",
+        "orig": "polski (indeks)",
+        "parents": [],
+    }
+    write_raw_jsonl(
+        pl_raw,
+        "kaikki_plwiktionary",
+        "pl.jsonl.gz",
+        [
+            {
+                "word": "kot",
+                "pos_title": "rzeczownik",
+                "categories": [std_cat],
+                "forms": [{"form": "kota"}],
+                "senses": [{"glosses": ["zwierzę"]}],
+                "dataset": "kaikki_plwiktionary",
+            },
+            {
+                "word": "pies",
+                "pos_title": "rzeczownik",
+                "categories": [std_cat],
+                "forms": [{"form": "psa", "raw_tags": ["pot."]}],
+                "raw_tags": ["dokonana"],
+                "senses": [
+                    {
+                        "glosses": ["zwierzę"],
+                        "form_of": [{"word": "pies"}],
+                        "raw_tags": ["stpol."],
+                    }
+                ],
+                "dataset": "kaikki_plwiktionary",
+            },
+            {
+                "word": "lis",
+                "categories": [std_cat],
+                "forms": [{"form": "lisa"}],
+                "senses": [{"glosses": ["zwierzę"]}],
+                "dataset": "kaikki_plwiktionary",
+            },
+            {
+                "word": "wilk",
+                "pos_title": "przysłowie polskie",
+                "categories": [
+                    {
+                        "name": "Polskie przysłowia",
+                        "kind": "other",
+                        "source": "w",
+                    },
+                    std_cat,
+                ],
+                "forms": [{"form": "wilka"}],
+                "senses": [{"glosses": ["zwierzę"]}],
+                "dataset": "kaikki_plwiktionary",
+            },
+        ],
+        json_columns=[
+            "word",
+            "pos_title",
+            "categories",
+            "forms",
+            "raw_tags",
+            "senses",
+        ],
+    )
+    pl_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=pl_raw,
+            sources_dir=sources,
+            output_dir=pl_out,
+            sources=("kaikki_plwiktionary",),
+        )
+    )
+    expected_deferred = 3
+    assert pl_res.records == 1
+    assert pl_res.deferred == expected_deferred
+    pl_sum = load_yaml_mapping((pl_out / "SUMMARY.yaml").read_text("utf-8"))
+    pl_tbl = pl_sum["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    for dropped in (
+        "categories.parents",
+        "forms.raw_tags",
+        "raw_tags",
+        "senses.raw_tags",
+        "senses.form_of.word",
+        "senses.categories.parents",
+        "senses.categories.orig",
+    ):
+        assert dropped not in pl_tbl["columns"]
+        assert dropped in pl_tbl[SPARSE_COLUMNS_KEY]
+    for const_col in (
+        "categories.name",
+        "categories.kind",
+        "categories.source",
+        "categories.orig",
+    ):
+        assert const_col not in pl_tbl["columns"]
+        assert const_col in pl_tbl[CONSTANT_COLUMNS_KEY]
+    assert "senses.form_of" not in pl_tbl["list_columns"]
+    assert "form_of" not in pl_tbl["list_columns"]["senses"]
+    assert pl_tbl[REQUIRED_COLUMNS_KEY] == ["pos_title"]
+    assert "pos_title" in pl_tbl["columns"]
+    pl_def = (
+        (pl_out / "deferred" / "kaikki_plwiktionary" / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
+    pl_dhdr = pl_def[0].split("\t")
+    pl_drows = [
+        dict(zip(pl_dhdr, ln.split("\t"), strict=True)) for ln in pl_def[1:]
+    ]
+    assert [row["word"] for row in pl_drows] == ['"pies"', '"lis"', '"wilk"']
+    assert pl_drows[0][DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON
+    assert pl_drows[0][DEFER_COLUMNS_COLUMN] == (
+        "forms.raw_tags,raw_tags,senses.raw_tags,senses.form_of.word"
+    )
+    assert pl_drows[1][DEFER_REASON_COLUMN] == MISSING_REQUIRED_REASON
+    assert pl_drows[1][DEFER_COLUMNS_COLUMN] == "pos_title"
+    assert pl_drows[2][DEFER_REASON_COLUMN] == NON_CONSTANT_REASON
+    assert pl_drows[2][DEFER_COLUMNS_COLUMN] == (
+        "categories.name,categories.kind,categories.source,categories.orig"
+    )
+    pl_back = list(
+        RawSource(
+            pl_out,
+            "kaikki_plwiktionary",
+            pl_sum["tables"]["kaikki_plwiktionary"],
+        ).records("records")
+    )
+    assert len(pl_back) == 1
+    assert json.loads(pl_back[0].cells["word"]) == "kot"
+    assert json.loads(pl_back[0].cells["categories"]) == [
+        {
+            "name": "Polski (indeks)",
+            "kind": "other",
+            "source": "w",
+            "orig": "polski (indeks)",
+        }
+    ]
+
+
+def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
+    tmp_path: Path,
+) -> None:
+    """UW defers sparse rows and plWordNet single relations."""
+    sources = tmp_path / "sources"
+    write_manifest(sources, "obserwatorium_uw")
+    write_manifest(sources, "plwordnet")
+
+    # Obserwatorium UW: sparse labeled html defers; active round-trips.
+    uw_raw = tmp_path / "raw_uw"
+    uw_out = tmp_path / "out_uw"
+    write_raw_jsonl(
+        uw_raw,
+        "obserwatorium_uw",
+        "uw.jsonl",
+        [
+            {
+                "headword": "kot",
+                "fields": [
+                    {
+                        "label": "Informacja o pochodzeniu jednostki",
+                        "text": "x",
+                        "html": "x",
+                    }
+                ],
+                "dataset": "obserwatorium_uw",
+            },
+            {
+                "headword": "pies",
+                "fields": [{"label": "Wymowa", "text": "p", "html": "<p>p"}],
+                "dataset": "obserwatorium_uw",
+            },
+        ],
+        json_columns=["headword", "fields"],
+    )
+    uw_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=uw_raw,
+            sources_dir=sources,
+            output_dir=uw_out,
+            sources=("obserwatorium_uw",),
+        )
+    )
+    assert uw_res.records == 1
+    assert uw_res.deferred == 1
+    uw_sum = load_yaml_mapping((uw_out / "SUMMARY.yaml").read_text("utf-8"))
+    uw_tbl = uw_sum["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
+    assert "fields.Wymowa.html" not in uw_tbl["columns"]
+    uw_back = list(
+        RawSource(
+            uw_out,
+            "obserwatorium_uw",
+            uw_sum["tables"]["obserwatorium_uw"],
+        ).records("records")
+    )
+    assert len(uw_back) == 1
+    assert json.loads(uw_back[0].cells["headword"]) == "kot"
+
+    # 4. plWordNet synsets: a relation with a note defers alone.
+    wn_raw = tmp_path / "raw_wn"
+    wn_out = tmp_path / "out_wn"
+    syn_path = wn_raw / "plwordnet" / "synsets.jsonl"
+    syn_path.parent.mkdir(parents=True, exist_ok=True)
+    syn_records = [
+        {
+            "position": 1,
+            "id": "plwn-syn-1",
+            "record": {
+                "tag": "Synset",
+                "attributes": {
+                    "id": "plwn-syn-1",
+                    "ili": "i1",
+                    "partOfSpeech": "n",
+                },
+                "children": [
+                    {
+                        "tag": "SynsetRelation",
+                        "attributes": {
+                            "target": "plwn-syn-2",
+                            "relType": "hypernym",
+                        },
+                    }
+                ],
+            },
+            "dataset": "plwordnet",
+        },
+        {
+            "position": 2,
+            "id": "plwn-syn-2",
+            "record": {
+                "tag": "Synset",
+                "attributes": {
+                    "id": "plwn-syn-2",
+                    "ili": "i2",
+                    "partOfSpeech": "n",
+                },
+                "children": [
+                    {
+                        "tag": "SynsetRelation",
+                        "attributes": {
+                            "target": "plwn-syn-1",
+                            "relType": "other",
+                            "note": "Export compatibility: rare",
+                            f"{PLWN_DC}relation": "other",
+                        },
+                    },
+                    {
+                        "tag": "SynsetRelation",
+                        "attributes": {
+                            "target": "plwn-syn-1",
+                            "relType": "hyponym",
+                        },
+                    },
+                ],
+            },
+            "dataset": "plwordnet",
+        },
+    ]
+    syn_path.write_text(
+        "".join(
+            json.dumps(rec, ensure_ascii=False) + "\n" for rec in syn_records
+        ),
+        encoding="utf-8",
+    )
+    entry_record = {
+        "position": 1,
+        "id": "plwn-ent-1",
+        "written_form": "kot",
+        "part_of_speech": "n",
+        "record": {
+            "tag": "LexicalEntry",
+            "children": [
+                {"tag": "Lemma"},
+                *(
+                    {
+                        "tag": "Sense",
+                        "attributes": {
+                            "id": f"plwn-unt-{number}",
+                            "synset": f"plwn-syn-{number}",
+                        },
+                    }
+                    for number in (1, 2)
+                ),
+            ],
+        },
+        "dataset": "plwordnet",
+    }
+    (syn_path.parent / "lexical_entries.jsonl").write_text(
+        json.dumps(entry_record) + "\n", encoding="utf-8"
+    )
+    (wn_raw / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "stage": "00a_raw_sources",
+                "tables": {
+                    "plwordnet": {
+                        "wn.xml.gz": {
+                            "lexical_entries": {
+                                "path": "plwordnet/lexical_entries.jsonl",
+                                "columns": list(entry_record),
+                                "json_columns": ["record"],
+                            },
+                            "synsets": {
+                                "path": "plwordnet/synsets.jsonl",
+                                "rows": TWO,
+                                "columns": [
+                                    "position",
+                                    "id",
+                                    "record",
+                                    "dataset",
+                                ],
+                                "json_columns": ["record"],
+                            },
+                        }
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    wn_res = export_source_words(
+        SourceWordsOptions(
+            raw_dir=wn_raw,
+            sources_dir=sources,
+            output_dir=wn_out,
+            sources=("plwordnet",),
+        )
+    )
+    assert wn_res.records == TWO + 1
+    assert wn_res.deferred == 0
+    wn_sum = load_yaml_mapping((wn_out / "SUMMARY.yaml").read_text("utf-8"))
+    wn_tbl = wn_sum["tables"]["plwordnet"]["wn.xml.gz"]["synsets"]
+    assert "record.children.attributes.note" not in wn_tbl["columns"]
+    assert wn_tbl["deferred_synset_relations_file"]["rows"] == 1
+    wn_back = list(
+        RawSource(wn_out, "plwordnet", wn_sum["tables"]["plwordnet"]).records(
+            "synsets"
+        )
+    )
+    assert [row.cells["id"] for row in wn_back] == ["plwn-syn-1", "plwn-syn-2"]
+    assert [
+        [
+            child["attributes"]["relType"]
+            for child in json.loads(row.cells["record"])["children"]
+        ]
+        for row in wn_back
+    ] == [["hypernym"], ["hyponym"]]
 
 
 def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
@@ -3373,13 +3930,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     }
     assert le_meta["plwordnet_entries"]["unit_id_prefix"] == "plwn-unt-"
     assert "dataset" not in syn_meta["columns"]
-    assert syn_meta["columns"] == [
-        "position",
-        "id",
-        "ili",
-        "part_of_speech",
-        "definition",
-    ]
+    assert syn_meta["columns"] == ["id", "ili", "definition"]
     assert syn_meta["plwordnet_synsets"]["synset_id_prefix"] == "plwn-syn-"
     raw = RawSource(wn_out, "plwordnet", summary["tables"]["plwordnet"])
     le_back = next(iter(raw.records("lexical_entries")))
@@ -3401,6 +3952,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
         ]
     }
     assert syn_back.cells["id"] == "plwn-syn-9"
+    assert syn_back.cells["position"] == "9"
     assert json.loads(syn_back.cells["record"]) == {
         "attributes": {"ili": "i1", "partOfSpeech": "a"},
         "children": [{"tag": "Definition", "text": "opis synsetu"}],

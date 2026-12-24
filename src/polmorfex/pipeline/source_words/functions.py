@@ -57,8 +57,9 @@ from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_SYNSETS_KEY,
     PlWordNetEntryWriter,
     PlWordNetSynsetWriter,
-    write_plwn_relation_types,
+    write_plwn_links,
 )
+from polmorfex.pipeline.plwordnet_relations import PlwnState
 from polmorfex.pipeline.plwordnet_writer_base import PLWN_SOURCE
 from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
@@ -150,48 +151,46 @@ def _make_plwn_writer(
     identity: tuple[str, str],
     active_columns: list[str],
     *,
-    options: tuple[bool, dict[str, str] | None],
+    options: tuple[bool, PlwnState | None],
 ) -> PlWordNetSynsetWriter | PlWordNetEntryWriter | None:
     """Create a plWordNet synset or entry writer when applicable."""
     root, directory = location
     source, table = identity
-    public, plwn_rel_types = options
-    if source != PLWN_SOURCE:
+    public, state = options
+    if source != PLWN_SOURCE or state is None:
         return None
-    rel_map = plwn_rel_types if plwn_rel_types is not None else {}
     col_set = set(active_columns)
     if table == "synsets" and col_set >= PLWN_SYNSET_SOURCE_COLUMNS:
         return PlWordNetSynsetWriter(
-            root=root, directory=directory, rel_types=rel_map, public=public
+            root=root, directory=directory, state=state, public=public
         )
     if table == "lexical_entries" and col_set >= PLWN_ENTRY_SOURCE_COLUMNS:
         return PlWordNetEntryWriter(
-            root=root, directory=directory, rel_types=rel_map, public=public
+            root=root, directory=directory, state=state, public=public
         )
     return None
 
 
-def _attach_plwn_relation_types(
+def _attach_plwn_links(
     root: Path,
-    source: str,
     tables: dict[str, dict[str, dict[str, Any]]],
-    rel_types: dict[str, str] | None,
+    state: PlwnState,
     *,
     public: bool,
 ) -> None:
-    """Write shared plWordNet ``relation_types.tsv`` and link it."""
-    if not rel_types:
-        return
-    rt_meta = write_plwn_relation_types(
-        root, root / source, rel_types, public=public
-    )
-    if rt_meta is None:
-        return
+    """Write the plWordNet tables of all rows and link them.
+
+    Each main table also gets the path of the other one.
+    """
+    entries = write_plwn_links(root, root / PLWN_SOURCE, state, public=public)
     for file_tables in tables.values():
-        for tbl_meta in file_tables.values():
-            for key in (PLWN_SYNSETS_KEY, PLWN_ENTRIES_KEY):
-                if key in tbl_meta:
-                    tbl_meta[key]["relation_types_file"] = rt_meta
+        for table in file_tables.values():
+            for key in table.keys() & entries.keys():
+                table[key] |= entries[key] | {
+                    f"{name}_file": {"path": other["path"]}
+                    for name, other in file_tables.items()
+                    if other is not table
+                }
 
 
 def _iter_ccpl_rows(
@@ -262,10 +261,10 @@ def export_table(
     table: str,
     files: list[str],
     *,
-    options: tuple[bool, dict[str, str] | None] = (False, None),
+    options: tuple[bool, PlwnState | None] = (False, None),
 ) -> dict[str, dict[str, Any]]:
     """Copy the ``table`` of ``files`` to TSVs and summarize them."""
-    public, plwn_rel_types = options
+    public, _ = options
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = reshape_of(source)
@@ -496,43 +495,27 @@ def export_table(
     return _collect_table_summaries(
         writers,
         base_lifted,
-        (root, path.parent),
-        (plwn_writer, plwn_rel_types),
-        public=public,
+        plwn_writer,
     )
 
 
 def _collect_table_summaries(
     writers: TableWriters,
     base_lifted: dict[str, Any],
-    location: tuple[Path, Path],
-    plwn: tuple[
-        PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
-        dict[str, str] | None,
-    ],
-    *,
-    public: bool,
+    plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
 ) -> dict[str, dict[str, Any]]:
     """Build per-part summary dicts after table export finishes."""
-    root, directory = location
-    plwn_writer, plwn_rel_types = plwn
     out: dict[str, dict[str, Any]] = {}
     for part in writers.active:
         summary = writers.active_summary(part, base_lifted)
         if plwn_writer is not None:
-            rt_meta = (
-                write_plwn_relation_types(
-                    root, directory, plwn_writer.rel_types, public=public
-                )
-                if plwn_rel_types is None
-                else None
-            )
             key = (
                 PLWN_SYNSETS_KEY
                 if isinstance(plwn_writer, PlWordNetSynsetWriter)
                 else PLWN_ENTRIES_KEY
             )
-            summary[key] = plwn_writer.summary(rt_meta)
+            summary[key] = plwn_writer.summary()
+            summary |= plwn_writer.deferred_summary()
         out[part] = summary
     return out
 
@@ -552,9 +535,7 @@ def export_source(
     else:
         groups = {file: [file] for file in files}
     is_public = raw.source in public
-    plwn_rel_types: dict[str, str] | None = (
-        {} if raw.source == PLWN_SOURCE else None
-    )
+    plwn_state = PlwnState() if raw.source == PLWN_SOURCE else None
     for key, members in groups.items():
         for table in raw.files[members[0]]:
             summaries = export_table(
@@ -562,16 +543,15 @@ def export_source(
                 raw,
                 table,
                 members,
-                options=(is_public, plwn_rel_types),
+                options=(is_public, plwn_state),
             )
             for name, summary in summaries.items():
                 tables.setdefault(key, {})[name] = summary
                 rows += int(summary["rows"])
                 if "deferred_file" in summary:
                     deferred += int(summary["deferred_file"]["rows"])
-    _attach_plwn_relation_types(
-        root, raw.source, tables, plwn_rel_types, public=is_public
-    )
+    if plwn_state is not None:
+        _attach_plwn_links(root, tables, plwn_state, public=is_public)
     return raw.source, tables, rows, deferred
 
 

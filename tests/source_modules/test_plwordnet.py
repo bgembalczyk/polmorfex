@@ -38,6 +38,7 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         '<LexicalEntry id="plwn-ent-1">'
         '<Lemma writtenForm="kot" partOfSpeech="n"/>'
         '<Sense id="plwn-unt-1" synset="plwn-syn-1">'
+        '<SenseRelation target="plwn-unt-3" relType="has_diminutive"/>'
         '<SenseRelation target="plwn-unt-4" relType="derivation"/>'
         '<SenseRelation target="plwn-unt-5" relType="anto_gradable"/>'
         "</Sense>"
@@ -54,11 +55,15 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         "</LexicalEntry>"
         '<LexicalEntry id="plwn-ent-4">'
         '<Lemma writtenForm="koci" partOfSpeech="a"/>'
-        '<Sense id="plwn-unt-4" synset="plwn-syn-3"/>'
+        '<Sense id="plwn-unt-4" synset="plwn-syn-3">'
+        '<SenseRelation target="plwn-unt-1" relType="derivation"/>'
+        "</Sense>"
         "</LexicalEntry>"
         '<LexicalEntry id="plwn-ent-5">'
         '<Lemma writtenForm="pies" partOfSpeech="n"/>'
-        '<Sense id="plwn-unt-5" synset="plwn-syn-4"/>'
+        '<Sense id="plwn-unt-5" synset="plwn-syn-4">'
+        '<SenseRelation target="plwn-unt-1" relType="anto_gradable"/>'
+        "</Sense>"
         "</LexicalEntry>"
         '<LexicalEntry id="plwn-ent-6">'
         '<Lemma writtenForm="ssak" partOfSpeech="n"/>'
@@ -75,7 +80,13 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         '<Synset id="plwn-syn-1" ili="" partOfSpeech="n">'
         '<SynsetRelation target="plwn-syn-5" relType="hypernym"/>'
         "</Synset>"
-        '<Synset id="plwn-syn-5" ili="" partOfSpeech="n"/>'
+        '<Synset id="plwn-syn-2" ili="" partOfSpeech="n"/>'
+        '<Synset id="plwn-syn-3" ili="" partOfSpeech="a"/>'
+        '<Synset id="plwn-syn-4" ili="" partOfSpeech="n"/>'
+        '<Synset id="plwn-syn-5" ili="" partOfSpeech="n">'
+        '<SynsetRelation target="plwn-syn-1" relType="hyponym"/>'
+        "</Synset>"
+        '<Synset id="plwn-syn-6" ili="" partOfSpeech="v"/>'
         "</Lexicon></LexicalResource>"
     )
     path = tmp_path / "plwordnet.xml.gz"
@@ -97,6 +108,8 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         ("kot", "koci", "family"),
         ("kot", "pies", "antonym"),
         ("kotek", "kot", "derivation"),
+        ("koci", "kot", "family"),
+        ("pies", "kot", "antonym"),
         ("kocur", "kot", "synonym"),
         ("kot", "ssak", "hypernym"),
         ("kocur", "ssak", "hypernym"),

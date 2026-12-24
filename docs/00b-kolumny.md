@@ -63,7 +63,7 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   `sources` z identyfikatorem źródła. Dla źródeł bez publicznej licencji
   pliki próbek są puste.
 - **Układ plików.** Źródło z jednym plikiem ma `<źródło>/<tabela>.tsv`
-  (np. `sgjp/records.tsv`). `plwordnet` ma dwie tabele, a `ccpl` jedną
+  (np. `sgjp/records.tsv`). `plwordnet` ma osiem tabel, a `ccpl` jedną
   wspólną dla obu archiwów.
 - **Rozpakowywanie jednoelementowych list JSON, pojedynczych obiektów i
   `deferred/`.** Kolumny list JSON o udziale list wieloelementowych
@@ -525,67 +525,93 @@ rozbite po etykietach), `fields.Wymowa.html`, `fields.Warianty.{text,html}`,
 `senses.fields.Wymowa.{text,html}`, `senses.fields.Kolokacje.{text,html}`
 oraz `senses.tags.label`.
 
-### plwordnet, tabela lexical_entries (`plwordnet/lexical_entries.tsv`, 196 528 wierszy)
+### plwordnet (`plwordnet/`)
 
-Słowosieć 5.0 w formacie WN-LMF. Jeden wiersz to jedno hasło leksykalne.
-Tabela ma 18 kolumn: kolumna `record` z 00a jest rozbita na kolumny
-`record.klucz` (zasady jak w Kaikki: komórka to lista JSON, po
-jednym elemencie na dziecko hasła, `null`, gdy dziecko nie ma danego
-klucza). Dzieci hasła to `Lemma` i jedno lub więcej `Sense`; dzieci
-`Sense` (relacje `SenseRelation` i przykłady `Example`) mają listę w
-liście, więc kolumny `record.children.children.*` zawierają listę list:
-pierwszy poziom to dziecko hasła, drugi to jego dziecko (`null` przy
-dziecku bez dzieci, np. `Lemma`). Pominięte (przyjmowane, ale nie
-zapisywane): znacznik, atrybuty (`id` jest w `id`), tekst i ogon samego
-hasła, białe znaki w `text` i `tail` dzieci oraz atrybuty `Lemma`
-(`writtenForm`, `partOfSpeech` są w `written_form` i `part_of_speech`).
+Słowosieć 5.0 w formacie WN-LMF. Drzewo XML każdego hasła i synsetu jest
+rozbite na tabele z jednym elementem na wiersz. Kolumny `*_row` to numery
+wierszy innej tabeli liczone od 1 bez nagłówka. Odczyt (`read_raw_records`)
+odtwarza z nich kolumny `position`, `id` i `record` tabel 00a (bez białych
+znaków między elementami i na brzegach tekstów). Stałe i przedrostki są w
+`SUMMARY.yaml` przy tabeli głównej, w `plwordnet_entries` i
+`plwordnet_synsets`.
+
+`lexical_entries.tsv` (196 528 wierszy), jeden wiersz na hasło; `id` to
+`plwn-ent-` i `position`:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `lexicon` | tekst | Zawsze `plwn`. |
-| `position` | liczba całkowita | Numer porządkowy elementu w pliku XML (liczba). |
-| `id` | tekst | Identyfikator hasła, np. `plwn-ent-1`. |
+| `position` | liczba całkowita | Numer porządkowy hasła w pliku XML. |
 | `written_form` | tekst | Zapis lematu, np. `dedlajn`, `zdolność aportowa`. |
 | `part_of_speech` | tekst | `n` (ok. 70%), `a`, `v`, `r`. |
-| `record.children.tag` | JSON, lista tekstów | Znaczniki dzieci hasła: `Lemma`, `Sense`. Przykład: `["Lemma","Sense"]`. |
-| `record.children.attributes.id` | JSON, lista (tekst lub `null`) | Identyfikator znaczenia (jednostki leksykalnej), np. `plwn-unt-f2642d44-aac4-11ed-aae5-0242ac130002`; `null` przy `Lemma`. |
-| `record.children.attributes.synset` | JSON, lista (tekst lub `null`) | Identyfikator synsetu znaczenia, np. `plwn-syn-01511d72-aac5-11ed-aae5-0242ac130002`. |
-| `record.children.children.tag` | JSON, lista (lista tekstów lub `null`) | Znaczniki dzieci znaczenia: `SenseRelation`, `Example`. Przykład: `[null,["SenseRelation","Example"]]`. |
-| `record.children.children.attributes.target` | JSON, lista (lista tekstów lub `null`) | Cel relacji między znaczeniami (identyfikator znaczenia); `null` przy przykładzie. |
-| `record.children.children.attributes.relType` | JSON, lista (lista tekstów lub `null`) | Rodzaj relacji, np. `diminutive`, `augmentative`, `feminine`, `simple_aspect_pi`, `derivation`, `other`. |
-| `record.children.children.attributes.note` | JSON, lista (lista tekstów lub `null`) | Uwaga przy relacji (rzadko). |
-| `record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description` | JSON, lista (lista tekstów lub `null`) | Opis podtypu relacji, np. `fuzzynimia`. |
-| `record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier` | JSON, lista (lista tekstów lub `null`) | Identyfikator wpisu relacji (rzadko). |
-| `record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation` | JSON, lista (lista tekstów lub `null`) | Relacja pokrewna wpisu (rzadko). |
-| `record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type` | JSON, lista (lista tekstów lub `null`) | Typ relacji w słowniku Słowosieci, np. `plwn:19`. |
-| `record.children.children.text` | JSON, lista (lista tekstów lub `null`) | Tekst przykładu użycia (`Example`); `null` przy relacji. |
-| `dataset` | tekst | `plwordnet`. |
 
-### plwordnet, tabela synsets (`plwordnet/synsets.tsv`, 231 449 wierszy)
-
-Tabela ma 15 kolumn; `record` jest rozbity jak wyżej. Pominięte: znacznik,
-tekst i ogon synsetu, atrybut `id` (jest w `id`) oraz białe znaki.
+`senses.tsv` (297 734 wiersze), jeden wiersz na znaczenie (jednostkę
+leksykalną), w kolejności haseł:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `lexicon` | tekst | Zawsze `plwn`. |
-| `position` | liczba całkowita | Numer porządkowy elementu w pliku XML (liczba), liczony dalej po hasłach, np. 196529. |
-| `id` | tekst | Identyfikator synsetu, np. `plwn-syn-f412a38f-aac4-11ed-aae5-0242ac130002`. |
-| `record.attributes.ili` | JSON, tekst | Identyfikator międzyjęzykowy (ILI), np. `i40881`. Pusty tekst `""` w 81% wierszy. |
-| `record.attributes.partOfSpeech` | JSON, tekst | Część mowy synsetu: `n`, `a`, `v`, `r`. |
-| `record.children.tag` | JSON, lista tekstów | Znaczniki dzieci: `Definition`, `Example`, `SynsetRelation`. Pusta komórka (3 601 synsetów) przy braku dzieci. |
-| `record.children.text` | JSON, lista (tekst lub `null`) | Tekst definicji lub przykładu; `null` przy relacji. |
-| `record.children.attributes.target` | JSON, lista (tekst lub `null`) | Cel relacji między synsetami (identyfikator synsetu). |
-| `record.children.attributes.relType` | JSON, lista (tekst lub `null`) | Rodzaj relacji: `hypernym`, `hyponym`, `attribute`, `also` i inne. |
-| `record.children.attributes.note` | JSON, lista (tekst lub `null`) | Uwaga przy relacji (413 relacji). |
-| `record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description` | JSON, lista (tekst lub `null`) | Opis podtypu relacji (15 564 relacji). |
-| `record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier` | JSON, lista (tekst lub `null`) | Identyfikator wpisu relacji (2 487 relacji). |
-| `record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation` | JSON, lista (tekst lub `null`) | Relacja pokrewna wpisu (413 relacji). |
-| `record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type` | JSON, lista (tekst lub `null`) | Typ relacji w słowniku Słowosieci (15 564 relacji). |
-| `dataset` | tekst | `plwordnet`. |
+| `entry_row` | liczba całkowita | Wiersz hasła w `lexical_entries.tsv`. |
+| `sense_id` | tekst | Skrócony identyfikator znaczenia (zob. niżej). |
+| `synset_row` | liczba całkowita | Wiersz synsetu w `synsets.tsv`. |
 
-Klucze `{https://globalwordnet.github.io/schemas/dc/}…` są w nazwach
-kolumn w całości, razem z przestrzenią nazw i kropkami.
+`synsets.tsv` (231 449 wierszy), jeden wiersz na synset:
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `id` | tekst | Skrócony identyfikator synsetu (zob. niżej). |
+| `ili` | tekst | Identyfikator międzyjęzykowy (ILI), np. `i40881`; pusty w 81% wierszy. Nie jest kluczem: numery się powtarzają. |
+| `definition` | tekst | Definicja; pusta w 78 526 synsetach bez definicji i w 7 z definicją w `deferred/`. |
+
+Pozycja synsetu w pliku XML to numer wiersza plus `position_offset`
+(196 528, liczba haseł). Część mowy synsetu to część mowy haseł jego
+znaczeń.
+
+`sense_relations.tsv` (118 250 wierszy) i `synset_relations.tsv` (423 961
+wierszy), jeden wiersz na relację:
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `sense_row` albo `synset_row` | liczba całkowita | Wiersz źródła relacji w `senses.tsv` albo `synsets.tsv`. |
+| `relation` | tekst | Klucz z `relation_types.tsv`, np. `hypernym`, `other:plwn:19`. |
+| `target_row` | liczba całkowita | Wiersz celu w tej samej tabeli co źródło. |
+
+Z pary relacji odwrotnych (np. `hyponym` i `hypernym`) zapisany jest tylko
+kierunek wymieniony w `PLWN_INVERSES` jako zachowany, a z relacji
+symetrycznej wiersz, w którym numer źródła jest mniejszy od numeru celu.
+Drugą stronę dodaje odczyt.
+
+`relation_types.tsv` (112 wierszy), jeden wiersz na rodzaj relacji, także
+na te, które odtwarza dopiero odczyt:
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `relation` | tekst | `rel_type` i, jeśli relacja ma numer, dwukropek i numer. |
+| `rel_type` | tekst | Atrybut `relType`, np. `hypernym`, `causes`, `other`. |
+| `dc_type` | tekst | Atrybut `dc:type`: numer typu w Słowosieci (`plwn:19`) albo `derivation`. |
+| `dc_identifier` | tekst | Atrybut `dc:identifier`: numer typu, gdy `dc_type` to `derivation`. |
+| `dc_description` | tekst | Nazwa typu w Słowosieci, np. `mieszkaniec`. |
+| `inverse` | tekst | Klucz relacji odwrotnej; ten sam klucz przy relacji symetrycznej, pusty przy jednokierunkowej (np. `also`). |
+
+`sense_examples.tsv` (230 168 wierszy) i `synset_examples.tsv` (28
+wierszy) mają numer wiersza znaczenia albo synsetu (`sense_row`,
+`synset_row`) i przykład użycia (`text`).
+
+**Skrócone identyfikatory.** Pełny identyfikator to przedrostek
+(`plwn-unt-` albo `plwn-syn-`) i UUID. Dla dwóch typowych końcówek UUID
+(`id_suffixes` w `SUMMARY.yaml`) komórka zawiera tylko 8 pierwszych
+znaków: samych przy `-aac4-…`, a z `+` na końcu przy `-aac5-…`. Pozostałe
+1819 znaczeń i 1881 synsetów mają cały UUID.
+
+**`deferred/plwordnet/`** zawiera pojedyncze elementy z pełnymi
+identyfikatorami i powodem w `defer_reason`; hasła i synsety, z których
+pochodzą, są w tabelach aktywnych:
+
+- `sense_relations.tsv` (308) i `synset_relations.tsv` (413): relacje z
+  notą „Export compatibility: …” (`export_compatibility`). Kolumny:
+  `source_id`, `target_id`, `rel_type`, `note`, `dc_description`,
+  `dc_identifier`, `dc_relation`, `dc_type`;
+- `synset_definitions.tsv` (7): definicje ucięte, z resztką znacznika
+  albo ze zbędnym znakiem na początku (`malformed_definition`). Kolumny:
+  `synset_id`, `definition`.
 
 ## Słowniki Wikisłownika (Kaikki)
 
