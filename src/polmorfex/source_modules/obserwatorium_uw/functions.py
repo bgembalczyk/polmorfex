@@ -38,13 +38,7 @@ def uw_field(field: dict[str, Any]) -> str:
 def _rendered(label: str, items: list[dict[str, str]]) -> str:
     """Write the values of a cleaned field as one line of text."""
     if label != OBSERVATORIUM_SEE_ALSO_LABEL:
-        parts = (
-            (", ", item["variant"])
-            if item["variant"]
-            else ("\n", item["note"])
-            for item in items
-        )
-        return "".join(sep + value for sep, value in parts).lstrip(", \n")
+        return ", ".join(item["variant"] for item in items)
     names = (
         item.get("label")
         or " ".join(filter(None, (item["target"], item["target_homonym"])))

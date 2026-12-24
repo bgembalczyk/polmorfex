@@ -188,12 +188,9 @@ def test_pointer_and_prose_cells_move(tmp_path: Path) -> None:
     assert "Informacje pozajęzykowe" not in fields
 
 
-def test_variants_keep_notes_apart(tmp_path: Path) -> None:
-    """A remark is no variant; known phrases with commas stay whole."""
-    text = (
-        "sorry, mamy taki klimat; sheee(...s)sh (np. a, b)\n"
-        "Wariant jest niezgodny z polską normą."
-    )
+def test_variants_keep_known_phrases_whole(tmp_path: Path) -> None:
+    """Known phrases and parentheses with commas are one variant."""
+    text = "sorry, mamy taki klimat; sheee(...s)sh (np. a, b)"
     tables, entries = _export(
         tmp_path,
         [
@@ -205,10 +202,9 @@ def test_variants_keep_notes_apart(tmp_path: Path) -> None:
             _record(2, "sorry, mamy taki klimat"),
         ],
     )
-    assert [(r["variant"], r["note"]) for r in tables["variants"]] == [
-        ('"sorry, mamy taki klimat"', ""),
-        ('"sheee(...s)sh (np. a, b)"', ""),
-        ("", '"Wariant jest niezgodny z polską normą."'),
+    assert [r["variant"] for r in tables["variants"]] == [
+        '"sorry, mamy taki klimat"',
+        '"sheee(...s)sh (np. a, b)"',
     ]
     assert [r.other for r in entries["kot"].relations] == [
         "sorry, mamy taki klimat",
@@ -349,3 +345,11 @@ def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
     assert (entry.homonym, entry.labels) == ("II", ("Rzeczownik",))
     assert not entry.fields
     assert entries["pies"].homonym == "I"
+
+
+def test_a_remark_under_variants_is_refused(tmp_path: Path) -> None:
+    """A sentence is no variant, so the source has changed."""
+    text = "Wariant jest niezgodny z polską normą."
+    record = _record(1, "kot", senses=[("Warianty", text, "")])
+    with pytest.raises(ValueError, match="No variant"):
+        _export(tmp_path, [record])

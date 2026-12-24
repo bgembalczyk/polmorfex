@@ -31,7 +31,7 @@ UW_TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
         "target_sense",
         "label",
     ),
-    VARIANTS_TABLE: ("record_row", "variant", "note"),
+    VARIANTS_TABLE: ("record_row", "variant"),
     EXAMPLES_TABLE: ("record_row", "example_index", "text", "source_url"),
     FORMS_TABLE: ("record_row", "origin", "example_index", "form"),
 }
@@ -39,7 +39,6 @@ UW_JSON_COLUMNS = (
     "target",
     "label",
     "variant",
-    "note",
     "text",
     "source_url",
     "form",
@@ -445,19 +444,16 @@ def _parenthesized(text: str) -> set[int]:
     return inside
 
 
-def _variants(
-    text: str, html: str, index: UwIndex
-) -> Iterator[tuple[str, str]]:
-    """Yield the ``(variant, note)`` cells of a variants cell."""
+def _variants(text: str, html: str, index: UwIndex) -> Iterator[str]:
+    """Yield the variant cells of a variants cell."""
     plain, _ = _cell_links(text, html)
     for line in filter(None, map(_plain, plain.split("\n"))):
-        # A sentence or a mislabeled reference is no variant.
         if _REFERENCE_CELL.match(line) or _is_sentence(line):
-            yield "", json_text(line)
-            continue
+            msg = f"No variant: {line!r}"
+            raise ValueError(msg)
         for start, end in _spans(line, index, _parenthesized(line)):
             if piece := line[start:end].strip():
-                yield json_text(piece), ""
+                yield json_text(piece)
 
 
 def uw_columns(part: str, columns: Sequence[str]) -> list[str]:
@@ -585,7 +581,9 @@ def _add_variants_and_examples(
             raise ValueError(msg)
         examples_text, examples_html = text, html
     elif text or html:
-        tables[VARIANTS_TABLE] = list(_variants(text, html, index))
+        tables[VARIANTS_TABLE] = [
+            (variant,) for variant in _variants(text, html, index)
+        ]
     definition = _parse(*_cell(row, SENSE_DEFINITION))
     forms: list[tuple[str, ...]] = [
         ("definition", "", json_text(form))
