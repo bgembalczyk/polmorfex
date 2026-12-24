@@ -9,14 +9,16 @@ from polmorfex.readers.base import (
     iter_tab_rows,
     tab_meta,
 )
+from polmorfex.readers.lexical.parsed_entries_reader import (
+    ParsedEntriesReader,
+)
 from polmorfex.readers.lexical.parsers import parse_tab
-from polmorfex.readers.lexical.source_input_reader import SourceInputReader
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
 
-class TabReader(SourceInputReader):
+class TabReader(ParsedEntriesReader):
     """Shared base for Morfeusz ``.tab`` / ``.tab.gz`` dictionaries."""
 
     file_suffix = ".tab.gz"
@@ -55,11 +57,7 @@ class TabReader(SourceInputReader):
         )
 
     @staticmethod
+    @override
     def parse_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
         """Read entries from a Morfeusz tab dictionary."""
         yield from map(TabReader.parse_entry, iter_tab_rows(lines_iter))
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield Morfeusz entries from ``self.source_input``."""
-        return self.source_input.parse_with(self.parse_entries)

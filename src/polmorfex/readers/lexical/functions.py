@@ -17,6 +17,7 @@ from polmorfex.readers.lexical.constants import (
     KAIKKI_AFFIXED,
     KAIKKI_BORROWED,
     KAIKKI_LISTS,
+    KAIKKI_MIN_ETY_PARTS,
     KAIKKI_POS,
     KAIKKI_QUALIFIERS,
     KAIKKI_SKIPPED,
@@ -62,7 +63,7 @@ def etymology(templates: list[dict[str, Any]]) -> tuple[str, str, str]:
     for template in templates:
         name, args = template["name"], template.get("args", {})
         numbered = [args[k] for k in sorted(args, key=len) if k.isdigit()]
-        if len(numbered) < 2 or numbered[0] != "pl":  # noqa: PLR2004
+        if len(numbered) < KAIKKI_MIN_ETY_PARTS or numbered[0] != "pl":
             continue
         rest = numbered[1:]
         if name in ("ety", "etymon"):
@@ -94,7 +95,7 @@ def _kaikki_holder_links(
         for item in holder.get(name, []):
             if word := single_word(item.get("word", "")):
                 pair = (word, headword) if listed_first else (headword, word)
-                yield (*pair, relation)
+                yield *pair, relation
 
 
 def kaikki_links(

@@ -19,6 +19,8 @@ NUMBER_WORD = re.compile(
 )
 # Leetspeak swaps a letter or two for look-alike digits.
 LEET_DIGITS = re.compile(r"[013457]{1,2}")
+# A word counts as leetspeak only with this many letters or more.
+LEET_MIN_LETTERS = 3
 ROMAN = re.compile(
     r"(?=[ivxlcdm]{2})m{0,3}(?:cm|cd|d?c{0,3})"
     r"(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})"

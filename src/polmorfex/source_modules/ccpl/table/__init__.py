@@ -12,12 +12,13 @@ The document, layer, path, tag and ``id`` of the record are not kept.
 
 A token holds one ``orth`` (the form), one or more ``lex`` (an analysis
 with its ``base`` and ``ctag``, always marked ``disamb="1"``) and any
-number of ``ann`` (a ``chan`` of proper names, maybe the ``head``, and
-a number as ``text``), in this order. The columns are ``orth``,
-``lex.base`` and ``lex.ctag``, the last two lists with one element for
-each ``lex``. The ``ann`` elements and the ``lex`` directly under the
-sentence are accepted but not kept, as nothing reads them. The
-whitespace between elements is not kept, and nothing else is accepted.
+number of ``ann``, in this order. An ``ann`` is a ``chan`` of proper
+names, maybe the ``head``, and a number as ``text``. The columns are
+``orth``, ``lex.base`` and ``lex.ctag``, the last two lists with one
+element for each ``lex``. The ``ann`` elements and the ``lex``
+directly under the sentence are accepted but not kept, as nothing
+reads them. The whitespace between elements is not kept, and nothing
+else is accepted.
 
 The tokens that make up one past or conditional form of a verb are
 merged into one token before the rows are made: ``kupiła`` + ``m``
@@ -51,7 +52,6 @@ from polmorfex.source_modules.ccpl.table.constants import (
 )
 from polmorfex.source_modules.ccpl.table.functions import (
     check,
-    json_text,
     merge_verbs,
     recover_tokens,
     split_record,
@@ -82,7 +82,6 @@ __all__ = [
     "blank",
     "build_token",
     "check",
-    "json_text",
     "merge_verbs",
     "recover_tokens",
     "split_record",

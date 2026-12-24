@@ -8,18 +8,16 @@ Stan na 2026-12-17. Przegląd kodu i jego otwarte punkty są w
 
 ### Źródła zebrane, a jeszcze niewykorzystane
 
-Pipeline czyta MorphyNet, UniSegments, SGJP, PoliMorf, NKJP1M, Polish WFN,
-KORBA oraz listy prefiksów i sufiksów z Wikisłowników. Nie czyta jeszcze:
+Pipeline czyta MorphyNet, UniSegments, SGJP, PoliMorf, NKJP1M, Polish WFN
+oraz listy prefiksów i sufiksów z Wikisłowników. Nie czyta jeszcze:
 
 - `lexical/`: `plwiktionary`, `kaikki_plwiktionary`, `kaikki_enwiktionary`,
-  `ccpl`, `ojikm_slownik`; źródła wyłączone z linii głównej (branche
+  `ccpl`; źródła wyłączone z linii głównej (branche
   `source/<id>`) opisuje wiki, strona „Moduły źródeł”;
 - `texts/`: żadnego źródła, bo nie ma czytnika tej grupy.
 
 ### Dane o słowach do wyciągnięcia
 
-- Pary „podstawa, derywat” z `ojikm_slownik` (opisane zwykłym tekstem,
-  więc wymagają parsowania i sprawdzenia).
 - Klasy fleksyjne wyprowadzone z tagów i form SGJP, dopóki nie ma dostępu do
   wzorów.
 
@@ -77,7 +75,7 @@ Przed publikacją czegokolwiek na ich podstawie trzeba uzyskać zgodę.
 > Dzień dobry,
 >
 > pracuję nad projektem o budowie i słowotwórstwie polskich wyrazów i chcę
-> zapytać, czy można otrzymać [dane] z [źródło].
+> zapytać, czy można otrzymać \[dane\] z \[źródło\].
 >
 > Proszę też o informację, na jakich warunkach można z nich korzystać: czy do
 > analiz lokalnych, czy można publikować wyniki (np. listy wyrazów z podziałem

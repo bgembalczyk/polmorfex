@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.readers import MTG_ENTRY
+from polmorfex.source_modules.mtg_sociolect_wojcik.constants import MTG_ENTRY
 
 if TYPE_CHECKING:
     from pathlib import Path

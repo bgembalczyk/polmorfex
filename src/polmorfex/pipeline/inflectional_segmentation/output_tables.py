@@ -52,6 +52,7 @@ class OutputTables:
         def table(
             name: str, columns: list[str], subdir: str = ""
         ) -> SampledTsvWriter:
+            """Open a sampled TSV writer for one output table."""
             directory = out / subdir
             return SampledTsvWriter(
                 stack,

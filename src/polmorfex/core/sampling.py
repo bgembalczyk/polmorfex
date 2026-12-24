@@ -15,7 +15,7 @@ def in_canary_sample(word: str, modulus: int) -> bool:
     if modulus <= 1:
         return True
     digest = hashlib.blake2b(
-        word.lower().encode("utf-8"),
+        word.lower().encode(),
         digest_size=8,
     ).digest()
-    return int.from_bytes(digest, "big") % modulus == 0
+    return int.from_bytes(digest) % modulus == 0

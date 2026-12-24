@@ -5,8 +5,10 @@ from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import (
     escape,
+    json_text,
     read_tsv_batches_arrow,
     read_tsv_header,
+    str_column,
     unescape,
 )
 from polmorfex.pipeline.constants import TOKEN_RECORD_COLUMN
@@ -77,7 +79,6 @@ from polmorfex.pipeline.singleton_lists import (
     rewrap_cells,
 )
 from polmorfex.pipeline.token_rows import TokenRows
-from polmorfex.pipeline.word_extraction.cells import json_text
 from polmorfex.pipeline.word_extraction.record import Record
 
 if TYPE_CHECKING:
@@ -262,10 +263,7 @@ def read_tsv_records(
     mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     position = 0
     for batch in read_tsv_batches_arrow(path, header):
-        columns = [
-            cast("list[str]", batch.column(name).to_pylist())
-            for name in header
-        ]
+        columns = [str_column(batch, name) for name in header]
         for values in zip(*columns, strict=True):
             position += 1
             raw_cells = dict(zip(header, values, strict=True))

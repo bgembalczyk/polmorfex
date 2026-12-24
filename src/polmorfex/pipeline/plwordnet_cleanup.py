@@ -2,24 +2,28 @@
 
 import json
 from contextlib import ExitStack
-from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, cast
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 from polmorfex.core.io import (
     SampledTsvWriter,
     escape,
+    json_text,
     read_tsv_batches_arrow,
+    str_column,
     unescape,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
-from polmorfex.pipeline.singleton_lists import json_text
+from polmorfex.pipeline.plwordnet_writer_base import (
+    PLWN_SOURCE,
+    PlWordNetWriterBase,
+    open_sampled_tsv,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
-
-PLWN_SOURCE = "plwordnet"
 PLWN_SYNSET_PREFIX = "plwn-syn-"
 PLWN_UNIT_PREFIX = "plwn-unt-"
 PLWN_DC_TYPE_KEY = f"{PLWN_DC}type"
@@ -182,51 +186,11 @@ def load_relation_types(path: Path) -> dict[str, str]:
     """Load ``dc_type -> dc_description`` lookup dictionary."""
     lookup: dict[str, str] = {}
     for batch in read_tsv_batches_arrow(path, list(PLWN_REL_TYPE_COLUMNS)):
-        types = cast("list[str]", batch.column("dc_type").to_pylist())
-        descs = cast("list[str]", batch.column("dc_description").to_pylist())
+        types = str_column(batch, "dc_type")
+        descs = str_column(batch, "dc_description")
         for dc_type, dc_desc in zip(types, descs, strict=True):
             lookup[unescape(dc_type)] = unescape(dc_desc)
     return lookup
-
-
-def _iter_synset_relations(
-    path: Path,
-) -> Iterator[tuple[int, list[tuple[str, str, str]]]]:
-    """Stream ``(synset_row, [(rel_type, target, dc_type), ...])``."""
-    current: int | None = None
-    items: list[tuple[str, str, str]] = []
-    for batch in read_tsv_batches_arrow(path, list(PLWN_SYNSET_REL_COLUMNS)):
-        rows = cast("list[str]", batch.column("synset_row").to_pylist())
-        rtypes = cast("list[str]", batch.column("rel_type").to_pylist())
-        tgts = cast("list[str]", batch.column("target_synset_id").to_pylist())
-        dtypes = cast("list[str]", batch.column("dc_type").to_pylist())
-        for r_s, rt, tg, dt in zip(rows, rtypes, tgts, dtypes, strict=True):
-            r_num = int(r_s)
-            if current is not None and r_num != current:
-                yield current, items
-                items = []
-            current = r_num
-            items.append((unescape(rt), unescape(tg), unescape(dt)))
-    if current is not None:
-        yield current, items
-
-
-def _iter_synset_examples(path: Path) -> Iterator[tuple[int, list[str]]]:
-    """Stream ``(synset_row, [example_text, ...])``."""
-    current: int | None = None
-    items: list[str] = []
-    for batch in read_tsv_batches_arrow(path, list(PLWN_SYNSET_EX_COLUMNS)):
-        rows = cast("list[str]", batch.column("synset_row").to_pylist())
-        texts = cast("list[str]", batch.column("text").to_pylist())
-        for r_s, tx in zip(rows, texts, strict=True):
-            r_num = int(r_s)
-            if current is not None and r_num != current:
-                yield current, items
-                items = []
-            current = r_num
-            items.append(unescape(tx))
-    if current is not None:
-        yield current, items
 
 
 class PlWordNetSynsetMerger:
@@ -257,13 +221,17 @@ class PlWordNetSynsetMerger:
             rel_path = resolve_dictionary_path(
                 table_path, table_rel, str(rel_meta["path"])
             )
-            self._rel_stream = _iter_synset_relations(rel_path)
+            self._rel_stream = _iter_keyed_relations(
+                rel_path, PLWN_SYNSET_REL_COLUMNS
+            )
             self._rel_head = next(self._rel_stream, None)
         if ex_meta := meta.get("examples_file"):
             ex_path = resolve_dictionary_path(
                 table_path, table_rel, str(ex_meta["path"])
             )
-            self._ex_stream = _iter_synset_examples(ex_path)
+            self._ex_stream = _iter_keyed_examples(
+                ex_path, PLWN_SYNSET_EX_COLUMNS
+            )
             self._ex_head = next(self._ex_stream, None)
 
     @property
@@ -405,9 +373,9 @@ def _iter_senses(path: Path) -> Iterator[tuple[int, list[tuple[str, str]]]]:
     current: int | None = None
     items: list[tuple[str, str]] = []
     for batch in read_tsv_batches_arrow(path, list(PLWN_SENSE_COLUMNS)):
-        rows = cast("list[str]", batch.column("entry_row").to_pylist())
-        sids = cast("list[str]", batch.column("sense_id").to_pylist())
-        syns = cast("list[str]", batch.column("synset_id").to_pylist())
+        rows = str_column(batch, "entry_row")
+        sids = str_column(batch, "sense_id")
+        syns = str_column(batch, "synset_id")
         for r_s, sid, syn in zip(rows, sids, syns, strict=True):
             r_num = int(r_s)
             if current is not None and r_num != current:
@@ -427,10 +395,10 @@ def _iter_keyed_relations(
     current: int | None = None
     items: list[tuple[str, str, str]] = []
     for batch in read_tsv_batches_arrow(path, list(columns)):
-        rows = cast("list[str]", batch.column(key_col).to_pylist())
-        rtypes = cast("list[str]", batch.column(r_col).to_pylist())
-        tgts = cast("list[str]", batch.column(t_col).to_pylist())
-        dtypes = cast("list[str]", batch.column(d_col).to_pylist())
+        rows = str_column(batch, key_col)
+        rtypes = str_column(batch, r_col)
+        tgts = str_column(batch, t_col)
+        dtypes = str_column(batch, d_col)
         for r_s, rt, tg, dt in zip(rows, rtypes, tgts, dtypes, strict=True):
             r_num = int(r_s)
             if current is not None and r_num != current:
@@ -450,8 +418,8 @@ def _iter_keyed_examples(
     current: int | None = None
     items: list[str] = []
     for batch in read_tsv_batches_arrow(path, list(columns)):
-        rows = cast("list[str]", batch.column(key_col).to_pylist())
-        texts = cast("list[str]", batch.column(t_col).to_pylist())
+        rows = str_column(batch, key_col)
+        texts = str_column(batch, t_col)
         for r_s, tx in zip(rows, texts, strict=True):
             r_num = int(r_s)
             if current is not None and r_num != current:
@@ -570,18 +538,6 @@ class PlWordNetEntryMerger:
         cells["record"] = json_text({"children": children})
 
 
-def _open_sampled_tsv(
-    stack: ExitStack, target: Path, columns: tuple[str, ...]
-) -> SampledTsvWriter:
-    """Open a ``SampledTsvWriter`` for a plWordNet companion TSV."""
-    return SampledTsvWriter(
-        stack,
-        (target, target.with_name(f"sample_{target.name}")),
-        list(columns),
-        public_sources=0,
-    )
-
-
 def write_plwn_relation_types(
     root: Path,
     directory: Path,
@@ -594,7 +550,7 @@ def write_plwn_relation_types(
         return None
     target = directory / "relation_types.tsv"
     with ExitStack() as stack:
-        writer = _open_sampled_tsv(stack, target, PLWN_REL_TYPE_COLUMNS)
+        writer = open_sampled_tsv(stack, target, PLWN_REL_TYPE_COLUMNS)
         for dc_type, dc_desc in sorted(rel_types.items()):
             pair = (escape(dc_type), escape(dc_desc))
             writer.write_public(
@@ -610,20 +566,17 @@ def write_plwn_relation_types(
 
 
 @dataclass(slots=True)
-class PlWordNetSynsetWriter:
+class PlWordNetSynsetWriter(PlWordNetWriterBase):
     """Write normalized plWordNet synset companion tables."""
 
-    root: Path
-    directory: Path
-    rel_types: dict[str, str]
-    public: bool = True
-    rel_writer: SampledTsvWriter | None = None
-    ex_writer: SampledTsvWriter | None = None
     rel_rows: int = 0
     ex_rows: int = 0
     stripped_defs: int = 0
     stripped_examples: int = 0
-    _seen_types: set[str] = field(default_factory=set)
+    rel_table: ClassVar[str] = "synset_relations.tsv"
+    rel_columns: ClassVar[tuple[str, ...]] = PLWN_SYNSET_REL_COLUMNS
+    ex_table: ClassVar[str] = "synset_examples.tsv"
+    ex_columns: ClassVar[tuple[str, ...]] = PLWN_SYNSET_EX_COLUMNS
 
     def write_row(
         self,
@@ -637,84 +590,43 @@ class PlWordNetSynsetWriter:
         """Extract one synset row and stream relations/examples."""
         flat, relations, examples = extract_plwn_synset(row, self.rel_types)
         if relations:
-            if self.rel_writer is None:
-                self.rel_writer = _open_sampled_tsv(
-                    stack,
-                    self.directory / "synset_relations.tsv",
-                    PLWN_SYNSET_REL_COLUMNS,
-                )
             self.rel_rows += 1
-            for rel_type, target, dc_type in relations:
-                if dc_type:
-                    self._seen_types.add(dc_type)
-                vals = (
-                    str(row_num),
-                    escape(rel_type),
-                    escape(target),
-                    escape(dc_type),
-                )
-                self.rel_writer.write_public(
-                    vals,
-                    [*vals, PLWN_SOURCE] if self.public else None,
-                    sampled=sampled,
-                    key=key,
-                )
+            self._stream_relations(
+                stack, row_num, relations, sampled=sampled, key=key
+            )
         if examples:
-            if self.ex_writer is None:
-                self.ex_writer = _open_sampled_tsv(
-                    stack,
-                    self.directory / "synset_examples.tsv",
-                    PLWN_SYNSET_EX_COLUMNS,
-                )
             self.ex_rows += 1
-            for text in examples:
-                vals_ex = (str(row_num), escape(text))
-                self.ex_writer.write_public(
-                    vals_ex,
-                    [*vals_ex, PLWN_SOURCE] if self.public else None,
-                    sampled=sampled,
-                    key=key,
-                )
+            self._stream_examples(
+                stack, row_num, examples, sampled=sampled, key=key
+            )
         return flat
 
     def summary(
         self, rel_types_summary: dict[str, Any] | None
     ) -> dict[str, Any]:
         """Build ``plwordnet_synsets`` SUMMARY metadata."""
-        entry: dict[str, Any] = {"synset_id_prefix": PLWN_SYNSET_PREFIX}
-        if self.rel_writer is not None:
-            rmeta = self.rel_writer.summary(self.root)
-            rmeta["columns"] = list(PLWN_SYNSET_REL_COLUMNS)
-            rmeta["json_columns"] = []
-            rmeta["affected_rows"] = self.rel_rows
-            entry["relations_file"] = rmeta
-        if self.ex_writer is not None:
-            emeta = self.ex_writer.summary(self.root)
-            emeta["columns"] = list(PLWN_SYNSET_EX_COLUMNS)
-            emeta["json_columns"] = []
-            emeta["affected_rows"] = self.ex_rows
-            entry["examples_file"] = emeta
+        entry: dict[str, Any] = {
+            "synset_id_prefix": PLWN_SYNSET_PREFIX,
+            **self._companion_entries(self.rel_rows, self.ex_rows),
+        }
         if rel_types_summary is not None and self._seen_types:
             entry["relation_types_file"] = rel_types_summary
         return entry
 
 
 @dataclass(slots=True)
-class PlWordNetEntryWriter:
+class PlWordNetEntryWriter(PlWordNetWriterBase):
     """Write normalized plWordNet lexical entry companion tables."""
 
-    root: Path
-    directory: Path
-    rel_types: dict[str, str]
-    public: bool = True
     sense_writer: SampledTsvWriter | None = None
-    rel_writer: SampledTsvWriter | None = None
-    ex_writer: SampledTsvWriter | None = None
     sense_count: int = 0
     sense_affected: int = 0
     rel_affected: int = 0
     ex_affected: int = 0
-    _seen_types: set[str] = field(default_factory=set)
+    rel_table: ClassVar[str] = "sense_relations.tsv"
+    rel_columns: ClassVar[tuple[str, ...]] = PLWN_SENSE_REL_COLUMNS
+    ex_table: ClassVar[str] = "sense_examples.tsv"
+    ex_columns: ClassVar[tuple[str, ...]] = PLWN_SENSE_EX_COLUMNS
 
     def write_row(
         self,
@@ -730,7 +642,7 @@ class PlWordNetEntryWriter:
         if not senses:
             return flat
         if self.sense_writer is None:
-            self.sense_writer = _open_sampled_tsv(
+            self.sense_writer = open_sampled_tsv(
                 stack, self.directory / "senses.tsv", PLWN_SENSE_COLUMNS
             )
         self.sense_affected += 1
@@ -765,44 +677,13 @@ class PlWordNetEntryWriter:
         """Stream relations and examples for one 1-based ``s_row``."""
         rels, exs = children
         if rels:
-            if self.rel_writer is None:
-                self.rel_writer = _open_sampled_tsv(
-                    stack,
-                    self.directory / "sense_relations.tsv",
-                    PLWN_SENSE_REL_COLUMNS,
-                )
             self.rel_affected += 1
-            for rel_type, target, dc_type in rels:
-                if dc_type:
-                    self._seen_types.add(dc_type)
-                rvals = (
-                    str(s_row),
-                    escape(rel_type),
-                    escape(target),
-                    escape(dc_type),
-                )
-                self.rel_writer.write_public(
-                    rvals,
-                    [*rvals, PLWN_SOURCE] if self.public else None,
-                    sampled=sampled,
-                    key=key,
-                )
+            self._stream_relations(
+                stack, s_row, rels, sampled=sampled, key=key
+            )
         if exs:
-            if self.ex_writer is None:
-                self.ex_writer = _open_sampled_tsv(
-                    stack,
-                    self.directory / "sense_examples.tsv",
-                    PLWN_SENSE_EX_COLUMNS,
-                )
             self.ex_affected += 1
-            for text in exs:
-                evals = (str(s_row), escape(text))
-                self.ex_writer.write_public(
-                    evals,
-                    [*evals, PLWN_SOURCE] if self.public else None,
-                    sampled=sampled,
-                    key=key,
-                )
+            self._stream_examples(stack, s_row, exs, sampled=sampled, key=key)
 
     def summary(
         self, rel_types_summary: dict[str, Any] | None
@@ -813,23 +694,12 @@ class PlWordNetEntryWriter:
             "synset_id_prefix": PLWN_SYNSET_PREFIX,
         }
         if self.sense_writer is not None:
-            smeta = self.sense_writer.summary(self.root)
-            smeta["columns"] = list(PLWN_SENSE_COLUMNS)
-            smeta["json_columns"] = []
-            smeta["affected_rows"] = self.sense_affected
-            entry["senses_file"] = smeta
-        if self.rel_writer is not None:
-            rmeta = self.rel_writer.summary(self.root)
-            rmeta["columns"] = list(PLWN_SENSE_REL_COLUMNS)
-            rmeta["json_columns"] = []
-            rmeta["affected_rows"] = self.rel_affected
-            entry["relations_file"] = rmeta
-        if self.ex_writer is not None:
-            emeta = self.ex_writer.summary(self.root)
-            emeta["columns"] = list(PLWN_SENSE_EX_COLUMNS)
-            emeta["json_columns"] = []
-            emeta["affected_rows"] = self.ex_affected
-            entry["examples_file"] = emeta
+            entry["senses_file"] = self._file_meta(
+                self.sense_writer, PLWN_SENSE_COLUMNS, self.sense_affected
+            )
+        entry.update(
+            self._companion_entries(self.rel_affected, self.ex_affected)
+        )
         if rel_types_summary is not None and self._seen_types:
             entry["relation_types_file"] = rel_types_summary
         return entry

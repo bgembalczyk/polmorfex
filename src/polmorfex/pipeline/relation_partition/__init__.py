@@ -26,7 +26,6 @@ from polmorfex.pipeline.relation_partition.functions import (
     resolve_source_conflicts,
     split_by_lemma_count,
     split_contemporary_infl,
-    split_korba_archaic,
     split_proper_names,
     suffix_resolution_safe,
 )
@@ -35,7 +34,6 @@ from polmorfex.pipeline.relation_partition.named_tuples import (
     DeferredRow,
     DerivationPartition,
     DerivMeta,
-    KorbaArchaicSplit,
     LemmaCountSplit,
     MultiLemmaPromotion,
     ParticipleChainResolution,
@@ -55,7 +53,6 @@ __all__ = [
     "DeferredRow",
     "DerivMeta",
     "DerivationPartition",
-    "KorbaArchaicSplit",
     "LemmaCountSplit",
     "MultiLemmaPromotion",
     "ParticipleChainResolution",
@@ -89,7 +86,6 @@ __all__ = [
     "resolve_source_conflicts",
     "split_by_lemma_count",
     "split_contemporary_infl",
-    "split_korba_archaic",
     "split_proper_names",
     "suffix_resolution_safe",
 ]

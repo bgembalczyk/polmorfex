@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.pipeline.stage_result import StageResult
+
 if TYPE_CHECKING:
     from pathlib import Path
 
@@ -10,13 +12,12 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True)
-class DerivationalSegmentationResult:
+class DerivationalSegmentationResult(StageResult):
     """Summary of a completed derivational segmentation."""
 
     prefixes_path: Path
     suffixes_path: Path
     prefix_suffix_path: Path
-    summary_path: Path
     prefix_words: int
     suffix_words: int
     prefix_suffix_words: int
@@ -26,7 +27,6 @@ class DerivationalSegmentationResult:
     words_with_several_cuts: int
     words_with_no_cut: int
     morphs: dict[str, int]
-    elapsed_seconds: float
 
     @classmethod
     def from_run(

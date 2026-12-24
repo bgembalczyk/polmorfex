@@ -5,8 +5,9 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.ccpl_cleanup import (
+    _CTAG_RE,
+    _REPEATED_RE,
     CcplTokenContext,
     ccpl_deferral_hit,
     ccpl_sentence_contexts,
@@ -22,10 +23,8 @@ from polmorfex.pipeline.source_words import (
     export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
-from tests.test_helpers import (
-    singleton_lists_write_manifest as write_manifest,
-)
-from tests.test_helpers import write_raw_jsonl
+from tests.test_helpers import load_yaml_mapping, write_raw_jsonl
+from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -281,7 +280,7 @@ def test_ccpl_protected_tokens_stay_active(
 
 
 def test_ccpl_sentence_contexts() -> None:
-    """Sequence context flags hashtag and blank-head neighbours only."""
+    """Sequence context flags hashtag and blank-head neighbors only."""
     rows = [
         _tok("#", "#", "interp", ns=True),
         _tok("trend", "trend", "subst:sg:nom:m3"),
@@ -314,6 +313,7 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
     write_manifest(sources, "ccpl")
 
     def lex(base: str, ctag: str) -> dict[str, Any]:
+        """Build a lex element with the given base and ctag."""
         return {
             "tag": "lex",
             "attributes": {"disamb": "1"},
@@ -415,7 +415,7 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
     expected_deferred = 5
     assert res.records == expected_active
     assert res.deferred == expected_deferred
-    summary = load_yaml((out / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     d_lines = (
         (out / "deferred" / "ccpl" / "records.tsv")
         .read_text("utf-8")
@@ -447,3 +447,14 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
         for ln in w_lines
     ]
     assert [r["word"] for r in w_rows] == ["m", "mi", "byłem"]
+
+
+def test_cleanup_regex_groups_keep_results() -> None:
+    """Match/sub results of the regexes stay unchanged."""
+    assert _CTAG_RE.match("abc") is not None
+    assert _CTAG_RE.match("abc:sub") is not None
+    assert _CTAG_RE.match("Abc") is None
+    assert _REPEATED_RE.search("aaa") is not None
+    assert _REPEATED_RE.search("zaaaaz") is not None
+    assert _REPEATED_RE.search("aab") is None
+    assert _REPEATED_RE.sub(r"[\1]", "zaaaaz") == "z[a]z"

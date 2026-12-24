@@ -19,6 +19,7 @@ from polmorfex.readers.lexical.constants import (
     KAIKKI_HISTORICAL_TAGS,
     KAIKKI_INFLECTION,
     KAIKKI_INFLECTION_TAGS,
+    KAIKKI_LINK_PARTS,
     KAIKKI_LISTS,
     KAIKKI_REGIONAL_TAGS,
     KAIKKI_SYMMETRIC,
@@ -150,7 +151,7 @@ def kaikki_etymology(data: dict[str, Any], languages: str) -> Etymology | None:
     links = tuple(
         Feature(item[0], item[1])
         for item in data.get("etymology_links", [])
-        if isinstance(item, list) and len(item) == 2  # noqa: PLR2004
+        if isinstance(item, list) and len(item) == KAIKKI_LINK_PARTS
     )
     found = tuple(code for code in languages.split("|") if code)
     return Etymology(text, links, found) if text or links or found else None

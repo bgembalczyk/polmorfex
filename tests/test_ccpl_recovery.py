@@ -7,11 +7,12 @@ from polmorfex.source_modules.ccpl.table import (
     recover_tokens,
     split_record,
 )
+from polmorfex.source_modules.ccpl.table.constants import ORTH
 from tests.test_helpers import ccpl_recovery_forms, tok
 
 
 def test_each_token_is_read_on_its_own() -> None:
-    """A broken token does not take its neighbours with it."""
+    """A broken token does not take its neighbors with it."""
     xml = (
         "<sentence>" + tok("a", "a", "qub") + "<tok>\n <orth>M</orth>\n"
         '<lex disamb="1"><base>M/base><ctag>x</ctag></lex>\n</tok>\n'
@@ -42,6 +43,15 @@ def test_entities_are_unescaped_and_no_form_is_repeated() -> None:
     """The form of a token that is only known by its ``orth``."""
     xml = "<sentence><tok><orth>a&amp;b</orth></sentence>"
     assert ccpl_recovery_forms(recover_tokens(xml)) == ["a&b"]
+
+
+def test_the_orth_pattern_matches_and_substitutes() -> None:
+    """The recovery pattern reads its group and substitutes with it."""
+    match = ORTH.search("<orth>kupiła</orth>")
+    assert match is not None
+    assert match.group(1) == "kupiła"
+    assert ORTH.search("<orth></orth>") is not None
+    assert ORTH.sub(r"[\1]", "x<orth>a&amp;b</orth>") == "x[a&amp;b]"
 
 
 def test_verb_forms_are_merged_inside_a_closed_sentence() -> None:

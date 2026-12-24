@@ -23,6 +23,10 @@ from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import Analysis, Feature
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
 from polmorfex.source_modules.obserwatorium_uw.fetcher import (
+    BOLD_RE,
+    CLASS_ATTR_RE,
+    DIV_TOKEN_RE,
+    STRONG_RE,
     parse_uw_entry_page,
 )
 from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
@@ -46,6 +50,30 @@ def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
     assert entries == [
         Entry("preper", "preper", qualifiers="neol.", origin="en")
     ]
+
+
+def test_html_token_regexes_keep_positional_reads() -> None:
+    """Token regexes keep positional reads after naming groups."""
+    tokens = list(DIV_TOKEN_RE.finditer('<div class="x">a</DIV>'))
+    assert [match.group(1) for match in tokens] == ["", "/"]
+    assert [match.group(2) for match in tokens] == [' class="x"', ""]
+    assert DIV_TOKEN_RE.sub(r"\1div\2", '<div id="z">') == 'div id="z"'
+    class_match = CLASS_ATTR_RE.search('CLASS = "foo bar"')
+    assert class_match is not None
+    assert class_match.group(1) == "foo bar"
+    assert CLASS_ATTR_RE.sub(r"'\1'", 'class="x"') == "'x'"
+
+
+def test_bold_and_strong_regexes_keep_positional_reads() -> None:
+    """Bold/strong regexes keep positional reads after naming groups."""
+    bold = BOLD_RE.search("<b>text</b>")
+    assert bold is not None
+    assert bold.group(1) == "text"
+    strong = STRONG_RE.search("<STRONG>text</STRONG>")
+    assert strong is not None
+    assert strong.group(1) == "text"
+    assert BOLD_RE.sub(r"\1", "<b>text</b>") == "text"
+    assert STRONG_RE.sub(r"[\1]", "<strong>a</strong>") == "[a]"
 
 
 def test_uw_links_cross_references_and_variants(tmp_path: Path) -> None:

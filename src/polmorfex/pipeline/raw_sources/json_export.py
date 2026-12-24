@@ -1,12 +1,9 @@
 """JSON exporters of the ``raw_sources`` stage."""
 
 import gzip
-import html
 import json
-import re
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.raw_sources.hooks import PARAGRAPH_ONLY
 from polmorfex.readers import json_values
 
 if TYPE_CHECKING:
@@ -14,7 +11,6 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import Any
 
-    from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
     from polmorfex.pipeline.raw_sources.tables import Tables
 
 
@@ -43,21 +39,9 @@ def json_table(
 
 
 def export_json(tables: Tables, path: Path) -> None:
-    """Export a JSON file, with extra tables for some sources."""
-    # The page record only wraps the paragraphs with its id, date and
-    # title, so Psychatog exports the paragraphs alone.
-    paragraph_only = tables.source in PARAGRAPH_ONLY
-    table = None if paragraph_only else tables.jsonl("records", ())
+    """Export a JSON file."""
+    table = tables.jsonl("records", ())
     columns: set[str] = set()
-    paragraphs = (
-        tables.jsonl(
-            "paragraphs",
-            ("page_id", "paragraph", "html", "text", "strong"),
-            ("strong",),
-        )
-        if paragraph_only
-        else None
-    )
     for raw_record in json_records(path):
         record = (
             {"split": tables.split, **raw_record}
@@ -65,28 +49,6 @@ def export_json(tables: Tables, path: Path) -> None:
             else raw_record
         )
         columns.update(record)
-        if table is not None:
-            tables.record(table, record)
-        if paragraphs is not None:
-            write_json_paragraphs(tables, paragraphs, record)
-    if table is not None:
-        names = sorted(columns)
-        table.set_columns((*names, "dataset"), names)
-
-
-def write_json_paragraphs(
-    tables: Tables, paragraphs: SampledJsonlWriter, record: dict[str, Any]
-) -> None:
-    """Write WordPress paragraphs from an already decoded record."""
-    body = record["content"]["rendered"]
-    for number, block in enumerate(
-        re.findall(r"<p\b[^>]*>.*?</p>", body, re.DOTALL | re.IGNORECASE),
-        start=1,
-    ):
-        text = html.unescape(re.sub(r"<[^>]+>", "", block))
-        bold = re.findall(
-            r"<strong\b[^>]*>(.*?)</strong>", block, re.DOTALL | re.IGNORECASE
-        )
-        tables.row(
-            paragraphs, (record.get("id", ""), number, block, text, bold)
-        )
+        tables.record(table, record)
+    names = sorted(columns)
+    table.set_columns((*names, "dataset"), names)

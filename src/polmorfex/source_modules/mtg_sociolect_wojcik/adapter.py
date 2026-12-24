@@ -3,8 +3,10 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import text
-from polmorfex.readers.base import tokens
-from polmorfex.readers.texts import MTG_METADATA
+from polmorfex.source_modules._families.token_corpora.adapter import tokens
+from polmorfex.source_modules.mtg_sociolect_wojcik.constants import (
+    MTG_METADATA,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

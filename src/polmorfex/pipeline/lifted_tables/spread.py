@@ -3,13 +3,14 @@
 import json
 from typing import TYPE_CHECKING
 
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.lifted_tables.constants import (
     FEATURE_SEPARATOR,
     GROUP_SEPARATOR,
     LABEL_VALUES,
     SEPARATOR,
 )
-from polmorfex.pipeline.lifted_tables.functions import json_text, part, refuse
+from polmorfex.pipeline.lifted_tables.functions import part, refuse
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import Row
@@ -57,7 +58,7 @@ def pick(value: object, key: str, depth: int) -> object:
 def check_labelled(
     item: object, labels: tuple[str, ...], seen: set[str]
 ) -> None:
-    """Refuse a labelled object that the columns would not keep."""
+    """Refuse a labeled object that the columns would not keep."""
     if (
         not isinstance(item, dict)
         or not isinstance(item.get("label"), str)
@@ -77,7 +78,7 @@ def spread_labelled(
     skipped: tuple[str, ...],
     row: Row,
 ) -> None:
-    """Spread the labelled objects of a column over its columns.
+    """Spread the labeled objects of a column over its columns.
 
     The ``label.value`` pairs in ``skipped`` are accepted, not kept.
     """

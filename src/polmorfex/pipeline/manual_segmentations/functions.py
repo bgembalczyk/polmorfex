@@ -5,11 +5,17 @@ from contextlib import ExitStack
 from itertools import repeat
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import SampledTsvWriter, load_yaml, sample_path_of
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    load_yaml,
+    sample_path_of,
+    str_column,
+)
 from polmorfex.core.morphology import MORPH_SEPARATOR
 from polmorfex.core.paths import SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.core.source_flags import Capability, sources_with, spec_of
+from polmorfex.pipeline.counts_with_prefix import counts_with_prefix
 from polmorfex.pipeline.manual_segmentations.annotation import Annotation
 from polmorfex.pipeline.manual_segmentations.constants import (
     DEFERRED,
@@ -75,7 +81,7 @@ def partition(form: str, raw: object) -> list[dict[str, Any]] | None:
         flat.extend(span)
     if sorted(flat) != list(range(len(form))):
         return None
-    return sorted(raw, key=lambda item: min(item["span"]))
+    return sorted(raw, key=lambda segment: min(segment["span"]))
 
 
 def annotation_of(
@@ -91,7 +97,11 @@ def boundary_tables(parsed_sources_dir: Path) -> dict[str, Path]:
     if not summary_path.is_file():
         msg = f"Stage 00c summary is missing: {summary_path}"
         raise ValueError(msg)
-    tables = load_yaml(summary_path.read_text(encoding="utf-8"))["tables"]
+    summary = cast(
+        "dict[str, Any]",
+        load_yaml(summary_path.read_text(encoding="utf-8")),
+    )
+    tables = summary["tables"]
     return {
         source: parsed_sources_dir / tables[source]["path"]
         for source in sorted(
@@ -106,9 +116,9 @@ def batch_annotation_rows(
     """Yield annotation rows directly from an Arrow ``RecordBatch``."""
     names = set(batch.schema.names)
     n = batch.num_rows
-    forms = cast("list[str]", batch["form"].to_pylist())
+    forms = str_column(batch, "form")
     segmentations: Iterable[str] = (
-        cast("list[str]", batch["segmentation"].to_pylist())
+        str_column(batch, "segmentation")
         if "segmentation" in names
         else repeat("", n)
     )
@@ -278,21 +288,12 @@ def write_manual_segmentations(
     }
 
 
-def pick(counts: Counter[str], prefix: str) -> dict[str, int]:
-    """Return the counts starting with ``prefix``, names stripped."""
-    return {
-        key.removeprefix(prefix): value
-        for key, value in sorted(counts.items())
-        if key.startswith(prefix)
-    }
-
-
 def coverage_of(counts: Counter[str]) -> dict[str, object]:
     """Group the counters of one source by what they count."""
     return {
         "annotations": counts["annotations"],
         "carried": counts["annotations"] - counts[f"status:{DEFERRED}"],
-        "status": pick(counts, "status:"),
-        "deferred_reasons": pick(counts, "reason:"),
-        "split": pick(counts, "split:"),
+        "status": counts_with_prefix(counts, "status:"),
+        "deferred_reasons": counts_with_prefix(counts, "reason:"),
+        "split": counts_with_prefix(counts, "split:"),
     }

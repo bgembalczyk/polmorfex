@@ -8,7 +8,14 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.core.filters import WORD_LIST_FILTERS
-from polmorfex.core.io import SampledTsvWriter
+from polmorfex.core.io import (
+    SampledTsvWriter,
+    load_lemma_masks,
+    read_lemma_homonyms,
+    write_lemma_index,
+)
+from polmorfex.core.paths import LEMMA_INDEX_FILENAME, WORDS_FILENAME
+from polmorfex.core.source_flags import SourceFlag
 from polmorfex.pipeline.words import WordsOptions, collect_words
 from polmorfex.pipeline.words.functions import record
 from polmorfex.readers.base.entry import Analysis, Entry
@@ -56,7 +63,7 @@ def test_words_merge_metadata_and_keep_closed_sources_local(
     full = table(result.data_path)
     sample = table(result.sample_path)
 
-    # Forms and lemmas are both words; a lemma says who lists it.
+    # Forms and lemmas are both words; a lemma says who list it.
     assert full["słowa"]["lemmas"] == "słowo"
     assert full["słowa"]["lemma_in"] == "-"
     assert "sgjp" in full["słowo"]["lemma_in"]
@@ -109,6 +116,7 @@ def test_flushing_early_does_not_change_the_words(
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
 
     def run(name: str) -> str:
+        """Collect words into the named dir and return its data."""
         result = collect_words(
             WordsOptions(
                 parsed_sources_dir=stage_fixture(
@@ -165,26 +173,15 @@ def test_e_mail_addresses_never_reach_a_sample(tmp_path: Path) -> None:
     """Every stage samples through the same writer."""
     paths = (tmp_path / "full.tsv", tmp_path / "sample.tsv")
     with ExitStack() as stack:
-        table = SampledTsvWriter(stack, paths, ("word",), public_sources=0)
+        writer = SampledTsvWriter(stack, paths, ("word",), public_sources=0)
         for word in ("kot", "a@b.pl"):
-            table.write_public((word,), [word], sampled=True)
+            writer.write_public((word,), [word], sampled=True)
     assert paths[0].read_text().splitlines()[1:] == ["kot", "a@b.pl"]
     assert paths[1].read_text().splitlines()[1:] == ["kot"]
 
 
 def test_lemma_index_roundtrip_and_fallback(tmp_path: Path) -> None:
     """Lemma index matches words.tsv fallback and preserves homonyms."""
-    from polmorfex.core.io import (  # noqa: PLC0415
-        load_lemma_masks,
-        read_lemma_homonyms,
-        write_lemma_index,
-    )
-    from polmorfex.core.paths import (  # noqa: PLC0415
-        LEMMA_INDEX_FILENAME,
-        WORDS_FILENAME,
-    )
-    from polmorfex.core.source_flags import SourceFlag  # noqa: PLC0415
-
     words_path = tmp_path / WORDS_FILENAME
     words_path.write_text(
         "word\tsources\tlemma_in\thomonyms\n"
