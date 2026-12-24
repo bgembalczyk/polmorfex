@@ -158,11 +158,13 @@ def _default_headers(
 def _conjugation_headers(
     pos_cell: str,
     aspect_cell: str,
-    aspect_tags: Mapping[str, str] = VERB_ASPECT_TABLE_TAGS,
+    aspect_tags: Mapping[str, str] | None = None,
     source: str = DEFAULT_CONJUGATION_SOURCE,
     template_form: str = DEFAULT_CONJUGATION_TEMPLATE,
 ) -> tuple[FormHeaderRow, FormHeaderRow] | None:
     """Return default verb-conjugation headers when applicable."""
+    if aspect_tags is None:
+        aspect_tags = VERB_ASPECT_TABLE_TAGS
     if not pos_cell or not aspect_cell:
         return None
     if str(json.loads(pos_cell)) != "verb":

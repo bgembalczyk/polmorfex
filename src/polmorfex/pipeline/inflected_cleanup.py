@@ -124,12 +124,14 @@ def derived_head_rule_for(
 def predict_head_args2(
     pos: str,
     tags: Sequence[str],
-    defaults: Mapping[str, str] = POS_HEAD_ARGS2_DEFAULTS,
-    overrides: Mapping[
-        str, Sequence[tuple[Sequence[str], str]]
-    ] = HEAD_ARGS2_OVERRIDES,
+    defaults: Mapping[str, str] | None = None,
+    overrides: Mapping[str, Sequence[tuple[Sequence[str], str]]] | None = None,
 ) -> str:
     """Predict ``head_templates.args.2`` from ``(pos, senses.tags)``."""
+    if defaults is None:
+        defaults = POS_HEAD_ARGS2_DEFAULTS
+    if overrides is None:
+        overrides = HEAD_ARGS2_OVERRIDES
     for required, value in overrides.get(pos, ()):
         if set(required).issubset(tags):
             return value
@@ -139,11 +141,13 @@ def predict_head_args2(
 def derive_head_name_and_arg1(
     args2: str,
     tags: Sequence[str],
-    participles: Mapping[str, str] = PARTICIPLE_ARG1_MAP,
+    participles: Mapping[str, str] | None = None,
 ) -> tuple[str, str]:
     """Derive ``(head_templates.name, head_templates.args.1)``."""
     if args2:
         return "head", "pl"
+    if participles is None:
+        participles = PARTICIPLE_ARG1_MAP
     matches = [participles[tag] for tag in tags if tag in participles]
     if len(matches) != 1:
         msg = (
