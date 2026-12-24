@@ -13,6 +13,12 @@ YAML_DUMPER: type[yaml.CSafeDumper | yaml.SafeDumper] = getattr(
     yaml, "CSafeDumper", yaml.SafeDumper
 )
 
+# Parsed YAML values of the project's manifests and summaries; every
+# mapping in those files uses string keys.
+type YamlValue = (
+    bool | int | float | str | list[YamlValue] | dict[str, YamlValue] | None
+)
+
 # Context variables for atomic publication of stage directories.
 HELD_ROOTS: ContextVar[frozenset[Path]] = ContextVar(
     "held_stage_roots", default=frozenset()

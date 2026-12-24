@@ -4,8 +4,11 @@ from typing import TYPE_CHECKING, ClassVar, override
 
 import pyarrow.parquet as pq
 
-from polmorfex.readers.base.functions import slang_headword, tokens
 from polmorfex.readers.base.reader import Reader
+from polmorfex.source_modules._families.slang_dictionaries.adapter import (
+    slang_headword,
+)
+from polmorfex.source_modules._families.token_corpora.adapter import tokens
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

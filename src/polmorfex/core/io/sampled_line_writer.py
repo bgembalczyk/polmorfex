@@ -50,7 +50,7 @@ class LineSampler:
         stack.callback(self._finish_sample)
 
     def _write_sample_line(self, line: str) -> None:
-        data = line.encode("utf-8")
+        data = line.encode()
         self._sample.write(data)
         self._sample_hasher.update(data)
         self._sample_written_bytes += len(data)
@@ -212,7 +212,7 @@ class SampledLineWriter(LineSampler):
         super().__init__(stack, sample_path, sample_columns, self._line_hash)
 
     def _write_full_line(self, line: str) -> None:
-        data = line.encode("utf-8")
+        data = line.encode()
         self._full.write(data)
         self._full_hasher.update(data)
         self._full_written_bytes += len(data)

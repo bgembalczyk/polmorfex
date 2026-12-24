@@ -8,7 +8,6 @@ from polmorfex.core.paths import (
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_INFLECTIONAL_SEG_DIR,
-    DEFAULT_SOURCES_DIR,
     DEFAULT_WORD_RELATIONS_DIR,
 )
 from polmorfex.pipeline.inflectional_segmentation.constants import (
@@ -16,6 +15,7 @@ from polmorfex.pipeline.inflectional_segmentation.constants import (
     DEFAULT_MIN_PREFIX_LEMMAS,
     DEFAULT_MIN_STEM_LENGTH,
 )
+from polmorfex.pipeline.stage_options import StageOptions
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -67,14 +67,13 @@ class IdentityClassification:
 
 
 @dataclass(frozen=True, slots=True)
-class InflectionalSegmentationOptions:
+class InflectionalSegmentationOptions(StageOptions):
     """Paths and thresholds for inflectional segmentation."""
 
     word_relations_dir: Path = DEFAULT_WORD_RELATIONS_DIR
     derivations_seg_dir: Path = DEFAULT_DERIVATIONAL_SEG_DIR
     compounds_dir: Path = DEFAULT_COMPOUNDS_DIR
     output_dir: Path = DEFAULT_INFLECTIONAL_SEG_DIR
-    sources_dir: Path = DEFAULT_SOURCES_DIR
     min_prefix_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_clitic_lemmas: int = DEFAULT_MIN_PREFIX_LEMMAS
     min_stem_length: int = DEFAULT_MIN_STEM_LENGTH

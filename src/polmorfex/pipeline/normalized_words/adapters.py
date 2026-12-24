@@ -9,7 +9,6 @@ from polmorfex.pipeline.normalized_words.functions import (
     text,
 )
 from polmorfex.readers import Entry
-from polmorfex.readers.base import slang_headword, tokens
 from polmorfex.readers.base.entry import (
     AffixInfo,
     Relation,
@@ -101,13 +100,3 @@ def affixes(rows: Iterable[Row], kind: str) -> Iterator[Normalized]:
                 ),
                 {**row, "source_field": "examples"},
             )
-
-
-def slang(row: Row) -> Iterator[Entry]:
-    """Parse a slang headword row into entries."""
-    yield from slang_headword(text(row, "word"))
-
-
-def token(row: Row) -> Iterator[Entry]:
-    """Parse the tokens of the word of ``row``."""
-    yield from tokens(text(row, "word"))

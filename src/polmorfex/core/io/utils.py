@@ -27,7 +27,7 @@ def relocate(value: object, pending: Path, output: Path) -> object:
 
 def roots(options: DataclassInstance, output: Path) -> set[Path]:
     """Return the directories held by a stage; reject overlaps."""
-    roots = {output.parent}
+    root_dirs = {output.parent}
     for item in fields(options):
         if item.name == "output_dir":
             continue
@@ -39,5 +39,5 @@ def roots(options: DataclassInstance, output: Path) -> set[Path]:
             msg = f"Stage output overlaps its input: {output} and {source}"
             raise ValueError(msg)
         if item.name not in {"downloads_dir", "sources_dir"}:
-            roots.add(source.parent)
-    return roots
+            root_dirs.add(source.parent)
+    return root_dirs

@@ -4,8 +4,8 @@ import json
 from itertools import chain
 from typing import TYPE_CHECKING, cast
 
-from polmorfex.core.io import escape
-from polmorfex.pipeline.word_extraction.cells import cell_value, json_text
+from polmorfex.core.io import escape, json_text
+from polmorfex.pipeline.word_extraction.cells import cell_value
 from polmorfex.pipeline.word_extraction.native import native_names
 
 if TYPE_CHECKING:

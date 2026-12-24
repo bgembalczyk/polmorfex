@@ -1,9 +1,10 @@
 """XML exporters of the ``raw_sources`` stage."""
 
 import gzip
-import xml.etree.ElementTree as ET
-from pathlib import Path
 from typing import TYPE_CHECKING
+from xml.etree.ElementTree import Comment, Element, ParseError, TreeBuilder
+
+from defusedxml import ElementTree as DefusedET
 
 from polmorfex.core.constants import XML_ID
 from polmorfex.pipeline.raw_sources.constants import (
@@ -17,26 +18,27 @@ from polmorfex.pipeline.raw_sources.hooks import (
 
 if TYPE_CHECKING:
     import zipfile
+    from pathlib import Path
 
     from polmorfex.pipeline.raw_sources.tables import Tables
 
 
-def xml_name(element: ET.Element) -> str:
+def xml_name(element: Element) -> str:
     """Return the tag of ``element``, naming comments too."""
     tag: object = element.tag
     if isinstance(tag, str):
         return tag
-    return "#comment" if tag is ET.Comment else "#processing_instruction"
+    return "#comment" if tag is Comment else "#processing_instruction"
 
 
-def tag_name(element: ET.Element) -> str:
+def tag_name(element: Element) -> str:
     """Return the tag of ``element`` without its namespace."""
     return xml_name(element).rsplit("}", 1)[-1]
 
 
 def xml_data(
-    element: ET.Element,
-    records: list[tuple[str, ET.Element]] | None = None,
+    element: Element,
+    records: list[tuple[str, Element]] | None = None,
     split: str = "",
     path: str = "0",
 ) -> dict[str, object]:
@@ -65,7 +67,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
     """Export the XML documents of ``archive`` as ``records``.
 
     There is no ``documents`` table: the skeleton of a document only
-    links its records, and KORBA headers only describe the texts. A
+    links its records. A
     document that does not parse becomes one row with an empty
     ``node_path``; its ``record`` holds ``parse_error`` and ``raw_xml``.
     A CCPL document without sentences becomes one row of its root
@@ -80,25 +82,21 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
     for member in archive.infolist():
         if member.is_dir() or member.filename.startswith("__MACOSX/"):
             continue
-        layer = Path(member.filename).name if rules.layer_from_name else "ccl"
         data = archive.read(member)
         try:
-            root = ET.fromstring(  # noqa: S314
-                data,
-                parser=ET.XMLParser(  # noqa: S314
-                    target=ET.TreeBuilder(
-                        insert_comments=True, insert_pis=True
-                    )
-                ),
+            parser = DefusedET.XMLParser(
+                target=TreeBuilder(insert_comments=True, insert_pis=True)
             )
-        except ET.ParseError as exc:
+            parser.feed(data)
+            root = parser.close()
+        except ParseError as exc:
             error = str(exc)
-            raw_xml = data.decode("utf-8")
+            raw_xml = data.decode()
             tables.row(
                 records,
                 (
                     member.filename,
-                    layer,
+                    "ccl",
                     "",
                     "",
                     "",
@@ -106,25 +104,19 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
                 ),
             )
             continue
-        split = {
-            "ann_morphosyntax.xml": "seg",
-            "ann_segmentation.xml": "seg",
-            "text.xml": "ab",
-            "ccl": "sentence",
-        }.get(layer, "")
-        found: list[tuple[str, ET.Element]] = []
-        document = xml_data(root, found, split)
+        found: list[tuple[str, Element]] = []
+        document = xml_data(root, found, "sentence")
         if not found and rules.root_row_when_empty:
             tables.row(
                 records,
-                (member.filename, layer, "0", tag_name(root), "", document),
+                (member.filename, "ccl", "0", tag_name(root), "", document),
             )
         for path, element in found:
             tables.row(
                 records,
                 (
                     member.filename,
-                    layer,
+                    "ccl",
                     path,
                     tag_name(element),
                     element.get(XML_ID, element.get("id", "")),
@@ -150,11 +142,13 @@ def export_wordnet(tables: Tables, path: Path) -> None:
     synsets = tables.jsonl(
         "synsets", ("lexicon", "position", "id", "record"), ("record",)
     )
-    stack: list[ET.Element] = []
+    stack: list[Element] = []
     lexicon = ""
     position = 0
-    with gzip.open(path, "rb") as handle:
-        for event, elem in ET.iterparse(handle, events=("start", "end")):  # noqa: S314
+    with gzip.open(path) as handle:
+        for event, elem in DefusedET.iterparse(
+            handle, events=("start", "end")
+        ):
             if event == "start":
                 stack.append(elem)
                 if tag_name(elem) == "Lexicon":
@@ -190,7 +184,7 @@ def export_wordnet(tables: Tables, path: Path) -> None:
                     raise ValueError(msg)
                 stack[-2].remove(elem)
             elif len(stack) == LEXICON_DEPTH:
-                # The lexicon description (label, licence, citation)
+                # The lexicon description (label, license, citation)
                 # is metadata, so it is not exported.
                 stack[-2].remove(elem)
             stack.pop()

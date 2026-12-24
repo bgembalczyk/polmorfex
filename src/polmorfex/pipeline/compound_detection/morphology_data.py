@@ -52,8 +52,9 @@ class MorphologyData:
         opts: CompoundDetectionOptions,
     ) -> MorphologyData:
         """Load all morphology data needed for compound detection."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
+        # Local import: polmorfex.pipeline.compound_detection.functions
+        # imports MorphologyData from this module at module level, so
+        # a top-level import would be circular.
         from polmorfex.pipeline.compound_detection.functions import (  # noqa: PLC0415
             load_relation_parents,
             o_combining_stems,
@@ -108,8 +109,9 @@ class MorphologyData:
         dict[str, int],
     ]:
         """Read the prefix/suffix splits and count words per table."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
+        # Local import: polmorfex.pipeline.compound_detection.functions
+        # imports MorphologyData from this module at module level, so
+        # a top-level import would be circular.
         from polmorfex.pipeline.compound_detection.functions import (  # noqa: PLC0415
             read_prefix_suffix_splits,
             read_splits,
@@ -136,8 +138,9 @@ class MorphologyData:
         configs: tuple[ChainConfig, ChainConfig],
     ) -> CompoundRows:
         """Find compound rows for every word, for both configs."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
+        # Local import: polmorfex.pipeline.compound_detection.functions
+        # imports MorphologyData from this module at module level, so
+        # a top-level import would be circular.
         from polmorfex.pipeline.compound_detection.functions import (  # noqa: PLC0415
             process_word_for_compounds,
         )

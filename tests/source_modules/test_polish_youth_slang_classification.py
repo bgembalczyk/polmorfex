@@ -2,12 +2,12 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.core.io import dump_yaml, load_yaml
+from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
 )
-from tests.test_helpers import read_jsonl, write_manifest
+from tests.test_helpers import load_yaml_mapping, read_jsonl, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -79,7 +79,7 @@ def test_youth_slang_parquet_splits_become_one_table(
     slang = sources / "texts" / "polish_youth_slang_classification"
     names = ["train.parquet", "validation.parquet"]
     write_manifest(slang, names, "git")
-    manifest = load_yaml((slang / "SOURCE.yaml").read_text("utf-8"))
+    manifest = load_yaml_mapping((slang / "SOURCE.yaml").read_text("utf-8"))
     for entry, split in zip(
         manifest["files"], ("train", "validation"), strict=True
     ):

@@ -3,7 +3,7 @@
 import time
 from functools import partial
 from graphlib import CycleError, TopologicalSorter
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import yaml
 
@@ -54,7 +54,7 @@ def load_source_config(path: Path) -> frozenset[str]:
     ):
         msg = "sources must be a nonempty list of source IDs"
         raise ValueError(msg)
-    return frozenset(sources)
+    return frozenset(cast("list[str]", sources))
 
 
 def validate_stage_specs(

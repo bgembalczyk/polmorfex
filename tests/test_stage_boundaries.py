@@ -26,12 +26,15 @@ from tests.test_helpers import (
 if TYPE_CHECKING:
     from pathlib import Path
 
+# The fixture leaves exactly two lemmas out of Stage 03a.
+EXPECTED_LEMMA_GAPS = 2
+
 
 def test_the_plain_fixture_has_only_the_known_gaps(tmp_path: Path) -> None:
     """Only the two lemmas the fixture leaves out of 03a are counted."""
     found = integrity(setup_fixture_stages(tmp_path))
     assert set(found) == {"lemma_not_in_base_lemmas"}
-    assert found["lemma_not_in_base_lemmas"]["count"] == 2  # noqa: PLR2004
+    assert found["lemma_not_in_base_lemmas"]["count"] == EXPECTED_LEMMA_GAPS
 
 
 def test_an_unsorted_table_stops_the_join(tmp_path: Path) -> None:
@@ -80,7 +83,9 @@ def test_a_lemma_outside_stage_03a_is_counted(tmp_path: Path) -> None:
         lambda rows: [row for row in rows if not row.startswith("domowy")],
     )
     found = integrity(opts)
-    assert "domowy" in found["lemma_not_in_base_lemmas"]["examples"]  # type: ignore[operator]
+    examples = found["lemma_not_in_base_lemmas"]["examples"]
+    assert isinstance(examples, list)
+    assert "domowy" in examples
 
 
 def test_a_surface_that_differs_from_its_word_is_counted(

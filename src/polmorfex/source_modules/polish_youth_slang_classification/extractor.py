@@ -3,8 +3,8 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.word_extraction.cells import cell_value
-from polmorfex.pipeline.word_extraction.constants import TOKEN
 from polmorfex.pipeline.word_extraction.native import native_names
+from polmorfex.source_modules._families.token_corpora.constants import TOKEN
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.word_extraction.raw_source import RawSource

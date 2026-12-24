@@ -1,7 +1,7 @@
 """Reading and writing helpers for stage TSV and YAML files."""
 
 import hashlib
-from typing import TYPE_CHECKING, Any, TextIO, cast
+from typing import TYPE_CHECKING, TextIO, cast
 
 import pyarrow as pa
 import pyarrow.csv as pacsv
@@ -16,7 +16,7 @@ from polmorfex.core.io.constants import (
     SAMPLE_PREFIX,
 )
 from polmorfex.core.io.table_info import TableInfo
-from polmorfex.core.io.types import YAML_DUMPER
+from polmorfex.core.io.types import YAML_DUMPER, YamlValue
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
     ALL_SOURCES,
@@ -40,11 +40,11 @@ if TYPE_CHECKING:
 def thinning_hash(key: str) -> int:
     """Return the stable hash that orders rows when a sample is cut."""
     digest = hashlib.blake2b(
-        key.lower().encode("utf-8"),
+        key.lower().encode(),
         digest_size=8,
         person=b"sample-thin",
     ).digest()
-    return int.from_bytes(digest, "big")
+    return int.from_bytes(digest)
 
 
 def sample_path_of(path: Path) -> Path:
@@ -89,11 +89,11 @@ def prepare_output_dir(output_dir: Path) -> Path:
     return summary_path
 
 
-def load_yaml(text: str | bytes) -> Any:  # noqa: ANN401
+def load_yaml(text: str | bytes) -> YamlValue:
     """Parse ``text`` using LibYAML ``CSafeLoader`` when available."""
     if hasattr(yaml, "CSafeLoader"):
-        return yaml.load(text, Loader=yaml.CSafeLoader)
-    return yaml.safe_load(text)
+        return cast("YamlValue", yaml.load(text, Loader=yaml.CSafeLoader))
+    return cast("YamlValue", yaml.safe_load(text))
 
 
 def dump_yaml(data: object) -> str:
@@ -121,6 +121,7 @@ def write_summary_yaml(
     samples: dict[str, object] = {}
 
     def collect(value: object) -> None:
+        """Collect sample entries from the summary recursively."""
         if isinstance(value, dict):
             for key, child in value.items():
                 if key == "sample_file" and isinstance(child, dict):
@@ -142,7 +143,7 @@ def write_summary_yaml(
 
 def read_tsv_header(path: Path) -> list[str]:
     """Return the column names of a TSV file."""
-    with path.open("r", encoding="utf-8") as handle:
+    with path.open(encoding="utf-8") as handle:
         return split_tsv_line(handle.readline())
 
 
@@ -165,7 +166,6 @@ def _arrow_tsv_options(
     convert_opts = pacsv.ConvertOptions(
         include_columns=unique_names,
         column_types=dict.fromkeys(unique_names, pa.string()),
-        strings_can_be_null=False,
         null_values=[],
     )
     return parse_opts, convert_opts
@@ -200,9 +200,7 @@ def read_columns(
 ) -> Iterator[tuple[str, ...]]:
     """Yield the requested columns of each row, found by header name."""
     for batch in read_tsv_batches_arrow(tsv_path, names):
-        cols = [
-            cast("list[str]", batch.column(name).to_pylist()) for name in names
-        ]
+        cols = [str_column(batch, name) for name in names]
         yield from zip(*cols, strict=True)
 
 
@@ -215,10 +213,7 @@ def read_tsv_columns_arrow(
     try:
         return pacsv.read_csv(
             tsv_path,
-            read_options=pacsv.ReadOptions(
-                use_threads=True,
-                block_size=4 * 1024 * 1024,
-            ),
+            read_options=pacsv.ReadOptions(block_size=4 * 1024 * 1024),
             parse_options=parse_opts,
             convert_options=convert_opts,
         )
@@ -230,7 +225,22 @@ def read_tsv_columns_arrow(
 def read_column_set(tsv_path: Path, column: str) -> set[str]:
     """Return the distinct values of one column."""
     table = read_tsv_columns_arrow(tsv_path, (column,))
-    return set(cast("list[str]", table.column(column).to_pylist()))
+    return set(str_column(table, column))
+
+
+def str_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[str]:
+    """Return one column of ``batch`` as a list of strings."""
+    return cast("list[str]", batch.column(name).to_pylist())
+
+
+def bool_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[bool]:
+    """Return one column of ``batch`` as a list of booleans."""
+    return cast("list[bool]", batch.column(name).to_pylist())
+
+
+def int_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[int]:
+    """Return one column of ``batch`` as a list of integers."""
+    return cast("list[int]", batch.column(name).to_pylist())
 
 
 def require_order[T](
@@ -267,8 +277,8 @@ def read_key_value_map(
 ) -> dict[str, str]:
     """Map one column of a TSV file to another."""
     table = read_tsv_columns_arrow(tsv_path, (key_column, value_column))
-    keys = cast("list[str]", table.column(key_column).to_pylist())
-    values = cast("list[str]", table.column(value_column).to_pylist())
+    keys = str_column(table, key_column)
+    values = str_column(table, value_column)
     return dict(zip(keys, values, strict=True))
 
 
@@ -295,16 +305,16 @@ def write_lemma_index(
 def read_lemma_index(path: Path) -> dict[str, int]:
     """Load accepted lemma masks from ``lemma_index.parquet``."""
     table = pq.read_table(path, columns=["lemma", "lemma_mask"])
-    lemmas = cast("list[str]", table.column("lemma").to_pylist())
-    masks = cast("list[int]", table.column("lemma_mask").to_pylist())
+    lemmas = str_column(table, "lemma")
+    masks = int_column(table, "lemma_mask")
     return dict(zip(lemmas, masks, strict=True))
 
 
 def read_lemma_homonyms(path: Path) -> dict[str, tuple[str, ...]]:
     """Load homonym marks of accepted lemmas from the index."""
     table = pq.read_table(path, columns=["lemma", "homonyms"])
-    lemmas = cast("list[str]", table.column("lemma").to_pylist())
-    homonyms = cast("list[str]", table.column("homonyms").to_pylist())
+    lemmas = str_column(table, "lemma")
+    homonyms = str_column(table, "homonyms")
     return {
         lemma: tuple(item for item in raw.split("|") if item)
         for lemma, raw in zip(lemmas, homonyms, strict=True)

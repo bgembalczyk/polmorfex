@@ -93,6 +93,10 @@ KAIKKI_TEMPLATES = {
     "etymology_templates": "etymology",
 }
 KAIKKI_INFLECTION = frozenset({"declension", "conjugation", "inflection"})
+# An etymology link is a ``[label, url]`` pair.
+KAIKKI_LINK_PARTS = 2
+# An etymology template needs its language code and at least one part.
+KAIKKI_MIN_ETY_PARTS = 2
 # Etymology templates naming the Polish base and formants of a word.
 KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
 KAIKKI_BORROWED = frozenset({"bor", "bor+", "lbor", "ubor", "slbor"})
@@ -114,5 +118,3 @@ UPOS = {
     "VERB": "V",
     "AUX": "V",
 }
-TEI_NS = "{http://www.tei-c.org/ns/1.0}"
-KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"

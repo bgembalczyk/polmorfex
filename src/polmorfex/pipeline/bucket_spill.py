@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 def bucket_of(word: str) -> int:
     """Return the deterministic bucket index for ``word``."""
-    return zlib.crc32(word.encode("utf-8")) % BUCKETS
+    return zlib.crc32(word.encode()) % BUCKETS
 
 
 def spill_name(number: int, flushed: int, source_id: str) -> str:

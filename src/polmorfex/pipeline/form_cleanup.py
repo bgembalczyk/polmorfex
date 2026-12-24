@@ -9,9 +9,9 @@ lists and preserving inflection-table header context.
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, Protocol, cast
 
-from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
@@ -20,10 +20,7 @@ from polmorfex.pipeline.sense_id import (
     key_read_columns,
     key_values_from_batch,
 )
-from polmorfex.pipeline.singleton_lists import (
-    collapse_uniform_cell,
-    json_text,
-)
+from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
@@ -281,11 +278,8 @@ def _iter_companion_file(
     """Stream ``(record_row, values)`` pairs from a companion TSV."""
     names = [key_col, *val_cols]
     for batch in read_tsv_batches_arrow(path, names):
-        keys = cast("list[str]", batch.column(key_col).to_pylist())
-        cols = [
-            cast("list[str]", batch.column(col).to_pylist())
-            for col in val_cols
-        ]
+        keys = str_column(batch, key_col)
+        cols = [str_column(batch, col) for col in val_cols]
         for idx, key in enumerate(keys):
             yield (
                 int(key),
@@ -300,8 +294,8 @@ def _iter_long_companion_file(
     current_row: int | None = None
     items: list[object] = []
     for batch in read_tsv_batches_arrow(path, [key_col, long_col]):
-        keys = cast("list[str]", batch.column(key_col).to_pylist())
-        vals = cast("list[str]", batch.column(long_col).to_pylist())
+        keys = str_column(batch, key_col)
+        vals = str_column(batch, long_col)
         for key_s, val_s in zip(keys, vals, strict=True):
             row_num = int(key_s)
             if current_row is not None and row_num != current_row:
@@ -320,9 +314,9 @@ def _iter_long_field_companion_file(
     current_row: int | None = None
     mapping: dict[str, str] = {}
     for batch in read_tsv_batches_arrow(path, [key_col, field_col, val_col]):
-        keys = cast("list[str]", batch.column(key_col).to_pylist())
-        fields = cast("list[str]", batch.column(field_col).to_pylist())
-        vals = cast("list[str]", batch.column(val_col).to_pylist())
+        keys = str_column(batch, key_col)
+        fields = str_column(batch, field_col)
+        vals = str_column(batch, val_col)
         for key_s, field_s, val_s in zip(keys, fields, vals, strict=True):
             row_num = int(key_s)
             if current_row is not None and row_num != current_row:
@@ -345,10 +339,7 @@ def _load_keyed_companion(
     lookup: dict[str, dict[str, str]] = {}
     for batch in read_tsv_batches_arrow(path, names):
         keys = key_values_from_batch(batch, key_col, key_meta)
-        cols = [
-            cast("list[str]", batch.column(col).to_pylist())
-            for col in val_cols
-        ]
+        cols = [str_column(batch, col) for col in val_cols]
         for idx, key in enumerate(keys):
             lookup[key] = {
                 col: cols[c_i][idx] for c_i, col in enumerate(val_cols)
@@ -602,8 +593,8 @@ def load_column_dictionaries(
         val_col = str(meta["value_column"])
         lookup: dict[str, str] = {}
         for batch in read_tsv_batches_arrow(dict_path, [key_col, val_col]):
-            keys = cast("list[str]", batch.column(key_col).to_pylist())
-            vals = cast("list[str]", batch.column(val_col).to_pylist())
+            keys = str_column(batch, key_col)
+            vals = str_column(batch, val_col)
             lookup.update(zip(keys, vals, strict=True))
         loaded[column] = LoadedDictionary(
             lookup=lookup,
@@ -708,7 +699,7 @@ def form_deferral_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormDeferralRule | None:
     """Return the form-deferral rule for ``source`` if columns exist."""
-    rule = FORM_DEFERRAL_RULES.get(source)
+    rule: FormDeferralRule | None = FORM_DEFERRAL_RULES.get(source)
     if rule is None:
         return None
     present = set(columns)
@@ -747,11 +738,11 @@ def _flush_section(
 def _apply_header_item(
     section: _SectionState,
     idx: int,
-    form_val: object,
+    form_val: str | None,
     item_tags: set[str],
 ) -> None:
     """Update ``section`` fields from a table-header item."""
-    text = str(form_val) if form_val is not None else None
+    text = form_val
     if "table-tags" in item_tags:
         section.table_tags = text
     elif "inflection-template" in item_tags:
@@ -774,7 +765,7 @@ def _starts_new_section(section: _SectionState, item_tags: set[str]) -> bool:
     return False
 
 
-def _load_form_lists(
+def load_form_lists(
     row: Mapping[str, str], columns: tuple[str, str, str]
 ) -> tuple[list[object], list[object], list[object]] | None:
     """Decode synchronized ``forms.{form,source,tags}`` lists."""
@@ -808,7 +799,7 @@ def split_deferred_forms(
     Headers whose forms were all deferred move with
     ``ORPHANED_HEADER_REASON``.
     """
-    loaded = _load_form_lists(row, rule.columns)
+    loaded = load_form_lists(row, rule.columns)
     if loaded is None:
         return dict(row), ()
     forms, sources, tags_list = loaded
@@ -831,7 +822,9 @@ def split_deferred_forms(
             if _starts_new_section(section, item_tags):
                 _flush_section(section, loaded, kept_set, deferred)
                 section = _SectionState()
-            _apply_header_item(section, idx, fm, item_tags)
+            _apply_header_item(
+                section, idx, fm if isinstance(fm, str) else None, item_tags
+            )
             kept_set.add(idx)
             continue
         if rule.defer_tag in item_tags:
@@ -857,25 +850,52 @@ def split_deferred_forms(
     kept_indices = sorted(kept_set)
 
     updated = dict(row)
-    form_col, source_col, tags_col = rule.columns
-    if kept_indices:
-        updated[form_col] = json_text([forms[i] for i in kept_indices])
-        updated[source_col] = json_text([sources[i] for i in kept_indices])
-        updated[tags_col] = json_text([tags_list[i] for i in kept_indices])
-    else:
-        updated[form_col] = ""
-        updated[source_col] = ""
-        updated[tags_col] = ""
+    write_kept_forms(updated, rule.columns, loaded, kept_indices)
     return updated, tuple(deferred)
+
+
+def write_kept_forms(
+    cells: dict[str, str],
+    columns: tuple[str, str, str],
+    loaded: tuple[list[object], list[object], list[object]],
+    kept_indices: Sequence[int],
+) -> None:
+    """Write the ``kept_indices`` items of ``loaded`` into ``cells``."""
+    for column, values in zip(columns, loaded, strict=True):
+        cells[column] = (
+            json_text([values[i] for i in kept_indices])
+            if kept_indices
+            else ""
+        )
+
+
+class FormItem(Protocol):
+    """Form item moved out of ``forms.*`` at ``form_index``."""
+
+    @property
+    def form_index(self) -> int:
+        """Return the original index in ``forms.*``."""
+
+    @property
+    def form(self) -> object:
+        """Return the moved ``forms.form`` value."""
+
+    @property
+    def source(self) -> object:
+        """Return the moved ``forms.source`` value."""
+
+    @property
+    def tags(self) -> object:
+        """Return the moved ``forms.tags`` value."""
 
 
 def merge_deferred_forms(
     active_forms: Sequence[object],
     active_sources: Sequence[object],
     active_tags: Sequence[object],
-    deferred_rows: Sequence[DeferredFormRow],
+    deferred_rows: Sequence[FormItem],
 ) -> tuple[list[object], list[object], list[object]]:
-    """Rebuild original ``forms.*`` lists from active and deferred."""
+    """Rebuild original ``forms.*`` lists from active and moved."""
     total = len(active_forms) + len(deferred_rows)
     by_index = {item.form_index: item for item in deferred_rows}
     forms: list[object] = []
@@ -923,7 +943,7 @@ def forms_source_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormsSourceRule | None:
     """Return the derived ``forms.source`` rule if columns exist."""
-    rule = DERIVED_FORMS_SOURCE_RULES.get(source)
+    rule: FormsSourceRule | None = DERIVED_FORMS_SOURCE_RULES.get(source)
     if rule is None:
         return None
     required = {
@@ -1042,13 +1062,36 @@ def _iter_forms_source_exceptions(
 ) -> Iterator[tuple[int, str]]:
     """Stream ``(record_row, forms.source)`` exception pairs."""
     for batch in read_tsv_batches_arrow(path, ["record_row", source_col]):
-        rows = cast("list[str]", batch.column("record_row").to_pylist())
-        vals = cast("list[str]", batch.column(source_col).to_pylist())
+        rows = str_column(batch, "record_row")
+        vals = str_column(batch, source_col)
         for row_s, val_s in zip(rows, vals, strict=True):
             yield int(row_s), val_s
 
 
-class FormsSourceRestorer:
+class _ExceptionStreamRestorer:
+    """Share the exception stream handling of Stage 00c restorers."""
+
+    _active: bool
+    _stream: Iterator[tuple[int, str]] | None
+    _head: tuple[int, str] | None
+
+    @property
+    def active(self) -> bool:
+        """Return whether the restoration applies."""
+        return self._active
+
+    def _take_exception(self, row_num: int) -> str | None:
+        """Pop the exception cell recorded for 1-based ``row_num``."""
+        if self._head is None or self._head[0] != row_num:
+            return None
+        _, exc_cell = self._head
+        self._head = (
+            next(self._stream, None) if self._stream is not None else None
+        )
+        return exc_cell
+
+
+class FormsSourceRestorer(_ExceptionStreamRestorer):
     """Restore computable ``forms.source`` lists in Stage 00c."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
@@ -1087,21 +1130,11 @@ class FormsSourceRestorer:
             )
             self._head = next(self._stream, None)
 
-    @property
-    def active(self) -> bool:
-        """Return whether ``forms.source`` restoration applies."""
-        return self._active
-
     def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Reconstruct ``forms.source`` for 1-based ``row_num``."""
         if not self._active:
             return
-        exc_cell: str | None = None
-        if self._head is not None and self._head[0] == row_num:
-            _, exc_cell = self._head
-            self._head = (
-                next(self._stream, None) if self._stream is not None else None
-            )
+        exc_cell = self._take_exception(row_num)
         rule = self._rule
         tags_cell = cells.get(rule.tags_column, "")
         if not tags_cell:
@@ -1143,7 +1176,9 @@ def forms_sense_index_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormsSenseIndexRule | None:
     """Return the derived ``forms.sense_index`` rule if present."""
-    rule = DERIVED_FORMS_SENSE_INDEX_RULES.get(source)
+    rule: FormsSenseIndexRule | None = DERIVED_FORMS_SENSE_INDEX_RULES.get(
+        source
+    )
     if rule is None:
         return None
     required = {rule.target_column, rule.source_column, rule.forms_column}
@@ -1186,7 +1221,7 @@ def derived_forms_sense_index_summary(
     return entry
 
 
-class FormsSenseIndexRestorer:
+class FormsSenseIndexRestorer(_ExceptionStreamRestorer):
     """Restore derived ``forms.sense_index`` lists in Stage 00c."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
@@ -1215,21 +1250,11 @@ class FormsSenseIndexRestorer:
             )
             self._head = next(self._stream, None)
 
-    @property
-    def active(self) -> bool:
-        """Return whether ``forms.sense_index`` restoration applies."""
-        return self._active
-
     def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Reconstruct ``forms.sense_index`` for 1-based ``row_num``."""
         if not self._active:
             return
-        exc_cell: str | None = None
-        if self._head is not None and self._head[0] == row_num:
-            _, exc_cell = self._head
-            self._head = (
-                next(self._stream, None) if self._stream is not None else None
-            )
+        exc_cell = self._take_exception(row_num)
         rule = self._rule
         forms_cell = cells.get(rule.forms_column, "")
         if not forms_cell:

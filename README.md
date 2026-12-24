@@ -83,9 +83,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   Każda linia JSONL jest obiektem reprezentującym jeden rekord źródłowy.
   Zachowywane są wszystkie kolumny słowników, znaczenia i zagnieżdżone pola
   JSON, wszystkie anotacje XML, metadane Parquet.
-  Dwie wersje CCPL są eksportowane osobno. KORBA zachowuje wszystkie warstwy
-  TEI, w tym alternatywne interpretacje, segmentację i tekst. Słowosieć
-  zachowuje jednostki leksykalne, sensy, synsety i wszystkie typy relacji.
+  Dwie wersje CCPL są eksportowane osobno. Słowosieć zachowuje jednostki
+  leksykalne, sensy, synsety i wszystkie typy relacji.
   Dokumenty XML mają drzewa JSON, a wydzielone zdania, segmenty i bloki
   tekstu są dostępne przez `record_path`. Niepoprawny XML zachowywany jest
   jako tekst wraz z błędem parsera. Zagnieżdżone pola, listy i typy JSON
@@ -120,10 +119,6 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   jeden wiersz z tagiem SGJP, a ich pierwotne tokeny zostają w
   `segments`
   ([`source_modules/ccpl/table/`](src/polmorfex/source_modules/ccpl/table/__init__.py)).
-  Tabela KORBA jest podzielona według `layer` na trzy tabele
-  (`ann_morphosyntax`, `ann_segmentation`, `text`) i ma kolumnę
-  `member`, która rozróżnia dokumenty; 00c paruje wiersze
-  morfosyntaktyczne i segmentacji tego samego dokumentu.
   Tabele `kaikki_enwiktionary` i `kaikki_plwiktionary` nie mają list
   relacji `synonyms`, `antonyms`, `hypernyms` i `hyponyms` (ani
   `holonyms`, `meronyms` i kluczy nieczytanych przez 00c); 00c nie
@@ -135,11 +130,11 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   wiersze tokenów wprost, numerując rekord wartością `sentence`
   ([`token_rows/`](src/polmorfex/pipeline/token_rows/__init__.py)); układ opisuje
   w `SUMMARY.yaml` klucz `token_rows`.
-  Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`,
+  Tabele `kaikki_enwiktionary`, `kaikki_plwiktionary`,
   `obserwatorium_uw` i `unisegments_metamorphosis` mają klucze JSON jako
   kolumny `kolumna.klucz` (lista wartości dla listy obiektów; w
   obserwatorium pola `fields` są rozbite po etykietach, a w
-  UniSegments cechy UD po nazwach cech), a `ccpl`, `kaikki_*`, `korba`,
+  UniSegments cechy UD po nazwach cech), a `ccpl`, `kaikki_*`,
   `nkjp1m`, `obserwatorium_uw`, `polish_wfn`, `unisegments_metamorphosis`
   i oba słowniki afiksów Wikisłownika nie mają części kolumn 00a
   ([`lifted_tables/`](src/polmorfex/pipeline/lifted_tables/__init__.py)); opis
@@ -154,7 +149,7 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   aktywne kolumny
   `annotation_json.UD_feats.*` — 2/200 wierszy klitykowych), są upraszczane
   przez usunięcie zewnętrznej listy przy zachowaniu typu jedynego elementu
-  ([`singleton_lists.py`](src/polmorfex/pipeline/singleton_lists.py),
+  ([`singleton_lists/`](src/polmorfex/pipeline/singleton_lists/),
   metadane `unwrapped_lists` w `SUMMARY.yaml`). Wiersze zawierające listę
   wieloelementową w przynajmniej jednej z tych kolumn trafiają raz do
   `deferred/<źródło>/<tabela>.tsv` (wraz z próbką
@@ -272,14 +267,14 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   choć jednym wierszu źródła (np. CCPL ma 9 z 19 kolumn, a
   `wiktionary_prefixes` 7). Brakująca kolumna ma dla etapów 01 i 02
   wartość domyślną pola `Entry`
-  ([`parsed_parquet.py`](src/polmorfex/pipeline/parsed_parquet.py)).
+  ([`parsed_parquet/`](src/polmorfex/pipeline/parsed_parquet/)).
   Etapy 01 i 02 czytają potrzebne kolumny Parquet w grupach wierszy.
   Starszy format `entries.tsv` nie jest obsługiwany. Po zmianie kodu
   zarządzany `run` weryfikuje
   manifesty i wskazuje etapy wymagające przebudowy.
   00c korzysta wyłącznie z tabel etapu 00b i manifestów licencji. Na
   początku każdego źródła wyciąga z nich słowa
-  ([`word_extraction.py`](src/polmorfex/pipeline/word_extraction.py)):
+  ([`word_extraction/`](src/polmorfex/pipeline/word_extraction/)):
   natywne hasła, formy, relacje do słów lub wystąpienia korpusowe, z
   polami źródła, a dla tekstów z indeksem i zakresem znaków tokenu.
   Pusty wpis zachowuje rekord bez słowa. Tymczasowa tabela słów nie
@@ -319,12 +314,6 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   Kody, adresy, liczby z jednostką i liczby rzymskie nie są usuwane, gdy
   podaje je słownik. Logi adresów i kodów mogą zawierać dane osobowe, więc
   nie trafiają do próbek.
-
-  BAN-PL wymaga hasła do archiwum: autorzy podają je w `data/README.md`
-  repozytorium zbioru, a czytnik bierze je z pliku
-  `data/downloads/texts/ban_pl/password.txt`. Hasło ma powstrzymywać
-  automatyczne pobieranie, zwłaszcza do trenowania modeli językowych.
-  Słowa tego zbioru nie trafiają do próbek w Git.
 - **02 — relacje słów (`data/stages/02_word_relations/`)** (`word-relations`, alias `stage02`):
   rozłączne tabele par na bazie lematów z listy słów etapu 01
   (kolumna `lemma_in`, 6 źródeł lematów), wzbogacone o frekwencje
@@ -355,12 +344,12 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
     [`sample_relations.tsv`](data/stages/02_word_relations/sample_relations.tsv)).
     Relacje ze słowem spoza listy etapu 01 trafiają do `removed/`,
   - oraz [`sample_SUMMARY.yaml`](data/stages/02_word_relations/sample_SUMMARY.yaml), kolejki
-    `deferred/` (m.in. formy dawne — w tym wszystkie pary wyłącznie z KORBA —
-    oraz gwarowe, rzadkie i kolidujące nazwy własne),
+    `deferred/` (m.in. formy dawne oraz gwarowe, rzadkie i kolidujące nazwy
+    własne),
     `linguistic/` (konflikty morfów/POS oraz wielolematowe homografy) i trwałe
     odrzuty w `removed/`.
 - **03a — lematy bazowe (`data/stages/03a_base_lemmas/`)** (`base-lemmas`, alias `stage03a`):
-  słowa z etapu 01, które źródła lematów (w tym KORBA) podają jako lematy
+  słowa z etapu 01, które źródła lematów podają jako lematy
   (`lemmas.tsv`,
   [`sample_lemmas.tsv`](data/stages/03a_base_lemmas/sample_lemmas.tsv),
   [`sample_SUMMARY.yaml`](data/stages/03a_base_lemmas/sample_SUMMARY.yaml)).

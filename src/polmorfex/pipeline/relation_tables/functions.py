@@ -174,6 +174,8 @@ def write_linguistic_queues(
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the queues that need linguistic knowledge to resolve."""
+    # ``writer`` imports this module at module level, so importing
+    # ``RelationTablesWriter`` here would be circular.
     from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
         RelationTablesWriter,
     )
@@ -190,6 +192,8 @@ def write_deferred_queues(
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the queues of clean categories set aside for later."""
+    # ``writer`` imports this module at module level, so importing
+    # ``RelationTablesWriter`` here would be circular.
     from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
         RelationTablesWriter,
     )
@@ -206,6 +210,8 @@ def write_active_tables(
     public_sources: int,
 ) -> dict[str, WrittenTable]:
     """Write the disjoint tables of the active relations."""
+    # ``writer`` imports this module at module level, so importing
+    # ``RelationTablesWriter`` here would be circular.
     from polmorfex.pipeline.relation_tables.writer import (  # noqa: PLC0415
         RelationTablesWriter,
     )

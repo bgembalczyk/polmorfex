@@ -2,7 +2,8 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.normalized_words.adapters import slang, token
+from polmorfex.source_modules._families.slang_dictionaries.adapter import slang
+from polmorfex.source_modules._families.token_corpora.adapter import token
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

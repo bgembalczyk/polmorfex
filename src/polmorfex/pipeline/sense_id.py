@@ -3,12 +3,12 @@
 import json
 import re
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import json_text, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence
@@ -61,14 +61,16 @@ INFLECTION_TEMPLATE_NAME_OPTIONAL: tuple[str, ...] = (
 # contain hyphens, POS may contain underscores (e.g. adv_phrase), and
 # collision hashes exceed 8 characters (e.g. ~TxGyYXK1).
 _SENSE_ID_RE = re.compile(
-    r"^([a-z]+)-(.+)-([a-z]+)-([a-z_]+)-([A-Za-z0-9~-]{8,})$"
+    r"^(?P<lang>[a-z]+)-(?P<word>.+)-(?P<kind>[a-z]+)"
+    r"-(?P<pos>[a-z_]+)-(?P<hash>[A-Za-z0-9~-]{8,})$"
 )
 # Kaikki EN noun inflection template names have 4 or 5 hyphen parts.
 INFLECTION_TEMPLATE_NAME_RE = re.compile(
-    r"^([a-z]+)-([a-z]+)-([a-z]+)-([a-z]+)(?:-([a-z]+))?$"
+    r"^(?P<lang>[a-z]+)-(?P<pos>[a-z]+)-(?P<kind>[a-z]+)"
+    r"-(?P<form>[a-z]+)(?:-(?P<variant>[a-z]+))?$"
 )
 # SGJP lemmas have an optional single-colon homonym suffix.
-SGJP_LEMMA_RE = re.compile(r"^([^:]+)(?::([^:]+))?$")
+SGJP_LEMMA_RE = re.compile(r"^(?P<lemma>[^:]+)(?::(?P<homonym>[^:]+))?$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -223,7 +225,7 @@ def _split_plain_parts(
                     f"{column}: {cell!r}"
                 )
                 raise ValueError(msg)
-        return (head, tail)
+        return head, tail
     match = spec.pattern.match(cell)
     if match is None:
         msg = f"Unexpected {column} format: {cell!r}"
@@ -490,12 +492,10 @@ def key_values_from_batch(
 ) -> list[str]:
     """Read or rejoin logical key values from one PyArrow batch."""
     if not key_meta:
-        return cast("list[str]", batch.column(key_col).to_pylist())
+        return str_column(batch, key_col)
     part_cols = [str(col) for col in key_meta["columns"]]
     separator = str(key_meta.get("separator", SENSE_ID_SEPARATOR))
-    columns = [
-        cast("list[str]", batch.column(col).to_pylist()) for col in part_cols
-    ]
+    columns = [str_column(batch, col) for col in part_cols]
     return [
         _join_json_parts(parts, separator)
         for parts in zip(*columns, strict=True)

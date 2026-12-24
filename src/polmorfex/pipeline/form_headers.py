@@ -12,17 +12,19 @@ template name matching ``inflection_templates.name`` with
 
 import json
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
 from polmorfex.pipeline.form_cleanup import (
     TABLE_HEADER_TAGS,
+    load_form_lists,
+    merge_deferred_forms,
     resolve_dictionary_path,
+    write_kept_forms,
 )
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
@@ -156,11 +158,13 @@ def _default_headers(
 def _conjugation_headers(
     pos_cell: str,
     aspect_cell: str,
-    aspect_tags: Mapping[str, str] = VERB_ASPECT_TABLE_TAGS,
+    aspect_tags: Mapping[str, str] | None = None,
     source: str = DEFAULT_CONJUGATION_SOURCE,
     template_form: str = DEFAULT_CONJUGATION_TEMPLATE,
 ) -> tuple[FormHeaderRow, FormHeaderRow] | None:
     """Return default verb-conjugation headers when applicable."""
+    if aspect_tags is None:
+        aspect_tags = VERB_ASPECT_TABLE_TAGS
     if not pos_cell or not aspect_cell:
         return None
     if str(json.loads(pos_cell)) != "verb":
@@ -234,23 +238,10 @@ def extract_form_headers(
     two-item headers matching ``inflection_templates.name`` are omitted
     from the exceptions TSV and reconstructed from metadata.
     """
-    form_col, source_col, tags_col = rule.columns
-    tags_cell = row.get(tags_col, "")
-    if not tags_cell:
+    loaded = load_form_lists(row, rule.columns)
+    if loaded is None:
         return dict(row), (), False
-    forms = json.loads(row[form_col])
-    sources = json.loads(row[source_col])
-    tags_list = json.loads(tags_cell)
-    if not (
-        isinstance(forms, list)
-        and isinstance(sources, list)
-        and isinstance(tags_list, list)
-    ):
-        msg = "Expected JSON lists in forms.{form,source,tags}"
-        raise TypeError(msg)
-    if not (len(forms) == len(sources) == len(tags_list)):
-        msg = "Unsynchronized lengths across forms.{form,source,tags}"
-        raise ValueError(msg)
+    forms, sources, tags_list = loaded
 
     headers: list[FormHeaderRow] = []
     kept_indices: list[int] = []
@@ -276,14 +267,7 @@ def extract_form_headers(
         return dict(row), (), False
 
     updated = dict(row)
-    if kept_indices:
-        updated[form_col] = json_text([forms[i] for i in kept_indices])
-        updated[source_col] = json_text([sources[i] for i in kept_indices])
-        updated[tags_col] = json_text([tags_list[i] for i in kept_indices])
-    else:
-        updated[form_col] = ""
-        updated[source_col] = ""
-        updated[tags_col] = ""
+    write_kept_forms(updated, rule.columns, loaded, kept_indices)
 
     if kept_indices and _matches_default_headers(
         row, rule, template_name, headers
@@ -300,11 +284,11 @@ def _iter_header_groups(
     group: list[FormHeaderRow] = []
     cols = ["record_row", "form_index", "form", "source", "tags"]
     for batch in read_tsv_batches_arrow(path, cols):
-        row_nums = cast("list[str]", batch.column("record_row").to_pylist())
-        indices = cast("list[str]", batch.column("form_index").to_pylist())
-        forms = cast("list[str]", batch.column("form").to_pylist())
-        sources = cast("list[str]", batch.column("source").to_pylist())
-        tags_col = cast("list[str]", batch.column("tags").to_pylist())
+        row_nums = str_column(batch, "record_row")
+        indices = str_column(batch, "form_index")
+        forms = str_column(batch, "form")
+        sources = str_column(batch, "source")
+        tags_col = str_column(batch, "tags")
         for r_s, i_s, fm_s, src_s, tg_s in zip(
             row_nums, indices, forms, sources, tags_col, strict=True
         ):
@@ -344,23 +328,9 @@ def _reinsert_headers(
         rem_tags: list[object] = json.loads(cells[tags_col])
     else:
         rem_forms, rem_sources, rem_tags = [], [], []
-    by_idx = {h.form_index: h for h in headers}
-    total = len(rem_forms) + len(headers)
-    rem_iter = iter(zip(rem_forms, rem_sources, rem_tags, strict=True))
-    out_forms: list[object] = []
-    out_sources: list[object] = []
-    out_tags: list[object] = []
-    for idx in range(total):
-        hdr = by_idx.get(idx)
-        if hdr is not None:
-            out_forms.append(hdr.form)
-            out_sources.append(hdr.source)
-            out_tags.append(hdr.tags)
-        else:
-            fm, src, tgs = next(rem_iter)
-            out_forms.append(fm)
-            out_sources.append(src)
-            out_tags.append(tgs)
+    out_forms, out_sources, out_tags = merge_deferred_forms(
+        rem_forms, rem_sources, rem_tags, headers
+    )
     cells[form_col] = json_text(out_forms)
     cells[source_col] = json_text(out_sources)
     cells[tags_col] = json_text(out_tags)

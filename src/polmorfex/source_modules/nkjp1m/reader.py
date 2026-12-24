@@ -5,14 +5,16 @@ from typing import TYPE_CHECKING, override
 
 from polmorfex.core.source_flags import SourceFlag
 from polmorfex.readers.base import Entry, Parser, tag_pos_meta
-from polmorfex.readers.lexical.source_input_reader import SourceInputReader
+from polmorfex.readers.lexical.parsed_entries_reader import (
+    ParsedEntriesReader,
+)
 from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
 
-class Nkjp1mReader(SourceInputReader):
+class Nkjp1mReader(ParsedEntriesReader):
     """Reader for the NKJP1M manually annotated corpus."""
 
     source_id = "nkjp1m"
@@ -43,6 +45,7 @@ class Nkjp1mReader(SourceInputReader):
         )
 
     @staticmethod
+    @override
     def parse_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
         """Read token entries from NKJP1M JSON lines."""
         for line in lines_iter:
@@ -64,8 +67,3 @@ class Nkjp1mReader(SourceInputReader):
                     tag,
                     rich_tag if rich_tags is not None else None,
                 )
-
-    @override
-    def read(self) -> Iterator[Entry]:
-        """Yield NKJP1M entries from ``self.source_input``."""
-        return self.source_input.parse_with(self.parse_entries)

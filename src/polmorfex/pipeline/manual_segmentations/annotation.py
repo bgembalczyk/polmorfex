@@ -62,8 +62,9 @@ class Annotation:
         the lemmas of the form together, and every one has the part
         of speech and the grammatical features of its own lemma.
         """
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
+        # Local import: functions.py imports Annotation from this
+        # module at module level, so a top-level import would be
+        # circular.
         from polmorfex.pipeline.manual_segmentations.functions import (  # noqa: PLC0415
             intervals,
             partition,
@@ -133,8 +134,9 @@ class Annotation:
         found: list[tuple[str, str]],
     ) -> tuple[str, str]:
         """Render the annotation as a table row and its status."""
-        # Local import: the stage functions import this module at
-        # module level, so a top-level import would be circular.
+        # Local import: functions.py imports Annotation from this
+        # module at module level, so a top-level import would be
+        # circular.
         from polmorfex.pipeline.manual_segmentations.functions import (  # noqa: PLC0415
             format_spans,
         )
