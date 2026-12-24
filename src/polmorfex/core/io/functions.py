@@ -9,6 +9,7 @@ import pyarrow.parquet as pq
 import yaml
 
 from polmorfex.core.functions import split_tsv_line
+from polmorfex.core.io.arrow_tsv_options import ArrowTsvOptions
 from polmorfex.core.io.constants import SAMPLE_PREFIX
 from polmorfex.core.io.types import YAML_DUMPER, YamlValue
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
@@ -113,10 +114,10 @@ def read_tsv_header(path: Path) -> list[str]:
         return split_tsv_line(handle.readline())
 
 
-def _arrow_tsv_options(
+def arrow_tsv_options(
     tsv_path: Path,
     names: Sequence[str],
-) -> tuple[pacsv.ParseOptions, pacsv.ConvertOptions]:
+) -> ArrowTsvOptions:
     """Validate TSV header and return Arrow CSV reader options."""
     header = read_tsv_header(tsv_path)
     missing = [name for name in names if name not in header]
@@ -134,7 +135,7 @@ def _arrow_tsv_options(
         column_types=dict.fromkeys(unique_names, pa.string()),
         null_values=[],
     )
-    return parse_opts, convert_opts
+    return ArrowTsvOptions(parse=parse_opts, convert=convert_opts)
 
 
 def read_tsv_batches_arrow(
@@ -142,7 +143,7 @@ def read_tsv_batches_arrow(
     names: Sequence[str],
 ) -> Iterator[pa.RecordBatch]:
     """Stream selected TSV columns as Arrow ``RecordBatch``es."""
-    parse_opts, convert_opts = _arrow_tsv_options(tsv_path, names)
+    options = arrow_tsv_options(tsv_path, names)
     read_opts = pacsv.ReadOptions(
         use_threads=False,
         block_size=4 * 1024 * 1024,
@@ -151,8 +152,8 @@ def read_tsv_batches_arrow(
         with pacsv.open_csv(
             tsv_path,
             read_options=read_opts,
-            parse_options=parse_opts,
-            convert_options=convert_opts,
+            parse_options=options.parse,
+            convert_options=options.convert,
         ) as reader:
             yield from reader
     except pa.ArrowInvalid as exc:
@@ -175,13 +176,13 @@ def read_tsv_columns_arrow(
     names: Sequence[str],
 ) -> pa.Table:
     """Read selected TSV columns as a PyArrow table of UTF-8 strings."""
-    parse_opts, convert_opts = _arrow_tsv_options(tsv_path, names)
+    options = arrow_tsv_options(tsv_path, names)
     try:
         return pacsv.read_csv(
             tsv_path,
             read_options=pacsv.ReadOptions(block_size=4 * 1024 * 1024),
-            parse_options=parse_opts,
-            convert_options=convert_opts,
+            parse_options=options.parse,
+            convert_options=options.convert,
         )
     except pa.ArrowInvalid as exc:
         msg = f"Malformed row in {tsv_path}: {exc}"

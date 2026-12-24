@@ -661,11 +661,11 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-295 — publiczne `arrow_tsv_options` zwracające klasę
 
-- [ ] Zmienić nazwę `_arrow_tsv_options` w
+- [x] Zmienić nazwę `_arrow_tsv_options` w
   `src/polmorfex/core/io/functions.py` na `arrow_tsv_options` (jedyna
   prywatna funkcja modułowa w tym pliku) i dodać ją do eksportów
   `core/io/__init__.py`.
-- [ ] Zastąpić jej wynik `tuple[pacsv.ParseOptions, pacsv.ConvertOptions]`
+- [x] Zastąpić jej wynik `tuple[pacsv.ParseOptions, pacsv.ConvertOptions]`
   klasą danych `ArrowTsvOptions` (`frozen=True, slots=True`) z polami
   `parse` i `convert`, w nowym module `core/io/arrow_tsv_options.py`,
   także eksportowaną. Decyzja użytkownika 2026-12-23.
@@ -676,6 +676,15 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   parsowania PyArrow i dotychczasowe komunikaty błędów.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run pytest -q`.
+- Wykonanie (REF-295, 2026-12-24): `_arrow_tsv_options` przemianowana na
+  `arrow_tsv_options`, zwraca teraz `ArrowTsvOptions(parse=..., convert=...)`
+  z nowego modułu `core/io/arrow_tsv_options.py` (import `pyarrow.csv` w
+  bloku `TYPE_CHECKING`, bo adnotacje pól są tylko typami); obie nazwy
+  eksportowane z `core/io/__init__.py`. Oba wywołania używają
+  `options.parse`/`options.convert`; `ReadOptions` zostały poza klasą.
+  Walidacja nagłówka, deduplikacja i komunikaty błędów bez zmian.
+  Bramki: ruff check/format, mypy --strict (278 plików), pytest (402
+  passed) — zielone.
 
 ### REF-296 — klasa `SourceColumns` jako wynik `source_columns`
 

@@ -1,5 +1,6 @@
 """Reading and writing the TSV and YAML files stages hand around."""
 
+from polmorfex.core.io.arrow_tsv_options import ArrowTsvOptions
 from polmorfex.core.io.constants import (
     EMAIL,
     PROJECT_SOURCE,
@@ -15,6 +16,7 @@ from polmorfex.core.io.escaping import (
     unescape,
 )
 from polmorfex.core.io.functions import (
+    arrow_tsv_options,
     bool_column,
     dump_yaml,
     int_column,
@@ -49,8 +51,10 @@ __all__ = [
     "EMAIL",
     "PROJECT_SOURCE",
     "SAMPLE_PREFIX",
+    "ArrowTsvOptions",
     "SampledTsvWriter",
     "TsvSampling",
+    "arrow_tsv_options",
     "atomic_stage",
     "bool_column",
     "dump_yaml",
