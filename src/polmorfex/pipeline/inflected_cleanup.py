@@ -15,7 +15,7 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
@@ -249,10 +249,7 @@ class HeadTemplateRestorer:
             ]
             for batch in read_tsv_batches_arrow(exc_path, cols):
                 keys = key_values_from_batch(batch, self._key_column, key_meta)
-                vals = cast(
-                    "list[str]",
-                    batch.column("head_templates.args.2").to_pylist(),
-                )
+                vals = str_column(batch, "head_templates.args.2")
                 self._exceptions.update(zip(keys, vals, strict=True))
 
     @property

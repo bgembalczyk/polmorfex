@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol, cast
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
@@ -278,11 +278,8 @@ def _iter_companion_file(
     """Stream ``(record_row, values)`` pairs from a companion TSV."""
     names = [key_col, *val_cols]
     for batch in read_tsv_batches_arrow(path, names):
-        keys = cast("list[str]", batch.column(key_col).to_pylist())
-        cols = [
-            cast("list[str]", batch.column(col).to_pylist())
-            for col in val_cols
-        ]
+        keys = str_column(batch, key_col)
+        cols = [str_column(batch, col) for col in val_cols]
         for idx, key in enumerate(keys):
             yield (
                 int(key),
@@ -297,8 +294,8 @@ def _iter_long_companion_file(
     current_row: int | None = None
     items: list[object] = []
     for batch in read_tsv_batches_arrow(path, [key_col, long_col]):
-        keys = cast("list[str]", batch.column(key_col).to_pylist())
-        vals = cast("list[str]", batch.column(long_col).to_pylist())
+        keys = str_column(batch, key_col)
+        vals = str_column(batch, long_col)
         for key_s, val_s in zip(keys, vals, strict=True):
             row_num = int(key_s)
             if current_row is not None and row_num != current_row:
@@ -317,9 +314,9 @@ def _iter_long_field_companion_file(
     current_row: int | None = None
     mapping: dict[str, str] = {}
     for batch in read_tsv_batches_arrow(path, [key_col, field_col, val_col]):
-        keys = cast("list[str]", batch.column(key_col).to_pylist())
-        fields = cast("list[str]", batch.column(field_col).to_pylist())
-        vals = cast("list[str]", batch.column(val_col).to_pylist())
+        keys = str_column(batch, key_col)
+        fields = str_column(batch, field_col)
+        vals = str_column(batch, val_col)
         for key_s, field_s, val_s in zip(keys, fields, vals, strict=True):
             row_num = int(key_s)
             if current_row is not None and row_num != current_row:
@@ -342,10 +339,7 @@ def _load_keyed_companion(
     lookup: dict[str, dict[str, str]] = {}
     for batch in read_tsv_batches_arrow(path, names):
         keys = key_values_from_batch(batch, key_col, key_meta)
-        cols = [
-            cast("list[str]", batch.column(col).to_pylist())
-            for col in val_cols
-        ]
+        cols = [str_column(batch, col) for col in val_cols]
         for idx, key in enumerate(keys):
             lookup[key] = {
                 col: cols[c_i][idx] for c_i, col in enumerate(val_cols)
@@ -599,8 +593,8 @@ def load_column_dictionaries(
         val_col = str(meta["value_column"])
         lookup: dict[str, str] = {}
         for batch in read_tsv_batches_arrow(dict_path, [key_col, val_col]):
-            keys = cast("list[str]", batch.column(key_col).to_pylist())
-            vals = cast("list[str]", batch.column(val_col).to_pylist())
+            keys = str_column(batch, key_col)
+            vals = str_column(batch, val_col)
             lookup.update(zip(keys, vals, strict=True))
         loaded[column] = LoadedDictionary(
             lookup=lookup,
@@ -1066,8 +1060,8 @@ def _iter_forms_source_exceptions(
 ) -> Iterator[tuple[int, str]]:
     """Stream ``(record_row, forms.source)`` exception pairs."""
     for batch in read_tsv_batches_arrow(path, ["record_row", source_col]):
-        rows = cast("list[str]", batch.column("record_row").to_pylist())
-        vals = cast("list[str]", batch.column(source_col).to_pylist())
+        rows = str_column(batch, "record_row")
+        vals = str_column(batch, source_col)
         for row_s, val_s in zip(rows, vals, strict=True):
             yield int(row_s), val_s
 

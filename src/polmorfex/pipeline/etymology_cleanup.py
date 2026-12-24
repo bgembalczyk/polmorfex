@@ -25,6 +25,7 @@ from polmorfex.core.io import (
     json_text,
     read_tsv_batches_arrow,
     read_tsv_header,
+    str_column,
 )
 from polmorfex.core.source_registry import (
     SourceSet,
@@ -824,9 +825,9 @@ class EtymologyLinkMerger:
             row_nums = cast(
                 "list[str]", batch.column("record_row").to_pylist()
             )
-            displays = cast("list[str]", batch.column("display").to_pylist())
-            pages = cast("list[str]", batch.column("target_page").to_pylist())
-            anchors = cast("list[str]", batch.column("anchor").to_pylist())
+            displays = str_column(batch, "display")
+            pages = str_column(batch, "target_page")
+            anchors = str_column(batch, "anchor")
             for r_s, d_s, p_s, a_s in zip(
                 row_nums, displays, pages, anchors, strict=True
             ):

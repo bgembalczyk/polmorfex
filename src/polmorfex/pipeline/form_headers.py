@@ -12,9 +12,9 @@ template name matching ``inflection_templates.name`` with
 
 import json
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
@@ -282,11 +282,11 @@ def _iter_header_groups(
     group: list[FormHeaderRow] = []
     cols = ["record_row", "form_index", "form", "source", "tags"]
     for batch in read_tsv_batches_arrow(path, cols):
-        row_nums = cast("list[str]", batch.column("record_row").to_pylist())
-        indices = cast("list[str]", batch.column("form_index").to_pylist())
-        forms = cast("list[str]", batch.column("form").to_pylist())
-        sources = cast("list[str]", batch.column("source").to_pylist())
-        tags_col = cast("list[str]", batch.column("tags").to_pylist())
+        row_nums = str_column(batch, "record_row")
+        indices = str_column(batch, "form_index")
+        forms = str_column(batch, "form")
+        sources = str_column(batch, "source")
+        tags_col = str_column(batch, "tags")
         for r_s, i_s, fm_s, src_s, tg_s in zip(
             row_nums, indices, forms, sources, tags_col, strict=True
         ):

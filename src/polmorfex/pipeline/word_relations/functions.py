@@ -19,8 +19,11 @@ from polmorfex.core.filters import (
 from polmorfex.core.io import (
     TsvSampling,
     atomic_stage,
+    bool_column,
+    int_column,
     load_words_and_lemma_masks,
     prepare_output_dir,
+    str_column,
     write_removed_logs,
 )
 from polmorfex.core.morphology import canonical_word, clean
@@ -416,9 +419,9 @@ def record_batch_derivations(
     names = set(batch.schema.names)
     if source_id == "morphynet" and "links" in names:
         links_iter = decode_links(cast("ArrowList", batch["links"]))
-        affixes = cast("list[str]", batch["affix"].to_pylist())
-        base_pos = cast("list[str]", batch["base_pos"].to_pylist())
-        pos_col = cast("list[str]", batch["pos"].to_pylist())
+        affixes = str_column(batch, "affix")
+        base_pos = str_column(batch, "base_pos")
+        pos_col = str_column(batch, "pos")
         for links, affix, bpos, pos in zip(
             links_iter, affixes, base_pos, pos_col, strict=True
         ):
@@ -515,7 +518,7 @@ def scan_unified_chunk(
                     flushed += 1
                     keys, details = set(), set()
             if acc is not None and "inflection" in batch.schema.names:
-                forms = cast("list[str]", batch["form"].to_pylist())
+                forms = str_column(batch, "form")
                 infls = decode_inflection(
                     cast("pa.StructArray", batch["inflection"])
                 )
@@ -555,12 +558,12 @@ def merge_inflection_chunks(
         table = feather.read_table(path)
         path.unlink()
         bit = int((table.schema.metadata or {})[b"infl_flag"])
-        words = cast("list[str]", table["word"].to_pylist())
-        lemmas = cast("list[str]", table["lemma"].to_pylist())
-        metas = cast("list[int]", table["meta"].to_pylist())
-        freqs = cast("list[int]", table["freq"].to_pylist())
-        tags = cast("list[str]", table["tag"].to_pylist())
-        flags = cast("list[bool]", table["is_rejected"].to_pylist())
+        words = str_column(table, "word")
+        lemmas = str_column(table, "lemma")
+        metas = int_column(table, "meta")
+        freqs = int_column(table, "freq")
+        tags = str_column(table, "tag")
+        flags = bool_column(table, "is_rejected")
         for word, lemma, meta, count, tag_str, is_rejected in zip(
             words, lemmas, metas, freqs, tags, flags, strict=True
         ):
