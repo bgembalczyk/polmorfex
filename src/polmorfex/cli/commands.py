@@ -15,7 +15,6 @@ from polmorfex.cli.options import (
     RawSourcesArgs,
     RunArgs,
     SegmentDerivationsArgs,
-    SegmentInflectionsArgs,
     SourceSelection,
     SourceWordsArgs,
     WordRelationsArgs,
@@ -26,7 +25,6 @@ from polmorfex.pipeline import (
     BaseLemmasOptions,
     CompoundDetectionOptions,
     DerivationalSegmentationOptions,
-    InflectionalSegmentationOptions,
     ParsedSourcesOptions,
     PipelineOptions,
     RawSourcesOptions,
@@ -40,7 +38,6 @@ from polmorfex.pipeline import (
     parse_sources,
     run_pipeline,
     segment_derivations,
-    segment_inflections,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -302,48 +299,6 @@ def cmd_detect_compounds(args: DetectCompoundsArgs | None = None) -> None:
         f"  -> {result.words_path}\n"
         f"  -> {result.compounds_o_path}\n"
         f"  -> {result.compounds_other_path}\n"
-        f"Summary -> {result.summary_path}\n"
-    )
-
-
-def cmd_segment_inflections(
-    args: SegmentInflectionsArgs | None = None,
-) -> None:
-    """Run the inflectional segmentation stage."""
-    args = args or SegmentInflectionsArgs()
-    result = segment_inflections(
-        InflectionalSegmentationOptions(
-            sources_dir=args.sources_dir,
-            word_relations_dir=args.word_relations_dir,
-            derivations_seg_dir=args.derivations_seg_dir,
-            compounds_dir=args.compounds_dir,
-            output_dir=args.output_dir,
-        )
-    )
-    sys.stdout.write(
-        f"segment-inflections complete in {result.elapsed_seconds:.2f}s:\n"
-        f"  clean rows:   {result.clean_rows} "
-        f"(proper: {result.proper_clean_rows}, "
-        f"citation: {result.citation_rows}, "
-        f"prefixed: {result.prefixed_rows}, "
-        f"separated: {result.separated_rows}, "
-        f"clitic: {result.clitic_rows}, "
-        f"zero-ending: {result.zero_ending_rows})\n"
-        f"  propagated:   {result.propagated_rows} -> "
-        f"{result.propagated_path}\n"
-        f"  adverbs:      {result.adverb_rows} -> {result.adverbs_path}\n"
-        f"  uninflected:  {result.uninflected_rows} -> "
-        f"{result.uninflected_path}\n"
-        f"  morphs:       prefixes={result.prefixes}, "
-        f"clitics={result.clitics}, "
-        f"separators={result.separators}, "
-        f"stems={result.unique_stems}, endings={result.unique_endings}\n"
-        f"  deferred:     non_alphabetic={result.non_alpha_rows} -> "
-        f"{result.non_alpha_path}\n"
-        f"  removed:      urls={result.removed_url_rows} -> "
-        f"{result.removed_urls_path}\n"
-        f"  linguistic:   {result.linguistic} -> {result.alternations_path}\n"
-        f"  -> {result.segmentations_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
 

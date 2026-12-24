@@ -16,7 +16,6 @@ from polmorfex.core.paths import (
     DEFAULT_COMPOUNDS_DIR,
     DEFAULT_DERIVATIONAL_SEG_DIR,
     DEFAULT_DOWNLOADS_DIR,
-    DEFAULT_INFLECTIONAL_SEG_DIR,
     DEFAULT_PARSED_SOURCES_DIR,
     DEFAULT_RAW_SOURCES_DIR,
     DEFAULT_SOURCE_WORDS_DIR,
@@ -35,7 +34,6 @@ type StageName = Literal[
     "03a",
     "03b",
     "03c",
-    "03d",
     "00",
     "03",
 ]
@@ -79,13 +77,6 @@ type DerivationsDir = Annotated[
     Parameter(
         name=["--derivations-dir", "--stage03b-dir"],
         help="Directory containing derivational segmentation tables.",
-    ),
-]
-type CompoundsDir = Annotated[
-    Path,
-    Parameter(
-        name=["--compounds-dir", "--stage03c-dir"],
-        help="Directory containing compounds_o.tsv.",
     ),
 ]
 
@@ -253,22 +244,11 @@ class DetectCompoundsArgs(SourcesDirArgs):
 
 @Parameter(name="*")
 @dataclass(frozen=True, kw_only=True)
-class SegmentInflectionsArgs(SourcesDirArgs):
-    """Options of Stage 03d."""
-
-    word_relations_dir: WordRelationsDir = DEFAULT_WORD_RELATIONS_DIR
-    derivations_seg_dir: DerivationsDir = DEFAULT_DERIVATIONAL_SEG_DIR
-    compounds_dir: CompoundsDir = DEFAULT_COMPOUNDS_DIR
-    output_dir: OutputDir = DEFAULT_INFLECTIONAL_SEG_DIR
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
 class RunArgs(DataDirArgs):
     """Options of the whole-pipeline ``run`` command."""
 
     from_stage: StageName = "00"
-    to_stage: StageName = "03d"
+    to_stage: StageName = "03c"
     stages_dir: Annotated[
         Path, Parameter(help="Root output directory for stage artifacts.")
     ] = DEFAULT_STAGES_DIR

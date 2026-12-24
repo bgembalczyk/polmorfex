@@ -60,7 +60,7 @@ Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza (w tabelach
 morfów: morfu), jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
-etapach 00a–03d
+etapach 00a–03c
 ([`constants.py`](src/polmorfex/core/constants.py),
 [`sampling.py`](src/polmorfex/core/sampling.py)). Dzięki temu te same
 słowa są w próbkach wszystkich etapów i widać, co się z nimi dzieje
@@ -368,19 +368,13 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   morfologicznymi 03b/02: [`sample_compounds_o.tsv`](data/stages/03c_words/sample_compounds_o.tsv)
   (wrostek `-o-`) i [`deferred/sample_compounds_other.tsv`](data/stages/03c_words/deferred/sample_compounds_other.tsv)
   ([`sample_SUMMARY.yaml`](data/stages/03c_words/sample_SUMMARY.yaml)).
-- **03d — segmentacja fleksyjna (`data/stages/03d_inflections/`)** (`segment-inflections`, alias `stage03d`):
-  segmentacja bezobocznościowa z `inflections.tsv`, `proper_name_inflections.tsv`
-  i `identity_forms.tsv` z wykrywaniem prefiksów (`nie+`, `naj+`), separatorów
-  ortograficznych (`-`, `'`, `’`), klityk czasownikowych (`+by`, `+m`, `+ś`,
-  `+em`, `+eś`, `+śmy`, `+ście`), przysłówków odprzymiotnikowych oraz
-  propagacją cięć 03b/03c (`propagated_segmentations.tsv`,
-  [`sample_SUMMARY.yaml`](data/stages/03d_inflections/sample_SUMMARY.yaml)).
+
 Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
-uv run polmorfex run --from-stage 02 --to-stage 03d
-uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 03d
+uv run polmorfex run --from-stage 02 --to-stage 03c
+uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 03c
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
@@ -391,14 +385,14 @@ uv run polmorfex word-relations
 uv run polmorfex base-lemmas
 uv run polmorfex segment-derivations
 uv run polmorfex detect-compounds
-uv run polmorfex segment-inflections
 ```
 
-Etap 04 (inwentarz morfów) jest na gałęzi `stage/04_morphs`.
+Etap 03d (segmentacja fleksyjna) jest na gałęzi `stage/03d_inflections`,
+a etap 04 (inwentarz morfów), który go wymaga, na `stage/04_morphs`.
 
-Domyślnie `run` wykonuje etapy 00a–03d, korzystając z lokalnych plików.
+Domyślnie `run` wykonuje etapy 00a–03c, korzystając z lokalnych plików.
 Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
-`00` oznacza grupę 00a–00c, a `03` grupę 03a–03d. Wznowienie korzysta
+`00` oznacza grupę 00a–00c, a `03` grupę 03a–03c. Wznowienie korzysta
 z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
 
 Domyślnie `run`, `raw-sources` i `normalize-sources` korzystają ze wszystkich

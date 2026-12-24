@@ -24,7 +24,6 @@ STAGES: tuple[str, ...] = (
     "03a",
     "03b",
     "03c",
-    "03d",
 )
 
 PREFIX_TABLE, SUFFIX_TABLE, PREFIX_SUFFIX_TABLE = DERIV_SEGMENTATION_FILES

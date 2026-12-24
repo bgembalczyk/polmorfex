@@ -16,11 +16,6 @@ from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationResult,
     segment_derivations,
 )
-from polmorfex.pipeline.inflectional_segmentation import (
-    InflectionalSegmentationOptions,
-    InflectionalSegmentationResult,
-    segment_inflections,
-)
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
     ParsedSourcesResult,
@@ -63,8 +58,6 @@ __all__ = [
     "CompoundDetectionResult",
     "DerivationalSegmentationOptions",
     "DerivationalSegmentationResult",
-    "InflectionalSegmentationOptions",
-    "InflectionalSegmentationResult",
     "ParsedSourcesOptions",
     "ParsedSourcesResult",
     "PipelineOptions",
@@ -86,6 +79,5 @@ __all__ = [
     "parse_sources",
     "run_pipeline",
     "segment_derivations",
-    "segment_inflections",
     "validate_source_registry",
 ]

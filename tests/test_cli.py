@@ -14,7 +14,6 @@ from polmorfex.cli.commands import (
     cmd_raw_sources,
     cmd_run,
     cmd_segment_derivations,
-    cmd_segment_inflections,
     cmd_source_words,
     cmd_word_relations,
     cmd_words,
@@ -121,7 +120,6 @@ def test_config_and_all_sources_exclude_each_other(
         (["base-lemmas", "stage03a"], cmd_base_lemmas),
         (["segment-derivations", "stage03b"], cmd_segment_derivations),
         (["detect-compounds", "stage03c"], cmd_detect_compounds),
-        (["segment-inflections", "stage03d"], cmd_segment_inflections),
         (["run"], cmd_run),
     ],
 )

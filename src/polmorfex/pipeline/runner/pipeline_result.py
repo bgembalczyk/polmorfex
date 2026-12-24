@@ -11,9 +11,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.derivational_segmentation import (
         DerivationalSegmentationResult,
     )
-    from polmorfex.pipeline.inflectional_segmentation import (
-        InflectionalSegmentationResult,
-    )
     from polmorfex.pipeline.parsed_sources import ParsedSourcesResult
     from polmorfex.pipeline.runner.protocols import StageResult
     from polmorfex.pipeline.word_relations import WordRelationsResult
@@ -56,8 +53,3 @@ class PipelineResult:
     def compounds(self) -> CompoundDetectionResult:
         """Return the result of Stage 03c."""
         return cast("CompoundDetectionResult", self.stages["03c"])
-
-    @property
-    def inflections(self) -> InflectionalSegmentationResult:
-        """Return the result of Stage 03d."""
-        return cast("InflectionalSegmentationResult", self.stages["03d"])

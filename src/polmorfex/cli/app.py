@@ -10,7 +10,6 @@ from polmorfex.cli.commands import (
     cmd_raw_sources,
     cmd_run,
     cmd_segment_derivations,
-    cmd_segment_inflections,
     cmd_source_words,
     cmd_verify,
     cmd_word_relations,
@@ -87,15 +86,6 @@ _COMMANDS = (
         "detect-compounds",
         ("stage03c",),
         "List segmented words and detect interfix compounds.",
-    ),
-    (
-        cmd_segment_inflections,
-        "segment-inflections",
-        ("stage03d",),
-        (
-            "Segment inflections without stem alternations and propagate "
-            "derivational/compound cuts."
-        ),
     ),
     (
         cmd_run,

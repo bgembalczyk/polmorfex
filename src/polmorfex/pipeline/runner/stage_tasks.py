@@ -8,7 +8,6 @@ from polmorfex.core.paths import (
     BASE_LEMMAS_DIRNAME,
     COMPOUNDS_DIRNAME,
     DERIVATIONAL_SEG_DIRNAME,
-    INFLECTIONAL_SEG_DIRNAME,
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
@@ -26,10 +25,6 @@ from polmorfex.pipeline.compound_detection import (
 from polmorfex.pipeline.derivational_segmentation import (
     DerivationalSegmentationOptions,
     segment_derivations,
-)
-from polmorfex.pipeline.inflectional_segmentation import (
-    InflectionalSegmentationOptions,
-    segment_inflections,
 )
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
@@ -75,7 +70,6 @@ class StagePaths:
     relations_dir: Path
     derivations_dir: Path
     compounds_dir: Path
-    infl_seg_dir: Path
 
 
 def _stage_paths(stages_dir: Path) -> StagePaths:
@@ -89,7 +83,6 @@ def _stage_paths(stages_dir: Path) -> StagePaths:
         relations_dir=stages_dir / WORD_RELATIONS_DIRNAME,
         derivations_dir=stages_dir / DERIVATIONAL_SEG_DIRNAME,
         compounds_dir=stages_dir / COMPOUNDS_DIRNAME,
-        infl_seg_dir=stages_dir / INFLECTIONAL_SEG_DIRNAME,
     )
 
 
@@ -204,20 +197,6 @@ def _build_compounds(opts: PipelineOptions, paths: StagePaths) -> StageTask:
     )
 
 
-def _build_inflections(opts: PipelineOptions, paths: StagePaths) -> StageTask:
-    """Bind stage 03d: segment inflectional forms."""
-    return partial(
-        segment_inflections,
-        InflectionalSegmentationOptions(
-            sources_dir=opts.sources_dir,
-            word_relations_dir=paths.relations_dir,
-            derivations_seg_dir=paths.derivations_dir,
-            compounds_dir=paths.compounds_dir,
-            output_dir=paths.infl_seg_dir,
-        ),
-    )
-
-
 _BUILDERS: dict[str, StageBuilder] = {
     "00a": _build_raw_sources,
     "00b": _build_source_words,
@@ -227,7 +206,6 @@ _BUILDERS: dict[str, StageBuilder] = {
     "03a": _build_base_lemmas,
     "03b": _build_derivations,
     "03c": _build_compounds,
-    "03d": _build_inflections,
 }
 
 

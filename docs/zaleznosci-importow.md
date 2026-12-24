@@ -102,7 +102,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `compound_detection` — runtime: 2; TC/local: 0
   - `constants` — runtime: 1; TC/local: 0
   - `derivational_segmentation` — runtime: 2; TC/local: 0
-  - `inflectional_segmentation` — runtime: 2; TC/local: 0
   - `parsed_sources` — runtime: 2; TC/local: 0
   - `raw_sources` — runtime: 2; TC/local: 0
   - `run_manifest` — runtime: 5; TC/local: 0
@@ -199,7 +198,7 @@ importów potwierdzi SRC-00. Dziś żaden pakiet go nie importuje.
 ### Pakiety wewnątrz `pipeline/`
 
 Kierunek importów jest zgodny z kolejnością etapów z krotki `STAGES`
-(`00a`, `00b`, `00c`, `01`, `02`, `03a`, `03b`, `03c`, `03d`):
+(`00a`, `00b`, `00c`, `01`, `02`, `03a`, `03b`, `03c`):
 moduły późniejszego etapu mogą importować moduły wcześniejszych etapów;
 import z etapu wcześniejszego do późniejszego jest wzbroniony.
 
@@ -207,8 +206,7 @@ Mapowanie etapów na pakiety (zgodne z `STAGE_SPECS` w
 `src/polmorfex/pipeline/runner/constants.py`): `00a` -> `raw_sources`,
 `00b` -> `source_words`, `00c` -> `parsed_sources`, `01` -> `words`,
 `02` -> `word_relations`, `03a` -> `base_lemmas`,
-`03b` -> `derivational_segmentation`, `03c` -> `compound_detection`,
-`03d` -> `inflectional_segmentation`.
+`03b` -> `derivational_segmentation`, `03c` -> `compound_detection`.
 
 Moduły współdzielone (`types`, `constants`, `token_rows`, `ccpl_table`,
 `lifted_tables`, `singleton_lists`, `bucket_spill`, `nested_columns`,
@@ -291,8 +289,7 @@ Pary modułów z importami w obu kierunkach (jeden kierunek jest zwykle
 lokalnym importem w funkcji, `# noqa: PLC0415`):
 
 - `ccpl_table`: `functions` <-> `tokens`;
-- `compound_detection`, `inflectional_segmentation`,
-  `relation_partition`: `dataclasses` <-> `functions`;
+- `compound_detection`, `relation_partition`: `dataclasses` <-> `functions`;
 - `word_extraction`: `dataclasses` <-> `raw_records`;
 - `sources`: `dataclasses` <-> `manifest` (oraz lokalne importy
   `dataclasses` -> `download`).

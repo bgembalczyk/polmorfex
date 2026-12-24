@@ -36,7 +36,6 @@ from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.constants import (
     MAX_SAMPLE_ROWS,
-    SAMPLE_MODULUS,
 )
 from polmorfex.core.io import (
     RUN_MANIFEST_FILENAME,
@@ -325,13 +324,6 @@ def assert_public_contract(
             content = sample.read_text(encoding="utf-8")
             for closed in closed_ids:
                 assert closed not in content
-
-
-def edit(path: Path, change: Callable[[list[str]], list[str]]) -> None:
-    """Rewrite the rows of ``path`` (not its header) by ``change``."""
-    lines = path.read_text("utf-8").splitlines()
-    body = change(lines[1:])
-    path.write_text("\n".join([lines[0], *body]) + "\n", encoding="utf-8")
 
 
 def write_external_manifest(sources_dir: Path, url: str) -> None:
@@ -872,36 +864,12 @@ def full_entry() -> Entry:
     )
 
 
-def write_test_tsv(path: Path, header: str, rows: list[str]) -> None:
-    """Write a TSV with a tab-separated ``header``."""
-    write_tsv(path, header.split("\t"), rows)
-
-
 def read_single_table(path: Path) -> dict[str, list[str]]:
     """Read a table keyed by its first column."""
     lines = path.read_text(encoding="utf-8").splitlines()
     return {
         cols[0]: cols[1:] for cols in (line.split("\t") for line in lines[1:])
     }
-
-
-# Expected default thresholds of ``InflectionalSegmentationOptions``,
-# pinned after REF-32 moved the ``DEFAULT_*`` constants to
-# ``inflectional_segmentation/constants.py``; every sample modulus is
-# the one of all the stages.
-EXPECTED_DEFAULT_OPTIONS = {
-    "min_prefix_lemmas": 3,
-    "min_clitic_lemmas": 3,
-    "min_stem_length": 2,
-    "min_adverb_stem_length": 3,
-    "segmentation_sample_modulus": SAMPLE_MODULUS,
-    "proper_sample_modulus": SAMPLE_MODULUS,
-    "propagated_sample_modulus": SAMPLE_MODULUS,
-    "adverb_sample_modulus": SAMPLE_MODULUS,
-    "uninflected_sample_modulus": SAMPLE_MODULUS,
-    "alternation_sample_modulus": SAMPLE_MODULUS,
-    "non_alpha_sample_modulus": SAMPLE_MODULUS,
-}
 
 
 GOLDEN = Path(__file__).with_name("golden.json")
@@ -1454,7 +1422,7 @@ def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
             downloads_dir=downloads_dir,
             stages_dir=stages_dir,
             from_stage="00a",
-            to_stage="03d",
+            to_stage="03c",
             workers=1,
             source_ids=None,
         )

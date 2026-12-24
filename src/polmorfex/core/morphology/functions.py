@@ -93,16 +93,6 @@ def split_prefix(word: str, base: str, prefix: str) -> Split | SplitReason:
     return len(prefix), len(base)
 
 
-def cut_positions(morphs: str) -> set[int]:
-    """Return the offsets at which a ``+``-joined split is cut."""
-    positions: set[int] = set()
-    cursor = 0
-    for part in morphs.split(MORPH_SEPARATOR)[:-1]:
-        cursor += len(part)
-        positions.add(cursor)
-    return positions
-
-
 def render_cuts(word: str, cuts: Iterable[int]) -> str:
     """Render ``word`` cut at every position in ``cuts`` inside it."""
     inner = sorted({cut for cut in cuts if 0 < cut < len(word)})
@@ -110,11 +100,6 @@ def render_cuts(word: str, cuts: Iterable[int]) -> str:
     return MORPH_SEPARATOR.join(
         word[start:end] for start, end in pairwise(bounds)
     )
-
-
-def join_morphs(parts: Iterable[str]) -> str:
-    """Join the non-empty ``parts`` with the morph separator."""
-    return MORPH_SEPARATOR.join(part for part in parts if part)
 
 
 def group_pairs_by_word[V](

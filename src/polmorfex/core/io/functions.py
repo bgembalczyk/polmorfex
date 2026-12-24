@@ -241,16 +241,6 @@ def int_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[int]:
     return cast("list[int]", batch.column(name).to_pylist())
 
 
-def read_key_value_map(
-    tsv_path: Path, key_column: str, value_column: str
-) -> dict[str, str]:
-    """Map one column of a TSV file to another."""
-    table = read_tsv_columns_arrow(tsv_path, (key_column, value_column))
-    keys = str_column(table, key_column)
-    values = str_column(table, value_column)
-    return dict(zip(keys, values, strict=True))
-
-
 def write_lemma_index(
     path: Path,
     rows: Sequence[tuple[str, int, str]],

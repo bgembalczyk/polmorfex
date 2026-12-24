@@ -20,6 +20,12 @@ Tam należą zadania REF-87, REF-188, REF-306, REF-314, REF-324,
 REF-333–REF-339 i REF-345–REF-350, a w pozostałych zadaniach punkty
 o tym kodzie nie dotyczą `master`.
 
+2026-12-24: etap 03d przeniesiono na gałąź `stage/03d_inflections` razem
+z `inflectional_segmentation` i pomocnikami używanymi tylko przez niego;
+`stage/04_morphs` zawiera tę gałąź. Tam należą zadania REF-183, REF-304,
+REF-305, REF-307, REF-323 i REF-329–REF-332, a w pozostałych zadaniach
+punkty o tym kodzie nie dotyczą `master`.
+
 ### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
 
 - [x] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz

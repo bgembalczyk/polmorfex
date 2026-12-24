@@ -21,15 +21,6 @@ if TYPE_CHECKING:
 type ParentRel = tuple[str, str, str]  # base_lemma, morpheme, affix_type
 
 
-# Inflectional segmentation types
-type SlotKey = tuple[str, str, str, str]
-
-
-type VerbBuckets = dict[str, dict[SlotKey, set[str]]]
-
-# An inflection pair: word, lemma, and source mask.
-type MaskedPair = tuple[str, str, int]
-
 # Inflection pairs mapped to their source masks.
 type PairMasks = dict[Pair, int]
 

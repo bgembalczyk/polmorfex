@@ -50,18 +50,6 @@ def format_flags(mask: int, sources: tuple[SourceFlag, ...]) -> str:
     return f"{bits}\t{mask.bit_count()}"
 
 
-def mask_from_flags(
-    cells: Iterable[str],
-    sources: tuple[SourceFlag, ...],
-) -> int:
-    """Pack ``0``/``1`` source flag cells matching ``sources``."""
-    mask = 0
-    for source, cell in zip(sources, cells, strict=True):
-        if cell == "1":
-            mask |= source
-    return mask
-
-
 def mask_from_csv(sources: str) -> int:
     """Pack a comma-separated source string into a bit mask."""
     mask = 0

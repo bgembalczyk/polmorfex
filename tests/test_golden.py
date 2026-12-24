@@ -9,7 +9,6 @@ from polmorfex.pipeline import (
     BaseLemmasOptions,
     CompoundDetectionOptions,
     DerivationalSegmentationOptions,
-    InflectionalSegmentationOptions,
     ParsedSourcesOptions,
     RawSourcesOptions,
     WordRelationsOptions,
@@ -19,7 +18,6 @@ from polmorfex.pipeline import (
     export_raw_sources,
     parse_sources,
     segment_derivations,
-    segment_inflections,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -153,25 +151,6 @@ def test_stage_outputs_match_golden_hashes(
             word_relations_dir=out / "02",
             output_dir=out / "03c",
             sample_modulus=1,
-        )
-    )
-
-    segment_inflections(
-        InflectionalSegmentationOptions(
-            sources_dir=sources_dir,
-            word_relations_dir=out / "02",
-            derivations_seg_dir=out / "03b",
-            compounds_dir=out / "03c",
-            output_dir=out / "03d",
-            min_prefix_lemmas=1,
-            min_clitic_lemmas=1,
-            segmentation_sample_modulus=1,
-            proper_sample_modulus=1,
-            propagated_sample_modulus=1,
-            adverb_sample_modulus=1,
-            uninflected_sample_modulus=1,
-            alternation_sample_modulus=1,
-            non_alpha_sample_modulus=1,
         )
     )
 

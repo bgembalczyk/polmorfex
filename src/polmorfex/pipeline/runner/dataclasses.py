@@ -6,7 +6,7 @@ from polmorfex.pipeline.run_options import RunOptions
 from polmorfex.pipeline.runner.constants import STAGES
 
 _RANGE_START_ALIASES: dict[str, str] = {"00": "00a", "03": "03a"}
-_RANGE_END_ALIASES: dict[str, str] = {"00": "00c", "03": "03d"}
+_RANGE_END_ALIASES: dict[str, str] = {"00": "00c", "03": "03c"}
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,7 +23,7 @@ class PipelineOptions(RunOptions):
     """Top-level paths and concurrency for a full pipeline run."""
 
     from_stage: str = "00"
-    to_stage: str = "03d"
+    to_stage: str = "03c"
 
     def stage_range(self) -> range:
         """Return the inclusive indexes of the selected stages."""
