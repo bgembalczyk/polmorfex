@@ -266,6 +266,13 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
     clear_placeholders,
 )
+from polmorfex.pipeline.unisegments_cleanup import (
+    COMPACT_COLUMNS,
+    COMPACT_FEATURES_KEY,
+    UNISEGMENTS_SOURCE,
+    compact_row,
+    unisegments_deferral_hit,
+)
 
 if TYPE_CHECKING:
     import re
@@ -912,6 +919,28 @@ class TableWriters:
             return list(PLWN_SYNSET_COLUMNS)
         return list(PLWN_ENTRY_COLUMNS)
 
+    def _compacts(self) -> bool:
+        """Return whether rows are stored without derivable values."""
+        return self.source == UNISEGMENTS_SOURCE
+
+    def _header(self, part_cols: list[str]) -> list[str]:
+        """Return the header of an active table with ``part_cols``."""
+        if self.plwn_writer is not None:
+            return self._plwn_columns()
+        if self._compacts():
+            return list(COMPACT_COLUMNS)
+        return expand_column_names(part_cols, self.split_ids)
+
+    def _source_deferral(
+        self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Run the checks which one source has of its own."""
+        if self.source == KAIKKI_EN_SOURCE:
+            return kaikki_en_deferral_hit(processed, nodes)
+        if self._compacts():
+            return unisegments_deferral_hit(processed, self.active_columns)
+        return "", ()
+
     def _check_post_prepare_deferral(
         self, part: str, processed: dict[str, str]
     ) -> tuple[tuple[EtymologyNode, ...], str, tuple[str, ...]]:
@@ -921,10 +950,9 @@ class TableWriters:
             return (), UNPARSABLE_ETYMOLOGY_REASON, bad_ety
         if mod_cols := deferred_etymology_modifier_columns(ety_nodes):
             return (), ETYMOLOGY_NODE_MODIFIER_REASON, mod_cols
-        if self.source == KAIKKI_EN_SOURCE:
-            reason, hits = kaikki_en_deferral_hit(processed, ety_nodes)
-            if hits:
-                return (), reason, hits
+        reason, hits = self._source_deferral(processed, ety_nodes)
+        if hits:
+            return (), reason, hits
         if bad_forms := self._paradigm_mismatch(processed):
             return (), PARADIGM_MISMATCH_REASON, bad_forms
         self._validate_derived_prefixes(processed)
@@ -987,15 +1015,10 @@ class TableWriters:
             active_target = target.with_name(f"{active_part}{TSV_SUFFIX}")
         part_cols = self._columns_for(active_part)
         if active_part not in self.active:
-            cols_hdr = (
-                self._plwn_columns()
-                if self.plwn_writer is not None
-                else expand_column_names(part_cols, self.split_ids)
-            )
             self.active[active_part] = open_writer(
                 stack,
                 active_target,
-                cols_hdr,
+                self._header(part_cols),
             )
         writer = self.active[active_part]
         self._count_placeholders(active_part, row, part_cols)
@@ -1031,6 +1054,8 @@ class TableWriters:
             if self.plwn_writer is not None
             else expand_row_values(part_cols, processed, self.split_ids)
         )
+        if self._compacts():
+            values = tuple(compact_row(processed).values())
         writer.write_public(
             values,
             self._public_row(writer, values),
@@ -1478,14 +1503,8 @@ class TableWriters:
         processed, reason, defer_cols = payload
         sampled, word = sampling
         if part not in self.active:
-            cols_hdr = (
-                self._plwn_columns()
-                if self.plwn_writer is not None
-                else expand_column_names(
-                    self._columns_for(part), self.split_ids
-                )
-            )
-            self.active[part] = open_writer(stack, target, cols_hdr)
+            header = self._header(self._columns_for(part))
+            self.active[part] = open_writer(stack, target, header)
         if part not in self.deferred:
             deferred_target = (
                 self.root / DEFERRED_DIRNAME / target.relative_to(self.root)
@@ -2749,6 +2768,10 @@ class TableWriters:
             }
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
+        if self._compacts():
+            summary[COMPACT_FEATURES_KEY] = {"restored_columns": part_cols}
+            summary["columns"] = list(COMPACT_COLUMNS)
+            summary["json_columns"] = []
         return self._finish_active_summary(summary, part, part_cols_set)
 
     def _apply_derived_row_metadata(
