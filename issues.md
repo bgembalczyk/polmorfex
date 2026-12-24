@@ -4136,6 +4136,25 @@ Przydział testów:
 - `test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup`
 - `test_stage00b_kaikki_en_splits_inflection_template_name`
 
+### REF-396 — `VulgarWordsReader` do `tests/helpers/`
+
+Polecenie użytkownika 2026-12-24.
+
+Katalog `tests/helpers/` jeszcze nie istnieje.
+
+- [ ] Utworzyć pakiet `tests/helpers/`: `vulgar_words_reader.py`
+  z klasą `VulgarWordsReader` (jeden moduł na klasę) i `__init__.py`
+  z eksportem.
+- [ ] W `tests/test_readers_package.py` zaimportować klasę
+  z `tests.helpers`, usunąć jej definicję i zbędne importy (`ClassVar`,
+  `override`, `text_lines`, `Iterator`).
+- Klasa musi zostać zdefiniowana na poziomie modułu, bo test ją
+  serializuje przez `pickle`.
+- `tests/test_helpers.py` zostaje bez zmian — polecenie dotyczy tylko tej
+  klasy.
+- Weryfikacja: `uv run pytest -q` (ta sama liczba testów),
+  `uv run ruff check src tests`, `uv run mypy --strict src tests`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
