@@ -16,7 +16,8 @@ if TYPE_CHECKING:
 EMPTY_PLACEHOLDERS_KEY = "empty_placeholders"
 TEXT_CLEANUP_KEY = "text_cleanup"
 
-_LEADING_ELLIPSIS_RE = re.compile(r"^…\s*")
+# An ellipsis which starts a cell or one of its meanings.
+_ELLIPSIS_RE = re.compile(r"(?<!\S)…\s*")
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
 WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
     "variants",
@@ -45,7 +46,7 @@ class TextCleanupSpec:
 
     placeholder: str = ""
     placeholder_columns: tuple[str, ...] = ()
-    leading_ellipsis_columns: tuple[str, ...] = ()
+    ellipsis_columns: tuple[str, ...] = ()
     correction_key: str = ""
     corrections: tuple[CellCorrection, ...] = ()
     strip_zero_width: bool = False
@@ -68,6 +69,7 @@ class TextCleanupStats:
     placeholders_cleared: int = 0
     corrections_applied: int = 0
     leading_ellipsis_stripped: int = 0
+    inner_ellipsis_stripped: int = 0
     zero_width_cleaned_cells: int = 0
     newlines_normalized_cells: int = 0
     stripped_values: dict[str, int] = field(default_factory=dict)
@@ -78,6 +80,7 @@ class TextCleanupStats:
         self.placeholders_cleared += other.placeholders_cleared
         self.corrections_applied += other.corrections_applied
         self.leading_ellipsis_stripped += other.leading_ellipsis_stripped
+        self.inner_ellipsis_stripped += other.inner_ellipsis_stripped
         self.zero_width_cleaned_cells += other.zero_width_cleaned_cells
         self.newlines_normalized_cells += other.newlines_normalized_cells
         for key, count in other.stripped_values.items():
@@ -106,6 +109,8 @@ class TextCleanupStats:
             entry["corrections_applied"] = self.corrections_applied
         if self.leading_ellipsis_stripped:
             entry["leading_ellipsis_stripped"] = self.leading_ellipsis_stripped
+        if self.inner_ellipsis_stripped:
+            entry["inner_ellipsis_stripped"] = self.inner_ellipsis_stripped
         if self.zero_width_cleaned_cells:
             entry["zero_width_cleaned_cells"] = self.zero_width_cleaned_cells
         if self.newlines_normalized_cells:
@@ -272,6 +277,26 @@ def _apply_corrections(
         stats.corrections_applied += 1
 
 
+def _apply_ellipsis_cleanup(
+    updated: dict[str, str],
+    spec: TextCleanupSpec,
+    part_cols: set[str],
+    stats: TextCleanupStats,
+) -> None:
+    """Remove the ellipses which start a cell or a meaning."""
+    for col in spec.ellipsis_columns:
+        if col not in part_cols:
+            continue
+        val = updated.get(col, "")
+        cleaned, count = _ELLIPSIS_RE.subn("", val)
+        if not count:
+            continue
+        updated[col] = cleaned
+        leading = int(val.startswith("…"))
+        stats.leading_ellipsis_stripped += leading
+        stats.inner_ellipsis_stripped += count - leading
+
+
 def clean_text_row(
     row: Mapping[str, str],
     spec: TextCleanupSpec | None,
@@ -285,13 +310,7 @@ def clean_text_row(
         return dict(row), stats
     updated = dict(row)
     _apply_corrections(updated, spec, part_cols, stats)
-    for col in spec.leading_ellipsis_columns:
-        if col not in part_cols:
-            continue
-        val = updated.get(col, "")
-        if val.startswith("…"):
-            updated[col] = _LEADING_ELLIPSIS_RE.sub("", val, count=1)
-            stats.leading_ellipsis_stripped += 1
+    _apply_ellipsis_cleanup(updated, spec, part_cols, stats)
     if spec.strip_zero_width or spec.normalize_newlines:
         _apply_char_cleanup(
             updated, spec, part_cols, json_cols or set(), stats

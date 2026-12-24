@@ -36,3 +36,24 @@ def test_correction_replaces_only_the_expected_cell() -> None:
     assert stats.corrections_applied == 1
     with pytest.raises(ValueError, match="'iec' expects '', got 'new'"):
         clean_text_row({"suffix": "iec", "meaning_en": "new"}, spec, cols)
+
+
+@pytest.mark.parametrize(
+    ("cell", "cleaned", "counts"),
+    [
+        ("…tworzy", "tworzy", (1, 0)),
+        ("tworzy; … nazwy; …formy", "tworzy; nazwy; formy", (0, 2)),
+        ("nazwy od… i dalej", "nazwy od… i dalej", (0, 0)),
+    ],
+)
+def test_ellipsis_is_removed_only_before_a_meaning(
+    cell: str, cleaned: str, counts: tuple[int, int]
+) -> None:
+    """An ellipsis after a word belongs to the text."""
+    spec = TEXT_CLEANUP_SPECS["wiktionary_suffixes"]
+    row, stats = clean_text_row({"meaning_pl": cell}, spec, {"meaning_pl"})
+    assert row["meaning_pl"] == cleaned
+    assert (
+        stats.leading_ellipsis_stripped,
+        stats.inner_ellipsis_stripped,
+    ) == counts

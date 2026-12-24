@@ -87,7 +87,7 @@ TEXT_CLEANUP_SPECS.register(
     TextCleanupSpec(
         placeholder="-",
         placeholder_columns=WIKTIONARY_PLACEHOLDER_COLS,
-        leading_ellipsis_columns=("meaning_pl",),
+        ellipsis_columns=("meaning_pl",),
         correction_key="suffix",
         corrections=CORRECTIONS,
         noted_prefixes=(
