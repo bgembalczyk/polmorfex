@@ -39,7 +39,6 @@ ZIP_EXPORTERS: SourceRegistry[ZipExporter] = SourceRegistry("ZIP_EXPORTERS")
 XML_GZ_EXPORTERS: SourceRegistry[FileExporter] = SourceRegistry(
     "XML_GZ_EXPORTERS"
 )
-TEXT_EXPORTERS: SourceRegistry[FileExporter] = SourceRegistry("TEXT_EXPORTERS")
 XML_ARCHIVE_RULES: SourceRegistry[XmlArchiveRules] = SourceRegistry(
     "XML_ARCHIVE_RULES"
 )

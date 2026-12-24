@@ -2,8 +2,6 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.raw_sources.hooks import TEXT_EXPORTERS
-
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
@@ -19,10 +17,6 @@ def text_lines(tables: Tables, lines: Iterable[str]) -> None:
 
 
 def export_text(tables: Tables, path: Path) -> None:
-    """Export a text file with the exporter of its source."""
-    exporter = TEXT_EXPORTERS.get(tables.source)
-    if exporter is not None:
-        exporter(tables, path)
-        return
+    """Export a text file as the numbered ``lines`` table."""
     with path.open(encoding="utf-8") as handle:
         text_lines(tables, handle)
