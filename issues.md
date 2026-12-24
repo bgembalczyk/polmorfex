@@ -1977,6 +1977,8 @@ a przycinanie pojedynczego przedziału jest już metodą
   czas etapów 00b i 00c na próbce.
 - Wykonać przed REF-340 albo po nim, nie równolegle: oba zmieniają
   `lift.py`.
+- REF-377: `types.py` nie może importować `Row`; aliasy, które się
+  do niej odwołują, przenieść zgodnie z REF-377.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
@@ -2427,6 +2429,8 @@ ale nie usunął starych funkcji.
   cyklu importów. Utworzenie obiektu trwa 87 ns zamiast 12 ns; przy
   ok. 20 mln rekordów w obecnym 00c to szacunkowo 1,5 s czasu
   procesora na cały etap. Samego etapu nie mierzono.
+- REF-377: `types.py` nie może importować `Normalized`; alias
+  `Adapter` przenieść do `normalized_words/types.py`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
@@ -3428,6 +3432,58 @@ Polecenie użytkownika 2026-12-24.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_words.py`,
   `test_base_lemmas_and_relations.py` i `test_golden.py`.
+
+### REF-377 — `pipeline/types.py` bez importów z modułów `pipeline/`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] `src/polmorfex/pipeline/types.py` nie może importować niczego
+  z `polmorfex.pipeline`, także pod `TYPE_CHECKING`. Dziś importuje
+  `DerivMeta`, `RawSource` i `WordTable` (wszystkie pod
+  `TYPE_CHECKING`). Importy z `core` i `readers` zostają.
+- [ ] Przenieść dwa aliasy, które z nich korzystają, do pakietów, do
+  których należą te typy:
+
+  | Alias | Nowy moduł w `pipeline/` | Użytkownicy |
+  | --- | --- | --- |
+  | `Derivations` | `relation_partition/types.py` | `relation_partition`, `relation_tables`, `word_relations`, `polish_wfn` |
+  | `Extractor` | `word_extraction/types.py` | `word_extraction/registry.py`, `source_registry` |
+
+- [ ] Zaktualizować importy, bez reeksportu w `types.py`.
+- [ ] Dodać do `.importlinter` kontrakt, który pilnuje tej reguły:
+
+  ```ini
+  [importlinter:contract:types-bez-pipeline]
+  name = Aliasy potoku nie importuja modulow potoku
+  type = forbidden
+  source_modules =
+      polmorfex.pipeline.types
+  forbidden_modules =
+      polmorfex.pipeline.*
+  allow_indirect_imports = True
+  ```
+
+- Reguła obowiązuje też zadania, które zmieniają typy z `types.py`:
+  - REF-361 zamienia `Derivations` na klasę w
+    `relation_partition/derivations.py`; wykonane wcześniej załatwia tę
+    część, wykonane później zastępuje `relation_partition/types.py`.
+  - REF-352 (`Normalized`): alias `Adapter` odwołuje się do tej klasy,
+    więc ma przejść razem z nią do `normalized_words/types.py`.
+  - REF-342 (`Row`): `RowAdapter`, `SenseRelation` i `Splitter`
+    odwołują się do `Row`, więc nie mogą zostać w `types.py`.
+    `RowAdapter` → `normalized_words/types.py`, `Splitter` →
+    `lifted_tables/types.py`, `SenseRelation` →
+    `source_modules/plwordnet` (jedyny użytkownik).
+  - REF-372 i REF-374 przenoszą `RawSource` do `source_words`; import
+    w `word_extraction/types.py` ma iść za nim.
+  - REF-369 zmienia nazwę `source_registry/dataclasses.py`.
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` (z nowym kontraktem) i 557
+  testów przeszły. Po dodaniu z powrotem importu `DerivMeta` kontrakt
+  zgłasza naruszenie.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
