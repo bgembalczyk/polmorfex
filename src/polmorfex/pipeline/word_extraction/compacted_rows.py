@@ -11,7 +11,12 @@ from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS_KEY,
     load_column_dictionaries,
 )
-from polmorfex.pipeline.row_compaction import DEFAULT_VALUES_KEY, DefaultValue
+from polmorfex.pipeline.row_compaction import (
+    DEFAULT_VALUES_KEY,
+    DERIVED_ROWS_KEY,
+    DefaultValue,
+    DerivedRow,
+)
 from polmorfex.pipeline.singleton_lists import (
     CONSTANT_COLUMNS_KEY,
     DEDUPLICATED_ROWS_KEY,
@@ -37,6 +42,7 @@ _SUPPORTED_KEYS = frozenset(
         CONSTANT_COLUMNS_KEY,
         DEDUPLICATED_ROWS_KEY,
         DEFAULT_VALUES_KEY,
+        DERIVED_ROWS_KEY,
         DICTIONARY_COLUMNS_KEY,
     }
 )
@@ -44,7 +50,7 @@ _SUPPORTED_KEYS = frozenset(
 
 def is_compacted(summary: dict[str, Any]) -> bool:
     """Return whether the rows of the table need this reader."""
-    return DEFAULT_VALUES_KEY in summary
+    return DEFAULT_VALUES_KEY in summary or DERIVED_ROWS_KEY in summary
 
 
 def read_compacted_records(
@@ -59,6 +65,7 @@ def read_compacted_records(
         msg = f"Compacted table {path} also has {sorted(unknown)}"
         raise ValueError(msg)
     default = DefaultValue.from_summary(summary)
+    derived = DerivedRow.from_summary(summary)
     column, tag_column, missing = (
         default.column,
         default.tag_column,
@@ -69,10 +76,14 @@ def read_compacted_records(
         msg = f"Compacted table {path} needs a dictionary of {tag_column!r}"
         raise ValueError(msg)
     tags = {
-        key: (tag, default.value if default.applies_to(tag) else "")
+        key: (
+            tag,
+            default.value if default.applies_to(tag) else "",
+            derived.tag_of(tag) if derived else "",
+        )
         for key, tag in dictionaries[tag_column].lookup.items()
     }
-    tags[""] = ("", "")
+    tags[""] = ("", "", "")
     header = read_tsv_header(path)
     constants: dict[str, str] = summary.get(CONSTANT_COLUMNS_KEY, {})
     number = 0
@@ -85,7 +96,7 @@ def read_compacted_records(
             if key not in tags:
                 msg = f"Unknown dictionary id {key!r} for {tag_column!r}"
                 raise KeyError(msg)
-            cells[tag_column], usual = tags[key]
+            cells[tag_column], usual, derived_tag = tags[key]
             value = cells[column]
             if not value:
                 cells[column] = usual
@@ -93,3 +104,11 @@ def read_compacted_records(
                 cells[column] = ""
             number += 1
             yield Record(file, table, number, cells)
+            if derived and derived_tag:
+                number += 1
+                form = derived.prefix + cells[derived.form_column]
+                changed = {
+                    derived.form_column: form,
+                    derived.tag_column: derived_tag,
+                }
+                yield Record(file, table, number, {**cells, **changed})

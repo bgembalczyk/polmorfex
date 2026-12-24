@@ -3,9 +3,14 @@
 import json
 from typing import TYPE_CHECKING, Any
 
+import pyarrow.parquet as pq
 import pytest
 
 from polmorfex.core.io import dump_yaml
+from polmorfex.pipeline.parsed_sources import (
+    ParsedSourcesOptions,
+    parse_sources,
+)
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -153,3 +158,64 @@ def test_reader_rejects_what_it_cannot_restore(tmp_path: Path) -> None:
     del table["dictionary_columns"]
     with pytest.raises(ValueError, match="needs a dictionary"):
         restored(out, tables)
+
+
+AFF = ("czytany", "czytać", "ppas:sg:nom:m1:imperf:aff", "", "rzad.")
+NEG = ("nieczytany", "czytać", "ppas:sg:nom:m1:imperf:neg", "", "rzad.")
+
+
+def test_negated_rows_are_derived(tmp_path: Path) -> None:
+    """Rows with ``:neg`` are not stored, and follow ``:aff``."""
+    own = ("nieczuły", "nieczuły", "adj:sg:nom:m1:pos", "", "")
+    out, tables = export(tmp_path, [NEG, KOT, AFF, NEG, own])
+    assert stored(out) == [
+        "kot\tkot\t1\t\t",
+        "czytany\tczytać\t2\t\trzad.",
+        "nieczuły\tnieczuły\t3\t\t",
+    ]
+    table = tables["p.tab"]["records"]
+    assert table["deduplicated_rows"] == 1
+    assert table["derived_rows"] == {
+        "form_column": "form",
+        "prefix": "nie",
+        "tag_column": "tag",
+        "base_suffix": ":aff",
+        "derived_suffix": ":neg",
+        "rows": 1,
+    }
+    assert restored(out, tables) == [KOT, AFF, NEG, own]
+
+
+@pytest.mark.parametrize(
+    ("rows", "message"),
+    [
+        ([KOT, NEG], "'nieczytany .*:neg rzad. polimorf' has no ':aff' row"),
+        ([AFF, KOT], "'nieczytany .*' is missing, but has a ':aff' row"),
+        ([AFF, (*NEG[:4], "")], "^2 ':neg' rows cannot be restored"),
+        ([AFF, ("czytany", *NEG[1:])], "^2 ':neg' rows cannot be restored"),
+    ],
+)
+def test_unpaired_negation_stops_the_export(
+    tmp_path: Path, rows: list[Cells], message: str
+) -> None:
+    """A dictionary where the rule does not hold is not exported."""
+    with pytest.raises(ValueError, match=message):
+        export(tmp_path, rows)
+    assert not (tmp_path / "words").exists()
+
+
+def test_entries_are_the_same_as_in_the_source(tmp_path: Path) -> None:
+    """Stage 00c sees every row once, with its category and quotes."""
+    rows = [NEG, KOT, FIRM, KTO, PO, AFF, KOT]
+    out, _ = export(tmp_path, rows)
+    normalized = tmp_path / "normalized"
+    parse_sources(
+        ParsedSourcesOptions(
+            source_words_dir=out,
+            sources_dir=tmp_path / "sources",
+            output_dir=normalized,
+        )
+    )
+    table = pq.read_table(normalized / "polimorf" / "entries.parquet")
+    entries = [(row["form"], row["lemma"]) for row in table.to_pylist()]
+    assert entries == [row[:2] for row in (KOT, FIRM, KTO, PO, AFF, NEG)]

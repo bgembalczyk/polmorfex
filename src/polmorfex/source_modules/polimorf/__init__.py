@@ -16,6 +16,7 @@ from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.row_compaction import (
     ROW_COMPACTIONS,
     DefaultValue,
+    DerivedRow,
     RowCompaction,
 )
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -80,6 +81,13 @@ ROW_COMPACTIONS.register(
             value=COMMON_NAME,
             tag_column="tag",
             tag_classes=("subst", "depr"),
+        ),
+        derived=DerivedRow(
+            form_column="form",
+            prefix="nie",
+            tag_column="tag",
+            base_suffix=":aff",
+            derived_suffix=":neg",
         ),
     ),
 )

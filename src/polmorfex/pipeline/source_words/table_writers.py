@@ -945,7 +945,10 @@ class TableWriters:
             )
             return
         if self.row_compactor is not None:
-            processed = self.row_compactor.compact(processed)
+            compacted = self.row_compactor.compact(processed)
+            if compacted is None:
+                return
+            processed = compacted
         active_part = part
         active_target = target
         if matched_split := self._matching_split(processed):

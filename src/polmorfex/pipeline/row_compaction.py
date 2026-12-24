@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
 DEFAULT_VALUES_KEY = "default_values"
+DERIVED_ROWS_KEY = "derived_rows"
+_SHOWN_ROWS = 5
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,15 +67,54 @@ class DefaultValue:
 
 
 @dataclass(frozen=True, slots=True)
+class DerivedRow:
+    """A row that follows from another one, and is not stored.
+
+    Each row whose tag ends with ``base_suffix`` has a second one after
+    it: ``prefix`` is added to the form, and the tag ends with
+    ``derived_suffix``. The other cells are the same.
+    """
+
+    form_column: str
+    prefix: str
+    tag_column: str
+    base_suffix: str
+    derived_suffix: str
+
+    def tag_of(self, tag: str) -> str:
+        """Return the tag of the row derived from ``tag``, or ``""``."""
+        stem = tag.removesuffix(self.base_suffix)
+        return "" if stem == tag else stem + self.derived_suffix
+
+    @classmethod
+    def from_summary(cls, summary: Mapping[str, Any]) -> Self | None:
+        """Return the rule in the ``summary`` of a table, if any."""
+        if DERIVED_ROWS_KEY not in summary:
+            return None
+        entry = dict(summary[DERIVED_ROWS_KEY])
+        del entry["rows"]
+        return cls(**entry)
+
+
+@dataclass(frozen=True, slots=True)
 class RowCompaction:
-    """The rules that shorten the rows of one source."""
+    """The rules that shorten the rows of one source.
+
+    The table must have no duplicates if it has ``derived`` rows.
+    """
 
     default: DefaultValue
+    derived: DerivedRow
 
     @property
     def columns(self) -> tuple[str, ...]:
         """Return the columns that the rules need."""
-        return self.default.column, self.default.tag_column
+        return (
+            self.default.column,
+            self.default.tag_column,
+            self.derived.form_column,
+            self.derived.tag_column,
+        )
 
 
 ROW_COMPACTIONS: SourceRegistry[RowCompaction] = SourceRegistry(
@@ -87,6 +128,10 @@ class RowCompactor:
     def __init__(self, rules: RowCompaction) -> None:
         """Start a table with ``rules``."""
         self.rules = rules
+        self.derived_rows = 0
+        # Rows whose pair has not come yet, by the derived row. In
+        # PoliMorf the two are at most a few hundred rows apart.
+        self._unpaired: dict[tuple[str, ...], bool] = {}
 
     @classmethod
     def of(cls, source: str, columns: Sequence[str]) -> Self | None:
@@ -96,12 +141,60 @@ class RowCompactor:
             return None
         return cls(rules)
 
-    def compact(self, row: dict[str, str]) -> dict[str, str]:
-        """Return the stored form of ``row``."""
+    def _is_derived(self, row: dict[str, str]) -> bool:
+        """Match ``row`` with its pair, and tell if it is derived."""
+        rule = self.rules.derived
+        tag = row[rule.tag_column]
+        derived = tag.endswith(rule.derived_suffix)
+        if derived:
+            pair = tuple(row.values())
+        elif derived_tag := rule.tag_of(tag):
+            form = rule.prefix + row[rule.form_column]
+            changed = {rule.form_column: form, rule.tag_column: derived_tag}
+            pair = tuple({**row, **changed}.values())
+        else:
+            return False
+        if self._unpaired.get(pair) is (not derived):
+            del self._unpaired[pair]
+        else:
+            self._unpaired[pair] = derived
+        self.derived_rows += derived
+        return derived
+
+    def finish(self) -> None:
+        """Check that every derived row has its base, and vice versa."""
+        if not self._unpaired:
+            return
+        rule = self.rules.derived
+        problems = [
+            f"{' '.join(filter(None, pair))!r} "
+            + (
+                f"has no {rule.base_suffix!r} row"
+                if derived
+                else f"is missing, but has a {rule.base_suffix!r} row"
+            )
+            for pair, derived in self._unpaired.items()
+        ]
+        msg = (
+            f"{len(problems)} {rule.derived_suffix!r} rows cannot be"
+            f" restored: {'; '.join(problems[:_SHOWN_ROWS])}"
+        )
+        raise ValueError(msg)
+
+    def compact(self, row: dict[str, str]) -> dict[str, str] | None:
+        """Return the stored form of ``row``, or None if derived."""
+        if self._is_derived(row):
+            return None
         default = self.rules.default
         value = default.compact(row[default.column], row[default.tag_column])
         return {**row, default.column: value}
 
     def summary(self) -> dict[str, Any]:
         """Return the metadata from which the rows are restored."""
-        return {DEFAULT_VALUES_KEY: self.rules.default.summary()}
+        return {
+            DEFAULT_VALUES_KEY: self.rules.default.summary(),
+            DERIVED_ROWS_KEY: {
+                **asdict(self.rules.derived),
+                "rows": self.derived_rows,
+            },
+        }

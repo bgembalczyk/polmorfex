@@ -219,6 +219,8 @@ def _write_table_rows(
         return
     for key, row in table_rows(raw, table, files, reshaped):
         writers.write(stack, table, path, row, key)
+    if writers.row_compactor is not None:
+        writers.row_compactor.finish()
 
 
 def export_table(
