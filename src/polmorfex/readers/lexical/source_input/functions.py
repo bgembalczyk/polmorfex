@@ -19,3 +19,13 @@ def split_input(
 ) -> list[SourceInput]:
     """Prefer an unpacked copy, which can be read in byte ranges."""
     return SourceInput.from_packed(source, parser, packed, chunks)
+
+
+def split_zip_members(
+    source: SourceFlag,
+    parser: Parser,
+    archive_path: Path,
+    chunks: int,
+) -> list[SourceInput]:
+    """Split KORBA morphosyntax XML members into round-robin chunks."""
+    return SourceInput.from_zip_members(source, parser, archive_path, chunks)

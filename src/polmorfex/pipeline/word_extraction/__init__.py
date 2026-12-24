@@ -4,6 +4,8 @@ from polmorfex.core.constants import XML_ID
 from polmorfex.pipeline.word_extraction.cells import cell_value
 from polmorfex.pipeline.word_extraction.constants import (
     BASE_COLUMNS,
+    KORBA_MORPHOLOGY,
+    KORBA_SEGMENTATION,
     TOKEN,
 )
 from polmorfex.pipeline.word_extraction.functions import extract_words
@@ -24,6 +26,7 @@ from polmorfex.pipeline.word_extraction.record import Record
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.word_table import WordTable
 from polmorfex.pipeline.word_extraction.xml_nodes import (
+    child_text,
     children,
     tag_name,
     text,
@@ -31,6 +34,8 @@ from polmorfex.pipeline.word_extraction.xml_nodes import (
 
 __all__ = [
     "BASE_COLUMNS",
+    "KORBA_MORPHOLOGY",
+    "KORBA_SEGMENTATION",
     "SOURCE_READERS",
     "TOKEN",
     "XML_ID",
@@ -38,6 +43,7 @@ __all__ = [
     "Record",
     "WordTable",
     "cell_value",
+    "child_text",
     "children",
     "extract_words",
     "kaikki",

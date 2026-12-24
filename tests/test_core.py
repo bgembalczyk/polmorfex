@@ -109,7 +109,7 @@ def test_identity_pair_does_not_make_word_ambiguous() -> None:
 
 def test_source_flags_formatting_and_parsing() -> None:
     """Round-trip source masks via flags, CSV, and formatters."""
-    mask = mask_from_flags(("0", "1", "1", "0", "1"), LEMMA_SOURCES)
+    mask = mask_from_flags(("0", "1", "1", "0", "1", "0"), LEMMA_SOURCES)
     assert mask == (
         SourceFlag.UNISEGMENTS_METAMORPHOSIS
         | SourceFlag.SGJP
@@ -122,8 +122,10 @@ def test_source_flags_formatting_and_parsing() -> None:
     assert mask_from_csv("metamorphosis, sgjp") == (
         SourceFlag.UNISEGMENTS_METAMORPHOSIS | SourceFlag.SGJP
     )
-    assert mask_from_flags(("1", "0", "1", "0"), INFLECTION_SOURCES) == (
-        SourceFlag.UNISEGMENTS_METAMORPHOSIS | SourceFlag.POLIMORF
+    assert mask_from_flags(("1", "0", "1", "0", "1"), INFLECTION_SOURCES) == (
+        SourceFlag.UNISEGMENTS_METAMORPHOSIS
+        | SourceFlag.POLIMORF
+        | SourceFlag.KORBA
     )
 
 

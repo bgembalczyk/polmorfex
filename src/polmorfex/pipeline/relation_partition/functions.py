@@ -18,6 +18,7 @@ from polmorfex.pipeline.relation_partition.named_tuples import (
     DeferredRow,
     DerivationPartition,
     DerivMeta,
+    KorbaArchaicSplit,
     LemmaCountSplit,
     MultiLemmaPromotion,
     ParticipleChainResolution,
@@ -291,7 +292,7 @@ def resolve_source_conflicts(
         has_dict = any(mask & ~NON_DICT_SOURCES for _, mask in entries)
         after_nkjp: list[tuple[Pair, int]] = []
         for pair, mask in entries:
-            if has_dict and mask == SourceFlag.NKJP1M:
+            if has_dict and (mask & ~SourceFlag.KORBA) == SourceFlag.NKJP1M:
                 removed_nkjp[pair] = mask
             else:
                 after_nkjp.append((pair, mask))
@@ -300,7 +301,7 @@ def resolve_source_conflicts(
             mask & SourceFlag.SGJP for _, mask in after_nkjp
         ):
             for pair, mask in after_nkjp:
-                if mask == SourceFlag.POLIMORF:
+                if (mask & ~SourceFlag.KORBA) == SourceFlag.POLIMORF:
                     removed_polimorf[pair] = mask
                 else:
                     remaining[pair] = mask
@@ -430,6 +431,20 @@ def resolve_participle_gerund_chains(
         remaining=remaining,
         removed_shortcuts=removed_shortcuts,
     )
+
+
+def split_korba_archaic(
+    clean_infl: PairMasks,
+) -> KorbaArchaicSplit:
+    """Split off the pairs that only KORBA lists, as archaic."""
+    contemporary: PairMasks = {}
+    korba_only: PairMasks = {}
+    for pair, mask in clean_infl.items():
+        if mask == SourceFlag.KORBA:
+            korba_only[pair] = mask
+        else:
+            contemporary[pair] = mask
+    return KorbaArchaicSplit(contemporary=contemporary, korba_only=korba_only)
 
 
 def split_contemporary_infl(

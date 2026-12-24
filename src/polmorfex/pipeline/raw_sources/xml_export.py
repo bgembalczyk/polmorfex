@@ -1,6 +1,7 @@
 """XML exporters of the ``raw_sources`` stage."""
 
 import gzip
+from pathlib import Path
 from typing import TYPE_CHECKING
 from xml.etree.ElementTree import Comment, Element, ParseError, TreeBuilder
 
@@ -18,7 +19,6 @@ from polmorfex.pipeline.raw_sources.hooks import (
 
 if TYPE_CHECKING:
     import zipfile
-    from pathlib import Path
 
     from polmorfex.pipeline.raw_sources.tables import Tables
 
@@ -67,7 +67,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
     """Export the XML documents of ``archive`` as ``records``.
 
     There is no ``documents`` table: the skeleton of a document only
-    links its records. A
+    links its records, and KORBA headers only describe the texts. A
     document that does not parse becomes one row with an empty
     ``node_path``; its ``record`` holds ``parse_error`` and ``raw_xml``.
     A CCPL document without sentences becomes one row of its root
@@ -82,6 +82,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
     for member in archive.infolist():
         if member.is_dir() or member.filename.startswith("__MACOSX/"):
             continue
+        layer = Path(member.filename).name if rules.layer_from_name else "ccl"
         data = archive.read(member)
         try:
             parser = DefusedET.XMLParser(
@@ -96,7 +97,7 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
                 records,
                 (
                     member.filename,
-                    "ccl",
+                    layer,
                     "",
                     "",
                     "",
@@ -104,19 +105,25 @@ def export_xml_archive(tables: Tables, archive: zipfile.ZipFile) -> None:
                 ),
             )
             continue
+        split = {
+            "ann_morphosyntax.xml": "seg",
+            "ann_segmentation.xml": "seg",
+            "text.xml": "ab",
+            "ccl": "sentence",
+        }.get(layer, "")
         found: list[tuple[str, Element]] = []
-        document = xml_data(root, found, "sentence")
+        document = xml_data(root, found, split)
         if not found and rules.root_row_when_empty:
             tables.row(
                 records,
-                (member.filename, "ccl", "0", tag_name(root), "", document),
+                (member.filename, layer, "0", tag_name(root), "", document),
             )
         for path, element in found:
             tables.row(
                 records,
                 (
                     member.filename,
-                    "ccl",
+                    layer,
                     path,
                     tag_name(element),
                     element.get(XML_ID, element.get("id", "")),

@@ -54,6 +54,13 @@ class ParticipleChainResolution(NamedTuple):
     removed_shortcuts: PairMasks
 
 
+class KorbaArchaicSplit(NamedTuple):
+    """Result of splitting off the pairs that only KORBA lists."""
+
+    contemporary: PairMasks
+    korba_only: PairMasks
+
+
 class ContemporaryInflSplit(NamedTuple):
     """Result of splitting pairs into common, proper and identity."""
 

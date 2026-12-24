@@ -1,0 +1,53 @@
+id: korba
+name: >-
+  KORBA: Electronic Corpus of 17th- and 18th-century Polish Texts
+  (manually annotated subcorpus)
+language: pl
+iso639_3: pol
+upstream:
+  website: https://www.korba.edu.pl/
+  download_page: https://www.korba.edu.pl/download
+  version: "2.0"
+  last_modified: "2024-09-02"
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-SA-4.0
+  url: https://creativecommons.org/licenses/by-sa/4.0/
+citation:
+  authors: >-
+    Włodzimierz Gruszczyński, Renata Bronikowska, Aleksandra Wieczorek,
+    Dorota Adamiec, Witold Kieraś, Marcin Woliński et al.
+  title: >-
+    Elektroniczny Korpus Tekstów Polskich z XVII i XVIII w.
+    (podkorpus anotowany ręcznie, wersja 2.0)
+  publisher: Instytut Języka Polskiego PAN; Instytut Podstaw Informatyki PAN
+  year: 2023
+  url: https://www.korba.edu.pl/
+files:
+  - path: korba_xml.zip
+    storage: external
+    url: https://www.korba.edu.pl/download_corpus
+    sha256: 87ee0d61a531d0eec1dbe723a366115b16d429fce81eafae4cc0b1e315ec52b4
+    bytes: 86640811
+    kind: annotated_corpus
+    format: zip
+    encoding: utf-8
+    stats:
+      documents: 2091
+      sentences: 30321
+      segments: 924420
+      disambiguated_segments: 826569
+notes:
+  - >-
+    Stored externally in data/downloads/lexical/korba/ via
+    `uv run polmorfex fetch --source korba`.
+  - >-
+    TEI NKJP XML archive containing the manually disambiguated subcorpus
+    of 17th- and 18th-century Middle Polish (TEI_korba1 and TEI_korba2).
+    The pipeline reads disambiguated segments (`<f name="disamb">`) from
+    all `ann_morphosyntax.xml` files.
+  - >-
+    Because KORBA represents historical Middle Polish, every observation
+    is flagged as archaic (`HAS_QUAL_ARCHAIC`), and all KORBA-only pairs
+    are deferred in Stage 02 into `deferred/archaic_inflections.tsv` so
+    historical forms do not enter active contemporary tables.

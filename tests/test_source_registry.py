@@ -85,6 +85,7 @@ def test_flag_tables_follow_the_capabilities() -> None:
         "SGJP",
         "POLIMORF",
         "NKJP1M",
+        "KORBA",
     ]
     assert LEMMA_SOURCES[1:] == INFLECTION_SOURCES
     assert sources_with(Capability.DERIVATIONS) == {

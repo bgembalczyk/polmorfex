@@ -13,7 +13,7 @@ from polmorfex.readers.base import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Callable, Iterable, Iterator
 
 
 def parse_tab(lines_iter: Iterable[str]) -> Iterator[Record]:
@@ -29,6 +29,10 @@ def parse_tab_rich(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
         yield parts[0], [parts[1].split(":", 1)[0]], tab_meta(parts), tag
 
 
+# Parsers of the XML members of an archive, by the parser of the source.
+ARCHIVE_MEMBER_PARSERS: dict[
+    Parser, Callable[[bytes], Iterator[RichRecord]]
+] = {}
 RICH_PARSERS: dict[Parser, RichParser] = {
     parse_tab: parse_tab_rich,
 }

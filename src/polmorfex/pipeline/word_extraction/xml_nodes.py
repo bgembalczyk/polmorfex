@@ -21,3 +21,8 @@ def text(node: dict[str, Any]) -> str:
         text(child) + (child.get("tail") or "")
         for child in node.get("children", [])
     )
+
+
+def child_text(node: dict[str, Any]) -> str:
+    """Return the text of the children of ``node``."""
+    return "".join(text(child) for child in node.get("children", []))

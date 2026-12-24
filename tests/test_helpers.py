@@ -466,6 +466,29 @@ def unisegments_cells(feats: str) -> dict[str, str]:
     }
 
 
+KORBA_RECORD = (
+    '{"tag":"seg","attributes":{"{http://www.w3.org/XML/1998/namespace}id"'
+    ':"x","corresp":"t#a"},"text":"\\n","tail":"\\n","children":'
+    '[{"tag":"w","text":"kot","tail":"\\n"},{"tag":"w","attributes":'
+    '{"a":"b"}}]}'
+)
+
+
+def korba_cells(
+    member: str, layer: str, record_xml: str = KORBA_RECORD
+) -> dict[str, str]:
+    """Return the cells of a Stage 00a KORBA row."""
+    return {
+        "member": member,
+        "layer": layer,
+        "node_path": "0/1",
+        "tag": "seg",
+        "id": "x",
+        "record": record_xml,
+        "dataset": "korba",
+    }
+
+
 def kaikki_cells() -> dict[str, str]:
     """Return the cells of a Stage 00a row of the English Wiktionary."""
     forms = [
@@ -971,68 +994,68 @@ def setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
     write_test_tsv(
         s1 / "lemmas.tsv",
         "lemma\tin_morphynet\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count",
+        "in_nkjp1m\tin_korba\tsource_count",
         [
-            "abak\t0\t0\t1\t1\t0\t2",
-            "abaka\t0\t0\t1\t1\t0\t2",
-            "aczkolwiek\t0\t0\t1\t1\t1\t3",
-            "anarchokapitalizm\t1\t0\t1\t1\t0\t3",
-            "antybiga\t1\t0\t0\t0\t0\t1",
-            "bez\t0\t0\t1\t1\t1\t3",
-            "bezdomny\t1\t0\t1\t1\t1\t4",
-            "bezczynność\t1\t0\t1\t1\t1\t4",
-            "domowy\t1\t0\t1\t1\t1\t4",
-            "nie\t0\t0\t1\t1\t1\t3",
-            "o\t0\t0\t1\t1\t1\t3",
-            "słownik\t1\t0\t1\t1\t1\t4",
-            "szybki\t0\t0\t1\t1\t1\t3",
-            "szybko\t0\t0\t1\t1\t1\t3",
+            "abak\t0\t0\t1\t1\t0\t0\t2",
+            "abaka\t0\t0\t1\t1\t0\t0\t2",
+            "aczkolwiek\t0\t0\t1\t1\t1\t0\t3",
+            "anarchokapitalizm\t1\t0\t1\t1\t0\t0\t3",
+            "antybiga\t1\t0\t0\t0\t0\t0\t1",
+            "bez\t0\t0\t1\t1\t1\t0\t3",
+            "bezdomny\t1\t0\t1\t1\t1\t0\t4",
+            "bezczynność\t1\t0\t1\t1\t1\t0\t4",
+            "domowy\t1\t0\t1\t1\t1\t0\t4",
+            "nie\t0\t0\t1\t1\t1\t0\t3",
+            "o\t0\t0\t1\t1\t1\t0\t3",
+            "słownik\t1\t0\t1\t1\t1\t0\t4",
+            "szybki\t0\t0\t1\t1\t1\t0\t3",
+            "szybko\t0\t0\t1\t1\t1\t0\t3",
         ],
     )
     write_test_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
+        "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
         [
-            "abak\tabaka\t0\t1\t1\t0\t2\t0\tsubst:pl:gen:f",
-            "abs-em\tabs\t0\t1\t1\t1\t3\t3\tsubst:sg:inst:m3",
+            "abak\tabaka\t0\t1\t1\t0\t0\t2\t0\tsubst:pl:gen:f",
+            "abs-em\tabs\t0\t1\t1\t1\t0\t3\t3\tsubst:sg:inst:m3",
             (
-                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2\t0\t"
+                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t0\t2\t0\t"
                 "subst:sg:gen:m3"
             ),
-            "bezczynności\tbezczynność\t0\t1\t1\t1\t3\t7\tsubst:sg:gen:f",
-            "czytałabym\tczytać\t0\t1\t1\t1\t3\t42\tcond:sg:f:imperf:pri",
-            "domowego\tdomowy\t0\t1\t1\t1\t3\t12\tadj:sg:gen:m1:pos",
-            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t3\t2\tadj:sg:gen:m1:pos",
-            "słownikami\tsłownik\t0\t1\t1\t1\t3\t5\tsubst:pl:inst:m3",
+            "bezczynności\tbezczynność\t0\t1\t1\t1\t0\t3\t7\tsubst:sg:gen:f",
+            "czytałabym\tczytać\t0\t1\t1\t1\t0\t3\t42\tcond:sg:f:imperf:pri",
+            "domowego\tdomowy\t0\t1\t1\t1\t0\t3\t12\tadj:sg:gen:m1:pos",
+            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t0\t3\t2\tadj:sg:gen:m1:pos",
+            "słownikami\tsłownik\t0\t1\t1\t1\t0\t3\t5\tsubst:pl:inst:m3",
         ],
     )
     write_test_tsv(
         s2 / "proper_name_inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
+        "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
         [
-            "warszawy\twarszawa\t0\t1\t1\t1\t3\t19\tsubst:sg:gen:f",
+            "warszawy\twarszawa\t0\t1\t1\t1\t0\t3\t19\tsubst:sg:gen:f",
         ],
     )
     write_test_tsv(
         s2 / "identity_forms.tsv",
-        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
+        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\tin_korba\t"
         "source_count\tpos\tnkjp1m_freq\ttags",
         [
-            "abak\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "abaka\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:f",
-            "abs\t0\t1\t1\t1\t3\tN\t1\tsubst:sg:nom:m3",
-            "aczkolwiek\t0\t1\t1\t1\t3\t\t9\tconj",
-            "anarchokapitalizm\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "bezczynność\t0\t1\t1\t1\t3\tN\t4\tsubst:sg:nom:f",
-            "bezdomny\t0\t1\t1\t1\t3\tJ\t6\tadj:sg:nom:m1:pos",
-            "czytać\t0\t1\t1\t1\t3\tV\t11\tinf:imperf",
-            "domowy\t0\t1\t1\t1\t3\tJ\t8\tadj:sg:nom:m1:pos",
-            "niebezdomnie\t0\t1\t1\t0\t2\tR\t0\tadv:pos",
-            "słownik\t0\t1\t1\t1\t3\tN\t10\tsubst:sg:nom:m3",
-            "szybko\t0\t1\t1\t1\t3\tR\t25\tadv:pos",
-            "warszawa\t0\t1\t1\t1\t3\tproper\t30\tsubst:sg:nom:f",
+            "abak\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "abaka\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:f",
+            "abs\t0\t1\t1\t1\t0\t3\tN\t1\tsubst:sg:nom:m3",
+            "aczkolwiek\t0\t1\t1\t1\t0\t3\t\t9\tconj",
+            "anarchokapitalizm\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "bezczynność\t0\t1\t1\t1\t0\t3\tN\t4\tsubst:sg:nom:f",
+            "bezdomny\t0\t1\t1\t1\t0\t3\tJ\t6\tadj:sg:nom:m1:pos",
+            "czytać\t0\t1\t1\t1\t0\t3\tV\t11\tinf:imperf",
+            "domowy\t0\t1\t1\t1\t0\t3\tJ\t8\tadj:sg:nom:m1:pos",
+            "niebezdomnie\t0\t1\t1\t0\t0\t2\tR\t0\tadv:pos",
+            "słownik\t0\t1\t1\t1\t0\t3\tN\t10\tsubst:sg:nom:m3",
+            "szybko\t0\t1\t1\t1\t0\t3\tR\t25\tadv:pos",
+            "warszawa\t0\t1\t1\t1\t0\t3\tproper\t30\tsubst:sg:nom:f",
         ],
     )
     write_test_tsv(
@@ -1215,6 +1238,32 @@ def read_rows(path: Path) -> list[dict[str, str]]:
     """Read a TSV table as rows keyed by column name."""
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle, delimiter="\t"))
+
+
+FILE = "korba_xml.zip"
+LAYERS = ("ann_morphosyntax", "ann_segmentation", "text")
+
+
+def row(document: str, layer: str, number: int) -> dict[str, Any]:
+    """Return a Stage 00a KORBA row of a ``document``."""
+    return {
+        "member": f"TEI/{document}/{layer}.xml",
+        "layer": f"{layer}.xml",
+        "node_path": "0/1",
+        "tag": "seg",
+        "id": f"{layer}-{number}",
+        "record": {"tag": "seg", "attributes": {}},
+        "dataset": "korba",
+    }
+
+
+ROWS = [
+    row("a", "ann_morphosyntax", 1),
+    row("a", "ann_morphosyntax", 2),
+    row("a", "ann_segmentation", 1),
+    row("a", "text", 1),
+    row("b", "ann_morphosyntax", 3),
+]
 
 
 THREE = 3
@@ -1553,6 +1602,66 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
             encoding="utf-8",
         )
 
+    (downloads_dir / "lexical" / "korba").mkdir(parents=True)
+    with zipfile.ZipFile(
+        downloads_dir / "lexical" / "korba" / "korba_xml.zip", "w"
+    ) as archive:
+        archive.writestr(
+            "TEI/TEI_korba1/Doc1/ann_morphosyntax.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
+            "<TEI><text><body><p><s>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>słowa</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>słowo</string></f>'
+            '<f name="ctag"><symbol value="subst"/></f>'
+            '<f name="msd"><symbol xml:id="m1" value="pl:nom:n:ncol"/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m1"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>bydź</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>być</string></f>'
+            '<f name="ctag"><symbol value="inf"/></f>'
+            '<f name="msd"><symbol xml:id="m2" value="imperf"/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m2"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>pominięte</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>pominąć</string></f>'
+            '<f name="ctag"><symbol value="ppas"/></f>'
+            '<f name="msd"><symbol xml:id="m3" value="sg:nom:n"/></f>'
+            "</fs></f>"
+            "</fs></seg>"
+            "</s></p></body></text></TEI></teiCorpus>",
+        )
+        archive.writestr(
+            "TEI/TEI_korba2/Doc2/ann_morphosyntax.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
+            "<TEI><text><body><p><s>"
+            '<seg><fs type="morph">'
+            '<f name="orth"><string>azali</string></f>'
+            '<f name="interps"><fs type="lex">'
+            '<f name="base"><string>azali</string></f>'
+            '<f name="ctag"><symbol value="part"/></f>'
+            '<f name="msd"><symbol xml:id="m4" value=""/></f>'
+            "</fs></f>"
+            '<f name="disamb"><fs type="tool_report">'
+            '<f name="choice" fVal="#m4"/>'
+            "</fs></f>"
+            "</fs></seg>"
+            "</s></p></body></text></TEI></teiCorpus>",
+        )
+
     (downloads_dir / "lexical" / "polish_wfn").mkdir(parents=True)
     with zipfile.ZipFile(
         downloads_dir / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip", "w"
@@ -1588,6 +1697,7 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
             [f"nkjp1m_{s}.jsonl.gz" for s in ("train", "dev", "test")],
             "external",
         ),
+        ("korba", ["korba_xml.zip"], "external"),
     ):
         directory = sources_dir / "lexical" / source_id
         write_manifest(directory, names, storage)
@@ -1849,6 +1959,42 @@ def export_nkjp(
         (directory / "SUMMARY.yaml").read_text("utf-8")
     )
     return directory, summary["tables"]["nkjp1m"]
+
+
+def korba_export(
+    tmp_path: Path, rows: list[dict[str, Any]]
+) -> tuple[Path, Any]:
+    """Run Stage 00b over KORBA ``rows``."""
+    raw = tmp_path / "raw"
+    path = raw / "korba" / "records.jsonl"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+    )
+    table = {
+        "path": path.relative_to(raw).as_posix(),
+        "columns": list(rows[0]),
+        "json_columns": ["record"],
+    }
+    (raw / "SUMMARY.yaml").write_text(
+        dump_yaml({"tables": {"korba": {FILE: {"records": table}}}}),
+        encoding="utf-8",
+    )
+    sources_dir = tmp_path / "sources"
+    write_manifest(sources_dir / "lexical" / "korba", [FILE], "git")
+    result = export_source_words(
+        SourceWordsOptions(
+            raw_dir=raw,
+            sources_dir=sources_dir,
+            output_dir=tmp_path / "words",
+            sources=("korba",),
+        )
+    )
+    directory = result.summary_path.parent
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
+    return directory, summary["tables"]["korba"]
 
 
 def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:

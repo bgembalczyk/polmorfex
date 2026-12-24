@@ -1,14 +1,15 @@
 # Etap 00b: co zawiera każda kolumna
 
 Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-20
-(14 źródeł, 15 tabel). Etap 00b nie interpretuje danych: każda tabela jest
+(15 źródeł, 18 tabel). Etap 00b nie interpretuje danych: każda tabela jest
 kopią tabeli z etapu 00a, jeden wiersz na rekord, w tej samej kolejności
-(wyjątki: `ccpl` i `nkjp1m` mają wiersz na token).
-Tabele 11 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
-(`kaikki_enwiktionary`, `kaikki_plwiktionary`, `nkjp1m`,
+(wyjątki: `ccpl` i `nkjp1m` mają wiersz na token, a `korba` tabelę dla
+każdej warstwy).
+Tabele 12 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
+(`kaikki_enwiktionary`, `kaikki_plwiktionary`, `korba`, `nkjp1m`,
 `obserwatorium_uw`, `polish_wfn`, `wiktionary_prefixes`,
 `wiktionary_suffixes`), z kluczami JSON jako kolumnami (`kaikki_*`,
-`obserwatorium_uw`, `unisegments_metamorphosis`) albo z rozbitym
+`korba`, `obserwatorium_uw`, `unisegments_metamorphosis`) albo z rozbitym
 rekordem i wierszem na token (`ccpl`, `nkjp1m`). Zob. opisy źródeł niżej. Wartości kolumn pochodzą z
 oryginalnych źródeł, a liczby i odsetki z pomiaru na danych (dla dużych
 tabel z próbki co n-tego wiersza, oznaczone „ok.”).
@@ -19,7 +20,9 @@ tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   *n* tabeli (bez nagłówka) to rekord *n* tabeli 00a, w tej samej
   kolejności. Tabele ze zmienionymi kolumnami mają tę samą liczbę wierszy w tej
   samej kolejności. Wyjątkiem są `ccpl` i `nkjp1m`: mają wiersz na
-  token, więc ta reguła dla nich nie obowiązuje (zob. następny punkt).
+  token, więc ta reguła dla nich nie obowiązuje (zob. następny punkt),
+  oraz `korba`, której rekordy są podzielone na trzy tabele według
+  warstwy (wiersz *n* tabeli warstwy to *n*-ty rekord tej warstwy).
 - **Wiersze tokenów (`ccpl`, `nkjp1m`).** `nkjp1m` ma na początku
   kolumnę `sentence` (numer rekordu, czyli zdania, w tabeli 00a,
   liczony od 1 po wszystkich plikach źródła) i `token_index` (numer
@@ -325,6 +328,51 @@ kolumny, a w tokenie element poza układem `orth`, `lex`*, `ann`* (inna
 kolejność, inny tag, `disamb` różne od `1`, atrybut `ann` poza `chan` i
 `head`).
 
+### korba (`korba/ann_morphosyntax.tsv`, `ann_segmentation.tsv`, `text.tsv`)
+
+Ręcznie anotowany podkorpus KORBA (teksty z XVII i XVIII wieku, TEI). Jeden
+wiersz to jeden element z jednej z trzech warstw dokumentu, a każda
+warstwa ma osobną tabelę z tymi samymi 16 kolumnami:
+`ann_morphosyntax.tsv` (924 420 wierszy), `ann_segmentation.tsv`
+(924 523) i `text.tsv` (10 468); razem 1 859 411 wierszy, tyle co
+rekordów 00a. W obrębie tabeli wiersze idą w kolejności z 00a, a
+dokumenty (2 091) w tej samej kolejności we wszystkich trzech.
+
+Z 00a nie zachowano kolumn `node_path` i `tag` oraz kluczy `tag`, `text`
+i `tail` samego `record`, których etap 00c nie czyta. `member` (ścieżka
+pliku w archiwum) jest zachowany i rozróżnia dokumenty: dokumentem jest
+katalog z `member`, np. `TEI/TEI_korba1/AkDziec`, a nazwa pliku
+powtarza warstwę. Etap 00c łączy wiersze morfosyntaktyczne i
+segmentacji tego samego dokumentu; segmentacja bez dokumentu
+morfosyntaktycznego jest odrzucana. Utrata `record.text` dotyczy 6 233
+bloków warstwy `text.xml`, w których tekst ciągły zaczyna się przed
+pierwszym znacznikiem strony; reszta tekstu jest w
+`record.children.tail`.
+
+Obiekt `record` jest rozbity na `record.attributes` i `record.children`, a
+te na kolumny z kluczami. Pusta komórka znaczy, że element nie ma klucza.
+Kolumna `layer` jest w każdej tabeli stała (nazwa tabeli to warstwa bez
+`.xml`).
+
+| Kolumna | Typ | Zawartość |
+| --- | --- | --- |
+| `member` | tekst | Plik warstwy w archiwum, np. `TEI/TEI_korba1/AkDziec/ann_morphosyntax.xml`; 2 091 dokumentów po 3 pliki. |
+| `layer` | tekst | Warstwa: `ann_morphosyntax.xml`, `ann_segmentation.xml` lub `text.xml`; w tabeli zawsze ta sama. |
+| `id` | tekst | `xml:id` elementu, np. `morph_8.269-seg`, `segm_5.98-seg`, `txt_1.1-ab`. Powtarza się między dokumentami; powtarza `record.attributes.{…}id`. |
+| `record.attributes.{http://www.w3.org/XML/1998/namespace}id` | JSON, tekst | To samo co `id`. |
+| `record.attributes.corresp` | JSON, tekst | Odsyłacz. W warstwie morfosyntaktycznej wskazuje segment segmentacji (`ann_segmentation.xml#segm_1.46-seg`), w segmentacji zakres znaków bloku tekstu (`text.xml#string-range(txt_1.1-ab,3,6)`). Nie mają go 103 wiersze segmentacji ani bloki tekstu. |
+| `record.attributes.{http://www.nkjp.pl/ns/1.0}nps` | JSON, tekst | Znacznik braku spacji przed segmentem (193 443 wiersze segmentacji). |
+| `record.attributes.{http://www.nkjp.pl/ns/1.0}rejected` | JSON, tekst | Znacznik odrzuconego segmentu (68 516 wierszy). |
+| `record.attributes.{http://www.nkjp.pl/ns/1.0}manual` | JSON, tekst | Znacznik ręcznej korekty segmentacji (7 528 wierszy). |
+| `record.attributes.n` | JSON, tekst | Numer akapitu bloku tekstu, np. `txt_2.8.8.2-p` (tylko `text.xml`). |
+| `record.attributes.type` | JSON, tekst | Rodzaj segmentu (30 453 wiersze segmentacji). |
+| `record.children.tag` | JSON, lista tekstów | Nazwy elementów zagnieżdżonych, po jednej na element, z przestrzenią nazw TEI. W warstwie morfosyntaktycznej zawsze `fs`, w segmentacji zawsze `w`, w bloku tekstu `foreign` (10 358), `pb` (6 212), `num`, `sic`, `g`, `uncertain` i `figure`. |
+| `record.children.attributes` | JSON, lista (obiekt lub `null`) | Atrybuty każdego elementu zagnieżdżonego (`null`, gdy nie ma). |
+| `record.children.text` | JSON, lista (tekst lub `null`) | Tekst każdego elementu zagnieżdżonego, np. `Ieżeli` w `w` (`null`, gdy nie ma). |
+| `record.children.tail` | JSON, lista (tekst lub `null`) | Tekst po każdym elemencie zagnieżdżonym; w bloku tekstu to treść akapitu między znacznikami stron. |
+| `record.children.children` | JSON, lista (lista obiektów lub `null`) | Elementy zagnieżdżone głębiej. W warstwie morfosyntaktycznej to `f` z `orth`, `translit`, `interps` (`base`, `ctag`, `msd`) i `disamb` (`choice`, `interpretation`). Puste komórki: 4 651 wierszy bez elementów zagnieżdżonych (103 segmentacji i 4 548 bloków tekstu). |
+| `dataset` | tekst | `korba`. |
+
 ## Słowniki i sieci semantyczne
 
 ### obserwatorium_uw (`obserwatorium_uw/records.tsv`, `html_fields.tsv`, `tags_labels.tsv`, 2 903 wiersze)
@@ -412,7 +460,7 @@ oraz `senses.tags.label`.
 
 Słowosieć 5.0 w formacie WN-LMF. Jeden wiersz to jedno hasło leksykalne.
 Tabela ma 18 kolumn: kolumna `record` z 00a jest rozbita na kolumny
-`record.klucz` (zasady jak w Kaikki: komórka to lista JSON, po
+`record.klucz` (zasady jak w KORBA i Kaikki: komórka to lista JSON, po
 jednym elemencie na dziecko hasła, `null`, gdy dziecko nie ma danego
 klucza). Dzieci hasła to `Lemma` i jedno lub więcej `Sense`; dzieci
 `Sense` (relacje `SenseRelation` i przykłady `Example`) mają listę w

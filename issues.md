@@ -2,10 +2,6 @@
 
 ## Zadania refaktoryzacyjne (2026-12-21)
 
-2026-12-24: źródło `korba` przeniesiono na gałąź `source/korba` (SRC-19).
-Punkty otwartych zadań o KORBA (klasa `KorbaArchaicSplit`, stałe
-`KORBA_*`, czytnik, ekstraktor, adapter) nie dotyczą `master`.
-
 ### REF-183 — ocena i grupowanie pól `InflectionalSegmentationOptions` i `InflectionalSegmentationResult`
 
 - [x] Ocenić liczbę pól w `InflectionalSegmentationOptions` (16 pól) oraz
@@ -3788,6 +3784,33 @@ trafia do `source_modules/_families/` (SRC-00), a nie do pakietu jednego
   `test_kaikki_rich_00c.py`, `tests/source_modules/`
   i `test_source_modules.py`.
 
+### REF-384 — `KORBA_MORPH_SUFFIX` do pakietu `korba`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść `KORBA_MORPH_SUFFIX` z `readers/lexical/constants.py` do
+  nowego `source_modules/korba/constants.py` (z `__all__`) i usunąć
+  eksport z `readers/lexical/__init__.py`, bez aliasu.
+- [ ] Stałej używa dziś wspólne `SourceInput.from_zip_members`,
+  a `readers` nie mogą importować `source_modules`. Przekazać końcówkę
+  z czytnika:
+  - `SourceInputReader` deklaruje `member_suffix: ClassVar[str]`,
+  - `KorbaReader` ustawia `member_suffix = KORBA_MORPH_SUFFIX`,
+  - `from_manifest` przekazuje ją przez `split_zip_members` do
+    `from_zip_members`, który filtruje i opisuje błąd tą wartością.
+- `KorbaReader` to jedyny `SourceInputReader` z archiwum `.zip`
+  (`PolishWfnReader` dziedziczy wprost po `Reader`).
+- [ ] Przy okazji usunąć z ogólnego kodu nazwy KORBA: docstringi
+  `split_zip_members` i `from_zip_members`, komunikat w `_iter_korba_zip`
+  i samą nazwę metody (np. `_iter_members`).
+- Powiązane: SRC-19 (kod tylko dla `korba`; wymienia `source_input.py`),
+  REF-344. Zadanie wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `source_modules/test_korba.py`
+  i `test_core.py`; `grep -rn KORBA src/polmorfex/readers` nie pokazuje
+  stałej.
+
 ### REF-385 — usunąć `readers/texts/`; kod do pakietów źródeł
 
 Polecenie użytkownika 2026-12-24 (`readers/texts/constants.py` →
@@ -3863,12 +3886,12 @@ Polecenie użytkownika 2026-12-24.
 Polecenie użytkownika 2026-12-24: najpierw dla `obserwatorium_uw`, potem
 rozszerzone na wszystkie pakiety w `source_modules/`.
 
-14 pakietów wykonuje rejestracje wprost w `__init__.py`:
+15 pakietów wykonuje rejestracje wprost w `__init__.py`:
 
 | Pakiet | `register(...)` | Pakiet | `register(...)` |
 | --- | ---: | --- | ---: |
 | `kaikki_enwiktionary` | 29 | `unisegments_metamorphosis` | 9 + 1 |
-| `kaikki_plwiktionary` | 25 | | |
+| `kaikki_plwiktionary` | 25 | `korba` | 8 + 2 |
 | `obserwatorium_uw` | 17 | `ojikm_slownik`, `sgjp` | 7 |
 | `nkjp1m` | 14 + 1 | `polimorf`, `polish_wfn` | 6 |
 | `ccpl`, `plwordnet` | 11 | `morphynet` | 5 |
@@ -3904,7 +3927,7 @@ i `ARCHIVE_MEMBER_PARSERS`.
   po ich ponownym włączeniu przenieść rejestracje tak samo (zapisać to
   na tej samej stronie wiki).
 - Powiązane: REF-386 (podział `fetcher.py`; importy rejestracji działają
-  po nim bez zmian), REF-379, REF-380, REF-383. Zadanie
+  po nim bez zmian), REF-379, REF-380, REF-383, REF-384. Zadanie
   wykonane później ma uwzględnić wcześniejsze.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
@@ -5070,6 +5093,26 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
 
 Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+
+### SRC-19 — `korba` (wyłączone)
+
+- [ ] Wydzielić cały kod dotyczący wyłącznie `korba` do pakietu `src/polmorfex/source_modules/korba/`.
+- Kod do wydzielenia:
+  - czytnik `src/polmorfex/readers/lexical/korba_reader.py` (`KorbaReader`), `korba_segment_record` w `src/polmorfex/readers/lexical/parsers.py`, `source_input.py`
+  - ekstraktor 00b `korba`, `korba_document(s)` i stałe `KORBA_MORPHOLOGY`, `KORBA_SEGMENTATION` (`word_extraction/constants.py`)
+  - adapter 00c `adapters.korba`; `KORBA_ATTRIBUTES`, `KORBA_CHILDREN` i wpis `Lift` w `lifted_tables/`; `PARTITIONS = {"korba": "layer"}` w `source_words.py`
+  - eksport XML w `src/polmorfex/pipeline/raw_sources/xml_export.py` (ok. linii 79) i `raw_sources/functions.py` (ok. linii 54)
+  - bit `SourceFlag.KORBA`, kolumna `in_korba`, `NON_DICT_SOURCES` w `src/polmorfex/pipeline/constants.py`, reguła `split_korba_archaic` w `relation_partition/` (kolejka `deferred/archaic_inflections.tsv`), opis w `relation_tables/functions.py`
+  - regułę `split_korba_archaic` przenosi REF-359
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): eksport XML wspólny z CCPL (`_families/xml/`). **Uwaga:** usunięcie KORBA z `master` zmienia schemat tabel 02/03d/04 (kolumna `in_korba`) i `golden.json` — wymaga decyzji z SRC-00 i przeliczenia próbek.
+- Testy do przeniesienia lub rozdzielenia: `tests/test_korba_layers.py`, `tests/test_source_words.py`, `tests/test_raw_sources.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_morph_inventory.py`.
+- Dokumentacja: sekcja KORBA w `docs/00b-kolumny.md`; strony `etapy/02.md`, `etapy/04.md` w wiki.
+- Manifest: `data/sources/lexical/korba/SOURCE.yaml` (grupa `lexical`).
+- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/korba`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
+
+Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `korba` poza rejestracją pakietu; branch `source/korba` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
+
+Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `korba` są w `source_modules/korba/`, test w `tests/source_modules/`. Zostaje na master: ma bit `SourceFlag` i kolumnę `in_korba`; wyłączenie zmienia schemat tabel 02/03d/04 i `golden.json` (decyzja SRC-00, wymaga zgody użytkownika). Kod czytnika, parserów, adaptera i ekstraktora jest już w pakiecie.
 
 ### SRC-22 — `ojikm_slownik` (wyłączone)
 
