@@ -1586,11 +1586,24 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-282 — A5-8: martwe odwołania i numeracja w dokumentacji
 
-- [ ] `README.md` l. 157 (`singleton_lists.py`), 275 (`parsed_parquet.py`), 282 (`word_extraction.py`) i `docs/00c-audyt.md` l. 160 (`kaikki_rich.py`): ścieżki do plików po refaktoryzacjach nie istnieją — poprawić na obecne ścieżki pakietów (`grep -rn` po nazwie, `git log --diff-filter=R`).
-- [ ] `issues.md` l. ok. 1187: lista numerowana zaczyna się od 83 zamiast 1 (MD029) — poprawić numerację lub zamienić na punkty.
-- [ ] `issues.md` (kilka miejsc: l. ok. 2507, 2551, 2578) i `ROADMAP.md` l. 80: tekst w nawiasach kwadratowych (`[s]`, `[dane]`, `[źródło]`) czytany jest jako etykieta odnośnika — zmienić na zwykły tekst/ucieczki.
-- [ ] `docs/00b-kolumny.md` l. ok. 738: blok JSON z więcej niż jedną wartością najwyższego poziomu — rozbić na osobne bloki lub zmienić język bloku.
+- [x] `README.md` l. 157 (`singleton_lists.py`), 275 (`parsed_parquet.py`), 282 (`word_extraction.py`) i `docs/00c-audyt.md` l. 160 (`kaikki_rich.py`): ścieżki do plików po refaktoryzacjach nie istnieją — poprawić na obecne ścieżki pakietów (`grep -rn` po nazwie, `git log --diff-filter=R`).
+- [x] `issues.md` l. ok. 1187: lista numerowana zaczyna się od 83 zamiast 1 (MD029) — poprawić numerację lub zamienić na punkty.
+- [x] `issues.md` (kilka miejsc: l. ok. 2507, 2551, 2578) i `ROADMAP.md` l. 80: tekst w nawiasach kwadratowych (`[s]`, `[dane]`, `[źródło]`) czytany jest jako etykieta odnośnika — zmienić na zwykły tekst/ucieczki.
+- [x] `docs/00b-kolumny.md` l. ok. 738: blok JSON z więcej niż jedną wartością najwyższego poziomu — rozbić na osobne bloki lub zmienić język bloku.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+
+- Wykonanie (2026-12-24; krok a: commit `a97e801`, krok b: niniejszy commit):
+  krok a — poprawiono martwe ścieżki w `README.md` (`singleton_lists/`,
+  `parsed_parquet/`, `word_extraction/`) i `docs/00c-audyt.md` (`kaikki_rich/`)
+  oraz zmieniono język bloku fragmentu JSON w `docs/00b-kolumny.md` z `json`
+  na `text`. Krok b, punkt 1 — lista „zaczynająca się od 83" nie istnieje już
+  w `issues.md` (grep po `83.` nie znajduje takiej listy; `markdownlint-cli2`
+  z włączonym MD029 przechodzi), więc nie było czego naprawiać. Krok b, punkt
+  2 — ucieczki nawiasów w nagłówkach tabel `issues.md` (`Czas \[s\]`,
+  `Czas własny \[s\]`, `Skumulowany \[s\]` — 3 tabele) i w szablonie wiadomości
+  w `ROADMAP.md` (`\[dane\]`, `\[źródło\]`); wyświetlany tekst się nie zmieniał.
+  Bramki: `ruff check`, `ruff format`, `mypy --strict src tests`,
+  `lint-imports`, `pytest -q`, `markdownlint-cli2` — zielone.
 
 ### REF-283 — A5-9: argumenty domyślne (mutowalne i jawnie równe domyślnym)
 
@@ -3023,7 +3036,7 @@ Wskazane niżej funkcje są kandydatami na wąskie gardła z analizy kodu.
 Pomiar etapów nie pozwala przypisać dokładnych procentów poszczególnym
 funkcjom ani oszacować przyspieszenia po migracji.
 
-| Etap | Czas [s] | Udział | Skala | Katalog wyjściowy |
+| Etap | Czas \[s\] | Udział | Skala | Katalog wyjściowy |
 | --- | ---: | ---: | --- | ---: |
 | 00a | 15.85 | 6.1% | 7 521 283 rekordy | 436 MiB |
 | 00b | 22.04 | 8.5% | 7 581 787 rekordów | 842 MiB |
@@ -3067,7 +3080,7 @@ referencyjnego powyżej, a do identyfikacji gorących miejsc profilu.
 470,95 mln wywołań funkcji, raportowany czas profilu 145,98 s. Wszystkie
 9 tabel wyjściowych mają identyczne SHA-256 z przebiegiem referencyjnym.
 
-| Funkcja | Wywołania | Czas własny [s] | Skumulowany [s] |
+| Funkcja | Wywołania | Czas własny \[s\] | Skumulowany \[s\] |
 | --- | ---: | ---: | ---: |
 | `_stream_word_morphs` | 1 | 4,20 | 147,63 |
 | `MorphCollector.record` | 4 007 278 | 5,70 | 69,38 |
@@ -3094,7 +3107,7 @@ oraz oczekiwanie na pulę; wnętrze workerów wymaga osobnego profilowania.
 Wszystkie 48 zarejestrowanych tabel i próbek mają identyczne SHA-256
 z przebiegiem referencyjnym.
 
-| Funkcja | Wywołania | Czas własny [s] | Skumulowany [s] |
+| Funkcja | Wywołania | Czas własny \[s\] | Skumulowany \[s\] |
 | --- | ---: | ---: | ---: |
 | `build_relations` | 1 | 7,78 | 45,63 |
 | `write_relation_tables` | 1 | 0,00 | 33,06 |
