@@ -3956,6 +3956,35 @@ Polecenie użytkownika 2026-12-24.
   `uv run pytest -q`, zwłaszcza `test_sources.py`
   i `test_local_fetchers.py`.
 
+### REF-393 — funkcje z `sources/manifest.py` do `SourceManifest`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Usunąć z `sources/manifest.py` i z eksportów `sources/__init__.py`
+  trzy funkcje, bez aliasów:
+
+  | Funkcja | Zamiast niej | Wywołania |
+  | --- | --- | --- |
+  | `load_manifest(path)` | istniejąca `SourceManifest.load(path)` | `core/source_flags/functions.py`, `discover_manifests`, `test_sources.py` |
+  | `resolve_file_path(manifest, item, downloads_dir)` | istniejąca `manifest.resolve_file(item, downloads_dir)` | `readers/base/reader.py`, `pipeline/raw_sources/functions.py` |
+  | `find_manifest(sources_dir, source_id)` | nowa metoda klasowa `SourceManifest.find` | `pipeline/polish_wfn/functions.py`, `test_sources.py`, `test_helpers.py`, `test_local_fetchers.py` |
+
+- Dwie pierwsze funkcje tylko delegują do metod. `find_manifest` ma
+  własną logikę: przenieść ją do `find` wraz z `SourceError`, gdy
+  manifestów jest zero lub więcej niż jeden.
+- `is_reference_file`, `discover_manifests` i `raw_source_path` zostają
+  w `manifest.py`.
+- Powiązane: REF-382 (tak samo `declared_files`), REF-357 (usuwa ścieżki
+  zapasowe `polish_wfn`, w tym prawdopodobnie te wywołania). Zadanie
+  wykonane później ma uwzględnić wcześniejsze.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_sources.py`,
+  `test_local_fetchers.py`, `test_raw_sources.py`
+  i `test_source_registry.py`;
+  `grep -rnwE "load_manifest|find_manifest|resolve_file_path" src tests`
+  nic nie zwraca.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
