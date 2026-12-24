@@ -153,7 +153,7 @@ def cmd_run(
 ) -> None:
     """Run the whole pipeline, or a range of its stages."""
     args = args or RunArgs()
-    result = run_pipeline(
+    stages, elapsed = run_pipeline(
         PipelineOptions(
             sources_dir=args.sources_dir,
             downloads_dir=args.downloads_dir,
@@ -164,9 +164,9 @@ def cmd_run(
             source_ids=chosen_sources(selection),
         )
     )
-    for stage, stage_result in result.stages.items():
+    for stage, stage_result in stages.items():
         sys.stdout.write(
             f"Stage {stage}: {stage_result.elapsed_seconds:.2f}s -> "
             f"{stage_result.summary_path}\n"
         )
-    sys.stdout.write(f"Pipeline complete in {result.elapsed_seconds:.2f}s\n")
+    sys.stdout.write(f"Pipeline complete in {elapsed:.2f}s\n")

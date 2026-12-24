@@ -1,7 +1,6 @@
 """Tests for the source registry and the shared source selection."""
 
 import ast
-import gzip
 from typing import TYPE_CHECKING
 
 import pytest
@@ -19,21 +18,10 @@ from polmorfex.core.source_flags import (
     select_sources,
     sources_with,
 )
-from polmorfex.pipeline.normalized_words import ADAPTERS, normalize_words
-from polmorfex.pipeline.source_registry import (
-    SOURCE_BINDINGS,
-    binding_for,
-    bindings_with,
-    validate_source_registry,
-)
+from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
-from polmorfex.readers import READERS_BY_ID
-from polmorfex.readers.lexical import SourceInput
-from polmorfex.source_modules.sgjp.reader import SgjpReader
 from polmorfex.sources import (
     SourceError,
-    SourceFile,
-    SourceManifest,
     discover_manifests,
 )
 from tests.test_helpers import (
@@ -48,11 +36,10 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def test_registry_covers_every_reader_adapter_and_manifest() -> None:
+def test_registry_covers_every_adapter_and_manifest() -> None:
     """One entry per source, whichever table names the source."""
     ids = {spec.source_id for spec in SOURCES}
     assert len(ids) == len(SOURCES)
-    assert ids == set(READERS_BY_ID)
     assert ids == set(ADAPTERS)
     assert ids == set(SOURCE_READERS)
     assert ids == {m.source_id for m in discover_manifests(SOURCES_DIR)}
@@ -159,22 +146,6 @@ def _selection(argv: list[str]) -> ConfigSelection | None:
     return selection
 
 
-def test_unified_source_bindings_and_completeness() -> None:
-    """``SOURCE_BINDINGS`` maps every spec to its pipeline adapters."""
-    validate_source_registry()
-    assert set(SOURCE_BINDINGS) == set(SPECS_BY_ID)
-    for spec in SOURCES:
-        binding = binding_for(spec.source_id)
-        assert binding.spec == spec
-        assert binding.reader is READERS_BY_ID[spec.source_id]
-        assert binding.extractor is SOURCE_READERS[spec.source_id]
-        assert binding.adapter is ADAPTERS[spec.source_id]
-    infl_ids = {b.source_id for b in bindings_with(Capability.INFLECTIONS)}
-    assert infl_ids == {flag.source_id for flag in INFLECTION_SOURCES}
-    with pytest.raises(KeyError, match="unknown_src"):
-        binding_for("unknown_src")
-
-
 def test_core_has_no_dependency_on_pipeline() -> None:
     """DIP check: ``polmorfex.core`` never imports ``pipeline``."""
     core_dir = REPO_ROOT / "src" / "polmorfex" / "core"
@@ -191,49 +162,3 @@ def test_core_has_no_dependency_on_pipeline() -> None:
                 assert not node.module.startswith("polmorfex.pipeline"), (
                     f"{path} imports from {node.module}"
                 )
-
-
-def test_reader_compressed_uncompressed_lsp_equivalence(
-    tmp_path: Path,
-) -> None:
-    """LSP check: plain, gzipped, and 00b inputs yield equal entries."""
-    payload = "kota\tkot\tsubst:sg:gen:m2\npsy\tpies\tsubst:pl:nom:m2\n"
-    plain_dir = tmp_path / "plain" / "sgjp"
-    gz_dir = tmp_path / "gz" / "sgjp"
-    plain_dir.mkdir(parents=True)
-    gz_dir.mkdir(parents=True)
-    (plain_dir / "sgjp.tab").write_text(payload, encoding="utf-8")
-    with gzip.open(gz_dir / "sgjp.tab.gz", "wt", encoding="utf-8") as handle:
-        handle.write(payload)
-
-    gz_manifest = SourceManifest(
-        source_id="sgjp",
-        name="SGJP",
-        directory=gz_dir,
-        files=(SourceFile(path="sgjp.tab.gz", sha256="0" * 64),),
-    )
-    plain_entries = list(
-        SgjpReader(
-            SourceInput(
-                SourceFlag.SGJP,
-                SgjpReader.input_parser(),
-                plain_dir / "sgjp.tab",
-            )
-        ).read()
-    )
-    gz_entries = [
-        entry
-        for reader in SgjpReader.from_manifest(gz_manifest, tmp_path / "gz")
-        for entry in reader.read()
-    ]
-    tsv_path = tmp_path / "words.tsv"
-    tsv_path.write_text(
-        "word\tform\tlemma\ttag\tname_category\tqualifier\trecord_id\n"
-        "kota\tkota\tkot\tsubst:sg:gen:m2\t\t\t1\n"
-        "psy\tpsy\tpies\tsubst:pl:nom:m2\t\t\t2\n",
-        encoding="utf-8",
-    )
-    from_00b = [entry for entry, _ in normalize_words("sgjp", tsv_path)]
-    assert plain_entries == gz_entries
-    assert plain_entries == from_00b
-    assert [e.form for e in plain_entries] == ["kota", "psy"]

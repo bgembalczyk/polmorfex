@@ -5,10 +5,10 @@ import json
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from html.parser import HTMLParser
-from typing import TYPE_CHECKING, Any, override
+from typing import TYPE_CHECKING, Any
 
 from polmorfex.sources.local_fetchers.http import (
+    TAG_BODY,
     fetch_json,
     fetch_text,
     html_to_lines,
@@ -48,39 +48,28 @@ STRONG_RE = re.compile(
     r"<strong\b[^>]*>(?P<content>.*?)</strong>", re.IGNORECASE | re.DOTALL
 )
 BAD_BR_RE = re.compile(r"</br\s*>", re.IGNORECASE)
+COMMENT_RE = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
+IMG_RE = re.compile(rf"<img(?![\w-])({TAG_BODY})>", re.IGNORECASE)
+ATTR_RE = re.compile(
+    r"""([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?"""
+)
 TAG_BLOCK_RE = re.compile(
     r'<div\s+class="tags"[^>]*>.*?</div>', re.IGNORECASE | re.DOTALL
 )
 
 
-class TagIconParser(HTMLParser):
-    """Extract ``title`` attributes from ``<img class="tag-icon">``."""
-
-    def __init__(self) -> None:
-        """Initialize tag label accumulator."""
-        super().__init__()
-        self.labels: list[str] = []
-
-    @override
-    def handle_starttag(
-        self, tag: str, attrs: list[tuple[str, str | None]]
-    ) -> None:
-        """Collect ``title`` of tag icon images."""
-        if tag != "img":
-            return
-        attr_map = dict(attrs)
-        classes = (attr_map.get("class") or "").split()
-        title = (attr_map.get("title") or "").strip()
-        if "tag-icon" in classes and title:
-            self.labels.append(title)
-
-
 def _extract_tags(fragment: str) -> list[dict[str, str]]:
     """Return ``[{"label": ...}]`` for all tag icons in ``fragment``."""
-    parser = TagIconParser()
-    parser.feed(fragment)
-    parser.close()
-    return [{"label": label} for label in parser.labels]
+    labels: list[dict[str, str]] = []
+    for image in IMG_RE.finditer(COMMENT_RE.sub("", fragment)):
+        attrs = {
+            name.lower(): html.unescape(quoted or single or bare)
+            for name, quoted, single, bare in ATTR_RE.findall(image[1])
+        }
+        title = attrs.get("title", "").strip()
+        if "tag-icon" in attrs.get("class", "").split() and title:
+            labels.append({"label": title})
+    return labels
 
 
 def _div_classes(attr_text: str) -> set[str]:

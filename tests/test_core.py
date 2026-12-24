@@ -15,13 +15,11 @@ from polmorfex.core.constants import (
 )
 from polmorfex.core.io import (
     SampledTsvWriter,
-    TsvSampling,
     bool_column,
     int_column,
     load_lemma_masks,
     read_column_set,
     str_column,
-    write_tsv_summary,
 )
 from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
 from polmorfex.core.morphology import (
@@ -32,8 +30,6 @@ from polmorfex.core.source_flags import (
     format_sources,
     mask_from_csv,
 )
-from polmorfex.readers import SourceInput, parse_tab
-from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -44,19 +40,6 @@ from tests.test_helpers import (
     sample_after,
     sample_words,
 )
-
-
-def test_plain_jsonl_keeps_unicode_line_separator(tmp_path: Path) -> None:
-    """U+2028 inside a JSON string does not split the record."""
-    path = tmp_path / "data.jsonl"
-    record = {"tokens": ["a\u2028b"], "lemmas": ["x"]}
-    line = json.dumps(record, ensure_ascii=False) + "\r\n"
-    path.write_bytes(line.encode())
-    source = SourceInput(
-        SourceFlag.NKJP1M, parse_nkjp, path, (0, path.stat().st_size)
-    )
-
-    assert list(source.records()) == [("a\u2028b", ["x"])]
 
 
 @pytest.mark.parametrize(
@@ -73,16 +56,6 @@ def test_load_lemma_masks_rejects_malformed_file(
 
     with pytest.raises(ValueError, match=r"lemmas\.tsv"):
         load_lemma_masks(path)
-
-
-def test_broken_source_row_names_the_file(tmp_path: Path) -> None:
-    """A row without enough columns reports which file is broken."""
-    path = tmp_path / "broken.tab"
-    path.write_text("onlyform\n", encoding="utf-8")
-    source = SourceInput(SourceFlag.SGJP, parse_tab, path)
-
-    with pytest.raises(ValueError, match=r"broken\.tab"):
-        list(source.records())
 
 
 def test_source_flags_formatting_and_parsing() -> None:
@@ -128,14 +101,6 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         "columns": ["word", "morphs", "sources"],
     }
     assert read_column_set(out / "items.tsv", "word") == {"kot", "pies"}
-    plain = write_tsv_summary(
-        out,
-        out / "list.tsv",
-        ["word"],
-        [("kot", SourceFlag.SGJP)],
-        TsvSampling(SourceFlag.SGJP),
-    )
-    assert plain["rows"] == EXPECTED_SAMPLE_ROWS
 
 
 def test_typed_column_readers() -> None:

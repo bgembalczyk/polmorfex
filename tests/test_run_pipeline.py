@@ -3,7 +3,7 @@
 import subprocess
 import sys
 from dataclasses import replace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import Any
 
+    from polmorfex.pipeline.parsed_sources import ParsedSourcesResult
     from polmorfex.pipeline.word_extraction import RawSource
 
 
@@ -36,7 +37,7 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
     sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
     stages_dir = tmp_path / "stages"
 
-    result = run_pipeline(
+    stages, _ = run_pipeline(
         PipelineOptions(
             sources_dir=sources_dir,
             downloads_dir=downloads_dir,
@@ -45,16 +46,14 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
         )
     )
 
-    assert tuple(result.stages) == (
+    assert tuple(stages) == (
         "00a",
         "00b",
         "00c",
     )
-    assert all(
-        stage.summary_path.is_file() for stage in result.stages.values()
-    )
+    assert all(stage.summary_path.is_file() for stage in stages.values())
 
-    assert result.parsed_sources.records > 0
+    assert cast("ParsedSourcesResult", stages["00c"]).records > 0
 
 
 def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
@@ -62,7 +61,7 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
     sources, downloads = create_fixture_sources(tmp_path / "data")
     stages = tmp_path / "stages"
     selected = frozenset({"morphynet"})
-    result = run_pipeline(
+    results, _ = run_pipeline(
         PipelineOptions(
             sources_dir=sources,
             downloads_dir=downloads,
@@ -72,13 +71,13 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
             to_stage="00b",
         )
     )
-    assert tuple(result.stages) == ("00a", "00b")
-    for stage in result.stages.values():
+    assert tuple(results) == ("00a", "00b")
+    for stage in results.values():
         summary = load_yaml_mapping(
             stage.summary_path.read_text(encoding="utf-8")
         )
         assert set(summary["tables"]) == selected
-    resumed = run_pipeline(
+    resumed, _ = run_pipeline(
         PipelineOptions(
             sources_dir=sources,
             downloads_dir=downloads,
@@ -88,7 +87,7 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
             from_stage="00c",
         )
     )
-    assert tuple(resumed.stages) == ("00c",)
+    assert tuple(resumed) == ("00c",)
     with pytest.raises(ValueError, match="Missing Stage 00b sources: sgjp"):
         run_pipeline(
             PipelineOptions(

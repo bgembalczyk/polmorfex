@@ -2,7 +2,6 @@
 
 import json
 from functools import partial
-from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -21,7 +20,6 @@ from polmorfex.pipeline.word_extraction import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.registry import READERS_BY_ID
 from tests.test_helpers import (
     SENTENCE,
     export,
@@ -43,7 +41,6 @@ def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
         "demo",
         partial(native_words, fields=("sentence",)),
     )
-    monkeypatch.setitem(READERS_BY_ID, "demo", SimpleNamespace(files=()))
 
 
 def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:

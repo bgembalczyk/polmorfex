@@ -4,8 +4,6 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.singleton_lists.constants import SINGLETON_THRESHOLD
-
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
@@ -92,34 +90,3 @@ class TableSplit:
         ):
             return False
         return all(row.get(col, "") == val for col, val in self.exact_values)
-
-
-@dataclass(frozen=True, slots=True)
-class ListColumnStats:
-    """List-cardinality statistics for one JSON column."""
-
-    empty_lists: int = 0
-    single_lists: int = 0
-    multi_lists: int = 0
-    non_lists: int = 0
-    element_types: frozenset[str] = frozenset()
-
-    @property
-    def non_empty_lists(self) -> int:
-        """Return the count of non-empty lists."""
-        return self.single_lists + self.multi_lists
-
-    @property
-    def multi_ratio(self) -> float:
-        """Return multi-element share among non-empty lists."""
-        total = self.non_empty_lists
-        return self.multi_lists / total if total else 0.0
-
-    @property
-    def qualifies(self) -> bool:
-        """Return whether the column meets the < 1% unwrapping rule."""
-        return (
-            self.non_lists == 0
-            and self.non_empty_lists > 0
-            and self.multi_ratio < SINGLETON_THRESHOLD
-        )

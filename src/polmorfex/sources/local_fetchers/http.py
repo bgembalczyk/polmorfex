@@ -1,12 +1,12 @@
 """Shared HTTP and HTML parsing helpers for local web fetchers."""
 
+import html
 import json
 import re
 import time
 import urllib.error
 import urllib.request
-from html.parser import HTMLParser
-from typing import Any, override
+from typing import Any
 
 from polmorfex.sources.constants import TIMEOUT_SECONDS
 from polmorfex.sources.download import source_request
@@ -31,6 +31,17 @@ BLOCK_TAGS = frozenset(
     }
 )
 MULTI_SPACE_RE = re.compile(r"[ \t\xa0]+")
+# The attributes of a tag; a quoted value may contain ``>``.
+TAG_BODY = r"""(?:[^>"']|"[^"]*"|'[^']*')*"""
+# Comments, ``script`` and ``style`` blocks, and single tags.
+MARKUP_RE = re.compile(
+    r"<!--.*?(?:-->|\Z)"
+    rf"|<(script|style)\b{TAG_BODY}>.*?(?:</\1\s*>|\Z)"
+    rf"|(?P<br><br(?![\w-]){TAG_BODY}>)"
+    rf"|</(?P<end>[a-z][\w-]*){TAG_BODY}>"
+    rf"|<[a-z!?/]{TAG_BODY}>",
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 def fetch_bytes(
@@ -103,54 +114,15 @@ def fetch_json(
         raise SourceError(msg) from exc
 
 
-class BlockTextExtractor(HTMLParser):
-    """Extract plain text from an HTML fragment, one line per block."""
-
-    def __init__(self) -> None:
-        """Initialize the fragment buffer."""
-        super().__init__()
-        self._parts: list[str] = []
-        self._skip_depth = 0
-
-    @override
-    def handle_starttag(
-        self, tag: str, attrs: list[tuple[str, str | None]]
-    ) -> None:
-        """Insert newlines for ``<br>`` and skip script/style blocks."""
-        del attrs
-        if tag in {"script", "style"}:
-            self._skip_depth += 1
-        elif tag == "br" and not self._skip_depth:
-            self._parts.append("\n")
-
-    @override
-    def handle_endtag(self, tag: str) -> None:
-        """End block elements with a newline."""
-        if tag in {"script", "style"} and self._skip_depth:
-            self._skip_depth -= 1
-        elif tag in BLOCK_TAGS and not self._skip_depth:
-            self._parts.append("\n")
-
-    @override
-    def handle_data(self, data: str) -> None:
-        """Append visible character data."""
-        if not self._skip_depth:
-            self._parts.append(data)
-
-    def get_text(self) -> str:
-        """Return normalized lines joined with newlines."""
-        raw = "".join(self._parts)
-        lines: list[str] = []
-        for line in raw.splitlines():
-            cleaned = MULTI_SPACE_RE.sub(" ", line).strip()
-            if cleaned:
-                lines.append(cleaned)
-        return "\n".join(lines)
-
-
 def html_to_lines(fragment: str) -> str:
-    """Convert an HTML fragment into clean plain-text lines."""
-    parser = BlockTextExtractor()
-    parser.feed(fragment)
-    parser.close()
-    return parser.get_text()
+    """Convert an HTML fragment into plain text, one line per block."""
+
+    def line_break(match: re.Match[str]) -> str:
+        """Return the text that stands for one piece of markup."""
+        tag = match["end"]
+        ends_block = tag is not None and tag.lower() in BLOCK_TAGS
+        return "\n" if match["br"] or ends_block else ""
+
+    raw = html.unescape(MARKUP_RE.sub(line_break, fragment))
+    lines = (MULTI_SPACE_RE.sub(" ", line).strip() for line in raw.split("\n"))
+    return "\n".join(line for line in lines if line)

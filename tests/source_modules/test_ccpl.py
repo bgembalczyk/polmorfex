@@ -24,7 +24,7 @@ from polmorfex.source_modules.ccpl.table import (
     split_record,
     split_token,
 )
-from tests.test_helpers import FULL_TOKEN, assert_staged, get_reader
+from tests.test_helpers import FULL_TOKEN, staged
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -34,7 +34,6 @@ def test_ccpl_reads_both_releases_but_not_resource_forks(
     tmp_path: Path,
 ) -> None:
     """A document of both releases counts twice; macOS forks never."""
-    reader = get_reader("ccpl")
     xml = (
         "<chunkList><tok><orth>leci</orth>"
         '<lex disamb="1"><base>lecie\u0107</base><ctag>fin</ctag></lex>'
@@ -46,12 +45,11 @@ def test_ccpl_reads_both_releases_but_not_resource_forks(
             archive.writestr(f"{path.stem}/1.ann.xml", xml)
             archive.writestr(f"__MACOSX/{path.stem}/._1.ann.xml", "junk")
     leci = Entry("leci", "lecie\u0107", "fin", token=True)
-    assert assert_staged(reader(paths), tmp_path) == [leci, leci]
+    assert staged("ccpl", paths, tmp_path) == [leci, leci]
 
 
 def test_ccpl_empty_document_gives_no_words(tmp_path: Path) -> None:
     """A document without tokens adds nothing; the other one does."""
-    reader = get_reader("ccpl")
     paths = (tmp_path / "new.zip", tmp_path / "old.zip")
     with zipfile.ZipFile(paths[0], "w") as archive:
         archive.writestr("new/1.ann.xml", "<chunkList/>")
@@ -62,18 +60,9 @@ def test_ccpl_empty_document_gives_no_words(tmp_path: Path) -> None:
             '<lex disamb="1"><base>kot</base>'
             "<ctag>subst:sg:nom:m2</ctag></lex></tok></chunkList>",
         )
-    assert assert_staged(reader(paths), tmp_path) == [
+    assert staged("ccpl", paths, tmp_path) == [
         Entry("kot", "kot", "subst:sg:nom:m2", token=True)
     ]
-
-
-def test_ccpl_keeps_the_words_of_a_broken_document(tmp_path: Path) -> None:
-    """Broken XML without ``<lex>`` defers in 00b."""
-    reader = get_reader("ccpl")
-    path = tmp_path / "a.zip"
-    with zipfile.ZipFile(path, "w") as archive:
-        archive.writestr("a/1.ann.xml", "<tok><orth>jest</orth><base>M/base>")
-    assert list(reader((path,)).read()) == [Entry("jest", token=True)]
 
 
 def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:

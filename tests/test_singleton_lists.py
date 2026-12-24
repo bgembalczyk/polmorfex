@@ -79,7 +79,6 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
-    ListColumnStats,
     cell_has_non_null,
     cell_has_value,
     collapse_uniform_cell,
@@ -164,16 +163,6 @@ def _without_html[T](value: T) -> T:
     if isinstance(value, list):
         return cast("T", [_without_html(item) for item in value])
     return value
-
-
-def test_list_column_stats_strict_one_percent_threshold() -> None:
-    """Only columns strictly below 1% multi-element lists qualify."""
-    assert ListColumnStats(single_lists=100, multi_lists=1).qualifies
-    assert not ListColumnStats(single_lists=198, multi_lists=2).qualifies
-    assert not ListColumnStats(
-        single_lists=100, multi_lists=0, non_lists=1
-    ).qualifies
-    assert not ListColumnStats(empty_lists=10).qualifies
 
 
 @pytest.mark.parametrize(

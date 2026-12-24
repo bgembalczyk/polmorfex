@@ -12,7 +12,6 @@ from polmorfex.pipeline.runner.functions import (
     stage_range,
     validate_stage_specs,
 )
-from polmorfex.pipeline.runner.pipeline_result import PipelineResult
 from polmorfex.pipeline.runner.protocols import StageResult, StageTask
 from polmorfex.pipeline.runner.registry import (
     DEPENDENCIES,
@@ -29,7 +28,6 @@ __all__ = [
     "STAGE_DIRS",
     "STAGE_SPECS",
     "PipelineOptions",
-    "PipelineResult",
     "StageDefinition",
     "StageResult",
     "StageTask",

@@ -55,10 +55,7 @@ from polmorfex.pipeline.singleton_lists.registry import (
 )
 from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.registry import READERS_BY_ID
-from polmorfex.source_modules.kaikki_plwiktionary.reader import (
-    KaikkiPlWiktionaryReader,
-)
+from polmorfex.readers.lexical.constants import PL_LISTS
 
 SPECS_BY_ID.register(
     "kaikki_plwiktionary",
@@ -153,7 +150,7 @@ LIFTS.register(
 
 ADAPTERS.register(
     "kaikki_plwiktionary",
-    partial(kaikki, reader=KaikkiPlWiktionaryReader),
+    partial(kaikki, form_source="declension", lists=PL_LISTS),
 )
 
 PL_CLEANUP_SOURCES.register("kaikki_plwiktionary")
@@ -259,9 +256,4 @@ SHAPE_CONSTANT_COLUMNS.register(
 SOURCE_READERS.register(
     "kaikki_plwiktionary",
     kaikki_,
-)
-
-READERS_BY_ID.register(
-    "kaikki_plwiktionary",
-    KaikkiPlWiktionaryReader,
 )

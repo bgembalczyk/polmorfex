@@ -61,7 +61,6 @@ from polmorfex.pipeline.singleton_lists.dataclasses import (
     CompactSenseIndexSpec,
     DerivedPrefixSpec,
     DerivedTemplateSpec,
-    ListColumnStats,
     ShapeConstantSpec,
     TableSplit,
 )
@@ -180,7 +179,6 @@ __all__ = [
     "CompactSenseIndexSpec",
     "DerivedPrefixSpec",
     "DerivedTemplateSpec",
-    "ListColumnStats",
     "ShapeConstantSpec",
     "TableSplit",
     "cell_has_non_null",

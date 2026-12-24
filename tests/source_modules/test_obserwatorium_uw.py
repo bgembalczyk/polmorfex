@@ -11,7 +11,7 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
-from polmorfex.readers import Entry
+from polmorfex.readers import Entry, json_values
 from polmorfex.readers.base.entry import Analysis, Feature
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
 from polmorfex.source_modules.obserwatorium_uw.fetcher import (
@@ -22,9 +22,6 @@ from polmorfex.source_modules.obserwatorium_uw.fetcher import (
     parse_uw_entry_page,
 )
 from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
-from polmorfex.source_modules.obserwatorium_uw.reader import (
-    ObserwatoriumUwReader,
-)
 from tests.test_helpers import read, uw_cells
 
 if TYPE_CHECKING:
@@ -83,7 +80,7 @@ def test_uw_links_cross_references_and_variants(tmp_path: Path) -> None:
         ' [{"label": "Warianty", "text": "net-oholizm, Net Oholizm"}]}]}\n',
         encoding="utf-8",
     )
-    entries = list(ObserwatoriumUwReader((path,)).read())
+    entries = [entry for row in json_values(path) for entry in uw_entries(row)]
     (entry,) = entries
     assert (entry.form, entry.qualifiers) == ("netoholizm", "neol.")
     assert entry.links == (

@@ -82,18 +82,6 @@ class SourceManifest:
             raise SourceError(msg)
         return candidate
 
-    def declared_files(self, downloads_dir: Path, suffix: str) -> list[Path]:
-        """Manifest's files whose name ends with ``suffix``."""
-        paths = [
-            self.resolve_file(item, downloads_dir)
-            for item in self.files
-            if item.path.endswith(suffix)
-        ]
-        if not paths:
-            msg = f"Source '{self.source_id}' declares no {suffix} file"
-            raise ValueError(msg)
-        return paths
-
     def sync_local_file(
         self,
         item: SourceFile,

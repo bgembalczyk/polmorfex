@@ -13,7 +13,6 @@ from polmorfex.pipeline.runner.dataclasses import (
     PipelineOptions,
     StageDefinition,
 )
-from polmorfex.pipeline.runner.pipeline_result import PipelineResult
 from polmorfex.pipeline.runner.registry import (
     STAGE_DIRS,
     STAGE_SPECS,
@@ -81,17 +80,19 @@ def stage_range(opts: PipelineOptions) -> range:
 def execute(
     opts: PipelineOptions,
     indices: range,
-) -> PipelineResult:
-    """Run the selected stages and return the pipeline result."""
+) -> tuple[dict[str, StageResult], float]:
+    """Run the stages; return their results and the elapsed seconds."""
     t0 = time.perf_counter()
     tasks = stage_tasks(opts)
     results: dict[str, StageResult] = {}
     for index in indices:
         results[STAGES[index]] = tasks[index]()
-    return PipelineResult(results, round(time.perf_counter() - t0, 2))
+    return results, round(time.perf_counter() - t0, 2)
 
 
-def run_pipeline(options: PipelineOptions | None = None) -> PipelineResult:
+def run_pipeline(
+    options: PipelineOptions | None = None,
+) -> tuple[dict[str, StageResult], float]:
     """Run the inclusive stage range under a pipeline directory lock."""
     validate_stage_specs()
     opts = options if options is not None else PipelineOptions()

@@ -18,11 +18,10 @@ from tests.test_helpers import kaikki_cells
 if TYPE_CHECKING:
     from pathlib import Path
 
-import gzip
 from typing import TYPE_CHECKING
 
 from polmorfex.readers import Entry
-from tests.test_helpers import get_reader
+from polmorfex.readers.lexical import EN_LISTS, kaikki_entry
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -32,9 +31,9 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
     """A diminutive is no inflection; etymology gives the formants.
 
     Rows with ``etymology_templates.args.4`` are deferred in Stage 00b,
-    so this tests the direct reader.
+    so this tests the parser alone.
     """
-    entry = {
+    data = {
         "word": "słownik",
         "pos": "noun",
         "etymology_templates": [
@@ -55,12 +54,8 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
             {"form": "słowniczek", "tags": ["diminutive"]},
         ],
     }
-    path = tmp_path / "k.jsonl.gz"
-    with gzip.open(path, "wt", encoding="utf-8") as handle:
-        handle.write(f"{json.dumps(entry)}\n")
-    reader = get_reader("kaikki_enwiktionary")
     flat = Entry._fields.index("homonym") + 1
-    assert [entry[:flat] for entry in reader((path,)).read()] == [
+    assert [entry[:flat] for entry in kaikki_entry(data, None, EN_LISTS)] == [
         entry[:flat]
         for entry in (
             Entry(
@@ -77,25 +72,19 @@ def test_english_kaikki_keeps_derivatives_apart(tmp_path: Path) -> None:
     ]
 
 
-def test_english_kaikki_links_derivatives_and_variants(
-    tmp_path: Path,
-) -> None:
+def test_english_kaikki_links_derivatives_and_variants() -> None:
     """Word lists of entry and senses name derivation and variants.
 
     Rows with ``derived``, ``related`` or ``senses.alt_of`` are
-    deferred in Stage 00b, so this tests the direct reader.
+    deferred in Stage 00b, so this tests the parser alone.
     """
-    entry = {
+    data = {
         "word": "kot",
         "pos": "noun",
         "senses": [{"alt_of": [{"word": "kotek"}]}],
         "derived": [{"word": "kotka"}],
     }
-    path = tmp_path / "k.jsonl.gz"
-    with gzip.open(path, "wt", encoding="utf-8") as handle:
-        handle.write(f"{json.dumps(entry)}\n")
-    reader = get_reader("kaikki_enwiktionary")
-    entries = list(reader((path,)).read())
+    entries = list(kaikki_entry(data, None, EN_LISTS))
     assert [
         (entry.form, entry.lemma, entry.pos, entry.links) for entry in entries
     ] == [

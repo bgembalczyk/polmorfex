@@ -2,6 +2,15 @@
 
 ## Zadania refaktoryzacyjne (2026-12-21)
 
+2026-12-24: na polecenie użytkownika usunięto klasy `TsvSampling`,
+`PipelineResult`, `ListColumnStats`, `SourceBinding`, `Reader` (razem
+z podklasami), `SourceInput`, `TagIconParser` i `BlockTextExtractor`.
+Zastępuje to REF-365 i REF-369 oraz punkty o tych klasach w pozostałych
+otwartych zadaniach (z REF-367 usunięcie `ListColumnStats` jest
+zrobione). `run_pipeline` zwraca parę `(etapy, sekundy)`, kolejność
+plików źródła daje `FILE_ORDER`, a adaptery wołają funkcje (`tab_entry`,
+`nkjp_entry`, `morphynet_entries`, `unisegments_entries`).
+
 2026-12-24: manifesty przebiegu (`pipeline/run_manifest`, `RUN_MANIFEST.yaml`,
 `tests/test_run_manifest.py`) i hashe SHA-256 plików etapów przeniesiono na
 gałąź `feature/manifests`. Punkty dotyczące tylko tego kodu usunięto

@@ -22,7 +22,7 @@ from polmorfex.pipeline.parsed_sources import (
     parsed_word_inputs,
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
-from polmorfex.readers import READERS_BY_ID, Entry
+from polmorfex.readers import Entry
 from tests.test_helpers import load_yaml_mapping, write_manifest
 
 if TYPE_CHECKING:
@@ -155,9 +155,9 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert summary["tables"]["morphynet"]["sample_file"]["columns"] == kept
 
 
-def test_every_reader_has_a_native_normalization_adapter() -> None:
+def test_every_extractor_has_a_native_normalization_adapter() -> None:
     """No registered source can accidentally bypass Stage 00b."""
-    assert ADAPTERS.keys() == SOURCE_READERS.keys() == READERS_BY_ID.keys()
+    assert ADAPTERS.keys() == SOURCE_READERS.keys()
 
 
 def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:

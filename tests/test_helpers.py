@@ -21,8 +21,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
 
-    from polmorfex.readers.base import Reader
-
 import gzip
 import json
 import zipfile
@@ -42,7 +40,6 @@ from polmorfex.core.source_flags import (
     SourceFlag,
 )
 from polmorfex.pipeline.runner import PipelineOptions
-from polmorfex.readers import READERS_BY_ID, readers
 from polmorfex.readers.base.entry import (
     Analysis,
     Context,
@@ -58,46 +55,12 @@ from polmorfex.sources import find_manifest
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
-    from polmorfex.readers import Reader
-
-
-def get_reader(source_id: str) -> type[Reader]:
-    """Return the ``Reader`` subclass registered for ``source_id``."""
-    try:
-        return READERS_BY_ID[source_id]
-    except KeyError as exc:
-        msg = f"No reader registered for source '{source_id}'"
-        raise KeyError(msg) from exc
-
 
 def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
     """Write a header and tab-separated rows."""
     with ExitStack() as stack:
         out = open_tsv(stack, path, columns)
         out.writelines(f"{line}\n" for line in rows)
-
-
-def reader_inputs(
-    sources_dir: Path,
-    downloads_dir: Path,
-    workers: int,
-    source_ids: frozenset[str] | None = None,
-) -> list[tuple[str, Reader]]:
-    """Build ``(source_id, reader)`` pairs for all present manifests."""
-    inputs: list[tuple[str, Reader]] = []
-    for reader_cls in readers():
-        if source_ids is not None and reader_cls.source_id not in source_ids:
-            continue
-        if not any(sources_dir.glob(f"*/{reader_cls.source_id}/SOURCE.yaml")):
-            continue
-        manifest_path = find_manifest(sources_dir, reader_cls.source_id)
-        inputs.extend(
-            (reader_cls.source_id, reader)
-            for reader in reader_cls.from_manifest(
-                manifest_path, downloads_dir, workers
-            )
-        )
-    return inputs
 
 
 NKJP_COLUMNS = ["cposes", "lemmas", "nps", "poses", "tags", "tokens"]
@@ -1065,14 +1028,19 @@ def export_nkjp(
     return directory, summary["tables"]["nkjp1m"]
 
 
-def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
-    """Check that the staged reader gives the same entries."""
-    expected = list(reader.read())
+def staged(
+    source_id: str, paths: Sequence[Path], tmp_path: Path
+) -> list[Entry]:
+    """Return the flat fields of the entries of ``paths`` after 00c.
+
+    Rows that are neither a word nor a link (an affix, a synset, a
+    sense relation) are left out.
+    """
     sources_dir = tmp_path / "staged_sources"
-    directory = sources_dir / "lexical" / reader.source_id
+    directory = sources_dir / "lexical" / source_id
     directory.mkdir(parents=True)
-    files = [path.name for path in reader.paths]
-    for path in reader.paths:
+    files = [path.name for path in paths]
+    for path in paths:
         shutil.copyfile(path, directory / path.name)
     password = tmp_path / "password.txt"
     if password.exists():
@@ -1085,7 +1053,7 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
             sources_dir=sources_dir,
             output_dir=raw,
             workers=1,
-            source_ids=frozenset({reader.source_id}),
+            source_ids=frozenset({source_id}),
         )
     )
     export_source_words(
@@ -1097,30 +1065,24 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     extracted = tmp_path / "extracted"
     extracted.mkdir()
     words = extract_words(
-        RawSource(
-            native, reader.source_id, summary["tables"][reader.source_id]
-        ),
+        RawSource(native, source_id, summary["tables"][source_id]),
         extracted,
     )
-    actual = list(normalize_words(reader.source_id, words))
-    # The legacy readers know only the flat fields, and no row that is
-    # neither a word nor a link (an affix, a synset, a sense relation).
+    actual = list(normalize_words(source_id, words))
     flat = Entry._fields.index("homonym") + 1
-    kept = [entry for entry in expected if entry.form or entry.links]
-    assert [
-        entry[:flat] for entry, _ in actual if entry.form or entry.links
-    ] == [entry[:flat] for entry in kept]
     assert all(meta["source_table"] for _, meta in actual)
-    rich = (Entry._field_defaults[name] for name in Entry._fields[flat:])
-    tail = tuple(rich)
-    return [Entry._make((*entry[:flat], *tail)) for entry in kept]
+    return [
+        Entry._make((*entry[:flat], *Entry("")[flat:]))
+        for entry, _ in actual
+        if entry.form or entry.links
+    ]
 
 
 def read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
     """Read the entries of ``source_id`` from the given ``contents``."""
-    reader_cls = get_reader(source_id)
+    files = find_manifest(SOURCES_DIR, source_id).files
     paths = []
-    for name, content in zip(reader_cls.files, contents, strict=True):
-        paths.append(tmp_path / name)
+    for item, content in zip(files, contents, strict=True):
+        paths.append(tmp_path / item.path)
         paths[-1].write_text(content, encoding="utf-8")
-    return assert_staged(reader_cls(tuple(paths)), tmp_path)
+    return staged(source_id, paths, tmp_path)

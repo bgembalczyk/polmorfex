@@ -72,6 +72,8 @@ KAIKKI_HISTORICAL_TAGS = frozenset(
 KAIKKI_REGIONAL_TAGS = frozenset({"dialectal", "regional", "Łowicz", "Poznań"})
 KAIKKI_WORD_LISTS = ("derived", "related", "synonyms", "antonyms")
 PL_LISTS = ("related", "synonyms", "antonyms", "hypernyms", "hyponyms")
+# English Wiktionary also lists derivatives and variants.
+EN_LISTS = (*PL_LISTS, "derived", "alt_of")
 # Word lists naming a relation, and whether the listed word is the
 # first of the pair.
 KAIKKI_LISTS = {
@@ -121,6 +123,7 @@ UPOS = {
 
 __all__ = [
     "CROSS_REFERENCE",
+    "EN_LISTS",
     "KAIKKI_AFFIXED",
     "KAIKKI_AFFIX_POS",
     "KAIKKI_ASPECT_TAGS",
