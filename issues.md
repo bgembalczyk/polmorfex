@@ -833,7 +833,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-300 — podzielić `core/source_registry.py` na pakiet
 
-- [ ] Zastąpić `src/polmorfex/core/source_registry.py` pakietem
+- [x] Zastąpić `src/polmorfex/core/source_registry.py` pakietem
   `src/polmorfex/core/source_registry/` o strukturze:
   - `constants.py` — `SOURCE_MODULES_PACKAGE` (z `Final` i `__all__`,
     zgodnie z REF-298),
@@ -841,6 +841,12 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   - `source_registry.py` — klasa `SourceRegistry[T]`,
   - `source_set.py` — klasa `SourceSet`,
   - `__init__.py` — publiczne eksporty z powyższych modułów.
+
+  Wykonano 2026-12-24: moduł podzielony na pakiet pięciu modułów;
+  `_STATE` przemianowane na publiczne `STATE` (bez aliasu), bez
+  zmian w ścieżkach importów konsumentów i bez cykli importów.
+  Bramki (ruff, mypy --strict — 284 pliki, pytest — 406 testów)
+  przeszły.
 - [ ] Zmienić przy tym nazwę prywatnego `_STATE` na publiczne `STATE`
   (decyzja użytkownika 2026-12-23) i zaktualizować wszystkie użycia
   w `ensure_loaded`. Nie zostawiać aliasu. Stan pozostaje jednym
