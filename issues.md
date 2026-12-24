@@ -3985,6 +3985,18 @@ Polecenie użytkownika 2026-12-24.
   `grep -rnwE "load_manifest|find_manifest|resolve_file_path" src tests`
   nic nie zwraca.
 
+### REF-394 — usunąć `tests/test_word_readers.py`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Usunąć `tests/test_word_readers.py`. Plik zawiera tylko docstring,
+  nie ma w nim żadnego testu ani pomocnika, więc pokrycie się nie
+  zmienia.
+- Zadania SRC wymieniają ten plik wśród „testów do przeniesienia lub
+  rozdzielenia”. Nie ma w nim czego przenosić — te wzmianki pominąć.
+- Weryfikacja: `uv run pytest -q` (ta sama liczba testów przed i po);
+  `grep -rn "test_word_readers" tests` nic nie zwraca.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
