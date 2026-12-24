@@ -57,6 +57,7 @@ from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_SOURCE_COLUMNS,
 )
+from polmorfex.pipeline.row_compaction import RowCompactor
 from polmorfex.pipeline.sense_id import (
     split_id_columns_for,
 )
@@ -428,6 +429,7 @@ def export_table(
         dict_writers={},
         dict_ids={},
         mapped_values={},
+        row_compactor=RowCompactor.of(source, active_columns),
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)

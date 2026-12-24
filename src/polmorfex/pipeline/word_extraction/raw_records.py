@@ -86,6 +86,10 @@ from polmorfex.pipeline.singleton_lists import (
     rewrap_cells,
 )
 from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.pipeline.word_extraction.compacted_rows import (
+    is_compacted,
+    read_compacted_records,
+)
 from polmorfex.pipeline.word_extraction.record import Record
 
 if TYPE_CHECKING:
@@ -343,6 +347,8 @@ def read_raw_records(
     """Read the rows of a Stage 00a or 00b table as records."""
     if path.suffix == ".jsonl":
         yield from read_jsonl_records(path, file, table, summary)
+    elif is_compacted(summary):
+        yield from read_compacted_records(path, file, table, summary)
     else:
         yield from read_tsv_records(path, file, table, summary)
 

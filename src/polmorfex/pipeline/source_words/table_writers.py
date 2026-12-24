@@ -245,6 +245,7 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
+    from polmorfex.pipeline.row_compaction import RowCompactor
     from polmorfex.pipeline.types import Row
 
 
@@ -366,7 +367,7 @@ def dictionary_summary(
     val_col = spec.dict_value_column
     entry = writer.summary(root)
     entry["columns"] = [spec.key_column, val_col]
-    entry["json_columns"] = [val_col]
+    entry["json_columns"] = [val_col] if spec.json_encoded else []
     entry["key_column"] = spec.key_column
     entry["value_column"] = val_col
     if spec.element_wise:
@@ -601,6 +602,7 @@ class TableWriters:
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
     ccpl_context: CcplTokenContext | None = None
+    row_compactor: RowCompactor | None = None
 
     def _deferral_trigger(
         self,
@@ -941,6 +943,8 @@ class TableWriters:
                 (sampled, word),
             )
             return
+        if self.row_compactor is not None:
+            processed = self.row_compactor.compact(processed)
         active_part = part
         active_target = target
         if matched_split := self._matching_split(processed):
@@ -2492,6 +2496,8 @@ class TableWriters:
                 for name, labels in active_unwrapped_labelled.items()
             }
         self._apply_column_metadata(summary, part, part_cols_set)
+        if self.row_compactor is not None:
+            summary.update(self.row_compactor.summary())
         summary.update(lifted_meta)
         return self._finish_active_summary(summary, part, part_cols_set)
 
