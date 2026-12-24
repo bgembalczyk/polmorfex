@@ -2,6 +2,10 @@
 
 ## Zadania refaktoryzacyjne (2026-12-21)
 
+2026-12-24: narzędzie do benchmarkowania potoku (`pipeline/benchmark`,
+`tests/test_benchmark.py`) i klasę `RunOptions` przeniesiono na gałąź
+`feature/benchmark`. Tam należy zadanie REF-325.
+
 2026-12-24: źródło `korba` przeniesiono na gałąź `source/korba` (SRC-19).
 Punkty otwartych zadań o KORBA (klasa `KorbaArchaicSplit`, stałe
 `KORBA_*`, czytnik, ekstraktor, adapter) nie dotyczą `master`.
@@ -1015,36 +1019,6 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q` (w tym `test_golden.py`).
 
-### REF-325 — `run_benchmark` i `write_benchmark_report` jako metody `Benchmark`
-
-- [ ] Zmienić nazwę klasy `BenchmarkReport` na `Benchmark` i przenieść ją
-  z `dataclasses.py` do nowego modułu
-  `src/polmorfex/pipeline/benchmark/benchmark.py`. Decyzja użytkownika
-  2026-12-23. `BenchmarkOptions` i `StageMeasurement` zostają
-  w `dataclasses.py`.
-- [ ] Zamienić funkcje z `benchmark/functions.py` na metody klasy:
-  `run_benchmark` na metodę klasową `Benchmark.run(options=None)`,
-  a `write_benchmark_report(report, path)` na metodę instancji
-  `Benchmark.write(path)`.
-- [ ] Serializację `json.dumps(asdict(...), indent=2,
-  ensure_ascii=False)` z końcem linii, powtórzoną w zapisie raportu
-  i w `main`, wydzielić do jednej metody `to_json`.
-- Uwaga na cykl: `Benchmark.run` korzysta z funkcji pomocniczych
-  w `functions.py`, a `main` z tego samego pliku korzysta z `Benchmark`.
-  Przenieść `main` do osobnego modułu (np. `benchmark/cli.py`),
-  zachowując jego eksport i uruchamianie przez
-  `python -m polmorfex.pipeline.benchmark`.
-- Zaktualizować `benchmark/__init__.py`, `__main__.py`
-  i `tests/test_benchmark.py`. Poza pakietem i tym testem nikt nie używa
-  tych nazw. Nie zostawiać aliasów.
-- Zachować `ValueError` dla odwróconego zakresu etapów, pola i format
-  JSON, tworzenie katalogu docelowego, zwracanie ścieżki zapisu oraz
-  argumenty wiersza poleceń.
-- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza `test_benchmark.py`, oraz
-  `uv run python -m polmorfex.pipeline.benchmark --help`.
-
 ### REF-330 — wczytywanie danych 03d jako metody klas
 
 - [ ] Zamienić funkcje na metody klasowe typów, które zwracają:
@@ -1698,8 +1672,8 @@ Polecenie użytkownika 2026-12-24 dotyczące
 - [ ] W `functions.py` zostają `load_source_config`
   i `validate_stage_specs`.
 - [ ] Zaktualizować eksporty w `runner/__init__.py`
-  i `pipeline/__init__.py` oraz wywołania w `cli/commands.py`,
-  `benchmark/functions.py` i testach.
+  i `pipeline/__init__.py` oraz wywołania w `cli/commands.py`
+  i testach.
 - Powiązane: zadania o wydzielaniu klas, które wymieniają
   `PipelineResult`, mają używać nowej nazwy.
 - Prototyp (kopia repozytorium z REF-364, 2026-12-24): Ruff,

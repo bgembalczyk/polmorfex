@@ -298,6 +298,8 @@ Etapy 01, 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
 `stage/04_morphs`. Każda z nich zawiera też etapy wcześniejsze, więc
 scalenie gałęzi do `master` przywraca potok aż do jej etapu.
 
+Narzędzie do benchmarkowania potoku jest na gałęzi `feature/benchmark`.
+
 Domyślnie `run` wykonuje etapy 00a–00c, korzystając z lokalnych plików.
 Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
 `00` oznacza grupę 00a–00c. Wznowienie korzysta
