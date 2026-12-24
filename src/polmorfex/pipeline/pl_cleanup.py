@@ -5,11 +5,19 @@ import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
+from polmorfex.core.io import (
+    escape,
+    json_text,
+    read_tsv_batches_arrow,
+    str_column,
+    unescape,
+)
 from polmorfex.core.source_registry import (
     SourceSet,
 )
+from polmorfex.pipeline.etymology_cleanup import LINK_WITHOUT_LANGUAGE_REASON
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.sense_coverage import covers, decode_sense
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
@@ -20,14 +28,36 @@ PL_FORMS_CLEANUP_KEY = "cleaned_forms"
 PL_ETYMOLOGY_KEY = "etymology_tables"
 PL_ETYMOLOGY_COLUMNS: tuple[str, str] = ("record_row", "text")
 PL_ETYMOLOGY_JSON_COLUMNS: tuple[str, ...] = ("text",)
-PL_ETYMOLOGY_LINK_COLUMNS: tuple[str, str, str] = (
+PL_ETYMOLOGY_LINK_COLUMNS: tuple[str, ...] = (
     "record_row",
     "display",
-    "target",
+    "page",
+    "lang",
 )
-PL_ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = ("display", "target")
-PL_ETYMOLOGY_LINK_EQUAL_MARKER = "="
-PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX = " (język polski)"
+PL_ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = ("display",)
+PL_ETYMOLOGY_LINK_DEFAULT_LANG = "język polski"
+
+PL_DEFERRED_KEY = "pl_deferred"
+MALFORMED_FORM_REASON = "malformed_form"
+OTHER_SENSE_REASON = "form_of_other_sense"
+MALFORMED_GLOSS_REASON = "malformed_gloss"
+_DEFER_COLUMNS = ("defer_reason", "defer_columns")
+PL_DEFERRED_COLUMNS: dict[str, tuple[str, ...]] = {
+    "forms": ("record_row", "form", "tags", "sense_index", *_DEFER_COLUMNS),
+    "glosses": ("record_row", "gloss", "sense_index", *_DEFER_COLUMNS),
+    "related": (
+        "record_row",
+        "word",
+        "sense_index",
+        "tags",
+        *_DEFER_COLUMNS,
+    ),
+    "etymology_links": ("record_row", "display", "target", *_DEFER_COLUMNS),
+}
+_FORM_QUALIFIER_RE = re.compile(
+    r"(?<!\w)(przest|char|daw|rzad)\.|(?<!\w)mzw(?!\w)"
+)
+_BAD_GLOSS_END = (";", ",", ":")
 
 CITATION_SUFFIX = "^([potrzebne źródło])"
 QUALIFIER_TAGS: dict[str, str] = {
@@ -51,9 +81,6 @@ class PlFormCleanupStats:
     slash_split: int = 0
     qualifier_tagged: int = 0
     added_entries: int = 0
-    slash_complex_kept: int = 0
-    slash_nospace_kept: int = 0
-    parens_kept: int = 0
 
     def merge(self, other: PlFormCleanupStats) -> None:
         """Accumulate counters from ``other``."""
@@ -62,9 +89,6 @@ class PlFormCleanupStats:
         self.slash_split += other.slash_split
         self.qualifier_tagged += other.qualifier_tagged
         self.added_entries += other.added_entries
-        self.slash_complex_kept += other.slash_complex_kept
-        self.slash_nospace_kept += other.slash_nospace_kept
-        self.parens_kept += other.parens_kept
 
     def to_summary(self) -> dict[str, Any]:
         """Serialize counters for ``SUMMARY.yaml``."""
@@ -74,11 +98,6 @@ class PlFormCleanupStats:
             "slash_split": self.slash_split,
             "qualifier_tagged": self.qualifier_tagged,
             "added_entries": self.added_entries,
-            "kept_notes": {
-                "slash_complex": self.slash_complex_kept,
-                "slash_nospace": self.slash_nospace_kept,
-                "parens": self.parens_kept,
-            },
         }
 
 
@@ -104,17 +123,11 @@ def _split_form_value(
         if len(parts) >= _MIN_SPLIT_PARTS:
             stats.newline_split += 1
             return [_strip_qualifier(seg) for seg in parts]
-    if " / " in form:
-        if _SAFE_SLASH_RE.match(form.strip()):
-            parts = [seg.strip() for seg in form.split(" / ") if seg.strip()]
-            if len(parts) >= _MIN_SPLIT_PARTS:
-                stats.slash_split += 1
-                return [_strip_qualifier(seg) for seg in parts]
-        stats.slash_complex_kept += 1
-    elif "/" in form:
-        stats.slash_nospace_kept += 1
-    if "(" in form or ")" in form:
-        stats.parens_kept += 1
+    if " / " in form and _SAFE_SLASH_RE.match(form.strip()):
+        parts = [seg.strip() for seg in form.split(" / ") if seg.strip()]
+        if len(parts) >= _MIN_SPLIT_PARTS:
+            stats.slash_split += 1
+            return [_strip_qualifier(seg) for seg in parts]
     return [(form, "")]
 
 
@@ -187,15 +200,158 @@ def clean_pl_forms_row(
     return updated, stats
 
 
-def encode_pl_etymology_links(cell: str) -> list[tuple[str, str]]:
-    """Encode ``etymology_links`` into ``(display, target)`` pairs."""
+@dataclass(frozen=True, slots=True)
+class PlDeferred:
+    """One broken item moved from a Kaikki PL record to ``deferred``."""
+
+    table: str
+    values: tuple[object, ...]
+    reason: str
+    column: str
+
+    def to_cells(self, record_row: int) -> tuple[str, ...]:
+        """Format this item as a TSV row of its deferred table."""
+        return (
+            str(record_row),
+            *(json_text(value) for value in self.values),
+            self.reason,
+            self.column,
+        )
+
+
+def _is_malformed_form(form: str, headword: str) -> bool:
+    """Tell whether a form is visibly broken for ``headword``."""
+    return (
+        ("/" in form and "/" not in headword)
+        or "(" in form
+        or ")" in form
+        or form.startswith("+")
+        or ("," in form and "," not in headword)
+        or form == "nie"
+        or (
+            _FORM_QUALIFIER_RE.search(form) is not None
+            and _FORM_QUALIFIER_RE.search(headword) is None
+        )
+    )
+
+
+def split_malformed_forms(
+    row: Mapping[str, str],
+) -> tuple[dict[str, str], list[PlDeferred]]:
+    """Move broken forms and forms of another sense out of ``row``."""
+    if not row.get("forms.form", ""):
+        return dict(row), []
+    columns = ("forms.form", "forms.tags", "forms.sense_index")
+    lists: dict[str, list[object]] = {
+        col: json.loads(row[col]) for col in columns if row.get(col, "")
+    }
+    forms = lists["forms.form"]
+    headword = str(json.loads(row.get("word", "") or '""'))
+    row_sense = decode_sense(row.get("senses.sense_index", ""))
+    senses = lists.get("forms.sense_index", [None] * len(forms))
+    mixed = bool(row_sense) and len({str(s) for s in senses}) > 1
+    tags = lists.get("forms.tags", [None] * len(forms))
+    kept: list[int] = []
+    deferred: list[PlDeferred] = []
+    for idx, (form, tag, sense) in enumerate(
+        zip(forms, tags, senses, strict=True)
+    ):
+        if isinstance(form, str) and _is_malformed_form(form, headword):
+            reason, column = MALFORMED_FORM_REASON, "forms.form"
+        elif (
+            mixed
+            and isinstance(sense, str)
+            and covers(sense, row_sense) is False
+        ):
+            reason, column = OTHER_SENSE_REASON, "forms.sense_index"
+        else:
+            reason = column = ""
+        if reason:
+            deferred.append(
+                PlDeferred("forms", (form, tag, sense), reason, column)
+            )
+        else:
+            kept.append(idx)
+    updated = dict(row)
+    if deferred:
+        for col, values in lists.items():
+            updated[col] = json_text([values[i] for i in kept]) if kept else ""
+    return updated, deferred
+
+
+def split_malformed_gloss(
+    row: Mapping[str, str],
+) -> tuple[dict[str, str], list[PlDeferred]]:
+    """Move a truncated or citation-marked gloss out of ``row``."""
+    cell = row.get("senses.glosses", "")
+    gloss = json.loads(cell) if cell else None
+    if not isinstance(gloss, str) or not (
+        gloss.endswith(_BAD_GLOSS_END) or "^(" in gloss
+    ):
+        return dict(row), []
+    item = PlDeferred(
+        "glosses",
+        (gloss, decode_sense(row.get("senses.sense_index", ""))),
+        MALFORMED_GLOSS_REASON,
+        "senses.glosses",
+    )
+    return {**row, "senses.glosses": ""}, [item]
+
+
+def split_pl_links(cell: str) -> tuple[str, list[PlDeferred]]:
+    """Move links whose target names no anchor out of ``cell``."""
+    if not cell:
+        return cell, []
+    links = cast("list[list[str]]", json.loads(cell))
+    kept = [link for link in links if "#" in link[1]]
+    deferred = [
+        PlDeferred(
+            "etymology_links",
+            (display, target),
+            LINK_WITHOUT_LANGUAGE_REASON,
+            "etymology_links",
+        )
+        for display, target in links
+        if "#" not in target
+    ]
+    if not deferred:
+        return cell, []
+    return (json_text(kept) if kept else ""), deferred
+
+
+def split_link_target(target: str) -> tuple[str, str]:
+    """Split a ``page#anchor`` target into ``(page, lang)``.
+
+    ``lang`` is empty for the Polish anchor, the text in brackets for
+    ``page (lang)``, and otherwise the raw anchor after a ``#``.
+    """
+    page, _, anchor = target.partition("#")
+    if anchor == f"{page} ({PL_ETYMOLOGY_LINK_DEFAULT_LANG})":
+        return page, ""
+    prefix = f"{page} ("
+    if anchor.startswith(prefix) and anchor.endswith(")"):
+        lang = anchor[len(prefix) : -1]
+        if lang and not lang.startswith("#"):
+            return page, lang
+    return page, f"#{anchor}"
+
+
+def join_link_target(page: str, lang: str) -> str:
+    """Rebuild the target that ``split_link_target`` split."""
+    if lang.startswith("#"):
+        return f"{page}{lang}"
+    return f"{page}#{page} ({lang or PL_ETYMOLOGY_LINK_DEFAULT_LANG})"
+
+
+def encode_pl_etymology_links(cell: str) -> list[tuple[str, str, str]]:
+    """Encode ``etymology_links`` into ``(display, page, lang)``."""
     if not cell or cell == "[]":
         return []
     items = json.loads(cell)
     if not isinstance(items, list):
         msg = f"Expected JSON list for etymology_links, got {cell!r}"
         raise TypeError(msg)
-    rows: list[tuple[str, str]] = []
+    rows: list[tuple[str, str, str]] = []
     for item in items:
         if (
             not isinstance(item, list)
@@ -205,16 +361,17 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str]]:
             msg = f"Unexpected etymology_links item: {item!r}"
             raise ValueError(msg)
         display, target = item
-        default_target = (
-            f"{display}#{display}{PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX}"
+        page, lang = split_link_target(target)
+        if "#" not in target or (not page and display):
+            msg = f"Unsupported etymology_links target: {item!r}"
+            raise ValueError(msg)
+        rows.append(
+            (
+                json_text(display),
+                "" if page == display else escape(page),
+                escape(lang),
+            )
         )
-        if target == default_target:
-            encoded_target = ""
-        elif target == display:
-            encoded_target = PL_ETYMOLOGY_LINK_EQUAL_MARKER
-        else:
-            encoded_target = json_text(target)
-        rows.append((json_text(display), encoded_target))
     return rows
 
 
@@ -234,25 +391,18 @@ def _iter_pl_etymology_links(
     current_row: int | None = None
     items: list[list[str]] = []
     for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_LINK_COLUMNS)):
-        rows = str_column(batch, "record_row")
-        displays = str_column(batch, "display")
-        targets = str_column(batch, "target")
-        for r_s, d_s, t_s in zip(rows, displays, targets, strict=True):
+        columns = [
+            str_column(batch, name) for name in PL_ETYMOLOGY_LINK_COLUMNS
+        ]
+        for r_s, d_s, p_s, l_s in zip(*columns, strict=True):
             r_num = int(r_s)
             if current_row is not None and r_num != current_row:
                 yield current_row, items
                 items = []
             current_row = r_num
             display = str(json.loads(d_s))
-            if not t_s:
-                target = (
-                    f"{display}#{display}{PL_ETYMOLOGY_LINK_DEFAULT_SUFFIX}"
-                )
-            elif t_s == PL_ETYMOLOGY_LINK_EQUAL_MARKER:
-                target = display
-            else:
-                target = str(json.loads(t_s))
-            items.append([display, target])
+            page = unescape(p_s) if p_s else display
+            items.append([display, join_link_target(page, unescape(l_s))])
     if current_row is not None:
         yield current_row, items
 

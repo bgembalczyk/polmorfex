@@ -2,7 +2,7 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 542336
-    kaikki_enwiktionary: 51061
+    kaikki_enwiktionary: 50992
     kaikki_plwiktionary: 88989
     morphynet: 58711
     nkjp1m: 1215875
@@ -11,17 +11,17 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 181
+    unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18617931
+  total_records: 18617879
   deferred_per_source:
     ccpl: 249641
-    kaikki_enwiktionary: 149115
+    kaikki_enwiktionary: 149184
     kaikki_plwiktionary: 37826
     obserwatorium_uw: 1002
-    unisegments_metamorphosis: 19
-  total_deferred: 437603
+    unisegments_metamorphosis: 2
+  total_deferred: 437655
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -69,6 +69,20 @@ tables:
     - inflection_template
     - table_class
     - defer_reason
+    - sources
+  deferred/kaikki_enwiktionary/sample_etymology_links.tsv:
+    path: deferred/kaikki_enwiktionary/sample_etymology_links.tsv
+    storage: git
+    rows: 15
+    bytes: 1133
+    columns:
+    - record_row
+    - link_index
+    - display
+    - target_page
+    - anchor
+    - defer_reason
+    - defer_columns
     - sources
   deferred/kaikki_enwiktionary/sample_records.tsv:
     path: deferred/kaikki_enwiktionary/sample_records.tsv
@@ -382,8 +396,8 @@ tables:
   deferred/unisegments_metamorphosis/sample_records.tsv:
     path: deferred/unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 19
-    bytes: 7382
+    rows: 2
+    bytes: 3176
     columns:
     - form
     - lemma
@@ -415,19 +429,38 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/wiktionary_prefixes/sample_records_items.tsv:
+    path: deferred/wiktionary_prefixes/sample_records_items.tsv
+    storage: git
+    rows: 16
+    bytes: 1756
+    columns:
+    - record_row
+    - item
+    - value
+    - defer_reason
+    - defer_columns
+    - sources
   kaikki_enwiktionary/sample_declinable_forms.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
     rows: 100
-    bytes: 40996
+    bytes: 5976
     columns:
     - word
-    - pos
     - senses.form_of.word
     - senses.tags
     - senses.id.hash
-    - forms.form
-    - forms.tags
+    - sources
+  kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv:
+    path: kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv
+    storage: git
+    rows: 40
+    bytes: 2279
+    columns:
+    - record_row
+    - form
+    - tags
     - sources
   kaikki_enwiktionary/sample_declinable_forms_categories.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms_categories.tsv
@@ -438,20 +471,11 @@ tables:
     - record_row
     - category
     - sources
-  kaikki_enwiktionary/sample_declinable_forms_forms_tags_schemas.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms_forms_tags_schemas.tsv
-    storage: git
-    rows: 7
-    bytes: 5671
-    columns:
-    - schema_id
-    - forms.tags
-    - sources
   kaikki_enwiktionary/sample_declinable_forms_head_args2_exceptions.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms_head_args2_exceptions.tsv
     storage: git
-    rows: 10
-    bytes: 481
+    rows: 8
+    bytes: 385
     columns:
     - record_row
     - head_templates.args.2
@@ -469,35 +493,47 @@ tables:
     path: kaikki_enwiktionary/sample_etymology_links.tsv
     storage: git
     rows: 100
-    bytes: 6743
+    bytes: 5765
     columns:
     - record_row
     - link_index
     - display
     - target_page
-    - anchor
+    - lang
+    - sense
     - sources
   kaikki_enwiktionary/sample_etymology_nodes.tsv:
     path: kaikki_enwiktionary/sample_etymology_nodes.tsv
     storage: git
-    rows: 540
-    bytes: 35402
+    rows: 501
+    bytes: 28989
     columns:
     - record_row
     - template_name
-    - arg_index
     - node_id
     - parent_node_id
     - relation
     - lang
     - term
-    - uncertain
+    - sources
+  kaikki_enwiktionary/sample_etymology_templates.tsv:
+    path: kaikki_enwiktionary/sample_etymology_templates.tsv
+    storage: git
+    rows: 332
+    bytes: 18149
+    columns:
+    - record_row
+    - template_index
+    - name
+    - args.1
+    - args.2
+    - args.3
     - sources
   kaikki_enwiktionary/sample_form_table_headers.tsv:
     path: kaikki_enwiktionary/sample_form_table_headers.tsv
     storage: git
-    rows: 15
-    bytes: 738
+    rows: 12
+    bytes: 573
     columns:
     - record_row
     - form_index
@@ -505,20 +541,11 @@ tables:
     - source
     - tags
     - sources
-  kaikki_enwiktionary/sample_forms_source_exceptions.tsv:
-    path: kaikki_enwiktionary/sample_forms_source_exceptions.tsv
-    storage: git
-    rows: 1
-    bytes: 70
-    columns:
-    - record_row
-    - forms.source
-    - sources
   kaikki_enwiktionary/sample_forms_tags_schemas.tsv:
     path: kaikki_enwiktionary/sample_forms_tags_schemas.tsv
     storage: git
-    rows: 52
-    bytes: 36072
+    rows: 38
+    bytes: 9682
     columns:
     - schema_id
     - forms.tags
@@ -527,7 +554,7 @@ tables:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 6559
+    bytes: 6560
     columns:
     - word
     - pos
@@ -535,11 +562,21 @@ tables:
     - senses.tags
     - senses.id.hash
     - sources
+  kaikki_enwiktionary/sample_inflected_forms_alternatives.tsv:
+    path: kaikki_enwiktionary/sample_inflected_forms_alternatives.tsv
+    storage: git
+    rows: 261
+    bytes: 13888
+    columns:
+    - inflected_row
+    - form
+    - tags
+    - sources
   kaikki_enwiktionary/sample_inflected_forms_categories.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms_categories.tsv
     storage: git
-    rows: 157
-    bytes: 7180
+    rows: 160
+    bytes: 7307
     columns:
     - inflected_row
     - category
@@ -556,8 +593,8 @@ tables:
   kaikki_enwiktionary/sample_inflected_forms_tags_schemas.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms_tags_schemas.tsv
     storage: git
-    rows: 290
-    bytes: 19971
+    rows: 293
+    bytes: 20193
     columns:
     - schema_id
     - senses.tags
@@ -566,19 +603,12 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 19161
+    bytes: 16154
     columns:
-    - etymology_templates.name
-    - etymology_templates.args.1
-    - etymology_templates.args.2
-    - etymology_templates.args.3
     - forms.form
     - forms.tags
     - head_templates.name
     - head_templates.args.1
-    - head_templates.args.2
-    - inflection_templates.name.gender
-    - inflection_templates.name.subtype
     - pos
     - senses.tags
     - senses.id.hash
@@ -589,16 +619,34 @@ tables:
     path: kaikki_enwiktionary/sample_records_categories.tsv
     storage: git
     rows: 100
-    bytes: 4744
+    bytes: 4685
     columns:
     - record_row
     - category
     - sources
+  kaikki_enwiktionary/sample_records_head_args2_exceptions.tsv:
+    path: kaikki_enwiktionary/sample_records_head_args2_exceptions.tsv
+    storage: git
+    rows: 3
+    bytes: 163
+    columns:
+    - record_row
+    - head_templates.args.2
+    - sources
+  kaikki_enwiktionary/sample_records_inflection_template_exceptions.tsv:
+    path: kaikki_enwiktionary/sample_records_inflection_template_exceptions.tsv
+    storage: git
+    rows: 7
+    bytes: 334
+    columns:
+    - record_row
+    - inflection_templates.name
+    - sources
   kaikki_enwiktionary/sample_records_tags_schemas.tsv:
     path: kaikki_enwiktionary/sample_records_tags_schemas.tsv
     storage: git
-    rows: 239
-    bytes: 14820
+    rows: 133
+    bytes: 7253
     columns:
     - schema_id
     - senses.tags
@@ -758,55 +806,75 @@ tables:
     - tag_id
     - tags
     - sources
-  obserwatorium_uw/sample_html_fields.tsv:
-    path: obserwatorium_uw/sample_html_fields.tsv
+  obserwatorium_uw/sample_attested_forms.tsv:
+    path: obserwatorium_uw/sample_attested_forms.tsv
     storage: git
     rows: 0
-    bytes: 30
+    bytes: 45
     columns:
     - record_row
-    - field
-    - html
+    - origin
+    - example_index
+    - form
+    - sources
+  obserwatorium_uw/sample_examples.tsv:
+    path: obserwatorium_uw/sample_examples.tsv
+    storage: git
+    rows: 0
+    bytes: 49
+    columns:
+    - record_row
+    - example_index
+    - text
+    - source_url
     - sources
   obserwatorium_uw/sample_records.tsv:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 387
+    bytes: 307
     columns:
-    - fields.Odsyłacze.text
     - fields.Informacje dodatkowe.text
     - fields.Informacja o pochodzeniu jednostki.text
     - fields.Informacje pozajęzykowe.text
     - fields.Informacja o rodzimości/obcości jednostki.text
     - fields.Informacja słowotwórcza.text
     - headword
+    - homonym
     - senses.fields.Definicja.text
-    - senses.fields.Przykłady użycia.text
-    - senses.fields.Odsyłacze.text
-    - senses.fields.Warianty.text
     - tags.label
+    - registered_year
+    - developed_year
     - sources
   obserwatorium_uw/sample_redirects.tsv:
     path: obserwatorium_uw/sample_redirects.tsv
     storage: git
     rows: 0
-    bytes: 84
+    bytes: 113
     columns:
     - headword
-    - fields.Odsyłacze.text
-    - fields.Informacje dodatkowe.text
+    - homonym
+    - target
+    - target_homonym
+    - target_sense
+    - label
+    - note
     - tags.label
+    - registered_year
+    - developed_year
     - sources
-  obserwatorium_uw/sample_redirects_html_fields.tsv:
-    path: obserwatorium_uw/sample_redirects_html_fields.tsv
+  obserwatorium_uw/sample_references.tsv:
+    path: obserwatorium_uw/sample_references.tsv
     storage: git
     rows: 0
-    bytes: 30
+    bytes: 66
     columns:
     - record_row
-    - field
-    - html
+    - level
+    - target
+    - target_homonym
+    - target_sense
+    - label
     - sources
   obserwatorium_uw/sample_tags_labels.tsv:
     path: obserwatorium_uw/sample_tags_labels.tsv
@@ -816,6 +884,15 @@ tables:
     columns:
     - label_id
     - label
+    - sources
+  obserwatorium_uw/sample_variants.tsv:
+    path: obserwatorium_uw/sample_variants.tsv
+    storage: git
+    rows: 0
+    bytes: 27
+    columns:
+    - record_row
+    - variant
     - sources
   plwordnet/sample_lexical_entries.tsv:
     path: plwordnet/sample_lexical_entries.tsv
@@ -936,32 +1013,27 @@ tables:
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 181
-    bytes: 26635
+    rows: 198
+    bytes: 15773
     columns:
     - form
     - lemma
     - upos
     - segmentation
-    - annotation_json.UD_feats.Animacy
-    - annotation_json.UD_feats.Aspect
-    - annotation_json.UD_feats.Case
-    - annotation_json.UD_feats.Degree
-    - annotation_json.UD_feats.Gender
-    - annotation_json.UD_feats.Mood
-    - annotation_json.UD_feats.Number
-    - annotation_json.UD_feats.Person
-    - annotation_json.UD_feats.PronType
-    - annotation_json.UD_feats.Tense
-    - annotation_json.UD_feats.VerbForm
-    - annotation_json.UD_feats.Voice
-    - annotation_json.segmentation.span
-    - dataset
+    - gender
+    - aspect
+    - case
+    - degree
+    - number
+    - person
+    - pron_type
+    - other_feats
+    - sources
   wiktionary_prefixes/sample_records.tsv:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 317
-    bytes: 44260
+    bytes: 43324
     columns:
     - prefix
     - variants
@@ -975,7 +1047,7 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 445
-    bytes: 67814
+    bytes: 68058
     columns:
     - suffix
     - kind

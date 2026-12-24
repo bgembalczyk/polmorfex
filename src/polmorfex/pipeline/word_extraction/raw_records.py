@@ -46,7 +46,12 @@ from polmorfex.pipeline.lifted_tables import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_KEY, UwMerger
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
+from polmorfex.pipeline.pl_compaction import (
+    PL_SYNTHETIC_COLUMNS,
+    restore_pl_cells,
+)
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRIES_KEY,
     PLWN_SYNSETS_KEY,
@@ -86,6 +91,10 @@ from polmorfex.pipeline.singleton_lists import (
     rewrap_cells,
 )
 from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.pipeline.unisegments_cleanup import (
+    COMPACT_FEATURES_KEY,
+    restore_row,
+)
 from polmorfex.pipeline.word_extraction.record import Record
 
 if TYPE_CHECKING:
@@ -175,6 +184,7 @@ def _restore_cells(
     cells = _restore_scalar_cells(cells, summary, dictionaries)
     if kaikki_forms.decodes:
         kaikki_forms.restore_decoded(row_num, cells)
+    restore_pl_cells(cells)
     if head_restorer.active:
         head_restorer.restore_into(cells, row_num=row_num)
     list_cols = summary.get(LISTS_KEY, {})
@@ -242,6 +252,31 @@ def _restore_ids(
         restore_ids(cells)
 
 
+def _merge_side_tables(
+    position: int,
+    cells: dict[str, str],
+    companions: CompanionMerger,
+    uw: UwMerger,
+) -> None:
+    """Join the companion and long tables onto one row."""
+    if companions.active:
+        companions.merge_into(position, cells)
+    uw.merge_into(position, cells)
+
+
+def _stored_cells(
+    header: list[str], values: tuple[str, ...], summary: dict[str, Any]
+) -> dict[str, str]:
+    """Return one row, with compacted and mapped columns rebuilt."""
+    cells = dict(zip(header, values, strict=True))
+    if compacted := summary.get(COMPACT_FEATURES_KEY):
+        cells = restore_row(cells, compacted["restored_columns"])
+    mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
+    if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
+        cells = expand_mapped_cells(cells, mapped_cols)
+    return cells
+
+
 def read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
@@ -252,7 +287,7 @@ def read_tsv_records(
     has_lifted = bool(lifted_columns(summary))
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
-    companions = CompanionMerger(path, summary)
+    companions, uw = CompanionMerger(path, summary), UwMerger(path, summary)
     forms_source = FormsSourceRestorer(path, summary)
     forms_sense_index = FormsSenseIndexRestorer(path, summary)
     form_headers = FormHeaderMerger(path, summary)
@@ -281,24 +316,21 @@ def read_tsv_records(
         or etymology_links.active
         or pl_etymology.active
         or related.active
+        or uw.active
         or kaikki_forms.active
         or bool(split_ids)
         or names != header
     )
     rows = TokenRows.from_summary(summary)
     numbered = rows is not None and rows.numbered
-    mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     position = 0
     for batch in read_tsv_batches_arrow(path, header):
         columns = [str_column(batch, name) for name in header]
         for values in zip(*columns, strict=True):
             position += 1
-            raw_cells = dict(zip(header, values, strict=True))
-            if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
-                raw_cells = expand_mapped_cells(raw_cells, mapped_cols)
+            raw_cells = _stored_cells(header, values, summary)
             _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
-            if companions.active:
-                companions.merge_into(position, raw_cells)
+            _merge_side_tables(position, raw_cells, companions, uw)
             pl_etymology.merge_texts_into(position, raw_cells)
             cells = (
                 _restore_cells(
@@ -387,10 +419,13 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
             "record",
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]
+    uw_meta = summary.get(UW_KEY, {})
+    replaced = set(uw_meta.get("replaced_columns", ()))
+    stored = summary.get(COMPACT_FEATURES_KEY, {}).get(
+        "restored_columns", summary["columns"]
+    )
     columns = [
-        *collapse_column_names(
-            summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
-        ),
+        *collapse_column_names(stored, summary.get(SPLIT_ID_COLUMNS_KEY, {})),
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
         *summary.get(DERIVED_PREFIX_COLUMNS_KEY, ()),
@@ -417,7 +452,10 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *(["etymology_links"] if has_ety_links else []),
         *(("etymology_texts", "etymology_links") if has_pl_ety else ()),
         *(RELATED_SOURCE_COLUMNS if has_related else ()),
+        *uw_meta.get("restored_columns", ()),
     ]
+    columns = [name for name in columns if name not in replaced]
     if TokenRows.from_summary(summary):
         return columns
+    columns = [c for c in columns if c not in PL_SYNTHETIC_COLUMNS]
     return original_columns(columns, lifted_columns(summary))

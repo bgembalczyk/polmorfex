@@ -1,0 +1,333 @@
+record_row	template_index	name	args.1	args.2	args.3	sources
+8	0	"dercat"	"pl"	"zlw-opl"	"sla-pro"	kaikki_enwiktionary
+14	0	"ubor"	"pl"	"en"	"event"	kaikki_enwiktionary
+14	1	"der"	"pl"	"frm"	"event"	kaikki_enwiktionary
+14	2	"der"	"pl"	"la"	"ēventus"	kaikki_enwiktionary
+17	0	"bor+"	"pl"	"en"	"aglet"	kaikki_enwiktionary
+17	1	"der"	"pl"	"enm"	"aglet"	kaikki_enwiktionary
+17	2	"der"	"pl"	"fro"	"aguillete"	kaikki_enwiktionary
+42	0	"gentrade"	"pl"	null	null	kaikki_enwiktionary
+42	1	"der"	"pl"	"it"	"paragone"	kaikki_enwiktionary
+42	2	"der"	"pl"	"gkm"	"παρακόνη"	kaikki_enwiktionary
+58	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+62	0	"der"	"pl"	"grc"	"νευρο-"	kaikki_enwiktionary
+69	0	"clipping"	"pl"	"Alicja"	null	kaikki_enwiktionary
+69	1	"af"	"pl"	"-a"	null	kaikki_enwiktionary
+73	0	"bor+"	"pl"	"fr"	null	kaikki_enwiktionary
+74	0	"bor+"	"pl"	"en"	"hello"	kaikki_enwiktionary
+89	0	"bor+"	"pl"	"de"	"Elise"	kaikki_enwiktionary
+93	0	"unc"	"pl"	null	null	kaikki_enwiktionary
+106	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+106	1	"cog"	"en"	"code"	null	kaikki_enwiktionary
+106	2	"cog"	"fr"	"code"	null	kaikki_enwiktionary
+106	3	"cog"	"de"	"Code"	null	kaikki_enwiktionary
+106	4	"der"	"pl"	"la"	"cōdex"	kaikki_enwiktionary
+106	5	"dbt"	"pl"	"kodeks"	null	kaikki_enwiktionary
+114	1	"cog"	"csb"	"fana"		kaikki_enwiktionary
+114	2	"cog"	"szl"	"fana"		kaikki_enwiktionary
+115	0	"der"	"pl"	"grc"	"ἱερο-"	kaikki_enwiktionary
+127	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+127	1	"cog"	"en"	"cosmos"	null	kaikki_enwiktionary
+127	2	"cog"	"fr"	"cosmos"	null	kaikki_enwiktionary
+127	3	"cog"	"de"	"Kosmos"	null	kaikki_enwiktionary
+127	4	"der"	"pl"	"grc"	"κόσμος"	kaikki_enwiktionary
+133	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+136	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+136	1	"cog"	"en"	"Indo-"	null	kaikki_enwiktionary
+136	2	"cog"	"fr"	"indo-"	null	kaikki_enwiktionary
+136	3	"cog"	"de"	"indo-"	null	kaikki_enwiktionary
+136	4	"der"	"pl"	"la"	"India"	kaikki_enwiktionary
+145	0	"clipping"	"pl"	"Agata"	null	kaikki_enwiktionary
+145	1	"af"	"pl"	"-a"	null	kaikki_enwiktionary
+146	0	"clipping"	"pl"	"Agnieszka"	null	kaikki_enwiktionary
+146	1	"af"	"pl"	"-a"	null	kaikki_enwiktionary
+147	0	"clipping"	"pl"	"Danuta"	null	kaikki_enwiktionary
+147	1	"af"	"pl"	"-ka"	null	kaikki_enwiktionary
+159	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+159	1	"cog"	"en"	"reputation"	null	kaikki_enwiktionary
+159	2	"cog"	"fr"	"réputation"	null	kaikki_enwiktionary
+159	3	"cog"	"de"	"Reputation"	null	kaikki_enwiktionary
+159	4	"der"	"pl"	"la"	"reputatiō"	kaikki_enwiktionary
+165	0	"univ"	"pl"	"na"	"zlw-ocs:drt"	kaikki_enwiktionary
+165	1	"cog"	"cs"	"drť"	null	kaikki_enwiktionary
+168	0	"bor+"	"pl"	"fro"	"Mathilde"	kaikki_enwiktionary
+168	1	"der"	"pl"	"goh"	"maht, meht"	kaikki_enwiktionary
+173	0	"com"	"pl"	"by"	"-m"	kaikki_enwiktionary
+173	1	"m+"	"cs"	"bych"	null	kaikki_enwiktionary
+179	0	"bor+"	"pl"	"en"	"clip"	kaikki_enwiktionary
+179	1	"der"	"pl"	"enm"	"clippen"	kaikki_enwiktionary
+179	2	"der"	"pl"	"non"	"klippa"	kaikki_enwiktionary
+186	1	"cog"	"csb"	"czipa"		kaikki_enwiktionary
+192	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+192	1	"cog"	"de"	"Risiko"	null	kaikki_enwiktionary
+192	2	"cog"	"it"	"rischio"	null	kaikki_enwiktionary
+192	3	"cog"	"nl"	"risico"	null	kaikki_enwiktionary
+202	1	"ncog"	"hu"	"egy kicsit"		kaikki_enwiktionary
+214	0	"af"	"pl"	"jeden"	"-o"	kaikki_enwiktionary
+214	1	"pwdbt"	"pl"	"jeno"	null	kaikki_enwiktionary
+215	0	"af"	"pl"	"mimo-"	"chodzić"	kaikki_enwiktionary
+233	0	"af"	"pl"	"Mir(osława)"	"-ka"	kaikki_enwiktionary
+241	0	"der"	"pl"	"la"	"logomachia"	kaikki_enwiktionary
+241	1	"der"	"pl"	"grc"	"λογομαχία"	kaikki_enwiktionary
+242	0	"bor+"	"pl"	"uk"	"кару́к"	kaikki_enwiktionary
+242	1	"der"	"pl"	"ru"	"карлу́к"	kaikki_enwiktionary
+242	2	"cog"	"fr"	"carlock"	null	kaikki_enwiktionary
+283	0	"bf"	"pl"	"fuszerka"	null	kaikki_enwiktionary
+283	1	"der"	"pl"	"de"	"Pfusch"	kaikki_enwiktionary
+285	0	"ncog"	"yi"	"וואָס הערט זיך"	null	kaikki_enwiktionary
+285	1	"ncog"	"fi"	"mitä kuuluu"	null	kaikki_enwiktionary
+286	0	"cog"	"ru"	"по́просту"	null	kaikki_enwiktionary
+290	0	"ellipsis"	"pl"	"biega daj"	null	kaikki_enwiktionary
+308	0	"deverbal"	"pl"	"jebać"	null	kaikki_enwiktionary
+308	1	"inh"	"pl"	"sla-pro"	"*jebati"	kaikki_enwiktionary
+309	0	"deverbal"	"pl"	"jebać"	null	kaikki_enwiktionary
+309	1	"inh"	"pl"	"sla-pro"	"*jebati"	kaikki_enwiktionary
+312	0	"der"	"pl"	"fro"	"camphore"	kaikki_enwiktionary
+312	1	"der"	"pl"	"la-med"	"camphora"	kaikki_enwiktionary
+312	2	"der"	"pl"	"map"	null	kaikki_enwiktionary
+312	3	"cog"	"ms"	"kapur"	null	kaikki_enwiktionary
+316	0	"bor+"	"pl"	"de"	"Giese"	kaikki_enwiktionary
+318	0	"bf"	"pl"	"ścieżka"	"stedzka"	kaikki_enwiktionary
+318	1	"af"	"pl"	"-no"	null	kaikki_enwiktionary
+325	0	"unc"	"pl"	null	null	kaikki_enwiktionary
+325	1	"bor"	"pl"	"de"	"jappen"	kaikki_enwiktionary
+325	2	"der"	"pl"	"nds-de"	"gapen"	kaikki_enwiktionary
+325	3	"der"	"pl"	"gml"	"gāpen"	kaikki_enwiktionary
+326	0	"ellipsis"	"pl"	"zupa grzybowa"	null	kaikki_enwiktionary
+329	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+329	1	"cog"	"en"	"mimeograph"	null	kaikki_enwiktionary
+339	0	"bor+"	"pl"	"de"	"Scheiße"	kaikki_enwiktionary
+339	1	"der"	"pl"	"gmh"	"schīze"	kaikki_enwiktionary
+339	2	"der"	"pl"	"goh"	"*skizzi"	kaikki_enwiktionary
+339	3	"der"	"pl"	"gem-pro"	"*skitiz"	kaikki_enwiktionary
+339	4	"der"	"pl"	"ine-pro"	"*skeyd-"	kaikki_enwiktionary
+347	0	"cal"	"pl"	"ru"	"подря́д"	kaikki_enwiktionary
+348	0	"clipping"	"pl"	"łyżka"	null	kaikki_enwiktionary
+348	1	"af"	"pl"	"-cha"	null	kaikki_enwiktionary
+351	0	"cog"	"ru"	"ра́ком"	null	kaikki_enwiktionary
+351	1	"ncog"	"en"	"crabwise"	null	kaikki_enwiktionary
+358	0	"ellipsis"	"pl"	"linia łamana"	null	kaikki_enwiktionary
+360	0	"lang"	"pl"	"Jacques Barraband"	null	kaikki_enwiktionary
+360	1	"named-after"	"pl"	"Jacques Barraband"	null	kaikki_enwiktionary
+361	0	"bor+"	"pl"	"fr"	"vision"	kaikki_enwiktionary
+361	1	"der"	"pl"	"fro"	"vision"	kaikki_enwiktionary
+361	2	"der"	"pl"	"la"	"vīsiō"	kaikki_enwiktionary
+363	0	"cog"	"en"	"thanks"	null	kaikki_enwiktionary
+363	1	"ncog"	"sk"	"díkes"	null	kaikki_enwiktionary
+365	0	"bf"	"pl"	"Juliusz"	null	kaikki_enwiktionary
+365	1	"af"	"pl"	"-ek"	null	kaikki_enwiktionary
+370	0	"bf"	"pl"	"Julia"	null	kaikki_enwiktionary
+370	1	"af"	"pl"	"-ka"	null	kaikki_enwiktionary
+371	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+422	0	"clipping"	"pl"	"Petronela"	null	kaikki_enwiktionary
+422	1	"af"	"pl"	"-cha"	null	kaikki_enwiktionary
+532	1	"surf"	"pl"	"ustrój"	"-stwo"	kaikki_enwiktionary
+553	0	"af"	"pl"	"śmigać"	"-el"	kaikki_enwiktionary
+554	0	"af"	"pl"	"śmigać"	"-el"	kaikki_enwiktionary
+555	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+624	0	"cog"	"pl"	"świdwa"	null	kaikki_enwiktionary
+624	1	"cog"	"cs"	"svída"	null	kaikki_enwiktionary
+666	0	"bf"	"pl"	"Bogdan"	null	kaikki_enwiktionary
+666	1	"af"	"pl"	"-uś"	null	kaikki_enwiktionary
+667	0	"bf"	"pl"	"Bogumił"	null	kaikki_enwiktionary
+667	1	"af"	"pl"	"-uś"	null	kaikki_enwiktionary
+730	0	"der"	"pl"	"sla-pro"	"*krupa"	kaikki_enwiktionary
+754	0	"cog"	"sla-pro"	"*bǫba"	null	kaikki_enwiktionary
+829	0	"bor+"	"pl"	"de"	"Schleuse"	kaikki_enwiktionary
+829	1	"der"	"pl"	"nl"	"sluis"	kaikki_enwiktionary
+829	2	"der"	"pl"	"dum"	"slūse"	kaikki_enwiktionary
+829	3	"der"	"pl"	"odt"	"slūsa"	kaikki_enwiktionary
+829	4	"der"	"pl"	"fro"	"escluse"	kaikki_enwiktionary
+829	5	"der"	"pl"	"la-lat"	"exclūsa"	kaikki_enwiktionary
+829	6	"der"	"pl"	"la"	"exclūsus"	kaikki_enwiktionary
+832	0	"bor+"	"pl"	"zle"	"-"	kaikki_enwiktionary
+833	0	"bor+"	"pl"	"zle"	"-"	kaikki_enwiktionary
+866	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+866	1	"cog"	"en"	"specification"	null	kaikki_enwiktionary
+866	2	"cog"	"fr"	"spécification"	null	kaikki_enwiktionary
+866	3	"cog"	"de"	"Spezifikation"	null	kaikki_enwiktionary
+866	4	"der"	"pl"	"la-med"	"specificātiō"	kaikki_enwiktionary
+867	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+867	1	"cog"	"en"	"spectrogram"	null	kaikki_enwiktionary
+867	2	"cog"	"ru"	"спектрограмма"	null	kaikki_enwiktionary
+867	3	"surf"	"pl"	"spektro-"	"-gram"	kaikki_enwiktionary
+882	0	"cog"	"pl"	"Chorąży"	null	kaikki_enwiktionary
+915	0	"af"	"pl"	"be:Ігнат"	"-owicz"	kaikki_enwiktionary
+928	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+928	1	"cog"	"en"	"giganto-"	null	kaikki_enwiktionary
+930	0	"unk"	"pl"	null	null	kaikki_enwiktionary
+972	0	"bor+"	"pl"	"yi"	"בוװעל"	kaikki_enwiktionary
+972	1	"der"	"pl"	"de"	"Buvel"	kaikki_enwiktionary
+973	0	"af"	"pl"	"łaska"	"-cha"	kaikki_enwiktionary
+974	0	"bor+"	"pl"	"de"	"Lache"	kaikki_enwiktionary
+974	1	"der"	"pl"	"gmh"	"lache"	kaikki_enwiktionary
+974	2	"der"	"pl"	"goh"	"lacha"	kaikki_enwiktionary
+974	3	"der"	"pl"	"gmw-pro"	"*laku"	kaikki_enwiktionary
+974	4	"der"	"pl"	"gem-pro"	"*lakō"	kaikki_enwiktionary
+987	0	"clipping"	"pl"	"Janina"	null	kaikki_enwiktionary
+987	1	"af"	"pl"	"-ka"	null	kaikki_enwiktionary
+997	0	"cog"	"ru"	"на́ хуй"	null	kaikki_enwiktionary
+997	1	"cog"	"uk"	"на́ хуй"	null	kaikki_enwiktionary
+1013	0	"bor+"	"pl"	"en"	"verdict"	kaikki_enwiktionary
+1013	1	"der"	"pl"	"enm"	"verdit"	kaikki_enwiktionary
+1013	2	"der"	"pl"	"fro"	"verdit"	kaikki_enwiktionary
+1017	0	"af"	"pl"	"źdźbło"	"-ko"	kaikki_enwiktionary
+1018	0	"af"	"pl"	"źdźbło"	"-ko"	kaikki_enwiktionary
+1022	0	"bf"	"pl"	"skuć"	"skuć się"	kaikki_enwiktionary
+1022	1	"af"	"pl"	"-cha"	null	kaikki_enwiktionary
+1036	0	"lbor"	"pl"	"grc"	"ἀπόφθεγμα"	kaikki_enwiktionary
+1038	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1038	1	"cog"	"it"	"lippa"	null	kaikki_enwiktionary
+1038	2	"cog"	"gl"	"lipe"	null	kaikki_enwiktionary
+1038	3	"cog"	"sh"	"klȋs"	null	kaikki_enwiktionary
+1044	0	"univ"	"pl"	"po"	"krótce"	kaikki_enwiktionary
+1056	0	"clipping"	"pl"	"Halina"	null	kaikki_enwiktionary
+1056	1	"af"	"pl"	"-ka"	null	kaikki_enwiktionary
+1065	0	"bor+"	"pl"	"de"	"Kompetenz"	kaikki_enwiktionary
+1065	1	"der"	"pl"	"fr"	"compétence"	kaikki_enwiktionary
+1065	2	"der"	"pl"	"la-lat"	"competentia"	kaikki_enwiktionary
+1068	0	"ncog"	"fr"	"putain de sa mère"	null	kaikki_enwiktionary
+1068	1	"ncog"	"es"	"puta madre"	null	kaikki_enwiktionary
+1075	0	"af"	"pl"	"puchar"	"-ek"	kaikki_enwiktionary
+1075	1	"cog"	"rue"	"погарик"	null	kaikki_enwiktionary
+1075	2	"cog"	"sk"	"pohárik"	null	kaikki_enwiktionary
+1100	0	"bor+"	"pl"	"fr"	"fédération"	kaikki_enwiktionary
+1100	1	"der"	"pl"	"la-lat"	"foederātiō"	kaikki_enwiktionary
+1100	2	"der"	"pl"	"la"	"foederāre"	kaikki_enwiktionary
+1124	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1134	0	"cal"	"pl"	"fr"	"relativement à"	kaikki_enwiktionary
+1145	0	"cog"	"en"	"on the strength of"	null	kaikki_enwiktionary
+1164	0	"af"	"pl"	"nie-"	"chcący"	kaikki_enwiktionary
+1171	0	"partial calque"	"pl"	"it"	"sul serio"	kaikki_enwiktionary
+1181	0	"univ"	"pl"	"na"	"prędce"	kaikki_enwiktionary
+1184	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1206	0	"cog"	"ru"	"на пусто́й желу́док"	null	kaikki_enwiktionary
+1219	0	"univerbation"	"pl"	null	null	kaikki_enwiktionary
+1219	1	"ncog"	"en"	"in a way"	null	kaikki_enwiktionary
+1222	0	"cog"	"fr"	"avoir lieu"	null	kaikki_enwiktionary
+1258	0	"af"	"pl"	"ana-"	"-onim"	kaikki_enwiktionary
+1267	1	"surf"	"pl"	"ko-"	"incydencja"	kaikki_enwiktionary
+1284	1	"surf"	"pl"	"albo"	"-ż"	kaikki_enwiktionary
+1285	1	"surf"	"pl"	"albo"	"-ż"	kaikki_enwiktionary
+1291	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1293	1	"der"	"pl"	"grc"	"ὀξύς"	kaikki_enwiktionary
+1295	0	"bor+"	"pl"	"fr"	"légitimer"	kaikki_enwiktionary
+1295	1	"bor"	"pl"	"de"	"legitimieren"	kaikki_enwiktionary
+1295	2	"af"	"pl"	"-ować"	null	kaikki_enwiktionary
+1295	3	"der"	"pl"	"la-med"	"legitimare"	kaikki_enwiktionary
+1295	4	"der"	"pl"	"la"	"lēgitimus"	kaikki_enwiktionary
+1298	0	"af"	"pl"	"welaryzować"	"-any"	kaikki_enwiktionary
+1298	1	"bor"	"pl"	"la"	"vēlum"	kaikki_enwiktionary
+1298	2	"af"	"pl"	"-yzować"	null	kaikki_enwiktionary
+1318	0	"ellipsis"	"pl"	"burta zawietrzna"	null	kaikki_enwiktionary
+1319	0	"ellipsis"	"pl"	"burta nawietrzna"	null	kaikki_enwiktionary
+1342	0	"af"	"pl"	"pocieszyć"	"-enie"	kaikki_enwiktionary
+1342	1	"cog"	"rue"	"потіщыня"	null	kaikki_enwiktionary
+1342	2	"cog"	"csb"	"pòceszenié"	null	kaikki_enwiktionary
+1342	3	"cog"	"sk"	"potešenie"	null	kaikki_enwiktionary
+1346	0	"bor+"	"pl"	"fr"	"benjoin"	kaikki_enwiktionary
+1346	1	"bor"	"pl"	"it"	"benzoino"	kaikki_enwiktionary
+1346	2	"doublet"	"pl"	"benzoes"	"benzoina"	kaikki_enwiktionary
+1358	0	"univ"	"pl"	"*o ścież"	null	kaikki_enwiktionary
+1358	1	"der"	"pl"	"sla-pro"	"*stežь"	kaikki_enwiktionary
+1364	0	"lbor"	"pl"	"la"	"īnsignium"	kaikki_enwiktionary
+1370	0	"bf"	"pl"	"Genowefa"	null	kaikki_enwiktionary
+1370	1	"af"	"pl"	"-ia"	null	kaikki_enwiktionary
+1379	1	"surf"	"pl"	"abo"	"-ć"	kaikki_enwiktionary
+1380	1	"surf"	"pl"	"ali"	"-ż"	kaikki_enwiktionary
+1385	0	"cog"	"ru"	"иди́ на́ хуй"	null	kaikki_enwiktionary
+1385	1	"cog"	"uk"	"іди́ на́ хуй"	null	kaikki_enwiktionary
+1393	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1394	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1395	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1428	0	"bor+"	"pl"	"en"	"introspection"	kaikki_enwiktionary
+1428	1	"der"	"pl"	"la"	"intrōspiciō"	kaikki_enwiktionary
+1453	0	"bor"	"pl"	"en"	"full"	kaikki_enwiktionary
+1453	1	"af"	"pl"	"na"	"English full"	kaikki_enwiktionary
+1455	0	"cog"	"fr"	"sur toute la ligne"	null	kaikki_enwiktionary
+1471	0	"cog"	"ru"	"смея́ться в кула́к"	null	kaikki_enwiktionary
+1473	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1499	0	"cog"	"de"	"Pi mal Daumen"	null	kaikki_enwiktionary
+1499	1	"m+"	"pl"	"na oko"	null	kaikki_enwiktionary
+1499	2	"cog"	"en"	"to eyeball"	null	kaikki_enwiktionary
+1501	0	"cog"	"uk"	"під дикто́вку"	null	kaikki_enwiktionary
+1502	0	"bor+"	"pl"	"it"	"capisci"	kaikki_enwiktionary
+1511	1	"ncog"	"pl"	"przypał"		kaikki_enwiktionary
+1570	1	"cog"	"csb"	"gloka"		kaikki_enwiktionary
+1572	0	"cog"	"ru"	"по́хуй"	null	kaikki_enwiktionary
+1572	1	"cog"	"uk"	"по́хуй"	null	kaikki_enwiktionary
+1577	1	"cog"	"en"	"insultation"		kaikki_enwiktionary
+1579	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+1579	1	"cog"	"en"	"coproduction"	null	kaikki_enwiktionary
+1579	2	"cog"	"it"	"coproduzione"	null	kaikki_enwiktionary
+1579	3	"cog"	"es"	"coproducción"	null	kaikki_enwiktionary
+1579	4	"surf"	"pl"	"ko-"	"produkcja"	kaikki_enwiktionary
+1582	0	"clipping"	"pl"	"Halżbieta"	null	kaikki_enwiktionary
+1583	0	"cog"	"en"	"wassup"	null	kaikki_enwiktionary
+1590	0	"clipping"	"pl"	"Apolonia"	null	kaikki_enwiktionary
+1590	1	"af"	"pl"	"-cha"	null	kaikki_enwiktionary
+1591	0	"clipping"	"pl"	"Apolonia"	null	kaikki_enwiktionary
+1591	1	"af"	"pl"	"-ka"	null	kaikki_enwiktionary
+1593	0	"clipping"	"pl"	"Teodora"	null	kaikki_enwiktionary
+1593	1	"af"	"pl"	"-cha"	null	kaikki_enwiktionary
+1595	0	"clipping"	"pl"	"Julianna"	null	kaikki_enwiktionary
+1595	1	"af"	"pl"	"-sia"	"-ka"	kaikki_enwiktionary
+1599	0	"af"	"pl"	"-ądź"	null	kaikki_enwiktionary
+1600	0	"af"	"pl"	"ob-"	"świadczyć"	kaikki_enwiktionary
+1601	0	"clipping"	"pl"	"Ruzyna"	null	kaikki_enwiktionary
+1601	1	"af"	"pl"	"-ia"	null	kaikki_enwiktionary
+1605	0	"clipping"	"pl"	"Witek"	null	kaikki_enwiktionary
+1605	1	"af"	"pl"	"-ch-"	"-owa"	kaikki_enwiktionary
+1607	0	"bor+"	"pl"	"de"	"Hampel"	kaikki_enwiktionary
+1614	0	"clipping"	"pl"	"Nikodem"	null	kaikki_enwiktionary
+1618	0	"der"	"pl"	"de"	null	kaikki_enwiktionary
+1619	0	"clipping"	"pl"	"Małgorzata"	null	kaikki_enwiktionary
+1619	1	"af"	"pl"	"-cha"	null	kaikki_enwiktionary
+1621	0	"af"	"pl"	"kucać"	"-yć"	kaikki_enwiktionary
+1622	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1624	1	"cog"	"en"	"socio-"		kaikki_enwiktionary
+1624	2	"cog"	"fr"	"socio-"		kaikki_enwiktionary
+1624	3	"cog"	"it"	"socio-"		kaikki_enwiktionary
+1626	0	"bor+"	"pl"	"de"	"Memel"	kaikki_enwiktionary
+1632	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1632	1	"af"	"pl"	"-ać"	null	kaikki_enwiktionary
+1640	0	"bor+"	"pl"	"yi"	null	kaikki_enwiktionary
+1651	1	"cog"	"szl"	"postrzodek"		kaikki_enwiktionary
+1654	0	"af"	"pl"	"-ować"	null	kaikki_enwiktionary
+1663	1	"dbt"	"pl"	"ględać"	"hlodać"	kaikki_enwiktionary
+1664	0	"clipping"	"pl"	"Jędrzej"	null	kaikki_enwiktionary
+1664	1	"af"	"pl"	"-ś"	null	kaikki_enwiktionary
+1665	0	"deverbal"	"pl"	null	null	kaikki_enwiktionary
+1665	1	"der"	"pl"	"zlw-opl"	"pobłożyć"	kaikki_enwiktionary
+1671	0	"clipping"	"pl"	"Błażej"	null	kaikki_enwiktionary
+1671	1	"af"	"pl"	"-ak"	null	kaikki_enwiktionary
+1695	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1696	0	"af"	"pl"	"od-"	"chrypnąć"	kaikki_enwiktionary
+1711	0	"cog"	"fr"	"quantité négligeable"	"tenir en quantité négligeable"	kaikki_enwiktionary
+1712	0	"dercat"	"pl"	"ine-pro"	null	kaikki_enwiktionary
+1712	1	"inh"	"pl"	"sla-pro"	"*polti"	kaikki_enwiktionary
+1715	0	"bor+"	"pl"	"zle-ort"	"голова"	kaikki_enwiktionary
+1715	1	"dbt"	"pl"	"głowa"	null	kaikki_enwiktionary
+1716	0	"transliteration"	"pl"	"ru"	"Му́соргский"	kaikki_enwiktionary
+1718	0	"bf"	"pl"	"Agnieszka"	null	kaikki_enwiktionary
+1718	1	"af"	"pl"	"-uś"	null	kaikki_enwiktionary
+1722	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+1722	1	"cog"	"en"	"theocentrism"	null	kaikki_enwiktionary
+1722	2	"cog"	"es"	"teocentrismo"	null	kaikki_enwiktionary
+1722	3	"cog"	"de"	"Theozentrismus"	null	kaikki_enwiktionary
+1722	4	"surf"	"pl"	"teo-"	"-centryzm"	kaikki_enwiktionary
+1727	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+1727	1	"cog"	"en"	"delabialization"	null	kaikki_enwiktionary
+1727	2	"cog"	"hu"	"delabializáció"	null	kaikki_enwiktionary
+1727	3	"cog"	"sv"	"delabialisering"	null	kaikki_enwiktionary
+1727	4	"surf"	"pl"	"de-"	"labializacja"	kaikki_enwiktionary
+1736	0	"onom"	"pl"	null	null	kaikki_enwiktionary
+1743	0	"intnat"	"pl"	null	null	kaikki_enwiktionary
+1743	1	"der"	"pl"	"grc"	"καταληπτικός"	kaikki_enwiktionary
+1748	0	"clip"	"pl"	"laska"	null	kaikki_enwiktionary
+1748	1	"af"	"pl"	"-encja"	null	kaikki_enwiktionary
+1754	0	"cog"	"pl"	"przeszło"	null	kaikki_enwiktionary
+1770	0	"af"	"pl"	"-ać"	null	kaikki_enwiktionary
+1771	0	"clip"	"pl"	"Anastazja"	null	kaikki_enwiktionary
+1771	1	"af"	"pl"	"-ka"	null	kaikki_enwiktionary
+1782	0	"orthography"	"w"	null	null	kaikki_enwiktionary
