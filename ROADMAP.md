@@ -8,8 +8,8 @@ Stan na 2026-12-17. Przegląd kodu i jego otwarte punkty są w
 
 ### Źródła zebrane, a jeszcze niewykorzystane
 
-Pipeline czyta MorphyNet, UniSegments, SGJP, PoliMorf, NKJP1M, Polish WFN,
-KORBA oraz listy prefiksów i sufiksów z Wikisłowników. Nie czyta jeszcze:
+Pipeline czyta MorphyNet, UniSegments, SGJP, PoliMorf, NKJP1M, Polish WFN
+oraz listy prefiksów i sufiksów z Wikisłowników. Nie czyta jeszcze:
 
 - `lexical/`: `plwiktionary`, `kaikki_plwiktionary`, `kaikki_enwiktionary`,
   `ccpl`, `ojikm_slownik`; źródła wyłączone z linii głównej (branche

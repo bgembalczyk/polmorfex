@@ -12,5 +12,3 @@ BASE_COLUMNS = (
     "source_row",
     "source_field",
 )
-KORBA_MORPHOLOGY = "ann_morphosyntax"
-KORBA_SEGMENTATION = "ann_segmentation"

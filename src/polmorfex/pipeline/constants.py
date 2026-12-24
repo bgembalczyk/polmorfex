@@ -63,7 +63,7 @@ LEMMA_POS_FLAGS: tuple[tuple[InflectionMeta, str], ...] = (
 )
 
 
-NON_DICT_SOURCES = SourceFlag.NKJP1M | SourceFlag.KORBA
+NON_DICT_SOURCES = SourceFlag.NKJP1M
 
 # Stage 00b: the source tables are exported as TSV files
 # with this suffix.

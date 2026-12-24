@@ -56,12 +56,6 @@ SPECS_BY_ID: SourceRegistry[SourceSpec] = SourceRegistry(
             Capability.DERIVATIONS,
             Capability.RELATIONS,
         ),
-        "korba": SourceSpec.of(
-            "korba",
-            Capability.LEMMAS,
-            Capability.INFLECTIONS,
-            Capability.RELATIONS,
-        ),
     },
 )
 SOURCES = SPECS_BY_ID.values()

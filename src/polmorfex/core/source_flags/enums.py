@@ -16,7 +16,6 @@ class SourceFlag(IntEnum):
     POLIMORF = 1 << 3
     NKJP1M = 1 << 4
     POLISH_WFN = 1 << 5
-    KORBA = 1 << 6
 
     @property
     def source_id(self) -> str:

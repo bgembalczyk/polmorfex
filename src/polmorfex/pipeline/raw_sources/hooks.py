@@ -21,8 +21,6 @@ type FileExporter = Callable[[Tables, Path], None]
 class XmlArchiveRules:
     """How the XML documents of an archive become ``records``."""
 
-    # The layer is the member name (KORBA) instead of ``ccl``.
-    layer_from_name: bool = False
     # A document without sentences still gives one row of its root.
     root_row_when_empty: bool = False
 
