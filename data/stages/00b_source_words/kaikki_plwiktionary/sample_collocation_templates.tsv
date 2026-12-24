@@ -1,0 +1,569 @@
+template_id	template	sources
+2	"brat / kuzyn / wujek / dziadek {}"	kaikki_plwiktionary
+3	"mężczyzna imieniem (o imieniu) {}"	kaikki_plwiktionary
+5	"dać na imię / nadać imię / ochrzcić imieniem {}"	kaikki_plwiktionary
+6	"otrzymać / dostać / przybrać imię {}"	kaikki_plwiktionary
+8	"święty / błogosławiony {}"	kaikki_plwiktionary
+11	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do {}"	kaikki_plwiktionary
+12	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z {}"	kaikki_plwiktionary
+13	"być / stać się mieszkańcem / mieszkanką {}"	kaikki_plwiktionary
+18	"kolor {}"	kaikki_plwiktionary
+20	"pigmentacja {}"	kaikki_plwiktionary
+21	"mieć / przybierać / przybrać kolor pomarańczowy (barwę pomarańczową)"	kaikki_plwiktionary
+22	"zmienić / zmieniać kolor na {}"	kaikki_plwiktionary
+25	"{} farba"	kaikki_plwiktionary
+26	"{} lakier / barwnik / pigment / odcień"	kaikki_plwiktionary
+27	"{} światło"	kaikki_plwiktionary
+28	"mieć / przybierać / przybrać kolor żółty (barwę żółtą)"	kaikki_plwiktionary
+29	"odznaczać się kolorem żółtym (barwą żółtą)"	kaikki_plwiktionary
+35	"pływać / płynąć {}"	kaikki_plwiktionary
+39	"mieszkaniec / mieszkanka Dublinu/Dublina"	kaikki_plwiktionary
+41	"przeprowadzać się / przeprowadzić się do Dublinu/Dublina"	kaikki_plwiktionary
+44	"kobieta imieniem (o imieniu) {}"	kaikki_plwiktionary
+45	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się ze {}"	kaikki_plwiktionary
+48	"na prawym / na lewym brzegu / u źródeł / u ujścia {}"	kaikki_plwiktionary
+52	"leczenie / terapia / kuracja {}"	kaikki_plwiktionary
+57	"reakcja / uczulenie / alergia / tolerancja na {}"	kaikki_plwiktionary
+59	"{} Laplace'a"	kaikki_plwiktionary
+60	"{} Z"	kaikki_plwiktionary
+61	"{} Hilberta"	kaikki_plwiktionary
+62	"{} Radona"	kaikki_plwiktionary
+63	"dzień imienin / imieniny Achima"	kaikki_plwiktionary
+64	"święta / błogosławiona {}"	kaikki_plwiktionary
+65	"mieć / przybierać / przybrać kolor fioletowy (barwę fioletową)"	kaikki_plwiktionary
+66	"odznaczać się kolorem fioletowym (barwą fioletową)"	kaikki_plwiktionary
+67	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na fioletowo)"	kaikki_plwiktionary
+68	"mieć / przybierać / przybrać kolor błękitny (barwę błękitną)"	kaikki_plwiktionary
+69	"odznaczać się kolorem błękitnym (barwą błękitną)"	kaikki_plwiktionary
+74	"dzień imienin / imieniny Fausta"	kaikki_plwiktionary
+81	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Skopju/Skopje"	kaikki_plwiktionary
+83	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Skopja/Skopje"	kaikki_plwiktionary
+85	"mieszkaniec / mieszkanka Skopja/Skopje"	kaikki_plwiktionary
+86	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Skopju/Skopje"	kaikki_plwiktionary
+87	"pochodzić z Skopja/Skopje"	kaikki_plwiktionary
+89	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Ułan Bator/Ułan Batorze"	kaikki_plwiktionary
+90	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Ułan Bator/Ułan Batoru"	kaikki_plwiktionary
+93	"mieszkaniec / mieszkanka Ułan Bator/Ułan Batoru"	kaikki_plwiktionary
+94	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Ułan Bator/Ułan Batorze"	kaikki_plwiktionary
+96	"przeprowadzać się / przeprowadzić się do Ułan Bator/Ułan Batoru"	kaikki_plwiktionary
+98	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Asunción/Asunciónu"	kaikki_plwiktionary
+101	"mieszkaniec / mieszkanka Asunción/Asunciónu"	kaikki_plwiktionary
+102	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Asunción/Asunciónie"	kaikki_plwiktionary
+103	"pochodzić z Asunción/Asunciónu"	kaikki_plwiktionary
+105	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się we {}"	kaikki_plwiktionary
+106	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba we {}"	kaikki_plwiktionary
+108	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Caracas/Caracasu"	kaikki_plwiktionary
+109	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Caracas/Caracasu"	kaikki_plwiktionary
+110	"być / stać się mieszkańcem / mieszkanką Caracas/Caracasu"	kaikki_plwiktionary
+111	"mieszkaniec / mieszkanka Caracas/Caracasu"	kaikki_plwiktionary
+117	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Lusaki"	kaikki_plwiktionary
+118	"być / stać się mieszkańcem / mieszkanką Lusaki"	kaikki_plwiktionary
+120	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Luscze"	kaikki_plwiktionary
+121	"pochodzić z Lusaki"	kaikki_plwiktionary
+122	"przeprowadzać się / przeprowadzić się do Lusaki"	kaikki_plwiktionary
+124	"dzień imienin / imieniny Cypriana"	kaikki_plwiktionary
+126	"dzień imienin / imieniny Cyrusa"	kaikki_plwiktionary
+128	"dzień imienin / imieniny Leonida"	kaikki_plwiktionary
+129	"dzień imienin / imieniny Longina"	kaikki_plwiktionary
+130	"na Longina (o dniu)"	kaikki_plwiktionary
+134	"na Makarego (o dniu)"	kaikki_plwiktionary
+137	"dzień imienin / imieniny Oliwera"	kaikki_plwiktionary
+138	"dzień imienin / imieniny Onufrego"	kaikki_plwiktionary
+139	"dzień imienin / imieniny Oswalda"	kaikki_plwiktionary
+141	"dzień imienin / imieniny Protazego"	kaikki_plwiktionary
+143	"dzień imienin / imieniny Symeona"	kaikki_plwiktionary
+144	"dzień imienin / imieniny Szczęsnego"	kaikki_plwiktionary
+145	"na Szczęsnego (o dniu)"	kaikki_plwiktionary
+147	"dzień imienin / imieniny Wirgiliusza"	kaikki_plwiktionary
+149	"dzień imienin / imieniny Wolfganga"	kaikki_plwiktionary
+152	"dzień imienin / imieniny Enocha"	kaikki_plwiktionary
+156	"dzień imienin / imieniny Gerarda"	kaikki_plwiktionary
+157	"dzień imienin / imieniny Haralda"	kaikki_plwiktionary
+158	"dzień imienin / imieniny Hermana"	kaikki_plwiktionary
+159	"dzień imienin / imieniny Herona"	kaikki_plwiktionary
+163	"dzień imienin / imieniny Jeremiego"	kaikki_plwiktionary
+164	"dzień imienin / imieniny Racheli"	kaikki_plwiktionary
+170	"dzień imienin / imieniny Witolda"	kaikki_plwiktionary
+171	"stosowanie / dawkowanie nystatyny"	kaikki_plwiktionary
+172	"zalecać / zalecić / podawać / podać / dawkować / przedawkować / stosować / zastosować / przyjmować / przyjąć / zażywać / zażyć nystatynę"	kaikki_plwiktionary
+173	"dawka nystatyny"	kaikki_plwiktionary
+176	"recepta na nystatynę"	kaikki_plwiktionary
+177	"przeciwwskazania do stosowania nystatyny"	kaikki_plwiktionary
+178	"interakcja z nystatyną"	kaikki_plwiktionary
+180	"skuteczność / działanie nystatyny"	kaikki_plwiktionary
+181	"stosowanie / dawkowanie paracetamolu"	kaikki_plwiktionary
+186	"skuteczność / działanie paracetamolu"	kaikki_plwiktionary
+188	"{} królewski"	kaikki_plwiktionary
+189	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się we Frampolu"	kaikki_plwiktionary
+192	"być / stać się mieszkańcem / mieszkanką Frampola"	kaikki_plwiktionary
+193	"mieszkaniec / mieszkanka Frampola"	kaikki_plwiktionary
+195	"pochodzić z Frampola"	kaikki_plwiktionary
+197	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w bodzentynianka"	kaikki_plwiktionary
+199	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Brzeskaa"	kaikki_plwiktionary
+202	"mieszkaniec / mieszkanka Brzeskaa"	kaikki_plwiktionary
+204	"przeprowadzać się / przeprowadzić się do Brzeskaa"	kaikki_plwiktionary
+205	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Żyradowie"	kaikki_plwiktionary
+206	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Żyradowa"	kaikki_plwiktionary
+208	"być / stać się mieszkańcem / mieszkanką Żyradowa"	kaikki_plwiktionary
+209	"mieszkaniec / mieszkanka Żyradowa"	kaikki_plwiktionary
+211	"pochodzić z Żyradowa"	kaikki_plwiktionary
+212	"przeprowadzać się / przeprowadzić się do Żyradowa"	kaikki_plwiktionary
+214	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Czerwionki-Leszczyn"	kaikki_plwiktionary
+221	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Kostrzyniu nad Odrą"	kaikki_plwiktionary
+222	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Kostrzyniu nad Odrą"	kaikki_plwiktionary
+223	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Kowalu"	kaikki_plwiktionary
+224	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Kowala"	kaikki_plwiktionary
+226	"być / stać się mieszkańcem / mieszkanką Kowala"	kaikki_plwiktionary
+227	"mieszkaniec / mieszkanka Kowala"	kaikki_plwiktionary
+231	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Gorzowie Śląskim"	kaikki_plwiktionary
+238	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Grodzisku Wielkopolskim"	kaikki_plwiktionary
+242	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Tarnobrzega/Tarnobrzegu"	kaikki_plwiktionary
+246	"pochodzić z Tarnobrzega/Tarnobrzegu"	kaikki_plwiktionary
+248	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Fredropolu"	kaikki_plwiktionary
+250	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Fredropola"	kaikki_plwiktionary
+252	"mieszkaniec / mieszkanka Fredropola"	kaikki_plwiktionary
+253	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Fredropolu"	kaikki_plwiktionary
+257	"mieć / przybierać / przybrać kolor oliwkowy (barwę oliwkową)"	kaikki_plwiktionary
+258	"odznaczać się kolorem oliwkowym (barwą oliwkową)"	kaikki_plwiktionary
+259	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na oliwkowo)"	kaikki_plwiktionary
+260	"dzień imienin / imieniny Katarzyny"	kaikki_plwiktionary
+263	"odznaczać się kolorem ametystowym (barwą ametystową)"	kaikki_plwiktionary
+264	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na ametystowo)"	kaikki_plwiktionary
+265	"mieć / przybierać / przybrać kolor amarantowy (barwę amarantową)"	kaikki_plwiktionary
+268	"mieć / przybierać / przybrać kolor buraczkowy (barwę buraczkową)"	kaikki_plwiktionary
+270	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na buraczkowo)"	kaikki_plwiktionary
+272	"dawka allopurinolu"	kaikki_plwiktionary
+273	"leczenie / terapia / kuracja allopurinolem"	kaikki_plwiktionary
+275	"interakcja z allopurinolem"	kaikki_plwiktionary
+276	"skuteczność / działanie allopurinolu"	kaikki_plwiktionary
+278	"odznaczać się kolorem granatowym (barwą granatową)"	kaikki_plwiktionary
+280	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Tel Awiw-Jafie"	kaikki_plwiktionary
+282	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Tel Awiw-Jafy"	kaikki_plwiktionary
+284	"mieszkaniec / mieszkanka Tel Awiw-Jafy"	kaikki_plwiktionary
+286	"pochodzić z Tel Awiw-Jafy"	kaikki_plwiktionary
+288	"dzień imienin / imieniny Parsifala"	kaikki_plwiktionary
+291	"dzień imienin / imieniny Apolinarego"	kaikki_plwiktionary
+292	"dzień imienin / imieniny Apoloniusza"	kaikki_plwiktionary
+293	"dzień imienin / imieniny Argymira"	kaikki_plwiktionary
+294	"stosowanie / dawkowanie fluoksetyny"	kaikki_plwiktionary
+295	"zalecać / zalecić / podawać / podać / dawkować / przedawkować / stosować / zastosować / przyjmować / przyjąć / zażywać / zażyć fluoksetynę"	kaikki_plwiktionary
+298	"przepisywać / przepisać / zalecać / zalecić / zaordynować fluoksetynę"	kaikki_plwiktionary
+305	"dawka furosemidu"	kaikki_plwiktionary
+308	"interakcja z furosemidem"	kaikki_plwiktionary
+309	"skuteczność / działanie furosemidu"	kaikki_plwiktionary
+311	"odznaczać się kolorem pomidorowym (barwą pomidorową)"	kaikki_plwiktionary
+312	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na pomidorowo)"	kaikki_plwiktionary
+314	"mieć / przybierać / przybrać kolor żółtawobiały (barwę żółtawobiałą)"	kaikki_plwiktionary
+320	"leczenie / terapia / kuracja digoksyną"	kaikki_plwiktionary
+321	"przepisywać / przepisać / zalecać / zalecić / zaordynować digoksynę"	kaikki_plwiktionary
+324	"interakcja z digoksyną"	kaikki_plwiktionary
+326	"skuteczność / działanie digoksyny"	kaikki_plwiktionary
+327	"stosowanie / dawkowanie amlodypiny"	kaikki_plwiktionary
+328	"zalecać / zalecić / podawać / podać / dawkować / przedawkować / stosować / zastosować / przyjmować / przyjąć / zażywać / zażyć amlodypinę"	kaikki_plwiktionary
+331	"przepisywać / przepisać / zalecać / zalecić / zaordynować amlodypinę"	kaikki_plwiktionary
+332	"recepta na amlodypinę"	kaikki_plwiktionary
+334	"interakcja z amlodypiną"	kaikki_plwiktionary
+336	"skuteczność / działanie amlodypiny"	kaikki_plwiktionary
+337	"mieć / przybierać / przybrać kolor brązowawy (barwę brązowawą)"	kaikki_plwiktionary
+338	"odznaczać się kolorem brązowawym (barwą brązowawą)"	kaikki_plwiktionary
+341	"odznaczać się kolorem białawym (barwą białawą)"	kaikki_plwiktionary
+344	"odznaczać się kolorem niebieskawym (barwą niebieskawą)"	kaikki_plwiktionary
+346	"mieć / przybierać / przybrać kolor fioletowawy (barwę fioletowawą)"	kaikki_plwiktionary
+347	"odznaczać się kolorem fioletowawym (barwą fioletowawą)"	kaikki_plwiktionary
+349	"mieć / przybierać / przybrać kolor czerwonawy (barwę czerwonawą)"	kaikki_plwiktionary
+356	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na zielonkawo)"	kaikki_plwiktionary
+357	"mieć / przybierać / przybrać kolor jasnobeżowy (barwę jasnobeżową)"	kaikki_plwiktionary
+358	"odznaczać się kolorem jasnobeżowym (barwą jasnobeżową)"	kaikki_plwiktionary
+359	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na jasnobeżowo)"	kaikki_plwiktionary
+361	"odznaczać się kolorem jasnoczerwonym (barwą jasnoczerwoną)"	kaikki_plwiktionary
+365	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na jasnofioletowo)"	kaikki_plwiktionary
+366	"mieć / przybierać / przybrać kolor jasnoróżowy (barwę jasnoróżową)"	kaikki_plwiktionary
+368	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na jasnoróżowo)"	kaikki_plwiktionary
+374	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na ciemnowiśniowo)"	kaikki_plwiktionary
+375	"mieć / przybierać / przybrać kolor ciemnoczerwony (barwę ciemnoczerwoną)"	kaikki_plwiktionary
+377	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na ciemnoczerwono)"	kaikki_plwiktionary
+379	"odznaczać się kolorem ciemnofioletowym (barwą ciemnofioletową)"	kaikki_plwiktionary
+381	"mieć / przybierać / przybrać kolor ciemnoniebieski (barwę ciemnoniebieską)"	kaikki_plwiktionary
+383	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na ciemnoniebiesko)"	kaikki_plwiktionary
+385	"odznaczać się kolorem ciemnoróżowym (barwą ciemnoróżową)"	kaikki_plwiktionary
+386	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na ciemnoróżowo)"	kaikki_plwiktionary
+387	"mieć / przybierać / przybrać kolor migdałowy (barwę migdałową)"	kaikki_plwiktionary
+389	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na migdałowo)"	kaikki_plwiktionary
+392	"odznaczać się kolorem mlecznobiałym (barwą mlecznobiałą)"	kaikki_plwiktionary
+393	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na mlecznobiało)"	kaikki_plwiktionary
+395	"zalecać / zalecić / podawać / podać / dawkować / przedawkować / stosować / zastosować / przyjmować / przyjąć / zażywać / zażyć kabergolinę"	kaikki_plwiktionary
+397	"leczenie / terapia / kuracja kabergoliną"	kaikki_plwiktionary
+402	"reakcja / uczulenie / alergia / tolerancja na kabergolinę"	kaikki_plwiktionary
+403	"skuteczność / działanie kabergoliny"	kaikki_plwiktionary
+404	"mieć / przybierać / przybrać kolor bordowy (barwę bordową)"	kaikki_plwiktionary
+405	"odznaczać się kolorem bordowym (barwą bordową)"	kaikki_plwiktionary
+406	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na bordowo)"	kaikki_plwiktionary
+408	"mieć / przybierać / przybrać kolor liliowy (barwę liliową)"	kaikki_plwiktionary
+409	"odznaczać się kolorem liliowym (barwą liliową)"	kaikki_plwiktionary
+412	"odznaczać się kolorem śnieżnobiałym (barwą śnieżnobiałą)"	kaikki_plwiktionary
+413	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na śnieżnobiało)"	kaikki_plwiktionary
+418	"przepisywać / przepisać / zalecać / zalecić / zaordynować famotydynę"	kaikki_plwiktionary
+420	"przeciwwskazania do stosowania famotydyny"	kaikki_plwiktionary
+421	"interakcja z famotydyną"	kaikki_plwiktionary
+422	"reakcja / uczulenie / alergia / tolerancja na famotydynę"	kaikki_plwiktionary
+426	"leczenie / terapia / kuracja abcyksymabem"	kaikki_plwiktionary
+427	"przeciwwskazania do stosowania abcyksymabu"	kaikki_plwiktionary
+432	"leczenie / terapia / kuracja tramadolem"	kaikki_plwiktionary
+435	"skuteczność / działanie tramadolu"	kaikki_plwiktionary
+438	"stosowanie / dawkowanie dihydralazyny"	kaikki_plwiktionary
+439	"zalecać / zalecić / podawać / podać / dawkować / przedawkować / stosować / zastosować / przyjmować / przyjąć / zażywać / zażyć dihydralazynę"	kaikki_plwiktionary
+440	"dawka dihydralazyny"	kaikki_plwiktionary
+441	"leczenie / terapia / kuracja dihydralazyną"	kaikki_plwiktionary
+442	"przepisywać / przepisać / zalecać / zalecić / zaordynować dihydralazynę"	kaikki_plwiktionary
+444	"przeciwwskazania do stosowania dihydralazyny"	kaikki_plwiktionary
+445	"interakcja z dihydralazyną"	kaikki_plwiktionary
+446	"reakcja / uczulenie / alergia / tolerancja na dihydralazynę"	kaikki_plwiktionary
+447	"skuteczność / działanie dihydralazyny"	kaikki_plwiktionary
+449	"dawka ekonazolu"	kaikki_plwiktionary
+450	"leczenie / terapia / kuracja ekonazolem"	kaikki_plwiktionary
+452	"interakcja z ekonazolem"	kaikki_plwiktionary
+454	"hymenofor {}"	kaikki_plwiktionary
+455	"jeż {}"	kaikki_plwiktionary
+456	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Żylinie"	kaikki_plwiktionary
+457	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Żyliny"	kaikki_plwiktionary
+458	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Żyliny"	kaikki_plwiktionary
+460	"mieszkaniec / mieszkanka Żyliny"	kaikki_plwiktionary
+461	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Żylinie"	kaikki_plwiktionary
+466	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na niebieskozielono)"	kaikki_plwiktionary
+469	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na niebieskawozielono)"	kaikki_plwiktionary
+471	"odznaczać się kolorem zielononiebieskim (barwą zielononiebieską)"	kaikki_plwiktionary
+472	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na zielononiebiesko)"	kaikki_plwiktionary
+473	"mieć / przybierać / przybrać kolor zielonkawobiały (barwę zielonkawobiałą)"	kaikki_plwiktionary
+474	"odznaczać się kolorem zielonkawobiałym (barwą zielonkawobiałą)"	kaikki_plwiktionary
+475	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na zielonkawobiało)"	kaikki_plwiktionary
+477	"odznaczać się kolorem niebieskoszarym (barwą niebieskoszarą)"	kaikki_plwiktionary
+480	"odznaczać się kolorem niebieskofioletowym (barwą niebieskofioletową)"	kaikki_plwiktionary
+481	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na niebieskofioletowo)"	kaikki_plwiktionary
+483	"odznaczać się kolorem beżowobrązowym (barwą beżowobrązową)"	kaikki_plwiktionary
+484	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na beżowobrązowo)"	kaikki_plwiktionary
+486	"odznaczać się kolorem białobrązowym (barwą białobrązową)"	kaikki_plwiktionary
+487	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na białobrązowo)"	kaikki_plwiktionary
+489	"odznaczać się kolorem jaskraworóżowym (barwą jaskraworóżową)"	kaikki_plwiktionary
+493	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na jaskrawoczerwono)"	kaikki_plwiktionary
+495	"odznaczać się kolorem jaskrawobiałym (barwą jaskrawobiałą)"	kaikki_plwiktionary
+496	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na jaskrawobiało)"	kaikki_plwiktionary
+499	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na błękitnobiało)"	kaikki_plwiktionary
+501	"odznaczać się kolorem brązowożółtym (barwą brązowożółtą)"	kaikki_plwiktionary
+502	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na brązowożółto)"	kaikki_plwiktionary
+505	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na brunatnoczarno)"	kaikki_plwiktionary
+508	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na brunatnoczerwono)"	kaikki_plwiktionary
+514	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na ceglastoczerwono)"	kaikki_plwiktionary
+516	"odznaczać się kolorem ceglastoróżowym (barwą ceglastoróżową)"	kaikki_plwiktionary
+518	"mieć / przybierać / przybrać kolor granatowoczarny (barwę granatowoczarną)"	kaikki_plwiktionary
+522	"odznaczać się kolorem granatowoniebieskim (barwą granatowoniebieską)"	kaikki_plwiktionary
+523	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na granatowoniebiesko)"	kaikki_plwiktionary
+524	"mieć / przybierać / przybrać kolor granatowoszary (barwę granatowoszarą)"	kaikki_plwiktionary
+526	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na granatowoszaro)"	kaikki_plwiktionary
+527	"mieć / przybierać / przybrać kolor granatowozielony (barwę granatowozieloną)"	kaikki_plwiktionary
+533	"być / stać się mieszkańcem / mieszkanką Houstonu/Houston"	kaikki_plwiktionary
+534	"mieszkaniec / mieszkanka Houstonu/Houston"	kaikki_plwiktionary
+535	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Houstonie/Houston"	kaikki_plwiktionary
+536	"pochodzić z Houstonu/Houston"	kaikki_plwiktionary
+537	"przeprowadzać się / przeprowadzić się do Houstonu/Houston"	kaikki_plwiktionary
+541	"mieć / przybierać / przybrać kolor liliowoczerwony (barwę liliowoczerwoną)"	kaikki_plwiktionary
+543	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na liliowoczerwono)"	kaikki_plwiktionary
+544	"mieć / przybierać / przybrać kolor liliowoniebieski (barwę liliowoniebieską)"	kaikki_plwiktionary
+546	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na liliowoniebiesko)"	kaikki_plwiktionary
+550	"mieć / przybierać / przybrać kolor kasztanowatoczerwony (barwę kasztanowatoczerwoną)"	kaikki_plwiktionary
+551	"odznaczać się kolorem kasztanowatoczerwonym (barwą kasztanowatoczerwoną)"	kaikki_plwiktionary
+552	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na kasztanowatoczerwono)"	kaikki_plwiktionary
+554	"dawka etamsylatu"	kaikki_plwiktionary
+555	"leczenie / terapia / kuracja etamsylatem"	kaikki_plwiktionary
+557	"interakcja z etamsylatem"	kaikki_plwiktionary
+559	"stosowanie / dawkowanie sildenafilu"	kaikki_plwiktionary
+560	"dawka sildenafilu"	kaikki_plwiktionary
+561	"leczenie / terapia / kuracja sildenafilem"	kaikki_plwiktionary
+564	"skuteczność / działanie sildenafilu"	kaikki_plwiktionary
+567	"przywoływać / przywołać {}"	kaikki_plwiktionary
+570	"stosowanie / dawkowanie nicergoliny"	kaikki_plwiktionary
+571	"zalecać / zalecić / podawać / podać / dawkować / przedawkować / stosować / zastosować / przyjmować / przyjąć / zażywać / zażyć nicergolinę"	kaikki_plwiktionary
+577	"interakcja z nicergoliną"	kaikki_plwiktionary
+578	"reakcja / uczulenie / alergia / tolerancja na nicergolinę"	kaikki_plwiktionary
+580	"mieć / przybierać / przybrać kolor jasnobiały (barwę jasnobiałą)"	kaikki_plwiktionary
+582	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na jasnobiało)"	kaikki_plwiktionary
+583	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Symferopolu"	kaikki_plwiktionary
+586	"być / stać się mieszkańcem / mieszkanką Symferopola"	kaikki_plwiktionary
+588	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Symferopolu"	kaikki_plwiktionary
+589	"pochodzić z Symferopola"	kaikki_plwiktionary
+593	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na oberżynowo)"	kaikki_plwiktionary
+596	"odznaczać się kolorem karminowym (barwą karminową)"	kaikki_plwiktionary
+599	"dzień imienin / imieniny Baldwina"	kaikki_plwiktionary
+603	"być / stać się mieszkańcem / mieszkanką {}(u)"	kaikki_plwiktionary
+604	"mieszkaniec / mieszkanka {}(u)"	kaikki_plwiktionary
+606	"pochodzić z {}(u)"	kaikki_plwiktionary
+607	"przeprowadzać się / przeprowadzić się do {}(u)"	kaikki_plwiktionary
+611	"dawka kodeiny"	kaikki_plwiktionary
+612	"leczenie / terapia / kuracja kodeiną"	kaikki_plwiktionary
+615	"przeciwwskazania do stosowania kodeiny"	kaikki_plwiktionary
+617	"reakcja / uczulenie / alergia / tolerancja na kodeinę"	kaikki_plwiktionary
+619	"dzień imienin / imieniny Izaka"	kaikki_plwiktionary
+620	"na Izaka (o dniu)"	kaikki_plwiktionary
+623	"niedobór hemoglobiny"	kaikki_plwiktionary
+626	"tetramer hemoglobiny"	kaikki_plwiktionary
+627	"Edison / Gutenberg {}"	kaikki_plwiktionary
+628	"{} sposób na coś"	kaikki_plwiktionary
+629	"mieć / przybierać / przybrać kolor rubinowy (barwę rubinową)"	kaikki_plwiktionary
+634	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Ułan-Ude"	kaikki_plwiktionary
+635	"być / stać się mieszkańcem / mieszkanką Ułan-Ude"	kaikki_plwiktionary
+636	"mieszkaniec / mieszkanka Ułan-Ude"	kaikki_plwiktionary
+637	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Ułan-Ude"	kaikki_plwiktionary
+638	"pochodzić z Ułan-Ude"	kaikki_plwiktionary
+639	"przeprowadzać się / przeprowadzić się do Ułan-Ude"	kaikki_plwiktionary
+643	"źródło / bieg / koryto / (prawy / lewy) dopływ / ramię / dorzecze / dolina / wody / nurt / płycizna / zakręt / zakole / brzeg / dno / odnoga / ujście / głębokość / szerokość Orontersu"	kaikki_plwiktionary
+644	"na prawym / na lewym brzegu / u źródeł / u ujścia Orontersu"	kaikki_plwiktionary
+650	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na bladozielono)"	kaikki_plwiktionary
+651	"mieć / przybierać / przybrać kolor brudnobiały (barwę brudnobiałą)"	kaikki_plwiktionary
+654	"mieć / przybierać / przybrać kolor kredowobiały (barwę kredowobiałą)"	kaikki_plwiktionary
+655	"odznaczać się kolorem kredowobiałym (barwą kredowobiałą)"	kaikki_plwiktionary
+656	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na kredowobiało)"	kaikki_plwiktionary
+657	"mieć / przybierać / przybrać kolor różowofioletowy (barwę różowofioletową)"	kaikki_plwiktionary
+659	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na różowofioletowo)"	kaikki_plwiktionary
+661	"odznaczać się kolorem bladoróżowym (barwą bladoróżową)"	kaikki_plwiktionary
+664	"odznaczać się kolorem cyklamenowym (barwą cyklamenową)"	kaikki_plwiktionary
+665	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na cyklamenowo)"	kaikki_plwiktionary
+668	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na ognistorudo)"	kaikki_plwiktionary
+669	"mieć / przybierać / przybrać kolor brudnożółty (barwę brudnożółtą)"	kaikki_plwiktionary
+670	"odznaczać się kolorem brudnożółtym (barwą brudnożółtą)"	kaikki_plwiktionary
+673	"odznaczać się kolorem złotordzawym (barwą złotordzawą)"	kaikki_plwiktionary
+674	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na złotordzawo)"	kaikki_plwiktionary
+675	"mieć / przybierać / przybrać kolor bladoczerwony (barwę bladoczerwoną)"	kaikki_plwiktionary
+676	"odznaczać się kolorem bladoczerwonym (barwą bladoczerwoną)"	kaikki_plwiktionary
+677	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na bladoczerwono)"	kaikki_plwiktionary
+678	"mieć / przybierać / przybrać kolor bladolawendowy (barwę bladolawendową)"	kaikki_plwiktionary
+679	"odznaczać się kolorem bladolawendowym (barwą bladolawendową)"	kaikki_plwiktionary
+680	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na bladolawendowo)"	kaikki_plwiktionary
+682	"odznaczać się kolorem zielonobiałym (barwą zielonobiałą)"	kaikki_plwiktionary
+684	"mieć / przybierać / przybrać kolor bladofioletowy (barwę bladofioletową)"	kaikki_plwiktionary
+694	"odznaczać się kolorem stalowoniebieskim (barwą stalowoniebieską)"	kaikki_plwiktionary
+695	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na stalowoniebiesko)"	kaikki_plwiktionary
+696	"mieć / przybierać / przybrać kolor zgniłozielony (barwę zgniłozieloną)"	kaikki_plwiktionary
+697	"odznaczać się kolorem zgniłozielonym (barwą zgniłozieloną)"	kaikki_plwiktionary
+702	"mieć / przybierać / przybrać kolor bladożółty (barwę bladożółtą)"	kaikki_plwiktionary
+703	"odznaczać się kolorem bladożółtym (barwą bladożółtą)"	kaikki_plwiktionary
+704	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na bladożółto)"	kaikki_plwiktionary
+705	"mieć / przybierać / przybrać kolor szmaragdowozielony (barwę szmaragdowozieloną)"	kaikki_plwiktionary
+707	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na szmaragdowozielono)"	kaikki_plwiktionary
+708	"mieć / przybierać / przybrać kolor rudobrunatny (barwę rudobrunatną)"	kaikki_plwiktionary
+709	"odznaczać się kolorem rudobrunatnym (barwą rudobrunatną)"	kaikki_plwiktionary
+715	"odznaczać się kolorem szaroczarnym (barwą szaroczarną)"	kaikki_plwiktionary
+716	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na szaroczarno)"	kaikki_plwiktionary
+717	"mieć / przybierać / przybrać kolor srebrnoszary (barwę srebrnoszarą)"	kaikki_plwiktionary
+718	"odznaczać się kolorem srebrnoszarym (barwą srebrnoszarą)"	kaikki_plwiktionary
+719	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na srebrnoszaro)"	kaikki_plwiktionary
+720	"mieć / przybierać / przybrać kolor brunatnozielony (barwę brunatnozieloną)"	kaikki_plwiktionary
+721	"odznaczać się kolorem brunatnozielonym (barwą brunatnozieloną)"	kaikki_plwiktionary
+722	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na brunatnozielono)"	kaikki_plwiktionary
+725	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Edmonton/Edmontonu"	kaikki_plwiktionary
+730	"pochodzić z Edmonton/Edmontonu"	kaikki_plwiktionary
+732	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Nauplionie"	kaikki_plwiktionary
+735	"być / stać się mieszkańcem / mieszkanką Nauplionu"	kaikki_plwiktionary
+737	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Nauplionie"	kaikki_plwiktionary
+740	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Burgas/Burgasie"	kaikki_plwiktionary
+741	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Burgas/Burgasu"	kaikki_plwiktionary
+742	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Burgas/Burgasu"	kaikki_plwiktionary
+745	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Burgas/Burgasie"	kaikki_plwiktionary
+747	"przeprowadzać się / przeprowadzić się do Burgas/Burgasu"	kaikki_plwiktionary
+750	"dzień imienin / imieniny Wacławy"	kaikki_plwiktionary
+751	"mieć / przybierać / przybrać kolor białaworóżowy (barwę białaworóżową)"	kaikki_plwiktionary
+752	"odznaczać się kolorem białaworóżowym (barwą białaworóżową)"	kaikki_plwiktionary
+753	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na białaworóżowo)"	kaikki_plwiktionary
+759	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na brudnoróżowo)"	kaikki_plwiktionary
+765	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na białokremowo)"	kaikki_plwiktionary
+766	"mieć / przybierać / przybrać kolor białoniebieski (barwę białoniebieską)"	kaikki_plwiktionary
+768	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na białoniebiesko)"	kaikki_plwiktionary
+769	"mieć / przybierać / przybrać kolor białozielonkawy (barwę białozielonkawą)"	kaikki_plwiktionary
+771	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na białozielonkawo)"	kaikki_plwiktionary
+776	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Czernichowa"	kaikki_plwiktionary
+780	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Czernichowie"	kaikki_plwiktionary
+782	"przeprowadzać się / przeprowadzić się do Czernichowa"	kaikki_plwiktionary
+784	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Czeboksar/Czeboksarów"	kaikki_plwiktionary
+785	"być / stać się mieszkańcem / mieszkanką Czeboksar/Czeboksarów"	kaikki_plwiktionary
+786	"mieszkaniec / mieszkanka Czeboksar/Czeboksarów"	kaikki_plwiktionary
+787	"pochodzić z Czeboksar/Czeboksarów"	kaikki_plwiktionary
+792	"mieszkaniec / mieszkanka Gelendżyku/Gelendżyka"	kaikki_plwiktionary
+795	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Nowogrodzie Wielkim"	kaikki_plwiktionary
+796	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Nowogrodzie Wielkim"	kaikki_plwiktionary
+799	"{} 60"	kaikki_plwiktionary
+800	"układ wysokości {}"	kaikki_plwiktionary
+802	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się ze Szpindlerowego Młynu"	kaikki_plwiktionary
+806	"przeprowadzać się / przeprowadzić się do Szpindlerowego Młynu"	kaikki_plwiktionary
+808	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Zlinu"	kaikki_plwiktionary
+811	"pochodzić z Zlinu"	kaikki_plwiktionary
+812	"przeprowadzać się / przeprowadzić się do Zlinu"	kaikki_plwiktionary
+813	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Straszan"	kaikki_plwiktionary
+817	"pochodzić z Straszan"	kaikki_plwiktionary
+818	"przeprowadzać się / przeprowadzić się do Straszan"	kaikki_plwiktionary
+820	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Gudermesa"	kaikki_plwiktionary
+827	"być / stać się mieszkańcem / mieszkanką Klińców"	kaikki_plwiktionary
+828	"mieszkaniec / mieszkanka Klińców"	kaikki_plwiktionary
+829	"pochodzić z Klińców"	kaikki_plwiktionary
+830	"przeprowadzać się / przeprowadzić się do Klińców"	kaikki_plwiktionary
+831	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Lubierców"	kaikki_plwiktionary
+835	"pochodzić z Lubierców"	kaikki_plwiktionary
+836	"przeprowadzać się / przeprowadzić się do Lubierców"	kaikki_plwiktionary
+837	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Newlt"	kaikki_plwiktionary
+838	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Newlt"	kaikki_plwiktionary
+841	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żurawinowo)"	kaikki_plwiktionary
+842	"nad Szczerkem"	kaikki_plwiktionary
+843	"pływać / płynąć Szczerkem"	kaikki_plwiktionary
+845	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Kouluna"	kaikki_plwiktionary
+846	"być / stać się mieszkańcem / mieszkanką Kouluna"	kaikki_plwiktionary
+847	"mieszkaniec / mieszkanka Kouluna"	kaikki_plwiktionary
+848	"pochodzić z Kouluna"	kaikki_plwiktionary
+850	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Colmaru"	kaikki_plwiktionary
+851	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Colmaru"	kaikki_plwiktionary
+853	"mieszkaniec / mieszkanka Colmaru"	kaikki_plwiktionary
+854	"pochodzić z Colmaru"	kaikki_plwiktionary
+856	"źródło / bieg / koryto / (prawy / lewy) dopływ / ramię / dorzecze / dolina / wody / nurt / płycizna / zakręt / zakole / brzeg / dno / odnoga / ujście / głębokość / szerokość Koncza-darii"	kaikki_plwiktionary
+858	"na prawym / na lewym brzegu / u źródeł / u ujścia Koncza-darii"	kaikki_plwiktionary
+859	"pływać / płynąć Konczem-darią"	kaikki_plwiktionary
+863	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Jelecie"	kaikki_plwiktionary
+864	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Muromu"	kaikki_plwiktionary
+866	"być / stać się mieszkańcem / mieszkanką Muromu"	kaikki_plwiktionary
+867	"mieszkaniec / mieszkanka Muromu"	kaikki_plwiktionary
+869	"przeprowadzać się / przeprowadzić się do Muromu"	kaikki_plwiktionary
+870	"mieć / przybierać / przybrać kolor białożółty (barwę białożółtą)"	kaikki_plwiktionary
+871	"odznaczać się kolorem białożółtym (barwą białożółtą)"	kaikki_plwiktionary
+873	"mieć / przybierać / przybrać kolor kremowobiały (barwę kremowobiałą)"	kaikki_plwiktionary
+874	"odznaczać się kolorem kremowobiałym (barwą kremowobiałą)"	kaikki_plwiktionary
+877	"odznaczać się kolorem niebieskawobiałym (barwą niebieskawobiałą)"	kaikki_plwiktionary
+878	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na niebieskawobiało)"	kaikki_plwiktionary
+879	"mieć / przybierać / przybrać kolor niebieskobiały (barwę niebieskobiałą)"	kaikki_plwiktionary
+880	"odznaczać się kolorem niebieskobiałym (barwą niebieskobiałą)"	kaikki_plwiktionary
+885	"na Emertrudę (o dniu)"	kaikki_plwiktionary
+886	"stosowanie / dawkowanie ibuprofenu"	kaikki_plwiktionary
+888	"leczenie / terapia / kuracja ibuprofenem"	kaikki_plwiktionary
+889	"przeciwwskazania do stosowania ibuprofenu"	kaikki_plwiktionary
+891	"skuteczność / działanie ibuprofenu"	kaikki_plwiktionary
+896	"odznaczać się kolorem żółtopomarańczowym (barwą żółtopomarańczową)"	kaikki_plwiktionary
+900	"odznaczać się kolorem niebieskawoczerwonym (barwą niebieskawoczerwoną)"	kaikki_plwiktionary
+902	"mieć / przybierać / przybrać kolor niebieskawofioletowy (barwę niebieskawofioletową)"	kaikki_plwiktionary
+904	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na niebieskawofioletowo)"	kaikki_plwiktionary
+908	"niebieskawolile światło"	kaikki_plwiktionary
+913	"odznaczać się kolorem niebieskawopopielatym (barwą niebieskawopopielatą)"	kaikki_plwiktionary
+916	"odznaczać się kolorem niebieskawoszarym (barwą niebieskawoszarą)"	kaikki_plwiktionary
+918	"mieć / przybierać / przybrać kolor czerwonawobrązowy (barwę czerwonawobrązową)"	kaikki_plwiktionary
+919	"odznaczać się kolorem czerwonawobrązowym (barwą czerwonawobrązową)"	kaikki_plwiktionary
+922	"odznaczać się kolorem czerwonawobrunatnym (barwą czerwonawobrunatną)"	kaikki_plwiktionary
+923	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na czerwonawobrunatno)"	kaikki_plwiktionary
+924	"mieć / przybierać / przybrać kolor {} (barwę czerwonawolilą)"	kaikki_plwiktionary
+925	"odznaczać się kolorem czerwonawolilam (barwą czerwonawolilą)"	kaikki_plwiktionary
+926	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na czerwonawolilo)"	kaikki_plwiktionary
+936	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na czerwonawozielono)"	kaikki_plwiktionary
+939	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na czerwonawozłoto)"	kaikki_plwiktionary
+944	"odznaczać się kolorem rdzawozielonym (barwą rdzawozieloną)"	kaikki_plwiktionary
+949	"mieć / przybierać / przybrać kolor rdzawobiały (barwę rdzawobiałą)"	kaikki_plwiktionary
+953	"odznaczać się kolorem rdzawoczarnym (barwą rdzawoczarną)"	kaikki_plwiktionary
+954	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na rdzawoczarno)"	kaikki_plwiktionary
+956	"odznaczać się kolorem rdzawoniebieskim (barwą rdzawoniebieską)"	kaikki_plwiktionary
+957	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na rdzawoniebiesko)"	kaikki_plwiktionary
+958	"mieć / przybierać / przybrać kolor rdzaworudawy (barwę rdzaworudawą)"	kaikki_plwiktionary
+960	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na rdzaworudawo)"	kaikki_plwiktionary
+963	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na rdzawoszaro)"	kaikki_plwiktionary
+965	"odznaczać się kolorem szarawobiałym (barwą szarawobiałą)"	kaikki_plwiktionary
+966	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na szarawobiało)"	kaikki_plwiktionary
+967	"mieć / przybierać / przybrać kolor turkusowoniebieski (barwę turkusowoniebieską)"	kaikki_plwiktionary
+971	"odznaczać się kolorem turkusowozielonym (barwą turkusowozieloną)"	kaikki_plwiktionary
+972	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na turkusowozielono)"	kaikki_plwiktionary
+975	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żółtawobrązowawo)"	kaikki_plwiktionary
+987	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żółtawoczerwonawo)"	kaikki_plwiktionary
+991	"mieć / przybierać / przybrać kolor żółtawojasnozielony (barwę żółtawojasnozieloną)"	kaikki_plwiktionary
+996	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żółtawordzawo)"	kaikki_plwiktionary
+997	"mieć / przybierać / przybrać kolor żółtaworóżowy (barwę żółtaworóżową)"	kaikki_plwiktionary
+999	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żółtaworóżowo)"	kaikki_plwiktionary
+1001	"odznaczać się kolorem żółtaworudym (barwą żółtaworudą)"	kaikki_plwiktionary
+1002	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żółtaworudo)"	kaikki_plwiktionary
+1003	"mieć / przybierać / przybrać kolor żółtawosrebrzysty (barwę żółtawosrebrzystą)"	kaikki_plwiktionary
+1005	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żółtawosrebrzysto)"	kaikki_plwiktionary
+1007	"odznaczać się kolorem żółtawoszarym (barwą żółtawoszarą)"	kaikki_plwiktionary
+1009	"mieć / przybierać / przybrać kolor żółtawośniady (barwę żółtawośniadą)"	kaikki_plwiktionary
+1010	"odznaczać się kolorem żółtawośniadym (barwą żółtawośniadą)"	kaikki_plwiktionary
+1011	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żółtawośniado)"	kaikki_plwiktionary
+1012	"mieć / przybierać / przybrać kolor żółtawozielony (barwę żółtawozieloną)"	kaikki_plwiktionary
+1013	"odznaczać się kolorem żółtawozielonym (barwą żółtawozieloną)"	kaikki_plwiktionary
+1016	"odznaczać się kolorem srebrnobiałym (barwą srebrnobiałą)"	kaikki_plwiktionary
+1019	"odznaczać się kolorem srebrzystobiałym (barwą srebrzystobiałą)"	kaikki_plwiktionary
+1021	"mieć / przybierać / przybrać kolor mlecznoróżowy (barwę mlecznoróżową)"	kaikki_plwiktionary
+1023	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na mlecznoróżowo)"	kaikki_plwiktionary
+1025	"odznaczać się kolorem żółtoczerwonym (barwą żółtoczerwoną)"	kaikki_plwiktionary
+1027	"mieć / przybierać / przybrać kolor złotożółty (barwę złotożółtą)"	kaikki_plwiktionary
+1036	"mieć / przybierać / przybrać kolor fioletowopurpurowy (barwę fioletowopurpurową)"	kaikki_plwiktionary
+1038	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na fioletowopurpurowo)"	kaikki_plwiktionary
+1041	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na fioletowozielono)"	kaikki_plwiktionary
+1043	"odznaczać się kolorem żółtobiaławym (barwą żółtobiaławą)"	kaikki_plwiktionary
+1044	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na żółtobiaławo)"	kaikki_plwiktionary
+1045	"mieć / przybierać / przybrać kolor różowobiały (barwę różowobiałą)"	kaikki_plwiktionary
+1049	"odznaczać się kolorem różowofiołkowym (barwą różowofiołkową)"	kaikki_plwiktionary
+1050	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na różowofiołkowo)"	kaikki_plwiktionary
+1052	"odznaczać się kolorem różowoniebieskim (barwą różowoniebieską)"	kaikki_plwiktionary
+1055	"odznaczać się kolorem różowosinawym (barwą różowosinawą)"	kaikki_plwiktionary
+1058	"odznaczać się kolorem różowosrebrnym (barwą różowosrebrną)"	kaikki_plwiktionary
+1059	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na różowosrebrno)"	kaikki_plwiktionary
+1060	"mieć / przybierać / przybrać kolor różowoszary (barwę różowoszarą)"	kaikki_plwiktionary
+1061	"odznaczać się kolorem różowoszarym (barwą różowoszarą)"	kaikki_plwiktionary
+1062	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na różowoszaro)"	kaikki_plwiktionary
+1064	"odznaczać się kolorem ciemnoamarantowym (barwą ciemnoamarantową)"	kaikki_plwiktionary
+1065	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na ciemnoamarantowo)"	kaikki_plwiktionary
+1067	"odznaczać się kolorem jasnoamarantowym (barwą jasnoamarantową)"	kaikki_plwiktionary
+1069	"mieć / przybierać / przybrać kolor ciemnobordowy (barwę ciemnobordową)"	kaikki_plwiktionary
+1070	"odznaczać się kolorem ciemnobordowym (barwą ciemnobordową)"	kaikki_plwiktionary
+1075	"mieć / przybierać / przybrać kolor ciemnokawowy (barwę ciemnokawową)"	kaikki_plwiktionary
+1078	"mieć / przybierać / przybrać kolor oliwkowobeżowy (barwę oliwkowobeżową)"	kaikki_plwiktionary
+1082	"odznaczać się kolorem oliwkowobrązowym (barwą oliwkowobrązową)"	kaikki_plwiktionary
+1084	"mieć / przybierać / przybrać kolor oliwkowobrunatny (barwę oliwkowobrunatną)"	kaikki_plwiktionary
+1085	"odznaczać się kolorem oliwkowobrunatnym (barwą oliwkowobrunatną)"	kaikki_plwiktionary
+1086	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na oliwkowobrunatno)"	kaikki_plwiktionary
+1087	"mieć / przybierać / przybrać kolor oliwkowoczarny (barwę oliwkowoczarną)"	kaikki_plwiktionary
+1089	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na oliwkowoczarno)"	kaikki_plwiktionary
+1090	"mieć / przybierać / przybrać kolor oliwkowoszary (barwę oliwkowoszarą)"	kaikki_plwiktionary
+1094	"odznaczać się kolorem oliwkowozielonawym (barwą oliwkowozielonawą)"	kaikki_plwiktionary
+1095	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na oliwkowozielonawo)"	kaikki_plwiktionary
+1096	"mieć / przybierać / przybrać kolor oliwkowożółty (barwę oliwkowożółtą)"	kaikki_plwiktionary
+1097	"odznaczać się kolorem oliwkowożółtym (barwą oliwkowożółtą)"	kaikki_plwiktionary
+1100	"odznaczać się kolorem szkarłatnoczerwonym (barwą szkarłatnoczerwoną)"	kaikki_plwiktionary
+1102	"mieć / przybierać / przybrać kolor seledynowobłękitny (barwę seledynowobłękitną)"	kaikki_plwiktionary
+1104	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na seledynowobłękitno)"	kaikki_plwiktionary
+1105	"mieć / przybierać / przybrać kolor zielonobrązowy (barwę zielonobrązową)"	kaikki_plwiktionary
+1109	"odznaczać się kolorem zielonobrunatnym (barwą zielonobrunatną)"	kaikki_plwiktionary
+1110	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na zielonobrunatno)"	kaikki_plwiktionary
+1115	"odznaczać się kolorem purpurowobiaławym (barwą purpurowobiaławą)"	kaikki_plwiktionary
+1117	"mieć / przybierać / przybrać kolor szarobiaławy (barwę szarobiaławą)"	kaikki_plwiktionary
+1118	"odznaczać się kolorem szarobiaławym (barwą szarobiaławą)"	kaikki_plwiktionary
+1121	"odznaczać się kolorem łososiowobrązowym (barwą łososiowobrązową)"	kaikki_plwiktionary
+1124	"odznaczać się kolorem łososioworóżowym (barwą łososioworóżową)"	kaikki_plwiktionary
+1127	"odznaczać się kolorem pomarańczoworóżowym (barwą pomarańczoworóżową)"	kaikki_plwiktionary
+1129	"mieć / przybierać / przybrać kolor różowoczerwonawy (barwę różowoczerwonawą)"	kaikki_plwiktionary
+1130	"odznaczać się kolorem różowoczerwonawym (barwą różowoczerwonawą)"	kaikki_plwiktionary
+1131	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na różowoczerwonawo)"	kaikki_plwiktionary
+1140	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na niebieskosino)"	kaikki_plwiktionary
+1143	"pomalować / przemalowywać / przemalować / barwić / zabarwiać / zabarwić na (kolor) {} (na niebieskozielonkawo)"	kaikki_plwiktionary
+1144	"mieć / przybierać / przybrać kolor niebieskofiołkowy (barwę niebieskofiołkową)"	kaikki_plwiktionary
+1152	"{} partia"	kaikki_plwiktionary
+1153	"sympatie / środowiska / tendencje {}"	kaikki_plwiktionary
+1155	"mieć / przybierać / przybrać kolor brązowofioletowy (barwę brązowofioletową)"	kaikki_plwiktionary
+1158	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Kamieńskiem"	kaikki_plwiktionary
+1159	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Kamieńskiego"	kaikki_plwiktionary
+1161	"być / stać się mieszkańcem / mieszkanką Kamieńskiego"	kaikki_plwiktionary
+1168	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Kowla"	kaikki_plwiktionary
+1169	"być / stać się mieszkańcem / mieszkanką Kowla"	kaikki_plwiktionary
+1170	"mieszkaniec / mieszkanka Kowla"	kaikki_plwiktionary
+1172	"pochodzić z Kowla"	kaikki_plwiktionary
+1174	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Koszedar / Koszedarów"	kaikki_plwiktionary
+1175	"przyjeżdżać / przyjechać / jechać / wyprowadzać się / wyprowadzić się z Koszedar / Koszedarów"	kaikki_plwiktionary
+1176	"być / stać się mieszkańcem / mieszkanką Koszedar / Koszedarów"	kaikki_plwiktionary
+1177	"mieszkaniec / mieszkanka Koszedar / Koszedarów"	kaikki_plwiktionary
+1178	"pochodzić z Koszedar / Koszedarów"	kaikki_plwiktionary
+1179	"przeprowadzać się / przeprowadzić się do Koszedar / Koszedarów"	kaikki_plwiktionary
+1181	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Poswole"	kaikki_plwiktionary
+1182	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Pobrodziu"	kaikki_plwiktionary
+1183	"wyjeżdżać / wyjechać / jechać / dojechać / udać się / wprowadzać się / wprowadzić się do Pobrodzia"	kaikki_plwiktionary
+1185	"być / stać się mieszkańcem / mieszkanką Pobrodzia"	kaikki_plwiktionary
+1187	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Pobrodziu"	kaikki_plwiktionary
+1190	"być / bywać / zamieszkać / mieszkać / pomieszkiwać / żyć / pracować / urodzić się / umrzeć / osiedlać się / osiedlić się w Komarie"	kaikki_plwiktionary
+1191	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Komarie"	kaikki_plwiktionary
+1193	"droga / ulica / plac / dom / budynek / mieszkanie / siedziba w Skolym"	kaikki_plwiktionary

@@ -256,6 +256,43 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/kaikki_plwiktionary/sample_etymology_links.tsv:
+    path: deferred/kaikki_plwiktionary/sample_etymology_links.tsv
+    storage: git
+    rows: 100
+    bytes: 9055
+    columns:
+    - record_row
+    - display
+    - target
+    - defer_reason
+    - defer_columns
+    - sources
+  deferred/kaikki_plwiktionary/sample_forms.tsv:
+    path: deferred/kaikki_plwiktionary/sample_forms.tsv
+    storage: git
+    rows: 537
+    bytes: 67276
+    columns:
+    - record_row
+    - form
+    - tags
+    - sense_index
+    - defer_reason
+    - defer_columns
+    - sources
+  deferred/kaikki_plwiktionary/sample_glosses.tsv:
+    path: deferred/kaikki_plwiktionary/sample_glosses.tsv
+    storage: git
+    rows: 102
+    bytes: 13311
+    columns:
+    - record_row
+    - gloss
+    - sense_index
+    - defer_reason
+    - defer_columns
+    - sources
   deferred/kaikki_plwiktionary/sample_records.tsv:
     path: deferred/kaikki_plwiktionary/sample_records.tsv
     storage: git
@@ -297,6 +334,19 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/kaikki_plwiktionary/sample_related.tsv:
+    path: deferred/kaikki_plwiktionary/sample_related.tsv
+    storage: git
+    rows: 977
+    bytes: 79770
+    columns:
+    - record_row
+    - word
+    - sense_index
+    - tags
+    - defer_reason
+    - defer_columns
+    - sources
   deferred/kaikki_plwiktionary/sample_related_collocations.tsv:
     path: deferred/kaikki_plwiktionary/sample_related_collocations.tsv
     storage: git
@@ -657,6 +707,15 @@ tables:
     - schema_id
     - senses.tags
     - sources
+  kaikki_plwiktionary/sample_collocation_templates.tsv:
+    path: kaikki_plwiktionary/sample_collocation_templates.tsv
+    storage: git
+    rows: 568
+    bytes: 55347
+    columns:
+    - template_id
+    - template
+    - sources
   kaikki_plwiktionary/sample_etymology.tsv:
     path: kaikki_plwiktionary/sample_etymology.tsv
     storage: git
@@ -670,17 +729,27 @@ tables:
     path: kaikki_plwiktionary/sample_etymology_links.tsv
     storage: git
     rows: 100
-    bytes: 5063
+    bytes: 4588
     columns:
     - record_row
     - display
-    - target
+    - page
+    - lang
+    - sources
+  kaikki_plwiktionary/sample_forms_recipes.tsv:
+    path: kaikki_plwiktionary/sample_forms_recipes.tsv
+    storage: git
+    rows: 132
+    bytes: 160182
+    columns:
+    - recipe_id
+    - recipe
     - sources
   kaikki_plwiktionary/sample_forms_sense_index_exceptions.tsv:
     path: kaikki_plwiktionary/sample_forms_sense_index_exceptions.tsv
     storage: git
-    rows: 964
-    bytes: 31838
+    rows: 50
+    bytes: 1362
     columns:
     - record_row
     - forms.sense_index
@@ -688,17 +757,26 @@ tables:
   kaikki_plwiktionary/sample_forms_tags_schemas.tsv:
     path: kaikki_plwiktionary/sample_forms_tags_schemas.tsv
     storage: git
-    rows: 118
-    bytes: 169680
+    rows: 120
+    bytes: 191147
     columns:
     - schema_id
     - forms.tags
+    - sources
+  kaikki_plwiktionary/sample_gloss_labels.tsv:
+    path: kaikki_plwiktionary/sample_gloss_labels.tsv
+    storage: git
+    rows: 251
+    bytes: 14422
+    columns:
+    - label_id
+    - label
     - sources
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 48428
+    bytes: 35841
     columns:
     - forms.form
     - forms.tags
@@ -710,6 +788,8 @@ tables:
     - senses.tags
     - tags
     - word
+    - forms.recipe
+    - gloss_label
     - sources
   kaikki_plwiktionary/sample_records_categories.tsv:
     path: kaikki_plwiktionary/sample_records_categories.tsv
@@ -724,9 +804,10 @@ tables:
     path: kaikki_plwiktionary/sample_related.tsv
     storage: git
     rows: 100
-    bytes: 4354
+    bytes: 4353
     columns:
     - record_row
+    - relation
     - word
     - tags_id
     - sense_index
@@ -735,17 +816,36 @@ tables:
     path: kaikki_plwiktionary/sample_related_collocations.tsv
     storage: git
     rows: 100
-    bytes: 56665
+    bytes: 3726
     columns:
     - record_row
-    - text
+    - template_id
+    - form
+    - sources
+  kaikki_plwiktionary/sample_related_phrases.tsv:
+    path: kaikki_plwiktionary/sample_related_phrases.tsv
+    storage: git
+    rows: 100
+    bytes: 4851
+    columns:
+    - record_row
+    - word
     - sense_index
+    - sources
+  kaikki_plwiktionary/sample_related_repeats.tsv:
+    path: kaikki_plwiktionary/sample_related_repeats.tsv
+    storage: git
+    rows: 100
+    bytes: 3170
+    columns:
+    - record_row
+    - source_row
     - sources
   kaikki_plwiktionary/sample_related_tags_schemas.tsv:
     path: kaikki_plwiktionary/sample_related_tags_schemas.tsv
     storage: git
-    rows: 182
-    bytes: 8611
+    rows: 180
+    bytes: 8533
     columns:
     - schema_id
     - tags
