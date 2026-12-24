@@ -27,11 +27,22 @@ RELATED_SOURCE_COLUMNS: tuple[str, str, str] = (
 )
 RELATED_COLUMNS: tuple[str, ...] = (
     "record_row",
+    "relation",
     "word",
     "tags_id",
     "sense_index",
 )
 RELATED_JSON_COLUMNS: tuple[str, ...] = ("word",)
+RELATED_PHRASES_COLUMNS: tuple[str, ...] = (
+    "record_row",
+    "word",
+    "sense_index",
+)
+RELATED_REPEATS_COLUMNS: tuple[str, ...] = ("record_row", "source_row")
+RELATION_LABELS = ("forma żeńska", "forma męska")
+# The reader keeps the lists of one headword; this bounds how far
+# back a repeated list may point.
+MAX_REPEAT_DISTANCE = 5
 RELATED_TAGS_SCHEMA_COLUMNS: tuple[str, ...] = ("schema_id", "tags")
 RELATED_TAGS_SCHEMA_JSON_COLUMNS: tuple[str, ...] = ("tags",)
 RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
@@ -83,6 +94,7 @@ def related_defer_reason(word: str) -> str:
 class RelatedRow:
     """One normalized row of ``related.tsv``."""
 
+    relation: str
     word: str
     tags_json: str
     sense_index_code: str
@@ -91,10 +103,23 @@ class RelatedRow:
         """Format this entry as a TSV row tuple."""
         return (
             str(record_row),
+            self.relation,
             json_text(self.word),
             tags_id,
             self.sense_index_code,
         )
+
+
+@dataclass(frozen=True, slots=True)
+class RelatedPhrase:
+    """One untagged phrase of ``related_phrases.tsv``."""
+
+    word: str
+    sense_index_code: str
+
+    def to_cells(self, record_row: int) -> tuple[str, ...]:
+        """Format this phrase as a TSV row tuple."""
+        return (str(record_row), json_text(self.word), self.sense_index_code)
 
 
 @dataclass(frozen=True, slots=True)
@@ -161,16 +186,19 @@ class RelatedSplit:
     """The parts into which the ``related.*`` cells of a row split."""
 
     related: list[RelatedRow]
+    phrases: list[RelatedPhrase]
+    poorer: int
     collocations: list[RelatedCollocationRow]
     deferred: list[PlDeferred]
     notes: RelatedNotes
+    key: str = ""
 
 
 def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
     """Split ``related.*`` into clean, collocation and broken rows."""
     words_raw = row.get("related.word", "")
     if not words_raw:
-        return RelatedSplit([], [], [], RelatedNotes())
+        return RelatedSplit([], [], 0, [], [], RelatedNotes())
     words = cast("list[object]", json.loads(words_raw))
     si_raw = row.get("related.sense_index", "")
     tags_raw = row.get("related.tags", "")
@@ -192,7 +220,7 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
     headword_val = json.loads(headword_raw) if headword_raw else None
     headword = headword_val if isinstance(headword_val, str) else ""
 
-    related: list[RelatedRow] = []
+    items: list[tuple[str, object, object]] = []
     collocations: list[RelatedCollocationRow] = []
     deferred: list[PlDeferred] = []
     notes = RelatedNotes()
@@ -200,18 +228,15 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
         words, sense_indices, tags_list, strict=True
     ):
         word = word_val if isinstance(word_val, str) else ""
-        si_text = si_val if isinstance(si_val, str) else ""
-        tags_json = "" if tag_val is None else json_text(tag_val)
         if COLLOCATION_BULLET in word:
             collocations.append(
                 RelatedCollocationRow(
                     text=word,
-                    sense_index=si_text,
-                    tags_json=tags_json,
+                    sense_index=si_val if isinstance(si_val, str) else "",
+                    tags_json="" if tag_val is None else json_text(tag_val),
                 )
             )
-            continue
-        if reason := related_defer_reason(word):
+        elif reason := related_defer_reason(word):
             deferred.append(
                 PlDeferred(
                     "related",
@@ -220,47 +245,124 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
                     "related.word",
                 )
             )
-            continue
-        if headword and word == headword:
-            notes.self_references += 1
+        else:
+            if headword and word == headword:
+                notes.self_references += 1
+            items.append((word, si_val, tag_val))
+
+    kept = drop_poorer_duplicates(items)
+    related, phrases = _encode_related(kept, row_sense)
+    return RelatedSplit(
+        related,
+        phrases,
+        len(items) - len(kept),
+        collocations,
+        deferred,
+        notes,
+        json_text([item for item in kept if not _is_phrase(item)]),
+    )
+
+
+def _is_phrase(item: tuple[str, object, object]) -> bool:
+    """Tell whether an entry is an untagged phrase with a sense."""
+    _, sense, tags = item
+    return tags is None and isinstance(sense, str) and bool(sense)
+
+
+def _encode_related(
+    kept: list[tuple[str, object, object]], row_sense: str
+) -> tuple[list[RelatedRow], list[RelatedPhrase]]:
+    """Split related words into table rows and untagged phrases."""
+    related: list[RelatedRow] = []
+    phrases: list[RelatedPhrase] = []
+    for word, si_val, tag_val in kept:
+        si_text = si_val if isinstance(si_val, str) else ""
         if si_val is None:
             si_code = ""
         elif row_sense and si_text == row_sense:
             si_code = RELATED_EQUAL_SENSE_MARKER
         else:
             si_code = si_text
+        if _is_phrase((word, si_val, tag_val)):
+            code = "" if si_code == RELATED_EQUAL_SENSE_MARKER else si_code
+            phrases.append(RelatedPhrase(word, code))
+            continue
+        relation, rest = split_relation(word)
         related.append(
             RelatedRow(
-                word=word,
-                tags_json=tags_json,
+                relation=relation,
+                word=rest,
+                tags_json="" if tag_val is None else json_text(tag_val),
                 sense_index_code=si_code,
             )
         )
-    return RelatedSplit(related, collocations, deferred, notes)
+    return related, phrases
 
 
-def _iter_related_groups(
-    path: Path,
-) -> Iterator[tuple[int, list[tuple[str, str, str]]]]:
-    """Stream ``(record_row, [(word_json, tags_id, si_code), ...])``."""
+def drop_poorer_duplicates(
+    items: list[tuple[str, object, object]],
+) -> list[tuple[str, object, object]]:
+    """Drop entries whose tags another entry of the word contains."""
+    tag_sets: dict[str, list[set[str]]] = {}
+    keys: list[tuple[str, set[str]]] = []
+    for word, sense, tags in items:
+        key = json_text([word, sense])
+        tag_set = (
+            {str(tag) for tag in tags} if isinstance(tags, list) else set()
+        )
+        tag_sets.setdefault(key, []).append(tag_set)
+        keys.append((key, tag_set))
+    return [
+        item
+        for item, (key, tags) in zip(items, keys, strict=True)
+        if not any(tags < other for other in tag_sets[key])
+    ]
+
+
+def split_relation(word: str) -> tuple[str, str]:
+    """Split a leading relation label off a related word."""
+    for label in RELATION_LABELS:
+        if word.startswith(f"{label} "):
+            return label, word.removeprefix(f"{label} ")
+    return "", word
+
+
+def _iter_groups(
+    path: Path, columns: tuple[str, ...]
+) -> Iterator[tuple[int, list[tuple[str, ...]]]]:
+    """Stream the rows of ``path`` grouped by ``record_row``."""
     current_row: int | None = None
-    items: list[tuple[str, str, str]] = []
-    for batch in read_tsv_batches_arrow(path, list(RELATED_COLUMNS)):
-        row_nums = str_column(batch, "record_row")
-        words = str_column(batch, "word")
-        tags_ids = str_column(batch, "tags_id")
-        si_codes = str_column(batch, "sense_index")
-        for r_s, w_s, t_s, s_s in zip(
-            row_nums, words, tags_ids, si_codes, strict=True
-        ):
+    items: list[tuple[str, ...]] = []
+    for batch in read_tsv_batches_arrow(path, list(columns)):
+        cells = [str_column(batch, name) for name in columns]
+        for r_s, *values in zip(*cells, strict=True):
             r_num = int(r_s)
             if current_row is not None and r_num != current_row:
                 yield current_row, items
                 items = []
             current_row = r_num
-            items.append((w_s, t_s, s_s))
+            items.append(tuple(values))
     if current_row is not None:
         yield current_row, items
+
+
+class _GroupStream:
+    """Hand out the groups of a sidecar table row by row."""
+
+    def __init__(
+        self, groups: Iterator[tuple[int, list[tuple[str, ...]]]]
+    ) -> None:
+        """Read the first group of ``groups``."""
+        self._groups = groups
+        self._head = next(groups, None)
+
+    def take(self, row_num: int) -> list[tuple[str, ...]]:
+        """Return the rows of 1-based ``row_num``."""
+        if self._head is None or self._head[0] != row_num:
+            return []
+        items = self._head[1]
+        self._head = next(self._groups, None)
+        return items
 
 
 def _load_related_tags(path: Path) -> dict[str, object]:
@@ -277,18 +379,18 @@ def _load_related_tags(path: Path) -> dict[str, object]:
 
 
 class RelatedMerger:
-    """Stream ``related.tsv`` back into ``related.*`` cells."""
+    """Stream the related tables back into ``related.*`` cells."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Open streaming iterator and load tags schema dictionary."""
+        """Open the streams and load the tags schema dictionary."""
         meta: Mapping[str, Any] | None = summary.get(RELATED_KEY)
         self._active = meta is not None
-        self._stream: Iterator[tuple[int, list[tuple[str, str, str]]]] = iter(
-            ()
-        )
-        self._head: tuple[int, list[tuple[str, str, str]]] | None = None
         self._tags: dict[str, object] = {}
         self._marker = RELATED_EQUAL_SENSE_MARKER
+        self._headword = ""
+        self._lists: dict[int, list[tuple[object, object, object]]] = {}
+        empty: Iterator[tuple[int, list[tuple[str, ...]]]] = iter(())
+        self._related = self._phrases = self._repeats = _GroupStream(empty)
         if meta is None:
             return
         self._marker = str(
@@ -301,12 +403,24 @@ class RelatedMerger:
                 table_path, table_rel, str(tags_meta["path"])
             )
             self._tags = _load_related_tags(tags_path)
-        if meta.get("path"):
-            rel_path = resolve_dictionary_path(
-                table_path, table_rel, str(meta["path"])
+
+        def stream(
+            entry: Mapping[str, Any] | None, columns: tuple[str, ...]
+        ) -> _GroupStream:
+            if not entry or not entry.get("path"):
+                return _GroupStream(iter(()))
+            path = resolve_dictionary_path(
+                table_path, table_rel, str(entry["path"])
             )
-            self._stream = _iter_related_groups(rel_path)
-            self._head = next(self._stream, None)
+            return _GroupStream(_iter_groups(path, columns))
+
+        self._related = stream(meta, RELATED_COLUMNS)
+        self._phrases = stream(
+            meta.get("phrases_file"), RELATED_PHRASES_COLUMNS
+        )
+        self._repeats = stream(
+            meta.get("repeats_file"), RELATED_REPEATS_COLUMNS
+        )
 
     @property
     def active(self) -> bool:
@@ -316,37 +430,49 @@ class RelatedMerger:
     @staticmethod
     def _row_sense_index(cells: Mapping[str, str]) -> str:
         """Return decoded ``senses.sense_index`` scalar."""
-        raw = cells.get("senses.sense_index", "")
-        if not raw or raw == "null":
-            return ""
-        parsed = json.loads(raw)
-        if isinstance(parsed, list) and len(parsed) == 1:
-            return "" if parsed[0] is None else str(parsed[0])
-        return str(parsed) if isinstance(parsed, str) else ""
+        return decode_sense(cells.get("senses.sense_index", ""))
 
     def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Restore ``related.*`` cells at 1-based ``row_num``."""
         if not self._active:
             return
-        if self._head is None or self._head[0] != row_num:
-            for col in RELATED_SOURCE_COLUMNS:
-                cells[col] = ""
-            return
-        _, items = self._head
-        self._head = next(self._stream, None)
+        headword = cells.get("word", "")
+        if headword != self._headword:
+            self._headword = headword
+            self._lists.clear()
         row_si = self._row_sense_index(cells)
-        words: list[object] = []
-        sense_indices: list[object] = []
-        tags_list: list[object] = []
-        for w_s, t_s, s_s in items:
-            words.append(json.loads(w_s))
-            if not s_s:
-                sense_indices.append(None)
-            elif s_s == self._marker:
-                sense_indices.append(row_si)
-            else:
-                sense_indices.append(s_s)
-            tags_list.append(self._tags[t_s] if t_s else None)
-        cells["related.word"] = json_text(words)
-        cells["related.sense_index"] = json_text(sense_indices)
-        cells["related.tags"] = json_text(tags_list)
+        items: list[tuple[object, object, object]] = [
+            (json.loads(word), sense or row_si, None)
+            for word, sense in self._phrases.take(row_num)
+        ]
+        if repeat := self._repeats.take(row_num):
+            items += self._lists[int(repeat[0][0])]
+        else:
+            self._lists[row_num] = self._related_items(row_num, row_si)
+            items += self._lists[row_num]
+        if not items:
+            cells.update(dict.fromkeys(RELATED_SOURCE_COLUMNS, ""))
+            return
+        for column, values in zip(
+            RELATED_SOURCE_COLUMNS, zip(*items, strict=True), strict=True
+        ):
+            cells[column] = json_text(list(values))
+
+    def _related_items(
+        self, row_num: int, row_si: str
+    ) -> list[tuple[object, object, object]]:
+        """Return ``(word, sense_index, tags)`` of ``related.tsv``."""
+        items: list[tuple[object, object, object]] = []
+        for relation, w_s, t_s, s_s in self._related.take(row_num):
+            word = json.loads(w_s)
+            sense: object = None
+            if s_s:
+                sense = row_si if s_s == self._marker else s_s
+            items.append(
+                (
+                    f"{relation} {word}" if relation else word,
+                    sense,
+                    self._tags[t_s] if t_s else None,
+                )
+            )
+        return items

@@ -3102,10 +3102,11 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
         {**records[0]["forms"][2], "sense_index": "1.1"},
         records[0]["forms"][3],
     ]
+    # Untagged phrases are restored before the other related words.
     assert json.loads(read_back[0].cells["related"]) == [
+        records[0]["related"][3],
         records[0]["related"][0],
         records[0]["related"][2],
-        records[0]["related"][3],
     ]
 
 

@@ -133,17 +133,22 @@ from polmorfex.pipeline.plwordnet_cleanup import (
 from polmorfex.pipeline.related_cleanup import (
     DEFERRED_RELATED_COLLOCATIONS_COLUMNS,
     DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS,
+    MAX_REPEAT_DISTANCE,
     RELATED_COLLOCATIONS_COLUMNS,
     RELATED_COLLOCATIONS_JSON_COLUMNS,
     RELATED_COLUMNS,
     RELATED_EQUAL_SENSE_MARKER,
     RELATED_JSON_COLUMNS,
     RELATED_KEY,
+    RELATED_PHRASES_COLUMNS,
+    RELATED_REPEATS_COLUMNS,
     RELATED_SOURCE_COLUMNS,
     RELATED_TAGS_SCHEMA_COLUMNS,
     RELATED_TAGS_SCHEMA_JSON_COLUMNS,
     RelatedCollocationRow,
     RelatedNotes,
+    RelatedPhrase,
+    RelatedRow,
     collocation_deferral,
     extract_related_rows,
 )
@@ -561,6 +566,10 @@ class TableWriters:
     alternatives: dict[str, SampledTsvWriter]
     related_writers: dict[str, SampledTsvWriter]
     related_rows_count: dict[str, int]
+    related_phrases_writers: dict[str, SampledTsvWriter]
+    related_repeats_writers: dict[str, SampledTsvWriter]
+    related_lists: dict[str, tuple[str, dict[str, int]]]
+    related_poorer: dict[str, int]
     related_tags_writers: dict[str, SampledTsvWriter]
     related_tags_ids: dict[str, dict[str, str]]
     related_colloc_writers: dict[str, SampledTsvWriter]
@@ -1719,43 +1728,99 @@ class TableWriters:
             return
         part, active_target = location
         record_row, row = record
+        headword = row.get("word", "")
+        known_word, lists = self.related_lists.get(part, ("", {}))
+        if headword != known_word:
+            lists = {}
+            self.related_lists[part] = (headword, lists)
         split = extract_related_rows(row)
         if split.deferred:
             self._write_pl_deferred(
                 stack, location, (record_row, split.deferred), sampling
             )
-        related, collocations = split.related, split.collocations
-        if not related and not collocations:
-            return
+        self.related_poorer[part] = (
+            self.related_poorer.get(part, 0) + split.poorer
+        )
         acc = self.related_notes.setdefault(part, RelatedNotes())
         acc.self_references += split.notes.self_references
-        if related:
-            rel_writer = self._sidecar_writer(
-                stack,
-                self.related_writers,
-                location,
-                ("related", RELATED_COLUMNS),
-            )
-            self.related_rows_count[part] = (
-                self.related_rows_count.get(part, 0) + 1
-            )
-            for item in related:
-                tags_id = (
-                    self._intern_related_tags(
-                        stack, part, active_target, item.tags_json
-                    )
-                    if item.tags_json
-                    else ""
-                )
-                values = item.to_cells(record_row, tags_id)
-                self._write_row(rel_writer, values, sampling)
-        if collocations:
+        if split.collocations:
             self._write_related_collocations(
                 stack,
                 (part, active_target),
-                (record_row, collocations),
+                (record_row, split.collocations),
                 sampling,
             )
+        if split.phrases:
+            self._write_related_phrases(
+                stack, location, (record_row, split.phrases), sampling
+            )
+        if not split.related:
+            return
+        source_row = lists.get(split.key)
+        if source_row is None:
+            lists[split.key] = record_row
+            self._write_related_list(
+                stack, location, (record_row, split.related), sampling
+            )
+            return
+        if record_row - source_row > MAX_REPEAT_DISTANCE:
+            msg = f"Repeated related list too far back at {record_row}"
+            raise ValueError(msg)
+        writer = self._sidecar_writer(
+            stack,
+            self.related_repeats_writers,
+            location,
+            ("related_repeats", RELATED_REPEATS_COLUMNS),
+        )
+        self._write_row(writer, (str(record_row), str(source_row)), sampling)
+
+    def _write_related_phrases(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, list[RelatedPhrase]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write the untagged phrases of one record."""
+        record_row, phrases = payload
+        writer = self._sidecar_writer(
+            stack,
+            self.related_phrases_writers,
+            location,
+            ("related_phrases", RELATED_PHRASES_COLUMNS),
+        )
+        for phrase in phrases:
+            self._write_row(writer, phrase.to_cells(record_row), sampling)
+
+    def _write_related_list(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, list[RelatedRow]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write the related words of one record."""
+        part, active_target = location
+        record_row, related = payload
+        rel_writer = self._sidecar_writer(
+            stack,
+            self.related_writers,
+            location,
+            ("related", RELATED_COLUMNS),
+        )
+        self.related_rows_count[part] = (
+            self.related_rows_count.get(part, 0) + 1
+        )
+        for item in related:
+            tags_id = (
+                self._intern_related_tags(
+                    stack, part, active_target, item.tags_json
+                )
+                if item.tags_json
+                else ""
+            )
+            values = item.to_cells(record_row, tags_id)
+            self._write_row(rel_writer, values, sampling)
 
     def _write_related_collocations(
         self,
@@ -2506,6 +2571,26 @@ class TableWriters:
                 )
                 colloc_entry["deferred_file"] = def_entry
             entry["collocations_file"] = colloc_entry
+        entry["removed_poorer_duplicates"] = self.related_poorer.get(part, 0)
+        for name, sidecars, columns in (
+            (
+                "phrases_file",
+                self.related_phrases_writers,
+                RELATED_PHRASES_COLUMNS,
+            ),
+            (
+                "repeats_file",
+                self.related_repeats_writers,
+                RELATED_REPEATS_COLUMNS,
+            ),
+        ):
+            if sidecar := sidecars.get(part):
+                side_entry = sidecar.summary(self.root)
+                side_entry["columns"] = list(columns)
+                side_entry["json_columns"] = (
+                    ["word"] if "word" in columns else []
+                )
+                entry[name] = side_entry
         if notes := self.related_notes.get(part):
             entry["kept_notes"] = {"self_references": notes.self_references}
         summary[RELATED_KEY] = entry
