@@ -82,8 +82,19 @@ from polmorfex.pipeline.inflected_cleanup import (
     extract_inflected_head_templates,
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
+    ALTERNATIVE_COLUMNS,
+    ALTERNATIVES_KEY,
+    ALTERNATIVES_TABLE,
+    FORM_COLUMNS,
     KAIKKI_EN_SOURCE,
+    PARADIGM_COLUMNS,
+    PARADIGM_KEY,
+    PARADIGM_MISMATCH_REASON,
+    PARADIGM_PART,
+    alternative_cells,
     kaikki_en_deferral_hit,
+    paradigm_mismatch,
+    paradigm_summary,
 )
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
@@ -541,6 +552,7 @@ class TableWriters:
     etymology_links: dict[str, SampledTsvWriter]
     etymology_links_rows: dict[str, int]
     deferred_links: dict[str, SampledTsvWriter]
+    alternatives: dict[str, SampledTsvWriter]
     related_writers: dict[str, SampledTsvWriter]
     related_rows_count: dict[str, int]
     related_tags_writers: dict[str, SampledTsvWriter]
@@ -713,9 +725,19 @@ class TableWriters:
             return rule.columns
         return ()
 
+    def _is_paradigm(self, part: str) -> bool:
+        """Return whether ``part`` stores no regular paradigm."""
+        return (
+            self.source == KAIKKI_EN_SOURCE
+            and part == PARADIGM_PART
+            and set(PARADIGM_COLUMNS) <= set(self.active_columns)
+        )
+
     def _columns_for(self, part: str) -> list[str]:
         """Return active TSV columns for ``part``."""
         dropped: list[str] = []
+        if self._is_paradigm(part):
+            dropped.extend(PARADIGM_COLUMNS)
         if self.forms_source_rule and self._part_has_col(
             part, self.forms_source_rule.source_column
         ):
@@ -797,10 +819,24 @@ class TableWriters:
             reason, hits = kaikki_en_deferral_hit(processed, ety_nodes)
             if hits:
                 return (), reason, hits
+        if bad_forms := self._paradigm_mismatch(processed):
+            return (), PARADIGM_MISMATCH_REASON, bad_forms
         self._validate_derived_prefixes(processed)
         if bad_mapped := self._check_mapped_for_row(part, processed):
             return (), AMBIGUOUS_MAPPED_REASON, bad_mapped
         return ety_nodes, "", ()
+
+    def _paradigm_mismatch(self, processed: dict[str, str]) -> tuple[str, ...]:
+        """Check a paradigm row as it looks after form cleanup."""
+        split = self._matching_split(processed)
+        if split is None or not self._is_paradigm(split.table_name):
+            return ()
+        row = processed
+        if self.form_deferral:
+            row, _ = split_deferred_forms(row, self.form_deferral)
+        if self.form_header_rule:
+            row, _, _ = extract_form_headers(row, self.form_header_rule)
+        return paradigm_mismatch(row)
 
     def write(
         self,
@@ -938,6 +974,12 @@ class TableWriters:
                 (record_row, processed),
                 sampling,
             )
+        self._write_alternatives(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
         if self.template_filters:
             processed = self._filter_templates(
                 active_part, processed, part_cols_set
@@ -1010,6 +1052,38 @@ class TableWriters:
             sampling,
         )
         return processed
+
+    def _write_alternatives(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Stream the forms outside the columns to a long table."""
+        part = location[0]
+        record_row, row = record
+        if not self._is_paradigm(part):
+            return
+        if not (cells := alternative_cells(row, part)):
+            return
+        writer = self._sidecar_writer(
+            stack,
+            self.alternatives,
+            location,
+            (
+                ALTERNATIVES_TABLE,
+                (self._alternatives_key(part), *ALTERNATIVE_COLUMNS),
+            ),
+        )
+        for form, tags in cells:
+            values = (str(record_row), form, tags)
+            self._write_row(writer, values, sampling)
+
+    @staticmethod
+    def _alternatives_key(part: str) -> str:
+        """Return the row-key column of an alternatives table."""
+        return "record_row" if part == PARADIGM_PART else "inflected_row"
 
     def _count_placeholders(
         self, active_part: str, row: Row, part_cols: list[str]
@@ -2088,8 +2162,24 @@ class TableWriters:
                 ),
             )
         self._apply_derived_row_metadata(summary, part)
+        self._apply_paradigm_metadata(summary, part)
         _ = part_cols_set
         return summary
+
+    def _apply_paradigm_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach the paradigm rule and the alternatives table."""
+        if self._is_paradigm(part):
+            summary[PARADIGM_KEY] = paradigm_summary()
+        if writer := self.alternatives.get(part):
+            key = self._alternatives_key(part)
+            entry = writer.summary(self.root)
+            entry["columns"] = [key, *ALTERNATIVE_COLUMNS]
+            entry["json_columns"] = list(ALTERNATIVE_COLUMNS)
+            entry["key_column"] = key
+            entry["restored_columns"] = list(FORM_COLUMNS)
+            summary[ALTERNATIVES_KEY] = entry
 
     def active_summary(
         self, part: str, base_lifted: dict[str, Any]
@@ -2169,6 +2259,7 @@ class TableWriters:
                 *part_derived_si,
                 *part_compact_si,
                 *part_extracted_links,
+                *(PARADIGM_COLUMNS if self._is_paradigm(part) else ()),
                 *(RELATED_SOURCE_COLUMNS if self.clean_related else ()),
                 *(
                     ("etymology_texts", "etymology_links")

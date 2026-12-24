@@ -121,11 +121,6 @@ DICTIONARY_COLUMNS.register(
             sorted_list=True,
         ),
         DictionaryColumnSpec(
-            column="forms.tags",
-            table_name="declinable_forms_forms_tags_schemas",
-            table_part="declinable_forms",
-        ),
-        DictionaryColumnSpec(
             column="senses.tags",
             table_name="declinable_forms_tags_schemas",
             table_part="declinable_forms",
@@ -347,8 +342,6 @@ TABLE_SPLITS.register(
                 "senses.form_of.word",
                 "senses.tags",
                 "senses.id",
-                "forms.form",
-                "forms.tags",
             ),
             defer_values=(("word", '"kopiący"'),),
             defer_non_null_columns=(

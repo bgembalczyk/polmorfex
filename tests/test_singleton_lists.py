@@ -29,6 +29,7 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.form_headers import FORM_HEADERS_KEY
 from polmorfex.pipeline.inflected_cleanup import DERIVED_HEAD_TEMPLATES_KEY
+from polmorfex.pipeline.kaikki_en_cleanup import paradigm_summary
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -112,6 +113,19 @@ def make_sense(word: str, pos: str, *tags: str) -> dict[str, Any]:
         "id": f"en-{slug}-pl-{pos}-AbCdEf18",
         "categories": [{"name": "Polish nouns"}],
     }
+
+
+def adecl_paradigm(word: str) -> list[dict[str, Any]]:
+    """Return the regular declension forms of an adjectival ``word``."""
+    rule = paradigm_summary()
+    return [
+        {
+            "form": word.removesuffix("y") + ending,
+            "source": "declension",
+            "tags": tags,
+        }
+        for ending, tags in zip(rule["endings"], rule["tags"], strict=True)
+    ]
 
 
 def us_rec(form: str, feats: str) -> dict[str, Any]:
@@ -5482,11 +5496,6 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
             "source": "declension",
             "tags": ["inflection-template"],
         },
-        {
-            "form": "pisany",
-            "source": "declension",
-            "tags": ["masculine", "nominative", "singular"],
-        },
     ]
     records: list[dict[str, Any]] = [
         {
@@ -5496,7 +5505,11 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
                 {"name": "pl-participle", "args": {"1": "pass"}}
             ],
             "inflection_templates": [{"name": "pl-adecl", "args": {}}],
-            "forms": adecl_forms,
+            "forms": [
+                *adecl_forms,
+                *adecl_paradigm("pisany"),
+                {"form": "pisan", "tags": ["alternative"]},
+            ],
             "senses": [
                 {
                     "tags": ["adjectival", "form-of", "participle", "passive"],
@@ -5514,7 +5527,7 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
                 {"name": "head", "args": {"1": "pl", "2": "adjective form"}}
             ],
             "inflection_templates": [{"name": "pl-adecl", "args": {}}],
-            "forms": adecl_forms,
+            "forms": [*adecl_forms, *adecl_paradigm("najszybszy")],
             "senses": [
                 {
                     "tags": ["form-of", "superlative"],
@@ -5628,7 +5641,7 @@ def test_stage00b_kaikki_en_declinable_forms_deferral(
                 {"name": "pl-participle", "args": {"1": "pass"}}
             ],
             "inflection_templates": [{"name": "pl-adecl", "args": {}}],
-            "forms": adecl_forms,
+            "forms": [*adecl_forms[:2], *adecl_paradigm("pisany")],
             "senses": [
                 {
                     "tags": ["adjectival", "form-of", "participle", "passive"],
@@ -5860,13 +5873,7 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
                 {"name": "pl-participle", "args": {"1": "pass"}}
             ],
             "inflection_templates": [{"name": "pl-adecl", "args": {}}],
-            "forms": [
-                {
-                    "form": "pisany",
-                    "source": "declension",
-                    "tags": ["masculine", "nominative", "singular"],
-                }
-            ],
+            "forms": adecl_paradigm("pisany"),
             "senses": [
                 {
                     "tags": ["adjectival", "form-of", "participle", "passive"],

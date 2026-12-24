@@ -9,7 +9,11 @@ from polmorfex.pipeline.etymology_cleanup import (
     EtymologyNode,
     extract_etymology_links,
 )
-from polmorfex.pipeline.kaikki_en_cleanup import kaikki_en_deferral_hit
+from polmorfex.pipeline.kaikki_en_cleanup import (
+    kaikki_en_deferral_hit,
+    paradigm_mismatch,
+    paradigm_summary,
+)
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
@@ -176,3 +180,45 @@ def test_link_without_language_round_trip(tmp_path: Path) -> None:
         "records"
     )
     assert json.loads(record.cells["etymology_links"]) == links[1:]
+
+
+def _paradigm_row(word: str, *extra: list[str]) -> dict[str, str]:
+    """Build a cleaned declinable row with the regular paradigm."""
+    rule = paradigm_summary()
+    forms = [word.removesuffix("y") + ending for ending in rule["endings"]]
+    tags = list(rule["tags"])
+    for form_tags in extra:
+        forms.append("inna")
+        tags.append(form_tags)
+    cells = {
+        "word": word,
+        "pos": "verb",
+        "forms.form": forms,
+        "forms.tags": tags,
+        "senses.tags": ["form-of", "participle"],
+    }
+    return {
+        key: json.dumps(value, ensure_ascii=False)
+        for key, value in cells.items()
+    }
+
+
+def test_paradigm_match() -> None:
+    """Regular forms and marked alternatives can be dropped."""
+    assert paradigm_mismatch(_paradigm_row("pity")) == ()
+    assert paradigm_mismatch(_paradigm_row("pity", ["alternative"])) == ()
+
+
+@pytest.mark.parametrize(
+    ("row", "columns"),
+    [
+        (_paradigm_row("pity") | {"word": '"bity"'}, ("forms.form",)),
+        (_paradigm_row("pity") | {"pos": '"adj"'}, ("pos",)),
+        (_paradigm_row("pity", ["dated"]), ("forms.tags",)),
+    ],
+)
+def test_paradigm_mismatch(
+    row: dict[str, str], columns: tuple[str, ...]
+) -> None:
+    """A row which could not be restored names its columns."""
+    assert paradigm_mismatch(row) == columns

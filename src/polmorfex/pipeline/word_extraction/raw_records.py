@@ -33,6 +33,11 @@ from polmorfex.pipeline.inflected_cleanup import (
     DERIVED_HEAD_TEMPLATES_KEY,
     HeadTemplateRestorer,
 )
+from polmorfex.pipeline.kaikki_en_cleanup import (
+    ALTERNATIVES_KEY,
+    PARADIGM_KEY,
+    KaikkiEnFormRestorer,
+)
 from polmorfex.pipeline.lifted_tables import (
     join_cells,
     lifted_columns,
@@ -82,7 +87,7 @@ from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.record import Record
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Callable, Iterator
     from pathlib import Path
 
 
@@ -220,6 +225,18 @@ def _needs_restore_cells(
     )
 
 
+def _restore_ids(
+    cells: dict[str, str],
+    position: int,
+    kaikki_forms: KaikkiEnFormRestorer,
+    restore_ids: Callable[[dict[str, str]], None] | None,
+) -> None:
+    """Restore split ids, after ``pos`` which they are built from."""
+    kaikki_forms.restore_into(position, cells)
+    if restore_ids is not None:
+        restore_ids(cells)
+
+
 def read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
@@ -241,6 +258,7 @@ def read_tsv_records(
     plwn_entries = PlWordNetEntryMerger(path, summary)
     related = RelatedMerger(path, summary)
     head_restorer = HeadTemplateRestorer(path, summary)
+    kaikki_forms = KaikkiEnFormRestorer(path, summary, dictionaries)
     needs_restore_cells = _needs_restore_cells(
         summary, dictionaries, head_restorer
     )
@@ -255,6 +273,7 @@ def read_tsv_records(
         or etymology_links.active
         or pl_etymology.active
         or related.active
+        or kaikki_forms.active
         or bool(split_ids)
         or names != header
     )
@@ -269,8 +288,7 @@ def read_tsv_records(
             raw_cells = dict(zip(header, values, strict=True))
             if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
                 raw_cells = expand_mapped_cells(raw_cells, mapped_cols)
-            if restore_ids is not None:
-                restore_ids(raw_cells)
+            _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
             if companions.active:
                 companions.merge_into(position, raw_cells)
             pl_etymology.merge_texts_into(position, raw_cells)
@@ -372,6 +390,12 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),
         *companion_cols,
         *derived_head_cols,
+        *dict.fromkeys(
+            (
+                *summary.get(PARADIGM_KEY, {}).get("columns", ()),
+                *summary.get(ALTERNATIVES_KEY, {}).get("restored_columns", ()),
+            )
+        ),
         *([derived_source_col] if derived_source_col else []),
         *([derived_si_col] if derived_si_col else []),
         *(["etymology_links"] if has_ety_links else []),
