@@ -1204,7 +1204,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     write_manifest(sources, "obserwatorium_uw")
     write_manifest(sources, "plwordnet")
 
-    # Obserwatorium UW: sparse labelled html defers; active round-trips.
+    # Obserwatorium UW: sparse labeled html defers; active round-trips.
     uw_raw = tmp_path / "raw_uw"
     uw_out = tmp_path / "out_uw"
     write_raw_jsonl(

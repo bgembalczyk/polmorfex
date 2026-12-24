@@ -12,7 +12,7 @@ from tests.test_helpers import ccpl_recovery_forms, tok
 
 
 def test_each_token_is_read_on_its_own() -> None:
-    """A broken token does not take its neighbours with it."""
+    """A broken token does not take its neighbors with it."""
     xml = (
         "<sentence>" + tok("a", "a", "qub") + "<tok>\n <orth>M</orth>\n"
         '<lex disamb="1"><base>M/base><ctag>x</ctag></lex>\n</tok>\n'

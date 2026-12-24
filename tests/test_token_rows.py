@@ -272,7 +272,7 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
 
 
 def test_a_lex_under_the_sentence_is_accepted_and_not_kept() -> None:
-    """Nothing reads the analyses outside of the tokens."""
+    """Nothing reads the analyses outside the tokens."""
     lex = {
         "tag": "lex",
         "attributes": {"disamb": "1"},

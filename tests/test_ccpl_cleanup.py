@@ -280,7 +280,7 @@ def test_ccpl_protected_tokens_stay_active(
 
 
 def test_ccpl_sentence_contexts() -> None:
-    """Sequence context flags hashtag and blank-head neighbours only."""
+    """Sequence context flags hashtag and blank-head neighbors only."""
     rows = [
         _tok("#", "#", "interp", ns=True),
         _tok("trend", "trend", "subst:sg:nom:m3"),

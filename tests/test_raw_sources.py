@@ -65,7 +65,7 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
 
 
 def test_reference_files_are_not_exported(tmp_path: Path) -> None:
-    """Licences, READMEs and PDFs are checked by ``verify`` only."""
+    """Licenses, READMEs and PDFs are checked by ``verify`` only."""
     sources = write_reference_source(tmp_path)
     result = export_raw_sources(
         RawSourcesOptions(
