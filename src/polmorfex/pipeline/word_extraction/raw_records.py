@@ -58,6 +58,10 @@ from polmorfex.pipeline.related_cleanup import (
     RELATED_SOURCE_COLUMNS,
     RelatedMerger,
 )
+from polmorfex.pipeline.row_compaction import (
+    LEXEMES_KEY,
+    ROW_COMPACTION_KEY,
+)
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     collapse_column_names,
@@ -391,6 +395,11 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
             "part_of_speech",
             *summary.get(DERIVED_TEMPLATE_COLUMNS_KEY, ()),
             "record",
+            *summary.get(CONSTANT_COLUMNS_KEY, ()),
+        ]
+    if ROW_COMPACTION_KEY in summary:
+        return [
+            *summary[ROW_COMPACTION_KEY][LEXEMES_KEY]["source_columns"],
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]
     columns = [

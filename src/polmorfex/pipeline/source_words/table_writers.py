@@ -1,7 +1,7 @@
 """Writers and summary helpers of the ``source_words`` stage."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import blake2b
 from typing import TYPE_CHECKING, Any
 
@@ -165,7 +165,10 @@ from polmorfex.pipeline.related_cleanup import (
     collocation_deferral,
     extract_related_rows,
 )
-from polmorfex.pipeline.row_compaction import ROW_COMPACTION_KEY
+from polmorfex.pipeline.row_compaction import (
+    LEXEMES_KEY,
+    ROW_COMPACTION_KEY,
+)
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -605,6 +608,7 @@ class TableWriters:
     mapped_values: dict[tuple[str, str], dict[str, str]]
     ccpl_context: CcplTokenContext | None = None
     row_compactor: RowCompactor | None = None
+    lexemes: dict[str, SampledTsvWriter] = field(default_factory=dict)
 
     def _deferral_trigger(
         self,
@@ -859,6 +863,9 @@ class TableWriters:
             return cols
         if dropped:
             return drop_columns(self.active_columns, tuple(dropped))
+        if self.row_compactor is not None:
+            rule = self.row_compactor.rules.lexemes
+            return rule.stored_columns(self.active_columns)
         return self.active_columns
 
     def _omitted_for(self, part: str) -> tuple[str, ...]:
@@ -950,6 +957,7 @@ class TableWriters:
             if compacted is None:
                 return
             processed = compacted
+            self._write_lexeme(stack, (part, target), processed)
         active_part = part
         active_target = target
         if matched_split := self._matching_split(processed):
@@ -1007,6 +1015,23 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
+
+    def _write_lexeme(
+        self, stack: ExitStack, location: tuple[str, Path], row: dict[str, str]
+    ) -> None:
+        """Store the lexeme of ``row``, if it is the first with it."""
+        if self.row_compactor is None:
+            return
+        if lexeme := self.row_compactor.intern_lexeme(row):
+            rule = self.row_compactor.rules.lexemes
+            writer = self._sidecar_writer(
+                stack,
+                self.lexemes,
+                location,
+                (rule.name, (rule.key_column, *rule.columns)),
+            )
+            lemma = lexeme[1]
+            self._write_row(writer, lexeme, (in_sample([lemma]), lemma))
 
     def _is_duplicate_row(self, part: str, row: Row) -> bool:
         """Return whether an identical row was seen for ``part``.
@@ -2507,7 +2532,16 @@ class TableWriters:
             }
         self._apply_column_metadata(summary, part, part_cols_set)
         if self.row_compactor is not None:
-            summary[ROW_COMPACTION_KEY] = self.row_compactor.summary()
+            rule = self.row_compactor.rules.lexemes
+            compaction = self.row_compactor.summary()
+            compaction[LEXEMES_KEY] = {
+                **self.lexemes[part].summary(self.root),
+                "columns": [rule.key_column, *rule.columns],
+                "json_columns": [],
+                "key_column": rule.key_column,
+                "source_columns": self.active_columns,
+            }
+            summary[ROW_COMPACTION_KEY] = compaction
         summary.update(lifted_meta)
         return self._finish_active_summary(summary, part, part_cols_set)
 

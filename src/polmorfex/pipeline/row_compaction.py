@@ -17,6 +17,7 @@ if TYPE_CHECKING:
 ROW_COMPACTION_KEY = "row_compaction"
 DEFAULT_VALUES_KEY = "default_values"
 DERIVED_ROWS_KEY = "derived_rows"
+LEXEMES_KEY = "lexemes"
 _SHOWN_ROWS = 5
 
 
@@ -97,6 +98,28 @@ class DerivedRow:
 
 
 @dataclass(frozen=True, slots=True)
+class LexemeTable:
+    """Columns with the same cells in all the forms of a word.
+
+    They are stored once, in the table ``name``, and the rows have only
+    the ``key_column`` in the place of the first of them.
+    """
+
+    columns: tuple[str, ...]
+    name: str = "lexemes"
+    key_column: str = "lexeme_id"
+
+    def stored_columns(self, columns: Sequence[str]) -> list[str]:
+        """Return the columns of the rows, given those of the source."""
+        first = self.columns[0]
+        return [
+            self.key_column if name == first else name
+            for name in columns
+            if name == first or name not in self.columns
+        ]
+
+
+@dataclass(frozen=True, slots=True)
 class RowCompaction:
     """The rules that shorten the rows of one source.
 
@@ -105,6 +128,7 @@ class RowCompaction:
 
     default: DefaultValue
     derived: DerivedRow
+    lexemes: LexemeTable
 
     @property
     def columns(self) -> tuple[str, ...]:
@@ -114,6 +138,7 @@ class RowCompaction:
             self.default.tag_column,
             self.derived.form_column,
             self.derived.tag_column,
+            *self.lexemes.columns,
         )
 
 
@@ -132,6 +157,7 @@ class RowCompactor:
         # Rows whose pair has not come yet, by the derived row. In
         # PoliMorf the two are at most a few hundred rows apart.
         self._unpaired: dict[tuple[str, ...], bool] = {}
+        self._lexeme_ids: dict[tuple[str, ...], str] = {}
 
     @classmethod
     def of(cls, source: str, columns: Sequence[str]) -> Self | None:
@@ -188,6 +214,19 @@ class RowCompactor:
         default = self.rules.default
         value = default.compact(row[default.column], row[default.tag_column])
         return {**row, default.column: value}
+
+    def intern_lexeme(self, row: dict[str, str]) -> tuple[str, ...]:
+        """Give ``row`` its lexeme, and return the lexeme if new."""
+        rule = self.rules.lexemes
+        lexeme = tuple([row[name] for name in rule.columns])
+        ids = self._lexeme_ids
+        known = ids.get(lexeme)
+        if known is None:
+            known = ids[lexeme] = str(len(ids) + 1)
+            row[rule.key_column] = known
+            return known, *lexeme
+        row[rule.key_column] = known
+        return ()
 
     def summary(self) -> dict[str, Any]:
         """Return the metadata from which the rows are restored."""

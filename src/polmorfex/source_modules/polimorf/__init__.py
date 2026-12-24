@@ -17,6 +17,7 @@ from polmorfex.pipeline.row_compaction import (
     ROW_COMPACTIONS,
     DefaultValue,
     DerivedRow,
+    LexemeTable,
     RowCompaction,
 )
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -89,6 +90,7 @@ ROW_COMPACTIONS.register(
             base_suffix=":aff",
             derived_suffix=":neg",
         ),
+        lexemes=LexemeTable(("lemma", "name_category", "qualifier")),
     ),
 )
 

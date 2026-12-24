@@ -99,10 +99,16 @@ def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
     rows = [KOT, FIRM, KTO, PO]
     out, tables = export(tmp_path, rows)
     assert stored(out) == [
-        "kot\tkot\t1\t\t",
-        f"Żabka\tŻabka\t2\t{COMMON}|nazwa_firmy\t",
-        "kto\tkto\t3\t-\t",
-        'po\tpo\t4\t\tarch._(tylko_po_\\"ku\\")',
+        "kot\t1\t1",
+        "Żabka\t2\t2",
+        "kto\t3\t3",
+        "po\t4\t4",
+    ]
+    assert stored(out, "lexemes") == [
+        "1\tkot\t\t",
+        f"2\tŻabka\t{COMMON}|nazwa_firmy\t",
+        "3\tkto\t-\t",
+        '4\tpo\t\tarch._(tylko_po_\\"ku\\")',
     ]
     assert stored(out, "tags_schemas") == [
         "1\tsubst:sg:nom:m2",
@@ -127,9 +133,12 @@ def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
 def test_distant_duplicates_are_dropped(tmp_path: Path) -> None:
     """The first of equal rows stays, wherever the others are."""
     archaic = (*KOT[:4], "daw.")
-    out, tables = export(tmp_path, [KOT, KTO, archaic, KOT, KTO, KOT])
-    assert tables["p.tab"]["records"]["deduplicated_rows"] == len("KOT")
-    assert restored(out, tables) == [KOT, KTO, archaic]
+    unique = [KOT, KTO, archaic]
+    repeated = [KOT, KTO, KOT]
+    out, tables = export(tmp_path, [*unique, *repeated])
+    dropped = tables["p.tab"]["records"]["deduplicated_rows"]
+    assert dropped == len(repeated)
+    assert restored(out, tables) == unique
 
 
 @pytest.mark.parametrize(
@@ -160,6 +169,21 @@ def test_reader_rejects_what_it_cannot_restore(tmp_path: Path) -> None:
         restored(out, tables)
 
 
+def test_a_lexeme_is_stored_once(tmp_path: Path) -> None:
+    """Forms share a lexeme only if all of its columns agree."""
+    form = ("kota", *KOT[1:2], "subst:sg:gen:m2", COMMON, "")
+    rows = [KOT, form, (*form[:4], "daw."), (*form[:2], "adv", "", "")]
+    out, tables = export(tmp_path, rows)
+    assert stored(out) == [
+        "kot\t1\t1",
+        "kota\t1\t2",
+        "kota\t2\t2",
+        "kota\t1\t3",
+    ]
+    assert stored(out, "lexemes") == ["1\tkot\t\t", "2\tkot\t\tdaw."]
+    assert restored(out, tables) == rows
+
+
 AFF = ("czytany", "czytać", "ppas:sg:nom:m1:imperf:aff", "", "rzad.")
 NEG = ("nieczytany", "czytać", "ppas:sg:nom:m1:imperf:neg", "", "rzad.")
 
@@ -169,9 +193,9 @@ def test_negated_rows_are_derived(tmp_path: Path) -> None:
     own = ("nieczuły", "nieczuły", "adj:sg:nom:m1:pos", "", "")
     out, tables = export(tmp_path, [NEG, KOT, AFF, NEG, own])
     assert stored(out) == [
-        "kot\tkot\t1\t\t",
-        "czytany\tczytać\t2\t\trzad.",
-        "nieczuły\tnieczuły\t3\t\t",
+        "kot\t1\t1",
+        "czytany\t2\t2",
+        "nieczuły\t3\t3",
     ]
     table = tables["p.tab"]["records"]
     assert table["deduplicated_rows"] == 1
