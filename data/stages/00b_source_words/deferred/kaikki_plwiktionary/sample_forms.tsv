@@ -1,0 +1,538 @@
+record_row	form	tags	sense_index	defer_reason	defer_columns	sources
+720	"Unii Europejskich / przest. Unij Europejskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1121	"apologii (apologij)"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1172	"przest. Romanij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1190	"barologii / char. barologij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1322	"Legii Cudzoziemskich / przest. Legij Cudzoziemskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1483	"Serbii i Czarnogór / przest. Serbij i Czarnogór"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+2012	"nie"	["singular","first-person","second-person","third-person","passive","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+2269	"Barany mzw"	["nominative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2269	"Barany mzw"	["accusative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2269	"Barany mzw"	["vocative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2293	"Lwy mzw"	["nominative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2293	"Lwy mzw"	["accusative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2293	"Lwy mzw"	["vocative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2368	"besoji/besoju"	["dative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+2963	"Skorpiony mzw"	["nominative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2963	"Skorpiony mzw"	["accusative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2963	"Skorpiony mzw"	["vocative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2964	"Byki mzw"	["nominative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2964	"Byki mzw"	["accusative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+2964	"Bycy / Byki mzw"	["vocative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3008	"Koziorożce mzw"	["nominative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3008	"Koziorożce mzw"	["accusative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3008	"Koziorożce mzw"	["vocative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3009	"Wodniki mzw"	["nominative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3009	"Wodniki mzw"	["accusative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3009	"Wodnikowie / Wodniki mzw"	["vocative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3483	"patrz / patrzaj się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3483	"patrzmy / patrzajmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3483	"patrzcie / patrzajcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+3523	"(tylko po „ku”) Krzeszowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+3819	"Nowych Kaledonii / przest. Nowych Kaledonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+3849	"nie"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+4158	"tarantul (tarantuli)"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+4272	"pecet, peceta"	["accusative","singular","colloquial"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+4767	"Anioły Stróże mzw"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+4767	"Anioły Stróże mzw"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+4767	"Anioły Stróże mzw"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłem"	["singular","first-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłeś"	["singular","second-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarł"	["singular","third-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarliśmy"	["plural","first-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarliście"	["plural","second-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarli"	["plural","third-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłam"	["singular","first-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłaś"	["singular","second-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarła"	["singular","third-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłyśmy"	["plural","first-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłyście"	["plural","second-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarły"	["plural","third-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłom"	["singular","first-person","past","potential","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłoś"	["singular","second-person","past","potential","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarło"	["singular","third-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłem był"	["singular","first-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłeś był"	["singular","second-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarł był"	["singular","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarliśmy byli"	["plural","first-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarliście byli"	["plural","second-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarli byli"	["plural","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłam była"	["singular","first-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłaś była"	["singular","second-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarła była"	["singular","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłyśmy były"	["plural","first-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłyście były"	["plural","second-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarły były"	["plural","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłom było"	["singular","first-person","pluperfect","potential","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłoś było"	["singular","second-person","pluperfect","potential","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarło było"	["singular","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłbym"	["singular","first-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłbyś"	["singular","second-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłby"	["singular","third-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarlibyśmy"	["plural","first-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarlibyście"	["plural","second-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarliby"	["plural","third-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłabym"	["singular","first-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłabyś"	["singular","second-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłaby"	["singular","third-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłybyśmy"	["plural","first-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłybyście"	["plural","second-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłyby"	["plural","third-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłobym"	["singular","first-person","conditional","potential","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłobyś"	["singular","second-person","conditional","potential","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6452	"rzad. otwarłoby"	["singular","third-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6870	"nie"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+6965	"odródź/odrodź"	["singular","second-person","imperative"]	null	malformed_form	forms.form	kaikki_plwiktionary
+6965	"odródź/odrodźmy"	["plural","first-person","imperative"]	null	malformed_form	forms.form	kaikki_plwiktionary
+6965	"odródź/odrodźcie"	["plural","second-person","imperative"]	null	malformed_form	forms.form	kaikki_plwiktionary
+6966	"odródź/odrodź"	["singular","second-person","imperative"]	null	malformed_form	forms.form	kaikki_plwiktionary
+6966	"odródź/odrodźmy"	["plural","first-person","imperative"]	null	malformed_form	forms.form	kaikki_plwiktionary
+6966	"odródź/odrodźcie"	["plural","second-person","imperative"]	null	malformed_form	forms.form	kaikki_plwiktionary
+7054	"Irlandii Północnych / przest. Irlandyj Północnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+7154	"Organizacji Narodów Zjednoczonych / przest. Organizacyj Narodów Zjednoczonych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+7227	"Władysławi, Władysławiów"	["potential","rare","potential","rare","genitive","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+7251	"sprzymierzeńcy, sprzymierzeńce"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+7251	"sprzymierzeńcy, sprzymierzeńce"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+7717	"reżyserzy, reżyserowie"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+7717	"reżyserzy, reżyserowie"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8450	"archanioły mzw"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8450	"archanioły mzw"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8450	"archanieli / archanioły mzw"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8553	"przygrzali / przygrzeliśmy byli"	["plural","first-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8553	"przygrzali / przygrzeliście byli"	["plural","second-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8553	"przygrzali / przygrzeli byli"	["plural","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8553	"bylibyśmy przygrzali / przygrzeli"	["plural","first-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8553	"bylibyście przygrzali / przygrzeli"	["plural","second-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8553	"byliby przygrzali / przygrzeli"	["plural","third-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. okradnięty"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. nieokradnięty"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. okradnięci"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. nieokradnięci"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. okradnięta"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. nieokradnięta"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. okradnięte"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. nieokradnięte"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. okradnięte"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. nieokradnięte"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8726	"rzad. okradnięto"	["singular","plural","first-person","second-person","third-person","impersonal","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9082	"nie"	["plural","first-person","second-person","third-person","passive","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. ciśniony"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. nieciśniony"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. ciśnieni"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. nieciśnieni"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. ciśniona"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. nieciśniona"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. ciśnione"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. nieciśnione"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. ciśnione"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9434	"rzad. nieciśnione"	["singular","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9435	"nieciśnięcie się / ciśnienie się"	["singular","plural","first-person","second-person","third-person","gerund"]	"3.1"	malformed_form	forms.form	kaikki_plwiktionary
+9785	"ekonomowie, ekonomi"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+9785	"ekonomowie, ekonomi"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+10148	"nie"	["plural","first-person","second-person","third-person","past","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+10896	"Nowych Sączy / Nowych Sączów"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+11025	"przest. Saksonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+11267	"niech śmią / śmieją"	["plural","third-person","imperative"]	"3.1"	malformed_form	forms.form	kaikki_plwiktionary
+11267	"nie śmiąc / śmiejąc"	["singular","plural","first-person","second-person","third-person","contemporary","adverbial","participle"]	"3.1"	malformed_form	forms.form	kaikki_plwiktionary
+12563	"dwom ogniom / dwu ogniom"	["dative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowię się"	["singular","first-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowę się"	["singular","first-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowiesz się"	["singular","second-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowie się"	["singular","third-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowiemy się"	["plural","first-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowiecie się"	["plural","second-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowią się"	["plural","third-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zową się"	["plural","third-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. niech zowię się"	["singular","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowij się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. niech zowie się"	["singular","third-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowijmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowijcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. niech zowią się"	["plural","third-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowiący się"	["singular","plural","first-person","second-person","third-person","active","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowący się"	["singular","plural","first-person","second-person","third-person","active","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowiąca się"	["singular","first-person","second-person","third-person","active","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowąca się"	["singular","first-person","second-person","third-person","active","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowiące się"	["plural","first-person","second-person","third-person","active","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowące się"	["plural","first-person","second-person","third-person","active","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowiące się"	["singular","first-person","second-person","third-person","active","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14489	"rzad. zowące się"	["singular","first-person","second-person","third-person","active","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+14565	"adonisa mzw"	["accusative","singular"]	"3.1"	malformed_form	forms.form	kaikki_plwiktionary
+14671	"przest. Hesyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+15409	"spójrz / spojrzyj się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+15409	"spójrzmy / spojrzyjmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+15409	"spójrzcie / spojrzyjcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+16110	"gol / gól się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+16110	"golmy / gólmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+16110	"golcie / gólcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+19026	"chemii biologicznych / przest. chemij biologicznych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+19279	"frankofilii, frankofilij"	["genitive","plural"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+20056	"szkol / szkól się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+20056	"szkolmy / szkólmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+20056	"szkolcie / szkólcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+22757	"(tylko po „ku”) Berdyczowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+23105	"przest. Nadrenij-Palatynatów"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+23108	"Argowii / char. Argowij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+23732	"niesłonienie się / słonięcie się"	["singular","plural","first-person","second-person","third-person","gerund"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+24257	"uklęknął / ukląkł był"	["singular","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+26711	"przymierzalni (przymierzalń)"	["genitive","plural"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+27460	"paziowie, pazie"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+27460	"paziów, pazi"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+27460	"paziów, pazi"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+27460	"paziowie, pazi"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+27763	"błaźnij / błaźń się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+27763	"błaźnijmy / błaźńmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+27763	"błaźnijcie / błaźńcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28429	"Bliźniaki mzw"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+28429	"Bliźniaki mzw"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+28429	"Bliźniaki mzw"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+28451	"bodź / bódź się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28451	"bodźmy / bódźmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28451	"bodźcie / bódźcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28451	"bodziono / bodzono się"	["singular","plural","first-person","second-person","third-person","impersonal","past"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"imę / jmę się"	["singular","first-person","future"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"imiesz / jmiesz się"	["singular","second-person","future"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"imie / jmie się"	["singular","third-person","future"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"imiemy / jmiemy się"	["plural","first-person","future"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"imiecie / jmiecie się"	["plural","second-person","future"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"imą / jmą się"	["plural","third-person","future"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"niech się imę / jmę"	["singular","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"niech się imie / jmie"	["singular","third-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+28879	"niech się imą / jmą"	["plural","third-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+30419	"rzad. przedsięweźmij"	["singular","second-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+30419	"rzad. przedsięweźmijmy"	["plural","first-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+30419	"rzad. przedsięweźmijcie"	["plural","second-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+34226	"alladynek, alladynków"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+35218	"wydzy, wygi"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+35218	"wygów, wyg"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+35218	"wygów, wygi"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+35218	"wydzy, wygi"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+35218	"wydzy, wygi"	["depreciative","nominative","vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+35407	"Milicji Obywatelskich / przest. Milicyj Obywatelskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+36155	"nie"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+37790	"metrologii czasu / przest. metrologij czasu"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+42707	"zwodź / zwódź się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+42707	"zwodźmy / zwódźmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+42707	"zwodźcie / zwódźcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+45128	"zajobi, zajobowie"	["nominative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+45128	"zajobi, zajobowie"	["vocative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+45277	"decentralizacji, decentralizacyj"	["genitive","plural","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+47366	"Muntenii / char. Munteń"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48002	"Armii Czerwonych / przest. Armij Czerwonych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszczam"	["singular","first-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszczasz"	["singular","second-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszcza"	["singular","third-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszczamy"	["plural","first-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszczacie"	["plural","second-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszczają"	["plural","third-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszczaj"	["singular","second-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszczajmy"	["plural","first-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+48677	"rzad. obszczajcie"	["plural","second-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49190	"dyzenterii, dyzenteryj"	["potential","rare","potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wyciekę"	["singular","first-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wycieczesz"	["singular","second-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wyciecze"	["singular","third-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wycieczemy"	["plural","first-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wycieczecie"	["plural","second-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wycieką"	["plural","third-person","future"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wyciekę"	["singular","first-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wyciecz"	["singular","second-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wyciecze"	["singular","third-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wycieczmy"	["plural","first-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wycieczcie"	["plural","second-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wycieką"	["plural","third-person","imperative"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49306	"rzad. wycieczono"	["singular","plural","first-person","second-person","third-person","impersonal","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49888	"zbokowie, zboki"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+49888	"zbokowie, zboki"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+50035	"nie"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+50767	"przest. dyskrecyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51218	"agrochemii / char. agrochemij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51232	"przest. Nadrenij Północnych-Westfalij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51278	"przest. Cylicyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51279	"przest. Myzyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51478	"przest. Austrazyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51481	"przest. Koblencyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51497	"przest. Brabancyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51507	"przest. Wagryj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51508	"przest. Turgowij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51512	"przest. Smalandyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51514	"przest. Sudermanij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51521	"przest. Sawonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51569	"przest. Nowych Kastylij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51570	"przest. Starych Kastylij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51574	"przest. Holandyj Północnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51575	"przest. Holandyj Południowych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51576	"Brabancji Północnych / przest. Brabancyj Północnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51586	"przest. Kiesi"	["potential","rare","nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51586	"przest. Kiesi"	["potential","rare","accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51586	"przest. Kiesi"	["potential","rare","vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51609	"przest. Fryzyj Północnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51633	"przest. Gorycyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51636	"przest. Katanij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51643	"przest. Nursyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51661	"przest. Artezyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51662	"przest. Hannonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51664	"Dolnych Austrii / przest. Dolnych Austryj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51665	"Górnych Austrii / przest. Górnych Austryj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51675	"przest. Bregencyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51683	"przest. Fryzyj Wschodnich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51686	"przest. Romandyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51688	"przest. Saskich Szwajcaryj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51689	"przest. Środkowych Frankonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51690	"przest. Górnych Frankonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51691	"przest. Dolnych Frankonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51692	"przest. Saksonij-Anhaltów"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51693	"przest. Dolnych Saksonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51694	"przest. Starych Saksonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51695	"przest. Starych Marchij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51707	"przest. Chisaryj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51726	"przest. Szwajcaryj Frankońskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51729	"przest. Szwajcaryj Meklemburskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51768	"przest. Dauryj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51769	"Górskich Szorii / przest. Górskich Szoryj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51771	"przest. Pogezanij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51772	"przest. Barcyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51775	"przest. Nadrowij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51776	"przest. Skalowij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51778	"przest. Pomezanij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51779	"przest. Natangij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51783	"przest. Piktawij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51786	"Anglii Wschodnich / przest. Anglij Wschodnich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51789	"przest. Rowergij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51792	"przest. Niwernij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51795	"przest. Nowych Marchij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51802	"przest. Marchij Wkrzańskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51914	"przest. Wenecyj Julijskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51915	"przest. Wenecyj Trydenckich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+51961	"przest. Lukanij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52008	"przest. Szumadyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52054	"przest. Slawonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52055	"przest. Syrmij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52364	"przest. Lotaryngij Belgijskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52373	"przest. Cetynij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52397	"przest. Konfederacyj Szwajcarskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52405	"przest. Ostrogocyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52445	"przest. Fionij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52571	"przest. Prowincyj Autonomicznych Wojwodiny"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52585	"przest. Flandryj Zachodnich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52606	"przest. Czeskich Szwajcaryj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52615	"przest. Danij Południowych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52616	"przest. Jutlandyj Północnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52617	"przest. Jutlandyj Środkowych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52620	"przest. Dolnych Normandyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52621	"przest. Górnych Normandyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52624	"przest. Langwedocyj-Roussillon"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52634	"przest. Górnych Sabaudyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52700	"przest. Nowych Akwitanij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52730	"przest. Kuronij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52733	"przest. Liwlandyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52735	"przest. Łatgalij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52736	"przest. Semigalij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52737	"przest. Zemgalij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52738	"przest. Selonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+52914	"przest. Fennoskandyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53374	"char. Tehiń"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53398	"(tylko po „ku”) Babuchowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53402	"char. Bazalij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53420	"char. Askań Nowych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53428	"(tylko po „ku”) Baworowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53430	"(tylko po „ku”) Bednarowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53451	"(tylko po „ku”) Berezowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53452	"(tylko po „ku”) Berezowu Niżnemu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53453	"(tylko po „ku”) Berezowu Średniemu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53454	"(tylko po „ku”) Berezowu Wyżnemu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53476	"char. Kacapij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53480	"char. Przedlitawij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53482	"char. Zalitawij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53624	"char. Bieńkowych Wiszń"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+54107	"Kamieni Koszyrskich / Kamieniów Koszyrskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+54194	"Kołomyi / char. Kołomyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+55636	"trakcji właściwych / przest. trakcyj właściwych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+55910	"Sołokii / char. Sołokij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+55923	"Tykiczów Górnych / Tykiczy Górnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+56003	"mzw fiutki"	["nominative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+56003	"mzw fiutki"	["vocative","plural"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+58768	"char. Tuszetyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+64545	"kaprzy, kaprowie"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+64545	"kaprzy, kaprowie"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+65029	"okrutnicy, okrutniki"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+65029	"okrutnicy, okrutniki"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+65031	"krenelażów, krenelaży"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+65055	"zrzędów, zrzęd"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+65055	"zrzędów, zrzędy"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+66931	"dzidzi, dzidź"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+68736	"nie"	["plural","first-person","second-person","third-person","passive","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+68861	"Macedonii Północnych / przest. Macedonij Północnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69816	"Pantaleonowie, Pantaleoni"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69816	"Pantaleonowie, Pantaleoni"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69854	"dziesięciu przykazaniami Bożych, dziesięcioma przykazaniami Bożych"	["instrumental","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69858	"Dekapoli, Dekapolów"	["potential","rare","potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69861	"dekapoli, dekapolów"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69879	"Hagii Sophii / przest. Hagij Sophij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69900	"plecionkarzy, plecionkarzów"	["genitive","plural","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69900	"plecionkarzy, plecionkarzów"	["accusative","plural","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+70089	"smerfusiów, smerfusi"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+70089	"smerfusiów, smerfusi"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+70114	"krajowcu, krajowcze"	["vocative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+70158	"kartuzowie, kartuzi"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+70158	"kartuzowie, kartuzi"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+70162	"chemii budowlanych / przest. chemij budowlanych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+70651	"(tylko po „ku”) Chorzowu Staremu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+70652	"(tylko po „ku”) Chorzowu-Batoremu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+71400	"wródź / wrodź się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+71400	"wródź / wrodźmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+71400	"wródź / wrodźcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+71482	"Ciućkow /Ciućkowów / Ciućków"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+71554	"skraść / skradnąć się"	["singular","plural","first-person","second-person","third-person","infinitive"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+71554	"skradziono / rzad. skradnięto się"	["singular","plural","first-person","second-person","third-person","impersonal","past"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+71774	"smartband, smartbandowi"	["accusative","singular","colloquial"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+71832	"(tylko po „ku”) Brynowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+72350	"dobrzy łotrzy / dobrzy łotrowie"	["potential","rare","nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+72350	"dobrzy łotrzy / dobrzy łotrowie"	["potential","rare","vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+73291	"(tylko po „ku”) Michniowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+73597	"Usnarzów Górnych / Usnarzy Górnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+73736	"jarzębia pospolitego / jarzębu pospolitego"	["genitive","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+73834	"jarzębia zwyczajnego / jarzębu zwyczajnego"	["genitive","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+76366	"wyświetl / wyświetlij się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+76366	"wyświetlmy / wyświetlijmy się"	["plural","first-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+76366	"wyświetlcie / wyświetlijcie się"	["plural","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+77664	"jarzębia nieszpułkowego / jarzębu nieszpułkowego"	["genitive","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+78411	"Nowych Belgii / przest. Nowych Belgij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+78627	"(tylko po „ku”) małemu Krakowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+78668	"zboczkowie, zboczki"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+78668	"zboczkowie, zboczki"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+79412	"Nowych Bytomi / Nowych Bytomiów"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80166	"utleniaczów, utleniaczy"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80190	"teorii mnogości / przest. teoryj mnogości"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80477	"kryptografii asymetrycznych / przest. kryptografij asymetrycznych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80635	"oczu ( ócz"	["genitive","plural","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80635	"ok, oczów) ciemieniowych"	["genitive","plural","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80635	"oczami / okami ciemieniowych"	["locative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80639	"szwu ( szwa) ciemieniowego"	["genitive","singular","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80654	"żołnierzy ( żołnierzów) niezłomnych"	["genitive","plural","obsolete"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80891	"szklanym domu ( domie)"	["locative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80891	"szklany domu ( domie)"	["vocative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80924	"dni(e) świąteczne"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80924	"dni(e) świąteczne"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+80924	"dni(e) świąteczne"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmialiśmy / zaśmieliśmy się"	["plural","first-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmialiście / zaśmieliście się"	["plural","second-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmiali / zaśmieli się"	["plural","third-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmialiśmy / zaśmieliśmy się byli"	["plural","first-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmialiście / zaśmieliście się byli"	["plural","second-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmiali / zaśmieli się byli"	["plural","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmiali / zaśmielibyśmy się"	["plural","first-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"bylibyśmy się zaśmiali / zaśmieli"	["plural","first-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmiali / zaśmielibyście się"	["plural","second-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"bylibyście się zaśmiali / zaśmieli"	["plural","second-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"zaśmiali / zaśmieliby się"	["plural","third-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+84083	"byliby się zaśmiali / zaśmieli"	["plural","third-person","conditional"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+85005	"Poswole, Poswolu"	["locative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+85502	"+(e)m zdynamizował"	["singular","first-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+85502	"+(e)m zdynamizowaś"	["singular","second-person","past"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+85502	"+(e)m zdynamizował był"	["singular","first-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+85502	"+(e)m zdynamizowaś był"	["singular","second-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+85503	"+(e)m zdynamizował się"	["singular","first-person","past"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+85503	"+(e)m zdynamizowaś się"	["singular","second-person","past"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+85503	"+(e)m zdynamizował się był"	["singular","first-person","pluperfect"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+85503	"+(e)m zdynamizowaś się był"	["singular","second-person","pluperfect"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+85510	"nie"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+86383	"borkarni, borkarń"	["genitive","plural"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+88284	"owocarzy, owocarzów"	["genitive","plural","rare"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+88284	"owocarzy, owocarzów"	["accusative","plural","rare"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+88557	"komunikacji zbiorowych / przest. komunikacyj zbiorowych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+88768	"zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnicki"	["comparative"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnicki"	["nominative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnicki"	["accusative","singular","masculine","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnicki"	["vocative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"bardziej zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnicki"	["superlative"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnicki"	["nominative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnicki"	["accusative","singular","masculine","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnicki"	["vocative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+88768	"najbardziej zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary

@@ -1,101 +1,101 @@
-record_row	word	tags_id	sense_index	sources
-2571	"świrkować"	6		kaikki_plwiktionary
-2571	"świrkowaty"	8		kaikki_plwiktionary
-2572	"świrkować"	6		kaikki_plwiktionary
-2572	"świrkowaty"	8		kaikki_plwiktionary
-5330	"forma żeńska Saudyjka"	2		kaikki_plwiktionary
-5330	"saudyjski"	8		kaikki_plwiktionary
-10284	"Dębica"	10		kaikki_plwiktionary
-10284	"forma męska dębiczanin"	3		kaikki_plwiktionary
-10284	"dębicki"	8		kaikki_plwiktionary
-10339	"ćpacz"	9		kaikki_plwiktionary
-10339	"ćpanie"	4		kaikki_plwiktionary
-10339	"ćpnięcie"	4		kaikki_plwiktionary
-10339	"ćpun"	3		kaikki_plwiktionary
-10339	"ćpunka"	2		kaikki_plwiktionary
-10339	"ćpuńskość"	2		kaikki_plwiktionary
-10339	"naćpanie"	4		kaikki_plwiktionary
-10339	"oćpanie"	4		kaikki_plwiktionary
-10339	"wyćpnięcie"	4		kaikki_plwiktionary
-10339	"zaćpanie"	4		kaikki_plwiktionary
-10339	"ćpnąć"	11		kaikki_plwiktionary
-10339	"naćpać się"	7		kaikki_plwiktionary
-10339	"oćpać się"	7		kaikki_plwiktionary
-10339	"wyćpnąć"	7		kaikki_plwiktionary
-10339	"zaćpać"	7		kaikki_plwiktionary
-10339	"ćpalniczy"	8		kaikki_plwiktionary
-10339	"ćpuński"			kaikki_plwiktionary
-10339	"zaćpany"			kaikki_plwiktionary
-10339	"naćpany"			kaikki_plwiktionary
-10339	"naćpany"	27		kaikki_plwiktionary
-11655	"ceklować"	22		kaikki_plwiktionary
-11655	"ceklarski"	8		kaikki_plwiktionary
-13582	"wątpić"	6		kaikki_plwiktionary
-13582	"zwątpić"			kaikki_plwiktionary
-13582	"wątpliwość"	10		kaikki_plwiktionary
-13582	"wątpienie"			kaikki_plwiktionary
-13582	"powątpiewanie"			kaikki_plwiktionary
-13582	"wątpliwy"	8		kaikki_plwiktionary
-18556	"wokółparkingowe tereny"		=	kaikki_plwiktionary
-18556	"zarośla"		=	kaikki_plwiktionary
-18556	"wokółparkingowy płot"		=	kaikki_plwiktionary
-18556	"parking"	9		kaikki_plwiktionary
-21093	"timokracja"	33		kaikki_plwiktionary
-23161	"proklama"	10		kaikki_plwiktionary
-23161	"proklamacja"	2		kaikki_plwiktionary
-23161	"proklamowanie"	4		kaikki_plwiktionary
-23871	"androginiczny"	8		kaikki_plwiktionary
-23871	"androgyne"	9		kaikki_plwiktionary
-24759	"probostwo"	1		kaikki_plwiktionary
-24759	"proboszcz"			kaikki_plwiktionary
-24759	"proboszczowy"	8		kaikki_plwiktionary
-27116	"mł. asp."		=	kaikki_plwiktionary
-27116	"st. asp."		=	kaikki_plwiktionary
-27116	"asp. sztab."		=	kaikki_plwiktionary
-34007	"sowietolog"	9		kaikki_plwiktionary
-34007	"sowietologiczny"	8		kaikki_plwiktionary
-35531	"włożyć"		=	kaikki_plwiktionary
-35531	"nosić stułę"		=	kaikki_plwiktionary
-35531	"być w"		=	kaikki_plwiktionary
-35531	"chodzić w stule"		=	kaikki_plwiktionary
-39317	"zalogowywać"	22		kaikki_plwiktionary
-52609	"utrwalacz"	13		kaikki_plwiktionary
-52609	"utrwalanie"	4		kaikki_plwiktionary
-52609	"trwałość"	2		kaikki_plwiktionary
-52609	"utrwalenie"	4		kaikki_plwiktionary
-52609	"trwały"	8		kaikki_plwiktionary
-59229	"ajmak gobijsko-ałtajski"		=	kaikki_plwiktionary
-59229	"ajmak gobijsko-sumberski"		=	kaikki_plwiktionary
-59229	"Ałtaj Gobijski"		=	kaikki_plwiktionary
-59229	"Mały Rezerwat Gobijski"		=	kaikki_plwiktionary
-59229	"Wielki Rezerwat Gobijski"		=	kaikki_plwiktionary
-59229	"Gobi"	33		kaikki_plwiktionary
-67226	"busola"	10		kaikki_plwiktionary
-67978	"Szymanów"	13		kaikki_plwiktionary
-67978	"szymanowianin"	3		kaikki_plwiktionary
-67978	"szymanowianka"	2		kaikki_plwiktionary
-73651	"Stefek"	9		kaikki_plwiktionary
-73651	"Stefan"	3		kaikki_plwiktionary
-73651	"Stefania"	2		kaikki_plwiktionary
-73651	"Stefanów"	5		kaikki_plwiktionary
-73651	"Stefcia"	2		kaikki_plwiktionary
-73651	"Stefka"	2		kaikki_plwiktionary
-75639	"kapsel"	9		kaikki_plwiktionary
-75639	"kapselek"	5		kaikki_plwiktionary
-79389	"przedsprzedaż biletów"		=	kaikki_plwiktionary
-79389	"wejściówek"		=	kaikki_plwiktionary
-79389	"okres przedsprzedaży"		=	kaikki_plwiktionary
-79389	"prowadzić przedsprzedaż"		=	kaikki_plwiktionary
-79389	"sprzedawać"	6		kaikki_plwiktionary
-83719	"podyżurowanie"	1		kaikki_plwiktionary
-83719	"dyżurowanie"	4		kaikki_plwiktionary
-83719	"dyżurny"	3		kaikki_plwiktionary
-83719	"dyżur"	5		kaikki_plwiktionary
-83719	"dyżurka"	2		kaikki_plwiktionary
-83719	"dyżurny"	8		kaikki_plwiktionary
-84254	"mruknąć pod nosem"		=	kaikki_plwiktionary
-84254	"niewyraźnie"		=	kaikki_plwiktionary
-84254	"mruczenie"	1		kaikki_plwiktionary
-84254	"mruk"	3		kaikki_plwiktionary
-84254	"mruczando"	4		kaikki_plwiktionary
-84254	"mruczando"	18		kaikki_plwiktionary
+record_row	relation	word	tags_id	sense_index	sources
+2571		"świrkować"	6		kaikki_plwiktionary
+2571		"świrkowaty"	8		kaikki_plwiktionary
+5330	forma żeńska	"Saudyjka"	2		kaikki_plwiktionary
+5330		"saudyjski"	8		kaikki_plwiktionary
+10284		"Dębica"	10		kaikki_plwiktionary
+10284	forma męska	"dębiczanin"	3		kaikki_plwiktionary
+10284		"dębicki"	8		kaikki_plwiktionary
+10339		"ćpacz"	9		kaikki_plwiktionary
+10339		"ćpanie"	4		kaikki_plwiktionary
+10339		"ćpnięcie"	4		kaikki_plwiktionary
+10339		"ćpun"	3		kaikki_plwiktionary
+10339		"ćpunka"	2		kaikki_plwiktionary
+10339		"ćpuńskość"	2		kaikki_plwiktionary
+10339		"naćpanie"	4		kaikki_plwiktionary
+10339		"oćpanie"	4		kaikki_plwiktionary
+10339		"wyćpnięcie"	4		kaikki_plwiktionary
+10339		"zaćpanie"	4		kaikki_plwiktionary
+10339		"ćpnąć"	11		kaikki_plwiktionary
+10339		"naćpać się"	7		kaikki_plwiktionary
+10339		"oćpać się"	7		kaikki_plwiktionary
+10339		"wyćpnąć"	7		kaikki_plwiktionary
+10339		"zaćpać"	7		kaikki_plwiktionary
+10339		"ćpalniczy"	8		kaikki_plwiktionary
+10339		"ćpuński"			kaikki_plwiktionary
+10339		"zaćpany"			kaikki_plwiktionary
+10339		"naćpany"	27		kaikki_plwiktionary
+11655		"ceklacja"	10		kaikki_plwiktionary
+11655		"ceklarstwo"	4		kaikki_plwiktionary
+11655		"ceklmistrz"	3		kaikki_plwiktionary
+11655		"ceklowanie"	4		kaikki_plwiktionary
+11655		"ceklownik"	3		kaikki_plwiktionary
+11655	forma żeńska	"ceklarka"	2		kaikki_plwiktionary
+11655		"ceklować"	22		kaikki_plwiktionary
+11655		"ceklarski"	8		kaikki_plwiktionary
+13582		"wątpić"	6		kaikki_plwiktionary
+13582		"zwątpić"			kaikki_plwiktionary
+13582		"wątpliwość"	10		kaikki_plwiktionary
+13582		"wątpienie"			kaikki_plwiktionary
+13582		"powątpiewanie"			kaikki_plwiktionary
+13582		"wątpliwy"	8		kaikki_plwiktionary
+18556		"parking"	9		kaikki_plwiktionary
+21093		"timokracja"	33		kaikki_plwiktionary
+21193		"bezstronność"	10		kaikki_plwiktionary
+21193		"bezstronnie"	18		kaikki_plwiktionary
+23161		"proklama"	10		kaikki_plwiktionary
+23161		"proklamacja"	2		kaikki_plwiktionary
+23161		"proklamowanie"	4		kaikki_plwiktionary
+23871		"androginiczny"	8		kaikki_plwiktionary
+23871		"androgyne"	9		kaikki_plwiktionary
+24759		"probostwo"	1		kaikki_plwiktionary
+24759		"proboszcz"			kaikki_plwiktionary
+24759		"proboszczowy"	8		kaikki_plwiktionary
+28066		"uwaga"	10		kaikki_plwiktionary
+28066		"uwaga"	25		kaikki_plwiktionary
+28066		"zauważalnie"	18		kaikki_plwiktionary
+34007		"sowietolog"	9		kaikki_plwiktionary
+34007		"sowietologiczny"	8		kaikki_plwiktionary
+39317		"zalogowywać"	22		kaikki_plwiktionary
+52609		"utrwalacz"	13		kaikki_plwiktionary
+52609		"utrwalanie"	4		kaikki_plwiktionary
+52609		"trwałość"	2		kaikki_plwiktionary
+52609		"utrwalenie"	4		kaikki_plwiktionary
+52609		"trwały"	8		kaikki_plwiktionary
+57934		"Holsztyn"	9		kaikki_plwiktionary
+57934		"Holsztynianka"	2		kaikki_plwiktionary
+59229		"Gobi"	33		kaikki_plwiktionary
+60489		"arkusz"	13		kaikki_plwiktionary
+60489		"arkusik"	5		kaikki_plwiktionary
+66634		"Salerno"	1		kaikki_plwiktionary
+66634		"salerneński"	8		kaikki_plwiktionary
+67226		"busola"	10		kaikki_plwiktionary
+67978		"Szymanów"	13		kaikki_plwiktionary
+67978		"szymanowianin"	3		kaikki_plwiktionary
+67978		"szymanowianka"	2		kaikki_plwiktionary
+69779		"Władysław"	13		kaikki_plwiktionary
+69779	forma żeńska	"władysławianka"	2		kaikki_plwiktionary
+69779		"władysławski"	8		kaikki_plwiktionary
+73651		"Stefek"	9		kaikki_plwiktionary
+73651		"Stefan"	3		kaikki_plwiktionary
+73651		"Stefania"	2		kaikki_plwiktionary
+73651		"Stefanów"	5		kaikki_plwiktionary
+73651		"Stefcia"	2		kaikki_plwiktionary
+73651		"Stefka"	2		kaikki_plwiktionary
+75492		"aktówka"	10		kaikki_plwiktionary
+75639		"kapsel"	9		kaikki_plwiktionary
+75639		"kapselek"	5		kaikki_plwiktionary
+77972		"tabelarycznie"	18		kaikki_plwiktionary
+77972		"tabelka"	10		kaikki_plwiktionary
+77972		"tabela"	2		kaikki_plwiktionary
+79389		"sprzedawać"	6		kaikki_plwiktionary
+83719		"podyżurowanie"	1		kaikki_plwiktionary
+83719		"dyżurowanie"	4		kaikki_plwiktionary
+83719		"dyżurny"	3		kaikki_plwiktionary
+83719		"dyżur"	5		kaikki_plwiktionary
+83719		"dyżurka"	2		kaikki_plwiktionary
+83719		"dyżurny"	8		kaikki_plwiktionary
+84254		"mruczenie"	1		kaikki_plwiktionary
+84254		"mruk"	3		kaikki_plwiktionary
+84254		"mruczando"	4		kaikki_plwiktionary
+84254		"mruczando"	18		kaikki_plwiktionary
