@@ -12,9 +12,8 @@ from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.singleton_lists.constants import (
+    CONSTANT_COLUMNS,
     SINGLETON_LISTS,
-    SPARSE_COLUMNS,
-    UNISEGMENTS_SPARSE,
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
@@ -59,16 +58,12 @@ HEADERLESS.register(
 
 SINGLETON_LISTS.register(
     "unisegments_metamorphosis",
-    tuple(
-        f"annotation_json.UD_feats.{feat}"
-        for feat in UD_FEATURES
-        if f"annotation_json.UD_feats.{feat}" not in UNISEGMENTS_SPARSE
-    ),
+    tuple(f"annotation_json.UD_feats.{feat}" for feat in UD_FEATURES),
 )
 
-SPARSE_COLUMNS.register(
+CONSTANT_COLUMNS.register(
     "unisegments_metamorphosis",
-    UNISEGMENTS_SPARSE,
+    {"dataset": "unisegments_metamorphosis"},
 )
 
 SOURCE_READERS.register(

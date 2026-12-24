@@ -3,3 +3,4 @@ inh
 nowe
 tekst
 useg
+pres

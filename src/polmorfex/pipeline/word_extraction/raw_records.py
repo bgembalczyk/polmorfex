@@ -86,6 +86,10 @@ from polmorfex.pipeline.singleton_lists import (
     rewrap_cells,
 )
 from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.pipeline.unisegments_cleanup import (
+    COMPACT_FEATURES_KEY,
+    restore_row,
+)
 from polmorfex.pipeline.word_extraction.record import Record
 
 if TYPE_CHECKING:
@@ -242,6 +246,19 @@ def _restore_ids(
         restore_ids(cells)
 
 
+def _stored_cells(
+    header: list[str], values: tuple[str, ...], summary: dict[str, Any]
+) -> dict[str, str]:
+    """Return one row, with compacted and mapped columns rebuilt."""
+    cells = dict(zip(header, values, strict=True))
+    if compacted := summary.get(COMPACT_FEATURES_KEY):
+        cells = restore_row(cells, compacted["restored_columns"])
+    mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
+    if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
+        cells = expand_mapped_cells(cells, mapped_cols)
+    return cells
+
+
 def read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
@@ -287,15 +304,12 @@ def read_tsv_records(
     )
     rows = TokenRows.from_summary(summary)
     numbered = rows is not None and rows.numbered
-    mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     position = 0
     for batch in read_tsv_batches_arrow(path, header):
         columns = [str_column(batch, name) for name in header]
         for values in zip(*columns, strict=True):
             position += 1
-            raw_cells = dict(zip(header, values, strict=True))
-            if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
-                raw_cells = expand_mapped_cells(raw_cells, mapped_cols)
+            raw_cells = _stored_cells(header, values, summary)
             _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
             if companions.active:
                 companions.merge_into(position, raw_cells)
@@ -387,10 +401,11 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
             "record",
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]
+    stored = summary.get(COMPACT_FEATURES_KEY, {}).get(
+        "restored_columns", summary["columns"]
+    )
     columns = [
-        *collapse_column_names(
-            summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
-        ),
+        *collapse_column_names(stored, summary.get(SPLIT_ID_COLUMNS_KEY, {})),
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
         *summary.get(DERIVED_PREFIX_COLUMNS_KEY, ()),
