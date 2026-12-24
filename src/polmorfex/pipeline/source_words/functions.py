@@ -43,6 +43,7 @@ from polmorfex.pipeline.inflected_cleanup import (
 from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
+from polmorfex.pipeline.pl_compaction import PL_SYNTHETIC_COLUMNS
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRIES_KEY,
     PLWN_ENTRY_SOURCE_COLUMNS,
@@ -220,6 +221,13 @@ def _write_table_rows(
         writers.write(stack, table, path, row, key)
 
 
+def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
+    """Add the columns that the Kaikki PL compaction fills in."""
+    if source in PL_CLEANUP_SOURCES and "forms.form" in columns:
+        return [*columns, *PL_SYNTHETIC_COLUMNS]
+    return columns
+
+
 def export_table(
     root: Path,
     raw: RawSource,
@@ -292,6 +300,7 @@ def export_table(
     derived_head_rules = derived_head_rules_for(source, active_columns)
     template_filters = template_filters_for(source, active_columns)
     dedup_groups = deduplicated_lists_for(source, kept_columns)
+    active_columns = _with_synthetic_columns(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
     split_ids = split_id_columns_for(source, active_columns, mapped=mapped)
     splits = {

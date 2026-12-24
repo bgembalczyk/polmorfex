@@ -45,6 +45,10 @@ from polmorfex.pipeline.lifted_tables import (
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
+from polmorfex.pipeline.pl_compaction import (
+    PL_SYNTHETIC_COLUMNS,
+    restore_pl_cells,
+)
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRIES_KEY,
     PLWN_SYNSETS_KEY,
@@ -170,6 +174,7 @@ def _restore_cells(
 ) -> dict[str, str]:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
     cells = _restore_scalar_cells(cells, summary, dictionaries)
+    restore_pl_cells(cells)
     if head_restorer.active:
         head_restorer.restore_into(cells, row_num=row_num)
     list_cols = summary.get(LISTS_KEY, {})
@@ -404,4 +409,5 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     ]
     if TokenRows.from_summary(summary):
         return columns
+    columns = [c for c in columns if c not in PL_SYNTHETIC_COLUMNS]
     return original_columns(columns, lifted_columns(summary))

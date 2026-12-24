@@ -16,6 +16,7 @@ from polmorfex.pipeline.pl_cleanup import (
     split_malformed_gloss,
     split_pl_links,
 )
+from polmorfex.pipeline.pl_compaction import decode_forms, encode_forms
 from polmorfex.pipeline.related_cleanup import (
     collocation_pattern,
     collocation_template,
@@ -273,3 +274,61 @@ def test_collocations_round_trip() -> None:
         "rzeka Buga • nad Bugu",
         "nad Buga",
     ]
+
+
+@pytest.mark.parametrize(
+    ("headword", "forms", "literal"),
+    [
+        ("miły", ["bardziej miły", "milszy"], ["milszy"]),
+        (
+            "dziargać się",
+            [
+                "dziargał się",
+                "będę się dziargał",
+                "dziargał się był",
+                "niech się dziarga",
+                "dziarga się",
+            ],
+            ["dziargał się", "dziarga się"],
+        ),
+        ("radzić", ["niech sobie radzę"], ["niech sobie radzę"]),
+        # A compound is never the base of another one.
+        (
+            "x",
+            ["niech będę x", "będę x"],
+            ["niech będę x"],
+        ),
+    ],
+)
+def test_forms_recipe_round_trip(
+    headword: str, forms: list[str], literal: list[str]
+) -> None:
+    """Compound forms are rebuilt from the headword or a form."""
+    stored, recipe = encode_forms(headword, forms)
+    assert stored == literal
+    assert decode_forms(headword, stored, recipe or [None] * len(forms)) == (
+        forms
+    )
+
+
+def test_recipe_with_sense_index_exception(tmp_path: Path) -> None:
+    """A record can have both a recipe and a sense exception."""
+    forms = [
+        {"form": "czytał", "tags": ["past"], "sense_index": "2"},
+        {"form": "będę czytał", "tags": ["future"], "sense_index": "2"},
+    ]
+    record = {
+        "word": "czytać",
+        "pos": "verb",
+        "pos_title": "czasownik",
+        "forms": forms,
+        "senses": [{"glosses": ["a"], "sense_index": "1.1"}],
+    }
+    out, table, read_back = _round_trip(tmp_path, [record])
+    assert "forms.recipe" in table["columns"]
+    records = out / "kaikki_plwiktionary" / "records.tsv"
+    assert '["czytał"]' in records.read_text("utf-8")
+    exceptions = table["derived_forms_sense_index"]["exceptions_file"]
+    assert exceptions["rows"] == 1
+    assert json.loads(read_back[0]["forms"]) == forms
+    assert "forms.recipe" not in read_back[0]

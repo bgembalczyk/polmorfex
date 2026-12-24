@@ -124,6 +124,7 @@ from polmorfex.pipeline.pl_cleanup import (
     split_malformed_gloss,
     split_pl_links,
 )
+from polmorfex.pipeline.pl_compaction import compact_pl_cells
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRY_COLUMNS,
     PLWN_SYNSET_COLUMNS,
@@ -1054,6 +1055,8 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
+        # Last user of the full list of forms: it may shorten it.
+        self._compact_pl_cells(processed)
         self._compact_sense_index_cell(processed, part_cols_set)
         self._extract_derived_heads(
             stack,
@@ -2101,6 +2104,11 @@ class TableWriters:
             for link in link_rows:
                 lvals = (str(record_row), *link)
                 self._write_row(lwriter, lvals, sampling)
+
+    def _compact_pl_cells(self, row: dict[str, str]) -> None:
+        """Shorten the Kaikki PL cells that can be rebuilt."""
+        if self.clean_pl_forms:
+            compact_pl_cells(row)
 
     def _compact_sense_index_cell(
         self, row: dict[str, str], part_cols: set[str]
