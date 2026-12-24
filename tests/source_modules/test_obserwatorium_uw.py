@@ -151,8 +151,9 @@ def test_uw_phrase_rich_fields(tmp_path: Path) -> None:
     )
     assert entry.fields == (Feature("Informacja słowotwórcza", "od weganizm"),)
     assert entry.labels == ("Derywat prosty",)
-    assert entry.etymology is not None
-    assert entry.etymology.text == "polski"
+    etymology = entry.etymology
+    assert etymology is not None
+    assert etymology.text == "polski"
     assert entry.senses[0].glosses == ("przechodzić na weganizm",)
     assert [(r.word, r.other, r.relation) for r in entry.relations] == [
         ("weganizować się", "weganizm", "see_also"),

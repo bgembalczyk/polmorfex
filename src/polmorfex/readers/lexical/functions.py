@@ -61,7 +61,8 @@ def etymology(templates: list[dict[str, Any]]) -> tuple[str, str, str]:
     affixes: set[str] = set()
     origins: set[str] = set()
     for template in templates:
-        name, args = template["name"], template.get("args", {})
+        name = template["name"]
+        args: dict[str, Any] = template.get("args", {})
         numbered = [args[k] for k in sorted(args, key=len) if k.isdigit()]
         if len(numbered) < KAIKKI_MIN_ETY_PARTS or numbered[0] != "pl":
             continue
