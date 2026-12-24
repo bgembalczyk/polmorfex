@@ -1953,8 +1953,9 @@ a przycinanie pojedynczego przedziału jest już metodą
 - Dziedziczenie po `dict` zachowuje odczyt i zapis komórek w całym kodzie.
   Uwaga: `row | inne` i `{**row, …}` zwracają zwykły `dict`, więc
   adaptery i `Row.adapt` muszą z nich tworzyć `Row(...)`.
-- W `read_tsv_records` (`word_extraction/raw_records.py`) wiersz powstaje
-  jako `dict(...)`, a `_restore_cells` i `expand_mapped_cells` zwracają
+- W `read_tsv_records` (`word_extraction/raw_records.py`; po REF-373
+  `Record.read_tsv`) wiersz powstaje jako `dict(...)`, a `_restore_cells`
+  (po REF-373 `restore_cells`) i `expand_mapped_cells` zwracają
   `dict`; bez zmiany na `Row` metoda `join_cells` nie istnieje w czasie
   działania. `join_unwrapped_objects` w `singleton_lists/functions.py`
   też ma używać `Row`.
@@ -3265,6 +3266,42 @@ Polecenia użytkownika 2026-12-24.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_ccpl_cleanup.py`, `test_run_manifest.py` i `test_golden.py`.
+
+### REF-373 — `word_extraction/raw_records.py`: metody `Record`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść odczyt do `word_extraction/record.py` jako metody
+  klasowe:
+
+  | Funkcja | Metoda |
+  | --- | --- |
+  | `read_raw_records` | `Record.read` (istnieje, przejmuje treść) |
+  | `read_jsonl_records` | `Record.read_jsonl` |
+  | `read_tsv_records` | `Record.read_tsv` |
+
+- [ ] Usunąć z `Record.read` import lokalny i `# noqa: PLC0415`: po
+  przeniesieniu cykl znika.
+- [ ] Usunąć eksporty trzech funkcji, bez aliasów. Testy i docstringi
+  w `token_rows/__init__.py` i `source_words/__init__.py` przestawić na
+  `Record.read`.
+- [ ] Upublicznić w `raw_records.py`: `restore_derived_prefixes`,
+  `restore_scalar_cells`, `restore_cells`, `needs_restore_cells`.
+- [ ] `_RESTORE_CELL_KEYS` → `RESTORE_CELL_KEYS` w
+  `word_extraction/constants.py`.
+- W `read_tsv` zmienną lokalną `needs_restore_cells` nazwać
+  `restoring`. Pod nazwą funkcji dałaby `UnboundLocalError`.
+- W `raw_records.py` zostają przywracanie komórek i `native_columns`;
+  dostosować docstring modułu.
+- Powiązane: REF-342 (`join_cells` w `read_tsv`), REF-372 (`RawSource`
+  woła `Record.read`).
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  182 pliki były identyczne, nie powstał cykl importów.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_words.py`,
+  `test_singleton_lists.py`, `test_token_rows.py` i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
