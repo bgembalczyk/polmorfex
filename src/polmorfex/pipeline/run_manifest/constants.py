@@ -32,12 +32,6 @@ _GROUP_FILES: dict[str, tuple[str, ...]] = {
         "singleton_lists",
         "token_rows",
     ),
-    "01": (
-        "words",
-        "parsed_sources",
-        "parsed_parquet",
-        "nested_columns.py",
-    ),
 }
 
 # Derive ``CODE_GROUPS`` from the canonical ``STAGES`` so the manifest

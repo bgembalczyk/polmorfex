@@ -49,7 +49,7 @@ pakietów jest moduł `__main__.py`, który importuje `cli`
 ### Poziom 2: podpakiety i moduły w `pipeline/`
 
 Węzłami są podpakiety (katalogi) oraz pojedyncze moduły bezpośrednio
-w `pipeline/` (`benchmark`, `bucket_spill`, `constants`,
+w `pipeline/` (`benchmark`, `constants`,
 `etymology_cleanup`, `form_cleanup`, `form_headers`,
 `inflected_cleanup`, `nested_columns`, `sample_words`,
 `singleton_lists`, `source_registry`, `types`).
@@ -57,8 +57,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
 
 - `benchmark` importuje:
   - `runner` — runtime: 4; TC/local: 0
-- `bucket_spill` importuje:
-  - `constants` — runtime: 1; TC/local: 0
 - `ccpl_table` importuje:
   - `token_rows` — runtime: 1; TC/local: 0
 - `etymology_cleanup` importuje:
@@ -91,7 +89,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `raw_sources` — runtime: 2; TC/local: 0
   - `run_manifest` — runtime: 5; TC/local: 0
   - `source_words` — runtime: 2; TC/local: 0
-  - `words` — runtime: 2; TC/local: 0
 - `sample_words` importuje:
   - `ccpl_table` — runtime: 1; TC/local: 0
 - `singleton_lists` importuje:
@@ -126,11 +123,6 @@ Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `singleton_lists` — runtime: 14; TC/local: 0
   - `token_rows` — runtime: 4; TC/local: 0
   - `types` — runtime: 1; TC/local: 0
-- `words` importuje:
-  - `bucket_spill` — runtime: 9; TC/local: 0
-  - `constants` — runtime: 1; TC/local: 0
-  - `parsed_parquet` — runtime: 2; TC/local: 0
-  - `parsed_sources` — runtime: 1; TC/local: 0
 
 ### Cykle
 
@@ -174,16 +166,16 @@ importów potwierdzi SRC-00. Dziś żaden pakiet go nie importuje.
 ### Pakiety wewnątrz `pipeline/`
 
 Kierunek importów jest zgodny z kolejnością etapów z krotki `STAGES`
-(`00a`, `00b`, `00c`, `01`):
+(`00a`, `00b`, `00c`):
 moduły późniejszego etapu mogą importować moduły wcześniejszych etapów;
 import z etapu wcześniejszego do późniejszego jest wzbroniony.
 
 Mapowanie etapów na pakiety (zgodne z `STAGE_SPECS` w
 `src/polmorfex/pipeline/runner/constants.py`): `00a` -> `raw_sources`,
-`00b` -> `source_words`, `00c` -> `parsed_sources`, `01` -> `words`,
+`00b` -> `source_words`, `00c` -> `parsed_sources`.
 
 Moduły współdzielone (`types`, `constants`, `token_rows`, `ccpl_table`,
-`lifted_tables`, `singleton_lists`, `bucket_spill`, `nested_columns`,
+`lifted_tables`, `singleton_lists`, `nested_columns`,
 `form_cleanup`, `form_headers`, `inflected_cleanup`,
 `etymology_cleanup`, `sample_words`, `normalized_words`,
 `word_extraction`, `parsed_parquet`, `polish_wfn`,

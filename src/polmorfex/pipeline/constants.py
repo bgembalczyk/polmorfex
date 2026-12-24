@@ -12,16 +12,7 @@ STAGES: tuple[str, ...] = (
     "00a",
     "00b",
     "00c",
-    "01",
 )
-
-
-# The number of buckets of the spill files of Stages 01 and 02.
-BUCKETS = 64
-
-# Separator between a table row and its public-source info in the
-# temporary spill files of Stages 01 and 02.
-PART_SEPARATOR = "\x1e"
 
 
 # Stage 00b: the source tables are exported as TSV files

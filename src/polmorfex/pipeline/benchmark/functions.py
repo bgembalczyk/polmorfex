@@ -157,7 +157,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--stages-dir", type=Path, default=DEFAULT_STAGES_DIR)
     parser.add_argument("--start", default="00a", choices=STAGES)
-    parser.add_argument("--end", default="01", choices=STAGES)
+    parser.add_argument("--end", default="00c", choices=STAGES)
     parser.add_argument("--workers", type=int, default=None)
     parser.add_argument("--source", action="append", dest="sources")
     parser.add_argument("--output", type=Path, default=None)

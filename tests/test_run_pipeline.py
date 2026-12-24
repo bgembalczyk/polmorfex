@@ -29,7 +29,6 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
         "00a",
         "00b",
         "00c",
-        "01",
     )
     assert all(
         stage.summary_path.is_file() for stage in result.stages.values()
@@ -50,10 +49,10 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
             stages_dir=stages,
             workers=1,
             source_ids=selected,
-            to_stage="00",
+            to_stage="00b",
         )
     )
-    assert tuple(result.stages) == ("00a", "00b", "00c")
+    assert tuple(result.stages) == ("00a", "00b")
     for stage in result.stages.values():
         summary = load_yaml_mapping(
             stage.summary_path.read_text(encoding="utf-8")
@@ -66,10 +65,10 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
             stages_dir=stages,
             workers=1,
             source_ids=selected,
-            from_stage="01",
+            from_stage="00c",
         )
     )
-    assert tuple(resumed.stages) == ("01",)
+    assert tuple(resumed.stages) == ("00c",)
     with pytest.raises(ValueError, match="configuration mismatch"):
         run_pipeline(
             PipelineOptions(
@@ -78,6 +77,6 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
                 stages_dir=stages,
                 workers=1,
                 source_ids=frozenset({"sgjp"}),
-                from_stage="01",
+                from_stage="00c",
             )
         )

@@ -1,6 +1,5 @@
 """Type aliases of the pipeline stages."""
 
-from collections import Counter, defaultdict
 from typing import TYPE_CHECKING
 
 import pyarrow as pa
@@ -12,12 +11,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
     from polmorfex.readers import Entry
-
-
-# Words types
-type Facts = defaultdict[str, set[tuple[str, str]]]
-type Counts = Counter[tuple[str, str]]
-type Removed = dict[str, list[tuple[str, str, str]]]
 
 
 # Normalized words types
@@ -41,7 +34,6 @@ type Extractor = Callable[[RawSource, WordTable], None]
 
 # Columnar storage types
 type ArrowList = pa.ListArray[pa.Scalar[pa.DataType]]
-type BatchReader = Callable[[], Iterator[pa.RecordBatch]]
 
 # Arrow types of the scalar Python types, keyed by the Python type.
 SCALARS: dict[type, pa.DataType] = {

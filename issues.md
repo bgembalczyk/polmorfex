@@ -20,6 +20,12 @@ Tam należą zadania REF-87, REF-188, REF-306, REF-314, REF-324,
 REF-333–REF-339 i REF-345–REF-350, a w pozostałych zadaniach punkty
 o tym kodzie nie dotyczą `master`.
 
+2026-12-24: `master` kończy się na etapie 00c. Etapy 01, 02, 03a, 03b
+i 03c są na gałęziach `stage/01_words`, `stage/02_word_relations`,
+`stage/03a_base_lemmas`, `stage/03b_segmentations` i `stage/03c_words`;
+każda zawiera etapy wcześniejsze. Zadania o tych etapach należą do
+gałęzi i nie dotyczą `master`.
+
 2026-12-24: etap 03d przeniesiono na gałąź `stage/03d_inflections` razem
 z `inflectional_segmentation` i pomocnikami używanymi tylko przez niego;
 `stage/04_morphs` zawiera tę gałąź. Tam należą zadania REF-183, REF-304,

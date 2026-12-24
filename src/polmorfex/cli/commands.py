@@ -14,15 +14,12 @@ from polmorfex.cli.options import (
     RunArgs,
     SourceSelection,
     SourceWordsArgs,
-    WordsArgs,
 )
 from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline import (
     ParsedSourcesOptions,
     PipelineOptions,
     RawSourcesOptions,
-    WordsOptions,
-    collect_words,
     export_raw_sources,
     parse_sources,
     run_pipeline,
@@ -146,27 +143,6 @@ def cmd_source_words(args: SourceWordsArgs | None = None) -> None:
         f"source-words complete in {result.elapsed_seconds:.2f}s: "
         f"{result.records} records{deferred_note} from "
         f"{result.sources} sources\n"
-        f"Summary -> {result.summary_path}\n"
-    )
-
-
-def cmd_words(args: WordsArgs | None = None) -> None:
-    """Run Stage 01: collect the word list."""
-    args = args or WordsArgs()
-    result = collect_words(
-        WordsOptions(
-            sources_dir=args.sources_dir,
-            downloads_dir=args.downloads_dir,
-            output_dir=args.output_dir,
-            workers=args.workers,
-            parsed_sources_dir=args.parsed_sources_dir,
-        )
-    )
-    sys.stdout.write(
-        f"words complete in {result.elapsed_seconds:.2f}s "
-        f"({result.workers} workers): {result.total_words} unique words "
-        f"(removed {result.total_removed}) -> {result.data_path}\n"
-        f"Sample ({result.sample_rows} rows) -> {result.sample_path}\n"
         f"Summary -> {result.summary_path}\n"
     )
 

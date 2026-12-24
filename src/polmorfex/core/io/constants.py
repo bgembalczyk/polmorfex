@@ -2,8 +2,6 @@
 
 import re
 
-import pyarrow as pa
-
 # Source name of rows defined by this project rather than imported.
 PROJECT_SOURCE = "polmorfex"
 EMAIL = re.compile(r"[\w.+-]@[\w-]+\.\w")
@@ -17,12 +15,3 @@ AT_FDCWD = -100
 RENAME_EXCHANGE = 2
 RENAME_SWAP = 2
 RUN_MANIFEST_FILENAME = "RUN_MANIFEST.yaml"
-
-# Schema of the accepted lemma index written by ``write_lemma_index``.
-LEMMA_INDEX_SCHEMA = pa.schema(
-    [
-        pa.field("lemma", pa.string(), nullable=False),
-        pa.field("lemma_mask", pa.int64(), nullable=False),
-        pa.field("homonyms", pa.string(), nullable=False),
-    ]
-)

@@ -25,7 +25,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.core.types import Inflection, RelationKey
-    from polmorfex.pipeline.types import ArrowList, BatchReader
+    from polmorfex.pipeline.types import ArrowList
     from polmorfex.readers import EntryReader
 
 
@@ -162,13 +162,3 @@ def parquet_readers(
     """Split Parquet row groups into ordered ranges for workers."""
     selected, ranges = parquet_ranges(path, workers, columns)
     return [partial(read_parquet, path, span, selected) for span in ranges]
-
-
-def parquet_batch_readers(
-    path: Path, workers: int, columns: Sequence[str]
-) -> list[BatchReader]:
-    """Split Parquet row groups into ordered ``RecordBatch`` readers."""
-    selected, ranges = parquet_ranges(path, workers, columns)
-    return [
-        partial(read_parquet_batches, path, span, selected) for span in ranges
-    ]

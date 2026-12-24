@@ -9,7 +9,6 @@ from polmorfex.cli.commands import (
     cmd_run,
     cmd_source_words,
     cmd_verify,
-    cmd_words,
 )
 from polmorfex.constants import PATHS_NOTE
 
@@ -52,12 +51,6 @@ _COMMANDS = (
         "normalize-sources",
         ("stage00c", "parse-sources", "stage00", "stage0"),
         "Normalize the native Stage 00b word tables.",
-    ),
-    (
-        cmd_words,
-        "words",
-        ("stage01",),
-        "Collect every word of every source with its metadata.",
     ),
     (
         cmd_run,

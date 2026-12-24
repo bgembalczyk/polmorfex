@@ -23,15 +23,11 @@ if TYPE_CHECKING:
 
     from polmorfex.readers.base import Reader
 
-import csv
 import gzip
-import hashlib
 import json
 import zipfile
-from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
-from tempfile import mkdtemp
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.constants import (
@@ -43,20 +39,10 @@ from polmorfex.core.io import (
     dump_yaml,
 )
 from polmorfex.core.io.functions import open_tsv
-from polmorfex.core.paths import (
-    WORD_RELATIONS_DIRNAME,
-    WORDS_DIRNAME,
-)
 from polmorfex.core.source_flags import (
     SourceFlag,
-    public_source_ids,
 )
-from polmorfex.pipeline.parsed_sources import (
-    ParsedSourcesOptions,
-    parse_sources,
-    parsed_word_inputs,
-)
-from polmorfex.pipeline.runner import PipelineOptions, run_pipeline
+from polmorfex.pipeline.runner import PipelineOptions
 from polmorfex.readers import READERS_BY_ID, readers
 from polmorfex.readers.base.entry import (
     Analysis,
@@ -90,41 +76,6 @@ def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
     with ExitStack() as stack:
         out = open_tsv(stack, path, columns)
         out.writelines(f"{line}\n" for line in rows)
-
-
-def stage_fixture(sources_dir: Path, downloads: Path, root: Path) -> Path:
-    """Build normalized input from fixture source files."""
-    work = Path(mkdtemp(prefix="stage-fixture-", dir=root))
-    ids = frozenset(
-        path.parent.name for path in sources_dir.glob("*/*/SOURCE.yaml")
-    )
-    export_raw_sources(
-        RawSourcesOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads,
-            output_dir=work / "raw",
-            workers=1,
-            source_ids=ids,
-        )
-    )
-    export_source_words(
-        SourceWordsOptions(
-            sources_dir=sources_dir,
-            raw_dir=work / "raw",
-            output_dir=work / "native",
-            workers=1,
-        )
-    )
-    parse_sources(
-        ParsedSourcesOptions(
-            sources_dir=sources_dir,
-            source_words_dir=work / "native",
-            output_dir=work / "parsed",
-            workers=1,
-            source_ids=ids,
-        )
-    )
-    return work / "parsed"
 
 
 def reader_inputs(
@@ -241,46 +192,6 @@ def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
         dump_yaml({"tables": {"ccpl": {name: {"records": table}}}}),
         encoding="utf-8",
     )
-
-
-def read_tsv(path: Path) -> list[dict[str, str]]:
-    """Read the rows of the TSV file at ``path``."""
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
-
-
-def collect_00c_facts(
-    parsed_dir: Path,
-) -> tuple[set[str], Counter[str], set[str]]:
-    """Collect the Stage 00c facts checked by the contracts."""
-    known_sources: set[str] = set()
-    nkjp_freq: Counter[str] = Counter()
-    sgjp_homonyms: set[str] = set()
-    for source_id, reader in parsed_word_inputs(parsed_dir, workers=1):
-        known_sources.add(source_id)
-        for entry in reader():
-            if source_id == "nkjp1m" and entry.form:
-                nkjp_freq[entry.form.lower()] += 1
-            if source_id == "sgjp" and entry.homonym:
-                sgjp_homonyms.add(entry.homonym)
-    return known_sources, nkjp_freq, sgjp_homonyms
-
-
-def assert_public_contract(
-    sources_dir: Path,
-    stages_dir: Path,
-    known_sources: set[str],
-) -> None:
-    """Check the public-source contract of the samples."""
-    closed_ids = known_sources - public_source_ids(sources_dir)
-    for dirname in (
-        WORDS_DIRNAME,
-        WORD_RELATIONS_DIRNAME,
-    ):
-        for sample in (stages_dir / dirname).glob("sample_*.tsv"):
-            content = sample.read_text(encoding="utf-8")
-            for closed in closed_ids:
-                assert closed not in content
 
 
 def write_external_manifest(sources_dir: Path, url: str) -> None:
@@ -610,7 +521,7 @@ def options(tmp_path: Path) -> PipelineOptions:
         stages_dir=tmp_path / "stages",
         workers=1,
         source_ids=frozenset({"morphynet", "sgjp"}),
-        to_stage="01",
+        to_stage="00c",
     )
 
 
@@ -752,37 +663,6 @@ def full_entry() -> Entry:
         relations=(Relation("a", "b", "synonym", sense="1.1"),),
         source_qualifiers="a,b|c",
     )
-
-
-GOLDEN = Path(__file__).with_name("golden.json")
-
-
-def digest(path: Path) -> str:
-    """Return the SHA-256 of ``path``, ignoring absolute paths."""
-    data = path.read_bytes()
-    if path.name == "SUMMARY.yaml":
-        summary = load_yaml_mapping(data)
-        # The only absolute path in any artifact.
-        summary.get("upstream_stage", {}).pop("file", None)
-        data = json.dumps(summary, ensure_ascii=False).encode()
-    return hashlib.sha256(data).hexdigest()
-
-
-def set_compression(downloads_dir: Path, *, compressed: bool) -> None:
-    """Compress or decompress the downloads in place."""
-    for path in sorted(downloads_dir.rglob("*")):
-        if not path.is_file() or path.suffix == ".zip":
-            continue
-        if (path.suffix == ".gz") == compressed:
-            continue
-        if compressed:
-            target = path.with_name(f"{path.name}.gz")
-            target.write_bytes(gzip.compress(path.read_bytes()))
-        else:
-            path.with_suffix("").write_bytes(
-                gzip.decompress(path.read_bytes())
-            )
-        path.unlink()
 
 
 EXPECTED_LCP = 3
@@ -1151,23 +1031,6 @@ CASES = [
     ("Ó", "ó"),
     ("İ", "i̇"),
 ]
-
-
-def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
-    sources_dir, downloads_dir = create_fixture_sources(tmp_path / "data")
-    stages_dir = tmp_path / "stages"
-    run_pipeline(
-        PipelineOptions(
-            sources_dir=sources_dir,
-            downloads_dir=downloads_dir,
-            stages_dir=stages_dir,
-            from_stage="00a",
-            to_stage="01",
-            workers=1,
-            source_ids=None,
-        )
-    )
-    return sources_dir, stages_dir
 
 
 def export_nkjp(

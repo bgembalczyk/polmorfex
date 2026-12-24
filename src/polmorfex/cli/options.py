@@ -18,14 +18,12 @@ from polmorfex.core.paths import (
     DEFAULT_SOURCE_WORDS_DIR,
     DEFAULT_SOURCES_DIR,
     DEFAULT_STAGES_DIR,
-    DEFAULT_WORDS_DIR,
 )
 
 type StageName = Literal[
     "00a",
     "00b",
     "00c",
-    "01",
     "00",
 ]
 type OutputDir = Annotated[
@@ -36,17 +34,6 @@ type Workers = Annotated[
     Parameter(
         validator=validators.Number(gte=1),
         help="Number of worker processes (defaults to all CPU cores).",
-    ),
-]
-type ParsedSourcesDir = Annotated[
-    Path,
-    Parameter(
-        name=[
-            "--parsed-sources-dir",
-            "--stage00c-dir",
-            "--stage00-dir",
-        ],
-        help="Directory containing Stage 00c normalized exports.",
     ),
 ]
 
@@ -159,21 +146,11 @@ class NormalizeSourcesArgs(SourcesDirArgs):
 
 @Parameter(name="*")
 @dataclass(frozen=True, kw_only=True)
-class WordsArgs(DataDirArgs):
-    """Options of Stage 01."""
-
-    parsed_sources_dir: ParsedSourcesDir = DEFAULT_PARSED_SOURCES_DIR
-    output_dir: OutputDir = DEFAULT_WORDS_DIR
-    workers: Workers = None
-
-
-@Parameter(name="*")
-@dataclass(frozen=True, kw_only=True)
 class RunArgs(DataDirArgs):
     """Options of the whole-pipeline ``run`` command."""
 
     from_stage: StageName = "00"
-    to_stage: StageName = "01"
+    to_stage: StageName = "00c"
     stages_dir: Annotated[
         Path, Parameter(help="Root output directory for stage artifacts.")
     ] = DEFAULT_STAGES_DIR

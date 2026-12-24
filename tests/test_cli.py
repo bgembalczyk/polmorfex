@@ -12,9 +12,8 @@ from polmorfex.cli.commands import (
     cmd_raw_sources,
     cmd_run,
     cmd_source_words,
-    cmd_words,
 )
-from polmorfex.cli.options import StageName, WordsArgs
+from polmorfex.cli.options import NormalizeSourcesArgs, StageName
 from polmorfex.pipeline.constants import STAGES
 
 if TYPE_CHECKING:
@@ -27,9 +26,9 @@ from tests.test_helpers import USAGE_ERROR, parse_cli
 @pytest.mark.parametrize(
     "argv",
     [
-        ["words", "--workers", "-3"],
-        ["words", "--workers", "0"],
-        ["stage01", "--workers", "-3"],
+        ["raw-sources", "--workers", "-3"],
+        ["raw-sources", "--workers", "0"],
+        ["stage00c", "--workers", "-3"],
         ["run", "--workers", "0"],
     ],
 )
@@ -48,8 +47,8 @@ def test_out_of_range_numbers_are_usage_errors(
 @pytest.mark.parametrize(
     "command",
     [
-        ["words", "--parsed-sources-dir"],
-        ["stage01", "--stage00c-dir"],
+        ["normalize-sources", "--source-words-dir"],
+        ["stage00c", "--stage00b-dir"],
     ],
 )
 def test_missing_input_is_reported_without_traceback(
@@ -72,7 +71,7 @@ def test_non_integer_option_has_readable_error(
 ) -> None:
     """A non-numeric ``--workers`` names the option and the value."""
     with pytest.raises(SystemExit) as exit_info:
-        main(["words", "--workers", "abc"])
+        main(["raw-sources", "--workers", "abc"])
 
     assert exit_info.value.code == USAGE_ERROR
     err = capsys.readouterr().err
@@ -106,7 +105,6 @@ def test_config_and_all_sources_exclude_each_other(
             ],
             cmd_parse_sources,
         ),
-        (["words", "stage01"], cmd_words),
         (["run"], cmd_run),
     ],
 )
@@ -120,18 +118,18 @@ def test_every_command_name_and_alias_reaches_its_handler(
 
 def test_legacy_option_aliases_set_the_same_option() -> None:
     """Option spellings by stage number keep working."""
-    _, parsed = parse_cli(["stage01", "--stage00c-dir", "custom"])
+    _, parsed = parse_cli(["stage00c", "--stage00b-dir", "custom"])
     options = parsed["args"]
-    assert isinstance(options, WordsArgs)
-    assert str(options.parsed_sources_dir) == "custom"
+    assert isinstance(options, NormalizeSourcesArgs)
+    assert str(options.source_words_dir) == "custom"
 
 
 def test_options_left_out_take_the_default_paths() -> None:
     """A command without options runs on the default directories."""
-    _, parsed = parse_cli(["stage01"])
+    _, parsed = parse_cli(["stage00c"])
     assert parsed == {}
-    assert str(WordsArgs().parsed_sources_dir) == (
-        "data/stages/00c_normalized_sources"
+    assert str(NormalizeSourcesArgs().source_words_dir) == (
+        "data/stages/00b_source_words"
     )
 
 

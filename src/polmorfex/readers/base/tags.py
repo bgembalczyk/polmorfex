@@ -71,12 +71,6 @@ def common_lemma_pos_flag(pos: str) -> InflectionMeta:
     return InflectionMeta.NONE
 
 
-def coarse_pos(tag: str) -> str:
-    """Return ``N``, ``J``, ``R`` or ``V`` for a tag, else nothing."""
-    flag = common_lemma_pos_flag(tag.split(":", 1)[0])
-    return flag.name.removeprefix("LEMMA_POS_") if flag.name else ""
-
-
 def qualifier_meta(raw_qual: str) -> InflectionMeta:
     """Map dictionary qualifiers to a single ``InflectionMeta`` flag."""
     if not raw_qual:

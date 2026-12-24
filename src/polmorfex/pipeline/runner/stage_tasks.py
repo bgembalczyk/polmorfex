@@ -8,7 +8,6 @@ from polmorfex.core.paths import (
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
-    WORDS_DIRNAME,
 )
 from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesOptions,
@@ -22,10 +21,6 @@ from polmorfex.pipeline.runner.constants import STAGES
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
     export_source_words,
-)
-from polmorfex.pipeline.words import (
-    WordsOptions,
-    collect_words,
 )
 
 if TYPE_CHECKING:
@@ -45,7 +40,6 @@ class StagePaths:
     raw_sources_dir: Path
     source_words_dir: Path
     parsed_sources_dir: Path
-    words_dir: Path
 
 
 def _stage_paths(stages_dir: Path) -> StagePaths:
@@ -54,7 +48,6 @@ def _stage_paths(stages_dir: Path) -> StagePaths:
         raw_sources_dir=stages_dir / RAW_SOURCES_DIRNAME,
         source_words_dir=stages_dir / SOURCE_WORDS_DIRNAME,
         parsed_sources_dir=stages_dir / PARSED_SOURCES_DIRNAME,
-        words_dir=stages_dir / WORDS_DIRNAME,
     )
 
 
@@ -101,25 +94,10 @@ def _build_parsed_sources(
     )
 
 
-def _build_words(opts: PipelineOptions, paths: StagePaths) -> StageTask:
-    """Bind stage 01: collect the word inventory."""
-    return partial(
-        collect_words,
-        WordsOptions(
-            sources_dir=opts.sources_dir,
-            downloads_dir=opts.downloads_dir,
-            output_dir=paths.words_dir,
-            workers=opts.workers,
-            parsed_sources_dir=paths.parsed_sources_dir,
-        ),
-    )
-
-
 _BUILDERS: dict[str, StageBuilder] = {
     "00a": _build_raw_sources,
     "00b": _build_source_words,
     "00c": _build_parsed_sources,
-    "01": _build_words,
 }
 
 

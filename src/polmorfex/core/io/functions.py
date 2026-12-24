@@ -8,13 +8,8 @@ import pyarrow.csv as pacsv
 import pyarrow.parquet as pq
 import yaml
 
-from polmorfex.core.constants import EMPTY_CELL
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io.constants import (
-    LEMMA_INDEX_SCHEMA,
-    RUN_MANIFEST_FILENAME,
-    SAMPLE_PREFIX,
-)
+from polmorfex.core.io.constants import RUN_MANIFEST_FILENAME, SAMPLE_PREFIX
 from polmorfex.core.io.types import YAML_DUMPER, YamlValue
 from polmorfex.core.paths import LEMMA_INDEX_FILENAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
@@ -235,44 +230,12 @@ def int_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[int]:
     return cast("list[int]", batch.column(name).to_pylist())
 
 
-def write_lemma_index(
-    path: Path,
-    rows: Sequence[tuple[str, int, str]],
-) -> int:
-    """Write the accepted lemma index as a Zstd Parquet file."""
-    lemmas = [row[0] for row in rows]
-    masks = [row[1] for row in rows]
-    homonyms = [row[2] for row in rows]
-    table = pa.table(
-        {
-            "lemma": pa.array(lemmas, type=pa.string()),
-            "lemma_mask": pa.array(masks, type=pa.int64()),
-            "homonyms": pa.array(homonyms, type=pa.string()),
-        },
-        schema=LEMMA_INDEX_SCHEMA,
-    )
-    pq.write_table(table, path, compression="zstd")
-    return len(rows)
-
-
 def read_lemma_index(path: Path) -> dict[str, int]:
     """Load accepted lemma masks from ``lemma_index.parquet``."""
     table = pq.read_table(path, columns=["lemma", "lemma_mask"])
     lemmas = str_column(table, "lemma")
     masks = int_column(table, "lemma_mask")
     return dict(zip(lemmas, masks, strict=True))
-
-
-def read_lemma_homonyms(path: Path) -> dict[str, tuple[str, ...]]:
-    """Load homonym marks of accepted lemmas from the index."""
-    table = pq.read_table(path, columns=["lemma", "homonyms"])
-    lemmas = str_column(table, "lemma")
-    homonyms = str_column(table, "homonyms")
-    return {
-        lemma: tuple(item for item in raw.split("|") if item)
-        for lemma, raw in zip(lemmas, homonyms, strict=True)
-        if raw and raw != EMPTY_CELL
-    }
 
 
 def load_words_and_lemma_masks(

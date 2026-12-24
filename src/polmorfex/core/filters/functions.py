@@ -19,13 +19,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-# Cached per character: looking names up for every word is slow.
-@cache
-def is_cyrillic_letter(ch: str) -> bool:
-    """Return True if ``ch`` is a Cyrillic character."""
-    return not ch.isascii() and "CYRILLIC" in unicodedata.name(ch, "")
-
-
 @cache
 def is_non_latin_letter(ch: str) -> bool:
     """Return True if ``ch`` is a non-Latin alphabetic character."""
@@ -43,29 +36,9 @@ def any_char(item: str, test: Callable[[str], bool]) -> bool:
     return any(map(test, item))
 
 
-def starts_with_category(item: str, category: str) -> bool:
-    """Return True if ``item`` starts in Unicode ``category``."""
-    return bool(item) and unicodedata.category(item[0]).startswith(category)
-
-
-def contains_cyrillic(item: str) -> bool:
-    """Return True if ``item`` contains any Cyrillic character."""
-    return any_char(item, is_cyrillic_letter)
-
-
 def contains_non_latin_letter(item: str) -> bool:
     """Return True if ``item`` contains any non-Latin letter."""
     return any_char(item, is_non_latin_letter)
-
-
-def starts_with_punctuation(item: str) -> bool:
-    """Return True if ``item`` starts with Unicode punctuation."""
-    return starts_with_category(item, "P")
-
-
-def starts_with_symbol(item: str) -> bool:
-    """Return True if ``item`` starts with a Unicode symbol."""
-    return starts_with_category(item, "S")
 
 
 def is_url_or_email(item: str) -> bool:

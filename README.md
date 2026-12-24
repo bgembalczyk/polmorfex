@@ -60,7 +60,7 @@ Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza,
 jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
-etapach 00a–01
+etapach 00a–00c
 ([`constants.py`](src/polmorfex/core/constants.py),
 [`sampling.py`](src/polmorfex/core/sampling.py)). Dzięki temu te same
 słowa są w próbkach wszystkich etapów i widać, co się z nimi dzieje
@@ -260,10 +260,9 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `form_key`, `sources`, `source_table` i `source_field`; każda inna
   kolumna jest w tabeli i w jej próbce tylko wtedy, gdy ma wartość w
   choć jednym wierszu źródła (np. CCPL ma 9 z 19 kolumn, a
-  `wiktionary_prefixes` 7). Brakująca kolumna ma dla etapu 01
+  `wiktionary_prefixes` 7). Brakująca kolumna ma przy odczycie
   wartość domyślną pola `Entry`
   ([`parsed_parquet/`](src/polmorfex/pipeline/parsed_parquet/)).
-  Etap 01 czyta potrzebne kolumny Parquet w grupach wierszy.
   Starszy format `entries.tsv` nie jest obsługiwany. Po zmianie kodu
   zarządzany `run` weryfikuje
   manifesty i wskazuje etapy wymagające przebudowy.
@@ -279,58 +278,27 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   `lemma_key`, czyli kanoniczny klucz słowa
   ([`canonical_word`](src/polmorfex/core/morphology/functions.py): NFC,
   bez znaków niewidocznych, małe litery), którego używają wszystkie etapy.
-- **01 — lista słów (`data/stages/01_words/`)** (`words`, alias `stage01`):
-  każdy unikatowy zapis (małymi literami) ze wszystkich źródeł z
-  `data/sources/` (słowników i tekstów), z połączonymi metadanymi w
-  `words.tsv`
-  ([`sample_words.tsv`](data/stages/01_words/sample_words.tsv),
-  [`sample_SUMMARY.yaml`](data/stages/01_words/sample_SUMMARY.yaml)).
-  Jedna kolumna na rodzaj informacji, wartości łączone `|`: `sources`,
-  `lemma_in` (źródła, które podają słowo jako lemat), `lemmas`, `pos`
-  (pełne tagi Morfeusza; samo `N`/`J`/`R`/`V`, gdy żadne źródło nie ma
-  pełnego), `name_types`, `qualifiers`, `segmentations` (UniSegments),
-  `affixes` (formanty: MorphyNet, Wikisłowniki, nazwy ras psów),
-  `formations` (baza i formanty z etymologii angielskiego Wikisłownika,
-  np. `słowo+-nik`), `origin` (kod języka, z którego zapożyczono),
-  `homonyms` (lemat z numerem homonimu), `source_pos` (części mowy w
-  zapisie źródła, np. UPOS), `casing` i `freq` (wystąpienia w korpusach). Segmenty aglutynacyjne
-  (`m`, `śmy`) nie są słowami i nie trafiają na listę. Z tekstów brane są
-  słowa, bez adresów, wzmianek `@konto` i wyrazów z gwiazdką; ze słowników
-  hasła i formy, bez definicji i przykładów. `SUMMARY.yaml` podaje liczbę
-  słów z każdego źródła (`per_source`) i znanych tylko z niego
-  (`only_in_source`). Tabele morfologiczne etapów 02–03 korzystają
-  z lematów 6 źródeł, a ogólne relacje etapu 02 z całej listy słów.
-
-  Z listy usuwane są (z zapisem w `removed/`) adresy, e-maile i wzmianki
-  `@konto`, kody i identyfikatory (`tl-wn322g`, `top10`), liczby z
-  jednostką (`200m`), liczby rzymskie, człony z łącznikiem na brzegu
-  (`krwio-`), wpisy wielowyrazowe oraz znaki spoza alfabetu łacińskiego.
-  Zostają liczby z końcówką (`10-latek`, `5ty`) i leetspeak (`p0lski`).
-  Kody, adresy, liczby z jednostką i liczby rzymskie nie są usuwane, gdy
-  podaje je słownik. Logi adresów i kodów mogą zawierać dane osobowe, więc
-  nie trafiają do próbek.
 
 Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
-uv run polmorfex run --from-stage 00 --to-stage 01
-uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 01
+uv run polmorfex run --to-stage 00c
+uv run polmorfex run --config pipeline.yaml --from-stage 00 --to-stage 00c
 
 # lub pojedyncze kroki (aliasy `stage*` odpowiadają numerom etapów):
 uv run polmorfex raw-sources # samodzielny etap 00a
 uv run polmorfex source-words # samodzielny etap 00b
 uv run polmorfex normalize-sources # czyta Stage 00b
-uv run polmorfex words
 ```
 
-Etapy 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
-`stage/02_word_relations`, `stage/03a_base_lemmas`,
+Etapy 01, 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
+`stage/01_words`, `stage/02_word_relations`, `stage/03a_base_lemmas`,
 `stage/03b_segmentations`, `stage/03c_words`, `stage/03d_inflections`,
 `stage/04_morphs`. Każda z nich zawiera też etapy wcześniejsze, więc
 scalenie gałęzi do `master` przywraca potok aż do jej etapu.
 
-Domyślnie `run` wykonuje etapy 00a–01, korzystając z lokalnych plików.
+Domyślnie `run` wykonuje etapy 00a–00c, korzystając z lokalnych plików.
 Pobieranie (`fetch`) jest osobną komendą. Granice zakresu są włączne;
 `00` oznacza grupę 00a–00c. Wznowienie korzysta
 z zapisanych wyników wymaganych etapów i sprawdza zgodność listy źródeł.
