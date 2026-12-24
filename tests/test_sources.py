@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 import msgspec
 import pytest
 
+from polmorfex.core.source_flags import PUBLIC_LICENSES, load_public_manifest
 from polmorfex.sources import (
     SourceError,
     SyncResult,
@@ -410,3 +411,31 @@ def test_manifest_json_schema_is_up_to_date() -> None:
         msgspec.json.encode(msgspec.json.schema(ManifestSchema))
     )
     assert committed == current
+
+
+def write_license_manifest(tmp_path: Path, source_id: str, spdx: str) -> Path:
+    """Write a manifest declaring one license for ``source_id``."""
+    directory = tmp_path / "lexical" / source_id
+    directory.mkdir(parents=True)
+    manifest_path = directory / "SOURCE.yaml"
+    manifest_path.write_text(
+        f"id: {source_id}\nname: X\nlicense:\n  spdx: {spdx}\n"
+        f"files:\n  - path: data.tsv\n    sha256: '{'a' * 64}'\n",
+        encoding="utf-8",
+    )
+    return manifest_path
+
+
+def test_custom_license_accepted_only_for_declaring_source(
+    tmp_path: Path,
+) -> None:
+    """Only the source whose spec declares the license gets it."""
+    assert "LicenseRef-plWordNet" not in PUBLIC_LICENSES
+
+    plwordnet = write_license_manifest(
+        tmp_path, "plwordnet", "LicenseRef-plWordNet"
+    )
+    assert load_public_manifest(plwordnet) is not None
+
+    other = write_license_manifest(tmp_path, "sgjp", "LicenseRef-plWordNet")
+    assert load_public_manifest(other) is None

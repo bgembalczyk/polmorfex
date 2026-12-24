@@ -809,7 +809,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-299 — przenieść `LicenseRef-plWordNet` do modułu `plwordnet`
 
-- [ ] Usunąć `LicenseRef-plWordNet` ze wspólnego `PUBLIC_LICENSES`
+- [x] Usunąć `LicenseRef-plWordNet` ze wspólnego `PUBLIC_LICENSES`
   w `src/polmorfex/core/source_flags/constants.py` i deklarować
   akceptację tej niestandardowej licencji w
   `src/polmorfex/source_modules/plwordnet/`.

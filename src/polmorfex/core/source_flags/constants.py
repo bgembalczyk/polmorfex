@@ -83,7 +83,8 @@ MASK_BY_NAME: dict[str, SourceFlag] = {
     for name in (source.source_id, source.short_name)
 }
 
-# SPDX IDs of open licenses used by project sources.
+# SPDX IDs of open licenses used by project sources. Non-standard
+# licenses are declared by the source modules in their ``SourceSpec``.
 PUBLIC_LICENSES = frozenset(
     {
         "BSD-2-Clause",
@@ -91,7 +92,6 @@ PUBLIC_LICENSES = frozenset(
         "CC-BY-4.0",
         "CC-BY-SA-3.0",
         "CC-BY-SA-4.0",
-        "LicenseRef-plWordNet",
     }
 )
 
