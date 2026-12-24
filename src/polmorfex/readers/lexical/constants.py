@@ -118,5 +118,3 @@ UPOS = {
     "VERB": "V",
     "AUX": "V",
 }
-TEI_NS = "{http://www.tei-c.org/ns/1.0}"
-KORBA_MORPH_SUFFIX = "ann_morphosyntax.xml"

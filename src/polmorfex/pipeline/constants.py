@@ -63,14 +63,11 @@ LEMMA_POS_FLAGS: tuple[tuple[InflectionMeta, str], ...] = (
 )
 
 
-NON_DICT_SOURCES = SourceFlag.NKJP1M | SourceFlag.KORBA
+NON_DICT_SOURCES = SourceFlag.NKJP1M
 
 # Stage 00b: the source tables are exported as TSV files
 # with this suffix.
 TSV_SUFFIX = ".tsv"
-
-# A table of these sources has a table for each value of the column.
-PARTITIONS: SourceRegistry[str] = SourceRegistry("PARTITIONS", {})
 
 # Stage 00b token rows: key of the token summary within a record,
 # column with the position of the record, and column with the

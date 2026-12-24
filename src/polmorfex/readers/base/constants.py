@@ -1,7 +1,5 @@
 """Constants shared by the reader base helpers and readers."""
 
-import re
-
 from polmorfex.core.constants import MORFEUSZ_COLUMNS
 
 MIN_PARALLEL_BYTES = 4 * 1024 * 1024
@@ -39,7 +37,3 @@ COARSE_VERB_POS = frozenset(
         "winien",
     }
 )
-
-# Links, mentions and censored words are not running text.
-NOT_TEXT = re.compile(r"https?://\S+|www\.\S+|@\w+|\S*\w\*\w\S*")
-TOKEN = re.compile(r"\w+(?:[-'\u2019]\w+)*")
