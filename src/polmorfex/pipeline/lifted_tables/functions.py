@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 def refuse(value: object) -> NoReturn:
     """Refuse a value that the columns would not keep."""
-    msg = f"JSON value has content outside the columns: {value}"
+    msg = f"JSON value has content outside the columns: {value!r}"
     raise ValueError(msg)
 
 

@@ -738,11 +738,11 @@ def _flush_section(
 def _apply_header_item(
     section: _SectionState,
     idx: int,
-    form_val: object,
+    form_val: str | None,
     item_tags: set[str],
 ) -> None:
     """Update ``section`` fields from a table-header item."""
-    text = str(form_val) if form_val is not None else None
+    text = form_val
     if "table-tags" in item_tags:
         section.table_tags = text
     elif "inflection-template" in item_tags:
@@ -822,7 +822,9 @@ def split_deferred_forms(
             if _starts_new_section(section, item_tags):
                 _flush_section(section, loaded, kept_set, deferred)
                 section = _SectionState()
-            _apply_header_item(section, idx, fm, item_tags)
+            _apply_header_item(
+                section, idx, fm if isinstance(fm, str) else None, item_tags
+            )
             kept_set.add(idx)
             continue
         if rule.defer_tag in item_tags:
