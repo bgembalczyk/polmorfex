@@ -8,7 +8,8 @@ Tabele 11 źródeł mają jednak inne kolumny niż w 00a: bez części kolumn
 (`kaikki_enwiktionary`, `kaikki_plwiktionary`, `nkjp1m`,
 `obserwatorium_uw`, `polish_wfn`, `wiktionary_prefixes`,
 `wiktionary_suffixes`), z kluczami JSON jako kolumnami (`kaikki_*`,
-`obserwatorium_uw`, `unisegments_metamorphosis`) albo z rozbitym
+`obserwatorium_uw`), z cechami we własnych kolumnach
+(`unisegments_metamorphosis`) albo z rozbitym
 rekordem i wierszem na token (`ccpl`, `nkjp1m`). Zob. opisy źródeł niżej. Wartości kolumn pochodzą z
 oryginalnych źródeł, a liczby i odsetki z pomiaru na danych (dla dużych
 tabel z próbki co n-tego wiersza, oznaczone „ok.”).
@@ -137,51 +138,51 @@ Polska sieć słowotwórcza 0.5: drzewo „słowo pochodzi od słowa”. Z pliku
 | `parent_id` | liczba całkowita | `node_id` słowa, od którego pochodzi to słowo. Puste (ok. 28%), gdy słowo jest korzeniem. |
 | `dataset` | tekst | `polish_wfn`. |
 
-### unisegments_metamorphosis (`unisegments_metamorphosis/records.tsv`, 200 wierszy)
+### unisegments_metamorphosis (`unisegments_metamorphosis/records.tsv`, 198 wierszy)
 
-Ręczna segmentacja morfologiczna 200 form (UniSegments 1.5). Obiekt
-`annotation_json` z 00a jest rozbity na kolumny `annotation_json.klucz`
-(tabela odmawia obiektu z innym kluczem lub bez obiektu). Kluczy `PPM`
-i `annot_name` nie zachowano.
+Ręczna segmentacja morfologiczna form (UniSegments 1.5). Z 200 rekordów
+00a dwa formy z kilku tokenów (`chciałabym`, `miałam`) są w
+`deferred/unisegments_metamorphosis/records.tsv` z kolumnami
+`annotation_json.*` i oryginalnymi wartościami
+(`multi_element_list`). Pozostałe wiersze mają kolejność z 00a.
+Komórki to zwykły tekst, pusta komórka oznacza brak cechy.
 
-Cechy `UD_feats` (zapis `Case=Nom|Number=Sing`) mają kolumnę dla każdej
-z 22 cech. Komórka to lista JSON wartości, po jednej na grupę cech;
-grupy kolejnych tokenów formy rozdziela w źródle `||` (203 grupy w 200
-formach), a `null` znaczy, że grupa nie ma tej cechy. Forma bez cech
-(13 form, np. spójniki) ma w każdej kolumnie `[null]`. Cechy wracają do
-tekstu w kolejności kolumn (alfabetycznie bez względu na wielkość liter),
-a zapis odmawia cechy spoza listy, powtórzonej lub w innej kolejności.
+| Kolumna | Zawartość |
+| --- | --- |
+| `form` | Segmentowana forma, np. `angela`, `nim`. |
+| `lemma` | Lemat. |
+| `upos` | Część mowy w Universal Dependencies (`NOUN`, `VERB`, `ADJ`, `DET` itd.). |
+| `segmentation` | Morfy rozdzielone ` + `, np. `angel + a`. |
+| `gender` | UD `Gender` z `Animacy`: `Masc.Hum`, `Masc.Inan`, `Fem`, `Neut`. |
+| `aspect`, `case`, `degree`, `number`, `person`, `pron_type` | Cechy UD `Aspect`, `Case`, `Degree`, `Number`, `Person`, `PronType`. |
+| `other_feats` | Pozostałe cechy w zapisie UD (`PrepCase=Pre\|Variant=Long`), alfabetycznie bez względu na wielkość liter; niepusta w 17 wierszach. |
 
-| Kolumna | Typ | Zawartość |
-| --- | --- | --- |
-| `form` | tekst | Segmentowana forma, np. `angela`, `nim`. |
-| `lemma` | tekst | Lemat; przy formie z kilku tokenów po jednym na token, rozdzielone `\|`. |
-| `upos` | tekst | Część mowy w Universal Dependencies (`NOUN`, `VERB`, `ADJ`, `DET` itd.); przy formie z kilku tokenów po jednej na token, rozdzielone `\|`. |
-| `segmentation` | tekst | Segmentacja zapisana tekstem, np. `angel + a`. |
-| `annotation_json.UD_feats.AdpType` | JSON, lista (tekst lub `null`) | Cecha UD `AdpType`: typ przyimka. Wartości w danych: `Prep` (2); w UD także `Prep` (przyimek). Ma ją 2 z 203 grup cech. |
-| `annotation_json.UD_feats.Animacy` | JSON, lista (tekst lub `null`) | Cecha UD `Animacy`: żywotność. Wartości w danych: `Hum` (32), `Inan` (32); w UD także `Hum` (osobowy), `Inan` (nieżywotny). Ma ją 64 z 203 grup cech. |
-| `annotation_json.UD_feats.Aspect` | JSON, lista (tekst lub `null`) | Cecha UD `Aspect`: aspekt. Wartości w danych: `Imp` (28), `Perf` (16); w UD także `Imp` (niedokonany), `Perf` (dokonany). Ma ją 44 z 203 grup cech. |
-| `annotation_json.UD_feats.Case` | JSON, lista (tekst lub `null`) | Cecha UD `Case`: przypadek. Wartości w danych: `Nom` (35), `Gen` (29), `Acc` (28), `Loc` (20), `Ins` (13), `Dat` (2); w UD także `Nom`, `Gen`, `Dat`, `Acc`, `Ins`, `Loc`. Ma ją 127 z 203 grup cech. |
-| `annotation_json.UD_feats.Clitic` | JSON, lista (tekst lub `null`) | Cecha UD `Clitic`: klityka. Wartości w danych: `Yes` (2); w UD także `Yes`. Ma ją 2 z 203 grup cech. |
-| `annotation_json.UD_feats.ConjType` | JSON, lista (tekst lub `null`) | Cecha UD `ConjType`: typ spójnika. Wartości w danych: `Pred` (1); w UD także `Pred` (orzecznikowy). Ma ją 1 z 203 grup cech. |
-| `annotation_json.UD_feats.Degree` | JSON, lista (tekst lub `null`) | Cecha UD `Degree`: stopień przymiotnika lub przysłówka. Wartości w danych: `Pos` (32), `Cmp` (5); w UD także `Pos` (równy), `Cmp` (wyższy). Ma ją 37 z 203 grup cech. |
-| `annotation_json.UD_feats.Gender` | JSON, lista (tekst lub `null`) | Cecha UD `Gender`: rodzaj. Wartości w danych: `Masc` (64), `Fem` (59), `Neut` (24); w UD także `Masc`, `Fem`, `Neut`. Ma ją 147 z 203 grup cech. |
-| `annotation_json.UD_feats.Mood` | JSON, lista (tekst lub `null`) | Cecha UD `Mood`: tryb. Wartości w danych: `Ind` (34); w UD także `Ind` (oznajmujący). Ma ją 34 z 203 grup cech. |
-| `annotation_json.UD_feats.Number` | JSON, lista (tekst lub `null`) | Cecha UD `Number`: liczba. Wartości w danych: `Sing` (128), `Plur` (34); w UD także `Sing`, `Plur`. Ma ją 162 z 203 grup cech. |
-| `annotation_json.UD_feats.Number[psor]` | JSON, lista (tekst lub `null`) | Cecha UD `Number[psor]`: liczba posiadacza. Wartości w danych: `Plur` (1); w UD także `Plur`. Ma ją 1 z 203 grup cech. |
-| `annotation_json.UD_feats.NumForm` | JSON, lista (tekst lub `null`) | Cecha UD `NumForm`: zapis liczebnika. Wartości w danych: `Word` (3); w UD także `Word` (słowny). Ma ją 3 z 203 grup cech. |
-| `annotation_json.UD_feats.NumType` | JSON, lista (tekst lub `null`) | Cecha UD `NumType`: typ liczebnika. Wartości w danych: `Card` (3); w UD także `Card` (główny). Ma ją 3 z 203 grup cech. |
-| `annotation_json.UD_feats.Person` | JSON, lista (tekst lub `null`) | Cecha UD `Person`: osoba. Wartości w danych: `3` (13), `1` (11), `2` (2); w UD także `1`, `2`, `3`. Ma ją 26 z 203 grup cech. |
-| `annotation_json.UD_feats.Poss` | JSON, lista (tekst lub `null`) | Cecha UD `Poss`: dzierżawczość. Wartości w danych: `Yes` (1); w UD także `Yes`. Ma ją 1 z 203 grup cech. |
-| `annotation_json.UD_feats.PrepCase` | JSON, lista (tekst lub `null`) | Cecha UD `PrepCase`: przypadek po przyimku. Wartości w danych: `Pre` (5), `Npr` (1); w UD także `Npr` (bez przyimka), `Pre` (po przyimku). Ma ją 6 z 203 grup cech. |
-| `annotation_json.UD_feats.PronType` | JSON, lista (tekst lub `null`) | Cecha UD `PronType`: typ zaimka. Wartości w danych: `Prs` (11), `Dem` (7), `Ind` (5), `Rel` (4), `Tot` (4), `Int` (1), `Neg` (1); w UD także `Prs` (osobowy), `Dem` (wskazujący), `Ind` (nieokreślony), `Rel` (względny), `Tot` (ogólny), `Int` (pytający), `Neg` (przeczący). Ma ją 33 z 203 grup cech. |
-| `annotation_json.UD_feats.Tense` | JSON, lista (tekst lub `null`) | Cecha UD `Tense`: czas. Wartości w danych: `Past` (20), `Pres` (14), `Fut` (1); w UD także `Pres` (teraźniejszy), `Past` (przeszły), `Fut` (przyszły). Ma ją 35 z 203 grup cech. |
-| `annotation_json.UD_feats.Variant` | JSON, lista (tekst lub `null`) | Cecha UD `Variant`: wariant formy. Wartości w danych: `Long` (7), `Short` (2); w UD także `Short` (krótki), `Long` (długi). Ma ją 9 z 203 grup cech. |
-| `annotation_json.UD_feats.VerbForm` | JSON, lista (tekst lub `null`) | Cecha UD `VerbForm`: forma czasownika. Wartości w danych: `Fin` (34), `Inf` (8), `Conv` (1); w UD także `Fin` (osobowa), `Inf` (bezokolicznik), `Conv` (imiesłów przysłówkowy). Ma ją 43 z 203 grup cech. |
-| `annotation_json.UD_feats.VerbType` | JSON, lista (tekst lub `null`) | Cecha UD `VerbType`: typ czasownika. Wartości w danych: `Quasi` (1); w UD także `Quasi`. Ma ją 1 z 203 grup cech. |
-| `annotation_json.UD_feats.Voice` | JSON, lista (tekst lub `null`) | Cecha UD `Voice`: strona. Wartości w danych: `Act` (42); w UD także `Act` (czynna). Ma ją 42 z 203 grup cech. |
-| `annotation_json.segmentation.span` | JSON, lista list liczb całkowitych | Spany (listy indeksów znaków od 0) kolejnych morfów formy; zastępuje listę obiektów `{"span": ...}` i daje ten sam podział co `segmentation`. |
-| `dataset` | tekst | `unisegments_metamorphosis`. |
+Czego tabela nie zawiera (kod:
+[`unisegments_cleanup.py`](../src/polmorfex/pipeline/unisegments_cleanup.py);
+odczyt włącza klucz `compacted_features` w `SUMMARY.yaml`):
+
+- `dataset` jest stałą (`constant_columns`).
+- `annotation_json.segmentation.span` to kolejne indeksy znaków od 0
+  według długości morfów w `segmentation`; morfy złączone dają `form`.
+- `Voice`, `VerbForm`, `Tense` i `Mood` wynikają z pierwszej pasującej
+  reguły (cecha z `other_feats` ma pierwszeństwo):
+
+| Warunek | `Voice`, `VerbForm`, `Tense`, `Mood` |
+| --- | --- |
+| brak `Aspect` | żadnej z tych cech |
+| jest `Person`, `Aspect=Imp` | `Act`, `Fin`, `Pres`, `Ind` |
+| jest `Person`, `Aspect=Perf` | `Act`, `Fin`, `Fut`, `Ind` |
+| jest `Gender` | `Act`, `Fin`, `Past`, `Ind` |
+| forma kończy się na `ąc` | `Act`, `Conv`, `Pres`, bez `Mood` |
+| pozostałe | `Act`, `Inf`, bez `Tense` i `Mood` |
+
+Reguły są dopasowane do tych danych, a nie do polszczyzny (nie obejmują
+np. trybu rozkazującego). Zapis sprawdza dla każdego wiersza, że odczyt
+odtwarza pełne cechy i spany; inaczej wiersz trafia do `deferred/`
+(`unrestorable_features`, `segmentation_span_mismatch`,
+`inconsistent_animacy` dla `Animacy` bez `Masc` lub `Masc` bez
+`Animacy`). Dziś takich wierszy nie ma. Kluczy `PPM` i `annot_name`
+z 00a nie zachowano.
 
 ### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 317 wierszy)
 

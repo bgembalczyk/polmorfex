@@ -11,18 +11,18 @@ stats:
     polimorf: 8505685
     polish_wfn: 262887
     sgjp: 7458563
-    unisegments_metamorphosis: 181
+    unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 18615400
+  total_records: 18615417
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 149184
     kaikki_plwiktionary: 37826
     obserwatorium_uw: 1002
     plwordnet: 2462
-    unisegments_metamorphosis: 19
-  total_deferred: 440134
+    unisegments_metamorphosis: 2
+  total_deferred: 440117
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -402,8 +402,8 @@ tables:
   deferred/unisegments_metamorphosis/sample_records.tsv:
     path: deferred/unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 19
-    bytes: 7382
+    rows: 2
+    bytes: 3176
     columns:
     - form
     - lemma
@@ -978,27 +978,22 @@ tables:
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
-    rows: 181
-    bytes: 26635
+    rows: 198
+    bytes: 15773
     columns:
     - form
     - lemma
     - upos
     - segmentation
-    - annotation_json.UD_feats.Animacy
-    - annotation_json.UD_feats.Aspect
-    - annotation_json.UD_feats.Case
-    - annotation_json.UD_feats.Degree
-    - annotation_json.UD_feats.Gender
-    - annotation_json.UD_feats.Mood
-    - annotation_json.UD_feats.Number
-    - annotation_json.UD_feats.Person
-    - annotation_json.UD_feats.PronType
-    - annotation_json.UD_feats.Tense
-    - annotation_json.UD_feats.VerbForm
-    - annotation_json.UD_feats.Voice
-    - annotation_json.segmentation.span
-    - dataset
+    - gender
+    - aspect
+    - case
+    - degree
+    - number
+    - person
+    - pron_type
+    - other_feats
+    - sources
   wiktionary_prefixes/sample_records.tsv:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git

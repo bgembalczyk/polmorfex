@@ -1,182 +1,199 @@
-form	lemma	upos	segmentation	annotation_json.UD_feats.Animacy	annotation_json.UD_feats.Aspect	annotation_json.UD_feats.Case	annotation_json.UD_feats.Degree	annotation_json.UD_feats.Gender	annotation_json.UD_feats.Mood	annotation_json.UD_feats.Number	annotation_json.UD_feats.Person	annotation_json.UD_feats.PronType	annotation_json.UD_feats.Tense	annotation_json.UD_feats.VerbForm	annotation_json.UD_feats.Voice	annotation_json.segmentation.span	dataset
-angela	Angela	PROPN	angel + a	null	null	"Nom"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4],[5]]	unisegments_metamorphosis
-christian	Christian	PROPN	christian	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6,7,8]]	unisegments_metamorphosis
-gerwazyna	Gerwazyna	PROPN	gerwazyn + a	null	null	"Nom"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6,7],[8]]	unisegments_metamorphosis
-hermiony	Hermiona	PROPN	hermion + y	null	null	"Gen"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6],[7]]	unisegments_metamorphosis
-hermionę	Hermiona	PROPN	hermion + ę	null	null	"Acc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6],[7]]	unisegments_metamorphosis
-hynek	Hynek	PROPN	hynek	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4]]	unisegments_metamorphosis
-oliveira	Oliveira	PROPN	oliveir + a	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6],[7]]	unisegments_metamorphosis
-salander	Salander	PROPN	salander	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6,7]]	unisegments_metamorphosis
-swann	Swann	PROPN	swann	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4]]	unisegments_metamorphosis
-sylas	Sylas	PROPN	sylas	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4]]	unisegments_metamorphosis
-aby	aby	SCONJ	a + by	null	null	null	null	null	null	null	null	null	null	null	null	[[0],[1,2]]	unisegments_metamorphosis
-ależ	ależ	PART	ale + ż	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-babcia	babcia	NOUN	babci + a	null	null	"Nom"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4],[5]]	unisegments_metamorphosis
-beztrosko	beztrosko	ADV	bez + trosk + o	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2],[3,4,5,6,7],[8]]	unisegments_metamorphosis
-bowiem	bowiem	SCONJ	bo + wie + m	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1],[2,3,4],[5]]	unisegments_metamorphosis
-brakuje	brakować	VERB	brak + uje	null	"Imp"	null	null	null	"Ind"	"Sing"	"3"	null	"Pres"	"Fin"	"Act"	[[0,1,2,3],[4,5,6]]	unisegments_metamorphosis
-broń	broń	NOUN	broń	null	null	"Nom"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3]]	unisegments_metamorphosis
-byle	byle	AUX	byle	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1,2,3]]	unisegments_metamorphosis
-były	być	AUX	by + ł + y	"Inan"	"Imp"	null	null	"Masc"	"Ind"	"Plur"	null	null	"Past"	"Fin"	"Act"	[[0,1],[2],[3]]	unisegments_metamorphosis
-jesteś	być	AUX	jest + e + ś	null	"Imp"	null	null	null	"Ind"	"Sing"	"2"	null	"Pres"	"Fin"	"Act"	[[0,1,2,3],[4],[5]]	unisegments_metamorphosis
-jesteśmy	być	VERB	jest + e + śmy	null	"Imp"	null	null	null	"Ind"	"Plur"	"1"	null	"Pres"	"Fin"	"Act"	[[0,1,2,3],[4],[5,6,7]]	unisegments_metamorphosis
-chce	chcieć	VERB	chc + e	null	"Imp"	null	null	null	"Ind"	"Sing"	"3"	null	"Pres"	"Fin"	"Act"	[[0,1,2],[3]]	unisegments_metamorphosis
-chodzi	chodzić	VERB	chodz + i	null	"Imp"	null	null	null	"Ind"	"Sing"	"3"	null	"Pres"	"Fin"	"Act"	[[0,1,2,3,4],[5]]	unisegments_metamorphosis
-chyba	chyba	PART	chyb + a	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-cierpienie	cierpienie	NOUN	cierpi + e + ni + e	null	null	"Acc"	null	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5],[6],[7,8],[9]]	unisegments_metamorphosis
-ciszę	cisza	NOUN	cisz + ę	null	null	"Acc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-ciągle	ciągle	ADV	ciąg + l + e	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2,3],[4],[5]]	unisegments_metamorphosis
-cmentarzu	cmentarz	NOUN	cmentarz + u	"Inan"	null	"Loc"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6,7],[8]]	unisegments_metamorphosis
-coś	coś	PRON	c + o + ś	null	null	"Nom"	null	"Neut"	null	"Sing"	null	"Ind"	null	null	null	[[0],[1],[2]]	unisegments_metamorphosis
-czeka	czekać	VERB	czek + a	null	"Imp"	null	null	null	"Ind"	"Sing"	"3"	null	"Pres"	"Fin"	"Act"	[[0,1,2,3],[4]]	unisegments_metamorphosis
-ludzie	człowiek	NOUN	ludz + ie	"Hum"	null	"Nom"	null	"Masc"	null	"Plur"	null	null	null	null	null	[[0,1,2,3],[4,5]]	unisegments_metamorphosis
-dalej	daleko	ADV	dal + ej	null	null	null	"Cmp"	null	null	null	null	null	null	null	null	[[0,1,2],[3,4]]	unisegments_metamorphosis
-daszkiem	daszek	NOUN	dasz + ki + em	"Inan"	null	"Ins"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5],[6,7]]	unisegments_metamorphosis
-datę	data	NOUN	dat + ę	null	null	"Acc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-dawać	dawać	VERB	d + a + w + a + ć	null	"Imp"	null	null	null	null	null	null	null	null	"Inf"	"Act"	[[0],[1],[2],[3],[4]]	unisegments_metamorphosis
-dobrego	dobry	ADJ	dobr + ego	null	null	"Gen"	"Pos"	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5,6]]	unisegments_metamorphosis
-dojść	dojść	VERB	do + jś + ć	null	"Perf"	null	null	null	null	null	null	null	null	"Inf"	"Act"	[[0,1],[2,3],[4]]	unisegments_metamorphosis
-doszła	dojść	VERB	do + sz + ł + a	null	"Perf"	null	null	"Fem"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1],[2,3],[4],[5]]	unisegments_metamorphosis
-drugiej	drugi	ADJ	drugi + ej	null	null	"Gen"	"Pos"	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4],[5,6]]	unisegments_metamorphosis
-dużo	dużo	ADV	duż + o	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-dwudziesty	dwudziesty	ADJ	dw + u + dzies + t + y	"Inan"	null	"Nom"	"Pos"	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1],[2],[3,4,5,6,7],[8],[9]]	unisegments_metamorphosis
-epoki	epoka	NOUN	epok + i	null	null	"Gen"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-formy	forma	NOUN	form + y	null	null	"Gen"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-gdzie	gdzie	ADV	g + dz + ie	null	null	null	null	null	null	null	null	"Int"	null	null	null	[[0],[1,2],[3,4]]	unisegments_metamorphosis
-grubsza	gruby	ADJ	grub + sz + a	null	null	"Nom"	"Cmp"	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5],[6]]	unisegments_metamorphosis
-głos	głos	NOUN	głos	"Inan"	null	"Acc"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3]]	unisegments_metamorphosis
-głowy	głowa	NOUN	głow + y	null	null	"Gen"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-historię	historia	NOUN	histori + ę	null	null	"Acc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6],[7]]	unisegments_metamorphosis
-inni	inny	ADJ	in + n + i	"Hum"	null	"Nom"	"Pos"	"Masc"	null	"Plur"	null	null	null	null	null	[[0,1],[2],[3]]	unisegments_metamorphosis
-innych	inny	ADJ	in + n + ych	"Inan"	null	"Loc"	"Pos"	"Masc"	null	"Plur"	null	null	null	null	null	[[0,1],[2],[3,4,5]]	unisegments_metamorphosis
-istnieją	istnieć	VERB	ist + ni + e + ją	null	"Imp"	null	null	null	"Ind"	"Plur"	"3"	null	"Pres"	"Fin"	"Act"	[[0,1,2],[3,4],[5],[6,7]]	unisegments_metamorphosis
-szło	iść	VERB	sz + ł + o	null	"Imp"	null	null	"Neut"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1],[2],[3]]	unisegments_metamorphosis
-jakimś	jakiś	DET	j + ak + im + ś	"Inan"	null	"Loc"	null	"Masc"	null	"Sing"	null	"Ind"	null	null	null	[[0],[1,2],[3,4],[5]]	unisegments_metamorphosis
-jazdy	jazda	NOUN	jazd + y	null	null	"Gen"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-jednej	jeden	ADJ	jedn + ej	null	null	"Gen"	"Pos"	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5]]	unisegments_metamorphosis
-jednym	jeden	ADJ	jedn + ym	"Inan"	null	"Loc"	"Pos"	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5]]	unisegments_metamorphosis
-jednak	jednak	PART	jedn + ak	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1,2,3],[4,5]]	unisegments_metamorphosis
-karmić	karmić	VERB	karm + i + ć	null	"Imp"	null	null	null	null	null	null	null	null	"Inf"	"Act"	[[0,1,2,3],[4],[5]]	unisegments_metamorphosis
-kieszeni	kieszeń	NOUN	kieszen + i	null	null	"Loc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6],[7]]	unisegments_metamorphosis
-kobieta	kobieta	NOUN	kobiet + a	null	null	"Nom"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5],[6]]	unisegments_metamorphosis
-kolejna	kolejny	ADJ	kolej + n + a	null	null	"Nom"	"Pos"	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4],[5],[6]]	unisegments_metamorphosis
-końcu	koniec	NOUN	końc + u	"Inan"	null	"Loc"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-krótko	krótko	ADV	krót + k + o	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2,3],[4],[5]]	unisegments_metamorphosis
-które	który	DET	k + tór + e	null	null	"Acc"	null	"Fem"	null	"Plur"	null	"Rel"	null	null	null	[[0],[1,2,3],[4]]	unisegments_metamorphosis
-którego	który	DET	k + tór + ego	"Hum"	null	"Gen"	null	"Masc"	null	"Sing"	null	"Rel"	null	null	null	[[0],[1,2,3],[4,5,6]]	unisegments_metamorphosis
-który	który	DET	k + tór + y	"Inan"	null	"Nom"	null	"Masc"	null	"Sing"	null	"Rel"	null	null	null	[[0],[1,2,3],[4]]	unisegments_metamorphosis
-którą	który	DET	k + tór + ą	null	null	"Acc"	null	"Fem"	null	"Sing"	null	"Rel"	null	null	null	[[0],[1,2,3],[4]]	unisegments_metamorphosis
-lekką	lekki	ADJ	lek + k + ą	null	null	"Ins"	"Pos"	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3],[4]]	unisegments_metamorphosis
-miejsce	miejsce	NOUN	miejsc + e	null	null	"Acc"	null	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5],[6]]	unisegments_metamorphosis
-masz	mieć	VERB	m + a + sz	null	"Imp"	null	null	null	"Ind"	"Sing"	"2"	null	"Pres"	"Fin"	"Act"	[[0],[1],[2,3]]	unisegments_metamorphosis
-mocno	mocno	ADV	moc + n + o	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2],[3],[4]]	unisegments_metamorphosis
-musimy	musieć	VERB	mus + i + my	null	"Imp"	null	null	null	"Ind"	"Plur"	"1"	null	"Pres"	"Fin"	"Act"	[[0,1,2],[3],[4,5]]	unisegments_metamorphosis
-my	my	PRON	my	"Hum"	null	"Nom"	null	"Masc"	null	"Plur"	"1"	"Prs"	null	null	null	[[0,1]]	unisegments_metamorphosis
-nam	my	PRON	n + am	"Hum"	null	"Dat"	null	"Masc"	null	"Plur"	"1"	"Prs"	null	null	null	[[0],[1,2]]	unisegments_metamorphosis
-nami	my	PRON	n + ami	"Hum"	null	"Ins"	null	"Masc"	null	"Plur"	"1"	"Prs"	null	null	null	[[0],[1,2,3]]	unisegments_metamorphosis
-myślał	myśleć	VERB	myśl + a + ł	"Hum"	"Imp"	null	null	"Masc"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1,2,3],[4],[5]]	unisegments_metamorphosis
-najwyraźniej	najwyraźniej	PART	naj + wy + raź + n + iej	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1,2],[3,4],[5,6,7],[8],[9,10,11]]	unisegments_metamorphosis
-naprawdę	naprawdę	PART	na + praw + d + ę	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1],[2,3,4,5],[6],[7]]	unisegments_metamorphosis
-nic	nic	PRON	ni + c	null	null	"Gen"	null	"Neut"	null	"Sing"	null	"Neg"	null	null	null	[[0,1],[2]]	unisegments_metamorphosis
-nie	nie	CCONJ	nie	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1,2]]	unisegments_metamorphosis
-niechętnie	niechętnie	ADV	nie + chęt + n + ie	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2],[3,4,5,6],[7],[8,9]]	unisegments_metamorphosis
-niemiecki	niemiecki	ADJ	niemiec + k + i	"Hum"	null	"Nom"	"Pos"	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6],[7],[8]]	unisegments_metamorphosis
-niewielkiego	niewielki	ADJ	nie + wiel + ki + ego	"Inan"	null	"Gen"	"Pos"	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3,4,5,6],[7,8],[9,10,11]]	unisegments_metamorphosis
-nim	nim	SCONJ	n + im	null	null	null	null	null	null	null	null	null	null	null	null	[[0],[1,2]]	unisegments_metamorphosis
-nocy	noc	NOUN	noc + y	null	null	"Loc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-nowej	nowy	ADJ	now + ej	null	null	"Gen"	"Pos"	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3,4]]	unisegments_metamorphosis
-nowy	nowy	ADJ	now + y	"Hum"	null	"Nom"	"Pos"	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-obecnością	obecność	NOUN	obec + n + ości + ą	null	null	"Ins"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4],[5,6,7,8],[9]]	unisegments_metamorphosis
-oczywiście	oczywiście	ADV	ocz + y + w + iśc + ie	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2],[3],[4],[5,6,7],[8,9]]	unisegments_metamorphosis
-oczyścić	oczyścić	VERB	o + czyśc + i + ć	null	"Perf"	null	null	null	null	null	null	null	null	"Inf"	"Act"	[[0],[1,2,3,4,5],[6],[7]]	unisegments_metamorphosis
-oddech	oddech	NOUN	od + dech	"Inan"	null	"Acc"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1],[2,3,4,5]]	unisegments_metamorphosis
-ogromny	ogromny	ADJ	o + grom + n + y	"Inan"	null	"Nom"	"Pos"	"Masc"	null	"Sing"	null	null	null	null	null	[[0],[1,2,3,4],[5],[6]]	unisegments_metamorphosis
-ogromną	ogromny	ADJ	o + grom + n + ą	null	null	"Acc"	"Pos"	"Fem"	null	"Sing"	null	null	null	null	null	[[0],[1,2,3,4],[5],[6]]	unisegments_metamorphosis
-otarła	otrzeć	VERB	o + tar + ł + a	null	"Perf"	null	null	"Fem"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0],[1,2,3],[4],[5]]	unisegments_metamorphosis
-panu	pan	NOUN	pan + u	"Hum"	null	"Dat"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-par	para	NOUN	par	null	null	"Gen"	null	"Fem"	null	"Plur"	null	null	null	null	null	[[0,1,2]]	unisegments_metamorphosis
-patrzyli	patrzyć	VERB	patrz + y + l + i	"Hum"	"Imp"	null	null	"Masc"	"Ind"	"Plur"	null	null	"Past"	"Fin"	"Act"	[[0,1,2,3,4],[5],[6],[7]]	unisegments_metamorphosis
-paznokcie	paznokieć	NOUN	paz + nokc + ie	"Inan"	null	"Acc"	null	"Masc"	null	"Plur"	null	null	null	null	null	[[0,1,2],[3,4,5,6],[7,8]]	unisegments_metamorphosis
-padło	paść	VERB	pad + ł + o	null	"Perf"	null	null	"Neut"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1,2],[3],[4]]	unisegments_metamorphosis
-pewnością	pewność	NOUN	pewn + ości + ą	null	null	"Ins"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5,6,7],[8]]	unisegments_metamorphosis
-pełnym	pełny	ADJ	pełn + y + m	null	null	"Ins"	"Pos"	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4],[5]]	unisegments_metamorphosis
-pełną	pełny	ADJ	pełn + ą	null	null	"Acc"	"Pos"	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-pierwsze	pierwszy	ADJ	pierw + sz + e	null	null	"Acc"	"Pos"	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4],[5,6],[7]]	unisegments_metamorphosis
-pięknie	pięknie	ADV	piękn + ie	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2,3,4],[5,6]]	unisegments_metamorphosis
-początku	początek	NOUN	po + cząt + k + u	"Inan"	null	"Gen"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1],[2,3,4,5],[6],[7]]	unisegments_metamorphosis
-podobno	podobno	PART	po + dob + n + o	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1],[2,3,4],[5],[6]]	unisegments_metamorphosis
-podobny	podobny	ADJ	po + dob + n + y	"Inan"	null	"Nom"	"Pos"	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1],[2,3,4],[5],[6]]	unisegments_metamorphosis
-powiedzieć	powiedzieć	VERB	po + wiedz + ie + ć	null	"Perf"	null	null	null	null	null	null	null	null	"Inf"	"Act"	[[0,1],[2,3,4,5,6],[7,8],[9]]	unisegments_metamorphosis
-powiem	powiedzieć	VERB	po + wi + e + m	null	"Perf"	null	null	null	"Ind"	"Sing"	"1"	null	"Fut"	"Fin"	"Act"	[[0,1],[2,3],[4],[5]]	unisegments_metamorphosis
-prezes	prezes	NOUN	prezes	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5]]	unisegments_metamorphosis
-przekonała	przekonać	VERB	prze + kon + a + ł + a	null	"Perf"	null	null	"Fem"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1,2,3],[4,5,6],[7],[8],[9]]	unisegments_metamorphosis
-przewagę	przewaga	NOUN	prze + wag + ę	null	null	"Acc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5,6],[7]]	unisegments_metamorphosis
-przeżyć	przeżyć	VERB	prze + ży + ć	null	"Perf"	null	null	null	null	null	null	null	null	"Inf"	"Act"	[[0,1,2,3],[4,5],[6]]	unisegments_metamorphosis
-przyniosła	przynieść	VERB	przy + nios + ł + a	null	"Perf"	null	null	"Fem"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1,2,3],[4,5,6,7],[8],[9]]	unisegments_metamorphosis
-przynosił	przynosić	VERB	przy + nos + i + ł	"Hum"	"Imp"	null	null	"Masc"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1,2,3],[4,5,6],[7],[8]]	unisegments_metamorphosis
-przyszłości	przyszłość	NOUN	przy + sz + ł + ośc + i	null	null	"Loc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5],[6],[7,8,9],[10]]	unisegments_metamorphosis
-pytał	pytać	VERB	pyt + a + ł	"Hum"	"Imp"	null	null	"Masc"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1,2],[3],[4]]	unisegments_metamorphosis
-później	późno	ADV	późn + iej	null	null	null	"Cmp"	null	null	null	null	null	null	null	null	[[0,1,2,3],[4,5,6]]	unisegments_metamorphosis
-rodzinna	rodzinny	ADJ	rodz + in + n + a	null	null	"Nom"	"Pos"	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5],[6],[7]]	unisegments_metamorphosis
-lat	rok	NOUN	lat	"Inan"	null	"Gen"	null	"Masc"	null	"Plur"	null	null	null	null	null	[[0,1,2]]	unisegments_metamorphosis
-rynku	rynek	NOUN	rynk + u	"Inan"	null	"Loc"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-rzeczy	rzecz	NOUN	rzecz + y	null	null	"Gen"	null	"Fem"	null	"Plur"	null	null	null	null	null	[[0,1,2,3,4],[5]]	unisegments_metamorphosis
-rzeki	rzeka	NOUN	rzek + i	null	null	"Gen"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-sensem	sens	NOUN	sens + em	"Inan"	null	"Ins"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5]]	unisegments_metamorphosis
-sir	sir	NOUN	sir	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2]]	unisegments_metamorphosis
-skłonność	skłonność	NOUN	s + kłon + n + ość	null	null	"Acc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0],[1,2,3,4],[5],[6,7,8]]	unisegments_metamorphosis
-spojrzenia	spojrzenie	NOUN	s + po + jrze + ni + a	null	null	"Nom"	null	"Neut"	null	"Plur"	null	null	null	null	null	[[0],[1,2],[3,4,5,6],[7,8],[9]]	unisegments_metamorphosis
-sposób	sposób	NOUN	s + po + sób	"Inan"	null	"Acc"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0],[1,2],[3,4,5]]	unisegments_metamorphosis
-sprawach	sprawa	NOUN	s + praw + ach	null	null	"Loc"	null	"Fem"	null	"Plur"	null	null	null	null	null	[[0],[1,2,3,4],[5,6,7]]	unisegments_metamorphosis
-stron	strona	NOUN	stron	null	null	"Gen"	null	"Fem"	null	"Plur"	null	null	null	null	null	[[0,1,2,3,4]]	unisegments_metamorphosis
-szarym	szary	ADJ	szar + ym	"Inan"	null	"Loc"	"Pos"	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5]]	unisegments_metamorphosis
-szkole	szkoła	NOUN	szkol + e	null	null	"Loc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4],[5]]	unisegments_metamorphosis
-sądzę	sądzić	VERB	sądz + ę	null	"Imp"	null	null	null	"Ind"	"Sing"	"1"	null	"Pres"	"Fin"	"Act"	[[0,1,2,3],[4]]	unisegments_metamorphosis
-ta	ten	DET	t + a	null	null	"Nom"	null	"Fem"	null	"Sing"	null	"Dem"	null	null	null	[[0],[1]]	unisegments_metamorphosis
-te	ten	DET	t + e	null	null	"Acc"	null	"Neut"	null	"Plur"	null	"Dem"	null	null	null	[[0],[1]]	unisegments_metamorphosis
-ten	ten	DET	t + en	"Inan"	null	"Acc"	null	"Masc"	null	"Sing"	null	"Dem"	null	null	null	[[0],[1,2]]	unisegments_metamorphosis
-ten	ten	DET	t + en	"Hum"	null	"Nom"	null	"Masc"	null	"Sing"	null	"Dem"	null	null	null	[[0],[1,2]]	unisegments_metamorphosis
-to	ten	DET	t + o	null	null	"Acc"	null	"Neut"	null	"Sing"	null	"Dem"	null	null	null	[[0],[1]]	unisegments_metamorphosis
-tejże	tenże	DET	t + ej + że	null	null	"Loc"	null	"Fem"	null	"Sing"	null	"Dem"	null	null	null	[[0],[1,2],[3,4]]	unisegments_metamorphosis
-trudem	trud	NOUN	trud + em	"Inan"	null	"Ins"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4,5]]	unisegments_metamorphosis
-typu	typ	NOUN	typ + u	"Inan"	null	"Gen"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-ukłucie	ukłucie	NOUN	u + kłuci + e	null	null	"Acc"	null	"Neut"	null	"Sing"	null	null	null	null	null	[[0],[1,2,3,4,5],[6]]	unisegments_metamorphosis
-uliczce	uliczka	NOUN	ulicz + c + e	null	null	"Loc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4],[5],[6]]	unisegments_metamorphosis
-umowy	umowa	NOUN	u + mow + y	null	null	"Gen"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0],[1,2,3],[4]]	unisegments_metamorphosis
-ułożył	ułożyć	VERB	u + łoż + y + ł	"Hum"	"Perf"	null	null	"Masc"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0],[1,2,3],[4],[5]]	unisegments_metamorphosis
-uśmiechnął	uśmiechnąć	VERB	u + śmiech + ną + ł	"Hum"	"Perf"	null	null	"Masc"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0],[1,2,3,4,5,6],[7,8],[9]]	unisegments_metamorphosis
-ważniejsze	ważny	ADJ	waż + ni + ej + sz + e	null	null	"Nom"	"Cmp"	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3,4],[5,6],[7,8],[9]]	unisegments_metamorphosis
-wcześniej	wcześnie	ADV	w + cześ + n + iej	null	null	null	"Cmp"	null	null	null	null	null	null	null	null	[[0],[1,2,3,4],[5],[6,7,8]]	unisegments_metamorphosis
-wesoło	wesoło	ADV	wesoł + o	null	null	null	"Pos"	null	null	null	null	null	null	null	null	[[0,1,2,3,4],[5]]	unisegments_metamorphosis
-widzi	widzieć	VERB	widz + i	null	"Imp"	null	null	null	"Ind"	"Sing"	"3"	null	"Pres"	"Fin"	"Act"	[[0,1,2,3],[4]]	unisegments_metamorphosis
-wizyt	wizyta	NOUN	wizyt	null	null	"Gen"	null	"Fem"	null	"Plur"	null	null	null	null	null	[[0,1,2,3,4]]	unisegments_metamorphosis
-wodą	woda	NOUN	wod + ą	null	null	"Ins"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-wracali	wracać	VERB	wrac + a + l + i	"Hum"	"Imp"	null	null	"Masc"	"Ind"	"Plur"	null	null	"Past"	"Fin"	"Act"	[[0,1,2,3],[4],[5],[6]]	unisegments_metamorphosis
-wspólnego	wspólny	ADJ	w + spól + n + ego	null	null	"Gen"	"Pos"	"Neut"	null	"Sing"	null	null	null	null	null	[[0],[1,2,3,4],[5],[6,7,8]]	unisegments_metamorphosis
-wszystkich	wszystek	DET	wsz + y + st + k + ich	"Inan"	null	"Gen"	null	"Masc"	null	"Plur"	null	"Tot"	null	null	null	[[0,1,2],[3],[4,5],[6],[7,8,9]]	unisegments_metamorphosis
-wszystkie	wszystek	DET	wsz + y + st + ki + e	"Inan"	null	"Nom"	null	"Masc"	null	"Plur"	null	"Tot"	null	null	null	[[0,1,2],[3],[4,5],[6,7],[8]]	unisegments_metamorphosis
-wszystkiego	wszystko	PRON	wsz + y + st + ki + ego	null	null	"Gen"	null	"Neut"	null	"Sing"	null	"Tot"	null	null	null	[[0,1,2],[3],[4,5],[6,7],[8,9,10]]	unisegments_metamorphosis
-wszystkim	wszystko	PRON	wsz + y + st + k + im	null	null	"Loc"	null	"Neut"	null	"Sing"	null	"Tot"	null	null	null	[[0,1,2],[3],[4,5],[6],[7,8]]	unisegments_metamorphosis
-wami	wy	PRON	w + ami	"Hum"	null	"Ins"	null	"Masc"	null	"Plur"	"1"	"Prs"	null	null	null	[[0],[1,2,3]]	unisegments_metamorphosis
-wydając	wydawać	VERB	wy + d + a + jąc	null	"Imp"	null	null	null	null	null	null	null	"Pres"	"Conv"	"Act"	[[0,1],[2],[3],[4,5,6]]	unisegments_metamorphosis
-wówczas	wówczas	ADV	w + ów + czas	null	null	null	null	null	null	null	null	"Dem"	null	null	null	[[0],[1,2],[3,4,5,6]]	unisegments_metamorphosis
-własne	własny	ADJ	włas + n + e	null	null	"Acc"	"Pos"	"Neut"	null	"Plur"	null	null	null	null	null	[[0,1,2,3],[4],[5]]	unisegments_metamorphosis
-właśnie	właśnie	PART	właś + n + ie	null	null	null	null	null	null	null	null	null	null	null	null	[[0,1,2,3],[4],[5,6]]	unisegments_metamorphosis
-zadanie	zadanie	NOUN	za + d + a + ni + e	null	null	"Nom"	null	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1],[2],[3],[4,5],[6]]	unisegments_metamorphosis
-zapytał	zapytać	VERB	za + pyt + a + ł	"Hum"	"Perf"	null	null	"Masc"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1],[2,3,4],[5],[6]]	unisegments_metamorphosis
-znaczy	znaczyć	VERB	znacz + y	null	"Imp"	null	null	null	"Ind"	"Sing"	"3"	null	"Pres"	"Fin"	"Act"	[[0,1,2,3,4],[5]]	unisegments_metamorphosis
-zniknęła	zniknąć	VERB	z + nik + nę + ł + a	null	"Perf"	null	null	"Fem"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0],[1,2,3],[4,5],[6],[7]]	unisegments_metamorphosis
-znosić	znosić	VERB	z + nos + i + ć	null	"Imp"	null	null	null	null	null	null	null	null	"Inf"	"Act"	[[0],[1,2,3],[4],[5]]	unisegments_metamorphosis
-znów	znów	PART	z + nów	null	null	null	null	null	null	null	null	null	null	null	null	[[0],[1,2,3]]	unisegments_metamorphosis
-zrobić	zrobić	VERB	z + rob + i + ć	null	"Perf"	null	null	null	null	null	null	null	null	"Inf"	"Act"	[[0],[1,2,3],[4],[5]]	unisegments_metamorphosis
-zwrócił	zwrócić	VERB	z + wróc + i + ł	"Hum"	"Perf"	null	null	"Masc"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0],[1,2,3,4],[5],[6]]	unisegments_metamorphosis
-złota	złoto	NOUN	złot + a	null	null	"Gen"	null	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-łóżku	łóżko	NOUN	łóż + k + u	null	null	"Loc"	null	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3],[4]]	unisegments_metamorphosis
-ścianie	ściana	NOUN	ścian + ie	null	null	"Loc"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4],[5,6]]	unisegments_metamorphosis
-śmiercią	śmierć	NOUN	śmierci + ą	null	null	"Ins"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4,5,6],[7]]	unisegments_metamorphosis
-śnieg	śnieg	NOUN	śnieg	"Inan"	null	"Nom"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4]]	unisegments_metamorphosis
-śniło	śnić	VERB	śn + i + ł + o	null	"Imp"	null	null	"Neut"	"Ind"	"Sing"	null	null	"Past"	"Fin"	"Act"	[[0,1],[2],[3],[4]]	unisegments_metamorphosis
-śpiew	śpiew	NOUN	śpiew	"Inan"	null	"Acc"	null	"Masc"	null	"Sing"	null	null	null	null	null	[[0,1,2,3,4]]	unisegments_metamorphosis
-żona	żona	NOUN	żon + a	null	null	"Nom"	null	"Fem"	null	"Sing"	null	null	null	null	null	[[0,1,2],[3]]	unisegments_metamorphosis
-życia	życie	NOUN	życi + a	null	null	"Gen"	null	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
-życiu	życie	NOUN	życi + u	null	null	"Loc"	null	"Neut"	null	"Sing"	null	null	null	null	null	[[0,1,2,3],[4]]	unisegments_metamorphosis
+form	lemma	upos	segmentation	gender	aspect	case	degree	number	person	pron_type	other_feats	sources
+angela	Angela	PROPN	angel + a	Fem		Nom		Sing				unisegments_metamorphosis
+christian	Christian	PROPN	christian	Masc.Hum		Nom		Sing				unisegments_metamorphosis
+gerwazyna	Gerwazyna	PROPN	gerwazyn + a	Fem		Nom		Sing				unisegments_metamorphosis
+hermiony	Hermiona	PROPN	hermion + y	Fem		Gen		Sing				unisegments_metamorphosis
+hermionę	Hermiona	PROPN	hermion + ę	Fem		Acc		Sing				unisegments_metamorphosis
+hynek	Hynek	PROPN	hynek	Masc.Hum		Nom		Sing				unisegments_metamorphosis
+oliveira	Oliveira	PROPN	oliveir + a	Masc.Hum		Nom		Sing				unisegments_metamorphosis
+salander	Salander	PROPN	salander	Masc.Hum		Nom		Sing				unisegments_metamorphosis
+swann	Swann	PROPN	swann	Masc.Hum		Nom		Sing				unisegments_metamorphosis
+sylas	Sylas	PROPN	sylas	Masc.Hum		Nom		Sing				unisegments_metamorphosis
+aby	aby	SCONJ	a + by									unisegments_metamorphosis
+ależ	ależ	PART	ale + ż									unisegments_metamorphosis
+babcia	babcia	NOUN	babci + a	Fem		Nom		Sing				unisegments_metamorphosis
+beztrosko	beztrosko	ADV	bez + trosk + o				Pos					unisegments_metamorphosis
+bowiem	bowiem	SCONJ	bo + wie + m									unisegments_metamorphosis
+brakuje	brakować	VERB	brak + uje		Imp			Sing	3			unisegments_metamorphosis
+broń	broń	NOUN	broń	Fem		Nom		Sing				unisegments_metamorphosis
+byle	byle	AUX	byle									unisegments_metamorphosis
+były	być	AUX	by + ł + y	Masc.Inan	Imp			Plur				unisegments_metamorphosis
+jesteś	być	AUX	jest + e + ś		Imp			Sing	2			unisegments_metamorphosis
+jesteśmy	być	VERB	jest + e + śmy		Imp			Plur	1			unisegments_metamorphosis
+chce	chcieć	VERB	chc + e		Imp			Sing	3			unisegments_metamorphosis
+chodzi	chodzić	VERB	chodz + i		Imp			Sing	3			unisegments_metamorphosis
+chyba	chyba	PART	chyb + a									unisegments_metamorphosis
+cierpienie	cierpienie	NOUN	cierpi + e + ni + e	Neut		Acc		Sing				unisegments_metamorphosis
+ciszę	cisza	NOUN	cisz + ę	Fem		Acc		Sing				unisegments_metamorphosis
+ciągle	ciągle	ADV	ciąg + l + e				Pos					unisegments_metamorphosis
+cmentarzu	cmentarz	NOUN	cmentarz + u	Masc.Inan		Loc		Sing				unisegments_metamorphosis
+coś	coś	PRON	c + o + ś	Neut		Nom		Sing		Ind		unisegments_metamorphosis
+czeka	czekać	VERB	czek + a		Imp			Sing	3			unisegments_metamorphosis
+ludzie	człowiek	NOUN	ludz + ie	Masc.Hum		Nom		Plur				unisegments_metamorphosis
+dalej	daleko	ADV	dal + ej				Cmp					unisegments_metamorphosis
+daszkiem	daszek	NOUN	dasz + ki + em	Masc.Inan		Ins		Sing				unisegments_metamorphosis
+datę	data	NOUN	dat + ę	Fem		Acc		Sing				unisegments_metamorphosis
+dawać	dawać	VERB	d + a + w + a + ć		Imp							unisegments_metamorphosis
+dobrego	dobry	ADJ	dobr + ego	Neut		Gen	Pos	Sing				unisegments_metamorphosis
+dojść	dojść	VERB	do + jś + ć		Perf							unisegments_metamorphosis
+doszła	dojść	VERB	do + sz + ł + a	Fem	Perf			Sing				unisegments_metamorphosis
+drugiej	drugi	ADJ	drugi + ej	Fem		Gen	Pos	Sing				unisegments_metamorphosis
+dużo	dużo	ADV	duż + o				Pos					unisegments_metamorphosis
+dwudziesty	dwudziesty	ADJ	dw + u + dzies + t + y	Masc.Inan		Nom	Pos	Sing				unisegments_metamorphosis
+epoki	epoka	NOUN	epok + i	Fem		Gen		Sing				unisegments_metamorphosis
+formy	forma	NOUN	form + y	Fem		Gen		Sing				unisegments_metamorphosis
+gdzie	gdzie	ADV	g + dz + ie							Int		unisegments_metamorphosis
+grubsza	gruby	ADJ	grub + sz + a	Fem		Nom	Cmp	Sing				unisegments_metamorphosis
+głos	głos	NOUN	głos	Masc.Inan		Acc		Sing				unisegments_metamorphosis
+głowy	głowa	NOUN	głow + y	Fem		Gen		Sing				unisegments_metamorphosis
+historię	historia	NOUN	histori + ę	Fem		Acc		Sing				unisegments_metamorphosis
+inni	inny	ADJ	in + n + i	Masc.Hum		Nom	Pos	Plur				unisegments_metamorphosis
+innych	inny	ADJ	in + n + ych	Masc.Inan		Loc	Pos	Plur				unisegments_metamorphosis
+istnieją	istnieć	VERB	ist + ni + e + ją		Imp			Plur	3			unisegments_metamorphosis
+szło	iść	VERB	sz + ł + o	Neut	Imp			Sing				unisegments_metamorphosis
+jakimś	jakiś	DET	j + ak + im + ś	Masc.Inan		Loc		Sing		Ind		unisegments_metamorphosis
+jako	jako	SCONJ	j + ak + o								ConjType=Pred	unisegments_metamorphosis
+jazdy	jazda	NOUN	jazd + y	Fem		Gen		Sing				unisegments_metamorphosis
+jednej	jeden	ADJ	jedn + ej	Fem		Gen	Pos	Sing				unisegments_metamorphosis
+jednym	jeden	ADJ	jedn + ym	Masc.Inan		Loc	Pos	Sing				unisegments_metamorphosis
+jednak	jednak	PART	jedn + ak									unisegments_metamorphosis
+karmić	karmić	VERB	karm + i + ć		Imp							unisegments_metamorphosis
+kieszeni	kieszeń	NOUN	kieszen + i	Fem		Loc		Sing				unisegments_metamorphosis
+kilka	kilka	DET	kilk + a	Masc.Inan		Acc		Plur		Ind	NumType=Card	unisegments_metamorphosis
+kilku	kilka	DET	k + ilk + u	Masc.Inan		Gen		Plur		Ind	NumType=Card	unisegments_metamorphosis
+kobieta	kobieta	NOUN	kobiet + a	Fem		Nom		Sing				unisegments_metamorphosis
+kolejna	kolejny	ADJ	kolej + n + a	Fem		Nom	Pos	Sing				unisegments_metamorphosis
+końcu	koniec	NOUN	końc + u	Masc.Inan		Loc		Sing				unisegments_metamorphosis
+krótko	krótko	ADV	krót + k + o				Pos					unisegments_metamorphosis
+które	który	DET	k + tór + e	Fem		Acc		Plur		Rel		unisegments_metamorphosis
+którego	który	DET	k + tór + ego	Masc.Hum		Gen		Sing		Rel		unisegments_metamorphosis
+który	który	DET	k + tór + y	Masc.Inan		Nom		Sing		Rel		unisegments_metamorphosis
+którą	który	DET	k + tór + ą	Fem		Acc		Sing		Rel		unisegments_metamorphosis
+lekką	lekki	ADJ	lek + k + ą	Fem		Ins	Pos	Sing				unisegments_metamorphosis
+miejsce	miejsce	NOUN	miejsc + e	Neut		Acc		Sing				unisegments_metamorphosis
+masz	mieć	VERB	m + a + sz		Imp			Sing	2			unisegments_metamorphosis
+między	między	ADP	międz + y								AdpType=Prep	unisegments_metamorphosis
+mocno	mocno	ADV	moc + n + o				Pos					unisegments_metamorphosis
+musimy	musieć	VERB	mus + i + my		Imp			Plur	1			unisegments_metamorphosis
+my	my	PRON	my	Masc.Hum		Nom		Plur	1	Prs		unisegments_metamorphosis
+nam	my	PRON	n + am	Masc.Hum		Dat		Plur	1	Prs		unisegments_metamorphosis
+nami	my	PRON	n + ami	Masc.Hum		Ins		Plur	1	Prs		unisegments_metamorphosis
+myślał	myśleć	VERB	myśl + a + ł	Masc.Hum	Imp			Sing				unisegments_metamorphosis
+najwyraźniej	najwyraźniej	PART	naj + wy + raź + n + iej									unisegments_metamorphosis
+naprawdę	naprawdę	PART	na + praw + d + ę									unisegments_metamorphosis
+nic	nic	PRON	ni + c	Neut		Gen		Sing		Neg		unisegments_metamorphosis
+nie	nie	CCONJ	nie									unisegments_metamorphosis
+niechętnie	niechętnie	ADV	nie + chęt + n + ie				Pos					unisegments_metamorphosis
+niemiecki	niemiecki	ADJ	niemiec + k + i	Masc.Hum		Nom	Pos	Sing				unisegments_metamorphosis
+niewielkiego	niewielki	ADJ	nie + wiel + ki + ego	Masc.Inan		Gen	Pos	Sing				unisegments_metamorphosis
+nim	nim	SCONJ	n + im									unisegments_metamorphosis
+nocy	noc	NOUN	noc + y	Fem		Loc		Sing				unisegments_metamorphosis
+nowej	nowy	ADJ	now + ej	Fem		Gen	Pos	Sing				unisegments_metamorphosis
+nowy	nowy	ADJ	now + y	Masc.Hum		Nom	Pos	Sing				unisegments_metamorphosis
+obaj	oba	NUM	ob + aj	Masc.Hum		Nom		Plur			NumForm=Word	unisegments_metamorphosis
+obu	oba	NUM	ob + u	Masc.Inan		Gen		Plur			NumForm=Word	unisegments_metamorphosis
+obecnością	obecność	NOUN	obec + n + ości + ą	Fem		Ins		Sing				unisegments_metamorphosis
+oczywiście	oczywiście	ADV	ocz + y + w + iśc + ie				Pos					unisegments_metamorphosis
+oczyścić	oczyścić	VERB	o + czyśc + i + ć		Perf							unisegments_metamorphosis
+oddech	oddech	NOUN	od + dech	Masc.Inan		Acc		Sing				unisegments_metamorphosis
+ogromny	ogromny	ADJ	o + grom + n + y	Masc.Inan		Nom	Pos	Sing				unisegments_metamorphosis
+ogromną	ogromny	ADJ	o + grom + n + ą	Fem		Acc	Pos	Sing				unisegments_metamorphosis
+je	on	PRON	je	Fem		Acc		Plur	3	Prs	PrepCase=Npr|Variant=Long	unisegments_metamorphosis
+nich	on	PRON	n + ich	Masc.Hum		Gen		Plur	3	Prs	PrepCase=Pre|Variant=Long	unisegments_metamorphosis
+niej	on	PRON	ni + ej	Fem		Loc		Sing	3	Prs	PrepCase=Pre|Variant=Long	unisegments_metamorphosis
+nim	on	PRON	n + im	Masc.Hum		Ins		Sing	3	Prs	PrepCase=Pre|Variant=Long	unisegments_metamorphosis
+nim	on	PRON	n + im	Masc.Hum		Loc		Sing	3	Prs	PrepCase=Pre|Variant=Long	unisegments_metamorphosis
+nią	on	PRON	n + ią	Fem		Ins		Sing	3	Prs	PrepCase=Pre|Variant=Long	unisegments_metamorphosis
+otarła	otrzeć	VERB	o + tar + ł + a	Fem	Perf			Sing				unisegments_metamorphosis
+panu	pan	NOUN	pan + u	Masc.Hum		Dat		Sing				unisegments_metamorphosis
+par	para	NOUN	par	Fem		Gen		Plur				unisegments_metamorphosis
+parę	parę	DET	par + ę	Masc.Inan		Acc		Plur		Ind	NumType=Card	unisegments_metamorphosis
+patrzyli	patrzyć	VERB	patrz + y + l + i	Masc.Hum	Imp			Plur				unisegments_metamorphosis
+paznokcie	paznokieć	NOUN	paz + nokc + ie	Masc.Inan		Acc		Plur				unisegments_metamorphosis
+padło	paść	VERB	pad + ł + o	Neut	Perf			Sing				unisegments_metamorphosis
+pewnością	pewność	NOUN	pewn + ości + ą	Fem		Ins		Sing				unisegments_metamorphosis
+pełnym	pełny	ADJ	pełn + y + m	Neut		Ins	Pos	Sing				unisegments_metamorphosis
+pełną	pełny	ADJ	pełn + ą	Fem		Acc	Pos	Sing				unisegments_metamorphosis
+pierwsze	pierwszy	ADJ	pierw + sz + e	Neut		Acc	Pos	Sing				unisegments_metamorphosis
+pięknie	pięknie	ADV	piękn + ie				Pos					unisegments_metamorphosis
+początku	początek	NOUN	po + cząt + k + u	Masc.Inan		Gen		Sing				unisegments_metamorphosis
+podobno	podobno	PART	po + dob + n + o									unisegments_metamorphosis
+podobny	podobny	ADJ	po + dob + n + y	Masc.Inan		Nom	Pos	Sing				unisegments_metamorphosis
+powiedzieć	powiedzieć	VERB	po + wiedz + ie + ć		Perf							unisegments_metamorphosis
+powiem	powiedzieć	VERB	po + wi + e + m		Perf			Sing	1			unisegments_metamorphosis
+prezes	prezes	NOUN	prezes	Masc.Hum		Nom		Sing				unisegments_metamorphosis
+przekonała	przekonać	VERB	prze + kon + a + ł + a	Fem	Perf			Sing				unisegments_metamorphosis
+przewagę	przewaga	NOUN	prze + wag + ę	Fem		Acc		Sing				unisegments_metamorphosis
+przeżyć	przeżyć	VERB	prze + ży + ć		Perf							unisegments_metamorphosis
+przyniosła	przynieść	VERB	przy + nios + ł + a	Fem	Perf			Sing				unisegments_metamorphosis
+przynosił	przynosić	VERB	przy + nos + i + ł	Masc.Hum	Imp			Sing				unisegments_metamorphosis
+przyszłości	przyszłość	NOUN	przy + sz + ł + ośc + i	Fem		Loc		Sing				unisegments_metamorphosis
+pytał	pytać	VERB	pyt + a + ł	Masc.Hum	Imp			Sing				unisegments_metamorphosis
+pół	pół	NUM	pół	Fem		Acc		Sing			NumForm=Word	unisegments_metamorphosis
+później	późno	ADV	późn + iej				Cmp					unisegments_metamorphosis
+rodzinna	rodzinny	ADJ	rodz + in + n + a	Fem		Nom	Pos	Sing				unisegments_metamorphosis
+lat	rok	NOUN	lat	Masc.Inan		Gen		Plur				unisegments_metamorphosis
+rynku	rynek	NOUN	rynk + u	Masc.Inan		Loc		Sing				unisegments_metamorphosis
+rzeczy	rzecz	NOUN	rzecz + y	Fem		Gen		Plur				unisegments_metamorphosis
+rzeki	rzeka	NOUN	rzek + i	Fem		Gen		Sing				unisegments_metamorphosis
+sensem	sens	NOUN	sens + em	Masc.Inan		Ins		Sing				unisegments_metamorphosis
+sir	sir	NOUN	sir	Masc.Hum		Nom		Sing				unisegments_metamorphosis
+skłonność	skłonność	NOUN	s + kłon + n + ość	Fem		Acc		Sing				unisegments_metamorphosis
+spojrzenia	spojrzenie	NOUN	s + po + jrze + ni + a	Neut		Nom		Plur				unisegments_metamorphosis
+sposób	sposób	NOUN	s + po + sób	Masc.Inan		Acc		Sing				unisegments_metamorphosis
+sprawach	sprawa	NOUN	s + praw + ach	Fem		Loc		Plur				unisegments_metamorphosis
+stron	strona	NOUN	stron	Fem		Gen		Plur				unisegments_metamorphosis
+szarym	szary	ADJ	szar + ym	Masc.Inan		Loc	Pos	Sing				unisegments_metamorphosis
+szkole	szkoła	NOUN	szkol + e	Fem		Loc		Sing				unisegments_metamorphosis
+sądzę	sądzić	VERB	sądz + ę		Imp			Sing	1			unisegments_metamorphosis
+ta	ten	DET	t + a	Fem		Nom		Sing		Dem		unisegments_metamorphosis
+te	ten	DET	t + e	Neut		Acc		Plur		Dem		unisegments_metamorphosis
+ten	ten	DET	t + en	Masc.Inan		Acc		Sing		Dem		unisegments_metamorphosis
+ten	ten	DET	t + en	Masc.Hum		Nom		Sing		Dem		unisegments_metamorphosis
+to	ten	DET	t + o	Neut		Acc		Sing		Dem		unisegments_metamorphosis
+tejże	tenże	DET	t + ej + że	Fem		Loc		Sing		Dem		unisegments_metamorphosis
+trudem	trud	NOUN	trud + em	Masc.Inan		Ins		Sing				unisegments_metamorphosis
+typu	typ	NOUN	typ + u	Masc.Inan		Gen		Sing				unisegments_metamorphosis
+ukłucie	ukłucie	NOUN	u + kłuci + e	Neut		Acc		Sing				unisegments_metamorphosis
+uliczce	uliczka	NOUN	ulicz + c + e	Fem		Loc		Sing				unisegments_metamorphosis
+umowy	umowa	NOUN	u + mow + y	Fem		Gen		Sing				unisegments_metamorphosis
+ułożył	ułożyć	VERB	u + łoż + y + ł	Masc.Hum	Perf			Sing				unisegments_metamorphosis
+uśmiechnął	uśmiechnąć	VERB	u + śmiech + ną + ł	Masc.Hum	Perf			Sing				unisegments_metamorphosis
+we	w	ADP	we								AdpType=Prep|Variant=Long	unisegments_metamorphosis
+wasze	wasz	DET	w + asz + e	Fem		Acc		Plur	1	Prs	Number[psor]=Plur|Poss=Yes	unisegments_metamorphosis
+ważniejsze	ważny	ADJ	waż + ni + ej + sz + e	Neut		Nom	Cmp	Sing				unisegments_metamorphosis
+wcześniej	wcześnie	ADV	w + cześ + n + iej				Cmp					unisegments_metamorphosis
+wesoło	wesoło	ADV	wesoł + o				Pos					unisegments_metamorphosis
+widać	widać	VERB	wid + a + ć								Mood=Ind|Tense=Pres|VerbForm=Fin|VerbType=Quasi	unisegments_metamorphosis
+widzi	widzieć	VERB	widz + i		Imp			Sing	3			unisegments_metamorphosis
+wizyt	wizyta	NOUN	wizyt	Fem		Gen		Plur				unisegments_metamorphosis
+wodą	woda	NOUN	wod + ą	Fem		Ins		Sing				unisegments_metamorphosis
+wracali	wracać	VERB	wrac + a + l + i	Masc.Hum	Imp			Plur				unisegments_metamorphosis
+wspólnego	wspólny	ADJ	w + spól + n + ego	Neut		Gen	Pos	Sing				unisegments_metamorphosis
+wszystkich	wszystek	DET	wsz + y + st + k + ich	Masc.Inan		Gen		Plur		Tot		unisegments_metamorphosis
+wszystkie	wszystek	DET	wsz + y + st + ki + e	Masc.Inan		Nom		Plur		Tot		unisegments_metamorphosis
+wszystkiego	wszystko	PRON	wsz + y + st + ki + ego	Neut		Gen		Sing		Tot		unisegments_metamorphosis
+wszystkim	wszystko	PRON	wsz + y + st + k + im	Neut		Loc		Sing		Tot		unisegments_metamorphosis
+wami	wy	PRON	w + ami	Masc.Hum		Ins		Plur	1	Prs		unisegments_metamorphosis
+wydając	wydawać	VERB	wy + d + a + jąc		Imp							unisegments_metamorphosis
+wówczas	wówczas	ADV	w + ów + czas							Dem		unisegments_metamorphosis
+własne	własny	ADJ	włas + n + e	Neut		Acc	Pos	Plur				unisegments_metamorphosis
+właśnie	właśnie	PART	właś + n + ie									unisegments_metamorphosis
+zadanie	zadanie	NOUN	za + d + a + ni + e	Neut		Nom		Sing				unisegments_metamorphosis
+zapytał	zapytać	VERB	za + pyt + a + ł	Masc.Hum	Perf			Sing				unisegments_metamorphosis
+znaczy	znaczyć	VERB	znacz + y		Imp			Sing	3			unisegments_metamorphosis
+zniknęła	zniknąć	VERB	z + nik + nę + ł + a	Fem	Perf			Sing				unisegments_metamorphosis
+znosić	znosić	VERB	z + nos + i + ć		Imp							unisegments_metamorphosis
+znów	znów	PART	z + nów									unisegments_metamorphosis
+zrobić	zrobić	VERB	z + rob + i + ć		Perf							unisegments_metamorphosis
+zwrócił	zwrócić	VERB	z + wróc + i + ł	Masc.Hum	Perf			Sing				unisegments_metamorphosis
+złota	złoto	NOUN	złot + a	Neut		Gen		Sing				unisegments_metamorphosis
+łóżku	łóżko	NOUN	łóż + k + u	Neut		Loc		Sing				unisegments_metamorphosis
+ścianie	ściana	NOUN	ścian + ie	Fem		Loc		Sing				unisegments_metamorphosis
+śmiercią	śmierć	NOUN	śmierci + ą	Fem		Ins		Sing				unisegments_metamorphosis
+śnieg	śnieg	NOUN	śnieg	Masc.Inan		Nom		Sing				unisegments_metamorphosis
+śniło	śnić	VERB	śn + i + ł + o	Neut	Imp			Sing				unisegments_metamorphosis
+śpiew	śpiew	NOUN	śpiew	Masc.Inan		Acc		Sing				unisegments_metamorphosis
+żona	żona	NOUN	żon + a	Fem		Nom		Sing				unisegments_metamorphosis
+życia	życie	NOUN	życi + a	Neut		Gen		Sing				unisegments_metamorphosis
+życiu	życie	NOUN	życi + u	Neut		Loc		Sing				unisegments_metamorphosis
