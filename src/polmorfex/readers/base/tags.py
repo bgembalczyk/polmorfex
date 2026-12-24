@@ -5,18 +5,21 @@ from polmorfex.readers.base.constants import (
     COARSE_ADJ_POS,
     COARSE_NOUN_POS,
     COARSE_VERB_POS,
-    COMMON_NAME,
     DIALECT_QUALIFIERS,
     GER_TAG_MIN_PARTS,
     NOMINAL_MODIFIER_POS,
     PARTICIPLE_GERUND_POS,
     PARTICIPLE_TAG_MIN_PARTS,
     RARE_QUALIFIERS,
-    TAB_QUALIFIER_COL,
-    TAB_SEMANTIC_COL,
-    TAB_TAG_COL,
 )
 from polmorfex.readers.base.inflection_meta import InflectionMeta
+
+__all__ = [
+    "common_lemma_pos_flag",
+    "is_base_participle_gerund_tag",
+    "qualifier_meta",
+    "tag_pos_meta",
+]
 
 
 def is_base_participle_gerund_tag(parts: list[str]) -> bool:
@@ -88,26 +91,3 @@ def qualifier_meta(raw_qual: str) -> InflectionMeta:
     if tokens_set & RARE_QUALIFIERS:
         return InflectionMeta.HAS_QUAL_RARE
     return InflectionMeta.HAS_UNQUALIFIED
-
-
-def tab_meta(parts: list[str]) -> int:
-    """Compute ``InflectionMeta`` flags for a Morfeusz tab row."""
-    tag = parts[TAB_TAG_COL] if len(parts) > TAB_TAG_COL else ""
-    meta = tag_pos_meta(tag)
-    sem = (
-        parts[TAB_SEMANTIC_COL].strip()
-        if len(parts) > TAB_SEMANTIC_COL
-        else ""
-    )
-    if not sem or COMMON_NAME in sem.split("|"):
-        meta |= InflectionMeta.HAS_COMMON
-        meta |= common_lemma_pos_flag(tag.split(":", 1)[0])
-    else:
-        meta |= InflectionMeta.HAS_PROPER
-    qual = (
-        parts[TAB_QUALIFIER_COL].strip()
-        if len(parts) > TAB_QUALIFIER_COL
-        else ""
-    )
-    meta |= qualifier_meta(qual)
-    return int(meta)

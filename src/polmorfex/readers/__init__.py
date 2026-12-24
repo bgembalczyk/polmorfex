@@ -19,8 +19,6 @@ from polmorfex.readers.lexical import (
     SourceInput,
     SourceInputReader,
     WiktionaryAffixReader,
-    parse_tab,
-    parse_tab_rich,
 )
 from polmorfex.readers.registry import READERS_BY_ID, readers
 
@@ -41,8 +39,6 @@ __all__ = [
     "declared_files",
     "json_values",
     "lines",
-    "parse_tab",
-    "parse_tab_rich",
     "readers",
     "split_byte_ranges",
 ]

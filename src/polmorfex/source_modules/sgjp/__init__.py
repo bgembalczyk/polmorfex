@@ -2,7 +2,6 @@
 
 from functools import partial
 
-from polmorfex.core.constants import MORFEUSZ_COLUMNS
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS,
     ConditionalDefault,
@@ -38,6 +37,9 @@ from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
 from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
+from polmorfex.source_modules._families.morfeusz.constants import (
+    MORFEUSZ_COLUMNS,
+)
 from polmorfex.source_modules.sgjp.reader import SgjpReader
 
 SAMPLE_FIELDS.register(

@@ -24,12 +24,7 @@ from polmorfex.readers.lexical.functions import (
     wiktionary_affix_entries,
 )
 from polmorfex.readers.lexical.kaikki_reader import KaikkiReader
-from polmorfex.readers.lexical.parsers import (
-    DATA_OFFSETS,
-    RICH_PARSERS,
-    parse_tab,
-    parse_tab_rich,
-)
+from polmorfex.readers.lexical.parsers import DATA_OFFSETS, RICH_PARSERS
 from polmorfex.readers.lexical.source_input import (
     SourceInput,
     split_input,
@@ -63,8 +58,6 @@ __all__ = [
     "kaikki_entries",
     "kaikki_entry",
     "kaikki_links",
-    "parse_tab",
-    "parse_tab_rich",
     "qualifiers",
     "split_input",
     "wiktionary_affix_entries",

@@ -13,15 +13,10 @@ from polmorfex.readers.base.constants import (
     PARTICIPLE_GERUND_POS,
     PARTICIPLE_TAG_MIN_PARTS,
     RARE_QUALIFIERS,
-    TAB_QUALIFIER_COL,
-    TAB_SEMANTIC_COL,
-    TAB_TAG_COL,
 )
 from polmorfex.readers.base.entry import Entry
 from polmorfex.readers.base.files import (
     declared_files,
-    find_tab_data_offset,
-    iter_tab_rows,
     lines,
     split_byte_ranges,
 )
@@ -40,7 +35,6 @@ from polmorfex.readers.base.tags import (
     common_lemma_pos_flag,
     is_base_participle_gerund_tag,
     qualifier_meta,
-    tab_meta,
     tag_pos_meta,
 )
 from polmorfex.readers.base.types import (
@@ -64,9 +58,6 @@ __all__ = [
     "PARTICIPLE_GERUND_POS",
     "PARTICIPLE_TAG_MIN_PARTS",
     "RARE_QUALIFIERS",
-    "TAB_QUALIFIER_COL",
-    "TAB_SEMANTIC_COL",
-    "TAB_TAG_COL",
     "Entry",
     "EntryReader",
     "InflectionMeta",
@@ -78,9 +69,7 @@ __all__ = [
     "cells",
     "common_lemma_pos_flag",
     "declared_files",
-    "find_tab_data_offset",
     "is_base_participle_gerund_tag",
-    "iter_tab_rows",
     "joined",
     "json_values",
     "lines",
@@ -88,7 +77,6 @@ __all__ = [
     "qualifier_meta",
     "single_word",
     "split_byte_ranges",
-    "tab_meta",
     "tag_pos_meta",
     "text_lines",
     "variants",

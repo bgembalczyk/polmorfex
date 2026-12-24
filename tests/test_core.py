@@ -32,7 +32,8 @@ from polmorfex.core.source_flags import (
     format_sources,
     mask_from_csv,
 )
-from polmorfex.readers import SourceInput, parse_tab
+from polmorfex.readers import SourceInput
+from polmorfex.source_modules._families.morfeusz import parse_tab
 from polmorfex.source_modules.nkjp1m.parsers import parse_nkjp
 
 if TYPE_CHECKING:

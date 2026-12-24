@@ -2,17 +2,15 @@
 
 from typing import TYPE_CHECKING, override
 
-from polmorfex.readers.base import (
-    COMMON_NAME,
-    Entry,
-    Parser,
-    iter_tab_rows,
-    tab_meta,
-)
+from polmorfex.readers.base import COMMON_NAME, Entry, Parser
 from polmorfex.readers.lexical.parsed_entries_reader import (
     ParsedEntriesReader,
 )
-from polmorfex.readers.lexical.parsers import parse_tab
+from polmorfex.source_modules._families.morfeusz.functions import (
+    iter_tab_rows,
+    tab_meta,
+)
+from polmorfex.source_modules._families.morfeusz.parsers import parse_tab
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

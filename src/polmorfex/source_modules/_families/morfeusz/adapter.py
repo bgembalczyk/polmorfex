@@ -2,8 +2,10 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.core.constants import MORFEUSZ_COLUMNS
 from polmorfex.pipeline.normalized_words.functions import text
+from polmorfex.source_modules._families.morfeusz.constants import (
+    MORFEUSZ_COLUMNS,
+)
 from polmorfex.source_modules._families.morfeusz.tab_reader import TabReader
 
 if TYPE_CHECKING:

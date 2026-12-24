@@ -1,6 +1,6 @@
 """Export source-native data before any linguistic normalization."""
 
-from polmorfex.core.constants import MORFEUSZ_COLUMNS, XML_ID
+from polmorfex.core.constants import XML_ID
 from polmorfex.pipeline.raw_sources.constants import (
     HEADERLESS,
     LEXICON_DEPTH,
@@ -44,7 +44,6 @@ __all__ = [
     "HEADERLESS",
     "LEXICON_DEPTH",
     "LEXICON_RECORD_DEPTH",
-    "MORFEUSZ_COLUMNS",
     "MORFEUSZ_REQUIRED_COLUMNS",
     "SPLIT_SOURCES",
     "XML_ID",

@@ -3,10 +3,6 @@
 # Placeholder of a table cell that has no value.
 EMPTY_CELL = "-"
 
-# Native table schema shared by the raw_sources export, the Stage
-# 00c word adapters and the lexical readers.
-MORFEUSZ_COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier")
-
 # Sizes and defaults of the stable canary samples.
 FULL_SAMPLE_LIMIT = 1000
 MAX_SAMPLE_ROWS = 1000
@@ -45,7 +41,6 @@ __all__ = [
     "MAX_SAMPLE_BYTES",
     "MAX_SAMPLE_ROWS",
     "MIN_SAMPLE_ROWS",
-    "MORFEUSZ_COLUMNS",
     "OBSERVATORIUM_SEE_ALSO_LABEL",
     "OBSERVATORIUM_VARIANT_LABEL",
     "SAMPLE_MODULUS",
