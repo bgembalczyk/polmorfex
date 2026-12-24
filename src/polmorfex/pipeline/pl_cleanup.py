@@ -5,7 +5,13 @@ import re
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
+from polmorfex.core.io import (
+    escape,
+    json_text,
+    read_tsv_batches_arrow,
+    str_column,
+    unescape,
+)
 from polmorfex.core.source_registry import (
     SourceSet,
 )
@@ -28,7 +34,7 @@ PL_ETYMOLOGY_LINK_COLUMNS: tuple[str, ...] = (
     "page",
     "lang",
 )
-PL_ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = ("display", "page", "lang")
+PL_ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = ("display",)
 PL_ETYMOLOGY_LINK_DEFAULT_LANG = "język polski"
 
 PL_DEFERRED_KEY = "pl_deferred"
@@ -362,8 +368,8 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str, str]]:
         rows.append(
             (
                 json_text(display),
-                "" if page == display else json_text(page),
-                json_text(lang) if lang else "",
+                "" if page == display else escape(page),
+                escape(lang),
             )
         )
     return rows
@@ -395,9 +401,8 @@ def _iter_pl_etymology_links(
                 items = []
             current_row = r_num
             display = str(json.loads(d_s))
-            page = str(json.loads(p_s)) if p_s else display
-            lang = str(json.loads(l_s)) if l_s else ""
-            items.append([display, join_link_target(page, lang)])
+            page = unescape(p_s) if p_s else display
+            items.append([display, join_link_target(page, unescape(l_s))])
     if current_row is not None:
         yield current_row, items
 
