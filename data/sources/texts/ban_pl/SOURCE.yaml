@@ -1,0 +1,54 @@
+id: ban_pl
+name: BAN-PL banned content from Wykop.pl
+language: pl
+iso639_3: pol
+upstream:
+  repository: https://github.com/NASK-NLP/BAN-PL
+  commit: 2d4417f8f34aa08c4aa9f58b9b9805fbebe506a2
+  imported_at: "2026-12-17"
+license:
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+citation:
+  authors: >-
+    Anna Kołos, Inez Okulska, Kinga Głąbińska, Agnieszka Karlińska,
+    Emilia Wiśnios, Paweł Ellerik, Andrzej Prałat
+  title: >-
+    BAN-PL: A Polish Dataset of Banned Harmful and Offensive Content from
+    Wykop.pl Web Service
+  venue: LREC-COLING 2024
+  url: https://aclanthology.org/2024.lrec-main.190/
+files:
+  - path: BAN-PL_2.zip
+    storage: external
+    url: >-
+      https://raw.githubusercontent.com/NASK-NLP/BAN-PL/2d4417f8f34aa08c4aa9f58b9b9805fbebe506a2/data/BAN-PL_2.zip
+    sha256: 862189b29ed4d1a18640992c2cfcd68c4a2e4f7890885be4283b3f05d04fff7a
+    bytes: 2309740
+    kind: text_corpus
+    format: zip (password-protected CSV)
+    encoding: utf-8
+    columns:
+      - id
+      - Text
+      - Class
+      - Reason
+    stats:
+      rows: 24000
+notes:
+  - >-
+    Posts and comments from Wykop.pl, half banned by moderators (Class 1)
+    and half not (Class 0). The labels describe whole posts; there is no
+    annotation of words.
+  - >-
+    The archive password is published upstream in data/README.md. The
+    authors say it is there to prevent automatic scraping and
+    unauthorized use, particularly for training language models.
+  - >-
+    Offensive content; upstream warns that anonymisation may be
+    incomplete. Do not commit its text or samples of it to this
+    repository.
+  - >-
+    Only stage 01 (the word list) reads it, with the password taken from
+    password.txt next to the archive (not created by fetch). Its words
+    never reach the committed samples.

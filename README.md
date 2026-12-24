@@ -319,6 +319,17 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   Kody, adresy, liczby z jednostką i liczby rzymskie nie są usuwane, gdy
   podaje je słownik. Logi adresów i kodów mogą zawierać dane osobowe, więc
   nie trafiają do próbek.
+
+  BAN-PL wymaga hasła do archiwum: autorzy podają je w `data/README.md`
+  repozytorium zbioru, a czytnik bierze je z pliku
+  `data/downloads/texts/ban_pl/password.txt`. Hasło ma powstrzymywać
+  automatyczne pobieranie, zwłaszcza do trenowania modeli językowych.
+  Słowa tego zbioru nie trafiają do próbek w Git.
+  Na gałęzi `source/ban_pl` źródło jest dostępne po jawnym wyborze.
+  Dodaj `ban_pl` do listy `sources` w pliku przekazywanym przez
+  `polmorfex run --config`. Etap 00a eksportuje CSV z archiwum, 00b
+  dzieli pole `Text` na tokeny, a 00c normalizuje je do wpisów
+  źródłowych.
 - **02 — relacje słów (`data/stages/02_word_relations/`)** (`word-relations`, alias `stage02`):
   rozłączne tabele par na bazie lematów z listy słów etapu 01
   (kolumna `lemma_in`, 6 źródeł lematów), wzbogacone o frekwencje
