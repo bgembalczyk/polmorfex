@@ -10,7 +10,11 @@ from polmorfex.core.io.context_managers import (
     locked_roots,
     pending_directory,
 )
-from polmorfex.core.io.decorators import atomic_stage
+from polmorfex.core.io.decorators import (
+    AtomicStage,
+    StageDecorator,
+    atomic_stage,
+)
 from polmorfex.core.io.escaping import (
     escape,
     unescape,
@@ -52,8 +56,10 @@ __all__ = [
     "PROJECT_SOURCE",
     "SAMPLE_PREFIX",
     "ArrowTsvOptions",
+    "AtomicStage",
     "SampledTsvWriter",
     "SourceColumns",
+    "StageDecorator",
     "TsvSampling",
     "arrow_tsv_options",
     "atomic_stage",
