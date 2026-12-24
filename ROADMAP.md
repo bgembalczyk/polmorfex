@@ -12,14 +12,12 @@ Pipeline czyta MorphyNet, UniSegments, SGJP, PoliMorf, NKJP1M, Polish WFN,
 KORBA oraz listy prefiksów i sufiksów z Wikisłowników. Nie czyta jeszcze:
 
 - `lexical/`: `plwiktionary`, `kaikki_plwiktionary`, `kaikki_enwiktionary`,
-  `ccpl`, `ojikm_slownik`; źródła wyłączone z linii głównej (branche
+  `ccpl`; źródła wyłączone z linii głównej (branche
   `source/<id>`) opisuje wiki, strona „Moduły źródeł”;
 - `texts/`: żadnego źródła, bo nie ma czytnika tej grupy.
 
 ### Dane o słowach do wyciągnięcia
 
-- Pary „podstawa, derywat” z `ojikm_slownik` (opisane zwykłym tekstem,
-  więc wymagają parsowania i sprawdzenia).
 - Klasy fleksyjne wyprowadzone z tagów i form SGJP, dopóki nie ma dostępu do
   wzorów.
 

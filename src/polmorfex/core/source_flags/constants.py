@@ -105,7 +105,6 @@ PUBLIC_LICENSES = frozenset(
         "CC-BY-4.0",
         "CC-BY-SA-3.0",
         "CC-BY-SA-4.0",
-        "GPL-3.0-only",
         "LicenseRef-plWordNet",
     }
 )
