@@ -80,7 +80,7 @@ def form_header_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormHeaderRule | None:
     """Return the form-header rule for ``source`` if columns exist."""
-    rule = FORM_HEADER_RULES.get(source)
+    rule: FormHeaderRule | None = FORM_HEADER_RULES.get(source)
     if rule is None:
         return None
     present = set(columns)
