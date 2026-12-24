@@ -182,7 +182,8 @@ def _apply_char_cleanup(
             norm_nl=spec.normalize_newlines,
         )
         if zw_c or nl_c:
-            updated[col] = json_text(cleaned) if is_json else str(cleaned)
+            text = cleaned if isinstance(cleaned, str) else repr(cleaned)
+            updated[col] = json_text(cleaned) if is_json else text
             stats.zero_width_cleaned_cells += int(zw_c)
             stats.newlines_normalized_cells += int(nl_c)
 

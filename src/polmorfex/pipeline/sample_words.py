@@ -93,4 +93,6 @@ def sample_key(words: list[str], fallback: object) -> str:
     A record without words (a synset of the wordnet, say) is ordered,
     and sampled, by its ``fallback``.
     """
-    return words[0] if words else str(fallback)
+    if words:
+        return words[0]
+    return fallback if isinstance(fallback, str) else repr(fallback)
