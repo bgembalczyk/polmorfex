@@ -2522,7 +2522,7 @@ ale nie usunął starych funkcji.
   | `kaikki` | `kaikki/adapter.py` | Kaikki EN i PL |
   | `affixes`, `listed` | `wiktionary_affixes/adapter.py` | dwie listy afiksów |
   | `slang` | `slang_dictionaries/adapter.py` | `ojikm_slownik` |
-  | `token` | `token_corpora/adapter.py` | `ban_pl`, `8tags` |
+  | `token` | `token_corpora/adapter.py` | `8tags` |
 
   `listed` służy tylko `affixes`, więc idzie razem z nią.
 - `slang` ma na `master` jednego użytkownika, ale trafia do rodziny, bo
@@ -3839,8 +3839,8 @@ wyłączonych, które są na branchach:
   `readers/texts/`.
 - Pozostałe branche `source/*` też mają kopie obu pakietów (powstały
   później z `master`). Nie są branchami tych źródeł — nie zmieniać.
-- `tokens`, `TOKEN` i `NOT_TEXT` z `readers/base` zostają (używa ich
-  `ban_pl`).
+- `tokens`, `TOKEN` i `NOT_TEXT` z `readers/base` zostają dla pakietów
+  źródłowych.
 - Punkt inspekcji PyCharm o zbędnych ucieczkach wskazuje
   `readers/texts/constants.py` l. 6; po usunięciu pominąć go na `master`.
 - Weryfikacja: `uv run ruff check src tests`,
@@ -3886,14 +3886,14 @@ Polecenie użytkownika 2026-12-24.
 Polecenie użytkownika 2026-12-24: najpierw dla `obserwatorium_uw`, potem
 rozszerzone na wszystkie pakiety w `source_modules/`.
 
-17 pakietów wykonuje rejestracje wprost w `__init__.py`:
+16 pakietów wykonuje rejestracje wprost w `__init__.py`:
 
 | Pakiet | `register(...)` | Pakiet | `register(...)` |
 | --- | ---: | --- | ---: |
 | `kaikki_enwiktionary` | 29 | `unisegments_metamorphosis` | 9 + 1 |
 | `kaikki_plwiktionary` | 25 | `korba` | 8 + 2 |
 | `obserwatorium_uw` | 17 | `ojikm_slownik`, `sgjp` | 7 |
-| `nkjp1m` | 14 + 1 | `ban_pl`, `polimorf`, `polish_wfn` | 6 |
+| `nkjp1m` | 14 + 1 | `polimorf`, `polish_wfn` | 6 |
 | `ccpl`, `plwordnet` | 11 | `eight_tags`, `morphynet` | 5 |
 | `wiktionary_suffixes` | 10 | `wiktionary_prefixes` | 9 |
 
@@ -4792,7 +4792,7 @@ branchu, a na `master` nie ma go być.
 - Kod wspólny kilku źródeł zostaje w pakiecie rodziny
   `source_modules/_families/<rodzina>/`: Morfeusz (SGJP, PoliMorf),
   Kaikki (EN, PL), listy afiksów Wiktionary (przedrostki, przyrostki),
-  korpusy tokenów (8tags, ban_pl, ojikm_korpus), słowniki slangu
+  korpusy tokenów (8tags, ojikm_korpus), słowniki slangu
   (ojikm_słownik, slangu_pl), XML (CCPL, KORBA: `xml_export.py`,
   `parsers.py`). Rodzina, której użytkownikami są wyłącznie źródła
   wyłączone, przechodzi razem z nimi na branch; pierwszy branch rodziny
@@ -5099,8 +5099,8 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
 - [ ] Wydzielić cały kod dotyczący wyłącznie `8tags` do pakietu `src/polmorfex/source_modules/8tags/`.
 - Kod do wydzielenia:
   - czytnik `src/polmorfex/readers/texts/eight_tags_reader.py` (`EightTagsReader`)
-  - ekstraktor 00b `token_words(field="sentence")` i adapter 00c `adapters.token` (wspólne z `ban_pl`, `ojikm_korpus`)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): `token_words`, `token` — rodzina `_families/token_corpora/` wspólna z `ban_pl` i `ojikm_korpus` (branch rodziny: pierwszy z trzech, pozostałe z niego).
+  - ekstraktor 00b `token_words(field="sentence")` i adapter 00c `adapters.token` (wspólne z `ojikm_korpus`)
+- Kod wspólny (zostaje w rdzeniu lub rodzinie): `token_words`, `token` — rodzina `_families/token_corpora/` wspólna z `ojikm_korpus` (branch rodziny: pierwszy z trzech, pozostałe z niego).
 - Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_source_words.py`.
 - Dokumentacja: sekcja 8tags w `docs/00b-kolumny.md`.
 - Manifest: `data/sources/texts/8tags/SOURCE.yaml` (grupa `texts`).
@@ -5109,23 +5109,6 @@ Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor
 Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `8tags` poza rejestracją pakietu; branch `source/8tags` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
 
 Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `8tags` są w `source_modules/8tags/`, test w `tests/source_modules/`. Zostaje na master: dane `8tags` są wzorcowym źródłem JSONL w testach ogólnych (`test_source_words.py`, `test_helpers.py`); usunięcie wymaga najpierw źródła-atrapy w testach.
-
-### SRC-15 — `ban_pl` (wyłączone)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `ban_pl` do pakietu `src/polmorfex/source_modules/ban_pl/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/texts/ban_pl_reader.py` (`BanPlReader`; archiwum ZIP z hasłem)
-  - ekstraktor 00b `token_words(field="Text")`, adapter 00c `adapters.token`
-  - obsługa archiwum w `src/polmorfex/pipeline/raw_sources/functions.py` (ok. linii 70)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): rodzina `_families/token_corpora/` (zob. `8tags`).
-- Testy do przeniesienia lub rozdzielenia: `tests/test_sources.py`, `tests/test_word_readers.py`, `tests/test_source_registry.py`.
-- Dokumentacja: sekcja ban_pl w `docs/00b-kolumny.md`; licencja i zasady próbkowania w manifeście.
-- Manifest: `data/sources/texts/ban_pl/SOURCE.yaml` (grupa `texts`).
-- **Źródło jest obecnie wyłączone:** po wydzieleniu moduł, testy, dokumentacja kolumn, wpis rejestru i manifest mają trafić na branch `source/ban_pl`, a z `master` zostać usunięte (zasady i warunek wstępny w SRC-00).
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ban_pl` poza rejestracją pakietu; branch `source/ban_pl` odtwarza źródło bez edycji rdzenia, a `master` go nie zawiera.
-
-Wykonanie częściowe (2026-12-23): czytnik, adapter i ekstraktor `ban_pl` są w `source_modules/ban_pl/`, test w `tests/source_modules/`. Zostaje na master: `ban_pl` jest jedynym źródłem z `sampled=False` i wzorcem reguły `public`/`sampled` (`test_sources.py`, `test_source_registry.py`); usunięcie wymaga atrapy w testach.
 
 ### SRC-19 — `korba` (wyłączone)
 

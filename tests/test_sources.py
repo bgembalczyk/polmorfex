@@ -4,13 +4,14 @@ import hashlib
 import io
 import json
 import shutil
+from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 import msgspec
 import pytest
 
-from polmorfex.core.source_flags import public_source_ids
+from polmorfex.core.source_flags import SPECS_BY_ID, public_source_ids
 from polmorfex.sources import (
     SourceError,
     SyncResult,
@@ -360,11 +361,15 @@ def test_find_manifest_rejects_id_present_in_two_groups(
         find_manifest(tmp_path, "demo")
 
 
-def test_ban_pl_text_never_reaches_the_samples() -> None:
-    """Its open license does not allow committing its posts."""
-    public = public_source_ids(Path("data/sources"))
-    assert "ban_pl" not in public
-    assert "sgjp" in public
+def test_public_samples_honor_the_source_sampling_policy(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A source can opt out of samples despite an open license."""
+    assert {"sgjp", "plwordnet"} <= public_source_ids(SOURCES_DIR)
+    spec = replace(SPECS_BY_ID["sgjp"], sampled=False)
+    monkeypatch.setitem(SPECS_BY_ID, "sgjp", spec)
+    public = public_source_ids(SOURCES_DIR)
+    assert "sgjp" not in public
     assert "plwordnet" in public
 
 
