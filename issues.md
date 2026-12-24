@@ -2303,8 +2303,9 @@ pięć metod jest używanych i zostaje.
 ### REF-351 — `word_relations`: usunąć martwy kod i przenieść funkcje do klas
 
 Wynik przeglądu funkcji z `src/polmorfex/pipeline/word_relations/`
-(polecenie użytkownika 2026-12-23). AUD-11 (commit `4a6e70a`) zastąpił
-osobne skany jednym, ale nie usunął starych funkcji.
+(polecenie użytkownika 2026-12-23), uzupełniony poleceniami
+z 2026-12-24. AUD-11 (commit `4a6e70a`) zastąpił osobne skany jednym,
+ale nie usunął starych funkcji.
 
 - [ ] Usunąć siedem funkcji, których produkcja nie wywołuje:
 
@@ -2320,11 +2321,14 @@ osobne skany jednym, ale nie usunął starych funkcji.
 
   Razem z nimi usunąć `PairAccumulator.collect` i `worker_output`, typ
   `WorkerOutput` z `pipeline/types.py`, `WORKER_STATE` i eksporty.
+  Polecenie z 2026-12-24 przypisywało martwe funkcje do klas i pakietów
+  (m.in. `rich_records` do `EntryReader`); zamiast tego zostają
+  usunięte. `PartitionedRelations.removed_rules` już istnieje.
 - [ ] Pozostałe funkcje zamienić na metody:
 
   | Funkcja | Metoda |
   | --- | --- |
-  | `record_inflection_row` | `PairAccumulator.record_inflection_row` |
+  | `record_inflection_row` | `Inflection.record_into` (REF-375) |
   | `write_inflection_spill` | `PairAccumulator.write_spill(path, flag)` |
   | `init_allowed_lemmas` | `UnifiedWorkerChunk.init_worker` |
   | `columns_for_source` | `UnifiedWorkerChunk.columns_for_source` |
@@ -2333,12 +2337,23 @@ osobne skany jednym, ale nie usunął starych funkcji.
   | `record_batch_derivations` | `UnifiedWorkerChunk.record_batch` |
   | `merge_inflection_chunks` | `CollectedInflections.from_spills` |
   | `merge_tag_strings` | `CollectedInflections._merge_tags` |
-  | `load_morphynet_derivations` | `MorphyNetDerivations.load` |
   | `split_abbreviations` | `SplitAbbreviations.split` |
   | `filter_inflections` | `FilteredInflections.filter` |
   | `run_unified_scan` | `UnifiedScanResult.run` |
   | `merge_rejected` | `UnifiedScanResult.merged_rejected` |
 
+- [ ] Kod źródeł przenieść do ich pakietów:
+
+  | Kod | Nowe miejsce w `source_modules/` |
+  | --- | --- |
+  | `load_morphynet_derivations` | `morphynet/derivations.py` |
+  | gałąź `morphynet` z `record_batch_derivations` | tamże, jako `parsed_morphynet_rows` |
+  | gałąź `polish_wfn` | `polish_wfn/links.py`, jako `parsed_wfn_links` |
+
+  `pipeline` nie importuje pakietów źródeł, więc dodać
+  `word_relations/hooks.py` z rejestrami `DERIVATION_ROWS`,
+  `DERIVATION_LINKS` i `DERIVATION_LOADERS`. Bez pakietu `morphynet`
+  pochodne z niego są puste.
 - `stage02_sources` z `constants.py` wstawić do
   `UnifiedWorkerChunk.inputs`. Ma jedno wywołanie na przebieg, więc
   `@cache` nie jest potrzebny.
@@ -2347,15 +2362,15 @@ osobne skany jednym, ale nie usunął starych funkcji.
   `WORKER_STATE`.
 - Klasy z metodami przenieść do własnych modułów:
   `unified_worker_chunk.py`, `unified_scan_result.py`,
-  `collected_inflections.py`, `filtered_inflections.py`,
-  `morphynet_derivations.py` i `split_abbreviations.py`.
-  W `named_tuples.py` zostaje `LoadedDerivations`.
+  `collected_inflections.py`, `filtered_inflections.py`
+  i `split_abbreviations.py`. W `named_tuples.py` zostają
+  `LoadedDerivations` i `MorphyNetDerivations`.
 - `build_word_relations` obejmuje REF-320. Po obu zadaniach usunąć
   `functions.py`.
 - Testy: `keys_of_entries` i `pairs_of` w `test_helpers.py` mają używać
-  `PairAccumulator.record_inflection_row`, a test linków WFN w
-  `test_canonical_word.py` — `UnifiedWorkerChunk.record_batch` na
-  partii z `parquet_row` i `arrow_table`.
+  `Inflection.record_into`, a `load_morphynet_derivations` importować
+  z pakietu źródła. Test linków WFN w `test_canonical_word.py` ma
+  wołać `parsed_wfn_links` na partii z `parquet_row` i `arrow_table`.
 - SRC-01 i SRC-02 wskazują linie `word_relations/functions.py`; po tym
   zadaniu ten kod jest w `unified_worker_chunk.py`.
 - Prototyp (kopia repozytorium, 2026-12-23): Ruff,
@@ -2363,6 +2378,9 @@ osobne skany jednym, ale nie usunął starych funkcji.
   Dla danych testowych i dwóch procesów 48 plików TSV i logów etapu 02
   było identycznych. Pakiet skrócił się z 1140 do 948 linii. Trzeba
   zawinąć opis reguły `abbreviation` i skrócić dwa docstringi.
+- Prototyp przeniesienia do pakietów razem z REF-375 (kopia
+  repozytorium, 2026-12-24): Ruff, `mypy --strict src tests`,
+  `lint-imports` i 557 testów przeszły, 182 pliki były identyczne.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_base_lemmas_and_relations.py`,
@@ -3334,6 +3352,35 @@ Polecenia użytkownika 2026-12-24.
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
   `test_source_words.py`, `test_token_rows.py`,
   `test_source_modules.py` i `test_golden.py`.
+
+### REF-375 — `Inflection` jako klasa z metodą `record_into`
+
+Polecenie użytkownika 2026-12-24 (`record_inflection_row` →
+`Inflection`).
+
+- [ ] Alias `Inflection` w `core/types.py` zamienić w tym samym pliku na
+  `NamedTuple` z polami `lemmas`, `meta` i `tag`. Osobny moduł wymagałby
+  nowego `# noqa: TC001` w `readers/base/entry.py`, bo
+  `get_type_hints(Entry)` potrzebuje importu w czasie działania.
+- [ ] `record_inflection_row(form, inflection, acc, allowed)` →
+  `Inflection.record_into(form, acc, allowed)`; sprawdzenie `None`
+  przechodzi do wywołującego.
+- [ ] `core` nie importuje `pipeline`, więc `acc` typować protokołem
+  `PairRecorder` obok klasy.
+- [ ] Zamiast krotek tworzyć `Inflection`: czytniki `nkjp1m`, `korba`
+  (czytnik i adapter) i `unisegments_metamorphosis`, `tab_reader.py`,
+  `decode_inflection` (`Inflection._make`, znika `cast`) oraz testy.
+- Koszt: utworzenie obiektu trwa 93–96 ns zamiast 14 ns, czyli ok. 0,8 s
+  więcej na 10 mln wierszy z fleksją.
+- Powiązane: REF-351 (`UnifiedWorkerChunk.scan` woła `record_into`).
+- Prototyp (kopia repozytorium, 2026-12-24): Ruff,
+  `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
+  182 pliki były identyczne.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_canonical_word.py`,
+  `test_parsed_sources.py`, `test_manual_segmentations.py`
+  i `test_golden.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
