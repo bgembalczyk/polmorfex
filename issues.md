@@ -4224,6 +4224,26 @@ Plik ma 2047 linii, żadnego testu i
   `uv run ruff format`, `uv run mypy --strict src tests`;
   `grep -rn "test_helpers" tests` nic nie zwraca.
 
+### REF-398 — pomoce z `test_local_fetchers.py` do `tests/helpers/`
+
+Polecenie użytkownika 2026-12-24.
+
+- [ ] Przenieść z `tests/test_local_fetchers.py`:
+
+  | Dziś | Nowa nazwa | Moduł w `tests/helpers/` |
+  | --- | --- | --- |
+  | `_write_local_manifest` | `write_local_manifest` | `manifests.py` |
+  | `_jsonl_bytes` | `jsonl_bytes` | `tables.py` |
+
+- Nazwy stają się publiczne, bo używa ich inny moduł; bez aliasów. Ciał
+  funkcji nie zmieniać.
+- [ ] W teście zaimportować obie z `tests.helpers`, dodać je do
+  `__all__` pakietu i usunąć zbędny `import json`.
+- Powiązane: REF-397 (te same moduły). Jeśli jeszcze nie istnieją, to
+  zadanie tworzy je tylko z tymi funkcjami.
+- Weryfikacja: `uv run pytest -q` (ta sama liczba testów),
+  `uv run ruff check src tests`, `uv run mypy --strict src tests`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
