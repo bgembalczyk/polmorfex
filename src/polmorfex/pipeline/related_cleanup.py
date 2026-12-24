@@ -166,7 +166,8 @@ def extract_related_rows(
         raise ValueError(msg)
     row_sense = _decode_sense_index(row.get("senses.sense_index", ""))
     headword_raw = row.get("word", "")
-    headword = str(json.loads(headword_raw)) if headword_raw else ""
+    headword_val = json.loads(headword_raw) if headword_raw else None
+    headword = headword_val if isinstance(headword_val, str) else ""
 
     related: list[RelatedRow] = []
     collocations: list[RelatedCollocationRow] = []
@@ -174,13 +175,14 @@ def extract_related_rows(
     for word_val, si_val, tag_val in zip(
         words, sense_indices, tags_list, strict=True
     ):
-        word = "" if word_val is None else str(word_val)
+        word = word_val if isinstance(word_val, str) else ""
+        si_text = si_val if isinstance(si_val, str) else ""
         tags_json = "" if tag_val is None else json_text(tag_val)
         if COLLOCATION_BULLET in word:
             collocations.append(
                 RelatedCollocationRow(
                     text=word,
-                    sense_index="" if si_val is None else str(si_val),
+                    sense_index=si_text,
                     tags_json=tags_json,
                 )
             )
@@ -193,10 +195,10 @@ def extract_related_rows(
             notes.self_references += 1
         if si_val is None:
             si_code = ""
-        elif row_sense and str(si_val) == row_sense:
+        elif row_sense and si_text == row_sense:
             si_code = RELATED_EQUAL_SENSE_MARKER
         else:
-            si_code = str(si_val)
+            si_code = si_text
         related.append(
             RelatedRow(
                 word=word,
