@@ -85,7 +85,7 @@ def iter_typed_segments(path: Path) -> Iterator[TypedSegmentRow]:
         meta = table.metadata.metadata or {}
         raw = meta.get(STREAM_RANGES_KEY)
         ranges: list[list[int]] = (
-            json.loads(raw.decode("utf-8")) if raw else [[0, total]]
+            json.loads(raw.decode()) if raw else [[0, total]]
         )
     if len(ranges) <= 1:
         yield from iter_row_groups(path, list(range(total)))

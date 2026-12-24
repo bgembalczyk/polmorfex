@@ -35,7 +35,7 @@ class PlWordNetReader(Reader):
         sense_rels: list[tuple[str, str, str]] = []
         synset_words: dict[str, list[str]] = {}
         hypernyms: list[tuple[str, str]] = []
-        with gzip.open(self.paths[0], "rb") as handle:
+        with gzip.open(self.paths[0]) as handle:
             # Archive integrity is verified by SHA-256.
             for _, elem in DefusedET.iterparse(handle, events=("end",)):
                 if elem.tag == "LexicalEntry":

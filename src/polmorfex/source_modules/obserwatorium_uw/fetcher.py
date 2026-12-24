@@ -54,7 +54,7 @@ class TagIconParser(HTMLParser):
 
     def __init__(self) -> None:
         """Initialise tag label accumulator."""
-        super().__init__(convert_charrefs=True)
+        super().__init__()
         self.labels: list[str] = []
 
     @override

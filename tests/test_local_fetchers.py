@@ -66,7 +66,7 @@ def _jsonl_bytes(rows: list[dict[str, object]]) -> bytes:
     return "".join(
         json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
         for row in rows
-    ).encode("utf-8")
+    ).encode()
 
 
 def test_ratchet_accepts_growth_and_updates_manifest(

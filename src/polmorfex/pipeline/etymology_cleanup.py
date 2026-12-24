@@ -102,7 +102,7 @@ class _HtmlTextStripper(HTMLParser):
     """Extract plain text from HTML fragments via stdlib HTMLParser."""
 
     def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
+        super().__init__()
         self._parts: list[str] = []
 
     @override

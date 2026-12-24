@@ -31,7 +31,7 @@ def value_digest(value: object) -> str:
     """Return the SHA-256 of ``value`` serialized as JSON."""
     encoded = json.dumps(
         value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
-    ).encode("utf-8")
+    ).encode()
     return hashlib.sha256(encoded).hexdigest()
 
 
