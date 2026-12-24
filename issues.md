@@ -578,9 +578,18 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 
 ### REF-291 — A5-17: grupy numerowane w wyrażeniach regularnych (`RegExpAnonymousGroup`, 34)
 
-- [ ] Miejsca: `source_modules/ccpl/functions.py` l. 30; `pipeline/etymology_cleanup.py` l. 89 (2); `source_modules/ccpl/table/constants.py` l. 36; `pipeline/pl_cleanup.py` l. 38 (2) i 40; `sources/manifest_update.py` l. 10–11 (5); `source_modules/obserwatorium_uw/fetcher.py` l. 40 (2) oraz pozostałe z `RegExpAnonymousGroup.json` (lista w `agents/narzedzia/pycharm-inspect/wyniki-bede9db.tar.gz`).
-- [ ] Dla każdego wyrażenia: jeśli grupa nigdy nie jest odczytywana (`group(n)`, `groups()`, `\\1`, `sub` z `\\1`) — zamienić na niezapamiętującą `(?:...)`; jeśli jest odczytywana — nadać nazwę `(?P<nazwa>...)` i zmienić odczyt na `group("nazwa")`. Przed zmianą dopisać test z 2–3 przykładami (dopasowanie i podstawienie), bo zmiana nie może zmienić wyniku dopasowania.
+- [x] Miejsca: `source_modules/ccpl/functions.py` l. 30; `pipeline/etymology_cleanup.py` l. 89 (2); `source_modules/ccpl/table/constants.py` l. 36; `pipeline/pl_cleanup.py` l. 38 (2) i 40; `sources/manifest_update.py` l. 10–11 (5); `source_modules/obserwatorium_uw/fetcher.py` l. 40 (2) oraz pozostałe z `RegExpAnonymousGroup.json` (lista w `agents/narzedzia/pycharm-inspect/wyniki-bede9db.tar.gz`).
+- [x] Dla każdego wyrażenia: jeśli grupa nigdy nie jest odczytywana (`group(n)`, `groups()`, `\\1`, `sub` z `\\1`) — zamienić na niezapamiętującą `(?:...)`; jeśli jest odczytywana — nadać nazwę `(?P<nazwa>...)` i zmienić odczyt na `group("nazwa")`. Przed zmianą dopisać test z 2–3 przykładami (dopasowanie i podstawienie), bo zmiana nie może zmienić wyniku dopasowania.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run lint-imports`, `uv run pytest -q` (w tym `tests/test_golden.py`). Nie zmieniać `pyproject.toml`, konfiguracji ruff/mypy ani hooków, nie dodawać `noqa`, `type: ignore` ani komentarzy `# noinspection`; wynik działania programu nie może się zmienić.
+- Wykonanie (REF-291b1, 2026-12-24): w `source_modules/ccpl/table/constants.py`
+  nazwano grupę wzorca `ORTH` jako `(?P<orth>...)` — jest odczytywana
+  pozycyjnie `group(1)` w `table/functions.py`, więc kodu odczytującego nie
+  zmieniano; przed zmianą dopisano do `tests/test_ccpl_recovery.py` test z
+  dwoma dopasowaniami i podstawieniem przez `\1`. Świadomie pominięto
+  wyrażenia z `re.findall` w `source_modules/ccpl/functions.py` i
+  `sources/download.py`: grupy przechwytujące tam zmieniają wynik
+  `findall`, a zamiana na `(?:` zmieniłaby wynik programu. Bramki: ruff,
+  mypy --strict, lint-imports i pytest (561) — bez błędów.
 
 ### REF-292 — A5-18: pisownia amerykańska w komentarzach i docstringach (`GrazieStyle`, 29)
 
