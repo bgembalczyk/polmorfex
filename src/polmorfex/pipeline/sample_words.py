@@ -69,7 +69,9 @@ def row_words(
     A row of tokens has the word of its token only.
     """
     column = SAMPLE_TOKEN_COLUMNS.get(source)
-    fields = (column,) if column else SAMPLE_FIELDS.get(source, ())
+    fields: tuple[str, ...] = (
+        (column,) if column else SAMPLE_FIELDS.get(source, ())
+    )
     words: list[str] = []
     for field in fields:
         cell = cells.get(field, "")
