@@ -30,13 +30,13 @@ def lines(path: Path, span: tuple[int, int] | None) -> Iterator[str]:
         opener = gzip.open if path.suffix == ".gz" else open
         with opener(path, "rb") as handle:
             for raw in handle:
-                yield raw.decode("utf-8").rstrip("\r\n")
+                yield raw.decode().rstrip("\r\n")
         return
     start, end = span
     with path.open("rb") as handle:
         handle.seek(start)
         while handle.tell() < end:
-            yield handle.readline().decode("utf-8").rstrip("\r\n")
+            yield handle.readline().decode().rstrip("\r\n")
 
 
 def find_tab_data_offset(plain_path: Path) -> int:

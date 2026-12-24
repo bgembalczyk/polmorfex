@@ -5,10 +5,10 @@ import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import json_text
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -18,7 +18,7 @@ TEXT_CLEANUP_KEY = "text_cleanup"
 
 _LEADING_ELLIPSIS_RE = re.compile(r"^…\s*")
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
-_WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
+WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
     "variants",
     "meaning_en",
     "meaning_pl",
@@ -182,7 +182,8 @@ def _apply_char_cleanup(
             norm_nl=spec.normalize_newlines,
         )
         if zw_c or nl_c:
-            updated[col] = json_text(cleaned) if is_json else str(cleaned)
+            text = cleaned if isinstance(cleaned, str) else repr(cleaned)
+            updated[col] = json_text(cleaned) if is_json else text
             stats.zero_width_cleaned_cells += int(zw_c)
             stats.newlines_normalized_cells += int(nl_c)
 

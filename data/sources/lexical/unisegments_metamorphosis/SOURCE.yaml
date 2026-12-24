@@ -4,7 +4,7 @@ language: pl
 iso639_3: pol
 upstream:
   collection: Universal Segmentations 1.5 (UniSegments 1.5)
-  handle: http://hdl.handle.net/11234/1-6130
+  handle: https://hdl.handle.net/11234/1-6130
   project_page: https://ufal.mff.cuni.cz/universal-segmentations
   archive: UniSegments-1.5-public.tar.gz
   archive_url: >-
@@ -20,7 +20,7 @@ citation:
   title: Universal Segmentations 1.5 (UniSegments 1.5)
   venue: LINDAT/CLARIAH-CZ, UFAL, Charles University
   year: 2026
-  url: http://hdl.handle.net/11234/1-6130
+  url: https://hdl.handle.net/11234/1-6130
 files:
   - path: pol-Metamorphosis.useg
     upstream_path: >-

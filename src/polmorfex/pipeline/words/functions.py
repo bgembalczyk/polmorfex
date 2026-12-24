@@ -16,8 +16,10 @@ from polmorfex.core.filters import WORD_LIST_FILTERS
 from polmorfex.core.io import (
     SampledTsvWriter,
     atomic_stage,
+    bool_column,
     prepare_output_dir,
     sample_path_of,
+    str_column,
     write_lemma_index,
     write_summary_yaml,
 )
@@ -43,6 +45,7 @@ from polmorfex.pipeline.bucket_spill import (
     write_bucket_payloads,
 )
 from polmorfex.pipeline.constants import BUCKETS, PART_SEPARATOR
+from polmorfex.pipeline.counts_with_prefix import counts_with_prefix
 from polmorfex.pipeline.parsed_parquet import HINTS, decode_nested
 from polmorfex.pipeline.parsed_sources import parsed_word_batch_inputs
 from polmorfex.pipeline.words.constants import (
@@ -192,7 +195,7 @@ def record_batch_extras(
         if src_col in names:
             record_batch_column(
                 target_col,
-                cast("list[str]", batch[src_col].to_pylist()),
+                str_column(batch, src_col),
                 row_words,
                 facts,
             )
@@ -203,22 +206,12 @@ def record_batch(
 ) -> None:
     """Record one Arrow ``RecordBatch`` directly without ``Entry``."""
     names = set(batch.schema.names)
-    forms = cast("list[str]", batch["form"].to_pylist())
-    words = cast("list[str]", batch["form_key"].to_pylist())
-    tokens = cast("list[bool]", batch["token"].to_pylist())
-    lemmas = (
-        cast("list[str]", batch["lemma_key"].to_pylist())
-        if "lemma_key" in names
-        else None
-    )
-    pos_col = (
-        cast("list[str]", batch["pos"].to_pylist()) if "pos" in names else None
-    )
-    homonyms = (
-        cast("list[str]", batch["homonym"].to_pylist())
-        if "homonym" in names
-        else None
-    )
+    forms = str_column(batch, "form")
+    words = str_column(batch, "form_key")
+    tokens = bool_column(batch, "token")
+    lemmas = str_column(batch, "lemma_key") if "lemma_key" in names else None
+    pos_col = str_column(batch, "pos") if "pos" in names else None
+    homonyms = str_column(batch, "homonym") if "homonym" in names else None
     src_fact = ("sources", source_id)
     lemma_facts = (src_fact, ("lemma_in", source_id))
     row_words: list[str | None] = [None] * batch.num_rows
@@ -429,15 +422,6 @@ def write_table(
                 key=word,
             )
     return table.summary(root), table.sample_rows
-
-
-def counts_with_prefix(stats: Counter[str], prefix: str) -> dict[str, int]:
-    """Return the counts whose key has ``prefix``, without it."""
-    return {
-        key.removeprefix(prefix): count
-        for key, count in sorted(stats.items())
-        if key.startswith(prefix)
-    }
 
 
 def iter_with_lemma_index(

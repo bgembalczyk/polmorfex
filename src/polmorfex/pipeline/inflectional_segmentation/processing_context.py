@@ -83,6 +83,9 @@ class ProcessingContext:
         counters: BuildCounters,
     ) -> tuple[ProcessingContext, ProcessingContext]:
         """Build the regular and the proper-name contexts."""
+        # Local import: functions.py imports ProcessingContext from
+        # this module at module level, so a top-level import would
+        # be circular.
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             discover_inflection_rules,
             load_base_cuts,
@@ -133,6 +136,9 @@ class ProcessingContext:
         proper_ctx: ProcessingContext,
     ) -> None:
         """Run the three processing loops of the stage."""
+        # Local import: functions.py imports ProcessingContext from
+        # this module at module level, so a top-level import would
+        # be circular.
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             build_adj_stem_map,
             iter_sorted_pairs,
@@ -177,6 +183,9 @@ class ProcessingContext:
         sources: int,
     ) -> None:
         """Write the row of ``pair`` with the cuts of its lemma."""
+        # Local import: functions.py imports ProcessingContext from
+        # this module at module level, so a top-level import would
+        # be circular.
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             render_propagated,
         )
@@ -206,6 +215,9 @@ class ProcessingContext:
         is_proper: Literal[True, False],
     ) -> None:
         """Record a segmented pair to the table and counters."""
+        # Local import: functions.py imports ProcessingContext from
+        # this module at module level, so a top-level import would
+        # be circular.
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             build_inflection_typed_row,
         )
@@ -256,6 +268,9 @@ class ProcessingContext:
         rules: InflectionRules | None = None,
     ) -> None:
         """Segment one word-lemma pair and write its rows."""
+        # Local import: functions.py imports ProcessingContext from
+        # this module at module level, so a top-level import would
+        # be circular.
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             classify_pair,
             rules_from_context,
@@ -309,6 +324,9 @@ class ProcessingContext:
         adj_by_stem: dict[str, str],
     ) -> None:
         """Write the identity forms that never inflect."""
+        # Local import: functions.py imports ProcessingContext from
+        # this module at module level, so a top-level import would
+        # be circular.
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             classify_identity,
             rules_from_context,
@@ -458,6 +476,9 @@ class ProcessingContext:
         removed_urls_summary: dict[str, object],
     ) -> dict[str, object]:
         """Assemble the ``SUMMARY.yaml`` mapping of the stage."""
+        # Local import: functions.py imports ProcessingContext from
+        # this module at module level, so a top-level import would
+        # be circular.
         from polmorfex.pipeline.inflectional_segmentation.functions import (  # noqa: PLC0415
             description,
         )

@@ -1,0 +1,172 @@
+{
+  "$ref": "#/$defs/ManifestSchema",
+  "$defs": {
+    "ManifestSchema": {
+      "title": "ManifestSchema",
+      "description": "Top level of a ``SOURCE.yaml`` manifest.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FileSchema"
+          },
+          "minItems": 1
+        },
+        "license": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LicenseSchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "files"
+      ]
+    },
+    "FileSchema": {
+      "title": "FileSchema",
+      "description": "One entry of the ``files`` list.",
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "storage": {
+          "enum": [
+            "external",
+            "git",
+            "local"
+          ],
+          "default": "git"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sha1sums_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "split": {
+          "type": "string",
+          "default": ""
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "stats": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StatsSchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "StatsSchema": {
+      "title": "StatsSchema",
+      "description": "The ``stats`` block of a file entry (only ``rows`` is used).",
+      "type": "object",
+      "properties": {
+        "rows": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": []
+    },
+    "LicenseSchema": {
+      "title": "LicenseSchema",
+      "description": "The ``license`` block (only the SPDX identifier is used).",
+      "type": "object",
+      "properties": {
+        "spdx": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": []
+    }
+  }
+}

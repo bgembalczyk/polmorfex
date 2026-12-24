@@ -6,7 +6,7 @@ import time
 from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import (
     atomic_stage,
@@ -46,13 +46,13 @@ from polmorfex.pipeline.pl_cleanup import (
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRIES_KEY,
     PLWN_ENTRY_SOURCE_COLUMNS,
-    PLWN_SOURCE,
     PLWN_SYNSET_SOURCE_COLUMNS,
     PLWN_SYNSETS_KEY,
     PlWordNetEntryWriter,
     PlWordNetSynsetWriter,
     write_plwn_relation_types,
 )
+from polmorfex.pipeline.plwordnet_writer_base import PLWN_SOURCE
 from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_SOURCE_COLUMNS,
@@ -135,15 +135,6 @@ def table_rows(
             yield key, row
 
 
-def partition_name(value: str) -> str:
-    """Return the name of the table of the rows with a ``value``."""
-    name = value.removesuffix(".xml")
-    if not name or "/" in name or name.startswith("."):
-        msg = f"Cannot name a Stage 00b table after {value!r}"
-        raise ValueError(msg)
-    return name
-
-
 def _make_plwn_writer(
     location: tuple[Path, Path],
     identity: tuple[str, str],
@@ -216,24 +207,17 @@ def _write_table_rows(
     writers: TableWriters,
     raw: RawSource,
     location: tuple[str, list[str], Path],
-    layout: tuple[Reshape | None, str | None],
+    reshaped: Reshape | None,
 ) -> None:
     """Stream rows of one table into ``writers``."""
     table, files, path = location
-    reshaped, partition = layout
     if raw.source == CCPL_SOURCE and reshaped is not None:
         for key, row, ctx in _iter_ccpl_rows(raw, table, files, reshaped):
-            part = partition_name(row[partition]) if partition else table
-            target = (
-                path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
-            )
             writers.ccpl_context = ctx
-            writers.write(stack, part, target, row, key)
+            writers.write(stack, table, path, row, key)
         return
     for key, row in table_rows(raw, table, files, reshaped):
-        part = partition_name(row[partition]) if partition else table
-        target = path.with_name(f"{part}{TSV_SUFFIX}") if partition else path
-        writers.write(stack, part, target, row, key)
+        writers.write(stack, table, path, row, key)
 
 
 def export_table(
@@ -244,26 +228,20 @@ def export_table(
     *,
     options: tuple[bool, dict[str, str] | None] = (False, None),
 ) -> dict[str, dict[str, Any]]:
-    """Copy the ``table`` of ``files`` to TSVs and summarize them.
-
-    The result has the table, or a table for each value of its
-    partition column, in the order of their first rows.
-    """
+    """Copy the ``table`` of ``files`` to TSVs and summarize them."""
     public, plwn_rel_types = options
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = reshape_of(source)
     if reshaped is None:
-        columns, json_list, partition = (
+        columns, json_list = (
             list(first["columns"]),
             list(first["json_columns"]),
-            None,
         )
     else:
-        columns, json_list, partition = (
+        columns, json_list = (
             reshaped.export_columns(first),
             reshaped.json_columns(first),
-            reshaped.partition,
         )
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
@@ -447,9 +425,7 @@ def export_table(
         mapped_values={},
     )
     with ExitStack() as stack:
-        _write_table_rows(
-            stack, writers, raw, (table, files, path), (reshaped, partition)
-        )
+        _write_table_rows(stack, writers, raw, (table, files, path), reshaped)
     writers.finalize_etymology_nodes()
     base_lifted = reshaped.describe(first) if reshaped else {}
     return _collect_table_summaries(
@@ -541,8 +517,11 @@ def export_source_words(
     """Copy the completed Stage 00a tables as tab-separated tables."""
     t0 = time.perf_counter()
     opts = options if options is not None else SourceWordsOptions()
-    raw_summary = load_yaml(
-        (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
+    raw_summary = cast(
+        "dict[str, Any]",
+        load_yaml(
+            (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
+        ),
     )
     selected = tuple(dict.fromkeys(opts.sources)) or tuple(
         sorted(raw_summary["tables"])
@@ -551,7 +530,10 @@ def export_source_words(
     opts.output_dir.mkdir(parents=True, exist_ok=True)
     summary_path = opts.output_dir / SUMMARY_FILENAME
     summary: dict[str, Any] = (
-        load_yaml(summary_path.read_text(encoding="utf-8"))
+        cast(
+            "dict[str, Any]",
+            load_yaml(summary_path.read_text(encoding="utf-8")),
+        )
         if summary_path.is_file()
         else {
             "stage": SOURCE_WORDS_DIRNAME,
@@ -602,10 +584,12 @@ def export_source_words(
         )
     write_summary_yaml(summary_path, summary, public_keys=("stats",))
     return SourceWordsResult(
-        summary_path,
-        len(selected),
-        sum(summary["stats"]["per_source"][source] for source in selected),
-        round(time.perf_counter() - t0, 2),
+        summary_path=summary_path,
+        sources=len(selected),
+        records=sum(
+            summary["stats"]["per_source"][source] for source in selected
+        ),
+        elapsed_seconds=round(time.perf_counter() - t0, 2),
         deferred=sum(
             summary["stats"]["deferred_per_source"].get(source, 0)
             for source in selected

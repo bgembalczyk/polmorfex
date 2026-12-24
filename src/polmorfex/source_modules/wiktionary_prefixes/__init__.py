@@ -13,8 +13,8 @@ from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.polish_wfn.constants import AFFIX_LISTS
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.text_cleanup import (
-    _WIKTIONARY_PLACEHOLDER_COLS,
     TEXT_CLEANUP_SPECS,
+    WIKTIONARY_PLACEHOLDER_COLS,
     TextCleanupSpec,
 )
 from polmorfex.pipeline.word_extraction.native import native_words
@@ -61,7 +61,7 @@ TEXT_CLEANUP_SPECS.register(
     "wiktionary_prefixes",
     TextCleanupSpec(
         placeholder="-",
-        placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
+        placeholder_columns=WIKTIONARY_PLACEHOLDER_COLS,
         leading_ellipsis_columns=("meaning_pl",),
     ),
 )

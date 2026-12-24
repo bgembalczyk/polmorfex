@@ -1,13 +1,13 @@
 """Tests for the source registry and the shared source selection."""
 
-import argparse
 import ast
 import gzip
 from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import build_parser, chosen_sources
+from polmorfex.cli import chosen_sources
+from polmorfex.cli.options import ConfigSelection, SourceSelection
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     INFLECTION_SOURCES,
@@ -16,7 +16,6 @@ from polmorfex.core.source_flags import (
     SPECS_BY_ID,
     Capability,
     SourceFlag,
-    public_source_ids,
     select_sources,
     sources_with,
     spec_of,
@@ -44,6 +43,7 @@ from tests.test_helpers import (
     SOURCES_DIR,
     create_fixture_sources,
     data_kinds,
+    parse_cli,
     read_table,
     run_to_relations,
     write_unsupported_source,
@@ -85,7 +85,6 @@ def test_flag_tables_follow_the_capabilities() -> None:
         "SGJP",
         "POLIMORF",
         "NKJP1M",
-        "KORBA",
     ]
     assert LEMMA_SOURCES[1:] == INFLECTION_SOURCES
     assert sources_with(Capability.DERIVATIONS) == {
@@ -99,9 +98,7 @@ def test_flag_tables_follow_the_capabilities() -> None:
 def test_stage_lists_come_from_the_registry() -> None:
     """No stage keeps its own copy of a list of source ids."""
     assert set(AFFIX_LISTS) == sources_with(Capability.AFFIX_LISTS)
-    assert {s.source_id for s in SOURCES if not s.sampled} == {"ban_pl"}
     assert set(SPECS_BY_ID) >= DISABLED_BY_DEFAULT
-    assert "ban_pl" not in public_source_ids(SOURCES_DIR)
 
 
 def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
@@ -198,24 +195,28 @@ def test_cli_chooses_sources_the_same_way_for_every_command(
     """``--config`` and ``--all-sources`` suit every source command."""
     config = tmp_path / "pipeline.yaml"
     config.write_text("sources:\n  - sgjp\n", encoding="utf-8")
-    parser = build_parser()
     for command in ("raw-sources", "normalize-sources", "run"):
-        args = parser.parse_args([command])
-        assert args.config is None
-        assert chosen_sources(args) is None
-        args = parser.parse_args([command, "--config", str(config)])
-        assert chosen_sources(args) == frozenset({"sgjp"})
-        args = parser.parse_args([command, "--all-sources"])
-        assert chosen_sources(args) is None
+        assert chosen_sources(_selection([command])) is None
+        argv = [command, "--config", str(config)]
+        assert chosen_sources(_selection(argv)) == frozenset({"sgjp"})
+        argv = [command, "--all-sources"]
+        assert chosen_sources(_selection(argv)) is None
     for command in ("fetch", "verify"):
-        assert chosen_sources(parser.parse_args([command])) is None
-        args = parser.parse_args([command, "--config", str(config)])
-        assert chosen_sources(args) == frozenset({"sgjp"})
-        args = parser.parse_args([command, "--source", "morphynet"])
-        assert chosen_sources(args) == frozenset({"morphynet"})
-    both = argparse.Namespace(config=config, sources=["morphynet"])
+        assert chosen_sources(_selection([command])) is None
+        argv = [command, "--config", str(config)]
+        assert chosen_sources(_selection(argv)) == frozenset({"sgjp"})
+        argv = [command, "--source", "morphynet"]
+        assert chosen_sources(_selection(argv)) == frozenset({"morphynet"})
+    both = SourceSelection(config=config, sources=["morphynet"])
     with pytest.raises(ValueError, match="either --config or --source"):
         chosen_sources(both)
+
+
+def _selection(argv: list[str]) -> ConfigSelection | None:
+    """Return the source selection parsed from ``argv``."""
+    selection = parse_cli(argv)[1].get("selection")
+    assert selection is None or isinstance(selection, ConfigSelection)
+    return selection
 
 
 def test_unified_source_bindings_and_completeness() -> None:

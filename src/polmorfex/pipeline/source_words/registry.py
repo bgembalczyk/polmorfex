@@ -7,7 +7,6 @@ from polmorfex.core.source_registry import (
     SourceRegistry,
 )
 from polmorfex.pipeline import lifted_tables
-from polmorfex.pipeline.constants import PARTITIONS
 from polmorfex.pipeline.source_words.reshape import Reshape
 
 if TYPE_CHECKING:
@@ -27,6 +26,4 @@ def reshape_of(source: str) -> Reshape | None:
         return explicit
     if source not in lifted_tables.LIFTS:
         return None
-    return Reshape.lifted(
-        source, TOKEN_ROWS.get(source), PARTITIONS.get(source)
-    )
+    return Reshape.lifted(source, TOKEN_ROWS.get(source))

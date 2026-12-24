@@ -57,8 +57,10 @@ class TableSplit:
 
     def matches(self, row: Mapping[str, str]) -> bool:
         """Return whether ``row`` belongs to this sub-table."""
-        # Local import: functions.py imports this module at module
-        # level, so a top-level import would be circular.
+        # Local import: functions.py imports TableSplit from this
+        # module at module level (line 40), so a top-level import
+        # would be circular. cell_has_value is used at runtime, so
+        # it cannot move into the TYPE_CHECKING block either.
         from polmorfex.pipeline.singleton_lists.functions import (  # noqa: PLC0415
             cell_has_value,
         )

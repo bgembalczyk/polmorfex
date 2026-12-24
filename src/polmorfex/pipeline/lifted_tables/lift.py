@@ -4,6 +4,7 @@ import json
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import json_text, unescape
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
     ESCAPED_KEY,
@@ -15,12 +16,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     OBJECTS_KEY,
     SEPARATOR,
 )
-from polmorfex.pipeline.lifted_tables.functions import (
-    is_present,
-    json_text,
-    part,
-    unescape,
-)
+from polmorfex.pipeline.lifted_tables.functions import is_present, part
 from polmorfex.pipeline.lifted_tables.spread import (
     check_objects,
     pick,
@@ -46,8 +42,8 @@ class Lift:
     skip: Keys = field(default_factory=dict)
     features: Keys = field(default_factory=dict)
     labelled: Keys = field(default_factory=dict)
-    # The lists of lists of objects (the children of the children of an
-    # XML element), by the number of levels of lists.
+    # Nested lists of objects (the children of the children of an
+    # XML element), by the number of nesting levels.
     depths: dict[str, int] = field(default_factory=dict)
     # The lists whose objects may be missing (``null``).
     nullable: frozenset[str] = frozenset()

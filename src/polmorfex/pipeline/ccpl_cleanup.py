@@ -28,9 +28,9 @@ if TYPE_CHECKING:
 CCPL_SOURCE = "ccpl"
 
 _BAD_UNICODE_CATEGORIES = frozenset({"Cf", "Cc", "Cs", "Co", "Mn", "Mc", "Me"})
-_CTAG_RE = re.compile(r"^[a-z0-9]+(:|$)")
+_CTAG_RE = re.compile(r"^[a-z0-9]+(?::|$)")
 _EMOTICON_RE = re.compile(r"x+d+|d+x+")
-_REPEATED_RE = re.compile(r"([a-ząćęłńóśźż])\1{2,}")
+_REPEATED_RE = re.compile(r"(?P<znak>[a-ząćęłńóśźż])(?P=znak){2,}")
 _CAMELCASE_RE = re.compile(r"[a-ząćęłńóśźż][A-ZĄĆĘŁŃÓŚŹŻ]")
 _PAST_ENDINGS_RE = re.compile(
     r"(?:ałem|ałam|iłem|iłam|yłem|yłam|ełem|ełam|"
@@ -144,6 +144,15 @@ def _check_broken(
     orth: object = json.loads(raw_orth) if raw_orth else None
     base: object = json.loads(raw_base) if raw_base else None
     ctag: object = json.loads(raw_ctag) if raw_ctag else None
+    if (
+        isinstance(orth, str)
+        and orth
+        and isinstance(base, str)
+        and base
+        and isinstance(ctag, str)
+        and ctag
+    ):
+        return orth, base, ctag, None
     bad: list[str] = []
     if not isinstance(orth, str) or not orth:
         bad.append("orth")
@@ -151,9 +160,7 @@ def _check_broken(
         bad.append("lex.base")
     if not isinstance(ctag, str) or not ctag:
         bad.append("lex.ctag")
-    if bad:
-        return "", "", "", ("ccpl_broken_token", tuple(bad))
-    return str(orth), str(base), str(ctag), None
+    return "", "", "", ("ccpl_broken_token", tuple(bad))
 
 
 def _check_script_and_chars(

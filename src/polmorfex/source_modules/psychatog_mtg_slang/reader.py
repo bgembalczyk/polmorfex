@@ -4,7 +4,9 @@ from typing import TYPE_CHECKING, ClassVar, override
 
 from polmorfex.readers.base.functions import json_values
 from polmorfex.readers.base.reader import Reader
-from polmorfex.readers.texts.functions import wordpress_tokens
+from polmorfex.source_modules.psychatog_mtg_slang.functions import (
+    wordpress_tokens,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

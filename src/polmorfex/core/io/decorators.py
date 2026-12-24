@@ -33,8 +33,11 @@ def atomic_stage[O: StageOptions, R](
     """Publish complete generations through a stage entry point."""
 
     def decorate(build: Callable[[O | None], R]) -> Callable[[O | None], R]:
+        """Wrap the build to publish its result atomically."""
+
         @wraps(build)
         def run(options: O | None = None) -> R:
+            """Run the build inside a locked pending directory."""
             opts = options if options is not None else factory()
             output = opts.output_dir.resolve()
             output.parent.mkdir(parents=True, exist_ok=True)

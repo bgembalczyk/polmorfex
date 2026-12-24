@@ -6,7 +6,7 @@ from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
@@ -65,7 +65,7 @@ def encode_field(name: str, value: object) -> str:
         return json.dumps(value, ensure_ascii=False) if value else ""
     if name in NESTED:
         return render_json(value)
-    return escape(str(value))
+    return escape(value if isinstance(value, str) else repr(value))
 
 
 def encode(entry: Entry, source: str) -> tuple[str, ...]:
@@ -179,6 +179,15 @@ def export(
     }
 
 
+def _row_count(table: dict[str, object]) -> int:
+    """Return the row count recorded in one exported table summary."""
+    rows = table["rows"]
+    if not isinstance(rows, int):
+        msg = f"Table 'rows' is not an int: {rows!r}"
+        raise TypeError(msg)
+    return rows
+
+
 @atomic_stage(ParsedSourcesOptions)
 def parse_sources(
     options: ParsedSourcesOptions | None = None,
@@ -188,8 +197,13 @@ def parse_sources(
     opts = options if options is not None else ParsedSourcesOptions()
     summary_path = prepare_output_dir(opts.output_dir)
     workers = worker_count(opts.workers)
-    summary = load_yaml(
-        (opts.source_words_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
+    summary = cast(
+        "dict[str, Any]",
+        load_yaml(
+            (opts.source_words_dir / SUMMARY_FILENAME).read_text(
+                encoding="utf-8"
+            )
+        ),
     )
     available = summary["tables"]
     selected = set(available) if opts.source_ids is None else opts.source_ids
@@ -218,8 +232,7 @@ def parse_sources(
         )
     )
     counts = {
-        source: int(str(table["rows"]))
-        for source, table in sorted(tables.items())
+        source: _row_count(table) for source, table in sorted(tables.items())
     }
     write_summary_yaml(
         summary_path,
@@ -237,10 +250,10 @@ def parse_sources(
         public_keys=("stats",),
     )
     return ParsedSourcesResult(
-        summary_path,
-        len(tables),
-        sum(counts.values()),
-        round(time.perf_counter() - t0, 2),
+        summary_path=summary_path,
+        sources=len(tables),
+        records=sum(counts.values()),
+        elapsed_seconds=round(time.perf_counter() - t0, 2),
     )
 
 
@@ -249,7 +262,10 @@ def parsed_table_paths(
 ) -> list[tuple[str, Path]]:
     """Resolve Stage 00c Parquet paths listed in ``SUMMARY.yaml``."""
     summary_path = directory / SUMMARY_FILENAME
-    summary = load_yaml(summary_path.read_text(encoding="utf-8"))
+    summary = cast(
+        "dict[str, Any]",
+        load_yaml(summary_path.read_text(encoding="utf-8")),
+    )
     paths: list[tuple[str, Path]] = []
     for source, table in summary["tables"].items():
         if source_ids is not None and source not in source_ids:

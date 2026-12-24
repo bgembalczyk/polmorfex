@@ -1,11 +1,10 @@
 """Tests for the rows of tokens in the Stage 00b tables."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.constants import (
     TOKEN_INDEX_COLUMN,
     TOKEN_RECORD_COLUMN,
@@ -33,11 +32,12 @@ from tests.test_helpers import (
     error_record,
     export_nkjp,
     extract,
+    load_yaml_mapping,
     sentence,
     token,
+    token_node,
     write_ccpl,
     write_manifest,
-    write_nkjp,
 )
 
 if TYPE_CHECKING:
@@ -194,20 +194,8 @@ def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
             "dataset": "nkjp1m",
         }
     ]
-    sources = tmp_path / "sources"
-    write_manifest(sources / "lexical" / "nkjp1m", ["a.jsonl"], "git")
-    write_nkjp(tmp_path / "raw", sentences)
-    result = export_source_words(
-        SourceWordsOptions(
-            raw_dir=tmp_path / "raw",
-            sources_dir=sources,
-            output_dir=tmp_path / "words",
-            sources=("nkjp1m",),
-        )
-    )
-    directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
-    rows = extract(directory, summary["tables"]["nkjp1m"], tmp_path)
+    directory, table = export_nkjp(tmp_path, sentences)
+    rows = extract(directory, table, tmp_path)
     assert [r["word"] for r in rows] == ['\\"', "\\\\", 'a\\"b\\\\c']
     assert [r["lemmas"] for r in rows] == ['"\\""', '"\\\\"', '"a\\"b\\\\c"']
     assert [r["poses"] for r in rows] == ['"interp"', '"xxx"', '"subst"']
@@ -219,34 +207,17 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
     """Valid CCPL tokens stay active; broken XML tokens defer."""
-
-    def analysed(text: str, base: str, ctag: str) -> dict[str, Any]:
-        return {
-            "tag": "tok",
-            "children": [
-                {"tag": "orth", "text": text},
-                {
-                    "tag": "lex",
-                    "attributes": {"disamb": "1"},
-                    "children": [
-                        {"tag": "base", "text": base},
-                        {"tag": "ctag", "text": ctag},
-                    ],
-                },
-            ],
-        }
-
     records = [
         {
             **ccpl_record(
                 [
-                    analysed("a", "a", "conj"),
+                    token_node("a", "a", "conj"),
                     {"tag": "ns"},
-                    analysed("kot", "kot", "subst:sg:nom:m2"),
+                    token_node("kot", "kot", "subst:sg:nom:m2"),
                 ]
             )
         },
-        {**ccpl_record([analysed("i", "i", "conj")]), "id": "s2"},
+        {**ccpl_record([token_node("i", "i", "conj")]), "id": "s2"},
         {
             "id": "s3",
             "record": json.dumps(
@@ -282,7 +253,9 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
         )
     )
     directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     tables = summary["tables"]["ccpl"]
     scratch = tmp_path / "scratch"
     scratch.mkdir()
@@ -299,7 +272,7 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
 
 
 def test_a_lex_under_the_sentence_is_accepted_and_not_kept() -> None:
-    """Nothing reads the analyses outside of the tokens."""
+    """Nothing reads the analyses outside the tokens."""
     lex = {
         "tag": "lex",
         "attributes": {"disamb": "1"},

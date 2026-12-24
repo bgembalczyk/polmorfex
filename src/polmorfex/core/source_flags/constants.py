@@ -56,12 +56,6 @@ SPECS_BY_ID: SourceRegistry[SourceSpec] = SourceRegistry(
             Capability.DERIVATIONS,
             Capability.RELATIONS,
         ),
-        "korba": SourceSpec.of(
-            "korba",
-            Capability.LEMMAS,
-            Capability.INFLECTIONS,
-            Capability.RELATIONS,
-        ),
     },
 )
 SOURCES = SPECS_BY_ID.values()
@@ -105,7 +99,6 @@ PUBLIC_LICENSES = frozenset(
         "CC-BY-4.0",
         "CC-BY-SA-3.0",
         "CC-BY-SA-4.0",
-        "GPL-3.0-only",
         "LicenseRef-plWordNet",
     }
 )

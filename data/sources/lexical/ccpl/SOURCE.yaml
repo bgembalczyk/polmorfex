@@ -3,7 +3,7 @@ name: Corpus of the Colloquial Polish Language
 language: pl
 iso639_3: pol
 upstream:
-  website: http://hdl.handle.net/11321/637
+  website: https://hdl.handle.net/11321/637
   repository: CLARIN-PL
   published: "2019-04-03"
   imported_at: "2026-12-17"
@@ -18,7 +18,7 @@ citation:
   title: Corpus of the Colloquial Polish Language
   publisher: SentiOne
   year: 2019
-  url: http://hdl.handle.net/11321/637
+  url: https://hdl.handle.net/11321/637
 files:
   - path: CCPL_rev_2.zip
     storage: external

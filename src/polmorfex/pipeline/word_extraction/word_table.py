@@ -48,7 +48,9 @@ class WordTable:
         self, word: str, record: Record, field: str, values: Sequence[str]
     ) -> None:
         """Write a ``word`` of ``record`` with its field and values."""
-        assert self.table is not None  # noqa: S101
+        if self.table is None:
+            msg = f"Word table of {self.source} is not started"
+            raise RuntimeError(msg)
         cells = (
             escape(word),
             escape(record.file),

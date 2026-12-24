@@ -2,9 +2,12 @@
 
 import html
 import json
-import xml.etree.ElementTree as ET
 from typing import TYPE_CHECKING, Any
+from xml.etree.ElementTree import Element, ParseError
 
+from defusedxml import ElementTree as DefusedET
+
+from polmorfex.core.io import json_text
 from polmorfex.source_modules.ccpl.table.constants import (
     AGLT_FIELDS,
     AGLUTINANTS,
@@ -37,11 +40,6 @@ from polmorfex.source_modules.ccpl.table.scan import Scan
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import Row
-
-
-def json_text(value: object) -> str:
-    """Return ``value`` as compact JSON text."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
 def check(*, valid: bool, record: dict[str, Any]) -> None:
@@ -210,7 +208,7 @@ def merge_verbs(
     ]
 
 
-def tree_of(element: ET.Element) -> dict[str, Any]:
+def tree_of(element: Element) -> dict[str, Any]:
     """Return ``element`` as the 00a record of an XML node."""
     node: dict[str, Any] = {"tag": element.tag}
     if element.attrib:
@@ -231,7 +229,8 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
     still not well-formed, or says what the columns would not keep, is
     only known by its ``orth``, if it has one.
     """
-    # Local import: tokens imports check from this module.
+    # Local import breaks the cycle: tokens imports check
+    # from this module at module level.
     from polmorfex.source_modules.ccpl.table.tokens import (  # noqa: PLC0415
         split_token,
     )
@@ -241,9 +240,9 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
         attempts.append(NS_MARK.sub("", body).rstrip() + "</tok>")
     for attempt in attempts:
         try:
-            tree = ET.fromstring(attempt)  # noqa: S314
+            tree = DefusedET.fromstring(attempt)
             return split_token(tree_of(tree)), True
-        except ET.ParseError, ValueError:
+        except ParseError, ValueError:
             continue
     found = ORTH.search(body)
     if found is None:
@@ -316,7 +315,8 @@ def split_record(cells: Row) -> Row:
     ``ns`` lists, for each ``ns`` element, the number (from 0) of the
     token it follows, or -1 if it comes first.
     """
-    # Local import: tokens imports check from this module.
+    # Local import breaks the cycle: tokens imports check
+    # from this module at module level.
     from polmorfex.source_modules.ccpl.table.tokens import (  # noqa: PLC0415
         blank,
         split_token,

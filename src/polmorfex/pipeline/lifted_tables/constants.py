@@ -3,7 +3,6 @@
 from polmorfex.core.constants import (
     OBSERVATORIUM_SEE_ALSO_LABEL,
     OBSERVATORIUM_VARIANT_LABEL,
-    XML_ID,
 )
 
 SEPARATOR = "."
@@ -19,16 +18,6 @@ LABEL_VALUES = ("text", "html")
 ESCAPED_KEY = "escaped_columns"
 
 NKJP_NS = "{http://www.nkjp.pl/ns/1.0}"
-KORBA_ATTRIBUTES = (
-    XML_ID,
-    "corresp",
-    f"{NKJP_NS}nps",
-    f"{NKJP_NS}rejected",
-    f"{NKJP_NS}manual",
-    "n",
-    "type",
-)
-KORBA_CHILDREN = ("tag", "attributes", "text", "tail", "children")
 
 PLWN_DC = "{https://globalwordnet.github.io/schemas/dc/}"
 # The attributes of the elements of plWordNet, as the names of the

@@ -1,12 +1,11 @@
 """Command line interface of ``polmorfex``."""
 
-from polmorfex.cli.functions import build_parser, main
+from polmorfex.cli.app import app
+from polmorfex.cli.functions import main
 from polmorfex.cli.helpers import chosen_sources
-from polmorfex.cli.types import AddParser
 
 __all__ = [
-    "AddParser",
-    "build_parser",
+    "app",
     "chosen_sources",
     "main",
 ]

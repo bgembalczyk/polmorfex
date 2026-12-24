@@ -3,6 +3,7 @@
 import shutil
 from typing import TYPE_CHECKING
 
+from polmorfex.cli import app
 from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.raw_sources import (
@@ -17,6 +18,7 @@ from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.readers import Entry
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from pathlib import Path
 
     from polmorfex.readers.base import Reader
@@ -102,7 +104,7 @@ def write_tsv(path: Path, columns: Sequence[str], rows: Iterable[str]) -> None:
     """Write a header and tab-separated rows."""
     with ExitStack() as stack:
         out = open_tsv(stack, path, columns)
-        out.writelines(f"{row}\n" for row in rows)
+        out.writelines(f"{line}\n" for line in rows)
 
 
 def data_kinds(source_ids: Iterable[str]) -> dict[str, list[str]]:
@@ -126,15 +128,15 @@ def parse_tab_annotated(
         yield form, lemmas, meta
 
 
-def stage_fixture(sources: Path, downloads: Path, root: Path) -> Path:
+def stage_fixture(sources_dir: Path, downloads: Path, root: Path) -> Path:
     """Build normalized input from fixture source files."""
     work = Path(mkdtemp(prefix="stage-fixture-", dir=root))
     ids = frozenset(
-        path.parent.name for path in sources.glob("*/*/SOURCE.yaml")
+        path.parent.name for path in sources_dir.glob("*/*/SOURCE.yaml")
     )
     export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources,
+            sources_dir=sources_dir,
             downloads_dir=downloads,
             output_dir=work / "raw",
             workers=1,
@@ -143,7 +145,7 @@ def stage_fixture(sources: Path, downloads: Path, root: Path) -> Path:
     )
     export_source_words(
         SourceWordsOptions(
-            sources_dir=sources,
+            sources_dir=sources_dir,
             raw_dir=work / "raw",
             output_dir=work / "native",
             workers=1,
@@ -151,7 +153,7 @@ def stage_fixture(sources: Path, downloads: Path, root: Path) -> Path:
     )
     parse_sources(
         ParsedSourcesOptions(
-            sources_dir=sources,
+            sources_dir=sources_dir,
             source_words_dir=work / "native",
             output_dir=work / "parsed",
             workers=1,
@@ -174,11 +176,11 @@ def reader_inputs(
             continue
         if not any(sources_dir.glob(f"*/{reader_cls.source_id}/SOURCE.yaml")):
             continue
-        manifest = find_manifest(sources_dir, reader_cls.source_id)
+        manifest_path = find_manifest(sources_dir, reader_cls.source_id)
         inputs.extend(
             (reader_cls.source_id, reader)
             for reader in reader_cls.from_manifest(
-                manifest, downloads_dir, workers
+                manifest_path, downloads_dir, workers
             )
         )
     return inputs
@@ -199,8 +201,8 @@ def token(text: str) -> dict[str, Any]:
 
 def ccpl_record(children: list[dict[str, Any]]) -> dict[str, str]:
     """Return a Stage 00a CCPL row of a sentence with ``children``."""
-    record = {"tag": "chunk", "attributes": {"id": "s1"}, "children": children}
-    return {"id": "s1", "record": json.dumps(record), "dataset": "ccpl"}
+    chunk = {"tag": "chunk", "attributes": {"id": "s1"}, "children": children}
+    return {"id": "s1", "record": json.dumps(chunk), "dataset": "ccpl"}
 
 
 def sentence(children: list[dict[str, Any]]) -> dict[str, str]:
@@ -210,11 +212,11 @@ def sentence(children: list[dict[str, Any]]) -> dict[str, str]:
 
 def error_record() -> dict[str, str]:
     """Return a Stage 00a CCPL row of a document that did not parse."""
-    record = {
+    payload = {
         "parse_error": "mismatched tag",
         "raw_xml": "<tok><orth>a</orth></tok>",
     }
-    return {"id": "", "record": json.dumps(record), "dataset": "ccpl"}
+    return {"id": "", "record": json.dumps(payload), "dataset": "ccpl"}
 
 
 def write_nkjp(root: Path, sentences: list[dict[str, Any]]) -> None:
@@ -222,7 +224,7 @@ def write_nkjp(root: Path, sentences: list[dict[str, Any]]) -> None:
     path = root / "nkjp1m" / "nkjp1m" / "records.jsonl"
     path.parent.mkdir(parents=True)
     path.write_text(
-        "".join(json.dumps(row) + "\n" for row in sentences),
+        "".join(json.dumps(item) + "\n" for item in sentences),
         encoding="utf-8",
     )
     columns = [*NKJP_COLUMNS, "split", "dataset"]
@@ -255,7 +257,7 @@ def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
     path = root / "ccpl" / name / "records.jsonl"
     path.parent.mkdir(parents=True)
     path.write_text(
-        "".join(json.dumps(row) + "\n" for row in records), encoding="utf-8"
+        "".join(json.dumps(item) + "\n" for item in records), encoding="utf-8"
     )
     columns = [
         "member",
@@ -307,10 +309,10 @@ def assert_relations_contract(rel_dir: Path, known_sources: set[str]) -> None:
     """Check the Stage 03 relation tables contract."""
     relations_rows = read_tsv(rel_dir / "relations.tsv")
     assert relations_rows
-    for row in relations_rows:
-        assert set(row["sources"].split(",")) <= known_sources
-        if row["relation"] in SYMMETRIC:
-            assert row["word"] <= row["other"]
+    for rel_row in relations_rows:
+        assert set(rel_row["sources"].split(",")) <= known_sources
+        if rel_row["relation"] in SYMMETRIC:
+            assert rel_row["word"] <= rel_row["other"]
     assert read_tsv(rel_dir / "derivations.tsv")
 
 
@@ -323,13 +325,18 @@ def assert_morph_and_public_contract(
     """Check the morph and public-source contracts."""
     morph_dir = stages_dir / MORPH_INVENTORY_DIRNAME
     manual_rows = read_tsv(morph_dir / "manual_segmentations.tsv")
-    assert manual_words_00c <= {row["word"].lower() for row in manual_rows}
+    assert manual_words_00c <= {
+        word_row["word"].lower() for word_row in manual_rows
+    }
 
     word_morphs = read_tsv(morph_dir / "word_morphs.tsv")
     assert word_morphs
-    for row in word_morphs:
-        assert row["morphs"].replace(MORPH_SEPARATOR, "") == row["word"]
-    summary_04 = load_yaml(
+    for morph_row in word_morphs:
+        assert (
+            morph_row["morphs"].replace(MORPH_SEPARATOR, "")
+            == morph_row["word"]
+        )
+    summary_04 = load_yaml_mapping(
         (morph_dir / "SUMMARY.yaml").read_text(encoding="utf-8")
     )
     assert summary_04["integrity"].get("surface_differs_from_word") is None
@@ -353,15 +360,15 @@ RELATIONS = "inflections.tsv"
 def integrity(opts: MorphInventoryOptions) -> dict[str, dict[str, object]]:
     """Build Stage 04 and return the integrity part of its summary."""
     result = build_morph_inventory(opts)
-    summary = load_yaml(result.summary_path.read_text("utf-8"))
+    summary = load_yaml_mapping(result.summary_path.read_text("utf-8"))
     found: dict[str, dict[str, object]] = summary["integrity"]
     return found
 
 
-def edit(path: Path, change: object) -> None:
+def edit(path: Path, change: Callable[[list[str]], list[str]]) -> None:
     """Rewrite the rows of ``path`` (not its header) by ``change``."""
     lines = path.read_text("utf-8").splitlines()
-    body = change(lines[1:])  # type: ignore[operator]
+    body = change(lines[1:])
     path.write_text("\n".join([lines[0], *body]) + "\n", encoding="utf-8")
 
 
@@ -391,10 +398,6 @@ def sources_write_manifest(
         encoding="utf-8",
     )
     return manifest_path
-
-
-REPO_ROOT = Path(__file__).resolve().parent.parent
-SOURCES_DIR = REPO_ROOT / "data" / "sources"
 
 
 DC = "{https://globalwordnet.github.io/schemas/dc/}"
@@ -463,29 +466,6 @@ def unisegments_cells(feats: str) -> dict[str, str]:
     }
 
 
-KORBA_RECORD = (
-    '{"tag":"seg","attributes":{"{http://www.w3.org/XML/1998/namespace}id"'
-    ':"x","corresp":"t#a"},"text":"\\n","tail":"\\n","children":'
-    '[{"tag":"w","text":"kot","tail":"\\n"},{"tag":"w","attributes":'
-    '{"a":"b"}}]}'
-)
-
-
-def korba_cells(
-    member: str, layer: str, record: str = KORBA_RECORD
-) -> dict[str, str]:
-    """Return the cells of a Stage 00a KORBA row."""
-    return {
-        "member": member,
-        "layer": layer,
-        "node_path": "0/1",
-        "tag": "seg",
-        "id": "x",
-        "record": record,
-        "dataset": "korba",
-    }
-
-
 def kaikki_cells() -> dict[str, str]:
     """Return the cells of a Stage 00a row of the English Wiktionary."""
     forms = [
@@ -539,14 +519,14 @@ FULL_TOKEN = {
 
 
 def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
-    """Run Stage 00b over several files of 8tags."""
-    sources = tmp_path / "sources"
-    write_manifest(sources / "texts" / "8tags", list(files), "git")
+    """Run Stage 00b over several files of demo."""
+    sources_dir = tmp_path / "sources"
+    write_manifest(sources_dir / "texts" / "demo", list(files), "git")
     write_files(tmp_path / "raw", files)
     result = export_source_words(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
-            sources_dir=sources,
+            sources_dir=sources_dir,
             output_dir=tmp_path / "words",
         )
     )
@@ -554,13 +534,13 @@ def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
 
 
 def write_files(root: Path, files: dict[str, list[str]]) -> None:
-    """Write a Stage 00a export of 8tags with several files."""
+    """Write a Stage 00a export of demo with several files."""
     tables = {}
     for name, columns in files.items():
-        path = root / "8tags" / name / "records.jsonl"
+        path = root / "demo" / name / "records.jsonl"
         path.parent.mkdir(parents=True)
-        row = {column: f"{name}-{column}" for column in columns}
-        path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        cells = {column: f"{name}-{column}" for column in columns}
+        path.write_text(json.dumps(cells) + "\n", encoding="utf-8")
         tables[name] = {
             "records": {
                 "path": path.relative_to(root).as_posix(),
@@ -569,39 +549,39 @@ def write_files(root: Path, files: dict[str, list[str]]) -> None:
             }
         }
     (root / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"8tags": tables}}), encoding="utf-8"
+        dump_yaml({"tables": {"demo": tables}}), encoding="utf-8"
     )
 
 
 def export(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
     """Run Stage 00b over ``rows`` and return its output directory."""
-    sources = tmp_path / "sources"
-    write_manifest(sources / "texts" / "8tags", ["train.jsonl"], "git")
+    sources_dir = tmp_path / "sources"
+    write_manifest(sources_dir / "texts" / "demo", ["train.jsonl"], "git")
     raw = tmp_path / "raw"
     write_raw(raw, rows)
     result = export_source_words(
         SourceWordsOptions(
             raw_dir=raw,
-            sources_dir=sources,
+            sources_dir=sources_dir,
             output_dir=tmp_path / "words",
-            sources=("8tags",),
+            sources=("demo",),
         )
     )
     return result.summary_path.parent
 
 
 def write_raw(root: Path, rows: list[dict[str, Any]]) -> None:
-    """Write a Stage 00a export of the 8tags source."""
-    path = root / "8tags" / "records.jsonl"
+    """Write a Stage 00a export of the demo source."""
+    path = root / "demo" / "records.jsonl"
     path.parent.mkdir(parents=True)
     path.write_text(
-        "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8"
+        "".join(json.dumps(item) + "\n" for item in rows), encoding="utf-8"
     )
     (root / "SUMMARY.yaml").write_text(
         dump_yaml(
             {
                 "tables": {
-                    "8tags": {
+                    "demo": {
                         "train.jsonl": {
                             "records": {
                                 "path": path.relative_to(root).as_posix(),
@@ -624,11 +604,11 @@ def run_to_relations(
     tmp_path: Path, source_ids: frozenset[str]
 ) -> tuple[Path, dict[str, int]]:
     """Run the fixture pipeline up to Stage 02 for ``source_ids``."""
-    sources, downloads = create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads = create_fixture_sources(tmp_path / "data")
     stages = tmp_path / "stages"
     run_pipeline(
         PipelineOptions(
-            sources_dir=sources,
+            sources_dir=sources_dir,
             downloads_dir=downloads,
             stages_dir=stages,
             workers=1,
@@ -637,7 +617,7 @@ def run_to_relations(
         )
     )
     directory = stages / WORD_RELATIONS_DIRNAME
-    summary = load_yaml(
+    summary = load_yaml_mapping(
         (directory / "SUMMARY.yaml").read_text(encoding="utf-8")
     )
     rows = {
@@ -693,7 +673,7 @@ def write_raw_jsonl(
     table_path.parent.mkdir(parents=True, exist_ok=True)
     table_path.write_text(
         "".join(
-            json.dumps(record, ensure_ascii=False) + "\n" for record in records
+            json.dumps(item, ensure_ascii=False) + "\n" for item in records
         ),
         encoding="utf-8",
     )
@@ -744,9 +724,9 @@ def sample_words_sentence(*tokens: tuple[str, str, str]) -> dict[str, object]:
 
 def options(tmp_path: Path) -> PipelineOptions:
     """Create a tiny, two-source managed pipeline."""
-    sources, downloads = create_fixture_sources(tmp_path / "data")
+    sources_dir, downloads = create_fixture_sources(tmp_path / "data")
     return PipelineOptions(
-        sources_dir=sources,
+        sources_dir=sources_dir,
         downloads_dir=downloads,
         stages_dir=tmp_path / "stages",
         workers=1,
@@ -755,15 +735,17 @@ def options(tmp_path: Path) -> PipelineOptions:
     )
 
 
+def load_yaml_mapping(text: str | bytes) -> dict[str, Any]:
+    """Parse YAML ``text`` as a plain mapping for fixture assertions."""
+    return cast("dict[str, Any]", load_yaml(text))
+
+
 def manifest(opts: PipelineOptions, name: str) -> dict[str, Any]:
     """Read the execution manifest of a completed stage."""
-    return cast(
-        "dict[str, Any]",
-        load_yaml(
-            (opts.stages_dir / name / RUN_MANIFEST_FILENAME).read_text(
-                encoding="utf-8"
-            )
-        ),
+    return load_yaml_mapping(
+        (opts.stages_dir / name / RUN_MANIFEST_FILENAME).read_text(
+            encoding="utf-8"
+        )
     )
 
 
@@ -784,19 +766,19 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def write_reference_source(tmp_path: Path) -> Path:
     """Write a source with one data file and the reference files."""
-    sources = tmp_path / "sources"
-    sgjp = sources / "lexical" / "sgjp"
+    sources_dir = tmp_path / "sources"
+    sgjp = sources_dir / "lexical" / "sgjp"
     names = ["dict.tsv", "LICENSE.txt", "upstream-readme.txt", "paper.pdf"]
     write_manifest(sgjp, names, "git")
     for name in names:
         (sgjp / name).write_text("kot\tkot\tsubst\n", encoding="utf-8")
-    return sources
+    return sources_dir
 
 
 def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
     """Export a tiny plWordNet file and return its output directory."""
-    sources = tmp_path / "sources"
-    wordnet = sources / "lexical" / "plwordnet"
+    sources_dir = tmp_path / "sources"
+    wordnet = sources_dir / "lexical" / "plwordnet"
     write_manifest(wordnet, ["wn.xml.gz"], "git")
     xml = (
         '<LexicalResource><Lexicon id="plwn" label="L" license="x">'
@@ -807,7 +789,7 @@ def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
         handle.write(xml)
     result = export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources, output_dir=tmp_path / "raw", workers=1
+            sources_dir=sources_dir, output_dir=tmp_path / "raw", workers=1
         )
     )
     return result.summary_path.parent / "plwordnet"
@@ -820,7 +802,7 @@ CANARY_CUT = f"{CANARY_BASE}+ek"
 
 def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
     """Run the pipeline on a word whose cut only WFN knows."""
-    sources, downloads = create_fixture_sources(root / "data")
+    sources_dir, downloads = create_fixture_sources(root / "data")
     sgjp = downloads / "lexical" / "sgjp" / "sgjp-20261115.tab"
     sgjp.write_text(
         sgjp.read_text(encoding="utf-8")
@@ -837,7 +819,7 @@ def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
             f"4\t{CANARY_WORD}\t{CANARY_WORD}\t\t3\n",
         )
     useg = (
-        sources
+        sources_dir
         / "lexical"
         / "unisegments_metamorphosis"
         / "pol-Metamorphosis.useg"
@@ -856,7 +838,7 @@ def run_with_closed_link(root: Path, *, manual: bool = False) -> Path:
     stages = root / "stages"
     run_pipeline(
         PipelineOptions(
-            sources_dir=sources,
+            sources_dir=sources_dir,
             downloads_dir=downloads,
             stages_dir=stages,
             workers=1,
@@ -869,12 +851,12 @@ def heuristic_of(path: Path) -> str:
     """Return the heuristic cell of the canary row of a manual table."""
     lines = path.read_text("utf-8").splitlines()
     header = lines[0].split("\t")
-    (row,) = (
+    (canary_row,) = (
         dict(zip(header, line.split("\t"), strict=True))
         for line in lines[1:]
         if line.startswith(f"{CANARY_WORD}\t")
     )
-    return row["heuristic"]
+    return canary_row["heuristic"]
 
 
 # (word, parent node) in node order; the node id is the list index.
@@ -989,68 +971,68 @@ def setup_fixture_stages(tmp_path: Path) -> MorphInventoryOptions:
     write_test_tsv(
         s1 / "lemmas.tsv",
         "lemma\tin_morphynet\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tin_korba\tsource_count",
+        "in_nkjp1m\tsource_count",
         [
-            "abak\t0\t0\t1\t1\t0\t0\t2",
-            "abaka\t0\t0\t1\t1\t0\t0\t2",
-            "aczkolwiek\t0\t0\t1\t1\t1\t0\t3",
-            "anarchokapitalizm\t1\t0\t1\t1\t0\t0\t3",
-            "antybiga\t1\t0\t0\t0\t0\t0\t1",
-            "bez\t0\t0\t1\t1\t1\t0\t3",
-            "bezdomny\t1\t0\t1\t1\t1\t0\t4",
-            "bezczynność\t1\t0\t1\t1\t1\t0\t4",
-            "domowy\t1\t0\t1\t1\t1\t0\t4",
-            "nie\t0\t0\t1\t1\t1\t0\t3",
-            "o\t0\t0\t1\t1\t1\t0\t3",
-            "słownik\t1\t0\t1\t1\t1\t0\t4",
-            "szybki\t0\t0\t1\t1\t1\t0\t3",
-            "szybko\t0\t0\t1\t1\t1\t0\t3",
+            "abak\t0\t0\t1\t1\t0\t2",
+            "abaka\t0\t0\t1\t1\t0\t2",
+            "aczkolwiek\t0\t0\t1\t1\t1\t3",
+            "anarchokapitalizm\t1\t0\t1\t1\t0\t3",
+            "antybiga\t1\t0\t0\t0\t0\t1",
+            "bez\t0\t0\t1\t1\t1\t3",
+            "bezdomny\t1\t0\t1\t1\t1\t4",
+            "bezczynność\t1\t0\t1\t1\t1\t4",
+            "domowy\t1\t0\t1\t1\t1\t4",
+            "nie\t0\t0\t1\t1\t1\t3",
+            "o\t0\t0\t1\t1\t1\t3",
+            "słownik\t1\t0\t1\t1\t1\t4",
+            "szybki\t0\t0\t1\t1\t1\t3",
+            "szybko\t0\t0\t1\t1\t1\t3",
         ],
     )
     write_test_tsv(
         s2 / "inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
+        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
         [
-            "abak\tabaka\t0\t1\t1\t0\t0\t2\t0\tsubst:pl:gen:f",
-            "abs-em\tabs\t0\t1\t1\t1\t0\t3\t3\tsubst:sg:inst:m3",
+            "abak\tabaka\t0\t1\t1\t0\t2\t0\tsubst:pl:gen:f",
+            "abs-em\tabs\t0\t1\t1\t1\t3\t3\tsubst:sg:inst:m3",
             (
-                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t0\t2\t0\t"
+                "anarchokapitalizmu\tanarchokapitalizm\t0\t1\t1\t0\t2\t0\t"
                 "subst:sg:gen:m3"
             ),
-            "bezczynności\tbezczynność\t0\t1\t1\t1\t0\t3\t7\tsubst:sg:gen:f",
-            "czytałabym\tczytać\t0\t1\t1\t1\t0\t3\t42\tcond:sg:f:imperf:pri",
-            "domowego\tdomowy\t0\t1\t1\t1\t0\t3\t12\tadj:sg:gen:m1:pos",
-            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t0\t3\t2\tadj:sg:gen:m1:pos",
-            "słownikami\tsłownik\t0\t1\t1\t1\t0\t3\t5\tsubst:pl:inst:m3",
+            "bezczynności\tbezczynność\t0\t1\t1\t1\t3\t7\tsubst:sg:gen:f",
+            "czytałabym\tczytać\t0\t1\t1\t1\t3\t42\tcond:sg:f:imperf:pri",
+            "domowego\tdomowy\t0\t1\t1\t1\t3\t12\tadj:sg:gen:m1:pos",
+            "niebezdomnego\tbezdomny\t0\t1\t1\t1\t3\t2\tadj:sg:gen:m1:pos",
+            "słownikami\tsłownik\t0\t1\t1\t1\t3\t5\tsubst:pl:inst:m3",
         ],
     )
     write_test_tsv(
         s2 / "proper_name_inflections.tsv",
         "word\tbase_lemma\tin_metamorphosis\tin_sgjp\tin_polimorf\t"
-        "in_nkjp1m\tin_korba\tsource_count\tnkjp1m_freq\ttags",
+        "in_nkjp1m\tsource_count\tnkjp1m_freq\ttags",
         [
-            "warszawy\twarszawa\t0\t1\t1\t1\t0\t3\t19\tsubst:sg:gen:f",
+            "warszawy\twarszawa\t0\t1\t1\t1\t3\t19\tsubst:sg:gen:f",
         ],
     )
     write_test_tsv(
         s2 / "identity_forms.tsv",
-        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\tin_korba\t"
+        "word\tin_metamorphosis\tin_sgjp\tin_polimorf\tin_nkjp1m\t"
         "source_count\tpos\tnkjp1m_freq\ttags",
         [
-            "abak\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "abaka\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:f",
-            "abs\t0\t1\t1\t1\t0\t3\tN\t1\tsubst:sg:nom:m3",
-            "aczkolwiek\t0\t1\t1\t1\t0\t3\t\t9\tconj",
-            "anarchokapitalizm\t0\t1\t1\t0\t0\t2\tN\t0\tsubst:sg:nom:m3",
-            "bezczynność\t0\t1\t1\t1\t0\t3\tN\t4\tsubst:sg:nom:f",
-            "bezdomny\t0\t1\t1\t1\t0\t3\tJ\t6\tadj:sg:nom:m1:pos",
-            "czytać\t0\t1\t1\t1\t0\t3\tV\t11\tinf:imperf",
-            "domowy\t0\t1\t1\t1\t0\t3\tJ\t8\tadj:sg:nom:m1:pos",
-            "niebezdomnie\t0\t1\t1\t0\t0\t2\tR\t0\tadv:pos",
-            "słownik\t0\t1\t1\t1\t0\t3\tN\t10\tsubst:sg:nom:m3",
-            "szybko\t0\t1\t1\t1\t0\t3\tR\t25\tadv:pos",
-            "warszawa\t0\t1\t1\t1\t0\t3\tproper\t30\tsubst:sg:nom:f",
+            "abak\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "abaka\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:f",
+            "abs\t0\t1\t1\t1\t3\tN\t1\tsubst:sg:nom:m3",
+            "aczkolwiek\t0\t1\t1\t1\t3\t\t9\tconj",
+            "anarchokapitalizm\t0\t1\t1\t0\t2\tN\t0\tsubst:sg:nom:m3",
+            "bezczynność\t0\t1\t1\t1\t3\tN\t4\tsubst:sg:nom:f",
+            "bezdomny\t0\t1\t1\t1\t3\tJ\t6\tadj:sg:nom:m1:pos",
+            "czytać\t0\t1\t1\t1\t3\tV\t11\tinf:imperf",
+            "domowy\t0\t1\t1\t1\t3\tJ\t8\tadj:sg:nom:m1:pos",
+            "niebezdomnie\t0\t1\t1\t0\t2\tR\t0\tadv:pos",
+            "słownik\t0\t1\t1\t1\t3\tN\t10\tsubst:sg:nom:m3",
+            "szybko\t0\t1\t1\t1\t3\tR\t25\tadv:pos",
+            "warszawa\t0\t1\t1\t1\t3\tproper\t30\tsubst:sg:nom:f",
         ],
     )
     write_test_tsv(
@@ -1235,42 +1217,7 @@ def read_rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
-FILE = "korba_xml.zip"
-LAYERS = ("ann_morphosyntax", "ann_segmentation", "text")
-
-
-def row(document: str, layer: str, number: int) -> dict[str, Any]:
-    """Return a Stage 00a KORBA row of a ``document``."""
-    return {
-        "member": f"TEI/{document}/{layer}.xml",
-        "layer": f"{layer}.xml",
-        "node_path": "0/1",
-        "tag": "seg",
-        "id": f"{layer}-{number}",
-        "record": {"tag": "seg", "attributes": {}},
-        "dataset": "korba",
-    }
-
-
-ROWS = [
-    row("a", "ann_morphosyntax", 1),
-    row("a", "ann_morphosyntax", 2),
-    row("a", "ann_segmentation", 1),
-    row("a", "text", 1),
-    row("b", "ann_morphosyntax", 3),
-]
-
-
 THREE = 3
-
-
-def segmentation_read_table(path: Path) -> dict[tuple[str, str], list[str]]:
-    """Read a table keyed by its first two columns."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {
-        (cols[0], cols[1]): cols[2:]
-        for cols in (line.split("\t") for line in lines[1:])
-    }
 
 
 def read_single_table(path: Path) -> dict[str, list[str]]:
@@ -1307,7 +1254,7 @@ def digest(path: Path) -> str:
     """Return the SHA-256 of ``path``, ignoring absolute paths."""
     data = path.read_bytes()
     if path.name == "SUMMARY.yaml":
-        summary = load_yaml(data)
+        summary = load_yaml_mapping(data)
         # The only absolute path in any artifact.
         summary.get("upstream_stage", {}).pop("file", None)
         data = json.dumps(summary, ensure_ascii=False).encode()
@@ -1369,6 +1316,18 @@ def sample_after(path: Path, order: list[int]) -> tuple[int, set[str]]:
 USAGE_ERROR = 2
 
 
+def parse_cli(
+    argv: list[str],
+) -> tuple[Callable[..., None], dict[str, Any]]:
+    """Return the handler and the option objects ``argv`` selects.
+
+    Options that ``argv`` leaves out are missing from the mapping, as
+    the handlers then build their defaults themselves.
+    """
+    handler, bound, _ = app.parse_args(argv, exit_on_error=False)
+    return cast("Callable[..., None]", handler), dict(bound.arguments)
+
+
 def tok(form: str, base: str, ctag: str) -> str:
     """Return the XML of an analysed token."""
     return (
@@ -1416,30 +1375,30 @@ def ccpl_merge_sentence(
         children.append(token_node(form, base, ctag))
         if number in joined:
             children.append({"tag": "ns"})
-    record = {
+    sentence = {
         "tag": "sentence",
         "attributes": {"id": "s1"},
         "children": children,
     }
-    return {"id": "s1", "record": json.dumps(record), "dataset": "ccpl"}
+    return {"id": "s1", "record": json.dumps(sentence), "dataset": "ccpl"}
 
 
 def merge(tokens: list[Token], joined: set[int]) -> list[dict[str, Any]]:
     """Return the rows of tokens of the sentence, decoded."""
-    row = split_record(ccpl_merge_sentence(tokens, joined))
-    rows = TOKEN_ROWS.explode(row, 1)
+    sentence_row = split_record(ccpl_merge_sentence(tokens, joined))
+    rows = TOKEN_ROWS.explode(sentence_row, 1)
     return [
         {
             name: json.loads(value) if name in JSON_COLUMNS else value
-            for name, value in token.items()
+            for name, value in token_row.items()
         }
-        for token in rows
+        for token_row in rows
     ]
 
 
 def ccpl_merge_forms(rows: list[dict[str, Any]]) -> list[str]:
     """Return the forms of the rows."""
-    return [row["orth"] for row in rows]
+    return [token_row["orth"] for token_row in rows]
 
 
 UNCHANGED: list[tuple[str, list[Token], set[int]]] = [
@@ -1594,66 +1553,6 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
             encoding="utf-8",
         )
 
-    (downloads_dir / "lexical" / "korba").mkdir(parents=True)
-    with zipfile.ZipFile(
-        downloads_dir / "lexical" / "korba" / "korba_xml.zip", "w"
-    ) as archive:
-        archive.writestr(
-            "TEI/TEI_korba1/Doc1/ann_morphosyntax.xml",
-            '<?xml version="1.0" encoding="UTF-8"?>'
-            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
-            "<TEI><text><body><p><s>"
-            '<seg><fs type="morph">'
-            '<f name="orth"><string>słowa</string></f>'
-            '<f name="interps"><fs type="lex">'
-            '<f name="base"><string>słowo</string></f>'
-            '<f name="ctag"><symbol value="subst"/></f>'
-            '<f name="msd"><symbol xml:id="m1" value="pl:nom:n:ncol"/></f>'
-            "</fs></f>"
-            '<f name="disamb"><fs type="tool_report">'
-            '<f name="choice" fVal="#m1"/>'
-            "</fs></f>"
-            "</fs></seg>"
-            '<seg><fs type="morph">'
-            '<f name="orth"><string>bydź</string></f>'
-            '<f name="interps"><fs type="lex">'
-            '<f name="base"><string>być</string></f>'
-            '<f name="ctag"><symbol value="inf"/></f>'
-            '<f name="msd"><symbol xml:id="m2" value="imperf"/></f>'
-            "</fs></f>"
-            '<f name="disamb"><fs type="tool_report">'
-            '<f name="choice" fVal="#m2"/>'
-            "</fs></f>"
-            "</fs></seg>"
-            '<seg><fs type="morph">'
-            '<f name="orth"><string>pominięte</string></f>'
-            '<f name="interps"><fs type="lex">'
-            '<f name="base"><string>pominąć</string></f>'
-            '<f name="ctag"><symbol value="ppas"/></f>'
-            '<f name="msd"><symbol xml:id="m3" value="sg:nom:n"/></f>'
-            "</fs></f>"
-            "</fs></seg>"
-            "</s></p></body></text></TEI></teiCorpus>",
-        )
-        archive.writestr(
-            "TEI/TEI_korba2/Doc2/ann_morphosyntax.xml",
-            '<?xml version="1.0" encoding="UTF-8"?>'
-            '<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">'
-            "<TEI><text><body><p><s>"
-            '<seg><fs type="morph">'
-            '<f name="orth"><string>azali</string></f>'
-            '<f name="interps"><fs type="lex">'
-            '<f name="base"><string>azali</string></f>'
-            '<f name="ctag"><symbol value="part"/></f>'
-            '<f name="msd"><symbol xml:id="m4" value=""/></f>'
-            "</fs></f>"
-            '<f name="disamb"><fs type="tool_report">'
-            '<f name="choice" fVal="#m4"/>'
-            "</fs></f>"
-            "</fs></seg>"
-            "</s></p></body></text></TEI></teiCorpus>",
-        )
-
     (downloads_dir / "lexical" / "polish_wfn").mkdir(parents=True)
     with zipfile.ZipFile(
         downloads_dir / "lexical" / "polish_wfn" / "polish-wfn-0.5.zip", "w"
@@ -1689,7 +1588,6 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
             [f"nkjp1m_{s}.jsonl.gz" for s in ("train", "dev", "test")],
             "external",
         ),
-        ("korba", ["korba_xml.zip"], "external"),
     ):
         directory = sources_dir / "lexical" / source_id
         write_manifest(directory, names, storage)
@@ -1709,7 +1607,7 @@ def write_manifest(directory: Path, names: list[str], storage: str) -> None:
         }
         for name in names
     ]
-    manifest = {
+    source_manifest = {
         "id": directory.name,
         "name": directory.name,
         "license": {
@@ -1720,7 +1618,7 @@ def write_manifest(directory: Path, names: list[str], storage: str) -> None:
         "files": files,
     }
     (directory / "SOURCE.yaml").write_text(
-        dump_yaml(manifest), encoding="utf-8"
+        dump_yaml(source_manifest), encoding="utf-8"
     )
 
 
@@ -1783,7 +1681,7 @@ def assert_stage02_summary(
     counts: dict[str, int],
 ) -> None:
     """Assert the counts in the Stage 02 summary."""
-    summary = load_yaml(summary_path.read_text(encoding="utf-8"))
+    summary = load_yaml_mapping(summary_path.read_text(encoding="utf-8"))
     assert summary["stage"] == "02_word_relations"
     assert summary["upstream_stage"]["stage"] == "01_words"
     assert summary["tables"]["inflections"]["rows"] == counts["infl"]
@@ -1856,6 +1754,7 @@ def keys_of_entries(raw: str) -> dict[str, set[str]]:
     WORKER_STATE["allowed"] = frozenset({"zzz"})
 
     def reader() -> Iterator[RichRecord]:
+        """Yield one record for the raw form under test."""
         yield raw, ["zzz"], 0, ""
 
     _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
@@ -1864,12 +1763,14 @@ def keys_of_entries(raw: str) -> dict[str, set[str]]:
         [("zzz", raw, "N", "N", "x", "prefix")],
         frozenset({"zzz", canonical_word(raw)}),
     )
-    morphynet = {word for word, _ in (*derivations, *rejected_derivations)}
+    morphynet_words = {
+        word for word, _ in (*derivations, *rejected_derivations)
+    }
     return {
         "words": words,
         "relations": relation,
         "pairs": pairs,
-        "morphynet": morphynet,
+        "morphynet": morphynet_words,
     }
 
 
@@ -1880,6 +1781,7 @@ def pairs_of(
     WORKER_STATE["allowed"] = frozenset(allowed)
 
     def reader() -> Iterator[RichRecord]:
+        """Yield one record pairing the form with the lemmas."""
         yield "Chciałabym", lemmas, 1, ""
 
     _, kept, _, _, rejected = collect_pairs((SourceFlag.SGJP, reader))
@@ -1903,85 +1805,57 @@ def _build_full_fixture(tmp_path: Path) -> tuple[Path, Path]:
     return sources_dir, stages_dir
 
 
-def export_nkjp(tmp_path: Path) -> tuple[Path, dict[str, Any]]:
-    """Run Stage 00b over two NKJP1M sentences."""
-    sentences = [
-        {
-            "cposes": ["N", "V"],
-            "lemmas": ["kot", "spać"],
-            "nps": [False, True],
-            "poses": ["subst", "fin"],
-            "tags": ["subst:sg:nom:m1", "fin:sg:ter:imperf"],
-            "tokens": ["Kot", "śpi"],
-            "split": "train",
-            "dataset": "nkjp1m",
-        },
-        {
-            "cposes": ["N"],
-            "lemmas": ["pies"],
-            "nps": [False],
-            "poses": ["subst"],
-            "tags": ["subst:sg:nom:m1"],
-            "tokens": ["Pies"],
-            "split": "test",
-            "dataset": "nkjp1m",
-        },
-    ]
-    sources = tmp_path / "sources"
-    write_manifest(sources / "lexical" / "nkjp1m", ["a.jsonl"], "git")
+def export_nkjp(
+    tmp_path: Path,
+    sentences: list[dict[str, Any]] | None = None,
+) -> tuple[Path, dict[str, Any]]:
+    """Run Stage 00b over NKJP1M ``sentences``."""
+    if sentences is None:
+        sentences = [
+            {
+                "cposes": ["N", "V"],
+                "lemmas": ["kot", "spać"],
+                "nps": [False, True],
+                "poses": ["subst", "fin"],
+                "tags": ["subst:sg:nom:m1", "fin:sg:ter:imperf"],
+                "tokens": ["Kot", "śpi"],
+                "split": "train",
+                "dataset": "nkjp1m",
+            },
+            {
+                "cposes": ["N"],
+                "lemmas": ["pies"],
+                "nps": [False],
+                "poses": ["subst"],
+                "tags": ["subst:sg:nom:m1"],
+                "tokens": ["Pies"],
+                "split": "test",
+                "dataset": "nkjp1m",
+            },
+        ]
+    sources_dir = tmp_path / "sources"
+    write_manifest(sources_dir / "lexical" / "nkjp1m", ["a.jsonl"], "git")
     write_nkjp(tmp_path / "raw", sentences)
     result = export_source_words(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
-            sources_dir=sources,
+            sources_dir=sources_dir,
             output_dir=tmp_path / "words",
             sources=("nkjp1m",),
         )
     )
     directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping(
+        (directory / "SUMMARY.yaml").read_text("utf-8")
+    )
     return directory, summary["tables"]["nkjp1m"]
-
-
-def korba_export(
-    tmp_path: Path, rows: list[dict[str, Any]]
-) -> tuple[Path, Any]:
-    """Run Stage 00b over KORBA ``rows``."""
-    raw = tmp_path / "raw"
-    path = raw / "korba" / "records.jsonl"
-    path.parent.mkdir(parents=True)
-    path.write_text(
-        "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
-    )
-    table = {
-        "path": path.relative_to(raw).as_posix(),
-        "columns": list(rows[0]),
-        "json_columns": ["record"],
-    }
-    (raw / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"korba": {FILE: {"records": table}}}}),
-        encoding="utf-8",
-    )
-    sources = tmp_path / "sources"
-    write_manifest(sources / "lexical" / "korba", [FILE], "git")
-    result = export_source_words(
-        SourceWordsOptions(
-            raw_dir=raw,
-            sources_dir=sources,
-            output_dir=tmp_path / "words",
-            sources=("korba",),
-        )
-    )
-    directory = result.summary_path.parent
-    summary = load_yaml((directory / "SUMMARY.yaml").read_text("utf-8"))
-    return directory, summary["tables"]["korba"]
 
 
 def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     """Check that the staged reader gives the same entries."""
     expected = list(reader.read())
-    sources = tmp_path / "staged_sources"
-    directory = sources / "lexical" / reader.source_id
+    sources_dir = tmp_path / "staged_sources"
+    directory = sources_dir / "lexical" / reader.source_id
     directory.mkdir(parents=True)
     files = [path.name for path in reader.paths]
     for path in reader.paths:
@@ -1994,16 +1868,18 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     native = tmp_path / "native"
     export_raw_sources(
         RawSourcesOptions(
-            sources_dir=sources,
+            sources_dir=sources_dir,
             output_dir=raw,
             workers=1,
             source_ids=frozenset({reader.source_id}),
         )
     )
     export_source_words(
-        SourceWordsOptions(sources_dir=sources, raw_dir=raw, output_dir=native)
+        SourceWordsOptions(
+            sources_dir=sources_dir, raw_dir=raw, output_dir=native
+        )
     )
-    summary = load_yaml((native / "SUMMARY.yaml").read_text("utf-8"))
+    summary = load_yaml_mapping((native / "SUMMARY.yaml").read_text("utf-8"))
     extracted = tmp_path / "extracted"
     extracted.mkdir()
     words = extract_words(
@@ -2020,7 +1896,7 @@ def assert_staged(reader: Reader, tmp_path: Path) -> list[Entry]:
     assert [
         entry[:flat] for entry, _ in actual if entry.form or entry.links
     ] == [entry[:flat] for entry in kept]
-    assert all(row["source_table"] for _, row in actual)
+    assert all(meta["source_table"] for _, meta in actual)
     rich = (Entry._field_defaults[name] for name in Entry._fields[flat:])
     tail = tuple(rich)
     return [Entry._make((*entry[:flat], *tail)) for entry in kept]

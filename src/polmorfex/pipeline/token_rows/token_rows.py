@@ -4,12 +4,12 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.constants import (
     TOKEN_INDEX_COLUMN,
     TOKEN_RECORD_COLUMN,
     TOKEN_ROWS_SUMMARY_KEY,
 )
-from polmorfex.pipeline.lifted_tables import json_text
 from polmorfex.pipeline.token_rows.functions import refuse
 
 if TYPE_CHECKING:

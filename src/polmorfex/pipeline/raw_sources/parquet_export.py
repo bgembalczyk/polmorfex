@@ -2,6 +2,8 @@
 
 from typing import TYPE_CHECKING
 
+import pyarrow.parquet as pq
+
 from polmorfex.pipeline.raw_sources.json_export import json_table
 
 if TYPE_CHECKING:
@@ -16,8 +18,6 @@ def export_parquet(tables: Tables, path: Path) -> None:
     The Arrow schema and the file metadata describe the file, not the
     language, so they are not exported.
     """
-    import pyarrow.parquet as pq  # noqa: PLC0415
-
     parquet = pq.ParquetFile(path)
     columns = tuple(parquet.schema_arrow.names)
     json_table(

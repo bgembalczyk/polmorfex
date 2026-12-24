@@ -7,7 +7,7 @@ become columns named ``column.key``. Two kinds of columns are lifted:
 * a list of objects, such as ``forms``: ``[{"form": "kota"}, ...]``.
   Each key gets a column with the list of its values, one for each
   object (``null`` where the object has no such key).
-* an object, such as the KORBA ``record``, which every row has. Each
+* an object, such as a ``record``, which every row has. Each
   key gets a column with its value (an empty cell where the object has
   no such key, so ``{}`` has only empty cells). Such a column of Stage
   00a may hold the JSON as escaped text (``escaped``).
@@ -18,14 +18,14 @@ become columns named ``column.key``. Two kinds of columns are lifted:
   (``null`` where the group lacks it). The features must come in the
   order of the listed keys, so that the string can be put back.
 
-* a list of labelled objects, such as the fields of an entry of the
+* a list of labeled objects, such as the fields of an entry of the
   Observatory dictionary: ``[{"label": "Wymowa", "text": ..., "html":
   ...}]``. Each listed label gets the columns ``column.label.text`` and
   ``column.label.html``, empty where the entry has no such label. The
   order of the objects is not kept, a label occurs once, and a label
   that is not listed is refused.
 
-A key column may be lifted again when its name is listed too (KORBA:
+A key column may be lifted again when its name is listed too (as in:
 ``record`` gives ``record.attributes``, which gives
 ``record.attributes.corresp``). Anything below a listed level stays
 JSON. The order of the keys inside an object is not kept. A key that is
@@ -40,8 +40,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
     FEATURE_SEPARATOR,
     FEATURES_KEY,
     GROUP_SEPARATOR,
-    KORBA_ATTRIBUTES,
-    KORBA_CHILDREN,
     LABEL_VALUES,
     LABELLED_KEY,
     LISTS_KEY,
@@ -52,12 +50,9 @@ from polmorfex.pipeline.lifted_tables.constants import (
     UD_FEATURES,
 )
 from polmorfex.pipeline.lifted_tables.functions import (
-    escape,
-    json_text,
     kept_keys,
     part,
     refuse,
-    unescape,
 )
 from polmorfex.pipeline.lifted_tables.join import (
     join_cells,
@@ -83,8 +78,6 @@ __all__ = [
     "FEATURES_KEY",
     "FEATURE_SEPARATOR",
     "GROUP_SEPARATOR",
-    "KORBA_ATTRIBUTES",
-    "KORBA_CHILDREN",
     "LABELLED_KEY",
     "LABEL_VALUES",
     "LIFTS",
@@ -96,14 +89,12 @@ __all__ = [
     "UD_FEATURES",
     "Lift",
     "check_labelled",
-    "escape",
     "join_cells",
     "join_column",
     "join_features",
     "join_labelled",
     "join_list",
     "join_object",
-    "json_text",
     "kept_keys",
     "lift_of",
     "lifted_columns",
@@ -114,5 +105,4 @@ __all__ = [
     "spread_features",
     "spread_labelled",
     "spread_object",
-    "unescape",
 ]

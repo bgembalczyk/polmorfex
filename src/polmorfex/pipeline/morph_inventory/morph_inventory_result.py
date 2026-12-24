@@ -53,7 +53,7 @@ class MorphInventoryResult:
         """Assemble the stage result from a completed run.
 
         Reads the counters and table sizes from the ``collector``
-        and the multi-role count from the ``written`` tables.
+        and the multirole count from the ``written`` tables.
         """
         return cls(
             word_morphs_path=output_dir / WORD_MORPHS_FILENAME,

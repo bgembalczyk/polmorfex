@@ -10,11 +10,11 @@ from polmorfex.source_modules.plwordnet.constants import (
 )
 
 if TYPE_CHECKING:
-    import xml.etree.ElementTree as ET
     from collections.abc import Iterator
+    from xml.etree.ElementTree import Element
 
 
-def plwn_sense_relation(elem: ET.Element) -> str:
+def plwn_sense_relation(elem: Element) -> str:
     """Map a plWordNet ``<SenseRelation>`` element to a relation."""
     rel_type = elem.attrib.get("relType", "")
     if relation := PLWN_SENSE_RELATIONS.get(rel_type):

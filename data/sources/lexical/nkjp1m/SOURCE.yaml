@@ -4,7 +4,7 @@ language: pl
 iso639_3: pol
 upstream:
   dataset: https://huggingface.co/datasets/ipipan/nkjp1m
-  homepage: http://clip.ipipan.waw.pl/NationalCorpusOfPolish
+  homepage: https://clip.ipipan.waw.pl/NationalCorpusOfPolish
   version: "1.3.2"
   commit: 1152a890467f6698fe8ba8c25dfe4040147811d1
   last_modified: "2026-07-24"
@@ -20,7 +20,7 @@ citation:
     title: Narodowy Korpus Języka Polskiego
     publisher: Wydawnictwo Naukowe PWN
     year: 2012
-    url: http://nkjp.pl/settings/papers/NKJP_ksiazka.pdf
+    url: https://nkjp.pl/settings/papers/NKJP_ksiazka.pdf
   annotation_scheme:
     authors: "Witold Kieraś, Marcin Woliński, Bartłomiej Nitoń"
     title: >-

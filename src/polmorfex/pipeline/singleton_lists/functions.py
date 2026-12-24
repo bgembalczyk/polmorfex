@@ -16,6 +16,7 @@ For every qualifying column:
 import json
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.lifted_tables.constants import (
     LABEL_VALUES,
     SEPARATOR,
@@ -80,11 +81,6 @@ def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
     if cell == "null":
         return cell
     return json_text(f"{cell}{spec['suffix']}")
-
-
-def json_text(value: object) -> str:
-    """Return ``value`` as compact JSON text."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
 def singleton_columns_for(
@@ -591,7 +587,7 @@ def filter_unwrapped_objects(
 def unwrapped_labelled_for(
     source: str, unwrapped: Sequence[str]
 ) -> dict[str, tuple[str, ...]]:
-    """Return configured labelled-group lifts among ``unwrapped``."""
+    """Return configured labeled-group lifts among ``unwrapped``."""
     configured = UNWRAPPED_LABELLED.get(source, {})
     if not configured or not unwrapped:
         return {}
@@ -655,7 +651,7 @@ def _spread_labelled_group(
     labels: Sequence[str],
     out: dict[str, str],
 ) -> None:
-    """Spread one unwrapped labelled triple into ``out``."""
+    """Spread one unwrapped labeled triple into ``out``."""
     allowed = set(labels)
     for label in labels:
         for value in LABEL_VALUES:
@@ -698,7 +694,7 @@ def spread_unwrapped_labelled(
 def join_unwrapped_labelled(
     cells: Mapping[str, str], labelled: Mapping[str, Sequence[str]]
 ) -> dict[str, str]:
-    """Rebuild unwrapped labelled triples from per-label columns."""
+    """Rebuild unwrapped labeled triples from per-label columns."""
     if not labelled:
         return dict(cells)
     updated = dict(cells)

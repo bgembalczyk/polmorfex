@@ -15,7 +15,7 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import read_tsv_batches_arrow
+from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
@@ -28,7 +28,6 @@ from polmorfex.pipeline.sense_id import (
     key_read_columns,
     key_values_from_batch,
 )
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -125,12 +124,14 @@ def derived_head_rule_for(
 def predict_head_args2(
     pos: str,
     tags: Sequence[str],
-    defaults: Mapping[str, str] = POS_HEAD_ARGS2_DEFAULTS,
-    overrides: Mapping[
-        str, Sequence[tuple[Sequence[str], str]]
-    ] = HEAD_ARGS2_OVERRIDES,
+    defaults: Mapping[str, str] | None = None,
+    overrides: Mapping[str, Sequence[tuple[Sequence[str], str]]] | None = None,
 ) -> str:
     """Predict ``head_templates.args.2`` from ``(pos, senses.tags)``."""
+    if defaults is None:
+        defaults = POS_HEAD_ARGS2_DEFAULTS
+    if overrides is None:
+        overrides = HEAD_ARGS2_OVERRIDES
     for required, value in overrides.get(pos, ()):
         if set(required).issubset(tags):
             return value
@@ -140,11 +141,13 @@ def predict_head_args2(
 def derive_head_name_and_arg1(
     args2: str,
     tags: Sequence[str],
-    participles: Mapping[str, str] = PARTICIPLE_ARG1_MAP,
+    participles: Mapping[str, str] | None = None,
 ) -> tuple[str, str]:
     """Derive ``(head_templates.name, head_templates.args.1)``."""
     if args2:
         return "head", "pl"
+    if participles is None:
+        participles = PARTICIPLE_ARG1_MAP
     matches = [participles[tag] for tag in tags if tag in participles]
     if len(matches) != 1:
         msg = (
@@ -250,10 +253,7 @@ class HeadTemplateRestorer:
             ]
             for batch in read_tsv_batches_arrow(exc_path, cols):
                 keys = key_values_from_batch(batch, self._key_column, key_meta)
-                vals = cast(
-                    "list[str]",
-                    batch.column("head_templates.args.2").to_pylist(),
-                )
+                vals = str_column(batch, "head_templates.args.2")
                 self._exceptions.update(zip(keys, vals, strict=True))
 
     @property

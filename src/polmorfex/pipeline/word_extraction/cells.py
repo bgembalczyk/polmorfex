@@ -5,11 +5,6 @@ import json
 from polmorfex.core.io import unescape
 
 
-def json_text(value: object) -> str:
-    """Return ``value`` as compact JSON text."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-
-
 def cell_value(raw: str, *, json_cell: bool) -> str:
     """Return the text of a raw cell, decoding JSON when needed."""
     if not raw:

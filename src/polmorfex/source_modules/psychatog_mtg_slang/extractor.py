@@ -6,8 +6,10 @@ import re
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import escape, unescape
-from polmorfex.pipeline.word_extraction.constants import TOKEN
-from polmorfex.readers.texts import wordpress_tokens
+from polmorfex.source_modules._families.token_corpora.constants import TOKEN
+from polmorfex.source_modules.psychatog_mtg_slang.functions import (
+    wordpress_tokens,
+)
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
