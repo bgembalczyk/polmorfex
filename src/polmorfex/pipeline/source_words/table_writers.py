@@ -86,6 +86,14 @@ from polmorfex.pipeline.inflected_cleanup import (
     extract_inflected_head_templates,
     extract_lemma_head_args2,
 )
+from polmorfex.pipeline.item_deferral import (
+    DEFERRED_ITEMS_KEY,
+    ITEM_DEFERRAL_SPECS,
+    ITEMS_COLUMNS,
+    ITEMS_TABLE,
+    DeferredItem,
+    split_broken_items,
+)
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVE_COLUMNS,
     ALTERNATIVES_KEY,
@@ -281,6 +289,9 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.types import Row
+
+
+_ITEM_TABLE_COLUMNS = {**PL_DEFERRED_COLUMNS, ITEMS_TABLE: ITEMS_COLUMNS}
 
 
 def open_writer(
@@ -1187,6 +1198,12 @@ class TableWriters:
             active_part, processed, part_cols_set
         )
         processed = self._clean_uw(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
+        processed = self._defer_listed_items(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -2178,11 +2195,29 @@ class TableWriters:
             )
         return row
 
+    def _defer_listed_items(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Move the broken values listed for the source aside."""
+        record_row, row = record
+        if (spec := ITEM_DEFERRAL_SPECS.get(self.source)) is None:
+            return row
+        row, items = split_broken_items(row, spec)
+        if items:
+            self._write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
+        return row
+
     def _write_pl_deferred(
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        payload: tuple[int, list[PlDeferred]],
+        payload: tuple[int, Sequence[PlDeferred | DeferredItem]],
         sampling: tuple[bool, str],
     ) -> None:
         """Stream broken items to their deferred TSVs."""
@@ -2198,7 +2233,7 @@ class TableWriters:
                     / active_target.relative_to(self.root).with_name(fname)
                 )
                 self.pl_deferred[key] = open_writer(
-                    stack, target, list(PL_DEFERRED_COLUMNS[item.table])
+                    stack, target, list(_ITEM_TABLE_COLUMNS[item.table])
                 )
             self._write_row(
                 self.pl_deferred[key], item.to_cells(record_row), sampling
@@ -2209,18 +2244,24 @@ class TableWriters:
     def _apply_pl_deferred_metadata(
         self, summary: dict[str, Any], part: str
     ) -> None:
-        """Attach metadata of the deferred Kaikki PL item tables."""
+        """Attach metadata of the tables of deferred items."""
         entries: dict[str, Any] = {}
         for (owner, table), writer in sorted(self.pl_deferred.items()):
             if owner != part:
                 continue
             entry = writer.summary(self.root)
-            entry["columns"] = list(PL_DEFERRED_COLUMNS[table])
-            entry["json_columns"] = list(PL_DEFERRED_COLUMNS[table][1:-2])
+            columns = list(_ITEM_TABLE_COLUMNS[table])
+            entry["columns"] = columns
+            # Only the Kaikki PL items hold JSON values.
+            entry["json_columns"] = (
+                [] if table == ITEMS_TABLE else columns[1:-2]
+            )
             entry["reasons"] = dict(
                 sorted(self.pl_deferred_reasons[owner, table].items())
             )
             entries[table] = entry
+        if items := entries.pop(ITEMS_TABLE, None):
+            summary[DEFERRED_ITEMS_KEY] = items
         if entries:
             summary[PL_DEFERRED_KEY] = entries
 
