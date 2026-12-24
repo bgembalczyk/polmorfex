@@ -313,6 +313,7 @@ def _list_uw_entries() -> list[tuple[int, str]]:
     ]
 
     def fetch_page(page: int) -> list[dict[str, Any]]:
+        """Fetch one page of entries from the WP API."""
         response, _ = fetch_json(UW_API_URL.format(page=page))
         if not isinstance(response, list):
             error = f"Unexpected non-list response on OJ UW API page {page}"

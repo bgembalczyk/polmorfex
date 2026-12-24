@@ -22,6 +22,7 @@ def plain_as_rich(
     """Wrap a plain ``Parser`` to emit empty metadata and tag fields."""
 
     def parse(lines_iter: Iterable[str]) -> Iterator[RichRecord]:
+        """Yield rich records with empty metadata fields."""
         for form, lemmas in parser(lines_iter):
             yield form, lemmas, int(InflectionMeta.NONE), ""
 

@@ -37,6 +37,7 @@ class Reshape:
         """Return the reshape of a source in ``LIFTS``."""
 
         def lift(table: dict[str, Any]) -> lifted_tables.Lift:
+            """Return the lift definition of the source's table."""
             return lifted_tables.lift_of(source, table["path"])
 
         return cls(

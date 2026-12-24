@@ -121,6 +121,7 @@ def write_summary_yaml(
     samples: dict[str, object] = {}
 
     def collect(value: object) -> None:
+        """Collect sample entries from the summary recursively."""
         if isinstance(value, dict):
             for key, child in value.items():
                 if key == "sample_file" and isinstance(child, dict):

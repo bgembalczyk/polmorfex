@@ -92,6 +92,7 @@ def decoder_for(kind: object) -> Callable[[object], object]:
         item_decoder = decoder_for(get_args(base)[0])
 
         def decode_tuple(value: object) -> object:
+            """Rebuild a tuple value, decoding each of its elements."""
             if value is None:
                 return none_value
             if not value:
@@ -110,6 +111,7 @@ def decoder_for(kind: object) -> Callable[[object], object]:
         )
 
         def decode_record(value: object) -> object:
+            """Rebuild a record value, decoding each of its fields."""
             if value is None:
                 return none_value
             data = cast("dict[str, object]", value)
@@ -124,6 +126,7 @@ def decoder_for(kind: object) -> Callable[[object], object]:
         return decode_record
 
     def decode_scalar(value: object) -> object:
+        """Return the value, mapping ``None`` to its empty form."""
         return none_value if value is None else value
 
     return decode_scalar

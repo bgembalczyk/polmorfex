@@ -154,6 +154,7 @@ class SampledTsvWriter(SampledLineWriter):
         key: str | None = None,
     ) -> None:
         def public_line() -> str | None:
+            """Build the public sample row from the callable values."""
             public = public_values()
             return "\t".join(public) + "\n" if public is not None else None
 
