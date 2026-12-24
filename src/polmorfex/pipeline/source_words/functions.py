@@ -40,6 +40,10 @@ from polmorfex.pipeline.form_headers import (
 from polmorfex.pipeline.inflected_cleanup import (
     derived_head_rules_for,
 )
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    UW_SOURCE,
+    uw_index,
+)
 from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
@@ -446,6 +450,11 @@ def export_table(
         dict_writers={},
         dict_ids={},
         mapped_values={},
+        uw_index=(
+            uw_index(record.cells for record in raw.records_in(table, files))
+            if source == UW_SOURCE
+            else None
+        ),
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)

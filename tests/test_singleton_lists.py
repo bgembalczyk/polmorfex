@@ -1,7 +1,7 @@
 """Tests for Stage 00b singleton-list unwrapping and deferral."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
@@ -145,6 +145,20 @@ def us_rec(form: str, feats: str) -> dict[str, Any]:
         "annotation_json": payload,
         "dataset": "unisegments_metamorphosis",
     }
+
+
+def _without_html[T](value: T) -> T:
+    """Return UW values as 00b reads them back, without the HTML."""
+    if isinstance(value, dict):
+        kept = {
+            key: _without_html(item)
+            for key, item in value.items()
+            if key != "html"
+        }
+        return cast("T", kept)
+    if isinstance(value, list):
+        return cast("T", [_without_html(item) for item in value])
+    return value
 
 
 def test_list_column_stats_strict_one_percent_threshold() -> None:
@@ -630,7 +644,13 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
     }
     uw_record = {
         "headword": "kot",
-        "fields": [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}],
+        "fields": [
+            {
+                "label": "Informacja słowotwórcza",
+                "text": "x",
+                "html": "<p>x</p>",
+            }
+        ],
         "senses": [
             {
                 "fields": [
@@ -682,7 +702,10 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         )
         assert len(read_back) == 1
         for col in jcols:
-            assert json.loads(read_back[0].cells[col]) == rec[col]
+            expected = rec[col]
+            if src == "obserwatorium_uw":
+                expected = _without_html(expected)
+            assert json.loads(read_back[0].cells[col]) == expected
 
 
 def test_cell_has_non_null_and_sparse_hits() -> None:
@@ -3438,7 +3461,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
                 {
                     "label": "Odsyłacze",
                     "text": "zob. kotek",
-                    "html": "<a>k</a>",
+                    "html": "zob. <a>kotek</a>",
                 }
             ],
             "senses": [
@@ -3543,13 +3566,18 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
     )
     assert len(read_back) == TWO
     assert json.loads(read_back[0].cells["senses"]) == []
-    assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
+    definition, examples = _without_html(records[1]["senses"][0]["fields"])
+    assert json.loads(read_back[1].cells["senses"]) == [
+        {"fields": [definition, {**examples, "text": ["Mam kota."]}]}
+    ]
+    (reference,) = json.loads(read_back[1].cells["fields"])
+    assert [item["target"] for item in reference["text"]] == ["kotek"]
 
 
-def test_stage00b_uw_splits_html_into_companion_table(
+def test_stage00b_uw_leaves_the_html_in_stage00a(
     tmp_path: Path,
 ) -> None:
-    """Move UW ``.html`` columns into ``html_fields.tsv`` losslessly."""
+    """Keep no UW ``.html`` column or table; references stay."""
     sources = tmp_path / "sources"
     write_manifest(sources, "obserwatorium_uw")
     records: list[dict[str, Any]] = [
@@ -3609,51 +3637,17 @@ def test_stage00b_uw_splits_html_into_companion_table(
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
     assert not any(c.endswith(".html") for c in table["columns"])
-    assert "fields.Odsyłacze.text" in table["columns"]
+    assert "fields.Odsyłacze.text" not in table["columns"]
     assert "senses.fields.Definicja.text" in table["columns"]
 
-    html_meta = table[COMPANION_TABLES_KEY]["html_fields"]
-    assert html_meta["path"] == "obserwatorium_uw/html_fields.tsv"
-    expected_html_rows = 3
-    assert html_meta["rows"] == expected_html_rows
-    assert html_meta["key_column"] == "record_row"
-    assert html_meta["long_field_column"] == "field"
-    assert html_meta["long_format_column"] == "html"
-    assert "fields.Odsyłacze.html" in html_meta["value_columns"]
-    assert "senses.fields.Definicja.html" in html_meta["value_columns"]
-
-    html_lines = (
-        (out / "obserwatorium_uw" / "html_fields.tsv")
-        .read_text("utf-8")
-        .splitlines()
+    assert COMPANION_TABLES_KEY not in table
+    directory = out / "obserwatorium_uw"
+    assert not list(directory.glob("*html_fields*"))
+    references = (directory / "references.tsv").read_text("utf-8")
+    assert '"szkło"' in references
+    assert not any(
+        "<" in path.read_text("utf-8") for path in directory.glob("*.tsv")
     )
-    html_hdr = html_lines[0].split("\t")
-    assert html_hdr == ["record_row", "field", "html"]
-    html_rows = [
-        dict(zip(html_hdr, ln.split("\t"), strict=True))
-        for ln in html_lines[1:]
-    ]
-    assert [(r["record_row"], r["field"]) for r in html_rows] == [
-        ("1", "fields.Odsyłacze.html"),
-        ("1", "senses.fields.Definicja.html"),
-        ("2", "fields.Informacja o pochodzeniu jednostki.html"),
-    ]
-    assert "/h/szklo" in html_rows[0]["html"]
-    assert "<em>pierwsze</em>" in html_rows[1]["html"]
-    assert "/h/ekran" in html_rows[2]["html"]
-
-    # Stage 00c stream-joins HTML back onto both homograph records.
-    read_back = list(
-        RawSource(
-            out,
-            "obserwatorium_uw",
-            summary["tables"]["obserwatorium_uw"],
-        ).records("records")
-    )
-    assert len(read_back) == TWO
-    for rec, expected in zip(read_back, records, strict=True):
-        assert json.loads(rec.cells["fields"]) == expected["fields"]
-        assert json.loads(rec.cells["senses"]) == expected["senses"]
 
 
 def test_stage00b_uw_normalizes_tags_label_dictionary(
@@ -3836,9 +3830,15 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
     assert tables["redirects"]["rows"] == 1
     assert tables["redirects"]["columns"] == [
         "headword",
-        "fields.Odsyłacze.text",
-        "fields.Informacje dodatkowe.text",
+        "homonym",
+        "target",
+        "target_homonym",
+        "target_sense",
+        "label",
+        "note",
         "tags.label",
+        "registered_year",
+        "developed_year",
     ]
     raw = RawSource(
         out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
@@ -3853,12 +3853,13 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
     assert json.loads(rec_back[1].cells["senses"])[0]["fields"][0] == {
         "label": "Definicja",
         "text": "znaczenie",
-        "html": "<p>znaczenie\nkoniec</p>",
     }
+    target = dict.fromkeys(("target_homonym", "target_sense", "label"), "")
+    target = {"target": "cel", **target}
     assert json.loads(red_back[0].cells["fields"]) == [
-        {"label": "Odsyłacze", "text": "zob. cel", "html": "<p>zob.\ncel</p>"}
+        {"label": "Odsyłacze", "text": [target]}
     ]
-    assert json.loads(red_back[0].cells["senses"]) == []
+    assert "senses" not in red_back[0].cells
     assert json.loads(red_back[0].cells["tags"]) == [
         {"label": "Odsyłacz"},
         {"label": "Rzeczownik"},

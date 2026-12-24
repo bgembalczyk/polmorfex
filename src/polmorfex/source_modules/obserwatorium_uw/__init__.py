@@ -7,9 +7,7 @@ from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.form_cleanup import (
-    COMPANION_TABLES,
     DICTIONARY_COLUMNS,
-    CompanionTableSpec,
     DictionaryColumnSpec,
 )
 from polmorfex.pipeline.lifted_tables.constants import (
@@ -21,6 +19,8 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
+from polmorfex.pipeline.obserwatorium_uw_cleanup import HOMONYM
+from polmorfex.pipeline.sense_id import EXTRA_SPLIT_IDS, SplitIdSpec
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     DEDUPLICATE_ROWS,
@@ -61,25 +61,6 @@ DICTIONARY_COLUMNS.register(
             element_wise=True,
             sort_element_ids=True,
             share_with_splits=True,
-        ),
-    ),
-)
-
-COMPANION_TABLES.register(
-    "obserwatorium_uw",
-    (
-        CompanionTableSpec(
-            table_name="html_fields",
-            column_suffix=".html",
-            long_field_column="field",
-            long_format_column="html",
-        ),
-        CompanionTableSpec(
-            table_name="redirects_html_fields",
-            column_suffix=".html",
-            table_part="redirects",
-            long_field_column="field",
-            long_format_column="html",
         ),
     ),
 )
@@ -226,6 +207,21 @@ LOCAL_FETCHERS.register(
     {
         "entries.jsonl": LocalFetcher(
             build=fetch_obserwatorium_uw, ratchet=True
+        ),
+    },
+)
+
+EXTRA_SPLIT_IDS.register(
+    "obserwatorium_uw",
+    {
+        "headword": SplitIdSpec(
+            all_parts=("headword", "homonym"),
+            stored_parts=("headword", "homonym"),
+            constants={},
+            derived={},
+            separator=" ",
+            pattern=HOMONYM,
+            optional_parts=("homonym",),
         ),
     },
 )

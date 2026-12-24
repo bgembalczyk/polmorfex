@@ -1,7 +1,7 @@
 """Writers and summary helpers of the ``source_words`` stage."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
@@ -128,6 +128,17 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    UW_JSON_COLUMNS,
+    UW_KEY,
+    UW_REDIRECTS_PART,
+    UW_TABLE_COLUMNS,
+    UwIndex,
+    uw_columns,
+    uw_metadata,
+    uw_record_row,
+    uw_redirect_row,
+)
 from polmorfex.pipeline.pl_cleanup import (
     PL_DEFERRED_COLUMNS,
     PL_DEFERRED_KEY,
@@ -411,14 +422,7 @@ def companion_summary(
     splits = split_ids or {}
     if writer is not None:
         entry = writer.summary(root)
-        if spec.long_field_column and spec.long_format_column:
-            raw_cols = [
-                spec.key_column,
-                spec.long_field_column,
-                spec.long_format_column,
-            ]
-            raw_json = [spec.long_format_column]
-        elif spec.long_format_column:
+        if spec.long_format_column:
             raw_cols = [spec.key_column, spec.long_format_column]
             raw_json = [
                 *(
@@ -449,8 +453,6 @@ def companion_summary(
             entry[SPLIT_ID_COLUMNS_KEY] = comp_split
     entry["key_column"] = spec.key_column
     entry["value_columns"] = list(value_columns)
-    if spec.long_field_column:
-        entry["long_field_column"] = spec.long_field_column
     if spec.long_format_column:
         entry["long_format_column"] = spec.long_format_column
     if spec.default_value:
@@ -626,6 +628,10 @@ class TableWriters:
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
+    uw_index: UwIndex | None = None
+    uw_writers: dict[str, dict[str, SampledTsvWriter]] = field(
+        default_factory=dict
+    )
     ccpl_context: CcplTokenContext | None = None
 
     def _deferral_trigger(
@@ -830,6 +836,13 @@ class TableWriters:
 
     def _columns_for(self, part: str) -> list[str]:
         """Return active TSV columns for ``part``."""
+        columns = self._kept_columns_for(part)
+        if self.uw_index is not None:
+            return uw_columns(part, columns)
+        return columns
+
+    def _kept_columns_for(self, part: str) -> list[str]:
+        """Return the columns of ``part`` before the UW cleanup."""
         dropped = self._derived_elsewhere(part)
         if self.forms_source_rule and self._part_has_col(
             part, self.forms_source_rule.source_column
@@ -1148,6 +1161,12 @@ class TableWriters:
         processed = self._apply_text_cleanup(
             active_part, processed, part_cols_set
         )
+        processed = self._clean_uw(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
         if self.dictionary_specs:
             processed = self._encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
@@ -1217,6 +1236,31 @@ class TableWriters:
             )
             values = (str(record_row), *cells)
             self._write_row(writer, values, sampling)
+
+    def _clean_uw(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Resolve UW references and write their long tables."""
+        record_row, row = record
+        if self.uw_index is None:
+            return row
+        if location[0] == UW_REDIRECTS_PART:
+            return uw_redirect_row(row, self.uw_index)
+        cells, tables = uw_record_row(row, self.uw_index)
+        for name, rows in tables.items():
+            writer = self._sidecar_writer(
+                stack,
+                self.uw_writers.setdefault(name, {}),
+                location,
+                (name, UW_TABLE_COLUMNS[name]),
+            )
+            for values in rows:
+                self._write_row(writer, (str(record_row), *values), sampling)
+        return cells
 
     def _write_alternatives(
         self,
@@ -1394,14 +1438,6 @@ class TableWriters:
             ):
                 continue
             wkey = (part, spec.table_name)
-            if spec.long_field_column and spec.long_format_column:
-                self._write_long_field_companion(
-                    stack,
-                    (part, active_target, spec, val_cols),
-                    (record_row, processed),
-                    sampling,
-                )
-                continue
             if spec.long_format_column:
                 val_col = val_cols[0]
                 raw_items = processed.get(val_col, "")
@@ -1429,43 +1465,6 @@ class TableWriters:
             }
             values = expand_row_values(comp_cols, comp_row, self.split_ids)
             self._write_row(writer, values, sampling)
-
-    def _write_long_field_companion(
-        self,
-        stack: ExitStack,
-        config: tuple[str, Path, CompanionTableSpec, tuple[str, ...]],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write non-empty cells as ``(key, field, value)`` rows."""
-        part, active_target, spec, val_cols = config
-        record_row, processed = record
-        wkey = (part, spec.table_name)
-        empty_vals = {"", spec.default_value}
-        row_key = (
-            str(record_row)
-            if spec.key_column in ROW_KEY_COLUMNS
-            else processed.get(spec.key_column, "")
-        )
-        comp_cols = [
-            spec.key_column,
-            spec.long_field_column,
-            spec.long_format_column,
-        ]
-        for col in val_cols:
-            cell = processed.get(col, "")
-            if cell in empty_vals:
-                continue
-            if wkey not in self.companion_writers:
-                target = active_target.with_name(
-                    f"{spec.table_name}{TSV_SUFFIX}"
-                )
-                self.companion_writers[wkey] = open_writer(
-                    stack, target, comp_cols
-                )
-            writer = self.companion_writers[wkey]
-            triple = (row_key, col, cell)
-            self._write_row(writer, triple, sampling)
 
     def _write_deferred(
         self,
@@ -2538,8 +2537,32 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self._apply_paradigm_metadata(summary, part)
+        self._apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary
+
+    def _apply_uw_metadata(self, summary: dict[str, Any], part: str) -> None:
+        """Attach the UW long tables and how to read them back."""
+        if self.uw_index is None:
+            return
+        columns = summary["columns"]
+        summary["json_columns"] = [
+            *summary["json_columns"],
+            *(
+                name
+                for name in columns
+                if name in UW_JSON_COLUMNS
+                and name not in summary["json_columns"]
+            ),
+        ]
+        summary[UW_KEY] = uw_metadata(
+            columns,
+            {
+                name: writers[part].summary(self.root)
+                for name, writers in self.uw_writers.items()
+                if part in writers
+            },
+        )
 
     def _apply_paradigm_metadata(
         self, summary: dict[str, Any], part: str
