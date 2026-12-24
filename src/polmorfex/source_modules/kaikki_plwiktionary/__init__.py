@@ -83,6 +83,12 @@ DICTIONARY_COLUMNS.register(
             dedup_slot_tags=True,
         ),
         DictionaryColumnSpec(
+            column="forms.recipe",
+            table_name="forms_recipes",
+            key_column="recipe_id",
+            value_column="recipe",
+        ),
+        DictionaryColumnSpec(
             column="tags",
             table_name="tags_schemas",
         ),

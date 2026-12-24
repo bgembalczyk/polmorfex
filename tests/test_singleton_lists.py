@@ -40,6 +40,7 @@ from polmorfex.pipeline.lifted_tables.kaikki_keys import (
 from polmorfex.pipeline.pl_cleanup import (
     _QUAL_PREFIX_RE,
     _SAFE_SLASH_RE,
+    PL_DEFERRED_KEY,
     PL_ETYMOLOGY_KEY,
     PL_FORMS_CLEANUP_KEY,
 )
@@ -2956,7 +2957,7 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
             "pos": "noun",
             "pos_title": "rzeczownik",
             "forms": [
-                {"form": "zamku", "sense_index": "1.1", "tags": ["genitive"]},
+                {"form": "zamku", "sense_index": "1.2", "tags": ["genitive"]},
                 {"form": "zamka", "sense_index": "1.2", "tags": ["genitive"]},
             ],
             "senses": [{"glosses": ["budowla"], "sense_index": "1.1"}],
@@ -2992,7 +2993,7 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
         .read_text("utf-8")
         .splitlines()
     )
-    assert exc_lines[1:] == ["2\t", '3\t["1.1","1.2"]']
+    assert exc_lines[1:] == ["2\t", '3\t"1.2"']
 
     read_back = list(
         RawSource(
@@ -3030,7 +3031,7 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
                 {
                     "form": "będę czytać",
                     "tags": ["singular", "future"],
-                    "sense_index": "1.2",
+                    "sense_index": "1.1, 1.2",
                 },
                 {
                     "form": "czytam",
@@ -3099,13 +3100,15 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
     )
     assert json.loads(read_back[0].cells["forms"]) == [
         records[0]["forms"][0],
-        records[0]["forms"][2],
+        # A list of ranges covering the row sense is not restored.
+        {**records[0]["forms"][2], "sense_index": "1.1"},
         records[0]["forms"][3],
     ]
+    # Untagged phrases are restored before the other related words.
     assert json.loads(read_back[0].cells["related"]) == [
+        records[0]["related"][3],
         records[0]["related"][0],
         records[0]["related"][2],
-        records[0]["related"][3],
     ]
 
 
@@ -6199,7 +6202,9 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
             "word": "Jan",
             "pos": "name",
             "pos_title": "nazwa własna",
-            "related": [{"word": "pan Jan • święty Jan"}],
+            "related": [
+                {"word": "pan Jan • święty Jan", "sense_index": "1.1"}
+            ],
             "senses": [{"glosses": ["imię męskie"], "sense_index": "1.1"}],
             "dataset": "kaikki_plwiktionary",
         },
@@ -6254,13 +6259,13 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     for col in ("related.word", "related.sense_index", "related.tags"):
         assert col not in pl_tbl["columns"]
     rel_meta = pl_tbl[RELATED_KEY]
-    expected_clean = 7
+    expected_clean = 6
     assert rel_meta["rows"] == expected_clean
     colloc_meta = rel_meta["collocations_file"]
     assert colloc_meta["items"] == TWO
     assert colloc_meta["affected_rows"] == TWO
     assert colloc_meta["columns"] == list(RELATED_COLLOCATIONS_COLUMNS)
-    assert colloc_meta["json_columns"] == ["text"]
+    assert colloc_meta["json_columns"] == ["form"]
     def_meta = colloc_meta["deferred_file"]
     assert def_meta["path"] == (
         "deferred/kaikki_plwiktionary/related_collocations.tsv"
@@ -6273,18 +6278,15 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
         COLLOCATION_TAGS_REASON: 1,
     }
     assert def_meta["by_columns"] == {"sense_index": 1, "tags": 1}
-    assert rel_meta["kept_notes"] == {
-        "zob_prefix": 1,
-        "por_prefix": 0,
-        "self_references": 1,
-    }
+    assert rel_meta["kept_notes"] == {"self_references": 1}
     colloc_lines = (
         (out / "kaikki_plwiktionary" / "related_collocations.tsv")
         .read_text("utf-8")
         .splitlines()
     )
-    assert colloc_lines[0].split("\t") == ["record_row", "text", "sense_index"]
-    assert len(colloc_lines) == 1 + TWO
+    assert colloc_lines[0].split("\t") == ["record_row", "template_id", "form"]
+    # Both headwords share the templates ``pan {}`` and ``święty {}``.
+    assert colloc_lines[1:] == ["1\t1\t", "1\t2\t", "2\t1\t", "2\t2\t"]
     def_lines = (
         (out / "deferred" / "kaikki_plwiktionary" / "related_collocations.tsv")
         .read_text("utf-8")
@@ -6313,7 +6315,6 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
         {"word": "Piotrek", "sense_index": "1.1", "tags": ["noun"]},
         {"word": "Piotrowy", "tags": ["adjective"]},
         {"word": "Piotruś", "sense_index": "1-2", "tags": ["noun"]},
-        {"word": "zob. Piotrusia"},
         {"word": "Piotr"},
     ]
     assert read_back[1].cells["related"] == ""
@@ -6327,7 +6328,8 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
         collocation_deferral(
             RelatedCollocationRow(
                 text="x • y", sense_index="1.1", tags_json='["other"]'
-            )
+            ),
+            "1.1",
         )
 
 
@@ -6406,16 +6408,15 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
     assert "etymology_texts" not in pl_tbl["columns"]
     assert "etymology_links" not in pl_tbl["columns"]
     assert pl_tbl[PL_ETYMOLOGY_KEY]["texts_file"]["rows"] == 1
-    expected_links = 3
-    assert pl_tbl[PL_ETYMOLOGY_KEY]["links_file"]["rows"] == expected_links
+    assert pl_tbl[PL_ETYMOLOGY_KEY]["links_file"]["rows"] == 1
+    deferred = pl_tbl[PL_DEFERRED_KEY]
+    assert deferred["etymology_links"]["reasons"] == {
+        "link_without_language": TWO
+    }
+    assert deferred["forms"]["reasons"] == {"malformed_form": TWO}
     assert pl_tbl[PL_FORMS_CLEANUP_KEY]["citation_stripped"] == 1
     assert pl_tbl[PL_FORMS_CLEANUP_KEY]["newline_split"] == 1
     assert pl_tbl[PL_FORMS_CLEANUP_KEY]["slash_split"] == 1
-    assert pl_tbl[PL_FORMS_CLEANUP_KEY]["kept_notes"] == {
-        "slash_complex": 1,
-        "slash_nospace": 0,
-        "parens": 1,
-    }
     read_back = list(
         RawSource(
             out,
@@ -6426,10 +6427,9 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
     assert json.loads(read_back[0].cells["etymology_texts"]) == [
         "z fr. Algérie"
     ]
-    assert (
-        json.loads(read_back[0].cells["etymology_links"])
-        == records[0]["etymology_links"]
-    )
+    assert json.loads(read_back[0].cells["etymology_links"]) == [
+        records[0]["etymology_links"][0]
+    ]
     assert json.loads(read_back[0].cells["forms"]) == [
         {"form": "hamburgery", "tags": ["nominative"], "sense_index": "1.1"},
         {"form": "Algierii", "tags": ["genitive"], "sense_index": "1.1"},
@@ -6440,16 +6440,6 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
         },
         {"form": "Danii", "tags": ["genitive"], "sense_index": "1.1"},
         {"form": "Danij", "tags": ["genitive", "dated"], "sense_index": "1.1"},
-        {
-            "form": "Bycy / Byki mzw",
-            "tags": ["nominative"],
-            "sense_index": "1.1",
-        },
-        {
-            "form": "(tylko po „ku”) Krzeszowu",
-            "tags": ["dative"],
-            "sense_index": "1.1",
-        },
     ]
 
 
