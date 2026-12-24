@@ -7,13 +7,15 @@ from polmorfex.core.source_flags.constants import (
     SPECS_BY_ID,
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
-from polmorfex.pipeline.normalized_words.adapters import token
 from polmorfex.pipeline.normalized_words.functions import adapt
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import ZIP_EXPORTERS
-from polmorfex.pipeline.word_extraction.native import token_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.registry import READERS_BY_ID
+from polmorfex.source_modules._families.token_corpora.adapter import token
+from polmorfex.source_modules._families.token_corpora.extractor import (
+    token_words,
+)
 from polmorfex.source_modules.ban_pl.raw_export import export_ban_pl_archive
 from polmorfex.source_modules.ban_pl.reader import BanPlReader
 

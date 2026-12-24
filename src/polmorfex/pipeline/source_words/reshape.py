@@ -25,14 +25,12 @@ class Reshape:
     splitter: Callable[[str], Splitter]
     described: Callable[[dict[str, Any]], dict[str, Any]]
     tokens: TokenRows | None = None
-    partition: str | None = None
 
     @classmethod
     def lifted(
         cls,
         source: str,
         tokens: TokenRows | None = None,
-        partition: str | None = None,
     ) -> Reshape:
         """Return the reshape of a source in ``LIFTS``."""
 
@@ -48,7 +46,6 @@ class Reshape:
             lambda path: lifted_tables.splitter(source, path),
             lambda table: lift(table).describe(table["columns"]),
             tokens,
-            partition,
         )
 
     def export_columns(self, table: dict[str, Any]) -> list[str]:

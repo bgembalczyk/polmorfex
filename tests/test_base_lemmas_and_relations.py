@@ -83,7 +83,6 @@ def test_stage03a_collects_only_base_lemmas_of_the_word_list(
         "in_sgjp",
         "in_polimorf",
         "in_nkjp1m",
-        "in_korba",
         "source_count",
     ]
     rows = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
@@ -131,15 +130,13 @@ def test_stage03a_collects_only_base_lemmas_of_the_word_list(
         assert {line.split("\t")[0] for line in removed_lines[1:]} == expected
 
     # Base lemmas MUST be lowercase with merged source flags.
-    assert rows["słowo"][1:] == ["1", "1", "1", "1", "1", "1", "6"]
-    assert rows["słownik"][1:] == ["1", "0", "1", "0", "0", "0", "2"]
-    assert rows["chcieć"][1:] == ["0", "1", "0", "0", "1", "0", "2"]
-    assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "0", "3"]
-    assert rows["domek"][1:] == ["1", "0", "0", "0", "0", "0", "1"]
-    assert rows["ekstra"][1:] == ["0", "0", "0", "1", "0", "0", "1"]
-    assert rows["tylkolemat"][1:] == ["0", "0", "0", "0", "1", "0", "1"]
-    assert rows["azali"][1:] == ["0", "0", "0", "0", "0", "1", "1"]
-    assert "pominąć" not in rows
+    assert rows["słowo"][1:] == ["1", "1", "1", "1", "1", "5"]
+    assert rows["słownik"][1:] == ["1", "0", "1", "0", "0", "2"]
+    assert rows["chcieć"][1:] == ["0", "1", "0", "0", "1", "2"]
+    assert rows["dom"][1:] == ["1", "0", "1", "0", "1", "3"]
+    assert rows["domek"][1:] == ["1", "0", "0", "0", "0", "1"]
+    assert rows["ekstra"][1:] == ["0", "0", "0", "1", "0", "1"]
+    assert rows["tylkolemat"][1:] == ["0", "0", "0", "0", "1", "1"]
 
     # Sample uses stable 2-column format (lemma, sources).
     sample_lines = res_seq.sample_path.read_text(encoding="utf-8").splitlines()
@@ -260,8 +257,7 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "1",
         "1",
         "1",
-        "1",
-        "4",
+        "3",
         "1",
         "subst:pl:nom:n:ncol",
     ]
@@ -270,15 +266,10 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
         "1",
         "0",
         "0",
-        "0",
         "1",
         "0",
         "subst:sg:gen:m3",
     ]
-    archaic_rows = read_pair_table(res_seq.deferred_archaic.path)
-    assert set(archaic_rows) == {("bydź", "być"), ("azali", "azali")}
-    assert ("bydź", "być") not in infl_rows
-    assert "azali" not in ident_rows
     for multi_pair in (
         ("mamy", "mama"),
         ("mamy", "mieć"),
@@ -297,8 +288,8 @@ def test_stage02_splits_inflections_derivations_and_ambiguous(
     ):
         assert absent not in infl_rows
     assert ident_rows == {
-        "dom": ["0", "1", "0", "1", "0", "2", "N", "1", "subst:sg:nom:m3"],
-        "że": ["0", "0", "0", "1", "0", "1", "", "1", "-"],
+        "dom": ["0", "1", "0", "1", "2", "N", "1", "subst:sg:nom:m3"],
+        "że": ["0", "0", "0", "1", "1", "", "1", "-"],
     }
 
     # Pure derivations and ambiguous pairs.
@@ -868,46 +859,4 @@ def test_partition_relations_defers_qualified_conflicts_and_pacta() -> None:
     assert set(part.removed_participle_gerund_shortcuts) == {
         ("absorbująco", "absorbować"),
         ("buczenia", "buczeć"),
-    }
-
-
-def test_partition_relations_defers_all_korba_only_pairs() -> None:
-    """Defer every KORBA-only pair as archaic before partitioning."""
-    sgjp = int(SourceFlag.SGJP)
-    polimorf = int(SourceFlag.POLIMORF)
-    nkjp = int(SourceFlag.NKJP1M)
-    korba = int(SourceFlag.KORBA)
-    morphynet = int(SourceFlag.MORPHYNET)
-    clean_infl = {
-        ("bydź", "być"): korba,
-        ("azali", "azali"): korba,
-        ("domu", "dom"): sgjp | korba,
-        ("domek", "dom"): korba,
-        ("sporny", "lemat_sgjp"): sgjp,
-        ("sporny", "lemat_polimorf"): polimorf | korba,
-        ("sporny", "lemat_nkjp"): nkjp | korba,
-    }
-    raw_deriv = {
-        ("domek", "dom"): (morphynet, {DerivMeta("ek", "suffix", "N", "N")}),
-    }
-
-    part = partition_word_relations(clean_infl, raw_deriv)
-
-    assert part.inflections == {
-        ("domu", "dom"): sgjp | korba,
-        ("sporny", "lemat_sgjp"): sgjp,
-    }
-    assert part.identity_forms == {}
-    assert ("domek", "dom") in part.derivations
-    assert not part.ambiguous
-    assert part.deferred_polimorf_conflicts == {
-        ("sporny", "lemat_polimorf"): polimorf | korba,
-    }
-    assert part.removed_nkjp_conflicts == {
-        ("sporny", "lemat_nkjp"): nkjp | korba,
-    }
-    assert part.deferred_archaic_infl == {
-        ("bydź", "być"): korba,
-        ("azali", "azali"): korba,
-        ("domek", "dom"): korba,
     }

@@ -5,8 +5,6 @@ import re
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.readers.base.constants import NOT_TEXT, TOKEN
-from polmorfex.readers.base.entry import Entry
 from polmorfex.readers.base.inflection_meta import InflectionMeta
 
 if TYPE_CHECKING:
@@ -71,19 +69,3 @@ def json_values(path: Path) -> Iterator[Any]:
         yield value
         while position < len(text) and text[position].isspace():
             position += 1
-
-
-def tokens(text: str) -> Iterator[Entry]:
-    """Split running text into counted words."""
-    for token in TOKEN.findall(NOT_TEXT.sub(" ", text)):
-        # An underscore is left by account names and hashtags.
-        if "_" not in token:
-            yield Entry(token, token=True)
-
-
-def slang_headword(headword: str) -> Iterator[Entry]:
-    """Split a slang headword into single-word entries."""
-    for word in variants(headword, "/"):
-        # ``w/e`` splits into letters; a hyphen starts a suffix.
-        if len(word) > 1 and not word.startswith("-"):
-            yield Entry(word, word, qualifiers="slang")

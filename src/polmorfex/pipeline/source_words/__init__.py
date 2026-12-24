@@ -18,7 +18,6 @@ from polmorfex.pipeline.source_words.functions import (
     export_source,
     export_source_words,
     export_table,
-    partition_name,
     table_rows,
 )
 from polmorfex.pipeline.source_words.registry import (
@@ -45,7 +44,6 @@ __all__ = [
     "export_source_words",
     "export_table",
     "open_writer",
-    "partition_name",
     "reshape_of",
     "table_rows",
 ]

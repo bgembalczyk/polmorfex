@@ -263,10 +263,9 @@ class RelationTablesWriter:
             deferred_dir,
             "archaic_inflections",
             (
-                "Historical KORBA-only pairs and multi-lemma inflectional "
-                "pairs marked exclusively with archaic/obsolete Morfeusz "
-                "qualifiers (daw., przest., arch., niezal.) conflicting "
-                "with a contemporary lemma."
+                "Multi-lemma inflectional pairs marked exclusively with "
+                "archaic/obsolete Morfeusz qualifiers (daw., przest., arch., "
+                "niezal.) conflicting with a contemporary lemma."
             ),
             part.deferred_archaic_infl,
             pair_sampling(

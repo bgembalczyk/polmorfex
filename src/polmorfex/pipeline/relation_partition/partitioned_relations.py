@@ -54,22 +54,17 @@ class PartitionedRelations:
             resolve_source_conflicts,
             split_by_lemma_count,
             split_contemporary_infl,
-            split_korba_archaic,
             split_proper_names,
         )
 
         meta_by_pair = infl_meta if infl_meta is not None else {}
-        korba_split = split_korba_archaic(clean_infl)
-
-        overlap = set(korba_split.contemporary) & set(raw_deriv)
-        infl_split = split_contemporary_infl(
-            korba_split.contemporary, overlap, meta_by_pair
-        )
+        overlap = set(clean_infl) & set(raw_deriv)
+        infl_split = split_contemporary_infl(clean_infl, overlap, meta_by_pair)
         conflicts = resolve_source_conflicts(infl_split.common)
         lemma_split = split_by_lemma_count(conflicts.remaining)
 
         derivation_split = partition_derivations(
-            korba_split.contemporary, raw_deriv, overlap, meta_by_pair
+            clean_infl, raw_deriv, overlap, meta_by_pair
         )
 
         active_links = (
@@ -97,10 +92,7 @@ class PartitionedRelations:
             deferred_morph=derivation_split.deferred_morph,
             deferred_pos=derivation_split.deferred_pos,
             deferred_proper_name_infl=proper_split.deferred,
-            deferred_archaic_infl={
-                **promotion.qualifier.archaic,
-                **korba_split.korba_only,
-            },
+            deferred_archaic_infl=promotion.qualifier.archaic,
             deferred_dialect_infl=promotion.qualifier.dialect,
             deferred_rare_infl=promotion.qualifier.rare,
             deferred_polimorf_conflicts=conflicts.removed_polimorf,

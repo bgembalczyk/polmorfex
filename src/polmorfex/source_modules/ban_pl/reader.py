@@ -5,8 +5,8 @@ import io
 import zipfile
 from typing import TYPE_CHECKING, ClassVar, override
 
-from polmorfex.readers.base.functions import tokens
 from polmorfex.readers.base.reader import Reader
+from polmorfex.source_modules._families.token_corpora.adapter import tokens
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
