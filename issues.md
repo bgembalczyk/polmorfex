@@ -3891,6 +3891,32 @@ Polecenie użytkownika 2026-12-24.
   `uv run pytest -q`, zwłaszcza `source_modules/test_polish_wfn.py`
   i `test_raw_sources.py`.
 
+### REF-390 — `EXAMPLES_HEADING_RE` do `ojikm_slownik`; usunąć `ojikm.py`
+
+Polecenie użytkownika 2026-12-24.
+
+`sources/local_fetchers/ojikm.py` ma dwa wyrażenia.
+`EXAMPLES_HEADING_RE` używa tylko `ojikm_slownik`. `MULTI_SPACE_RE` to
+kopia wyrażenia z `local_fetchers/http.py`, na `master` bez
+użytkowników.
+
+- [ ] Przenieść `EXAMPLES_HEADING_RE` do
+  `source_modules/ojikm_slownik/constants.py` (z `__all__`, REF-298)
+  i poprawić import w `fetcher.py`. Wyrażenie bez zmian.
+- [ ] Na branchu `source/ojikm_korpus` zmienić w
+  `source_modules/ojikm_korpus/fetcher.py` import `MULTI_SPACE_RE` na
+  `polmorfex.sources.local_fetchers.http`. Commit na branchu, bez pushu.
+  Inne branche `source/*` mają kopie tego pakietu, ale nie są branchami
+  tego źródła — nie zmieniać.
+- [ ] Usunąć `sources/local_fetchers/ojikm.py` na `master`.
+- Powiązane: REF-388 (ten sam `constants.py`), REF-385 (podobne
+  porządkowanie branchy), SRC-22.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`; `grep -rn "local_fetchers.ojikm" src tests` nic
+  nie zwraca. Próbny merge `source/ojikm_korpus` do kopii `master`:
+  pakiet źródła ma się importować.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
