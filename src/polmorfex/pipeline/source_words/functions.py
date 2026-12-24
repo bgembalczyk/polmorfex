@@ -419,6 +419,8 @@ def export_table(
         pl_ety_rows={},
         pl_ety_link_writers={},
         pl_ety_link_rows={},
+        pl_deferred={},
+        pl_deferred_reasons={},
         text_cleanup_stats={},
         seen_rows={},
         dropped_dup_rows={},

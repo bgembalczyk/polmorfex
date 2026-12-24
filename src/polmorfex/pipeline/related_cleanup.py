@@ -9,6 +9,8 @@ from polmorfex.core.source_registry import (
     SourceSet,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.pl_cleanup import PlDeferred
+from polmorfex.pipeline.sense_coverage import decode_sense
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
@@ -52,6 +54,29 @@ COLLOCATION_TAGS_REASON = "collocation_tags"
 DEFERRED_COLLOCATION_TAG = '["no-singulative"]'
 RELATED_EQUAL_SENSE_MARKER = "="
 COLLOCATION_BULLET = "•"
+ELLIPSIS_REASON = "ellipsis"
+TRUNCATED_REASON = "truncated"
+CROSS_REFERENCE_REASON = "cross_reference"
+CITATION_REASON = "citation"
+_CROSS_REFERENCES = ("zob.", "por.", "zobacz też", "zobacz słowa")
+
+
+def related_defer_reason(word: str) -> str:
+    """Return why a related word is broken, or an empty string."""
+    if "…" in word or word == "...":
+        return ELLIPSIS_REASON
+    if (
+        word.count("(") != word.count(")")
+        or (word[:1] == "(" and word[1:2].isdigit())
+        or word.startswith((",", "/"))
+        or word.endswith((",", "/", "=", " +"))
+    ):
+        return TRUNCATED_REASON
+    if word.startswith(_CROSS_REFERENCES):
+        return CROSS_REFERENCE_REASON
+    if "^(" in word:
+        return CITATION_REASON
+    return ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,26 +153,24 @@ def collocation_deferral(
 class RelatedNotes:
     """Counters for retained edge-case references in ``related``."""
 
-    zob_prefix: int = 0
-    por_prefix: int = 0
     self_references: int = 0
 
 
-def _decode_sense_index(cell: str) -> str:
-    """Decode ``senses.sense_index`` cell to a plain string."""
-    if not cell or cell == "null":
-        return ""
-    value = json.loads(cell)
-    return value if isinstance(value, str) else ""
+@dataclass(slots=True)
+class RelatedSplit:
+    """The parts into which the ``related.*`` cells of a row split."""
+
+    related: list[RelatedRow]
+    collocations: list[RelatedCollocationRow]
+    deferred: list[PlDeferred]
+    notes: RelatedNotes
 
 
-def extract_related_rows(
-    row: Mapping[str, str],
-) -> tuple[list[RelatedRow], list[RelatedCollocationRow], RelatedNotes]:
-    """Split ``related.*`` into clean and collocation rows."""
+def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
+    """Split ``related.*`` into clean, collocation and broken rows."""
     words_raw = row.get("related.word", "")
     if not words_raw:
-        return [], [], RelatedNotes()
+        return RelatedSplit([], [], [], RelatedNotes())
     words = cast("list[object]", json.loads(words_raw))
     si_raw = row.get("related.sense_index", "")
     tags_raw = row.get("related.tags", "")
@@ -164,13 +187,14 @@ def extract_related_rows(
     if not (len(words) == len(sense_indices) == len(tags_list)):
         msg = "Unsynchronized list lengths in related.*"
         raise ValueError(msg)
-    row_sense = _decode_sense_index(row.get("senses.sense_index", ""))
+    row_sense = decode_sense(row.get("senses.sense_index", ""))
     headword_raw = row.get("word", "")
     headword_val = json.loads(headword_raw) if headword_raw else None
     headword = headword_val if isinstance(headword_val, str) else ""
 
     related: list[RelatedRow] = []
     collocations: list[RelatedCollocationRow] = []
+    deferred: list[PlDeferred] = []
     notes = RelatedNotes()
     for word_val, si_val, tag_val in zip(
         words, sense_indices, tags_list, strict=True
@@ -187,10 +211,16 @@ def extract_related_rows(
                 )
             )
             continue
-        if word.startswith("zob. "):
-            notes.zob_prefix += 1
-        elif word.startswith("por. "):
-            notes.por_prefix += 1
+        if reason := related_defer_reason(word):
+            deferred.append(
+                PlDeferred(
+                    "related",
+                    (word, si_val, tag_val),
+                    reason,
+                    "related.word",
+                )
+            )
+            continue
         if headword and word == headword:
             notes.self_references += 1
         if si_val is None:
@@ -206,7 +236,7 @@ def extract_related_rows(
                 sense_index_code=si_code,
             )
         )
-    return related, collocations, notes
+    return RelatedSplit(related, collocations, deferred, notes)
 
 
 def _iter_related_groups(

@@ -107,6 +107,8 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
 from polmorfex.pipeline.pl_cleanup import (
+    PL_DEFERRED_COLUMNS,
+    PL_DEFERRED_KEY,
     PL_ETYMOLOGY_COLUMNS,
     PL_ETYMOLOGY_JSON_COLUMNS,
     PL_ETYMOLOGY_KEY,
@@ -115,9 +117,13 @@ from polmorfex.pipeline.pl_cleanup import (
     PL_ETYMOLOGY_LINK_EQUAL_MARKER,
     PL_ETYMOLOGY_LINK_JSON_COLUMNS,
     PL_FORMS_CLEANUP_KEY,
+    PlDeferred,
     PlFormCleanupStats,
     clean_pl_forms_row,
     encode_pl_etymology_links,
+    split_malformed_forms,
+    split_malformed_gloss,
+    split_pl_links,
 )
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRY_COLUMNS,
@@ -569,6 +575,8 @@ class TableWriters:
     pl_ety_rows: dict[str, int]
     pl_ety_link_writers: dict[str, SampledTsvWriter]
     pl_ety_link_rows: dict[str, int]
+    pl_deferred: dict[tuple[str, str], SampledTsvWriter]
+    pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
     text_cleanup_stats: dict[str, TextCleanupStats]
     seen_rows: dict[str, set[tuple[str, ...]]]
     dropped_dup_rows: dict[str, int]
@@ -994,6 +1002,12 @@ class TableWriters:
             processed = self._deduplicate_lists(
                 active_part, processed, part_cols_set
             )
+        processed = self._defer_pl_items(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
         if self.uniform_lists:
             processed = collapse_uniform_row(processed, self.uniform_lists)
         if self.forms_source_rule and self._part_has_col(
@@ -1705,13 +1719,16 @@ class TableWriters:
             return
         part, active_target = location
         record_row, row = record
-        related, collocations, notes = extract_related_rows(row)
+        split = extract_related_rows(row)
+        if split.deferred:
+            self._write_pl_deferred(
+                stack, location, (record_row, split.deferred), sampling
+            )
+        related, collocations = split.related, split.collocations
         if not related and not collocations:
             return
         acc = self.related_notes.setdefault(part, RelatedNotes())
-        acc.zob_prefix += notes.zob_prefix
-        acc.por_prefix += notes.por_prefix
-        acc.self_references += notes.self_references
+        acc.self_references += split.notes.self_references
         if related:
             rel_writer = self._sidecar_writer(
                 stack,
@@ -1843,6 +1860,75 @@ class TableWriters:
         updated, stats = clean_pl_forms_row(row)
         self.pl_form_stats.setdefault(part, PlFormCleanupStats()).merge(stats)
         return updated
+
+    def _defer_pl_items(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Move broken Kaikki PL forms, glosses and links aside."""
+        record_row, row = record
+        if not self.clean_pl_forms:
+            return row
+        row, forms = split_malformed_forms(row)
+        row, glosses = split_malformed_gloss(row)
+        links: list[PlDeferred] = []
+        if self.clean_pl_etymology:
+            cell, links = split_pl_links(row.get("etymology_links", ""))
+            row = {**row, "etymology_links": cell}
+        if items := [*forms, *glosses, *links]:
+            self._write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
+        return row
+
+    def _write_pl_deferred(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, list[PlDeferred]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Stream broken items to their deferred TSVs."""
+        part, active_target = location
+        record_row, items = payload
+        for item in items:
+            key = (part, item.table)
+            if key not in self.pl_deferred:
+                fname = self._sidecar_name(part, f"{item.table}{TSV_SUFFIX}")
+                target = (
+                    self.root
+                    / DEFERRED_DIRNAME
+                    / active_target.relative_to(self.root).with_name(fname)
+                )
+                self.pl_deferred[key] = open_writer(
+                    stack, target, list(PL_DEFERRED_COLUMNS[item.table])
+                )
+            self._write_row(
+                self.pl_deferred[key], item.to_cells(record_row), sampling
+            )
+            reasons = self.pl_deferred_reasons.setdefault(key, {})
+            reasons[item.reason] = reasons.get(item.reason, 0) + 1
+
+    def _apply_pl_deferred_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach metadata of the deferred Kaikki PL item tables."""
+        entries: dict[str, Any] = {}
+        for (owner, table), writer in sorted(self.pl_deferred.items()):
+            if owner != part:
+                continue
+            entry = writer.summary(self.root)
+            entry["columns"] = list(PL_DEFERRED_COLUMNS[table])
+            entry["json_columns"] = list(PL_DEFERRED_COLUMNS[table][1:-2])
+            entry["reasons"] = dict(
+                sorted(self.pl_deferred_reasons[owner, table].items())
+            )
+            entries[table] = entry
+        if entries:
+            summary[PL_DEFERRED_KEY] = entries
 
     def _write_pl_etymology(
         self,
@@ -2148,6 +2234,7 @@ class TableWriters:
         self._apply_etymology_links_metadata(summary, part)
         self._apply_related_metadata(summary, part)
         self._apply_pl_etymology_metadata(summary, part)
+        self._apply_pl_deferred_metadata(summary, part)
         if self.form_header_rule and (
             part in self.form_headers
             or self.form_headers_standard.get(part, 0) > 0
@@ -2417,11 +2504,7 @@ class TableWriters:
                 colloc_entry["deferred_file"] = def_entry
             entry["collocations_file"] = colloc_entry
         if notes := self.related_notes.get(part):
-            entry["kept_notes"] = {
-                "zob_prefix": notes.zob_prefix,
-                "por_prefix": notes.por_prefix,
-                "self_references": notes.self_references,
-            }
+            entry["kept_notes"] = {"self_references": notes.self_references}
         summary[RELATED_KEY] = entry
 
     def _apply_etymology_links_metadata(
