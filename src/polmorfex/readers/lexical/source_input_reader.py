@@ -7,7 +7,6 @@ from polmorfex.readers.base import Parser, Reader, declared_files
 from polmorfex.readers.lexical.source_input import (
     SourceInput,
     split_input,
-    split_zip_members,
 )
 
 if TYPE_CHECKING:
@@ -48,11 +47,7 @@ class SourceInputReader(Reader):
         parser = cls.input_parser()
         slices: list[SourceInput] = []
         for path in declared_files(manifest, downloads_dir, cls.file_suffix):
-            if cls.file_suffix == ".zip":
-                slices += split_zip_members(
-                    cls.source_flag, parser, path, chunks
-                )
-            elif chunks:
+            if chunks:
                 slices += split_input(cls.source_flag, parser, path, chunks)
             else:
                 slices.append(SourceInput(cls.source_flag, parser, path))

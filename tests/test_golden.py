@@ -46,7 +46,8 @@ if TYPE_CHECKING:
 )
 def test_stage_outputs_match_golden_hashes(
     workers: int,
-    compressed: bool | None,  # noqa: FBT001
+    *,
+    compressed: bool | None,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

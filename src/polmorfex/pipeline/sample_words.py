@@ -4,11 +4,11 @@ Every sample of the pipeline is chosen by word: a row is in it if the
 hash of its word is divisible by ``SAMPLE_MODULUS``. The tables of
 Stages 00a and 00b hold the records of the sources, which have one
 word, or several. A record is in their samples if any of the words
-named here is among the sampled words, so that the words of the samples
-of Stage 00c and the later stages can be found in the records they come
-from. The words are those that Stage 00c reads from the same cells
-(``SOURCE_READERS`` in ``word_extraction``), except that a Kaikki entry
-has its headword only, not the words of its lists.
+named here is among the sampled words. This way the words of the
+samples of Stage 00c and the later stages can be found in the records
+they come from. The words are those that Stage 00c reads from the same
+cells (``SOURCE_READERS`` in ``word_extraction``), except that a Kaikki
+entry has its headword only, not the words of its lists.
 """
 
 import json
@@ -93,4 +93,6 @@ def sample_key(words: list[str], fallback: object) -> str:
     A record without words (a synset of the wordnet, say) is ordered,
     and sampled, by its ``fallback``.
     """
-    return words[0] if words else str(fallback)
+    if words:
+        return words[0]
+    return fallback if isinstance(fallback, str) else repr(fallback)

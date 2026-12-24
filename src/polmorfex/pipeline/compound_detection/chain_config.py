@@ -36,6 +36,7 @@ class ChainConfig:
         best: Chain | None = None
 
         def walk(start: int, at: int, parts: tuple[str, ...]) -> None:
+            """Explore candidate chains from the current position."""
             nonlocal best
             for end in range(at + self.min_stem_length, len(word) + 1):
                 seg = word[at:end]
@@ -58,9 +59,9 @@ class ChainConfig:
                             start, end + len(interfix), (*parts, seg, interfix)
                         )
 
-        for start in sorted(boundaries.pref_ends):
-            if start < len(word):
-                walk(start, start, ())
+        for prefix_end in sorted(boundaries.pref_ends):
+            if prefix_end < len(word):
+                walk(prefix_end, prefix_end, ())
         return best
 
     @classmethod

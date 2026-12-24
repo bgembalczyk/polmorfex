@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.filters.constants import (
     LEET_DIGITS,
+    LEET_MIN_LETTERS,
     NUMBER_WITH_UNIT,
     NUMBER_WORD,
     ROMAN,
@@ -85,7 +86,7 @@ def is_leet(item: str) -> bool:
     return (
         "." not in item
         and "/" not in item
-        and sum(ch.isalpha() for ch in item) >= 3  # noqa: PLR2004
+        and sum(ch.isalpha() for ch in item) >= LEET_MIN_LETTERS
         and all(map(LEET_DIGITS.fullmatch, re.findall(r"\d+", item)))
         # ``top10`` ends in a number; ``pizd3`` in a letter's stand-in.
         and re.search(r"\d\d$", item) is None

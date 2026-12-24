@@ -3,13 +3,12 @@
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from polmorfex.sources.constants import REFERENCE_STEMS, SHA256_RE
+from polmorfex.sources.constants import REFERENCE_STEMS
 from polmorfex.sources.source_error import SourceError
-from polmorfex.sources.source_file import SourceFile
 from polmorfex.sources.source_manifest import SourceManifest
 
 if TYPE_CHECKING:
-    from polmorfex.sources.types import StorageMode
+    from polmorfex.sources.source_file import SourceFile
 
 
 def is_reference_file(declared_path: str) -> bool:
@@ -18,41 +17,6 @@ def is_reference_file(declared_path: str) -> bool:
     return path.suffix.lower() == ".pdf" or path.stem.lower() in (
         REFERENCE_STEMS
     )
-
-
-def require_str(mapping: dict[object, object], key: str, ctx: str) -> str:
-    """Return the non-empty string ``key`` of ``mapping``."""
-    value = mapping.get(key)
-    if not isinstance(value, str) or not value.strip():
-        msg = f"Missing or invalid string field '{key}' in {ctx}"
-        raise SourceError(msg)
-    return value
-
-
-def parse_checksums(
-    entry: dict[object, object], path: str, storage: StorageMode, ctx: str
-) -> tuple[str | None, str | None]:
-    """Parse the checksum fields of a file entry."""
-    if "sha1sums_url" in entry:
-        sha1sums_url = require_str(entry, "sha1sums_url", ctx)
-        if storage != "external" or "sha256" in entry:
-            msg = (
-                f"'sha1sums_url' for '{path}' in {ctx} requires "
-                "external storage and no 'sha256'"
-            )
-            raise SourceError(msg)
-        return None, sha1sums_url
-
-    sha256 = require_str(entry, "sha256", ctx).lower()
-    if not SHA256_RE.fullmatch(sha256):
-        msg = f"Invalid 'sha256' for '{path}' in {ctx}"
-        raise SourceError(msg)
-    return sha256, None
-
-
-def parse_file_entry(raw: object, ctx: str) -> SourceFile:
-    """Parse one file entry of a source manifest."""
-    return SourceFile.from_mapping(raw, ctx)
 
 
 def load_manifest(manifest_path: Path) -> SourceManifest:

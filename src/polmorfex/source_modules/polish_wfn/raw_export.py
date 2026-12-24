@@ -18,7 +18,7 @@ WFN_RAW_COLUMNS = ("node_id", "word", "field_3", "field_4", "parent_id")
 def export_wfn_archive(
     tables: Tables, path: Path, archive: zipfile.ZipFile
 ) -> None:
-    """Export the data file; the README and licences are not data."""
+    """Export the data file; the README and licenses are not data."""
     del path
     with archive.open(WFN_MEMBER) as raw:
         tabular(

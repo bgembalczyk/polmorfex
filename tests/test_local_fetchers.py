@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.cli import build_parser
 from polmorfex.sources import (
     SourceError,
     SyncResult,
@@ -16,6 +15,8 @@ from polmorfex.sources import (
 )
 from polmorfex.sources.local_fetchers import LOCAL_FETCHERS, LocalFetcher
 from polmorfex.sources.manifest_update import (
+    FIELD_LINE_RE,
+    PATH_LINE_RE,
     count_and_validate_jsonl,
     update_manifest_file_entry,
 )
@@ -25,6 +26,8 @@ if TYPE_CHECKING:
 
     from polmorfex.sources.source_file import SourceFile
     from polmorfex.sources.source_manifest import SourceManifest
+
+from tests.test_helpers import parse_cli
 
 
 def _write_local_manifest(
@@ -65,7 +68,7 @@ def _jsonl_bytes(rows: list[dict[str, object]]) -> bytes:
     return "".join(
         json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
         for row in rows
-    ).encode("utf-8")
+    ).encode()
 
 
 def test_ratchet_accepts_growth_and_updates_manifest(
@@ -95,6 +98,7 @@ def test_ratchet_accepts_growth_and_updates_manifest(
         _downloads: Path,
         destination: Path,
     ) -> None:
+        """Write the grown snapshot to the destination."""
         destination.write_bytes(grown)
 
     monkeypatch.setitem(
@@ -154,6 +158,7 @@ def test_ratchet_blocks_shrink_until_explicitly_allowed(
         _downloads: Path,
         destination: Path,
     ) -> None:
+        """Write the shrunk snapshot to the destination."""
         destination.write_bytes(shrunk)
 
     monkeypatch.setitem(
@@ -200,6 +205,7 @@ def test_ratchet_always_rejects_empty_snapshot(
         _downloads: Path,
         destination: Path,
     ) -> None:
+        """Write an empty snapshot to the destination."""
         destination.write_bytes(b"")
 
     monkeypatch.setitem(
@@ -233,6 +239,7 @@ def test_deterministic_local_fetcher_verifies_exact_checksum(
         _downloads: Path,
         destination: Path,
     ) -> None:
+        """Write the expected bytes to the destination."""
         destination.write_bytes(expected)
 
     monkeypatch.setitem(
@@ -278,8 +285,20 @@ def test_manifest_update_and_jsonl_validation(tmp_path: Path) -> None:
     assert "rows: 2" in updated
 
 
+def test_manifest_line_regexes_keep_positional_reads() -> None:
+    """Manifest line regexes keep positional reads."""
+    path_match = PATH_LINE_RE.match("  - path: entries.jsonl")
+    assert path_match is not None
+    assert path_match.group(1) == "  "
+    assert path_match.group(2) == "entries.jsonl"
+    assert PATH_LINE_RE.sub(r"\2", "  - path: x.jsonl") == "x.jsonl"
+    field_match = FIELD_LINE_RE.match("  sha256: abc")
+    assert field_match is not None
+    assert field_match.groups() == ("  ", "sha256", " abc")
+    assert FIELD_LINE_RE.sub(r"\1\2", "  key: val") == "  key"
+
+
 def test_cli_fetch_accepts_allow_shrink() -> None:
     """``polmorfex fetch --allow-shrink`` parses cleanly."""
-    parser = build_parser()
-    args = parser.parse_args(["fetch", "--allow-shrink"])
-    assert args.allow_shrink is True
+    _, parsed = parse_cli(["fetch", "--allow-shrink"])
+    assert parsed["allow_shrink"] is True

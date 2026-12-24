@@ -1,15 +1,14 @@
 """Native table extractors of the ``word_extraction`` stage.
 
 These serve the sources without their own structure; the registry
-reaches them through ``partial(native_words, ...)`` and
-``partial(token_words, ...)``.
+reaches them through ``partial(native_words, ...)``.
 """
 
 import re
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.word_extraction.cells import cell_value
-from polmorfex.pipeline.word_extraction.constants import BASE_COLUMNS, TOKEN
+from polmorfex.pipeline.word_extraction.constants import BASE_COLUMNS
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -66,23 +65,3 @@ def native_words(
                         emitted = True
             if not emitted:
                 out.write("", record, fields[0], values)
-
-
-def token_words(
-    source: RawSource, out: WordTable, *, field: str, json_cells: bool
-) -> None:
-    """Export the tokens of the text in ``field``."""
-    columns = tuple(
-        name for name in source.columns("records") if name != field
-    )
-    out.start(("token_index", "start", "end", *native_names(columns)))
-    for record in source.records("records"):
-        text = cell_value(record.cells.get(field, ""), json_cell=json_cells)
-        metadata = record.values_for(columns)
-        for index, match in enumerate(TOKEN.finditer(text), start=1):
-            out.write(
-                match.group(),
-                record,
-                field,
-                (str(index), str(match.start()), str(match.end()), *metadata),
-            )

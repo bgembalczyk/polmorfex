@@ -3,6 +3,7 @@
 import gzip
 from typing import TYPE_CHECKING
 
+from polmorfex.core.source_flags import SPECS_BY_ID, SourceSpec
 from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
     export_raw_sources,
@@ -18,9 +19,14 @@ from tests.test_helpers import (
 if TYPE_CHECKING:
     from pathlib import Path
 
+    import pytest
 
-def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
+
+def test_raw_export_preserves_native_fields(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Export all JSON fields and all native dictionary columns."""
+    monkeypatch.setitem(SPECS_BY_ID, "demo", SourceSpec.of("demo"))
     sources = tmp_path / "sources"
     lexical = sources / "lexical"
     write_manifest(lexical / "sgjp", ["dict.tab.gz"], "git")
@@ -32,8 +38,8 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
             "Kota\tkot:1\tsubst\tnazwa_pospolita\tdaw.\n"
             "kot\tkot\tsubst\n"
         )
-    write_manifest(lexical / "ojikm_slownik", ["entries.jsonl"], "git")
-    entries = lexical / "ojikm_slownik" / "entries.jsonl"
+    write_manifest(lexical / "demo", ["entries.jsonl"], "git")
+    entries = lexical / "demo" / "entries.jsonl"
     entries.write_text(
         '{"word":"Kot","senses":[{"definition":"zwierzę",'
         '"example":"Kot śpi."}]}\n'
@@ -45,7 +51,7 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
             sources_dir=sources,
             output_dir=tmp_path / "raw",
             workers=1,
-            source_ids=frozenset({"sgjp", "ojikm_slownik"}),
+            source_ids=frozenset({"sgjp", "demo"}),
         )
     )
     assert result.sources == len(list(lexical.iterdir()))
@@ -58,14 +64,14 @@ def test_raw_export_preserves_native_fields(tmp_path: Path) -> None:
     assert not (morfeusz / "comments.jsonl").exists()
     forms = [row["form"] for row in read_jsonl(morfeusz / "records.jsonl")]
     assert forms == ["Kota", "kot"]
-    rows = read_jsonl(root / "ojikm_slownik" / "records.jsonl")
+    rows = read_jsonl(root / "demo" / "records.jsonl")
     assert rows[0]["senses"][0]["example"] == "Kot śpi."
     assert "optional" not in rows[0]
     assert rows[1]["optional"] is None
 
 
 def test_reference_files_are_not_exported(tmp_path: Path) -> None:
-    """Licences, READMEs and PDFs are checked by ``verify`` only."""
+    """Licenses, READMEs and PDFs are checked by ``verify`` only."""
     sources = write_reference_source(tmp_path)
     result = export_raw_sources(
         RawSourcesOptions(

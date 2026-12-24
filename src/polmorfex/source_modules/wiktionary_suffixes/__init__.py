@@ -15,8 +15,8 @@ from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.singleton_lists.dataclasses import TableSplit
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.text_cleanup import (
-    _WIKTIONARY_PLACEHOLDER_COLS,
     TEXT_CLEANUP_SPECS,
+    WIKTIONARY_PLACEHOLDER_COLS,
     TextCleanupSpec,
 )
 from polmorfex.pipeline.word_extraction.native import native_words
@@ -89,7 +89,7 @@ TEXT_CLEANUP_SPECS.register(
     "wiktionary_suffixes",
     TextCleanupSpec(
         placeholder="-",
-        placeholder_columns=_WIKTIONARY_PLACEHOLDER_COLS,
+        placeholder_columns=WIKTIONARY_PLACEHOLDER_COLS,
         leading_ellipsis_columns=("meaning_pl",),
         noted_prefixes=(("etymology_pl", "< (1.2) ", "broken_ety_1_2"),),
     ),

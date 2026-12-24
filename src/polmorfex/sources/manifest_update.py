@@ -7,8 +7,10 @@ from pathlib import Path
 
 from polmorfex.sources.source_error import SourceError
 
-PATH_LINE_RE = re.compile(r"^(\s*)-\s+path:\s*(.+?)\s*$")
-FIELD_LINE_RE = re.compile(r"^(\s*)([a-zA-Z0-9_]+):(.*)$")
+PATH_LINE_RE = re.compile(r"^(?P<indent>\s*)-\s+path:\s*(?P<path>.+?)\s*$")
+FIELD_LINE_RE = re.compile(
+    r"^(?P<indent>\s*)(?P<key>[a-zA-Z0-9_]+):(?P<rest>.*)$"
+)
 
 
 def count_and_validate_jsonl(

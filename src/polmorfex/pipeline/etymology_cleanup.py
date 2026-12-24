@@ -21,12 +21,16 @@ from html.parser import HTMLParser
 from itertools import groupby
 from typing import TYPE_CHECKING, Any, cast, override
 
-from polmorfex.core.io import read_tsv_batches_arrow, read_tsv_header
+from polmorfex.core.io import (
+    json_text,
+    read_tsv_batches_arrow,
+    read_tsv_header,
+    str_column,
+)
 from polmorfex.core.source_registry import (
     SourceSet,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
-from polmorfex.pipeline.singleton_lists import json_text
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -83,7 +87,7 @@ ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = (
 _MERGE_ARG2 = 2
 _MERGE_ARG3 = 3
 
-_LANG_PREFIX_RE = re.compile(r"^([A-Za-z][A-Za-z0-9-]*):(.+)$")
+_LANG_PREFIX_RE = re.compile(r"^(?P<lang>[A-Za-z][A-Za-z0-9-]*):(?P<rest>.+)$")
 _HTML_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s+[^>]*)?>")
 _KNOWN_MOD_RE = re.compile(r"<(?:id|alt|t|ety):|<unc>")
 _RAW_OBJ_RE = re.compile(r"<(?:TEMPLATE|LINK|URL)\(")
@@ -98,7 +102,7 @@ class _HtmlTextStripper(HTMLParser):
     """Extract plain text from HTML fragments via stdlib HTMLParser."""
 
     def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
+        super().__init__()
         self._parts: list[str] = []
 
     @override
@@ -314,7 +318,7 @@ def _parse_head(head: str) -> tuple[str, str, str]:
         return head[1:].strip(), "", ""
     match = _LANG_PREFIX_RE.match(head)
     if match:
-        return "", match.group(1), match.group(2).strip()
+        return "", match.group("lang"), match.group("rest").strip()
     return "", "", head
 
 
@@ -724,7 +728,7 @@ class EtymologyNodeMerger:
         """Rebuild cleaned argument syntax from trees at this row."""
         nodes = self._rows.get(position, ())
         for (template, arg), group in groupby(
-            nodes, key=lambda node: (node["template_index"], node["arg_index"])
+            nodes, key=lambda item: (item["template_index"], item["arg_index"])
         ):
             parents: dict[str, list[dict[str, str]]] = {}
             root = ""
@@ -821,9 +825,9 @@ class EtymologyLinkMerger:
             row_nums = cast(
                 "list[str]", batch.column("record_row").to_pylist()
             )
-            displays = cast("list[str]", batch.column("display").to_pylist())
-            pages = cast("list[str]", batch.column("target_page").to_pylist())
-            anchors = cast("list[str]", batch.column("anchor").to_pylist())
+            displays = str_column(batch, "display")
+            pages = str_column(batch, "target_page")
+            anchors = str_column(batch, "anchor")
             for r_s, d_s, p_s, a_s in zip(
                 row_nums, displays, pages, anchors, strict=True
             ):

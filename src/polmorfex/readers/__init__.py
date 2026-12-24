@@ -9,7 +9,6 @@ from polmorfex.readers.base import (
     Record,
     RichParser,
     RichRecord,
-    SlangDictionaryReader,
     coarse_pos,
     declared_files,
     json_values,
@@ -26,10 +25,8 @@ from polmorfex.readers.lexical import (
     parse_tab_rich,
 )
 from polmorfex.readers.registry import READERS_BY_ID, readers
-from polmorfex.readers.texts import MTG_ENTRY
 
 __all__ = [
-    "MTG_ENTRY",
     "READERS_BY_ID",
     "Entry",
     "EntryReader",
@@ -40,7 +37,6 @@ __all__ = [
     "Record",
     "RichParser",
     "RichRecord",
-    "SlangDictionaryReader",
     "SourceInput",
     "SourceInputReader",
     "TabReader",

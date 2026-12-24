@@ -37,7 +37,7 @@ For each ``base_lemma`` paradigm in ``inflections.tsv``:
 - Corpus URI/URL entries (e.g. ``http://...``, ``news:...``) go to
   ``removed/urls.tsv``.
 - Remaining forms with non-alphabetic endings (e.g. ``dwu-``,
-  ``fajerwerk''``) go to ``deferred/non_alphabetic_endings.tsv``.
+  ``fajerwerk'``) go to ``deferred/non_alphabetic_endings.tsv``.
 - Forms with stem alternations or stems shorter than ``min_stem_length``
   go to ``linguistic/alternations.tsv``.
 """

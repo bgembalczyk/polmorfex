@@ -33,7 +33,7 @@ CHUNK_ATTRIBUTES = frozenset({"id", "type"})
 # sentence begin and end.
 MARKS = re.compile(r"<tok>|</tok>|<ns\s*/>|<sentence\b[^>]*>|</sentence>")
 NS_MARK = re.compile(r"<ns\s*/>")
-ORTH = re.compile(r"<orth>([^<]*)</orth>")
+ORTH = re.compile(r"<orth>(?P<orth>[^<]*)</orth>")
 RECORD_KEYS = frozenset({"tag", "attributes", "text", "tail", "children"})
 CHILD_KEYS = frozenset({"tag", "tail"})
 TOKEN_KEYS = frozenset({"tag", "text", "tail", "children"})
