@@ -33,6 +33,7 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     INFLECTION_TEMPLATE_KEY,
     paradigm_summary,
 )
+from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -1214,7 +1215,7 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
 def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     tmp_path: Path,
 ) -> None:
-    """UW and plWordNet defer sparse rows and round-trip active ones."""
+    """UW defers sparse rows and plWordNet single relations."""
     sources = tmp_path / "sources"
     write_manifest(sources, "obserwatorium_uw")
     write_manifest(sources, "plwordnet")
@@ -1269,7 +1270,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     assert len(uw_back) == 1
     assert json.loads(uw_back[0].cells["headword"]) == "kot"
 
-    # 4. plWordNet synsets: sparse note defers; active round-trips.
+    # 4. plWordNet synsets: a relation with a note defers alone.
     wn_raw = tmp_path / "raw_wn"
     wn_out = tmp_path / "out_wn"
     syn_path = wn_raw / "plwordnet" / "synsets.jsonl"
@@ -1312,8 +1313,9 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                         "tag": "SynsetRelation",
                         "attributes": {
                             "target": "plwn-syn-1",
-                            "relType": "hypernym",
-                            "note": "rare",
+                            "relType": "other",
+                            "note": "Export compatibility: rare",
+                            f"{PLWN_DC}relation": "other",
                         },
                     }
                 ],
@@ -1360,18 +1362,20 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
             sources=("plwordnet",),
         )
     )
-    assert wn_res.records == 1
-    assert wn_res.deferred == 1
+    assert wn_res.records == TWO
+    assert wn_res.deferred == 0
     wn_sum = load_yaml_mapping((wn_out / "SUMMARY.yaml").read_text("utf-8"))
     wn_tbl = wn_sum["tables"]["plwordnet"]["wn.xml.gz"]["synsets"]
     assert "record.children.attributes.note" not in wn_tbl["columns"]
+    assert wn_tbl["deferred_synset_relations_file"]["rows"] == 1
     wn_back = list(
         RawSource(wn_out, "plwordnet", wn_sum["tables"]["plwordnet"]).records(
             "synsets"
         )
     )
-    assert len(wn_back) == 1
-    assert wn_back[0].cells["id"] == "plwn-syn-1"
+    assert [row.cells["id"] for row in wn_back] == ["plwn-syn-1", "plwn-syn-2"]
+    assert "children" in json.loads(wn_back[0].cells["record"])
+    assert "children" not in json.loads(wn_back[1].cells["record"])
 
 
 def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(

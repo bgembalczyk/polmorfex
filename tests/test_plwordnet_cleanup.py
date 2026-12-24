@@ -1,0 +1,252 @@
+"""Tests of the Stage 00b cleanup of ``plwordnet``."""
+
+import json
+from typing import TYPE_CHECKING, Any
+
+import pytest
+
+from polmorfex.core.io import dump_yaml
+from polmorfex.pipeline.plwordnet_relations import (
+    PLWN_DC_DESC_KEY,
+    PLWN_DC_ID_KEY,
+    PLWN_DC_REL_KEY,
+    PLWN_DC_TYPE_KEY,
+)
+from polmorfex.pipeline.source_words import (
+    SourceWordsOptions,
+    export_source_words,
+)
+from polmorfex.pipeline.word_extraction import RawSource
+from tests.test_helpers import load_yaml_mapping
+from tests.test_helpers import singleton_lists_write_manifest as write_manifest
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+type Child = dict[str, Any]
+type Summary = dict[str, Any]
+
+NOTED = {
+    "note": "Export compatibility: unresolved aspect orientation",
+    PLWN_DC_DESC_KEY: "czystość",
+    PLWN_DC_ID_KEY: "plwn:3425",
+    PLWN_DC_REL_KEY: "other",
+    PLWN_DC_TYPE_KEY: "plwn:3425",
+}
+
+
+def relation(
+    level: str, target: str, rel_type: str, **dc: str
+) -> dict[str, Any]:
+    """Return a relation of a sense ("unt") or of a synset ("syn")."""
+    tag = "SenseRelation" if level == "unt" else "SynsetRelation"
+    return {
+        "tag": tag,
+        "attributes": {
+            "target": f"plwn-{level}-{target}",
+            "relType": rel_type,
+            **dc,
+        },
+    }
+
+
+def entry(
+    number: int, senses: dict[str, tuple[str, list[Child]]], pos: str = "n"
+) -> dict[str, Any]:
+    """Return a raw entry; a sense is its synset and its children."""
+    return {
+        "position": number,
+        "id": f"plwn-ent-{number}",
+        "written_form": f"słowo{number}",
+        "part_of_speech": pos,
+        "record": {
+            "tag": "LexicalEntry",
+            "children": [
+                {"tag": "Lemma"},
+                *(
+                    {
+                        "tag": "Sense",
+                        "attributes": {
+                            "id": f"plwn-unt-{sense}",
+                            "synset": f"plwn-syn-{synset}",
+                        },
+                        **({"children": children} if children else {}),
+                    }
+                    for sense, (synset, children) in senses.items()
+                ),
+            ],
+        },
+        "dataset": "plwordnet",
+    }
+
+
+def synset(
+    position: int, name: str, children: list[Child], pos: str = "n"
+) -> dict[str, Any]:
+    """Return a raw synset."""
+    return {
+        "position": position,
+        "id": f"plwn-syn-{name}",
+        "record": {
+            "tag": "Synset",
+            "attributes": {
+                "id": f"plwn-syn-{name}",
+                "ili": "",
+                "partOfSpeech": pos,
+            },
+            **({"children": children} if children else {}),
+        },
+        "dataset": "plwordnet",
+    }
+
+
+def export(
+    tmp_path: Path,
+    entries: list[dict[str, Any]],
+    synsets: list[dict[str, Any]],
+) -> tuple[Path, Summary]:
+    """Run Stage 00b on the records; return its directory and tables."""
+    raw = tmp_path / "raw"
+    (raw / "plwordnet").mkdir(parents=True)
+    tables = {}
+    for table, records in (("lexical_entries", entries), ("synsets", synsets)):
+        path = f"plwordnet/{table}.jsonl"
+        (raw / path).write_text(
+            "".join(json.dumps(record) + "\n" for record in records), "utf-8"
+        )
+        tables[table] = {
+            "path": path,
+            "columns": list(records[0]),
+            "json_columns": ["record"],
+        }
+    (raw / "SUMMARY.yaml").write_text(
+        dump_yaml({"tables": {"plwordnet": {"wn.xml.gz": tables}}}), "utf-8"
+    )
+    write_manifest(tmp_path / "sources", "plwordnet")
+    export_source_words(
+        SourceWordsOptions(
+            raw_dir=raw,
+            sources_dir=tmp_path / "sources",
+            output_dir=tmp_path / "out",
+            sources=("plwordnet",),
+        )
+    )
+    summary = load_yaml_mapping((tmp_path / "out/SUMMARY.yaml").read_text())
+    return tmp_path / "out", summary["tables"]["plwordnet"]
+
+
+def read_children(out: Path, tables: Summary) -> dict[str, list[Child]]:
+    """Return the children of each sense and synset for 00c."""
+    raw = RawSource(out, "plwordnet", tables)
+    found = {}
+    for row in raw.records("lexical_entries"):
+        for sense in json.loads(row.cells["record"])["children"][1:]:
+            found[sense["attributes"]["id"]] = sense.get("children", [])
+    for row in raw.records("synsets"):
+        record = json.loads(row.cells["record"])
+        found[row.cells["id"]] = record.get("children", [])
+    return found
+
+
+def table_lines(path: Path) -> list[list[str]]:
+    """Return the cells of the lines of a TSV without its header."""
+    lines = path.read_text(encoding="utf-8").splitlines()[1:]
+    return [line.split("\t") for line in lines]
+
+
+def test_relation_with_a_note_is_deferred_alone(tmp_path: Path) -> None:
+    """The entry and the synset of a relation with a note stay."""
+    out, tables = export(
+        tmp_path,
+        [
+            entry(1, {"a": ("x", [relation("unt", "b", "other", **NOTED)])}),
+            entry(2, {"b": ("y", [])}),
+        ],
+        [
+            synset(3, "x", [relation("syn", "y", "other", **NOTED)]),
+            synset(4, "y", []),
+        ],
+    )
+    assert not any(read_children(out, tables).values())
+    for level, table in (("unt", "sense"), ("syn", "synset")):
+        source, target = ("a", "b") if level == "unt" else ("x", "y")
+        path = out / f"deferred/plwordnet/{table}_relations.tsv"
+        assert table_lines(path) == [
+            [
+                f"plwn-{level}-{source}",
+                f"plwn-{level}-{target}",
+                "other",
+                *NOTED.values(),
+                "export_compatibility",
+            ]
+        ]
+    meta = tables["wn.xml.gz"]["synsets"]["deferred_synset_relations_file"]
+    assert meta["reasons"] == {"export_compatibility": 1}
+
+
+@pytest.mark.parametrize("missing", ["note", PLWN_DC_REL_KEY])
+def test_note_without_its_attributes_is_refused(
+    tmp_path: Path, missing: str
+) -> None:
+    """A note and ``dc:relation`` only come together."""
+    dc = {key: value for key, value in NOTED.items() if key != missing}
+    with pytest.raises(ValueError, match="Unexpected relation note in 'plwn"):
+        export(
+            tmp_path,
+            [entry(1, {"a": ("x", [])})],
+            [synset(2, "x", [relation("syn", "x", "other", **dc)])],
+        )
+
+
+def test_relation_with_identifier_comes_back(tmp_path: Path) -> None:
+    """Types that share ``dc:type`` keep their own attributes."""
+    children = [
+        relation(
+            "syn",
+            target,
+            "other",
+            **{
+                PLWN_DC_DESC_KEY: description,
+                PLWN_DC_ID_KEY: number,
+                PLWN_DC_TYPE_KEY: "derivation",
+            },
+        )
+        for target, number, description in (
+            ("y", "plwn:58", "mieszkaniec"),
+            ("z", "plwn:3446", "obiekt_V-N"),
+        )
+    ]
+    out, tables = export(
+        tmp_path,
+        [entry(1, {"a": ("x", []), "b": ("y", []), "c": ("z", [])})],
+        [synset(2, "x", children), synset(3, "y", []), synset(4, "z", [])],
+    )
+    assert read_children(out, tables)["plwn-syn-x"] == children
+    assert not (out / "deferred").exists()
+
+
+def test_only_malformed_definitions_are_deferred(tmp_path: Path) -> None:
+    """A stray mark or tag defers; a quote or bracket does not."""
+    bad = ["og.", "lecytyna. <as3DD>", "$ suma", ". tytuł", ": kropka"]
+    good = ['"cytat"', "{ } nawias", "< > nawias", "[ ] nawias", "(…) x"]
+    names = [f"s{number}" for number in range(len(bad + good))]
+    out, tables = export(
+        tmp_path,
+        [entry(1, {name: (name, []) for name in names})],
+        [
+            synset(number, name, [{"tag": "Definition", "text": text}])
+            for number, (name, text) in enumerate(
+                zip(names, bad + good, strict=True), start=2
+            )
+        ],
+    )
+    path = out / "deferred/plwordnet/synset_definitions.tsv"
+    assert table_lines(path) == [
+        [f"plwn-syn-{name}", text, "malformed_definition"]
+        for name, text in zip(names, bad, strict=False)
+    ]
+    children = read_children(out, tables)
+    assert [children[f"plwn-syn-{name}"] for name in names] == [
+        *([] for _ in bad),
+        *([{"tag": "Definition", "text": text}] for text in good),
+    ]

@@ -1,6 +1,7 @@
 """Stage 00b normalization and streaming mergers for plWordNet."""
 
 import json
+import re
 from contextlib import ExitStack
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, cast
@@ -14,11 +15,17 @@ from polmorfex.core.io import (
     unescape,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
-from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
+from polmorfex.pipeline.plwordnet_relations import (
+    PLWN_RELATION_KEYS,
+    PlwnRelation,
+    RelationType,
+)
 from polmorfex.pipeline.plwordnet_writer_base import (
+    MALFORMED_DEFINITION_REASON,
     PLWN_SOURCE,
     PlWordNetWriterBase,
     open_sampled_tsv,
+    strip_prefix,
 )
 
 if TYPE_CHECKING:
@@ -26,8 +33,9 @@ if TYPE_CHECKING:
     from pathlib import Path
 PLWN_SYNSET_PREFIX = "plwn-syn-"
 PLWN_UNIT_PREFIX = "plwn-unt-"
-PLWN_DC_TYPE_KEY = f"{PLWN_DC}type"
-PLWN_DC_DESC_KEY = f"{PLWN_DC}description"
+# A definition cut to "og.", with the rest of a tag, or with a stray
+# mark before its text.
+_MALFORMED_DEFINITION = re.compile(r"^og\.$|<as[0-9A-F]{3}>|^[$.:] ")
 
 PLWN_SYNSETS_KEY = "plwordnet_synsets"
 PLWN_ENTRIES_KEY = "plwordnet_entries"
@@ -49,10 +57,10 @@ PLWN_ENTRY_SOURCE_COLUMNS: frozenset[str] = frozenset(
         "record.children.attributes.id",
         "record.children.attributes.synset",
         "record.children.children.tag",
-        "record.children.children.attributes.target",
-        "record.children.children.attributes.relType",
-        f"record.children.children.attributes.{PLWN_DC_DESC_KEY}",
-        f"record.children.children.attributes.{PLWN_DC_TYPE_KEY}",
+        *(
+            f"record.children.children.attributes.{key}"
+            for key in PLWN_RELATION_KEYS
+        ),
         "record.children.children.text",
     }
 )
@@ -61,7 +69,7 @@ PLWN_SENSE_REL_COLUMNS: tuple[str, ...] = (
     "sense_row",
     "rel_type",
     "target_sense_id",
-    "dc_type",
+    "number",
 )
 PLWN_SENSE_EX_COLUMNS: tuple[str, ...] = ("sense_row", "text")
 PLWN_SYNSET_SOURCE_COLUMNS: frozenset[str] = frozenset(
@@ -69,10 +77,7 @@ PLWN_SYNSET_SOURCE_COLUMNS: frozenset[str] = frozenset(
         "record.attributes.ili",
         "record.attributes.partOfSpeech",
         "record.children.tag",
-        "record.children.attributes.target",
-        "record.children.attributes.relType",
-        f"record.children.attributes.{PLWN_DC_DESC_KEY}",
-        f"record.children.attributes.{PLWN_DC_TYPE_KEY}",
+        *(f"record.children.attributes.{key}" for key in PLWN_RELATION_KEYS),
         "record.children.text",
     }
 )
@@ -80,79 +85,44 @@ PLWN_SYNSET_REL_COLUMNS: tuple[str, ...] = (
     "synset_row",
     "rel_type",
     "target_synset_id",
-    "dc_type",
+    "number",
 )
 PLWN_SYNSET_EX_COLUMNS: tuple[str, ...] = ("synset_row", "text")
-PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("dc_type", "dc_description")
+PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("number", *RelationType._fields)
 
 
-def _strip_prefix(value: str, prefix: str, label: str) -> str:
-    """Strip expected ``prefix`` from ``value`` or raise."""
-    if not value.startswith(prefix):
-        msg = f"Expected {label} with prefix {prefix!r}, got {value!r}"
-        raise ValueError(msg)
-    return value.removeprefix(prefix)
+def _is_malformed_definition(definition: str) -> bool:
+    """Return whether a definition is cut or has a stray mark."""
+    return _MALFORMED_DEFINITION.search(definition) is not None
 
 
-def _record_dc_pair(
-    rel_types: dict[str, str], dc_type: str | None, dc_desc: str | None
-) -> str:
-    """Validate and record a ``dc:type -> dc:description`` pair."""
-    if dc_type is None:
-        if dc_desc is not None:
-            msg = f"Unexpected dc:description without dc:type: {dc_desc!r}"
-            raise ValueError(msg)
-        return ""
-    desc = dc_desc or ""
-    prev = rel_types.get(dc_type)
-    if prev is not None and prev != desc:
-        msg = (
-            f"Conflicting dc:description for {dc_type!r}: {prev!r} vs {desc!r}"
-        )
-        raise ValueError(msg)
-    rel_types[dc_type] = desc
-    return dc_type
+def _relation_columns(row: Mapping[str, str], prefix: str) -> list[list[Any]]:
+    """Load the columns of the relation attributes below ``prefix``."""
+    return [
+        cast("list[Any]", json.loads(row[f"{prefix}.attributes.{key}"]))
+        for key in PLWN_RELATION_KEYS
+    ]
 
 
 def extract_plwn_synset(
-    row: Mapping[str, str], rel_types: dict[str, str]
-) -> tuple[
-    tuple[str, str, str, str, str],
-    list[tuple[str, str, str]],
-    list[str],
-]:
-    """Flatten one active plWordNet synset row to normalized tuples."""
+    row: Mapping[str, str],
+) -> tuple[tuple[str, str, str, str, str], list[PlwnRelation], list[str]]:
+    """Flatten one plWordNet synset row to normalized tuples."""
     raw_id = row["id"]
-    short_id = _strip_prefix(raw_id, PLWN_SYNSET_PREFIX, "synset id")
+    short_id = strip_prefix(raw_id, PLWN_SYNSET_PREFIX, "synset id")
     ili = str(json.loads(row["record.attributes.ili"]))
     pos = str(json.loads(row["record.attributes.partOfSpeech"]))
     definition = ""
-    relations: list[tuple[str, str, str]] = []
+    relations: list[PlwnRelation] = []
     examples: list[str] = []
 
     raw_tags = row.get("record.children.tag", "")
     if raw_tags:
         tags = cast("list[str]", json.loads(raw_tags))
-        targets = cast(
-            "list[str | None]",
-            json.loads(row["record.children.attributes.target"]),
-        )
-        rels = cast(
-            "list[str | None]",
-            json.loads(row["record.children.attributes.relType"]),
-        )
-        descs = cast(
-            "list[str | None]",
-            json.loads(row[f"record.children.attributes.{PLWN_DC_DESC_KEY}"]),
-        )
-        types = cast(
-            "list[str | None]",
-            json.loads(row[f"record.children.attributes.{PLWN_DC_TYPE_KEY}"]),
-        )
+        attributes = _relation_columns(row, "record.children")
         texts = cast(
             "list[str | None]", json.loads(row["record.children.text"])
         )
-        seen_ex = False
         for idx, tag in enumerate(tags):
             if tag == "Definition":
                 if idx != 0:
@@ -160,36 +130,31 @@ def extract_plwn_synset(
                     raise ValueError(msg)
                 definition = str(texts[idx])
             elif tag == "SynsetRelation":
-                if seen_ex:
+                if examples:
                     msg = f"SynsetRelation after Example in {raw_id!r}"
                     raise ValueError(msg)
-                tgt = _strip_prefix(
-                    str(targets[idx]), PLWN_SYNSET_PREFIX, "SynsetRelation"
+                relations.append(
+                    PlwnRelation.of((col[idx] for col in attributes), raw_id)
                 )
-                rel_type = str(rels[idx])
-                dc_type = _record_dc_pair(rel_types, types[idx], descs[idx])
-                relations.append((rel_type, tgt, dc_type))
             elif tag == "Example":
-                seen_ex = True
                 examples.append(str(texts[idx]))
             else:
                 msg = f"Unexpected synset child tag {tag!r} in {raw_id!r}"
                 raise ValueError(msg)
     return (
-        (row["position"], short_id, escape(ili), pos, escape(definition)),
+        (row["position"], short_id, ili, pos, definition),
         relations,
         examples,
     )
 
 
-def load_relation_types(path: Path) -> dict[str, str]:
-    """Load ``dc_type -> dc_description`` lookup dictionary."""
-    lookup: dict[str, str] = {}
+def load_relation_types(path: Path) -> dict[str, RelationType]:
+    """Load the ``dc`` attributes of each relation number."""
+    lookup: dict[str, RelationType] = {}
     for batch in read_tsv_batches_arrow(path, list(PLWN_REL_TYPE_COLUMNS)):
-        types = str_column(batch, "dc_type")
-        descs = str_column(batch, "dc_description")
-        for dc_type, dc_desc in zip(types, descs, strict=True):
-            lookup[unescape(dc_type)] = unescape(dc_desc)
+        columns = [str_column(batch, col) for col in PLWN_REL_TYPE_COLUMNS]
+        for number, *cells in zip(*columns, strict=True):
+            lookup[number] = RelationType(*(unescape(c) for c in cells))
     return lookup
 
 
@@ -201,7 +166,7 @@ class PlWordNetSynsetMerger:
         meta: Mapping[str, Any] | None = summary.get(PLWN_SYNSETS_KEY)
         self._active = meta is not None
         self._prefix = PLWN_SYNSET_PREFIX
-        self._rel_types: dict[str, str] = {}
+        self._rel_types: dict[str, RelationType] = {}
         self._rel_stream: Iterator[tuple[int, list[tuple[str, str, str]]]] = (
             iter(())
         )
@@ -252,14 +217,13 @@ class PlWordNetSynsetMerger:
         if definition:
             children.append({"tag": "Definition", "text": definition})
         if self._rel_head is not None and self._rel_head[0] == row_num:
-            for rel_type, target, dc_type in self._rel_head[1]:
+            for rel_type, target, number in self._rel_head[1]:
                 attrs: dict[str, str] = {
                     "target": f"{self._prefix}{target}",
                     "relType": rel_type,
                 }
-                if dc_type:
-                    attrs[PLWN_DC_DESC_KEY] = self._rel_types[dc_type]
-                    attrs[PLWN_DC_TYPE_KEY] = dc_type
+                if number:
+                    attrs |= self._rel_types[number].attributes()
                 children.append({"tag": "SynsetRelation", "attributes": attrs})
             self._rel_head = next(self._rel_stream, None)
         if self._ex_head is not None and self._ex_head[0] == row_num:
@@ -278,19 +242,12 @@ class PlWordNetSynsetMerger:
 
 
 def extract_plwn_entry(
-    row: Mapping[str, str], rel_types: dict[str, str]
+    row: Mapping[str, str],
 ) -> tuple[
     tuple[str, str, str],
-    list[
-        tuple[
-            str,
-            str,
-            list[tuple[str, str, str]],
-            list[str],
-        ]
-    ],
+    list[tuple[str, str, list[PlwnRelation], list[str]]],
 ]:
-    """Flatten one active plWordNet lexical entry to normalized rows."""
+    """Flatten one plWordNet lexical entry to normalized rows."""
     pos_num = row["position"]
     tags = cast("list[str]", json.loads(row["record.children.tag"]))
     if not tags or tags[0] != "Lemma" or any(t != "Sense" for t in tags[1:]):
@@ -310,60 +267,33 @@ def extract_plwn_entry(
     if sids[0] is not None or ssyns[0] is not None or ctags[0] is not None:
         msg = f"Unexpected Lemma attributes/children in {pos_num}"
         raise ValueError(msg)
-    ctgts = cast(
-        "list[list[str | None] | None]",
-        json.loads(row["record.children.children.attributes.target"]),
-    )
-    crels = cast(
-        "list[list[str | None] | None]",
-        json.loads(row["record.children.children.attributes.relType"]),
-    )
-    cdescs = cast(
-        "list[list[str | None] | None]",
-        json.loads(
-            row[f"record.children.children.attributes.{PLWN_DC_DESC_KEY}"]
-        ),
-    )
-    ctypes = cast(
-        "list[list[str | None] | None]",
-        json.loads(
-            row[f"record.children.children.attributes.{PLWN_DC_TYPE_KEY}"]
-        ),
-    )
+    attributes = _relation_columns(row, "record.children.children")
     ctexts = cast(
         "list[list[str | None] | None]",
         json.loads(row["record.children.children.text"]),
     )
-    senses: list[tuple[str, str, list[tuple[str, str, str]], list[str]]] = []
+    senses: list[tuple[str, str, list[PlwnRelation], list[str]]] = []
     for k in range(1, len(tags)):
-        sense_id = _strip_prefix(str(sids[k]), PLWN_UNIT_PREFIX, "sense id")
-        synset_id = _strip_prefix(
+        raw_id = str(sids[k])
+        sense_id = strip_prefix(raw_id, PLWN_UNIT_PREFIX, "sense id")
+        synset_id = strip_prefix(
             str(ssyns[k]), PLWN_SYNSET_PREFIX, "sense synset"
         )
-        rels: list[tuple[str, str, str]] = []
+        rels: list[PlwnRelation] = []
         exs: list[str] = []
-        kids = ctags[k] or []
-        t_list = ctgts[k] or []
-        r_list = crels[k] or []
-        d_list = cdescs[k] or []
-        y_list = ctypes[k] or []
-        x_list = ctexts[k] or []
-        seen_ex = False
-        for j, kt in enumerate(kids):
+        texts = ctexts[k] or []
+        for j, kt in enumerate(ctags[k] or []):
             if kt == "SenseRelation":
-                if seen_ex:
-                    msg = f"SenseRelation after Example in sense {sense_id!r}"
+                if exs:
+                    msg = f"SenseRelation after Example in sense {raw_id!r}"
                     raise ValueError(msg)
-                tgt = _strip_prefix(
-                    str(t_list[j]), PLWN_UNIT_PREFIX, "SenseRelation"
+                rels.append(
+                    PlwnRelation.of((col[k][j] for col in attributes), raw_id)
                 )
-                dc_type = _record_dc_pair(rel_types, y_list[j], d_list[j])
-                rels.append((str(r_list[j]), tgt, dc_type))
             elif kt == "Example":
-                seen_ex = True
-                exs.append(str(x_list[j]))
+                exs.append(str(texts[j]))
             else:
-                msg = f"Unexpected sense child tag {kt!r} in {sense_id!r}"
+                msg = f"Unexpected sense child tag {kt!r} in {raw_id!r}"
                 raise ValueError(msg)
         senses.append((sense_id, synset_id, rels, exs))
     return (pos_num, row["written_form"], row["part_of_speech"]), senses
@@ -441,7 +371,7 @@ class PlWordNetEntryMerger:
         self._active = meta is not None
         self._unit_prefix = PLWN_UNIT_PREFIX
         self._syn_prefix = PLWN_SYNSET_PREFIX
-        self._rel_types: dict[str, str] = {}
+        self._rel_types: dict[str, RelationType] = {}
         self._sense_row = 0
         self._sense_stream: Iterator[tuple[int, list[tuple[str, str]]]] = iter(
             ()
@@ -501,14 +431,13 @@ class PlWordNetEntryMerger:
         s_row = self._sense_row
         kids: list[dict[str, object]] = []
         if self._rel_head is not None and self._rel_head[0] == s_row:
-            for rel_type, target, dc_type in self._rel_head[1]:
+            for rel_type, target, number in self._rel_head[1]:
                 attrs: dict[str, str] = {
                     "target": f"{self._unit_prefix}{target}",
                     "relType": rel_type,
                 }
-                if dc_type:
-                    attrs[PLWN_DC_DESC_KEY] = self._rel_types[dc_type]
-                    attrs[PLWN_DC_TYPE_KEY] = dc_type
+                if number:
+                    attrs |= self._rel_types[number].attributes()
                 kids.append({"tag": "SenseRelation", "attributes": attrs})
             self._rel_head = next(self._rel_stream, None)
         if self._ex_head is not None and self._ex_head[0] == s_row:
@@ -543,7 +472,7 @@ class PlWordNetEntryMerger:
 def write_plwn_relation_types(
     root: Path,
     directory: Path,
-    rel_types: Mapping[str, str],
+    rel_types: Mapping[str, RelationType],
     *,
     public: bool = True,
 ) -> dict[str, Any] | None:
@@ -553,13 +482,13 @@ def write_plwn_relation_types(
     target = directory / "relation_types.tsv"
     with ExitStack() as stack:
         writer = open_sampled_tsv(stack, target, PLWN_REL_TYPE_COLUMNS)
-        for dc_type, dc_desc in sorted(rel_types.items()):
-            pair = (escape(dc_type), escape(dc_desc))
+        for number, found in sorted(rel_types.items()):
+            cells = (number, *(escape(cell) for cell in found))
             writer.write_public(
-                pair,
-                [*pair, PLWN_SOURCE] if public else None,
+                cells,
+                [*cells, PLWN_SOURCE] if public else None,
                 sampled=True,
-                key=dc_type,
+                key=number,
             )
     entry = writer.summary(root)
     entry["columns"] = list(PLWN_REL_TYPE_COLUMNS)
@@ -576,6 +505,7 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
     stripped_defs: int = 0
     stripped_examples: int = 0
     rel_table: ClassVar[str] = "synset_relations.tsv"
+    id_prefix: ClassVar[str] = PLWN_SYNSET_PREFIX
     rel_columns: ClassVar[tuple[str, ...]] = PLWN_SYNSET_REL_COLUMNS
     ex_table: ClassVar[str] = "synset_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SYNSET_EX_COLUMNS
@@ -590,7 +520,20 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
         key: str,
     ) -> tuple[str, str, str, str, str]:
         """Extract one synset row and stream relations/examples."""
-        flat, relations, examples = extract_plwn_synset(row, self.rel_types)
+        flat, relations, examples = extract_plwn_synset(row)
+        position, short_id, ili, pos, definition = flat
+        if _is_malformed_definition(definition):
+            self._defer(
+                stack,
+                "synset_definitions",
+                (row["id"], escape(definition), MALFORMED_DEFINITION_REASON),
+                sampled=sampled,
+                key=key,
+            )
+            definition = ""
+        relations = self._defer_noted(
+            stack, row["id"], relations, sampled=sampled, key=key
+        )
         if relations:
             self.rel_rows += 1
             self._stream_relations(
@@ -601,7 +544,7 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
             self._stream_examples(
                 stack, row_num, examples, sampled=sampled, key=key
             )
-        return flat
+        return (position, short_id, escape(ili), pos, escape(definition))
 
     def summary(
         self, rel_types_summary: dict[str, Any] | None
@@ -626,6 +569,7 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
     rel_affected: int = 0
     ex_affected: int = 0
     rel_table: ClassVar[str] = "sense_relations.tsv"
+    id_prefix: ClassVar[str] = PLWN_UNIT_PREFIX
     rel_columns: ClassVar[tuple[str, ...]] = PLWN_SENSE_REL_COLUMNS
     ex_table: ClassVar[str] = "sense_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SENSE_EX_COLUMNS
@@ -640,7 +584,7 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         key: str,
     ) -> tuple[str, str, str]:
         """Extract one entry and stream senses, relations, examples."""
-        flat, senses = extract_plwn_entry(row, self.rel_types)
+        flat, senses = extract_plwn_entry(row)
         if not senses:
             return flat
         if self.sense_writer is None:
@@ -648,7 +592,14 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
                 stack, self.directory / "senses.tsv", PLWN_SENSE_COLUMNS
             )
         self.sense_affected += 1
-        for sense_id, synset_id, rels, exs in senses:
+        for sense_id, synset_id, found, exs in senses:
+            rels = self._defer_noted(
+                stack,
+                f"{PLWN_UNIT_PREFIX}{sense_id}",
+                found,
+                sampled=sampled,
+                key=key,
+            )
             self.sense_count += 1
             s_row = self.sense_count
             svals = (str(row_num), escape(sense_id), escape(synset_id))
@@ -671,7 +622,7 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         self,
         stack: ExitStack,
         s_row: int,
-        children: tuple[list[tuple[str, str, str]], list[str]],
+        children: tuple[list[PlwnRelation], list[str]],
         *,
         sampled: bool,
         key: str,

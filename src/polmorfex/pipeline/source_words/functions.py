@@ -100,6 +100,7 @@ from polmorfex.pipeline.word_extraction import RawSource
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
+    from polmorfex.pipeline.plwordnet_relations import RelationType
     from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.types import Row
 
@@ -140,7 +141,7 @@ def _make_plwn_writer(
     identity: tuple[str, str],
     active_columns: list[str],
     *,
-    options: tuple[bool, dict[str, str] | None],
+    options: tuple[bool, dict[str, RelationType] | None],
 ) -> PlWordNetSynsetWriter | PlWordNetEntryWriter | None:
     """Create a plWordNet synset or entry writer when applicable."""
     root, directory = location
@@ -165,7 +166,7 @@ def _attach_plwn_relation_types(
     root: Path,
     source: str,
     tables: dict[str, dict[str, dict[str, Any]]],
-    rel_types: dict[str, str] | None,
+    rel_types: dict[str, RelationType] | None,
     *,
     public: bool,
 ) -> None:
@@ -226,7 +227,7 @@ def export_table(
     table: str,
     files: list[str],
     *,
-    options: tuple[bool, dict[str, str] | None] = (False, None),
+    options: tuple[bool, dict[str, RelationType] | None] = (False, None),
 ) -> dict[str, dict[str, Any]]:
     """Copy the ``table`` of ``files`` to TSVs and summarize them."""
     public, plwn_rel_types = options
@@ -448,7 +449,7 @@ def _collect_table_summaries(
     location: tuple[Path, Path],
     plwn: tuple[
         PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
-        dict[str, str] | None,
+        dict[str, RelationType] | None,
     ],
     *,
     public: bool,
@@ -473,6 +474,7 @@ def _collect_table_summaries(
                 else PLWN_ENTRIES_KEY
             )
             summary[key] = plwn_writer.summary(rt_meta)
+            summary |= plwn_writer.deferred_summary()
         out[part] = summary
     return out
 
@@ -492,7 +494,7 @@ def export_source(
     else:
         groups = {file: [file] for file in files}
     is_public = raw.source in public
-    plwn_rel_types: dict[str, str] | None = (
+    plwn_rel_types: dict[str, RelationType] | None = (
         {} if raw.source == PLWN_SOURCE else None
     )
     for key, members in groups.items():
