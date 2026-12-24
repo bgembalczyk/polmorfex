@@ -629,7 +629,13 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
     }
     uw_record = {
         "headword": "kot",
-        "fields": [{"label": "Odsyłacze", "text": "x", "html": "<p>x</p>"}],
+        "fields": [
+            {
+                "label": "Informacja słowotwórcza",
+                "text": "x",
+                "html": "<p>x</p>",
+            }
+        ],
         "senses": [
             {
                 "fields": [
@@ -3435,7 +3441,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
                 {
                     "label": "Odsyłacze",
                     "text": "zob. kotek",
-                    "html": "<a>k</a>",
+                    "html": "zob. <a>kotek</a>",
                 }
             ],
             "senses": [
@@ -3541,6 +3547,8 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
     assert len(read_back) == TWO
     assert json.loads(read_back[0].cells["senses"]) == []
     assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
+    (reference,) = json.loads(read_back[1].cells["fields"])
+    assert [item["target"] for item in reference["text"]] == ["kotek"]
 
 
 def test_stage00b_uw_splits_html_into_companion_table(
@@ -3606,7 +3614,7 @@ def test_stage00b_uw_splits_html_into_companion_table(
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["obserwatorium_uw"]["uw.jsonl"]["records"]
     assert not any(c.endswith(".html") for c in table["columns"])
-    assert "fields.Odsyłacze.text" in table["columns"]
+    assert "fields.Odsyłacze.text" not in table["columns"]
     assert "senses.fields.Definicja.text" in table["columns"]
 
     html_meta = table[COMPANION_TABLES_KEY]["html_fields"]
@@ -3649,7 +3657,9 @@ def test_stage00b_uw_splits_html_into_companion_table(
     )
     assert len(read_back) == TWO
     for rec, expected in zip(read_back, records, strict=True):
-        assert json.loads(rec.cells["fields"]) == expected["fields"]
+        labels = [field["label"] for field in expected["fields"]]
+        fields = json.loads(rec.cells["fields"])
+        assert [field["label"] for field in fields] == labels
         assert json.loads(rec.cells["senses"]) == expected["senses"]
 
 
@@ -3833,8 +3843,10 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
     assert tables["redirects"]["rows"] == 1
     assert tables["redirects"]["columns"] == [
         "headword",
-        "fields.Odsyłacze.text",
-        "fields.Informacje dodatkowe.text",
+        "target",
+        "target_homonym",
+        "target_sense",
+        "note",
         "tags.label",
     ]
     raw = RawSource(
@@ -3852,8 +3864,9 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
         "text": "znaczenie",
         "html": "<p>znaczenie\nkoniec</p>",
     }
+    target = {"target": "cel", "target_homonym": "", "target_sense": ""}
     assert json.loads(red_back[0].cells["fields"]) == [
-        {"label": "Odsyłacze", "text": "zob. cel", "html": "<p>zob.\ncel</p>"}
+        {"label": "Odsyłacze", "text": [target], "html": "<p>zob.\ncel</p>"}
     ]
     assert json.loads(red_back[0].cells["senses"]) == []
     assert json.loads(red_back[0].cells["tags"]) == [

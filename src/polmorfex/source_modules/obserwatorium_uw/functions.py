@@ -1,7 +1,9 @@
 """Helper functions of ``obserwatorium_uw``."""
 
+import re
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.core.constants import OBSERVATORIUM_SEE_ALSO_LABEL
 from polmorfex.readers.base import Entry, joined, single_word, variants
 from polmorfex.readers.base.entry import (
     Analysis,
@@ -21,42 +23,85 @@ if TYPE_CHECKING:
 
     from polmorfex.core.types import RelationKey
 
+_PARENTHESES = re.compile(r"\(.*?\)")
+
 
 def uw_field(field: dict[str, Any]) -> str:
     """Return the text of a field, or its HTML if it has no text."""
-    return str(field.get("text") or field.get("html") or "")
+    value = field.get("text") or field.get("html") or ""
+    if isinstance(value, list):
+        return _rendered(field["label"], value)
+    return str(value)
+
+
+def _rendered(label: str, items: list[dict[str, str]]) -> str:
+    """Write the values of a cleaned field as one line of text."""
+    if label != OBSERVATORIUM_SEE_ALSO_LABEL:
+        parts = (
+            (", ", item["variant"])
+            if item["variant"]
+            else ("\n", item["note"])
+            for item in items
+        )
+        return "".join(sep + value for sep, value in parts).lstrip(", \n")
+    names = (
+        item.get("label")
+        or " ".join(filter(None, (item["target"], item["target_homonym"])))
+        for item in items
+    )
+    senses = (item.get("target_sense", "") for item in items)
+    return "por. " + ", ".join(
+        f"{name} w zn. {sense}" if sense else name
+        for name, sense in zip(names, senses, strict=True)
+    )
+
+
+def uw_targets(field: dict[str, Any]) -> Iterator[str]:
+    """Yield the words a link field names.
+
+    A field of Stage 00b lists its targets; the text of a raw field
+    is split, and only its single words are kept.
+    """
+    value = field.get("text")
+    if not isinstance(value, list):
+        text = CROSS_REFERENCE.sub(" ", uw_field(field))
+        yield from variants(text, ",;")
+        return
+    for item in value:
+        if "target" in item:
+            yield item["target"]
+        elif word := _PARENTHESES.sub("", item["variant"]).strip(" ?"):
+            yield word
 
 
 def uw_link_fields(
     entry: dict[str, Any],
 ) -> Iterator[tuple[int, str, str, str]]:
-    """Yield sense number, label, relation and text of link fields."""
+    """Yield sense number, label, relation and word of link fields."""
     for number, holder in enumerate((entry, *entry.get("senses", []))):
         for field in holder.get("fields", []):
             if relation := UW_LINKS.get(field["label"]):
-                text = CROSS_REFERENCE.sub(" ", uw_field(field))
-                yield number, field["label"], relation, text
+                for other in uw_targets(field):
+                    yield number, field["label"], relation, other
 
 
 def uw_links(entry: dict[str, Any], word: str) -> Iterator[RelationKey]:
     """Yield cross-reference and variant links from a UW entry."""
-    for _, _, relation, text in uw_link_fields(entry):
-        for other in variants(text, ",;"):
-            yield word, other, relation
+    for _, _, relation, other in uw_link_fields(entry):
+        yield word, other, relation
 
 
 def uw_relations(entry: dict[str, Any], word: str) -> Iterator[Relation]:
     """Yield the links of a UW entry with their sense and label."""
-    for number, label, relation, text in uw_link_fields(entry):
-        for other in variants(text, ",;"):
-            yield Relation(
-                word,
-                other,
-                relation,
-                source=label,
-                direction="forward",
-                sense=str(number) if number else "",
-            )
+    for number, label, relation, other in uw_link_fields(entry):
+        yield Relation(
+            word,
+            other,
+            relation,
+            source=label,
+            direction="forward",
+            sense=str(number) if number else "",
+        )
 
 
 def uw_sense(number: int, sense: dict[str, Any]) -> Sense:

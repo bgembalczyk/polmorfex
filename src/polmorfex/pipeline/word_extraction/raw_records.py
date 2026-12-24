@@ -46,6 +46,7 @@ from polmorfex.pipeline.lifted_tables import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_KEY, UwMerger
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRIES_KEY,
@@ -242,6 +243,18 @@ def _restore_ids(
         restore_ids(cells)
 
 
+def _merge_side_tables(
+    position: int,
+    cells: dict[str, str],
+    companions: CompanionMerger,
+    uw: UwMerger,
+) -> None:
+    """Join the companion and long tables onto one row."""
+    if companions.active:
+        companions.merge_into(position, cells)
+    uw.merge_into(position, cells)
+
+
 def read_tsv_records(
     path: Path, file: str, table: str, summary: dict[str, Any]
 ) -> Iterator[Record]:
@@ -252,7 +265,7 @@ def read_tsv_records(
     has_lifted = bool(lifted_columns(summary))
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
-    companions = CompanionMerger(path, summary)
+    companions, uw = CompanionMerger(path, summary), UwMerger(path, summary)
     forms_source = FormsSourceRestorer(path, summary)
     forms_sense_index = FormsSenseIndexRestorer(path, summary)
     form_headers = FormHeaderMerger(path, summary)
@@ -281,6 +294,7 @@ def read_tsv_records(
         or etymology_links.active
         or pl_etymology.active
         or related.active
+        or uw.active
         or kaikki_forms.active
         or bool(split_ids)
         or names != header
@@ -297,8 +311,7 @@ def read_tsv_records(
             if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
                 raw_cells = expand_mapped_cells(raw_cells, mapped_cols)
             _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
-            if companions.active:
-                companions.merge_into(position, raw_cells)
+            _merge_side_tables(position, raw_cells, companions, uw)
             pl_etymology.merge_texts_into(position, raw_cells)
             cells = (
                 _restore_cells(
@@ -387,6 +400,8 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
             "record",
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]
+    uw_meta = summary.get(UW_KEY, {})
+    replaced = set(uw_meta.get("replaced_columns", ()))
     columns = [
         *collapse_column_names(
             summary["columns"], summary.get(SPLIT_ID_COLUMNS_KEY, {})
@@ -417,7 +432,9 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *(["etymology_links"] if has_ety_links else []),
         *(("etymology_texts", "etymology_links") if has_pl_ety else ()),
         *(RELATED_SOURCE_COLUMNS if has_related else ()),
+        *uw_meta.get("restored_columns", ()),
     ]
+    columns = [name for name in columns if name not in replaced]
     if TokenRows.from_summary(summary):
         return columns
     return original_columns(columns, lifted_columns(summary))

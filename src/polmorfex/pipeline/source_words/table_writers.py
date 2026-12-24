@@ -1,7 +1,7 @@
 """Writers and summary helpers of the ``source_words`` stage."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
@@ -128,6 +128,17 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    UW_JSON_COLUMNS,
+    UW_KEY,
+    UW_REDIRECTS_PART,
+    UW_TABLE_COLUMNS,
+    UwIndex,
+    uw_columns,
+    uw_metadata,
+    uw_record_row,
+    uw_redirect_row,
+)
 from polmorfex.pipeline.pl_cleanup import (
     PL_ETYMOLOGY_COLUMNS,
     PL_ETYMOLOGY_JSON_COLUMNS,
@@ -600,6 +611,10 @@ class TableWriters:
     dict_writers: dict[tuple[str, str], SampledTsvWriter]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
+    uw_index: UwIndex | None = None
+    uw_writers: dict[str, dict[str, SampledTsvWriter]] = field(
+        default_factory=dict
+    )
     ccpl_context: CcplTokenContext | None = None
 
     def _deferral_trigger(
@@ -804,6 +819,13 @@ class TableWriters:
 
     def _columns_for(self, part: str) -> list[str]:
         """Return active TSV columns for ``part``."""
+        columns = self._kept_columns_for(part)
+        if self.uw_index is not None:
+            return uw_columns(part, columns)
+        return columns
+
+    def _kept_columns_for(self, part: str) -> list[str]:
+        """Return the columns of ``part`` before the UW cleanup."""
         dropped = self._derived_elsewhere(part)
         if self.forms_source_rule and self._part_has_col(
             part, self.forms_source_rule.source_column
@@ -1114,6 +1136,12 @@ class TableWriters:
         processed = self._apply_text_cleanup(
             active_part, processed, part_cols_set
         )
+        processed = self._clean_uw(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
         if self.dictionary_specs:
             processed = self._encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
@@ -1183,6 +1211,31 @@ class TableWriters:
             )
             values = (str(record_row), *cells)
             self._write_row(writer, values, sampling)
+
+    def _clean_uw(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Resolve UW references and write their long tables."""
+        record_row, row = record
+        if self.uw_index is None:
+            return row
+        if location[0] == UW_REDIRECTS_PART:
+            return uw_redirect_row(row, self.uw_index)
+        cells, tables = uw_record_row(row, self.uw_index)
+        for name, rows in tables.items():
+            writer = self._sidecar_writer(
+                stack,
+                self.uw_writers.setdefault(name, {}),
+                location,
+                (name, UW_TABLE_COLUMNS[name]),
+            )
+            for values in rows:
+                self._write_row(writer, (str(record_row), *values), sampling)
+        return cells
 
     def _write_alternatives(
         self,
@@ -2305,8 +2358,32 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self._apply_paradigm_metadata(summary, part)
+        self._apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary
+
+    def _apply_uw_metadata(self, summary: dict[str, Any], part: str) -> None:
+        """Attach the UW long tables and how to read them back."""
+        if self.uw_index is None:
+            return
+        columns = summary["columns"]
+        summary["json_columns"] = [
+            *summary["json_columns"],
+            *(
+                name
+                for name in columns
+                if name in UW_JSON_COLUMNS
+                and name not in summary["json_columns"]
+            ),
+        ]
+        summary[UW_KEY] = uw_metadata(
+            columns,
+            {
+                name: writers[part].summary(self.root)
+                for name, writers in self.uw_writers.items()
+                if part in writers
+            },
+        )
 
     def _apply_paradigm_metadata(
         self, summary: dict[str, Any], part: str
