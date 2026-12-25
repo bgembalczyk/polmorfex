@@ -18,8 +18,8 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     paradigm_summary,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource
 from tests.test_helpers import (
@@ -164,7 +164,7 @@ def test_link_without_language_round_trip(tmp_path: Path) -> None:
         json_columns=["word", "pos", "etymology_links"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",
@@ -325,7 +325,7 @@ def test_compact_records_round_trip(tmp_path: Path) -> None:
         json_columns=columns,
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",

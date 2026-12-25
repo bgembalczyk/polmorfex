@@ -10,13 +10,9 @@ columns and gives the keys of JSON values columns of their own,
 for each token. The words of the records are found in Stage 00c.
 """
 
-from polmorfex.pipeline.source_words.dataclasses import (
-    SourceWordsOptions,
-    SourceWordsResult,
-)
+from polmorfex.pipeline.source_words.dataclasses import SourceWordsOptions
 from polmorfex.pipeline.source_words.functions import (
     export_source,
-    export_source_words,
     export_table,
     table_rows,
 )
@@ -26,6 +22,7 @@ from polmorfex.pipeline.source_words.registry import (
     reshape_of,
 )
 from polmorfex.pipeline.source_words.reshape import Reshape
+from polmorfex.pipeline.source_words.source_words import SourceWords
 from polmorfex.pipeline.source_words.table_writers import (
     TableWriters,
     deferred_summary,
@@ -36,12 +33,11 @@ __all__ = [
     "RESHAPED",
     "TOKEN_ROWS",
     "Reshape",
+    "SourceWords",
     "SourceWordsOptions",
-    "SourceWordsResult",
     "TableWriters",
     "deferred_summary",
     "export_source",
-    "export_source_words",
     "export_table",
     "open_writer",
     "reshape_of",

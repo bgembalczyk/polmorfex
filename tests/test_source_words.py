@@ -12,8 +12,8 @@ from polmorfex.pipeline.lifted_tables import (
     LIFTS,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import (
     read_raw_records,
@@ -213,7 +213,7 @@ def test_00b_sample_does_not_duplicate_dataset_with_sources(
         encoding="utf-8",
     )
     out = tmp_path / "words"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=raw,
             sources_dir=sources,

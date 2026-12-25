@@ -2,20 +2,10 @@
 
 import re
 import shutil
-import time
 from contextlib import ExitStack
-from functools import partial
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import (
-    atomic_stage,
-    load_yaml,
-    write_summary_yaml,
-)
-from polmorfex.core.parallel import parallel_map, worker_count
-from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
-from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.ccpl_cleanup import (
     CCPL_SOURCE,
     CcplTokenContext,
@@ -97,22 +87,18 @@ from polmorfex.pipeline.singleton_lists import (
     unwrapped_labelled_for,
     unwrapped_objects_for,
 )
-from polmorfex.pipeline.source_words.dataclasses import (
-    SourceWordsOptions,
-    SourceWordsResult,
-)
 from polmorfex.pipeline.source_words.registry import reshape_of
 from polmorfex.pipeline.source_words.table_writers import TableWriters
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
 )
-from polmorfex.pipeline.word_extraction import RawSource
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Iterator
 
     from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.word_extraction import RawSource
 
 
 def table_rows(
@@ -553,88 +539,3 @@ def export_source(
     if plwn_state is not None:
         _attach_plwn_links(root, tables, plwn_state, public=is_public)
     return raw.source, tables, rows, deferred
-
-
-@atomic_stage(SourceWordsOptions, preserve=lambda opts: bool(opts.sources))
-def export_source_words(
-    options: SourceWordsOptions | None = None,
-) -> SourceWordsResult:
-    """Copy the completed Stage 00a tables as tab-separated tables."""
-    t0 = time.perf_counter()
-    opts = options if options is not None else SourceWordsOptions()
-    raw_summary = cast(
-        "dict[str, Any]",
-        load_yaml(
-            (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
-        ),
-    )
-    table_names: Iterable[str] = raw_summary["tables"]
-    selected = tuple(dict.fromkeys(opts.sources)) or tuple(sorted(table_names))
-    require_supported(selected)
-    opts.output_dir.mkdir(parents=True, exist_ok=True)
-    summary_path = opts.output_dir / SUMMARY_FILENAME
-    summary: dict[str, Any] = (
-        cast(
-            "dict[str, Any]",
-            load_yaml(summary_path.read_text(encoding="utf-8")),
-        )
-        if summary_path.is_file()
-        else {
-            "stage": SOURCE_WORDS_DIRNAME,
-            "description": "Stage 00a tables as tab-separated tables.",
-            "tables": {},
-            "stats": {
-                "per_source": {},
-                "total_records": 0,
-                "deferred_per_source": {},
-                "total_deferred": 0,
-            },
-        }
-    )
-    summary["stats"].setdefault("deferred_per_source", {})
-    if not opts.sources:
-        summary["tables"] = {}
-        summary["stats"]["per_source"] = {}
-        summary["stats"]["deferred_per_source"] = {}
-    public = public_source_ids(opts.sources_dir)
-    inputs = [
-        RawSource(opts.raw_dir, source, raw_summary["tables"][source])
-        for source in selected
-    ]
-    for source, tables, count, deferred_count in parallel_map(
-        partial(export_source, opts.output_dir, public),
-        inputs,
-        min(len(inputs), worker_count(opts.workers)),
-    ):
-        summary["tables"][source] = tables
-        summary["stats"]["per_source"][source] = count
-        if deferred_count:
-            summary["stats"]["deferred_per_source"][source] = deferred_count
-        else:
-            summary["stats"]["deferred_per_source"].pop(source, None)
-        summary["stats"]["total_records"] = sum(
-            summary["stats"]["per_source"].values()
-        )
-        summary["stats"]["total_deferred"] = sum(
-            summary["stats"]["deferred_per_source"].values()
-        )
-        summary["tables"] = dict(sorted(summary["tables"].items()))
-        summary["stats"]["per_source"] = dict(
-            sorted(summary["stats"]["per_source"].items())
-        )
-        summary["stats"]["deferred_per_source"] = dict(
-            sorted(summary["stats"]["deferred_per_source"].items())
-        )
-    write_summary_yaml(summary_path, summary, public_keys=("stats",))
-    return SourceWordsResult(
-        summary_path=summary_path,
-        sources=len(selected),
-        records=sum(
-            summary["stats"]["per_source"][source] for source in selected
-        ),
-        elapsed_seconds=round(time.perf_counter() - t0, 2),
-        deferred=sum(
-            summary["stats"]["deferred_per_source"].get(source, 0)
-            for source in selected
-        ),
-    )

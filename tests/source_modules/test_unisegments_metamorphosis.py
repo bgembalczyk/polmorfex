@@ -13,8 +13,8 @@ from polmorfex.pipeline.lifted_tables import (
 )
 from polmorfex.pipeline.singleton_lists import unwrap_row
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
@@ -283,7 +283,7 @@ def test_unisegments_stage00a_to_00b_round_trip(tmp_path: Path) -> None:
         json_columns=[],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",

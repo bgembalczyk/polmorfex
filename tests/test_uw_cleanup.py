@@ -7,8 +7,8 @@ import pytest
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.normalized_words.registry import normalize_words
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from tests.test_helpers import (
@@ -68,7 +68,7 @@ def _export(
         json_columns=["id", "headword", "url", "fields", "senses", "tags"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,

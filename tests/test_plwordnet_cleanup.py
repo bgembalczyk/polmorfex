@@ -17,8 +17,8 @@ from polmorfex.pipeline.plwordnet_relations import (
     shorten_id,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource
 from tests.test_helpers import load_yaml_mapping
@@ -127,7 +127,7 @@ def export(
         dump_yaml({"tables": {"plwordnet": {"wn.xml.gz": tables}}}), "utf-8"
     )
     write_manifest(tmp_path / "sources", "plwordnet")
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=raw,
             sources_dir=tmp_path / "sources",

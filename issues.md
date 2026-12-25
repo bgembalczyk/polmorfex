@@ -853,10 +853,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
 
 Zaktualizowane 2026-12-25 do obecnego kodu.
 
-- [ ] W `src/polmorfex/pipeline/source_words/` zmienić nazwę klasy
+- [x] W `src/polmorfex/pipeline/source_words/` zmienić nazwę klasy
   `SourceWordsResult` na `SourceWords` i zamienić funkcję
   `export_source_words` na jej metodę `SourceWords.export`.
-- [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
+- [x] Przenieść klasę z `dataclasses.py` do nowego modułu
   `source_words/source_words.py`. `SourceWordsOptions` zostaje w
   `dataclasses.py`, a funkcje pomocnicze w `functions.py`.
 - Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
@@ -876,6 +876,18 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+- Wykonanie (2026-12-25): klasa `SourceWordsResult` przemianowana na
+  `SourceWords` i przeniesiona z `dataclasses.py` do nowego modułu
+  `source_words/source_words.py`; funkcja `export_source_words` stała
+  się statyczną metodą `SourceWords.export` (`@staticmethod` nad
+  `@atomic_stage(...)`, z `preserve=lambda opts: bool(opts.sources)`).
+  `SourceWordsOptions` została w `dataclasses.py`, pomocnicze funkcje
+  w `functions.py`. Zaktualizowano eksporty (`source_words/__init__.py`,
+  `runner/stage_tasks.py`) i 14 plików testów; podmianę
+  `export_source` w `test_run_pipeline.py` przeniesiono do modułu
+  `source_words/source_words.py` (cel podmiany jako ścieżka
+  stringiem); bez aliasów starych nazw. Bramki zielone: ruff, ruff
+  format, mypy --strict, lint-imports, pytest (571 passed).
 
 ### REF-318 — `parse_sources` jako metoda klasy `ParsedSources` (etap 00c)
 

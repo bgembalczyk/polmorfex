@@ -19,8 +19,8 @@ from polmorfex.pipeline.singleton_lists import (
     SPARSE_COLUMN_REASON,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from tests.test_helpers import load_yaml_mapping, write_raw_jsonl
@@ -402,7 +402,7 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
         json_columns=["record"],
     )
     out = tmp_path / "00b"
-    res = export_source_words(
+    res = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,

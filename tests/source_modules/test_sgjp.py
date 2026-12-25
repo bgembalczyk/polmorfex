@@ -8,8 +8,8 @@ import pytest
 from polmorfex.core.io import dump_yaml, escape
 from polmorfex.pipeline.sense_id import expand_row_values, split_id_columns_for
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource
 from tests.test_helpers import load_yaml_mapping, write_manifest
@@ -68,7 +68,7 @@ def test_sgjp_lemma_split_round_trip_and_errors(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     out = tmp_path / "words"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=raw,
             sources_dir=sources,
@@ -140,7 +140,7 @@ def export_sgjp(tmp_path: Path, lines: list[str]) -> Path:
         encoding="utf-8",
     )
     out = tmp_path / "words"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=raw,
             sources_dir=sources,

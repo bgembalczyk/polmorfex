@@ -12,8 +12,8 @@ from polmorfex.pipeline.parsed_sources import (
     parse_sources,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource
 from tests.test_helpers import load_yaml_mapping, write_manifest
@@ -62,7 +62,7 @@ def export(
         encoding="utf-8",
     )
     out = tmp_path / "words"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=raw,
             sources_dir=sources,

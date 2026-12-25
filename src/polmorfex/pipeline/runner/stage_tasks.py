@@ -19,8 +19,8 @@ from polmorfex.pipeline.raw_sources import (
 )
 from polmorfex.pipeline.runner.constants import STAGES
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 
 if TYPE_CHECKING:
@@ -68,7 +68,7 @@ def _build_raw_sources(opts: PipelineOptions, paths: StagePaths) -> StageTask:
 def _build_source_words(opts: PipelineOptions, paths: StagePaths) -> StageTask:
     """Bind stage 00b: export per-source word lists."""
     return partial(
-        export_source_words,
+        SourceWords.export,
         SourceWordsOptions(
             sources_dir=opts.sources_dir,
             raw_dir=paths.raw_sources_dir,
