@@ -26,6 +26,7 @@ from polmorfex.pipeline.related_cleanup import (
     collocation_template,
     phrase_defer_reason,
     related_defer_reason,
+    word_defer_reason,
 )
 from polmorfex.pipeline.source_words import (
     SourceWords,
@@ -383,3 +384,30 @@ def test_phrase_defer_reason(phrase: str, reason: str) -> None:
     """A phrase must name the headword or a related word of it."""
     forms = ["germano-", "infrastruktura"]
     assert phrase_defer_reason(phrase, forms, {"inżynier"}) == reason
+
+
+@pytest.mark.parametrize(
+    ("word", "tags", "reason"),
+    [
+        ("Polacy lm mos", None, "grammar_note"),
+        ("mos", None, "grammar_note"),
+        ("Samos", None, ""),
+        ("Uzbekistan . Uzbek", None, "joined_words"),
+        ("reg. śl. Achim", None, "joined_words"),
+        ("lincz (lynch)", None, ""),
+        ("lub kot", None, "embedded_label"),
+        ("forma żeńska: kotka", None, "embedded_label"),
+        ("kot=pies", None, "explanation"),
+        ("kot]", None, "markup"),
+        ("forma męska Karelka", ["feminine"], "relation_tag_conflict"),
+        ("forma męska Karel", ["feminine", "masculine"], ""),
+        ("forma żeńska kotka", ["feminine"], ""),
+        ("kici, kici", None, ""),
+        ("bać (się)", None, ""),
+    ],
+)
+def test_word_defer_reason(
+    word: str, tags: list[str] | None, reason: str
+) -> None:
+    """A related word with a note, markup or wrong tags is broken."""
+    assert word_defer_reason(word, tags)[0] == reason

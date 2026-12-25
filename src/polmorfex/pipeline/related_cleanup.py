@@ -75,6 +75,25 @@ TRUNCATED_REASON = "truncated"
 CROSS_REFERENCE_REASON = "cross_reference"
 CITATION_REASON = "citation"
 _CROSS_REFERENCES = ("zob.", "por.", "zobacz też", "zobacz słowa")
+GRAMMAR_NOTE_REASON = "grammar_note"
+JOINED_WORDS_REASON = "joined_words"
+MARKUP_REASON = "markup"
+RELATION_TAG_CONFLICT_REASON = "relation_tag_conflict"
+_GRAMMAR_NOTE_RE = re.compile(r"(?<!\w)(?:lm n?mos|mos)\Z")
+_JOINED_WORDS_RE = re.compile(r"\w ?\. (?=\w)")
+_WORD_LABELS = (
+    "gw.",
+    "reg.",
+    "wykrz.",
+    "lub ",
+    *(f"{label}:" for label in RELATION_LABELS),
+)
+_MARKUP = frozenset("{}<>[]|")
+# The tag a relation label has, and the one which contradicts it.
+_RELATION_TAGS = {
+    "forma męska": ("masculine", "feminine"),
+    "forma żeńska": ("feminine", "masculine"),
+}
 
 
 PHRASE_WITHOUT_HEADWORD_REASON = "phrase_without_headword"
@@ -152,6 +171,26 @@ def related_defer_reason(word: str) -> str:
     if "^(" in word:
         return CITATION_REASON
     return ""
+
+
+def word_defer_reason(word: str, tags: object) -> tuple[str, str]:
+    """Return why a related word, not a phrase, is broken.
+
+    The second value is the column which shows it.
+    """
+    for reason, broken in (
+        (GRAMMAR_NOTE_REASON, _GRAMMAR_NOTE_RE.search(word)),
+        (JOINED_WORDS_REASON, _JOINED_WORDS_RE.search(word)),
+        (EMBEDDED_LABEL_REASON, word.startswith(_WORD_LABELS)),
+        (EXPLANATION_REASON, "=" in word),
+        (MARKUP_REASON, not _MARKUP.isdisjoint(word)),
+    ):
+        if broken:
+            return reason, "related.word"
+    own, other = _RELATION_TAGS.get(split_relation(word)[0], ("", ""))
+    if isinstance(tags, list) and other in tags and own not in tags:
+        return RELATION_TAG_CONFLICT_REASON, "related.tags"
+    return "", ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -319,14 +358,9 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
                     tags_json="" if tag_val is None else json_text(tag_val),
                 )
             )
-        elif reason := related_defer_reason(word):
+        elif found := _entry_defer_reason((word, si_val, tag_val)):
             deferred.append(
-                PlDeferred(
-                    "related",
-                    (word, si_val, tag_val),
-                    reason,
-                    "related.word",
-                )
+                PlDeferred("related", (word, si_val, tag_val), *found)
             )
         else:
             if headword and word == headword:
@@ -350,6 +384,23 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
         notes,
         json_text([item for item in kept if not _is_phrase(item)]),
     )
+
+
+def _entry_defer_reason(
+    item: tuple[str, object, object],
+) -> tuple[str, str] | None:
+    """Return the reason and column of a broken entry, if broken.
+
+    The rules of a phrase depend on the other words, so they are
+    applied by ``_defer_phrases``.
+    """
+    word, _, tags = item
+    if reason := related_defer_reason(word):
+        return reason, "related.word"
+    if _is_phrase(item):
+        return None
+    reason, column = word_defer_reason(word, tags)
+    return (reason, column) if reason else None
 
 
 def _is_phrase(item: tuple[str, object, object]) -> bool:
