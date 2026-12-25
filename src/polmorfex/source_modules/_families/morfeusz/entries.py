@@ -2,14 +2,16 @@
 
 from polmorfex.readers.base import (
     COMMON_NAME,
-    TAB_QUALIFIER_COL,
-    TAB_SEMANTIC_COL,
-    TAB_TAG_COL,
     Entry,
     InflectionMeta,
     common_lemma_pos_flag,
     qualifier_meta,
     tag_pos_meta,
+)
+from polmorfex.source_modules._families.morfeusz.constants import (
+    TAB_QUALIFIER_COL,
+    TAB_SEMANTIC_COL,
+    TAB_TAG_COL,
 )
 
 

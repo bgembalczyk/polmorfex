@@ -2,7 +2,6 @@
 
 from functools import partial
 
-from polmorfex.core.constants import MORFEUSZ_COLUMNS
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
@@ -27,6 +26,9 @@ from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.base.constants import COMMON_NAME
 from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
+from polmorfex.source_modules._families.morfeusz.constants import (
+    MORFEUSZ_COLUMNS,
+)
 
 SAMPLE_FIELDS.register(
     "polimorf",
