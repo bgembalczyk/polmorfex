@@ -1377,9 +1377,11 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 
 Polecenie użytkownika 2026-12-24.
 
-- [ ] W `runner/registry.py` zmienić `_spec_names` na `spec_names`.
+- [x] W `runner/registry.py` zmienić `_spec_names` na `spec_names`.
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły.
+- Wykonane 2026-12-25: zmiana nazwy; ruff, mypy --strict i 575
+  testów przeszły.
 - Weryfikacja: `uv run ruff check src tests`,
   `uv run mypy --strict src tests`, `uv run pytest -q`, zwłaszcza
   `test_run_pipeline.py`.

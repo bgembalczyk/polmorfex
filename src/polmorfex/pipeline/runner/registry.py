@@ -24,10 +24,10 @@ STAGE_SPECS: tuple[StageDefinition, ...] = (
 
 # The stage names declared by STAGE_SPECS must match the canonical
 # STAGES tuple (names and order) from polmorfex.pipeline.constants.
-_spec_names: tuple[str, ...] = tuple(spec.name for spec in STAGE_SPECS)
-if _spec_names != STAGES:
+spec_names: tuple[str, ...] = tuple(spec.name for spec in STAGE_SPECS)
+if spec_names != STAGES:
     msg = (
-        f"STAGE_SPECS names {_spec_names} differ from the canonical "
+        f"STAGE_SPECS names {spec_names} differ from the canonical "
         f"STAGES order {STAGES}"
     )
     raise ValueError(msg)
