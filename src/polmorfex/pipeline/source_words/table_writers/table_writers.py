@@ -149,6 +149,7 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup import (
 from polmorfex.pipeline.pl_cleanup import (
     PL_DEFERRED_COLUMNS,
     PL_DEFERRED_KEY,
+    PL_DERIVED_TEXT_KEY,
     PL_ETYMOLOGY_COLUMNS,
     PL_ETYMOLOGY_JSON_COLUMNS,
     PL_ETYMOLOGY_KEY,
@@ -159,7 +160,10 @@ from polmorfex.pipeline.pl_cleanup import (
     PlDeferred,
     PlFormCleanupStats,
     clean_pl_forms_row,
+    derived_text_summary,
     encode_pl_etymology_links,
+    is_derived_text,
+    split_malformed_etymology,
     split_malformed_forms,
     split_malformed_gloss,
     split_pl_links,
@@ -1605,8 +1609,15 @@ class TableWriters:
         row, glosses = split_malformed_gloss(row)
         links: list[PlDeferred] = []
         if self.layout.clean_pl_etymology:
-            cell, links = split_pl_links(row.get("etymology_links", ""))
-            row = {**row, "etymology_links": cell}
+            headword = str(json.loads(row.get("word", "") or '""'))
+            cell, links = split_pl_links(
+                row.get("etymology_links", ""), headword
+            )
+            text, texts = split_malformed_etymology(
+                row.get("etymology_texts", "")
+            )
+            row = {**row, "etymology_links": cell, "etymology_texts": text}
+            links += texts
         if items := [*forms, *glosses, *links]:
             self._write_pl_deferred(
                 stack, location, (record_row, items), sampling
@@ -1700,7 +1711,12 @@ class TableWriters:
         part = location[0]
         record_row, row = record
         text_cell = row.get("etymology_texts", "")
-        if text_cell:
+        link_rows = encode_pl_etymology_links(row.get("etymology_links", ""))
+        # A record with links and no row has the text they make, so an
+        # empty row stands for no text.
+        if (text_cell or link_rows) and not is_derived_text(
+            text_cell, link_rows
+        ):
             writer = self.files.sidecar_writer(
                 stack,
                 self.pl_ety_writers,
@@ -1710,7 +1726,6 @@ class TableWriters:
             self.pl_ety_rows[part] = self.pl_ety_rows.get(part, 0) + 1
             values = (str(record_row), text_cell)
             self.files.write_row(writer, values, sampling)
-        link_rows = encode_pl_etymology_links(row.get("etymology_links", ""))
         if link_rows:
             lwriter = self.files.sidecar_writer(
                 stack,
@@ -2265,6 +2280,7 @@ class TableWriters:
             return
         entry: dict[str, Any] = {
             "default_target_lang": PL_ETYMOLOGY_LINK_DEFAULT_LANG,
+            PL_DERIVED_TEXT_KEY: derived_text_summary(),
         }
         if t_writer := self.pl_ety_writers.get(part):
             t_entry = t_writer.summary(self.files.root)

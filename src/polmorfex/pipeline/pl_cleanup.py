@@ -38,11 +38,43 @@ PL_ETYMOLOGY_LINK_COLUMNS: tuple[str, ...] = (
 )
 PL_ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = ("display",)
 PL_ETYMOLOGY_LINK_DEFAULT_LANG = "język polski"
+# A text made of the displays of Polish links is not stored.
+PL_DERIVED_TEXT_KEY = "derived_text"
+_DERIVED_TEXT = {"prefix": "pol. ", "separator": " + "}
+# Language codes which some anchors hold instead of a name. ``gr`` and
+# ``hbs`` name more than one language, so they are not here.
+_ANCHOR_LANGUAGES = {
+    "ang": "język staroangielski",
+    "de": "język niemiecki",
+    "en": "język angielski",
+    "enm": "język średnioangielski",
+    "es": "język hiszpański",
+    "fr": "język francuski",
+    "fro": "język starofrancuski",
+    "gmh": "język średnio-wysoko-niemiecki",
+    "hu": "język węgierski",
+    "it": "język włoski",
+    "ja": "język japoński",
+    "la": "język łaciński",
+    "lt": "język litewski",
+    "pl": PL_ETYMOLOGY_LINK_DEFAULT_LANG,
+    "pt": "język portugalski",
+    "ru": "język rosyjski",
+}
+# A language name in brackets which ends an anchor.
+_ANCHOR_NAME_RE = re.compile(r"\(([^()]+)\)\s*\Z")
+_GREEK_RE = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
 
 PL_DEFERRED_KEY = "pl_deferred"
 MALFORMED_FORM_REASON = "malformed_form"
 OTHER_SENSE_REASON = "form_of_other_sense"
 MALFORMED_GLOSS_REASON = "malformed_gloss"
+AMBIGUOUS_LANGUAGE_REASON = "ambiguous_language"
+LANGUAGE_MISMATCH_REASON = "language_mismatch"
+SELF_REFERENCE_REASON = "self_reference"
+ABBREVIATION_ONLY_REASON = "abbreviation_only"
+ETYMOLOGY_REFERENCE_REASON = "cross_reference"
+MALFORMED_ETYMOLOGY_REASON = "malformed_etymology"
 _DEFER_COLUMNS = ("defer_reason", "defer_columns")
 PL_DEFERRED_COLUMNS: dict[str, tuple[str, ...]] = {
     "forms": ("record_row", "form", "tags", "sense_index", *_DEFER_COLUMNS),
@@ -55,6 +87,7 @@ PL_DEFERRED_COLUMNS: dict[str, tuple[str, ...]] = {
         *_DEFER_COLUMNS,
     ),
     "etymology_links": ("record_row", "display", "target", *_DEFER_COLUMNS),
+    "etymology": ("record_row", "text", *_DEFER_COLUMNS),
 }
 _FORM_QUALIFIER_RE = re.compile(
     r"(?<!\w)(przest|char|daw|rzad)\.|(?<!\w)mzw(?!\w)"
@@ -318,32 +351,111 @@ def split_malformed_gloss(
     return {**row, "senses.glosses": ""}, [item]
 
 
-def split_pl_links(cell: str) -> tuple[str, list[PlDeferred]]:
-    """Move links whose target names no anchor out of ``cell``."""
+def _link_reason(target: str, headword: str) -> str:
+    """Return why an etymology link is broken, or an empty string."""
+    if "#" not in target:
+        return LINK_WITHOUT_LANGUAGE_REASON
+    page, lang = split_link_target(target)
+    if lang is None:
+        return AMBIGUOUS_LANGUAGE_REASON
+    if lang:
+        return ""
+    if _GREEK_RE.search(page):
+        return LANGUAGE_MISMATCH_REASON
+    return SELF_REFERENCE_REASON if page == headword else ""
+
+
+def split_pl_links(
+    cell: str, headword: str = ""
+) -> tuple[str, list[PlDeferred]]:
+    """Move broken links of ``headword`` out of ``cell``."""
     if not cell:
         return cell, []
-    links = cast("list[list[str]]", json.loads(cell))
-    kept = [link for link in links if "#" in link[1]]
-    deferred = [
-        PlDeferred(
-            "etymology_links",
-            (display, target),
-            LINK_WITHOUT_LANGUAGE_REASON,
-            "etymology_links",
-        )
-        for display, target in links
-        if "#" not in target
-    ]
+    kept: list[list[str]] = []
+    deferred: list[PlDeferred] = []
+    for display, target in cast("list[list[str]]", json.loads(cell)):
+        if reason := _link_reason(target, headword):
+            deferred.append(
+                PlDeferred(
+                    "etymology_links",
+                    (display, target),
+                    reason,
+                    "etymology_links",
+                )
+            )
+        else:
+            kept.append([display, target])
     if not deferred:
         return cell, []
     return (json_text(kept) if kept else ""), deferred
 
 
-def split_link_target(target: str) -> tuple[str, str]:
+def _etymology_reason(text: str) -> str:
+    """Return why an etymology text is broken, or an empty string."""
+    if re.fullmatch(r"[\w-]+\.", text):
+        return ABBREVIATION_ONLY_REASON
+    if re.search(r"(?s)zobacz też.*Indeks:", text):
+        return ETYMOLOGY_REFERENCE_REASON
+    if (
+        not re.search(r"[^\W\d_]", text)
+        or text.startswith(("<", ",", ":"))
+        or text.endswith("<")
+        or "()" in text
+        or "[[" in text
+        or re.search(r"[^\W\d_]\|[^\W\d_]", text)
+    ):
+        return MALFORMED_ETYMOLOGY_REASON
+    return ""
+
+
+def split_malformed_etymology(
+    cell: str,
+) -> tuple[str, list[PlDeferred]]:
+    """Move an empty or broken etymology text out of ``cell``."""
+    text = json.loads(cell) if cell else None
+    if not isinstance(text, str) or not (reason := _etymology_reason(text)):
+        return cell, []
+    return "", [PlDeferred("etymology", (text,), reason, "etymology_texts")]
+
+
+def derived_text_summary() -> dict[str, str]:
+    """Return the rule restoring the left out etymology texts."""
+    return dict(_DERIVED_TEXT)
+
+
+def derive_etymology_text(displays: list[str], rule: Mapping[str, str]) -> str:
+    """Return the text which the ``displays`` of the links make."""
+    return rule["prefix"] + rule["separator"].join(displays)
+
+
+def is_derived_text(cell: str, links: list[tuple[str, str, str]]) -> bool:
+    """Tell whether the encoded ``links`` restore the text ``cell``."""
+    return (
+        bool(cell and links)
+        and not any(lang for _, _, lang in links)
+        and json.loads(cell)
+        == derive_etymology_text(
+            [json.loads(display) for display, _, _ in links], _DERIVED_TEXT
+        )
+    )
+
+
+def _anchor_language(anchor: str) -> str | None:
+    """Return the language of an unusual anchor, if it names one."""
+    if anchor in _ANCHOR_LANGUAGES:
+        lang = _ANCHOR_LANGUAGES[anchor]
+    elif found := _ANCHOR_NAME_RE.search(anchor.replace("_", " ")):
+        lang = found[1]
+    else:
+        return None
+    return "" if lang == PL_ETYMOLOGY_LINK_DEFAULT_LANG else lang
+
+
+def split_link_target(target: str) -> tuple[str, str | None]:
     """Split a ``page#anchor`` target into ``(page, lang)``.
 
-    ``lang`` is empty for the Polish anchor, the text in brackets for
-    ``page (lang)``, and otherwise the raw anchor after a ``#``.
+    ``lang`` is empty for the Polish anchor and ``None`` if the anchor
+    names no single language. An unusual anchor is not kept.
     """
     page, _, anchor = target.partition("#")
     if anchor == f"{page} ({PL_ETYMOLOGY_LINK_DEFAULT_LANG})":
@@ -353,13 +465,11 @@ def split_link_target(target: str) -> tuple[str, str]:
         lang = anchor[len(prefix) : -1]
         if lang and not lang.startswith("#"):
             return page, lang
-    return page, f"#{anchor}"
+    return page.rstrip(), _anchor_language(anchor)
 
 
 def join_link_target(page: str, lang: str) -> str:
     """Rebuild the target that ``split_link_target`` split."""
-    if lang.startswith("#"):
-        return f"{page}{lang}"
     return f"{page}#{page} ({lang or PL_ETYMOLOGY_LINK_DEFAULT_LANG})"
 
 
@@ -382,7 +492,7 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str, str]]:
             raise ValueError(msg)
         display, target = item
         page, lang = split_link_target(target)
-        if "#" not in target or (not page and display):
+        if "#" not in target or lang is None or (not page and display):
             msg = f"Unsupported etymology_links target: {item!r}"
             raise ValueError(msg)
         rows.append(
@@ -438,8 +548,10 @@ class PlEtymologyMerger:
         self._text_head: tuple[int, str] | None = None
         self._link_stream: Iterator[tuple[int, list[list[str]]]] = iter(())
         self._link_head: tuple[int, list[list[str]]] | None = None
+        self._derived_text: Mapping[str, str] | None = None
         if meta is None:
             return
+        self._derived_text = meta.get(PL_DERIVED_TEXT_KEY)
         table_rel = str(summary["path"])
         text_meta: Mapping[str, Any] | None = meta.get("texts_file")
         if text_meta and text_meta.get("path"):
@@ -464,6 +576,15 @@ class PlEtymologyMerger:
             _, text_val = self._text_head
             cells["etymology_texts"] = text_val
             self._text_head = next(self._text_stream, None)
+        elif (
+            self._derived_text
+            and self._link_head is not None
+            and self._link_head[0] == row_num
+        ):
+            displays = [display for display, _ in self._link_head[1]]
+            cells["etymology_texts"] = json_text(
+                derive_etymology_text(displays, self._derived_text)
+            )
         else:
             cells["etymology_texts"] = ""
 

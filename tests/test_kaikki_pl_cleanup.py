@@ -14,6 +14,7 @@ from polmorfex.pipeline.pl_cleanup import (
     clean_pl_forms_row,
     join_link_target,
     split_link_target,
+    split_malformed_etymology,
     split_malformed_forms,
     split_malformed_gloss,
     split_pl_links,
@@ -215,8 +216,6 @@ def test_covering_sense_range_is_no_exception(
             "hytte",
             "język norweski (bokmål)",
         ),
-        ("canis#la", "canis", "#la"),
-        ("Buddha# Buddha", "Buddha", "# Buddha"),
     ],
 )
 def test_link_target_round_trip(target: str, page: str, lang: str) -> None:
@@ -461,3 +460,103 @@ def test_broken_gloss_start(gloss: str, *, broken: bool) -> None:
     row, items = split_malformed_gloss({"senses.glosses": json_text(gloss)})
     assert bool(items) is broken
     assert row["senses.glosses"] == ("" if broken else json_text(gloss))
+
+
+@pytest.mark.parametrize(
+    ("target", "page", "lang"),
+    [
+        ("canis#la", "canis", "język łaciński"),
+        ("kot#pl", "kot", ""),
+        ("anima ## anima (język łaciński)", "anima", "język łaciński"),
+        ("Brede#Brede(język_niemiecki)", "Brede", "język niemiecki"),
+        ("mówić# mówić (język polski)", "mówić", ""),
+        ("ζωή#gr", "ζωή", None),
+        ("kot#xx", "kot", None),
+        ("Buddha# Buddha", "Buddha", None),
+    ],
+)
+def test_unusual_anchor(target: str, page: str, lang: str | None) -> None:
+    """An unusual anchor gives a language, if it names a single one."""
+    assert split_link_target(target) == (page, lang)
+
+
+@pytest.mark.parametrize(
+    ("target", "reason"),
+    [
+        ("kot#kot (język polski)", "self_reference"),
+        ("pies#pies (język polski)", ""),
+        ("kot#kot (język łaciński)", ""),
+        ("τῆλε#τῆλε (język polski)", "language_mismatch"),
+        ("τῆλε#τῆλε (język starogrecki)", ""),
+        ("metnuti#hbs", "ambiguous_language"),
+        ("metnuti", "link_without_language"),
+    ],
+)
+def test_link_reason(target: str, reason: str) -> None:
+    """A link must name one language and another page."""
+    cell = json_text([["x", target]])
+    deferred = split_pl_links(cell, "kot")[1]
+    assert [item.reason for item in deferred] == ([reason] if reason else [])
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        ("łac.", "abbreviation_only"),
+        ("łac. canis", ""),
+        ("zobacz też: Indeks: Polski", "cross_reference"),
+        ("Od Indeksu ksiąg zakazanych", ""),
+        ("< (1.2)", "malformed_etymology"),
+        (":", "malformed_etymology"),
+        (", (2.1) franc.", "malformed_etymology"),
+        ("pol. geologia <", "malformed_etymology"),
+        ("stolica () kraju", "malformed_etymology"),
+        ("gr. ōv|um", "malformed_etymology"),
+        ("pol. a < łac. b", ""),
+    ],
+)
+def test_broken_etymology(text: str, reason: str) -> None:
+    """An abbreviation, a reference or a broken text is deferred."""
+    cell, items = split_malformed_etymology(json_text(text))
+    assert [item.reason for item in items] == ([reason] if reason else [])
+    assert cell == ("" if reason else json_text(text))
+
+
+def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
+    """A text made of Polish links is left out and restored."""
+    links = [
+        ["a-", "a-#a- (język polski)"],
+        ["kot", "kot#kot (język polski)"],
+    ]
+    cases = {
+        "akot": ("pol. a- + kot", links),
+        "bkot": ("łac.", links),
+        "ckot": ("od: a- + kot", links),
+        "dkot": ("", []),
+    }
+    records = [
+        {
+            "word": word,
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [{"glosses": ["x"], "sense_index": "1.1"}],
+            "forms": [{"form": f"{word}a", "tags": ["genitive"]}],
+        }
+        | ({"etymology_texts": [text]} if text else {})
+        | ({"etymology_links": found} if found else {})
+        for word, (text, found) in cases.items()
+    ]
+    out, _, restored = _round_trip(tmp_path, records)
+    stored = out / "kaikki_plwiktionary" / "etymology.tsv"
+    assert stored.read_text("utf-8").splitlines() == [
+        "record_row\ttext",
+        "2\t",
+        '3\t"od: a- + kot"',
+    ]
+    cells = [record.get("etymology_texts", "") for record in restored]
+    assert [json.loads(cell)[0] if cell else "" for cell in cells] == [
+        "pol. a- + kot",
+        "",
+        "od: a- + kot",
+        "",
+    ]
