@@ -737,42 +737,35 @@ hasło w jednej części mowy. Kolumny `kolumna.klucz` to wartości jednego
 klucza z listy obiektów (zasady przy `kaikki_enwiktionary`), a powtarzalne
 listy zastępują numery wierszy w słownikach `*_schemas.tsv`.
 
-### kaikki_plwiktionary (`records.tsv` 88 989 wierszy i 16 tabel pomocniczych)
+### kaikki_plwiktionary (`records.tsv` 30 500 wierszy i 11 tabel pomocniczych)
 
-Polskie hasła polskiego Wikisłownika. Ze 126 815 rekordów 00a 88 989 (po
-jednym znaczeniu) jest w tabelach aktywnych, a 37 826 w
-`deferred/kaikki_plwiktionary/records.tsv`.
+Polskie hasła polskiego Wikisłownika. Ze 126 815 rekordów 00a 30 500 jest
+w tabelach aktywnych, a 96 315 w
+`deferred/kaikki_plwiktionary/records.tsv`. Aktywne zostają hasła
+o pierwszym znaczeniu (`1.1`) bez tematów i cech znaczenia, bez etykiety
+w definicji i bez form złożonych.
 
 `records.tsv`:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `forms.form` | liczba całkowita | `pattern_id` z `forms_endings.tsv`: formy odmiany bez powtórzeń i bez form zapisanych przepisem, jako końcówki hasła (62 916 wierszy). |
-| `forms.tags` | liczba całkowita | `schema_id` z `forms_tags_schemas.tsv`: lista tagów wszystkich form, także tych z przepisu. |
+| `forms.form` | liczba całkowita | `pattern_id` z `forms_endings.tsv`: formy odmiany bez powtórzeń, jako końcówki hasła (20 749 wierszy). |
+| `forms.tags` | liczba całkowita | `schema_id` z `forms_tags_schemas.tsv`: lista tagów wszystkich form. |
 | `pos_title` | liczba całkowita | `pos_title_id` z `pos_titles.tsv`: część mowy po polsku, np. `"rzeczownik"`; wyznacza `pos` (`mapped_columns`). |
-| `senses.glosses` | JSON, tekst | Definicja bez etykiety z `gloss_label`; pusta w 178 rekordach z definicją w `deferred/`. |
-| `senses.sense_index` | tekst | Skrócony numer znaczenia: pusty to `1.1`, `2` to `2.1`, `-` to brak w źródle (`compact_sense_index`). |
+| `senses.glosses` | JSON, tekst | Definicja; pusta w 23 rekordach z definicją w `deferred/`. |
 | `senses.id.hash` | JSON, tekst | Hash z identyfikatora znaczenia; resztę wyznaczają `word` i `pos` (`split_id_columns`). |
-| `senses.topics` | liczba całkowita | `schema_id` z `senses_topics_schemas.tsv` (27 436 wierszy). |
-| `senses.tags` | liczba całkowita | `schema_id` z `senses_tags_schemas.tsv` (15 122). |
-| `tags` | liczba całkowita | `schema_id` z `tags_schemas.tsv`: rodzaj, aspekt, przechodniość itp. (75 293). |
+| `tags` | liczba całkowita | `schema_id` z `tags_schemas.tsv`: rodzaj, aspekt, przechodniość itp. (22 288). |
 | `word` | JSON, tekst | Hasło. |
-| `forms.recipe` | liczba całkowita | `recipe_id` z `forms_recipes.tsv` (5 714). |
-| `gloss_label` | liczba całkowita | `label_id` z `gloss_labels.tsv` (17 387). |
 
 Słowniki (numer i wartość):
 
 | Tabela | Wiersze | Wartość |
 | --- | --- | --- |
-| `forms_endings.tsv` | 11 092 | wzorzec końcówek form |
-| `pos_titles.tsv` | 40 | część mowy po polsku |
-| `forms_tags_schemas.tsv` | 527 | lista list tagów form |
-| `forms_recipes.tsv` | 132 | przepis na formy złożone |
-| `gloss_labels.tsv` | 251 | początek definicji, np. `"zob."`, `"aspekt dokonany od:"` |
-| `tags_schemas.tsv` | 77 | lista cech hasła |
-| `senses_tags_schemas.tsv` | 430 | lista cech znaczenia |
-| `senses_topics_schemas.tsv` | 870 | lista tematów znaczenia |
-| `related_tags_schemas.tsv` | 179 | lista cech wyrazu pokrewnego |
+| `forms_endings.tsv` | 1 708 | wzorzec końcówek form |
+| `pos_titles.tsv` | 38 | część mowy po polsku |
+| `forms_tags_schemas.tsv` | 177 | lista list tagów form |
+| `tags_schemas.tsv` | 64 | lista cech hasła |
+| `related_tags_schemas.tsv` | 109 | lista cech wyrazu pokrewnego |
 
 Wzorzec końcówek to `[cut, [końcówki]]`: każda forma to hasło bez
 ostatnich `cut` znaków z kolejną końcówką, np. `[0,["a","u"]]` przy haśle
@@ -780,22 +773,31 @@ ostatnich `cut` znaków z kolejną końcówką, np. `[0,["a","u"]]` przy haśle
 i wszystkich form zapisanych w `forms.form`. Czytnik odtwarza z wzorca
 formy, a potem formy z przepisu.
 
-Przepis to lista tak długa jak pełna lista form rekordu: `null` przy formie
-zapisanej w `forms.form`, a przy formie złożonej `[przed, po, baza]`, gdzie
-`baza` to 0 dla hasła albo numer formy na pełnej liście. `["niech ","",3]`
-daje `niech` i trzecią formę.
-
 Tabele związane z rekordem przez `record_row`:
 
 | Tabela | Wiersze | Kolumny |
 | --- | --- | --- |
-| `records_categories.tsv` | 16 784 | `category`: kategoria znaczenia, bez czterech technicznych (`filtered_values`) |
-| `etymology.tsv` | 14 561 | `text`: jedyny fragment etymologii, gdy nie wynika z linków (10 wierszy pustych: brak tekstu) |
-| `etymology_links.tsv` | 55 403 | `display`, `page` (pusta, gdy równa `display`), `lang` (pusty to `język polski`) |
-| `related.tsv` | 222 153 | `relation` (`forma żeńska`, `forma męska` lub pusta), `word`, `tags_id`, `sense_index` (`=` to numer znaczenia rekordu, pusty to brak) |
-| `related_phrases.tsv` | 30 485 | wyrażenia bez cech: `word`, `sense_index` (pusty to numer znaczenia rekordu) |
-| `related_repeats.tsv` | 2 923 | `source_row`: wcześniejszy rekord z tą samą listą w `related.tsv` |
-| `forms_sense_index_exceptions.tsv` | 50 | rekordy, których formy nie mają numeru znaczenia |
+| `records_categories.tsv` | 994 | `category`: kategoria znaczenia, bez czterech technicznych (`filtered_values`) |
+| `etymology.tsv` | 3 724 | `text`: jedyny fragment etymologii, gdy nie wynika z linków (1 wiersz pusty: brak tekstu) |
+| `etymology_links.tsv` | 12 923 | `display` |
+| `related.tsv` | 83 313 | `word`, `tags_id` |
+| `related_phrases.tsv` | 13 582 | wyrażenia bez cech: `word` |
+| `forms_sense_index_exceptions.tsv` | 2 | rekordy, których formy nie mają numeru znaczenia |
+
+Kolumny, w których po odłożeniu wierszy została jedna wartość, nie są
+zapisywane (`dropped_columns` w `SUMMARY.yaml` podaje dla każdej komórkę,
+którą wstawia odczyt). Zapis przerywa `ValueError`, gdy trafi na inną
+wartość.
+
+| Tabela | Kolumna | Wartość |
+| --- | --- | --- |
+| `records.tsv` | `senses.sense_index` | pusta, czyli `1.1` |
+| | `senses.topics`, `senses.tags`, `forms.recipe`, `gloss_label` | pusta |
+| `related.tsv` | `relation`, `sense_index` | pusta |
+| `related_phrases.tsv` | `sense_index` | pusta, czyli numer znaczenia rekordu |
+| `etymology_links.tsv` | `page` | pusta, czyli `display` |
+| | `lang` | pusta, czyli `język polski` |
+| `forms_sense_index_exceptions.tsv` | `forms.sense_index` | pusta |
 
 Pozostałe reguły (kod:
 [`pl_cleanup.py`](../src/polmorfex/pipeline/pl_cleanup.py),
@@ -803,19 +805,19 @@ Pozostałe reguły (kod:
 [`related_cleanup.py`](../src/polmorfex/pipeline/related_cleanup.py)):
 
 - `forms.sense_index` to `senses.sense_index` rekordu, poza wyjątkami
-  z tabeli. W 913 wierszach zastąpiło to zakres obejmujący to znaczenie
+  z tabeli. W 219 wierszach zastąpiło to zakres obejmujący to znaczenie
   i zakres nie jest zachowany.
 - Formy rozdzielone znakiem nowej linii i jednoznaczne warianty ` / ` są
   osobnymi formami, a skróty `przest.`, `rzad.` i `daw.` stają się tagami
   (`cleaned_forms`).
 - Powtórzone formy, linki i wyrazy pokrewne są usuwane
-  (`deduplicated_lists`), podobnie 881 wyrazów pokrewnych, których cechy
+  (`deduplicated_lists`), podobnie 280 wyrazów pokrewnych, których cechy
   zawiera inny wpis tego samego słowa.
 - `categories.{name,kind,source,orig}` i `dataset` są stałe
   (`constant_columns`), a `senses.categories.{kind,source}` wynikają
   z układu kategorii (`shape_constant_columns`).
 - Znaki zerowej szerokości, głównie miękki łącznik U+00AD, są usuwane
-  z form (1 151 form, `zero_width_stripped`).
+  z form (1 053 formy, `zero_width_stripped`).
 - Linki z kotwicą będącą kodem języka (`#la`, `#pl`, `#en`…) albo nazwą
   języka w nawiasie dostają w `lang` tę nazwę. Pierwotna kotwica nie jest
   zachowana, więc czytnik i 00c oddają cel w standardowej postaci
@@ -823,17 +825,20 @@ Pozostałe reguły (kod:
   zdublowany link.
 - Tekst etymologii złożony z `pol.`, spacji i `display` linków
   połączonych ` + ` (np. `pol. a- + kot`), gdy
-  wszystkie linki rekordu są polskie, nie jest zapisany (17 131 rekordów,
+  wszystkie linki rekordu są polskie, nie jest zapisany (5 709 rekordów,
   klucz `derived_text`). Rekord z linkami i bez wiersza w `etymology.tsv`
   dostaje taki tekst; wiersz z pustym `text` oznacza brak tekstu.
-- Kolokacje (wpisy z `•` w `related.word`, 3 194) usunięto na prośbę
+- Kolokacje (wpisy z `•` w `related.word`, 770 w aktywnych rekordach) usunięto na prośbę
   użytkownika, jak listy relacji znaczeniowych. Zostają w 00a, a
   `SUMMARY.yaml` podaje ich liczbę (`dropped_collocations`).
 
 Odłożone rekordy: `multi_element_list` 28 817 (wiele znaczeń lub fragmentów
-etymologii), `sparse_column` 7 621, `non_constant_column` 1 358 (inne
-`categories.*`), `missing_required_column` 30 (brak `pos_title`). Mają
-oryginalne kolumny, także `categories.parents`, `forms.raw_tags`, `raw_tags`,
+etymologii), `sense_with_topics` 26 041, `sense_with_tags` 12 067,
+`gloss_with_label` 11 681, `sparse_column` 7 621, `later_sense` 5 377 (inny
+numer znaczenia niż `1.1`), `forms_with_recipe` 3 323,
+`non_constant_column` 1 358 (inne `categories.*`),
+`missing_required_column` 30 (brak `pos_title`). Mają oryginalne kolumny,
+także `categories.parents`, `forms.raw_tags`, `raw_tags`,
 `related.raw_tags`, `senses.raw_tags`, `senses.form_of.word`,
 `senses.categories.parents` i `senses.categories.orig`.
 
@@ -842,11 +847,19 @@ aktywny:
 
 | Tabela | `defer_reason` i liczba |
 | --- | --- |
-| `forms.tsv` | `malformed_form` 467, `form_of_other_sense` 95 |
-| `glosses.tsv` | `malformed_gloss` 178 |
-| `related.tsv` | `phrase_without_headword` 19 465, `grammar_note` 631, `ellipsis` 574, `cross_reference` 302, `truncated` 99, `relation_tag_conflict` 45, `slash_list` 43, `joined_words` 38, `embedded_label` 22, `explanation` 12, `citation` 2, `sentence` 2, `markup` 1 |
-| `etymology_links.tsv` | `link_without_language` 11 788, `ambiguous_language` 13, `self_reference` 6, `language_mismatch` 3 |
-| `etymology.tsv` | `abbreviation_only` 373, `malformed_etymology` 18, `cross_reference` 4 |
+| `forms.tsv` | `form_of_other_sense` 95, `malformed_form` 30 |
+| `glosses.tsv` | `malformed_gloss` 23 |
+| `records_categories.tsv` | `multiple_categories` 11 |
+| `related.tsv` | `phrase_without_headword` 7 299, `word_with_relation` 3 603, `repeated_phrase` 405, `grammar_note` 265, `cross_reference` 129, `ellipsis` 96, `word_with_sense_index` 54, `truncated` 33, `relation_tag_conflict` 31, `joined_words` 21, `phrase_of_other_sense` 8, `embedded_label` 6, `explanation` 3, `sentence` 2, `citation` 1, `slash_list` 1 |
+| `etymology_links.tsv` | `link_with_other_language` 3 788, `link_without_language` 3 330, `link_with_target_page` 205, `self_reference` 1 |
+| `etymology.tsv` | `abbreviation_only` 130, `malformed_etymology` 5 |
+
+Warunki `word_with_relation`, `word_with_sense_index`, `repeated_phrase`
+(fraza występuje w tabeli więcej niż raz), `phrase_of_other_sense`,
+`link_with_target_page`, `link_with_other_language`, `multiple_categories`
+i powody rekordów `later_sense`, `sense_with_topics`, `sense_with_tags`,
+`gloss_with_label`, `forms_with_recipe` to decyzja użytkownika
+z 2026-12-25: odkładają także poprawne dane.
 
 Reguły (odkładany jest sam element, rekord zostaje):
 
@@ -863,9 +876,7 @@ Reguły (odkładany jest sam element, rekord zostaje):
   (`grammar_note`), kropka ze spacją między słowami (`joined_words`),
   etykieta na początku (`embedded_label`), `=`, znaczniki (`markup`),
   `forma męska` z tagiem `feminine` bez `masculine` lub odwrotnie
-  (`relation_tag_conflict`). Liczby w tabeli liczą każdy rekord osobno,
-  także listy zapisane raz w `related_repeats.tsv` (unikalnych par
-  `grammar_note` jest 542, `joined_words` 28).
+  (`relation_tag_conflict`).
 - **Formy**: poza dotychczasowymi regułami początek `tylko po`, słowo `lub`
   lub `albo`, `!`, `<`, `>`, chyba że ma je także hasło.
 - **Glosy**: po odcięciu etykiety zaczynają się od `()`, przecinka,
@@ -883,74 +894,80 @@ klucze `translation` i `topics`, a w `senses` klucze `examples`, `notes`
 i `attestations`. Cztery listy relacji znaczeniowych usunięto na wyraźną
 prośbę, więc etap 00c nie dostaje z nich słów ani powiązań.
 
-Pomiar z 2026-12-25 (tabele aktywne bez próbek):
+Pomiar z 2026-12-25, przed i po odłożeniu wierszy z list użytkownika
+(tabele aktywne bez próbek):
 
-| Tabela | Wiersze | Bajty |
-| --- | --- | --- |
-| `records.tsv` | 88 989 | 26 388 877 → 7 857 380 |
-| `forms_endings.tsv` | 11 092 | 5 281 655 |
-| `etymology.tsv` | 32 077 → 14 561 | 1 286 211 → 768 085 |
-| `etymology_links.tsv` | 55 425 → 55 403 | 1 282 374 → 1 283 353 |
-| `related.tsv` | 222 778 → 222 153 | 5 163 954 → 5 145 107 |
-| `related_phrases.tsv` | 50 020 → 30 485 | 1 258 079 → 895 727 |
-| `related_collocations.tsv`, `collocation_templates.tsv` | usunięte | 529 380 → 0 |
-| Łącznie aktywne | 498 071 → 444 946 | 37 638 422 → 22 961 376 |
+| Tabela | Wiersze | Kolumny | Bajty |
+| --- | --- | --- | --- |
+| `records.tsv` | 88 989 → 30 500 | 12 → 7 | 7 857 380 → 2 501 568 |
+| `forms_endings.tsv` | 11 092 → 1 708 | 2 | 5 281 655 → 467 302 |
+| `related.tsv` | 222 153 → 83 313 | 5 → 3 | 5 145 107 → 1 725 801 |
+| `related_phrases.tsv` | 30 485 → 13 582 | 3 → 2 | 895 727 → 376 037 |
+| `etymology_links.tsv` | 55 403 → 12 923 | 4 → 2 | 1 283 353 → 196 387 |
+| `etymology.tsv` | 14 561 → 3 724 | 2 | 768 085 → 191 305 |
+| Łącznie aktywne (ze słownikami) | 444 946 → 147 134 | | 22 961 376 → 5 575 126 |
+
+Znikły `forms_recipes.tsv`, `gloss_labels.tsv`, `senses_tags_schemas.tsv`,
+`senses_topics_schemas.tsv` i `related_repeats.tsv`. Etap 00c: 1 357 247
+→ 536 793 wierszy.
 
 ### kaikki_enwiktionary (200 176 wierszy źródłowych)
 
 Polskie hasła angielskiego Wikisłownika. Aktywne rekordy są podzielone
 na trzy tabele główne:
 
-- `records.tsv` (8 kolumn, 1 787 wierszy): lematy i wpisy z etymologią,
-  listami form lub szablonem odmiany. Kolumny: `forms.form`,
-  `forms.tags`, `head_templates.args.1`, `pos`, `senses.tags`,
-  `senses.id.hash`, `senses.form_of.word`, `word`.
-- `inflected_forms.tsv` (5 kolumn, 47 543 wiersze): wpisy z niepustym
+- `records.tsv` (5 kolumn, 657 wierszy): lematy i wpisy z etymologią.
+  Kolumny: `head_templates.args.1`, `pos`, `senses.tags`, `senses.id.hash`,
+  `word`. Lematy z listą form, odesłaniem `form_of` i hasła powtórzone są
+  odłożone.
+- `inflected_forms.tsv` (5 kolumn, 46 412 wierszy): wpisy z niepustym
   `senses.form_of.word` i bez pól lematowych, także te, których jedyne
   formy to warianty (tag `alternative`, bez `forms.source`). Przy haśle
   z `head` szablony pomocnicze (niżej) nie są polem lematowym; `za
   niedługo` (`pl-adv`) zostaje przez to w `records.tsv`, bo odczyt
   odtwarza tu zawsze `head` i `pl`.
-- `declinable_forms.tsv` (4 kolumny, 1 647 wierszy): formy
+- `declinable_forms.tsv` (4 kolumny, 1 625 wierszy): formy
   przymiotników, które same się odmieniają. `forms.form`, `forms.tags`
   i `pos` wynikają z `word` i `senses.tags`.
 
 Wiersze tabel pomocniczych są związane z tabelą główną numerem wiersza
 (`record_row` lub `inflected_row`). Tabele w `kaikki_enwiktionary/`:
 
-- `forms_tags_schemas.tsv`, `records_tags_schemas.tsv`,
+- `records_tags_schemas.tsv`,
   `inflected_forms_tags_schemas.tsv`, `declinable_forms_tags_schemas.tsv`
   to słowniki schematów list tagów.
 - `records_categories.tsv`, `inflected_forms_categories.tsv`,
   `declinable_forms_categories.tsv` przechowują zachowane kategorie.
-- `inflected_forms_alternatives.tsv` (261 wierszy) i
-  `declinable_forms_alternatives.tsv` (40 wierszy) to warianty form
-  (`form`, `tags`), których nie wyznacza żadna reguła.
-- `records_head_args2_exceptions.tsv` (2 wiersze),
-  `inflected_forms_head_args2_exceptions.tsv` (256) i
-  `declinable_forms_head_args2_exceptions.tsv` (8) to wyjątki od reguł
+- `inflected_forms_alternatives.tsv` (157 wierszy; `inflected_row`, `form`)
+  i `declinable_forms_alternatives.tsv` (37 wierszy; `form`, `tags`) to
+  warianty form, których nie wyznacza żadna reguła.
+- `inflected_forms_head_args2_exceptions.tsv` (251) i
+  `declinable_forms_head_args2_exceptions.tsv` (4) to wyjątki od reguł
   `head_templates.args.2`.
-- `records_inflection_template_exceptions.tsv` (7 wierszy) to wyjątki od
-  reguły `inflection_templates.name`.
-- `records_head_name_exceptions.tsv` (79 wierszy): `record_row`,
-  `head_templates.name` spoza reguły (`pl-prop` 74, `pl-noun` przy
-  `name` 3, `pl-participle` 2).
-- `records_form_exceptions.tsv` (1 wiersz, `mineralog`): `record_row`
-  rekordów, które mają w `forms.form` pełną listę form.
-- `etymology_templates.tsv` (332 wiersze): `record_row`,
-  `template_index`, `name`, `args.1`–`args.3` szablonów, których nie
-  wyznacza tabela węzłów. Komórka pusta oznacza brak kolumny `args.*`
-  w rekordzie, a `null` brak argumentu w tym szablonie.
-- `etymology_nodes.tsv` (500 węzłów): `record_row`, `template_name`,
-  `node_id`, `parent_node_id`, `relation`, `lang`, `term`. Stałe
-  `template_index`, `arg_index` i `uncertain` są w `SUMMARY.yaml`.
-- `etymology_links.tsv` (1 169 wierszy): `record_row`, `link_index`,
-  `display`, `target_page`, `lang`, `sense`. Linki odłożone zostawiają
-  luki w `link_index`. `sense` to identyfikator kotwicy na stronie celu,
-  a nie definicja.
-- `form_table_headers.tsv` zapisuje nagłówki niestandardowe i ich
-  pozycje; standardowa para nagłówków jest odtwarzana z metadanych
-  i nazwy szablonu odmiany.
+- `records_head_name_exceptions.tsv` (17 wierszy): `record_row`,
+  `head_templates.name` spoza reguły.
+- `etymology_templates.tsv` (51 wierszy): `record_row`, `template_index`,
+  `name`, `args.2` szablonów, których nie wyznacza tabela węzłów.
+- `etymology_nodes.tsv` (163 węzły): `record_row`, `relation`, `lang`,
+  `term`. Stałe `template_index`, `arg_index` i `uncertain` są
+  w `SUMMARY.yaml`.
+- `etymology_links.tsv` (308 wierszy): `record_row`, `link_index`,
+  `display`, `lang`. Linki odłożone zostawiają luki w `link_index`.
+
+Jak w `kaikki_plwiktionary`, kolumny o jednej wartości po odłożeniu wierszy
+nie są zapisywane (`dropped_columns`):
+
+| Tabela | Kolumna | Wartość |
+| --- | --- | --- |
+| `records.tsv` | `forms.form`, `forms.tags`, `senses.form_of.word` | pusta |
+| `inflected_forms_alternatives.tsv` | `tags` | `["alternative"]` |
+| `etymology_templates.tsv` | `args.1` | `"pl"` |
+| | `args.3` | `null` |
+| `etymology_nodes.tsv` | `template_name` | `"ety"` |
+| | `node_id` | `1` |
+| | `parent_node_id` | pusta |
+| `etymology_links.tsv` | `target_page` | pusta, czyli z `display` |
+| | `sense` | pusta |
 
 Reguły odtwarzania (parametry w `SUMMARY.yaml`):
 
@@ -967,22 +984,6 @@ Reguły odtwarzania (parametry w `SUMMARY.yaml`):
   a inaczej wynika z `pos`: `name` → `pl-proper noun`, `noun` →
   `pl-noun`, `adv` → `pl-adv`, `verb` → `pl-verb` (klucz
   `derived_head_name`).
-- `forms.form` w `records.tsv` nie zawiera form wynikających z innych
-  wartości; `forms.tags` jest pełne, więc wiadomo, które pozycje
-  uzupełnić (klucz `derived_form_values`). Reguły dotyczą form
-  z dokładnie takimi tagami:
-
-  | Tagi formy | `args.1` | Wartość |
-  | --- | --- | --- |
-  | `nominative singular` | każde | `word` |
-  | `plural vocative` | każde | pierwsza `nominative plural` |
-  | `locative singular` | `f` | `dative singular` |
-  | `accusative plural` | `f`, `m-in`, `n` | pierwsza `nominative plural` |
-  | `accusative singular` | `m-in`, `n` | `word` |
-  | `accusative plural` | `m-pr` | pierwsza `genitive plural` |
-
-  Jeśli choć jedna reguła rekordu się nie sprawdza, zapisana jest cała
-  lista (`records_form_exceptions.tsv`).
 - Szablon `ety`/`etymon` o indeksie 0 i `args.1` = `pl` odtwarzany jest
   z `etymology_nodes.tsv` (klucz `etymology_templates_file`).
 - `lang` i `sense` linku to części kotwicy rozdzielone pierwszym `:_`,
@@ -1007,7 +1008,7 @@ Kategorie administracyjne są usuwane według nazw i wzorców
 `Pages with N entries`, `Pages with etymology trees` i
 `Pages using catfix`. Kategorie językowe pozostają aktywne.
 
-Pozostałe 149 199 rekordów trafiają do
+Pozostałe 151 482 rekordy trafiają do
 `deferred/kaikki_enwiktionary/records.tsv`:
 
 | `defer_reason` | Wiersze |
@@ -1015,6 +1016,10 @@ Pozostałe 149 199 rekordów trafiają do
 | `sparse_column` | 111 029 |
 | `multi_element_list` | 36 394 |
 | `missing_required_column` | 1 626 |
+| `lemma_with_forms` (`forms.form` lub `forms.tags`) | 951 |
+| `repeated_word` (hasło powtórzone w tabeli) | 662 |
+| `repeated_sense_hash` (`senses.id.hash` powtórzony) | 619 |
+| `lemma_with_form_of` | 51 |
 | `etymology_node_modifier` | 32 |
 | `self_referential_form_of` | 26 |
 | `censored_spelling` (`*` w haśle) | 11 |
@@ -1036,12 +1041,23 @@ Odłożone elementy, których rekord zostaje aktywny:
 
 | Tabela | `defer_reason` | Liczba | Warunek |
 | --- | --- | ---: | --- |
-| `etymology_links.tsv` | `link_without_language` | 15 | link bez kotwicy i poza `Reconstruction:` |
-| | `etymology_tree_link` | 1 234 | link występuje tylko w drzewie etymologicznym |
-| | `comparison_link` | 99 | link występuje tylko w porównaniu |
-| | `glossary_link` | 2 | termin: `dnia` `Adverbialization`, `Giza` `mazurzenie` |
-| `forms.tsv` | `wrong_surname_declension` | 35 | `-nii`/`-nij` nazwiska na `-nia` z formą `archaic` |
-| `declinable_forms_forms.tsv` | `error_unrecognized_form`, `orphaned_table_header` | 16 470 | błędnie zinterpretowane formy |
+| `etymology_links.tsv` | `etymology_tree_link` | 276 | link występuje tylko w drzewie etymologicznym |
+| | `comparison_link` | 47 | link występuje tylko w porównaniu |
+| | `link_with_target_page` | 27 | strona celu nie wynika z `display` |
+| | `link_with_sense` | 2 | link z kotwicą znaczenia |
+| | `link_without_language` | 1 | link bez kotwicy i poza `Reconstruction:` |
+| | `glossary_link` | 1 | termin z listy |
+| `etymology_templates.tsv` | `template_of_other_language` | 38 | `args.1` inne niż `"pl"` |
+| | `template_with_third_arg` | 37 | niepuste `args.3` |
+| `etymology_nodes.tsv` | `multiple_nodes` | 4 | więcej niż jeden węzeł rekordu |
+| | `template_not_ety` | 4 | `template_name` inne niż `"ety"` |
+| `inflected_forms_alternatives.tsv` | `multiple_alternatives` | 8 | więcej niż jeden wariant formy |
+| | `alternative_with_other_tags` | 4 | `tags` inne niż `["alternative"]` |
+| `declinable_forms_forms.tsv` | `error_unrecognized_form`, `orphaned_table_header` | 16 250 | błędnie zinterpretowane formy |
+
+Reguły `repeated_term` i `nested_node` węzłów nie mają dziś wierszy.
+Nowe warunki (od `lemma_with_forms`, `link_with_target_page` i elementów
+niżej) to decyzja użytkownika z 2026-12-25: odkładają także poprawne dane.
 
 Powody linków są sprawdzane w kolejności z tabeli i każdy link ma jeden.
 Reguły porównują `display` z `etymology_text`, który jest w wierszu tylko
@@ -1071,6 +1087,24 @@ Pomiar z 2026-12-25 (odłożenie zepsutych danych i wartości wyliczalnych):
 | `etymology_links.tsv` | 2 507 → 1 169 | 6 | 90 683 → 35 722 |
 | `inflected_forms.tsv` | 47 537 → 47 543 | 5 | 2 145 215 → 2 145 456 |
 | Łącznie aktywne (z pomocniczymi) | 57 610 → 56 320 | | 2 664 546 → 2 554 673 |
+
+Pomiar z 2026-12-25 (odłożenie wierszy z list użytkownika):
+
+| Tabela | Wiersze | Kolumny | Bajty |
+| --- | --- | --- | --- |
+| `records.tsv` | 1 787 → 657 | 8 → 5 | 173 979 → 25 295 |
+| `inflected_forms.tsv` | 47 543 → 46 412 | 5 | 2 145 456 → 2 098 226 |
+| `declinable_forms.tsv` | 1 647 → 1 625 | 4 | 63 581 → 62 791 |
+| `inflected_forms_alternatives.tsv` | 261 → 157 | 3 → 2 | 8 660 → 2 723 |
+| `etymology_templates.tsv` | 332 → 51 | 6 → 4 | 11 501 → 1 084 |
+| `etymology_nodes.tsv` | 500 → 163 | 7 → 4 | 18 929 → 4 547 |
+| `etymology_links.tsv` | 1 169 → 308 | 6 → 4 | 35 722 → 8 240 |
+| Łącznie aktywne (z pomocniczymi) | 56 320 → 50 638 | | 2 554 673 → 2 242 392 |
+
+Znikły `forms_tags_schemas.tsv`, `form_table_headers.tsv` i wyjątki
+`records_form_exceptions.tsv`, `records_head_args2_exceptions.tsv`,
+`records_inflection_template_exceptions.tsv`. Etap 00c: 97 627 → 83 011
+wierszy.
 
 Wiersze w `deferred/kaikki_enwiktionary/records.tsv` zachowują
 oryginalne kolumny przed rozpakowaniem list i obiektów oraz oryginalne

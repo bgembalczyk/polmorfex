@@ -1,163 +1,83 @@
 inflected_row	category	sources
-40	"Lasovia Polish"	kaikki_enwiktionary
-104	"Lasovia Polish"	kaikki_enwiktionary
-104	"Babia Góra Polish"	kaikki_enwiktionary
-104	"Western Kraków Polish"	kaikki_enwiktionary
-104	"Zagórze Polish"	kaikki_enwiktionary
-128	"Lasovia Polish"	kaikki_enwiktionary
-160	"Eastern Kraków Polish"	kaikki_enwiktionary
-333	"Middle Polish"	kaikki_enwiktionary
-591	"Late Iguvine Umbrian"	kaikki_enwiktionary
-850	"Middle Polish"	kaikki_enwiktionary
-852	"Middle Polish"	kaikki_enwiktionary
-1447	"Polish pronouns"	kaikki_enwiktionary
-3368	"Biecz Polish"	kaikki_enwiktionary
-3533	"Polish phrasebook"	kaikki_enwiktionary
-3533	"Polish phrasebook/Emergencies"	kaikki_enwiktionary
-17378	"Kuyavian Polish"	kaikki_enwiktionary
-17441	"Polish particles"	kaikki_enwiktionary
-17466	"Middle Polish"	kaikki_enwiktionary
-17492	"Middle Polish"	kaikki_enwiktionary
-17780	"Zagórze Polish"	kaikki_enwiktionary
-18128	"Polish pronouns"	kaikki_enwiktionary
-18311	"Tocharian B pronouns"	kaikki_enwiktionary
-18445	"Polish farewells"	kaikki_enwiktionary
-18445	"Polish phrasebook"	kaikki_enwiktionary
-18445	"Polish phrasebook/Farewells"	kaikki_enwiktionary
-19354	"Polish singularia tantum"	kaikki_enwiktionary
-19830	"Polish pluralia tantum"	kaikki_enwiktionary
-19905	"Polish singularia tantum"	kaikki_enwiktionary
-20511	"Eastern Greater Poland Polish"	kaikki_enwiktionary
-20511	"Kuyavian Polish"	kaikki_enwiktionary
-27412	"Regional Polish"	kaikki_enwiktionary
-27487	"Regional Polish"	kaikki_enwiktionary
-29381	"Polish singularia tantum"	kaikki_enwiktionary
-31622	"Lasovia Polish"	kaikki_enwiktionary
-33226	"Regional Polish"	kaikki_enwiktionary
-34319	"Middle Polish"	kaikki_enwiktionary
-34516	"Middle Polish"	kaikki_enwiktionary
-34517	"Middle Polish"	kaikki_enwiktionary
-34518	"Middle Polish"	kaikki_enwiktionary
-34534	"Middle Polish"	kaikki_enwiktionary
-34535	"Middle Polish"	kaikki_enwiktionary
-34539	"Middle Polish"	kaikki_enwiktionary
-34584	"Middle Polish"	kaikki_enwiktionary
-34585	"Middle Polish"	kaikki_enwiktionary
-34802	"Middle Polish"	kaikki_enwiktionary
-36709	"Middle Polish"	kaikki_enwiktionary
-36710	"Middle Polish"	kaikki_enwiktionary
-37740	"Kuyavian Polish"	kaikki_enwiktionary
-37741	"Kuyavian Polish"	kaikki_enwiktionary
-37742	"Kuyavian Polish"	kaikki_enwiktionary
-37771	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-37970	"Far Masovian Polish"	kaikki_enwiktionary
-38186	"Żywiec Polish"	kaikki_enwiktionary
-38443	"Przemyśl Polish"	kaikki_enwiktionary
-43694	"Middle Polish"	kaikki_enwiktionary
-43947	"Polish particles"	kaikki_enwiktionary
-44529	"Masovian Borderland Polish"	kaikki_enwiktionary
-44529	"Łowicz Polish"	kaikki_enwiktionary
-44839	"Biecz Polish"	kaikki_enwiktionary
-44840	"Lasovia Polish"	kaikki_enwiktionary
-44841	"Babia Góra Polish"	kaikki_enwiktionary
-44842	"Babia Góra Polish"	kaikki_enwiktionary
-44842	"Lasovia Polish"	kaikki_enwiktionary
-44842	"Northern Greater Poland Polish"	kaikki_enwiktionary
-44842	"Western Kraków Polish"	kaikki_enwiktionary
-44842	"Wieleń Polish"	kaikki_enwiktionary
-44849	"Przemyśl Polish"	kaikki_enwiktionary
-45021	"Podhale Polish"	kaikki_enwiktionary
-45022	"Lasovia Polish"	kaikki_enwiktionary
-45022	"Podhale Polish"	kaikki_enwiktionary
-45023	"Lasovia Polish"	kaikki_enwiktionary
-45024	"Lasovia Polish"	kaikki_enwiktionary
-45025	"Lasovia Polish"	kaikki_enwiktionary
-45026	"Lasovia Polish"	kaikki_enwiktionary
-45027	"Lasovia Polish"	kaikki_enwiktionary
-45028	"Lasovia Polish"	kaikki_enwiktionary
-45029	"Lasovia Polish"	kaikki_enwiktionary
+143	"Eastern Kraków Polish"	kaikki_enwiktionary
+311	"Middle Polish"	kaikki_enwiktionary
+555	"Late Iguvine Umbrian"	kaikki_enwiktionary
+805	"Middle Polish"	kaikki_enwiktionary
+1388	"Polish pronouns"	kaikki_enwiktionary
+3469	"Polish phrasebook"	kaikki_enwiktionary
+3469	"Polish phrasebook/Emergencies"	kaikki_enwiktionary
+17262	"Kuyavian Polish"	kaikki_enwiktionary
+17325	"Polish particles"	kaikki_enwiktionary
+17350	"Middle Polish"	kaikki_enwiktionary
+17376	"Middle Polish"	kaikki_enwiktionary
+17995	"Polish pronouns"	kaikki_enwiktionary
+18175	"Tocharian B pronouns"	kaikki_enwiktionary
+18308	"Polish farewells"	kaikki_enwiktionary
+18308	"Polish phrasebook"	kaikki_enwiktionary
+18308	"Polish phrasebook/Farewells"	kaikki_enwiktionary
+19190	"Polish singularia tantum"	kaikki_enwiktionary
+19652	"Polish pluralia tantum"	kaikki_enwiktionary
+19727	"Polish singularia tantum"	kaikki_enwiktionary
+20312	"Eastern Greater Poland Polish"	kaikki_enwiktionary
+20312	"Kuyavian Polish"	kaikki_enwiktionary
+30900	"Lasovia Polish"	kaikki_enwiktionary
+33641	"Middle Polish"	kaikki_enwiktionary
+33645	"Middle Polish"	kaikki_enwiktionary
+33690	"Middle Polish"	kaikki_enwiktionary
+33691	"Middle Polish"	kaikki_enwiktionary
+33882	"Middle Polish"	kaikki_enwiktionary
+35773	"Middle Polish"	kaikki_enwiktionary
+35774	"Middle Polish"	kaikki_enwiktionary
+36776	"Kuyavian Polish"	kaikki_enwiktionary
+36805	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+37002	"Far Masovian Polish"	kaikki_enwiktionary
+37218	"Żywiec Polish"	kaikki_enwiktionary
+37475	"Przemyśl Polish"	kaikki_enwiktionary
+42673	"Middle Polish"	kaikki_enwiktionary
+42923	"Polish particles"	kaikki_enwiktionary
+43490	"Masovian Borderland Polish"	kaikki_enwiktionary
+43490	"Łowicz Polish"	kaikki_enwiktionary
+43790	"Babia Góra Polish"	kaikki_enwiktionary
+43791	"Babia Góra Polish"	kaikki_enwiktionary
+43791	"Lasovia Polish"	kaikki_enwiktionary
+43791	"Northern Greater Poland Polish"	kaikki_enwiktionary
+43791	"Western Kraków Polish"	kaikki_enwiktionary
+43791	"Wieleń Polish"	kaikki_enwiktionary
+43798	"Przemyśl Polish"	kaikki_enwiktionary
+43969	"Far Masovian Polish"	kaikki_enwiktionary
+44023	"Middle Polish"	kaikki_enwiktionary
+44024	"Middle Polish"	kaikki_enwiktionary
+44025	"Middle Polish"	kaikki_enwiktionary
+44026	"Middle Polish"	kaikki_enwiktionary
+44173	"Podlachia Polish"	kaikki_enwiktionary
+44174	"Western Kraków Polish"	kaikki_enwiktionary
+44197	"Western Kraków Polish"	kaikki_enwiktionary
+44198	"Podhale Polish"	kaikki_enwiktionary
+44198	"Podlachia Polish"	kaikki_enwiktionary
+44199	"Łęczyca Polish"	kaikki_enwiktionary
+44200	"Western Kraków Polish"	kaikki_enwiktionary
+44401	"Podlachia Polish"	kaikki_enwiktionary
+44451	"Far Masovian Polish"	kaikki_enwiktionary
+44452	"Far Masovian Polish"	kaikki_enwiktionary
+44453	"Far Masovian Polish"	kaikki_enwiktionary
+44461	"Lasovia Polish"	kaikki_enwiktionary
+44510	"Western Kraków Polish"	kaikki_enwiktionary
+44512	"Northern Borderlands Polish"	kaikki_enwiktionary
+44513	"Masuria Polish"	kaikki_enwiktionary
+44515	"Podhale Polish"	kaikki_enwiktionary
+44647	"Łowicz Polish"	kaikki_enwiktionary
+44977	"Biecz Polish"	kaikki_enwiktionary
+44978	"Biecz Polish"	kaikki_enwiktionary
+44979	"Biecz Polish"	kaikki_enwiktionary
+44980	"Biecz Polish"	kaikki_enwiktionary
+44986	"Western Kraków Polish"	kaikki_enwiktionary
 45030	"Lasovia Polish"	kaikki_enwiktionary
-45031	"Przemyśl Polish"	kaikki_enwiktionary
-45032	"Far Masovian Polish"	kaikki_enwiktionary
-45086	"Middle Polish"	kaikki_enwiktionary
-45087	"Middle Polish"	kaikki_enwiktionary
-45088	"Middle Polish"	kaikki_enwiktionary
-45089	"Middle Polish"	kaikki_enwiktionary
-45109	"Żywiec Polish"	kaikki_enwiktionary
-45110	"Western Kraków Polish"	kaikki_enwiktionary
-45111	"Far Masovian Polish"	kaikki_enwiktionary
-45240	"Podlachia Polish"	kaikki_enwiktionary
-45241	"Podlachia Polish"	kaikki_enwiktionary
-45242	"Western Kraków Polish"	kaikki_enwiktionary
-45265	"Western Kraków Polish"	kaikki_enwiktionary
-45266	"Podhale Polish"	kaikki_enwiktionary
-45266	"Podlachia Polish"	kaikki_enwiktionary
-45267	"Kielce Polish"	kaikki_enwiktionary
-45268	"Western Kraków Polish"	kaikki_enwiktionary
-45269	"Łęczyca Polish"	kaikki_enwiktionary
-45270	"Western Kraków Polish"	kaikki_enwiktionary
-45301	"Western Kraków Polish"	kaikki_enwiktionary
-45321	"Lasovia Polish"	kaikki_enwiktionary
-45323	"Podegrodzie Polish"	kaikki_enwiktionary
-45481	"Podlachia Polish"	kaikki_enwiktionary
-45483	"Western Kraków Polish"	kaikki_enwiktionary
-45484	"Lasovia Polish"	kaikki_enwiktionary
-45485	"Western Kraków Polish"	kaikki_enwiktionary
-45486	"Podhale Polish"	kaikki_enwiktionary
-45487	"Western Kraków Polish"	kaikki_enwiktionary
-45536	"Far Masovian Polish"	kaikki_enwiktionary
-45537	"Far Masovian Polish"	kaikki_enwiktionary
-45538	"Far Masovian Polish"	kaikki_enwiktionary
-45539	"Far Masovian Polish"	kaikki_enwiktionary
-45540	"Far Masovian Polish"	kaikki_enwiktionary
-45541	"Biecz Polish"	kaikki_enwiktionary
-45542	"Eastern Kraków Polish"	kaikki_enwiktionary
-45543	"Podhale Polish"	kaikki_enwiktionary
-45544	"Western Kraków Polish"	kaikki_enwiktionary
-45545	"Kielce Polish"	kaikki_enwiktionary
-45553	"Lasovia Polish"	kaikki_enwiktionary
-45604	"Western Kraków Polish"	kaikki_enwiktionary
-45606	"Podegrodzie Polish"	kaikki_enwiktionary
-45606	"Western Kraków Polish"	kaikki_enwiktionary
-45607	"Northern Borderlands Polish"	kaikki_enwiktionary
-45608	"Masuria Polish"	kaikki_enwiktionary
-45610	"Podhale Polish"	kaikki_enwiktionary
-45667	"Kielce Polish"	kaikki_enwiktionary
-45743	"Łowicz Polish"	kaikki_enwiktionary
-46073	"Biecz Polish"	kaikki_enwiktionary
-46074	"Biecz Polish"	kaikki_enwiktionary
-46075	"Biecz Polish"	kaikki_enwiktionary
-46076	"Biecz Polish"	kaikki_enwiktionary
-46082	"Western Kraków Polish"	kaikki_enwiktionary
-46083	"Podhale Polish"	kaikki_enwiktionary
-46133	"Lasovia Polish"	kaikki_enwiktionary
-46134	"Lasovia Polish"	kaikki_enwiktionary
-46135	"Lasovia Polish"	kaikki_enwiktionary
-46136	"Lasovia Polish"	kaikki_enwiktionary
-46137	"Lasovia Polish"	kaikki_enwiktionary
-46138	"Kielce Polish"	kaikki_enwiktionary
-46938	"Podhale Polish"	kaikki_enwiktionary
-47054	"Eastern Kraków Polish"	kaikki_enwiktionary
-47080	"Polish farewells"	kaikki_enwiktionary
-47080	"Polish phrasebook"	kaikki_enwiktionary
-47080	"Polish phrasebook/Farewells"	kaikki_enwiktionary
-47150	"Far Masovian Polish"	kaikki_enwiktionary
-47188	"Lasovia Polish"	kaikki_enwiktionary
-47244	"Podhale Polish"	kaikki_enwiktionary
-47244	"Western Kraków Polish"	kaikki_enwiktionary
-47280	"Lasovia Polish"	kaikki_enwiktionary
-47284	"Far Masovian Polish"	kaikki_enwiktionary
-47285	"Lasovia Polish"	kaikki_enwiktionary
-47286	"Lasovia Polish"	kaikki_enwiktionary
-47287	"Lasovia Polish"	kaikki_enwiktionary
-47288	"Lasovia Polish"	kaikki_enwiktionary
-47428	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-47430	"Kuyavian Polish"	kaikki_enwiktionary
-47436	"Western Kraków Polish"	kaikki_enwiktionary
-47437	"Western Kraków Polish"	kaikki_enwiktionary
-47438	"Eastern Kraków Polish"	kaikki_enwiktionary
-47439	"Polish pronouns"	kaikki_enwiktionary
-47439	"Western Kraków Polish"	kaikki_enwiktionary
-47487	"Podhale Polish"	kaikki_enwiktionary
-47488	"Podhale Polish"	kaikki_enwiktionary
-47489	"Kielce Polish"	kaikki_enwiktionary
+45031	"Lasovia Polish"	kaikki_enwiktionary
+45941	"Eastern Kraków Polish"	kaikki_enwiktionary
+45967	"Polish farewells"	kaikki_enwiktionary
+45967	"Polish phrasebook"	kaikki_enwiktionary
+45967	"Polish phrasebook/Farewells"	kaikki_enwiktionary
+46072	"Lasovia Polish"	kaikki_enwiktionary
+46311	"Eastern Kraków Polish"	kaikki_enwiktionary
+46312	"Polish pronouns"	kaikki_enwiktionary
+46312	"Western Kraków Polish"	kaikki_enwiktionary

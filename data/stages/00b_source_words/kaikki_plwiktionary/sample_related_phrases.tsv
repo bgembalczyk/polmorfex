@@ -1,101 +1,101 @@
-record_row	word	sense_index	sources
-1996	"frank albański"		kaikki_plwiktionary
-2713	"mięsień gładki"		kaikki_plwiktionary
-2713	"mięsień poprzecznie prążkowany"		kaikki_plwiktionary
-2713	"mięsień sercowy"		kaikki_plwiktionary
-2713	"mięśnie brzucha"		kaikki_plwiktionary
-2713	"napinać mięśnie"		kaikki_plwiktionary
-2713	"praca mięśni"		kaikki_plwiktionary
-4136	"arcybiskup Warszawy"		kaikki_plwiktionary
-4136	"arcybiskup warszawski"		kaikki_plwiktionary
-4136	"arcybiskup metropolita"		kaikki_plwiktionary
-4307	"strategia żabich skoków"		kaikki_plwiktionary
-6993	"podciśnienie tętnicze"		kaikki_plwiktionary
-7237	"król Zygmunt"		kaikki_plwiktionary
-7237	"Zygmunt Stary"		kaikki_plwiktionary
-7237	"Zygmunt August"		kaikki_plwiktionary
-7237	"Zygmunt III Waza"		kaikki_plwiktionary
-7947	"filtrowanie anizotropowe"		kaikki_plwiktionary
-7947	"filtrowanie danych"		kaikki_plwiktionary
-7947	"filtrowanie wody"		kaikki_plwiktionary
-9565	"dekanat ałtajski"		kaikki_plwiktionary
-9565	"fiołek ałtajski"		kaikki_plwiktionary
-9565	"górzak ałtajski"		kaikki_plwiktionary
-9565	"kret ałtajski"		kaikki_plwiktionary
-9565	"ułar ałtajski"		kaikki_plwiktionary
-9565	"owca ałtajska"		kaikki_plwiktionary
-9565	"pleszka ałtajska"		kaikki_plwiktionary
-9565	"smagliczka ałtajska"		kaikki_plwiktionary
-9565	"smużka ałtajska"		kaikki_plwiktionary
-9565	"szczekuszka ałtajska"		kaikki_plwiktionary
-9565	"świstunka ałtajska"		kaikki_plwiktionary
-9565	"metropolia ałtajska"		kaikki_plwiktionary
-9565	"języki ałtajskie"		kaikki_plwiktionary
-9565	"uralo-ałtajskie"		kaikki_plwiktionary
-9565	"ludy ałtajskie"		kaikki_plwiktionary
-9566	"czytać po ałtajsku"		kaikki_plwiktionary
-10151	"imiesłów przymiotnikowy"		kaikki_plwiktionary
-10151	"przymiotnikowa odmiana rzeczownika"		kaikki_plwiktionary
-10151	"uniwersytet przymiotnikowy"		kaikki_plwiktionary
-12747	"brat neoprofes"		kaikki_plwiktionary
-13788	"zapiać kukuryku"		kaikki_plwiktionary
-17815	"pomnik przyrody ożywionej"		kaikki_plwiktionary
-17815	"pomnik przyrody nieożywionej"		kaikki_plwiktionary
-18161	"powiat braniewski"		kaikki_plwiktionary
-18161	"braniewski browar"		kaikki_plwiktionary
-18161	"braniewska bazylika"		kaikki_plwiktionary
-18556	"wokółparkingowe tereny"		kaikki_plwiktionary
-18556	"wokółparkingowy płot"		kaikki_plwiktionary
-27116	"mł. asp."		kaikki_plwiktionary
-27116	"st. asp."		kaikki_plwiktionary
-27116	"asp. sztab."		kaikki_plwiktionary
-29523	"wizyta u gastroenterologa"		kaikki_plwiktionary
-29523	"poradnia gastroenterologa"		kaikki_plwiktionary
-29523	"wywiad lekarski gastroenterologa"		kaikki_plwiktionary
-29523	"skierowanie do gastroenterologa"		kaikki_plwiktionary
-29524	"wizyta u gastroenterolog"		kaikki_plwiktionary
-29524	"poradnia gastroenterolog"		kaikki_plwiktionary
-29524	"skierowanie do gastroenterolog"		kaikki_plwiktionary
-31378	"rdzawopióry ptak"		kaikki_plwiktionary
-31378	"aborygenek rdzawopióry"		kaikki_plwiktionary
-31378	"łuskoczubek rdzawopióry"		kaikki_plwiktionary
-33025	"szlamiec długodzioby"		kaikki_plwiktionary
-33025	"perkozek długodzioby"		kaikki_plwiktionary
-33025	"piaskownik długodzioby"		kaikki_plwiktionary
-33025	"miodopijek długodzioby"		kaikki_plwiktionary
-33025	"pajęczak długodzioby"		kaikki_plwiktionary
-33025	"fruczek długodzioby"		kaikki_plwiktionary
-33025	"głowienka długodzioba"		kaikki_plwiktionary
-33025	"sieweczka długodzioba"		kaikki_plwiktionary
-33025	"orzechówka długodzioba"		kaikki_plwiktionary
-33025	"sawanka długodzioba"		kaikki_plwiktionary
-35531	"nosić stułę"		kaikki_plwiktionary
-35531	"chodzić w stule"		kaikki_plwiktionary
-37295	"ramówka wiosenna"		kaikki_plwiktionary
-37295	"nowa ramówka"		kaikki_plwiktionary
-38212	"anonimizowanie dokumentu"		kaikki_plwiktionary
-50313	"program rekomendacyjny"		kaikki_plwiktionary
-50313	"premia rekomendacyjna"		kaikki_plwiktionary
-59229	"ajmak gobijsko-ałtajski"		kaikki_plwiktionary
-59229	"ajmak gobijsko-sumberski"		kaikki_plwiktionary
-59229	"Ałtaj Gobijski"		kaikki_plwiktionary
-59229	"Mały Rezerwat Gobijski"		kaikki_plwiktionary
-59229	"Wielki Rezerwat Gobijski"		kaikki_plwiktionary
-63556	"absorbancja naturalna"		kaikki_plwiktionary
-63556	"absorbancja promieniowania"		kaikki_plwiktionary
-63556	"jednostka absorbancji"		kaikki_plwiktionary
-66121	"fianchetto królewskie"		kaikki_plwiktionary
-67770	"marszałek województwa zachodniopomorskiego"		kaikki_plwiktionary
-67770	"Sejmik Województwa Zachodniopomorskiego"		kaikki_plwiktionary
-68937	"umiarkowany permisywizm"		kaikki_plwiktionary
-68937	"krytyk permisywizmu"		kaikki_plwiktionary
-72363	"szkoła szartryjska"		kaikki_plwiktionary
-72363	"platonizm szartryjski"		kaikki_plwiktionary
-73078	"tłumaczenie ze słuchu"		kaikki_plwiktionary
-76859	"lakier syntenowy"		kaikki_plwiktionary
-77972	"forma tabelaryczna"		kaikki_plwiktionary
-77972	"zestawienie tabelaryczne"		kaikki_plwiktionary
-79389	"przedsprzedaż biletów"		kaikki_plwiktionary
-79389	"okres przedsprzedaży"		kaikki_plwiktionary
-79389	"prowadzić przedsprzedaż"		kaikki_plwiktionary
-84254	"mruknąć pod nosem"		kaikki_plwiktionary
+record_row	word	sources
+2377	"sąd asertoryczny"	kaikki_plwiktionary
+2485	"podciśnienie tętnicze"	kaikki_plwiktionary
+2625	"król Zygmunt"	kaikki_plwiktionary
+2625	"Zygmunt Stary"	kaikki_plwiktionary
+2625	"Zygmunt August"	kaikki_plwiktionary
+2625	"Zygmunt III Waza"	kaikki_plwiktionary
+2985	"filtrowanie anizotropowe"	kaikki_plwiktionary
+2985	"filtrowanie danych"	kaikki_plwiktionary
+2985	"filtrowanie wody"	kaikki_plwiktionary
+3543	"Kraj Ałtajski"	kaikki_plwiktionary
+3543	"Rejon ałtajski"	kaikki_plwiktionary
+3543	"dekanat ałtajski"	kaikki_plwiktionary
+3543	"fiołek ałtajski"	kaikki_plwiktionary
+3543	"górzak ałtajski"	kaikki_plwiktionary
+3543	"kret ałtajski"	kaikki_plwiktionary
+3543	"ułar ałtajski"	kaikki_plwiktionary
+3543	"owca ałtajska"	kaikki_plwiktionary
+3543	"pleszka ałtajska"	kaikki_plwiktionary
+3543	"smagliczka ałtajska"	kaikki_plwiktionary
+3543	"smużka ałtajska"	kaikki_plwiktionary
+3543	"szczekuszka ałtajska"	kaikki_plwiktionary
+3543	"świstunka ałtajska"	kaikki_plwiktionary
+3543	"metropolia ałtajska"	kaikki_plwiktionary
+3543	"języki ałtajskie"	kaikki_plwiktionary
+3543	"uralo-ałtajskie"	kaikki_plwiktionary
+3543	"ludy ałtajskie"	kaikki_plwiktionary
+5521	"pomnik przyrody ożywionej"	kaikki_plwiktionary
+5521	"pomnik przyrody nieożywionej"	kaikki_plwiktionary
+5719	"powiat braniewski"	kaikki_plwiktionary
+5719	"braniewski browar"	kaikki_plwiktionary
+5719	"braniewska bazylika"	kaikki_plwiktionary
+5933	"wokółparkingowe tereny"	kaikki_plwiktionary
+5933	"wokółparkingowy płot"	kaikki_plwiktionary
+7114	"wiosenne nowalijki"	kaikki_plwiktionary
+9117	"mł. asp."	kaikki_plwiktionary
+9117	"st. asp."	kaikki_plwiktionary
+9117	"asp. sztab."	kaikki_plwiktionary
+10464	"rdzawopióry ptak"	kaikki_plwiktionary
+10464	"aborygenek rdzawopióry"	kaikki_plwiktionary
+10464	"łuskoczubek rdzawopióry"	kaikki_plwiktionary
+10562	"szlamiec długodzioby"	kaikki_plwiktionary
+10562	"perkozek długodzioby"	kaikki_plwiktionary
+10562	"piaskownik długodzioby"	kaikki_plwiktionary
+10562	"miodopijek długodzioby"	kaikki_plwiktionary
+10562	"pajęczak długodzioby"	kaikki_plwiktionary
+10562	"fruczek długodzioby"	kaikki_plwiktionary
+10562	"głowienka długodzioba"	kaikki_plwiktionary
+10562	"sieweczka długodzioba"	kaikki_plwiktionary
+10562	"orzechówka długodzioba"	kaikki_plwiktionary
+10562	"sawanka długodzioba"	kaikki_plwiktionary
+11506	"opatrunek uciskowy"	kaikki_plwiktionary
+11603	"plankton oceaniczny"	kaikki_plwiktionary
+11603	"oceaniczny biegun niedostępności"	kaikki_plwiktionary
+11603	"wzniesienie oceaniczne"	kaikki_plwiktionary
+11603	"kiełż oceaniczny"	kaikki_plwiktionary
+11603	"miętus oceaniczny"	kaikki_plwiktionary
+11603	"petrel oceaniczny"	kaikki_plwiktionary
+11603	"śledź oceaniczny"	kaikki_plwiktionary
+11869	"ramówka wiosenna"	kaikki_plwiktionary
+11869	"nowa ramówka"	kaikki_plwiktionary
+12009	"inteligentny rozmówca"	kaikki_plwiktionary
+12009	"tajemniczy rozmówca"	kaikki_plwiktionary
+12009	"kolejny rozmówca"	kaikki_plwiktionary
+12065	"anonimizowanie dokumentu"	kaikki_plwiktionary
+13514	"obwód tulski"	kaikki_plwiktionary
+13514	"piernik tulski"	kaikki_plwiktionary
+13514	"samowar tulski"	kaikki_plwiktionary
+13514	"ujezd tulski"	kaikki_plwiktionary
+13514	"gubernia tulska"	kaikki_plwiktionary
+13551	"dożylna iniekcja"	kaikki_plwiktionary
+13551	"dawka dożylna"	kaikki_plwiktionary
+13835	"bocian czarnodzioby"	kaikki_plwiktionary
+13835	"głuszec czarnodzioby"	kaikki_plwiktionary
+13835	"kukawik czarnodzioby"	kaikki_plwiktionary
+13835	"łabędź czarnodzioby"	kaikki_plwiktionary
+13835	"turak czarnodzioby"	kaikki_plwiktionary
+13835	"zimorodek czarnodzioby"	kaikki_plwiktionary
+13835	"lorysa czarnodzioba"	kaikki_plwiktionary
+13835	"mewa czarnodzioba"	kaikki_plwiktionary
+15652	"program rekomendacyjny"	kaikki_plwiktionary
+15652	"premia rekomendacyjna"	kaikki_plwiktionary
+16181	"zbyt pewny siebie"	kaikki_plwiktionary
+17503	"Użański Park Narodowy"	kaikki_plwiktionary
+17850	"komitat temeski"	kaikki_plwiktionary
+18430	"ajmak gobijsko-ałtajski"	kaikki_plwiktionary
+18430	"ajmak gobijsko-sumberski"	kaikki_plwiktionary
+18430	"Ałtaj Gobijski"	kaikki_plwiktionary
+18430	"Mały Rezerwat Gobijski"	kaikki_plwiktionary
+18430	"Wielki Rezerwat Gobijski"	kaikki_plwiktionary
+20774	"wyznanie mahometańskie"	kaikki_plwiktionary
+22732	"umiarkowany permisywizm"	kaikki_plwiktionary
+22732	"krytyk permisywizmu"	kaikki_plwiktionary
+23863	"szkoła szartryjska"	kaikki_plwiktionary
+23863	"platonizm szartryjski"	kaikki_plwiktionary
+24108	"tłumaczenie ze słuchu"	kaikki_plwiktionary
+25986	"forma tabelaryczna"	kaikki_plwiktionary
+25986	"zestawienie tabelaryczne"	kaikki_plwiktionary
+26132	"krzew hennowy"	kaikki_plwiktionary
+26132	"korona hennowa"	kaikki_plwiktionary
+30445	"przeciwpożarowy"	kaikki_plwiktionary

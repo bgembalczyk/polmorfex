@@ -1,262 +1,158 @@
-inflected_row	form	tags	sources
-85	"stu"	["alternative"]	kaikki_enwiktionary
-366	"gol"	["alternative"]	kaikki_enwiktionary
-446	"kalek"	["alternative","nonstandard"]	kaikki_enwiktionary
-549	"nikog"	["alternative"]	kaikki_enwiktionary
-549	"nikóg"	["alternative"]	kaikki_enwiktionary
-549	"nikug"	["alternative"]	kaikki_enwiktionary
-549	"nikogój"	["alternative","Łowicz"]	kaikki_enwiktionary
-573	"weszłem"	["alternative"]	kaikki_enwiktionary
-574	"wyszłem"	["alternative"]	kaikki_enwiktionary
-773	"skal"	["alternative"]	kaikki_enwiktionary
-829	"polsku"	["alternative"]	kaikki_enwiktionary
-850	"najdalec"	["alternative"]	kaikki_enwiktionary
-884	"klaszcze"	["alternative"]	kaikki_enwiktionary
-967	"węgierskiemu"	["alternative"]	kaikki_enwiktionary
-991	"mą"	["alternative"]	kaikki_enwiktionary
-1115	"kcęcy"	["alternative"]	kaikki_enwiktionary
-1358	"mej"	["alternative"]	kaikki_enwiktionary
-1359	"memu"	["alternative"]	kaikki_enwiktionary
-1360	"mymi"	["alternative"]	kaikki_enwiktionary
-1361	"twej"	["alternative"]	kaikki_enwiktionary
-1362	"twemu"	["alternative"]	kaikki_enwiktionary
-1363	"twymi"	["alternative"]	kaikki_enwiktionary
-1364	"twa"	["alternative"]	kaikki_enwiktionary
-1366	"twą"	["alternative"]	kaikki_enwiktionary
-1368	"swej"	["alternative"]	kaikki_enwiktionary
-1369	"swemu"	["alternative"]	kaikki_enwiktionary
-1370	"swą"	["alternative"]	kaikki_enwiktionary
-1371	"swymi"	["alternative"]	kaikki_enwiktionary
-11388	"reakcji"	["alternative"]	kaikki_enwiktionary
-11395	"komunikacji"	["alternative"]	kaikki_enwiktionary
-11402	"policji"	["alternative"]	kaikki_enwiktionary
-11409	"esencji"	["alternative"]	kaikki_enwiktionary
-11416	"substancji"	["alternative"]	kaikki_enwiktionary
-11423	"funkcji"	["alternative"]	kaikki_enwiktionary
-11430	"ejakulacji"	["alternative"]	kaikki_enwiktionary
-11445	"protekcji"	["alternative"]	kaikki_enwiktionary
-11452	"konstytucji"	["alternative"]	kaikki_enwiktionary
-11459	"komercjalizacji"	["alternative"]	kaikki_enwiktionary
-11466	"dekomercjalizacji"	["alternative"]	kaikki_enwiktionary
-11473	"animacji"	["alternative"]	kaikki_enwiktionary
-11480	"aukcji"	["alternative"]	kaikki_enwiktionary
-11487	"inflacji"	["alternative"]	kaikki_enwiktionary
-11494	"deflacji"	["alternative"]	kaikki_enwiktionary
-11501	"artykulacji"	["alternative"]	kaikki_enwiktionary
-11508	"palatalizacji"	["alternative"]	kaikki_enwiktionary
-11515	"depalatalizacji"	["alternative"]	kaikki_enwiktionary
-11522	"dyspalatalizacji"	["alternative"]	kaikki_enwiktionary
-11537	"erudycji"	["alternative"]	kaikki_enwiktionary
-11544	"stacji"	["alternative"]	kaikki_enwiktionary
-11553	"inteligencji"	["alternative"]	kaikki_enwiktionary
-11560	"emocji"	["alternative"]	kaikki_enwiktionary
-11567	"kolacji"	["alternative"]	kaikki_enwiktionary
-11574	"konstelacji"	["alternative"]	kaikki_enwiktionary
-11581	"radiolokacji"	["alternative"]	kaikki_enwiktionary
-11588	"deklinacji"	["alternative"]	kaikki_enwiktionary
-11595	"koniugacji"	["alternative"]	kaikki_enwiktionary
-11602	"rywalizacji"	["alternative"]	kaikki_enwiktionary
-11609	"licytacji"	["alternative"]	kaikki_enwiktionary
-11616	"inwestycji"	["alternative"]	kaikki_enwiktionary
-11623	"akomodacji"	["alternative"]	kaikki_enwiktionary
-11638	"organizacji"	["alternative"]	kaikki_enwiktionary
-11645	"afirmacji"	["alternative"]	kaikki_enwiktionary
-11659	"akacji"	["alternative"]	kaikki_enwiktionary
-11682	"korelacji"	["alternative"]	kaikki_enwiktionary
-11689	"kowariancji"	["alternative"]	kaikki_enwiktionary
-11696	"pistacji"	["alternative"]	kaikki_enwiktionary
-11703	"medytacji"	["alternative"]	kaikki_enwiktionary
-11717	"tolerancji"	["alternative"]	kaikki_enwiktionary
-11724	"kremacji"	["alternative"]	kaikki_enwiktionary
-11731	"grawitacji"	["alternative"]	kaikki_enwiktionary
-11738	"pozycji"	["alternative"]	kaikki_enwiktionary
-11745	"prekognicji"	["alternative"]	kaikki_enwiktionary
-11752	"dyssypacji"	["alternative"]	kaikki_enwiktionary
-11762	"negacji"	["alternative"]	kaikki_enwiktionary
-11769	"koniunkcji"	["alternative"]	kaikki_enwiktionary
-11776	"edukacji"	["alternative"]	kaikki_enwiktionary
-11783	"konserwacji"	["alternative"]	kaikki_enwiktionary
-11790	"konwersacji"	["alternative"]	kaikki_enwiktionary
-11797	"insynuacji"	["alternative"]	kaikki_enwiktionary
-11803	"ubikacji"	["alternative"]	kaikki_enwiktionary
-11810	"biurokracji"	["alternative"]	kaikki_enwiktionary
-11817	"gwarancji"	["alternative"]	kaikki_enwiktionary
-11824	"destylacji"	["alternative"]	kaikki_enwiktionary
-11831	"impotencji"	["alternative"]	kaikki_enwiktionary
-11838	"potencji"	["alternative"]	kaikki_enwiktionary
-11846	"milicji"	["alternative"]	kaikki_enwiktionary
-11853	"fraternizacji"	["alternative"]	kaikki_enwiktionary
-11860	"personifikacji"	["alternative"]	kaikki_enwiktionary
-11870	"operacji"	["alternative"]	kaikki_enwiktionary
-11877	"petycji"	["alternative"]	kaikki_enwiktionary
-11883	"uncji"	["alternative"]	kaikki_enwiktionary
-11890	"propozycji"	["alternative"]	kaikki_enwiktionary
-11897	"stagnacji"	["alternative"]	kaikki_enwiktionary
-11904	"prezentacji"	["alternative"]	kaikki_enwiktionary
-11911	"masturbacji"	["alternative"]	kaikki_enwiktionary
-11918	"reprodukcji"	["alternative"]	kaikki_enwiktionary
-11925	"infekcji"	["alternative"]	kaikki_enwiktionary
-11932	"ilustracji"	["alternative"]	kaikki_enwiktionary
-11946	"kanalizacji"	["alternative"]	kaikki_enwiktionary
-11953	"bijekcji"	["alternative"]	kaikki_enwiktionary
-11960	"suriekcji"	["alternative"]	kaikki_enwiktionary
-11967	"iniekcji"	["alternative"]	kaikki_enwiktionary
-11974	"rekonstrukcji"	["alternative"]	kaikki_enwiktionary
-11981	"transkrypcji"	["alternative"]	kaikki_enwiktionary
-11988	"cywilizacji"	["alternative"]	kaikki_enwiktionary
-11995	"aliteracji"	["alternative"]	kaikki_enwiktionary
-12002	"porcji"	["alternative"]	kaikki_enwiktionary
-12009	"konsekwencji"	["alternative"]	kaikki_enwiktionary
-12016	"labializacji"	["alternative"]	kaikki_enwiktionary
-15711	"rosyjsku"	["alternative"]	kaikki_enwiktionary
-15801	"niemiecku"	["alternative"]	kaikki_enwiktionary
-15862	"śląsku"	["alternative"]	kaikki_enwiktionary
-15991	"węgiersku"	["alternative"]	kaikki_enwiktionary
-16845	"tni"	["alternative"]	kaikki_enwiktionary
-17090	"misji"	["alternative"]	kaikki_enwiktionary
-17097	"pensji"	["alternative"]	kaikki_enwiktionary
-17104	"dyskusji"	["alternative"]	kaikki_enwiktionary
-17111	"wersji"	["alternative"]	kaikki_enwiktionary
-17118	"depresji"	["alternative"]	kaikki_enwiktionary
-17125	"fuksji"	["alternative"]	kaikki_enwiktionary
-17132	"kompresji"	["alternative"]	kaikki_enwiktionary
-17249	"okazji"	["alternative"]	kaikki_enwiktionary
-17255	"telewizji"	["alternative"]	kaikki_enwiktionary
-17262	"eksplozji"	["alternative"]	kaikki_enwiktionary
-17269	"implozji"	["alternative"]	kaikki_enwiktionary
-17276	"decyzji"	["alternative"]	kaikki_enwiktionary
-17287	"fuzji"	["alternative"]	kaikki_enwiktionary
-17294	"eutanazji"	["alternative"]	kaikki_enwiktionary
-17301	"parestezji"	["alternative"]	kaikki_enwiktionary
-17308	"amnezji"	["alternative"]	kaikki_enwiktionary
-17315	"hipokryzji"	["alternative"]	kaikki_enwiktionary
-17322	"korozji"	["alternative"]	kaikki_enwiktionary
-17503	"dogól"	["alternative"]	kaikki_enwiktionary
-17533	"panowie"	["alternative"]	kaikki_enwiktionary
-17643	"pręcy"	["alternative"]	kaikki_enwiktionary
-17671	"łap"	["alternative"]	kaikki_enwiktionary
-18291	"chlejemy"	["alternative"]	kaikki_enwiktionary
-19298	"bogowi"	["alternative","dative"]	kaikki_enwiktionary
-19441	"łacwiéj"	["alternative"]	kaikki_enwiktionary
-19441	"łacwi"	["alternative","Łowicz"]	kaikki_enwiktionary
-19773	"najłacwiéj"	["alternative"]	kaikki_enwiktionary
-19798	"przekonujący"	["alternative"]	kaikki_enwiktionary
-19798	"przekonywujący"	["alternative"]	kaikki_enwiktionary
-19893	"ślip"	["alternative"]	kaikki_enwiktionary
-20073	"przyjm"	["alternative"]	kaikki_enwiktionary
-20569	"garca"	["alternative"]	kaikki_enwiktionary
-20578	"miąs"	["alternative"]	kaikki_enwiktionary
-20689	"zagłąb"	["alternative"]	kaikki_enwiktionary
-20690	"zagłęb"	["alternative"]	kaikki_enwiktionary
-20757	"zapełnij"	["alternative"]	kaikki_enwiktionary
-20758	"zapełń"	["alternative"]	kaikki_enwiktionary
-21445	"mnie"	["alternative"]	kaikki_enwiktionary
-21732	"plątaj"	["alternative"]	kaikki_enwiktionary
-21740	"plącz"	["alternative"]	kaikki_enwiktionary
-23312	"zgol"	["alternative"]	kaikki_enwiktionary
-23313	"zgól"	["alternative"]	kaikki_enwiktionary
-23357	"pogól"	["alternative"]	kaikki_enwiktionary
-23358	"pogol"	["alternative"]	kaikki_enwiktionary
-23359	"dogol"	["alternative"]	kaikki_enwiktionary
-23360	"wygól"	["alternative"]	kaikki_enwiktionary
-23361	"wygol"	["alternative"]	kaikki_enwiktionary
-24776	"zeszedł"	["alternative"]	kaikki_enwiktionary
-24777	"zszedł"	["alternative"]	kaikki_enwiktionary
-25290	"klaszczę"	["alternative"]	kaikki_enwiktionary
-25291	"klaszczesz"	["alternative"]	kaikki_enwiktionary
-25292	"klaszczemy"	["alternative"]	kaikki_enwiktionary
-25293	"klaszczecie"	["alternative"]	kaikki_enwiktionary
-25294	"klaszczą"	["alternative"]	kaikki_enwiktionary
-25295	"klaskają"	["alternative"]	kaikki_enwiktionary
-25296	"klaskacie"	["alternative"]	kaikki_enwiktionary
-25297	"klaskamy"	["alternative"]	kaikki_enwiktionary
-25298	"klaskasz"	["alternative"]	kaikki_enwiktionary
-25299	"klaskam"	["alternative"]	kaikki_enwiktionary
-25300	"klaska"	["alternative"]	kaikki_enwiktionary
-25301	"klaszcz"	["alternative"]	kaikki_enwiktionary
-25302	"klaskaj"	["alternative"]	kaikki_enwiktionary
-25307	"głaskasz"	["alternative"]	kaikki_enwiktionary
-25310	"głaskamy"	["alternative"]	kaikki_enwiktionary
-25311	"głaskacie"	["alternative"]	kaikki_enwiktionary
-25312	"głaskają"	["alternative"]	kaikki_enwiktionary
-25908	"zakasaj"	["alternative"]	kaikki_enwiktionary
-25918	"mięs"	["alternative"]	kaikki_enwiktionary
-26026	"kaszlaj"	["alternative"]	kaikki_enwiktionary
-26027	"kaszl"	["alternative"]	kaikki_enwiktionary
-26078	"gnojów"	["alternative"]	kaikki_enwiktionary
-26136	"chlej"	["alternative"]	kaikki_enwiktionary
-26137	"chlaj"	["alternative"]	kaikki_enwiktionary
-26138	"chleją"	["alternative"]	kaikki_enwiktionary
-26139	"chlają"	["alternative"]	kaikki_enwiktionary
-26140	"chlamy"	["alternative"]	kaikki_enwiktionary
-26141	"chlacie"	["alternative"]	kaikki_enwiktionary
-26142	"chlejecie"	["alternative"]	kaikki_enwiktionary
-26143	"chla"	["alternative"]	kaikki_enwiktionary
-26144	"chlam"	["alternative"]	kaikki_enwiktionary
-26145	"chleje"	["alternative"]	kaikki_enwiktionary
-26146	"chleję"	["alternative"]	kaikki_enwiktionary
-26154	"chlasz"	["alternative"]	kaikki_enwiktionary
-26155	"chlejesz"	["alternative"]	kaikki_enwiktionary
-26158	"chleli"	["alternative"]	kaikki_enwiktionary
-26159	"chlali"	["alternative"]	kaikki_enwiktionary
-26314	"bajesz"	["alternative"]	kaikki_enwiktionary
-26315	"bajasz"	["alternative"]	kaikki_enwiktionary
-26316	"bajemy"	["alternative"]	kaikki_enwiktionary
-26317	"bajamy"	["alternative"]	kaikki_enwiktionary
-26318	"bajecie"	["alternative"]	kaikki_enwiktionary
-26319	"bajacie"	["alternative"]	kaikki_enwiktionary
-26441	"cieniów"	["alternative"]	kaikki_enwiktionary
-26774	"paplą"	["alternative"]	kaikki_enwiktionary
-26790	"paplę"	["alternative"]	kaikki_enwiktionary
-26952	"zachwieli"	["alternative"]	kaikki_enwiktionary
-26953	"zachwiali"	["alternative"]	kaikki_enwiktionary
-26961	"chwieli"	["alternative"]	kaikki_enwiktionary
-26962	"chwiali"	["alternative"]	kaikki_enwiktionary
-27114	"bogu"	["alternative"]	kaikki_enwiktionary
-27182	"niemieckiemu"	["alternative"]	kaikki_enwiktionary
-27183	"rosyjskiemu"	["alternative"]	kaikki_enwiktionary
-27184	"śląskiemu"	["alternative"]	kaikki_enwiktionary
-27188	"bodź"	["alternative"]	kaikki_enwiktionary
-27189	"bódź"	["alternative"]	kaikki_enwiktionary
-27380	"struż"	["alternative"]	kaikki_enwiktionary
-27381	"ostruż"	["alternative"]	kaikki_enwiktionary
-27382	"ostrugaj"	["alternative"]	kaikki_enwiktionary
-27384	"struga"	["alternative"]	kaikki_enwiktionary
-27385	"strugam"	["alternative"]	kaikki_enwiktionary
-27386	"strużę"	["alternative"]	kaikki_enwiktionary
-27387	"strużą"	["alternative"]	kaikki_enwiktionary
-27388	"strugają"	["alternative"]	kaikki_enwiktionary
-27389	"strużesz"	["alternative"]	kaikki_enwiktionary
-27390	"strugasz"	["alternative"]	kaikki_enwiktionary
-27391	"strużemy"	["alternative"]	kaikki_enwiktionary
-27392	"strugamy"	["alternative"]	kaikki_enwiktionary
-27393	"strużecie"	["alternative"]	kaikki_enwiktionary
-27394	"strugacie"	["alternative"]	kaikki_enwiktionary
-27395	"ostrużę"	["alternative"]	kaikki_enwiktionary
-27396	"ostrugam"	["alternative"]	kaikki_enwiktionary
-27536	"przekrojów"	["alternative"]	kaikki_enwiktionary
-27993	"siuta"	["alternative"]	kaikki_enwiktionary
-28102	"wytrzęś"	["alternative"]	kaikki_enwiktionary
-28103	"wytrząś"	["alternative"]	kaikki_enwiktionary
-28122	"kisnęło"	["alternative"]	kaikki_enwiktionary
-28123	"kisnęła"	["alternative"]	kaikki_enwiktionary
-28124	"kisnął"	["alternative"]	kaikki_enwiktionary
-28125	"siorbie"	["alternative"]	kaikki_enwiktionary
-28128	"siorbię"	["alternative"]	kaikki_enwiktionary
-28129	"siorbają"	["alternative"]	kaikki_enwiktionary
-28357	"chlaszcze"	["alternative"]	kaikki_enwiktionary
-28684	"kudłów"	["alternative"]	kaikki_enwiktionary
-28685	"kudeł"	["alternative"]	kaikki_enwiktionary
-28744	"angielskiemu"	["alternative"]	kaikki_enwiktionary
-29456	"bodziono"	["alternative"]	kaikki_enwiktionary
-29457	"bodzono"	["alternative"]	kaikki_enwiktionary
-29804	"Polacy"	["alternative","gender-neutral"]	kaikki_enwiktionary
-29841	"albańskiemu"	["alternative"]	kaikki_enwiktionary
-30715	"dysz"	["alternative","genitive","plural"]	kaikki_enwiktionary
-34517	"najduzsy"	["alternative"]	kaikki_enwiktionary
-36416	"ambicji"	["alternative"]	kaikki_enwiktionary
-36423	"synowie"	["alternative"]	kaikki_enwiktionary
-36424	"definicji"	["alternative"]	kaikki_enwiktionary
-44849	"buwało"	["alternative"]	kaikki_enwiktionary
-45861	"kwolęcy"	["alternative"]	kaikki_enwiktionary
-47360	"najraniéj"	["alternative"]	kaikki_enwiktionary
+inflected_row	form	sources
+77	"stu"	kaikki_enwiktionary
+343	"gol"	kaikki_enwiktionary
+538	"wyszłem"	kaikki_enwiktionary
+731	"skal"	kaikki_enwiktionary
+785	"polsku"	kaikki_enwiktionary
+917	"węgierskiemu"	kaikki_enwiktionary
+941	"mą"	kaikki_enwiktionary
+1061	"kcęcy"	kaikki_enwiktionary
+1299	"mej"	kaikki_enwiktionary
+1300	"memu"	kaikki_enwiktionary
+1301	"mymi"	kaikki_enwiktionary
+1302	"twej"	kaikki_enwiktionary
+1303	"twemu"	kaikki_enwiktionary
+1304	"twymi"	kaikki_enwiktionary
+1305	"twa"	kaikki_enwiktionary
+1307	"twą"	kaikki_enwiktionary
+1309	"swej"	kaikki_enwiktionary
+1310	"swemu"	kaikki_enwiktionary
+1311	"swą"	kaikki_enwiktionary
+1312	"swymi"	kaikki_enwiktionary
+11322	"reakcji"	kaikki_enwiktionary
+11329	"komunikacji"	kaikki_enwiktionary
+11336	"policji"	kaikki_enwiktionary
+11343	"esencji"	kaikki_enwiktionary
+11350	"substancji"	kaikki_enwiktionary
+11357	"funkcji"	kaikki_enwiktionary
+11364	"ejakulacji"	kaikki_enwiktionary
+11379	"protekcji"	kaikki_enwiktionary
+11386	"konstytucji"	kaikki_enwiktionary
+11393	"komercjalizacji"	kaikki_enwiktionary
+11400	"dekomercjalizacji"	kaikki_enwiktionary
+11407	"animacji"	kaikki_enwiktionary
+11414	"aukcji"	kaikki_enwiktionary
+11421	"inflacji"	kaikki_enwiktionary
+11428	"deflacji"	kaikki_enwiktionary
+11435	"artykulacji"	kaikki_enwiktionary
+11442	"palatalizacji"	kaikki_enwiktionary
+11449	"depalatalizacji"	kaikki_enwiktionary
+11456	"dyspalatalizacji"	kaikki_enwiktionary
+11471	"erudycji"	kaikki_enwiktionary
+11478	"stacji"	kaikki_enwiktionary
+11487	"inteligencji"	kaikki_enwiktionary
+11494	"emocji"	kaikki_enwiktionary
+11501	"kolacji"	kaikki_enwiktionary
+11508	"konstelacji"	kaikki_enwiktionary
+11515	"radiolokacji"	kaikki_enwiktionary
+11522	"deklinacji"	kaikki_enwiktionary
+11529	"koniugacji"	kaikki_enwiktionary
+11536	"rywalizacji"	kaikki_enwiktionary
+11543	"licytacji"	kaikki_enwiktionary
+11550	"inwestycji"	kaikki_enwiktionary
+11557	"akomodacji"	kaikki_enwiktionary
+11572	"organizacji"	kaikki_enwiktionary
+11579	"afirmacji"	kaikki_enwiktionary
+11593	"akacji"	kaikki_enwiktionary
+11616	"korelacji"	kaikki_enwiktionary
+11623	"kowariancji"	kaikki_enwiktionary
+11630	"pistacji"	kaikki_enwiktionary
+11637	"medytacji"	kaikki_enwiktionary
+11651	"tolerancji"	kaikki_enwiktionary
+11658	"kremacji"	kaikki_enwiktionary
+11665	"grawitacji"	kaikki_enwiktionary
+11672	"pozycji"	kaikki_enwiktionary
+11679	"prekognicji"	kaikki_enwiktionary
+11686	"dyssypacji"	kaikki_enwiktionary
+11696	"negacji"	kaikki_enwiktionary
+11703	"koniunkcji"	kaikki_enwiktionary
+11710	"edukacji"	kaikki_enwiktionary
+11717	"konserwacji"	kaikki_enwiktionary
+11724	"konwersacji"	kaikki_enwiktionary
+11731	"insynuacji"	kaikki_enwiktionary
+11737	"ubikacji"	kaikki_enwiktionary
+11744	"biurokracji"	kaikki_enwiktionary
+11751	"gwarancji"	kaikki_enwiktionary
+11758	"destylacji"	kaikki_enwiktionary
+11765	"impotencji"	kaikki_enwiktionary
+11772	"potencji"	kaikki_enwiktionary
+11780	"milicji"	kaikki_enwiktionary
+11787	"fraternizacji"	kaikki_enwiktionary
+11794	"personifikacji"	kaikki_enwiktionary
+11804	"operacji"	kaikki_enwiktionary
+11811	"petycji"	kaikki_enwiktionary
+11817	"uncji"	kaikki_enwiktionary
+11824	"propozycji"	kaikki_enwiktionary
+11831	"stagnacji"	kaikki_enwiktionary
+11838	"prezentacji"	kaikki_enwiktionary
+11845	"masturbacji"	kaikki_enwiktionary
+11852	"reprodukcji"	kaikki_enwiktionary
+11859	"infekcji"	kaikki_enwiktionary
+11866	"ilustracji"	kaikki_enwiktionary
+11880	"kanalizacji"	kaikki_enwiktionary
+11887	"bijekcji"	kaikki_enwiktionary
+11894	"suriekcji"	kaikki_enwiktionary
+11901	"iniekcji"	kaikki_enwiktionary
+11908	"rekonstrukcji"	kaikki_enwiktionary
+11915	"transkrypcji"	kaikki_enwiktionary
+11922	"cywilizacji"	kaikki_enwiktionary
+11929	"aliteracji"	kaikki_enwiktionary
+11936	"porcji"	kaikki_enwiktionary
+11943	"konsekwencji"	kaikki_enwiktionary
+11950	"labializacji"	kaikki_enwiktionary
+15621	"rosyjsku"	kaikki_enwiktionary
+15709	"niemiecku"	kaikki_enwiktionary
+15764	"śląsku"	kaikki_enwiktionary
+15893	"węgiersku"	kaikki_enwiktionary
+16737	"tni"	kaikki_enwiktionary
+16977	"misji"	kaikki_enwiktionary
+16984	"pensji"	kaikki_enwiktionary
+16991	"dyskusji"	kaikki_enwiktionary
+16998	"wersji"	kaikki_enwiktionary
+17005	"depresji"	kaikki_enwiktionary
+17012	"fuksji"	kaikki_enwiktionary
+17019	"kompresji"	kaikki_enwiktionary
+17136	"okazji"	kaikki_enwiktionary
+17142	"telewizji"	kaikki_enwiktionary
+17149	"eksplozji"	kaikki_enwiktionary
+17156	"implozji"	kaikki_enwiktionary
+17163	"decyzji"	kaikki_enwiktionary
+17174	"fuzji"	kaikki_enwiktionary
+17181	"eutanazji"	kaikki_enwiktionary
+17188	"parestezji"	kaikki_enwiktionary
+17195	"amnezji"	kaikki_enwiktionary
+17202	"hipokryzji"	kaikki_enwiktionary
+17209	"korozji"	kaikki_enwiktionary
+17416	"panowie"	kaikki_enwiktionary
+17521	"pręcy"	kaikki_enwiktionary
+17544	"łap"	kaikki_enwiktionary
+19596	"najłacwiéj"	kaikki_enwiktionary
+19715	"ślip"	kaikki_enwiktionary
+19886	"przyjm"	kaikki_enwiktionary
+20365	"garca"	kaikki_enwiktionary
+21159	"mnie"	kaikki_enwiktionary
+24883	"głaskasz"	kaikki_enwiktionary
+24884	"głaskamy"	kaikki_enwiktionary
+24885	"głaskacie"	kaikki_enwiktionary
+24886	"głaskają"	kaikki_enwiktionary
+25455	"zakasaj"	kaikki_enwiktionary
+25621	"gnojów"	kaikki_enwiktionary
+25953	"cieniów"	kaikki_enwiktionary
+26605	"bogu"	kaikki_enwiktionary
+26673	"niemieckiemu"	kaikki_enwiktionary
+26674	"rosyjskiemu"	kaikki_enwiktionary
+26675	"śląskiemu"	kaikki_enwiktionary
+26867	"struga"	kaikki_enwiktionary
+26967	"przekrojów"	kaikki_enwiktionary
+27401	"siuta"	kaikki_enwiktionary
+27524	"kisnęło"	kaikki_enwiktionary
+27525	"kisnęła"	kaikki_enwiktionary
+27526	"kisnął"	kaikki_enwiktionary
+27527	"siorbają"	kaikki_enwiktionary
+28131	"angielskiemu"	kaikki_enwiktionary
+35488	"ambicji"	kaikki_enwiktionary
+35495	"synowie"	kaikki_enwiktionary
+35496	"definicji"	kaikki_enwiktionary
+43798	"buwało"	kaikki_enwiktionary
+44765	"kwolęcy"	kaikki_enwiktionary
+46237	"najraniéj"	kaikki_enwiktionary

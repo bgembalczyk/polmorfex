@@ -5,6 +5,5 @@ schema_id	senses.tags	sources
 4	["active","adjectival","participle"]	kaikki_enwiktionary
 5	["active","adjectival","participle","proscribed"]	kaikki_enwiktionary
 6	["adjectival","participle","passive"]	kaikki_enwiktionary
-7	["adjectival","participle","passive","rare"]	kaikki_enwiktionary
-8	["adjectival","participle","passive","past"]	kaikki_enwiktionary
-9	["adjectival","participle","passive","uncommon"]	kaikki_enwiktionary
+7	["adjectival","participle","passive","past"]	kaikki_enwiktionary
+8	["adjectival","participle","passive","uncommon"]	kaikki_enwiktionary

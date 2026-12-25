@@ -2,8 +2,8 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 542336
-    kaikki_enwiktionary: 97627
-    kaikki_plwiktionary: 1357247
+    kaikki_enwiktionary: 83011
+    kaikki_plwiktionary: 536793
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 1885
@@ -14,7 +14,7 @@ stats:
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 973
     wiktionary_suffixes: 4538
-  total_records: 20148407
+  total_records: 19313337
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -37,7 +37,7 @@ tables:
     path: kaikki_enwiktionary/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 52488
+    bytes: 52716
     columns:
     - form
     - lemma
@@ -45,7 +45,6 @@ tables:
     - qualifiers
     - affix
     - token
-    - formation
     - origin
     - analyses
     - senses
@@ -62,7 +61,7 @@ tables:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 99345
+    bytes: 49103
     columns:
     - form
     - lemma

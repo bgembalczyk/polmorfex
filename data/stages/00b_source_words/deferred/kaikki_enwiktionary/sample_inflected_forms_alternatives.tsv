@@ -1,0 +1,13 @@
+inflected_row	form	tags	defer_reason	defer_columns	sources
+421	"kalek"	["alternative","nonstandard"]	alternative_with_other_tags	tags	kaikki_enwiktionary
+515	"nikog"	["alternative"]	multiple_alternatives	inflected_row	kaikki_enwiktionary
+515	"nikóg"	["alternative"]	multiple_alternatives	inflected_row	kaikki_enwiktionary
+515	"nikug"	["alternative"]	multiple_alternatives	inflected_row	kaikki_enwiktionary
+515	"nikogój"	["alternative","Łowicz"]	multiple_alternatives	inflected_row	kaikki_enwiktionary
+19135	"bogowi"	["alternative","dative"]	alternative_with_other_tags	tags	kaikki_enwiktionary
+19275	"łacwiéj"	["alternative"]	multiple_alternatives	inflected_row	kaikki_enwiktionary
+19275	"łacwi"	["alternative","Łowicz"]	multiple_alternatives	inflected_row	kaikki_enwiktionary
+19621	"przekonujący"	["alternative"]	multiple_alternatives	inflected_row	kaikki_enwiktionary
+19621	"przekonywujący"	["alternative"]	multiple_alternatives	inflected_row	kaikki_enwiktionary
+29134	"Polacy"	["alternative","gender-neutral"]	alternative_with_other_tags	tags	kaikki_enwiktionary
+30000	"dysz"	["alternative","genitive","plural"]	alternative_with_other_tags	tags	kaikki_enwiktionary

@@ -1,101 +1,658 @@
-forms.form	forms.tags	head_templates.args.1	pos	senses.tags	senses.id.hash	senses.form_of.word	word	sources
-		"pl"	"prefix"	1	"5y4YF13S"		"pseudo-"	kaikki_enwiktionary
-		"pl"	"prefix"	1	"67no6PxT"		"psycho-"	kaikki_enwiktionary
-["gagi","gagi","gag","gadze","gagom","gagę","gagą","gagami","gagach","gago"]	1	"f"	"noun"	11	"A3BXHx3O"		"gaga"	kaikki_enwiktionary
-["giry","giry","gir","girze","girom","girę","girą","girami","girach","giro"]	1	"f"	"noun"	3	"UAnkQaEH"		"gira"	kaikki_enwiktionary
-["kapy","kapy","kap","kapie","kapom","kapę","kapą","kapami","kapach","kapo"]	1	"f"	"noun"	12	"-6XRZG1f"		"kapa"	kaikki_enwiktionary
-["kapy","kapy","kap","kapie","kapom","kapę","kapą","kapami","kapach","kapo"]	1	"f"	"noun"	5	"hoB3VjOf"		"kapa"	kaikki_enwiktionary
-["kody","kodu","kodów","kodowi","kodom","kodem","kodami","kodzie","kodach","kodzie"]	1	"m-in"	"noun"	3	"VpTQii5T"		"kod"	kaikki_enwiktionary
-["eksplicite"]	5	"-"	"adv"	9	"gqJiMq3k"		"explicite"	kaikki_enwiktionary
-["Renaty","Renaty","Renat","Renacie","Renatom","Renatę","Renatą","Renatami","Renatach","Renato"]	1	"f"	"name"	3	"1gbiMnW~"		"Renata"	kaikki_enwiktionary
-["makie","makii","makii","makij","makii","makiom","makię","makią","makiami","makiach","makio"]	7	"f"	"noun"	3	"gMtfOo9g"		"makia"	kaikki_enwiktionary
-["klipy","klipu","klipów","klipowi","klipom","klipem","klipami","klipie","klipach","klipie","clip"]	2	"m-in"	"noun"	3	"skt8mbuY"		"klip"	kaikki_enwiktionary
-["rozkazy","rozkazu","rozkazów","rozkazowi","rozkazom","rozkazem","rozkazami","rozkazie","rozkazach","rozkazie"]	1	"m-in"	"noun"	3	"O4WEoiZa"		"rozkaz"	kaikki_enwiktionary
-		"pl"	"prefix"	1	"V-2OOCR1"		"logo-"	kaikki_enwiktionary
-["Dorotki","Dorotki","Dorotek","Dorotce","Dorotkom","Dorotkę","Dorotką","Dorotkami","Dorotkach","Dorotko"]	1	"f"	"name"	3	"cIY3YCBl"		"Dorotka"	kaikki_enwiktionary
-		"pl"	"prefix"	1	"E-KMv6uP"		"homeo-"	kaikki_enwiktionary
-["socynianie","socynianina","socynian","socynianinowi","socynianom","socynianina","socynianinem","socynianami","socynianinie","socynianach","socynianinie"]	1	"m-pr"	"noun"	3	"iLW9XhaC"		"socynianin"	kaikki_enwiktionary
-["patronaty","patronatu","patronatów","patronatowi","patronatom","patronatem","patronatami","patronacie","patronatach","patronacie"]	1	"m-in"	"noun"	3	"0fOtBB-m"		"patronat"	kaikki_enwiktionary
-["jawy","jawy","jaw","jawie","jawom","jawę","jawą","jawami","jawach","jawo"]	1	"f"	"noun"	3	"9tJWEG5~"		"jawa"	kaikki_enwiktionary
-["partje","partji","partji","partyj","partji","partjom","partję","partją","partjami","partjach","partjo"]	7	"f"	"noun"	3	"srwpXFKR"		"partja"	kaikki_enwiktionary
-["rolety","rolety","rolet","rolecie","roletom","roletę","roletą","roletami","roletach","roleto"]	1	"f"	"noun"	3	"DHj720Vr"		"roleta"	kaikki_enwiktionary
-		"pl"	"suffix"	59	"Hc6GZUnE"		"-c"	kaikki_enwiktionary
-["spierdony","spierdona","spierdonów","spierdonowi","spierdonom","spierdona","spierdony","spierdonem","spierdonami","spierdonie","spierdonach","spierdonie"]	1	"m-anml"	"noun"	61	"6spYu9Nh"		"spierdon"	kaikki_enwiktionary
-["Basty","Basty","Bast","Baście","Bastom","Bastę","Bastą","Bastami","Bastach","Basto"]	1	"f"	"name"	3	"yitEyztR"		"Basta"	kaikki_enwiktionary
-["Szczurkowie","Szczurki","Szczurka","Szczurków","Szczurkowi","Szczurkom","Szczurka","Szczurkiem","Szczurkami","Szczurku","Szczurkach","Szczurku"]	4	"m-pr"	"name"	3	"IRlLAcDj"		"Szczurek"	kaikki_enwiktionary
-["Nalepowie","Nalepy","Nalepy","Nalepów","Nalepie","Nalepom","Nalepę","Nalepą","Nalepami","Nalepie","Nalepach","Nalepo"]	4	"m-pr"	"name"	3	"IRlLAcDj"		"Nalepa"	kaikki_enwiktionary
-["Ciepluchowie","Ciepluchy","Ciepluchy","Ciepluchów","Cieplusze","Ciepluchom","Ciepluchę","Ciepluchą","Ciepluchami","Cieplusze","Ciepluchach","Cieplucho"]	4	"m-pr"	"name"	3	"IRlLAcDj"		"Cieplucha"	kaikki_enwiktionary
-["Warzychowie","Warzychy","Warzychy","Warzychów","Warzysze","Warzychom","Warzychę","Warzychą","Warzychami","Warzysze","Warzychach","Warzycho"]	4	"m-pr"	"name"	3	"IRlLAcDj"		"Warzycha"	kaikki_enwiktionary
-["Brychcy","Brzychcy","Brzychczy","Brzykcy","Brzykczy"]	21	"f"	"name"	3	"yitEyztR"		"Brychczy"	kaikki_enwiktionary
-["Kuropatwy","Kuropatwy","Kuropatw","Kuropatwie","Kuropatwom","Kuropatwę","Kuropatwą","Kuropatwami","Kuropatwach","Kuropatwo"]	1	"f"	"name"	3	"yitEyztR"		"Kuropatwa"	kaikki_enwiktionary
-["Gużdy","Gużdy","Gużd","Gużdzie","Gużdom","Gużdę","Gużdą","Gużdami","Gużdach","Gużdo"]	1	"f"	"name"	3	"yitEyztR"		"Gużda"	kaikki_enwiktionary
-		"m-in"	"noun"	3	"q7Xm0nHA"		"pyk"	kaikki_enwiktionary
-["Kendziery","Kendziery","Kendzier","Kendzierze","Kendzierom","Kendzierę","Kendzierą","Kendzierami","Kendzierach","Kendziero"]	1	"f"	"name"	3	"yitEyztR"		"Kendziera"	kaikki_enwiktionary
-["Galice","Galicy","Galic","Galicy","Galicom","Galicę","Galicą","Galicami","Galicach","Galico"]	1	"f"	"name"	3	"yitEyztR"		"Galica"	kaikki_enwiktionary
-["Sapety","Sapety","Sapet","Sapecie","Sapetom","Sapetę","Sapetą","Sapetami","Sapetach","Sapeto"]	1	"f"	"name"	3	"yitEyztR"		"Sapeta"	kaikki_enwiktionary
-["Plizgi","Plizgi","Plizg","Plizdze","Plizgom","Plizgę","Plizgą","Plizgami","Plizgach","Plizgo","Pliżga"]	18	"f"	"name"	3	"yitEyztR"		"Plizga"	kaikki_enwiktionary
-["Mierzwy","Mierzwy","Mierzw","Mierzwie","Mierzwom","Mierzwę","Mierzwą","Mierzwami","Mierzwach","Mierzwo"]	1	"f"	"name"	3	"yitEyztR"		"Mierzwa"	kaikki_enwiktionary
-["Salachny","Salachny","Salachn","Salachnie","Salachnom","Salachnę","Salachną","Salachnami","Salachnach","Salachno"]	1	"f"	"name"	3	"yitEyztR"		"Salachna"	kaikki_enwiktionary
-		"m-pr"	"name"	3	"mtL4s~09"		"Boguś"	kaikki_enwiktionary
-		"m-pr"	"name"	3	"ohpDZ21I"		"Boguś"	kaikki_enwiktionary
-["Sławenty","Sławenty","Sławent","Sławencie","Sławentom","Sławentę","Sławentą","Sławentami","Sławentach","Sławento","Sławęta"]	18	"f"	"name"	3	"yitEyztR"		"Sławenta"	kaikki_enwiktionary
-["Nowosady","Nowosady","Nowosad","Nowosadzie","Nowosadom","Nowosadę","Nowosadą","Nowosadami","Nowosadach","Nowosado"]	1	"f"	"name"	3	"yitEyztR"		"Nowosada"	kaikki_enwiktionary
-["Nendze","Nendzy","Nendz","Nendzy","Nendzom","Nendzę","Nendzą","Nendzami","Nendzach","Nendzo","Nędza","Nendsa"]	26	"f"	"name"	3	"yitEyztR"		"Nendza"	kaikki_enwiktionary
-["Songała"]	20	"m-pr"	"name"	3	"IRlLAcDj"		"Sągała"	kaikki_enwiktionary
-["Kużydło"]	20	"m-pr"	"name"	3	"IRlLAcDj"		"Kurzydło"	kaikki_enwiktionary
-["Kużydło"]	20	"f"	"name"	3	"yitEyztR"		"Kurzydło"	kaikki_enwiktionary
-["Palenty","Palenty","Palent","Palencie","Palentom","Palentę","Palentą","Palentami","Palentach","Palento","Palęta"]	18	"f"	"name"	3	"yitEyztR"		"Palenta"	kaikki_enwiktionary
-		"m-pr"	"name"	3	"IRlLAcDj"		"Maćko"	kaikki_enwiktionary
-		"f"	"name"	3	"yitEyztR"		"Maćko"	kaikki_enwiktionary
-["Jendro"]	20	"m-pr"	"name"	3	"IRlLAcDj"		"Jędro"	kaikki_enwiktionary
-["Jendro"]	20	"f"	"name"	3	"yitEyztR"		"Jędro"	kaikki_enwiktionary
-		"m-pr"	"name"	3	"v2O7m9sM"		"Choruży"	kaikki_enwiktionary
-["Szczębary","Szczębary","Szczębar","Szczębarze","Szczębarom","Szczębarę","Szczębarą","Szczębarami","Szczębarach","Szczębaro","Szczembara"]	18	"f"	"name"	3	"yitEyztR"		"Szczębara"	kaikki_enwiktionary
-["rysopisy","rysopisu","rysopisów","rysopisowi","rysopisom","rysopisem","rysopisami","rysopisie","rysopisach","rysopisie"]	1	"m-in"	"noun"	3	"gJKY94k-"		"rysopis"	kaikki_enwiktionary
-		"pl"	"intj"	45	"g68SC2DT"		"jebudu"	kaikki_enwiktionary
-["bryzgi","bryzgu","bryzgów","bryzgowi","bryzgom","bryzgiem","bryzgami","bryzgu","bryzgach","bryzgu"]	1	"m-in"	"noun"	3	"cJcHxKMg"		"bryzg"	kaikki_enwiktionary
-["Mamle","Mamli","Mamli","Mamli","Mamlom","Mamlę","Mamlą","Mamlami","Mamlach","Mamlo"]	1	"f"	"name"	3	"yitEyztR"		"Mamla"	kaikki_enwiktionary
-["Kłeczkowie","Kłeczki","Kłeczka","Kłeczków","Kłeczkowi","Kłeczkom","Kłeczka","Kłeczkiem","Kłeczkami","Kłeczku","Kłeczkach","Kłeczku"]	4	"m-pr"	"name"	3	"IRlLAcDj"		"Kłeczek"	kaikki_enwiktionary
-["volley"]	5	"pl"	"adj"	72	"4u9aDNjg"	"woli"	"wolej"	kaikki_enwiktionary
-		"-"	"adv"	3	"0BXfG9N7"		"głosem"	kaikki_enwiktionary
-["Lemieszki","Lemieszki","Lemieszek","Lemieszce","Lemieszkom","Lemieszkę","Lemieszką","Lemieszkami","Lemieszkach","Lemieszko"]	1	"f"	"name"	3	"yitEyztR"		"Lemieszka"	kaikki_enwiktionary
-["obiory","obioru","obiorów","obiorowi","obiorom","obiorem","obiorami","obiorze","obiorach","obiorze","obór"]	2	"m-in"	"noun"	25	"93jNR6BJ"		"obiór"	kaikki_enwiktionary
-["zapłodnienia","zapłodnienia","zapłodnień","zapłodnieniu","zapłodnieniom","zapłodnieniem","zapłodnieniami","zapłodnieniu","zapłodnieniach","zapłodnienie"]	1	"n"	"noun"	3	"T7G8D2Db"		"zapłodnienie"	kaikki_enwiktionary
-["cyfryzacje","cyfryzacji","cyfryzacji","cyfryzacyj","cyfryzacji","cyfryzacjom","cyfryzację","cyfryzacją","cyfryzacjami","cyfryzacjach","cyfryzacjo"]	7	"f"	"noun"	3	"rferRRjR"		"cyfryzacja"	kaikki_enwiktionary
-["czartery","czarteru","czarterów","czarterowi","czarterom","czarterem","czarterami","czarterze","czarterach","czarterze"]	1	"m-in"	"noun"	3	"2WokfgVh"		"czarter"	kaikki_enwiktionary
-["konsystencje","konsystencji","konsystencji","konsystencyj","konsystencji","konsystencjom","konsystencję","konsystencją","konsystencjami","konsystencjach","konsystencjo"]	7	"f"	"noun"	3	"gF2nP08A"		"konsystencja"	kaikki_enwiktionary
-["podmiany","podmiany","podmian","podmianie","podmianom","podmianę","podmianą","podmianami","podmianach","podmiano"]	1	"f"	"noun"	3	"5K-xkoBn"		"podmiana"	kaikki_enwiktionary
-["szczodrzeńce","szczodrzeńca","szczodrzeńców","szczodrzeńcowi","szczodrzeńcom","szczodrzeńcem","szczodrzeńcami","szczodrzeńcu","szczodrzeńcach","szczodrzeńcu"]	1	"m-in"	"noun"	3	"rvsEwbyM"		"szczodrzeniec"	kaikki_enwiktionary
-		"-"	"adv"	7	"WDYeGmoI"		"na temat"	kaikki_enwiktionary
-		"pl"	"prep"	7	"1kVHfGNh"		"na temat"	kaikki_enwiktionary
-		"pl"	"particle"	7	"h7623GUN"		"na poważnie"	kaikki_enwiktionary
-		"pl"	"particle"	7	"hOs2qG1X"		"co prawda"	kaikki_enwiktionary
-		"-"	"adv"	3	"th3-h-p7"		"momentami"	kaikki_enwiktionary
-		"pl"	"conj"	7	"lZvkLzhe"		"gdy tylko"	kaikki_enwiktionary
-["Kurzyce","Kurzycy","Kurzyc","Kurzycy","Kurzycom","Kurzycę","Kurzycą","Kurzycami","Kurzycach","Kurzyco"]	1	"f"	"name"	3	"yitEyztR"		"Kurzyca"	kaikki_enwiktionary
-		"-"	"adv"	7	"RVFGS6qH"		"nad wyraz"	kaikki_enwiktionary
-		"impf"	"verb"	79	"6kfL66Wg"		"legitymować"	kaikki_enwiktionary
-		"pl"	"prefix"	1	"nrDOmk-f"		"higro-"	kaikki_enwiktionary
-["wychwyty","wychwytu","wychwytów","wychwytowi","wychwytom","wychwytem","wychwytami","wychwycie","wychwytach","wychwycie"]	1	"m-in"	"noun"	3	"1jKW~tvM"		"wychwyt"	kaikki_enwiktionary
-["awanie","awanii","awanii","awanij","awanii","awaniom","awanię","awanią","awaniami","awaniach","awanio"]	7	"f"	"noun"	38	"7MWtisJh"		"awania"	kaikki_enwiktionary
-["pocieszenia","pocieszenia","pocieszeń","pocieszeniu","pocieszeniom","pocieszeniem","pocieszeniami","pocieszeniu","pocieszeniach","pocieszenie"]	1	"n"	"noun"	71	"ck8ev~g~"		"pocieszenie"	kaikki_enwiktionary
-		"pl"	"proverb"	7	"81ZxQdgV"		"Pan Bóg nierychliwy, ale sprawiedliwy"	kaikki_enwiktionary
-["bezgluty","bezglutu","bezglutów","bezglutowi","bezglutom","bezglutem","bezglutami","bezglucie","bezglutach","bezglucie"]	1	"m-in"	"noun"	102	"~Xo8jfiB"		"bezglut"	kaikki_enwiktionary
-		"pf"	"verb"	91	"eRSjBagH"		"policzyć na palcach jednej ręki"	kaikki_enwiktionary
-["kłaść na sercu"]	5	"impf"	"verb"	91	"BLKQxBR9"		"kłaść na serce"	kaikki_enwiktionary
-		"pl"	"particle"	41	"-RLLPXUG"		"bo nie"	kaikki_enwiktionary
-		"pl"	"adv"	70	"bW7lNt4m"	"pewnie"	"najpewniej"	kaikki_enwiktionary
-		"pl"	"prep"	7	"JrOjNWJ2"		"na korzyść"	kaikki_enwiktionary
-["czemu by nie"]	5	"pl"	"particle"	41	"waBr3ZnM"		"czemu nie"	kaikki_enwiktionary
-		"pl"	"pron"	5	"QZOQYfXS"		"na co"	kaikki_enwiktionary
-		"pl"	"intj"	12	"tiGpp~bb"		"siemasz"	kaikki_enwiktionary
-		"m-in"	"noun"	3	"cX1UYAbV"		"anksel"	kaikki_enwiktionary
-["o żabi skok"]	5	"-"	"adv"	7	"qA-ob5tH"		"żabi skok"	kaikki_enwiktionary
-		"m-in"	"noun"	3	"0pRIvZEn"		"orzołek"	kaikki_enwiktionary
-["Musorgscy","Musorgskiego","Musorgskich","Musorgskiemu","Musorgskim","Musorgskiego","Musorgskim","Musorgskimi","Musorgskim","Musorgskich","Musorgski"]	1	"m-pr"	"name"	3	"QA50700L"		"Musorgski"	kaikki_enwiktionary
-["Radzyńscy","Radzyńskiego","Radzyńskich","Radzyńskiemu","Radzyńskim","Radzyńskiego","Radzyńskim","Radzyńskimi","Radzyńskim","Radzyńskich","Radzyński"]	1	"m-pr"	"name"	3	"BEg-Bcc6"		"Radzyński"	kaikki_enwiktionary
-		"m-in"	"noun"	21	"VHvvPIUx"		"ûpęd"	kaikki_enwiktionary
-["Kolety","Kolety","Kolet","Kolecie","Koletom","Koletę","Koletą","Koletami","Koletach","Koleto"]	1	"f"	"name"	3	"oVUItKOh"		"Koleta"	kaikki_enwiktionary
-		"f"	"name"	3	"Fm3iK~JF"		"Biała Noga"	kaikki_enwiktionary
-["subskrypcje","subskrypcji","subskrypcji","subskrypcyj","subskrypcji","subskrypcjom","subskrypcję","subskrypcją","subskrypcjami","subskrypcjach","subskrypcjo"]	7	"f"	"noun"	3	"-4yfw1GY"		"subskrypcja"	kaikki_enwiktionary
-		"-"	"adv"	3	"iOF-bcny"		"a tymczasem"	kaikki_enwiktionary
+head_templates.args.1	pos	senses.tags	senses.id.hash	word	sources
+"pl"	"prefix"	1	"5y4YF13S"	"pseudo-"	kaikki_enwiktionary
+"-"	"adv"	2	"arGbfeR4"	"zima"	kaikki_enwiktionary
+"pl"	"intj"	3	"ttyTMxG8"	"wow"	kaikki_enwiktionary
+"pl"	"intj"	4	"Gak4djE4"	"sorry"	kaikki_enwiktionary
+"pl"	"intj"	5	"itb6ehlk"	"dzień dobry"	kaikki_enwiktionary
+"m-in"	"noun"	2	"TngFc-0C"	"cop"	kaikki_enwiktionary
+"pl"	"prefix"	1	"67no6PxT"	"psycho-"	kaikki_enwiktionary
+"-"	"adv"	2	"6SE3VqLm"	"minimum"	kaikki_enwiktionary
+"pl"	"prefix"	1	"gIaP~GAr"	"nano-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"1cHFN6Tn"	"im-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"ZknPMYVh"	"zoo-"	kaikki_enwiktionary
+"n"	"name"	2	"qzSt23~S"	"AFC"	kaikki_enwiktionary
+"pl"	"prefix"	1	"BKLoIrU9"	"kilo-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"WQ~VZXjM"	"mega-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"g0AwJRDt"	"hemi-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"i3YIyLny"	"tetra-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"iMB3Ivcx"	"hepta-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"~vn6z~FR"	"hetero-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"Bd10H5by"	"geo-"	kaikki_enwiktionary
+"pl"	"conj"	6	"vTwl0~HV"	"ergo"	kaikki_enwiktionary
+"pl"	"intj"	3	"t6p4ZHcO"	"pardon"	kaikki_enwiktionary
+"pl"	"intj"	7	"tooU07Yx"	"ave"	kaikki_enwiktionary
+"pl"	"prefix"	1	"-vPJRdyO"	"pre-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"P2ZGFNOp"	"inter-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"bsO8PC9Y"	"mini-"	kaikki_enwiktionary
+"pl"	"intj"	3	"fRJ1CkFJ"	"finito"	kaikki_enwiktionary
+"pl"	"prefix"	1	"Ll3Z38oQ"	"syn-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"zyAP0qRz"	"lipo-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"m7A6da4B"	"histo-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"4bKbCuQk"	"helio-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"aUVvNR0-"	"quasi-"	kaikki_enwiktionary
+"m-in"	"noun"	2	"V~ImXUCo"	"knag"	kaikki_enwiktionary
+"pl"	"prefix"	1	"QIw8dMvY"	"meta-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"JF-CULYo"	"neuro-"	kaikki_enwiktionary
+"-"	"adv"	7	"o7sUNkxs"	"tête-à-tête"	kaikki_enwiktionary
+"pl"	"prefix"	1	"AV~aCPaK"	"para-"	kaikki_enwiktionary
+"f"	"name"	2	"QqFAc-Iv"	"Ala"	kaikki_enwiktionary
+"-"	"adv"	2	"RMqWmNiO"	"prese"	kaikki_enwiktionary
+"pl"	"intj"	8	"j0NDRmSP"	"elo"	kaikki_enwiktionary
+"pl"	"intj"	8	"~tnRYlJ4"	"props"	kaikki_enwiktionary
+"-"	"adv"	2	"7cuIFQLW"	"dnia"	kaikki_enwiktionary
+"n"	"noun"	2	"7xO3TldD"	"suahili"	kaikki_enwiktionary
+"pl"	"prefix"	1	"auf4TMcZ"	"pro-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"HOBDHqBf"	"hydro-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"z6sasQTW"	"post-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"sfALFs~-"	"magneto-"	kaikki_enwiktionary
+"-"	"adv"	2	"RChE57X9"	"bars"	kaikki_enwiktionary
+"pl"	"intj"	8	"YI-OJ21J"	"nara"	kaikki_enwiktionary
+"pl"	"particle"	3	"~gEf2a~s"	"maks"	kaikki_enwiktionary
+"pl"	"prefix"	1	"m53XsjpT"	"pan-"	kaikki_enwiktionary
+"f"	"noun"	9	"1vR44xAs"	"lisa"	kaikki_enwiktionary
+"f"	"noun"	10	"IYsDJNrN"	"fana"	kaikki_enwiktionary
+"pl"	"prefix"	1	"jS~tl8Fu"	"hiero-"	kaikki_enwiktionary
+"f"	"noun"	2	"Bpo4fzDG"	"reta"	kaikki_enwiktionary
+"pl"	"conj"	5	"lZvkLzhe"	"jak tylko"	kaikki_enwiktionary
+"f"	"noun"	2	"QdA7rIhu"	"demagogia"	kaikki_enwiktionary
+"-"	"adv"	3	"iCFX3aH3"	"fifty-fifty"	kaikki_enwiktionary
+"pl"	"intj"	11	"subUuvsN"	"chlup"	kaikki_enwiktionary
+"pl"	"prefix"	1	"eloj52tt"	"holo-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"-tR8-Bc9"	"indo-"	kaikki_enwiktionary
+"-"	"adv"	7	"GQ3nQEjG"	"implicite"	kaikki_enwiktionary
+"pl"	"prefix"	1	"Z9tbjdez"	"onto-"	kaikki_enwiktionary
+"-"	"adv"	3	"emphFAkA"	"tip-top"	kaikki_enwiktionary
+"pl"	"prefix"	1	"FRuQTBNp"	"haplo-"	kaikki_enwiktionary
+"pl"	"intj"	3	"oYRrwpXH"	"pierdut"	kaikki_enwiktionary
+"m-in"	"noun"	2	"ePnM-jqO"	"podatek dochodowy"	kaikki_enwiktionary
+"-"	"adv"	2	"V~XA-5Uv"	"w dół"	kaikki_enwiktionary
+"pl"	"intj"	3	"u9NLqUS4"	"spoko"	kaikki_enwiktionary
+"f"	"noun"	2	"uQTkBnbz"	"pantomima"	kaikki_enwiktionary
+"-"	"adv"	2	"Km~7bN5k"	"stricte"	kaikki_enwiktionary
+"pl"	"pron"	3	"3HN-9xre"	"czego"	kaikki_enwiktionary
+"n"	"noun"	2	"zX3qhCVN"	"tankini"	kaikki_enwiktionary
+"pl"	"phrase"	12	"jxTvzUUC"	"gdzie Rzym, gdzie Krym"	kaikki_enwiktionary
+"m-pr"	"name"	2	"V1OZ3IqU"	"Klima"	kaikki_enwiktionary
+"impf"	"verb"	13	"Gq1PvyM1"	"mieć nadzieję"	kaikki_enwiktionary
+"m-pr"	"name"	2	"bYMI6FDM"	"Heraklit"	kaikki_enwiktionary
+"f"	"noun"	2	"XBBqFuWd"	"dba"	kaikki_enwiktionary
+"f"	"noun"	2	"zb0kH-PH"	"glacjologia"	kaikki_enwiktionary
+"f"	"noun"	5	"Yueuyplo"	"zła passa"	kaikki_enwiktionary
+"impf"	"verb"	13	"PKccgHej"	"budować zamki na lodzie"	kaikki_enwiktionary
+"-"	"adv"	5	"d9jV87yi"	"na zawsze"	kaikki_enwiktionary
+"-"	"adv"	2	"~mTk9Xjl"	"trochę"	kaikki_enwiktionary
+"m-in"	"noun"	2	"Qae~5Os2"	"kermas"	kaikki_enwiktionary
+"pl"	"particle"	7	"D~ECf8ZC"	"notabene"	kaikki_enwiktionary
+"pl"	"intj"	14	"MKmJr8gs"	"gówno prawda"	kaikki_enwiktionary
+"pl"	"prefix"	1	"V-2OOCR1"	"logo-"	kaikki_enwiktionary
+"pl"	"particle"	5	"jsAtf3LE"	"mniej więcej"	kaikki_enwiktionary
+"-"	"adv"	2	"ijRHtkzI"	"mimochodem"	kaikki_enwiktionary
+"-"	"adv"	15	"xaD1XRCm"	"opak"	kaikki_enwiktionary
+"m-in"	"noun"	2	"dBzGBmm0"	"samum"	kaikki_enwiktionary
+"-"	"adv"	2	"dFn7oL57"	"w prawo"	kaikki_enwiktionary
+"-"	"adv"	2	"haNvIiiB"	"w lewo"	kaikki_enwiktionary
+"f"	"noun"	2	"ufiFFhmE"	"zarada"	kaikki_enwiktionary
+"-"	"adv"	5	"xRg1XFv3"	"rychło w czas"	kaikki_enwiktionary
+"-"	"adv"	5	"yPWDZwN0"	"prędzej czy później"	kaikki_enwiktionary
+"pl"	"prefix"	1	"5N614SNj"	"glotto-"	kaikki_enwiktionary
+"pl"	"particle"	5	"hpitjQfu"	"na pewno"	kaikki_enwiktionary
+"pl"	"prefix"	1	"Fvwylu73"	"moto-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"ssMZbkJg"	"ornito-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"rC-2KG3l"	"oro-"	kaikki_enwiktionary
+"pl"	"phrase"	5	"oiCrA4E8"	"miłego dnia"	kaikki_enwiktionary
+"pl"	"prefix"	1	"j2twQN8s"	"steno-"	kaikki_enwiktionary
+"m-anml"	"noun"	2	"FLyxl5iO"	"jelonek rogacz"	kaikki_enwiktionary
+"pl"	"prefix"	1	"wb2GGpbb"	"kardio-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"E-KMv6uP"	"homeo-"	kaikki_enwiktionary
+"pl"	"num"	7	"vb0mqVPE"	"multum"	kaikki_enwiktionary
+"-"	"adv"	5	"ext2Puj2"	"gdzie indziej"	kaikki_enwiktionary
+"-"	"adv"	5	"cfE3NrX3"	"na pamięć"	kaikki_enwiktionary
+"-"	"adv"	2	"SU-lqNJk"	"wzdłuż"	kaikki_enwiktionary
+"m-in"	"noun"	9	"0GL4FKig"	"preces"	kaikki_enwiktionary
+"-"	"adv"	2	"m~xjvaOf"	"na zewnątrz"	kaikki_enwiktionary
+"m-in"	"noun"	2	"z89yG6Zh"	"fuk"	kaikki_enwiktionary
+"pl"	"phrase"	16	"6P5NZRay"	"co słychać"	kaikki_enwiktionary
+"pl"	"particle"	16	"m5UiZ731"	"po prostu"	kaikki_enwiktionary
+"-"	"adv"	2	"HZeDejWH"	"drugie"	kaikki_enwiktionary
+"m-in"	"noun"	4	"1B9bSXfu"	"fejs"	kaikki_enwiktionary
+"pl"	"conj"	5	"a1o97QFq"	"od czasu kiedy"	kaikki_enwiktionary
+"f"	"noun"	2	"0Xksq2Pb"	"kamfora"	kaikki_enwiktionary
+"n"	"noun"	2	"WId0sjvv"	"stegno"	kaikki_enwiktionary
+"m-in"	"noun"	2	"1xXBOajT"	"duń."	kaikki_enwiktionary
+"pl"	"prefix"	1	"nNaO26dU"	"staro-"	kaikki_enwiktionary
+"m-in"	"noun"	2	"0JVLhmb0"	"dystans do siebie"	kaikki_enwiktionary
+"m-in"	"noun"	2	"TMIZweDL"	"fakt dokonany"	kaikki_enwiktionary
+"pl"	"intj"	17	"qA68S0V3"	"japa"	kaikki_enwiktionary
+"m-in"	"noun"	2	"qgVmQemG"	"tokoferol"	kaikki_enwiktionary
+"m-in"	"noun"	18	"OqewdCe4"	"mimeograf"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i tyle"	kaikki_enwiktionary
+"m-in"	"noun"	5	"LGuSs81K"	"obóz koncentracyjny"	kaikki_enwiktionary
+"f"	"noun"	2	"jghc5DrH"	"rypa"	kaikki_enwiktionary
+"m-in"	"noun"	19	"QhCarr3l"	"spiseg"	kaikki_enwiktionary
+"f"	"noun"	20	"oCzTK7mE"	"sobota pracująca"	kaikki_enwiktionary
+"pl"	"phrase"	5	"kY265LgB"	"tu jest pies pogrzebany"	kaikki_enwiktionary
+"-"	"adv"	21	"JlUExqPK"	"pod rząd"	kaikki_enwiktionary
+"m-in"	"noun"	2	"I1wyDXPN"	"most wiszący"	kaikki_enwiktionary
+"-"	"adv"	2	"f~ednDTZ"	"dołu"	kaikki_enwiktionary
+"pl"	"prefix"	1	"oviqcDbl"	"ko-"	kaikki_enwiktionary
+"-"	"adv"	5	"7l9j~xZU"	"po grób"	kaikki_enwiktionary
+"-"	"adv"	22	"hA8CY0hs"	"raz na ruski rok"	kaikki_enwiktionary
+"m-pr"	"name"	2	"v2O7m9sM"	"Zbyszko"	kaikki_enwiktionary
+"pl"	"intj"	8	"pqJynL9r"	"dzięks"	kaikki_enwiktionary
+"m-pr"	"name"	2	"h8YdwBAs"	"Radosław"	kaikki_enwiktionary
+"pl"	"intj"	23	"uoCqKc2S"	"baś"	kaikki_enwiktionary
+"pl"	"suffix"	24	"Hc6GZUnE"	"-c"	kaikki_enwiktionary
+"pl"	"prefix"	1	"V8YK7hMK"	"melo-"	kaikki_enwiktionary
+"m-in"	"noun"	2	"4E9vhZf8"	"mikrofilm"	kaikki_enwiktionary
+"pl"	"proverb"	5	"wBJzbQuJ"	"chcieć to móc"	kaikki_enwiktionary
+"m-in"	"name"	2	"fRCz6m2S"	"Eurodeterrent"	kaikki_enwiktionary
+"-"	"adv"	5	"XiVcFNwv"	"w zamian"	kaikki_enwiktionary
+"-"	"adv"	25	"d9jV87yi"	"na zawżdy"	kaikki_enwiktionary
+"f"	"name"	2	"mkHcm3Uq"	"Anglja"	kaikki_enwiktionary
+"pl"	"proverb"	5	"9Go7teg-"	"oko za oko, ząb za ząb"	kaikki_enwiktionary
+"pl"	"intj"	26	"7xdGvVxg"	"spierdalaj"	kaikki_enwiktionary
+"f"	"name"	2	"MvIuPk7H"	"Pietrucha"	kaikki_enwiktionary
+"m-pr"	"name"	27	"h8YdwBAs"	"Jawor"	kaikki_enwiktionary
+"m-pr"	"name"	2	"IRlLAcDj"	"Sowala"	kaikki_enwiktionary
+"m-pr"	"name"	2	"IRlLAcDj"	"Sowała"	kaikki_enwiktionary
+"m-pr"	"name"	2	"IRlLAcDj"	"Niechciała"	kaikki_enwiktionary
+"m-in"	"noun"	2	"q7Xm0nHA"	"pyk"	kaikki_enwiktionary
+"m-pr"	"name"	2	"v2O7m9sM"	"Burdzy"	kaikki_enwiktionary
+"pl"	"proverb"	5	"AvFarLmP"	"jaki ojciec, taki syn"	kaikki_enwiktionary
+"-"	"adv"	2	"aVdXoybZ"	"na dół"	kaikki_enwiktionary
+"-"	"adv"	2	"ADspKzuw"	"odrobinę"	kaikki_enwiktionary
+"-"	"adv"	3	"74EUrjsl"	"siłą"	kaikki_enwiktionary
+"pl"	"pron"	3	"nkyYvSfc"	"kupę"	kaikki_enwiktionary
+"-"	"adv"	2	"fYAHkr51"	"miejscami"	kaikki_enwiktionary
+"-"	"adv"	2	"wHsvzvBH"	"biegiem"	kaikki_enwiktionary
+"-"	"adv"	3	"74EUrjsl"	"przemocą"	kaikki_enwiktionary
+"m-pr"	"name"	2	"v2O7m9sM"	"Burczy"	kaikki_enwiktionary
+"-"	"adv"	2	"mr4PzjZb"	"troszkę"	kaikki_enwiktionary
+"pl"	"phrase"	5	"euCk-e2A"	"Polak nie wielbłąd, pić musi"	kaikki_enwiktionary
+"pl"	"intj"	28	"4OG8baoi"	"jasne, jasne"	kaikki_enwiktionary
+"f"	"noun"	2	"bEPRBlxr"	"jada"	kaikki_enwiktionary
+"pl"	"phrase"	5	"M6qmtOIa"	"gdzie dwóch Polaków, tam trzy opinie"	kaikki_enwiktionary
+"pl"	"phrase"	5	"Vd3SyrPJ"	"gdzie dwóch Polaków, tam trzy partie"	kaikki_enwiktionary
+"pl"	"phrase"	5	"dElhYR9o"	"gdzie dwóch Polaków, tam trzy poglądy"	kaikki_enwiktionary
+"pl"	"phrase"	5	"Q3vIzk--"	"gdzie dwóch Polaków, tam trzy punkty widzenia"	kaikki_enwiktionary
+"m-in"	"noun"	2	"mn0AmbgY"	"silnik turbośmigłowy"	kaikki_enwiktionary
+"m-in"	"noun"	2	"qkfPvoyR"	"kąt natarcia"	kaikki_enwiktionary
+"m-pr"	"name"	2	"IRlLAcDj"	"Moczadło"	kaikki_enwiktionary
+"n"	"noun"	2	"1KgR7pnm"	"nieznane"	kaikki_enwiktionary
+"m-pr"	"name"	2	"v2O7m9sM"	"Choruży"	kaikki_enwiktionary
+"-"	"adv"	2	"sVOfR4Qt"	"skosem"	kaikki_enwiktionary
+"m-pr"	"name"	2	"JBWN6yHe"	"Ihnatowicz"	kaikki_enwiktionary
+"pl"	"intj"	26	"g68SC2DT"	"jebudu"	kaikki_enwiktionary
+"m-in"	"noun"	2	"AsMmfJC4"	"uzal"	kaikki_enwiktionary
+"pl"	"prefix"	1	"KIOmB7Bk"	"giganto-"	kaikki_enwiktionary
+"m-anml-p"	"noun"	29	"m4tkrxVx"	"ziarnojady"	kaikki_enwiktionary
+"pl"	"intj"	30	"zgYJL7lI"	"serwus"	kaikki_enwiktionary
+"f"	"name"	2	"yitEyztR"	"Pobiegło"	kaikki_enwiktionary
+"f"	"name"	2	"yitEyztR"	"Obiegło"	kaikki_enwiktionary
+"m-anml"	"noun"	2	"R314NPFU"	"zbij"	kaikki_enwiktionary
+"-"	"adv"	2	"dV4q~zq9"	"pędem"	kaikki_enwiktionary
+"pl"	"prefix"	1	"4zJDMaGo"	"krio-"	kaikki_enwiktionary
+"pl"	"proverb"	5	"GL01A0MG"	"czas to pieniądz"	kaikki_enwiktionary
+"-"	"adv"	2	"FMjWxZku"	"górką"	kaikki_enwiktionary
+"pl"	"intj"	3	"dbNtRsO4"	"ujdzie"	kaikki_enwiktionary
+"-"	"adv"	2	"bOU8lBap"	"kez"	kaikki_enwiktionary
+"-"	"adv"	2	"OQf2DkTZ"	"rzędem"	kaikki_enwiktionary
+"-"	"adv"	2	"OQf2DkTZ"	"rzędami"	kaikki_enwiktionary
+"pl"	"pron"	14	"2HkcVGzC"	"na chuj"	kaikki_enwiktionary
+"pl"	"prefix"	1	"b5Htxfvz"	"mano-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"g2ZhjCD4"	"sfigmo-"	kaikki_enwiktionary
+"-"	"adv"	2	"0BXfG9N7"	"głosem"	kaikki_enwiktionary
+"m-in"	"noun"	2	"bdh3HYpE"	"orwellizm"	kaikki_enwiktionary
+"pl"	"prefix"	1	"PZINL7Jd"	"krypto-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"q~-FT3Sa"	"amfi-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"cLi2chRq"	"mielo-"	kaikki_enwiktionary
+"f"	"noun"	2	"KHMLTBJN"	"klipa"	kaikki_enwiktionary
+"-"	"adv"	2	"hQNISlrl"	"pokrótce"	kaikki_enwiktionary
+"pl"	"det"	3	"vb0mqVPE"	"masę"	kaikki_enwiktionary
+"pl"	"prefix"	1	"uamS3cSH"	"wice-"	kaikki_enwiktionary
+"pl"	"intj"	14	"HCGqm8vR"	"kurwa mać"	kaikki_enwiktionary
+"-"	"adv"	3	"gD-H0xiN"	"ukradkiem"	kaikki_enwiktionary
+"-"	"adv"	2	"5jxEX1BM"	"chyłkiem"	kaikki_enwiktionary
+"-"	"adv"	2	"mr4PzjZb"	"troszeczkę"	kaikki_enwiktionary
+"-"	"adv"	2	"mr4PzjZb"	"troszeńkę"	kaikki_enwiktionary
+"-"	"adv"	5	"Uw0APWrA"	"ani trochę"	kaikki_enwiktionary
+"-"	"adv"	5	"SKZfm9pl"	"dopiero co"	kaikki_enwiktionary
+"pl"	"particle"	16	"5hRjoFdN"	"na bank"	kaikki_enwiktionary
+"pl"	"particle"	5	"8sSWJkKN"	"na ogół"	kaikki_enwiktionary
+"-"	"adv"	2	"haNvIiiB"	"na lewo"	kaikki_enwiktionary
+"-"	"adv"	2	"dFn7oL57"	"na prawo"	kaikki_enwiktionary
+"-"	"adv"	16	"PgrFupNV"	"nie tak"	kaikki_enwiktionary
+"-"	"adv"	5	"Uw0APWrA"	"nic a nic"	kaikki_enwiktionary
+"-"	"adv"	5	"xqgbqPKR"	"wzdłuż i wszerz"	kaikki_enwiktionary
+"-"	"adv"	5	"V2IUD4Af"	"cały czas"	kaikki_enwiktionary
+"pl"	"intj"	31	"5LV~Wdto"	"ęsi"	kaikki_enwiktionary
+"-"	"adv"	5	"i-wfpBXp"	"za darmo"	kaikki_enwiktionary
+"pl"	"particle"	5	"0NesWDUo"	"na dodatek"	kaikki_enwiktionary
+"pl"	"particle"	5	"5OlqLzYd"	"szczególnie że"	kaikki_enwiktionary
+"pl"	"particle"	5	"5OlqLzYd"	"zwłaszcza że"	kaikki_enwiktionary
+"-"	"adv"	5	"M9XyY9-p"	"na próżno"	kaikki_enwiktionary
+"-"	"adv"	5	"M9XyY9-p"	"na darmo"	kaikki_enwiktionary
+"pl"	"prep"	5	"6xvD0iN-"	"w sprawie"	kaikki_enwiktionary
+"pl"	"prep"	5	"2rSiW9A3"	"z powodu"	kaikki_enwiktionary
+"pl"	"prep"	32	"zqp1IJJa"	"odnośnie do"	kaikki_enwiktionary
+"pl"	"prep"	5	"ATIknYTb"	"na podobieństwo"	kaikki_enwiktionary
+"pl"	"conj"	5	"CtQv5CyF"	"mimo to"	kaikki_enwiktionary
+"-"	"adv"	5	"r1vO3Z5O"	"o włos"	kaikki_enwiktionary
+"-"	"adv"	5	"bIyQnf-g"	"o mały włos"	kaikki_enwiktionary
+"-"	"adv"	5	"6QBn9aIl"	"tył na przód"	kaikki_enwiktionary
+"pl"	"prep"	5	"-l5wHoga"	"na mocy"	kaikki_enwiktionary
+"-"	"adv"	5	"1gZ0KOfI"	"na wszelki wypadek"	kaikki_enwiktionary
+"pl"	"prep"	5	"JMMwIN2F"	"wraz z"	kaikki_enwiktionary
+"-"	"adv"	5	"fvuDqbOz"	"słowo w słowo"	kaikki_enwiktionary
+"-"	"adv"	5	"XERel1uo"	"na ukos"	kaikki_enwiktionary
+"-"	"adv"	5	"nKRtaBmU"	"na skos"	kaikki_enwiktionary
+"-"	"adv"	5	"td2~SrKE"	"na bok"	kaikki_enwiktionary
+"pl"	"prep"	16	"auqG4rPZ"	"o włos od"	kaikki_enwiktionary
+"pl"	"prep"	5	"JMMwIN2F"	"przy udziale"	kaikki_enwiktionary
+"pl"	"prep"	5	"-Jb~pHvg"	"ze strony"	kaikki_enwiktionary
+"pl"	"prep"	5	"CULLYIj7"	"za sprawą"	kaikki_enwiktionary
+"-"	"adv"	5	"UL~Hn2b9"	"na niby"	kaikki_enwiktionary
+"impf"	"verb"	33	"7ld7eSFK"	"chytać"	kaikki_enwiktionary
+"-"	"adv"	5	"tgUE2~W4"	"na szczęście"	kaikki_enwiktionary
+"-"	"adv"	2	"FKcPT9Rv"	"półgębkiem"	kaikki_enwiktionary
+"-"	"adv"	16	"EVY2sN0A"	"na fest"	kaikki_enwiktionary
+"pl"	"particle"	5	"h7623GUN"	"na serio"	kaikki_enwiktionary
+"pl"	"particle"	5	"h7623GUN"	"na poważnie"	kaikki_enwiktionary
+"pl"	"particle"	5	"hOs2qG1X"	"co prawda"	kaikki_enwiktionary
+"impf"	"verb"	13	"ulBZesfW"	"mieć na myśli"	kaikki_enwiktionary
+"-"	"adv"	5	"paYRUmOv"	"w tył"	kaikki_enwiktionary
+"pl"	"intj"	3	"fRJ1CkFJ"	"szlus"	kaikki_enwiktionary
+"-"	"adv"	34	"sYc9f1NS"	"póki co"	kaikki_enwiktionary
+"-"	"adv"	2	"eh50LtzS"	"naprędce"	kaikki_enwiktionary
+"-"	"adv"	2	"th3-h-p7"	"momentami"	kaikki_enwiktionary
+"-"	"adv"	2	"th3-h-p7"	"chwilami"	kaikki_enwiktionary
+"-"	"adv"	2	"MDMwy8pP"	"cacy"	kaikki_enwiktionary
+"pl"	"conj"	5	"lZvkLzhe"	"gdy tylko"	kaikki_enwiktionary
+"pl"	"conj"	5	"lZvkLzhe"	"kiedy tylko"	kaikki_enwiktionary
+"pl"	"prep"	5	"JMMwIN2F"	"razem z"	kaikki_enwiktionary
+"pl"	"prep"	5	"JMMwIN2F"	"łącznie z"	kaikki_enwiktionary
+"pl"	"particle"	5	"UNwsNjLX"	"tak naprawdę"	kaikki_enwiktionary
+"pl"	"particle"	5	"lp58IAE8"	"równie dobrze"	kaikki_enwiktionary
+"pl"	"particle"	5	"ZiUmxRfc"	"i tak"	kaikki_enwiktionary
+"pl"	"particle"	5	"GvT-STfC"	"mimo wszystko"	kaikki_enwiktionary
+"pl"	"particle"	5	"VP4ijZVW"	"co więcej"	kaikki_enwiktionary
+"pl"	"phrase"	5	"a4FVjjp9"	"jakim cudem"	kaikki_enwiktionary
+"-"	"adv"	5	"AjzUED6b"	"kiedy indziej"	kaikki_enwiktionary
+"-"	"adv"	5	"6bcMMMDR"	"do woli"	kaikki_enwiktionary
+"-"	"adv"	5	"5SqttgG3"	"w lot"	kaikki_enwiktionary
+"-"	"adv"	5	"S8xONqe2"	"na opak"	kaikki_enwiktionary
+"pl"	"particle"	5	"0tQr2pJ9"	"nie żeby"	kaikki_enwiktionary
+"pl"	"particle"	5	"SMTZ-5K7"	"z całym szacunkiem"	kaikki_enwiktionary
+"-"	"adv"	5	"I~64~y43"	"wręcz przeciwnie"	kaikki_enwiktionary
+"-"	"adv"	5	"1DR8Ur2m"	"po dziś dzień"	kaikki_enwiktionary
+"-"	"adv"	35	"nkIyLjT5"	"w sobie"	kaikki_enwiktionary
+"-"	"adv"	5	"3a6J-aZ0"	"od teraz"	kaikki_enwiktionary
+"-"	"adv"	5	"MrC2rSxH"	"na odwrót"	kaikki_enwiktionary
+"-"	"adv"	5	"tCGqTngV"	"na pusty żołądek"	kaikki_enwiktionary
+"-"	"adv"	5	"ssxATHBd"	"tu i tam"	kaikki_enwiktionary
+"-"	"adv"	16	"xlBeO6ty"	"na zaś"	kaikki_enwiktionary
+"-"	"adv"	5	"xlBeO6ty"	"na zapas"	kaikki_enwiktionary
+"-"	"adv"	5	"xlBeO6ty"	"na później"	kaikki_enwiktionary
+"-"	"adv"	5	"xlBeO6ty"	"na potem"	kaikki_enwiktionary
+"-"	"adv"	16	"cpWUTIN2"	"na golasa"	kaikki_enwiktionary
+"impf"	"verb"	13	"F40jgEnq"	"mieć znaczenie"	kaikki_enwiktionary
+"-"	"adv"	5	"C9~yRDGd"	"o wiele"	kaikki_enwiktionary
+"pl"	"particle"	36	"DU~JtzHE"	"poniekąd"	kaikki_enwiktionary
+"pl"	"prep"	5	"Liejr6J6"	"na widok"	kaikki_enwiktionary
+"-"	"adv"	16	"75lbFUp0"	"mieć w plecy"	kaikki_enwiktionary
+"impf"	"verb"	13	"VM8wzT8m"	"mieć miejsce"	kaikki_enwiktionary
+"pl"	"conj"	35	"EazoSTFi"	"jako że"	kaikki_enwiktionary
+"pl"	"conj"	37	"t9dQ1coh"	"tyle że"	kaikki_enwiktionary
+"-"	"adv"	5	"Y-aTwBXN"	"od zawsze"	kaikki_enwiktionary
+"-"	"adv"	5	"pAMywKSu"	"w żaden sposób"	kaikki_enwiktionary
+"-"	"adv"	5	"7LsNL-NI"	"na raz"	kaikki_enwiktionary
+"-"	"adv"	5	"ZtKx0tXX"	"łeb w łeb"	kaikki_enwiktionary
+"-"	"adv"	5	"f7cxiseu"	"w przeddzień"	kaikki_enwiktionary
+"pl"	"prefix"	1	"DN4uwot5"	"wś-"	kaikki_enwiktionary
+"-"	"adv"	16	"GJu-Ngoy"	"na cacy"	kaikki_enwiktionary
+"pl"	"conj"	5	"pRGu7rih"	"dlatego że"	kaikki_enwiktionary
+"pl"	"prep"	5	"Gxk84FbS"	"w głąb"	kaikki_enwiktionary
+"-"	"adv"	5	"fYAHkr51"	"tu i ówdzie"	kaikki_enwiktionary
+"-"	"adv"	16	"fYAHkr51"	"to tu, to tam"	kaikki_enwiktionary
+"-"	"adv"	7	"PtJgk6DP"	"ówdzie"	kaikki_enwiktionary
+"-"	"adv"	16	"fYAHkr51"	"tędy i owędy"	kaikki_enwiktionary
+"-"	"adv"	5	"V2IUD4Af"	"przez cały czas"	kaikki_enwiktionary
+"impf"	"verb"	13	"AVdU5Ftd"	"dzielić włos na czworo"	kaikki_enwiktionary
+"-"	"adv"	5	"RVFGS6qH"	"nad wyraz"	kaikki_enwiktionary
+"-"	"adv"	5	"wDyjRb~K"	"za bezcen"	kaikki_enwiktionary
+"-"	"adv"	5	"wDyjRb~K"	"za półdarmo"	kaikki_enwiktionary
+"pl"	"phrase"	5	"Df8-iBm~"	"na miejsca, gotowi, start"	kaikki_enwiktionary
+"pl"	"phrase"	5	"Df8-iBm~"	"do biegu, gotowi, start"	kaikki_enwiktionary
+"-"	"adv"	5	"0g9YdRdB"	"dzień w dzień"	kaikki_enwiktionary
+"-"	"adv"	5	"xnZqfQiL"	"w biały dzień"	kaikki_enwiktionary
+"pl"	"intj"	38	"szeUiZeO"	"na pohybel"	kaikki_enwiktionary
+"pl"	"particle"	5	"5OlqLzYd"	"co dopiero"	kaikki_enwiktionary
+"pl"	"particle"	16	"hoMkXBIw"	"chcąc nie chcąc"	kaikki_enwiktionary
+"pl"	"intj"	39	"bKtKsxHN"	"morda w kubeł"	kaikki_enwiktionary
+"pl"	"intj"	5	"8kVqJZYQ"	"a nuż"	kaikki_enwiktionary
+"-"	"adv"	5	"m9VPrjBd"	"co prędzej"	kaikki_enwiktionary
+"impf"	"verb"	40	"NHwykpYC"	"mudzić"	kaikki_enwiktionary
+"impf"	"verb"	41	"yGMllMiS"	"mieć potąd"	kaikki_enwiktionary
+"pl"	"particle"	5	"m50D8h27"	"dość powiedzieć"	kaikki_enwiktionary
+"f"	"noun"	2	"F7TSnMXC"	"ziem"	kaikki_enwiktionary
+"impf"	"verb"	13	"xeXk9h4g"	"bić na alarm"	kaikki_enwiktionary
+"pl"	"particle"	41	"VKtIeCs5"	"albo co"	kaikki_enwiktionary
+"pl"	"particle"	41	"VKtIeCs5"	"czy co"	kaikki_enwiktionary
+"pl"	"particle"	41	"VKtIeCs5"	"czy jak"	kaikki_enwiktionary
+"pl"	"intj"	3	"00b0xCox"	"mniam"	kaikki_enwiktionary
+"pl"	"prefix"	1	"7Wdhz9h9"	"kseno-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"nvPvC82K"	"oksy-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"lpMc~rBU"	"kortyko-"	kaikki_enwiktionary
+"impf"	"verb"	33	"6kfL66Wg"	"legitymować"	kaikki_enwiktionary
+"pl"	"prefix"	1	"HBwU2ESf"	"izo-"	kaikki_enwiktionary
+"-"	"adv"	5	"IBiiAULo"	"na wspak"	kaikki_enwiktionary
+"pl"	"prefix"	1	"pbcn6r2g"	"galakto-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"SE8Q6m0n"	"gineko-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"domv-Afl"	"gliko-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"rQKa-GLL"	"gloso-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"BwLIPz3x"	"granulo-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"nrDOmk-f"	"higro-"	kaikki_enwiktionary
+"pl"	"prefix"	1	"wg-BkhnE"	"hipso-"	kaikki_enwiktionary
+"impf"	"verb"	13	"H9L95yxt"	"ostrzyć sobie apetyt"	kaikki_enwiktionary
+"-"	"adv"	42	"BOPVpGxW"	"apiać"	kaikki_enwiktionary
+"-"	"adv"	5	"5xSg1DOT"	"o mało"	kaikki_enwiktionary
+"pl"	"prefix"	1	"3J8wdeWA"	"sklero-"	kaikki_enwiktionary
+"-"	"adv"	16	"z2h7d5rP"	"lada dzień"	kaikki_enwiktionary
+"pl"	"intj"	43	"enfexszq"	"iksde"	kaikki_enwiktionary
+"-"	"adv"	16	"kMMy9N8c"	"na abarot"	kaikki_enwiktionary
+"-"	"adv"	5	"nZjC28on"	"dzień i noc"	kaikki_enwiktionary
+"-"	"adv"	5	"KzGLhRkU"	"na baczność"	kaikki_enwiktionary
+"impf"	"verb"	13	"n6a-kUtr"	"trzymać straż"	kaikki_enwiktionary
+"pl"	"intj"	5	"KWnuU6Ix"	"strach się bać"	kaikki_enwiktionary
+"m-in"	"noun"	5	"-aJzZmNy"	"ubogi krewny"	kaikki_enwiktionary
+"pl"	"intj"	16	"bZdmHn-7"	"nie czyjś interes"	kaikki_enwiktionary
+"impf"	"verb"	13	"hvjEM8Pl"	"szukać igły w stogu siana"	kaikki_enwiktionary
+"-"	"adv"	16	"0w16lMlC"	"na zeszyt"	kaikki_enwiktionary
+"-"	"adv"	5	"1CqR5cyq"	"na kredyt"	kaikki_enwiktionary
+"-"	"adv"	44	"BYUiq7x0"	"nawet, nawet"	kaikki_enwiktionary
+"impf"	"verb"	45	"CIps8ReK"	"mieć zryty beret"	kaikki_enwiktionary
+"pl"	"prep"	5	"2WolpXY-"	"niezależnie od"	kaikki_enwiktionary
+"pl"	"prep"	5	"IL8YfpQ7"	"zależnie od"	kaikki_enwiktionary
+"-"	"adv"	5	"B-dmPGM5"	"na umór"	kaikki_enwiktionary
+"-"	"adv"	5	"B-dmPGM5"	"na zabój"	kaikki_enwiktionary
+"pl"	"conj"	46	"LMPiikls"	"póty"	kaikki_enwiktionary
+"impf"	"verb"	13	"8CQwDtXo"	"bić brawo"	kaikki_enwiktionary
+"-"	"adv"	47	"6d~krarA"	"oścież"	kaikki_enwiktionary
+"m-in"	"noun"	2	"T4eWvvTe"	"samolot turbośmigłowy"	kaikki_enwiktionary
+"pl"	"proverb"	5	"81ZxQdgV"	"Pan Bóg nierychliwy, ale sprawiedliwy"	kaikki_enwiktionary
+"pl"	"proverb"	5	"HkHMYENu"	"gość w dom, Bóg w dom"	kaikki_enwiktionary
+"-"	"adv"	5	"d5DNVnBf"	"raz na jakiś czas"	kaikki_enwiktionary
+"-"	"adv"	5	"7kk~oQ55"	"na całość"	kaikki_enwiktionary
+"f"	"name"	2	"-xXq7ngY"	"Genia"	kaikki_enwiktionary
+"pl"	"phrase"	26	"3uHyYEVP"	"jak nie urok, to sraczka"	kaikki_enwiktionary
+"-"	"adv"	5	"0nElmWy6"	"w przód"	kaikki_enwiktionary
+"-"	"adv"	5	"paYRUmOv"	"za siebie"	kaikki_enwiktionary
+"pl"	"conj"	5	"Y5nmjQzw"	"na tyle"	kaikki_enwiktionary
+"pl"	"intj"	5	"GnGJWzJ1"	"a sio"	kaikki_enwiktionary
+"pl"	"particle"	16	"dUybe8M1"	"tak czy siak"	kaikki_enwiktionary
+"pl"	"particle"	16	"dUybe8M1"	"tak czy owak"	kaikki_enwiktionary
+"pl"	"particle"	5	"dUybe8M1"	"tak czy tak"	kaikki_enwiktionary
+"pl"	"conj"	48	"APJ6Akkf"	"aboć"	kaikki_enwiktionary
+"pl"	"particle"	15	"m0bPx4-j"	"aliż"	kaikki_enwiktionary
+"-"	"adv"	49	"NEfORNsK"	"alternatą"	kaikki_enwiktionary
+"pl"	"intj"	14	"7xdGvVxg"	"idź w chuj"	kaikki_enwiktionary
+"pl"	"prep"	35	"o8fBoyFF"	"na poczet"	kaikki_enwiktionary
+"-"	"adv"	5	"6XVHR51z"	"raz a dobrze"	kaikki_enwiktionary
+"-"	"adv"	3	"tRLqacoB"	"szast-prast"	kaikki_enwiktionary
+"-"	"adv"	50	"C85dTPKe"	"byle zbyć"	kaikki_enwiktionary
+"impf"	"verb"	45	"o-iy5n~5"	"drzeć koty"	kaikki_enwiktionary
+"impf"	"verb"	41	"wrqAV6rh"	"trzymać za słowo"	kaikki_enwiktionary
+"-"	"adv"	2	"svSsV8pc"	"adjabatycznie"	kaikki_enwiktionary
+"-"	"adv"	5	"iCFX3aH3"	"pół na pół"	kaikki_enwiktionary
+"impf"	"verb"	13	"AsoM4P6M"	"lać miód na serce"	kaikki_enwiktionary
+"pl"	"particle"	5	"sKrbWD9W"	"a więc"	kaikki_enwiktionary
+"pl"	"intj"	3	"w9Y2Bcwj"	"jeny"	kaikki_enwiktionary
+"-"	"adv"	2	"niiA3-lR"	"pod koniec"	kaikki_enwiktionary
+"-"	"adv"	5	"P3B9pYxA"	"nad życie"	kaikki_enwiktionary
+"pl"	"particle"	35	"jsAtf3LE"	"plus minus"	kaikki_enwiktionary
+"pl"	"phrase"	5	"D77qnYC-"	"lepiej nie mówić"	kaikki_enwiktionary
+"impf"	"verb"	13	"G9spXPDz"	"mówić sam za siebie"	kaikki_enwiktionary
+"impf"	"verb"	41	"ClNaSawy"	"chcieć przez to powiedzieć"	kaikki_enwiktionary
+"impf"	"verb"	41	"mOm8sSgX"	"nie chcieć znać"	kaikki_enwiktionary
+"pl"	"intj"	51	"3uz-ydHM"	"cześć pracy"	kaikki_enwiktionary
+"-"	"adv"	5	"fl-sxWBY"	"co jakiś czas"	kaikki_enwiktionary
+"-"	"adv"	5	"kfBKatdn"	"jak na zamówienie"	kaikki_enwiktionary
+"-"	"adv"	2	"evj9koN6"	"na pół"	kaikki_enwiktionary
+"-"	"adv"	5	"uZ2FREJE"	"na cały regulator"	kaikki_enwiktionary
+"m-in"	"noun"	2	"Vna6wSMf"	"wynos"	kaikki_enwiktionary
+"-"	"adv"	16	"dYbvysun"	"na ful"	kaikki_enwiktionary
+"-"	"adv"	5	"W-uoQgPk"	"na całej linii"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i basta"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i cześć"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i już"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i koniec"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i koniec kropka"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i kropka"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i kwita"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"i szlus"	kaikki_enwiktionary
+"pl"	"particle"	16	"Y79rc041"	"koniec i kropka"	kaikki_enwiktionary
+"pl"	"intj"	5	"8carM7GF"	"nie można powiedzieć"	kaikki_enwiktionary
+"pl"	"particle"	5	"d7goAKWe"	"mało powiedzieć"	kaikki_enwiktionary
+"impf"	"verb"	13	"~cVvdhVG"	"nie odpowiadać za siebie"	kaikki_enwiktionary
+"impf"	"verb"	13	"~cVvdhVG"	"nie ręczyć za siebie"	kaikki_enwiktionary
+"-"	"adv"	5	"Kx0XAVop"	"tuż, tuż"	kaikki_enwiktionary
+"impf"	"verb"	13	"IFTBJaeo"	"śmiać się w kułak"	kaikki_enwiktionary
+"pf"	"verb"	41	"eRSjBagH"	"policzyć na palcach jednej ręki"	kaikki_enwiktionary
+"-"	"adv"	5	"6XVHR51z"	"raz a porządnie"	kaikki_enwiktionary
+"impf"	"verb"	13	"hlPSKpRu"	"prowadzić życie"	kaikki_enwiktionary
+"-"	"adv"	5	"wgwiBVqw"	"co chwila"	kaikki_enwiktionary
+"pl"	"particle"	16	"-RLLPXUG"	"bo nie"	kaikki_enwiktionary
+"impf"	"verb"	41	"OxS4R1rF"	"brać na dywanik"	kaikki_enwiktionary
+"-"	"adv"	35	"yqTUkjdR"	"po raz wtóry"	kaikki_enwiktionary
+"-"	"adv"	5	"TDsLkVqM"	"raz i drugi"	kaikki_enwiktionary
+"impf"	"verb"	13	"FVAYymaY"	"mierzyć wysoko"	kaikki_enwiktionary
+"impf"	"verb"	13	"UBe~jwLy"	"chodzić od drzwi do drzwi"	kaikki_enwiktionary
+"pl"	"particle"	52	"qCQL4ENP"	"wżdy"	kaikki_enwiktionary
+"m-in"	"noun"	5	"E7yo3uvt"	"okrągły stół"	kaikki_enwiktionary
+"pl"	"particle"	3	"Ud9xWb31"	"no chyba"	kaikki_enwiktionary
+"f"	"noun"	2	"IciPYfiP"	"toćka"	kaikki_enwiktionary
+"pl"	"intj"	5	"poX~Lfg5"	"żyć nie umierać"	kaikki_enwiktionary
+"pl"	"prep"	5	"FRILsbEM"	"pod dyktando"	kaikki_enwiktionary
+"pl"	"particle"	8	"2MMjaEL7"	"kapiszi"	kaikki_enwiktionary
+"-"	"adv"	5	"z1fwla8r"	"jak na lekarstwo"	kaikki_enwiktionary
+"-"	"adv"	5	"jMthHfnt"	"na zdrowy rozum"	kaikki_enwiktionary
+"pl"	"prep"	5	"JrOjNWJ2"	"na korzyść"	kaikki_enwiktionary
+"-"	"adv"	35	"Ei7RQm0J"	"wet za wet"	kaikki_enwiktionary
+"pl"	"intj"	53	"iwbUoAwv"	"pies to olał"	kaikki_enwiktionary
+"pl"	"intj"	39	"iwbUoAwv"	"srać na to"	kaikki_enwiktionary
+"pl"	"intj"	26	"7xdGvVxg"	"wypierdalaj"	kaikki_enwiktionary
+"pl"	"particle"	16	"H-95Sncm"	"ot co"	kaikki_enwiktionary
+"-"	"adv"	2	"fWfNIjcW"	"pod słońce"	kaikki_enwiktionary
+"pl"	"conj"	37	"t9dQ1coh"	"tylko że"	kaikki_enwiktionary
+"pl"	"particle"	16	"Rm3dd4ky"	"ale ale"	kaikki_enwiktionary
+"pl"	"particle"	5	"E6uY8rcb"	"nie i nie"	kaikki_enwiktionary
+"pl"	"particle"	5	"4gnFXltW"	"nie to nie"	kaikki_enwiktionary
+"pl"	"particle"	5	"edtvNP6~"	"tak i nie"	kaikki_enwiktionary
+"pl"	"particle"	5	"edtvNP6~"	"i tak, i nie"	kaikki_enwiktionary
+"pl"	"particle"	5	"waBr3ZnM"	"może by"	kaikki_enwiktionary
+"pl"	"particle"	5	"ylnZavZ0"	"nie wiedzieć czemu"	kaikki_enwiktionary
+"impf"	"verb"	45	"mXlHYa20"	"prać brudy"	kaikki_enwiktionary
+"m-in,n"	"noun"	54	"5F-LHByV"	"brud, smród i ubóstwo"	kaikki_enwiktionary
+"-"	"adv"	5	"vtUUc8QF"	"na własność"	kaikki_enwiktionary
+"pl"	"intj"	16	"iwbUoAwv"	"chrzanić to"	kaikki_enwiktionary
+"pl"	"intj"	16	"iwbUoAwv"	"olać to"	kaikki_enwiktionary
+"impf"	"verb"	55	"lm1lSZxN"	"pierdzieć w stołek"	kaikki_enwiktionary
+"pl"	"particle"	56	"u6v9cDiX"	"tylko i wyłącznie"	kaikki_enwiktionary
+"-"	"adv"	5	"U2~-tXhl"	"na przyboś"	kaikki_enwiktionary
+"-"	"adv"	16	"-rlRVz8H"	"omackiem"	kaikki_enwiktionary
+"pl"	"intj"	5	"6kNeM8xc"	"nic dodać, nic ująć"	kaikki_enwiktionary
+"pl"	"pron"	3	"QZOQYfXS"	"na co"	kaikki_enwiktionary
+"impf"	"verb"	45	"fuPR38Jl"	"wisieć i powiewać"	kaikki_enwiktionary
+"n"	"noun"	57	"0ZeU5Bgl"	"coś tam"	kaikki_enwiktionary
+"pl"	"intj"	58	"65uS5pky"	"jprdl"	kaikki_enwiktionary
+"-"	"adv"	2	"x9IB9l8T"	"dęba"	kaikki_enwiktionary
+"f"	"noun"	2	"FvAgsOZA"	"gloka"	kaikki_enwiktionary
+"pl"	"phrase"	16	"6P5NZRay"	"co tam"	kaikki_enwiktionary
+"-"	"adv"	16	"m2VjAu5b"	"teraz zaraz"	kaikki_enwiktionary
+"m-pr"	"name"	2	"IRlLAcDj"	"Wyparło"	kaikki_enwiktionary
+"-"	"adv"	59	"La948Ueu"	"bezlisz"	kaikki_enwiktionary
+"-"	"adv"	5	"UVpSRpfn"	"na pierwszy ogień"	kaikki_enwiktionary
+"-"	"adv"	54	"ny59QhgV"	"na hura"	kaikki_enwiktionary
+"pl"	"intj"	8	"tiGpp~bb"	"siemasz"	kaikki_enwiktionary
+"-"	"adv"	2	"GQ3nQEjG"	"nie wprost"	kaikki_enwiktionary
+"impf"	"verb"	13	"OE8OJ2q9"	"trzymać się za kieszeń"	kaikki_enwiktionary
+"m-pr"	"name"	2	"FWqDQeKD"	"Froncek"	kaikki_enwiktionary
+"m-pr"	"name"	2	"eZdoVOeG"	"Łuka"	kaikki_enwiktionary
+"-"	"adv"	2	"PwaiseHy"	"obrosę"	kaikki_enwiktionary
+"-"	"adv"	2	"4y8qD1-x"	"na ogólak"	kaikki_enwiktionary
+"f"	"name"	2	"tTFI2pSl"	"Połocha"	kaikki_enwiktionary
+"f"	"name"	2	"tTFI2pSl"	"Polonka"	kaikki_enwiktionary
+"m-pr"	"name"	2	"IRlLAcDj"	"Nepomucen"	kaikki_enwiktionary
+"f"	"name"	2	"lPv2sz8e"	"Teocha"	kaikki_enwiktionary
+"f"	"name"	2	"pVU1sogl"	"Uliśka"	kaikki_enwiktionary
+"f"	"name"	2	"JmWMFBsj"	"Wichta"	kaikki_enwiktionary
+"m-in"	"noun"	2	"ZGCjEmUU"	"bałąk"	kaikki_enwiktionary
+"-"	"adv"	2	"xTjhpd1C"	"chylądzią"	kaikki_enwiktionary
+"pf"	"verb"	33	"ZRJPvuwV"	"obświarczyć"	kaikki_enwiktionary
+"f"	"name"	2	"emGchXBf"	"Ruzia"	kaikki_enwiktionary
+"-"	"adv"	2	"tgF-TDd~"	"tu nie bądź"	kaikki_enwiktionary
+"f"	"name"	2	"LtoRAoe4"	"Wychowa"	kaikki_enwiktionary
+"-"	"adv"	2	"FjOIiZ0K"	"żywkiem"	kaikki_enwiktionary
+"m-in"	"noun"	2	"cX1UYAbV"	"anksel"	kaikki_enwiktionary
+"f"	"noun"	2	"C0qEJHAX"	"bólca"	kaikki_enwiktionary
+"pl"	"prep"	5	"JEV538Rz"	"na wypadek"	kaikki_enwiktionary
+"-"	"adv"	60	"VEejpJrh"	"cetno"	kaikki_enwiktionary
+"-"	"adv"	2	"-c084mzL"	"durchem"	kaikki_enwiktionary
+"impf"	"verb"	33	"sRY7rcbm"	"chwiérutać"	kaikki_enwiktionary
+"m-pr"	"name"	2	"h8YdwBAs"	"Mikut"	kaikki_enwiktionary
+"f"	"noun"	2	"XMjyOtKT"	"omóna"	kaikki_enwiktionary
+"f"	"noun"	2	"7uYL7fIt"	"przepusta"	kaikki_enwiktionary
+"f"	"noun"	2	"b546QXCP"	"supernacja"	kaikki_enwiktionary
+"impf"	"verb"	61	"E7jYiQHO"	"sprachać"	kaikki_enwiktionary
+"pf"	"verb"	61	"TQxA58-F"	"kucyć"	kaikki_enwiktionary
+"impf"	"verb"	33	"HNCbmyao"	"bultać"	kaikki_enwiktionary
+"m-in"	"noun"	2	"BpX-BlPS"	"chachmęt"	kaikki_enwiktionary
+"pl"	"prefix"	1	"VUy1BCLk"	"socjo-"	kaikki_enwiktionary
+"m-in"	"noun"	2	"MKgaLMQv"	"memel"	kaikki_enwiktionary
+"impf"	"verb"	33	"UfvufM~j"	"mytłać"	kaikki_enwiktionary
+"f"	"noun"	2	"Ggt~rNCJ"	"pokracz"	kaikki_enwiktionary
+"impf"	"verb"	13	"0q9BSHlP"	"biec jak rajtar"	kaikki_enwiktionary
+"m-in"	"noun"	2	"YCm~uNeB"	"szpel"	kaikki_enwiktionary
+"impf"	"verb"	61	"M~~IyxXN"	"chrochać"	kaikki_enwiktionary
+"m-in"	"noun"	2	"KHmOcH5r"	"cytak"	kaikki_enwiktionary
+"-"	"adv"	2	"MCNPwasL"	"jakkléj"	kaikki_enwiktionary
+"nv-p"	"noun"	62	"OjmZIU9n"	"naprochy"	kaikki_enwiktionary
+"-"	"adv"	2	"mezeWlz-"	"na za rok"	kaikki_enwiktionary
+"-"	"adv"	2	"cil~UAaQ"	"onoraz"	kaikki_enwiktionary
+"-"	"adv"	2	"WdoeJD0t"	"sygit"	kaikki_enwiktionary
+"-"	"adv"	9	"84byHa6X"	"zawdy"	kaikki_enwiktionary
+"f"	"noun"	2	"e-Orly3s"	"zwága"	kaikki_enwiktionary
+"m-in"	"noun"	2	"YSvFQaYT"	"kołowrot"	kaikki_enwiktionary
+"f"	"noun"	63	"ooelfgZI"	"jęka"	kaikki_enwiktionary
+"m-in"	"noun"	10	"3Jzt7Oi3"	"ordnung"	kaikki_enwiktionary
+"m-in"	"noun"	2	"0pRIvZEn"	"orzołek"	kaikki_enwiktionary
+"f"	"noun"	2	"bNPEIU7U"	"paździebia"	kaikki_enwiktionary
+"nv-p"	"noun"	62	"bNPEIU7U"	"podklepy"	kaikki_enwiktionary
+"m-in"	"noun"	10	"~ayWkX3I"	"pośrodek"	kaikki_enwiktionary
+"-"	"adv"	2	"FjOIiZ0K"	"żywką"	kaikki_enwiktionary
+"f"	"noun"	2	"gCt~GGtb"	"dziaka"	kaikki_enwiktionary
+"impf"	"verb"	61	"FI~tzEVo"	"taraszkować"	kaikki_enwiktionary
+"-"	"adv"	2	"caaXK5Fn"	"dzień dnia"	kaikki_enwiktionary
+"f"	"noun"	2	"YDLqpDSm"	"kucbaja"	kaikki_enwiktionary
+"m-pr"	"noun"	2	"Uqwkv3cn"	"gách"	kaikki_enwiktionary
+"-"	"adv"	2	"W-6aoLLh"	"lepiéj"	kaikki_enwiktionary
+"-"	"adv"	2	"LMq1a5WX"	"przodziéj"	kaikki_enwiktionary
+"f"	"noun"	2	"WC4dfmfp"	"zgłęba"	kaikki_enwiktionary
+"-"	"adv"	2	"zKMkzPWu"	"hónem"	kaikki_enwiktionary
+"m-in"	"name"	2	"6UVrWIhP"	"Jędryś"	kaikki_enwiktionary
+"f"	"noun"	2	"ztOM7xUI"	"pobłoga"	kaikki_enwiktionary
+"m-in"	"noun"	2	"J8c0PN~A"	"boszcz"	kaikki_enwiktionary
+"m-in"	"noun"	2	"hw118n12"	"przerąb"	kaikki_enwiktionary
+"m-in"	"noun"	2	"Xop6APhx"	"stoják"	kaikki_enwiktionary
+"m-in"	"noun"	2	"6mRO-N~d"	"dziád"	kaikki_enwiktionary
+"m-in"	"noun"	2	"vB3~S34p"	"gląd"	kaikki_enwiktionary
+"-"	"adv"	2	"yp~Ik6Ar"	"o male"	kaikki_enwiktionary
+"m-in"	"noun"	2	"iYA3KlMl"	"nasád"	kaikki_enwiktionary
+"-"	"adv"	64	"8rItOi-u"	"w cały świat"	kaikki_enwiktionary
+"f"	"noun"	2	"XF-de7NC"	"poskuta"	kaikki_enwiktionary
+"f"	"noun"	2	"SHHuOqFE"	"spława"	kaikki_enwiktionary
+"pf"	"verb"	61	"BvVEK25B"	"pomrzyć"	kaikki_enwiktionary
+"impf"	"verb"	65	"ncLHDqqP"	"mieć romans"	kaikki_enwiktionary
+"-"	"adv"	2	"MePFb3J6"	"czajkiem"	kaikki_enwiktionary
+"nv-p"	"noun"	62	"WAMMOid3"	"przekomary"	kaikki_enwiktionary
+"f"	"noun"	2	"~yHYsn6l"	"wyćwika"	kaikki_enwiktionary
+"impf"	"verb"	61	"-qUPkvY6"	"bułasyć"	kaikki_enwiktionary
+"pf"	"verb"	33	"mVyA-McV"	"odchrzypnąć"	kaikki_enwiktionary
+"impf"	"verb"	33	"1tLxvKS9"	"pedać"	kaikki_enwiktionary
+"-"	"adv"	2	"EPn~9Tng"	"w opak"	kaikki_enwiktionary
+"m-in"	"noun"	2	"J8Iwi21u"	"námioł"	kaikki_enwiktionary
+"-"	"adv"	5	"zFlmI7rF"	"na młóto"	kaikki_enwiktionary
+"m-in"	"noun"	2	"CKOMMLhf"	"ôdmach"	kaikki_enwiktionary
+"f"	"noun"	2	"2StIfcZp"	"prácka"	kaikki_enwiktionary
+"m-in"	"noun"	2	"7vkpbE1j"	"záchciáł"	kaikki_enwiktionary
+"m-anml"	"noun"	2	"nTZ45qsr"	"bącek"	kaikki_enwiktionary
+"f"	"noun"	66	"TItXOeQl"	"psia bryć"	kaikki_enwiktionary
+"m-in"	"noun"	2	"dbXZf-Jn"	"pál"	kaikki_enwiktionary
+"-"	"adv"	2	"-D7Q~0MY"	"wszeń"	kaikki_enwiktionary
+"-"	"adv"	2	"OH8JSEcJ"	"na uwziątek"	kaikki_enwiktionary
+"m-in"	"noun"	2	"TgWj1hwB"	"przełaz"	kaikki_enwiktionary
+"f"	"noun"	2	"L1bH-CjI"	"upodoba"	kaikki_enwiktionary
+"impf"	"verb"	33	"9areLv-A"	"mieć za nic"	kaikki_enwiktionary
+"-"	"adv"	2	"r0WuTkLY"	"wsegdy"	kaikki_enwiktionary
+"f"	"noun"	59	"mJAZiotL"	"hołowa"	kaikki_enwiktionary
+"impf"	"verb"	67	"yYVhHFk3"	"trzymać krótko"	kaikki_enwiktionary
+"f-pr"	"name"	68	"pe64auuv"	"Aguś"	kaikki_enwiktionary
+"impf"	"verb"	33	"rAN3Kw1j"	"szczupać"	kaikki_enwiktionary
+"nv-p"	"noun"	62	"VQAELFx7"	"brzustynki"	kaikki_enwiktionary
+"f"	"noun"	2	"n4E992Wx"	"ćklánka"	kaikki_enwiktionary
+"-"	"adv"	2	"esUVHHYk"	"konnami"	kaikki_enwiktionary
+"nv-p"	"noun"	62	"7Xc9h125"	"odrzyny"	kaikki_enwiktionary
+"pl"	"prep"	9	"4hk4NCVH"	"na podób"	kaikki_enwiktionary
+"f"	"noun"	2	"31VtHLNr"	"precesyjá"	kaikki_enwiktionary
+"impf"	"verb"	61	"72oinJHz"	"przyznawać się do siebie"	kaikki_enwiktionary
+"pl"	"intj"	59	"dwt~Jbzr"	"nę"	kaikki_enwiktionary
+"-"	"adv"	5	"gDnjjR9o"	"na sprzedaż"	kaikki_enwiktionary
+"pf"	"verb"	61	"CEi3FPn~"	"wziąć się w półki"	kaikki_enwiktionary
+"pf"	"verb"	61	"eMVaMhmS"	"scesnóć"	kaikki_enwiktionary
+"pl"	"particle"	5	"QV8~J9zV"	"rzec można"	kaikki_enwiktionary
+"pl"	"particle"	5	"QV8~J9zV"	"by tak rzec"	kaikki_enwiktionary
+"pl"	"intj"	5	"mxVf1-Wi"	"tak trzymać"	kaikki_enwiktionary
+"m-pr"	"noun"	7	"l33NZsul"	"gawrosz"	kaikki_enwiktionary
+"nv-p"	"noun"	62	"GCYyRm~m"	"ôbstoje"	kaikki_enwiktionary
+"pf"	"verb"	33	"RQ9oqDqF"	"unistorzyć"	kaikki_enwiktionary
+"-"	"adv"	9	"6vI0Pg9W"	"za kawałek"	kaikki_enwiktionary
+"impf"	"verb"	69	"HJVKiPET"	"krosić"	kaikki_enwiktionary
+"impf"	"verb"	40	"mo6d9UOr"	"być za pumietło"	kaikki_enwiktionary
+"impf"	"verb"	40	"X8CZQxTP"	"porgać"	kaikki_enwiktionary
+"impf"	"verb"	9	"AvqNmLPu"	"prukać kwiaty wodą"	kaikki_enwiktionary
+"pass"	"verb"	70	"dB8e3~2R"	"przyłozóny"	kaikki_enwiktionary
+"impf"	"verb"	9	"H7ipK-8A"	"serzyć"	kaikki_enwiktionary
+"f"	"noun"	9	"r66rlQUB"	"swędra"	kaikki_enwiktionary
+"pf"	"verb"	9	"cCRswbge"	"ûgodać"	kaikki_enwiktionary
+"m-in"	"noun"	9	"VHvvPIUx"	"ûpęd"	kaikki_enwiktionary
+"nv-p"	"noun"	71	"xIgBeNi3"	"zdziery"	kaikki_enwiktionary
+"impf"	"verb"	69	"KGCVbu1x"	"znowiać"	kaikki_enwiktionary
+"-"	"adv"	2	"L2-sdFO9"	"koleją"	kaikki_enwiktionary
+"f"	"name"	2	"Fm3iK~JF"	"Biała Noga"	kaikki_enwiktionary
+"f"	"name"	2	"TCSHS4uK"	"Cárna"	kaikki_enwiktionary
+"-"	"adv"	2	"M4InQaRN"	"raz w kilka czas"	kaikki_enwiktionary
+"-"	"adv"	2	"pLCjJTHI"	"dziś na jutro"	kaikki_enwiktionary
+"-"	"adv"	5	"pO1~6Ato"	"po równo"	kaikki_enwiktionary
+"pf"	"verb"	61	"8rZPR~25"	"przyjść na koniec"	kaikki_enwiktionary
+"pl"	"intj"	72	"UB1XBfij"	"kurła"	kaikki_enwiktionary
+"f"	"name"	2	"QYvRLY4T"	"Młódka"	kaikki_enwiktionary
+"m-in"	"noun"	2	"e4bpnQ6X"	"oddany chleb"	kaikki_enwiktionary
+"impf"	"verb"	33	"7wy1dfAU"	"Bogu oddawać"	kaikki_enwiktionary
+"-"	"adv"	9	"W-6aoLLh"	"jyno, jyno"	kaikki_enwiktionary
+"-"	"adv"	9	"tyMduSVC"	"kę"	kaikki_enwiktionary
+"-"	"adv"	9	"KRzoI4S6"	"na poprzec"	kaikki_enwiktionary
+"-"	"adv"	9	"KRzoI4S6"	"w poprzec"	kaikki_enwiktionary
+"f"	"noun"	9	"2IXW2zlE"	"skręta"	kaikki_enwiktionary
+"f"	"noun"	9	"C5A6LHAu"	"sporząda"	kaikki_enwiktionary
+"m-in"	"noun"	9	"6OejbImi"	"wydzierz"	kaikki_enwiktionary
+"m-in"	"noun"	2	"LrQPvhy3"	"ausius"	kaikki_enwiktionary
+"m-pr"	"noun"	2	"UpepIpkp"	"copnik"	kaikki_enwiktionary
+"impf"	"verb"	61	"t6ke8liD"	"mieć na piwo"	kaikki_enwiktionary
+"m-in"	"noun"	2	"1ASe1TKt"	"dopust boski"	kaikki_enwiktionary
+"impf"	"verb"	13	"ySbfQTDg"	"godać na jedno"	kaikki_enwiktionary
+"-"	"adv"	2	"QazRlUgY"	"a tu"	kaikki_enwiktionary
+"-"	"adv"	2	"iOF-bcny"	"a tymczasem"	kaikki_enwiktionary
+"pl"	"particle"	16	"jw9VtpRW"	"tak i siak"	kaikki_enwiktionary
+"pl"	"particle"	16	"jw9VtpRW"	"albo tak, albo siak"	kaikki_enwiktionary
+"-"	"adv"	5	"px9HcnGu"	"tak i owak"	kaikki_enwiktionary
+"-"	"adv"	2	"dS5qfyvn"	"tak jakoś"	kaikki_enwiktionary

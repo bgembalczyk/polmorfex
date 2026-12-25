@@ -1,101 +1,309 @@
-record_row	link_index	display	target_page	lang	sense	sources
-1	5	"ψευδής"		"Ancient Greek"		kaikki_enwiktionary
-10	0	"ψυχή"		"Ancient Greek"		kaikki_enwiktionary
-13	4	"im-"		"Latin"		kaikki_enwiktionary
-23	0	"AFC"		"English"		kaikki_enwiktionary
-52	0	"Knagge"		"Low German"		kaikki_enwiktionary
-83	0	"гыря"		"Old East Slavic"		kaikki_enwiktionary
-83	1	"ги́ря"	"гиря"	"Russian"		kaikki_enwiktionary
-98	12	"kapować"		"Polish"		kaikki_enwiktionary
-99	1	"klapa"		"Polish"		kaikki_enwiktionary
-104	3	"cōdex"	"codex"	"Latin"		kaikki_enwiktionary
-117	0	"explicite"		"Latin"		kaikki_enwiktionary
-118	0	"ratować"		"Polish"		kaikki_enwiktionary
-119	0	"Renāta"	"Renata"	"Latin"		kaikki_enwiktionary
-170	0	"macchia"		"Italian"		kaikki_enwiktionary
-177	0	"clip"		"English"		kaikki_enwiktionary
-177	1	"clippen"		"Middle English"		kaikki_enwiktionary
-177	2	"klippa"		"Old Norse"		kaikki_enwiktionary
-199	9	"kazać"		"Old Polish"	"order"	kaikki_enwiktionary
-199	10	"kazać"		"Polish"		kaikki_enwiktionary
-199	11	"rozkazać"		"Polish"		kaikki_enwiktionary
-209	3	"λόγος"		"Ancient Greek"		kaikki_enwiktionary
-252	9	"ὅμοιος"		"Ancient Greek"		kaikki_enwiktionary
-298	11	"patrōnātus"	"patronatus"	"Latin"		kaikki_enwiktionary
-316	0	"Vorfotzel"		"German"		kaikki_enwiktionary
-328	0	"*h₂ew-"		"Proto-Indo-European"		kaikki_enwiktionary
-328	1	"*avь"		"Proto-Slavic"		kaikki_enwiktionary
-338	17	"roulette"		"French"		kaikki_enwiktionary
-369	0	"*-ťi"		"Proto-Slavic"		kaikki_enwiktionary
-376	0	"spierdolina"		"Polish"		kaikki_enwiktionary
-376	1	"spierdolić"		"Polish"		kaikki_enwiktionary
-379	0	"Sebastian"		"Polish"		kaikki_enwiktionary
-426	0	"szczurek"		"Polish"		kaikki_enwiktionary
-435	0	"nalepa"		"Polish"		kaikki_enwiktionary
-443	0	"ciepłucha"		"Polish"		kaikki_enwiktionary
-443	1	"ciepelucha"		"Polish"		kaikki_enwiktionary
-451	0	"warzecha"		"Polish"		kaikki_enwiktionary
-451	1	"warzęcha"		"Polish"		kaikki_enwiktionary
-451	2	"warzucha"		"Polish"		kaikki_enwiktionary
-472	0	"ząb"		"Polish"		kaikki_enwiktionary
-473	0	"ząb"		"Polish"		kaikki_enwiktionary
-474	1	"Brzykczy"		"Old Polish"		kaikki_enwiktionary
-490	0	"szczotka"		"Polish"		kaikki_enwiktionary
-535	0	"kuropatwa"		"Polish"		kaikki_enwiktionary
-577	0	"Kędziera"		"Polish"		kaikki_enwiktionary
-604	0	"plizga"		"Polish"		kaikki_enwiktionary
-639	0	"Malęga"		"Polish"		kaikki_enwiktionary
-661	0	"Bogdan"		"Polish"		kaikki_enwiktionary
-661	1	"-uś"		"Polish"		kaikki_enwiktionary
-662	0	"Bogumił"		"Polish"		kaikki_enwiktionary
-662	1	"-uś"		"Polish"		kaikki_enwiktionary
-694	0	"burza"		"Polish"		kaikki_enwiktionary
-721	0	"nędza"		"Polish"		kaikki_enwiktionary
-745	0	"żądło"		"Polish"		kaikki_enwiktionary
-746	0	"żądło"		"Polish"		kaikki_enwiktionary
-749	1	"bąbel"		"Polish"		kaikki_enwiktionary
-749	2	"bomba"		"Polish"		kaikki_enwiktionary
-781	0	"Tylenda"		"Polish"		kaikki_enwiktionary
-950	0	"bryzgać"		"Polish"		kaikki_enwiktionary
-962	5	"volātus"	"volatus"	"Latin"		kaikki_enwiktionary
-962	6	"volta"		"Latin"		kaikki_enwiktionary
-962	7	"volée"		"Middle French"		kaikki_enwiktionary
-962	8	"volley"		"English"		kaikki_enwiktionary
-997	0	"lemieszka"		"Polish"		kaikki_enwiktionary
-1001	11	"brać"		"Old Polish"		kaikki_enwiktionary
-1001	12	"brać"		"Polish"	"take"	kaikki_enwiktionary
-1001	13	"obrać"		"Polish"		kaikki_enwiktionary
-1058	0	"digitalization"		"English"		kaikki_enwiktionary
-1059	0	"vice-"		"Latin"		kaikki_enwiktionary
-1062	0	"charter"		"English"		kaikki_enwiktionary
-1072	0	"Konsistenz"		"German"		kaikki_enwiktionary
-1077	0	"decadentia"		"Latin"		kaikki_enwiktionary
-1077	1	"décadence"		"French"		kaikki_enwiktionary
-1080	0	"świeca"		"Polish"		kaikki_enwiktionary
-1082	0	"podmienić"		"Polish"		kaikki_enwiktionary
-1174	0	"moment"		"Polish"		kaikki_enwiktionary
-1263	0	"Jessica"		"English"		kaikki_enwiktionary
-1287	0	"légitimer"		"French"		kaikki_enwiktionary
-1287	1	"legitimieren"		"German"		kaikki_enwiktionary
-1287	2	"-ować"		"Polish"		kaikki_enwiktionary
-1287	3	"legitimare"		"Latin"		kaikki_enwiktionary
-1287	4	"lēgitimus"	"legitimus"	"Latin"		kaikki_enwiktionary
-1299	0	"ὑγρός"		"Ancient Greek"		kaikki_enwiktionary
-1315	5	"chwycić"		"Polish"		kaikki_enwiktionary
-1315	6	"wychwycić"		"Polish"		kaikki_enwiktionary
-1321	1	"avanie"		"French"		kaikki_enwiktionary
-1334	0	"pocieszyć"		"Polish"		kaikki_enwiktionary
-1334	1	"-enie"		"Polish"		kaikki_enwiktionary
-1381	0	"bezgluten"		"Polish"		kaikki_enwiktionary
-1501	0	"pewnie"		"Polish"		kaikki_enwiktionary
-1503	0	"перепа́лка"	"перепалка"	"Russian"		kaikki_enwiktionary
-1564	0	"jak się masz"		"Polish"		kaikki_enwiktionary
-1589	0	"Hangsel"		"German"		kaikki_enwiktionary
-1630	0	"paździerz"		"Polish"		kaikki_enwiktionary
-1697	0	"Му́соргский"	"Мусоргский"	"Russian"		kaikki_enwiktionary
-1713	0	"radzyński"		"Polish"		kaikki_enwiktionary
-1732	0	"gavroche"		"French"		kaikki_enwiktionary
-1747	0	"upędzić"		"Polish"		kaikki_enwiktionary
-1751	0	"Coleta"		"Latin"		kaikki_enwiktionary
-1757	2	"sub"		"Latin"		kaikki_enwiktionary
-1757	14	"subscrīptiō"	"subscriptio"	"Latin"		kaikki_enwiktionary
+record_row	link_index	display	lang	sources
+1	5	"ψευδής"	"Ancient Greek"	kaikki_enwiktionary
+2	4	"*zima"	"Proto-Slavic"	kaikki_enwiktionary
+2	5	"zima"	"Old Polish"	kaikki_enwiktionary
+3	0	"wow"	"English"	kaikki_enwiktionary
+4	0	"sorry"	"English"	kaikki_enwiktionary
+5	0	"dobry dzień"	"Polish"	kaikki_enwiktionary
+5	1	"dobrydzień"	"Polish"	kaikki_enwiktionary
+6	0	"Zopf"	"German"	kaikki_enwiktionary
+7	0	"ψυχή"	"Ancient Greek"	kaikki_enwiktionary
+8	7	"minimum"	"Latin"	kaikki_enwiktionary
+10	4	"im-"	"Latin"	kaikki_enwiktionary
+11	6	"ζῷον"	"Ancient Greek"	kaikki_enwiktionary
+12	0	"AFC"	"English"	kaikki_enwiktionary
+13	5	"kilo-"	"French"	kaikki_enwiktionary
+14	0	"μέγα-"	"Ancient Greek"	kaikki_enwiktionary
+15	2	"ἡμι-"	"Ancient Greek"	kaikki_enwiktionary
+16	3	"τετρα-"	"Ancient Greek"	kaikki_enwiktionary
+17	4	"ἑπτά"	"Ancient Greek"	kaikki_enwiktionary
+18	3	"ἕτερος"	"Ancient Greek"	kaikki_enwiktionary
+19	3	"γεω-"	"Ancient Greek"	kaikki_enwiktionary
+21	1	"pardon"	"French"	kaikki_enwiktionary
+23	5	"prae-"	"Latin"	kaikki_enwiktionary
+24	4	"inter"	"Latin"	kaikki_enwiktionary
+25	2	"minium"	"Latin"	kaikki_enwiktionary
+26	0	"finito"	"Italian"	kaikki_enwiktionary
+27	5	"συν-"	"Ancient Greek"	kaikki_enwiktionary
+29	1	"ἱστός"	"Ancient Greek"	kaikki_enwiktionary
+30	2	"ἥλιος"	"Ancient Greek"	kaikki_enwiktionary
+31	0	"quasi-"	"Latin"	kaikki_enwiktionary
+32	0	"Knagge"	"Low German"	kaikki_enwiktionary
+33	3	"μετα-"	"Ancient Greek"	kaikki_enwiktionary
+34	0	"νευρο-"	"Ancient Greek"	kaikki_enwiktionary
+34	1	"νεῦρον"	"Ancient Greek"	kaikki_enwiktionary
+35	0	"tête-à-tête"	"French"	kaikki_enwiktionary
+36	4	"παρα-"	"Ancient Greek"	kaikki_enwiktionary
+37	0	"Alicja"	"Polish"	kaikki_enwiktionary
+37	1	"-a"	"Polish"	kaikki_enwiktionary
+39	0	"hello"	"English"	kaikki_enwiktionary
+40	0	"props"	"English"	kaikki_enwiktionary
+44	5	"ὑδρο-"	"Ancient Greek"	kaikki_enwiktionary
+45	5	"post"	"Latin"	kaikki_enwiktionary
+46	0	"μαγνῆτις"	"Ancient Greek"	kaikki_enwiktionary
+47	9	"bardzo"	"Polish"	kaikki_enwiktionary
+48	0	"na razie"	"Polish"	kaikki_enwiktionary
+49	1	"maksimum"	"Polish"	kaikki_enwiktionary
+51	7	"liszka"	"Polish"	kaikki_enwiktionary
+52	0	"Fahne"	"German"	kaikki_enwiktionary
+53	0	"ἱερο-"	"Ancient Greek"	kaikki_enwiktionary
+53	1	"ἱερός"	"Ancient Greek"	kaikki_enwiktionary
+54	0	"ratować"	"Polish"	kaikki_enwiktionary
+57	0	"fifty-fifty"	"English"	kaikki_enwiktionary
+59	1	"ὅλος"	"Ancient Greek"	kaikki_enwiktionary
+60	3	"India"	"Latin"	kaikki_enwiktionary
+61	0	"implicite"	"Latin"	kaikki_enwiktionary
+62	4	"ὤν"	"Ancient Greek"	kaikki_enwiktionary
+63	0	"tiptop"	"English"	kaikki_enwiktionary
+64	5	"ἁπλόος"	"Ancient Greek"	kaikki_enwiktionary
+68	3	"spokojnie"	"Old Polish"	kaikki_enwiktionary
+68	4	"spokojnie"	"Polish"	kaikki_enwiktionary
+70	0	"stricte"	"Latin"	kaikki_enwiktionary
+74	1	"Klemens"	"Polish"	kaikki_enwiktionary
+77	12	"dbać"	"Old Polish"	kaikki_enwiktionary
+77	13	"dbać"	"Polish"	kaikki_enwiktionary
+82	1	"trocha"	"Old Polish"	kaikki_enwiktionary
+82	2	"trochę"	"Old Polish"	kaikki_enwiktionary
+82	3	"trocha"	"Polish"	kaikki_enwiktionary
+86	3	"λόγος"	"Ancient Greek"	kaikki_enwiktionary
+88	0	"mimo-"	"Polish"	kaikki_enwiktionary
+88	1	"chodzić"	"Polish"	kaikki_enwiktionary
+89	0	"*opakъ"	"Proto-Slavic"	kaikki_enwiktionary
+90	1	"Samum"	"German"	kaikki_enwiktionary
+93	16	"radzić"	"Old Polish"	kaikki_enwiktionary
+93	18	"zaradzić"	"Polish"	kaikki_enwiktionary
+96	1	"γλῶττα"	"Ancient Greek"	kaikki_enwiktionary
+99	3	"ὄρνις"	"Ancient Greek"	kaikki_enwiktionary
+100	0	"ὄρος"	"Ancient Greek"	kaikki_enwiktionary
+102	0	"στενός"	"Ancient Greek"	kaikki_enwiktionary
+104	3	"καρδία"	"Ancient Greek"	kaikki_enwiktionary
+105	9	"ὅμοιος"	"Ancient Greek"	kaikki_enwiktionary
+106	4	"multum"	"Latin"	kaikki_enwiktionary
+109	0	"*vъz dľ̥žь"	"Proto-Slavic"	kaikki_enwiktionary
+112	0	"fukać"	"Polish"	kaikki_enwiktionary
+115	0	"drugi"	"Polish"	kaikki_enwiktionary
+118	0	"camphore"	"Old French"	kaikki_enwiktionary
+118	1	"camphora"	"Latin"	kaikki_enwiktionary
+119	1	"-no"	"Polish"	kaikki_enwiktionary
+123	0	"fait accompli"	"French"	kaikki_enwiktionary
+124	0	"jappen"	"German"	kaikki_enwiktionary
+124	1	"gapen"	"Low German"	kaikki_enwiktionary
+128	0	"Konzentrationslager"	"German"	kaikki_enwiktionary
+129	0	"rypać"	"Polish"	kaikki_enwiktionary
+130	0	"spisek"	"Polish"	kaikki_enwiktionary
+132	0	"da liegt der Hund begraben"	"German"	kaikki_enwiktionary
+133	1	"z rzędu"	"Polish"	kaikki_enwiktionary
+135	0	"dół"	"Polish"	kaikki_enwiktionary
+136	5	"co-"	"Latin"	kaikki_enwiktionary
+140	0	"dzięki"	"Polish"	kaikki_enwiktionary
+140	1	"thanks"	"English"	kaikki_enwiktionary
+143	0	"*-ťi"	"Proto-Slavic"	kaikki_enwiktionary
+144	1	"μέλος"	"Ancient Greek"	kaikki_enwiktionary
+152	0	"spierdalać"	"Polish"	kaikki_enwiktionary
+153	0	"Petronela"	"Polish"	kaikki_enwiktionary
+153	1	"-cha"	"Polish"	kaikki_enwiktionary
+154	0	"jawor"	"Polish"	kaikki_enwiktionary
+162	0	"odrobina"	"Polish"	kaikki_enwiktionary
+163	0	"siła"	"Polish"	kaikki_enwiktionary
+165	0	"miejsce"	"Polish"	kaikki_enwiktionary
+166	0	"bieg"	"Polish"	kaikki_enwiktionary
+167	0	"przemoc"	"Polish"	kaikki_enwiktionary
+169	0	"troszka"	"Polish"	kaikki_enwiktionary
+172	1	"jadać"	"Polish"	kaikki_enwiktionary
+182	0	"skos"	"Polish"	kaikki_enwiktionary
+183	0	"Ігнат"	"Belarusian"	kaikki_enwiktionary
+183	1	"-owicz"	"Polish"	kaikki_enwiktionary
+185	7	"żalić"	"Polish"	kaikki_enwiktionary
+185	8	"użalić"	"Polish"	kaikki_enwiktionary
+188	2	"servus"	"Latin"	kaikki_enwiktionary
+189	0	"pobiec"	"Polish"	kaikki_enwiktionary
+190	0	"obiec"	"Polish"	kaikki_enwiktionary
+191	28	"zbijać"	"Polish"	kaikki_enwiktionary
+192	0	"pęd"	"Polish"	kaikki_enwiktionary
+195	0	"górka"	"Polish"	kaikki_enwiktionary
+197	0	"kedyz"	"Polish"	kaikki_enwiktionary
+198	0	"rząd"	"Polish"	kaikki_enwiktionary
+199	0	"rząd"	"Polish"	kaikki_enwiktionary
+200	0	"na co"	"Polish"	kaikki_enwiktionary
+201	1	"μανός"	"Ancient Greek"	kaikki_enwiktionary
+206	5	"ἀμφί"	"Ancient Greek"	kaikki_enwiktionary
+207	0	"μυελός"	"Ancient Greek"	kaikki_enwiktionary
+208	0	"lippa"	"Italian"	kaikki_enwiktionary
+208	1	"lipe"	"Galician"	kaikki_enwiktionary
+209	0	"po"	"Polish"	kaikki_enwiktionary
+210	0	"masa"	"Polish"	kaikki_enwiktionary
+211	0	"vice-"	"Latin"	kaikki_enwiktionary
+212	0	"mać"	"Polish"	kaikki_enwiktionary
+213	0	"ukradek"	"Polish"	kaikki_enwiktionary
+214	0	"chylić"	"Polish"	kaikki_enwiktionary
+214	1	"-ek"	"Polish"	kaikki_enwiktionary
+215	0	"troszeczka"	"Polish"	kaikki_enwiktionary
+216	0	"troszeńka"	"Polish"	kaikki_enwiktionary
+236	0	"relativement à"	"French"	kaikki_enwiktionary
+254	0	"*xytati"	"Proto-Slavic"	kaikki_enwiktionary
+256	0	"półgębek"	"Polish"	kaikki_enwiktionary
+258	0	"sul serio"	"Italian"	kaikki_enwiktionary
+263	0	"Schluss"	"German"	kaikki_enwiktionary
+265	0	"na"	"Polish"	kaikki_enwiktionary
+266	0	"moment"	"Polish"	kaikki_enwiktionary
+267	0	"chwila"	"Polish"	kaikki_enwiktionary
+299	0	"po"	"Polish"	kaikki_enwiktionary
+299	1	"nie"	"Polish"	kaikki_enwiktionary
+299	2	"kędy"	"Polish"	kaikki_enwiktionary
+311	0	"cacy"	"Polish"	kaikki_enwiktionary
+316	0	"*ovъde"	"Proto-Slavic"	kaikki_enwiktionary
+333	1	"mudzić"	"Old Polish"	kaikki_enwiktionary
+342	2	"ξένος"	"Ancient Greek"	kaikki_enwiktionary
+343	0	"ὀξύς"	"Ancient Greek"	kaikki_enwiktionary
+344	3	"cortex"	"Latin"	kaikki_enwiktionary
+345	0	"légitimer"	"French"	kaikki_enwiktionary
+345	1	"legitimieren"	"German"	kaikki_enwiktionary
+345	2	"-ować"	"Polish"	kaikki_enwiktionary
+345	3	"legitimare"	"Latin"	kaikki_enwiktionary
+346	0	"ἴσος"	"Ancient Greek"	kaikki_enwiktionary
+348	0	"γάλα"	"Ancient Greek"	kaikki_enwiktionary
+349	0	"γυναικός"	"Ancient Greek"	kaikki_enwiktionary
+350	0	"γλυκύς"	"Ancient Greek"	kaikki_enwiktionary
+352	8	"granulum"	"Latin"	kaikki_enwiktionary
+353	0	"ὑγρός"	"Ancient Greek"	kaikki_enwiktionary
+354	0	"ὕψος"	"Ancient Greek"	kaikki_enwiktionary
+358	0	"σκληρός"	"Ancient Greek"	kaikki_enwiktionary
+360	0	"XD"	"Translingual"	kaikki_enwiktionary
+377	0	"*po ty"	"Proto-Slavic"	kaikki_enwiktionary
+379	0	"*o ścież"	"Polish"	kaikki_enwiktionary
+379	1	"*stežь"	"Proto-Slavic"	kaikki_enwiktionary
+385	0	"Genowefa"	"Polish"	kaikki_enwiktionary
+385	1	"-ia"	"Polish"	kaikki_enwiktionary
+394	7	"abo"	"Old Polish"	kaikki_enwiktionary
+394	13	"aboć"	"Old Polish"	kaikki_enwiktionary
+394	14	"abo"	"Polish"	kaikki_enwiktionary
+394	15	"-ć"	"Polish"	kaikki_enwiktionary
+395	7	"li"	"Old Polish"	kaikki_enwiktionary
+395	8	"ali"	"Old Polish"	kaikki_enwiktionary
+395	12	"-ż"	"Old Polish"	kaikki_enwiktionary
+395	13	"aliż"	"Old Polish"	kaikki_enwiktionary
+395	14	"ali"	"Polish"	kaikki_enwiktionary
+395	15	"-ż"	"Polish"	kaikki_enwiktionary
+396	0	"alternata"	"Polish"	kaikki_enwiktionary
+421	0	"wynosić"	"Polish"	kaikki_enwiktionary
+422	0	"na"	"Polish"	kaikki_enwiktionary
+422	2	"full"	"English"	kaikki_enwiktionary
+449	1	"wżdy"	"Old Polish"	kaikki_enwiktionary
+455	0	"capisci"	"Italian"	kaikki_enwiktionary
+462	0	"wypierdalać"	"Polish"	kaikki_enwiktionary
+480	0	"przyboś"	"Polish"	kaikki_enwiktionary
+481	0	"omacek"	"Polish"	kaikki_enwiktionary
+488	0	"Glocke"	"German"	kaikki_enwiktionary
+491	0	"wyprzeć"	"Polish"	kaikki_enwiktionary
+492	0	"bezlisz"	"Old Polish"	kaikki_enwiktionary
+495	0	"jak się masz"	"Polish"	kaikki_enwiktionary
+498	0	"Franciszek"	"Polish"	kaikki_enwiktionary
+499	0	"Łukasz"	"Polish"	kaikki_enwiktionary
+500	0	"w obrosę"	"Polish"	kaikki_enwiktionary
+502	0	"Apolonia"	"Polish"	kaikki_enwiktionary
+502	1	"-cha"	"Polish"	kaikki_enwiktionary
+503	0	"Apolonia"	"Polish"	kaikki_enwiktionary
+503	1	"-ka"	"Polish"	kaikki_enwiktionary
+504	0	"Nepomucenus"	"Latin"	kaikki_enwiktionary
+505	0	"Teodora"	"Polish"	kaikki_enwiktionary
+505	1	"-cha"	"Polish"	kaikki_enwiktionary
+506	0	"Julianna"	"Polish"	kaikki_enwiktionary
+506	1	"-sia"	"Polish"	kaikki_enwiktionary
+506	2	"-ka"	"Polish"	kaikki_enwiktionary
+507	0	"Wichtora"	"Polish"	kaikki_enwiktionary
+509	0	"chylić"	"Polish"	kaikki_enwiktionary
+509	1	"-ądź"	"Polish"	kaikki_enwiktionary
+510	0	"ob-"	"Polish"	kaikki_enwiktionary
+510	1	"świadczyć"	"Polish"	kaikki_enwiktionary
+511	0	"Ruzyna"	"Polish"	kaikki_enwiktionary
+511	1	"-ia"	"Polish"	kaikki_enwiktionary
+513	0	"Witek"	"Polish"	kaikki_enwiktionary
+513	1	"-ch-"	"Polish"	kaikki_enwiktionary
+513	2	"-owa"	"Polish"	kaikki_enwiktionary
+514	0	"żyć"	"Polish"	kaikki_enwiktionary
+515	0	"Hangsel"	"German"	kaikki_enwiktionary
+516	0	"Bolzen"	"German"	kaikki_enwiktionary
+518	0	"cetno"	"Old Polish"	kaikki_enwiktionary
+519	0	"durch"	"Polish"	kaikki_enwiktionary
+521	0	"Nikodem"	"Polish"	kaikki_enwiktionary
+522	0	"omanić"	"Polish"	kaikki_enwiktionary
+523	0	"przepuścić"	"Polish"	kaikki_enwiktionary
+524	0	"subordynacja"	"Polish"	kaikki_enwiktionary
+526	0	"kucać"	"Polish"	kaikki_enwiktionary
+526	1	"-yć"	"Polish"	kaikki_enwiktionary
+528	0	"chachmęcić"	"Polish"	kaikki_enwiktionary
+529	10	"socius"	"Latin"	kaikki_enwiktionary
+530	0	"Memel"	"German"	kaikki_enwiktionary
+531	0	"mytlić"	"Polish"	kaikki_enwiktionary
+532	0	"pokraczać"	"Polish"	kaikki_enwiktionary
+534	0	"Speil"	"German"	kaikki_enwiktionary
+535	0	"-ać"	"Polish"	kaikki_enwiktionary
+537	0	"jakkolwiek"	"Polish"	kaikki_enwiktionary
+538	0	"naprószyć"	"Polish"	kaikki_enwiktionary
+540	0	"jednoraz"	"Polish"	kaikki_enwiktionary
+542	0	"zawżdy"	"Polish"	kaikki_enwiktionary
+543	0	"zważyć"	"Polish"	kaikki_enwiktionary
+544	0	"kołowrotek"	"Polish"	kaikki_enwiktionary
+545	0	"jęknąć"	"Polish"	kaikki_enwiktionary
+546	0	"Ordnung"	"German"	kaikki_enwiktionary
+548	0	"paździerz"	"Polish"	kaikki_enwiktionary
+549	0	"podklepać"	"Polish"	kaikki_enwiktionary
+550	0	"pośrodek"	"Old Polish"	kaikki_enwiktionary
+551	0	"żyć"	"Polish"	kaikki_enwiktionary
+552	0	"dziakać"	"Polish"	kaikki_enwiktionary
+553	0	"-ować"	"Polish"	kaikki_enwiktionary
+553	1	"tarach"	"Polish"	kaikki_enwiktionary
+553	2	"-ek"	"Polish"	kaikki_enwiktionary
+558	0	"przód"	"Polish"	kaikki_enwiktionary
+559	0	"zgłębić"	"Polish"	kaikki_enwiktionary
+560	0	"honem"	"Czech"	kaikki_enwiktionary
+561	0	"Jędrzej"	"Polish"	kaikki_enwiktionary
+561	1	"-ś"	"Polish"	kaikki_enwiktionary
+562	0	"pobłożyć"	"Old Polish"	kaikki_enwiktionary
+564	0	"przerąbać"	"Polish"	kaikki_enwiktionary
+567	1	"ględać"	"Old Polish"	kaikki_enwiktionary
+567	2	"ględać"	"Polish"	kaikki_enwiktionary
+569	0	"nasadzić"	"Polish"	kaikki_enwiktionary
+571	0	"poskutać"	"Polish"	kaikki_enwiktionary
+572	0	"spławić"	"Polish"	kaikki_enwiktionary
+575	0	"czaić"	"Polish"	kaikki_enwiktionary
+576	0	"przekomarzać"	"Polish"	kaikki_enwiktionary
+577	0	"wyćwiczyć"	"Polish"	kaikki_enwiktionary
+579	0	"od-"	"Polish"	kaikki_enwiktionary
+579	1	"chrypnąć"	"Polish"	kaikki_enwiktionary
+580	1	"powiadać"	"Old Polish"	kaikki_enwiktionary
+580	2	"powiadać"	"Polish"	kaikki_enwiktionary
+582	0	"namleć"	"Polish"	kaikki_enwiktionary
+584	0	"odmachnąć"	"Polish"	kaikki_enwiktionary
+586	0	"zachcieć"	"Polish"	kaikki_enwiktionary
+589	0	"palić"	"Polish"	kaikki_enwiktionary
+590	0	"wszędzie"	"Polish"	kaikki_enwiktionary
+592	0	"przełazić"	"Polish"	kaikki_enwiktionary
+593	0	"upodobać"	"Polish"	kaikki_enwiktionary
+595	0	"wszegdy"	"Old Polish"	kaikki_enwiktionary
+596	0	"голова"	"Old Ruthenian"	kaikki_enwiktionary
+598	0	"Agnieszka"	"Polish"	kaikki_enwiktionary
+598	1	"-uś"	"Polish"	kaikki_enwiktionary
+599	0	"*ščupati"	"Proto-Slavic"	kaikki_enwiktionary
+602	0	"konno"	"Polish"	kaikki_enwiktionary
+602	1	"koniami"	"Polish"	kaikki_enwiktionary
+602	2	"końmi"	"Polish"	kaikki_enwiktionary
+603	0	"odrzynać"	"Polish"	kaikki_enwiktionary
+607	0	"na"	"Polish"	kaikki_enwiktionary
+614	0	"gavroche"	"French"	kaikki_enwiktionary
+615	0	"obstać"	"Polish"	kaikki_enwiktionary
+624	0	"swędzieć"	"Polish"	kaikki_enwiktionary
+626	0	"upędzić"	"Polish"	kaikki_enwiktionary
+627	0	"zdzierać"	"Polish"	kaikki_enwiktionary
+628	0	"-ać"	"Polish"	kaikki_enwiktionary
+628	1	"z-"	"Polish"	kaikki_enwiktionary
+628	2	"nowy"	"Polish"	kaikki_enwiktionary
+628	3	"-ić"	"Polish"	kaikki_enwiktionary
+629	0	"kolej"	"Polish"	kaikki_enwiktionary
+636	0	"kurwa"	"Polish"	kaikki_enwiktionary
+637	0	"młódka"	"Polish"	kaikki_enwiktionary
+641	0	"kędy"	"Polish"	kaikki_enwiktionary
+644	0	"skręcić"	"Polish"	kaikki_enwiktionary
+645	0	"sporządzić"	"Polish"	kaikki_enwiktionary
+646	0	"wydzierżawić"	"Polish"	kaikki_enwiktionary
+647	0	"Ausschuss"	"German"	kaikki_enwiktionary
