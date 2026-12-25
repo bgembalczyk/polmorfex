@@ -92,6 +92,21 @@ from polmorfex.pipeline.item_deferral import (
     DeferredItem,
     split_broken_items,
 )
+from polmorfex.pipeline.kaikki_deferral import (
+    CATEGORY_TABLE,
+    DEFERRED_ELEMENT_COLUMNS,
+    DEFERRED_ELEMENT_JSON_COLUMNS,
+    DEFERRED_ELEMENTS_KEY,
+    KAIKKI_PL_SOURCE,
+    LINK_WITH_SENSE_REASON,
+    LINK_WITH_TARGET_PAGE_REASON,
+    MULTIPLE_CATEGORIES_REASON,
+    NODE_TABLE,
+    DeferredCells,
+    alternative_reason,
+    node_reason,
+    template_reason,
+)
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVE_COLUMNS,
     ALTERNATIVES_KEY,
@@ -277,7 +292,11 @@ if TYPE_CHECKING:
     )
 
 
-_ITEM_TABLE_COLUMNS = {**PL_DEFERRED_COLUMNS, ITEMS_TABLE: ITEMS_COLUMNS}
+_ITEM_TABLE_COLUMNS = {
+    **PL_DEFERRED_COLUMNS,
+    **DEFERRED_ELEMENT_COLUMNS,
+    ITEMS_TABLE: ITEMS_COLUMNS,
+}
 
 
 def prune_lifted_mappings(filtered: dict[str, Any], omitted: set[str]) -> None:
@@ -856,6 +875,23 @@ class TableWriters:
             (n.template_name for n in nodes if n.template_index == 0), ""
         )
         for cells in long_etymology_cells(row, etymon):
+            reason, column = (
+                template_reason(cells)
+                if self.layout.listed is not None
+                else ("", "")
+            )
+            if reason:
+                # The reader would rebuild the omitted template.
+                if etymon and cells[0] == "0":
+                    msg = f"A deferred template has nodes: {record_row}"
+                    raise ValueError(msg)
+                item = DeferredCells(
+                    ETYMOLOGY_TEMPLATES_TABLE, cells, reason, column
+                )
+                self._write_pl_deferred(
+                    stack, location, (record_row, [item]), sampling
+                )
+                continue
             writer = self.files.sidecar_writer(
                 stack,
                 self.long_etymology,
@@ -918,6 +954,17 @@ class TableWriters:
             return
         if not (cells := alternative_cells(row, part)):
             return
+        if self.layout.listed is not None and part == INFLECTED_PART:
+            reason, column = alternative_reason(cells)
+            if reason:
+                items = [
+                    DeferredCells(ALTERNATIVES_TABLE, cell, reason, column)
+                    for cell in cells
+                ]
+                self._write_pl_deferred(
+                    stack, location, (record_row, items), sampling
+                )
+                return
         writer = self.files.sidecar_writer(
             stack,
             self.alternatives,
@@ -1007,6 +1054,25 @@ class TableWriters:
                 items = json.loads(raw_items) if raw_items else []
                 if not items:
                     continue
+                if (
+                    len(items) > 1
+                    and self.layout.listed is not None
+                    and self.files.source == KAIKKI_PL_SOURCE
+                    and spec.table_name == CATEGORY_TABLE
+                ):
+                    deferred = [
+                        DeferredCells(
+                            CATEGORY_TABLE,
+                            (json_text(item),),
+                            MULTIPLE_CATEGORIES_REASON,
+                            "record_row",
+                        )
+                        for item in items
+                    ]
+                    self._write_pl_deferred(
+                        stack, location, (record_row, deferred), sampling
+                    )
+                    continue
                 comp_cols = [spec.key_column, spec.long_format_column]
                 writer = self._companion_writer(
                     stack, wkey, active_target, spec, comp_cols
@@ -1039,6 +1105,12 @@ class TableWriters:
         """Stream structured etymology nodes to ``etymology_nodes``."""
         part, active_target = location
         record_row, nodes = payload
+        if self.layout.listed is not None:
+            nodes = self._defer_nodes(
+                stack, location, (record_row, nodes), sampling
+            )
+            if not nodes:
+                return
         if part not in self.etymology_nodes:
             fname = self.layout.sidecar_name(
                 part, f"etymology_nodes{TSV_SUFFIX}"
@@ -1062,6 +1134,31 @@ class TableWriters:
                 if cells[column] != default
             )
             self.files.write_row(writer, values, sampling)
+
+    def _defer_nodes(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, tuple[EtymologyNode, ...]],
+        sampling: tuple[bool, str],
+    ) -> tuple[EtymologyNode, ...]:
+        """Move the listed nodes aside and return the others."""
+        record_row, nodes = payload
+        kept: list[EtymologyNode] = []
+        items: list[DeferredCells] = []
+        terms = self.layout.listed.terms if self.layout.listed else set()
+        for node in nodes:
+            reason, column = node_reason(node, len(nodes), terms)
+            if reason:
+                cells = node.to_cells(record_row)[1:]
+                items.append(DeferredCells(NODE_TABLE, cells, reason, column))
+            else:
+                kept.append(node)
+        if items:
+            self._write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
+        return tuple(kept)
 
     def _write_etymology_links(
         self,
@@ -1120,6 +1217,12 @@ class TableWriters:
         deferred: list[tuple[EtymologyLinkRow, str]] = []
         for link in links:
             reason = found.get(link.link_index, LINK_WITHOUT_LANGUAGE_REASON)
+            if not reason and self.layout.listed is not None:
+                _, _, _, page, _, sense = link.to_cells(0)
+                if page:
+                    reason = LINK_WITH_TARGET_PAGE_REASON
+                elif sense:
+                    reason = LINK_WITH_SENSE_REASON
             if reason:
                 deferred.append((link, reason))
             else:
@@ -1151,13 +1254,16 @@ class TableWriters:
             ),
         )
         counts = self.deferred_link_reasons.setdefault(part, {})
+        columns = {
+            LINK_WITHOUT_LANGUAGE_REASON: "anchor",
+            LINK_WITH_TARGET_PAGE_REASON: "target_page",
+            LINK_WITH_SENSE_REASON: "anchor",
+        }
         for link, reason in links:
             values = (
                 *link.to_deferred_cells(record_row),
                 reason,
-                "anchor"
-                if reason == LINK_WITHOUT_LANGUAGE_REASON
-                else "display",
+                columns.get(reason, "display"),
             )
             self.files.write_row(writer, values, sampling)
             counts[reason] = counts.get(reason, 0) + 1
@@ -1335,7 +1441,8 @@ class TableWriters:
         if headword != known_word:
             lists = {}
             self.related_lists[part] = (headword, lists)
-        split = extract_related_rows(row)
+        listed = self.layout.listed
+        split = extract_related_rows(row, listed.phrases if listed else None)
         if split.deferred:
             self._write_pl_deferred(
                 stack, location, (record_row, split.deferred), sampling
@@ -1482,7 +1589,9 @@ class TableWriters:
         if self.layout.clean_pl_etymology:
             headword = str(json.loads(row.get("word", "") or '""'))
             cell, links = split_pl_links(
-                row.get("etymology_links", ""), headword
+                row.get("etymology_links", ""),
+                headword,
+                listed=self.layout.listed is not None,
             )
             text, texts = split_malformed_etymology(
                 row.get("etymology_texts", "")
@@ -1537,7 +1646,9 @@ class TableWriters:
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        payload: tuple[int, Sequence[PlDeferred | DeferredItem]],
+        payload: tuple[
+            int, Sequence[PlDeferred | DeferredItem | DeferredCells]
+        ],
         sampling: tuple[bool, str],
     ) -> None:
         """Stream broken items to their deferred TSVs."""
@@ -1576,9 +1687,11 @@ class TableWriters:
             entry = writer.summary(self.files.root)
             columns = list(_ITEM_TABLE_COLUMNS[table])
             entry["columns"] = columns
-            # Only the Kaikki PL items hold JSON values.
-            entry["json_columns"] = (
-                [] if table == ITEMS_TABLE else columns[1:-2]
+            # The listed items hold no JSON values.
+            entry["json_columns"] = list(
+                DEFERRED_ELEMENT_JSON_COLUMNS.get(
+                    table, [] if table == ITEMS_TABLE else columns[1:-2]
+                )
             )
             entry["reasons"] = dict(
                 sorted(self.pl_deferred_reasons[owner, table].items())
@@ -1587,7 +1700,12 @@ class TableWriters:
         if items := entries.pop(ITEMS_TABLE, None):
             summary[DEFERRED_ITEMS_KEY] = items
         if entries:
-            summary[PL_DEFERRED_KEY] = entries
+            key = (
+                DEFERRED_ELEMENTS_KEY
+                if self.files.source == KAIKKI_EN_SOURCE
+                else PL_DEFERRED_KEY
+            )
+            summary[key] = entries
 
     def _write_pl_etymology(
         self,

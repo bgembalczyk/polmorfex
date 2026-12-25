@@ -72,6 +72,8 @@ MALFORMED_GLOSS_REASON = "malformed_gloss"
 AMBIGUOUS_LANGUAGE_REASON = "ambiguous_language"
 LANGUAGE_MISMATCH_REASON = "language_mismatch"
 SELF_REFERENCE_REASON = "self_reference"
+LINK_WITH_TARGET_PAGE_REASON = "link_with_target_page"
+LINK_WITH_OTHER_LANGUAGE_REASON = "link_with_other_language"
 ABBREVIATION_ONLY_REASON = "abbreviation_only"
 ETYMOLOGY_REFERENCE_REASON = "cross_reference"
 MALFORMED_ETYMOLOGY_REASON = "malformed_etymology"
@@ -351,22 +353,36 @@ def split_malformed_gloss(
     return {**row, "senses.glosses": ""}, [item]
 
 
-def _link_reason(target: str, headword: str) -> str:
-    """Return why an etymology link is broken, or an empty string."""
+def _link_reason(
+    display: str, target: str, headword: str, *, listed: bool
+) -> str:
+    """Return why an etymology link is deferred, or an empty string.
+
+    A broken link first, then the ``listed`` conditions: a page other
+    than the displayed text, and a language other than Polish.
+    """
     if "#" not in target:
         return LINK_WITHOUT_LANGUAGE_REASON
     page, lang = split_link_target(target)
     if lang is None:
         return AMBIGUOUS_LANGUAGE_REASON
-    if lang:
-        return ""
-    if _GREEK_RE.search(page):
-        return LANGUAGE_MISMATCH_REASON
-    return SELF_REFERENCE_REASON if page == headword else ""
+    if not lang:
+        if _GREEK_RE.search(page):
+            return LANGUAGE_MISMATCH_REASON
+        if page == headword:
+            return SELF_REFERENCE_REASON
+    return _listed_link_reason(display, page, lang) if listed else ""
+
+
+def _listed_link_reason(display: str, page: str, lang: str) -> str:
+    """Return the listed condition which a sound link meets."""
+    if page != display:
+        return LINK_WITH_TARGET_PAGE_REASON
+    return LINK_WITH_OTHER_LANGUAGE_REASON if lang else ""
 
 
 def split_pl_links(
-    cell: str, headword: str = ""
+    cell: str, headword: str = "", *, listed: bool = False
 ) -> tuple[str, list[PlDeferred]]:
     """Move broken links of ``headword`` out of ``cell``."""
     if not cell:
@@ -374,7 +390,7 @@ def split_pl_links(
     kept: list[list[str]] = []
     deferred: list[PlDeferred] = []
     for display, target in cast("list[list[str]]", json.loads(cell)):
-        if reason := _link_reason(target, headword):
+        if reason := _link_reason(display, target, headword, listed=listed):
             deferred.append(
                 PlDeferred(
                     "etymology_links",

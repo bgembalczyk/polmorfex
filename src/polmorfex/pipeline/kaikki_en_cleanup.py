@@ -727,10 +727,10 @@ class KaikkiEnFormRestorer:
         """Rebuild ``etymology_templates.*`` of the 1-based row."""
         rows = self._templates.get(position, {})
         etymon = self._nodes.etymon_name(position)
-        total = len(rows) + (1 if etymon and 0 not in rows else 0)
         names: list[Any] = []
         args: list[list[str | None]] = [[], [], []]
-        for index in range(total):
+        # Deferred templates leave gaps in the indices.
+        for index in sorted({*rows, *([0] if etymon else [])}):
             if index in rows:
                 name, *values = rows[index]
                 names.append(json.loads(name))

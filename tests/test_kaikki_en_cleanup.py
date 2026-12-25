@@ -819,3 +819,119 @@ def test_listed_records_are_deferred(tmp_path: Path) -> None:
         assert [json.loads(row["word"]) for row in rows] == words
     # No table is left of the forms of the deferred lemmas.
     assert not (active / "forms_tags_schemas.tsv").exists()
+
+
+def test_listed_elements_are_deferred(tmp_path: Path) -> None:
+    """Variants, templates, nodes and links leave their records."""
+    variants = [
+        _form_record("kota", "Hash0001", "kot", ["alternative"]),
+        _form_record(
+            "psa", "Hash0002", "pies", ["alternative"], ["alternative"]
+        ),
+        _form_record("kosa", "Hash0003", "kos", ["alternative", "rare"]),
+    ]
+    tree = {"name": "ety", "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*a"}}
+    lemmas = [
+        _listed(
+            "wół",
+            "Hash0004",
+            etymology_templates=[
+                tree,
+                {"name": "cog", "args": {"1": "ru", "2": "вол"}},
+                {"name": "af", "args": {"1": "pl", "2": "a", "3": "b"}},
+                {"name": "dbt", "args": {"1": "pl", "2": "wol"}},
+            ],
+            etymology_links=[
+                ["volley", "volley#English"],
+                ["gol", "goal#English"],
+                ["mecz", "mecz#English:_match"],
+            ],
+            etymology_text="From English volley, gol and mecz.",
+        ),
+        _listed(
+            "byk",
+            "Hash0005",
+            etymology_templates=[
+                {
+                    "name": "etymon",
+                    "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*d"},
+                }
+            ],
+        ),
+        _listed(
+            "osa",
+            "Hash0006",
+            etymology_templates=[
+                {
+                    "name": "ety",
+                    "args": {
+                        "1": "pl",
+                        "2": ":inh",
+                        "3": "sla-pro:*b<ety:inh<gem-pro:*c>>",
+                    },
+                }
+            ],
+        ),
+    ]
+    # Two records with the same term.
+    lemmas += [
+        _listed(
+            word,
+            sense,
+            etymology_templates=[
+                {
+                    "name": "ety",
+                    "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*e"},
+                }
+            ],
+        )
+        for word, sense in (("jak", "Hash0007"), ("tur", "Hash0008"))
+    ]
+    out, tables = _export_listed(tmp_path, [*variants, *lemmas])
+    deferred = out / "deferred" / _SOURCE
+    assert [
+        (row["inflected_row"], row["defer_reason"])
+        for row in _rows(deferred / "inflected_forms_alternatives.tsv")
+    ] == [
+        ("2", "multiple_alternatives"),
+        ("2", "multiple_alternatives"),
+        ("3", "alternative_with_other_tags"),
+    ]
+    assert [
+        (row["template_index"], row["defer_reason"])
+        for row in _rows(deferred / "etymology_templates.tsv")
+    ] == [
+        ("1", "template_of_other_language"),
+        ("2", "template_with_third_arg"),
+    ]
+    assert [
+        (row["record_row"], row["defer_reason"])
+        for row in _rows(deferred / "etymology_nodes.tsv")
+    ] == [
+        ("2", "template_not_ety"),
+        ("3", "multiple_nodes"),
+        ("3", "multiple_nodes"),
+        ("4", "repeated_term"),
+        ("5", "repeated_term"),
+    ]
+    assert [
+        row["defer_reason"] for row in _rows(deferred / "etymology_links.tsv")
+    ] == ["link_with_target_page", "link_with_sense"]
+    # The template of a deferred node is not written either.
+    assert [
+        row["record_row"]
+        for row in _rows(out / _SOURCE / "etymology_templates.tsv")
+    ] == ["1"]
+    raw = RawSource(out, _SOURCE, tables)
+    cells = {
+        json.loads(r.cells["word"]): r.cells for r in raw.records("records")
+    }
+    # The gap in the template indices adds and loses nothing.
+    assert json.loads(cells["wół"]["etymology_templates"]) == [
+        tree,
+        {"name": "dbt", "args": {"1": "pl", "2": "wol"}},
+    ]
+    assert not cells["byk"].get("etymology_templates")
+    assert not cells["osa"].get("etymology_templates")
+    forms = [r.cells.get("forms", "") for r in raw.records("inflected_forms")]
+    assert [bool(cell) for cell in forms] == [True, False, False]

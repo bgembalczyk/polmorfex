@@ -76,6 +76,10 @@ _RELATION_TAGS = {
 
 
 PHRASE_WITHOUT_HEADWORD_REASON = "phrase_without_headword"
+RELATION_REASON = "word_with_relation"
+SENSE_INDEX_REASON = "word_with_sense_index"
+REPEATED_PHRASE_REASON = "repeated_phrase"
+OTHER_SENSE_PHRASE_REASON = "phrase_of_other_sense"
 SLASH_LIST_REASON = "slash_list"
 EMBEDDED_LABEL_REASON = "embedded_label"
 EXPLANATION_REASON = "explanation"
@@ -224,8 +228,14 @@ class RelatedSplit:
     key: str = ""
 
 
-def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
-    """Split ``related.*`` into clean and broken rows."""
+def extract_related_rows(
+    row: Mapping[str, str], repeated_phrases: set[str] | None = None
+) -> RelatedSplit:
+    """Split ``related.*`` into clean and broken rows.
+
+    ``repeated_phrases`` also applies the listed conditions; it holds
+    the phrases which occur more than once in ``related_phrases``.
+    """
     words_raw = row.get("related.word", "")
     if not words_raw:
         return RelatedSplit([], [], 0, 0, [], RelatedNotes())
@@ -276,6 +286,8 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
     kept = drop_poorer_duplicates(items)
     poorer = len(items) - len(kept)
     kept = _defer_phrases(kept, forms, deferred)
+    if repeated_phrases is not None:
+        kept = _defer_listed(kept, row_sense, repeated_phrases, deferred)
     related, phrases = _encode_related(kept, row_sense)
     return RelatedSplit(
         related,
@@ -339,6 +351,55 @@ def _defer_phrases(
     return active
 
 
+def _sense_code(sense: object, row_sense: str) -> str:
+    """Return the written ``sense_index`` of a related word."""
+    if sense is None:
+        return ""
+    text = sense if isinstance(sense, str) else ""
+    if row_sense and text == row_sense:
+        return RELATED_EQUAL_SENSE_MARKER
+    return text
+
+
+def _defer_listed(
+    kept: list[tuple[str, object, object]],
+    row_sense: str,
+    repeated_phrases: set[str],
+    deferred: list[PlDeferred],
+) -> list[tuple[str, object, object]]:
+    """Move the related words of the listed conditions aside."""
+    active = []
+    for item in kept:
+        word, sense, _ = item
+        code = _sense_code(sense, row_sense)
+        if _is_phrase(item):
+            other = code not in {"", RELATED_EQUAL_SENSE_MARKER}
+            checks = (
+                (
+                    REPEATED_PHRASE_REASON,
+                    "related.word",
+                    word in repeated_phrases,
+                ),
+                (OTHER_SENSE_PHRASE_REASON, "related.sense_index", other),
+            )
+        else:
+            checks = (
+                (
+                    RELATION_REASON,
+                    "related.word",
+                    bool(split_relation(word)[0]),
+                ),
+                (SENSE_INDEX_REASON, "related.sense_index", bool(code)),
+            )
+        for reason, column, hit in checks:
+            if hit:
+                deferred.append(PlDeferred("related", item, reason, column))
+                break
+        else:
+            active.append(item)
+    return active
+
+
 def _encode_related(
     kept: list[tuple[str, object, object]], row_sense: str
 ) -> tuple[list[RelatedRow], list[RelatedPhrase]]:
@@ -346,13 +407,7 @@ def _encode_related(
     related: list[RelatedRow] = []
     phrases: list[RelatedPhrase] = []
     for word, si_val, tag_val in kept:
-        si_text = si_val if isinstance(si_val, str) else ""
-        if si_val is None:
-            si_code = ""
-        elif row_sense and si_text == row_sense:
-            si_code = RELATED_EQUAL_SENSE_MARKER
-        else:
-            si_code = si_text
+        si_code = _sense_code(si_val, row_sense)
         if _is_phrase((word, si_val, tag_val)):
             code = "" if si_code == RELATED_EQUAL_SENSE_MARKER else si_code
             phrases.append(RelatedPhrase(word, code))
