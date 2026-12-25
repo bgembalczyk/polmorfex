@@ -31,6 +31,14 @@ FORM_WITHOUT_LEMMA_REASON = "form_without_lemma"
 INCONSISTENT_HEAD_TAGS_REASON = "inconsistent_head_tags"
 INCOMPLETE_ETYMOLOGY_REASON = "incomplete_etymology"
 INCONSISTENT_DEGREE_REASON = "inconsistent_degree"
+CENSORED_SPELLING_REASON = "censored_spelling"
+EMPTY_GLOSS_REASON = "empty_gloss"
+CONTRADICTORY_GENDER_REASON = "contradictory_gender"
+WRONG_SURNAME_DECLENSION_REASON = "wrong_surname_declension"
+_SURNAME_CATEGORY = "Polish surnames"
+_SURNAME_ENDING = "nia"
+# Endings of a feminine surname declined like a foreign word.
+_FOREIGN_ENDINGS = ("nii", "nij")
 # ``senses.tags`` which a ``head_templates.args.1`` value implies.
 HEAD_ARG1_TAGS: dict[str, frozenset[str]] = {
     "f": frozenset({"feminine"}),
@@ -183,6 +191,12 @@ def _checks(
         yield INCOMPLETE_ETYMOLOGY_REASON, columns
     if _inconsistent_degree(_value(row, "word") or "", lemma, tags):
         yield INCONSISTENT_DEGREE_REASON, ("word", "senses.tags")
+    if "*" in (_value(row, "word") or ""):
+        yield CENSORED_SPELLING_REASON, ("word",)
+    if "no-gloss" in tags:
+        yield EMPTY_GLOSS_REASON, ("senses.tags",)
+    if {"animate", "inanimate"} <= tags:
+        yield CONTRADICTORY_GENDER_REASON, ("senses.tags",)
 
 
 def kaikki_en_deferral_hit(
@@ -190,6 +204,26 @@ def kaikki_en_deferral_hit(
 ) -> tuple[str, tuple[str, ...]]:
     """Return ``(reason, columns)`` if the record must be deferred."""
     return next(_checks(row, nodes), ("", ()))
+
+
+def wrong_surname_forms(row: Mapping[str, str]) -> dict[int, str]:
+    """Return ``{index: reason}`` of the wrong forms of a surname.
+
+    A feminine surname ending in ``nia`` with an archaic form is
+    declined like a Polish noun, so ``-nii`` and ``-nij`` are wrong.
+    """
+    tags = _value(row, "forms.tags") or []
+    if not (
+        (_value(row, "word") or "").endswith(_SURNAME_ENDING)
+        and _SURNAME_CATEGORY in (_value(row, "senses.categories.name") or [])
+        and any("archaic" in (item or ()) for item in tags)
+    ):
+        return {}
+    return {
+        index: WRONG_SURNAME_DECLENSION_REASON
+        for index, form in enumerate(_value(row, "forms.form") or [])
+        if str(form).endswith(_FOREIGN_ENDINGS)
+    }
 
 
 def _paradigm_pos(tags: Sequence[str]) -> str:

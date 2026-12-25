@@ -12,6 +12,10 @@ from polmorfex.pipeline.etymology_cleanup import (
     EtymologyNode,
     extract_etymology_links,
 )
+from polmorfex.pipeline.form_cleanup import (
+    FORM_DEFERRAL_RULES,
+    split_deferred_forms,
+)
 from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
     paradigm_mismatch,
@@ -30,6 +34,8 @@ from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+_SOURCE = "kaikki_enwiktionary"
 
 
 def _row(**cells: object) -> dict[str, str]:
@@ -111,6 +117,9 @@ def _node(**changes: Any) -> EtymologyNode:  # noqa: ANN401
             (),
             "inconsistent_degree",
         ),
+        (_row(word="k*rwa"), (), "censored_spelling"),
+        (_row(tags=["no-gloss"]), (), "empty_gloss"),
+        (_row(tags=["animate", "inanimate"]), (), "contradictory_gender"),
         (_row(args2="noun form", lemma="kot"), (), ""),
         (_row(arg1="m-in", tags=["inanimate", "masculine"]), (), ""),
         (_row(names=["ety"], template_arg=[":inh"]), (_node(),), ""),
@@ -183,6 +192,31 @@ def test_link_without_language_round_trip(tmp_path: Path) -> None:
         "records"
     )
     assert json.loads(record.cells["etymology_links"]) == links[1:]
+
+
+@pytest.mark.parametrize(
+    ("word", "category", "forms", "wrong"),
+    [
+        ("Dynia", "Polish surnames", ["Dynii", "Dynij", "Dyni"], 2),
+        ("awania", "Polish nouns", ["awanii", "awanij", "awanio"], 0),
+        ("Hołownia", "Polish surnames", ["Hołowni", "Hołowń", "Hołownio"], 0),
+    ],
+)
+def test_wrong_surname_forms(
+    word: str, category: str, forms: list[str], wrong: int
+) -> None:
+    """Only a surname with an archaic form loses ``-nii`` forms."""
+    row = {
+        "word": json.dumps(word, ensure_ascii=False),
+        "senses.categories.name": json.dumps([category]),
+        "forms.form": json.dumps(forms, ensure_ascii=False),
+        "forms.source": json.dumps([None] * len(forms)),
+        "forms.tags": json.dumps([["genitive"], ["archaic"], ["vocative"]]),
+    }
+    active, deferred = split_deferred_forms(row, FORM_DEFERRAL_RULES[_SOURCE])
+    assert [item.form for item in deferred] == forms[:wrong]
+    assert {item.reason for item in deferred} <= {"wrong_surname_declension"}
+    assert json.loads(active["forms.form"]) == forms[wrong:]
 
 
 def _paradigm_row(word: str, *extra: list[str]) -> dict[str, str]:

@@ -28,6 +28,7 @@ from polmorfex.pipeline.inflected_cleanup import (
     LEMMA_HEAD_COLUMNS,
     DerivedHeadRule,
 )
+from polmorfex.pipeline.kaikki_en_cleanup import wrong_surname_forms
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
@@ -88,6 +89,7 @@ FORM_DEFERRAL_RULES.register(
     FormDeferralRule(
         table_name="forms",
         defer_tag="error-unrecognized-form",
+        broken_forms=wrong_surname_forms,
     ),
 )
 
