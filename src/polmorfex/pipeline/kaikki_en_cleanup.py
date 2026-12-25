@@ -52,6 +52,34 @@ _COMPARISON_END_RE = re.compile(
     r"\.(?=\s|$)|;|ultimately|By surface analysis|borrowed|derived"
     r"|inherited|, from"
 )
+HEAD_NAME_KEY = "derived_head_name"
+HEAD_NAME_COLUMN = "head_templates.name"
+HEAD_NAME_EXCEPTIONS_TABLE = "records_head_name_exceptions"
+HEAD_NAME_EXCEPTIONS_COLUMNS = ("record_row", HEAD_NAME_COLUMN)
+# ``head`` goes with ``args.1`` = ``pl``, the others follow ``pos``.
+_HEAD_ARG1, _HEAD_NAME = "pl", "head"
+_POS_HEAD_NAMES = {
+    "adv": "pl-adv",
+    "name": "pl-proper noun",
+    "noun": "pl-noun",
+    "verb": "pl-verb",
+}
+FORM_VALUES_KEY = "derived_form_values"
+FORM_EXCEPTIONS_TABLE = "records_form_exceptions"
+FORM_EXCEPTIONS_COLUMNS = ("record_row",)
+# ``(tags, args.1, source tags)`` of a form which repeats another
+# value: no ``args.1`` means any, no source tags means the word. The
+# tags are sorted and no source is itself derived.
+_DERIVED_FORMS: tuple[
+    tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]], ...
+] = (
+    (("nominative", "singular"), (), ()),
+    (("plural", "vocative"), (), ("nominative", "plural")),
+    (("locative", "singular"), ("f",), ("dative", "singular")),
+    (("accusative", "plural"), ("f", "m-in", "n"), ("nominative", "plural")),
+    (("accusative", "singular"), ("m-in", "n"), ()),
+    (("accusative", "plural"), ("m-pr",), ("genitive", "plural")),
+)
 _SURNAME_CATEGORY = "Polish surnames"
 _SURNAME_ENDING = "nia"
 # Endings of a feminine surname declined like a foreign word.
@@ -304,6 +332,108 @@ def link_reasons(
     return reasons
 
 
+def head_name_summary() -> dict[str, Any]:
+    """Return the rule restoring ``head_templates.name``."""
+    return {
+        "column": HEAD_NAME_COLUMN,
+        "arg_column": "head_templates.args.1",
+        "pos_column": "pos",
+        "arg_1": _HEAD_ARG1,
+        "arg_1_name": _HEAD_NAME,
+        "pos_names": dict(_POS_HEAD_NAMES),
+    }
+
+
+def predict_head_name(row: Mapping[str, str], rule: Mapping[str, Any]) -> str:
+    """Return the template name cell implied by ``args.1`` and pos."""
+    if _value(row, rule["arg_column"]) == rule["arg_1"]:
+        name = rule["arg_1_name"]
+    else:
+        name = rule["pos_names"].get(_value(row, rule["pos_column"]), "")
+    return json_text(name) if name else ""
+
+
+def form_values_summary() -> dict[str, Any]:
+    """Return the rules restoring the left out ``forms.form``."""
+    return {
+        "column": "forms.form",
+        "tags_column": "forms.tags",
+        "arg_column": "head_templates.args.1",
+        "word_column": "word",
+        "rules": [
+            {
+                "tags": list(tags),
+                "args_1": list(args),
+                "source_tags": list(source),
+            }
+            for tags, args, source in _DERIVED_FORMS
+        ],
+    }
+
+
+def _form_rules(
+    row: Mapping[str, str], rule: Mapping[str, Any]
+) -> list[tuple[list[str], Mapping[str, Any] | None]]:
+    """Return ``(sorted tags, rule of the form or None)`` per form."""
+    arg1 = _value(row, rule["arg_column"]) or ""
+    rules = [
+        item
+        for item in rule["rules"]
+        if not item["args_1"] or arg1 in item["args_1"]
+    ]
+    return [
+        (tags, next((r for r in rules if r["tags"] == tags), None))
+        for tags in (
+            sorted(item or ())
+            for item in _value(row, rule["tags_column"]) or []
+        )
+    ]
+
+
+def fill_form_values(
+    row: Mapping[str, str], stored: Sequence[Any], rule: Mapping[str, Any]
+) -> list[Any]:
+    """Return all forms of ``row``, given the ``stored`` ones."""
+    found = _form_rules(row, rule)
+    kept = iter(stored)
+    forms = [None if item else next(kept) for _, item in found]
+    word = _value(row, rule["word_column"])
+    for index, (_, item) in enumerate(found):
+        if item is None:
+            continue
+        source = item["source_tags"]
+        forms[index] = (
+            next(
+                (forms[i] for i, (t, _) in enumerate(found) if t == source),
+                None,
+            )
+            if source
+            else word
+        )
+    return forms
+
+
+def omit_form_values(
+    row: Mapping[str, str], rule: Mapping[str, Any]
+) -> str | None:
+    """Return ``forms.form`` without what the rules restore.
+
+    ``None`` if they would not restore every form of the record.
+    """
+    cell = row.get(rule["column"], "")
+    forms = _value(row, rule["column"])
+    if not forms:
+        return cell
+    stored = [
+        form
+        for form, (_, item) in zip(forms, _form_rules(row, rule), strict=True)
+        if item is None
+    ]
+    if fill_form_values(row, stored, rule) != forms:
+        return None
+    return json_text(stored)
+
+
 def _paradigm_pos(tags: Sequence[str]) -> str:
     """Return the part of speech of an adjectival form record."""
     return "adj" if _DEGREE_TAGS & set(tags) else "verb"
@@ -484,6 +614,10 @@ class KaikkiEnFormRestorer:
         self._etymology = summary.get(ETYMOLOGY_TEMPLATES_KEY)
         self._alternatives: dict[int, list[tuple[Any, Any]]] = {}
         self._inflection_exceptions: dict[int, str] = {}
+        self._head_name = summary.get(HEAD_NAME_KEY)
+        self._form_values = summary.get(FORM_VALUES_KEY)
+        self._head_names: dict[int, str] = {}
+        self._whole_forms: set[int] = set()
         self._templates: dict[int, dict[int, list[str]]] = {}
         meta = summary.get(ALTERNATIVES_KEY)
         self._forms = self._paradigm is not None or meta is not None
@@ -497,6 +631,13 @@ class KaikkiEnFormRestorer:
         if exc := (self._inflection or {}).get("exceptions_file"):
             for row, (cell,) in _rows_by_position(table_path, summary, exc):
                 self._inflection_exceptions[row] = cell
+        if exc := (self._head_name or {}).get("exceptions_file"):
+            for row, (cell,) in _rows_by_position(table_path, summary, exc):
+                self._head_names[row] = cell
+        if exc := (self._form_values or {}).get("exceptions_file"):
+            self._whole_forms.update(
+                row for row, _ in _rows_by_position(table_path, summary, exc)
+            )
         if (moved := self._etymology) and moved.get("path"):
             for row, (index, *cells) in _rows_by_position(
                 table_path, summary, moved
@@ -510,7 +651,15 @@ class KaikkiEnFormRestorer:
     @property
     def decodes(self) -> bool:
         """Return whether ``restore_decoded`` has anything to do."""
-        return self._head_tags is not None or self._inflection is not None
+        return any(
+            rule is not None
+            for rule in (
+                self._head_tags,
+                self._inflection,
+                self._head_name,
+                self._form_values,
+            )
+        )
 
     def restore_into(self, position: int, cells: dict[str, str]) -> None:
         """Rebuild the columns held by other tables, before decoding."""
@@ -521,6 +670,19 @@ class KaikkiEnFormRestorer:
 
     def restore_decoded(self, position: int, cells: dict[str, str]) -> None:
         """Rebuild what follows from the dictionary-decoded cells."""
+        if rule := self._head_name:
+            cells[rule["column"]] = self._head_names.get(
+                position, predict_head_name(cells, rule)
+            )
+        if (
+            (rule := self._form_values)
+            and position not in self._whole_forms
+            and _value(cells, rule["tags_column"])
+        ):
+            stored = _value(cells, rule["column"]) or []
+            cells[rule["column"]] = json_text(
+                fill_form_values(cells, stored, rule)
+            )
         if self._head_tags is not None:
             arg1 = _value(cells, "head_templates.args.1") or ""
             tags = json.loads(cells["senses.tags"])

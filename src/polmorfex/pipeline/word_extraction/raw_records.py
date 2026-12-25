@@ -42,6 +42,7 @@ from polmorfex.pipeline.inflected_cleanup import (
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVES_KEY,
     ETYMOLOGY_TEMPLATES_KEY,
+    HEAD_NAME_KEY,
     INFLECTION_TEMPLATE_KEY,
     PARADIGM_KEY,
     KaikkiEnFormRestorer,
@@ -518,9 +519,9 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
                     "restored_columns", ()
                 ),
                 *(
-                    (summary[INFLECTION_TEMPLATE_KEY]["column"],)
-                    if INFLECTION_TEMPLATE_KEY in summary
-                    else ()
+                    summary[key]["column"]
+                    for key in (INFLECTION_TEMPLATE_KEY, HEAD_NAME_KEY)
+                    if key in summary
                 ),
             )
         ),

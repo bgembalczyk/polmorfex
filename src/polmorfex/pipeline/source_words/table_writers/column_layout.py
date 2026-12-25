@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ETYMOLOGY_TEMPLATE_COLUMNS,
+    HEAD_NAME_COLUMN,
     INFLECTION_TEMPLATE_COLUMN,
     KAIKKI_EN_SOURCE,
     PARADIGM_COLUMNS,
@@ -151,6 +152,18 @@ class ColumnLayout:
             "head_templates.args.1",
         )
 
+    def derives_head_name(self, part: str) -> bool:
+        """Return whether the head template name is derived."""
+        return self.is_records(
+            part, HEAD_NAME_COLUMN, "head_templates.args.1", "pos"
+        )
+
+    def derives_forms(self, part: str) -> bool:
+        """Return whether repeated ``forms.form`` are left out."""
+        return self.is_records(
+            part, "forms.form", "forms.tags", "head_templates.args.1", "word"
+        )
+
     def moves_etymology(self, part: str) -> bool:
         """Return whether templates are stored in their own table."""
         return self.clean_etymology and self.is_records(
@@ -162,6 +175,8 @@ class ColumnLayout:
         columns: list[str] = []
         if self.derives_inflection(part):
             columns.append(INFLECTION_TEMPLATE_COLUMN)
+        if self.derives_head_name(part):
+            columns.append(HEAD_NAME_COLUMN)
         if self.moves_etymology(part):
             columns.extend(ETYMOLOGY_TEMPLATE_COLUMNS)
         return tuple(columns)

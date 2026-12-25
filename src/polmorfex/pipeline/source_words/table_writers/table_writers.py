@@ -96,8 +96,15 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     ETYMOLOGY_TEMPLATES_KEY,
     ETYMOLOGY_TEMPLATES_TABLE,
     FORM_COLUMNS,
+    FORM_EXCEPTIONS_COLUMNS,
+    FORM_EXCEPTIONS_TABLE,
+    FORM_VALUES_KEY,
     HEAD_ARG1_TAGS,
     HEAD_ARG_TAGS_KEY,
+    HEAD_NAME_COLUMN,
+    HEAD_NAME_EXCEPTIONS_COLUMNS,
+    HEAD_NAME_EXCEPTIONS_TABLE,
+    HEAD_NAME_KEY,
     INFLECTED_PART,
     INFLECTION_EXCEPTIONS_COLUMNS,
     INFLECTION_EXCEPTIONS_TABLE,
@@ -109,10 +116,14 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     PARADIGM_PART,
     alternative_cells,
     etymology_templates_summary,
+    form_values_summary,
+    head_name_summary,
     inflection_template_summary,
     link_reasons,
     long_etymology_cells,
+    omit_form_values,
     paradigm_summary,
+    predict_head_name,
     predict_inflection_template,
     strip_head_arg_tags,
 )
@@ -417,6 +428,10 @@ class TableWriters:
     deferred_link_reasons: dict[str, dict[str, int]] = field(
         default_factory=dict
     )
+    head_name_exceptions: dict[str, TableTsvWriter] = field(
+        default_factory=dict
+    )
+    form_exceptions: dict[str, TableTsvWriter] = field(default_factory=dict)
     compacted: CompactedRows = field(init=False)
     deferred_rows: DeferredRows = field(init=False)
 
@@ -798,6 +813,29 @@ class TableWriters:
                 self.files.write_row(writer, values, sampling)
         if self.layout.strips_head_tags(part):
             row["senses.tags"] = strip_head_arg_tags(row)
+        if self.layout.derives_head_name(part):
+            actual = row.get(HEAD_NAME_COLUMN, "")
+            if actual != predict_head_name(row, head_name_summary()):
+                writer = self.files.sidecar_writer(
+                    stack,
+                    self.head_name_exceptions,
+                    location,
+                    (HEAD_NAME_EXCEPTIONS_TABLE, HEAD_NAME_EXCEPTIONS_COLUMNS),
+                )
+                values = (str(record_row), actual)
+                self.files.write_row(writer, values, sampling)
+        if self.layout.derives_forms(part):
+            stored = omit_form_values(row, form_values_summary())
+            if stored is not None:
+                row["forms.form"] = stored
+                return
+            writer = self.files.sidecar_writer(
+                stack,
+                self.form_exceptions,
+                location,
+                (FORM_EXCEPTIONS_TABLE, FORM_EXCEPTIONS_COLUMNS),
+            )
+            self.files.write_row(writer, (str(record_row),), sampling)
 
     def _write_long_etymology(
         self,
@@ -1929,6 +1967,7 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self._apply_paradigm_metadata(summary, part)
+        self._apply_omitted_values_metadata(summary, part)
         self.compacted.apply_compaction_metadata(summary, part)
         self._apply_uw_metadata(summary, part)
         _ = part_cols_set
@@ -1956,6 +1995,37 @@ class TableWriters:
                 if part in writers
             },
         )
+
+    def _apply_omitted_values_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach the rules of the left out names and forms."""
+        for derives, key, rule, writers, columns, json_columns in (
+            (
+                self.layout.derives_head_name(part),
+                HEAD_NAME_KEY,
+                head_name_summary(),
+                self.head_name_exceptions,
+                HEAD_NAME_EXCEPTIONS_COLUMNS,
+                (HEAD_NAME_COLUMN,),
+            ),
+            (
+                self.layout.derives_forms(part),
+                FORM_VALUES_KEY,
+                form_values_summary(),
+                self.form_exceptions,
+                FORM_EXCEPTIONS_COLUMNS,
+                (),
+            ),
+        ):
+            if not derives:
+                continue
+            if exc_writer := writers.get(part):
+                exc = exc_writer.summary(self.files.root)
+                exc["columns"] = list(columns)
+                exc["json_columns"] = list(json_columns)
+                rule["exceptions_file"] = exc
+            summary[key] = rule
 
     def _apply_paradigm_metadata(
         self, summary: dict[str, Any], part: str

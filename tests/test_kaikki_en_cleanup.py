@@ -495,6 +495,92 @@ def test_etymology_text_is_not_stored(tmp_path: Path) -> None:
         assert "etymology_text" not in path.read_text("utf-8"), path
 
 
+def _declined(arg1: str, gender: list[str], word: str = "") -> dict[str, Any]:
+    """Return a noun whose repeated forms follow ``arg1``."""
+    forms = [
+        ("nominative singular", "kra"),
+        ("genitive singular", "kry"),
+        ("dative singular", "krze"),
+        ("accusative singular", "kra"),
+        ("locative singular", "krze"),
+        ("nominative plural", "kry"),
+        ("genitive plural", "kier"),
+        ("accusative plural", "kier" if arg1 == "m-pr" else "kry"),
+        ("vocative plural", "kry"),
+    ]
+    word = word or f"kra {arg1}"
+    repeated = {"nominative singular"}
+    if arg1 in {"m-in", "n"}:
+        repeated.add("accusative singular")
+    return _record(
+        word,
+        tags=gender,
+        head_templates=[{"name": "pl-noun", "args": {"1": arg1}}],
+        forms=[
+            {
+                "form": word if tags in repeated else f,
+                "source": "declension",
+                "tags": sorted(tags.split()),
+            }
+            for tags, f in forms
+        ],
+    )
+
+
+def test_derived_values_round_trip(tmp_path: Path) -> None:
+    """Repeated forms and template names are left out and restored."""
+    records = [
+        _declined("f", ["feminine"]),
+        _declined("m-in", ["inanimate", "masculine"]),
+        _declined("m-pr", ["masculine", "person"]),
+        _declined("n", ["neuter"]),
+        # Its accusative breaks the rule, its template the ``pos`` one.
+        _declined("m-in", ["inanimate", "masculine"], "kra x")
+        | {"head_templates": [{"name": "pl-prop", "args": {"1": "m-in"}}]},
+    ]
+    records[-1]["forms"][3]["form"] = "kre"
+    columns = ["word", "pos", "head_templates", "forms", "senses"]
+    write_manifest(tmp_path / "sources", _SOURCE)
+    write_raw_jsonl(
+        tmp_path / "raw",
+        _SOURCE,
+        "en.jsonl.gz",
+        records,
+        json_columns=columns,
+    )
+    out = tmp_path / "00b"
+    SourceWords.export(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=tmp_path / "sources",
+            output_dir=out,
+            sources=(_SOURCE,),
+        )
+    )
+    stored = (out / _SOURCE / "records.tsv").read_text("utf-8").splitlines()
+    header = stored[0].split("\t")
+    assert "head_templates.name" not in header
+    first = dict(zip(header, stored[1].split("\t"), strict=True))
+    kept = ["kry", "krze", "kra", "kry", "kier"]
+    assert json.loads(first["forms.form"]) == kept
+    for name, rows in (
+        ("records_form_exceptions", ["record_row", "5"]),
+        (
+            "records_head_name_exceptions",
+            ["record_row\thead_templates.name", '5\t"pl-prop"'],
+        ),
+    ):
+        path = out / _SOURCE / f"{name}.tsv"
+        assert path.read_text("utf-8").splitlines() == rows
+    tables = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))[
+        "tables"
+    ][_SOURCE]
+    restored = list(RawSource(out, _SOURCE, tables).records("records"))
+    for original, record in zip(records, restored, strict=True):
+        for column in ("head_templates", "forms"):
+            assert json.loads(record.cells[column]) == original[column]
+
+
 @pytest.mark.parametrize(
     ("link", "cells"),
     [
