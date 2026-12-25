@@ -46,29 +46,8 @@ RELATION_LABELS = ("forma żeńska", "forma męska")
 MAX_REPEAT_DISTANCE = 5
 RELATED_TAGS_SCHEMA_COLUMNS: tuple[str, ...] = ("schema_id", "tags")
 RELATED_TAGS_SCHEMA_JSON_COLUMNS: tuple[str, ...] = ("tags",)
-RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "template_id",
-    "form",
-)
-RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("form",)
-COLLOCATION_TEMPLATES_COLUMNS: tuple[str, ...] = ("template_id", "template")
-COLLOCATION_TEMPLATES_JSON_COLUMNS: tuple[str, ...] = ("template",)
-COLLOCATION_SEPARATOR = " • "
-COLLOCATION_SLOT = "{}"
-DEFERRED_RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "text",
-    "sense_index",
-    "tags",
-    "defer_reason",
-    "defer_columns",
-)
-DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("text", "tags")
-COLLOCATION_SENSE_INDEX_REASON = "unexpected_collocation_sense_index"
-COLLOCATION_TAGS_REASON = "collocation_tags"
-DEFERRED_COLLOCATION_TAG = '["no-singulative"]'
 RELATED_EQUAL_SENSE_MARKER = "="
+# Collocations are repeated template blocks, which are not kept.
 COLLOCATION_BULLET = "•"
 ELLIPSIS_REASON = "ellipsis"
 TRUNCATED_REASON = "truncated"
@@ -225,77 +204,6 @@ class RelatedPhrase:
         return (str(record_row), json_text(self.word), self.sense_index_code)
 
 
-@dataclass(frozen=True, slots=True)
-class RelatedCollocationRow:
-    """One collocation block with ``•`` split from ``related``."""
-
-    text: str
-    sense_index: str
-    tags_json: str
-
-    def to_deferred_cells(
-        self, record_row: int, reason: str, cols: tuple[str, ...]
-    ) -> tuple[str, ...]:
-        """Format this deferred collocation row with metadata."""
-        return (
-            str(record_row),
-            json_text(self.text),
-            self.sense_index,
-            self.tags_json,
-            reason,
-            ",".join(cols),
-        )
-
-
-def collocation_deferral(
-    item: RelatedCollocationRow,
-    row_sense: str,
-) -> tuple[str, tuple[str, ...]]:
-    """Return ``(reason, columns)`` when a collocation must defer."""
-    cols: list[str] = []
-    if item.sense_index != row_sense:
-        cols.append("sense_index")
-    if item.tags_json == DEFERRED_COLLOCATION_TAG:
-        cols.append("tags")
-    elif item.tags_json:
-        msg = f"Unexpected non-empty collocation tags: {item.tags_json!r}"
-        raise ValueError(msg)
-    if not cols:
-        return "", ()
-    reason = (
-        COLLOCATION_SENSE_INDEX_REASON
-        if "sense_index" in cols
-        else COLLOCATION_TAGS_REASON
-    )
-    return reason, tuple(cols)
-
-
-def collocation_pattern(words: list[str]) -> re.Pattern[str]:
-    """Match any of ``words`` as a whole word, the longest first."""
-    ordered = sorted(set(words) - {""}, key=lambda word: (-len(word), word))
-    alternatives = "|".join(map(re.escape, ordered))
-    return re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)")
-
-
-def collocation_template(
-    fragment: str, headword: str, pattern: re.Pattern[str]
-) -> tuple[str, str]:
-    """Return ``(template, form)`` of one collocation fragment.
-
-    The word found becomes ``{}`` if the fragment has only one form of
-    the record. An empty ``form`` stands for the headword.
-    """
-    if COLLOCATION_SLOT in fragment:
-        msg = f"Collocation contains {COLLOCATION_SLOT}: {fragment!r}"
-        raise ValueError(msg)
-    found = set(pattern.findall(fragment))
-    if len(found) != 1:
-        return fragment, ""
-    word = found.pop()
-    template = pattern.sub(COLLOCATION_SLOT, fragment)
-    return template, "" if word == headword else word
-
-
 @dataclass(slots=True)
 class RelatedNotes:
     """Counters for retained edge-case references in ``related``."""
@@ -310,17 +218,17 @@ class RelatedSplit:
     related: list[RelatedRow]
     phrases: list[RelatedPhrase]
     poorer: int
-    collocations: list[RelatedCollocationRow]
+    collocations: int
     deferred: list[PlDeferred]
     notes: RelatedNotes
     key: str = ""
 
 
 def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
-    """Split ``related.*`` into clean, collocation and broken rows."""
+    """Split ``related.*`` into clean and broken rows."""
     words_raw = row.get("related.word", "")
     if not words_raw:
-        return RelatedSplit([], [], 0, [], [], RelatedNotes())
+        return RelatedSplit([], [], 0, 0, [], RelatedNotes())
     words = cast("list[object]", json.loads(words_raw))
     si_raw = row.get("related.sense_index", "")
     tags_raw = row.get("related.tags", "")
@@ -343,7 +251,7 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
     headword = headword_val if isinstance(headword_val, str) else ""
 
     items: list[tuple[str, object, object]] = []
-    collocations: list[RelatedCollocationRow] = []
+    collocations = 0
     deferred: list[PlDeferred] = []
     notes = RelatedNotes()
     for word_val, si_val, tag_val in zip(
@@ -351,13 +259,7 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
     ):
         word = word_val if isinstance(word_val, str) else ""
         if COLLOCATION_BULLET in word:
-            collocations.append(
-                RelatedCollocationRow(
-                    text=word,
-                    sense_index=si_val if isinstance(si_val, str) else "",
-                    tags_json="" if tag_val is None else json_text(tag_val),
-                )
-            )
+            collocations += 1
         elif found := _entry_defer_reason((word, si_val, tag_val)):
             deferred.append(
                 PlDeferred("related", (word, si_val, tag_val), *found)

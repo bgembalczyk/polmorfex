@@ -42,13 +42,7 @@ from polmorfex.pipeline.pl_cleanup import (
 )
 from polmorfex.pipeline.plwordnet_relations import PLWN_DC
 from polmorfex.pipeline.related_cleanup import (
-    COLLOCATION_SENSE_INDEX_REASON,
-    COLLOCATION_TAGS_REASON,
-    DEFERRED_RELATED_COLLOCATIONS_COLUMNS,
-    RELATED_COLLOCATIONS_COLUMNS,
     RELATED_KEY,
-    RelatedCollocationRow,
-    collocation_deferral,
 )
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
@@ -6119,7 +6113,7 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
 
 
 def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
-    """Verify PL related normalization and collocation splitting."""
+    """Verify PL related normalization; collocations are dropped."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_plwiktionary")
     records: list[dict[str, Any]] = [
@@ -6204,49 +6198,9 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     rel_meta = pl_tbl[RELATED_KEY]
     expected_clean = 6
     assert rel_meta["rows"] == expected_clean
-    colloc_meta = rel_meta["collocations_file"]
-    assert colloc_meta["items"] == TWO
-    assert colloc_meta["affected_rows"] == TWO
-    assert colloc_meta["columns"] == list(RELATED_COLLOCATIONS_COLUMNS)
-    assert colloc_meta["json_columns"] == ["form"]
-    def_meta = colloc_meta["deferred_file"]
-    assert def_meta["path"] == (
-        "deferred/kaikki_plwiktionary/related_collocations.tsv"
-    )
-    assert def_meta["rows"] == TWO
-    assert def_meta["columns"] == list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS)
-    assert def_meta["json_columns"] == ["text", "tags"]
-    assert def_meta["reasons"] == {
-        COLLOCATION_SENSE_INDEX_REASON: 1,
-        COLLOCATION_TAGS_REASON: 1,
-    }
-    assert def_meta["by_columns"] == {"sense_index": 1, "tags": 1}
+    assert rel_meta["dropped_collocations"] == len(records)
+    assert not list(out.rglob("*collocation*"))
     assert rel_meta["kept_notes"] == {"self_references": 1}
-    colloc_lines = (
-        (out / "kaikki_plwiktionary" / "related_collocations.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    assert colloc_lines[0].split("\t") == ["record_row", "template_id", "form"]
-    # Both headwords share the templates ``pan {}`` and ``święty {}``.
-    assert colloc_lines[1:] == ["1\t1\t", "1\t2\t", "2\t1\t", "2\t2\t"]
-    def_lines = (
-        (out / "deferred" / "kaikki_plwiktionary" / "related_collocations.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    assert def_lines[0].split("\t") == list(
-        DEFERRED_RELATED_COLLOCATIONS_COLUMNS
-    )
-    assert len(def_lines) == 1 + TWO
-    assert def_lines[1].startswith('3\t"Bielce • w Bielcach"\t1.1\t')
-    assert def_lines[1].endswith(f"\t{COLLOCATION_TAGS_REASON}\ttags")
-    assert def_lines[2].startswith(
-        '4\t"święta Felikula • dzień Felikuli"\t1\t'
-    )
-    assert def_lines[2].endswith(
-        f"\t{COLLOCATION_SENSE_INDEX_REASON}\tsense_index"
-    )
     read_back = list(
         RawSource(
             out,
@@ -6267,13 +6221,6 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     assert json.loads(read_back[3].cells["related"]) == [
         {"word": "Felikulanka"}
     ]
-    with pytest.raises(ValueError, match="Unexpected non-empty collocation"):
-        collocation_deferral(
-            RelatedCollocationRow(
-                text="x • y", sense_index="1.1", tags_json='["other"]'
-            ),
-            "1.1",
-        )
 
 
 def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
