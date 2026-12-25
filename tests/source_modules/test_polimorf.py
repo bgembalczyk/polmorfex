@@ -81,12 +81,11 @@ def stored(out: Path, name: str = "records") -> list[str]:
 
 
 def restored(out: Path, tables: dict[str, Any]) -> list[Cells]:
-    """Read the records back, and check their columns and numbers."""
+    """Read the records back, and check their columns."""
     records = list(RawSource(out, "polimorf", tables).records("records"))
-    assert [row.number for row in records] == list(range(1, len(records) + 1))
-    assert all(tuple(row.cells) == COLUMNS for row in records)
+    assert all(set(row.cells) == set(COLUMNS) for row in records)
     assert {row.cells["dataset"] for row in records} <= {"polimorf"}
-    return [tuple(row.cells.values())[:-1] for row in records]
+    return [tuple(row.cells[name] for name in COLUMNS[:-1]) for row in records]
 
 
 def escaped(row: Cells) -> Cells:
@@ -119,14 +118,10 @@ def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
     table = tables["p.tab"]["records"]
     assert table["constant_columns"] == {"dataset": "polimorf"}
     assert table["dictionary_columns"]["tag"]["json_columns"] == []
-    assert table["row_compaction"]["default_values"] == {
-        "name_category": {
-            "value": COMMON,
-            "tag_column": "tag",
-            "tag_classes": ["subst", "depr"],
-            "missing": "-",
-        }
-    }
+    assert table["conditional_defaults"]["name_category"]["classes"] == [
+        "subst",
+        "depr",
+    ]
     assert restored(out, tables) == [escaped(row) for row in rows]
 
 
@@ -144,8 +139,14 @@ def test_distant_duplicates_are_dropped(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("row", "message"),
     [
-        (("kto", "kto", "subst:sg:nom:m1", "-", ""), "literal '-'"),
-        (("iść", "iść", "inf:imperf", COMMON, ""), "with tag 'inf:imperf'"),
+        (
+            ("kto", "kto", "subst:sg:nom:m1", "-", ""),
+            "'-' of 'name_category' is reserved",
+        ),
+        (
+            ("iść", "iść", "inf:imperf", COMMON, ""),
+            "for 'tag' outside subst, depr",
+        ),
     ],
 )
 def test_unexpected_category_stops_the_export(
@@ -154,19 +155,6 @@ def test_unexpected_category_stops_the_export(
     """A category that could not be read back is an error."""
     with pytest.raises(ValueError, match=message):
         export(tmp_path, [row])
-
-
-def test_reader_rejects_what_it_cannot_restore(tmp_path: Path) -> None:
-    """Rules of other tables are not silently ignored."""
-    out, tables = export(tmp_path, [KOT])
-    table = tables["p.tab"]["records"]
-    table["mapped_columns"] = {}
-    with pytest.raises(ValueError, match="mapped_columns"):
-        restored(out, tables)
-    del table["mapped_columns"]
-    del table["dictionary_columns"]
-    with pytest.raises(ValueError, match="needs a dictionary"):
-        restored(out, tables)
 
 
 def test_a_lexeme_is_stored_once(tmp_path: Path) -> None:
@@ -199,24 +187,18 @@ def test_negated_rows_are_derived(tmp_path: Path) -> None:
     ]
     table = tables["p.tab"]["records"]
     assert table["deduplicated_rows"] == 1
-    assert table["row_compaction"]["derived_rows"] == {
-        "form_column": "form",
-        "prefix": "nie",
-        "tag_column": "tag",
-        "base_suffix": ":aff",
-        "derived_suffix": ":neg",
-        "rows": 1,
-    }
+    families = table["derived_row_families"]["families"]
+    assert families["negation"]["rows"] == 1
     assert restored(out, tables) == [KOT, AFF, NEG, own]
 
 
 @pytest.mark.parametrize(
     ("rows", "message"),
     [
-        ([KOT, NEG], "'nieczytany .*:neg rzad. polimorf' has no ':aff' row"),
-        ([AFF, KOT], "'nieczytany .*' is missing, but has a ':aff' row"),
-        ([AFF, (*NEG[:4], "")], "^2 ':neg' rows cannot be restored"),
-        ([AFF, ("czytany", *NEG[1:])], "^2 ':neg' rows cannot be restored"),
+        ([KOT, NEG], "No base row of 'negation'"),
+        ([AFF, KOT], "No 'ppas:.*:neg' row of 'negation'"),
+        ([AFF, (*NEG[:4], "")], "No base row of 'negation'"),
+        ([AFF, ("czytany", *NEG[1:])], "No base row of 'negation'"),
     ],
 )
 def test_unpaired_negation_stops_the_export(
@@ -226,6 +208,30 @@ def test_unpaired_negation_stops_the_export(
     with pytest.raises(ValueError, match=message):
         export(tmp_path, rows)
     assert not (tmp_path / "words").exists()
+
+
+def test_personal_past_is_derived_after_duplicates(tmp_path: Path) -> None:
+    """A repeated base row is folded once, a missing form is listed."""
+    base = ("brakło", "braknąć", "praet:sg:n:perf", "", "")
+    third = ("brakło", "braknąć", "praet:sg:n:ter:perf", "", "")
+    first = ("brakłom", "braknąć", "praet:sg:n:pri:perf", "", "")
+    second = ("brakłoś", "braknąć", "praet:sg:n:sec:perf", "", "")
+    cond = ("brakłoby", "braknąć", "cond:sg:n:ter:perf", "", "")
+    rows = [base, base, third, third, second, cond]
+    out, tables = export(tmp_path, rows)
+    assert stored(out) == ["brakło\t1\t1"]
+    assert stored(out, "derived_rows_exceptions") == [
+        f"1\t{tag}"
+        for tag in (
+            "cond:sg:n:pri:perf",
+            "cond:sg:n:sec:perf",
+            "praet:sg:n:pri:perf",
+        )
+    ]
+    table = tables["p.tab"]["records"]
+    assert table["deduplicated_rows"] == len([base, third])
+    assert first not in restored(out, tables)
+    assert sorted(restored(out, tables)) == sorted([base, third, second, cond])
 
 
 def test_entries_are_the_same_as_in_the_source(tmp_path: Path) -> None:

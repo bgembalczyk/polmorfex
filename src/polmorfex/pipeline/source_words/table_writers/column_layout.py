@@ -26,7 +26,6 @@ if TYPE_CHECKING:
     )
     from polmorfex.pipeline.inflected_cleanup import DerivedHeadRule
     from polmorfex.pipeline.obserwatorium_uw_cleanup import UwIndex
-    from polmorfex.pipeline.row_compaction import RowCompactor
     from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 
 
@@ -47,7 +46,6 @@ class ColumnLayout:
     clean_related: bool
     forms_source_rule: FormsSourceRule | None
     forms_sense_index_rule: FormsSenseIndexRule | None
-    row_compactor: RowCompactor | None = None
     uw_index: UwIndex | None = None
 
     def compacts(self) -> bool:
@@ -248,9 +246,6 @@ class ColumnLayout:
             return cols
         if dropped:
             return drop_columns(self.active_columns, tuple(dropped))
-        if self.row_compactor is not None:
-            rule = self.row_compactor.rules.lexemes
-            return rule.stored_columns(self.active_columns)
         return self.active_columns
 
     def dedup_available_cols(self, part: str, part_cols: set[str]) -> set[str]:

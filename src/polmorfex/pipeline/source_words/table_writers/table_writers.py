@@ -235,9 +235,6 @@ from polmorfex.pipeline.singleton_lists import (
     filter_unwrapped_objects,
 )
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
-from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
-    CompactedRows,
-)
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
 )
@@ -417,12 +414,10 @@ class TableWriters:
         default_factory=dict
     )
     form_exceptions: dict[str, TableTsvWriter] = field(default_factory=dict)
-    compacted: CompactedRows = field(init=False)
     deferred_rows: DeferredRows = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
-        self.compacted = CompactedRows(files=self.files, layout=self.layout)
         self.deferred_rows = DeferredRows(
             files=self.files, columns=self.columns
         )
@@ -484,12 +479,6 @@ class TableWriters:
                 (sampled, word),
             )
             return
-        compacted = self.compacted.compact_row(
-            stack, (part, target), processed
-        )
-        if compacted is None:
-            return
-        processed = compacted
         active_part = part
         active_target = target
         if matched_split := self.layout.matching_split(processed):
@@ -1836,7 +1825,6 @@ class TableWriters:
         self._apply_derived_row_metadata(summary, part)
         self._apply_paradigm_metadata(summary, part)
         self._apply_omitted_values_metadata(summary, part)
-        self.compacted.apply_compaction_metadata(summary, part)
         self._apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary

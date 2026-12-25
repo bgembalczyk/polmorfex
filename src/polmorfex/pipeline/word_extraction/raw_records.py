@@ -70,10 +70,6 @@ from polmorfex.pipeline.related_cleanup import (
     RELATED_SOURCE_COLUMNS,
     RelatedMerger,
 )
-from polmorfex.pipeline.row_compaction import (
-    LEXEMES_KEY,
-    ROW_COMPACTION_KEY,
-)
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     collapse_column_names,
@@ -105,10 +101,6 @@ from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_FEATURES_KEY,
     restore_row,
-)
-from polmorfex.pipeline.word_extraction.compacted_rows import (
-    is_compacted,
-    read_compacted_records,
 )
 from polmorfex.pipeline.word_extraction.record import Record
 
@@ -449,9 +441,6 @@ def read_raw_records(
     if path.suffix == ".jsonl":
         yield from read_jsonl_records(path, file, table, summary)
         return
-    if is_compacted(summary):
-        yield from read_compacted_records(path, file, table, summary)
-        return
     records = read_tsv_records(path, file, table, summary)
     if CONDITIONAL_DEFAULTS_KEY in summary:
         records = _restore_defaults(records, summary)
@@ -498,11 +487,6 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
             "part_of_speech",
             *summary.get(DERIVED_TEMPLATE_COLUMNS_KEY, ()),
             "record",
-            *summary.get(CONSTANT_COLUMNS_KEY, ()),
-        ]
-    if ROW_COMPACTION_KEY in summary:
-        return [
-            *summary[ROW_COMPACTION_KEY][LEXEMES_KEY]["source_columns"],
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]
     uw_meta = summary.get(UW_KEY, {})

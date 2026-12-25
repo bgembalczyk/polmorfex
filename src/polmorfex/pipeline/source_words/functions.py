@@ -55,7 +55,6 @@ from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_SOURCE_COLUMNS,
 )
-from polmorfex.pipeline.row_compaction import RowCompactor
 from polmorfex.pipeline.sense_id import (
     expand_column_names,
     split_id_columns_for,
@@ -229,11 +228,11 @@ def _write_table_rows(
     if writers.row_folder is not None:
         for kept in writers.row_folder.fold(rows):
             writers.write_kept(stack, table, path, kept)
+        if duplicates := writers.row_folder.duplicates:
+            writers.dropped_dup_rows[table] = duplicates
         return
     for key, row in rows:
         writers.write(stack, table, path, row, key)
-    if writers.layout.row_compactor is not None:
-        writers.layout.row_compactor.finish()
 
 
 def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
@@ -251,7 +250,10 @@ def _row_folder(
     if spec is None:
         return None
     return RowFolder(
-        spec, columns, raw.scattered_rows(table, files, spec.key_column)
+        spec,
+        columns,
+        raw.scattered_rows(table, files, spec.key_column),
+        deduplicate=raw.source in DEDUPLICATE_ROWS,
     )
 
 
@@ -363,7 +365,6 @@ def export_table(
         forms_sense_index_rule=forms_sense_index_rule_for(
             source, active_columns
         ),
-        row_compactor=RowCompactor.of(source, active_columns),
         uw_index=(
             uw_index(record.cells for record in raw.records_in(table, files))
             if source == UW_SOURCE
@@ -435,7 +436,11 @@ def export_table(
         uniform_lists=uniform_lists,
         plwn_writer=plwn_writer,
         dedup_groups=dedup_groups,
-        deduplicate_rows=source in DEDUPLICATE_ROWS,
+        # A row folder drops the duplicates itself, before folding.
+        deduplicate_rows=(
+            source in DEDUPLICATE_ROWS
+            and derived_rows_for(source, columns) is None
+        ),
         shared_cells=shared_cells_for(
             source, expand_column_names(active_columns, split_ids)
         ),

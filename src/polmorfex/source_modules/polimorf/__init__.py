@@ -2,7 +2,14 @@
 
 from functools import partial
 
+from polmorfex.pipeline.conditional_defaults import (
+    CONDITIONAL_DEFAULTS,
+)
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
+from polmorfex.pipeline.derived_rows import (
+    DERIVED_ROWS,
+    DerivedRowsSpec,
+)
 from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
@@ -11,21 +18,19 @@ from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
-from polmorfex.pipeline.row_compaction import (
-    ROW_COMPACTIONS,
-    DefaultValue,
-    DerivedRow,
-    LexemeTable,
-    RowCompaction,
-)
+from polmorfex.pipeline.shared_cells import SHARED_CELLS, SharedCells
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     DEDUPLICATE_ROWS,
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.base.constants import COMMON_NAME
 from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
+from polmorfex.source_modules._families.morfeusz.compaction import (
+    NAME_CATEGORY,
+    NEGATION,
+    PERSONAL_PAST,
+)
 from polmorfex.source_modules._families.morfeusz.constants import (
     MORFEUSZ_COLUMNS,
 )
@@ -69,24 +74,27 @@ DICTIONARY_COLUMNS.register(
     ),
 )
 
-ROW_COMPACTIONS.register(
+DERIVED_ROWS.register(
     "polimorf",
-    RowCompaction(
-        default=DefaultValue(
-            column="name_category",
-            value=COMMON_NAME,
-            tag_column="tag",
-            tag_classes=("subst", "depr"),
-        ),
-        derived=DerivedRow(
-            form_column="form",
-            prefix="nie",
-            tag_column="tag",
-            base_suffix=":aff",
-            derived_suffix=":neg",
-        ),
-        lexemes=LexemeTable(("lemma", "name_category", "qualifier")),
+    DerivedRowsSpec(
+        form_column="form",
+        tag_column="tag",
+        key_column="lemma",
+        families=(NEGATION, PERSONAL_PAST),
     ),
 )
+
+# The qualifier may differ between the forms of one lemma.
+SHARED_CELLS.register(
+    "polimorf",
+    SharedCells(
+        table_name="lexemes",
+        key_column="lexeme_id",
+        columns=("lemma", "name_category", "qualifier"),
+        word_column="lemma",
+    ),
+)
+
+CONDITIONAL_DEFAULTS.register("polimorf", (NAME_CATEGORY,))
 
 TABULAR_RULES.register("polimorf", TabularRules(morfeusz=True))
