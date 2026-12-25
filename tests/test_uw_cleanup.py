@@ -7,6 +7,7 @@ import pytest
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import Normalized
+from polmorfex.pipeline.obserwatorium_uw_cleanup import form_defect
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
@@ -287,14 +288,8 @@ def test_examples_end_at_their_source(tmp_path: Path) -> None:
         "",
     ]
     assert [
-        (r["origin"], r["example_index"], r["form"])
-        for r in tables["attested_forms"]
-    ] == [
-        ("definition", "", '"Kot"'),
-        ("example", "1", '"kota"'),
-        ("example", "2", '"Kota"'),
-        ("example", "3", '"kotem"'),
-    ]
+        (r["example_index"], r["form"]) for r in tables["attested_forms"]
+    ] == [("", '"Kot"'), ("1", '"kota"'), ("2", '"Kota"'), ("3", '"kotem"')]
 
 
 def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
@@ -302,20 +297,27 @@ def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
     html = (
         "Raz (facebook.com; post prywatny)<br/>Dwa [zasłyszane]."
         "<br/>Trzy (o kocie)<br/>i psie (facebook) tu"
-        '<br/>Cztery\xa0 <b>kultura "dej".</b> <b>(„Z”)</b> '
-        '(<a href="u1">Źródło</a>, 0:14)<br/>Pia\u0328ć z\u0301le'
+        '<br/>Cztery\xa0 <b>kultura "dej".</b> <b>(„Kultura”)</b> '
+        '(<a href="http://a.pl">Źródło</a>, 0:14)<br/>Pia\u0328ć z\u0301le'
     )
-    record = _record(1, "kot", senses=[("Przykłady użycia", "x", html)])
+    record = _record(
+        1, "kultura dej", senses=[("Przykłady użycia", "x", html)]
+    )
     tables, entries = _export(tmp_path, [record])
-    assert entries["kot"].senses[0].examples == (
+    assert entries["kultura dej"].senses[0].examples == (
         "Raz (facebook.com; post prywatny)",
         "Dwa [zasłyszane].",
-        'Trzy (o kocie)\ni psie (facebook) tu\nCztery kultura "dej". („Z”)',
+        (
+            "Trzy (o kocie)\ni psie (facebook) tu\n"
+            'Cztery kultura "dej". („Kultura”)'
+        ),
         "Pi\u0105ć źle",
     )
     assert [r["form"] for r in tables["attested_forms"]] == [
         '"kultura \\"dej\\""',
-        '"Z"',
+    ]
+    assert [r["value"] for r in tables["deferred/records_items"]] == [
+        '"Kultura"'
     ]
 
 
@@ -344,6 +346,35 @@ def test_broken_addresses_and_removed_comments(tmp_path: Path) -> None:
         ("2", "removed_comment", "examples.text"),
         ("2", "removed_comment", "examples.source_url"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("form", "headword", "reason"),
+    [
+        ("kot", "kot w worku", "form_fragment"),
+        ("dziwiszować", "dziwiszować się", ""),
+        ("barbershop", "barber shop", ""),
+        ("scena6", "skrytoholik", "unrelated_form"),
+        ("Fallout 3", "znajdźka", "unrelated_form"),
+        ("bym", "wyjaśnić", "unrelated_form"),
+        ("e", "badziewiarski", "unrelated_form"),
+        ("asce", "aska", ""),
+        ("weci", "wet", ""),
+        ("ficów", "fik", ""),
+        ("psurki", "psórka", ""),
+        ("PRL-owa", "peerelowy", ""),
+        ("aska to mój nowy ulubiony serial", "aska", "phrase_not_form"),
+        ("daj mu, daj mu", "daj mu, daj mu", ""),
+        ('kultura "dej', "kultura dej", "malformed_form"),
+        ("kot,, kot", "kot", "malformed_form"),
+        ("na „kocie”", "na kocie", ""),
+    ],
+)
+def test_bold_text_that_is_no_form(
+    form: str, headword: str, reason: str
+) -> None:
+    """Only what can be a form of the headword stays one."""
+    assert form_defect(form, headword) == reason
 
 
 @pytest.mark.parametrize("name", ["patourbanistyka", "spornoseksualizm"])

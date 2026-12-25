@@ -35,7 +35,7 @@ UW_TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
     ),
     VARIANTS_TABLE: ("record_row", "variant"),
     EXAMPLES_TABLE: ("record_row", "example_index", "text", "source_url"),
-    FORMS_TABLE: ("record_row", "origin", "example_index", "form"),
+    FORMS_TABLE: ("record_row", "example_index", "form"),
 }
 UW_JSON_COLUMNS = (
     "target",
@@ -114,6 +114,15 @@ _WEB_ADDRESS = re.compile(r"https?://[^\s/]+\.\S+")
 _REMOVED_COMMENT = re.compile(r"\[komentarz usunięty[^\]]*\]")
 MALFORMED_URL_REASON = "malformed_url"
 REMOVED_COMMENT_REASON = "removed_comment"
+FORM_FRAGMENT_REASON = "form_fragment"
+UNRELATED_FORM_REASON = "unrelated_form"
+PHRASE_NOT_FORM_REASON = "phrase_not_form"
+MALFORMED_FORM_REASON = "malformed_form"
+_WORD = re.compile(r"\w+")
+_DOUBLE_QUOTES = re.compile('["\u201c\u201d\u201e]')
+# A form this much shorter than a phrase is only a part of it.
+_FRAGMENT_SHARE = 0.75
+_EXTRA_WORDS = 5
 _BEFORE_SOURCE = re.compile(r"[(\[]\s*$")
 # A source that was written without its link.
 _UNLINKED_SOURCE = re.compile(r"\(\s*[źżz]r[óo]d[łl][o0]\s*\)", re.IGNORECASE)
@@ -363,6 +372,58 @@ def _form(text: str) -> str:
         if _unclosed(form, char):
             form += char
     return form
+
+
+def _length(text: str) -> int:
+    """Count the letters and digits."""
+    return sum(map(str.isalnum, text))
+
+
+def _bare(text: str) -> str:
+    """Return the letters and digits without case and diacritics."""
+    decomposed = unicodedata.normalize("NFD", text.lower())
+    return "".join(filter(str.isalnum, decomposed))
+
+
+def _shares_no_letters(form: str, headword: str) -> bool:
+    """Tell a form with another start and no trigram of the word."""
+    form, headword = _bare(form), _bare(headword)
+    return form[:2] != headword[:2] and not any(
+        headword[i : i + 3] in form for i in range(len(headword) - 2)
+    )
+
+
+def _unbalanced(form: str) -> bool:
+    """Tell a lone quote or bracket, or a doubled comma."""
+    return (
+        ",," in form
+        or len(_DOUBLE_QUOTES.findall(form)) % 2 == 1
+        or any(
+            form.count(o) != form.count(c)
+            for o, c in ("()", "[]", "{}", "\u00ab\u00bb")
+        )
+    )
+
+
+def form_defect(form: str, headword: str) -> str:
+    """Return why ``form`` is no form of ``headword``, or nothing."""
+    words, own = len(_WORD.findall(form)), len(_WORD.findall(headword))
+    checks = (
+        (
+            FORM_FRAGMENT_REASON,
+            1 < own > words
+            and _length(form) < _FRAGMENT_SHARE * _length(headword),
+        ),
+        (
+            UNRELATED_FORM_REASON,
+            own == 1
+            and _length(headword) > len("ab")
+            and _shares_no_letters(form, headword),
+        ),
+        (PHRASE_NOT_FORM_REASON, words - own >= _EXTRA_WORDS),
+        (MALFORMED_FORM_REASON, _unbalanced(form)),
+    )
+    return next((reason for reason, hit in checks if hit), "")
 
 
 def _forms(cell: _Cell, start: int, end: int) -> Iterator[str]:
@@ -669,20 +730,36 @@ def _add_variants_and_examples(
             (variant,) for variant in _variants(text, html, index)
         ]
     definition = _parse(*_cell(row, SENSE_DEFINITION))
-    forms: list[tuple[str, ...]] = [
-        ("definition", "", json_text(form))
-        for form in _forms(definition, 0, len(definition.text) + 1)
+    # A definition has no example index.
+    forms = [
+        ("", form) for form in _forms(definition, 0, len(definition.text) + 1)
     ]
     cell = _parse(examples_text, examples_html)
     for number, example in enumerate(_examples(cell), start=1):
         if kept := _example_row(str(number), example, deferred):
             tables.setdefault(EXAMPLES_TABLE, []).append(kept)
         forms.extend(
-            ("example", str(number), json_text(form))
+            (str(number), form)
             for form in _forms(cell, example.start, example.end)
         )
-    if forms:
-        tables[FORMS_TABLE] = forms
+    _add_forms(forms, split_homonym(_plain(headword))[0], tables, deferred)
+
+
+def _add_forms(
+    forms: Iterable[tuple[str, str]],
+    headword: str,
+    tables: dict[str, list[tuple[str, ...]]],
+    deferred: list[DeferredItem],
+) -> None:
+    """Add the bold forms which can be forms of ``headword``."""
+    for number, form in forms:
+        cell = json_text(form)
+        if reason := form_defect(form, headword):
+            deferred.append(
+                DeferredItem(number, cell, reason, "attested_forms.form")
+            )
+        else:
+            tables.setdefault(FORMS_TABLE, []).append((number, cell))
 
 
 def uw_metadata(
