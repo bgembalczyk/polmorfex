@@ -224,8 +224,8 @@ def _write_table_rows(
         return
     for key, row in rows:
         writers.write(stack, table, path, row, key)
-    if writers.row_compactor is not None:
-        writers.row_compactor.finish()
+    if writers.layout.row_compactor is not None:
+        writers.layout.row_compactor.finish()
 
 
 def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
@@ -341,6 +341,26 @@ def export_table(
         splits={
             s.table_name: s for s in table_splits_for(source, active_columns)
         },
+        source=source,
+        clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
+        clean_related=(
+            source in RELATED_CLEANUP_SOURCES
+            and set(RELATED_SOURCE_COLUMNS) <= set(active_columns)
+        ),
+        clean_pl_etymology=(
+            source in PL_CLEANUP_SOURCES
+            and {"etymology_texts", "etymology_links"} <= set(active_columns)
+        ),
+        forms_source_rule=forms_source_rule,
+        forms_sense_index_rule=forms_sense_index_rule_for(
+            source, active_columns
+        ),
+        row_compactor=RowCompactor.of(source, active_columns),
+        uw_index=(
+            uw_index(record.cells for record in raw.records_in(table, files))
+            if source == UW_SOURCE
+            else None
+        ),
     )
     writers = TableWriters(
         files=TableFiles(
@@ -377,10 +397,6 @@ def export_table(
         uniform_lists=uniform_lists,
         form_deferral=form_deferral,
         form_header_rule=form_header_rule,
-        forms_source_rule=forms_source_rule,
-        forms_sense_index_rule=forms_sense_index_rule_for(
-            source, active_columns
-        ),
         compact_sense_index=(
             compact_index
             if compact_index is not None
@@ -388,17 +404,8 @@ def export_table(
             else None
         ),
         template_filters=template_filters,
-        clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
-        clean_related=(
-            source in RELATED_CLEANUP_SOURCES
-            and set(RELATED_SOURCE_COLUMNS) <= set(active_columns)
-        ),
         clean_pl_forms=(
             source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
-        ),
-        clean_pl_etymology=(
-            source in PL_CLEANUP_SOURCES
-            and {"etymology_texts", "etymology_links"} <= set(active_columns)
         ),
         plwn_writer=plwn_writer,
         text_cleanup=TEXT_CLEANUP_SPECS.get(source),
@@ -475,12 +482,6 @@ def export_table(
         shared_ids={},
         dict_ids={},
         mapped_values={},
-        row_compactor=RowCompactor.of(source, active_columns),
-        uw_index=(
-            uw_index(record.cells for record in raw.records_in(table, files))
-            if source == UW_SOURCE
-            else None
-        ),
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)
