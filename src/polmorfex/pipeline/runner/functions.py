@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.io import locked_roots
 from polmorfex.core.source_flags import select_sources
-from polmorfex.pipeline.runner.constants import STAGES
+from polmorfex.pipeline.constants import STAGES
 from polmorfex.pipeline.runner.dataclasses import (
     PipelineOptions,
     StageDefinition,

@@ -1,6 +1,6 @@
 """End-to-end execution of the polmorfex morphological pipeline."""
 
-from polmorfex.pipeline.runner.constants import STAGES
+from polmorfex.pipeline.constants import STAGES
 from polmorfex.pipeline.runner.dataclasses import (
     PipelineOptions,
     StageDefinition,

@@ -1427,18 +1427,26 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 
 Polecenie użytkownika 2026-12-24.
 
-- [ ] Przenieść `_RANGE_START_ALIASES` i `_RANGE_END_ALIASES`
+- [x] Przenieść `_RANGE_START_ALIASES` i `_RANGE_END_ALIASES`
   z `runner/dataclasses.py` do `runner/constants.py` jako
   `RANGE_START_ALIASES` i `RANGE_END_ALIASES`, bo czyta je inny moduł.
-- [ ] Usunąć z `runner/constants.py` import i reeksport `STAGES`;
+- [x] Usunąć z `runner/constants.py` import i reeksport `STAGES`;
   `__all__` ma zawierać obie nowe stałe.
-- [ ] Wszystkie moduły `runner/`, które brały stamtąd `STAGES`, mają
+- [x] Wszystkie moduły `runner/`, które brały stamtąd `STAGES`, mają
   importować je z `pipeline/constants.py`. Pakiet `runner` nadal
   eksportuje `STAGES`; polecenie tego nie obejmuje.
 - Zmienia stan opisany w REF-298 (nowsze polecenie ma pierwszeństwo).
 - Prototyp (kopia repozytorium, 2026-12-24): Ruff,
   `mypy --strict src tests`, `lint-imports` i 557 testów przeszły,
   a 182 pliki z etapów 00b–04 były identyczne.
+- Wykonanie (REF-366, 2026-12-25): aliasy przeniesione do
+  `runner/constants.py` jako `RANGE_START_ALIASES` i
+  `RANGE_END_ALIASES` (definiowane w tym module, `__all__` zawiera
+  tylko je, alfabetycznie); reeksport `STAGES` usunięty, a `functions.py`,
+  `dataclasses.py` i `runner/__init__.py` importują `STAGES` z
+  `pipeline/constants.py` (pakiet `runner` nadal go eksportuje).
+  Bramki zielone: ruff check/format, mypy --strict (271 plików),
+  lint-imports (2 kontrakty), pytest (575 testów).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_stage_boundaries.py`.
