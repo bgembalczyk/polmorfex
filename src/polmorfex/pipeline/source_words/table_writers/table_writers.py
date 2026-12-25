@@ -2,7 +2,6 @@
 
 import json
 from dataclasses import dataclass, field
-from hashlib import blake2b
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
@@ -23,61 +22,19 @@ from polmorfex.pipeline.derived_rows import (
     RowFolder,
 )
 from polmorfex.pipeline.etymology_cleanup import (
-    DEFERRED_LINK_COLUMNS,
-    DEFERRED_LINK_JSON_COLUMNS,
-    DEFERRED_LINKS_KEY,
-    ETYMOLOGY_LINK_COLUMNS,
-    ETYMOLOGY_LINKS_KEY,
-    ETYMOLOGY_NODE_COLUMNS,
-    ETYMOLOGY_NODE_DEFAULTS,
     ETYMOLOGY_NODES_KEY,
-    LINK_WITHOUT_LANGUAGE_REASON,
-    EtymologyLinkRow,
     EtymologyNode,
-    clean_etymology_row,
-    extract_etymology_links,
-    strip_ety_template_args,
-    strip_tsv_column,
 )
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
-    DEFERRED_FORM_COLUMNS,
     DEFERRED_FORMS_KEY,
-    DERIVED_FORMS_SENSE_INDEX_KEY,
-    DERIVED_FORMS_SOURCE_KEY,
     DICTIONARY_COLUMNS_KEY,
     FILTERED_TEMPLATES_KEY,
-    FORMS_SENSE_INDEX_EXCEPTION_COLUMNS,
-    FORMS_SOURCE_EXCEPTION_COLUMNS,
-    ROW_KEY_COLUMNS,
-    CompanionTableSpec,
-    DeferredFormRow,
-    DictionaryColumnSpec,
-    FormDeferralRule,
-    deduplicate_row_lists,
-    deduplicate_slot_tags,
-    derived_forms_sense_index_summary,
-    derived_forms_source_summary,
-    extract_forms_sense_index_exception,
-    extract_forms_source_exception,
-    filter_template_group,
     split_deferred_forms,
-    strip_implicit_tag,
 )
 from polmorfex.pipeline.form_headers import (
-    FORM_HEADER_COLUMNS,
     FORM_HEADERS_KEY,
-    FormHeaderRow,
-    FormHeaderRule,
-    extract_form_headers,
-)
-from polmorfex.pipeline.inflected_cleanup import (
-    DERIVED_HEAD_TEMPLATES_KEY,
-    LEMMA_HEAD_COLUMNS,
-    derived_head_summary,
-    extract_inflected_head_templates,
-    extract_lemma_head_args2,
 )
 from polmorfex.pipeline.item_deferral import (
     DEFERRED_ITEMS_KEY,
@@ -88,31 +45,7 @@ from polmorfex.pipeline.item_deferral import (
     split_broken_items,
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
-    ALTERNATIVE_COLUMNS,
-    ALTERNATIVES_KEY,
-    ALTERNATIVES_TABLE,
-    ETYMOLOGY_LONG_COLUMNS,
-    ETYMOLOGY_TEMPLATES_KEY,
-    ETYMOLOGY_TEMPLATES_TABLE,
-    FORM_COLUMNS,
-    HEAD_ARG1_TAGS,
-    HEAD_ARG_TAGS_KEY,
-    INFLECTED_PART,
-    INFLECTION_EXCEPTIONS_COLUMNS,
-    INFLECTION_EXCEPTIONS_TABLE,
-    INFLECTION_TEMPLATE_COLUMN,
-    INFLECTION_TEMPLATE_KEY,
-    KAIKKI_EN_SOURCE,
     PARADIGM_COLUMNS,
-    PARADIGM_KEY,
-    PARADIGM_PART,
-    alternative_cells,
-    etymology_templates_summary,
-    inflection_template_summary,
-    long_etymology_cells,
-    paradigm_summary,
-    predict_inflection_template,
-    strip_head_arg_tags,
 )
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
@@ -192,21 +125,13 @@ from polmorfex.pipeline.sample_words import (
 from polmorfex.pipeline.sense_coverage import decode_sense
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
-    SplitIdSpec,
     expand_column_names,
-    expand_row_values,
     split_id_metadata,
-)
-from polmorfex.pipeline.shared_cells import (
-    SHARED_CELLS_KEY,
-    SharedCells,
-    fold_names,
 )
 from polmorfex.pipeline.singleton_lists import (
     COMPACT_BOOL_COLUMNS_KEY,
     CONSTANT_COLUMNS_KEY,
     DEDUPLICATED_ROWS_KEY,
-    DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
     DERIVED_PREFIX_COLUMNS_KEY,
     DERIVED_TEMPLATE_COLUMNS_KEY,
@@ -236,6 +161,16 @@ from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
 )
+from polmorfex.pipeline.source_words.table_writers.derived_heads import (
+    DerivedHeads,
+)
+from polmorfex.pipeline.source_words.table_writers.dictionaries import (
+    Dictionaries,
+)
+from polmorfex.pipeline.source_words.table_writers.etymology_sidecars import (
+    EtymologySidecars,
+)
+from polmorfex.pipeline.source_words.table_writers.paradigms import Paradigms
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
     COMPACT_FEATURES_KEY,
@@ -243,7 +178,7 @@ from polmorfex.pipeline.unisegments_cleanup import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Sequence
     from contextlib import ExitStack
     from pathlib import Path
 
@@ -257,8 +192,26 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
+    from polmorfex.pipeline.source_words.table_writers.companions import (
+        Companions,
+    )
+    from polmorfex.pipeline.source_words.table_writers.deferred_forms import (
+        DeferredForms,
+    )
+    from polmorfex.pipeline.source_words.table_writers.form_exceptions import (
+        FormExceptions,
+    )
+    from polmorfex.pipeline.source_words.table_writers.form_headers import (
+        FormHeaders,
+    )
+    from polmorfex.pipeline.source_words.table_writers.list_cleanup import (
+        ListCleanup,
+    )
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
         RowChecks,
+    )
+    from polmorfex.pipeline.source_words.table_writers.shared_cells import (
+        SharedCells,
     )
     from polmorfex.pipeline.source_words.table_writers.table_files import (
         TableFiles,
@@ -339,43 +292,19 @@ class TableWriters:
     layout: ColumnLayout
     checks: RowChecks
     cells: CellCleanup
+    list_cleanup: ListCleanup
     columns: list[str]
     json_columns: list[str]
     uniform_lists: tuple[str, ...]
     plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None
-    dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
     row_folder: RowFolder | None
-    shared_cells: SharedCells | None
-    split_ids: dict[str, SplitIdSpec]
+    shared: SharedCells
+    companions: Companions
+    form_deferred: DeferredForms
+    headers: FormHeaders
     active: dict[str, TableTsvWriter]
-    deferred_forms: dict[str, TableTsvWriter]
-    deferred_forms_reasons: dict[str, dict[str, int]]
-    deferred_forms_rows: dict[str, int]
-    form_headers: dict[str, TableTsvWriter]
-    form_headers_rows: dict[str, int]
-    form_headers_standard: dict[str, int]
-    forms_source_exc_writers: dict[str, TableTsvWriter]
-    forms_source_matched: dict[str, int]
-    forms_si_exc_writers: dict[str, TableTsvWriter]
-    forms_si_matched: dict[str, int]
-    forms_si_replaced: dict[str, int]
-    head_exc_writers: dict[str, TableTsvWriter]
-    head_matched: dict[str, int]
-    dedup_removed: dict[tuple[str, str], int]
-    dedup_affected: dict[tuple[str, str], int]
-    tmpl_filtered_removed: dict[tuple[str, str], int]
-    tmpl_filtered_affected: dict[tuple[str, str], int]
-    etymology_nodes: dict[str, TableTsvWriter]
-    etymology_nodes_rows: dict[str, int]
-    etymology_nodes_paths: dict[str, Path]
-    etymology_nodes_varying: dict[str, set[str]]
-    etymology_links: dict[str, TableTsvWriter]
-    etymology_links_rows: dict[str, int]
-    deferred_links: dict[str, TableTsvWriter]
-    alternatives: dict[str, TableTsvWriter]
-    long_etymology: dict[str, TableTsvWriter]
-    inflection_exceptions: dict[str, TableTsvWriter]
+    form_exceptions: FormExceptions
     related_writers: dict[str, TableTsvWriter]
     related_rows_count: dict[str, int]
     related_phrases_writers: dict[str, TableTsvWriter]
@@ -400,26 +329,31 @@ class TableWriters:
     pl_ety_link_rows: dict[str, int]
     pl_deferred: dict[tuple[str, str], TableTsvWriter]
     pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
-    seen_rows: dict[str, set[bytes]]
-    dropped_dup_rows: dict[str, int]
-    companion_writers: dict[tuple[str, str], TableTsvWriter]
-    dict_writers: dict[tuple[str, str], TableTsvWriter]
     derived_exceptions: dict[str, TableTsvWriter]
-    shared_writers: dict[str, TableTsvWriter]
-    shared_ids: dict[tuple[str, ...], str]
-    dict_ids: dict[tuple[str, str], dict[str, str]]
     uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
         default_factory=dict
     )
     ccpl_context: CcplTokenContext | None = None
     compacted: CompactedRows = field(init=False)
     deferred_rows: DeferredRows = field(init=False)
+    dictionaries: Dictionaries = field(init=False)
+    derived_heads: DerivedHeads = field(init=False)
+    paradigms: Paradigms = field(init=False)
+    etymology_sidecars: EtymologySidecars = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
         self.compacted = CompactedRows(files=self.files, layout=self.layout)
         self.deferred_rows = DeferredRows(
             files=self.files, columns=self.columns
+        )
+        self.dictionaries = Dictionaries(files=self.files, layout=self.layout)
+        self.derived_heads = DerivedHeads(
+            files=self.files, layout=self.layout, shared=self.shared
+        )
+        self.paradigms = Paradigms(files=self.files, layout=self.layout)
+        self.etymology_sidecars = EtymologySidecars(
+            files=self.files, layout=self.layout
         )
 
     def _plwn_columns(self) -> list[str]:
@@ -434,7 +368,7 @@ class TableWriters:
             return self._plwn_columns()
         if self.layout.compacts():
             return list(COMPACT_COLUMNS)
-        return self._stored_names(part_cols)
+        return self.shared.stored_names(part_cols)
 
     def _open_active(self, stack: ExitStack, part: str, target: Path) -> None:
         """Open the active TSV of ``part`` once, with its header."""
@@ -451,7 +385,9 @@ class TableWriters:
         key: str,
     ) -> None:
         """Write one row to the active or deferred table."""
-        if self.deduplicate_rows and self._is_duplicate_row(part, row):
+        if self.deduplicate_rows and self.list_cleanup.is_duplicate_row(
+            part, row
+        ):
             return
         words = row_words(self.files.source, row, self.json_columns)
         word = sample_key(words, row.get("id") or key)
@@ -508,13 +444,13 @@ class TableWriters:
         if ety_nodes and self.layout.part_has_col(
             active_part, "etymology_templates.name"
         ):
-            self._write_etymology_nodes(
+            self.etymology_sidecars.write_etymology_nodes(
                 stack,
                 (active_part, active_target),
                 (writer.rows + 1, ety_nodes),
                 (sampled, word),
             )
-        self._write_long_etymology(
+        self.paradigms.write_long_etymology(
             stack,
             (active_part, active_target),
             (writer.rows + 1, processed, ety_nodes),
@@ -529,7 +465,7 @@ class TableWriters:
                 key=word,
             )
             if self.plwn_writer is not None
-            else self._stored_values(
+            else self.shared.stored_values(
                 stack, (active_part, active_target), part_cols, processed
             )
         )
@@ -541,44 +477,6 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
-
-    def _stored_names(self, columns: list[str]) -> list[str]:
-        """Return the names of the written ``columns``."""
-        names = expand_column_names(columns, self.split_ids)
-        if self.shared_cells is None:
-            return names
-        return fold_names(names, self.shared_cells)
-
-    def _stored_values(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        columns: list[str],
-        row: dict[str, str],
-    ) -> tuple[str, ...]:
-        """Return the written cells, storing the shared ones once."""
-        values = expand_row_values(columns, row, self.split_ids)
-        spec = self.shared_cells
-        if spec is None:
-            return values
-        names = expand_column_names(columns, self.split_ids)
-        cells = dict(zip(names, values, strict=True))
-        shared = tuple(cells[name] for name in spec.columns)
-        number = self.shared_ids.get(shared)
-        if number is None:
-            number = self.shared_ids[shared] = str(len(self.shared_ids) + 1)
-            writer = self.files.sidecar_writer(
-                stack,
-                self.shared_writers,
-                location,
-                (spec.table_name, (spec.key_column, *spec.columns)),
-            )
-            word = cells[spec.word_column]
-            self.files.write_row(
-                writer, (number, *shared), (in_sample([word]), word)
-            )
-        cells[spec.key_column] = number
-        return tuple(cells[name] for name in fold_names(names, spec))
 
     def write_kept(
         self, stack: ExitStack, part: str, target: Path, kept: KeptRow
@@ -606,23 +504,6 @@ class TableWriters:
                 (in_sample(words), sample_key(words, kept.key)),
             )
 
-    def _is_duplicate_row(self, part: str, row: Mapping[str, str]) -> bool:
-        """Return whether an identical row was seen for ``part``.
-
-        Only 128-bit digests are kept, as the rows of a dictionary of
-        forms take gigabytes. Cells are escaped, so they have no tabs.
-        """
-        line = "\t".join([row[col] for col in self.columns])
-        sig = blake2b(line.encode(), digest_size=16).digest()
-        seen = self.seen_rows.setdefault(part, set())
-        if sig in seen:
-            self.dropped_dup_rows[part] = (
-                self.dropped_dup_rows.get(part, 0) + 1
-            )
-            return True
-        seen.add(sig)
-        return False
-
     def _transform_active_row(
         self,
         stack: ExitStack,
@@ -640,13 +521,13 @@ class TableWriters:
                 processed, self.checks.form_deferral
             )
             if deferred_items:
-                df_writer = self._deferred_forms_writer(
+                df_writer = self.form_deferred.writer(
                     stack,
                     active_part,
                     active_target,
                     self.checks.form_deferral,
                 )
-                self._write_deferred_forms(
+                self.form_deferred.write(
                     df_writer,
                     active_part,
                     (record_row, processed, deferred_items),
@@ -656,30 +537,32 @@ class TableWriters:
         if self.checks.form_header_rule and self.layout.part_has_col(
             active_part, "forms.form"
         ):
-            processed = self._extract_form_headers(
+            processed = self.headers.extract(
                 stack,
                 (active_part, active_target),
                 (record_row, processed),
                 sampling,
             )
-        self._write_alternatives(
+        self.paradigms.write_alternatives(
             stack,
             (active_part, active_target),
             (record_row, processed),
             sampling,
         )
         if self.checks.template_filters:
-            processed = self._filter_templates(
+            processed = self.list_cleanup.filter_templates(
                 active_part, processed, part_cols_set
             )
         if (
             self.layout.clean_etymology
             and "etymology_templates.name" in part_cols_set
         ):
-            processed = self._clean_etymology_active(active_part, processed)
+            processed = self.list_cleanup.clean_etymology_active(
+                active_part, processed
+            )
         processed = self._clean_pl_forms(active_part, processed)
-        if self.dedup_groups:
-            processed = self._deduplicate_lists(
+        if self.list_cleanup.dedup_groups:
+            processed = self.list_cleanup.deduplicate_lists(
                 active_part, processed, part_cols_set
             )
         processed = self._defer_pl_items(
@@ -693,13 +576,13 @@ class TableWriters:
         if self.layout.forms_source_rule and self.layout.part_has_col(
             active_part, self.layout.forms_source_rule.source_column
         ):
-            self._extract_forms_source(
+            self.form_exceptions.extract_forms_source(
                 stack,
                 (active_part, active_target),
                 (record_row, processed),
                 sampling,
             )
-        self._extract_forms_sense_index(
+        self.form_exceptions.extract_forms_sense_index(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -720,13 +603,13 @@ class TableWriters:
         # Last user of the full list of forms: it may shorten it.
         self.cells.compact_pl_cells(processed)
         self.cells.compact_sense_index_cell(processed, part_cols_set)
-        self._extract_derived_heads(
+        self.derived_heads.extract_derived_heads(
             stack,
             (active_part, active_target),
             (record_row, processed),
             sampling,
         )
-        self._compact_records(
+        self.paradigms.compact_records(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -750,74 +633,22 @@ class TableWriters:
             sampling,
         )
         if self.layout.dictionary_specs:
-            processed = self._encode_dictionaries(
+            processed = self.dictionaries.encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
             )
-        self._write_etymology_links(
+        self.etymology_sidecars.write_etymology_links(
             stack,
             (part, active_part, active_target),
             (record_row, processed.get("etymology_links", "")),
             sampling,
         )
-        self._write_companions(
+        self.companions.write_companions(
             stack,
             (active_part, active_target),
             (record_row, processed),
             sampling,
         )
         return processed
-
-    def _compact_records(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Drop derivable values, keeping the inflection exceptions."""
-        part = location[0]
-        record_row, row = record
-        if self.layout.derives_inflection(part):
-            actual = row.get(INFLECTION_TEMPLATE_COLUMN, "")
-            if actual != predict_inflection_template(row):
-                writer = self.files.sidecar_writer(
-                    stack,
-                    self.inflection_exceptions,
-                    location,
-                    (
-                        INFLECTION_EXCEPTIONS_TABLE,
-                        INFLECTION_EXCEPTIONS_COLUMNS,
-                    ),
-                )
-                values = (str(record_row), actual)
-                self.files.write_row(writer, values, sampling)
-        if self.layout.strips_head_tags(part):
-            row["senses.tags"] = strip_head_arg_tags(row)
-
-    def _write_long_etymology(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, dict[str, str], tuple[EtymologyNode, ...]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream the templates which the node table does not hold."""
-        part = location[0]
-        record_row, row, nodes = payload
-        if not self.layout.moves_etymology(part):
-            return
-        etymon = next(
-            (n.template_name for n in nodes if n.template_index == 0), ""
-        )
-        for cells in long_etymology_cells(row, etymon):
-            writer = self.files.sidecar_writer(
-                stack,
-                self.long_etymology,
-                location,
-                (ETYMOLOGY_TEMPLATES_TABLE, ETYMOLOGY_LONG_COLUMNS),
-            )
-            values = (str(record_row), *cells)
-            self.files.write_row(writer, values, sampling)
 
     def _clean_uw(
         self,
@@ -845,395 +676,6 @@ class TableWriters:
                     writer, (str(record_row), *values), sampling
                 )
         return cells
-
-    def _write_alternatives(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream the forms outside the columns to a long table."""
-        part = location[0]
-        record_row, row = record
-        if not (
-            self.layout.is_paradigm(part)
-            or (
-                self.files.source == KAIKKI_EN_SOURCE
-                and part == INFLECTED_PART
-            )
-        ):
-            return
-        if not (cells := alternative_cells(row, part)):
-            return
-        writer = self.files.sidecar_writer(
-            stack,
-            self.alternatives,
-            location,
-            (
-                ALTERNATIVES_TABLE,
-                (self._alternatives_key(part), *ALTERNATIVE_COLUMNS),
-            ),
-        )
-        for form, tags in cells:
-            values = (str(record_row), form, tags)
-            self.files.write_row(writer, values, sampling)
-
-    @staticmethod
-    def _alternatives_key(part: str) -> str:
-        """Return the row-key column of an alternatives table."""
-        return "record_row" if part == PARADIGM_PART else "inflected_row"
-
-    def _clean_etymology_active(
-        self, part: str, row: dict[str, str]
-    ) -> dict[str, str]:
-        """Clean etymology args and count collapsed duplicates."""
-        before_names = row.get("etymology_templates.name", "")
-        before_count = len(json.loads(before_names)) if before_names else 0
-        updated, _, _ = clean_etymology_row(row)
-        after_names = updated.get("etymology_templates.name", "")
-        after_count = len(json.loads(after_names)) if after_names else 0
-        if removed_dups := before_count - after_count:
-            dkey = (part, "etymology_templates")
-            self.dedup_removed[dkey] = (
-                self.dedup_removed.get(dkey, 0) + removed_dups
-            )
-            self.dedup_affected[dkey] = self.dedup_affected.get(dkey, 0) + 1
-        return strip_ety_template_args(updated)
-
-    def _companion_writer(
-        self,
-        stack: ExitStack,
-        wkey: tuple[str, str],
-        active_target: Path,
-        spec: CompanionTableSpec,
-        comp_cols: list[str],
-    ) -> TableTsvWriter:
-        """Return the companion writer, opening the table once."""
-        if wkey not in self.companion_writers:
-            target = active_target.with_name(f"{spec.table_name}{TSV_SUFFIX}")
-            self.companion_writers[wkey] = TableTsvWriter.open(
-                stack,
-                target,
-                expand_column_names(comp_cols, self.split_ids),
-            )
-        return self.companion_writers[wkey]
-
-    def _companion_row_key(
-        self,
-        record_row: int,
-        processed: dict[str, str],
-        spec: CompanionTableSpec,
-    ) -> str:
-        """Return the companion key: row number or source cell."""
-        return (
-            str(record_row)
-            if spec.key_column in ROW_KEY_COLUMNS
-            else processed.get(spec.key_column, "")
-        )
-
-    def _write_companions(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write split companion columns linked by row or key."""
-        part, active_target = location
-        record_row, processed = record
-        for spec, val_cols in self.layout.companions_for(part):
-            empty_vals = {"", spec.default_value}
-            if not any(
-                processed.get(col, "") not in empty_vals for col in val_cols
-            ):
-                continue
-            wkey = (part, spec.table_name)
-            if spec.long_format_column:
-                val_col = val_cols[0]
-                raw_items = processed.get(val_col, "")
-                items = json.loads(raw_items) if raw_items else []
-                if not items:
-                    continue
-                comp_cols = [spec.key_column, spec.long_format_column]
-                writer = self._companion_writer(
-                    stack, wkey, active_target, spec, comp_cols
-                )
-                row_key = self._companion_row_key(record_row, processed, spec)
-                for item in items:
-                    pair = (row_key, json_text(item))
-                    self.files.write_row(writer, pair, sampling)
-                continue
-            comp_cols = [spec.key_column, *spec.context_columns, *val_cols]
-            writer = self._companion_writer(
-                stack, wkey, active_target, spec, comp_cols
-            )
-            row_key = self._companion_row_key(record_row, processed, spec)
-            comp_row = {
-                spec.key_column: row_key,
-                **{c: processed.get(c, "") for c in spec.context_columns},
-                **{c: processed.get(c, "") for c in val_cols},
-            }
-            values = expand_row_values(comp_cols, comp_row, self.split_ids)
-            self.files.write_row(writer, values, sampling)
-
-    def _write_etymology_nodes(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, tuple[EtymologyNode, ...]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream structured etymology nodes to ``etymology_nodes``."""
-        part, active_target = location
-        record_row, nodes = payload
-        if part not in self.etymology_nodes:
-            fname = self.layout.sidecar_name(
-                part, f"etymology_nodes{TSV_SUFFIX}"
-            )
-            target = active_target.with_name(fname)
-            self.etymology_nodes[part] = TableTsvWriter.open(
-                stack, target, list(ETYMOLOGY_NODE_COLUMNS)
-            )
-            self.etymology_nodes_paths[part] = target
-        writer = self.etymology_nodes[part]
-        self.etymology_nodes_rows[part] = (
-            self.etymology_nodes_rows.get(part, 0) + 1
-        )
-        varying = self.etymology_nodes_varying.setdefault(part, set())
-        for node in nodes:
-            values = node.to_cells(record_row)
-            cells = dict(zip(ETYMOLOGY_NODE_COLUMNS, values, strict=True))
-            varying.update(
-                column
-                for column, default in ETYMOLOGY_NODE_DEFAULTS.items()
-                if cells[column] != default
-            )
-            self.files.write_row(writer, values, sampling)
-
-    def _write_etymology_links(
-        self,
-        stack: ExitStack,
-        location: tuple[str, str, Path],
-        payload: tuple[int, str],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream extracted ``etymology_links`` to relational TSV."""
-        _main_part, part, active_target = location
-        if not (
-            self.layout.clean_etymology
-            and self.layout.part_has_col(part, "etymology_links")
-        ):
-            return
-        record_row, cell = payload
-        link_rows = extract_etymology_links(cell)
-        if deferred := [x for x in link_rows if x.without_language]:
-            self._write_deferred_links(
-                stack, (part, active_target), (record_row, deferred), sampling
-            )
-        link_rows = tuple(x for x in link_rows if not x.without_language)
-        if not link_rows:
-            return
-        writer = self.files.sidecar_writer(
-            stack,
-            self.etymology_links,
-            (part, active_target),
-            ("etymology_links", ETYMOLOGY_LINK_COLUMNS),
-        )
-        self.etymology_links_rows[part] = (
-            self.etymology_links_rows.get(part, 0) + 1
-        )
-        for link in link_rows:
-            values = link.to_cells(record_row)
-            self.files.write_row(writer, values, sampling)
-
-    def _write_deferred_links(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, list[EtymologyLinkRow]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream links naming no language to the deferred TSV."""
-        part, active_target = location
-        record_row, links = payload
-        deferred_target = (
-            self.files.root
-            / DEFERRED_DIRNAME
-            / active_target.relative_to(self.files.root)
-        )
-        writer = self.files.sidecar_writer(
-            stack,
-            self.deferred_links,
-            (part, deferred_target),
-            (
-                "etymology_links",
-                (*DEFERRED_LINK_COLUMNS, *DEFER_METADATA_COLUMNS),
-            ),
-        )
-        for link in links:
-            values = (
-                *link.to_deferred_cells(record_row),
-                LINK_WITHOUT_LANGUAGE_REASON,
-                "anchor",
-            )
-            self.files.write_row(writer, values, sampling)
-
-    def _filter_templates(
-        self, part: str, row: dict[str, str], part_cols: set[str]
-    ) -> dict[str, str]:
-        """Remove auxiliary templates across synchronized columns."""
-        updated = row
-        for rule in self.checks.template_filters:
-            if not set(rule.columns) <= part_cols:
-                continue
-            updated, removed = filter_template_group(updated, rule)
-            if removed:
-                key = (part, rule.group)
-                self.tmpl_filtered_removed[key] = (
-                    self.tmpl_filtered_removed.get(key, 0) + removed
-                )
-                self.tmpl_filtered_affected[key] = (
-                    self.tmpl_filtered_affected.get(key, 0) + 1
-                )
-        return updated
-
-    def _deduplicate_lists(
-        self, part: str, row: dict[str, str], part_cols: set[str]
-    ) -> dict[str, str]:
-        """Deduplicate configured list groups in ``part_cols``."""
-        available = self.layout.dedup_available_cols(part, part_cols)
-        active_groups = {
-            group: cols
-            for group, cols in self.dedup_groups.items()
-            if set(cols) <= available
-            and not (
-                self.layout.clean_etymology and group == "etymology_templates"
-            )
-        }
-        if not active_groups:
-            return row
-        updated, removed = deduplicate_row_lists(row, active_groups)
-        for group, count in removed.items():
-            key = (part, group)
-            self.dedup_removed[key] = self.dedup_removed.get(key, 0) + count
-            self.dedup_affected[key] = self.dedup_affected.get(key, 0) + 1
-        return updated
-
-    @staticmethod
-    def _dict_key(part: str, spec: DictionaryColumnSpec) -> tuple[str, str]:
-        """Return writer/ID map key for ``spec`` in ``part``."""
-        if spec.share_with_splits:
-            return "", spec.column
-        return part, spec.column
-
-    def _intern_dict_value(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        spec: DictionaryColumnSpec,
-        encoded_val: str,
-    ) -> str:
-        """Return or assign a deterministic ID for ``encoded_val``."""
-        part, active_target = location
-        key = self._dict_key(part, spec)
-        mapping = self.dict_ids.setdefault(key, {})
-        item_id = mapping.get(encoded_val)
-        if item_id is not None:
-            return item_id
-        item_id = str(len(mapping) + 1)
-        mapping[encoded_val] = item_id
-        if key not in self.dict_writers:
-            dict_target = active_target.with_name(
-                f"{spec.table_name}{TSV_SUFFIX}"
-            )
-            self.dict_writers[key] = TableTsvWriter.open(
-                stack, dict_target, [spec.key_column, spec.dict_value_column]
-            )
-        dict_writer = self.dict_writers[key]
-        pair = (item_id, encoded_val)
-        dict_writer.write_public(
-            pair,
-            self.files.public_row(dict_writer, pair),
-            sampled=True,
-            key=item_id,
-        )
-        return item_id
-
-    def _encode_dictionaries(
-        self,
-        stack: ExitStack,
-        part: str,
-        active_target: Path,
-        row: dict[str, str],
-        part_cols: set[str],
-    ) -> dict[str, str]:
-        """Replace dictionary-encoded cells with stable IDs."""
-        updated = dict(row)
-        location = (part, active_target)
-        for spec in self.layout.dict_specs_for(part):
-            if spec.column not in part_cols:
-                continue
-            val = updated.get(spec.column, "")
-            if not val:
-                continue
-            if spec.element_wise:
-                items = json.loads(val)
-                ids = [
-                    int(
-                        self._intern_dict_value(
-                            stack, location, spec, json_text(item)
-                        )
-                    )
-                    for item in items
-                ]
-                if spec.sort_element_ids:
-                    ids.sort()
-                updated[spec.column] = json_text(ids)
-            else:
-                encoded = val
-                if spec.dedup_slot_tags:
-                    encoded, _ = deduplicate_slot_tags(encoded)
-                if spec.implicit_tag:
-                    encoded = strip_implicit_tag(
-                        encoded,
-                        spec.implicit_tag,
-                        sorted_list=spec.sorted_list,
-                    )
-                updated[spec.column] = self._intern_dict_value(
-                    stack, location, spec, encoded
-                )
-        return updated
-
-    def _extract_forms_source(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Validate ``forms.source`` rule and record exception rows."""
-        rule = self.layout.forms_source_rule
-        if rule is None:
-            return
-        part = location[0]
-        record_row, row = record
-        exc_cell, matched = extract_forms_source_exception(row, rule)
-        if matched:
-            self.forms_source_matched[part] = (
-                self.forms_source_matched.get(part, 0) + 1
-            )
-            return
-        if exc_cell is None:
-            return
-        writer = self.files.sidecar_writer(
-            stack,
-            self.forms_source_exc_writers,
-            location,
-            (rule.exceptions_table, FORMS_SOURCE_EXCEPTION_COLUMNS),
-        )
-        values = (str(record_row), exc_cell)
-        self.files.write_row(writer, values, sampling)
 
     def _write_related(
         self,
@@ -1651,179 +1093,6 @@ class TableWriters:
                 lvals = (str(record_row), *link)
                 self.files.write_row(lwriter, lvals, sampling)
 
-    def _extract_forms_sense_index(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Validate ``forms.sense_index`` rule and log exceptions."""
-        rule = self.layout.forms_sense_index_rule
-        part = location[0]
-        if rule is None or not self.layout.part_has_col(
-            part, rule.target_column
-        ):
-            return
-        record_row, row = record
-        exc_cell, matched = extract_forms_sense_index_exception(row, rule)
-        if matched:
-            self.forms_si_matched[part] = (
-                self.forms_si_matched.get(part, 0) + 1
-            )
-            if row[rule.target_column] != row[rule.source_column]:
-                self.forms_si_replaced[part] = (
-                    self.forms_si_replaced.get(part, 0) + 1
-                )
-            return
-        if exc_cell is None:
-            return
-        writer = self.files.sidecar_writer(
-            stack,
-            self.forms_si_exc_writers,
-            location,
-            (rule.exceptions_table, FORMS_SENSE_INDEX_EXCEPTION_COLUMNS),
-        )
-        values = (str(record_row), exc_cell)
-        self.files.write_row(writer, values, sampling)
-
-    def _extract_derived_heads(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Validate head templates and record args.2 exceptions."""
-        part, active_target = location
-        rule = self.layout.derived_head_rules.get(part)
-        if rule is None:
-            return
-        record_row, row = record
-        extract = (
-            extract_lemma_head_args2
-            if rule.columns == LEMMA_HEAD_COLUMNS
-            else extract_inflected_head_templates
-        )
-        exc_cell, matched = extract(row)
-        if matched:
-            self.head_matched[part] = self.head_matched.get(part, 0) + 1
-            return
-        if exc_cell is None:
-            msg = "Missing args.2 value for head-template exception"
-            raise ValueError(msg)
-        exc_cols = [rule.key_column, "head_templates.args.2"]
-        if part not in self.head_exc_writers:
-            target = active_target.with_name(
-                f"{rule.exceptions_table}{TSV_SUFFIX}"
-            )
-            self.head_exc_writers[part] = TableTsvWriter.open(
-                stack, target, expand_column_names(exc_cols, self.split_ids)
-            )
-        writer = self.head_exc_writers[part]
-        row_key = (
-            str(record_row)
-            if rule.key_column in ROW_KEY_COLUMNS
-            else row.get(rule.key_column, "")
-        )
-        exc_row = {
-            rule.key_column: row_key,
-            "head_templates.args.2": exc_cell,
-        }
-        values = expand_row_values(exc_cols, exc_row, self.split_ids)
-        self.files.write_row(writer, values, sampling)
-
-    def _deferred_forms_writer(
-        self,
-        stack: ExitStack,
-        part: str,
-        active_target: Path,
-        rule: FormDeferralRule,
-    ) -> TableTsvWriter:
-        """Return or open the deferred-forms TSV writer for ``part``."""
-        if part not in self.deferred_forms:
-            fname = self.layout.sidecar_name(
-                part, f"{rule.table_name}{TSV_SUFFIX}"
-            )
-            deferred_target = (
-                self.files.root
-                / DEFERRED_DIRNAME
-                / active_target.relative_to(self.files.root).with_name(fname)
-            )
-            self.deferred_forms[part] = TableTsvWriter.open(
-                stack, deferred_target, list(DEFERRED_FORM_COLUMNS)
-            )
-        return self.deferred_forms[part]
-
-    def _write_deferred_forms(
-        self,
-        writer: TableTsvWriter,
-        part: str,
-        record: tuple[int, dict[str, str], tuple[DeferredFormRow, ...]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream malformed form elements to the deferred-forms TSV."""
-        record_row, row, items = record
-        reasons = self.deferred_forms_reasons.setdefault(part, {})
-        self.deferred_forms_rows[part] = (
-            self.deferred_forms_rows.get(part, 0) + 1
-        )
-        for item in items:
-            values = item.to_cells(record_row, row)
-            self.files.write_row(writer, values, sampling)
-            reasons[item.reason] = reasons.get(item.reason, 0) + 1
-
-    def _extract_form_headers(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> dict[str, str]:
-        """Strip table headers from ``forms.*`` and log exceptions."""
-        rule = self.checks.form_header_rule
-        if rule is None:
-            return record[1]
-        part, active_target = location
-        record_row, row = record
-        updated, exceptions, is_standard = extract_form_headers(row, rule)
-        if is_standard:
-            self.form_headers_standard[part] = (
-                self.form_headers_standard.get(part, 0) + 1
-            )
-            return updated
-        if exceptions:
-            self._write_form_headers(
-                stack,
-                (part, active_target),
-                (record_row, exceptions),
-                sampling,
-                rule,
-            )
-        return updated
-
-    def _write_form_headers(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, tuple[FormHeaderRow, ...]],
-        sampling: tuple[bool, str],
-        rule: FormHeaderRule,
-    ) -> None:
-        """Stream non-standard headers to ``form_table_headers``."""
-        part = location[0]
-        record_row, items = payload
-        writer = self.files.sidecar_writer(
-            stack,
-            self.form_headers,
-            location,
-            (rule.table_name, FORM_HEADER_COLUMNS),
-        )
-        self.form_headers_rows[part] = self.form_headers_rows.get(part, 0) + 1
-        for item in items:
-            values = item.to_cells(record_row)
-            self.files.write_row(writer, values, sampling)
-
     def _plwn_summary(
         self, summary: dict[str, Any], part: str, part_cols_set: set[str]
     ) -> dict[str, Any]:
@@ -1858,41 +1127,40 @@ class TableWriters:
                 self.deferred_rows.deferred_by_reason[part],
                 self.deferred_rows.deferred_by_cols[part],
             )
-        if part in self.deferred_forms:
-            summary[DEFERRED_FORMS_KEY] = self.deferred_forms[
+        if part in self.form_deferred.deferred_forms:
+            summary[DEFERRED_FORMS_KEY] = self.form_deferred.deferred_forms[
                 part
             ].deferred_forms_summary(
                 self.files.root,
-                self.deferred_forms_reasons[part],
-                self.deferred_forms_rows[part],
+                self.form_deferred.deferred_forms_reasons[part],
+                self.form_deferred.deferred_forms_rows[part],
             )
-        if part in self.etymology_nodes:
-            summary[ETYMOLOGY_NODES_KEY] = self.etymology_nodes[
-                part
-            ].etymology_nodes_summary(
+        if part in self.etymology_sidecars.etymology_nodes:
+            node_writer = self.etymology_sidecars.etymology_nodes[part]
+            summary[ETYMOLOGY_NODES_KEY] = node_writer.etymology_nodes_summary(
                 self.files.root,
-                self.etymology_nodes_rows[part],
-                constant=self._constant_node_columns(part),
+                self.etymology_sidecars.etymology_nodes_rows[part],
+                constant=self.etymology_sidecars.constant_node_columns(part),
             )
-        self._apply_etymology_links_metadata(summary, part)
+        self.etymology_sidecars.apply_etymology_links_metadata(summary, part)
         self._apply_related_metadata(summary, part)
         self._apply_pl_etymology_metadata(summary, part)
         self._apply_pl_deferred_metadata(summary, part)
         if self.checks.form_header_rule and (
-            part in self.form_headers
-            or self.form_headers_standard.get(part, 0) > 0
+            part in self.headers.form_headers
+            or self.headers.form_headers_standard.get(part, 0) > 0
         ):
             summary[FORM_HEADERS_KEY] = TableTsvWriter.form_headers_summary(
                 self.files.root,
-                self.form_headers.get(part),
+                self.headers.form_headers.get(part),
                 self.checks.form_header_rule,
                 (
-                    self.form_headers_rows.get(part, 0),
-                    self.form_headers_standard.get(part, 0),
+                    self.headers.form_headers_rows.get(part, 0),
+                    self.headers.form_headers_standard.get(part, 0),
                 ),
             )
         self._apply_derived_row_metadata(summary, part)
-        self._apply_paradigm_metadata(summary, part)
+        self.paradigms.apply_paradigm_metadata(summary, part)
         self.compacted.apply_compaction_metadata(summary, part)
         self._apply_uw_metadata(summary, part)
         _ = part_cols_set
@@ -1921,44 +1189,6 @@ class TableWriters:
             },
         )
 
-    def _apply_paradigm_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach the paradigm rule and the alternatives table."""
-        if self.layout.is_paradigm(part):
-            summary[PARADIGM_KEY] = paradigm_summary()
-        if self.layout.strips_head_tags(part):
-            summary[HEAD_ARG_TAGS_KEY] = {
-                arg: sorted(tags) for arg, tags in HEAD_ARG1_TAGS.items()
-            }
-        if self.layout.derives_inflection(part):
-            rule = inflection_template_summary()
-            if exc_writer := self.inflection_exceptions.get(part):
-                exc = exc_writer.summary(self.files.root)
-                exc["columns"] = list(INFLECTION_EXCEPTIONS_COLUMNS)
-                exc["json_columns"] = [INFLECTION_TEMPLATE_COLUMN]
-                rule["exceptions_file"] = exc
-            summary[INFLECTION_TEMPLATE_KEY] = rule
-        if self.layout.moves_etymology(part):
-            entry = etymology_templates_summary()
-            if long_writer := self.long_etymology.get(part):
-                entry |= long_writer.summary(self.files.root)
-                entry["columns"] = list(ETYMOLOGY_LONG_COLUMNS)
-                entry["json_columns"] = list(ETYMOLOGY_LONG_COLUMNS[2:])
-            summary[ETYMOLOGY_TEMPLATES_KEY] = entry
-        if writer := self.alternatives.get(part):
-            key = self._alternatives_key(part)
-            entry = writer.summary(self.files.root)
-            entry["columns"] = [key, *ALTERNATIVE_COLUMNS]
-            entry["json_columns"] = list(ALTERNATIVE_COLUMNS)
-            entry["key_column"] = key
-            entry["restored_columns"] = (
-                list(FORM_COLUMNS)
-                if self.layout.is_paradigm(part)
-                else ["forms.form", "forms.source", "forms.tags"]
-            )
-            summary[ALTERNATIVES_KEY] = entry
-
     def active_summary(
         self, part: str, base_lifted: dict[str, Any]
     ) -> dict[str, Any]:
@@ -1967,7 +1197,9 @@ class TableWriters:
         relocated = self.layout.relocated(part)
         part_cols_set = {*part_cols, *relocated}
         omitted = self.layout.omitted_for(part)
-        if part in self.alternatives and not self.layout.is_paradigm(part):
+        if part in self.paradigms.alternatives and not self.layout.is_paradigm(
+            part
+        ):
             kept = {"forms.form", "forms.source", "forms.tags"}
             omitted = tuple(col for col in omitted if col not in kept)
         part_consts = self.layout.constants_for(part)
@@ -1990,7 +1222,8 @@ class TableWriters:
             spec.column
             for spec in self.layout.dict_specs_for(part)
             if not spec.element_wise
-            and self._dict_key(part, spec) in self.dict_writers
+            and self.dictionaries.dict_key(part, spec)
+            in self.dictionaries.dict_writers
         )
         companion_cols = tuple(
             col for _, cols in self.layout.companions_for(part) for col in cols
@@ -2083,11 +1316,13 @@ class TableWriters:
         summary = self.active[part].summary(self.files.root)
         if self.plwn_writer is not None:
             return self._plwn_summary(summary, part, part_cols_set)
-        summary["columns"] = self._stored_names(part_cols)
+        summary["columns"] = self.shared.stored_names(part_cols)
         summary["json_columns"] = expand_column_names(
-            active_json, self.split_ids
+            active_json, self.shared.split_ids
         )
-        if part_split_ids := split_id_metadata(part_cols, self.split_ids):
+        if part_split_ids := split_id_metadata(
+            part_cols, self.shared.split_ids
+        ):
             summary[SPLIT_ID_COLUMNS_KEY] = part_split_ids
         if part_unwrapped:
             summary[UNWRAPPED_LISTS_KEY] = part_unwrapped
@@ -2108,7 +1343,7 @@ class TableWriters:
                 name: list(labels)
                 for name, labels in active_unwrapped_labelled.items()
             }
-        self._apply_shared_metadata(summary, part)
+        self.shared.apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
         if self.layout.compacts():
@@ -2116,22 +1351,6 @@ class TableWriters:
             summary["columns"] = list(COMPACT_COLUMNS)
             summary["json_columns"] = []
         return self._finish_active_summary(summary, part, part_cols_set)
-
-    def _apply_shared_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach the table of the shared cells."""
-        spec = self.shared_cells
-        if spec is None or part not in self.shared_writers:
-            return
-        entry = self.shared_writers[part].summary(self.files.root)
-        entry["columns"] = [spec.key_column, *spec.columns]
-        entry["json_columns"] = [
-            name for name in spec.columns if name in summary["json_columns"]
-        ]
-        entry["key_column"] = spec.key_column
-        entry["value_columns"] = list(spec.columns)
-        summary[SHARED_CELLS_KEY] = entry
 
     def _apply_derived_row_metadata(
         self, summary: dict[str, Any], part: str
@@ -2145,9 +1364,9 @@ class TableWriters:
                 exc["json_columns"] = []
                 entry[EXCEPTIONS_FILE_KEY] = exc
             summary[DERIVED_ROWS_KEY] = entry
-        self._apply_forms_source_metadata(summary, part)
-        self._apply_forms_sense_index_metadata(summary, part)
-        self._apply_head_metadata(summary, part)
+        self.form_exceptions.apply_forms_source_metadata(summary, part)
+        self.form_exceptions.apply_forms_sense_index_metadata(summary, part)
+        self.derived_heads.apply_head_metadata(summary, part)
 
     def _apply_pl_etymology_metadata(
         self, summary: dict[str, Any], part: str
@@ -2258,112 +1477,6 @@ class TableWriters:
             entry["kept_notes"] = {"self_references": notes.self_references}
         summary[RELATED_KEY] = entry
 
-    def _apply_etymology_links_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach ``etymology_links.tsv`` summary metadata."""
-        if part in self.etymology_links:
-            summary[ETYMOLOGY_LINKS_KEY] = self.etymology_links[
-                part
-            ].etymology_links_summary(
-                self.files.root,
-                self.etymology_links_rows[part],
-            )
-        if writer := self.deferred_links.get(part):
-            entry = writer.summary(self.files.root)
-            entry["columns"] = [
-                *DEFERRED_LINK_COLUMNS,
-                *DEFER_METADATA_COLUMNS,
-            ]
-            entry["json_columns"] = list(DEFERRED_LINK_JSON_COLUMNS)
-            entry["reasons"] = {LINK_WITHOUT_LANGUAGE_REASON: writer.rows}
-            summary[DEFERRED_LINKS_KEY] = entry
-
-    def _constant_node_columns(self, part: str) -> tuple[str, ...]:
-        """Return node columns holding only their default cell."""
-        varying = self.etymology_nodes_varying.get(part, set())
-        return tuple(c for c in ETYMOLOGY_NODE_DEFAULTS if c not in varying)
-
-    def finalize_etymology_nodes(self) -> None:
-        """Strip constant node columns after writers close."""
-        for part, node_path in self.etymology_nodes_paths.items():
-            for column in self._constant_node_columns(part):
-                strip_tsv_column(node_path, column)
-                strip_tsv_column(
-                    node_path.with_name(f"sample_{node_path.name}"), column
-                )
-
-    def _apply_forms_source_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach ``forms.source`` derivation metadata."""
-        if not (
-            self.layout.forms_source_rule
-            and self.layout.part_has_col(
-                part, self.layout.forms_source_rule.source_column
-            )
-        ):
-            return
-        exc_entry: dict[str, Any] | None = None
-        if exc_writer := self.forms_source_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.files.root)
-            entry["columns"] = list(FORMS_SOURCE_EXCEPTION_COLUMNS)
-            entry["json_columns"] = [
-                self.layout.forms_source_rule.source_column
-            ]
-            exc_entry = entry
-        summary[DERIVED_FORMS_SOURCE_KEY] = derived_forms_source_summary(
-            self.layout.forms_source_rule,
-            self.forms_source_matched.get(part, 0),
-            exc_entry,
-        )
-
-    def _apply_forms_sense_index_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach ``forms.sense_index`` derivation metadata."""
-        rule = self.layout.forms_sense_index_rule
-        if not (rule and self.layout.part_has_col(part, rule.target_column)):
-            return
-        exc_entry: dict[str, Any] | None = None
-        if exc_writer := self.forms_si_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.files.root)
-            entry["columns"] = list(FORMS_SENSE_INDEX_EXCEPTION_COLUMNS)
-            entry["json_columns"] = [rule.target_column]
-            exc_entry = entry
-        summary[DERIVED_FORMS_SENSE_INDEX_KEY] = (
-            derived_forms_sense_index_summary(
-                rule,
-                self.forms_si_matched.get(part, 0),
-                exc_entry,
-                self.forms_si_replaced.get(part, 0),
-            )
-        )
-
-    def _apply_head_metadata(self, summary: dict[str, Any], part: str) -> None:
-        """Attach head-template reconstruction metadata."""
-        rule = self.layout.derived_head_rules.get(part)
-        if rule is None:
-            return
-        exc_entry: dict[str, Any] | None = None
-        if exc_writer := self.head_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.files.root)
-            exc_cols = [rule.key_column, "head_templates.args.2"]
-            exc_json = [c for c in exc_cols if c not in ROW_KEY_COLUMNS]
-            entry["columns"] = expand_column_names(exc_cols, self.split_ids)
-            entry["json_columns"] = expand_column_names(
-                exc_json, self.split_ids
-            )
-            exc_split = split_id_metadata(exc_cols, self.split_ids)
-            if exc_split:
-                entry[SPLIT_ID_COLUMNS_KEY] = exc_split
-            exc_entry = entry
-        summary[DERIVED_HEAD_TEMPLATES_KEY] = derived_head_summary(
-            rule,
-            self.head_matched.get(part, 0),
-            exc_entry,
-        )
-
     def _apply_column_metadata(
         self,
         summary: dict[str, Any],
@@ -2391,7 +1504,7 @@ class TableWriters:
         part_cols_set: set[str],
     ) -> None:
         """Attach mapped, shape, dedup, uniform and dictionary meta."""
-        if dup_count := self.dropped_dup_rows.get(part, 0):
+        if dup_count := self.list_cleanup.dropped_dup_rows.get(part, 0):
             summary[DEDUPLICATED_ROWS_KEY] = dup_count
         part_mapped = {
             target: {
@@ -2473,10 +1586,10 @@ class TableWriters:
         part_tmpl_filt = {
             rule.group: {
                 "excluded_names": sorted(rule.excluded_names),
-                "affected_rows": self.tmpl_filtered_affected.get(
+                "affected_rows": self.list_cleanup.tmpl_filtered_affected.get(
                     (part, rule.group), 0
                 ),
-                "removed_items": self.tmpl_filtered_removed.get(
+                "removed_items": self.list_cleanup.tmpl_filtered_removed.get(
                     (part, rule.group), 0
                 ),
             }
@@ -2489,10 +1602,14 @@ class TableWriters:
         part_dedup = {
             group: {
                 "columns": list(cols),
-                "affected_rows": self.dedup_affected.get((part, group), 0),
-                "removed_items": self.dedup_removed.get((part, group), 0),
+                "affected_rows": self.list_cleanup.dedup_affected.get(
+                    (part, group), 0
+                ),
+                "removed_items": self.list_cleanup.dedup_removed.get(
+                    (part, group), 0
+                ),
             }
-            for group, cols in self.dedup_groups.items()
+            for group, cols in self.list_cleanup.dedup_groups.items()
             if set(cols) <= part_all_cols
         }
         if part_dedup:
@@ -2503,24 +1620,25 @@ class TableWriters:
                 for rule in self.cells.conditional_defaults
             }
         part_dicts = {
-            spec.column: self.dict_writers[
-                self._dict_key(part, spec)
+            spec.column: self.dictionaries.dict_writers[
+                self.dictionaries.dict_key(part, spec)
             ].dictionary_summary(self.files.root, spec)
             for spec in self.layout.dict_specs_for(part)
-            if self._dict_key(part, spec) in self.dict_writers
+            if self.dictionaries.dict_key(part, spec)
+            in self.dictionaries.dict_writers
         }
         if part_dicts:
             summary[DICTIONARY_COLUMNS_KEY] = part_dicts
         part_companions = {
             spec.table_name: TableTsvWriter.companion_summary(
                 self.files.root,
-                self.companion_writers.get((part, spec.table_name)),
+                self.companions.companion_writers.get((part, spec.table_name)),
                 spec,
                 val_cols,
-                self.split_ids,
+                self.shared.split_ids,
             )
             for spec, val_cols in self.layout.companions_for(part)
-            if (part, spec.table_name) in self.companion_writers
+            if (part, spec.table_name) in self.companions.companion_writers
             or spec.always_record
         }
         if part_companions:
