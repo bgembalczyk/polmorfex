@@ -16,10 +16,12 @@ from polmorfex.readers.lexical.constants import (
     KAIKKI_AFFIX_POS,
     KAIKKI_AFFIXED,
     KAIKKI_BORROWED,
+    KAIKKI_CASE_TAGS,
     KAIKKI_LISTS,
     KAIKKI_MIN_ETY_PARTS,
     KAIKKI_POS,
     KAIKKI_QUALIFIERS,
+    KAIKKI_SIZE_TAGS,
     KAIKKI_SKIPPED,
     KAIKKI_WORD_LISTS,
 )
@@ -168,6 +170,12 @@ def kaikki_affix_entry(
     )
 
 
+def _own_word(sense: dict[str, Any]) -> bool:
+    """Return whether a ``form_of`` sense names a word of its own."""
+    tags = set(sense.get("tags", []))
+    return bool(tags & KAIKKI_SIZE_TAGS) and not tags & KAIKKI_CASE_TAGS
+
+
 def kaikki_entries(
     data: dict[str, Any], form_source: str | None, lists: tuple[str, ...]
 ) -> Iterator[tuple[Entry, str]]:
@@ -183,8 +191,13 @@ def kaikki_entries(
     pos = KAIKKI_POS.get(raw_pos, "")
     senses = data.get("senses", [])
     lemma = headword
-    # An entry that only describes a form belongs to another lemma.
-    if senses and all(sense.get("form_of") for sense in senses):
+    # An entry that only describes a form belongs to another lemma,
+    # but a diminutive or augmentative is a word with its own forms.
+    if (
+        senses
+        and all(sense.get("form_of") for sense in senses)
+        and not all(map(_own_word, senses))
+    ):
         lemma = single_word(senses[0]["form_of"][0].get("word", ""))
     formation, affix, origin = etymology(data.get("etymology_templates", []))
     parsed = parse_kaikki_forms(data, title, headword, form_source)

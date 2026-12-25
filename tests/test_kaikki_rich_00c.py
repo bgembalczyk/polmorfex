@@ -3,6 +3,8 @@
 import json
 from typing import TYPE_CHECKING
 
+import pytest
+
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import Written
@@ -284,3 +286,22 @@ def test_kaikki_keeps_categories_multiword_relations_and_extra(
     assert len(loaded) == len(pairs)
     assert loaded[0].labels == ("Język polski",)
     assert any(r.other == "kot w butach" for r in loaded[0].relations)
+
+
+@pytest.mark.parametrize(
+    ("tags", "lemma"),
+    [
+        (["diminutive", "feminine", "form-of"], "śrubeczka"),
+        (["augmentative", "form-of"], "śrubeczka"),
+        (["diminutive", "genitive", "form-of"], "śrubka"),
+    ],
+)
+def test_diminutive_is_its_own_lemma(tags: list[str], lemma: str) -> None:
+    """A size tag without a case keeps the headword as the lemma."""
+    data = {
+        "word": "śrubeczka",
+        "pos": "noun",
+        "senses": [{"tags": tags, "form_of": [{"word": "śrubka"}]}],
+    }
+    ((entry, _),) = kaikki_entries(data, None, ())
+    assert entry.lemma == lemma
