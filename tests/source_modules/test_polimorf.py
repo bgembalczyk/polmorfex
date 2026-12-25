@@ -15,6 +15,9 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.table_writers.table_files import (
+    TableFiles,
+)
 from polmorfex.pipeline.word_extraction import RawSource
 from tests.test_helpers import load_yaml_mapping, write_manifest
 
@@ -104,10 +107,10 @@ def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
         "po\t4\t4",
     ]
     assert stored(out, "lexemes") == [
-        "1\tkot\t\t",
-        f"2\tŻabka\t{COMMON}|nazwa_firmy\t",
-        "3\tkto\t-\t",
-        '4\tpo\t\tarch._(tylko_po_\\"ku\\")',
+        "kot\t\t",
+        f"Żabka\t{COMMON}|nazwa_firmy\t",
+        "kto\t-\t",
+        'po\t\tarch._(tylko_po_\\"ku\\")',
     ]
     assert stored(out, "tags_schemas") == [
         "1\tsubst:sg:nom:m2",
@@ -168,8 +171,17 @@ def test_a_lexeme_is_stored_once(tmp_path: Path) -> None:
         "kota\t2\t2",
         "kota\t1\t3",
     ]
-    assert stored(out, "lexemes") == ["1\tkot\t\t", "2\tkot\t\tdaw."]
+    assert stored(out, "lexemes") == ["kot\t\t", "kot\t\tdaw."]
     assert restored(out, tables) == rows
+
+
+def test_a_lexeme_number_must_be_its_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A number that would be read as another row stops the export."""
+    monkeypatch.setattr(TableFiles, "write_row", lambda *_: None)
+    with pytest.raises(ValueError, match="would be read as '2'"):
+        export(tmp_path, [KOT, KTO])
 
 
 AFF = ("czytany", "czytać", "ppas:sg:nom:m1:imperf:aff", "", "rzad.")

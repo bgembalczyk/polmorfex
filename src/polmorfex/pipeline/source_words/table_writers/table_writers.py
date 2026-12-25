@@ -565,12 +565,16 @@ class TableWriters:
                 stack,
                 self.shared_writers,
                 location,
-                (spec.table_name, (spec.key_column, *spec.columns)),
+                (spec.table_name, spec.columns),
             )
+            if number != str(writer.rows + 1):
+                msg = (
+                    f"Row {writer.rows + 1} of {spec.table_name!r} would"
+                    f" be read as {number!r}"
+                )
+                raise ValueError(msg)
             word = cells[spec.word_column]
-            self.files.write_row(
-                writer, (number, *shared), (in_sample([word]), word)
-            )
+            self.files.write_row(writer, shared, (in_sample([word]), word))
         cells[spec.key_column] = number
         return tuple(cells[name] for name in fold_names(names, spec))
 
@@ -2087,7 +2091,7 @@ class TableWriters:
         if spec is None or part not in self.shared_writers:
             return
         entry = self.shared_writers[part].summary(self.files.root)
-        entry["columns"] = [spec.key_column, *spec.columns]
+        entry["columns"] = list(spec.columns)
         entry["json_columns"] = [
             name for name in spec.columns if name in summary["json_columns"]
         ]

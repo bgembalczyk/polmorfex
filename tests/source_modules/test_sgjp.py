@@ -217,10 +217,16 @@ def test_sgjp_tags_and_default_category(tmp_path: Path) -> None:
             "missing": "-",
         }
     }
-    assert summary["columns"] == ["form", "lexeme_id", "tag"]
+    assert summary["columns"] == ["form", "lexeme_row", "tag"]
     assert [row[1] for row in stored_rows(out)] == list("11123456")
     lexemes = summary["shared_cells"]
     assert lexemes["path"] == "sgjp/lexemes.tsv"
+    assert lexemes["columns"] == [
+        "lemma",
+        "homonym",
+        "name_category",
+        "qualifier",
+    ]
     position = lexemes["columns"].index("name_category")
     assert [row[position] for row in stored_rows(out, "lexemes")] == [
         "",
@@ -434,11 +440,5 @@ def test_sgjp_lexemes_differ_by_qualifier(tmp_path: Path) -> None:
         ["zamek", "3"],
         ["ku", "4"],
     ]
-    assert stored_rows(out, "lexemes")[1] == [
-        "2",
-        "zamek",
-        "Sm3~a",
-        "",
-        "daw.",
-    ]
+    assert stored_rows(out, "lexemes")[1] == ["zamek", "Sm3~a", "", "daw."]
     assert_round_trip(out, lines)

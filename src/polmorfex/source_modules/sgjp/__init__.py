@@ -93,7 +93,7 @@ SHARED_CELLS.register(
     "sgjp",
     SharedCells(
         table_name="lexemes",
-        key_column="lexeme_id",
+        key_column="lexeme_row",
         columns=("lemma", "homonym", "name_category", "qualifier"),
         word_column="lemma",
     ),

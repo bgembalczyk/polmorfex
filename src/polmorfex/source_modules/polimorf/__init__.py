@@ -89,7 +89,7 @@ SHARED_CELLS.register(
     "polimorf",
     SharedCells(
         table_name="lexemes",
-        key_column="lexeme_id",
+        key_column="lexeme_row",
         columns=("lemma", "name_category", "qualifier"),
         word_column="lemma",
     ),
