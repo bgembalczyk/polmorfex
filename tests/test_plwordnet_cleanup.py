@@ -528,3 +528,79 @@ def test_definition_that_is_a_headword_is_deferred(tmp_path: Path) -> None:
     ]
     children = read_children(out, tables)
     assert [len(children[f"plwn-syn-{name}"]) for name in names] == [0, 1, 1]
+
+
+def test_relations_that_cannot_be_true_are_deferred(tmp_path: Path) -> None:
+    """A reversed gender and two kinds of antonyms go; others stay."""
+    male: dict[str, str] = {
+        PLWN_DC_DESC_KEY: "męskość",
+        PLWN_DC_TYPE_KEY: "plwn:3587",
+    }
+    forms = {
+        "a": ("Złotowianka", "x", "n"),
+        "b": ("Złotowianin", "y", "n"),
+        "c": ("gwiazdor", "z", "n"),
+        "d": ("gwiazda", "w", "n"),
+        "e": ("duży", "s", "a"),
+        "f": ("mały", "s", "a"),
+        "g": ("razem", "r", "r"),
+        "h": ("sam", "v", "a"),
+    }
+    senses = {
+        "a": [relation("unt", "b", "other", **male)],
+        "c": [relation("unt", "d", "other", **male)],
+        "e": [relation("unt", "f", "anto_simple")],
+        "f": [
+            relation("unt", "e", "anto_simple"),
+            relation("unt", "h", "anto_simple"),
+        ],
+        "g": [relation("unt", "h", "anto_gradable")],
+        "h": [
+            relation("unt", "f", "anto_simple"),
+            relation("unt", "g", "anto_gradable"),
+        ],
+    }
+    entries = []
+    for number, (name, (form, found, pos)) in enumerate(forms.items(), 1):
+        raw = entry(number, {name: (found, senses.get(name, []))}, pos=pos)
+        entries.append(raw | {"written_form": form})
+    synsets = {found: pos for _, found, pos in forms.values()}
+    out, tables = export(
+        tmp_path,
+        entries,
+        [
+            synset(number, name, [], pos=pos)
+            for number, (name, pos) in enumerate(
+                synsets.items(), len(entries) + 1
+            )
+        ],
+    )
+    path = out / "deferred/plwordnet/sense_relations.tsv"
+    assert [
+        (row[0][-1], row[1][-1], row[-1]) for row in table_lines(path)
+    ] == [
+        ("a", "b", "reversed_relation"),
+        ("e", "f", "antonym_in_synset"),
+        ("f", "e", "antonym_in_synset"),
+        ("g", "h", "antonym_across_parts_of_speech"),
+        ("h", "g", "antonym_across_parts_of_speech"),
+    ]
+    children = read_children(out, tables)
+    targets = {
+        name: [
+            child["attributes"]["target"][-1]
+            for child in children[f"plwn-unt-{name}"]
+        ]
+        for name in forms
+    }
+    assert {name: found for name, found in targets.items() if found} == {
+        "c": ["d"],
+        "f": ["h"],
+        "h": ["f"],
+    }
+    meta = tables["wn.xml.gz"]["lexical_entries"]
+    assert meta["deferred_sense_relations_file"]["reasons"] == {
+        "reversed_relation": 1,
+        "antonym_in_synset": 2,
+        "antonym_across_parts_of_speech": 2,
+    }

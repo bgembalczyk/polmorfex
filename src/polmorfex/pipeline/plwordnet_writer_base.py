@@ -26,7 +26,7 @@ EXPORT_COMPATIBILITY_REASON = "export_compatibility"
 MALFORMED_DEFINITION_REASON = "malformed_definition"
 SYNONYM_DEFINITION_REASON = "synonym_as_definition"
 PLACEHOLDER_EXAMPLE_REASON = "placeholder_example"
-_DEFERRED_RELATION_COLUMNS = (
+DEFERRED_RELATION_COLUMNS = (
     "source_id",
     "target_id",
     "rel_type",
@@ -39,8 +39,6 @@ _DEFERRED_RELATION_COLUMNS = (
 )
 # The columns of each table of deferred elements.
 _DEFERRED_TABLES = {
-    "sense_relations": _DEFERRED_RELATION_COLUMNS,
-    "synset_relations": _DEFERRED_RELATION_COLUMNS,
     "synset_definitions": ("synset_id", "definition", DEFER_REASON_COLUMN),
     "sense_examples": ("sense_id", "text", DEFER_REASON_COLUMN),
 }
@@ -88,7 +86,6 @@ class PlWordNetWriterBase:
     _reasons: defaultdict[str, Counter[str]] = field(
         default_factory=lambda: defaultdict(Counter)
     )
-    rel_table: ClassVar[str]
     ex_table: ClassVar[str]
     ex_columns: ClassVar[tuple[str, ...]]
 
@@ -121,31 +118,6 @@ class PlWordNetWriterBase:
             key=key,
         )
 
-    def _defer_noted(
-        self,
-        stack: ExitStack,
-        source_id: str,
-        relations: list[PlwnRelation],
-        *,
-        sampled: bool,
-        key: str,
-    ) -> list[PlwnRelation]:
-        """Defer the relations with a note and return the others."""
-        kept: list[PlwnRelation] = []
-        for relation in relations:
-            if not relation.is_deferred(source_id):
-                kept.append(relation)
-                continue
-            cells = (source_id, *relation, EXPORT_COMPATIBILITY_REASON)
-            self._defer(
-                stack,
-                self.rel_table.removesuffix(TSV_SUFFIX),
-                tuple(escape(cell) for cell in cells),
-                sampled=sampled,
-                key=key,
-            )
-        return kept
-
     def deferred_summary(self) -> dict[str, Any]:
         """Build SUMMARY entries for the deferred elements."""
         entries: dict[str, Any] = {}
@@ -157,19 +129,22 @@ class PlWordNetWriterBase:
 
     def _add_node(
         self,
-        stack: ExitStack,
         nodes: PlwnNodes,
         node_id: str,
         relations: list[PlwnRelation],
         *,
         sampling: tuple[bool, str],
     ) -> int:
-        """Add a node with its active relations; return its row."""
+        """Add a node and its relations; return its row.
+
+        A relation with a note is kept apart, as a deferred one.
+        """
         row_num = nodes.add(node_id, sampling)
-        sampled, key = sampling
-        for relation in self._defer_noted(
-            stack, node_id, relations, sampled=sampled, key=key
-        ):
+        for relation in relations:
+            if relation.is_deferred(node_id):
+                cells = (node_id, *relation, EXPORT_COMPATIBILITY_REASON)
+                nodes.deferred.append((row_num, cells))
+                continue
             relation_key = relation.record_type(self.state.types)
             nodes.relations.append((row_num, relation_key, relation.target))
         return row_num

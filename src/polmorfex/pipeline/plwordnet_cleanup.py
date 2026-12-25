@@ -3,9 +3,10 @@
 import json
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass, field
+from operator import itemgetter
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 from polmorfex.core.io import (
@@ -23,6 +24,7 @@ from polmorfex.pipeline.plwordnet_relations import (
     PlwnRelation,
     PlwnState,
     RelationType,
+    defer_wrong_sense_relations,
     expand_id,
     shorten_id,
     synset_parts_of_speech,
@@ -30,6 +32,7 @@ from polmorfex.pipeline.plwordnet_relations import (
     without_inverses,
 )
 from polmorfex.pipeline.plwordnet_writer_base import (
+    DEFERRED_RELATION_COLUMNS,
     MALFORMED_DEFINITION_REASON,
     PLACEHOLDER_EXAMPLE_REASON,
     PLWN_SOURCE,
@@ -39,6 +42,7 @@ from polmorfex.pipeline.plwordnet_writer_base import (
     open_sampled_tsv,
     strip_prefix,
 )
+from polmorfex.pipeline.singleton_lists.constants import DEFERRED_DIRNAME
 from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 
 if TYPE_CHECKING:
@@ -561,13 +565,38 @@ def _check_parts_of_speech(state: PlwnState) -> None:
             raise ValueError(msg)
 
 
+def _write_deferred_relations(
+    root: Path, target: Path, nodes: PlwnNodes, *, public: bool
+) -> dict[str, Any]:
+    """Write the deferred relations of ``nodes`` in source order."""
+    if not nodes.deferred:
+        return {}
+    path = root / DEFERRED_DIRNAME / target.relative_to(root)
+    with ExitStack() as stack:
+        writer = open_sampled_tsv(stack, path, DEFERRED_RELATION_COLUMNS)
+        for row, found in sorted(nodes.deferred, key=itemgetter(0)):
+            cells = tuple(escape(cell) for cell in found)
+            sampled, key = nodes.sampling[row - 1]
+            writer.write_public(
+                cells,
+                [*cells, PLWN_SOURCE] if public else None,
+                sampled=sampled,
+                key=key,
+            )
+    meta = file_meta(root, writer, DEFERRED_RELATION_COLUMNS)
+    meta["reasons"] = dict(Counter(found[-1] for _, found in nodes.deferred))
+    return {f"deferred_{target.stem}_file": meta}
+
+
 def write_plwn_links(
     root: Path, directory: Path, state: PlwnState, *, public: bool
-) -> dict[str, dict[str, Any]]:
+) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
     """Write the tables that need the rows of all other tables.
 
-    Return the SUMMARY entries of each main table by its key.
+    Return the SUMMARY entries of each main table by its key: the ones
+    below the key and the ones of its deferred relations.
     """
+    defer_wrong_sense_relations(state)
     types = write_plwn_relation_types(
         root, directory, state.types, public=public
     )
@@ -577,24 +606,30 @@ def write_plwn_links(
     _check_parts_of_speech(state)
     if types is not None:
         shared["relation_types_file"] = types
-    return {
-        PLWN_ENTRIES_KEY: _write_relations(
-            root,
-            directory / "sense_relations.tsv",
+    found = {}
+    for key, name, columns, nodes in (
+        (
+            PLWN_ENTRIES_KEY,
+            "sense_relations.tsv",
             PLWN_SENSE_REL_COLUMNS,
             state.senses,
-            public=public,
-        )
-        | shared,
-        PLWN_SYNSETS_KEY: _write_relations(
-            root,
-            directory / "synset_relations.tsv",
+        ),
+        (
+            PLWN_SYNSETS_KEY,
+            "synset_relations.tsv",
             PLWN_SYNSET_REL_COLUMNS,
             state.synsets,
-            public=public,
+        ),
+    ):
+        target = directory / name
+        relations = _write_relations(
+            root, target, columns, nodes, public=public
         )
-        | shared,
-    }
+        found[key] = (
+            relations | shared,
+            _write_deferred_relations(root, target, nodes, public=public),
+        )
+    return found
 
 
 @dataclass(slots=True)
@@ -606,7 +641,6 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
     _headwords: defaultdict[str, set[str]] = field(
         default_factory=lambda: defaultdict(set)
     )
-    rel_table: ClassVar[str] = "synset_relations.tsv"
     ex_table: ClassVar[str] = "synset_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SYNSET_EX_COLUMNS
 
@@ -650,7 +684,6 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
             )
             definition = ""
         found_row = self._add_node(
-            stack,
             self.state.synsets,
             row["id"],
             relations,
@@ -690,7 +723,6 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
 
     ex_affected: int = 0
     duplicate_examples: int = 0
-    rel_table: ClassVar[str] = "sense_relations.tsv"
     ex_table: ClassVar[str] = "sense_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SENSE_EX_COLUMNS
 
@@ -741,7 +773,6 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         for sense_id, synset_id, relations, examples in senses:
             unit_id = f"{PLWN_UNIT_PREFIX}{sense_id}"
             sense_row = self._add_node(
-                stack,
                 self.state.senses,
                 unit_id,
                 relations,

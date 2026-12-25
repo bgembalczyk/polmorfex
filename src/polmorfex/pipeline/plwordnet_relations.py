@@ -23,6 +23,11 @@ PLWN_RELATION_KEYS: tuple[str, ...] = (
     PLWN_DC_TYPE_KEY,
 )
 PLWN_NOTE_PREFIX = "Export compatibility: "
+# The type "męskość", from a feminine name to a masculine one.
+_MASCULINE = "other:plwn:3587"
+REVERSED_RELATION_REASON = "reversed_relation"
+ANTONYM_IN_SYNSET_REASON = "antonym_in_synset"
+ANTONYM_ACROSS_POS_REASON = "antonym_across_parts_of_speech"
 # Relation types whose every relation has an inverse of the other type,
 # with the same number.
 PLWN_INVERSES: dict[str, str] = {
@@ -205,6 +210,8 @@ class PlwnNodes:
     sampling: list[tuple[bool, str]] = field(default_factory=list)
     # The source row, the relation key and the full target identifier.
     relations: list[tuple[int, str, str]] = field(default_factory=list)
+    # The source row and the deferred cells of each other relation.
+    deferred: list[tuple[int, tuple[str, ...]]] = field(default_factory=list)
 
     def add(self, node_id: str, sampling: tuple[bool, str]) -> int:
         """Give the next row to a node and return the row."""
@@ -255,6 +262,56 @@ def synset_parts_of_speech(
         msg = f"Synset {ids[found.index(None)]!r} has no sense"
         raise ValueError(msg)
     return parts
+
+
+def _wrong_sense_relation(
+    state: PlwnState, row: int, relation: str, target_row: int
+) -> str:
+    """Return why a relation of two senses cannot be true, or ""."""
+    entry_row, synset_id = state.links[row - 1]
+    target_entry, target_synset = state.links[target_row - 1]
+    if relation == _MASCULINE:
+        source = state.entry_forms[entry_row - 1]
+        target = state.entry_forms[target_entry - 1]
+        if source.endswith("a") and not target.endswith("a"):
+            return REVERSED_RELATION_REASON
+    if relation.startswith("anto_"):
+        if synset_id == target_synset:
+            return ANTONYM_IN_SYNSET_REASON
+        if state.entry_pos[entry_row - 1] != state.entry_pos[target_entry - 1]:
+            return ANTONYM_ACROSS_POS_REASON
+    return ""
+
+
+def defer_wrong_sense_relations(state: PlwnState) -> None:
+    """Move the sense relations which cannot be true to ``deferred``.
+
+    It needs the synsets and parts of speech of all senses.
+    """
+    nodes = state.senses
+    names = list(nodes.rows)
+    kept: list[tuple[int, str, str]] = []
+    for row, relation, target in nodes.relations:
+        # ``without_inverses`` refuses an unknown target.
+        target_row = nodes.rows.get(target)
+        reason = target_row and _wrong_sense_relation(
+            state, row, relation, target_row
+        )
+        if not reason:
+            kept.append((row, relation, target))
+            continue
+        kind = state.types[relation]
+        cells = PlwnRelation(
+            target,
+            kind.rel_type,
+            "",
+            kind.dc_description,
+            kind.dc_identifier,
+            "",
+            kind.dc_type,
+        )
+        nodes.deferred.append((row, (names[row - 1], *cells, reason)))
+    nodes.relations = kept
 
 
 def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:

@@ -184,11 +184,13 @@ def _attach_plwn_links(
     for file_tables in tables.values():
         for table in file_tables.values():
             for key in table.keys() & entries.keys():
-                table[key] |= entries[key] | {
+                links, deferred = entries[key]
+                table[key] |= links | {
                     f"{name}_file": {"path": other["path"]}
                     for name, other in file_tables.items()
                     if other is not table
                 }
+                table.update(deferred)
 
 
 def _iter_ccpl_rows(
