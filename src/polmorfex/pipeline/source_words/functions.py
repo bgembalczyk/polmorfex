@@ -89,6 +89,9 @@ from polmorfex.pipeline.singleton_lists import (
 )
 from polmorfex.pipeline.source_words.registry import reshape_of
 from polmorfex.pipeline.source_words.table_writers import TableWriters
+from polmorfex.pipeline.source_words.table_writers.column_layout import (
+    ColumnLayout,
+)
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
 )
@@ -319,9 +322,6 @@ def export_table(
     active_columns = _with_synthetic_columns(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
     split_ids = split_id_columns_for(source, active_columns, mapped=mapped)
-    splits = {
-        s.table_name: s for s in table_splits_for(source, active_columns)
-    }
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if len(files) > 1 else name)
     plwn_writer = _make_plwn_writer(
@@ -331,19 +331,30 @@ def export_table(
         options=options,
     )
     compact_index = COMPACT_SENSE_INDEX.get(source)
-    writers = TableWriters(
-        files=TableFiles(root=root, source=source, public=public),
-        columns=columns,
+    layout = ColumnLayout(
         active_columns=active_columns,
+        sparse=sparse,
+        constants=constants,
+        derived_head_rules=derived_head_rules,
+        companions=companions,
+        dictionary_specs=dictionary_specs,
+        splits={
+            s.table_name: s for s in table_splits_for(source, active_columns)
+        },
+    )
+    writers = TableWriters(
+        files=TableFiles(
+            root=root, source=source, public=public, layout=layout
+        ),
+        columns=columns,
+        layout=layout,
         json_columns=json_list,
         unwrapped=unwrapped,
         unwrapped_depths=unwrapped_depths,
         unwrapped_objs=unwrapped_objs,
         unwrapped_labelled=unwrapped_labelled,
-        sparse=sparse,
         required=required,
         self_form_of=self_form_of,
-        constants=constants,
         mapped=mapped,
         derived_prefixes=derived_prefixes,
         derived_templates=derived_templates,
@@ -376,7 +387,6 @@ def export_table(
             and compact_index.column in active_columns
             else None
         ),
-        derived_head_rules=derived_head_rules,
         template_filters=template_filters,
         clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
         clean_related=(
@@ -394,15 +404,12 @@ def export_table(
         text_cleanup=TEXT_CLEANUP_SPECS.get(source),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
-        companions=companions,
-        dictionary_specs=dictionary_specs,
         shared_cells=shared_cells_for(
             source, expand_column_names(active_columns, split_ids)
         ),
         row_folder=_row_folder(raw, table, files, columns),
         conditional_defaults=conditional_defaults_for(source, active_columns),
         split_ids=split_ids,
-        splits=splits,
         active={},
         deferred={},
         deferred_by_reason={},

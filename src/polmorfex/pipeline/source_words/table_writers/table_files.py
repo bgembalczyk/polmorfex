@@ -3,11 +3,16 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.pipeline.constants import TSV_SUFFIX
+from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
+
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.pipeline.source_words.table_tsv_writer import (
-        TableTsvWriter,
+    from polmorfex.pipeline.source_words.table_writers.column_layout import (
+        ColumnLayout,
     )
 
 
@@ -18,6 +23,7 @@ class TableFiles:
     root: Path
     source: str
     public: bool
+    layout: ColumnLayout
 
     def public_row(
         self, writer: TableTsvWriter, values: tuple[str, ...]
@@ -55,3 +61,20 @@ class TableFiles:
         entry["columns"] = list(columns)
         entry["json_columns"] = list(json_columns)
         return entry
+
+    def sidecar_writer(
+        self,
+        stack: ExitStack,
+        writers: dict[str, TableTsvWriter],
+        location: tuple[str, Path],
+        table: tuple[str, Sequence[str]],
+    ) -> TableTsvWriter:
+        """Return the sidecar writer of ``part``, opening it once."""
+        part, active_target = location
+        name, columns = table
+        if part not in writers:
+            fname = self.layout.sidecar_name(part, f"{name}{TSV_SUFFIX}")
+            writers[part] = TableTsvWriter.open(
+                stack, active_target.with_name(fname), list(columns)
+            )
+        return writers[part]
