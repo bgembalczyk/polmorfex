@@ -306,13 +306,13 @@ def _stored_cells(
     header: list[str], values: tuple[str, ...], summary: dict[str, Any]
 ) -> Row:
     """Return one row, with compacted and mapped columns rebuilt."""
-    cells = dict(zip(header, values, strict=True))
+    cells = Row(zip(header, values, strict=True))
     if compacted := summary.get(COMPACT_FEATURES_KEY):
-        cells = restore_row(cells, compacted["restored_columns"])
+        cells = Row(restore_row(cells, compacted["restored_columns"]))
     mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
-        cells = expand_mapped_cells(cells, mapped_cols)
-    return Row(cells)
+        cells = Row(expand_mapped_cells(cells, mapped_cols))
+    return cells
 
 
 def read_tsv_records(
@@ -392,7 +392,7 @@ def read_tsv_records(
         plwn_entries.merge_into(position, cells)
         related.merge_into(position, cells)
         out_cells = (
-            Row(cells)
+            cells
             if plwn_synsets.active or plwn_entries.active or not need_join
             else cells.join_cells(names, summary)
         )

@@ -3,7 +3,6 @@
 import json
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.normalized_words.functions import tabular, text
 from polmorfex.readers.base import InflectionMeta
 from polmorfex.readers.base.entry import (
     Analysis,
@@ -44,13 +43,12 @@ def unisegments_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
 
 def unisegments(row: Row) -> Iterator[Entry]:
     """Normalize a segmented form with its grammar and spans."""
-    form = text(row, "form")
-    annotation = json.loads(text(row, "annotation_json") or "{}")
+    form = row.text("form")
+    annotation = json.loads(row.text("annotation_json") or "{}")
     groups = annotation.get("UD_feats", "").split("||")
-    upos = text(row, "upos").split("|")
+    upos = row.text("upos").split("|")
     entries = list(
-        tabular(
-            row,
+        row.tabular(
             UNISEGMENTS_COLUMNS,
             unisegments_entries,
         )

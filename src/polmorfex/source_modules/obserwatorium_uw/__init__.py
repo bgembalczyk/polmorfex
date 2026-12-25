@@ -12,7 +12,7 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.functions import adapt
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.obserwatorium_uw_cleanup import HOMONYM
 from polmorfex.pipeline.sense_id import EXTRA_SPLIT_IDS, SplitIdSpec
@@ -74,7 +74,7 @@ LIFTS.register(
 
 ADAPTERS.register(
     "obserwatorium_uw",
-    partial(adapt, adapter=uw),
+    partial(Row.adapt, adapter=uw),
 )
 
 SINGLETON_LISTS.register(

@@ -9,7 +9,7 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.functions import adapt
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
 from polmorfex.pipeline.sample_words import RECORD_WORDS
@@ -54,7 +54,7 @@ LIFTS.register(
 
 ADAPTERS.register(
     "nkjp1m",
-    partial(adapt, adapter=nkjp, once=False),
+    partial(Row.adapt, adapter=nkjp, once=False),
 )
 
 SPLIT_SOURCES.register("nkjp1m")

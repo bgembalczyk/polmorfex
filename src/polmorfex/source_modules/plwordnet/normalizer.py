@@ -5,7 +5,7 @@ from itertools import groupby
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words.functions import element, text
+from polmorfex.pipeline.normalized_words.functions import element
 from polmorfex.pipeline.normalized_words.normalized import Normalized
 from polmorfex.readers import Entry
 from polmorfex.readers.base import single_word
@@ -121,7 +121,7 @@ def register_synsets(
     for row in rows:
         if row["synset"]:
             synsets.setdefault(
-                text(row, "synset_id"),
+                row.text("synset_id"),
                 (
                     int(row["synset_position"]),
                     row["synset"],
@@ -146,7 +146,7 @@ def entry_of(
     diminutive: bool,
 ) -> Normalized:
     """Build the normalized entry yielded for one lexical word."""
-    pos = text(first, "part_of_speech")
+    pos = first.text("part_of_speech")
     return Normalized(
         Entry(
             word,
@@ -159,7 +159,7 @@ def entry_of(
                 ),
             ),
             senses=tuple(senses),
-            node=Node(text(first, "entry_id")),
+            node=Node(first.text("entry_id")),
         ),
         first,
     )
@@ -178,7 +178,7 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
     ):
         group_rows = tuple(group)
         first = group_rows[0]
-        written = text(first, "written_form").strip()
+        written = first.text("written_form").strip()
         word = single_word(written)
         if not written or word in PLWN_SKIP:
             continue

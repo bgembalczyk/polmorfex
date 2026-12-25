@@ -7,7 +7,7 @@ from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
 )
-from polmorfex.pipeline.normalized_words.functions import adapt
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
@@ -37,7 +37,7 @@ SAMPLE_FIELDS.register(
 
 ADAPTERS.register(
     "polimorf",
-    partial(adapt, adapter=morfeusz, once=False),
+    partial(Row.adapt, adapter=morfeusz, once=False),
 )
 
 HEADERLESS.register(

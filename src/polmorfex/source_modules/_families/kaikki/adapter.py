@@ -3,10 +3,6 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words.functions import (
-    json_fields,
-    records,
-)
 from polmorfex.pipeline.normalized_words.normalized import Normalized
 from polmorfex.readers.lexical import kaikki_entries
 
@@ -20,8 +16,8 @@ def kaikki(
     lists: tuple[str, ...],
 ) -> Iterator[Normalized]:
     """Normalize the rows of a Kaikki Wiktionary dump."""
-    for row in records(rows):
+    for row in Row.records(rows):
         for entry, field in kaikki_entries(
-            json_fields(row), form_source, lists
+            row.json_fields(), form_source, lists
         ):
             yield Normalized(entry, Row({**row, "source_field": field}))

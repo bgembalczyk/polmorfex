@@ -2,7 +2,6 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.normalized_words.functions import text
 from polmorfex.source_modules._families.morfeusz.constants import (
     MORFEUSZ_COLUMNS,
 )
@@ -17,4 +16,4 @@ if TYPE_CHECKING:
 
 def morfeusz(row: Row) -> Iterator[Entry]:
     """Parse a Morfeusz row into an entry."""
-    yield tab_entry([text(row, key) for key in MORFEUSZ_COLUMNS])
+    yield tab_entry([row.text(key) for key in MORFEUSZ_COLUMNS])

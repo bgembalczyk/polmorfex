@@ -1,6 +1,7 @@
 """The cells of one record of Stage 00b."""
 
 import json
+from itertools import groupby
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.functions import split_tsv_line
@@ -19,10 +20,20 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.join import build
+from polmorfex.pipeline.normalized_words.normalized import Normalized
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Mapping, Sequence
+    from collections.abc import (
+        Callable,
+        Iterable,
+        Iterator,
+        Mapping,
+        Sequence,
+    )
     from pathlib import Path
+
+    from polmorfex.pipeline.normalized_words.types import RowAdapter
+    from polmorfex.readers import Entry
 
 
 class Row(dict[str, str]):
@@ -37,6 +48,74 @@ class Row(dict[str, str]):
                 cls(zip(header, split_tsv_line(line), strict=True))
                 for line in handle
             )
+
+    @staticmethod
+    def records(rows: Iterable[Row]) -> Iterator[Row]:
+        """Yield the first row of each source record."""
+        for _, group in groupby(
+            rows,
+            key=lambda row: (
+                row["source_file"],
+                row["source_table"],
+                row["source_row"],
+            ),
+        ):
+            yield next(group)
+
+    @classmethod
+    def adapt(
+        cls,
+        rows: Iterable[Row],
+        adapter: RowAdapter,
+        *,
+        once: bool = True,
+        field: str | None = None,
+    ) -> Iterator[Normalized]:
+        """Apply ``adapter`` to ``rows``, keeping each source row."""
+        for row in cls.records(rows) if once else rows:
+            for entry in adapter(row):
+                yield Normalized(
+                    entry,
+                    row
+                    if field is None
+                    else Row({**row, "source_field": field}),
+                )
+
+    def text(self, name: str) -> str:
+        """Return the cell ``name``, undoing JSON escapes."""
+        value = self.get(name, "")
+        if "\\" in value:
+            decoded: str = json.loads(f'"{value}"')
+            return decoded
+        return value
+
+    def json_fields(self) -> dict[str, Any]:
+        """Return the cells that hold JSON, decoded."""
+        return {
+            ("word" if key == "raw_word" else key): json.loads(value)
+            for key, value in self.items()
+            if key
+            not in {
+                "word",
+                "source_file",
+                "source_table",
+                "source_row",
+                "source_field",
+                "dataset",
+                "headword",
+                "sense_position",
+                "item",
+            }
+            and value
+        }
+
+    def tabular(
+        self,
+        columns: tuple[str, ...],
+        parser: Callable[[Iterable[str]], Iterator[Entry]],
+    ) -> Iterator[Entry]:
+        """Parse the ``columns`` as one tab-separated line."""
+        yield from parser(("\t".join(self.text(key) for key in columns),))
 
     def join_cells(
         self, names: Sequence[str], summary: Mapping[str, Any]

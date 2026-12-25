@@ -1004,14 +1004,14 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzje użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 2026-12-23. Wykonać po REF-352.
 
-- [ ] Zamienić alias `type Row = dict[str, str]` z
+- [x] Zamienić alias `type Row = dict[str, str]` z
   `src/polmorfex/pipeline/types.py` na klasę `Row(dict[str, str])` w
   `src/polmorfex/pipeline/lifted_tables/row.py`.
-- [ ] Zamienić funkcje z `lifted_tables/join.py` na metody `Row`:
+- [x] Zamienić funkcje z `lifted_tables/join.py` na metody `Row`:
   `join_cells`, `join_column`, `join_labelled`, `join_features`,
   `join_list` i `join_object`. Argument `cells` staje się `self`,
   a `join_cells` zwraca `Row`.
-- [ ] Zamienić funkcje z `normalized_words/functions.py` na metody `Row`:
+- [x] Zamienić funkcje z `normalized_words/functions.py` na metody `Row`:
 
   | Funkcja | Metoda |
   | --- | --- |
@@ -1023,7 +1023,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 
   Rejestracje adapterów używają `partial(Row.adapt, adapter=…)`.
   W `functions.py` zostaje tylko `element`.
-- [ ] `Normalized.normalize_words(source, path)` z REF-352 zmienić na
+- [x] `Normalized.normalize_words(source, path)` z REF-352 zmienić na
   `normalize_words(source, rows)`; plik TSV czyta nowa metoda klasowa
   `Row.read(path)`. `Row.adapt` tworzy `Normalized`, więc
   `normalized.py` nie może importować `Row` w czasie działania.
@@ -1053,6 +1053,16 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`,
   `test_singleton_lists.py` i `test_parsed_sources.py`.
+- Wykonanie (2026-12-25): `text`, `json_fields`, `tabular` oraz
+  statyczna `records` i klasowa `adapt` przeniesione do klasy `Row` w
+  `lifted_tables/row.py`; `Row.adapt` importuje `Normalized` w czasie
+  działania (bez cyklu — `normalized.py` nie importuje `Row`);
+  rejestracje sześciu źródeł używają `partial(Row.adapt, …)`;
+  adaptery i `plwordnet/normalizer.py` wołają metody `Row`;
+  w `normalized_words/functions.py` zostaje tylko `element`;
+  `word_extraction/raw_records.py` tworzy `Row` bez zbędnych kopii.
+  Bramki (ruff, ruff format, mypy --strict, lint-imports) zielone,
+  571 testów przeszło.
 
 ### REF-343 — klasa `Keys` z metodą `kept_keys`
 

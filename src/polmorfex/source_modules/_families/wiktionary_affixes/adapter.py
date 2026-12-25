@@ -3,10 +3,6 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words.functions import (
-    records,
-    text,
-)
 from polmorfex.pipeline.normalized_words.normalized import Normalized
 from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import (
@@ -34,28 +30,28 @@ def affixes(rows: Iterable[Row], kind: str) -> Iterator[Normalized]:
     An affix is a row of its own, even if it has no example; it has no
     form, as it is not a word.
     """
-    for row in records(rows):
-        name = text(row, kind)
-        examples = listed(text(row, "examples"))
+    for row in Row.records(rows):
+        name = row.text(kind)
+        examples = listed(row.text("examples"))
         info = AffixInfo(
             name,
             row.get("kind") or kind,
-            listed(text(row, "variants")),
-            "" if text(row, "meaning_en") == "-" else text(row, "meaning_en"),
-            "" if text(row, "meaning_pl") == "-" else text(row, "meaning_pl"),
-            listed(text(row, "source_languages")),
+            listed(row.text("variants")),
+            "" if row.text("meaning_en") == "-" else row.text("meaning_en"),
+            "" if row.text("meaning_pl") == "-" else row.text("meaning_pl"),
+            listed(row.text("source_languages")),
             ""
-            if text(row, "etymology_pl") == "-"
-            else text(row, "etymology_pl"),
+            if row.text("etymology_pl") == "-"
+            else row.text("etymology_pl"),
             examples,
-            listed(text(row, "sources")),
+            listed(row.text("sources")),
         )
         yield Normalized(
             Entry("", affix=f"{name}:{kind}", affix_info=info),
             Row({**row, "source_field": kind}),
         )
         for entry in wiktionary_affix_entries(
-            name, text(row, "examples"), kind
+            name, row.text("examples"), kind
         ):
             yield Normalized(
                 entry._replace(
