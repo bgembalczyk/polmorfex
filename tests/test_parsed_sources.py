@@ -12,9 +12,9 @@ from polmorfex.pipeline.parsed_parquet import (
     write_parquet,
 )
 from polmorfex.pipeline.parsed_sources import (
+    ParsedSources,
     ParsedSourcesOptions,
     encode,
-    parse_sources,
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import Entry
@@ -96,7 +96,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     )
     sources = tmp_path / "sources"
     write_manifest(sources / "lexical" / "morphynet", ["words.tsv"], "git")
-    result = parse_sources(
+    result = ParsedSources.parse(
         ParsedSourcesOptions(
             sources_dir=sources,
             source_words_dir=native,

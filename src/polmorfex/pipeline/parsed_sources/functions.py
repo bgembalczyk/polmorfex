@@ -1,36 +1,17 @@
 """Functions of the ``parsed_sources`` stage."""
 
 import json
-import time
 from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING
 
 from polmorfex.core.constants import SAMPLE_MODULUS
-from polmorfex.core.io import (
-    atomic_stage,
-    escape,
-    load_yaml,
-    prepare_output_dir,
-    sample_path_of,
-    thinning_hash,
-    write_summary_yaml,
-)
+from polmorfex.core.io import escape, sample_path_of, thinning_hash
 from polmorfex.core.io.sampled_line_writer import LineSampler
 from polmorfex.core.morphology import canonical_word
-from polmorfex.core.parallel import parallel_map, worker_count
-from polmorfex.core.paths import (
-    PARSED_SOURCES_DIRNAME,
-    SUMMARY_FILENAME,
-)
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_flags import (
-    public_source_ids,
-    require_supported,
-    select_sources,
-)
 from polmorfex.pipeline.nested_columns import render_json
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.parsed_parquet import (
@@ -41,10 +22,6 @@ from polmorfex.pipeline.parsed_parquet import (
     write_parquet,
 )
 from polmorfex.pipeline.parsed_sources.constants import COLUMNS
-from polmorfex.pipeline.parsed_sources.dataclasses import (
-    ParsedSourcesOptions,
-    ParsedSourcesResult,
-)
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
 
 if TYPE_CHECKING:
@@ -171,80 +148,3 @@ def export(
         "columns": list(written.columns),
         "sample_file": sampler.sample_summary(output),
     }
-
-
-def _row_count(table: dict[str, object]) -> int:
-    """Return the row count recorded in one exported table summary."""
-    rows = table["rows"]
-    if not isinstance(rows, int):
-        msg = f"Table 'rows' is not an int: {rows!r}"
-        raise TypeError(msg)
-    return rows
-
-
-@atomic_stage(ParsedSourcesOptions)
-def parse_sources(
-    options: ParsedSourcesOptions | None = None,
-) -> ParsedSourcesResult:
-    """Export the parsed entries from each configured source."""
-    t0 = time.perf_counter()
-    opts = options if options is not None else ParsedSourcesOptions()
-    summary_path = prepare_output_dir(opts.output_dir)
-    workers = worker_count(opts.workers)
-    summary = cast(
-        "dict[str, Any]",
-        load_yaml(
-            (opts.source_words_dir / SUMMARY_FILENAME).read_text(
-                encoding="utf-8"
-            )
-        ),
-    )
-    available = summary["tables"]
-    selected = set(available) if opts.source_ids is None else opts.source_ids
-    require_supported(selected)
-    if opts.source_ids is not None:
-        select_sources(opts.sources_dir, opts.source_ids)
-    if missing := selected - available.keys():
-        msg = f"Missing Stage 00b sources: {', '.join(sorted(missing))}"
-        raise ValueError(msg)
-    inputs = [
-        (source, RawSource(opts.source_words_dir, source, available[source]))
-        for source in sorted(selected)
-    ]
-    public = public_source_ids(opts.sources_dir)
-    processes = max(1, min(len(inputs), workers))
-    tables = dict(
-        parallel_map(
-            partial(
-                export,
-                opts.output_dir,
-                public,
-            ),
-            inputs,
-            processes,
-        )
-    )
-    counts = {
-        source: _row_count(table) for source, table in sorted(tables.items())
-    }
-    write_summary_yaml(
-        summary_path,
-        {
-            "stage": PARSED_SOURCES_DIRNAME,
-            "description": (
-                "Normalized source records before merging and filtering."
-            ),
-            "tables": dict(sorted(tables.items())),
-            "stats": {
-                "per_source": counts,
-                "total_records": sum(counts.values()),
-            },
-        },
-        public_keys=("stats",),
-    )
-    return ParsedSourcesResult(
-        summary_path=summary_path,
-        sources=len(tables),
-        records=sum(counts.values()),
-        elapsed_seconds=round(time.perf_counter() - t0, 2),
-    )

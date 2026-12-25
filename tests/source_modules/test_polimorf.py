@@ -8,8 +8,8 @@ import pytest
 
 from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.parsed_sources import (
+    ParsedSources,
     ParsedSourcesOptions,
-    parse_sources,
 )
 from polmorfex.pipeline.source_words import (
     SourceWords,
@@ -233,7 +233,7 @@ def test_entries_are_the_same_as_in_the_source(tmp_path: Path) -> None:
     rows = [NEG, KOT, FIRM, KTO, PO, AFF, KOT]
     out, _ = export(tmp_path, rows)
     normalized = tmp_path / "normalized"
-    parse_sources(
+    ParsedSources.parse(
         ParsedSourcesOptions(
             source_words_dir=out,
             sources_dir=tmp_path / "sources",

@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import Any
 
-    from polmorfex.pipeline.parsed_sources import ParsedSourcesResult
+    from polmorfex.pipeline.parsed_sources import ParsedSources
     from polmorfex.pipeline.word_extraction import RawSource
 
 
@@ -54,7 +54,7 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
     )
     assert all(stage.summary_path.is_file() for stage in stages.values())
 
-    assert cast("ParsedSourcesResult", stages["00c"]).records > 0
+    assert cast("ParsedSources", stages["00c"]).records > 0
 
 
 def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:

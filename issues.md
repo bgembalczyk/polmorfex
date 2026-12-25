@@ -893,10 +893,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
 
 Zaktualizowane 2026-12-25 do obecnego kodu.
 
-- [ ] W `src/polmorfex/pipeline/parsed_sources/` zmienić nazwę klasy
+- [x] W `src/polmorfex/pipeline/parsed_sources/` zmienić nazwę klasy
   `ParsedSourcesResult` na `ParsedSources` i zamienić funkcję
   `parse_sources` na jej metodę `ParsedSources.parse`.
-- [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
+- [x] Przenieść klasę z `dataclasses.py` do nowego modułu
   `parsed_sources/parsed_sources.py`. `ParsedSourcesOptions` zostaje w
   `dataclasses.py`, a funkcje pomocnicze w `functions.py`.
   REF-354 przenosi te funkcje do klas; po obu zadaniach
@@ -912,6 +912,18 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+- Wykonanie (2026-12-25): klasa `ParsedSourcesResult` przemianowana na
+  `ParsedSources` i przeniesiona z `dataclasses.py` do nowego modułu
+  `parsed_sources/parsed_sources.py`; funkcja `parse_sources` stała się
+  statyczną metodą `ParsedSources.parse` (`@staticmethod` nad
+  `@atomic_stage(...)`). `ParsedSourcesOptions` została w `dataclasses.py`,
+  pomocnicze funkcje w `functions.py` (prywatny `_row_count` przeniesiono
+  do nowego modułu, bo służy tylko ciału metody). Zaktualizowano eksporty
+  (`parsed_sources/__init__.py`, `pipeline/__init__.py`,
+  `runner/stage_tasks.py`) i testy (`test_polimorf.py`,
+  `test_parsed_sources.py`, `test_run_pipeline.py`); bez aliasów starych
+  nazw. Bramki zielone: ruff, ruff format, mypy --strict, lint-imports,
+  pytest (571 passed).
 
 ### REF-340 — `lift_of` jako metoda klasowa `Lift`, bez `splitter`
 

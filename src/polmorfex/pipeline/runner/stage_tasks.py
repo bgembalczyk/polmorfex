@@ -10,8 +10,8 @@ from polmorfex.core.paths import (
     SOURCE_WORDS_DIRNAME,
 )
 from polmorfex.pipeline.parsed_sources import (
+    ParsedSources,
     ParsedSourcesOptions,
-    parse_sources,
 )
 from polmorfex.pipeline.raw_sources import (
     RawSources,
@@ -83,7 +83,7 @@ def _build_parsed_sources(
 ) -> StageTask:
     """Bind stage 00c: parse downloaded source files."""
     return partial(
-        parse_sources,
+        ParsedSources.parse,
         ParsedSourcesOptions(
             sources_dir=opts.sources_dir,
             source_words_dir=paths.source_words_dir,
