@@ -3,7 +3,6 @@
 from functools import partial
 
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
-from polmorfex.pipeline.lifted_tables.constants import UD_FEATURES
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.functions import adapt
@@ -14,6 +13,7 @@ from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     SINGLETON_LISTS,
 )
+from polmorfex.pipeline.unisegments_cleanup import UD_FEATURES
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.unisegments_metamorphosis.adapter import (

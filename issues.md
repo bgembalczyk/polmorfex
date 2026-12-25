@@ -1016,7 +1016,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Decyzja użytkownika
 2026-12-23.
 
-- [ ] Przenieść z `src/polmorfex/pipeline/lifted_tables/constants.py`:
+- [x] Przenieść z `src/polmorfex/pipeline/lifted_tables/constants.py`:
 
   | Stałe | Nowe miejsce |
   | --- | --- |
@@ -1030,10 +1030,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzja użytkownika
   `source_modules`: import uruchamia rejestrację wszystkich źródeł
   i grozi cyklem. Pakiety źródeł i `tests/test_singleton_lists.py` mają
   importować je z nowych miejsc w `pipeline`.
-- [ ] `PLWN_DC_TYPE` i `PLWN_DC_DESCRIPTION`
+- [x] `PLWN_DC_TYPE` i `PLWN_DC_DESCRIPTION`
   w `source_modules/plwordnet/constants.py` zbudować z `PLWN_DC`
   zamiast powtarzać cały adres.
-- [ ] Usunąć `NKJP_NS`: nie ma użytkowników.
+- [x] Usunąć `NKJP_NS`: nie ma użytkowników.
 - W `lifted_tables/constants.py` zostają separatory, klucze podsumowania
   (`*_KEY`) i `LABEL_VALUES`. Usunąć eksporty przeniesionych stałych
   z `lifted_tables/__init__.py`, bez aliasów.
@@ -1047,6 +1047,15 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzja użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `tests/source_modules/`
   i `test_singleton_lists.py`.
+- Wykonanie (2026-12-25): stałe przeniesione we wskazane miejsca;
+  `PLWN_DC` i `UD_FEATURES` zdefiniowane w `pipeline`
+  (`plwordnet_relations.py`, `unisegments_cleanup.py`), a
+  `PLWN_DC_TYPE`/`PLWN_DC_DESCRIPTION` zbudowane z `PLWN_DC`. Usunięto
+  `NKJP_NS` (brak użytkowników) i eksporty z `lifted_tables/__init__.py`
+  bez aliasów; importy zaktualizowano w pakietach źródeł
+  (`plwordnet`, `obserwatorium_uw`, `unisegments_metamorphosis`) i w
+  `tests/test_singleton_lists.py`. Bramki (ruff, mypy, lint-imports)
+  zielone, 568 testów przeszło.
 
 ### REF-352 — `Normalized` jako klasa z metodą `normalize_words` (etap 00c)
 

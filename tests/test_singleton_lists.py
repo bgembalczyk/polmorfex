@@ -33,7 +33,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     INFLECTION_TEMPLATE_KEY,
     paradigm_summary,
 )
-from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
 from polmorfex.pipeline.lifted_tables.kaikki_keys import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -45,6 +44,7 @@ from polmorfex.pipeline.pl_cleanup import (
     PL_ETYMOLOGY_KEY,
     PL_FORMS_CLEANUP_KEY,
 )
+from polmorfex.pipeline.plwordnet_relations import PLWN_DC
 from polmorfex.pipeline.related_cleanup import (
     COLLOCATION_SENSE_INDEX_REASON,
     COLLOCATION_TAGS_REASON,

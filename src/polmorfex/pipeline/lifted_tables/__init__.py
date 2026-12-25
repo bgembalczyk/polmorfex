@@ -43,11 +43,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     LABEL_VALUES,
     LABELLED_KEY,
     LISTS_KEY,
-    NKJP_NS,
-    OBSERVATORIUM_LABELS,
-    OBSERVATORIUM_SKIP,
     SEPARATOR,
-    UD_FEATURES,
 )
 from polmorfex.pipeline.lifted_tables.functions import (
     kept_keys,
@@ -81,11 +77,7 @@ __all__ = [
     "LABEL_VALUES",
     "LIFTS",
     "LISTS_KEY",
-    "NKJP_NS",
-    "OBSERVATORIUM_LABELS",
-    "OBSERVATORIUM_SKIP",
     "SEPARATOR",
-    "UD_FEATURES",
     "Lift",
     "check_labelled",
     "join_cells",

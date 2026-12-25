@@ -10,11 +10,6 @@ from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
 )
-from polmorfex.pipeline.lifted_tables.constants import (
-    OBSERVATORIUM_LABELS,
-    OBSERVATORIUM_SENSE_LABELS,
-    OBSERVATORIUM_SKIP,
-)
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.functions import adapt
@@ -35,6 +30,11 @@ from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
+from polmorfex.source_modules.obserwatorium_uw.constants import (
+    OBSERVATORIUM_LABELS,
+    OBSERVATORIUM_SENSE_LABELS,
+    OBSERVATORIUM_SKIP,
+)
 
 SAMPLE_FIELDS.register(
     "obserwatorium_uw",
