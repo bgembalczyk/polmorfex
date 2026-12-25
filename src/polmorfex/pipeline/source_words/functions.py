@@ -475,13 +475,6 @@ def export_table(
             files=table_files, form_header_rule=form_header_rule
         ),
         active={},
-        etymology_nodes={},
-        etymology_nodes_rows={},
-        etymology_nodes_paths={},
-        etymology_nodes_varying={},
-        etymology_links={},
-        etymology_links_rows={},
-        deferred_links={},
         related_writers={},
         related_rows_count={},
         related_phrases_writers={},
@@ -510,7 +503,7 @@ def export_table(
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)
-    writers.finalize_etymology_nodes()
+    writers.etymology_sidecars.finalize_etymology_nodes()
     return _collect_table_summaries(
         writers,
         reshaped.describe(first) if reshaped else {},

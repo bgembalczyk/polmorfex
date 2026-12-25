@@ -22,19 +22,8 @@ from polmorfex.pipeline.derived_rows import (
     RowFolder,
 )
 from polmorfex.pipeline.etymology_cleanup import (
-    DEFERRED_LINK_COLUMNS,
-    DEFERRED_LINK_JSON_COLUMNS,
-    DEFERRED_LINKS_KEY,
-    ETYMOLOGY_LINK_COLUMNS,
-    ETYMOLOGY_LINKS_KEY,
-    ETYMOLOGY_NODE_COLUMNS,
-    ETYMOLOGY_NODE_DEFAULTS,
     ETYMOLOGY_NODES_KEY,
-    LINK_WITHOUT_LANGUAGE_REASON,
-    EtymologyLinkRow,
     EtymologyNode,
-    extract_etymology_links,
-    strip_tsv_column,
 )
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
@@ -143,7 +132,6 @@ from polmorfex.pipeline.singleton_lists import (
     COMPACT_BOOL_COLUMNS_KEY,
     CONSTANT_COLUMNS_KEY,
     DEDUPLICATED_ROWS_KEY,
-    DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
     DERIVED_PREFIX_COLUMNS_KEY,
     DERIVED_TEMPLATE_COLUMNS_KEY,
@@ -178,6 +166,9 @@ from polmorfex.pipeline.source_words.table_writers.derived_heads import (
 )
 from polmorfex.pipeline.source_words.table_writers.dictionaries import (
     Dictionaries,
+)
+from polmorfex.pipeline.source_words.table_writers.etymology_sidecars import (
+    EtymologySidecars,
 )
 from polmorfex.pipeline.source_words.table_writers.paradigms import Paradigms
 from polmorfex.pipeline.unisegments_cleanup import (
@@ -314,13 +305,6 @@ class TableWriters:
     headers: FormHeaders
     active: dict[str, TableTsvWriter]
     form_exceptions: FormExceptions
-    etymology_nodes: dict[str, TableTsvWriter]
-    etymology_nodes_rows: dict[str, int]
-    etymology_nodes_paths: dict[str, Path]
-    etymology_nodes_varying: dict[str, set[str]]
-    etymology_links: dict[str, TableTsvWriter]
-    etymology_links_rows: dict[str, int]
-    deferred_links: dict[str, TableTsvWriter]
     related_writers: dict[str, TableTsvWriter]
     related_rows_count: dict[str, int]
     related_phrases_writers: dict[str, TableTsvWriter]
@@ -355,6 +339,7 @@ class TableWriters:
     dictionaries: Dictionaries = field(init=False)
     derived_heads: DerivedHeads = field(init=False)
     paradigms: Paradigms = field(init=False)
+    etymology_sidecars: EtymologySidecars = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
@@ -367,6 +352,9 @@ class TableWriters:
             files=self.files, layout=self.layout, shared=self.shared
         )
         self.paradigms = Paradigms(files=self.files, layout=self.layout)
+        self.etymology_sidecars = EtymologySidecars(
+            files=self.files, layout=self.layout
+        )
 
     def _plwn_columns(self) -> list[str]:
         """Return physical header columns when normalizing plWordNet."""
@@ -456,7 +444,7 @@ class TableWriters:
         if ety_nodes and self.layout.part_has_col(
             active_part, "etymology_templates.name"
         ):
-            self._write_etymology_nodes(
+            self.etymology_sidecars.write_etymology_nodes(
                 stack,
                 (active_part, active_target),
                 (writer.rows + 1, ety_nodes),
@@ -648,7 +636,7 @@ class TableWriters:
             processed = self.dictionaries.encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
             )
-        self._write_etymology_links(
+        self.etymology_sidecars.write_etymology_links(
             stack,
             (part, active_part, active_target),
             (record_row, processed.get("etymology_links", "")),
@@ -688,108 +676,6 @@ class TableWriters:
                     writer, (str(record_row), *values), sampling
                 )
         return cells
-
-    def _write_etymology_nodes(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, tuple[EtymologyNode, ...]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream structured etymology nodes to ``etymology_nodes``."""
-        part, active_target = location
-        record_row, nodes = payload
-        if part not in self.etymology_nodes:
-            fname = self.layout.sidecar_name(
-                part, f"etymology_nodes{TSV_SUFFIX}"
-            )
-            target = active_target.with_name(fname)
-            self.etymology_nodes[part] = TableTsvWriter.open(
-                stack, target, list(ETYMOLOGY_NODE_COLUMNS)
-            )
-            self.etymology_nodes_paths[part] = target
-        writer = self.etymology_nodes[part]
-        self.etymology_nodes_rows[part] = (
-            self.etymology_nodes_rows.get(part, 0) + 1
-        )
-        varying = self.etymology_nodes_varying.setdefault(part, set())
-        for node in nodes:
-            values = node.to_cells(record_row)
-            cells = dict(zip(ETYMOLOGY_NODE_COLUMNS, values, strict=True))
-            varying.update(
-                column
-                for column, default in ETYMOLOGY_NODE_DEFAULTS.items()
-                if cells[column] != default
-            )
-            self.files.write_row(writer, values, sampling)
-
-    def _write_etymology_links(
-        self,
-        stack: ExitStack,
-        location: tuple[str, str, Path],
-        payload: tuple[int, str],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream extracted ``etymology_links`` to relational TSV."""
-        _main_part, part, active_target = location
-        if not (
-            self.layout.clean_etymology
-            and self.layout.part_has_col(part, "etymology_links")
-        ):
-            return
-        record_row, cell = payload
-        link_rows = extract_etymology_links(cell)
-        if deferred := [x for x in link_rows if x.without_language]:
-            self._write_deferred_links(
-                stack, (part, active_target), (record_row, deferred), sampling
-            )
-        link_rows = tuple(x for x in link_rows if not x.without_language)
-        if not link_rows:
-            return
-        writer = self.files.sidecar_writer(
-            stack,
-            self.etymology_links,
-            (part, active_target),
-            ("etymology_links", ETYMOLOGY_LINK_COLUMNS),
-        )
-        self.etymology_links_rows[part] = (
-            self.etymology_links_rows.get(part, 0) + 1
-        )
-        for link in link_rows:
-            values = link.to_cells(record_row)
-            self.files.write_row(writer, values, sampling)
-
-    def _write_deferred_links(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, list[EtymologyLinkRow]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream links naming no language to the deferred TSV."""
-        part, active_target = location
-        record_row, links = payload
-        deferred_target = (
-            self.files.root
-            / DEFERRED_DIRNAME
-            / active_target.relative_to(self.files.root)
-        )
-        writer = self.files.sidecar_writer(
-            stack,
-            self.deferred_links,
-            (part, deferred_target),
-            (
-                "etymology_links",
-                (*DEFERRED_LINK_COLUMNS, *DEFER_METADATA_COLUMNS),
-            ),
-        )
-        for link in links:
-            values = (
-                *link.to_deferred_cells(record_row),
-                LINK_WITHOUT_LANGUAGE_REASON,
-                "anchor",
-            )
-            self.files.write_row(writer, values, sampling)
 
     def _write_related(
         self,
@@ -1249,15 +1135,14 @@ class TableWriters:
                 self.form_deferred.deferred_forms_reasons[part],
                 self.form_deferred.deferred_forms_rows[part],
             )
-        if part in self.etymology_nodes:
-            summary[ETYMOLOGY_NODES_KEY] = self.etymology_nodes[
-                part
-            ].etymology_nodes_summary(
+        if part in self.etymology_sidecars.etymology_nodes:
+            node_writer = self.etymology_sidecars.etymology_nodes[part]
+            summary[ETYMOLOGY_NODES_KEY] = node_writer.etymology_nodes_summary(
                 self.files.root,
-                self.etymology_nodes_rows[part],
-                constant=self._constant_node_columns(part),
+                self.etymology_sidecars.etymology_nodes_rows[part],
+                constant=self.etymology_sidecars.constant_node_columns(part),
             )
-        self._apply_etymology_links_metadata(summary, part)
+        self.etymology_sidecars.apply_etymology_links_metadata(summary, part)
         self._apply_related_metadata(summary, part)
         self._apply_pl_etymology_metadata(summary, part)
         self._apply_pl_deferred_metadata(summary, part)
@@ -1591,41 +1476,6 @@ class TableWriters:
         if notes := self.related_notes.get(part):
             entry["kept_notes"] = {"self_references": notes.self_references}
         summary[RELATED_KEY] = entry
-
-    def _apply_etymology_links_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach ``etymology_links.tsv`` summary metadata."""
-        if part in self.etymology_links:
-            summary[ETYMOLOGY_LINKS_KEY] = self.etymology_links[
-                part
-            ].etymology_links_summary(
-                self.files.root,
-                self.etymology_links_rows[part],
-            )
-        if writer := self.deferred_links.get(part):
-            entry = writer.summary(self.files.root)
-            entry["columns"] = [
-                *DEFERRED_LINK_COLUMNS,
-                *DEFER_METADATA_COLUMNS,
-            ]
-            entry["json_columns"] = list(DEFERRED_LINK_JSON_COLUMNS)
-            entry["reasons"] = {LINK_WITHOUT_LANGUAGE_REASON: writer.rows}
-            summary[DEFERRED_LINKS_KEY] = entry
-
-    def _constant_node_columns(self, part: str) -> tuple[str, ...]:
-        """Return node columns holding only their default cell."""
-        varying = self.etymology_nodes_varying.get(part, set())
-        return tuple(c for c in ETYMOLOGY_NODE_DEFAULTS if c not in varying)
-
-    def finalize_etymology_nodes(self) -> None:
-        """Strip constant node columns after writers close."""
-        for part, node_path in self.etymology_nodes_paths.items():
-            for column in self._constant_node_columns(part):
-                strip_tsv_column(node_path, column)
-                strip_tsv_column(
-                    node_path.with_name(f"sample_{node_path.name}"), column
-                )
 
     def _apply_column_metadata(
         self,
