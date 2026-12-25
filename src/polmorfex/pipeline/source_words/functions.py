@@ -381,14 +381,24 @@ def export_table(
             derived_templates=derived_templates,
             mapped=mapped,
             mapped_values={},
+            unwrapped=unwrapped,
+            unwrapped_depths=unwrapped_depths,
+            unwrapped_objs=unwrapped_objs,
+            unwrapped_labelled=unwrapped_labelled,
+            filtered_values={
+                k: frozenset(v) for k, v in filtered_values.items()
+            },
+            filtered_patterns={
+                k: tuple(re.compile(p) for p in pats)
+                for k, pats in filtered_patterns.items()
+            },
+            form_deferral=form_deferral,
+            form_header_rule=form_header_rule,
+            text_cleanup=TEXT_CLEANUP_SPECS.get(source),
         ),
         columns=columns,
         layout=layout,
         json_columns=json_list,
-        unwrapped=unwrapped,
-        unwrapped_depths=unwrapped_depths,
-        unwrapped_objs=unwrapped_objs,
-        unwrapped_labelled=unwrapped_labelled,
         compact_bools=tuple(
             c
             for c in COMPACT_BOOL_COLUMNS.get(source, ())
@@ -399,14 +409,7 @@ def export_table(
             for c in UNQUOTED_JSON_COLUMNS.get(source, ())
             if c in kept_columns
         ),
-        filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
-        filtered_patterns={
-            k: tuple(re.compile(p) for p in pats)
-            for k, pats in filtered_patterns.items()
-        },
         uniform_lists=uniform_lists,
-        form_deferral=form_deferral,
-        form_header_rule=form_header_rule,
         compact_sense_index=(
             compact_index
             if compact_index is not None
@@ -417,7 +420,6 @@ def export_table(
             source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
         ),
         plwn_writer=plwn_writer,
-        text_cleanup=TEXT_CLEANUP_SPECS.get(source),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         shared_cells=shared_cells_for(

@@ -33,14 +33,11 @@ from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINKS_KEY,
     ETYMOLOGY_NODE_COLUMNS,
     ETYMOLOGY_NODE_DEFAULTS,
-    ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
     LINK_WITHOUT_LANGUAGE_REASON,
-    UNPARSABLE_ETYMOLOGY_REASON,
     EtymologyLinkRow,
     EtymologyNode,
     clean_etymology_row,
-    deferred_etymology_modifier_columns,
     extract_etymology_links,
     strip_ety_template_args,
     strip_tsv_column,
@@ -111,13 +108,11 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     KAIKKI_EN_SOURCE,
     PARADIGM_COLUMNS,
     PARADIGM_KEY,
-    PARADIGM_MISMATCH_REASON,
     PARADIGM_PART,
     alternative_cells,
     etymology_templates_summary,
     inflection_template_summary,
     long_etymology_cells,
-    paradigm_mismatch,
     paradigm_summary,
     predict_inflection_template,
     strip_head_arg_tags,
@@ -212,7 +207,6 @@ from polmorfex.pipeline.shared_cells import (
     fold_names,
 )
 from polmorfex.pipeline.singleton_lists import (
-    AMBIGUOUS_MAPPED_REASON,
     COMPACT_BOOL_COLUMNS_KEY,
     COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
@@ -228,7 +222,6 @@ from polmorfex.pipeline.singleton_lists import (
     FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
-    MULTI_ELEMENT_REASON,
     REQUIRED_COLUMNS_KEY,
     SHAPE_CONSTANT_COLUMNS_KEY,
     SPARSE_COLUMNS_KEY,
@@ -243,22 +236,16 @@ from polmorfex.pipeline.singleton_lists import (
     drop_columns,
     expand_columns,
     expand_labelled_columns,
-    filter_row_values,
     filter_unwrapped_labelled,
     filter_unwrapped_objects,
-    spread_unwrapped_labelled,
-    spread_unwrapped_objects,
-    unwrap_row,
 )
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
     CompactedRows,
 )
 from polmorfex.pipeline.text_cleanup import (
-    TextCleanupSpec,
     TextCleanupStats,
     clean_text_row,
-    clear_placeholders,
 )
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
@@ -267,7 +254,6 @@ from polmorfex.pipeline.unisegments_cleanup import (
 )
 
 if TYPE_CHECKING:
-    import re
     from collections.abc import Mapping, Sequence
     from contextlib import ExitStack
     from pathlib import Path
@@ -362,21 +348,12 @@ class TableWriters:
     checks: RowChecks
     columns: list[str]
     json_columns: list[str]
-    unwrapped: tuple[str, ...]
-    unwrapped_depths: dict[str, int]
-    unwrapped_objs: dict[str, tuple[str, ...]]
-    unwrapped_labelled: dict[str, tuple[str, ...]]
     compact_bools: tuple[str, ...]
     unquoted_json: tuple[str, ...]
-    filtered_values: dict[str, frozenset[str]]
-    filtered_patterns: dict[str, tuple[re.Pattern[str], ...]]
     uniform_lists: tuple[str, ...]
-    form_deferral: FormDeferralRule | None
-    form_header_rule: FormHeaderRule | None
     compact_sense_index: CompactSenseIndexSpec | None
     clean_pl_forms: bool
     plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None
-    text_cleanup: TextCleanupSpec | None
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
     conditional_defaults: tuple[ConditionalDefault, ...]
@@ -457,45 +434,6 @@ class TableWriters:
         """Build the compaction helper from the files and the layout."""
         self.compacted = CompactedRows(files=self.files, layout=self.layout)
 
-    def _prepare_row(
-        self,
-        row: dict[str, str],
-        ccpl_context: CcplTokenContext | None = None,
-    ) -> tuple[dict[str, str], str, tuple[str, ...]]:
-        """Unwrap, spread objects, and check for deferral triggers."""
-        processed, multi_cols = unwrap_row(
-            row, self.unwrapped, self.unwrapped_depths
-        )
-        if multi_cols:
-            return row, MULTI_ELEMENT_REASON, multi_cols
-        if self.unwrapped_objs:
-            processed = spread_unwrapped_objects(
-                processed, self.unwrapped_objs
-            )
-        if self.unwrapped_labelled:
-            processed = spread_unwrapped_labelled(
-                processed, self.unwrapped_labelled
-            )
-        reason, defer_cols = self.checks.deferral_trigger(
-            processed, ccpl_context
-        )
-        if not defer_cols and self.text_cleanup is not None:
-            processed, _ = clear_placeholders(processed, self.text_cleanup)
-        matched_split = (
-            None if defer_cols else self.layout.matching_split(processed)
-        )
-        if matched_split is not None:
-            reason, defer_cols = self.checks.split_deferral(
-                processed, matched_split
-            )
-        if defer_cols:
-            return row, reason, defer_cols
-        if self.filtered_values or self.filtered_patterns:
-            processed = filter_row_values(
-                processed, self.filtered_values, self.filtered_patterns
-            )
-        return processed, "", ()
-
     def _plwn_columns(self) -> list[str]:
         """Return physical header columns when normalizing plWordNet."""
         if isinstance(self.plwn_writer, PlWordNetSynsetWriter):
@@ -509,37 +447,6 @@ class TableWriters:
         if self.layout.compacts():
             return list(COMPACT_COLUMNS)
         return self._stored_names(part_cols)
-
-    def _check_post_prepare_deferral(
-        self, part: str, processed: dict[str, str]
-    ) -> tuple[tuple[EtymologyNode, ...], str, tuple[str, ...]]:
-        """Run etymology, derived-prefix, and mapped-column checks."""
-        ety_nodes, bad_ety = self.checks.check_etymology(processed)
-        if bad_ety:
-            return (), UNPARSABLE_ETYMOLOGY_REASON, bad_ety
-        if mod_cols := deferred_etymology_modifier_columns(ety_nodes):
-            return (), ETYMOLOGY_NODE_MODIFIER_REASON, mod_cols
-        reason, hits = self.checks.source_deferral(processed, ety_nodes)
-        if hits:
-            return (), reason, hits
-        if bad_forms := self._paradigm_mismatch(processed):
-            return (), PARADIGM_MISMATCH_REASON, bad_forms
-        self.checks.validate_derived_prefixes(processed)
-        if bad_mapped := self.checks.check_mapped_for_row(part, processed):
-            return (), AMBIGUOUS_MAPPED_REASON, bad_mapped
-        return ety_nodes, "", ()
-
-    def _paradigm_mismatch(self, processed: dict[str, str]) -> tuple[str, ...]:
-        """Check a paradigm row as it looks after form cleanup."""
-        split = self.layout.matching_split(processed)
-        if split is None or not self.layout.is_paradigm(split.table_name):
-            return ()
-        row = processed
-        if self.form_deferral:
-            row, _ = split_deferred_forms(row, self.form_deferral)
-        if self.form_header_rule:
-            row, _, _ = extract_form_headers(row, self.form_header_rule)
-        return paradigm_mismatch(row)
 
     def write(
         self,
@@ -559,13 +466,13 @@ class TableWriters:
             if words
             else in_canary_sample(word, SAMPLE_MODULUS)
         )
-        processed, reason, defer_cols = self._prepare_row(
+        processed, reason, defer_cols = self.checks.prepare_row(
             row, self.ccpl_context
         )
         ety_nodes: tuple[EtymologyNode, ...] = ()
         if not defer_cols:
-            ety_nodes, reason, defer_cols = self._check_post_prepare_deferral(
-                part, processed
+            ety_nodes, reason, defer_cols = (
+                self.checks.check_post_prepare_deferral(part, processed)
             )
             if defer_cols:
                 processed = row
@@ -731,15 +638,18 @@ class TableWriters:
         """Run active-only form deferral, dedup, collapse and dicts."""
         part, active_part, active_target = parts
         record_row, processed, part_cols = payload
-        if self.form_deferral and self.layout.part_has_col(
+        if self.checks.form_deferral and self.layout.part_has_col(
             active_part, "forms.form"
         ):
             processed, deferred_items = split_deferred_forms(
-                processed, self.form_deferral
+                processed, self.checks.form_deferral
             )
             if deferred_items:
                 df_writer = self._deferred_forms_writer(
-                    stack, active_part, active_target, self.form_deferral
+                    stack,
+                    active_part,
+                    active_target,
+                    self.checks.form_deferral,
                 )
                 self._write_deferred_forms(
                     df_writer,
@@ -748,7 +658,7 @@ class TableWriters:
                     sampling,
                 )
         part_cols_set = {*part_cols, *self.layout.relocated(active_part)}
-        if self.form_header_rule and self.layout.part_has_col(
+        if self.checks.form_header_rule and self.layout.part_has_col(
             active_part, "forms.form"
         ):
             processed = self._extract_form_headers(
@@ -983,7 +893,7 @@ class TableWriters:
         self, active_part: str, row: Mapping[str, str], part_cols: list[str]
     ) -> None:
         """Count exact placeholder cells replaced in ``active_part``."""
-        spec = self.text_cleanup
+        spec = self.checks.text_cleanup
         if spec is None or not spec.placeholder:
             return
         ph_cols = set(spec.placeholder_columns) & set(part_cols)
@@ -999,7 +909,7 @@ class TableWriters:
         self, active_part: str, row: dict[str, str], part_cols: set[str]
     ) -> dict[str, str]:
         """Run configured text cleanup and accumulate stats."""
-        if self.text_cleanup is None:
+        if self.checks.text_cleanup is None:
             return row
         comp_cols = {
             col
@@ -1008,7 +918,7 @@ class TableWriters:
         }
         updated, text_stats = clean_text_row(
             row,
-            self.text_cleanup,
+            self.checks.text_cleanup,
             part_cols | comp_cols,
             json_cols=set(self.json_columns),
         )
@@ -2012,7 +1922,7 @@ class TableWriters:
         sampling: tuple[bool, str],
     ) -> dict[str, str]:
         """Strip table headers from ``forms.*`` and log exceptions."""
-        rule = self.form_header_rule
+        rule = self.checks.form_header_rule
         if rule is None:
             return record[1]
         part, active_target = location
@@ -2105,14 +2015,14 @@ class TableWriters:
         self._apply_related_metadata(summary, part)
         self._apply_pl_etymology_metadata(summary, part)
         self._apply_pl_deferred_metadata(summary, part)
-        if self.form_header_rule and (
+        if self.checks.form_header_rule and (
             part in self.form_headers
             or self.form_headers_standard.get(part, 0) > 0
         ):
             summary[FORM_HEADERS_KEY] = TableTsvWriter.form_headers_summary(
                 self.files.root,
                 self.form_headers.get(part),
-                self.form_header_rule,
+                self.checks.form_header_rule,
                 (
                     self.form_headers_rows.get(part, 0),
                     self.form_headers_standard.get(part, 0),
@@ -2198,7 +2108,9 @@ class TableWriters:
             kept = {"forms.form", "forms.source", "forms.tags"}
             omitted = tuple(col for col in omitted if col not in kept)
         part_consts = self.layout.constants_for(part)
-        raw_objs = filter_unwrapped_objects(self.unwrapped_objs, omitted)
+        raw_objs = filter_unwrapped_objects(
+            self.checks.unwrapped_objs, omitted
+        )
         dead_objs = tuple(
             name
             for name, keys in raw_objs.items()
@@ -2253,8 +2165,8 @@ class TableWriters:
         )
         active_json = drop_columns(
             expand_labelled_columns(
-                expand_columns(self.json_columns, self.unwrapped_objs),
-                self.unwrapped_labelled,
+                expand_columns(self.json_columns, self.checks.unwrapped_objs),
+                self.checks.unwrapped_labelled,
             ),
             (
                 *omitted,
@@ -2287,7 +2199,7 @@ class TableWriters:
             if name not in dead_objs
         }
         active_unwrapped_labelled = filter_unwrapped_labelled(
-            self.unwrapped_labelled, omitted
+            self.checks.unwrapped_labelled, omitted
         )
         labelled_triples = {
             lifted_part(prefix, key)
@@ -2296,7 +2208,7 @@ class TableWriters:
         }
         part_unwrapped = [
             col
-            for col in self.unwrapped
+            for col in self.checks.unwrapped
             if col in part_cols_set
             or col in part_consts
             or col in companion_cols_set
@@ -2318,7 +2230,7 @@ class TableWriters:
             summary[UNWRAPPED_LISTS_KEY] = part_unwrapped
         part_depths = {
             col: depth
-            for col, depth in self.unwrapped_depths.items()
+            for col, depth in self.checks.unwrapped_depths.items()
             if col in part_cols_set
         }
         if part_depths:
@@ -2666,14 +2578,14 @@ class TableWriters:
         part_all_cols = part_cols_set | part_comp_cols
         part_filtered = {
             col: sorted(vals)
-            for col, vals in self.filtered_values.items()
+            for col, vals in self.checks.filtered_values.items()
             if col in part_all_cols
         }
         if part_filtered:
             summary[FILTERED_VALUES_KEY] = part_filtered
         part_patterns = {
             col: [pat.pattern for pat in pats]
-            for col, pats in self.filtered_patterns.items()
+            for col, pats in self.checks.filtered_patterns.items()
             if col in part_all_cols
         }
         if part_patterns:
@@ -2698,10 +2610,10 @@ class TableWriters:
         ]
         if part_empty_list:
             summary[EMPTY_LIST_COLUMNS_KEY] = part_empty_list
-        if self.text_cleanup is not None:
+        if self.checks.text_cleanup is not None:
             self.text_cleanup_stats.get(
                 part, TextCleanupStats()
-            ).apply_summary(summary, self.text_cleanup, part_cols_set)
+            ).apply_summary(summary, self.checks.text_cleanup, part_cols_set)
         if (
             self.compact_sense_index
             and self.compact_sense_index.column in part_cols_set

@@ -13,21 +13,34 @@ from polmorfex.pipeline.ccpl_cleanup import (
     ccpl_deferral_hit,
 )
 from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_NODE_MODIFIER_REASON,
+    UNPARSABLE_ETYMOLOGY_REASON,
     EtymologyNode,
     clean_etymology_row,
+    deferred_etymology_modifier_columns,
 )
 from polmorfex.pipeline.form_cleanup import (
+    FormDeferralRule,
     TemplateFilterRule,
     filter_template_group,
+    split_deferred_forms,
+)
+from polmorfex.pipeline.form_headers import (
+    FormHeaderRule,
+    extract_form_headers,
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
     KAIKKI_EN_SOURCE,
+    PARADIGM_MISMATCH_REASON,
     kaikki_en_deferral_hit,
+    paradigm_mismatch,
 )
 from polmorfex.pipeline.singleton_lists import (
+    AMBIGUOUS_MAPPED_REASON,
     DEFERRED_SPLIT_COLUMN_REASON,
     DEFERRED_SPLIT_VALUE_REASON,
     MISSING_REQUIRED_REASON,
+    MULTI_ELEMENT_REASON,
     NON_CONSTANT_REASON,
     SELF_FORM_OF_REASON,
     SPARSE_COLUMN_REASON,
@@ -36,17 +49,27 @@ from polmorfex.pipeline.singleton_lists import (
     ShapeConstantSpec,
     TableSplit,
     cell_has_non_null,
+    filter_row_values,
     missing_required_hits,
     non_constant_hits,
     self_form_of_hits,
     shape_constant_hits,
     sparse_hits,
+    spread_unwrapped_labelled,
+    spread_unwrapped_objects,
+    unwrap_row,
+)
+from polmorfex.pipeline.text_cleanup import (
+    TextCleanupSpec,
+    clear_placeholders,
 )
 from polmorfex.pipeline.unisegments_cleanup import (
     unisegments_deferral_hit,
 )
 
 if TYPE_CHECKING:
+    import re
+
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
@@ -69,6 +92,15 @@ class RowChecks:
     derived_templates: dict[str, DerivedTemplateSpec]
     mapped: dict[str, str]
     mapped_values: dict[tuple[str, str], dict[str, str]]
+    unwrapped: tuple[str, ...]
+    unwrapped_depths: dict[str, int]
+    unwrapped_objs: dict[str, tuple[str, ...]]
+    unwrapped_labelled: dict[str, tuple[str, ...]]
+    filtered_values: dict[str, frozenset[str]]
+    filtered_patterns: dict[str, tuple[re.Pattern[str], ...]]
+    form_deferral: FormDeferralRule | None
+    form_header_rule: FormHeaderRule | None
+    text_cleanup: TextCleanupSpec | None
 
     def deferral_trigger(
         self,
@@ -212,3 +244,69 @@ class RowChecks:
             temp_row, _ = filter_template_group(temp_row, rule)
         _, nodes, bad = clean_etymology_row(temp_row)
         return nodes, bad
+
+    def prepare_row(
+        self,
+        row: dict[str, str],
+        ccpl_context: CcplTokenContext | None = None,
+    ) -> tuple[dict[str, str], str, tuple[str, ...]]:
+        """Unwrap, spread objects, and check for deferral triggers."""
+        processed, multi_cols = unwrap_row(
+            row, self.unwrapped, self.unwrapped_depths
+        )
+        if multi_cols:
+            return row, MULTI_ELEMENT_REASON, multi_cols
+        if self.unwrapped_objs:
+            processed = spread_unwrapped_objects(
+                processed, self.unwrapped_objs
+            )
+        if self.unwrapped_labelled:
+            processed = spread_unwrapped_labelled(
+                processed, self.unwrapped_labelled
+            )
+        reason, defer_cols = self.deferral_trigger(processed, ccpl_context)
+        if not defer_cols and self.text_cleanup is not None:
+            processed, _ = clear_placeholders(processed, self.text_cleanup)
+        matched_split = (
+            None if defer_cols else self.layout.matching_split(processed)
+        )
+        if matched_split is not None:
+            reason, defer_cols = self.split_deferral(processed, matched_split)
+        if defer_cols:
+            return row, reason, defer_cols
+        if self.filtered_values or self.filtered_patterns:
+            processed = filter_row_values(
+                processed, self.filtered_values, self.filtered_patterns
+            )
+        return processed, "", ()
+
+    def check_post_prepare_deferral(
+        self, part: str, processed: dict[str, str]
+    ) -> tuple[tuple[EtymologyNode, ...], str, tuple[str, ...]]:
+        """Run etymology, derived-prefix, and mapped-column checks."""
+        ety_nodes, bad_ety = self.check_etymology(processed)
+        if bad_ety:
+            return (), UNPARSABLE_ETYMOLOGY_REASON, bad_ety
+        if mod_cols := deferred_etymology_modifier_columns(ety_nodes):
+            return (), ETYMOLOGY_NODE_MODIFIER_REASON, mod_cols
+        reason, hits = self.source_deferral(processed, ety_nodes)
+        if hits:
+            return (), reason, hits
+        if bad_forms := self.paradigm_mismatch(processed):
+            return (), PARADIGM_MISMATCH_REASON, bad_forms
+        self.validate_derived_prefixes(processed)
+        if bad_mapped := self.check_mapped_for_row(part, processed):
+            return (), AMBIGUOUS_MAPPED_REASON, bad_mapped
+        return ety_nodes, "", ()
+
+    def paradigm_mismatch(self, processed: dict[str, str]) -> tuple[str, ...]:
+        """Check a paradigm row as it looks after form cleanup."""
+        split = self.layout.matching_split(processed)
+        if split is None or not self.layout.is_paradigm(split.table_name):
+            return ()
+        row = processed
+        if self.form_deferral:
+            row, _ = split_deferred_forms(row, self.form_deferral)
+        if self.form_header_rule:
+            row, _, _ = extract_form_headers(row, self.form_header_rule)
+        return paradigm_mismatch(row)
