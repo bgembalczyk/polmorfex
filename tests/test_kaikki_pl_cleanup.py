@@ -27,6 +27,7 @@ from polmorfex.pipeline.pl_compaction import (
     split_gloss_label,
 )
 from polmorfex.pipeline.related_cleanup import (
+    extract_related_rows,
     phrase_defer_reason,
     related_defer_reason,
     word_defer_reason,
@@ -596,3 +597,154 @@ def test_endings_pattern(
     """Forms are stored as endings of the headword."""
     assert encode_endings(headword, forms) == pattern
     assert decode_endings(headword, pattern) == forms
+
+
+@pytest.mark.parametrize(
+    ("display", "target", "reason"),
+    [
+        ("kot", "kot#kot (język polski)", ""),
+        ("Kot", "kot#kot (język polski)", "link_with_target_page"),
+        ("Cat", "cat#cat (język angielski)", "link_with_target_page"),
+        ("cat", "cat#cat (język angielski)", "link_with_other_language"),
+        # An earlier reason wins.
+        ("x", "kot#gr", "ambiguous_language"),
+    ],
+)
+def test_listed_link_conditions(
+    display: str, target: str, reason: str
+) -> None:
+    """Only Polish links to the displayed page stay."""
+    cell = json_text([[display, target]])
+    deferred = split_pl_links(cell, "pies", listed=True)[1]
+    assert [item.reason for item in deferred] == ([reason] if reason else [])
+
+
+def test_listed_related_conditions() -> None:
+    """Related words with a relation or a sense number move aside."""
+    words = [
+        "forma żeńska kotka",
+        "koci",
+        "kotek",
+        "kocur",
+        "kot w butach",
+        "czarny kot",
+        "kot dachowy",
+    ]
+    senses = [None, "1.1", "2.1", None, "1.1", "2.1", "1.1"]
+    tags = [["noun"], ["adjective"], ["noun"], ["noun"], None, None, None]
+    row = {
+        "word": _cell("kot"),
+        "senses.sense_index": _cell("1.1"),
+        "related.word": _cell(words),
+        "related.sense_index": _cell(senses),
+        "related.tags": _cell(tags),
+    }
+    split = extract_related_rows(row, {"kot dachowy"})
+    assert [(item.values[0], item.reason) for item in split.deferred] == [
+        ("forma żeńska kotka", "word_with_relation"),
+        # ``=`` in the table is a value too.
+        ("koci", "word_with_sense_index"),
+        ("kotek", "word_with_sense_index"),
+        ("czarny kot", "phrase_of_other_sense"),
+        ("kot dachowy", "repeated_phrase"),
+    ]
+    assert split.deferred[1].values[1] == "1.1"
+    assert [item.word for item in split.related] == ["kocur"]
+    assert [item.word for item in split.phrases] == ["kot w butach"]
+
+
+def _listed_record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
+    """Return a record which meets no condition, with ``fields``."""
+    sense: dict[str, Any] = {"glosses": ["a"], "sense_index": "1.1"}
+    return {
+        "word": word,
+        "pos": "noun",
+        "pos_title": "rzeczownik",
+        "senses": [sense | fields.pop("sense", {})],
+    } | fields
+
+
+def _phrases(*words: str) -> list[dict[str, str]]:
+    """Return untagged phrases of the first sense."""
+    return [{"word": word, "sense_index": "1.1"} for word in words]
+
+
+def test_listed_rows_are_deferred(tmp_path: Path) -> None:
+    """Whole records and elements of the lists move aside."""
+    english = ["cat", "cat#cat (język angielski)"]
+    records = [
+        _listed_record("a", sense={"sense_index": "2.1"}),
+        _listed_record("b", sense={"topics": ["x"]}),
+        _listed_record("c", sense={"tags": ["x"]}),
+        # The recipe and the label are found before shortening.
+        _listed_record("miły", forms=[{"form": "bardziej miły"}]),
+        _listed_record("d", sense={"glosses": ["zob. pies"]}),
+        _listed_record(
+            "kot",
+            sense={
+                "categories": [
+                    {"name": name, "kind": "other", "source": "w"}
+                    for name in ("A", "B")
+                ]
+            },
+            forms=[{"form": "kota"}],
+            # "=" phrases are deferred already, so they do not count.
+            related=_phrases("kot i pies", "kot = x", "czarny kot"),
+            etymology_texts=["pol. a + cat"],
+            etymology_links=[["a", "a#a (język polski)"], english],
+        ),
+        _listed_record(
+            "pies",
+            related=_phrases("kot i pies", "pies = x", "kot = x pies"),
+            etymology_texts=["pol. a"],
+            etymology_links=[["a", "a#a (język polski)"], english],
+        ),
+    ]
+    out, table, read_back = _round_trip(tmp_path, records)
+    deferred = out / "deferred" / "kaikki_plwiktionary"
+    assert table["deferred_file"]["reasons"] == {
+        "forms_with_recipe": 1,
+        "gloss_with_label": 1,
+        "later_sense": 1,
+        "sense_with_tags": 1,
+        "sense_with_topics": 1,
+    }
+
+    def reasons(name: str) -> list[tuple[str, str]]:
+        lines = (deferred / f"{name}.tsv").read_text("utf-8").splitlines()
+        return [
+            (line.split("\t")[0], line.split("\t")[-2]) for line in lines[1:]
+        ]
+
+    assert reasons("records_categories") == [
+        ("1", "multiple_categories"),
+        ("1", "multiple_categories"),
+    ]
+    assert reasons("related") == [
+        ("1", "explanation"),
+        ("1", "repeated_phrase"),
+        ("2", "explanation"),
+        ("2", "explanation"),
+        ("2", "repeated_phrase"),
+    ]
+    assert reasons("etymology_links") == [
+        ("1", "link_with_other_language"),
+        ("2", "link_with_other_language"),
+    ]
+    active = out / "kaikki_plwiktionary"
+    # The text no longer made of the links is stored.
+    assert (active / "etymology.tsv").read_text("utf-8").splitlines() == [
+        "record_row\ttext",
+        '1\t"pol. a + cat"',
+    ]
+    for name in ("forms_recipes", "gloss_labels", "records_categories"):
+        assert not (active / f"{name}.tsv").exists()
+    assert [json.loads(row["word"]) for row in read_back] == ["kot", "pies"]
+    assert [json.loads(row["etymology_texts"]) for row in read_back] == [
+        ["pol. a + cat"],
+        ["pol. a"],
+    ]
+    assert [
+        [item["word"] for item in json.loads(row["related"] or "[]")]
+        for row in read_back
+    ] == [["czarny kot"], []]
