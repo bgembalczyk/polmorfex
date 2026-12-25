@@ -821,7 +821,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
 - [x] W `src/polmorfex/pipeline/raw_sources/` zmienić nazwę klasy
   `RawSourcesResult` na `RawSources` i zamienić funkcję
   `export_raw_sources` na jej metodę `RawSources.export`.
-- [ ] Przenieść klasę z `dataclasses.py` do nowego modułu
+- [x] Przenieść klasę z `dataclasses.py` do nowego modułu
   `raw_sources/raw_sources.py`. `RawSourcesOptions` i `Input` zostają
   w `dataclasses.py`, a funkcje pomocnicze w `functions.py`.
 - Metoda ma być statyczna (`@staticmethod` nad `@atomic_stage(...)`),
@@ -836,6 +836,18 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+- Wykonanie (2026-12-25, commit `d0a71d47`): klasa
+  `RawSourcesResult` przemianowana na `RawSources` i przeniesiona
+  z `dataclasses.py` do nowego modułu `raw_sources/raw_sources.py`;
+  funkcja `export_raw_sources` stała się statyczną metodą
+  `RawSources.export` (`@staticmethod` nad `@atomic_stage(...)`).
+  `RawSourcesOptions` i `Input` zostały w `dataclasses.py`,
+  pomocnicza funkcja `export` w `functions.py`. Zaktualizowano
+  eksporty (`raw_sources/__init__.py`, `pipeline/__init__.py`,
+  `runner/stage_tasks.py`) i testy (`test_ccpl.py`, `test_nkjp1m.py`,
+  `test_polish_wfn.py`, `test_helpers.py`, `test_raw_sources.py`);
+  bez aliasów starych nazw. Bramki zielone: ruff, ruff format,
+  mypy --strict, lint-imports, pytest (571 passed).
 
 ### REF-317 — `export_source_words` jako metoda klasy `SourceWords` (etap 00b)
 
