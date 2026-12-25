@@ -1231,7 +1231,7 @@ o miejscu metod (2026-12-23/24). Wykonać po REF-318 i REF-352.
 | `sample_rows` | `LineSampler.sample_items` |
 | `keep_sample_columns` | `LineSampler.keep_columns(kept)` |
 
-- [ ] `export` ma zwracać klasę zamiast krotki `(źródło, słownik)`:
+- [x] `export` ma zwracać klasę zamiast krotki `(źródło, słownik)`:
   `ExportedTable(NamedTuple)` w `parsed_sources/exported_table.py`
   z polami `source`, `path`, `rows`, `size`, `columns`
   i `sample_file` oraz metodą `summary()`. Metoda zwraca wpis do
@@ -1242,19 +1242,19 @@ o miejscu metod (2026-12-23/24). Wykonać po REF-318 i REF-352.
   `item: tuple[str, RawSource]` bierze `native: RawSource`, bo nazwa
   źródła jest w `native.source`. `ParsedSources.parse` przekazuje ją do
   `parallel_map` przez `partial`.
-- [ ] Dodać `Entry.encode`, `Entry.sample_key` i prywatne
+- [x] Dodać `Entry.encode`, `Entry.sample_key` i prywatne
   `Entry._encode_field` w `readers/base/entry.py`. Funkcja
   `pipeline/sample_words.py: sample_key(words, fallback)` to coś innego
   i zostaje.
-- [ ] `readers` nie mogą importować `pipeline`, więc przenieść też:
+- [x] `readers` nie mogą importować `pipeline`, więc przenieść też:
   `to_arrow`, `pruned`, `render_json` i protokół `RecordValue`
   z `pipeline/nested_columns.py` do nowego `core/nested_values.py`,
   a `NESTED` z `parsed_parquet/constants.py` do `readers/base/entry.py`
   (pod klasę). Importować je z nowych miejsc, bez reeksportów.
   `ENTRY_COLUMNS` zostaje w `parsed_parquet`; w `entry.py` używać
   `Entry._fields` (zgodności pilnuje `test_entry_schema.py`).
-- [ ] Dodać `Normalized.sample_line`.
-- [ ] Dodać do `LineSampler` metody
+- [x] Dodać `Normalized.sample_line`.
+- [x] Dodać do `LineSampler` metody
   `sample_items(items, word_of, line_of)` i `keep_columns(kept)`.
   `core` nie zna `Normalized`, więc `sample_items` jest generyczna
   i dostaje dwie funkcje: słowo decydujące o próbce i wiersz próbki.
@@ -1264,11 +1264,16 @@ o miejscu metod (2026-12-23/24). Wykonać po REF-318 i REF-352.
 - Testy: `test_parsed_sources.py` i `test_canonical_word.py` wołają
   `entry.encode(…)`, a `test_nested_columns.py` importuje `to_arrow`
   i `render_json` z `core.nested_values`.
-- [ ] Usunąć eksporty starych nazw, bez aliasów, i `functions.py`.
+- [x] Usunąć eksporty starych nazw, bez aliasów, i `functions.py`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_parsed_sources.py`,
   `test_canonical_word.py` i `test_nested_columns.py`.
+- Wykonanie (2026-12-25): kroki a–c zakończone; `ExportedTable`
+  w `parsed_sources/exported_table.py`, `LineSampler.sample_items`
+  i `keep_columns` w `core/io/sampled_line_writer.py`,
+  `parsed_sources/functions.py` usunięty. Bramki zielone,
+  571 testów przechodzi.
 
 ### REF-356 — `parsed_parquet/functions.py`: metody klas i prostsze typy
 

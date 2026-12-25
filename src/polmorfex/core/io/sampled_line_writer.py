@@ -1,21 +1,27 @@
 """Shared bounded sampling for line-oriented stage files."""
 
 import heapq
-from typing import TYPE_CHECKING
+from functools import partial
+from typing import TYPE_CHECKING, TypeVar
 
 from polmorfex.core.constants import (
     FULL_SAMPLE_LIMIT,
     MAX_SAMPLE_BYTES,
     MAX_SAMPLE_ROWS,
     MIN_SAMPLE_ROWS,
+    SAMPLE_MODULUS,
 )
 from polmorfex.core.io.constants import EMAIL
+from polmorfex.core.io.escaping import escape
 from polmorfex.core.io.functions import thinning_hash
+from polmorfex.core.sampling import in_canary_sample
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Iterator, Sequence
     from contextlib import ExitStack
     from pathlib import Path
+
+_Item = TypeVar("_Item")
 
 
 class LineSampler:
@@ -161,6 +167,44 @@ class LineSampler:
             self._buffer.append((public, sampled, self.rows))
         elif sampled:
             self._write_sample(public, self.rows)
+
+    def sample_items(
+        self,
+        items: Iterator[_Item],
+        word_of: Callable[[_Item], str],
+        line_of: Callable[[_Item], str],
+    ) -> Iterator[_Item]:
+        """Collect a TSV sample as the records pass through.
+
+        ``word_of`` gives the word that decides the sample of an item
+        and ``line_of`` renders its sample line.
+        """
+        for item in items:
+            form = escape(word_of(item))
+            self.sample(
+                sampled=in_canary_sample(form, SAMPLE_MODULUS),
+                public_line=partial(line_of, item),
+                key_hash=partial(thinning_hash, form),
+            )
+            yield item
+
+    def keep_columns(self, kept: Sequence[str]) -> None:
+        """Drop from the closed sample the columns the table dropped."""
+        positions = [
+            number
+            for number, name in enumerate(self.sample_columns)
+            if name in kept
+        ]
+        path = self.sample_path
+        lines = path.read_text(encoding="utf-8").split("\n")
+        projected = (
+            "\t".join(cells[number] for number in positions)
+            for cells in (line.split("\t") for line in lines[:-1])
+        )
+        path.write_text(
+            "".join(f"{line}\n" for line in projected), encoding="utf-8"
+        )
+        self.sample_columns = list(kept)
 
     def sample_summary(self, root: Path) -> dict[str, object]:
         """Describe the closed sample for the stage summary."""

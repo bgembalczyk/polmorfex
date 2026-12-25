@@ -19,18 +19,9 @@ from polmorfex.core.source_flags import (
     select_sources,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
-from polmorfex.pipeline.parsed_sources.functions import export
+from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.pipeline.word_extraction import RawSource
-
-
-def _row_count(table: dict[str, object]) -> int:
-    """Return the row count recorded in one exported table summary."""
-    rows = table["rows"]
-    if not isinstance(rows, int):
-        msg = f"Table 'rows' is not an int: {rows!r}"
-        raise TypeError(msg)
-    return rows
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,28 +57,22 @@ class ParsedSources(SourceTableResult):
             msg = f"Missing Stage 00b sources: {', '.join(sorted(missing))}"
             raise ValueError(msg)
         inputs = [
-            (
-                source,
-                RawSource(opts.source_words_dir, source, available[source]),
-            )
+            RawSource(opts.source_words_dir, source, available[source])
             for source in sorted(selected)
         ]
         public = public_source_ids(opts.sources_dir)
         processes = max(1, min(len(inputs), workers))
-        tables = dict(
+        exported = list(
             parallel_map(
-                partial(
-                    export,
-                    opts.output_dir,
-                    public,
-                ),
+                partial(ExportedTable.export, opts.output_dir, public),
                 inputs,
                 processes,
             )
         )
+        tables = {table.source: table.summary() for table in exported}
         counts = {
-            source: _row_count(table)
-            for source, table in sorted(tables.items())
+            table.source: table.rows
+            for table in sorted(exported, key=lambda table: table.source)
         }
         write_summary_yaml(
             summary_path,
