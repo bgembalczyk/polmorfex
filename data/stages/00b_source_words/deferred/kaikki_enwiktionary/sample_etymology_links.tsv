@@ -1,16 +1,101 @@
 record_row	link_index	display	target_page	anchor	defer_reason	defer_columns	sources
-181	1	"monter"			link_without_language	anchor	kaikki_enwiktionary
-341	18	"wheel"			link_without_language	anchor	kaikki_enwiktionary
-341	19	"-ule"			link_without_language	anchor	kaikki_enwiktionary
-341	20	"form"			link_without_language	anchor	kaikki_enwiktionary
-341	21	"diminutive"			link_without_language	anchor	kaikki_enwiktionary
-380	0	"pectus excavatum"			link_without_language	anchor	kaikki_enwiktionary
-399	0	"Zaręba"			link_without_language	anchor	kaikki_enwiktionary
-399	2	"woodcutter"			link_without_language	anchor	kaikki_enwiktionary
-399	3	"Zaręby"			link_without_language	anchor	kaikki_enwiktionary
-413	1	"woodcutter"			link_without_language	anchor	kaikki_enwiktionary
-413	2	"Zaręby"			link_without_language	anchor	kaikki_enwiktionary
-618	2	"Chenopodium album"			link_without_language	anchor	kaikki_enwiktionary
-834	0	"Alexius"			link_without_language	anchor	kaikki_enwiktionary
-835	0	"Alexius"			link_without_language	anchor	kaikki_enwiktionary
-1453	1	"English"	"w:English language"		link_without_language	anchor	kaikki_enwiktionary
+1	0	"ψεύδω"		"Ancient_Greek"	etymology_tree_link	display	kaikki_enwiktionary
+1	1	"*-os"	"Reconstruction:Proto-Indo-European/-os"	"Proto-Indo-European:_athematic"	etymology_tree_link	display	kaikki_enwiktionary
+1	2	"*-ēs"	"Reconstruction:Proto-Indo-European/-ēs"	"Proto-Indo-European:_adjectival_suffix"	etymology_tree_link	display	kaikki_enwiktionary
+1	3	"-ης"		"Ancient_Greek"	etymology_tree_link	display	kaikki_enwiktionary
+1	4	"-ής"		"Ancient_Greek"	etymology_tree_link	display	kaikki_enwiktionary
+98	0	"*kap-"	"Reconstruction:Proto-Indo-European/kap-"	"Proto-Indo-European:_seize"	etymology_tree_link	display	kaikki_enwiktionary
+98	1	"*-yéti"	"Reconstruction:Proto-Indo-European/-yéti"	"Proto-Indo-European:_intransitive_verbs"	etymology_tree_link	display	kaikki_enwiktionary
+98	2	"*kapyéti"	"Reconstruction:Proto-Indo-European/kapyéti"	"Proto-Indo-European:_be_grasping"	etymology_tree_link	display	kaikki_enwiktionary
+98	3	"*kapjō"	"Reconstruction:Proto-Italic/kapjō"	"Proto-Italic:_take"	etymology_tree_link	display	kaikki_enwiktionary
+98	4	"kapiō"	"kapio"	"Latin:_take"	etymology_tree_link	display	kaikki_enwiktionary
+98	5	"capere"	"capio"	"Latin"	etymology_tree_link	display	kaikki_enwiktionary
+98	6	"capire"		"Italian"	etymology_tree_link	display	kaikki_enwiktionary
+98	7	"kapieren"		"German"	etymology_tree_link	display	kaikki_enwiktionary
+98	8	"*h₂euh₁-"	"Reconstruction:Proto-Indo-European/h₂euh₁-"		etymology_tree_link	display	kaikki_enwiktionary
+98	9	"*-ovati"	"Reconstruction:Proto-Slavic/-ovati"	"Proto-Slavic:_verbal"	etymology_tree_link	display	kaikki_enwiktionary
+98	10	"-ować"		"Old_Polish:_verbal"	etymology_tree_link	display	kaikki_enwiktionary
+98	11	"-ować"		"Polish"	etymology_tree_link	display	kaikki_enwiktionary
+99	0	"Klappe"		"German"	etymology_tree_link	display	kaikki_enwiktionary
+199	0	"*h₁er-"	"Reconstruction:Proto-Indo-European/h₁er-"	"Proto-Indo-European:_arrive"	etymology_tree_link	display	kaikki_enwiktionary
+199	1	"*dʰeh₁-"	"Reconstruction:Proto-Indo-European/dʰeh₁-"	"Proto-Indo-European:_do"	etymology_tree_link	display	kaikki_enwiktionary
+199	2	"*-dʰe"	"Reconstruction:Proto-Indo-European/-dʰe"		etymology_tree_link	display	kaikki_enwiktionary
+199	3	"*h₁erdʰe"	"Reconstruction:Proto-Indo-European/h₁erdʰe"		etymology_tree_link	display	kaikki_enwiktionary
+199	4	"*orz-"	"Reconstruction:Proto-Slavic/orz-"	"Proto-Slavic:_dis-"	etymology_tree_link	display	kaikki_enwiktionary
+199	5	"roz-"		"Old_Polish:_dis-"	etymology_tree_link	display	kaikki_enwiktionary
+199	6	"roz-"		"Polish"	etymology_tree_link	display	kaikki_enwiktionary
+199	7	"*kʷeḱ-"	"Reconstruction:Proto-Indo-European/kʷeḱ-"	"Proto-Indo-European:_see"	etymology_tree_link	display	kaikki_enwiktionary
+199	8	"*kāzàti"	"Reconstruction:Proto-Slavic/kazati"	"Proto-Slavic:_show"	etymology_tree_link	display	kaikki_enwiktionary
+209	0	"*leǵ-"	"Reconstruction:Proto-Indo-European/leǵ-"	"Proto-Indo-European:_to_collect"	etymology_tree_link	display	kaikki_enwiktionary
+209	1	"*-os"	"Reconstruction:Proto-Indo-European/-os"	"Proto-Indo-European:_thematic"	etymology_tree_link	display	kaikki_enwiktionary
+209	2	"*lógos"	"Reconstruction:Proto-Hellenic/lógos"		etymology_tree_link	display	kaikki_enwiktionary
+252	0	"*sem-"	"Reconstruction:Proto-Indo-European/sem-"	"Proto-Indo-European:_together"	etymology_tree_link	display	kaikki_enwiktionary
+252	1	"*-os"	"Reconstruction:Proto-Indo-European/-os"	"Proto-Indo-European:_thematic"	etymology_tree_link	display	kaikki_enwiktionary
+252	2	"*-ós"	"Reconstruction:Proto-Indo-European/-ós"	"Proto-Indo-European:_possessive"	etymology_tree_link	display	kaikki_enwiktionary
+252	3	"*-ós"	"Reconstruction:Proto-Indo-European/-ós"	"Proto-Indo-European:_o-grade"	etymology_tree_link	display	kaikki_enwiktionary
+252	4	"*somHós"	"Reconstruction:Proto-Indo-European/somHós"		etymology_tree_link	display	kaikki_enwiktionary
+252	5	"*homós"	"Reconstruction:Proto-Hellenic/homós"		etymology_tree_link	display	kaikki_enwiktionary
+252	6	"ὁμός"		"Ancient_Greek"	etymology_tree_link	display	kaikki_enwiktionary
+252	7	"*-yós"	"Reconstruction:Proto-Indo-European/-yós"		etymology_tree_link	display	kaikki_enwiktionary
+252	8	"-ιος"		"Ancient_Greek"	etymology_tree_link	display	kaikki_enwiktionary
+298	0	"*peh₂-"	"Reconstruction:Proto-Indo-European/peh₂-"	"Proto-Indo-European:_protect"	etymology_tree_link	display	kaikki_enwiktionary
+298	1	"*-tḗr"	"Reconstruction:Proto-Indo-European/-tḗr"	"Proto-Indo-European:_agent_noun"	etymology_tree_link	display	kaikki_enwiktionary
+298	2	"*ph₂tḗr"	"Reconstruction:Proto-Indo-European/ph₂tḗr"	"Proto-Indo-European:_father"	etymology_tree_link	display	kaikki_enwiktionary
+298	3	"*patēr"	"Reconstruction:Proto-Italic/patēr"	"Proto-Italic:_father"	etymology_tree_link	display	kaikki_enwiktionary
+298	4	"pater, patris"	"pater"	"Latin"	etymology_tree_link	display	kaikki_enwiktionary
+298	5	"colōnus"	"colonus"	"Latin"	etymology_tree_link	display	kaikki_enwiktionary
+298	6	"patrōnus"	"patronus"	"Latin"	etymology_tree_link	display	kaikki_enwiktionary
+298	7	"*-tus"	"Reconstruction:Proto-Indo-European/-tus"	"Proto-Indo-European:_action_noun"	etymology_tree_link	display	kaikki_enwiktionary
+298	8	"*-tus"	"Reconstruction:Proto-Italic/-tus"		etymology_tree_link	display	kaikki_enwiktionary
+298	9	"-tus, -tūs"	"-tus"	"Latin:_action_noun"	etymology_tree_link	display	kaikki_enwiktionary
+298	10	"-ātus"	"-atus"	"Latin:_abstract_noun"	etymology_tree_link	display	kaikki_enwiktionary
+338	9	"rouler"		"French"	etymology_tree_link	display	kaikki_enwiktionary
+338	10	"*-tós"	"Reconstruction:Proto-Indo-European/-tós"	"Proto-Indo-European:_verbal_adjectives"	etymology_tree_link	display	kaikki_enwiktionary
+338	11	"*-tos"	"Reconstruction:Proto-Italic/-tos"		etymology_tree_link	display	kaikki_enwiktionary
+338	12	"-ittus"		"Latin:_diminutive"	etymology_tree_link	display	kaikki_enwiktionary
+338	13	"-et"		"Old_French:_diminutive"	etymology_tree_link	display	kaikki_enwiktionary
+338	14	"-et"		"Middle_French:_diminutive"	etymology_tree_link	display	kaikki_enwiktionary
+338	15	"-et"		"French"	etymology_tree_link	display	kaikki_enwiktionary
+338	16	"-ette"		"French"	etymology_tree_link	display	kaikki_enwiktionary
+338	18	"wheel"			link_without_language	anchor	kaikki_enwiktionary
+338	19	"-ule"			link_without_language	anchor	kaikki_enwiktionary
+338	20	"form"			link_without_language	anchor	kaikki_enwiktionary
+338	21	"diminutive"			link_without_language	anchor	kaikki_enwiktionary
+474	0	"Brictius"		"Latin"	etymology_tree_link	display	kaikki_enwiktionary
+877	0	"Chorąży"		"Polish"	comparison_link	display	kaikki_enwiktionary
+962	0	"*gʷelH-"	"Reconstruction:Proto-Indo-European/gʷelH-"	"Proto-Indo-European:_throw"	etymology_tree_link	display	kaikki_enwiktionary
+962	1	"volō"	"volo"	"Latin:_fly"	etymology_tree_link	display	kaikki_enwiktionary
+962	2	"*-tus"	"Reconstruction:Proto-Indo-European/-tus"	"Proto-Indo-European:_action_noun"	etymology_tree_link	display	kaikki_enwiktionary
+962	3	"*-tus"	"Reconstruction:Proto-Italic/-tus"		etymology_tree_link	display	kaikki_enwiktionary
+962	4	"-tus"		"Latin:_action_noun"	etymology_tree_link	display	kaikki_enwiktionary
+1001	0	"*h₃ebʰi"	"Reconstruction:Proto-Indo-European/h₃ebʰi"		etymology_tree_link	display	kaikki_enwiktionary
+1001	1	"*ab"	"Reconstruction:Proto-Balto-Slavic/ab"		etymology_tree_link	display	kaikki_enwiktionary
+1001	2	"*o(b)"	"Reconstruction:Proto-Slavic/o(b)"	"Proto-Slavic:_around"	etymology_tree_link	display	kaikki_enwiktionary
+1001	3	"*o(b)-"	"Reconstruction:Proto-Slavic/o(b)-"		etymology_tree_link	display	kaikki_enwiktionary
+1001	4	"o-"		"Old_Polish:_around"	etymology_tree_link	display	kaikki_enwiktionary
+1001	5	"o-"		"Polish"	etymology_tree_link	display	kaikki_enwiktionary
+1001	6	"*bʰer-"	"Reconstruction:Proto-Indo-European/bʰer-"	"Proto-Indo-European:_bear"	etymology_tree_link	display	kaikki_enwiktionary
+1001	7	"*-eti"	"Reconstruction:Proto-Indo-European/-eti"		etymology_tree_link	display	kaikki_enwiktionary
+1001	8	"*bʰéreti"	"Reconstruction:Proto-Indo-European/bʰéreti"		etymology_tree_link	display	kaikki_enwiktionary
+1001	9	"*bírāˀtei"	"Reconstruction:Proto-Balto-Slavic/bírāˀtei"		etymology_tree_link	display	kaikki_enwiktionary
+1001	10	"*bьrati"	"Reconstruction:Proto-Slavic/bьrati"	"Proto-Slavic:_take"	etymology_tree_link	display	kaikki_enwiktionary
+1315	0	"*úd"	"Reconstruction:Proto-Indo-European/úd"	"Proto-Indo-European:_adverb"	etymology_tree_link	display	kaikki_enwiktionary
+1315	1	"*ū́"	"Reconstruction:Proto-Balto-Slavic/ū́"		etymology_tree_link	display	kaikki_enwiktionary
+1315	2	"*vy-"	"Reconstruction:Proto-Slavic/vy-"	"Proto-Slavic:_out"	etymology_tree_link	display	kaikki_enwiktionary
+1315	3	"wy-"		"Old_Polish:_out"	etymology_tree_link	display	kaikki_enwiktionary
+1315	4	"wy-"		"Polish"	etymology_tree_link	display	kaikki_enwiktionary
+1321	0	"aveinie"		"Old_French:_avania"	etymology_tree_link	display	kaikki_enwiktionary
+1564	1	"wassup"		"English"	comparison_link	display	kaikki_enwiktionary
+1757	0	"*upó"	"Reconstruction:Proto-Indo-European/upó"		etymology_tree_link	display	kaikki_enwiktionary
+1757	1	"*supo"	"Reconstruction:Proto-Italic/supo"		etymology_tree_link	display	kaikki_enwiktionary
+1757	3	"sub-"		"Latin"	etymology_tree_link	display	kaikki_enwiktionary
+1757	4	"*(s)ker-"	"Reconstruction:Proto-Indo-European/(s)ker-"	"Proto-Indo-European:_cut"	etymology_tree_link	display	kaikki_enwiktionary
+1757	5	"*(s)kreybʰ-"	"Reconstruction:Proto-Indo-European/(s)kreybʰ-"		etymology_tree_link	display	kaikki_enwiktionary
+1757	6	"*(s)kréybʰeti"	"Reconstruction:Proto-Indo-European/(s)kréybʰeti"		etymology_tree_link	display	kaikki_enwiktionary
+1757	7	"*skreiβō"	"Reconstruction:Proto-Italic/skreiβō"		etymology_tree_link	display	kaikki_enwiktionary
+1757	8	"scrībō"	"scribo"	"Latin"	etymology_tree_link	display	kaikki_enwiktionary
+1757	9	"subscrībō"	"subscribo"	"Latin"	etymology_tree_link	display	kaikki_enwiktionary
+1757	10	"*-tis"	"Reconstruction:Proto-Indo-European/-tis"		etymology_tree_link	display	kaikki_enwiktionary
+1757	11	"*-Hō"	"Reconstruction:Proto-Indo-European/-Hō"		etymology_tree_link	display	kaikki_enwiktionary
+1757	12	"*-tiō"	"Reconstruction:Proto-Italic/-tiō"		etymology_tree_link	display	kaikki_enwiktionary
+1757	13	"-tiō"	"-tio"	"Latin"	etymology_tree_link	display	kaikki_enwiktionary

@@ -749,13 +749,16 @@ prośbę, więc etap 00c nie dostaje z nich słów ani powiązań.
 Polskie hasła angielskiego Wikisłownika. Aktywne rekordy są podzielone
 na trzy tabele główne:
 
-- `records.tsv` (9 kolumn, 1 808 wierszy): lematy i wpisy z etymologią,
+- `records.tsv` (8 kolumn, 1 787 wierszy): lematy i wpisy z etymologią,
   listami form lub szablonem odmiany. Kolumny: `forms.form`,
-  `forms.tags`, `head_templates.name`, `head_templates.args.1`, `pos`,
-  `senses.tags`, `senses.id.hash`, `senses.form_of.word`, `word`.
-- `inflected_forms.tsv` (5 kolumn, 47 537 wierszy): wpisy z niepustym
+  `forms.tags`, `head_templates.args.1`, `pos`, `senses.tags`,
+  `senses.id.hash`, `senses.form_of.word`, `word`.
+- `inflected_forms.tsv` (5 kolumn, 47 543 wiersze): wpisy z niepustym
   `senses.form_of.word` i bez pól lematowych, także te, których jedyne
-  formy to warianty (tag `alternative`, bez `forms.source`).
+  formy to warianty (tag `alternative`, bez `forms.source`). Przy haśle
+  z `head` szablony pomocnicze (niżej) nie są polem lematowym; `za
+  niedługo` (`pl-adv`) zostaje przez to w `records.tsv`, bo odczyt
+  odtwarza tu zawsze `head` i `pl`.
 - `declinable_forms.tsv` (4 kolumny, 1 647 wierszy): formy
   przymiotników, które same się odmieniają. `forms.form`, `forms.tags`
   i `pos` wynikają z `word` i `senses.tags`.
@@ -771,21 +774,28 @@ Wiersze tabel pomocniczych są związane z tabelą główną numerem wiersza
 - `inflected_forms_alternatives.tsv` (261 wierszy) i
   `declinable_forms_alternatives.tsv` (40 wierszy) to warianty form
   (`form`, `tags`), których nie wyznacza żadna reguła.
-- `records_head_args2_exceptions.tsv` (3 wiersze),
-  `inflected_forms_head_args2_exceptions.tsv` (255) i
+- `records_head_args2_exceptions.tsv` (2 wiersze),
+  `inflected_forms_head_args2_exceptions.tsv` (256) i
   `declinable_forms_head_args2_exceptions.tsv` (8) to wyjątki od reguł
   `head_templates.args.2`.
 - `records_inflection_template_exceptions.tsv` (7 wierszy) to wyjątki od
   reguły `inflection_templates.name`.
+- `records_head_name_exceptions.tsv` (79 wierszy): `record_row`,
+  `head_templates.name` spoza reguły (`pl-prop` 74, `pl-noun` przy
+  `name` 3, `pl-participle` 2).
+- `records_form_exceptions.tsv` (1 wiersz, `mineralog`): `record_row`
+  rekordów, które mają w `forms.form` pełną listę form.
 - `etymology_templates.tsv` (332 wiersze): `record_row`,
   `template_index`, `name`, `args.1`–`args.3` szablonów, których nie
   wyznacza tabela węzłów. Komórka pusta oznacza brak kolumny `args.*`
   w rekordzie, a `null` brak argumentu w tym szablonie.
-- `etymology_nodes.tsv` (501 węzłów): `record_row`, `template_name`,
+- `etymology_nodes.tsv` (500 węzłów): `record_row`, `template_name`,
   `node_id`, `parent_node_id`, `relation`, `lang`, `term`. Stałe
   `template_index`, `arg_index` i `uncertain` są w `SUMMARY.yaml`.
-- `etymology_links.tsv` (2 507 wierszy): `record_row`, `link_index`,
-  `display`, `target_page`, `lang`, `sense`.
+- `etymology_links.tsv` (1 169 wierszy): `record_row`, `link_index`,
+  `display`, `target_page`, `lang`, `sense`. Linki odłożone zostawiają
+  luki w `link_index`. `sense` to identyfikator kotwicy na stronie celu,
+  a nie definicja.
 - `form_table_headers.tsv` zapisuje nagłówki niestandardowe i ich
   pozycje; standardowa para nagłówków jest odtwarzana z metadanych
   i nazwy szablonu odmiany.
@@ -801,6 +811,26 @@ Reguły odtwarzania (parametry w `SUMMARY.yaml`):
 - `inflection_templates.name` to `pl-decl-noun-<args.1>`, gdy któraś
   forma bez tagu `alternative` ma tag `nominative`
   (klucz `derived_inflection_template`).
+- `head_templates.name` w `records.tsv` to `head` przy `args.1` = `pl`,
+  a inaczej wynika z `pos`: `name` → `pl-proper noun`, `noun` →
+  `pl-noun`, `adv` → `pl-adv`, `verb` → `pl-verb` (klucz
+  `derived_head_name`).
+- `forms.form` w `records.tsv` nie zawiera form wynikających z innych
+  wartości; `forms.tags` jest pełne, więc wiadomo, które pozycje
+  uzupełnić (klucz `derived_form_values`). Reguły dotyczą form
+  z dokładnie takimi tagami:
+
+  | Tagi formy | `args.1` | Wartość |
+  | --- | --- | --- |
+  | `nominative singular` | każde | `word` |
+  | `plural vocative` | każde | pierwsza `nominative plural` |
+  | `locative singular` | `f` | `dative singular` |
+  | `accusative plural` | `f`, `m-in`, `n` | pierwsza `nominative plural` |
+  | `accusative singular` | `m-in`, `n` | `word` |
+  | `accusative plural` | `m-pr` | pierwsza `genitive plural` |
+
+  Jeśli choć jedna reguła rekordu się nie sprawdza, zapisana jest cała
+  lista (`records_form_exceptions.tsv`).
 - Szablon `ety`/`etymon` o indeksie 0 i `args.1` = `pl` odtwarzany jest
   z `etymology_nodes.tsv` (klucz `etymology_templates_file`).
 - `lang` i `sense` linku to części kotwicy rozdzielone pierwszym `:_`,
@@ -825,7 +855,7 @@ Kategorie administracyjne są usuwane według nazw i wzorców
 `Pages with N entries`, `Pages with etymology trees` i
 `Pages using catfix`. Kategorie językowe pozostają aktywne.
 
-Pozostałe 149 184 rekordy trafiają do
+Pozostałe 149 199 rekordów trafiają do
 `deferred/kaikki_enwiktionary/records.tsv`:
 
 | `defer_reason` | Wiersze |
@@ -835,20 +865,40 @@ Pozostałe 149 184 rekordy trafiają do
 | `missing_required_column` | 1 626 |
 | `etymology_node_modifier` | 32 |
 | `self_referential_form_of` | 26 |
+| `censored_spelling` (`*` w haśle) | 11 |
 | `form_without_lemma` | 21 |
 | `incomplete_etymology` | 21 |
 | `malformed_conjugation` | 20 |
 | `deferred_split_column` | 6 |
 | `malformed_head_arg` | 4 |
+| `contradictory_gender` (`animate` i `inanimate`) | 3 |
 | `deferred_split_value` | 2 |
 | `inconsistent_degree` | 2 |
+| `empty_gloss` (tag `no-gloss`, `tatar`) | 1 |
 | `inconsistent_head_tags` | 1 |
 
 Powód `paradigm_mismatch` (formy `declinable_forms` niezgodne
-z paradygmatem) nie dotyczy dziś żadnego wiersza. Ponadto
-`deferred/kaikki_enwiktionary/etymology_links.tsv` zawiera 15 linków
-bez języka (`link_without_language`; wiersz rekordu zostaje aktywny),
-a `declinable_forms_forms.tsv` 16 470 błędnie zinterpretowanych form.
+z paradygmatem) nie dotyczy dziś żadnego wiersza.
+
+Odłożone elementy, których rekord zostaje aktywny:
+
+| Tabela | `defer_reason` | Liczba | Warunek |
+| --- | --- | ---: | --- |
+| `etymology_links.tsv` | `link_without_language` | 15 | link bez kotwicy i poza `Reconstruction:` |
+| | `etymology_tree_link` | 1 234 | link występuje tylko w drzewie etymologicznym |
+| | `comparison_link` | 99 | link występuje tylko w porównaniu |
+| | `glossary_link` | 2 | termin: `dnia` `Adverbialization`, `Giza` `mazurzenie` |
+| `forms.tsv` | `wrong_surname_declension` | 35 | `-nii`/`-nij` nazwiska na `-nia` z formą `archaic` |
+| `declinable_forms_forms.tsv` | `error_unrecognized_form`, `orphaned_table_header` | 16 470 | błędnie zinterpretowane formy |
+
+Powody linków są sprawdzane w kolejności z tabeli i każdy link ma jeden.
+Reguły porównują `display` z `etymology_text`, który jest w wierszu tylko
+na czas przetwarzania i nie trafia do żadnej tabeli. Drzewo to
+`Etymology tree`, wiersze drzewa, `Polish <hasło>` i jeden wiersz opisu;
+inny układ albo link spoza tekstu przerywa eksport. Porównanie zaczyna
+się od `Compare`, `Cf.`, `See also`, `Cognate(s)` lub `Doublet of`,
+a kończy na kropce, średniku, `ultimately`, `By surface analysis`,
+`borrowed`, `derived`, `inherited` albo `, from`; nawias go nie kończy.
 
 Pomiar z 2026-12-24 (przed i po oczyszczeniu tabel):
 
@@ -860,6 +910,15 @@ Pomiar z 2026-12-24 (przed i po oczyszczeniu tabel):
 | `etymology_nodes.tsv` | 540 → 501 | 9 → 7 | 24 594 → 18 961 |
 | `etymology_links.tsv` | 2 608 → 2 507 | 5 → 6 | 118 840 → 90 683 |
 | Łącznie aktywne (z pomocniczymi) | 57 358 → 57 610 | | 3 368 791 → 2 664 546 |
+
+Pomiar z 2026-12-25 (odłożenie zepsutych danych i wartości wyliczalnych):
+
+| Tabela | Wiersze | Kolumny | Bajty |
+| --- | --- | --- | --- |
+| `records.tsv` | 1 808 → 1 787 | 9 → 8 | 229 994 → 173 979 |
+| `etymology_links.tsv` | 2 507 → 1 169 | 6 | 90 683 → 35 722 |
+| `inflected_forms.tsv` | 47 537 → 47 543 | 5 | 2 145 215 → 2 145 456 |
+| Łącznie aktywne (z pomocniczymi) | 57 610 → 56 320 | | 2 664 546 → 2 554 673 |
 
 Wiersze w `deferred/kaikki_enwiktionary/records.tsv` zachowują
 oryginalne kolumny przed rozpakowaniem list i obiektów oraz oryginalne
