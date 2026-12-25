@@ -730,7 +730,7 @@ Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruch
 Zaktualizowane 2026-12-25 do obecnego kodu. Decyzja użytkownika
 2026-12-23.
 
-- [ ] Przenieść stałe związane z konkretnymi źródłami danych z
+- [x] Przenieść stałe związane z konkretnymi źródłami danych z
   `src/polmorfex/core/constants.py` do `src/polmorfex/source_modules/`:
   - `UNISEGMENTS_COLUMNS` → `unisegments_metamorphosis/constants.py`
     (zrobione: `29cb69f`);
@@ -738,7 +738,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzja użytkownika
     dla SGJP i PoliMorf;
   - `OBSERVATORIUM_SEE_ALSO_LABEL` i `OBSERVATORIUM_VARIANT_LABEL` →
     `obserwatorium_uw/constants.py` (po REF-344).
-- [ ] Razem z `MORFEUSZ_COLUMNS` przenieść do rodziny `morfeusz` kod,
+- [x] Razem z `MORFEUSZ_COLUMNS` przenieść do rodziny `morfeusz` kod,
   który z niej korzysta: `TAB_TAG_COL`, `TAB_SEMANTIC_COL`,
   `TAB_QUALIFIER_COL` (`readers/base/constants.py`), `tab_meta`
   (`readers/base/tags.py`), `tab_entry` (`readers/lexical/functions.py`)
@@ -761,6 +761,11 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzja użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_canonical_word.py`,
   `test_rich_sources.py` i `tests/source_modules/`.
+- Wykonanie (2026-12-25): `OBSERVATORIUM_SEE_ALSO_LABEL` i
+  `OBSERVATORIUM_VARIANT_LABEL` przeniesione do
+  `source_modules/obserwatorium_uw/constants.py` (REF-301g); usunięte
+  z `core/constants.py` razem z `__all__`. Bramki zielone: ruff,
+  mypy --strict, lint-imports, pytest (568 passed).
 
 ### REF-313 — `load_public_manifest` jako metoda `SourceManifest`
 

@@ -1,9 +1,10 @@
 """Constants of the Observatory UW reader."""
 
-from polmorfex.core.constants import (
-    OBSERVATORIUM_SEE_ALSO_LABEL,
-    OBSERVATORIUM_VARIANT_LABEL,
-)
+# Labels of the UW Observatory field columns that name other words.
+# The lexical reader maps them to relations (``UW_LINKS``) and the
+# Stage 00c lift keeps the columns they label.
+OBSERVATORIUM_SEE_ALSO_LABEL = "Odsyłacze"
+OBSERVATORIUM_VARIANT_LABEL = "Warianty"
 
 OBSERVATORIUM_LABELS = (
     "Hasło opublikowane",
@@ -84,8 +85,10 @@ UW_LINKS = {
 __all__ = [
     "OBSERVATORIUM_DROPPED_LABELS",
     "OBSERVATORIUM_LABELS",
+    "OBSERVATORIUM_SEE_ALSO_LABEL",
     "OBSERVATORIUM_SENSE_LABELS",
     "OBSERVATORIUM_SKIP",
+    "OBSERVATORIUM_VARIANT_LABEL",
     "UW_LINKS",
     "UW_ORIGINS",
 ]
