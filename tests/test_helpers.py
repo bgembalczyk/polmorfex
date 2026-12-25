@@ -10,8 +10,8 @@ from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.nested_columns import is_record, unwrapped
 from polmorfex.pipeline.normalized_words import normalize_words
 from polmorfex.pipeline.raw_sources import (
+    RawSources,
     RawSourcesOptions,
-    export_raw_sources,
 )
 from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
@@ -521,7 +521,7 @@ def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
     )
     with gzip.open(wordnet / "wn.xml.gz", "wt", encoding="utf-8") as handle:
         handle.write(xml)
-    result = export_raw_sources(
+    result = RawSources.export(
         RawSourcesOptions(
             sources_dir=sources_dir, output_dir=tmp_path / "raw", workers=1
         )
@@ -1044,7 +1044,7 @@ def staged(
     write_manifest(directory, files, "git")
     raw = tmp_path / "raw"
     native = tmp_path / "native"
-    export_raw_sources(
+    RawSources.export(
         RawSourcesOptions(
             sources_dir=sources_dir,
             output_dir=raw,

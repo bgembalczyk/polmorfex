@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.source_flags import SPECS_BY_ID, SourceSpec
 from polmorfex.pipeline.raw_sources import (
+    RawSources,
     RawSourcesOptions,
-    export_raw_sources,
 )
 from tests.test_helpers import (
     read_jsonl,
@@ -48,7 +48,7 @@ def test_raw_export_preserves_native_fields(
         '{"word":"pies","optional":null}\n',
         encoding="utf-8",
     )
-    result = export_raw_sources(
+    result = RawSources.export(
         RawSourcesOptions(
             sources_dir=sources,
             output_dir=tmp_path / "raw",
@@ -75,7 +75,7 @@ def test_raw_export_preserves_native_fields(
 def test_reference_files_are_not_exported(tmp_path: Path) -> None:
     """Licenses, READMEs and PDFs are checked by ``verify`` only."""
     sources = write_reference_source(tmp_path)
-    result = export_raw_sources(
+    result = RawSources.export(
         RawSourcesOptions(
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )

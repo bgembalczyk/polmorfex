@@ -14,8 +14,8 @@ from polmorfex.pipeline.parsed_sources import (
     parse_sources,
 )
 from polmorfex.pipeline.raw_sources import (
+    RawSources,
     RawSourcesOptions,
-    export_raw_sources,
 )
 from polmorfex.pipeline.runner.constants import STAGES
 from polmorfex.pipeline.source_words import (
@@ -54,7 +54,7 @@ def _stage_paths(stages_dir: Path) -> StagePaths:
 def _build_raw_sources(opts: PipelineOptions, paths: StagePaths) -> StageTask:
     """Bind stage 00a: export raw source files."""
     return partial(
-        export_raw_sources,
+        RawSources.export,
         RawSourcesOptions(
             sources_dir=opts.sources_dir,
             downloads_dir=opts.downloads_dir,

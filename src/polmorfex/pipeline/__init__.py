@@ -5,11 +5,7 @@ from polmorfex.pipeline.parsed_sources import (
     ParsedSourcesResult,
     parse_sources,
 )
-from polmorfex.pipeline.raw_sources import (
-    RawSourcesOptions,
-    RawSourcesResult,
-    export_raw_sources,
-)
+from polmorfex.pipeline.raw_sources import RawSources, RawSourcesOptions
 from polmorfex.pipeline.runner import (
     PipelineOptions,
     run_pipeline,
@@ -20,9 +16,8 @@ __all__ = [
     "ParsedSourcesOptions",
     "ParsedSourcesResult",
     "PipelineOptions",
+    "RawSources",
     "RawSourcesOptions",
-    "RawSourcesResult",
-    "export_raw_sources",
     "parse_sources",
     "run_pipeline",
     "validate_source_registry",

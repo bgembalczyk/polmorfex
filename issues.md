@@ -818,7 +818,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
 
 Zaktualizowane 2026-12-25 do obecnego kodu.
 
-- [ ] W `src/polmorfex/pipeline/raw_sources/` zmienić nazwę klasy
+- [x] W `src/polmorfex/pipeline/raw_sources/` zmienić nazwę klasy
   `RawSourcesResult` na `RawSources` i zamienić funkcję
   `export_raw_sources` na jej metodę `RawSources.export`.
 - [ ] Przenieść klasę z `dataclasses.py` do nowego modułu

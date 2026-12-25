@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.raw_sources import (
+    RawSources,
     RawSourcesOptions,
-    export_raw_sources,
 )
 from tests.test_helpers import (
     load_yaml_mapping,
@@ -36,7 +36,7 @@ def test_nkjp1m_splits_become_one_table_with_a_split_column(
     for name, word in zip(names, ("ala", "kot"), strict=True):
         with gzip.open(nkjp / name, "wt", encoding="utf-8") as handle:
             handle.write(json.dumps({"tokens": [word]}) + "\n")
-    result = export_raw_sources(
+    result = RawSources.export(
         RawSourcesOptions(
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )

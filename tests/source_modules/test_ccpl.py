@@ -4,8 +4,8 @@ import zipfile
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.raw_sources import (
+    RawSources,
     RawSourcesOptions,
-    export_raw_sources,
 )
 from tests.test_helpers import read_jsonl, write_manifest
 
@@ -203,7 +203,7 @@ def test_raw_xml_keeps_analyses_and_bad_documents(tmp_path: Path) -> None:
         )
         archive.writestr("bad.xml", "<chunkList><broken>")
         archive.writestr("empty.xml", "<chunkList><chunk id='c'/></chunkList>")
-    result = export_raw_sources(
+    result = RawSources.export(
         RawSourcesOptions(
             sources_dir=sources, output_dir=tmp_path / "out", workers=1
         )
@@ -236,7 +236,7 @@ def test_sources_with_several_inputs_keep_a_directory_per_file(
             archive.writestr(
                 "d.xml", "<chunkList><sentence id='s'/></chunkList>"
             )
-    result = export_raw_sources(
+    result = RawSources.export(
         RawSourcesOptions(
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )
