@@ -582,6 +582,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     assert read_back[1].cells["inflection_templates"] == ""
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
     """Nested-object list columns flatten and reconstruct losslessly."""
     sources = tmp_path / "sources"
@@ -1350,6 +1351,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     ] == [["hypernym"], ["hyponym"]]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
     tmp_path: Path,
 ) -> None:
@@ -2005,6 +2007,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     """Split Kaikki EN inflected forms into a narrower active table."""
     sources = tmp_path / "sources"
@@ -2168,6 +2171,7 @@ def test_collapse_uniform_lists() -> None:
     assert collapse_uniform_cell("") == ""
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_collapses_uniform_forms_source(
     tmp_path: Path,
 ) -> None:
@@ -2330,6 +2334,7 @@ def test_split_deferred_forms_handles_headers_and_roundtrips() -> None:
     assert rebuilt == (orig_forms, orig_sources, orig_tags)
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     tmp_path: Path,
 ) -> None:
@@ -2497,6 +2502,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     ] == records[0]["forms"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
     tmp_path: Path,
 ) -> None:
@@ -2629,6 +2635,7 @@ def test_fill_json_shape_preserves_nesting_and_nulls() -> None:
     assert fill_json_shape("", "w") == ""
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
     tmp_path: Path,
 ) -> None:
@@ -2765,6 +2772,7 @@ def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
         assert json.loads(rec.cells["senses"]) == expected["senses"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
     tmp_path: Path,
 ) -> None:
@@ -2968,6 +2976,7 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
         assert json.loads(rec.cells["forms"]) == expected["forms"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
     tmp_path: Path,
 ) -> None:
@@ -4070,6 +4079,7 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
     assert sf_back[0].cells["dataset"] == "wiktionary_suffixes"
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     tmp_path: Path,
 ) -> None:
@@ -4169,6 +4179,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     assert read_back[1].cells["etymology_templates"] == ""
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     tmp_path: Path,
 ) -> None:
@@ -4348,6 +4359,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     ) == ("1", '"uder"', '"frm"', '"volée"')
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_extracts_form_table_headers(
     tmp_path: Path,
 ) -> None:
@@ -4832,6 +4844,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
         assert got_sense["categories"] == []
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
     tmp_path: Path,
 ) -> None:
@@ -4990,6 +5003,7 @@ def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
     assert "form_of" not in json.loads(read_back[0].cells["senses"])[0]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
     tmp_path: Path,
 ) -> None:
@@ -5118,6 +5132,7 @@ def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
     tmp_path: Path,
 ) -> None:
@@ -5738,6 +5753,7 @@ def test_stage00b_kaikki_en_declinable_forms_deferral(
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_splits_inflection_template_name(
     tmp_path: Path,
 ) -> None:
@@ -6030,6 +6046,7 @@ def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
     """Verify PL dicts, records_categories, and compact sense_index."""
     sources = tmp_path / "sources"
@@ -6124,6 +6141,7 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
             assert json.loads(rec.cells["forms"]) == expected["forms"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     """Verify PL related normalization; collocations are dropped."""
     sources = tmp_path / "sources"

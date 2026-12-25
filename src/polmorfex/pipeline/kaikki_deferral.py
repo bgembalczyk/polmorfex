@@ -1,0 +1,309 @@
+"""The closed lists of Kaikki rows which Stage 00b defers.
+
+The user chose these conditions on 2026-12-25. They defer correct data
+too, such as lemmas with their forms and senses with topics. A whole
+record keeps its original cells, an element leaves its record active.
+The conditions of related words and Polish links are in
+``related_cleanup`` and ``pl_cleanup``.
+"""
+
+from collections import Counter
+from dataclasses import dataclass, field, replace
+from typing import TYPE_CHECKING, Any
+
+from polmorfex.core.io import json_text
+from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_NODE_COLUMNS,
+    ETYMOLOGY_NODE_JSON_COLUMNS,
+)
+from polmorfex.pipeline.form_cleanup import deduplicate_row_lists
+from polmorfex.pipeline.kaikki_en_cleanup import (
+    ALTERNATIVE_COLUMNS,
+    ALTERNATIVES_TABLE,
+    ETYMOLOGY_LONG_COLUMNS,
+    ETYMOLOGY_TEMPLATES_TABLE,
+    INFLECTED_PART,
+    KAIKKI_EN_SOURCE,
+    PARADIGM_PART,
+    RECORDS_PART,
+)
+from polmorfex.pipeline.pl_cleanup import (
+    clean_pl_forms_row,
+    split_malformed_forms,
+    split_malformed_gloss,
+)
+from polmorfex.pipeline.pl_compaction import (
+    FORMS_RECIPE_COLUMN,
+    GLOSS_LABEL_COLUMN,
+    compact_pl_cells,
+)
+from polmorfex.pipeline.related_cleanup import extract_related_rows
+from polmorfex.pipeline.sense_id import expand_row_values
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Mapping, Sequence
+
+    from polmorfex.pipeline.etymology_cleanup import EtymologyNode
+    from polmorfex.pipeline.sense_id import SplitIdSpec
+    from polmorfex.pipeline.singleton_lists import CompactSenseIndexSpec
+    from polmorfex.pipeline.source_words.table_writers.row_checks import (
+        RowChecks,
+    )
+
+KAIKKI_PL_SOURCE = "kaikki_plwiktionary"
+KAIKKI_LISTED_SOURCES = (KAIKKI_EN_SOURCE,)
+DEFERRED_ELEMENTS_KEY = "deferred_elements"
+
+LEMMA_WITH_FORMS_REASON = "lemma_with_forms"
+LEMMA_WITH_FORM_OF_REASON = "lemma_with_form_of"
+REPEATED_WORD_REASON = "repeated_word"
+REPEATED_SENSE_HASH_REASON = "repeated_sense_hash"
+LATER_SENSE_REASON = "later_sense"
+SENSE_WITH_TOPICS_REASON = "sense_with_topics"
+SENSE_WITH_TAGS_REASON = "sense_with_tags"
+FORMS_WITH_RECIPE_REASON = "forms_with_recipe"
+GLOSS_WITH_LABEL_REASON = "gloss_with_label"
+MULTIPLE_ALTERNATIVES_REASON = "multiple_alternatives"
+ALTERNATIVE_WITH_TAGS_REASON = "alternative_with_other_tags"
+OTHER_LANGUAGE_TEMPLATE_REASON = "template_of_other_language"
+TEMPLATE_THIRD_ARG_REASON = "template_with_third_arg"
+MULTIPLE_NODES_REASON = "multiple_nodes"
+REPEATED_TERM_REASON = "repeated_term"
+TEMPLATE_NOT_ETY_REASON = "template_not_ety"
+NESTED_NODE_REASON = "nested_node"
+LINK_WITH_TARGET_PAGE_REASON = "link_with_target_page"
+LINK_WITH_SENSE_REASON = "link_with_sense"
+MULTIPLE_CATEGORIES_REASON = "multiple_categories"
+
+_PLAIN_ALTERNATIVE = json_text(["alternative"])
+_POLISH_ARG = json_text("pl")
+_ETY_NAME = "ety"
+CATEGORY_TABLE = "records_categories"
+NODE_TABLE = "etymology_nodes"
+
+_DEFER = ("defer_reason", "defer_columns")
+# Columns and JSON columns of the deferred element tables.
+DEFERRED_ELEMENT_COLUMNS: dict[str, tuple[str, ...]] = {
+    ALTERNATIVES_TABLE: ("inflected_row", *ALTERNATIVE_COLUMNS, *_DEFER),
+    ETYMOLOGY_TEMPLATES_TABLE: (*ETYMOLOGY_LONG_COLUMNS, *_DEFER),
+    NODE_TABLE: (*ETYMOLOGY_NODE_COLUMNS, *_DEFER),
+    CATEGORY_TABLE: ("record_row", "category", *_DEFER),
+}
+DEFERRED_ELEMENT_JSON_COLUMNS: dict[str, tuple[str, ...]] = {
+    ALTERNATIVES_TABLE: ALTERNATIVE_COLUMNS,
+    ETYMOLOGY_TEMPLATES_TABLE: ETYMOLOGY_LONG_COLUMNS[2:],
+    NODE_TABLE: ETYMOLOGY_NODE_JSON_COLUMNS,
+    CATEGORY_TABLE: ("category",),
+}
+
+
+@dataclass(frozen=True, slots=True)
+class DeferredCells:
+    """One element moved aside with its cells already written."""
+
+    table: str
+    cells: tuple[str, ...]
+    reason: str
+    column: str
+
+    def to_cells(self, record_row: int) -> tuple[str, ...]:
+        """Format this element as a TSV row of its deferred table."""
+        return (str(record_row), *self.cells, self.reason, self.column)
+
+
+def _filled(row: Mapping[str, str], column: str) -> bool:
+    """Return whether the cell is neither empty nor JSON ``null``."""
+    return row.get(column, "") not in {"", "null"}
+
+
+def alternative_reason(cells: Sequence[tuple[str, str]]) -> tuple[str, str]:
+    """Return ``(reason, column)`` of the form variants of one row."""
+    if len(cells) > 1:
+        return MULTIPLE_ALTERNATIVES_REASON, "inflected_row"
+    if any(tags != _PLAIN_ALTERNATIVE for _, tags in cells):
+        return ALTERNATIVE_WITH_TAGS_REASON, "tags"
+    return "", ""
+
+
+def template_reason(cells: tuple[str, ...]) -> tuple[str, str]:
+    """Return ``(reason, column)`` of one long template row.
+
+    ``cells`` are the index, name and three arguments.
+    """
+    _, _, language, _, third = cells
+    if language != _POLISH_ARG:
+        return OTHER_LANGUAGE_TEMPLATE_REASON, "args.1"
+    if third not in {"", "null"}:
+        return TEMPLATE_THIRD_ARG_REASON, "args.3"
+    return "", ""
+
+
+def node_reason(
+    node: EtymologyNode, count: int, repeated_terms: set[str]
+) -> tuple[str, str]:
+    """Return ``(reason, column)`` of one of ``count`` nodes."""
+    for reason, column, hit in (
+        (MULTIPLE_NODES_REASON, "record_row", count > 1),
+        (REPEATED_TERM_REASON, "term", node.term in repeated_terms),
+        (
+            TEMPLATE_NOT_ETY_REASON,
+            "template_name",
+            node.template_name != _ETY_NAME,
+        ),
+        (
+            NESTED_NODE_REASON,
+            "parent_node_id",
+            node.parent_node_id is not None,
+        ),
+    ):
+        if hit:
+            return reason, column
+    return "", ""
+
+
+@dataclass(slots=True)
+class KaikkiListed:
+    """What the listed conditions of one Kaikki source need.
+
+    The sets hold the values which occur more than once in the tables
+    as they are without these conditions.
+    """
+
+    source: str
+    split_ids: dict[str, SplitIdSpec]
+    dedup_groups: dict[str, tuple[str, ...]]
+    sense_index: CompactSenseIndexSpec | None
+    words: set[tuple[str, str]] = field(default_factory=set)
+    hashes: set[tuple[str, str]] = field(default_factory=set)
+    terms: set[str] = field(default_factory=set)
+    phrases: set[str] = field(default_factory=set)
+
+    def _hash(self, row: Mapping[str, str]) -> str:
+        """Return the ``senses.id.hash`` cell of ``row``."""
+        if "senses.id" not in self.split_ids:
+            return ""
+        return expand_row_values(("senses.id",), row, self.split_ids)[0]
+
+    def _preview(self, row: Mapping[str, str]) -> dict[str, str]:
+        """Return a Polish row with its forms and gloss cleaned."""
+        cleaned, _ = clean_pl_forms_row(row)
+        cleaned, _ = deduplicate_row_lists(
+            cleaned,
+            {
+                group: columns
+                for group, columns in self.dedup_groups.items()
+                if set(columns) <= set(cleaned)
+            },
+        )
+        cleaned, _ = split_malformed_forms(cleaned)
+        cleaned, _ = split_malformed_gloss(cleaned)
+        return cleaned
+
+    def record_hit(
+        self, part: str, row: Mapping[str, str]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Return ``(reason, columns)`` if the whole record defers.
+
+        ``row`` of the English source has the forms which are stored.
+        """
+        if self.source == KAIKKI_EN_SOURCE:
+            return self._en_record_hit(part, row)
+        return self._pl_record_hit(row)
+
+    def _en_record_hit(
+        self, part: str, row: Mapping[str, str]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Check one row of one of the three English tables."""
+        if part == RECORDS_PART:
+            forms = tuple(
+                column
+                for column in ("forms.form", "forms.tags")
+                if _filled(row, column)
+            )
+            if forms:
+                return LEMMA_WITH_FORMS_REASON, forms
+            if _filled(row, "senses.form_of.word"):
+                return LEMMA_WITH_FORM_OF_REASON, ("senses.form_of.word",)
+        if part != PARADIGM_PART and (part, row.get("word", "")) in self.words:
+            return REPEATED_WORD_REASON, ("word",)
+        if part != RECORDS_PART and (part, self._hash(row)) in self.hashes:
+            return REPEATED_SENSE_HASH_REASON, ("senses.id.hash",)
+        return "", ()
+
+    def _pl_record_hit(
+        self, row: Mapping[str, str]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Check one Polish record as its cells would be written."""
+        index = self.sense_index
+        if index and index.compact_cell(row.get(index.column, "")) not in {
+            "",
+            "null",
+        }:
+            return LATER_SENSE_REASON, (index.column,)
+        for column, reason in (
+            ("senses.topics", SENSE_WITH_TOPICS_REASON),
+            ("senses.tags", SENSE_WITH_TAGS_REASON),
+        ):
+            if _filled(row, column):
+                return reason, (column,)
+        preview = self._preview(row)
+        compact_pl_cells(preview)
+        for column, reason in (
+            (FORMS_RECIPE_COLUMN, FORMS_WITH_RECIPE_REASON),
+            (GLOSS_LABEL_COLUMN, GLOSS_WITH_LABEL_REASON),
+        ):
+            if preview[column]:
+                return reason, (column,)
+        return "", ()
+
+    def _values(
+        self,
+        part: str,
+        row: Mapping[str, str],
+        nodes: Sequence[EtymologyNode],
+    ) -> Iterable[tuple[str, object]]:
+        """Yield the values of ``row`` which must not repeat."""
+        if self.source == KAIKKI_PL_SOURCE:
+            split = extract_related_rows(self._preview(row))
+            yield from (("phrases", p.word) for p in split.phrases)
+            return
+        if part != PARADIGM_PART:
+            yield "words", (part, row.get("word", ""))
+        if part in {INFLECTED_PART, PARADIGM_PART}:
+            yield "hashes", (part, self._hash(row))
+        yield from (("terms", node.term) for node in nodes if node.term)
+
+    def count(
+        self, rows: Iterable[dict[str, str]], checks: RowChecks
+    ) -> KaikkiListed:
+        """Find the repeated values of one table before it is written.
+
+        ``checks`` must not apply these conditions yet, so that the
+        rows go through the other ones and the split of the tables.
+        """
+        checks = replace(checks, mapped_values={})
+        seen: dict[str, Counter[object]] = {
+            name: Counter() for name in ("words", "hashes", "terms", "phrases")
+        }
+        for row in rows:
+            processed, _, hits = checks.prepare_row(row)
+            if hits:
+                continue
+            nodes, _, hits = checks.check_post_prepare_deferral(
+                RECORDS_PART, processed
+            )
+            if hits:
+                continue
+            split = checks.layout.matching_split(processed)
+            part = split.table_name if split else RECORDS_PART
+            if not checks.layout.part_has_col(
+                part, "etymology_templates.name"
+            ):
+                nodes = ()
+            for name, value in self._values(part, processed, nodes):
+                seen[name][value] += 1
+        repeated: dict[str, Any] = {
+            name: {value for value, count in counts.items() if count > 1}
+            for name, counts in seen.items()
+        }
+        return replace(self, **repeated)

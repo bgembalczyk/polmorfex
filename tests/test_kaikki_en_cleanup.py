@@ -16,6 +16,11 @@ from polmorfex.pipeline.form_cleanup import (
     FORM_DEFERRAL_RULES,
     split_deferred_forms,
 )
+from polmorfex.pipeline.kaikki_deferral import (
+    alternative_reason,
+    node_reason,
+    template_reason,
+)
 from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
     link_reasons,
@@ -285,6 +290,7 @@ def _record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
     return base | fields
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_compact_records_round_trip(tmp_path: Path) -> None:
     """Every column dropped from ``records.tsv`` is restored."""
     head = {"name": "pl-noun", "args": {"1": "m-anml"}}
@@ -527,6 +533,7 @@ def _declined(arg1: str, gender: list[str], word: str = "") -> dict[str, Any]:
     )
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_derived_values_round_trip(tmp_path: Path) -> None:
     """Repeated forms and template names are left out and restored."""
     records = [
@@ -634,3 +641,181 @@ def test_link_anchor_which_cannot_be_split() -> None:
     (row,) = extract_etymology_links('[["a","a#Old Polish"]]')
     with pytest.raises(ValueError, match="not splittable"):
         row.to_cells(1)
+
+
+@pytest.mark.parametrize(
+    ("tags", "reason"),
+    [
+        (['["alternative"]'], ""),
+        (['["alternative"]', '["alternative"]'], "multiple_alternatives"),
+        (['["alternative","rare"]'], "alternative_with_other_tags"),
+    ],
+)
+def test_alternative_reason(tags: list[str], reason: str) -> None:
+    """Only one plain alternative of a form stays."""
+    assert alternative_reason([('"x"', cell) for cell in tags])[0] == reason
+
+
+@pytest.mark.parametrize(
+    ("language", "third", "reason"),
+    [
+        ('"pl"', "null", ""),
+        ('"pl"', "", ""),
+        ('"ru"', "null", "template_of_other_language"),
+        ("", "", "template_of_other_language"),
+        ('"pl"', '"kot"', "template_with_third_arg"),
+    ],
+)
+def test_template_reason(language: str, third: str, reason: str) -> None:
+    """A Polish template without a third argument stays."""
+    cells = ("0", '"af"', language, "null", third)
+    assert template_reason(cells)[0] == reason
+
+
+@pytest.mark.parametrize(
+    ("node", "count", "reason"),
+    [
+        (_node(), 1, ""),
+        (_node(), 2, "multiple_nodes"),
+        (_node(term="*lato"), 1, "repeated_term"),
+        (_node(template_name="etymon"), 1, "template_not_ety"),
+        (_node(parent_node_id=1), 1, "nested_node"),
+    ],
+)
+def test_node_reason(node: EtymologyNode, count: int, reason: str) -> None:
+    """A node stays if it is alone, rare, top and of ``ety``."""
+    assert node_reason(node, count, {"*lato"})[0] == reason
+
+
+def _listed(word: str, sense: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
+    """Return a record with its own sense hash ``sense``."""
+    record = _record(word, tags=fields.pop("tags", ["rare"]), **fields)
+    pos = record["pos"]
+    record["senses"][0]["id"] = f"en-{word}-pl-{pos}-{sense}"
+    return record
+
+
+def _form_record(
+    word: str, sense: str, form_of: str, *alternatives: list[str]
+) -> dict[str, Any]:
+    """Return a record of an inflected form with its variants."""
+    fields: dict[str, Any] = {"tags": ["form-of"], "form_of": form_of}
+    if alternatives:
+        fields["forms"] = [
+            {"form": f"{word}{index}", "tags": tags}
+            for index, tags in enumerate(alternatives)
+        ]
+    return _listed(word, sense, **fields)
+
+
+def _adjective_record(word: str, sense: str) -> dict[str, Any]:
+    """Return a participle which declines itself."""
+    rule = paradigm_summary()
+    return _listed(
+        word,
+        sense,
+        pos="verb",
+        form_of="pić",
+        tags=["form-of"],
+        inflection_templates=[{"name": "pl-adecl", "args": {}}],
+        forms=[
+            {"form": word.removesuffix("y") + ending, "tags": tags}
+            for ending, tags in zip(rule["endings"], rule["tags"], strict=True)
+        ],
+    )
+
+
+def _export_listed(
+    tmp_path: Path, records: list[dict[str, Any]]
+) -> tuple[Path, dict[str, Any]]:
+    """Run Stage 00b on ``records``; return its directory and tables."""
+    write_manifest(tmp_path / "sources", _SOURCE)
+    keys = {key: None for record in records for key in record}
+    keys.pop("dataset")
+    write_raw_jsonl(
+        tmp_path / "raw",
+        _SOURCE,
+        "en.jsonl.gz",
+        records,
+        json_columns=list(keys),
+    )
+    out = tmp_path / "00b"
+    SourceWords.export(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=tmp_path / "sources",
+            output_dir=out,
+            sources=(_SOURCE,),
+        )
+    )
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
+    return out, summary["tables"][_SOURCE]
+
+
+def _rows(path: Path) -> list[dict[str, str]]:
+    """Return the rows of a TSV table."""
+    header, *lines = path.read_text("utf-8").splitlines()
+    names = header.split("\t")
+    return [dict(zip(names, line.split("\t"), strict=True)) for line in lines]
+
+
+def _words(path: Path) -> list[tuple[str, str]]:
+    """Return ``(word, reason)`` of the deferred records."""
+    return [
+        (json.loads(row["word"]), row["defer_reason"]) for row in _rows(path)
+    ]
+
+
+def test_listed_records_are_deferred(tmp_path: Path) -> None:
+    """Lemmas with forms and repeated words or senses move aside."""
+    adjectives = [
+        _adjective_record("bity", "Hash0001"),
+        _adjective_record("myty", "Hash0001"),
+        _adjective_record("szyty", "Hash0002"),
+    ]
+    records = [
+        _listed("dom", "Hash0003", forms=[{"form": "domu", "tags": ["x"]}]),
+        _listed(
+            "ów",
+            "Hash0004",
+            form_of="on",
+            etymology_templates=[{"name": "dbt", "args": {"1": "pl"}}],
+        ),
+        _listed("rok", "Hash0005"),
+        _listed("rok", "Hash0006", pos="verb"),
+        # Already deferred rows do not count: this word stays.
+        _listed("las", "Hash0007"),
+        _listed("las", "Hash0008", tags=["no-gloss"]),
+        # A form of the same word is another table.
+        _listed("kot", "Hash0009"),
+        _form_record("kot", "Hash0010", "kota"),
+        _form_record("psa", "Hash0011", "pies"),
+        _form_record("psa", "Hash0012", "pies"),
+        _form_record("kosa", "Hash0013", "kos"),
+        _form_record("kosu", "Hash0013", "kos"),
+        *adjectives,
+    ]
+    out, _ = _export_listed(tmp_path, records)
+    active = out / _SOURCE
+    assert _words(out / "deferred" / _SOURCE / "records.tsv") == [
+        ("dom", "lemma_with_forms"),
+        ("ów", "lemma_with_form_of"),
+        ("rok", "repeated_word"),
+        ("rok", "repeated_word"),
+        ("las", "empty_gloss"),
+        ("psa", "repeated_word"),
+        ("psa", "repeated_word"),
+        ("kosa", "repeated_sense_hash"),
+        ("kosu", "repeated_sense_hash"),
+        ("bity", "repeated_sense_hash"),
+        ("myty", "repeated_sense_hash"),
+    ]
+    for name, words in (
+        ("records", ["las", "kot"]),
+        ("inflected_forms", ["kot"]),
+        ("declinable_forms", ["szyty"]),
+    ):
+        rows = _rows(active / f"{name}.tsv")
+        assert [json.loads(row["word"]) for row in rows] == words
+    # No table is left of the forms of the deferred lemmas.
+    assert not (active / "forms_tags_schemas.tsv").exists()

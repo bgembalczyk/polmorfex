@@ -74,7 +74,9 @@ def _round_trip(
         "kaikki_plwiktionary",
         "pl.jsonl.gz",
         records,
-        json_columns=list(dict.fromkeys(k for r in records for k in r))[:-1],
+        json_columns=list(
+            dict.fromkeys(k for r in records for k in r if k != "dataset")
+        ),
     )
     out = tmp_path / "00b"
     SourceWords.export(
@@ -224,6 +226,7 @@ def test_link_target_round_trip(target: str, page: str, lang: str) -> None:
     assert join_link_target(page, lang) == target
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_related_split_and_repeats_round_trip(tmp_path: Path) -> None:
     """Phrases, relation labels and repeated lists are restored."""
     related = [
@@ -289,6 +292,7 @@ def test_forms_recipe_round_trip(
     )
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_recipe_with_sense_index_exception(tmp_path: Path) -> None:
     """A record can have both a recipe and a sense exception."""
     forms = [
@@ -332,6 +336,7 @@ def test_split_gloss_label(gloss: str, label: str) -> None:
     assert gloss == (f"{found} {rest}" if found else rest)
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_gloss_label_round_trip(tmp_path: Path) -> None:
     """The label is stored in a dictionary and put back."""
     record = {
@@ -544,6 +549,7 @@ def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_forms_endings_round_trip(tmp_path: Path) -> None:
     """Forms and part of speech come back from their dictionaries."""
     words = {

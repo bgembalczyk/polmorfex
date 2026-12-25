@@ -32,6 +32,10 @@ from polmorfex.pipeline.form_headers import (
 from polmorfex.pipeline.inflected_cleanup import (
     derived_head_rules_for,
 )
+from polmorfex.pipeline.kaikki_deferral import (
+    KAIKKI_LISTED_SOURCES,
+    KaikkiListed,
+)
 from polmorfex.pipeline.obserwatorium_uw_cleanup import (
     UW_SOURCE,
     uw_index,
@@ -257,6 +261,26 @@ def _row_folder(
     )
 
 
+def _input_columns(
+    reshaped: Reshape | None, first: dict[str, Any]
+) -> tuple[list[str], list[str]]:
+    """Return the columns of the input rows and the JSON ones."""
+    if reshaped is None:
+        return list(first["columns"]), list(first["json_columns"])
+    return reshaped.export_columns(first), reshaped.json_columns(first)
+
+
+def _count_listed(
+    listed: KaikkiListed,
+    checks: RowChecks,
+    rows: Iterator[tuple[str, Row]],
+) -> None:
+    """Count the repeats of a Kaikki table before writing it."""
+    if listed.source in KAIKKI_LISTED_SOURCES:
+        counted = listed.count((row for _, row in rows), checks)
+        checks.layout.listed = counted
+
+
 def export_table(
     root: Path,
     raw: RawSource,
@@ -270,16 +294,7 @@ def export_table(
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = reshape_of(source)
-    if reshaped is None:
-        columns, json_list = (
-            list(first["columns"]),
-            list(first["json_columns"]),
-        )
-    else:
-        columns, json_list = (
-            reshaped.export_columns(first),
-            reshaped.json_columns(first),
-        )
+    columns, json_list = _input_columns(reshaped, first)
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
     unwrapped_objs = unwrapped_objects_for(source, unwrapped)
@@ -374,34 +389,38 @@ def export_table(
     table_files = TableFiles(
         root=root, source=source, public=public, layout=layout
     )
+    checks = RowChecks(
+        files=table_files,
+        layout=layout,
+        self_form_of=self_form_of,
+        required=required,
+        shape_constants=shape_constants,
+        template_filters=template_filters,
+        derived_prefixes=derived_prefixes,
+        derived_templates=derived_templates,
+        mapped=mapped,
+        mapped_values={},
+        unwrapped=unwrapped,
+        unwrapped_depths=unwrapped_depths,
+        unwrapped_objs=unwrapped_objs,
+        unwrapped_labelled=unwrapped_labelled,
+        filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
+        filtered_patterns={
+            k: tuple(re.compile(p) for p in pats)
+            for k, pats in filtered_patterns.items()
+        },
+        form_deferral=form_deferral,
+        form_header_rule=form_header_rule,
+        text_cleanup=TEXT_CLEANUP_SPECS.get(source),
+    )
+    _count_listed(
+        KaikkiListed(source, split_ids, dedup_groups, compact_index),
+        checks,
+        table_rows(raw, table, files, reshaped),
+    )
     writers = TableWriters(
         files=table_files,
-        checks=RowChecks(
-            files=table_files,
-            layout=layout,
-            self_form_of=self_form_of,
-            required=required,
-            shape_constants=shape_constants,
-            template_filters=template_filters,
-            derived_prefixes=derived_prefixes,
-            derived_templates=derived_templates,
-            mapped=mapped,
-            mapped_values={},
-            unwrapped=unwrapped,
-            unwrapped_depths=unwrapped_depths,
-            unwrapped_objs=unwrapped_objs,
-            unwrapped_labelled=unwrapped_labelled,
-            filtered_values={
-                k: frozenset(v) for k, v in filtered_values.items()
-            },
-            filtered_patterns={
-                k: tuple(re.compile(p) for p in pats)
-                for k, pats in filtered_patterns.items()
-            },
-            form_deferral=form_deferral,
-            form_header_rule=form_header_rule,
-            text_cleanup=TEXT_CLEANUP_SPECS.get(source),
-        ),
+        checks=checks,
         columns=columns,
         layout=layout,
         json_columns=json_list,
