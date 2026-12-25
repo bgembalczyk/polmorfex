@@ -8,7 +8,7 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import XML_GZ_EXPORTERS
-from polmorfex.pipeline.raw_sources.xml_export import export_wordnet
+from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
 )
@@ -139,4 +139,4 @@ SOURCE_READERS.register(
     wordnet,
 )
 
-XML_GZ_EXPORTERS.register("plwordnet", export_wordnet)
+XML_GZ_EXPORTERS.register("plwordnet", Tables.export_wordnet)

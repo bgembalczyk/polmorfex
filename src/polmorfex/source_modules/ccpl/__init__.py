@@ -10,7 +10,7 @@ from polmorfex.pipeline.raw_sources.hooks import (
     ZIP_EXPORTERS,
     XmlArchiveRules,
 )
-from polmorfex.pipeline.raw_sources.xml_export import export_xml_zip
+from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.sample_words import RECORD_WORDS
 from polmorfex.pipeline.singleton_lists.constants import (
     SINGLETON_LISTS,
@@ -72,7 +72,7 @@ RESHAPED.register(
 # The newer release first.
 FILE_ORDER.register("ccpl", ("CCPL_rev_2.zip", "ccpl-3.05.zip"))
 
-ZIP_EXPORTERS.register("ccpl", export_xml_zip)
+ZIP_EXPORTERS.register("ccpl", Tables.export_xml_zip)
 XML_ARCHIVE_RULES.register("ccpl", XmlArchiveRules(root_row_when_empty=True))
 
 RECORD_WORDS.register("ccpl", ccpl_words)

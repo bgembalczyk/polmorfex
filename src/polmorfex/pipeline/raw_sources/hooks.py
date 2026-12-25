@@ -9,9 +9,12 @@ import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from polmorfex.core.source_registry import SourceRegistry
-from polmorfex.pipeline.raw_sources.tables import Tables
+
+if TYPE_CHECKING:
+    from polmorfex.pipeline.raw_sources.tables import Tables
 
 type ZipExporter = Callable[[Tables, Path, zipfile.ZipFile], None]
 type FileExporter = Callable[[Tables, Path], None]
