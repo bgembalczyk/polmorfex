@@ -736,7 +736,7 @@ def test_stage00b_unisegments_keeps_rare_ud_feats_active(
         "kot": "Case=Nom|Number=Sing",
         "między": "AdpType=Prep",
         "jako": "ConjType=Pred",
-        "wasze": "Number[psor]=Plur|Poss=Yes",
+        "nasze": "Number[psor]=Plur|Poss=Yes",
         "widać": "VerbType=Quasi",
         "obaj": "NumForm=Word",
         "kilka": "NumType=Card",
@@ -4056,7 +4056,6 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
     }
     assert suff_tables["records"]["text_cleanup"] == {
         "leading_ellipsis_stripped": 1,
-        "kept_notes": {"broken_ety_1_2": 1},
     }
     suff_src = RawSource(
         out, "wiktionary_suffixes", summary["tables"]["wiktionary_suffixes"]

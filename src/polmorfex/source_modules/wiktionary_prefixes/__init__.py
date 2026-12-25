@@ -59,6 +59,7 @@ TEXT_CLEANUP_SPECS.register(
         placeholder="-",
         placeholder_columns=WIKTIONARY_PLACEHOLDER_COLS,
         ellipsis_columns=("meaning_pl",),
+        indent_columns=("meaning_pl",),
     ),
 )
 

@@ -4,11 +4,15 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from polmorfex.pipeline.item_deferral import split_broken_items
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     clean_text_row,
 )
 from polmorfex.readers import Entry
+from polmorfex.source_modules.wiktionary_suffixes.broken_items import (
+    BROKEN_ITEMS,
+)
 from tests.test_helpers import read
 
 if TYPE_CHECKING:
@@ -57,3 +61,27 @@ def test_ellipsis_is_removed_only_before_a_meaning(
         stats.leading_ellipsis_stripped,
         stats.inner_ellipsis_stripped,
     ) == counts
+
+
+def test_broken_values_are_deferred_whole_or_one_element() -> None:
+    """Only the listed value of the listed suffix leaves the row."""
+    meaning = "tworzący rzeczowniki rodzaju żeńskiego"
+    row, items = split_broken_items(
+        {
+            "suffix": "yna",
+            "etymology_pl": "zob -ina",
+            "meaning_pl": f"{meaning}; zob -ina#pl -ina",
+        },
+        BROKEN_ITEMS,
+    )
+    assert (row["meaning_pl"], row["etymology_pl"]) == (meaning, "")
+    assert [(i.column, i.item, i.reason) for i in items] == [
+        ("etymology_pl", "", "cross_reference"),
+        ("meaning_pl", "2", "cross_reference"),
+    ]
+    row, items = split_broken_items(
+        {"suffix": "ż", "examples": "któż,pomoże,czemuż"}, BROKEN_ITEMS
+    )
+    assert row["examples"] == "któż,czemuż"
+    similar = {"suffix": "ina", "etymology_pl": "zob -ina"}
+    assert split_broken_items(similar, BROKEN_ITEMS) == (similar, [])

@@ -541,7 +541,13 @@ class TableWriters:
             )
         )
         if self.layout.compacts():
-            values = tuple(compact_row(processed).values())
+            compact = self._defer_listed_items(
+                stack,
+                (active_part, active_target),
+                (writer.rows + 1, compact_row(processed)),
+                (sampled, word),
+            )
+            values = tuple(compact.values())
         writer.write_public(
             values,
             self.files.public_row(writer, values),
@@ -1499,6 +1505,9 @@ class TableWriters:
         """Move the broken values listed for the source aside."""
         record_row, row = record
         if (spec := ITEM_DEFERRAL_SPECS.get(self.files.source)) is None:
+            return row
+        # Compacted rows have the listed columns only once compact.
+        if self.layout.compacts() and tuple(row) != COMPACT_COLUMNS:
             return row
         row, items = split_broken_items(row, spec)
         if items:

@@ -3,6 +3,7 @@
 from functools import partial
 
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
+from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.lifted_tables.row import Row
@@ -18,6 +19,9 @@ from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
     unisegments,
+)
+from polmorfex.source_modules.unisegments_metamorphosis.broken_items import (
+    BROKEN_ITEMS,
 )
 from polmorfex.source_modules.unisegments_metamorphosis.constants import (
     UNISEGMENTS_COLUMNS,
@@ -57,6 +61,11 @@ SINGLETON_LISTS.register(
 CONSTANT_COLUMNS.register(
     "unisegments_metamorphosis",
     {"dataset": "unisegments_metamorphosis"},
+)
+
+ITEM_DEFERRAL_SPECS.register(
+    "unisegments_metamorphosis",
+    BROKEN_ITEMS,
 )
 
 SOURCE_READERS.register(
