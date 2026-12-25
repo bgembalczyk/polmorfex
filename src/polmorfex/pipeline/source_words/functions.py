@@ -95,6 +95,9 @@ from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     ColumnLayout,
 )
+from polmorfex.pipeline.source_words.table_writers.list_cleanup import (
+    ListCleanup,
+)
 from polmorfex.pipeline.source_words.table_writers.row_checks import (
     RowChecks,
 )
@@ -430,9 +433,14 @@ def export_table(
                 source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
             ),
         ),
+        list_cleanup=ListCleanup(
+            columns=columns,
+            layout=layout,
+            template_filters=template_filters,
+            dedup_groups=dedup_groups,
+        ),
         uniform_lists=uniform_lists,
         plwn_writer=plwn_writer,
-        dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
         shared_cells=shared_cells_for(
             source, expand_column_names(active_columns, split_ids)
@@ -453,10 +461,6 @@ def export_table(
         forms_si_replaced={},
         head_exc_writers={},
         head_matched={},
-        dedup_removed={},
-        dedup_affected={},
-        tmpl_filtered_removed={},
-        tmpl_filtered_affected={},
         etymology_nodes={},
         etymology_nodes_rows={},
         etymology_nodes_paths={},
@@ -491,8 +495,6 @@ def export_table(
         pl_ety_link_rows={},
         pl_deferred={},
         pl_deferred_reasons={},
-        seen_rows={},
-        dropped_dup_rows={},
         companion_writers={},
         dict_writers={},
         derived_exceptions={},

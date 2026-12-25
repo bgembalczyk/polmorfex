@@ -2,7 +2,6 @@
 
 import json
 from dataclasses import dataclass, field
-from hashlib import blake2b
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
@@ -34,9 +33,7 @@ from polmorfex.pipeline.etymology_cleanup import (
     LINK_WITHOUT_LANGUAGE_REASON,
     EtymologyLinkRow,
     EtymologyNode,
-    clean_etymology_row,
     extract_etymology_links,
-    strip_ety_template_args,
     strip_tsv_column,
 )
 from polmorfex.pipeline.form_cleanup import (
@@ -55,13 +52,11 @@ from polmorfex.pipeline.form_cleanup import (
     DeferredFormRow,
     DictionaryColumnSpec,
     FormDeferralRule,
-    deduplicate_row_lists,
     deduplicate_slot_tags,
     derived_forms_sense_index_summary,
     derived_forms_source_summary,
     extract_forms_sense_index_exception,
     extract_forms_source_exception,
-    filter_template_group,
     split_deferred_forms,
     strip_implicit_tag,
 )
@@ -243,7 +238,7 @@ from polmorfex.pipeline.unisegments_cleanup import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Sequence
     from contextlib import ExitStack
     from pathlib import Path
 
@@ -256,6 +251,9 @@ if TYPE_CHECKING:
     )
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
+    )
+    from polmorfex.pipeline.source_words.table_writers.list_cleanup import (
+        ListCleanup,
     )
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
         RowChecks,
@@ -339,11 +337,11 @@ class TableWriters:
     layout: ColumnLayout
     checks: RowChecks
     cells: CellCleanup
+    list_cleanup: ListCleanup
     columns: list[str]
     json_columns: list[str]
     uniform_lists: tuple[str, ...]
     plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None
-    dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
     row_folder: RowFolder | None
     shared_cells: SharedCells | None
@@ -362,10 +360,6 @@ class TableWriters:
     forms_si_replaced: dict[str, int]
     head_exc_writers: dict[str, TableTsvWriter]
     head_matched: dict[str, int]
-    dedup_removed: dict[tuple[str, str], int]
-    dedup_affected: dict[tuple[str, str], int]
-    tmpl_filtered_removed: dict[tuple[str, str], int]
-    tmpl_filtered_affected: dict[tuple[str, str], int]
     etymology_nodes: dict[str, TableTsvWriter]
     etymology_nodes_rows: dict[str, int]
     etymology_nodes_paths: dict[str, Path]
@@ -400,8 +394,6 @@ class TableWriters:
     pl_ety_link_rows: dict[str, int]
     pl_deferred: dict[tuple[str, str], TableTsvWriter]
     pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
-    seen_rows: dict[str, set[bytes]]
-    dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], TableTsvWriter]
     dict_writers: dict[tuple[str, str], TableTsvWriter]
     derived_exceptions: dict[str, TableTsvWriter]
@@ -451,7 +443,9 @@ class TableWriters:
         key: str,
     ) -> None:
         """Write one row to the active or deferred table."""
-        if self.deduplicate_rows and self._is_duplicate_row(part, row):
+        if self.deduplicate_rows and self.list_cleanup.is_duplicate_row(
+            part, row
+        ):
             return
         words = row_words(self.files.source, row, self.json_columns)
         word = sample_key(words, row.get("id") or key)
@@ -606,23 +600,6 @@ class TableWriters:
                 (in_sample(words), sample_key(words, kept.key)),
             )
 
-    def _is_duplicate_row(self, part: str, row: Mapping[str, str]) -> bool:
-        """Return whether an identical row was seen for ``part``.
-
-        Only 128-bit digests are kept, as the rows of a dictionary of
-        forms take gigabytes. Cells are escaped, so they have no tabs.
-        """
-        line = "\t".join([row[col] for col in self.columns])
-        sig = blake2b(line.encode(), digest_size=16).digest()
-        seen = self.seen_rows.setdefault(part, set())
-        if sig in seen:
-            self.dropped_dup_rows[part] = (
-                self.dropped_dup_rows.get(part, 0) + 1
-            )
-            return True
-        seen.add(sig)
-        return False
-
     def _transform_active_row(
         self,
         stack: ExitStack,
@@ -669,17 +646,19 @@ class TableWriters:
             sampling,
         )
         if self.checks.template_filters:
-            processed = self._filter_templates(
+            processed = self.list_cleanup.filter_templates(
                 active_part, processed, part_cols_set
             )
         if (
             self.layout.clean_etymology
             and "etymology_templates.name" in part_cols_set
         ):
-            processed = self._clean_etymology_active(active_part, processed)
+            processed = self.list_cleanup.clean_etymology_active(
+                active_part, processed
+            )
         processed = self._clean_pl_forms(active_part, processed)
-        if self.dedup_groups:
-            processed = self._deduplicate_lists(
+        if self.list_cleanup.dedup_groups:
+            processed = self.list_cleanup.deduplicate_lists(
                 active_part, processed, part_cols_set
             )
         processed = self._defer_pl_items(
@@ -884,23 +863,6 @@ class TableWriters:
         """Return the row-key column of an alternatives table."""
         return "record_row" if part == PARADIGM_PART else "inflected_row"
 
-    def _clean_etymology_active(
-        self, part: str, row: dict[str, str]
-    ) -> dict[str, str]:
-        """Clean etymology args and count collapsed duplicates."""
-        before_names = row.get("etymology_templates.name", "")
-        before_count = len(json.loads(before_names)) if before_names else 0
-        updated, _, _ = clean_etymology_row(row)
-        after_names = updated.get("etymology_templates.name", "")
-        after_count = len(json.loads(after_names)) if after_names else 0
-        if removed_dups := before_count - after_count:
-            dkey = (part, "etymology_templates")
-            self.dedup_removed[dkey] = (
-                self.dedup_removed.get(dkey, 0) + removed_dups
-            )
-            self.dedup_affected[dkey] = self.dedup_affected.get(dkey, 0) + 1
-        return strip_ety_template_args(updated)
-
     def _companion_writer(
         self,
         stack: ExitStack,
@@ -1078,47 +1040,6 @@ class TableWriters:
                 "anchor",
             )
             self.files.write_row(writer, values, sampling)
-
-    def _filter_templates(
-        self, part: str, row: dict[str, str], part_cols: set[str]
-    ) -> dict[str, str]:
-        """Remove auxiliary templates across synchronized columns."""
-        updated = row
-        for rule in self.checks.template_filters:
-            if not set(rule.columns) <= part_cols:
-                continue
-            updated, removed = filter_template_group(updated, rule)
-            if removed:
-                key = (part, rule.group)
-                self.tmpl_filtered_removed[key] = (
-                    self.tmpl_filtered_removed.get(key, 0) + removed
-                )
-                self.tmpl_filtered_affected[key] = (
-                    self.tmpl_filtered_affected.get(key, 0) + 1
-                )
-        return updated
-
-    def _deduplicate_lists(
-        self, part: str, row: dict[str, str], part_cols: set[str]
-    ) -> dict[str, str]:
-        """Deduplicate configured list groups in ``part_cols``."""
-        available = self.layout.dedup_available_cols(part, part_cols)
-        active_groups = {
-            group: cols
-            for group, cols in self.dedup_groups.items()
-            if set(cols) <= available
-            and not (
-                self.layout.clean_etymology and group == "etymology_templates"
-            )
-        }
-        if not active_groups:
-            return row
-        updated, removed = deduplicate_row_lists(row, active_groups)
-        for group, count in removed.items():
-            key = (part, group)
-            self.dedup_removed[key] = self.dedup_removed.get(key, 0) + count
-            self.dedup_affected[key] = self.dedup_affected.get(key, 0) + 1
-        return updated
 
     @staticmethod
     def _dict_key(part: str, spec: DictionaryColumnSpec) -> tuple[str, str]:
@@ -2391,7 +2312,7 @@ class TableWriters:
         part_cols_set: set[str],
     ) -> None:
         """Attach mapped, shape, dedup, uniform and dictionary meta."""
-        if dup_count := self.dropped_dup_rows.get(part, 0):
+        if dup_count := self.list_cleanup.dropped_dup_rows.get(part, 0):
             summary[DEDUPLICATED_ROWS_KEY] = dup_count
         part_mapped = {
             target: {
@@ -2473,10 +2394,10 @@ class TableWriters:
         part_tmpl_filt = {
             rule.group: {
                 "excluded_names": sorted(rule.excluded_names),
-                "affected_rows": self.tmpl_filtered_affected.get(
+                "affected_rows": self.list_cleanup.tmpl_filtered_affected.get(
                     (part, rule.group), 0
                 ),
-                "removed_items": self.tmpl_filtered_removed.get(
+                "removed_items": self.list_cleanup.tmpl_filtered_removed.get(
                     (part, rule.group), 0
                 ),
             }
@@ -2489,10 +2410,14 @@ class TableWriters:
         part_dedup = {
             group: {
                 "columns": list(cols),
-                "affected_rows": self.dedup_affected.get((part, group), 0),
-                "removed_items": self.dedup_removed.get((part, group), 0),
+                "affected_rows": self.list_cleanup.dedup_affected.get(
+                    (part, group), 0
+                ),
+                "removed_items": self.list_cleanup.dedup_removed.get(
+                    (part, group), 0
+                ),
             }
-            for group, cols in self.dedup_groups.items()
+            for group, cols in self.list_cleanup.dedup_groups.items()
             if set(cols) <= part_all_cols
         }
         if part_dedup:
