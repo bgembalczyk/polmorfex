@@ -11,7 +11,7 @@ from polmorfex.pipeline.parsed_sources import (
     encode,
 )
 from polmorfex.readers import Entry
-from polmorfex.readers.lexical import tab_entry
+from polmorfex.source_modules._families.morfeusz.entries import tab_entry
 from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
     unisegments_entries,
 )

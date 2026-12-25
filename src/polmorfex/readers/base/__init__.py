@@ -27,7 +27,6 @@ from polmorfex.readers.base.tags import (
     common_lemma_pos_flag,
     is_base_participle_gerund_tag,
     qualifier_meta,
-    tab_meta,
     tag_pos_meta,
 )
 
@@ -54,6 +53,5 @@ __all__ = [
     "json_values",
     "qualifier_meta",
     "single_word",
-    "tab_meta",
     "tag_pos_meta",
 ]

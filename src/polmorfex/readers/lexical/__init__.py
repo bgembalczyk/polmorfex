@@ -20,7 +20,6 @@ from polmorfex.readers.lexical.functions import (
     kaikki_entries,
     kaikki_links,
     qualifiers,
-    tab_entry,
     wiktionary_affix_entries,
 )
 
@@ -42,6 +41,5 @@ __all__ = [
     "kaikki_entries",
     "kaikki_links",
     "qualifiers",
-    "tab_entry",
     "wiktionary_affix_entries",
 ]
