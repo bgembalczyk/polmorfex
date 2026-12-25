@@ -1181,7 +1181,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-23. Adapter `morfeusz` przenosi REF-301.
 
-- [ ] Przenieść z `pipeline/normalized_words/adapters.py` do pakietów
+- [x] Przenieść z `pipeline/normalized_words/adapters.py` do pakietów
   rodzin:
 
   | Funkcja | Moduł w `source_modules/_families/` | Źródła |
@@ -1190,13 +1190,13 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   | `affixes`, `listed` | `wiktionary_affixes/adapter.py` | dwie listy afiksów |
 
   `listed` służy tylko `affixes`, więc idzie razem z nią.
-- [ ] Usunąć `adapters.py`, który po przeniesieniu jest pusty.
+- [x] Usunąć `adapters.py`, który po przeniesieniu jest pusty.
 - Zaktualizować importy w pakietach `kaikki_enwiktionary`,
   `kaikki_plwiktionary`, `wiktionary_prefixes`, `wiktionary_suffixes`
   i w `test_rich_sources.py`, bez reeksportów.
 - Rodzina może importować `readers` i `pipeline`; `pipeline` i `readers`
   nie mogą importować `source_modules`.
-- [ ] Zaktualizować `agents/wiki/moduly-zrodel.md`, które mówi, że te
+- [x] Zaktualizować `agents/wiki/moduly-zrodel.md`, które mówi, że te
   adaptery zostają w rdzeniu.
 - Gałęzie `source/*` importują te funkcje z `adapters.py`; przy
   ponownym włączaniu źródła trzeba poprawić import.

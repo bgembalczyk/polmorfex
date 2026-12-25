@@ -17,7 +17,6 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.adapters import kaikki
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.pl_cleanup import PL_CLEANUP_SOURCES
 from polmorfex.pipeline.related_cleanup import RELATED_CLEANUP_SOURCES
@@ -45,6 +44,7 @@ from polmorfex.pipeline.singleton_lists.registry import (
 from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical.constants import PL_LISTS
+from polmorfex.source_modules._families.kaikki.adapter import kaikki
 from polmorfex.source_modules.kaikki_plwiktionary.constants import (
     KAIKKI_PL_ADMIN_CATEGORIES,
     KAIKKI_PL_CONSTANT_COLUMNS,

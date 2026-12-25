@@ -30,7 +30,6 @@ from polmorfex.pipeline.inflected_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.adapters import kaikki
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.sense_id import (
     SENSE_ID_CONSTANTS,
@@ -53,6 +52,7 @@ from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical.constants import EN_LISTS
+from polmorfex.source_modules._families.kaikki.adapter import kaikki
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
