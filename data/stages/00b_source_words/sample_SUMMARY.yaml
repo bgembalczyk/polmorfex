@@ -6,7 +6,7 @@ stats:
     kaikki_plwiktionary: 88989
     morphynet: 58711
     nkjp1m: 1215875
-    obserwatorium_uw: 1888
+    obserwatorium_uw: 1885
     plwordnet: 427977
     polimorf: 7401844
     polish_wfn: 262887
@@ -14,14 +14,14 @@ stats:
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 15763833
+  total_records: 15763830
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 149199
     kaikki_plwiktionary: 37826
-    obserwatorium_uw: 1002
+    obserwatorium_uw: 1005
     unisegments_metamorphosis: 2
-  total_deferred: 437670
+  total_deferred: 437673
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -418,6 +418,30 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/obserwatorium_uw/sample_records_items.tsv:
+    path: deferred/obserwatorium_uw/sample_records_items.tsv
+    storage: git
+    rows: 0
+    bytes: 57
+    columns:
+    - record_row
+    - item
+    - value
+    - defer_reason
+    - defer_columns
+    - sources
+  deferred/obserwatorium_uw/sample_redirects_records_items.tsv:
+    path: deferred/obserwatorium_uw/sample_redirects_records_items.tsv
+    storage: git
+    rows: 0
+    bytes: 57
+    columns:
+    - record_row
+    - item
+    - value
+    - defer_reason
+    - defer_columns
+    - sources
   deferred/plwordnet/sample_sense_relations.tsv:
     path: deferred/plwordnet/sample_sense_relations.tsv
     storage: git
@@ -942,10 +966,9 @@ tables:
     path: obserwatorium_uw/sample_attested_forms.tsv
     storage: git
     rows: 0
-    bytes: 45
+    bytes: 38
     columns:
     - record_row
-    - origin
     - example_index
     - form
     - sources
@@ -982,31 +1005,25 @@ tables:
     path: obserwatorium_uw/sample_redirects.tsv
     storage: git
     rows: 0
-    bytes: 113
+    bytes: 58
     columns:
     - headword
     - homonym
     - target
     - target_homonym
-    - target_sense
-    - label
-    - note
     - tags.label
-    - registered_year
-    - developed_year
     - sources
   obserwatorium_uw/sample_references.tsv:
     path: obserwatorium_uw/sample_references.tsv
     storage: git
     rows: 0
-    bytes: 66
+    bytes: 60
     columns:
     - record_row
     - level
     - target
     - target_homonym
     - target_sense
-    - label
     - sources
   obserwatorium_uw/sample_tags_labels.tsv:
     path: obserwatorium_uw/sample_tags_labels.tsv
