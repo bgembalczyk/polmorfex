@@ -101,6 +101,9 @@ from polmorfex.pipeline.source_words.table_writers.companions import (
 from polmorfex.pipeline.source_words.table_writers.deferred_forms import (
     DeferredForms,
 )
+from polmorfex.pipeline.source_words.table_writers.form_exceptions import (
+    FormExceptions,
+)
 from polmorfex.pipeline.source_words.table_writers.form_headers import (
     FormHeaders,
 )
@@ -467,15 +470,11 @@ def export_table(
         shared=shared,
         companions=Companions(files=table_files, layout=layout, shared=shared),
         form_deferred=DeferredForms(files=table_files, layout=layout),
+        form_exceptions=FormExceptions(files=table_files, layout=layout),
         headers=FormHeaders(
             files=table_files, form_header_rule=form_header_rule
         ),
         active={},
-        forms_source_exc_writers={},
-        forms_source_matched={},
-        forms_si_exc_writers={},
-        forms_si_matched={},
-        forms_si_replaced={},
         head_exc_writers={},
         head_matched={},
         etymology_nodes={},

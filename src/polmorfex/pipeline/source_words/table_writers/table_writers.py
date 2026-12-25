@@ -40,17 +40,9 @@ from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
     DEFERRED_FORMS_KEY,
-    DERIVED_FORMS_SENSE_INDEX_KEY,
-    DERIVED_FORMS_SOURCE_KEY,
     DICTIONARY_COLUMNS_KEY,
     FILTERED_TEMPLATES_KEY,
-    FORMS_SENSE_INDEX_EXCEPTION_COLUMNS,
-    FORMS_SOURCE_EXCEPTION_COLUMNS,
     ROW_KEY_COLUMNS,
-    derived_forms_sense_index_summary,
-    derived_forms_source_summary,
-    extract_forms_sense_index_exception,
-    extract_forms_source_exception,
     split_deferred_forms,
 )
 from polmorfex.pipeline.form_headers import (
@@ -244,6 +236,9 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.table_writers.deferred_forms import (
         DeferredForms,
     )
+    from polmorfex.pipeline.source_words.table_writers.form_exceptions import (
+        FormExceptions,
+    )
     from polmorfex.pipeline.source_words.table_writers.form_headers import (
         FormHeaders,
     )
@@ -347,11 +342,7 @@ class TableWriters:
     form_deferred: DeferredForms
     headers: FormHeaders
     active: dict[str, TableTsvWriter]
-    forms_source_exc_writers: dict[str, TableTsvWriter]
-    forms_source_matched: dict[str, int]
-    forms_si_exc_writers: dict[str, TableTsvWriter]
-    forms_si_matched: dict[str, int]
-    forms_si_replaced: dict[str, int]
+    form_exceptions: FormExceptions
     head_exc_writers: dict[str, TableTsvWriter]
     head_matched: dict[str, int]
     etymology_nodes: dict[str, TableTsvWriter]
@@ -625,13 +616,13 @@ class TableWriters:
         if self.layout.forms_source_rule and self.layout.part_has_col(
             active_part, self.layout.forms_source_rule.source_column
         ):
-            self._extract_forms_source(
+            self.form_exceptions.extract_forms_source(
                 stack,
                 (active_part, active_target),
                 (record_row, processed),
                 sampling,
             )
-        self._extract_forms_sense_index(
+        self.form_exceptions.extract_forms_sense_index(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -917,36 +908,6 @@ class TableWriters:
                 "anchor",
             )
             self.files.write_row(writer, values, sampling)
-
-    def _extract_forms_source(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Validate ``forms.source`` rule and record exception rows."""
-        rule = self.layout.forms_source_rule
-        if rule is None:
-            return
-        part = location[0]
-        record_row, row = record
-        exc_cell, matched = extract_forms_source_exception(row, rule)
-        if matched:
-            self.forms_source_matched[part] = (
-                self.forms_source_matched.get(part, 0) + 1
-            )
-            return
-        if exc_cell is None:
-            return
-        writer = self.files.sidecar_writer(
-            stack,
-            self.forms_source_exc_writers,
-            location,
-            (rule.exceptions_table, FORMS_SOURCE_EXCEPTION_COLUMNS),
-        )
-        values = (str(record_row), exc_cell)
-        self.files.write_row(writer, values, sampling)
 
     def _write_related(
         self,
@@ -1364,42 +1325,6 @@ class TableWriters:
                 lvals = (str(record_row), *link)
                 self.files.write_row(lwriter, lvals, sampling)
 
-    def _extract_forms_sense_index(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Validate ``forms.sense_index`` rule and log exceptions."""
-        rule = self.layout.forms_sense_index_rule
-        part = location[0]
-        if rule is None or not self.layout.part_has_col(
-            part, rule.target_column
-        ):
-            return
-        record_row, row = record
-        exc_cell, matched = extract_forms_sense_index_exception(row, rule)
-        if matched:
-            self.forms_si_matched[part] = (
-                self.forms_si_matched.get(part, 0) + 1
-            )
-            if row[rule.target_column] != row[rule.source_column]:
-                self.forms_si_replaced[part] = (
-                    self.forms_si_replaced.get(part, 0) + 1
-                )
-            return
-        if exc_cell is None:
-            return
-        writer = self.files.sidecar_writer(
-            stack,
-            self.forms_si_exc_writers,
-            location,
-            (rule.exceptions_table, FORMS_SENSE_INDEX_EXCEPTION_COLUMNS),
-        )
-        values = (str(record_row), exc_cell)
-        self.files.write_row(writer, values, sampling)
-
     def _extract_derived_heads(
         self,
         stack: ExitStack,
@@ -1756,8 +1681,8 @@ class TableWriters:
                 exc["json_columns"] = []
                 entry[EXCEPTIONS_FILE_KEY] = exc
             summary[DERIVED_ROWS_KEY] = entry
-        self._apply_forms_source_metadata(summary, part)
-        self._apply_forms_sense_index_metadata(summary, part)
+        self.form_exceptions.apply_forms_source_metadata(summary, part)
+        self.form_exceptions.apply_forms_sense_index_metadata(summary, part)
         self._apply_head_metadata(summary, part)
 
     def _apply_pl_etymology_metadata(
@@ -1903,53 +1828,6 @@ class TableWriters:
                 strip_tsv_column(
                     node_path.with_name(f"sample_{node_path.name}"), column
                 )
-
-    def _apply_forms_source_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach ``forms.source`` derivation metadata."""
-        if not (
-            self.layout.forms_source_rule
-            and self.layout.part_has_col(
-                part, self.layout.forms_source_rule.source_column
-            )
-        ):
-            return
-        exc_entry: dict[str, Any] | None = None
-        if exc_writer := self.forms_source_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.files.root)
-            entry["columns"] = list(FORMS_SOURCE_EXCEPTION_COLUMNS)
-            entry["json_columns"] = [
-                self.layout.forms_source_rule.source_column
-            ]
-            exc_entry = entry
-        summary[DERIVED_FORMS_SOURCE_KEY] = derived_forms_source_summary(
-            self.layout.forms_source_rule,
-            self.forms_source_matched.get(part, 0),
-            exc_entry,
-        )
-
-    def _apply_forms_sense_index_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach ``forms.sense_index`` derivation metadata."""
-        rule = self.layout.forms_sense_index_rule
-        if not (rule and self.layout.part_has_col(part, rule.target_column)):
-            return
-        exc_entry: dict[str, Any] | None = None
-        if exc_writer := self.forms_si_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.files.root)
-            entry["columns"] = list(FORMS_SENSE_INDEX_EXCEPTION_COLUMNS)
-            entry["json_columns"] = [rule.target_column]
-            exc_entry = entry
-        summary[DERIVED_FORMS_SENSE_INDEX_KEY] = (
-            derived_forms_sense_index_summary(
-                rule,
-                self.forms_si_matched.get(part, 0),
-                exc_entry,
-                self.forms_si_replaced.get(part, 0),
-            )
-        )
 
     def _apply_head_metadata(self, summary: dict[str, Any], part: str) -> None:
         """Attach head-template reconstruction metadata."""
