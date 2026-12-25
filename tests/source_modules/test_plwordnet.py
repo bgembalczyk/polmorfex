@@ -14,11 +14,10 @@ import json
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables import (
+    Lift,
     join_cells,
-    lift_of,
     lifted_columns,
     original_columns,
-    splitter,
 )
 from polmorfex.readers import Entry
 from tests.test_helpers import DC, ENTRY, SYNSET, staged
@@ -117,14 +116,16 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
 
 def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
     """The senses and their relations get columns, level by level."""
-    lift = lift_of("plwordnet", "plwordnet/lexical_entries.jsonl")
+    lift = Lift.of("plwordnet", "plwordnet/lexical_entries.jsonl")
     cells = {
         "lexicon": "plwn",
         "id": "e-1",
         "written_form": "kot",
         "record": json.dumps(ENTRY),
     }
-    row = splitter("plwordnet", "plwordnet/lexical_entries.jsonl")(cells)
+    row = Lift.of("plwordnet", "plwordnet/lexical_entries.jsonl").split_cells(
+        cells
+    )
     assert "lexicon" not in row
     assert not {"record", "record.tag", "record.attributes.id"} & row.keys()
     assert row["record.children.tag"] == '["Lemma","Sense","Sense"]'
@@ -158,9 +159,9 @@ def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
 
 def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:
     """A definition has no attributes, which is not a relation."""
-    lift = lift_of("plwordnet", "plwordnet/synsets.jsonl")
+    lift = Lift.of("plwordnet", "plwordnet/synsets.jsonl")
     cells = {"lexicon": "plwn", "id": "y-1", "record": json.dumps(SYNSET)}
-    row = splitter("plwordnet", "plwordnet/synsets.jsonl")(cells)
+    row = Lift.of("plwordnet", "plwordnet/synsets.jsonl").split_cells(cells)
     assert "lexicon" not in row
     assert row["record.attributes.ili"] == '"i1"'
     assert row["record.attributes.partOfSpeech"] == '"n"'
@@ -174,7 +175,7 @@ def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:
         "attributes": {"ili": "i1", "partOfSpeech": "n"},
         "children": SYNSET["children"],
     }
-    bare = splitter("plwordnet", "plwordnet/synsets.jsonl")(
+    bare = Lift.of("plwordnet", "plwordnet/synsets.jsonl").split_cells(
         {
             **cells,
             "record": json.dumps(
@@ -196,8 +197,8 @@ def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:
 
 def test_plwordnet_tables_do_not_share_columns() -> None:
     """Each table has only the columns of its own elements."""
-    entries = lift_of("plwordnet", "x/lexical_entries.jsonl")
-    synsets = lift_of("plwordnet", "x/synsets.jsonl")
+    entries = Lift.of("plwordnet", "x/lexical_entries.jsonl")
+    synsets = Lift.of("plwordnet", "x/synsets.jsonl")
     assert entries is not synsets
     assert "record.attributes.ili" not in entries.columns_of(["record"])
     assert "record.children.children.tag" not in synsets.columns_of(["record"])

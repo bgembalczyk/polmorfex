@@ -930,13 +930,13 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
 Zaktualizowane 2026-12-25 do obecnego kodu. Decyzje użytkownika
 2026-12-23.
 
-- [ ] Zamienić funkcję `lift_of` z
+- [x] Zamienić funkcję `lift_of` z
   `src/polmorfex/pipeline/lifted_tables/registry.py` na metodę klasową
   `Lift.of(source, path="")` w `lifted_tables/lift.py`.
-- [ ] Usunąć także funkcję `splitter` z `registry.py`. Byłaby tylko
+- [x] Usunąć także funkcję `splitter` z `registry.py`. Byłaby tylko
   skrótem do `Lift.of(source, path).split_cells`; wpisać to wyrażenie
   w miejscach wywołań.
-- [ ] Usunąć importy obu funkcji i ich wpisy w `__all__`
+- [x] Usunąć importy obu funkcji i ich wpisy w `__all__`
   w `lifted_tables/__init__.py`. Nie zostawiać aliasów.
 - Rejestr ma należeć do klasy, żeby `lift.py` nie importował
   `registry.py`:
@@ -958,6 +958,16 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzje użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `source_modules/test_plwordnet.py`
   i `test_source_words.py`.
+- Wykonanie (2026-12-25): `lift_of` stała się metodą klasową
+  `Lift.of(source, path="")` w `lifted_tables/lift.py`; rejestr
+  przeszedł do klasy jako `registry: ClassVar[SourceRegistry[Lift]]`,
+  a `registry.py` zawiera tylko `LIFTS = Lift.registry` (nazwa i eksport
+  zostają dla modułów źródeł). Funkcja `splitter` usunięta — jej miejsca
+  wywołań wpisane jako `Lift.of(source, path).split_cells`
+  (`source_words/reshape.py`, oba testy). Usunięto importy i wpisy
+  `__all__` obu funkcji; bez aliasów. Zachowany wybór ustawień tabeli
+  po nazwie pliku z powrotem do ustawień źródła. Bramki zielone: ruff,
+  ruff format, mypy --strict, lint-imports, pytest (571 passed).
 
 ### REF-341 — przenieść `kaikki_keys.py` do pakietów źródeł Kaikki
 

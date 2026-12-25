@@ -36,14 +36,14 @@ class Reshape:
 
         def lift(table: dict[str, Any]) -> lifted_tables.Lift:
             """Return the lift definition of the source's table."""
-            return lifted_tables.lift_of(source, table["path"])
+            return lifted_tables.Lift.of(source, table["path"])
 
         return cls(
             lambda table: lift(table).columns_of(table["columns"]),
             lambda table: lift(table).json_columns_of(
                 table["columns"], table["json_columns"]
             ),
-            lambda path: lifted_tables.splitter(source, path),
+            lambda path: lifted_tables.Lift.of(source, path).split_cells,
             lambda table: lift(table).describe(table["columns"]),
             tokens,
         )

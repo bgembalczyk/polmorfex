@@ -60,7 +60,7 @@ from polmorfex.pipeline.lifted_tables.join import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
-from polmorfex.pipeline.lifted_tables.registry import LIFTS, lift_of, splitter
+from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.lifted_tables.spread import (
     check_labelled,
     spread_features,
@@ -87,11 +87,9 @@ __all__ = [
     "join_list",
     "join_object",
     "kept_keys",
-    "lift_of",
     "lifted_columns",
     "original_columns",
     "part",
-    "splitter",
     "spread_features",
     "spread_labelled",
     "spread_object",

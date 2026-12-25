@@ -2,9 +2,11 @@
 
 import json
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from pathlib import PurePath
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from polmorfex.core.io import json_text, unescape
+from polmorfex.core.source_registry import SourceRegistry
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
     ESCAPED_KEY,
@@ -35,6 +37,8 @@ if TYPE_CHECKING:
 class Lift:
     """The dropped columns and the lifted keys of one source."""
 
+    registry: ClassVar[SourceRegistry[Lift]] = SourceRegistry("LIFTS", {})
+
     drop: frozenset[str] = frozenset()
     lists: Keys = field(default_factory=dict)
     objects: Keys = field(default_factory=dict)
@@ -49,6 +53,12 @@ class Lift:
     nullable: frozenset[str] = frozenset()
     # The lifts of the tables of a source, by the name of the table.
     tables: dict[str, Lift] = field(default_factory=dict)
+
+    @classmethod
+    def of(cls, source: str, path: str = "") -> Lift:
+        """Return the lift of the table at ``path`` of ``source``."""
+        lift = cls.registry[source]
+        return lift.tables.get(PurePath(path).stem, lift)
 
     def keys_of(self, name: str) -> tuple[str, ...] | None:
         """Return the keys lifted from the column ``name``, if any."""

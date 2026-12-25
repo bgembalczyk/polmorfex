@@ -7,10 +7,10 @@ import pytest
 
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
+    Lift,
     join_cells,
     lifted_columns,
     original_columns,
-    splitter,
 )
 from polmorfex.pipeline.word_extraction import read_raw_records
 from tests.test_helpers import kaikki_cells
@@ -55,7 +55,7 @@ def test_kaikki_keys_become_columns_of_values() -> None:
     assert "lang" not in columns
     assert "wikipedia" not in columns
     assert columns[:3] == ["forms.form", "forms.source", "forms.tags"]
-    row = splitter("kaikki_enwiktionary")(cells)
+    row = Lift.of("kaikki_enwiktionary").split_cells(cells)
     assert list(row) == columns
     assert json.loads(row["forms.form"]) == ["kota", "kot"]
     assert json.loads(row["forms.source"]) == ["declension", None]
@@ -85,7 +85,7 @@ def test_object_with_an_unknown_key_or_null_is_refused() -> None:
     for forms in ('[{"form":"a","unknown":1}]', '[{"form":null}]'):
         cells = kaikki_cells() | {"forms": forms}
         with pytest.raises(ValueError, match="outside the columns"):
-            splitter("kaikki_enwiktionary")(cells)
+            Lift.of("kaikki_enwiktionary").split_cells(cells)
 
 
 def test_kaikki_keys_stage_00c_does_not_read_are_not_kept() -> None:
