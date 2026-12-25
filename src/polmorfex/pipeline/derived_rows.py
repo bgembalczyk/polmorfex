@@ -238,7 +238,7 @@ class RowFolder:
             )
         return self._families[tag]
 
-    def _count_exception(self, tag: str, base: Row) -> None:
+    def _count_exception(self, tag: str, base: Mapping[str, str]) -> None:
         """Count a derived row the source lacks, if that is allowed."""
         family = self._family_of(tag)
         if family is None:

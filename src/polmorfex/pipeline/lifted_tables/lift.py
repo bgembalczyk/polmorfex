@@ -152,7 +152,7 @@ class Lift:
         }
         return {key: value for key, value in found.items() if value}
 
-    def split_cells(self, cells: Row) -> Row:
+    def split_cells(self, cells: Mapping[str, str]) -> Row:
         """Return the cells of a Stage 00a row as the columns of 00b."""
         row: Row = {}
         for name, cell in cells.items():
@@ -160,7 +160,7 @@ class Lift:
                 self.spread(name, cell, row)
         return row
 
-    def spread_list(self, name: str, cell: str, row: Row) -> None:
+    def spread_list(self, name: str, cell: str, row: dict[str, str]) -> None:
         """Spread the objects of a list column over its key columns."""
         keys = self.lists[name]
         if not cell:
@@ -177,7 +177,7 @@ class Lift:
         self,
         name: str,
         cell: str,
-        row: Row,
+        row: dict[str, str],
         *,
         nested: bool = False,
     ) -> None:

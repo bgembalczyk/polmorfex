@@ -307,7 +307,7 @@ from polmorfex.pipeline.unisegments_cleanup import (
 
 if TYPE_CHECKING:
     import re
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
     from contextlib import ExitStack
     from pathlib import Path
 
@@ -1220,7 +1220,7 @@ class TableWriters:
                 (in_sample(words), sample_key(words, kept.key)),
             )
 
-    def _is_duplicate_row(self, part: str, row: Row) -> bool:
+    def _is_duplicate_row(self, part: str, row: Mapping[str, str]) -> bool:
         """Return whether an identical row was seen for ``part``.
 
         Only 128-bit digests are kept, as the rows of a dictionary of
@@ -1491,7 +1491,7 @@ class TableWriters:
         return "record_row" if part == PARADIGM_PART else "inflected_row"
 
     def _count_placeholders(
-        self, active_part: str, row: Row, part_cols: list[str]
+        self, active_part: str, row: Mapping[str, str], part_cols: list[str]
     ) -> None:
         """Count exact placeholder cells replaced in ``active_part``."""
         spec = self.text_cleanup

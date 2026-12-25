@@ -3,8 +3,8 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Mapping
 
     from polmorfex.pipeline.lifted_tables.row import Row
 
-type Splitter = Callable[[Row], Row]
+type Splitter = Callable[[Mapping[str, str]], Row]

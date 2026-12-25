@@ -39,6 +39,8 @@ from polmorfex.source_modules.ccpl.table.named_tuples import (
 from polmorfex.source_modules.ccpl.table.scan import Scan
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from polmorfex.pipeline.lifted_tables.row import Row
 
 
@@ -309,7 +311,7 @@ def fill(row: Row, found: list[Found]) -> Row:
     )
 
 
-def split_record(cells: Row) -> Row:
+def split_record(cells: Mapping[str, str]) -> Row:
     """Spread the record of one Stage 00a CCPL row over the columns.
 
     ``ns`` lists, for each ``ns`` element, the number (from 0) of the

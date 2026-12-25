@@ -49,14 +49,16 @@ def lifted_columns(summary: Mapping[str, Any]) -> dict[str, Sequence[str]]:
 
 
 def join_cells(
-    cells: Row, names: Sequence[str], summary: Mapping[str, Any]
+    cells: Mapping[str, str],
+    names: Sequence[str],
+    summary: Mapping[str, Any],
 ) -> Row:
     """Rebuild the lifted columns ``names`` from their key columns."""
     return {name: join_column(cells, name, summary) for name in names}
 
 
 def join_column(
-    cells: Row,
+    cells: Mapping[str, str],
     name: str,
     summary: Mapping[str, Any],
     *,
@@ -96,7 +98,9 @@ def join_column(
     return escape(text) if name in summary.get(ESCAPED_KEY, ()) else text
 
 
-def join_labelled(cells: Row, name: str, labels: Sequence[str]) -> str:
+def join_labelled(
+    cells: Mapping[str, str], name: str, labels: Sequence[str]
+) -> str:
     """Rebuild the labeled objects, in the order of the labels."""
     items = []
     for label in labels:
@@ -112,7 +116,7 @@ def join_labelled(cells: Row, name: str, labels: Sequence[str]) -> str:
 
 
 def join_features(
-    cells: Row,
+    cells: Mapping[str, str],
     name: str,
     keys: Sequence[str],
     *,
@@ -156,7 +160,7 @@ def build(values: Mapping[str, Any], depth: int, *, nullable: bool) -> object:
 
 
 def join_list(
-    cells: Row,
+    cells: Mapping[str, str],
     name: str,
     keys: Sequence[str],
     *,
@@ -173,7 +177,9 @@ def join_list(
     return "" if objects is None else json_text(objects)
 
 
-def join_object(cells: Row, name: str, keys: Sequence[str]) -> str:
+def join_object(
+    cells: Mapping[str, str], name: str, keys: Sequence[str]
+) -> str:
     """Rebuild an object from the columns of its keys."""
     return json_text(
         {
