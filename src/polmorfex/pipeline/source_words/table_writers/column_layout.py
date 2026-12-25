@@ -159,12 +159,6 @@ class ColumnLayout:
             part, HEAD_NAME_COLUMN, "head_templates.args.1", "pos"
         )
 
-    def derives_forms(self, part: str) -> bool:
-        """Return whether repeated ``forms.form`` are left out."""
-        return self.is_records(
-            part, "forms.form", "forms.tags", "head_templates.args.1", "word"
-        )
-
     def moves_etymology(self, part: str) -> bool:
         """Return whether templates are stored in their own table."""
         return self.clean_etymology and self.is_records(

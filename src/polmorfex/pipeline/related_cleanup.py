@@ -9,6 +9,7 @@ from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceSet,
 )
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.pl_cleanup import PlDeferred
 from polmorfex.pipeline.sense_coverage import decode_sense
@@ -39,11 +40,7 @@ RELATED_PHRASES_COLUMNS: tuple[str, ...] = (
     "word",
     "sense_index",
 )
-RELATED_REPEATS_COLUMNS: tuple[str, ...] = ("record_row", "source_row")
 RELATION_LABELS = ("forma żeńska", "forma męska")
-# The reader keeps the lists of one headword; this bounds how far
-# back a repeated list may point.
-MAX_REPEAT_DISTANCE = 5
 RELATED_TAGS_SCHEMA_COLUMNS: tuple[str, ...] = ("schema_id", "tags")
 RELATED_TAGS_SCHEMA_JSON_COLUMNS: tuple[str, ...] = ("tags",)
 RELATED_EQUAL_SENSE_MARKER = "="
@@ -453,12 +450,14 @@ def split_relation(word: str) -> tuple[str, str]:
 
 
 def _iter_groups(
-    path: Path, columns: tuple[str, ...]
+    path: Path,
+    columns: tuple[str, ...],
+    dropped: Mapping[str, str] | None,
 ) -> Iterator[tuple[int, list[tuple[str, ...]]]]:
     """Stream the rows of ``path`` grouped by ``record_row``."""
     current_row: int | None = None
     items: list[tuple[str, ...]] = []
-    for batch in read_tsv_batches_arrow(path, list(columns)):
+    for batch in read_tsv_batches_arrow(path, list(columns), dropped):
         cells = [str_column(batch, name) for name in columns]
         for r_s, *values in zip(*cells, strict=True):
             r_num = int(r_s)
@@ -513,9 +512,8 @@ class RelatedMerger:
         self._tags: dict[str, object] = {}
         self._marker = RELATED_EQUAL_SENSE_MARKER
         self._headword = ""
-        self._lists: dict[int, list[tuple[object, object, object]]] = {}
         empty: Iterator[tuple[int, list[tuple[str, ...]]]] = iter(())
-        self._related = self._phrases = self._repeats = _GroupStream(empty)
+        self._related = self._phrases = _GroupStream(empty)
         if meta is None:
             return
         self._marker = str(
@@ -537,14 +535,12 @@ class RelatedMerger:
             path = resolve_dictionary_path(
                 table_path, table_rel, str(entry["path"])
             )
-            return _GroupStream(_iter_groups(path, columns))
+            dropped = entry.get(DROPPED_COLUMNS_KEY)
+            return _GroupStream(_iter_groups(path, columns, dropped))
 
         self._related = stream(meta, RELATED_COLUMNS)
         self._phrases = stream(
             meta.get("phrases_file"), RELATED_PHRASES_COLUMNS
-        )
-        self._repeats = stream(
-            meta.get("repeats_file"), RELATED_REPEATS_COLUMNS
         )
 
     @staticmethod
@@ -559,17 +555,12 @@ class RelatedMerger:
         headword = cells.get("word", "")
         if headword != self._headword:
             self._headword = headword
-            self._lists.clear()
         row_si = self._row_sense_index(cells)
         items: list[tuple[object, object, object]] = [
             (json.loads(word), sense or row_si, None)
             for word, sense in self._phrases.take(row_num)
         ]
-        if repeat := self._repeats.take(row_num):
-            items += self._lists[int(repeat[0][0])]
-        else:
-            self._lists[row_num] = self._related_items(row_num, row_si)
-            items += self._lists[row_num]
+        items += self._related_items(row_num, row_si)
         if not items:
             cells.update(dict.fromkeys(RELATED_SOURCE_COLUMNS, ""))
             return

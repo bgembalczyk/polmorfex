@@ -15,6 +15,7 @@ from polmorfex.core.io import (
 from polmorfex.core.source_registry import (
     SourceSet,
 )
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.etymology_cleanup import LINK_WITHOUT_LANGUAGE_REASON
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.pl_compaction import split_gloss_label
@@ -531,12 +532,14 @@ def _iter_pl_etymology_texts(path: Path) -> Iterator[tuple[int, str]]:
 
 
 def _iter_pl_etymology_links(
-    path: Path,
+    path: Path, dropped: Mapping[str, str] | None
 ) -> Iterator[tuple[int, list[list[str]]]]:
     """Stream ``(record_row, [[display, target], ...])`` entries."""
     current_row: int | None = None
     items: list[list[str]] = []
-    for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_LINK_COLUMNS)):
+    for batch in read_tsv_batches_arrow(
+        path, list(PL_ETYMOLOGY_LINK_COLUMNS), dropped
+    ):
         columns = [
             str_column(batch, name) for name in PL_ETYMOLOGY_LINK_COLUMNS
         ]
@@ -581,7 +584,9 @@ class PlEtymologyMerger:
             link_path = resolve_dictionary_path(
                 table_path, table_rel, str(link_meta["path"])
             )
-            self._link_stream = _iter_pl_etymology_links(link_path)
+            self._link_stream = _iter_pl_etymology_links(
+                link_path, link_meta.get(DROPPED_COLUMNS_KEY)
+            )
             self._link_head = next(self._link_stream, None)
 
     def merge_texts_into(self, row_num: int, cells: dict[str, str]) -> None:

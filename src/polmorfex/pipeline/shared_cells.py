@@ -16,6 +16,7 @@ from polmorfex.core.io import (
     str_column,
 )
 from polmorfex.core.source_registry import SourceRegistry
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 
 if TYPE_CHECKING:
@@ -85,7 +86,9 @@ class SharedCellsReader:
         """Load the shared table, if the table has one."""
         self._path = table_path
         self._stored = read_tsv_header(table_path)
-        self.header = unfold_names(self._stored, summary)
+        dropped = summary.get(DROPPED_COLUMNS_KEY, {})
+        self._dropped = tuple(dropped.values())
+        self.header = [*unfold_names(self._stored, summary), *dropped]
         self._key = ""
         self._lookup: list[dict[str, str]] = []
         meta = summary.get(SHARED_CELLS_KEY)
@@ -118,4 +121,5 @@ class SharedCellsReader:
                     )
                 else:
                     columns.append(cells)
-            yield from zip(*columns, strict=True)
+            for stored in zip(*columns, strict=True):
+                yield (*stored, *self._dropped)

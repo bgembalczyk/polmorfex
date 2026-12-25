@@ -90,28 +90,8 @@ DICTIONARY_COLUMNS.register(
             dedup_slot_tags=True,
         ),
         DictionaryColumnSpec(
-            column="forms.recipe",
-            table_name="forms_recipes",
-            key_column="recipe_id",
-            value_column="recipe",
-        ),
-        DictionaryColumnSpec(
-            column="gloss_label",
-            table_name="gloss_labels",
-            key_column="label_id",
-            value_column="label",
-        ),
-        DictionaryColumnSpec(
             column="tags",
             table_name="tags_schemas",
-        ),
-        DictionaryColumnSpec(
-            column="senses.tags",
-            table_name="senses_tags_schemas",
-        ),
-        DictionaryColumnSpec(
-            column="senses.topics",
-            table_name="senses_topics_schemas",
         ),
     ),
 )

@@ -33,7 +33,6 @@ from polmorfex.pipeline.inflected_cleanup import (
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ETYMOLOGY_TEXT_COLUMN,
-    wrong_surname_forms,
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
@@ -98,17 +97,12 @@ FORM_DEFERRAL_RULES.register(
     FormDeferralRule(
         table_name="forms",
         defer_tag="error-unrecognized-form",
-        broken_forms=wrong_surname_forms,
     ),
 )
 
 DICTIONARY_COLUMNS.register(
     "kaikki_enwiktionary",
     (
-        DictionaryColumnSpec(
-            column="forms.tags",
-            table_name="forms_tags_schemas",
-        ),
         DictionaryColumnSpec(
             column="senses.tags",
             table_name="records_tags_schemas",

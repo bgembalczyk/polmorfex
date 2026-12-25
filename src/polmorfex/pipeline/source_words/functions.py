@@ -496,8 +496,6 @@ def export_table(
         related_writers={},
         related_rows_count={},
         related_phrases_writers={},
-        related_repeats_writers={},
-        related_lists={},
         related_poorer={},
         related_tags_writers={},
         related_tags_ids={},

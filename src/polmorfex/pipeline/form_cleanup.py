@@ -15,11 +15,12 @@ from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceRegistry,
 )
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.sense_coverage import covers, decode_sense
 from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator, Mapping, Sequence
+    from collections.abc import Iterator, Mapping, Sequence
 
 DEFERRED_FORMS_KEY = "deferred_forms_file"
 DICTIONARY_COLUMNS_KEY = "dictionary_columns"
@@ -83,10 +84,6 @@ class FormDeferralRule:
         "forms.tags",
     )
     header_tags: frozenset[str] = TABLE_HEADER_TAGS
-    # ``{index: reason}`` of the wrong forms which carry no tag.
-    broken_forms: Callable[[Mapping[str, str]], Mapping[int, str]] | None = (
-        None
-    )
 
 
 FORM_DEFERRAL_RULES: SourceRegistry[FormDeferralRule] = SourceRegistry(
@@ -720,8 +717,7 @@ def split_deferred_forms(
     if loaded is None:
         return dict(row), ()
     forms, sources, tags_list = loaded
-    broken = rule.broken_forms(row) if rule.broken_forms else {}
-    if not broken and not any(
+    if not any(
         isinstance(tags, list) and rule.defer_tag in tags for tags in tags_list
     ):
         return dict(row), ()
@@ -745,11 +741,7 @@ def split_deferred_forms(
             )
             kept_set.add(idx)
             continue
-        reason = (
-            ERROR_FORM_REASON
-            if rule.defer_tag in item_tags
-            else broken.get(idx, "")
-        )
+        reason = ERROR_FORM_REASON if rule.defer_tag in item_tags else ""
         if reason:
             section.deferred_forms += 1
             deferred.append(
@@ -981,10 +973,11 @@ def derived_forms_source_summary(
 
 
 def _iter_forms_source_exceptions(
-    path: Path, source_col: str
+    path: Path, source_col: str, dropped: Mapping[str, str] | None
 ) -> Iterator[tuple[int, str]]:
     """Stream ``(record_row, forms.source)`` exception pairs."""
-    for batch in read_tsv_batches_arrow(path, ["record_row", source_col]):
+    columns = ["record_row", source_col]
+    for batch in read_tsv_batches_arrow(path, columns, dropped):
         rows = str_column(batch, "record_row")
         vals = str_column(batch, source_col)
         for row_s, val_s in zip(rows, vals, strict=True):
@@ -1049,7 +1042,9 @@ class FormsSourceRestorer(_ExceptionStreamRestorer):
                 table_path, str(summary["path"]), str(exc_meta["path"])
             )
             stream = _iter_forms_source_exceptions(
-                exc_path, self._rule.source_column
+                exc_path,
+                self._rule.source_column,
+                exc_meta.get(DROPPED_COLUMNS_KEY),
             )
             self._stream = stream
             self._head = next(stream, None)
@@ -1185,7 +1180,9 @@ class FormsSenseIndexRestorer(_ExceptionStreamRestorer):
                 table_path, str(summary["path"]), str(exc_meta["path"])
             )
             stream = _iter_forms_source_exceptions(
-                exc_path, self._rule.target_column
+                exc_path,
+                self._rule.target_column,
+                exc_meta.get(DROPPED_COLUMNS_KEY),
             )
             self._stream = stream
             self._head = next(stream, None)

@@ -1,7 +1,8 @@
 """Tests of the Stage 00b cleanup of ``kaikki_enwiktionary``."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from contextlib import ExitStack
+from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
@@ -11,10 +12,6 @@ from polmorfex.pipeline.etymology_cleanup import (
     EtymologyLinkMerger,
     EtymologyNode,
     extract_etymology_links,
-)
-from polmorfex.pipeline.form_cleanup import (
-    FORM_DEFERRAL_RULES,
-    split_deferred_forms,
 )
 from polmorfex.pipeline.kaikki_deferral import (
     alternative_reason,
@@ -31,6 +28,10 @@ from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
+)
+from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
+from polmorfex.pipeline.source_words.table_writers.table_files import (
+    TableFiles,
 )
 from polmorfex.pipeline.word_extraction import RawSource
 from tests.test_helpers import (
@@ -200,31 +201,6 @@ def test_link_without_language_round_trip(tmp_path: Path) -> None:
         "records"
     )
     assert json.loads(record.cells["etymology_links"]) == links[1:]
-
-
-@pytest.mark.parametrize(
-    ("word", "category", "forms", "wrong"),
-    [
-        ("Dynia", "Polish surnames", ["Dynii", "Dynij", "Dyni"], 2),
-        ("awania", "Polish nouns", ["awanii", "awanij", "awanio"], 0),
-        ("Hołownia", "Polish surnames", ["Hołowni", "Hołowń", "Hołownio"], 0),
-    ],
-)
-def test_wrong_surname_forms(
-    word: str, category: str, forms: list[str], wrong: int
-) -> None:
-    """Only a surname with an archaic form loses ``-nii`` forms."""
-    row = {
-        "word": json.dumps(word, ensure_ascii=False),
-        "senses.categories.name": json.dumps([category]),
-        "forms.form": json.dumps(forms, ensure_ascii=False),
-        "forms.source": json.dumps([None] * len(forms)),
-        "forms.tags": json.dumps([["genitive"], ["archaic"], ["vocative"]]),
-    }
-    active, deferred = split_deferred_forms(row, FORM_DEFERRAL_RULES[_SOURCE])
-    assert [item.form for item in deferred] == forms[:wrong]
-    assert {item.reason for item in deferred} <= {"wrong_surname_declension"}
-    assert json.loads(active["forms.form"]) == forms[wrong:]
 
 
 def _paradigm_row(word: str, *extra: list[str]) -> dict[str, str]:
@@ -535,7 +511,7 @@ def _declined(arg1: str, gender: list[str], word: str = "") -> dict[str, Any]:
 
 @pytest.mark.usefixtures("unlisted")
 def test_derived_values_round_trip(tmp_path: Path) -> None:
-    """Repeated forms and template names are left out and restored."""
+    """Template names are left out and restored."""
     records = [
         _declined("f", ["feminine"]),
         _declined("m-in", ["inanimate", "masculine"]),
@@ -568,10 +544,10 @@ def test_derived_values_round_trip(tmp_path: Path) -> None:
     header = stored[0].split("\t")
     assert "head_templates.name" not in header
     first = dict(zip(header, stored[1].split("\t"), strict=True))
-    kept = ["kry", "krze", "kra", "kry", "kier"]
-    assert json.loads(first["forms.form"]) == kept
+    assert json.loads(first["forms.form"]) == [
+        form["form"] for form in records[0]["forms"]
+    ]
     for name, rows in (
-        ("records_form_exceptions", ["record_row", "5"]),
         (
             "records_head_name_exceptions",
             ["record_row\thead_templates.name", '5\t"pl-prop"'],
@@ -935,3 +911,58 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     assert not cells["osa"].get("etymology_templates")
     forms = [r.cells.get("forms", "") for r in raw.records("inflected_forms")]
     assert [bool(cell) for cell in forms] == [True, False, False]
+
+
+def test_dropped_columns_are_restored(
+    tmp_path: Path, request: pytest.FixtureRequest
+) -> None:
+    """The left out columns come back; another cell stops the writer."""
+    records = [
+        _form_record("kota", "Hash0001", "kot", ["alternative"]),
+        _listed(
+            "wół",
+            "Hash0004",
+            etymology_templates=[
+                {
+                    "name": "ety",
+                    "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*a"},
+                },
+                {"name": "dbt", "args": {"1": "pl", "2": "wol"}},
+                # Deferred; its third argument makes the column.
+                {"name": "af", "args": {"1": "pl", "2": "a", "3": "b"}},
+            ],
+            etymology_links=[["volley", "volley#English"]],
+            etymology_text="From English volley.",
+        ),
+    ]
+
+    def read(directory: Path) -> tuple[Path, list[dict[str, str]]]:
+        out, tables = _export_listed(directory, records)
+        raw = RawSource(out, _SOURCE, tables)
+        return out, [
+            dict(record.cells)
+            for table in ("records", "inflected_forms")
+            for record in raw.records(table)
+        ]
+
+    out, shortened = read(tmp_path / "listed")
+    header = (out / _SOURCE / "records.tsv").read_text("utf-8")
+    assert "forms.form" not in header.splitlines()[0].split("\t")
+    request.getfixturevalue("unlisted")
+    full = read(tmp_path / "full")[1]
+    # The deferred template is the only difference.
+    full[0]["etymology_templates"] = shortened[0]["etymology_templates"]
+    assert full == shortened
+    with ExitStack() as stack:
+        writer = TableTsvWriter.open(
+            stack, tmp_path / "t.tsv", ["a", "b"], {"a": "x"}
+        )
+        with pytest.raises(ValueError, match="leaves out 'a'"):
+            writer.write_public(("y", "b"), None, sampled=False)
+        files = TableFiles(
+            tmp_path, _SOURCE, public=True, layout=cast("Any", None)
+        )
+        files.write_row(writer, ("x", "b"), (True, "b"))
+    # The sample row keeps its source after the column leaves.
+    sample = (tmp_path / "sample_t.tsv").read_text("utf-8")
+    assert sample.splitlines() == ["b\tsources", f"b\t{_SOURCE}"]

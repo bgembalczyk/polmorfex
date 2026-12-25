@@ -132,25 +132,6 @@ def encode_forms(headword: str, forms: list[str]) -> tuple[list[str], Recipe]:
     return literal, recipe if len(literal) < len(forms) else []
 
 
-def decode_forms(
-    headword: str, literal: list[str], recipe: Recipe
-) -> list[str]:
-    """Rebuild the full list of forms."""
-    stored = iter(literal)
-    full = [next(stored) if item is None else "" for item in recipe]
-    for index, item in enumerate(recipe):
-        if item is None:
-            continue
-        before, after, base = item
-        number = cast("int", base)
-        full[index] = compose(
-            str(before),
-            full[number - 1] if number else headword,
-            str(after),
-        )
-    return full
-
-
 def encode_endings(headword: str, forms: list[str]) -> list[object]:
     """Return the pattern of ``forms`` as endings of the headword."""
     columns = zip(headword, *forms, strict=False)
@@ -199,10 +180,11 @@ def compact_pl_cells(row: dict[str, str]) -> None:
 
 
 def restore_pl_cells(cells: dict[str, str]) -> None:
-    """Rebuild the cells that ``compact_pl_cells`` shortened."""
-    if label := cells.get(GLOSS_LABEL_COLUMN, ""):
-        rest = json.loads(cells["senses.glosses"])
-        cells["senses.glosses"] = json_text(f"{json.loads(label)} {rest}")
+    """Rebuild the forms that ``compact_pl_cells`` stored as endings.
+
+    Rows with a label or a recipe are deferred, so there is nothing
+    else to rebuild.
+    """
     # Only the Kaikki PL rows have the recipe column.
     if FORMS_RECIPE_COLUMN not in cells or not cells.get("forms.form", ""):
         return
@@ -211,6 +193,4 @@ def restore_pl_cells(cells: dict[str, str]) -> None:
     # A list of forms starts with text, a pattern with a number.
     if forms and isinstance(forms[0], int):
         forms = decode_endings(headword, forms)
-    if recipe := cells.get(FORMS_RECIPE_COLUMN, ""):
-        forms = decode_forms(headword, forms, json.loads(recipe))
     cells["forms.form"] = json_text(forms)

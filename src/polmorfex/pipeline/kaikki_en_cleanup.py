@@ -11,6 +11,7 @@ import re
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.etymology_cleanup import ETYMON_TEMPLATES
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 
@@ -34,7 +35,6 @@ INCONSISTENT_DEGREE_REASON = "inconsistent_degree"
 CENSORED_SPELLING_REASON = "censored_spelling"
 EMPTY_GLOSS_REASON = "empty_gloss"
 CONTRADICTORY_GENDER_REASON = "contradictory_gender"
-WRONG_SURNAME_DECLENSION_REASON = "wrong_surname_declension"
 ETYMOLOGY_TREE_LINK_REASON = "etymology_tree_link"
 COMPARISON_LINK_REASON = "comparison_link"
 GLOSSARY_LINK_REASON = "glossary_link"
@@ -64,26 +64,9 @@ _POS_HEAD_NAMES = {
     "noun": "pl-noun",
     "verb": "pl-verb",
 }
-FORM_VALUES_KEY = "derived_form_values"
-FORM_EXCEPTIONS_TABLE = "records_form_exceptions"
-FORM_EXCEPTIONS_COLUMNS = ("record_row",)
 # ``(tags, args.1, source tags)`` of a form which repeats another
 # value: no ``args.1`` means any, no source tags means the word. The
 # tags are sorted and no source is itself derived.
-_DERIVED_FORMS: tuple[
-    tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]], ...
-] = (
-    (("nominative", "singular"), (), ()),
-    (("plural", "vocative"), (), ("nominative", "plural")),
-    (("locative", "singular"), ("f",), ("dative", "singular")),
-    (("accusative", "plural"), ("f", "m-in", "n"), ("nominative", "plural")),
-    (("accusative", "singular"), ("m-in", "n"), ()),
-    (("accusative", "plural"), ("m-pr",), ("genitive", "plural")),
-)
-_SURNAME_CATEGORY = "Polish surnames"
-_SURNAME_ENDING = "nia"
-# Endings of a feminine surname declined like a foreign word.
-_FOREIGN_ENDINGS = ("nii", "nij")
 # ``senses.tags`` which a ``head_templates.args.1`` value implies.
 HEAD_ARG1_TAGS: dict[str, frozenset[str]] = {
     "f": frozenset({"feminine"}),
@@ -251,26 +234,6 @@ def kaikki_en_deferral_hit(
     return next(_checks(row, nodes), ("", ()))
 
 
-def wrong_surname_forms(row: Mapping[str, str]) -> dict[int, str]:
-    """Return ``{index: reason}`` of the wrong forms of a surname.
-
-    A feminine surname ending in ``nia`` with an archaic form is
-    declined like a Polish noun, so ``-nii`` and ``-nij`` are wrong.
-    """
-    tags = _value(row, "forms.tags") or []
-    if not (
-        (_value(row, "word") or "").endswith(_SURNAME_ENDING)
-        and _SURNAME_CATEGORY in (_value(row, "senses.categories.name") or [])
-        and any("archaic" in (item or ()) for item in tags)
-    ):
-        return {}
-    return {
-        index: WRONG_SURNAME_DECLENSION_REASON
-        for index, form in enumerate(_value(row, "forms.form") or [])
-        if str(form).endswith(_FOREIGN_ENDINGS)
-    }
-
-
 def _description(word: str, text: str) -> str:
     """Return ``text`` without its etymology tree."""
     if not text.startswith(_TREE_HEADING):
@@ -351,87 +314,6 @@ def predict_head_name(row: Mapping[str, str], rule: Mapping[str, Any]) -> str:
     else:
         name = rule["pos_names"].get(_value(row, rule["pos_column"]), "")
     return json_text(name) if name else ""
-
-
-def form_values_summary() -> dict[str, Any]:
-    """Return the rules restoring the left out ``forms.form``."""
-    return {
-        "column": "forms.form",
-        "tags_column": "forms.tags",
-        "arg_column": "head_templates.args.1",
-        "word_column": "word",
-        "rules": [
-            {
-                "tags": list(tags),
-                "args_1": list(args),
-                "source_tags": list(source),
-            }
-            for tags, args, source in _DERIVED_FORMS
-        ],
-    }
-
-
-def _form_rules(
-    row: Mapping[str, str], rule: Mapping[str, Any]
-) -> list[tuple[list[str], Mapping[str, Any] | None]]:
-    """Return ``(sorted tags, rule of the form or None)`` per form."""
-    arg1 = _value(row, rule["arg_column"]) or ""
-    rules = [
-        item
-        for item in rule["rules"]
-        if not item["args_1"] or arg1 in item["args_1"]
-    ]
-    return [
-        (tags, next((r for r in rules if r["tags"] == tags), None))
-        for tags in (
-            sorted(item or ())
-            for item in _value(row, rule["tags_column"]) or []
-        )
-    ]
-
-
-def fill_form_values(
-    row: Mapping[str, str], stored: Sequence[Any], rule: Mapping[str, Any]
-) -> list[Any]:
-    """Return all forms of ``row``, given the ``stored`` ones."""
-    found = _form_rules(row, rule)
-    kept = iter(stored)
-    forms = [None if item else next(kept) for _, item in found]
-    word = _value(row, rule["word_column"])
-    for index, (_, item) in enumerate(found):
-        if item is None:
-            continue
-        source = item["source_tags"]
-        forms[index] = (
-            next(
-                (forms[i] for i, (t, _) in enumerate(found) if t == source),
-                None,
-            )
-            if source
-            else word
-        )
-    return forms
-
-
-def omit_form_values(
-    row: Mapping[str, str], rule: Mapping[str, Any]
-) -> str | None:
-    """Return ``forms.form`` without what the rules restore.
-
-    ``None`` if they would not restore every form of the record.
-    """
-    cell = row.get(rule["column"], "")
-    forms = _value(row, rule["column"])
-    if not forms:
-        return cell
-    stored = [
-        form
-        for form, (_, item) in zip(forms, _form_rules(row, rule), strict=True)
-        if item is None
-    ]
-    if fill_form_values(row, stored, rule) != forms:
-        return None
-    return json_text(stored)
 
 
 def _paradigm_pos(tags: Sequence[str]) -> str:
@@ -587,7 +469,8 @@ def _rows_by_position(
         table_path, str(summary["path"]), str(meta["path"])
     )
     columns = list(meta["columns"])
-    for batch in read_tsv_batches_arrow(path, columns):
+    constants = meta.get(DROPPED_COLUMNS_KEY)
+    for batch in read_tsv_batches_arrow(path, columns, constants):
         for key, *cells in zip(
             *(str_column(batch, column) for column in columns), strict=True
         ):
@@ -615,9 +498,7 @@ class KaikkiEnFormRestorer:
         self._alternatives: dict[int, list[tuple[Any, Any]]] = {}
         self._inflection_exceptions: dict[int, str] = {}
         self._head_name = summary.get(HEAD_NAME_KEY)
-        self._form_values = summary.get(FORM_VALUES_KEY)
         self._head_names: dict[int, str] = {}
-        self._whole_forms: set[int] = set()
         self._templates: dict[int, dict[int, list[str]]] = {}
         meta = summary.get(ALTERNATIVES_KEY)
         self._forms = self._paradigm is not None or meta is not None
@@ -634,10 +515,6 @@ class KaikkiEnFormRestorer:
         if exc := (self._head_name or {}).get("exceptions_file"):
             for row, (cell,) in _rows_by_position(table_path, summary, exc):
                 self._head_names[row] = cell
-        if exc := (self._form_values or {}).get("exceptions_file"):
-            self._whole_forms.update(
-                row for row, _ in _rows_by_position(table_path, summary, exc)
-            )
         if (moved := self._etymology) and moved.get("path"):
             for row, (index, *cells) in _rows_by_position(
                 table_path, summary, moved
@@ -657,7 +534,6 @@ class KaikkiEnFormRestorer:
                 self._head_tags,
                 self._inflection,
                 self._head_name,
-                self._form_values,
             )
         )
 
@@ -673,15 +549,6 @@ class KaikkiEnFormRestorer:
         if rule := self._head_name:
             cells[rule["column"]] = self._head_names.get(
                 position, predict_head_name(cells, rule)
-            )
-        if (
-            (rule := self._form_values)
-            and position not in self._whole_forms
-            and _value(cells, rule["tags_column"])
-        ):
-            stored = _value(cells, rule["column"]) or []
-            cells[rule["column"]] = json_text(
-                fill_form_values(cells, stored, rule)
             )
         if self._head_tags is not None:
             arg1 = _value(cells, "head_templates.args.1") or ""

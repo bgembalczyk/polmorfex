@@ -134,8 +134,26 @@ def arrow_tsv_options(
 def read_tsv_batches_arrow(
     tsv_path: Path,
     names: Sequence[str],
+    constants: Mapping[str, str] | None = None,
 ) -> Iterator[pa.RecordBatch]:
-    """Stream selected TSV columns as Arrow ``RecordBatch``es."""
+    """Stream selected TSV columns as Arrow ``RecordBatch``es.
+
+    A column of ``constants`` is not in the file; each of its cells is
+    the value given there.
+    """
+    fill = {
+        name: cell for name, cell in (constants or {}).items() if name in names
+    }
+    if fill:
+        stored = [name for name in names if name not in fill]
+        for batch in read_tsv_batches_arrow(tsv_path, stored):
+            full = batch
+            for name, cell in fill.items():
+                full = full.append_column(
+                    name, pa.array([cell] * batch.num_rows, pa.string())
+                )
+            yield full
+        return
     options = arrow_tsv_options(tsv_path, names)
     read_opts = pacsv.ReadOptions(
         use_threads=False,

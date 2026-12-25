@@ -18,6 +18,9 @@ STAGES: tuple[str, ...] = (
 # Stage 00b: the source tables are exported as TSV files
 # with this suffix.
 TSV_SUFFIX = ".tsv"
+# Table summary key: the columns which the file leaves out, and the cell
+# which each of them holds in every row.
+DROPPED_COLUMNS_KEY = "dropped_columns"
 
 # Stage 00b token rows: key of the token summary within a record,
 # column with the position of the record, and column with the

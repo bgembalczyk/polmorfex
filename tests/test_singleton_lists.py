@@ -990,6 +990,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     )
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     """Defer sparse, missing-required and non-constant PL rows."""
     sources = tmp_path / "sources"
@@ -1894,6 +1895,7 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     """Unwrap single-sense Kaikki EN rows and defer multi-sense rows."""
     sources = tmp_path / "sources"
@@ -2502,130 +2504,6 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     ] == records[0]["forms"]
 
 
-@pytest.mark.usefixtures("unlisted")
-def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
-    tmp_path: Path,
-) -> None:
-    """Replace repeated ``forms.tags`` with schema IDs and restore."""
-    sources = tmp_path / "sources"
-    write_manifest(sources, "kaikki_enwiktionary")
-    sense_kot = {
-        "glosses": ["word"],
-        "tags": ["masculine", "animal-not-person"],
-        "id": "en-kot-pl-noun-AbCdEf16",
-        "categories": [{"name": "Polish nouns"}],
-    }
-    sense_pies = {
-        "glosses": ["word"],
-        "tags": ["masculine", "animal-not-person"],
-        "id": "en-pies-pl-noun-AbCdEf16",
-        "categories": [{"name": "Polish nouns"}],
-    }
-    sense_live = {
-        "glosses": ["word"],
-        "tags": ["masculine", "not-comparable"],
-        "id": "en-live-pl-adv-AbCdEf16",
-        "categories": [{"name": "Polish nouns"}],
-    }
-    records: list[dict[str, Any]] = [
-        {
-            "word": "kot",
-            "pos": "noun",
-            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
-            "forms": [
-                {"form": "kota", "source": "declension", "tags": ["genitive"]},
-                {"form": "koty", "source": "declension", "tags": ["plural"]},
-            ],
-            "senses": [sense_kot],
-            "dataset": "kaikki_enwiktionary",
-        },
-        {
-            "word": "pies",
-            "pos": "noun",
-            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
-            "forms": [
-                {"form": "psa", "source": "declension", "tags": ["genitive"]},
-                {"form": "psy", "source": "declension", "tags": ["plural"]},
-            ],
-            "senses": [sense_pies],
-            "dataset": "kaikki_enwiktionary",
-        },
-        {
-            "word": "live",
-            "pos": "adv",
-            "head_templates": [{"name": "pl-adv", "args": {"1": "-"}}],
-            "forms": [
-                {"form": "lajw", "tags": ["alternative"]},
-            ],
-            "senses": [sense_live],
-            "dataset": "kaikki_enwiktionary",
-        },
-    ]
-    write_raw_jsonl(
-        tmp_path / "raw",
-        "kaikki_enwiktionary",
-        "en.jsonl.gz",
-        records,
-        json_columns=["word", "pos", "head_templates", "forms", "senses"],
-    )
-    out = tmp_path / "00b"
-    SourceWords.export(
-        SourceWordsOptions(
-            raw_dir=tmp_path / "raw",
-            sources_dir=sources,
-            output_dir=out,
-            sources=("kaikki_enwiktionary",),
-        )
-    )
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
-    dict_meta = table[DICTIONARY_COLUMNS_KEY]["forms.tags"]
-    assert dict_meta["path"] == "kaikki_enwiktionary/forms_tags_schemas.tsv"
-    assert dict_meta["rows"] == TWO
-    assert dict_meta["key_column"] == "schema_id"
-    assert dict_meta["value_column"] == "forms.tags"
-    assert "forms.tags" not in table["json_columns"]
-
-    sample_summary = load_yaml_mapping(
-        (out / "sample_SUMMARY.yaml").read_text("utf-8")
-    )
-    assert (
-        "kaikki_enwiktionary/sample_forms_tags_schemas.tsv"
-        in sample_summary["tables"]
-    )
-
-    lines = (
-        (out / "kaikki_enwiktionary" / "records.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    hdr = lines[0].split("\t")
-    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert [r["forms.tags"] for r in rows] == ["1", "1", "2"]
-
-    schema_lines = (
-        (out / "kaikki_enwiktionary" / "forms_tags_schemas.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    assert schema_lines == [
-        "schema_id\tforms.tags",
-        '1\t[["genitive"],["plural"]]',
-        '2\t[["alternative"]]',
-    ]
-
-    # Stage 00c reconstructs original forms losslessly from dictionary.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    for rec, expected in zip(read_back, records, strict=True):
-        assert json.loads(rec.cells["forms"]) == expected["forms"]
-
-
 def test_fill_json_shape_preserves_nesting_and_nulls() -> None:
     """Shape filling mirrors list depth and keeps nulls intact."""
     assert fill_json_shape('[["a","b"],null,[]]', "other") == (
@@ -2893,6 +2771,7 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
     assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
     tmp_path: Path,
 ) -> None:
@@ -2990,17 +2869,17 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
             "pos_title": "czasownik",
             "forms": [
                 {
-                    "form": "będę czytać",
+                    "form": "poczytam",
                     "tags": ["singular", "future"],
                     "sense_index": "1.1",
                 },
                 {
-                    "form": "będę czytać",
+                    "form": "poczytam",
                     "tags": ["singular", "future"],
                     "sense_index": "1.1",
                 },
                 {
-                    "form": "będę czytać",
+                    "form": "poczytam",
                     "tags": ["singular", "future"],
                     "sense_index": "1.1, 1.2",
                 },
@@ -4494,15 +4373,12 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
     assert hdr_meta["standard_rows"] == 1
     assert hdr_meta["affected_rows"] == TWO
 
-    # Active TSV and forms_tags_schemas.tsv omit technical headers.
+    # The active TSV omits technical headers.
     tsv_text = (out / "kaikki_enwiktionary" / "records.tsv").read_text("utf-8")
     assert "no-table-tags" not in tsv_text
-    schemas_text = (
-        out / "kaikki_enwiktionary" / "forms_tags_schemas.tsv"
-    ).read_text("utf-8")
-    assert "table-tags" not in schemas_text
-    assert "inflection-template" not in schemas_text
-    assert '"class"' not in schemas_text
+    assert "table-tags" not in tsv_text
+    assert "inflection-template" not in tsv_text
+    assert '"class"' not in tsv_text
 
     # Stage 00c reconstructs every row's forms list losslessly.
     read_back = list(
@@ -6111,8 +5987,6 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
         "pos_title",
         "forms.tags",
         "tags",
-        "senses.tags",
-        "senses.topics",
     }
     assert pl_tbl[COMPACT_SENSE_INDEX_KEY] == {
         "column": "senses.sense_index",

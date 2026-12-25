@@ -53,6 +53,38 @@ if TYPE_CHECKING:
 KAIKKI_PL_SOURCE = "kaikki_plwiktionary"
 KAIKKI_LISTED_SOURCES = (KAIKKI_EN_SOURCE, KAIKKI_PL_SOURCE)
 DEFERRED_ELEMENTS_KEY = "deferred_elements"
+# The conditions leave one value in these columns, so the tables do not
+# hold them: table file, column, stored cell.
+DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
+    KAIKKI_EN_SOURCE: {
+        "records": {
+            "forms.form": "",
+            "forms.tags": "",
+            "senses.form_of.word": "",
+        },
+        "inflected_forms_alternatives": {"tags": '["alternative"]'},
+        "etymology_templates": {"args.1": '"pl"', "args.3": "null"},
+        "etymology_nodes": {
+            "node_id": "1",
+            "parent_node_id": "",
+            "template_name": '"ety"',
+        },
+        "etymology_links": {"target_page": "", "sense": ""},
+    },
+    KAIKKI_PL_SOURCE: {
+        "records": {
+            "senses.sense_index": "",
+            "senses.topics": "",
+            "senses.tags": "",
+            "forms.recipe": "",
+            "gloss_label": "",
+        },
+        "related": {"relation": "", "sense_index": ""},
+        "related_phrases": {"sense_index": ""},
+        "etymology_links": {"page": "", "lang": ""},
+        "forms_sense_index_exceptions": {"forms.sense_index": ""},
+    },
+}
 
 LEMMA_WITH_FORMS_REASON = "lemma_with_forms"
 LEMMA_WITH_FORM_OF_REASON = "lemma_with_form_of"

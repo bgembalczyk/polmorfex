@@ -115,9 +115,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     ETYMOLOGY_TEMPLATES_KEY,
     ETYMOLOGY_TEMPLATES_TABLE,
     FORM_COLUMNS,
-    FORM_EXCEPTIONS_COLUMNS,
-    FORM_EXCEPTIONS_TABLE,
-    FORM_VALUES_KEY,
     HEAD_ARG1_TAGS,
     HEAD_ARG_TAGS_KEY,
     HEAD_NAME_COLUMN,
@@ -135,12 +132,10 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     PARADIGM_PART,
     alternative_cells,
     etymology_templates_summary,
-    form_values_summary,
     head_name_summary,
     inflection_template_summary,
     link_reasons,
     long_etymology_cells,
-    omit_form_values,
     paradigm_summary,
     predict_head_name,
     predict_inflection_template,
@@ -200,13 +195,11 @@ from polmorfex.pipeline.plwordnet_cleanup import (
     PlWordNetSynsetWriter,
 )
 from polmorfex.pipeline.related_cleanup import (
-    MAX_REPEAT_DISTANCE,
     RELATED_COLUMNS,
     RELATED_EQUAL_SENSE_MARKER,
     RELATED_JSON_COLUMNS,
     RELATED_KEY,
     RELATED_PHRASES_COLUMNS,
-    RELATED_REPEATS_COLUMNS,
     RELATED_SOURCE_COLUMNS,
     RELATED_TAGS_SCHEMA_COLUMNS,
     RELATED_TAGS_SCHEMA_JSON_COLUMNS,
@@ -410,8 +403,6 @@ class TableWriters:
     related_writers: dict[str, TableTsvWriter]
     related_rows_count: dict[str, int]
     related_phrases_writers: dict[str, TableTsvWriter]
-    related_repeats_writers: dict[str, TableTsvWriter]
-    related_lists: dict[str, tuple[str, dict[str, int]]]
     related_poorer: dict[str, int]
     related_tags_writers: dict[str, TableTsvWriter]
     related_tags_ids: dict[str, dict[str, str]]
@@ -442,7 +433,6 @@ class TableWriters:
     head_name_exceptions: dict[str, TableTsvWriter] = field(
         default_factory=dict
     )
-    form_exceptions: dict[str, TableTsvWriter] = field(default_factory=dict)
     deferred_rows: DeferredRows = field(init=False)
 
     def __post_init__(self) -> None:
@@ -469,7 +459,9 @@ class TableWriters:
         """Open the active TSV of ``part`` once, with its header."""
         if part not in self.active:
             header = self._header(self.layout.columns_for(part))
-            self.active[part] = TableTsvWriter.open(stack, target, header)
+            self.active[part] = TableTsvWriter.open(
+                stack, target, header, self.files.dropped(target)
+            )
 
     def write(
         self,
@@ -522,6 +514,7 @@ class TableWriters:
                 stack,
                 active_target,
                 self._header(part_cols),
+                self.files.dropped(active_target),
             )
         writer = self.active[active_part]
         self.cells.count_placeholders(active_part, row, part_cols)
@@ -846,18 +839,6 @@ class TableWriters:
                 )
                 values = (str(record_row), actual)
                 self.files.write_row(writer, values, sampling)
-        if self.layout.derives_forms(part):
-            stored = omit_form_values(row, form_values_summary())
-            if stored is not None:
-                row["forms.form"] = stored
-                return
-            writer = self.files.sidecar_writer(
-                stack,
-                self.form_exceptions,
-                location,
-                (FORM_EXCEPTIONS_TABLE, FORM_EXCEPTIONS_COLUMNS),
-            )
-            self.files.write_row(writer, (str(record_row),), sampling)
 
     def _write_long_etymology(
         self,
@@ -1117,7 +1098,10 @@ class TableWriters:
             )
             target = active_target.with_name(fname)
             self.etymology_nodes[part] = TableTsvWriter.open(
-                stack, target, list(ETYMOLOGY_NODE_COLUMNS)
+                stack,
+                target,
+                list(ETYMOLOGY_NODE_COLUMNS),
+                self.files.dropped(target),
             )
             self.etymology_nodes_paths[part] = target
         writer = self.etymology_nodes[part]
@@ -1436,11 +1420,6 @@ class TableWriters:
             return
         part = location[0]
         record_row, row = record
-        headword = row.get("word", "")
-        known_word, lists = self.related_lists.get(part, ("", {}))
-        if headword != known_word:
-            lists = {}
-            self.related_lists[part] = (headword, lists)
         listed = self.layout.listed
         split = extract_related_rows(row, listed.phrases if listed else None)
         if split.deferred:
@@ -1459,27 +1438,10 @@ class TableWriters:
             self._write_related_phrases(
                 stack, location, (record_row, split.phrases), sampling
             )
-        if not split.related:
-            return
-        source_row = lists.get(split.key)
-        if source_row is None:
-            lists[split.key] = record_row
+        if split.related:
             self._write_related_list(
                 stack, location, (record_row, split.related), sampling
             )
-            return
-        if record_row - source_row > MAX_REPEAT_DISTANCE:
-            msg = f"Repeated related list too far back at {record_row}"
-            raise ValueError(msg)
-        writer = self.files.sidecar_writer(
-            stack,
-            self.related_repeats_writers,
-            location,
-            ("related_repeats", RELATED_REPEATS_COLUMNS),
-        )
-        self.files.write_row(
-            writer, (str(record_row), str(source_row)), sampling
-        )
 
     def _write_related_phrases(
         self,
@@ -2023,32 +1985,15 @@ class TableWriters:
         self, summary: dict[str, Any], part: str
     ) -> None:
         """Attach the rules of the left out names and forms."""
-        for derives, key, rule, writers, columns, json_columns in (
-            (
-                self.layout.derives_head_name(part),
-                HEAD_NAME_KEY,
-                head_name_summary(),
-                self.head_name_exceptions,
-                HEAD_NAME_EXCEPTIONS_COLUMNS,
-                (HEAD_NAME_COLUMN,),
-            ),
-            (
-                self.layout.derives_forms(part),
-                FORM_VALUES_KEY,
-                form_values_summary(),
-                self.form_exceptions,
-                FORM_EXCEPTIONS_COLUMNS,
-                (),
-            ),
-        ):
-            if not derives:
-                continue
-            if exc_writer := writers.get(part):
-                exc = exc_writer.summary(self.files.root)
-                exc["columns"] = list(columns)
-                exc["json_columns"] = list(json_columns)
-                rule["exceptions_file"] = exc
-            summary[key] = rule
+        if not self.layout.derives_head_name(part):
+            return
+        rule = head_name_summary()
+        if exc_writer := self.head_name_exceptions.get(part):
+            exc = exc_writer.summary(self.files.root)
+            exc["columns"] = list(HEAD_NAME_EXCEPTIONS_COLUMNS)
+            exc["json_columns"] = [HEAD_NAME_COLUMN]
+            rule["exceptions_file"] = exc
+        summary[HEAD_NAME_KEY] = rule
 
     def _apply_paradigm_metadata(
         self, summary: dict[str, Any], part: str
@@ -2327,24 +2272,10 @@ class TableWriters:
             entry["tags_schemas_file"] = tags_entry
         entry["dropped_collocations"] = self.related_collocations.get(part, 0)
         entry["removed_poorer_duplicates"] = self.related_poorer.get(part, 0)
-        for name, sidecars, columns, json_columns in (
-            (
-                "phrases_file",
-                self.related_phrases_writers,
-                RELATED_PHRASES_COLUMNS,
-                ("word",),
-            ),
-            (
-                "repeats_file",
-                self.related_repeats_writers,
-                RELATED_REPEATS_COLUMNS,
-                (),
-            ),
-        ):
-            if sidecar := sidecars.get(part):
-                entry[name] = self.files.related_file(
-                    sidecar, columns, json_columns
-                )
+        if phrases := self.related_phrases_writers.get(part):
+            entry["phrases_file"] = self.files.related_file(
+                phrases, RELATED_PHRASES_COLUMNS, ("word",)
+            )
         if notes := self.related_notes.get(part):
             entry["kept_notes"] = {"self_references": notes.self_references}
         summary[RELATED_KEY] = entry

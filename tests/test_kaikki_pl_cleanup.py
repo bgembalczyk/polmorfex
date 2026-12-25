@@ -21,7 +21,6 @@ from polmorfex.pipeline.pl_cleanup import (
 )
 from polmorfex.pipeline.pl_compaction import (
     decode_endings,
-    decode_forms,
     encode_endings,
     encode_forms,
     split_gloss_label,
@@ -228,8 +227,8 @@ def test_link_target_round_trip(target: str, page: str, lang: str) -> None:
 
 
 @pytest.mark.usefixtures("unlisted")
-def test_related_split_and_repeats_round_trip(tmp_path: Path) -> None:
-    """Phrases, relation labels and repeated lists are restored."""
+def test_related_split_round_trip(tmp_path: Path) -> None:
+    """Phrases and relation labels are restored; repeats stay whole."""
     related = [
         {"word": "kot w butach", "sense_index": "1.1"},
         {"word": "forma żeńska kotka", "tags": ["noun"]},
@@ -250,10 +249,8 @@ def test_related_split_and_repeats_round_trip(tmp_path: Path) -> None:
     meta = table["related_table"]
     assert meta["removed_poorer_duplicates"] == TWO
     assert meta["phrases_file"]["rows"] == TWO
-    assert meta["rows"] == TWO
-    assert meta["repeats_file"]["rows"] == 1
-    repeats = out / "kaikki_plwiktionary" / "related_repeats.tsv"
-    assert repeats.read_text("utf-8").splitlines()[1] == "2\t1"
+    assert meta["rows"] == TWO * TWO
+    assert not (out / "kaikki_plwiktionary" / "related_repeats.tsv").exists()
     for restored in read_back:
         assert json.loads(restored["related"]) == related[:3]
 
@@ -285,20 +282,18 @@ def test_related_split_and_repeats_round_trip(tmp_path: Path) -> None:
 def test_forms_recipe_round_trip(
     headword: str, forms: list[str], literal: list[str]
 ) -> None:
-    """Compound forms are rebuilt from the headword or a form."""
+    """Compound forms leave the literal ones and give a recipe."""
     stored, recipe = encode_forms(headword, forms)
     assert stored == literal
-    assert decode_forms(headword, stored, recipe or [None] * len(forms)) == (
-        forms
-    )
+    assert bool(recipe) == (stored != forms)
 
 
 @pytest.mark.usefixtures("unlisted")
-def test_recipe_with_sense_index_exception(tmp_path: Path) -> None:
-    """A record can have both a recipe and a sense exception."""
+def test_endings_with_sense_index_exception(tmp_path: Path) -> None:
+    """A record can have both a pattern and a sense exception."""
     forms = [
         {"form": "czytał", "tags": ["past"], "sense_index": "2"},
-        {"form": "będę czytał", "tags": ["future"], "sense_index": "2"},
+        {"form": "czytała", "tags": ["future"], "sense_index": "2"},
     ]
     record = {
         "word": "czytać",
@@ -308,9 +303,8 @@ def test_recipe_with_sense_index_exception(tmp_path: Path) -> None:
         "senses": [{"glosses": ["a"], "sense_index": "1.1"}],
     }
     out, table, read_back = _round_trip(tmp_path, [record])
-    assert "forms.recipe" in table["columns"]
     patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
-    assert patterns.read_text("utf-8").endswith('1\t[1,["ł"]]\n')
+    assert patterns.read_text("utf-8").endswith('1\t[1,["ł","ła"]]\n')
     exceptions = table["derived_forms_sense_index"]["exceptions_file"]
     assert exceptions["rows"] == 1
     assert json.loads(read_back[0]["forms"]) == forms
@@ -335,23 +329,6 @@ def test_split_gloss_label(gloss: str, label: str) -> None:
     found, rest = split_gloss_label(gloss)
     assert found == label
     assert gloss == (f"{found} {rest}" if found else rest)
-
-
-@pytest.mark.usefixtures("unlisted")
-def test_gloss_label_round_trip(tmp_path: Path) -> None:
-    """The label is stored in a dictionary and put back."""
-    record = {
-        "word": "czytanie",
-        "pos": "noun",
-        "pos_title": "rzeczownik",
-        "forms": [{"form": "czytania", "tags": ["genitive"]}],
-        "senses": [{"glosses": ["rzecz. odczas. od czytać"]}],
-    }
-    out, table, read_back = _round_trip(tmp_path, [record])
-    assert "gloss_label" in table["columns"]
-    labels = out / "kaikki_plwiktionary" / "gloss_labels.tsv"
-    assert "rzecz. odczas. od" in labels.read_text("utf-8")
-    assert json.loads(read_back[0]["senses"]) == record["senses"]
 
 
 @pytest.mark.parametrize(
@@ -557,7 +534,7 @@ def test_forms_endings_round_trip(tmp_path: Path) -> None:
         "kot": ["kota", "kotu", "kot"],
         "płot": ["płota", "płotu", "płot"],
         "iść": ["idę", "szedł"],
-        "miły": ["milszy", "bardziej miły"],
+        "miły": ["milszy", "milsi"],
         "bać się": ["boję się", "bał się"],
     }
     records = [
@@ -748,3 +725,23 @@ def test_listed_rows_are_deferred(tmp_path: Path) -> None:
         [item["word"] for item in json.loads(row["related"] or "[]")]
         for row in read_back
     ] == [["czarny kot"], []]
+
+
+def test_dropped_columns_are_restored(
+    tmp_path: Path, request: pytest.FixtureRequest
+) -> None:
+    """The left out columns of the Polish tables come back."""
+    records = [
+        _listed_record(
+            "kot",
+            forms=[{"form": "kota", "tags": ["plural"]}],
+            related=_phrases("czarny kot"),
+            etymology_texts=["pol. a"],
+            etymology_links=[["a", "a#a (język polski)"]],
+        )
+    ]
+    out, _, shortened = _round_trip(tmp_path / "listed", records)
+    header = out / "kaikki_plwiktionary" / "records.tsv"
+    assert "gloss_label" not in header.read_text("utf-8").split("\n")[0]
+    request.getfixturevalue("unlisted")
+    assert _round_trip(tmp_path / "full", records)[2] == shortened
