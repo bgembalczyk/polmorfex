@@ -295,6 +295,28 @@ def test_examples_end_at_their_source(tmp_path: Path) -> None:
     ]
 
 
+def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
+    """Plain sources cut examples; forms keep what closes them."""
+    html = (
+        "Raz (facebook.com; post prywatny)<br/>Dwa [zasłyszane]."
+        "<br/>Trzy (o kocie)<br/>i psie (facebook) tu"
+        '<br/>Cztery\xa0 <b>kultura "dej".</b> <b>(„Z”)</b> '
+        '(<a href="u1">Źródło</a>, 0:14)<br/>Pia\u0328ć z\u0301le'
+    )
+    record = _record(1, "kot", senses=[("Przykłady użycia", "x", html)])
+    tables, entries = _export(tmp_path, [record])
+    assert entries["kot"].senses[0].examples == (
+        "Raz (facebook.com; post prywatny)",
+        "Dwa [zasłyszane].",
+        'Trzy (o kocie)\ni psie (facebook) tu\nCztery kultura "dej". („Z”)',
+        "Pi\u0105ć źle",
+    )
+    assert [r["form"] for r in tables["attested_forms"]] == [
+        '"kultura \\"dej\\""',
+        '"Z"',
+    ]
+
+
 @pytest.mark.parametrize("name", ["patourbanistyka", "spornoseksualizm"])
 def test_mislabeled_variants_are_examples(tmp_path: Path, name: str) -> None:
     """Two headwords keep their examples under ``Warianty``."""

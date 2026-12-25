@@ -2,6 +2,7 @@
 
 import json
 import re
+import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -96,7 +97,18 @@ _ENTRY_ID = re.compile(r"/hasla/(\d+)-2/")
 _SOURCE = re.compile(
     r"\s*\(?\s*[źżz]r[óo]d[łl][o0]\s*\)?[.,;]?\s*", re.IGNORECASE
 )
-_AFTER_SOURCE = re.compile(r"[^\S\n]*[)\]]?[.,;]*")
+# A time in a recording may stand before the closing bracket.
+_AFTER_SOURCE = re.compile(
+    r"(?:,[^\S\n]*\d{1,2}:\d{2}(?=[^\S\n]*[)\]]))?[^\S\n]*[)\]]?[.,;]*"
+)
+# A bracketed source without a link ends an example at its line end.
+_PLAIN_SOURCE = re.compile(
+    r"(?:\(?\[[^\[\]]{1,200}\]\)?|\([^()]{1,200}\))[.;]?(?=[^\S\n]*\n\s*\S)"
+)
+_SOURCE_WORD = re.compile(
+    r"facebook|https?:|dostęp|zasł|rozmowa|post prywatny", re.IGNORECASE
+)
+_SPACES = re.compile("[ \xa0]+")
 _BEFORE_SOURCE = re.compile(r"[(\[]\s*$")
 # A source that was written without its link.
 _UNLINKED_SOURCE = re.compile(r"\(\s*[źżz]r[óo]d[łl][o0]\s*\)", re.IGNORECASE)
@@ -106,6 +118,17 @@ _EDGE = (
     " \t\r\n\xa0.,;:!?\"'()[]{}<>-*/|"
     "\u2013\u2014\u2026\u00ab\u00bb\u2018\u2019\u201a\u201c\u201d\u201e"
 )
+# What closes a bracket or a quote, and what may have opened it.
+_OPENERS = {
+    ")": "(",
+    "]": "[",
+    "}": "{",
+    '"': '"',
+    "\u00bb": "\u00ab",
+    "\u2019": "\u201a\u2018",
+    "\u201d": "\u201e\u201c",
+    "\u201c": "\u201e",
+}
 _URL_TAIL = re.compile(r"[?#'].*$")
 # A line this long that ends with a period is a sentence.
 _LIST_WORDS = 4
@@ -284,6 +307,9 @@ def _source_cuts(cell: _Cell) -> Iterator[tuple[int, int, str | None]]:
         )
         if not inside:
             yield *match.span(), ""
+    for match in _PLAIN_SOURCE.finditer(cell.text):
+        if _SOURCE_WORD.search(match[0]):
+            yield match.end(), match.end(), None
     for start, end in cell.notes:
         if _SOURCE.fullmatch(cell.text[start:end]):
             yield start, end, ""
@@ -306,6 +332,7 @@ def _examples(cell: _Cell) -> Iterator[_Example]:
             text = text[tail.end() :]
         if url is not None:
             text = _BEFORE_SOURCE.sub("", text.rstrip())
+        text = unicodedata.normalize("NFC", _SPACES.sub(" ", text))
         text = _LINE_BREAK.sub("\n", text).strip()
         if text or url:
             yield _Example(position, start, text, url or "")
@@ -313,10 +340,30 @@ def _examples(cell: _Cell) -> Iterator[_Example]:
         position = end
 
 
+def _unclosed(form: str, closer: str) -> bool:
+    """Tell whether ``form`` opened what ``closer`` closes."""
+    openers = _OPENERS.get(closer, "")
+    if openers == closer:
+        return form.count(closer) % 2 == 1
+    opened = sum(map(form.count, openers))
+    closed = sum(form.count(c) for c, o in _OPENERS.items() if o == openers)
+    return opened > closed
+
+
+def _form(text: str) -> str:
+    """Strip the edges of a form, but not what closes its inside."""
+    if not (form := text.strip(_EDGE)):
+        return ""
+    for char in text[text.index(form) + len(form) :]:
+        if _unclosed(form, char):
+            form += char
+    return form
+
+
 def _forms(cell: _Cell, start: int, end: int) -> Iterator[str]:
     """Yield the distinct bold forms between ``start`` and ``end``."""
     found = (
-        _plain(cell.text[first:last]).strip(_EDGE)
+        _form(_plain(cell.text[first:last]))
         for first, last in cell.bold
         if start <= first < end
     )
