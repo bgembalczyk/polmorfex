@@ -6,10 +6,7 @@ import pytest
 
 from polmorfex.core.filters import has_reserved_character
 from polmorfex.core.morphology import canonical_word, clean_word
-from polmorfex.pipeline.parsed_sources import (
-    COLUMNS,
-    encode,
-)
+from polmorfex.pipeline.parsed_sources import COLUMNS
 from polmorfex.readers import Entry
 from polmorfex.source_modules._families.morfeusz.entries import tab_entry
 from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
@@ -54,7 +51,7 @@ def test_a_source_entry_keeps_its_form_homonym_and_key() -> None:
         "zamek",
         "s1",
     )
-    row = encode(Entry("Do­mu", "Dom", homonym="2"), "sgjp")
+    row = Entry("Do­mu", "Dom", homonym="2").encode("sgjp")
     named = dict(zip(COLUMNS, row, strict=True))
     assert named["form"] == "Do­mu"
     assert named["form_key"] == "domu"

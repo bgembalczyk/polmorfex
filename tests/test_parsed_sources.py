@@ -15,7 +15,6 @@ from polmorfex.pipeline.parsed_parquet import (
 from polmorfex.pipeline.parsed_sources import (
     ParsedSources,
     ParsedSourcesOptions,
-    encode,
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import Entry
@@ -40,7 +39,7 @@ def test_entry_export_round_trips_source_values(
         links=(("kot", "kotek", "family"),),
         inflection=(("lemat", "inny"), 2, "subst"),
     )
-    row = "\t".join(encode(entry, "sgjp"))
+    row = "\t".join(entry.encode("sgjp"))
     assert "\n" not in row
 
     origin = Row(

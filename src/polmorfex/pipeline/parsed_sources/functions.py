@@ -1,6 +1,5 @@
 """Functions of the ``parsed_sources`` stage."""
 
-import json
 from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
@@ -10,77 +9,19 @@ from typing import TYPE_CHECKING
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import escape, sample_path_of, thinning_hash
 from polmorfex.core.io.sampled_line_writer import LineSampler
-from polmorfex.core.morphology import canonical_word
-from polmorfex.core.nested_values import render_json
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import (
-    ENTRY_COLUMNS,
     PARQUET_FILENAME,
     PROVENANCE,
     write_parquet,
 )
 from polmorfex.pipeline.parsed_sources.constants import COLUMNS
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
-from polmorfex.readers.base.entry import NESTED
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
-
-    from polmorfex.readers import Entry
-
-
-def encode_field(name: str, value: object) -> str:
-    """Encode one field of an entry as a cell of the sample."""
-    if name == "token":
-        return "1" if value else "0"
-    if name in {"links", "inflection"}:
-        return json.dumps(value, ensure_ascii=False) if value else ""
-    if name in NESTED:
-        return render_json(value)
-    return escape(value if isinstance(value, str) else repr(value))
-
-
-def encode(entry: Entry, source: str) -> tuple[str, ...]:
-    """Encode ``entry`` and its ``source`` as a table row."""
-    return (
-        *(
-            encode_field(name, value)
-            for name, value in zip(ENTRY_COLUMNS, entry, strict=True)
-        ),
-        escape(canonical_word(entry.form)),
-        escape(canonical_word(entry.lemma)),
-        source,
-    )
-
-
-def sample_line(item: Normalized, source: str) -> str:
-    """Render a public sample row with the original TSV escaping."""
-    entry, origin = item
-    values = (*encode(entry, source), *(origin[k] for k in PROVENANCE))
-    return "\t".join(values) + "\n"
-
-
-def sample_key(entry: Entry) -> str:
-    """Return the word that decides whether a row is in the sample.
-
-    Most rows are a word. Those that are not name the word they are
-    about, or the affix, or else the identity of a node.
-    """
-    if entry.form:
-        return entry.form
-    affix_info = entry.affix_info
-    if affix_info:
-        return affix_info.name
-    node = entry.node
-    keys = (
-        *(analysis.form for analysis in entry.analyses),
-        *(relation.word for relation in entry.relations),
-        *(link[0] for link in entry.links),
-        *((node.id,) if node else ()),
-    )
-    return next(filter(None, keys), "")
 
 
 def sample_rows(
@@ -88,10 +29,10 @@ def sample_rows(
 ) -> Iterator[Normalized]:
     """Collect a TSV sample as the records pass through to Parquet."""
     for item in items:
-        form = escape(sample_key(item.entry))
+        form = escape(item.entry.sample_key())
         sampler.sample(
             sampled=in_canary_sample(form, SAMPLE_MODULUS),
-            public_line=partial(sample_line, item, source),
+            public_line=partial(item.sample_line, source),
             key_hash=partial(thinning_hash, form),
         )
         yield item
