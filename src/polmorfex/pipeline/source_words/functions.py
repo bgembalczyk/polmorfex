@@ -96,8 +96,8 @@ from polmorfex.pipeline.text_cleanup import (
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.source_words.reshape import Reshape
-    from polmorfex.pipeline.types import Row
     from polmorfex.pipeline.word_extraction import RawSource
 
 

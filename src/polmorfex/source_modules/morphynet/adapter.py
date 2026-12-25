@@ -9,7 +9,7 @@ from polmorfex.readers.base.entry import Entry
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def morphynet_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:

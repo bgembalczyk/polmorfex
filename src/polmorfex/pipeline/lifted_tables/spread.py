@@ -15,7 +15,7 @@ from polmorfex.pipeline.lifted_tables.functions import (
 )
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def check_objects(

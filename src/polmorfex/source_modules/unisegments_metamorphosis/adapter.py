@@ -21,7 +21,7 @@ from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def unisegments_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:

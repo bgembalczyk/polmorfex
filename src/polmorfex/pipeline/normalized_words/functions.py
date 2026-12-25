@@ -10,7 +10,8 @@ from polmorfex.pipeline.normalized_words.normalized import Normalized
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    from polmorfex.pipeline.types import Row, RowAdapter
+    from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.pipeline.normalized_words.types import RowAdapter
     from polmorfex.readers import Entry
 
 

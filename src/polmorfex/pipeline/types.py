@@ -5,24 +5,10 @@ from typing import TYPE_CHECKING
 import pyarrow as pa
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
-    from xml.etree.ElementTree import Element
+    from collections.abc import Callable
 
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
-    from polmorfex.readers import Entry
-
-
-# Normalized words types
-type Row = dict[str, str]
-type RowAdapter = Callable[[Row], Iterator[Entry]]
-# A plWordNet sense relation: source id, target id, the
-# <SenseRelation> element, the relation kind, and the origin row.
-type SenseRelation = tuple[str, str, Element, str, Row]
-
-
-# Lifted tables types
-type Splitter = Callable[[Row], Row]
 
 
 # Word extraction types

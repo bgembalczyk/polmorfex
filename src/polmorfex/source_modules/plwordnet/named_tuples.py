@@ -3,7 +3,8 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Row, SenseRelation
+    from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.source_modules.plwordnet.types import SenseRelation
 
 
 class Collected(NamedTuple):

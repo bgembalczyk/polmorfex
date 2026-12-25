@@ -22,7 +22,7 @@ from polmorfex.pipeline.lifted_tables.functions import part
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def original_columns(

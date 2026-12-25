@@ -39,7 +39,7 @@ from polmorfex.source_modules.ccpl.table.named_tuples import (
 from polmorfex.source_modules.ccpl.table.scan import Scan
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def check(*, valid: bool, record: dict[str, Any]) -> None:

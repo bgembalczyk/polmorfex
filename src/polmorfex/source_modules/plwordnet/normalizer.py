@@ -34,7 +34,8 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from xml.etree.ElementTree import Element
 
-    from polmorfex.pipeline.types import Row, SenseRelation
+    from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.source_modules.plwordnet.types import SenseRelation
 
 
 def relation_of(

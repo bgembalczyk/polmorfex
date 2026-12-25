@@ -14,7 +14,7 @@ from polmorfex.source_modules.ccpl.table.constants import (
 from polmorfex.source_modules.ccpl.table.functions import check
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def blank(value: object) -> bool:

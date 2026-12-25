@@ -8,8 +8,9 @@ from polmorfex.pipeline import lifted_tables
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
 
+    from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.pipeline.lifted_tables.types import Splitter
     from polmorfex.pipeline.token_rows import TokenRows
-    from polmorfex.pipeline.types import Row, Splitter
     from polmorfex.pipeline.word_extraction import Record
 
 

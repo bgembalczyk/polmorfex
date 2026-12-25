@@ -12,7 +12,7 @@ from polmorfex.readers.lexical import kaikki_entries
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def kaikki(

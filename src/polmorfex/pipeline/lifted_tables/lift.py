@@ -30,7 +30,7 @@ from polmorfex.pipeline.lifted_tables.spread import (
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 @dataclass(frozen=True, slots=True)

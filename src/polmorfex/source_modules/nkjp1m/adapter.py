@@ -10,7 +10,7 @@ from polmorfex.readers.base.entry import Analysis, Context
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def nkjp_entry(form: str, lemma: str, tag: str, rich_tag: str | None) -> Entry:

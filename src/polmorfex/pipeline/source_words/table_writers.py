@@ -311,8 +311,8 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
+    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.row_compaction import RowCompactor
-    from polmorfex.pipeline.types import Row
 
 
 _ITEM_TABLE_COLUMNS = {**PL_DEFERRED_COLUMNS, ITEMS_TABLE: ITEMS_COLUMNS}

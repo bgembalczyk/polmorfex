@@ -8,7 +8,7 @@ from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.readers import Entry
 
 

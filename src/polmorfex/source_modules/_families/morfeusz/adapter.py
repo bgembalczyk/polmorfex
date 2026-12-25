@@ -11,7 +11,7 @@ from polmorfex.source_modules._families.morfeusz.entries import tab_entry
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.readers.base import Entry
 
 

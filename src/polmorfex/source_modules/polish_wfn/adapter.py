@@ -9,7 +9,7 @@ from polmorfex.readers.base.entry import Node
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def wfn(row: Row) -> Iterator[Entry]:

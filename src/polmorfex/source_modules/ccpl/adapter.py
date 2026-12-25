@@ -11,7 +11,7 @@ from polmorfex.source_modules.ccpl.functions import ccl_token
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def ccpl_analyses(lex: list[dict[str, Any]]) -> tuple[Analysis, ...]:

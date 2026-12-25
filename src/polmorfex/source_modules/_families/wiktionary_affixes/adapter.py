@@ -17,7 +17,7 @@ from polmorfex.readers.lexical import wiktionary_affix_entries
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def listed(value: str) -> tuple[str, ...]:
