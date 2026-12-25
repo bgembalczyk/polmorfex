@@ -1457,24 +1457,24 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 2026-12-24 dotyczące `pipeline/singleton_lists/functions.py`
 i `dataclasses.py`.
 
-- [ ] `compact_sense_index_cell(cell, spec)` zamienić na
+- [x] `compact_sense_index_cell(cell, spec)` zamienić na
   `CompactSenseIndexSpec.compact_cell(cell)`; wywołanie jest
   w `source_words/table_writers.py`.
-- [ ] Zmienić nazwy `_fill_shape`, `_strip_values`, `_has_non_null`,
+- [x] Zmienić nazwy `_fill_shape`, `_strip_values`, `_has_non_null`,
   `_has_value`, `_spread_labelled_group` i `_has_non_empty_sibling` na
   publiczne (bez podkreślenia) i dodać je do eksportów pakietu. Bez
   aliasów.
-- [ ] `unwrap_row` ma zwracać `UnwrappedRow(cells, multi_columns)`
+- [x] `unwrap_row` ma zwracać `UnwrappedRow(cells, multi_columns)`
   (`NamedTuple` w `unwrapped_row.py`). Rozpakowanie u wywołujących
   działa bez zmian.
-- [ ] Przenieść `TableSplit` (z pomocniczą `_only_alternatives`)
+- [x] Przenieść `TableSplit` (z pomocniczą `_only_alternatives`)
   z `dataclasses.py` do `table_split.py` i poprawić importy
   w `registry.py`, `functions.py`, `source_words/table_writers.py` oraz
   pakietach `kaikki_enwiktionary`, `obserwatorium_uw`
   i `wiktionary_suffixes`. Lokalny import z `noqa: PLC0415`
   w `matches` przechodzi razem z klasą, bo `functions.py` nadal
   importuje `TableSplit`.
-- [ ] Usunąć martwą stałą `SINGLETON_THRESHOLD` (po usunięciu
+- [x] Usunąć martwą stałą `SINGLETON_THRESHOLD` (po usunięciu
   `ListColumnStats` nikt jej nie czyta) z `constants.py`, eksportów
   i docstringa `functions.py`.
 - `_is_excluded` i `table_splits_for` zostają; polecenia ich nie
@@ -1483,6 +1483,14 @@ i `dataclasses.py`.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_singleton_lists.py`
   i `test_source_words.py`.
+- Wykonanie (2026-12-25): krok a (`CompactSenseIndexSpec.compact_cell`,
+  publiczne nazwy) i krok b: `unwrap_row` zwraca `UnwrappedRow`
+  (`NamedTuple` w `unwrapped_row.py`), `TableSplit` z
+  `_only_alternatives` przeniesione do `table_split.py`, importy
+  poprawione w `registry.py`, `functions.py`, `__init__.py` i pakietach
+  `kaikki_enwiktionary`, `obserwatorium_uw`, `wiktionary_suffixes`;
+  `SINGLETON_THRESHOLD` usunięta. Bramki zielone (ruff, mypy --strict,
+  lint-imports, pytest: 575 passed).
 
 ### REF-370 — `table_writers.py`: funkcje jako metody pisarza tabel
 

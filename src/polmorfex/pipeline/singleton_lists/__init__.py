@@ -61,7 +61,6 @@ from polmorfex.pipeline.singleton_lists.dataclasses import (
     DerivedPrefixSpec,
     DerivedTemplateSpec,
     ShapeConstantSpec,
-    TableSplit,
 )
 from polmorfex.pipeline.singleton_lists.functions import (
     cell_has_non_null,
@@ -120,6 +119,8 @@ from polmorfex.pipeline.singleton_lists.registry import (
     SHAPE_CONSTANT_COLUMNS,
     TABLE_SPLITS,
 )
+from polmorfex.pipeline.singleton_lists.table_split import TableSplit
+from polmorfex.pipeline.singleton_lists.unwrapped_row import UnwrappedRow
 
 __all__ = [
     "AMBIGUOUS_MAPPED_REASON",
@@ -182,6 +183,7 @@ __all__ = [
     "DerivedTemplateSpec",
     "ShapeConstantSpec",
     "TableSplit",
+    "UnwrappedRow",
     "cell_has_non_null",
     "cell_has_value",
     "collapse_uniform_cell",

@@ -24,8 +24,8 @@ from polmorfex.pipeline.singleton_lists.constants import (
     SPARSE_COLUMNS,
     UNWRAPPED_LABELLED,
 )
-from polmorfex.pipeline.singleton_lists.dataclasses import TableSplit
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
+from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS

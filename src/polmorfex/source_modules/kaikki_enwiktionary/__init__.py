@@ -47,8 +47,8 @@ from polmorfex.pipeline.singleton_lists.constants import (
     UNIFORM_LISTS,
     UNWRAPPED_OBJECTS,
 )
-from polmorfex.pipeline.singleton_lists.dataclasses import TableSplit
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
+from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical.constants import EN_LISTS

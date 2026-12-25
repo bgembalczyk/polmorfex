@@ -12,8 +12,8 @@ if TYPE_CHECKING:
         DerivedPrefixSpec,
         DerivedTemplateSpec,
         ShapeConstantSpec,
-        TableSplit,
     )
+    from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 
 # Columns equal to the prefix of a sibling JSON string column.
 DERIVED_PREFIX_COLUMNS: SourceRegistry[dict[str, DerivedPrefixSpec]] = (

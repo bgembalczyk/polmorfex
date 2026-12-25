@@ -38,18 +38,20 @@ from polmorfex.pipeline.singleton_lists.constants import (
     UNWRAPPED_LABELLED,
     UNWRAPPED_OBJECTS,
 )
-from polmorfex.pipeline.singleton_lists.dataclasses import (
-    ShapeConstantSpec,
-    TableSplit,
-)
 from polmorfex.pipeline.singleton_lists.registry import (
     SHAPE_CONSTANT_COLUMNS,
     TABLE_SPLITS,
 )
+from polmorfex.pipeline.singleton_lists.table_split import TableSplit
+from polmorfex.pipeline.singleton_lists.unwrapped_row import UnwrappedRow
 
 if TYPE_CHECKING:
     import re
     from collections.abc import Mapping, Sequence
+
+    from polmorfex.pipeline.singleton_lists.dataclasses import (
+        ShapeConstantSpec,
+    )
 
 
 def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
@@ -678,7 +680,7 @@ def unwrap_row(
     row: Mapping[str, str],
     columns: Sequence[str],
     depths: Mapping[str, int] | None = None,
-) -> tuple[dict[str, str], tuple[str, ...]]:
+) -> UnwrappedRow:
     """Unwrap singleton-list ``columns`` of ``row`` or mark it deferred.
 
     When at least one qualifying column holds a multi-element list, the
@@ -686,7 +688,7 @@ def unwrap_row(
     column names.
     """
     if not columns:
-        return dict(row), ()
+        return UnwrappedRow(dict(row), ())
     depth_map = depths or {}
     unwrapped: dict[str, str] = {}
     multi: list[str] = []
@@ -697,8 +699,8 @@ def unwrap_row(
         else:
             unwrapped[column] = new_cell
     if multi:
-        return dict(row), tuple(multi)
-    return {**row, **unwrapped}, ()
+        return UnwrappedRow(dict(row), tuple(multi))
+    return UnwrappedRow({**row, **unwrapped}, ())
 
 
 def rewrap_cell(cell: str, depth: int = 1) -> str:

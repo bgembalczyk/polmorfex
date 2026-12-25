@@ -10,8 +10,8 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
-from polmorfex.pipeline.singleton_lists.dataclasses import TableSplit
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
+from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     WIKTIONARY_PLACEHOLDER_COLS,
