@@ -16,10 +16,10 @@ beztrosko	beztrosko	ADV	bez + trosk + o				Pos					unisegments_metamorphosis
 bowiem	bowiem	SCONJ	bo + wie + m									unisegments_metamorphosis
 brakuje	brakować	VERB	brak + uje		Imp			Sing	3			unisegments_metamorphosis
 broń	broń	NOUN	broń	Fem		Nom		Sing				unisegments_metamorphosis
-byle	byle	AUX	byle									unisegments_metamorphosis
+byle	byle		byle									unisegments_metamorphosis
 były	być	AUX	by + ł + y	Masc.Inan	Imp			Plur				unisegments_metamorphosis
 jesteś	być	AUX	jest + e + ś		Imp			Sing	2			unisegments_metamorphosis
-jesteśmy	być	VERB	jest + e + śmy		Imp			Plur	1			unisegments_metamorphosis
+jesteśmy	być		jest + e + śmy		Imp			Plur	1			unisegments_metamorphosis
 chce	chcieć	VERB	chc + e		Imp			Sing	3			unisegments_metamorphosis
 chodzi	chodzić	VERB	chodz + i		Imp			Sing	3			unisegments_metamorphosis
 chyba	chyba	PART	chyb + a									unisegments_metamorphosis
@@ -160,7 +160,7 @@ umowy	umowa	NOUN	u + mow + y	Fem		Gen		Sing				unisegments_metamorphosis
 ułożył	ułożyć	VERB	u + łoż + y + ł	Masc.Hum	Perf			Sing				unisegments_metamorphosis
 uśmiechnął	uśmiechnąć	VERB	u + śmiech + ną + ł	Masc.Hum	Perf			Sing				unisegments_metamorphosis
 we	w	ADP	we								AdpType=Prep|Variant=Long	unisegments_metamorphosis
-wasze	wasz	DET	w + asz + e	Fem		Acc		Plur	1	Prs	Number[psor]=Plur|Poss=Yes	unisegments_metamorphosis
+wasze	wasz	DET	w + asz + e	Fem		Acc		Plur		Prs	Number[psor]=Plur|Poss=Yes	unisegments_metamorphosis
 ważniejsze	ważny	ADJ	waż + ni + ej + sz + e	Neut		Nom	Cmp	Sing				unisegments_metamorphosis
 wcześniej	wcześnie	ADV	w + cześ + n + iej				Cmp					unisegments_metamorphosis
 wesoło	wesoło	ADV	wesoł + o				Pos					unisegments_metamorphosis
@@ -174,7 +174,7 @@ wszystkich	wszystek	DET	wsz + y + st + k + ich	Masc.Inan		Gen		Plur		Tot		uniseg
 wszystkie	wszystek	DET	wsz + y + st + ki + e	Masc.Inan		Nom		Plur		Tot		unisegments_metamorphosis
 wszystkiego	wszystko	PRON	wsz + y + st + ki + ego	Neut		Gen		Sing		Tot		unisegments_metamorphosis
 wszystkim	wszystko	PRON	wsz + y + st + k + im	Neut		Loc		Sing		Tot		unisegments_metamorphosis
-wami	wy	PRON	w + ami	Masc.Hum		Ins		Plur	1	Prs		unisegments_metamorphosis
+wami	wy	PRON	w + ami	Masc.Hum		Ins		Plur		Prs		unisegments_metamorphosis
 wydając	wydawać	VERB	wy + d + a + jąc		Imp							unisegments_metamorphosis
 wówczas	wówczas	ADV	w + ów + czas							Dem		unisegments_metamorphosis
 własne	własny	ADJ	włas + n + e	Neut		Acc	Pos	Plur				unisegments_metamorphosis

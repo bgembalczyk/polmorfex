@@ -1,101 +1,101 @@
-lexeme_id	lemma	name_category	qualifier	sources
-3987	aloploidalność			polimorf
-8308	aprowizatorka			polimorf
-14759	Bartczyszyn	nazwisko		polimorf
-14865	bartokowski			polimorf
-22758	Błocian	nazwisko		polimorf
-26857	Broneczek	imię		polimorf
-31020	calowy			polimorf
-44373	ćpać			polimorf
-44464	ćwierćton			polimorf
-48908	dębiczanka			polimorf
-49583	dimorfizm			polimorf
-55291	Drzewucka	nazwisko		polimorf
-56594	dwuboista			polimorf
-56860	dwukoleśność		daw.	polimorf
-58920	dyżurna			polimorf
-66945	Famielec	nazwisko		polimorf
-88356	Harań	nazwisko		polimorf
-108038	kapslowy			polimorf
-115463	klubowiec			polimorf
-116795	kobylańskość			polimorf
-120400	kondylomat			polimorf
-122477	Kopik	nazwisko		polimorf
-124470	kostropaty			polimorf
-127429	kreskowany			polimorf
-127765	krętowłosość			polimorf
-129246	Krykowski	nazwisko		polimorf
-132557	Kunas	nazwisko		polimorf
-144558	łęknickość			polimorf
-147908	Majtka	nazwisko		polimorf
-152418	matinka			polimorf
-154339	menopauzalny			polimorf
-169626	nasiarczanie			polimorf
-169763	nasłupność			polimorf
-172670	nieaerodynamiczność			polimorf
-176949	niebeludżyjski			polimorf
-178070	niebeztroskość			polimorf
-186062	niedobrzańskość			polimorf
-187018	niedragońskość			polimorf
-198170	niejarzmowość			polimorf
-199387	niejukagirski			polimorf
-208807	niełącki			polimorf
-208870	niełęgowatość			polimorf
-209844	niemalutenieczko			polimorf
-213427	niemorałowość			polimorf
-215126	nienardowość			polimorf
-215978	nieniebieściuchny			polimorf
-220703	nieozdrowieńczość			polimorf
-227471	niepoużytkowość			polimorf
-230687	nieprzeciwślimakowy			polimorf
-237005	nierutecki			polimorf
-239019	niesiedmiowodność			polimorf
-239366	nieskagerracki			polimorf
-240012	nieskwierzyńskość			polimorf
-243748	niesybiracki			polimorf
-254081	niewkurzającość			polimorf
-261586	nieżywność			polimorf
-262959	nota			polimorf
-264271	obchodowość			polimorf
-271005	okółkowaty		rzad.	polimorf
-282921	Paszuk	nazwisko		polimorf
-291384	Pławin	nazwa_geograficzna		polimorf
-303221	powątpiewać			polimorf
-308680	proklamować			polimorf
-311142	przeciwpołudnik			polimorf
-312045	przedsprzedaż			polimorf
-321784	Radówek	nazwa_geograficzna		polimorf
-325394	reobaza			polimorf
-331880	rozżerać			polimorf
-335401	rzeszność		indyw.	polimorf
-337645	samouczący			polimorf
-348063	smakowicie			polimorf
-350792	sowietologia			polimorf
-350793	sowietologia		hom.	polimorf
-350794	sowietologia		arch.|char.	polimorf
-353796	Stanienda	nazwisko		polimorf
-355065	Stefa	imię		polimorf
-358597	Styrczula	nazwisko		polimorf
-358598	Styrczula	nazwisko	hom.	polimorf
-358599	Styrczula	nazwisko	char.	polimorf
-359472	Sukta	nazwisko		polimorf
-360753	Swadzim	nazwa_geograficzna		polimorf
-361622	symultanizm			polimorf
-364869	szerokootworowy			polimorf
-368552	szymanowski			polimorf
-368553	Szymanowski	nazwisko		polimorf
-371802	świrk			polimorf
-371803	Świrk	nazwisko		polimorf
-375721	terpenoid			polimorf
-376291	timokratyczny			polimorf
-376496	tłoczliwy			polimorf
-383866	tyroksyna			polimorf
-387221	uprzykrzać			polimorf
-388165	usprzętowić		rzad.	polimorf
-388833	utrwalać			polimorf
-404544	wszechbłękit		daw.	polimorf
-407323	wylękniony			polimorf
-413487	zakatalogować			polimorf
-416382	Zarzetka	nazwa_geograficzna		polimorf
-419627	zdrutowywać			polimorf
-428274	Żychlewicz	nazwisko		polimorf
+lemma	name_category	qualifier	sources
+aloploidalność			polimorf
+aprowizatorka			polimorf
+Bartczyszyn	nazwisko		polimorf
+bartokowski			polimorf
+Błocian	nazwisko		polimorf
+Broneczek	imię		polimorf
+calowy			polimorf
+ćpać			polimorf
+ćwierćton			polimorf
+dębiczanka			polimorf
+dimorfizm			polimorf
+Drzewucka	nazwisko		polimorf
+dwuboista			polimorf
+dwukoleśność		daw.	polimorf
+dyżurna			polimorf
+Famielec	nazwisko		polimorf
+Harań	nazwisko		polimorf
+kapslowy			polimorf
+klubowiec			polimorf
+kobylańskość			polimorf
+kondylomat			polimorf
+Kopik	nazwisko		polimorf
+kostropaty			polimorf
+kreskowany			polimorf
+krętowłosość			polimorf
+Krykowski	nazwisko		polimorf
+Kunas	nazwisko		polimorf
+łęknickość			polimorf
+Majtka	nazwisko		polimorf
+matinka			polimorf
+menopauzalny			polimorf
+nasiarczanie			polimorf
+nasłupność			polimorf
+nieaerodynamiczność			polimorf
+niebeludżyjski			polimorf
+niebeztroskość			polimorf
+niedobrzańskość			polimorf
+niedragońskość			polimorf
+niejarzmowość			polimorf
+niejukagirski			polimorf
+niełącki			polimorf
+niełęgowatość			polimorf
+niemalutenieczko			polimorf
+niemorałowość			polimorf
+nienardowość			polimorf
+nieniebieściuchny			polimorf
+nieozdrowieńczość			polimorf
+niepoużytkowość			polimorf
+nieprzeciwślimakowy			polimorf
+nierutecki			polimorf
+niesiedmiowodność			polimorf
+nieskagerracki			polimorf
+nieskwierzyńskość			polimorf
+niesybiracki			polimorf
+niewkurzającość			polimorf
+nieżywność			polimorf
+nota			polimorf
+obchodowość			polimorf
+okółkowaty		rzad.	polimorf
+Paszuk	nazwisko		polimorf
+Pławin	nazwa_geograficzna		polimorf
+powątpiewać			polimorf
+proklamować			polimorf
+przeciwpołudnik			polimorf
+przedsprzedaż			polimorf
+Radówek	nazwa_geograficzna		polimorf
+reobaza			polimorf
+rozżerać			polimorf
+rzeszność		indyw.	polimorf
+samouczący			polimorf
+smakowicie			polimorf
+sowietologia			polimorf
+sowietologia		hom.	polimorf
+sowietologia		arch.|char.	polimorf
+Stanienda	nazwisko		polimorf
+Stefa	imię		polimorf
+Styrczula	nazwisko		polimorf
+Styrczula	nazwisko	hom.	polimorf
+Styrczula	nazwisko	char.	polimorf
+Sukta	nazwisko		polimorf
+Swadzim	nazwa_geograficzna		polimorf
+symultanizm			polimorf
+szerokootworowy			polimorf
+szymanowski			polimorf
+Szymanowski	nazwisko		polimorf
+świrk			polimorf
+Świrk	nazwisko		polimorf
+terpenoid			polimorf
+timokratyczny			polimorf
+tłoczliwy			polimorf
+tyroksyna			polimorf
+uprzykrzać			polimorf
+usprzętowić		rzad.	polimorf
+utrwalać			polimorf
+wszechbłękit		daw.	polimorf
+wylękniony			polimorf
+zakatalogować			polimorf
+Zarzetka	nazwa_geograficzna		polimorf
+zdrutowywać			polimorf
+Żychlewicz	nazwisko		polimorf

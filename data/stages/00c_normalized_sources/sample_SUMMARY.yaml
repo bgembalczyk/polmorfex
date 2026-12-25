@@ -13,8 +13,8 @@ stats:
     sgjp: 7458563
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 973
-    wiktionary_suffixes: 4540
-  total_records: 20148409
+    wiktionary_suffixes: 4538
+  total_records: 20148407
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -105,14 +105,13 @@ tables:
     path: nkjp1m/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 25580
+    bytes: 25472
     columns:
     - form
     - lemma
     - pos
     - token
     - inflection
-    - homonym
     - analyses
     - context
     - form_key
@@ -223,7 +222,7 @@ tables:
     path: unisegments_metamorphosis/sample_entries.tsv
     storage: git
     rows: 198
-    bytes: 80083
+    bytes: 79996
     columns:
     - form
     - lemma
@@ -242,7 +241,7 @@ tables:
     path: wiktionary_prefixes/sample_entries.tsv
     storage: git
     rows: 973
-    bytes: 203326
+    bytes: 203087
     columns:
     - form
     - affix

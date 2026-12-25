@@ -24,15 +24,17 @@ na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   innej tabeli (`morphynet`, `polish_wfn`, `wiktionary_prefixes`).
 - **Odwołania do wierszy.** Kolumny `record_row`, `inflected_row` i inne
   `*_row` w tabelach pomocniczych to numery wierszy tabeli głównej, liczone
-  od 1 bez nagłówka.
+  od 1 bez nagłówka. W publicznych próbkach taki numer wskazuje wiersz
+  pełnej tabeli, a nie próbki.
 - **Wiersze tokenów (`ccpl`, `nkjp1m`).** Wiersz to token, a nie rekord 00a.
-  `nkjp1m` ma na początku kolumnę `sentence` (numer rekordu, czyli zdania,
-  w tabeli 00a, liczony od 1 po wszystkich plikach źródła) i `token_index`
-  (numer tokenu w zdaniu od 1). `ccpl` ich nie ma: wiersze zdania stoją
-  obok siebie w kolejności tokenów. Etap 00c czyta te wiersze wprost, bez
-  składania ich w zdanie (`SUMMARY.yaml` ma klucz `token_rows` z polem
-  `numbered`); numerem rekordu jest dla niego `sentence`, a bez niego
-  kolejny numer wiersza.
+  W obu tabelach wiersze zdania stoją obok siebie w kolejności tokenów.
+  `nkjp1m` ma na początku kolumnę `sentence_start`: `1` w pierwszym tokenie
+  zdania, dalej pusta. Odczyt liczy z niej `sentence` (numer rekordu, czyli
+  zdania, w tabeli 00a, od 1 po wszystkich plikach źródła) i `token_index`
+  (numer tokenu w zdaniu od 1). `ccpl` granic zdań nie ma. Etap 00c czyta te
+  wiersze wprost, bez składania ich w zdanie (`SUMMARY.yaml` ma klucz
+  `token_rows` z polem `numbered`, a w `nkjp1m` też `starts`); numerem rekordu jest dla
+  niego `sentence`, a bez niego kolejny numer wiersza.
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
 - **`dataset`** (identyfikator źródła) jest kolumną tylko w `ccpl`,
@@ -95,21 +97,21 @@ wszystkie 7 458 563 wiersze 00a.
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `form` | tekst | Forma wyrazu, np. `Anatolkom`, `Jaworach`. |
-| `lexeme_id` | liczba całkowita | Numer wiersza w `lexemes.tsv`. |
+| `lexeme_row` | liczba całkowita | Numer wiersza w `lexemes.tsv`. |
 | `tag` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
 
 `lexemes.tsv` (409 506 wierszy; klucz `shared_cells` w `SUMMARY.yaml`):
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `lexeme_id` | liczba całkowita | Numer kolejny od 1. |
 | `lemma` | tekst | Lemat bez dodatku po dwukropku, np. `Bedra`. |
 | `homonym` | tekst | Dodatek SGJP po dwukropku (kod homonimu i klasy fleksyjnej), np. `Sm1`, `Sm1_pt`. Pusty, gdy lemat nie ma homonimów. Odczyt skleja go z lematem (`Bedra:Sm1`). |
 | `name_category` | tekst | Kategoria nazwy, np. `nazwisko`, `imię`, `nazwa_geograficzna\|nazwisko`. Pusta i `-` mają znaczenie zależne od tagu (niżej). |
 | `qualifier` | tekst | Kwalifikator użycia, np. `daw.`, `przest.`, `rzad.`, `pot.`. Wartości łączy przecinek, a w 1 085 wierszach źródła `\|`. |
 
 Kluczem jest cała czwórka, bo formy jednego lematu mogą mieć różne
-kwalifikatory.
+kwalifikatory. Tabela nie ma kolumny z numerem: leksem to numer jej
+wiersza, liczony od 1 bez nagłówka.
 
 `tags_schemas.tsv` (509 tagów): `tag_id` i `tag`, zwykły tekst, np.
 `subst:pl:dat:m1`. Nie ma w niej tagów, które mają tylko wiersze pominięte.
@@ -150,7 +152,7 @@ liczby są w `SUMMARY.yaml`: 164 formy, których źródło nie ma
 kwalifikatorem niż wiersz podstawowy (`rows_without_base`, np. `mdliłom`),
 które są zwykłymi wierszami `records.tsv`.
 
-### polimorf (`polimorf/records.tsv`, 7 401 844 wiersze)
+### polimorf (`polimorf/records.tsv`, 6 472 014 wierszy, i 3 tabele pomocnicze)
 
 PoliMorf (SGJP z Morfologikiem). Tabele są skrócone, a odczyt etapu 00b
 (`RawSource`, `read_raw_records`) oddaje kolumny z 00a: `form`, `lemma`,
@@ -159,40 +161,41 @@ PoliMorf (SGJP z Morfologikiem). Tabele są skrócone, a odczyt etapu 00b
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `form` | tekst | Forma wyrazu. |
-| `lexeme_id` | liczba całkowita | Numer wiersza w `lexemes.tsv`. |
+| `lexeme_row` | liczba całkowita | Numer wiersza w `lexemes.tsv`. |
 | `tag` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
 
-`lexemes.tsv` (428 831 wierszy) ma każdą trójkę `lemma`,
-`name_category`, `qualifier` raz:
+`lexemes.tsv` (428 831 wierszy; klucz `shared_cells`) ma każdą trójkę
+`lemma`, `name_category`, `qualifier` raz. Leksem to numer wiersza tej
+tabeli, liczony od 1 bez nagłówka.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `lexeme_id` | liczba całkowita | Kolejny numer od 1. |
 | `lemma` | tekst | Lemat, bez dodatków po dwukropku (inaczej niż w `sgjp`). |
-| `name_category` | tekst | Kategoria nazwy, także złożona (`nazwa_pospolita\|nazwa_firmy`). Znaczenie pustej komórki i `-` zależy od tagu wiersza (niżej). |
+| `name_category` | tekst | Kategoria nazwy, także złożona (`nazwa_pospolita\|nazwa_firmy`). Znaczenie pustej komórki i `-` zależy od tagu wiersza (jak w `sgjp`). |
 | `qualifier` | tekst | Kwalifikator użycia; `\"` to cudzysłów zapisany jak w JSON-ie. |
 
-`tags_schemas.tsv` (607 wierszy) ma kolumny `tag_id` i `tag`; tag jest
+`tags_schemas.tsv` (517 wierszy) ma kolumny `tag_id` i `tag`; tag jest
 zwykłym tekstem, nie JSON-em.
 
+`derived_rows_exceptions.tsv` (132 wiersze): `record_row` i `tag` formy
+osobowej, której źródło nie ma, choć tworzy ją reguła (np. `brakłom`).
+
 Wiersz *n* tabeli nie jest rekordem *n* z 00a. Reguły są w `SUMMARY.yaml`
-tej tabeli i stamtąd bierze je odczyt:
+tej tabeli i stamtąd bierze je odczyt. Są te same co w `sgjp`:
 
 - `constant_columns`: `dataset` ma zawsze wartość `polimorf`.
-- `deduplicated_rows`: 232 084 pełne duplikaty pominięte; zostaje
-  pierwsze wystąpienie. Wiersze różniące się kwalifikatorem lub kategorią
-  nie są duplikatami.
-- `row_compaction.default_values`: przy tagach `subst` i `depr` pusta
+- `deduplicated_rows`: 232 084 pełne duplikaty pominięte przed składaniem
+  wierszy; zostaje pierwsze wystąpienie. Wiersze różniące się
+  kwalifikatorem lub kategorią nie są duplikatami.
+- `conditional_defaults`: przy tagach `subst` i `depr` pusta
   `name_category` oznacza `nazwa_pospolita`, a `-` brak kategorii w
   źródle (192 wiersze, głównie zaimki). Przy innych tagach pusta
-  komórka to brak kategorii. Dosłowne `-` w źródle albo kategoria przy
-  innym tagu przerywa eksport.
-- `row_compaction.derived_rows`: 871 757 wierszy `:neg` nie jest
-  zapisanych. Odczyt dodaje po każdym wierszu `:aff` wiersz z formą
-  `nie` + `form` i tagiem `:neg`. `:neg` bez `:aff` albo `:aff` bez
-  `:neg` przerywa eksport. Przymiotniki i przysłówki na `nie-` z własnym
-  lematem są zwykłymi wierszami.
-- `row_compaction.lexemes`: opis `lexemes.tsv` i kolejność kolumn źródła.
+  komórka to brak kategorii.
+- `derived_row_families`: nie są zapisane 871 757 wierszy `:neg`
+  i 929 830 osobowych form `praet` i `cond`.
+
+Przymiotniki i przysłówki na `nie-` z własnym lematem są zwykłymi
+wierszami.
 
 ## Słowotwórstwo i morfologia
 
@@ -269,6 +272,13 @@ odtwarza pełne cechy i spany; inaczej wiersz trafia do `deferred/`
 `Animacy`). Dziś takich wierszy nie ma. Kluczy `PPM` i `annot_name`
 z 00a nie zachowano.
 
+Cztery błędne adnotacje z jawnej listy
+(`source_modules/unisegments_metamorphosis/broken_items.py`) trafiają do
+`deferred/unisegments_metamorphosis/records_items.tsv` (układ jak w
+przedrostkach, powód `wrong_annotation`), a ich komórki są puste:
+`person` przy `wami` i `wasze` (`1` zamiast `2`), `upos` przy `byle`
+(`AUX`) i `jesteśmy` (`VERB`, choć `jesteś` ma `AUX`).
+
 ### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 317 wierszy)
 
 Przedrostki wyciągnięte z angielskiego i polskiego Wikisłownika. Brak
@@ -287,7 +297,7 @@ wartości to pusta komórka (w pliku źródłowym `-`). Numery wersji stron
 | `examples` | tekst | Słowa z przykładów użycia, rozdzielone przecinkami. |
 | `sources` | tekst | Skąd pochodzi wpis: `en`, `pl` lub `en,pl`. |
 
-Szesnaście wartości zepsutych przez import z Wikisłownika lub błędnych
+21 wartości zepsutych przez import z Wikisłownika lub błędnych
 trafia do `deferred/wiktionary_prefixes/records_items.tsv` (z próbką
 `sample_records_items.tsv`); nic nie jest poprawiane, a wiersz zostaje.
 Kolumny: `record_row` (wiersz w `records.tsv`), `item` (pozycja elementu
@@ -300,10 +310,17 @@ jest w danych, a wartości brakuje, eksport kończy się błędem.
 | `defer_reason` | Liczba | Co odłożono |
 | --- | --- | --- |
 | `lost_exponent` | 4 | znaczenia ze zgubioną potęgą (`106` zamiast 10⁶) |
-| `template_residue` | 4 | resztki szablonu Wikipedii (`wikipedia kilo`) |
+| `template_residue` | 5 | resztki szablonu Wikipedii (`wikipedia kilo`) i etymologia `owo` |
 | `merged_etymologies` | 5 | całe etymologie sklejone z kilku znaczeń |
 | `example_without_affix` | 2 | `szokować` i `sypać` przy przedrostku `z` |
 | `misspelled_example` | 1 | `heksamtr` przy przedrostku `heksa` |
+| `language_name_only` | 1 | etymologia będąca samą nazwą języka (`de`) |
+| `truncated_etymology` | 1 | urwana etymologia `geronto` |
+| `cross_reference` | 2 | `zob wielo-` (`multi`), `zob. przykłady` (`na`) |
+
+W `meaning_pl` usuwane jest też wcięcie `::` przed numerem znaczenia
+(18 miejsc w `nad`, `nie` i `od`). Numer, np. `(1.1.1)`, zostaje, bo tylko
+on mówi, które znaczenie jest podrzędne.
 
 ### wiktionary_suffixes (`records.tsv` 445 i `suffix_forms.tsv` 3 016 wierszy)
 
@@ -327,33 +344,51 @@ treść szablonów, poprawia jawna tabela w
 W przedrostkach i przyrostkach usuwane są wielokropki z początku
 `meaning_pl` i każdego jego znaczenia; wielokropek po słowie zostaje.
 
+Szesnaście wartości z jawnej listy
+(`source_modules/wiktionary_suffixes/broken_items.py`) trafia do
+`deferred/wiktionary_suffixes/records_items.tsv`, już po poprawkach.
+`record_row` to wiersz w `records.tsv`.
+
+| `defer_reason` | Liczba | Co odłożono |
+| --- | --- | --- |
+| `template_residue` | 2 | etymologie `arium` i `alny` |
+| `language_name_only` | 4 | etymologie `ant`, `cki`, `gnozja`, `izm` |
+| `truncated_etymology` | 1 | etymologia `owicz` |
+| `cross_reference` | 7 | etymologie `fobia`, `terapia`, `yna` i znaczenia `yk`, `ysko`, `yzm`, `yna` (tylko `zob -ina#pl -ina`) |
+| `wrong_example` | 2 | `pomoże` przy `ż` i `że` |
+
 ## Korpusy
 
 ### nkjp1m (`nkjp1m/records.tsv`, 1 215 875 wierszy, i `tags_schemas.tsv`)
 
 Jeden wiersz to jeden token (wszystkich zdań jest 85 662). Zdanie
-składa się z wierszy o tym samym `sentence`; jego tokeny to kolejne
-`token_index`. Identyfikatory z oryginalnego korpusu (`nkjp_ids`,
-`nkjp_par`, `nkjp_sent`, `nkjp_text`) i podział zbioru `split` (`train`,
+zaczyna wiersz z `sentence_start` i trwa do następnego takiego wiersza.
+Identyfikatory z oryginalnego korpusu (`nkjp_ids`, `nkjp_par`,
+`nkjp_sent`, `nkjp_text`) i podział zbioru `split` (`train`,
 `validation`, `test`; dodany przez 00a) nie są zachowane, więc zdania nie
 da się już przypisać do tekstu ani podziału.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `sentence` | liczba całkowita | Numer zdania, czyli rekordu 00a (od 1). |
-| `token_index` | liczba całkowita | Numer tokenu w zdaniu (od 1). |
-| `lemmas` | tekst | Lemat tokenu. |
+| `sentence_start` | `1` lub pusta | `1` w pierwszym tokenie zdania. |
+| `lemmas` | tekst | Lemat tokenu. Pusty, gdy równy tokenowi (638 658 wierszy). `_` w miejscu odłożonego lematu, gdy token nie jest `_`. |
 | `nps` | `1` lub pusta | `1`, gdy przed tokenem nie ma spacji (aglutynanty `-em`, `-eś`, partykuła `by`); 209 979 tokenów. |
 | `tags` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
-| `tokens` | tekst | Forma tokenu. |
+| `tokens` | tekst | Forma tokenu, bez miękkiego łącznika (był w jednym: `prószył`). |
 
 `tags_schemas.tsv` (1 019 wierszy) ma `tag_id` i `tags`: pełny tag
-morfosyntaktyczny, np. `subst:sg:nom:m1`.
+morfosyntaktyczny, np. `subst:sg:nom:m1`, jako zwykły tekst.
 
 Odczyt odtwarza dwie kolumny 00a: `poses` (klasa fleksyjna, np. `subst`) to
 część tagu przed pierwszym `:` (`derived_prefix_columns`), a `cposes`
 (gruba część mowy: `N`, `V`, `A`, `Adv` itd.) wynika z `poses` według mapy
-40 klas (`mapped_columns`).
+40 klas (`mapped_columns`). Lemat równy tokenowi przywraca klucz
+`restated_lemmas`.
+
+22 złe lematy trafiają do `deferred/nkjp1m/records_items.tsv` (układ jak w
+`wiktionary_prefixes`, `item` pusty): `wrong_agglutinate_lemma` 4 (tag
+`aglt`, lemat inny niż `być`) i `affix_notation_lemma` 18 (lemat
+w zapisie `+ż`). Odczyt oddaje w ich miejsce pusty lemat.
 
 ### ccpl (`ccpl/records.tsv`, 542 336 wierszy)
 

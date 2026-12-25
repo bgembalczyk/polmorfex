@@ -8,13 +8,13 @@ stats:
     nkjp1m: 1215875
     obserwatorium_uw: 1885
     plwordnet: 427977
-    polimorf: 7401844
+    polimorf: 6472014
     polish_wfn: 262887
     sgjp: 5708373
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 15763830
+  total_records: 14834000
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 149199
@@ -376,6 +376,18 @@ tables:
     - defer_reason
     - defer_columns
     - sources
+  deferred/nkjp1m/sample_records_items.tsv:
+    path: deferred/nkjp1m/sample_records_items.tsv
+    storage: git
+    rows: 22
+    bytes: 1102
+    columns:
+    - record_row
+    - item
+    - value
+    - defer_reason
+    - defer_columns
+    - sources
   deferred/obserwatorium_uw/sample_records.tsv:
     path: deferred/obserwatorium_uw/sample_records.tsv
     storage: git
@@ -530,11 +542,35 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/unisegments_metamorphosis/sample_records_items.tsv:
+    path: deferred/unisegments_metamorphosis/sample_records_items.tsv
+    storage: git
+    rows: 4
+    bytes: 284
+    columns:
+    - record_row
+    - item
+    - value
+    - defer_reason
+    - defer_columns
+    - sources
   deferred/wiktionary_prefixes/sample_records_items.tsv:
     path: deferred/wiktionary_prefixes/sample_records_items.tsv
     storage: git
+    rows: 21
+    bytes: 2158
+    columns:
+    - record_row
+    - item
+    - value
+    - defer_reason
+    - defer_columns
+    - sources
+  deferred/wiktionary_suffixes/sample_records_items.tsv:
+    path: deferred/wiktionary_suffixes/sample_records_items.tsv
+    storage: git
     rows: 16
-    bytes: 1756
+    bytes: 1171
     columns:
     - record_row
     - item
@@ -954,10 +990,9 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 3944
+    bytes: 3143
     columns:
-    - sentence
-    - token_index
+    - sentence_start
     - lemmas
     - nps
     - tags
@@ -967,7 +1002,7 @@ tables:
     path: nkjp1m/sample_tags_schemas.tsv
     storage: git
     rows: 489
-    bytes: 17030
+    bytes: 16052
     columns:
     - tag_id
     - tags
@@ -1133,13 +1168,21 @@ tables:
     - ili
     - definition
     - sources
+  polimorf/sample_derived_rows_exceptions.tsv:
+    path: polimorf/sample_derived_rows_exceptions.tsv
+    storage: git
+    rows: 132
+    bytes: 4937
+    columns:
+    - record_row
+    - tag
+    - sources
   polimorf/sample_lexemes.tsv:
     path: polimorf/sample_lexemes.tsv
     storage: git
     rows: 100
-    bytes: 3347
+    bytes: 2656
     columns:
-    - lexeme_id
     - lemma
     - name_category
     - qualifier
@@ -1147,18 +1190,18 @@ tables:
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
-    rows: 464
-    bytes: 15157
+    rows: 408
+    bytes: 13165
     columns:
     - form
-    - lexeme_id
+    - lexeme_row
     - tag
     - sources
   polimorf/sample_tags_schemas.tsv:
     path: polimorf/sample_tags_schemas.tsv
     storage: git
-    rows: 607
-    bytes: 23700
+    rows: 517
+    bytes: 20217
     columns:
     - tag_id
     - tag
@@ -1186,9 +1229,8 @@ tables:
     path: sgjp/sample_lexemes.tsv
     storage: git
     rows: 100
-    bytes: 3148
+    bytes: 2462
     columns:
-    - lexeme_id
     - lemma
     - homonym
     - name_category
@@ -1198,10 +1240,10 @@ tables:
     path: sgjp/sample_records.tsv
     storage: git
     rows: 368
-    bytes: 10386
+    bytes: 10387
     columns:
     - form
-    - lexeme_id
+    - lexeme_row
     - tag
     - sources
   sgjp/sample_tags_schemas.tsv:
@@ -1217,7 +1259,7 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 198
-    bytes: 15773
+    bytes: 15764
     columns:
     - form
     - lemma
@@ -1236,7 +1278,7 @@ tables:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 317
-    bytes: 43324
+    bytes: 43146
     columns:
     - prefix
     - variants
@@ -1250,7 +1292,7 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 445
-    bytes: 68058
+    bytes: 67820
     columns:
     - suffix
     - kind

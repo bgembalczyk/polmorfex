@@ -14,15 +14,19 @@ wiersze, formy, lematy, niepuste kolumny i relacje).
 | kaikki_enwiktionary | 2 094 485 | 1 189 228 | 95 240 | 164 730 |
 | kaikki_plwiktionary | 2 092 716 | 993 755 | 101 339 | 441 373 |
 | morphynet | 117 422 | 74 509 | 74 508 | 58 711 |
-| nkjp1m | 1 215 875 | 124 259 | 50 195 | 0 |
+| nkjp1m | 1 215 875 | 124 258 | 50 228 | 0 |
 | obserwatorium_uw | 2 184 | 2 148 | 2 148 | 8 104 |
 | plwordnet | 429 650 | 131 944 | 131 943 | 485 125 |
-| polimorf | 8 505 685 | 5 353 692 | 380 172 | 0 |
+| polimorf | 8 273 601 | 5 353 692 | 380 172 | 0 |
 | polish_wfn | 262 887 | 261 222 | 0 | 189 217 |
 | sgjp | 7 458 563 | 4 935 006 | 340 007 | 0 |
 | unisegments_metamorphosis | 203 | 197 | 170 | 0 |
 | wiktionary_prefixes | 659 | 659 | 0 | 0 |
 | wiktionary_suffixes | 1 079 | 1 069 | 0 | 0 |
+
+Wiersze `nkjp1m` i `polimorf` przeliczono 2026-12-25: `polimorf` nie ma
+już duplikatów, a w `nkjp1m` lemat nie jest dzielony na `:` (4 672 lematy,
+wcześniej ucięte) i 22 złe lematy są puste, bez `inflection`.
 
 ## Straty znalezione w audycie (przed zmianą)
 
@@ -112,7 +116,7 @@ informacje leżą w kolumnach zagnieżdżonych.
 | plwordnet | 429 650 → 815 964 | `analyses` 196 526, `senses` 427 973, `relations` 441 300, `node` 427 973 |
 | polish_wfn | 262 887 → 262 887 | `node` 262 887 (rodzic w 189 217) |
 | sgjp | 7 458 563 → 7 458 563 | `source_category` 1 526 639, `source_qualifiers` 33 184 |
-| polimorf | 8 505 685 → 8 505 685 | `source_category` 1 753 713 |
+| polimorf | 8 273 601 → 8 273 601 | `source_category` 1 725 490 |
 | morphynet | 117 422 → 117 422 | bez zmian (nic nie ginęło) |
 
 Nowe wiersze: hasła wielowyrazowe Kaikki (10 020 EN, 13 406 PL, jako

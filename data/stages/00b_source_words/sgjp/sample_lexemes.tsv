@@ -1,101 +1,101 @@
-lexeme_id	lemma	homonym	name_category	qualifier	sources
-3327	Bartczyszyn	Sm1	nazwisko		sgjp
-3328	Bartczyszyn	Sf	nazwisko		sgjp
-8921	Broneczek		imię		sgjp
-11860	Błocian	Sm1	nazwisko		sgjp
-11861	Błocian	Sf	nazwisko		sgjp
-21201	Drzewucka		nazwisko		sgjp
-24835	Famielec	Sm1	nazwisko		sgjp
-24836	Famielec	Sf	nazwisko		sgjp
-36222	Harań	Sm1	nazwisko		sgjp
-36223	Harań	Sf	nazwisko		sgjp
-50214	Kopik	Sm1	nazwisko		sgjp
-50215	Kopik	Sf	nazwisko		sgjp
-53998	Krykowski		nazwisko		sgjp
-56249	Kunas	Sm1	nazwisko		sgjp
-56250	Kunas	Sf	nazwisko		sgjp
-62839	Majtka	Sm1	nazwisko		sgjp
-62840	Majtka	Sf	nazwisko		sgjp
-79035	Paszuk	Sm1	nazwisko		sgjp
-79036	Paszuk	Sf	nazwisko		sgjp
-88257	Pławin		nazwa_geograficzna		sgjp
-89241	Radówek		nazwa_geograficzna		sgjp
-100838	Stanienda	Sm1	nazwisko		sgjp
-100839	Stanienda	Sf	nazwisko		sgjp
-101513	Stefa		imię		sgjp
-103107	Styrczula	Sm1	nazwisko		sgjp
-103108	Styrczula	Sf	nazwisko	char.	sgjp
-103109	Styrczula	Sf	nazwisko		sgjp
-103110	Styrczula	Sf	nazwisko	hom.	sgjp
-103553	Sukta	Sm1	nazwisko		sgjp
-103554	Sukta	Sf	nazwisko		sgjp
-104099	Swadzim		nazwa_geograficzna		sgjp
-108097	Szymanowski		nazwisko		sgjp
-123006	Zarzetka		nazwa_geograficzna		sgjp
-128188	aloploidalność				sgjp
-134623	bartokowski				sgjp
-142469	calowy				sgjp
-155947	dwuboista				sgjp
-156135	dwukoleśność			daw.	sgjp
-157593	dyżurna				sgjp
-158610	dębiczanka				sgjp
-183715	kapslowy				sgjp
-187377	klubowiec	Sm1			sgjp
-187378	klubowiec	Sm3			sgjp
-187791	kobylańskość				sgjp
-192136	kostropaty				sgjp
-193580	kreskowany				sgjp
-195228	krętowłosość				sgjp
-204276	matinka				sgjp
-205352	menopauzalny				sgjp
-214337	nasiarczanie				sgjp
-214688	nasłupność				sgjp
-220945	niebeztroskość				sgjp
-228652	niedragońskość				sgjp
-238750	niejarzmowość				sgjp
-239782	niejukagirski				sgjp
-248582	niemalutenieczko				sgjp
-251493	niemorałowość				sgjp
-253223	nienardowość				sgjp
-253958	nieniebieściuchny				sgjp
-258239	nieozdrowieńczość				sgjp
-264010	niepoużytkowość				sgjp
-274813	niesiedmiowodność				sgjp
-275687	nieskwierzyńskość				sgjp
-278792	niesybiracki				sgjp
-287285	niewkurzającość				sgjp
-294475	niełącki				sgjp
-294516	niełęgowatość				sgjp
-295889	nieżywność				sgjp
-296793	nota				sgjp
-297636	obchodowość				sgjp
-303709	okółkowaty			rzad.	sgjp
-323692	powątpiewać				sgjp
-326480	proklamować				sgjp
-328141	przeciwpołudnik				sgjp
-344455	rozżerać				sgjp
-345862	rzeszność			indyw.	sgjp
-347587	samouczący				sgjp
-352571	smakowicie				sgjp
-353738	sowietologia				sgjp
-353739	sowietologia			hom.	sgjp
-353740	sowietologia			arch.,char.	sgjp
-359893	symultanizm				sgjp
-359894	symultanizm			niepopr.	sgjp
-363570	szymanowski				sgjp
-366573	terpenoid				sgjp
-370893	tyroksyna				sgjp
-371152	tłoczliwy				sgjp
-373602	uprzykrzać				sgjp
-374215	usprzętowić			rzad.	sgjp
-374686	utrwalać				sgjp
-382575	wszechbłękit			daw.	sgjp
-384896	wylękniony				sgjp
-399908	ćpać				sgjp
-403488	łęknickość				sgjp
-404617	Świrk	Sm1	nazwisko		sgjp
-404618	Świrk	Sf	nazwisko		sgjp
-406300	świrk	Sm2			sgjp
-406301	świrk	Sm3			sgjp
-407482	Żychlewicz	Sm1	nazwisko		sgjp
-407483	Żychlewicz	Sf	nazwisko		sgjp
+lemma	homonym	name_category	qualifier	sources
+Bartczyszyn	Sm1	nazwisko		sgjp
+Bartczyszyn	Sf	nazwisko		sgjp
+Broneczek		imię		sgjp
+Błocian	Sm1	nazwisko		sgjp
+Błocian	Sf	nazwisko		sgjp
+Drzewucka		nazwisko		sgjp
+Famielec	Sm1	nazwisko		sgjp
+Famielec	Sf	nazwisko		sgjp
+Harań	Sm1	nazwisko		sgjp
+Harań	Sf	nazwisko		sgjp
+Kopik	Sm1	nazwisko		sgjp
+Kopik	Sf	nazwisko		sgjp
+Krykowski		nazwisko		sgjp
+Kunas	Sm1	nazwisko		sgjp
+Kunas	Sf	nazwisko		sgjp
+Majtka	Sm1	nazwisko		sgjp
+Majtka	Sf	nazwisko		sgjp
+Paszuk	Sm1	nazwisko		sgjp
+Paszuk	Sf	nazwisko		sgjp
+Pławin		nazwa_geograficzna		sgjp
+Radówek		nazwa_geograficzna		sgjp
+Stanienda	Sm1	nazwisko		sgjp
+Stanienda	Sf	nazwisko		sgjp
+Stefa		imię		sgjp
+Styrczula	Sm1	nazwisko		sgjp
+Styrczula	Sf	nazwisko	char.	sgjp
+Styrczula	Sf	nazwisko		sgjp
+Styrczula	Sf	nazwisko	hom.	sgjp
+Sukta	Sm1	nazwisko		sgjp
+Sukta	Sf	nazwisko		sgjp
+Swadzim		nazwa_geograficzna		sgjp
+Szymanowski		nazwisko		sgjp
+Zarzetka		nazwa_geograficzna		sgjp
+aloploidalność				sgjp
+bartokowski				sgjp
+calowy				sgjp
+dwuboista				sgjp
+dwukoleśność			daw.	sgjp
+dyżurna				sgjp
+dębiczanka				sgjp
+kapslowy				sgjp
+klubowiec	Sm1			sgjp
+klubowiec	Sm3			sgjp
+kobylańskość				sgjp
+kostropaty				sgjp
+kreskowany				sgjp
+krętowłosość				sgjp
+matinka				sgjp
+menopauzalny				sgjp
+nasiarczanie				sgjp
+nasłupność				sgjp
+niebeztroskość				sgjp
+niedragońskość				sgjp
+niejarzmowość				sgjp
+niejukagirski				sgjp
+niemalutenieczko				sgjp
+niemorałowość				sgjp
+nienardowość				sgjp
+nieniebieściuchny				sgjp
+nieozdrowieńczość				sgjp
+niepoużytkowość				sgjp
+niesiedmiowodność				sgjp
+nieskwierzyńskość				sgjp
+niesybiracki				sgjp
+niewkurzającość				sgjp
+niełącki				sgjp
+niełęgowatość				sgjp
+nieżywność				sgjp
+nota				sgjp
+obchodowość				sgjp
+okółkowaty			rzad.	sgjp
+powątpiewać				sgjp
+proklamować				sgjp
+przeciwpołudnik				sgjp
+rozżerać				sgjp
+rzeszność			indyw.	sgjp
+samouczący				sgjp
+smakowicie				sgjp
+sowietologia				sgjp
+sowietologia			hom.	sgjp
+sowietologia			arch.,char.	sgjp
+symultanizm				sgjp
+symultanizm			niepopr.	sgjp
+szymanowski				sgjp
+terpenoid				sgjp
+tyroksyna				sgjp
+tłoczliwy				sgjp
+uprzykrzać				sgjp
+usprzętowić			rzad.	sgjp
+utrwalać				sgjp
+wszechbłękit			daw.	sgjp
+wylękniony				sgjp
+ćpać				sgjp
+łęknickość				sgjp
+Świrk	Sm1	nazwisko		sgjp
+Świrk	Sf	nazwisko		sgjp
+świrk	Sm2			sgjp
+świrk	Sm3			sgjp
+Żychlewicz	Sm1	nazwisko		sgjp
+Żychlewicz	Sf	nazwisko		sgjp
