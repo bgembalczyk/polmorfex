@@ -307,6 +307,9 @@ if TYPE_CHECKING:
 
     from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.row_compaction import RowCompactor
+    from polmorfex.pipeline.source_words.table_writers.table_files import (
+        TableFiles,
+    )
 
 
 _ITEM_TABLE_COLUMNS = {**PL_DEFERRED_COLUMNS, ITEMS_TABLE: ITEMS_COLUMNS}
@@ -379,8 +382,7 @@ def filter_sparse_metadata(
 class TableWriters:
     """Active and deferred TSV writers for one Stage 00b table."""
 
-    root: Path
-    source: str
+    files: TableFiles
     columns: list[str]
     active_columns: list[str]
     json_columns: list[str]
@@ -423,7 +425,6 @@ class TableWriters:
     shared_cells: SharedCells | None
     split_ids: dict[str, SplitIdSpec]
     splits: dict[str, TableSplit]
-    public: bool
     active: dict[str, TableTsvWriter]
     deferred: dict[str, TableTsvWriter]
     deferred_by_reason: dict[str, dict[str, int]]
@@ -525,7 +526,7 @@ class TableWriters:
         for reason, hits in checks:
             if hits:
                 return reason, hits
-        if self.source == CCPL_SOURCE:
+        if self.files.source == CCPL_SOURCE:
             return ccpl_deferral_hit(processed, ccpl_context)
         return "", ()
 
@@ -647,7 +648,7 @@ class TableWriters:
     def _is_paradigm(self, part: str) -> bool:
         """Return whether ``part`` stores no regular paradigm."""
         return (
-            self.source == KAIKKI_EN_SOURCE
+            self.files.source == KAIKKI_EN_SOURCE
             and part == PARADIGM_PART
             and set(PARADIGM_COLUMNS) <= set(self.active_columns)
         )
@@ -655,7 +656,7 @@ class TableWriters:
     def _is_records(self, part: str, *columns: str) -> bool:
         """Return whether ``part`` is the records table with them."""
         return (
-            self.source == KAIKKI_EN_SOURCE
+            self.files.source == KAIKKI_EN_SOURCE
             and part == RECORDS_PART
             and set(columns) <= set(self.active_columns)
         )
@@ -780,7 +781,7 @@ class TableWriters:
 
     def _compacts(self) -> bool:
         """Return whether rows are stored without derivable values."""
-        return self.source == UNISEGMENTS_SOURCE
+        return self.files.source == UNISEGMENTS_SOURCE
 
     def _header(self, part_cols: list[str]) -> list[str]:
         """Return the header of an active table with ``part_cols``."""
@@ -794,7 +795,7 @@ class TableWriters:
         self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
     ) -> tuple[str, tuple[str, ...]]:
         """Run the checks which one source has of its own."""
-        if self.source == KAIKKI_EN_SOURCE:
+        if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
         if self._compacts():
             return unisegments_deferral_hit(processed, self.active_columns)
@@ -842,7 +843,7 @@ class TableWriters:
         """Write one row to the active or deferred table."""
         if self.deduplicate_rows and self._is_duplicate_row(part, row):
             return
-        words = row_words(self.source, row, self.json_columns)
+        words = row_words(self.files.source, row, self.json_columns)
         word = sample_key(words, row.get("id") or key)
         sampled = (
             in_sample(words)
@@ -923,7 +924,7 @@ class TableWriters:
             values = tuple(compact_row(processed).values())
         writer.write_public(
             values,
-            self._public_row(writer, values),
+            self.files.public_row(writer, values),
             sampled=sampled,
             key=word,
         )
@@ -949,7 +950,7 @@ class TableWriters:
                 (rule.name, (rule.key_column, *rule.columns)),
             )
             lemma = lexeme[1]
-            self._write_row(writer, lexeme, (in_sample([lemma]), lemma))
+            self.files.write_row(writer, lexeme, (in_sample([lemma]), lemma))
         return compacted
 
     def _apply_compaction_metadata(
@@ -962,7 +963,7 @@ class TableWriters:
         summary[ROW_COMPACTION_KEY] = {
             **self.row_compactor.summary(),
             LEXEMES_KEY: {
-                **self.lexemes[part].summary(self.root),
+                **self.lexemes[part].summary(self.files.root),
                 "columns": [rule.key_column, *rule.columns],
                 "json_columns": [],
                 "key_column": rule.key_column,
@@ -1002,7 +1003,7 @@ class TableWriters:
                 (spec.table_name, (spec.key_column, *spec.columns)),
             )
             word = cells[spec.word_column]
-            self._write_row(
+            self.files.write_row(
                 writer, (number, *shared), (in_sample([word]), word)
             )
         cells[spec.key_column] = number
@@ -1027,8 +1028,8 @@ class TableWriters:
                 (part, target),
                 (EXCEPTIONS_TABLE, EXCEPTIONS_COLUMNS),
             )
-            words = row_words(self.source, kept.row, self.json_columns)
-            self._write_row(
+            words = row_words(self.files.source, kept.row, self.json_columns)
+            self.files.write_row(
                 writer,
                 values,
                 (in_sample(words), sample_key(words, kept.key)),
@@ -1215,7 +1216,7 @@ class TableWriters:
                     ),
                 )
                 values = (str(record_row), actual)
-                self._write_row(writer, values, sampling)
+                self.files.write_row(writer, values, sampling)
         if self._strips_head_tags(part):
             row["senses.tags"] = strip_head_arg_tags(row)
 
@@ -1242,7 +1243,7 @@ class TableWriters:
                 (ETYMOLOGY_TEMPLATES_TABLE, ETYMOLOGY_LONG_COLUMNS),
             )
             values = (str(record_row), *cells)
-            self._write_row(writer, values, sampling)
+            self.files.write_row(writer, values, sampling)
 
     def _clean_uw(
         self,
@@ -1266,7 +1267,9 @@ class TableWriters:
                 (name, UW_TABLE_COLUMNS[name]),
             )
             for values in rows:
-                self._write_row(writer, (str(record_row), *values), sampling)
+                self.files.write_row(
+                    writer, (str(record_row), *values), sampling
+                )
         return cells
 
     def _write_alternatives(
@@ -1281,7 +1284,10 @@ class TableWriters:
         record_row, row = record
         if not (
             self._is_paradigm(part)
-            or (self.source == KAIKKI_EN_SOURCE and part == INFLECTED_PART)
+            or (
+                self.files.source == KAIKKI_EN_SOURCE
+                and part == INFLECTED_PART
+            )
         ):
             return
         if not (cells := alternative_cells(row, part)):
@@ -1297,7 +1303,7 @@ class TableWriters:
         )
         for form, tags in cells:
             values = (str(record_row), form, tags)
-            self._write_row(writer, values, sampling)
+            self.files.write_row(writer, values, sampling)
 
     @staticmethod
     def _alternatives_key(part: str) -> str:
@@ -1374,10 +1380,10 @@ class TableWriters:
         self, row: dict[str, str], part_cols: set[str]
     ) -> None:
         """Replace JSON ``"null"``/``"[]"`` with ``""`` per config."""
-        for col in EMPTY_NULL_COLUMNS.get(self.source, ()):
+        for col in EMPTY_NULL_COLUMNS.get(self.files.source, ()):
             if col in part_cols and row.get(col) == "null":
                 row[col] = ""
-        for col in EMPTY_LIST_COLUMNS.get(self.source, ()):
+        for col in EMPTY_LIST_COLUMNS.get(self.files.source, ()):
             if col in part_cols and row.get(col) == "[]":
                 row[col] = ""
 
@@ -1459,7 +1465,7 @@ class TableWriters:
                 row_key = self._companion_row_key(record_row, processed, spec)
                 for item in items:
                     pair = (row_key, json_text(item))
-                    self._write_row(writer, pair, sampling)
+                    self.files.write_row(writer, pair, sampling)
                 continue
             comp_cols = [spec.key_column, *spec.context_columns, *val_cols]
             writer = self._companion_writer(
@@ -1472,7 +1478,7 @@ class TableWriters:
                 **{c: processed.get(c, "") for c in val_cols},
             }
             values = expand_row_values(comp_cols, comp_row, self.split_ids)
-            self._write_row(writer, values, sampling)
+            self.files.write_row(writer, values, sampling)
 
     def _write_deferred(
         self,
@@ -1490,7 +1496,9 @@ class TableWriters:
             self.active[part] = TableTsvWriter.open(stack, target, header)
         if part not in self.deferred:
             deferred_target = (
-                self.root / DEFERRED_DIRNAME / target.relative_to(self.root)
+                self.files.root
+                / DEFERRED_DIRNAME
+                / target.relative_to(self.files.root)
             )
             self.deferred[part] = TableTsvWriter.open(
                 stack,
@@ -1506,7 +1514,7 @@ class TableWriters:
         writer = self.deferred[part]
         writer.write_public(
             values,
-            self._public_row(writer, values),
+            self.files.public_row(writer, values),
             sampled=sampled,
             key=word,
         )
@@ -1623,7 +1631,7 @@ class TableWriters:
                 for column, default in ETYMOLOGY_NODE_DEFAULTS.items()
                 if cells[column] != default
             )
-            self._write_row(writer, values, sampling)
+            self.files.write_row(writer, values, sampling)
 
     def _write_etymology_links(
         self,
@@ -1659,7 +1667,7 @@ class TableWriters:
         )
         for link in link_rows:
             values = link.to_cells(record_row)
-            self._write_row(writer, values, sampling)
+            self.files.write_row(writer, values, sampling)
 
     def _write_deferred_links(
         self,
@@ -1672,7 +1680,9 @@ class TableWriters:
         part, active_target = location
         record_row, links = payload
         deferred_target = (
-            self.root / DEFERRED_DIRNAME / active_target.relative_to(self.root)
+            self.files.root
+            / DEFERRED_DIRNAME
+            / active_target.relative_to(self.files.root)
         )
         writer = self._sidecar_writer(
             stack,
@@ -1689,7 +1699,7 @@ class TableWriters:
                 LINK_WITHOUT_LANGUAGE_REASON,
                 "anchor",
             )
-            self._write_row(writer, values, sampling)
+            self.files.write_row(writer, values, sampling)
 
     def _filter_templates(
         self, part: str, row: dict[str, str], part_cols: set[str]
@@ -1786,7 +1796,7 @@ class TableWriters:
         pair = (item_id, encoded_val)
         dict_writer.write_public(
             pair,
-            self._public_row(dict_writer, pair),
+            self.files.public_row(dict_writer, pair),
             sampled=True,
             key=item_id,
         )
@@ -1865,7 +1875,7 @@ class TableWriters:
             (rule.exceptions_table, FORMS_SOURCE_EXCEPTION_COLUMNS),
         )
         values = (str(record_row), exc_cell)
-        self._write_row(writer, values, sampling)
+        self.files.write_row(writer, values, sampling)
 
     def _write_related(
         self,
@@ -1923,7 +1933,9 @@ class TableWriters:
             location,
             ("related_repeats", RELATED_REPEATS_COLUMNS),
         )
-        self._write_row(writer, (str(record_row), str(source_row)), sampling)
+        self.files.write_row(
+            writer, (str(record_row), str(source_row)), sampling
+        )
 
     def _write_related_phrases(
         self,
@@ -1941,7 +1953,7 @@ class TableWriters:
             ("related_phrases", RELATED_PHRASES_COLUMNS),
         )
         for phrase in phrases:
-            self._write_row(writer, phrase.to_cells(record_row), sampling)
+            self.files.write_row(writer, phrase.to_cells(record_row), sampling)
 
     def _write_related_list(
         self,
@@ -1971,7 +1983,7 @@ class TableWriters:
                 else ""
             )
             values = item.to_cells(record_row, tags_id)
-            self._write_row(rel_writer, values, sampling)
+            self.files.write_row(rel_writer, values, sampling)
 
     def _write_related_collocations(
         self,
@@ -2019,9 +2031,11 @@ class TableWriters:
                     part, f"related_collocations{TSV_SUFFIX}"
                 )
                 deferred_target = (
-                    self.root
+                    self.files.root
                     / DEFERRED_DIRNAME
-                    / active_target.relative_to(self.root).with_name(fname)
+                    / active_target.relative_to(self.files.root).with_name(
+                        fname
+                    )
                 )
                 self.related_colloc_deferred_writers[part] = (
                     TableTsvWriter.open(
@@ -2037,7 +2051,7 @@ class TableWriters:
                 values = col_item.to_deferred_cells(
                     record_row, reason, defer_cols
                 )
-                self._write_row(def_writer, values, sampling)
+                self.files.write_row(def_writer, values, sampling)
                 reasons[reason] = reasons.get(reason, 0) + 1
                 cols_text = ",".join(defer_cols)
                 by_cols[cols_text] = by_cols.get(cols_text, 0) + 1
@@ -2057,7 +2071,9 @@ class TableWriters:
         pattern = collocation_pattern([headword, *map(str, forms)])
         for number, item in enumerate(items):
             if number:
-                self._write_row(writer, (str(record_row), "", ""), sampling)
+                self.files.write_row(
+                    writer, (str(record_row), "", ""), sampling
+                )
             for fragment in item.text.split(COLLOCATION_SEPARATOR):
                 template, form = collocation_template(
                     fragment, headword, pattern
@@ -2068,7 +2084,7 @@ class TableWriters:
                     template_id,
                     json_text(form) if form else "",
                 )
-                self._write_row(writer, values, sampling)
+                self.files.write_row(writer, values, sampling)
 
     def _intern_template(
         self,
@@ -2093,7 +2109,7 @@ class TableWriters:
         pair = (item_id, json_text(template))
         writer.write_public(
             pair,
-            self._public_row(writer, pair),
+            self.files.public_row(writer, pair),
             sampled=True,
             key=item_id,
         )
@@ -2124,7 +2140,7 @@ class TableWriters:
         pair = (item_id, tags_json)
         writer.write_public(
             pair,
-            self._public_row(writer, pair),
+            self.files.public_row(writer, pair),
             sampled=True,
             key=item_id,
         )
@@ -2172,7 +2188,7 @@ class TableWriters:
     ) -> dict[str, str]:
         """Move the broken values listed for the source aside."""
         record_row, row = record
-        if (spec := ITEM_DEFERRAL_SPECS.get(self.source)) is None:
+        if (spec := ITEM_DEFERRAL_SPECS.get(self.files.source)) is None:
             return row
         row, items = split_broken_items(row, spec)
         if items:
@@ -2196,14 +2212,16 @@ class TableWriters:
             if key not in self.pl_deferred:
                 fname = self._sidecar_name(part, f"{item.table}{TSV_SUFFIX}")
                 target = (
-                    self.root
+                    self.files.root
                     / DEFERRED_DIRNAME
-                    / active_target.relative_to(self.root).with_name(fname)
+                    / active_target.relative_to(self.files.root).with_name(
+                        fname
+                    )
                 )
                 self.pl_deferred[key] = TableTsvWriter.open(
                     stack, target, list(_ITEM_TABLE_COLUMNS[item.table])
                 )
-            self._write_row(
+            self.files.write_row(
                 self.pl_deferred[key], item.to_cells(record_row), sampling
             )
             reasons = self.pl_deferred_reasons.setdefault(key, {})
@@ -2217,7 +2235,7 @@ class TableWriters:
         for (owner, table), writer in sorted(self.pl_deferred.items()):
             if owner != part:
                 continue
-            entry = writer.summary(self.root)
+            entry = writer.summary(self.files.root)
             columns = list(_ITEM_TABLE_COLUMNS[table])
             entry["columns"] = columns
             # Only the Kaikki PL items hold JSON values.
@@ -2255,7 +2273,7 @@ class TableWriters:
             )
             self.pl_ety_rows[part] = self.pl_ety_rows.get(part, 0) + 1
             values = (str(record_row), text_cell)
-            self._write_row(writer, values, sampling)
+            self.files.write_row(writer, values, sampling)
         link_rows = encode_pl_etymology_links(row.get("etymology_links", ""))
         if link_rows:
             lwriter = self._sidecar_writer(
@@ -2269,7 +2287,7 @@ class TableWriters:
             )
             for link in link_rows:
                 lvals = (str(record_row), *link)
-                self._write_row(lwriter, lvals, sampling)
+                self.files.write_row(lwriter, lvals, sampling)
 
     def _compact_pl_cells(self, row: dict[str, str]) -> None:
         """Shorten the Kaikki PL cells that can be rebuilt."""
@@ -2319,7 +2337,7 @@ class TableWriters:
             (rule.exceptions_table, FORMS_SENSE_INDEX_EXCEPTION_COLUMNS),
         )
         values = (str(record_row), exc_cell)
-        self._write_row(writer, values, sampling)
+        self.files.write_row(writer, values, sampling)
 
     def _extract_derived_heads(
         self,
@@ -2365,7 +2383,7 @@ class TableWriters:
             "head_templates.args.2": exc_cell,
         }
         values = expand_row_values(exc_cols, exc_row, self.split_ids)
-        self._write_row(writer, values, sampling)
+        self.files.write_row(writer, values, sampling)
 
     def _deferred_forms_writer(
         self,
@@ -2378,9 +2396,9 @@ class TableWriters:
         if part not in self.deferred_forms:
             fname = self._sidecar_name(part, f"{rule.table_name}{TSV_SUFFIX}")
             deferred_target = (
-                self.root
+                self.files.root
                 / DEFERRED_DIRNAME
-                / active_target.relative_to(self.root).with_name(fname)
+                / active_target.relative_to(self.files.root).with_name(fname)
             )
             self.deferred_forms[part] = TableTsvWriter.open(
                 stack, deferred_target, list(DEFERRED_FORM_COLUMNS)
@@ -2402,7 +2420,7 @@ class TableWriters:
         )
         for item in items:
             values = item.to_cells(record_row, row)
-            self._write_row(writer, values, sampling)
+            self.files.write_row(writer, values, sampling)
             reasons[item.reason] = reasons.get(item.reason, 0) + 1
 
     def _extract_form_headers(
@@ -2454,32 +2472,7 @@ class TableWriters:
         self.form_headers_rows[part] = self.form_headers_rows.get(part, 0) + 1
         for item in items:
             values = item.to_cells(record_row)
-            self._write_row(writer, values, sampling)
-
-    def _public_row(
-        self, writer: TableTsvWriter, values: tuple[str, ...]
-    ) -> list[str] | None:
-        """Return the sample row matching ``writer.sample_columns``."""
-        if not self.public:
-            return None
-        if len(writer.sample_columns) > len(values):
-            return [*values, self.source]
-        return list(values)
-
-    def _write_row(
-        self,
-        writer: TableTsvWriter,
-        values: tuple[str, ...],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write ``values`` to ``writer`` and to its public sample."""
-        sampled, key = sampling
-        writer.write_public(
-            values,
-            self._public_row(writer, values),
-            sampled=sampled,
-            key=key,
-        )
+            self.files.write_row(writer, values, sampling)
 
     def _sidecar_writer(
         self,
@@ -2507,7 +2500,7 @@ class TableWriters:
         self._apply_column_metadata(summary, part, part_cols_set)
         if part in self.deferred:
             summary["deferred_file"] = self.deferred[part].deferred_summary(
-                self.root,
+                self.files.root,
                 (self.columns, self.json_columns),
                 self.deferred_by_reason[part],
                 self.deferred_by_cols[part],
@@ -2523,7 +2516,7 @@ class TableWriters:
         """Attach sidecar summaries to an active table summary."""
         if part in self.deferred:
             summary["deferred_file"] = self.deferred[part].deferred_summary(
-                self.root,
+                self.files.root,
                 (self.columns, self.json_columns),
                 self.deferred_by_reason[part],
                 self.deferred_by_cols[part],
@@ -2532,7 +2525,7 @@ class TableWriters:
             summary[DEFERRED_FORMS_KEY] = self.deferred_forms[
                 part
             ].deferred_forms_summary(
-                self.root,
+                self.files.root,
                 self.deferred_forms_reasons[part],
                 self.deferred_forms_rows[part],
             )
@@ -2540,7 +2533,7 @@ class TableWriters:
             summary[ETYMOLOGY_NODES_KEY] = self.etymology_nodes[
                 part
             ].etymology_nodes_summary(
-                self.root,
+                self.files.root,
                 self.etymology_nodes_rows[part],
                 constant=self._constant_node_columns(part),
             )
@@ -2553,7 +2546,7 @@ class TableWriters:
             or self.form_headers_standard.get(part, 0) > 0
         ):
             summary[FORM_HEADERS_KEY] = TableTsvWriter.form_headers_summary(
-                self.root,
+                self.files.root,
                 self.form_headers.get(part),
                 self.form_header_rule,
                 (
@@ -2585,7 +2578,7 @@ class TableWriters:
         summary[UW_KEY] = uw_metadata(
             columns,
             {
-                name: writers[part].summary(self.root)
+                name: writers[part].summary(self.files.root)
                 for name, writers in self.uw_writers.items()
                 if part in writers
             },
@@ -2604,7 +2597,7 @@ class TableWriters:
         if self._derives_inflection(part):
             rule = inflection_template_summary()
             if exc_writer := self.inflection_exceptions.get(part):
-                exc = exc_writer.summary(self.root)
+                exc = exc_writer.summary(self.files.root)
                 exc["columns"] = list(INFLECTION_EXCEPTIONS_COLUMNS)
                 exc["json_columns"] = [INFLECTION_TEMPLATE_COLUMN]
                 rule["exceptions_file"] = exc
@@ -2612,13 +2605,13 @@ class TableWriters:
         if self._moves_etymology(part):
             entry = etymology_templates_summary()
             if long_writer := self.long_etymology.get(part):
-                entry |= long_writer.summary(self.root)
+                entry |= long_writer.summary(self.files.root)
                 entry["columns"] = list(ETYMOLOGY_LONG_COLUMNS)
                 entry["json_columns"] = list(ETYMOLOGY_LONG_COLUMNS[2:])
             summary[ETYMOLOGY_TEMPLATES_KEY] = entry
         if writer := self.alternatives.get(part):
             key = self._alternatives_key(part)
-            entry = writer.summary(self.root)
+            entry = writer.summary(self.files.root)
             entry["columns"] = [key, *ALTERNATIVE_COLUMNS]
             entry["json_columns"] = list(ALTERNATIVE_COLUMNS)
             entry["key_column"] = key
@@ -2746,7 +2739,7 @@ class TableWriters:
             or col in labelled_triples
             or (self.clean_pl_etymology and col == "etymology_texts")
         ]
-        summary = self.active[part].summary(self.root)
+        summary = self.active[part].summary(self.files.root)
         if self.plwn_writer is not None:
             return self._plwn_summary(summary, part, part_cols_set)
         summary["columns"] = self._stored_names(part_cols)
@@ -2790,7 +2783,7 @@ class TableWriters:
         spec = self.shared_cells
         if spec is None or part not in self.shared_writers:
             return
-        entry = self.shared_writers[part].summary(self.root)
+        entry = self.shared_writers[part].summary(self.files.root)
         entry["columns"] = [spec.key_column, *spec.columns]
         entry["json_columns"] = [
             name for name in spec.columns if name in summary["json_columns"]
@@ -2806,7 +2799,7 @@ class TableWriters:
         if self.row_folder is not None:
             entry = self.row_folder.metadata()
             if exc_writer := self.derived_exceptions.get(part):
-                exc = exc_writer.summary(self.root)
+                exc = exc_writer.summary(self.files.root)
                 exc["columns"] = list(EXCEPTIONS_COLUMNS)
                 exc["json_columns"] = []
                 entry[EXCEPTIONS_FILE_KEY] = exc
@@ -2827,30 +2820,18 @@ class TableWriters:
             "default_target_lang": PL_ETYMOLOGY_LINK_DEFAULT_LANG,
         }
         if t_writer := self.pl_ety_writers.get(part):
-            t_entry = t_writer.summary(self.root)
+            t_entry = t_writer.summary(self.files.root)
             t_entry["columns"] = list(PL_ETYMOLOGY_COLUMNS)
             t_entry["json_columns"] = list(PL_ETYMOLOGY_JSON_COLUMNS)
             t_entry["affected_rows"] = self.pl_ety_rows.get(part, 0)
             entry["texts_file"] = t_entry
         if l_writer := self.pl_ety_link_writers.get(part):
-            l_entry = l_writer.summary(self.root)
+            l_entry = l_writer.summary(self.files.root)
             l_entry["columns"] = list(PL_ETYMOLOGY_LINK_COLUMNS)
             l_entry["json_columns"] = list(PL_ETYMOLOGY_LINK_JSON_COLUMNS)
             l_entry["affected_rows"] = self.pl_ety_link_rows.get(part, 0)
             entry["links_file"] = l_entry
         summary[PL_ETYMOLOGY_KEY] = entry
-
-    def _related_file(
-        self,
-        writer: TableTsvWriter,
-        columns: tuple[str, ...],
-        json_columns: tuple[str, ...],
-    ) -> dict[str, Any]:
-        """Describe one sidecar table of ``related``."""
-        entry = writer.summary(self.root)
-        entry["columns"] = list(columns)
-        entry["json_columns"] = list(json_columns)
-        return entry
 
     def _collocations_entry(self, part: str) -> dict[str, Any]:
         """Describe the active and deferred collocation tables."""
@@ -2858,7 +2839,7 @@ class TableWriters:
         colloc_def_writer = self.related_colloc_deferred_writers.get(part)
         colloc_entry: dict[str, Any] = {}
         if colloc_writer is not None:
-            colloc_entry.update(colloc_writer.summary(self.root))
+            colloc_entry.update(colloc_writer.summary(self.files.root))
             colloc_entry["columns"] = list(RELATED_COLLOCATIONS_COLUMNS)
             colloc_entry["json_columns"] = list(
                 RELATED_COLLOCATIONS_JSON_COLUMNS
@@ -2868,7 +2849,7 @@ class TableWriters:
             )
             colloc_entry["items"] = self.related_colloc_items.get(part, 0)
         if colloc_def_writer is not None:
-            def_entry = colloc_def_writer.summary(self.root)
+            def_entry = colloc_def_writer.summary(self.files.root)
             def_entry["columns"] = list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS)
             def_entry["json_columns"] = list(
                 DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS
@@ -2885,7 +2866,7 @@ class TableWriters:
             )
             colloc_entry["deferred_file"] = def_entry
         if templates := self.colloc_template_writers.get(part):
-            colloc_entry["templates_file"] = self._related_file(
+            colloc_entry["templates_file"] = self.files.related_file(
                 templates,
                 COLLOCATION_TEMPLATES_COLUMNS,
                 COLLOCATION_TEMPLATES_JSON_COLUMNS,
@@ -2902,12 +2883,12 @@ class TableWriters:
             "equal_sense_marker": RELATED_EQUAL_SENSE_MARKER,
         }
         if writer := self.related_writers.get(part):
-            entry.update(writer.summary(self.root))
+            entry.update(writer.summary(self.files.root))
             entry["columns"] = list(RELATED_COLUMNS)
             entry["json_columns"] = list(RELATED_JSON_COLUMNS)
             entry["affected_rows"] = self.related_rows_count.get(part, 0)
         if tags_writer := self.related_tags_writers.get(part):
-            tags_entry = tags_writer.summary(self.root)
+            tags_entry = tags_writer.summary(self.files.root)
             tags_entry["columns"] = list(RELATED_TAGS_SCHEMA_COLUMNS)
             tags_entry["json_columns"] = list(RELATED_TAGS_SCHEMA_JSON_COLUMNS)
             entry["tags_schemas_file"] = tags_entry
@@ -2929,7 +2910,7 @@ class TableWriters:
             ),
         ):
             if sidecar := sidecars.get(part):
-                entry[name] = self._related_file(
+                entry[name] = self.files.related_file(
                     sidecar, columns, json_columns
                 )
         if notes := self.related_notes.get(part):
@@ -2944,11 +2925,11 @@ class TableWriters:
             summary[ETYMOLOGY_LINKS_KEY] = self.etymology_links[
                 part
             ].etymology_links_summary(
-                self.root,
+                self.files.root,
                 self.etymology_links_rows[part],
             )
         if writer := self.deferred_links.get(part):
-            entry = writer.summary(self.root)
+            entry = writer.summary(self.files.root)
             entry["columns"] = [
                 *DEFERRED_LINK_COLUMNS,
                 *DEFER_METADATA_COLUMNS,
@@ -2982,7 +2963,7 @@ class TableWriters:
             return
         exc_entry: dict[str, Any] | None = None
         if exc_writer := self.forms_source_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.root)
+            entry: dict[str, Any] = exc_writer.summary(self.files.root)
             entry["columns"] = list(FORMS_SOURCE_EXCEPTION_COLUMNS)
             entry["json_columns"] = [self.forms_source_rule.source_column]
             exc_entry = entry
@@ -3001,7 +2982,7 @@ class TableWriters:
             return
         exc_entry: dict[str, Any] | None = None
         if exc_writer := self.forms_si_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.root)
+            entry: dict[str, Any] = exc_writer.summary(self.files.root)
             entry["columns"] = list(FORMS_SENSE_INDEX_EXCEPTION_COLUMNS)
             entry["json_columns"] = [rule.target_column]
             exc_entry = entry
@@ -3021,7 +3002,7 @@ class TableWriters:
             return
         exc_entry: dict[str, Any] | None = None
         if exc_writer := self.head_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.root)
+            entry: dict[str, Any] = exc_writer.summary(self.files.root)
             exc_cols = [rule.key_column, "head_templates.args.2"]
             exc_json = [c for c in exc_cols if c not in ROW_KEY_COLUMNS]
             entry["columns"] = expand_column_names(exc_cols, self.split_ids)
@@ -3131,14 +3112,14 @@ class TableWriters:
         """Attach empty-cell, text-cleanup, and sense_index metadata."""
         part_empty_null = [
             c
-            for c in EMPTY_NULL_COLUMNS.get(self.source, ())
+            for c in EMPTY_NULL_COLUMNS.get(self.files.source, ())
             if c in part_cols_set
         ]
         if part_empty_null:
             summary[EMPTY_NULL_COLUMNS_KEY] = part_empty_null
         part_empty_list = [
             c
-            for c in EMPTY_LIST_COLUMNS.get(self.source, ())
+            for c in EMPTY_LIST_COLUMNS.get(self.files.source, ())
             if c in part_cols_set
         ]
         if part_empty_list:
@@ -3203,7 +3184,7 @@ class TableWriters:
         part_dicts = {
             spec.column: self.dict_writers[
                 self._dict_key(part, spec)
-            ].dictionary_summary(self.root, spec)
+            ].dictionary_summary(self.files.root, spec)
             for spec in self._dict_specs_for(part)
             if self._dict_key(part, spec) in self.dict_writers
         }
@@ -3211,7 +3192,7 @@ class TableWriters:
             summary[DICTIONARY_COLUMNS_KEY] = part_dicts
         part_companions = {
             spec.table_name: TableTsvWriter.companion_summary(
-                self.root,
+                self.files.root,
                 self.companion_writers.get((part, spec.table_name)),
                 spec,
                 val_cols,

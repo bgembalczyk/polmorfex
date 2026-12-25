@@ -89,6 +89,9 @@ from polmorfex.pipeline.singleton_lists import (
 )
 from polmorfex.pipeline.source_words.registry import reshape_of
 from polmorfex.pipeline.source_words.table_writers import TableWriters
+from polmorfex.pipeline.source_words.table_writers.table_files import (
+    TableFiles,
+)
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
 )
@@ -329,8 +332,7 @@ def export_table(
     )
     compact_index = COMPACT_SENSE_INDEX.get(source)
     writers = TableWriters(
-        root=root,
-        source=source,
+        files=TableFiles(root=root, source=source, public=public),
         columns=columns,
         active_columns=active_columns,
         json_columns=json_list,
@@ -401,7 +403,6 @@ def export_table(
         conditional_defaults=conditional_defaults_for(source, active_columns),
         split_ids=split_ids,
         splits=splits,
-        public=public,
         active={},
         deferred={},
         deferred_by_reason={},
