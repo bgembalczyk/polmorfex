@@ -10,7 +10,7 @@ from polmorfex.core.source_flags.constants import (
 )
 from polmorfex.core.source_flags.enums import Capability, SourceFlag
 from polmorfex.core.source_flags.functions import (
-    load_public_manifest,
+    public_licenses,
     public_source_ids,
     require_supported,
     select_sources,
@@ -27,7 +27,7 @@ __all__ = [
     "Capability",
     "SourceFlag",
     "SourceSpec",
-    "load_public_manifest",
+    "public_licenses",
     "public_source_ids",
     "require_supported",
     "select_sources",

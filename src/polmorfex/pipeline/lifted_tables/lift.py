@@ -2,9 +2,11 @@
 
 import json
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from pathlib import PurePath
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from polmorfex.core.io import json_text, unescape
+from polmorfex.core.source_registry import SourceRegistry
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
     ESCAPED_KEY,
@@ -17,6 +19,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import is_present, part
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.lifted_tables.spread import (
     check_objects,
     pick,
@@ -26,22 +29,22 @@ from polmorfex.pipeline.lifted_tables.spread import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
-
-    from polmorfex.pipeline.types import Keys, Row
+    from collections.abc import Mapping, Sequence
 
 
 @dataclass(frozen=True, slots=True)
 class Lift:
     """The dropped columns and the lifted keys of one source."""
 
+    registry: ClassVar[SourceRegistry[Lift]] = SourceRegistry("LIFTS", {})
+
     drop: frozenset[str] = frozenset()
-    lists: Keys = field(default_factory=dict)
-    objects: Keys = field(default_factory=dict)
+    lists: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    objects: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
     escaped: frozenset[str] = frozenset()
-    skip: Keys = field(default_factory=dict)
-    features: Keys = field(default_factory=dict)
-    labelled: Keys = field(default_factory=dict)
+    skip: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    features: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    labelled: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
     # Nested lists of objects (the children of the children of an
     # XML element), by the number of nesting levels.
     depths: dict[str, int] = field(default_factory=dict)
@@ -49,6 +52,12 @@ class Lift:
     nullable: frozenset[str] = frozenset()
     # The lifts of the tables of a source, by the name of the table.
     tables: dict[str, Lift] = field(default_factory=dict)
+
+    @classmethod
+    def of(cls, source: str, path: str = "") -> Lift:
+        """Return the lift of the table at ``path`` of ``source``."""
+        lift = cls.registry[source]
+        return lift.tables.get(PurePath(path).stem, lift)
 
     def keys_of(self, name: str) -> tuple[str, ...] | None:
         """Return the keys lifted from the column ``name``, if any."""
@@ -142,15 +151,15 @@ class Lift:
         }
         return {key: value for key, value in found.items() if value}
 
-    def split_cells(self, cells: Row) -> Row:
+    def split_cells(self, cells: Mapping[str, str]) -> Row:
         """Return the cells of a Stage 00a row as the columns of 00b."""
-        row: Row = {}
+        row: Row = Row()
         for name, cell in cells.items():
             if name not in self.drop:
                 self.spread(name, cell, row)
         return row
 
-    def spread_list(self, name: str, cell: str, row: Row) -> None:
+    def spread_list(self, name: str, cell: str, row: dict[str, str]) -> None:
         """Spread the objects of a list column over its key columns."""
         keys = self.lists[name]
         if not cell:
@@ -167,7 +176,7 @@ class Lift:
         self,
         name: str,
         cell: str,
-        row: Row,
+        row: dict[str, str],
         *,
         nested: bool = False,
     ) -> None:
@@ -176,7 +185,7 @@ class Lift:
         A ``nested`` object (itself a key of a lifted column) may be
         missing, which leaves its key columns empty.
         """
-        found: Row = {}
+        found: dict[str, str] = {}
         if name in self.lists:
             self.spread_list(name, cell, found)
         elif name in self.labelled:

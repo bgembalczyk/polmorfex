@@ -33,11 +33,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     INFLECTION_TEMPLATE_KEY,
     paradigm_summary,
 )
-from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
-from polmorfex.pipeline.lifted_tables.kaikki_keys import (
-    KAIKKI_EN_ADMIN_CATEGORIES,
-    KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
-)
 from polmorfex.pipeline.pl_cleanup import (
     _QUAL_PREFIX_RE,
     _SAFE_SLASH_RE,
@@ -45,6 +40,7 @@ from polmorfex.pipeline.pl_cleanup import (
     PL_ETYMOLOGY_KEY,
     PL_FORMS_CLEANUP_KEY,
 )
+from polmorfex.pipeline.plwordnet_relations import PLWN_DC
 from polmorfex.pipeline.related_cleanup import (
     COLLOCATION_SENSE_INDEX_REASON,
     COLLOCATION_TAGS_REASON,
@@ -90,8 +86,8 @@ from polmorfex.pipeline.singleton_lists import (
     unwrap_row,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
 from polmorfex.pipeline.word_extraction import (
@@ -100,6 +96,10 @@ from polmorfex.pipeline.word_extraction import (
     read_raw_records,
 )
 from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
+from polmorfex.source_modules.kaikki_enwiktionary.constants import (
+    KAIKKI_EN_ADMIN_CATEGORIES,
+    KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
+)
 from tests.test_helpers import TWO, load_yaml_mapping, write_raw_jsonl
 from tests.test_helpers import (
     singleton_lists_write_manifest as write_manifest,
@@ -314,7 +314,7 @@ def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
         json_columns=["record"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -410,7 +410,7 @@ def test_stage00b_ccpl_defers_merged_tokens(tmp_path: Path) -> None:
         json_columns=["record"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -494,7 +494,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         json_columns=["word", "head_templates", "inflection_templates"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -678,7 +678,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         raw_dir = tmp_path / f"raw_{src}"
         out_dir = tmp_path / f"out_{src}"
         write_raw_jsonl(raw_dir, src, fname, [rec], json_columns=jcols)
-        export_source_words(
+        SourceWords.export(
             SourceWordsOptions(
                 raw_dir=raw_dir,
                 sources_dir=sources,
@@ -757,7 +757,7 @@ def test_stage00b_unisegments_keeps_rare_ud_feats_active(
         json_columns=[],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -896,7 +896,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
             "senses",
         ],
     )
-    en_res = export_source_words(
+    en_res = SourceWords.export(
         SourceWordsOptions(
             raw_dir=en_raw,
             sources_dir=sources,
@@ -1068,7 +1068,7 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
             "senses",
         ],
     )
-    pl_res = export_source_words(
+    pl_res = SourceWords.export(
         SourceWordsOptions(
             raw_dir=pl_raw,
             sources_dir=sources,
@@ -1178,7 +1178,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
         ],
         json_columns=["headword", "fields"],
     )
-    uw_res = export_source_words(
+    uw_res = SourceWords.export(
         SourceWordsOptions(
             raw_dir=uw_raw,
             sources_dir=sources,
@@ -1323,7 +1323,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
         ),
         encoding="utf-8",
     )
-    wn_res = export_source_words(
+    wn_res = SourceWords.export(
         SourceWordsOptions(
             raw_dir=wn_raw,
             sources_dir=sources,
@@ -1392,7 +1392,7 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
         ],
         json_columns=["word", "categories"],
     )
-    en_res = export_source_words(
+    en_res = SourceWords.export(
         SourceWordsOptions(
             raw_dir=en_raw,
             sources_dir=sources,
@@ -1457,7 +1457,7 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
         ],
         json_columns=["word", "etymology_texts", "raw_tags"],
     )
-    pl_res = export_source_words(
+    pl_res = SourceWords.export(
         SourceWordsOptions(
             raw_dir=pl_raw,
             sources_dir=sources,
@@ -1502,7 +1502,7 @@ def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
         ],
         json_columns=[],
     )
-    us_res = export_source_words(
+    us_res = SourceWords.export(
         SourceWordsOptions(
             raw_dir=us_raw,
             sources_dir=sources,
@@ -1575,7 +1575,7 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
         json_columns=["word", "head_templates", "senses"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -1690,7 +1690,7 @@ def test_stage00b_uw_defers_sparse_and_missing_required(
         json_columns=["headword", "fields", "senses", "tags"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -1829,7 +1829,7 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
         json_columns=["word", "head_templates", "senses"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -1940,7 +1940,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
         json_columns=["word", "head_templates", "senses"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -2091,7 +2091,7 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
         ],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -2247,7 +2247,7 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -2403,7 +2403,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
         ],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -2565,7 +2565,7 @@ def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
         json_columns=["word", "pos", "head_templates", "forms", "senses"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -2705,7 +2705,7 @@ def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
         json_columns=["word", "pos", "pos_title", "senses"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -2824,7 +2824,7 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
         json_columns=["word", "pos", "pos_title", "senses"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -2936,7 +2936,7 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
         json_columns=["word", "pos", "pos_title", "forms", "senses"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3028,7 +3028,7 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3157,7 +3157,7 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
         json_columns=["word", "pos", "pos_title", "senses"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3248,7 +3248,7 @@ def test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary(
         json_columns=["word", "pos", "pos_title", "forms", "senses"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3344,7 +3344,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
         json_columns=["headword", "fields", "senses", "tags"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3469,7 +3469,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         json_columns=["headword", "fields", "senses", "tags"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3567,7 +3567,7 @@ def test_stage00b_uw_leaves_the_html_in_stage00a(
         json_columns=["headword", "fields", "senses", "tags"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3632,7 +3632,7 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
         json_columns=["headword", "fields", "senses", "tags"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3757,7 +3757,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
         json_columns=["headword", "fields", "senses", "tags"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -3885,7 +3885,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
         ),
         encoding="utf-8",
     )
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=raw_wn,
             sources_dir=sources,
@@ -4000,7 +4000,7 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
     assert pref_cols[0] == "prefix"
     assert suff_cols[0] == "suffix"
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw_pref",
             sources_dir=sources,
@@ -4008,7 +4008,7 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
             sources=("wiktionary_prefixes",),
         )
     )
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw_suff",
             sources_dir=sources,
@@ -4120,7 +4120,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -4270,7 +4270,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
         ],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -4457,7 +4457,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
         ],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -4567,7 +4567,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
         json_columns=["word", "pos", "head_templates", "senses"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -4762,7 +4762,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
         json_columns=["word", "pos", "head_templates", "senses"],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -4935,7 +4935,7 @@ def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -5059,7 +5059,7 @@ def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -5182,7 +5182,7 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -5366,7 +5366,7 @@ def test_stage00b_kaikki_en_defers_etymology_node_modifiers(
         ],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -5513,7 +5513,7 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
         ],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -5675,7 +5675,7 @@ def test_stage00b_kaikki_en_declinable_forms_deferral(
         ],
     )
     out = tmp_path / "00b"
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -5843,7 +5843,7 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -5905,7 +5905,7 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
         ],
     )
     odd_out = tmp_path / "odd_out"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=odd_raw,
             sources_dir=sources,
@@ -5974,7 +5974,7 @@ def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -6069,7 +6069,7 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
         json_columns=["word", "pos", "pos_title", "tags", "forms", "senses"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -6183,7 +6183,7 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
         json_columns=["word", "pos", "pos_title", "related", "senses"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -6332,7 +6332,7 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
         ],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,

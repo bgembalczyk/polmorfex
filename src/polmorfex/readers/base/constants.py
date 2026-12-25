@@ -1,12 +1,5 @@
 """Constants shared by the parsing helpers."""
 
-from polmorfex.core.constants import MORFEUSZ_COLUMNS
-
-# Column indices of the Morfeusz rows, derived from the canonical
-# schema so the row order is defined in a single place.
-TAB_TAG_COL = MORFEUSZ_COLUMNS.index("tag")
-TAB_SEMANTIC_COL = MORFEUSZ_COLUMNS.index("name_category")
-TAB_QUALIFIER_COL = MORFEUSZ_COLUMNS.index("qualifier")
 # Value of the Morfeusz ``name_category`` column that marks a common
 # noun name; the lexical readers and the base tab helper agree on it.
 COMMON_NAME = "nazwa_pospolita"
@@ -49,7 +42,4 @@ __all__ = [
     "PARTICIPLE_GERUND_POS",
     "PARTICIPLE_TAG_MIN_PARTS",
     "RARE_QUALIFIERS",
-    "TAB_QUALIFIER_COL",
-    "TAB_SEMANTIC_COL",
-    "TAB_TAG_COL",
 ]

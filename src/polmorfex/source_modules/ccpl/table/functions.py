@@ -8,6 +8,7 @@ from xml.etree.ElementTree import Element, ParseError
 from defusedxml import ElementTree as DefusedET
 
 from polmorfex.core.io import json_text
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.source_modules.ccpl.table.constants import (
     AGLT_FIELDS,
     AGLUTINANTS,
@@ -39,7 +40,7 @@ from polmorfex.source_modules.ccpl.table.named_tuples import (
 from polmorfex.source_modules.ccpl.table.scan import Scan
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Row
+    from collections.abc import Mapping
 
 
 def check(*, valid: bool, record: dict[str, Any]) -> None:
@@ -309,7 +310,7 @@ def fill(row: Row, found: list[Found]) -> Row:
     )
 
 
-def split_record(cells: Row) -> Row:
+def split_record(cells: Mapping[str, str]) -> Row:
     """Spread the record of one Stage 00a CCPL row over the columns.
 
     ``ns`` lists, for each ``ns`` element, the number (from 0) of the
@@ -323,7 +324,7 @@ def split_record(cells: Row) -> Row:
     )
 
     record = json.loads(cells["record"])
-    row = dict.fromkeys(SENTENCE_COLUMNS, "")
+    row = Row(dict.fromkeys(SENTENCE_COLUMNS, ""))
     row["dataset"] = cells["dataset"]
     if record.keys() >= ERROR_KEYS:
         check(valid=record.keys() == ERROR_KEYS, record=record)

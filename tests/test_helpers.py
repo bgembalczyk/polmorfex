@@ -7,15 +7,16 @@ import pyarrow.parquet as pq
 
 from polmorfex.cli import app
 from polmorfex.core.io import load_yaml
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.nested_columns import is_record, unwrapped
-from polmorfex.pipeline.normalized_words import normalize_words
+from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.raw_sources import (
+    RawSources,
     RawSourcesOptions,
-    export_raw_sources,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.readers import Entry
@@ -305,7 +306,7 @@ def export_files(tmp_path: Path, files: dict[str, list[str]]) -> Path:
     sources_dir = tmp_path / "sources"
     write_manifest(sources_dir / "texts" / "demo", list(files), "git")
     write_files(tmp_path / "raw", files)
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources_dir,
@@ -341,7 +342,7 @@ def export(tmp_path: Path, rows: list[dict[str, Any]]) -> Path:
     write_manifest(sources_dir / "texts" / "demo", ["train.jsonl"], "git")
     raw = tmp_path / "raw"
     write_raw(raw, rows)
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=raw,
             sources_dir=sources_dir,
@@ -521,7 +522,7 @@ def export_wordnet_xml(tmp_path: Path, body: str) -> Path:
     )
     with gzip.open(wordnet / "wn.xml.gz", "wt", encoding="utf-8") as handle:
         handle.write(xml)
-    result = export_raw_sources(
+    result = RawSources.export(
         RawSourcesOptions(
             sources_dir=sources_dir, output_dir=tmp_path / "raw", workers=1
         )
@@ -585,7 +586,7 @@ def sources(root: Path) -> None:
         archive.writestr("polish-wfn-0.5/polish-wfn.tsv", rows)
 
 
-ORIGIN = {"source_table": "records", "source_field": "form"}
+ORIGIN = Row({"source_table": "records", "source_field": "form"})
 
 
 def full_entry() -> Entry:
@@ -1009,7 +1010,7 @@ def export_nkjp(
     sources_dir = tmp_path / "sources"
     write_manifest(sources_dir / "lexical" / "nkjp1m", ["a.jsonl"], "git")
     write_nkjp(tmp_path / "raw", sentences)
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources_dir,
@@ -1044,7 +1045,7 @@ def staged(
     write_manifest(directory, files, "git")
     raw = tmp_path / "raw"
     native = tmp_path / "native"
-    export_raw_sources(
+    RawSources.export(
         RawSourcesOptions(
             sources_dir=sources_dir,
             output_dir=raw,
@@ -1052,7 +1053,7 @@ def staged(
             source_ids=frozenset({source_id}),
         )
     )
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             sources_dir=sources_dir, raw_dir=raw, output_dir=native
         )
@@ -1064,7 +1065,7 @@ def staged(
         RawSource(native, source_id, summary["tables"][source_id]),
         extracted,
     )
-    actual = list(normalize_words(source_id, words))
+    actual = list(Normalized.normalize_words(source_id, Row.read(words)))
     flat = Entry._fields.index("homonym") + 1
     assert all(meta["source_table"] for _, meta in actual)
     return [

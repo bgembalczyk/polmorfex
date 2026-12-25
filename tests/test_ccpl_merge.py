@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.source_modules.ccpl.adapter import ccpl
 from polmorfex.source_modules.ccpl.table import (
     build_token,
@@ -225,11 +226,13 @@ def test_stage_00c_gets_the_merged_form_with_its_lemma_and_tag() -> None:
     entries = list(
         ccpl(
             [
-                {
-                    "parse_error": "",
-                    "token_record": json.dumps(token),
-                    "ns": cells["ns"],
-                }
+                Row(
+                    {
+                        "parse_error": "",
+                        "token_record": json.dumps(token),
+                        "ns": cells["ns"],
+                    }
+                )
             ]
         )
     )

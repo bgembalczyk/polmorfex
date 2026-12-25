@@ -10,8 +10,8 @@ from polmorfex.pipeline.item_deferral import (
     split_broken_items,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.readers import Entry
 from tests.test_helpers import (
@@ -116,7 +116,7 @@ def test_stage00b_defers_broken_items_and_keeps_them_restorable(
     )
     out = tmp_path / "00b"
 
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,

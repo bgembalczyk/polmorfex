@@ -1,7 +1,11 @@
 """The shared record of one occurrence of a word."""
 
-from typing import NamedTuple
+import json
+from typing import NamedTuple, get_type_hints
 
+from polmorfex.core.io import escape
+from polmorfex.core.morphology import canonical_word
+from polmorfex.core.nested_values import render_json
 from polmorfex.core.types import Inflection, RelationKey  # noqa: TC001
 
 # The import above stays at runtime: ``get_type_hints(Entry)`` in
@@ -162,3 +166,55 @@ class Entry(NamedTuple):
     # The category and the qualifiers as the source writes them.
     source_category: str = ""
     source_qualifiers: str = ""
+
+    def encode(self, source: str) -> tuple[str, ...]:
+        """Encode this entry and its ``source`` as a table row."""
+        return (
+            *(
+                self._encode_field(name, value)
+                for name, value in zip(self._fields, self, strict=True)
+            ),
+            escape(canonical_word(self.form)),
+            escape(canonical_word(self.lemma)),
+            source,
+        )
+
+    @staticmethod
+    def _encode_field(name: str, value: object) -> str:
+        """Encode one field of an entry as a cell of the sample."""
+        if name == "token":
+            return "1" if value else "0"
+        if name in {"links", "inflection"}:
+            return json.dumps(value, ensure_ascii=False) if value else ""
+        if name in NESTED:
+            return render_json(value)
+        return escape(value if isinstance(value, str) else repr(value))
+
+    def sample_key(self) -> str:
+        """Return the word deciding whether a row is in the sample.
+
+        Most rows are a word. Those that are not name the word
+        they are about, or the affix, or else the identity of a
+        node.
+        """
+        if self.form:
+            return self.form
+        affix_info = self.affix_info
+        if affix_info:
+            return affix_info.name
+        node = self.node
+        keys = (
+            *(analysis.form for analysis in self.analyses),
+            *(relation.word for relation in self.relations),
+            *(link[0] for link in self.links),
+            *((node.id,) if node else ()),
+        )
+        return next(filter(None, keys), "")
+
+
+# The fields that are not text; those after ``homonym`` are nested.
+NESTED = tuple(
+    name
+    for name in Entry._fields[Entry._fields.index("homonym") + 1 :]
+    if get_type_hints(Entry)[name] is not str
+)

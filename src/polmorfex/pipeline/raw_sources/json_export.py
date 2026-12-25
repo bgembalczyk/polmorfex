@@ -11,8 +11,6 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import Any
 
-    from polmorfex.pipeline.raw_sources.tables import Tables
-
 
 def json_records(path: Path) -> Iterator[dict[str, Any]]:
     """Yield the records of a JSON or JSON Lines file."""
@@ -23,19 +21,3 @@ def json_records(path: Path) -> Iterator[dict[str, Any]]:
                     yield json.loads(line)
     else:
         yield from json_values(path)
-
-
-def export_json(tables: Tables, path: Path) -> None:
-    """Export a JSON file."""
-    table = tables.jsonl("records", ())
-    columns: set[str] = set()
-    for raw_record in json_records(path):
-        record: dict[str, object] = (
-            {"split": tables.split, **raw_record}
-            if tables.split
-            else raw_record
-        )
-        columns.update(record)
-        tables.record(table, record)
-    names = sorted(columns)
-    table.set_columns((*names, "dataset"), names)

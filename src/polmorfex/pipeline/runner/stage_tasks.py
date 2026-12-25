@@ -10,17 +10,16 @@ from polmorfex.core.paths import (
     SOURCE_WORDS_DIRNAME,
 )
 from polmorfex.pipeline.parsed_sources import (
+    ParsedSources,
     ParsedSourcesOptions,
-    parse_sources,
 )
 from polmorfex.pipeline.raw_sources import (
+    RawSources,
     RawSourcesOptions,
-    export_raw_sources,
 )
-from polmorfex.pipeline.runner.constants import STAGES
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 
 if TYPE_CHECKING:
@@ -30,7 +29,7 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.runner.dataclasses import PipelineOptions
     from polmorfex.pipeline.runner.protocols import StageTask
 
-    StageBuilder = Callable[[PipelineOptions, "StagePaths"], StageTask]
+    StageBuilder = Callable[["StagePaths", PipelineOptions], StageTask]
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,67 +40,56 @@ class StagePaths:
     source_words_dir: Path
     parsed_sources_dir: Path
 
+    @classmethod
+    def of(cls, stages_dir: Path) -> StagePaths:
+        """Derive every stage output directory from the stages dir."""
+        return cls(
+            raw_sources_dir=stages_dir / RAW_SOURCES_DIRNAME,
+            source_words_dir=stages_dir / SOURCE_WORDS_DIRNAME,
+            parsed_sources_dir=stages_dir / PARSED_SOURCES_DIRNAME,
+        )
 
-def _stage_paths(stages_dir: Path) -> StagePaths:
-    """Derive every stage output directory from the stages dir."""
-    return StagePaths(
-        raw_sources_dir=stages_dir / RAW_SOURCES_DIRNAME,
-        source_words_dir=stages_dir / SOURCE_WORDS_DIRNAME,
-        parsed_sources_dir=stages_dir / PARSED_SOURCES_DIRNAME,
-    )
+    def raw_sources_task(self, opts: PipelineOptions) -> StageTask:
+        """Bind stage 00a: export raw source files."""
+        return partial(
+            RawSources.export,
+            RawSourcesOptions(
+                sources_dir=opts.sources_dir,
+                downloads_dir=opts.downloads_dir,
+                output_dir=self.raw_sources_dir,
+                workers=opts.workers,
+                source_ids=opts.source_ids,
+            ),
+        )
 
+    def source_words_task(self, opts: PipelineOptions) -> StageTask:
+        """Bind stage 00b: export per-source word lists."""
+        return partial(
+            SourceWords.export,
+            SourceWordsOptions(
+                sources_dir=opts.sources_dir,
+                raw_dir=self.raw_sources_dir,
+                output_dir=self.source_words_dir,
+                workers=opts.workers,
+            ),
+        )
 
-def _build_raw_sources(opts: PipelineOptions, paths: StagePaths) -> StageTask:
-    """Bind stage 00a: export raw source files."""
-    return partial(
-        export_raw_sources,
-        RawSourcesOptions(
-            sources_dir=opts.sources_dir,
-            downloads_dir=opts.downloads_dir,
-            output_dir=paths.raw_sources_dir,
-            workers=opts.workers,
-            source_ids=opts.source_ids,
-        ),
-    )
-
-
-def _build_source_words(opts: PipelineOptions, paths: StagePaths) -> StageTask:
-    """Bind stage 00b: export per-source word lists."""
-    return partial(
-        export_source_words,
-        SourceWordsOptions(
-            sources_dir=opts.sources_dir,
-            raw_dir=paths.raw_sources_dir,
-            output_dir=paths.source_words_dir,
-            workers=opts.workers,
-        ),
-    )
-
-
-def _build_parsed_sources(
-    opts: PipelineOptions, paths: StagePaths
-) -> StageTask:
-    """Bind stage 00c: parse downloaded source files."""
-    return partial(
-        parse_sources,
-        ParsedSourcesOptions(
-            sources_dir=opts.sources_dir,
-            source_words_dir=paths.source_words_dir,
-            output_dir=paths.parsed_sources_dir,
-            workers=opts.workers,
-            source_ids=opts.source_ids,
-        ),
-    )
+    def parsed_sources_task(self, opts: PipelineOptions) -> StageTask:
+        """Bind stage 00c: parse downloaded source files."""
+        return partial(
+            ParsedSources.parse,
+            ParsedSourcesOptions(
+                sources_dir=opts.sources_dir,
+                source_words_dir=self.source_words_dir,
+                output_dir=self.parsed_sources_dir,
+                workers=opts.workers,
+                source_ids=opts.source_ids,
+            ),
+        )
 
 
-_BUILDERS: dict[str, StageBuilder] = {
-    "00a": _build_raw_sources,
-    "00b": _build_source_words,
-    "00c": _build_parsed_sources,
+BUILDERS: dict[str, StageBuilder] = {
+    "00a": StagePaths.raw_sources_task,
+    "00b": StagePaths.source_words_task,
+    "00c": StagePaths.parsed_sources_task,
 }
-
-
-def stage_tasks(opts: PipelineOptions) -> tuple[StageTask, ...]:
-    """Bind individual stage functions to the shared paths."""
-    paths = _stage_paths(opts.stages_dir)
-    return tuple(_BUILDERS[stage](opts, paths) for stage in STAGES)

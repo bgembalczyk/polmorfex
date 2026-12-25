@@ -4,13 +4,14 @@ import json
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.normalized_words.functions import element
+from polmorfex.pipeline.normalized_words.normalized import Normalized
 from polmorfex.readers.base.entry import Analysis, Context, Part
 from polmorfex.source_modules.ccpl.functions import ccl_token
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.types import Normalized, Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def ccpl_analyses(lex: list[dict[str, Any]]) -> tuple[Analysis, ...]:
@@ -58,7 +59,7 @@ def ccpl(rows: Iterable[Row]) -> Iterator[Normalized]:
         data = json.loads(row["token_record"])
         entry = ccl_token(element(data))
         ns = json.loads(row["ns"])
-        yield (
+        yield Normalized(
             entry._replace(
                 analyses=ccpl_analyses(
                     [c for c in data["children"] if c["tag"] == "lex"]

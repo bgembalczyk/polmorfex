@@ -27,8 +27,8 @@ from polmorfex.pipeline.related_cleanup import (
     related_defer_reason,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource
 from tests.test_helpers import (
@@ -72,7 +72,7 @@ def _round_trip(
         json_columns=list(dict.fromkeys(k for r in records for k in r))[:-1],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,

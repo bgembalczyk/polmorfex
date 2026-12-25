@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.polish_wfn.constants import WFN_MEMBER
 from polmorfex.pipeline.raw_sources import (
+    RawSources,
     RawSourcesOptions,
-    export_raw_sources,
 )
 from tests.test_helpers import read_jsonl, write_manifest
 
@@ -45,7 +45,7 @@ def test_polish_wfn_exports_only_the_network(tmp_path: Path) -> None:
         archive.writestr(WFN_MEMBER, "1\tkot\tn\t\t\n2\tkotek\tn\t\t1\n")
         archive.writestr("polish-wfn-0.5/README", "DATA RESOURCE\n")
         archive.writestr("polish-wfn-0.5/sub-licenses/x-license", "Licence\n")
-    result = export_raw_sources(
+    result = RawSources.export(
         RawSourcesOptions(
             sources_dir=sources, output_dir=tmp_path / "raw", workers=1
         )

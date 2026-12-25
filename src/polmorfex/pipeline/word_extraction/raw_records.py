@@ -47,11 +47,11 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     KaikkiEnFormRestorer,
 )
 from polmorfex.pipeline.lifted_tables import (
-    join_cells,
     lifted_columns,
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_KEY, UwMerger
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
 from polmorfex.pipeline.pl_compaction import (
@@ -118,13 +118,13 @@ if TYPE_CHECKING:
 
 def _parse_jsonl_rows(
     lines: Iterable[str | bytes], file: str, summary: dict[str, Any]
-) -> Iterator[dict[str, str]]:
+) -> Iterator[Row]:
     """Return the cells of each of the Stage 00a JSON ``lines``."""
     structured = set(summary["json_columns"])
     defaults = dict.fromkeys(summary["columns"], "")
     for line in lines:
         values = json.loads(line)
-        cells = defaults.copy()
+        cells = Row(defaults)
         for key, value in values.items():
             cells[key] = (
                 json_text(value) if key in structured else escape(str(value))
@@ -151,13 +151,13 @@ def read_jsonl_records(
 
 def read_scattered_rows(
     tables: Sequence[tuple[Path, str, dict[str, Any]]], key_column: str
-) -> dict[str, list[dict[str, str]]]:
+) -> dict[str, list[Row]]:
     """Return the rows of the keys that stand in several places.
 
     ``tables`` are the path, file and summary of Stage 00a tables read
     one after the other.
     """
-    found: dict[str, list[dict[str, str]]] = {}
+    found: dict[str, list[Row]] = {}
     described = {path: (file, summary) for path, file, summary in tables}
     for path, line in scattered_lines(tuple(described), key_column):
         for row in _parse_jsonl_rows((line,), *described[path]):
@@ -215,7 +215,7 @@ def _restore_cells(
     dictionaries: dict[str, LoadedDictionary],
     restorers: tuple[KaikkiEnFormRestorer, HeadTemplateRestorer],
     row_num: int,
-) -> dict[str, str]:
+) -> Row:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
     kaikki_forms, head_restorer = restorers
     cells = _restore_scalar_cells(cells, summary, dictionaries)
@@ -247,7 +247,7 @@ def _restore_cells(
     if summary.get(UNIFORM_LISTS_KEY):
         msg = "Collapsed uniform lists cannot be restored"
         raise ValueError(msg)
-    return cells
+    return Row(cells)
 
 
 _RESTORE_CELL_KEYS = (
@@ -304,14 +304,14 @@ def _merge_side_tables(
 
 def _stored_cells(
     header: list[str], values: tuple[str, ...], summary: dict[str, Any]
-) -> dict[str, str]:
+) -> Row:
     """Return one row, with compacted and mapped columns rebuilt."""
-    cells = dict(zip(header, values, strict=True))
+    cells = Row(zip(header, values, strict=True))
     if compacted := summary.get(COMPACT_FEATURES_KEY):
-        cells = restore_row(cells, compacted["restored_columns"])
+        cells = Row(restore_row(cells, compacted["restored_columns"]))
     mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
-        cells = expand_mapped_cells(cells, mapped_cols)
+        cells = Row(expand_mapped_cells(cells, mapped_cols))
     return cells
 
 
@@ -394,7 +394,7 @@ def read_tsv_records(
         out_cells = (
             cells
             if plwn_synsets.active or plwn_entries.active or not need_join
-            else join_cells(cells, names, summary)
+            else cells.join_cells(names, summary)
         )
         yield Record(
             file,

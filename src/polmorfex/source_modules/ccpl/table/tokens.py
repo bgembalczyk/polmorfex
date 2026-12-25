@@ -14,7 +14,7 @@ from polmorfex.source_modules.ccpl.table.constants import (
 from polmorfex.source_modules.ccpl.table.functions import check
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Row
+    from collections.abc import Mapping
 
 
 def blank(value: object) -> bool:
@@ -83,7 +83,7 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
     return columns
 
 
-def build_token(cells: Row) -> dict[str, Any]:
+def build_token(cells: Mapping[str, str]) -> dict[str, Any]:
     """Return the token that the cells of a row of tokens hold."""
     value = {name: json.loads(cells[name]) for name in CONTENT_COLUMNS}
     orth: dict[str, Any] = {"tag": "orth"}

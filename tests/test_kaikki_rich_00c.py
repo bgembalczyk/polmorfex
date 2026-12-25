@@ -3,9 +3,9 @@
 import json
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.parsed_parquet import (
-    write_parquet,
-)
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words import Normalized
+from polmorfex.pipeline.parsed_parquet import Written
 from polmorfex.readers.base.entry import Feature
 from polmorfex.readers.lexical import kaikki_entries
 from polmorfex.readers.lexical.constants import KAIKKI_LISTS, PL_LISTS
@@ -274,10 +274,12 @@ def test_kaikki_keeps_categories_multiword_relations_and_extra(
     # Verify full Parquet round-trip.
     parquet_path = tmp_path / "entries.parquet"
     items = [
-        (entry, {"source_table": "records", "source_field": field})
+        Normalized(
+            entry, Row({"source_table": "records", "source_field": field})
+        )
         for entry, field in pairs
     ]
-    write_parquet(parquet_path, "kaikki_plwiktionary", items)
+    Written.write_parquet(parquet_path, "kaikki_plwiktionary", items)
     loaded = read_entries(parquet_path)
     assert len(loaded) == len(pairs)
     assert loaded[0].labels == ("Język polski",)

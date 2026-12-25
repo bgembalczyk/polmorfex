@@ -7,10 +7,10 @@ import pytest
 
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
-    join_cells,
     lifted_columns,
     original_columns,
 )
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.readers import Entry, json_values
 from polmorfex.readers.base.entry import Analysis, Feature
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
@@ -66,7 +66,7 @@ def test_uw_phrase_entries() -> None:
     rows = [
         {"word": phrase, "tags": "[]", "senses": "[]"} for phrase in phrases
     ]
-    entries = [entry for row in rows for entry in uw(row)]
+    entries = [entry for row in rows for entry in uw(Row(row))]
     assert len(entries) == len(phrases)
     for entry, phrase in zip(entries, phrases, strict=True):
         assert entry.form == entry.lemma == ""
@@ -77,47 +77,49 @@ def test_uw_phrase_entries() -> None:
 def test_uw_phrase_rich_fields(tmp_path: Path) -> None:
     """Derivational notes and sense links survive normalization."""
     (entry,) = uw(
-        {
-            "word": "weganizować się",
-            "tags": json.dumps([{"label": "Derywat prosty"}]),
-            "fields": json.dumps(
-                [
-                    {
-                        "label": "Informacja słowotwórcza",
-                        "text": "od weganizm",
-                    },
-                    {
-                        "label": "Informacja o pochodzeniu jednostki",
-                        "text": "polski",
-                    },
-                ]
-            ),
-            "senses": json.dumps(
-                [
-                    {
-                        "fields": [
-                            {
-                                "label": "Definicja",
-                                "text": "przechodzić na weganizm",
-                            },
-                            {
-                                "label": "Odsyłacze",
-                                "text": [
-                                    {
-                                        "target": "weganizm",
-                                        "target_homonym": "",
-                                    }
-                                ],
-                            },
-                            {
-                                "label": "Warianty",
-                                "text": [{"variant": "weganizować"}],
-                            },
-                        ]
-                    }
-                ]
-            ),
-        }
+        Row(
+            {
+                "word": "weganizować się",
+                "tags": json.dumps([{"label": "Derywat prosty"}]),
+                "fields": json.dumps(
+                    [
+                        {
+                            "label": "Informacja słowotwórcza",
+                            "text": "od weganizm",
+                        },
+                        {
+                            "label": "Informacja o pochodzeniu jednostki",
+                            "text": "polski",
+                        },
+                    ]
+                ),
+                "senses": json.dumps(
+                    [
+                        {
+                            "fields": [
+                                {
+                                    "label": "Definicja",
+                                    "text": "przechodzić na weganizm",
+                                },
+                                {
+                                    "label": "Odsyłacze",
+                                    "text": [
+                                        {
+                                            "target": "weganizm",
+                                            "target_homonym": "",
+                                        }
+                                    ],
+                                },
+                                {
+                                    "label": "Warianty",
+                                    "text": [{"variant": "weganizować"}],
+                                },
+                            ]
+                        }
+                    ]
+                ),
+            }
+        )
     )
     assert entry.fields == (Feature("Informacja słowotwórcza", "od weganizm"),)
     assert entry.labels == ("Derywat prosty",)
@@ -149,11 +151,11 @@ def test_observatory_fields_get_columns_by_label() -> None:
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
     assert names == ["fields", "headword", "senses", "tags", "dataset"]
-    back = json.loads(join_cells(row, names, summary)["fields"])
+    back = json.loads(row.join_cells(names, summary)["fields"])
     # The order of the labels is the one of the columns.
     assert back == [{"label": "Wymowa", "html": "<p>t</p>"}]
     empty = lift.split_cells(uw_cells(""))
-    assert join_cells(empty, names, summary)["fields"] == ""
+    assert empty.join_cells(names, summary)["fields"] == ""
 
 
 def test_observatory_fields_that_cannot_come_back_are_refused() -> None:

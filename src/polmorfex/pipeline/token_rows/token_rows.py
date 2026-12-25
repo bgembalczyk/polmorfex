@@ -10,11 +10,10 @@ from polmorfex.pipeline.constants import (
     TOKEN_RECORD_COLUMN,
     TOKEN_ROWS_SUMMARY_KEY,
 )
+from polmorfex.pipeline.lifted_tables.row import Row
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-
-    from polmorfex.pipeline.types import Row
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,9 +92,9 @@ class TokenRows:
                 TOKEN_INDEX_COLUMN: "",
                 **base,
             }
-        rows = []
+        rows: list[Row] = []
         for position in range(size):
-            row = {**base}
+            row = Row({**base})
             if self.numbered:
                 row[TOKEN_INDEX_COLUMN] = str(position + 1)
             for name in self.shared:
@@ -110,14 +109,16 @@ class TokenRows:
             cells[name] for name in cells if name not in own | set(self.shared)
         ):
             rows.append(
-                {
-                    **base,
-                    **{
-                        name: value
-                        for name, value in cells.items()
-                        if name not in own
-                    },
-                }
+                Row(
+                    {
+                        **base,
+                        **{
+                            name: value
+                            for name, value in cells.items()
+                            if name not in own
+                        },
+                    }
+                )
             )
         return rows
 

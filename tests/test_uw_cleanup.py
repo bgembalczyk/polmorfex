@@ -5,10 +5,11 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.pipeline.normalized_words.registry import normalize_words
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from tests.test_helpers import (
@@ -68,7 +69,7 @@ def _export(
         json_columns=["id", "headword", "url", "fields", "senses", "tags"],
     )
     out = tmp_path / "00b"
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -94,7 +95,9 @@ def _export(
         extracted,
     )
     entries = {}
-    for entry, _ in normalize_words("obserwatorium_uw", words):
+    for entry, _ in Normalized.normalize_words(
+        "obserwatorium_uw", Row.read(words)
+    ):
         entries[entry.form or entry.analyses[0].form] = entry
     return tables, entries
 

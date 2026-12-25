@@ -2,19 +2,18 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.normalized_words.functions import text
 from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import Node
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def wfn(row: Row) -> Iterator[Entry]:
     """Parse a Polish WFN row into an entry with its node and parent."""
-    word, parent = text(row, "word"), text(row, "parent_word")
+    word, parent = row.text("word"), row.text("parent_word")
     link = row["parent_id"] != ""
     yield Entry(
         word,

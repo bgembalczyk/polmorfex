@@ -7,7 +7,6 @@ from polmorfex.core.paths import (
     DEFAULT_DOWNLOADS_DIR,
     DEFAULT_RAW_SOURCES_DIR,
 )
-from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.pipeline.stage_options import StageOptions
 
 if TYPE_CHECKING:
@@ -21,11 +20,6 @@ class RawSourcesOptions(StageOptions):
     downloads_dir: Path = DEFAULT_DOWNLOADS_DIR
     output_dir: Path = DEFAULT_RAW_SOURCES_DIR
     source_ids: frozenset[str] | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class RawSourcesResult(SourceTableResult):
-    """Summary of the source-native exports."""
 
 
 @dataclass(frozen=True, slots=True)

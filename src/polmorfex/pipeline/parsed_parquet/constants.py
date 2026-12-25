@@ -6,6 +6,7 @@ import pyarrow as pa
 
 from polmorfex.pipeline.nested_columns import arrow_type
 from polmorfex.readers import Entry
+from polmorfex.readers.base.entry import NESTED
 
 PARQUET_FILENAME = "entries.parquet"
 KEY_COLUMNS = ("form_key", "lemma_key")
@@ -72,12 +73,6 @@ ENTRY_COLUMNS = (
     "source_category",
     "source_qualifiers",
 )
-# The fields that are not text; those after ``homonym`` are nested.
-NESTED = tuple(
-    name
-    for name in ENTRY_COLUMNS[ENTRY_COLUMNS.index("homonym") + 1 :]
-    if HINTS[name] is not str
-)
 SCHEMA = pa.schema(
     [
         pa.field(
@@ -98,7 +93,6 @@ __all__ = [
     "INFLECTION",
     "KEY_COLUMNS",
     "LINK",
-    "NESTED",
     "PARQUET_FILENAME",
     "PROVENANCE",
     "REQUIRED",

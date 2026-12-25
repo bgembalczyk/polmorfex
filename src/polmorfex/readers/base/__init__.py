@@ -12,9 +12,6 @@ from polmorfex.readers.base.constants import (
     PARTICIPLE_GERUND_POS,
     PARTICIPLE_TAG_MIN_PARTS,
     RARE_QUALIFIERS,
-    TAB_QUALIFIER_COL,
-    TAB_SEMANTIC_COL,
-    TAB_TAG_COL,
 )
 from polmorfex.readers.base.entry import Entry
 from polmorfex.readers.base.functions import (
@@ -27,7 +24,6 @@ from polmorfex.readers.base.tags import (
     common_lemma_pos_flag,
     is_base_participle_gerund_tag,
     qualifier_meta,
-    tab_meta,
     tag_pos_meta,
 )
 
@@ -43,9 +39,6 @@ __all__ = [
     "PARTICIPLE_GERUND_POS",
     "PARTICIPLE_TAG_MIN_PARTS",
     "RARE_QUALIFIERS",
-    "TAB_QUALIFIER_COL",
-    "TAB_SEMANTIC_COL",
-    "TAB_TAG_COL",
     "Entry",
     "InflectionMeta",
     "common_lemma_pos_flag",
@@ -54,6 +47,5 @@ __all__ = [
     "json_values",
     "qualifier_meta",
     "single_word",
-    "tab_meta",
     "tag_pos_meta",
 ]

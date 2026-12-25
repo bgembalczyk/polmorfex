@@ -13,10 +13,11 @@ from polmorfex.core.paths import (
     SOURCE_WORDS_DIRNAME,
     SUMMARY_FILENAME,
 )
-from polmorfex.pipeline import PipelineOptions, run_pipeline, source_words
+from polmorfex.pipeline import PipelineOptions, run_pipeline
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
+    export_source,
 )
 from tests.test_helpers import (
     create_fixture_sources,
@@ -28,7 +29,7 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import Any
 
-    from polmorfex.pipeline.parsed_sources import ParsedSourcesResult
+    from polmorfex.pipeline.parsed_sources import ParsedSources
     from polmorfex.pipeline.word_extraction import RawSource
 
 
@@ -53,7 +54,7 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
     )
     assert all(stage.summary_path.is_file() for stage in stages.values())
 
-    assert cast("ParsedSourcesResult", stages["00c"]).records > 0
+    assert cast("ParsedSources", stages["00c"]).records > 0
 
 
 def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
@@ -113,7 +114,7 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
         for file in path.rglob("*")
         if file.is_file()
     }
-    original = source_words.functions.export_source
+    original = export_source
 
     def interrupted(
         root: Path, public: frozenset[str], raw: RawSource
@@ -127,7 +128,10 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
 
     retry = replace(opts, from_stage="00b", to_stage="00b")
     with monkeypatch.context() as patch:
-        patch.setattr(source_words.functions, "export_source", interrupted)
+        patch.setattr(
+            "polmorfex.pipeline.source_words.source_words.export_source",
+            interrupted,
+        )
         with pytest.raises(RuntimeError, match="interrupted"):
             run_pipeline(retry)
     assert {
@@ -157,7 +161,7 @@ def test_partial_standalone_export_preserves_other_sources(
     run_pipeline(opts)
     path = opts.stages_dir / SOURCE_WORDS_DIRNAME
     unchanged = (path / "sgjp" / "records.tsv").read_bytes()
-    export_source_words(
+    SourceWords.export(
         SourceWordsOptions(
             raw_dir=opts.stages_dir / RAW_SOURCES_DIRNAME,
             sources_dir=opts.sources_dir,

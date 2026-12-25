@@ -6,8 +6,13 @@ from pathlib import Path
 import msgspec
 import pytest
 
-from polmorfex.core.source_flags import PUBLIC_LICENSES, load_public_manifest
-from polmorfex.sources import SourceError, discover_manifests, load_manifest
+from polmorfex.core.source_flags import PUBLIC_LICENSES, public_licenses
+from polmorfex.sources import (
+    SourceError,
+    SourceManifest,
+    discover_manifests,
+    load_manifest,
+)
 from polmorfex.sources.manifest_schema import ManifestSchema
 from tests.test_helpers import (
     sources_write_manifest,
@@ -138,6 +143,22 @@ def write_license_manifest(tmp_path: Path, source_id: str, spdx: str) -> Path:
     return manifest_path
 
 
+def test_load_public_accepts_public_license(tmp_path: Path) -> None:
+    """A manifest whose license is on the public list loads."""
+    path = write_license_manifest(tmp_path, "sgjp", "CC-BY-4.0")
+
+    manifest = SourceManifest.load_public(path, public_licenses("sgjp"))
+    assert manifest is not None
+
+
+def test_load_public_rejects_unlisted_license(tmp_path: Path) -> None:
+    """A license no registry entry declares makes it not public."""
+    path = write_license_manifest(tmp_path, "sgjp", "MIT")
+
+    manifest = SourceManifest.load_public(path, public_licenses("sgjp"))
+    assert manifest is None
+
+
 def test_custom_license_accepted_only_for_declaring_source(
     tmp_path: Path,
 ) -> None:
@@ -147,7 +168,22 @@ def test_custom_license_accepted_only_for_declaring_source(
     plwordnet = write_license_manifest(
         tmp_path, "plwordnet", "LicenseRef-plWordNet"
     )
-    assert load_public_manifest(plwordnet) is not None
+    accepted = SourceManifest.load_public(
+        plwordnet, public_licenses("plwordnet")
+    )
+    assert accepted is not None
 
     other = write_license_manifest(tmp_path, "sgjp", "LicenseRef-plWordNet")
-    assert load_public_manifest(other) is None
+    refused = SourceManifest.load_public(other, public_licenses("sgjp"))
+    assert refused is None
+
+
+def test_load_public_raises_source_error_for_broken_manifest(
+    tmp_path: Path,
+) -> None:
+    """A broken manifest still raises SourceError."""
+    path = tmp_path / "SOURCE.yaml"
+    path.write_text("a: [", encoding="utf-8")
+
+    with pytest.raises(SourceError, match="Cannot read manifest"):
+        SourceManifest.load_public(path, PUBLIC_LICENSES)

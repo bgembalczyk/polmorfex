@@ -1,9 +1,5 @@
 """Constants shared by several ``polmorfex`` packages."""
 
-# Native table schema shared by the raw_sources export, the Stage
-# 00c word adapters and the lexical readers.
-MORFEUSZ_COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier")
-
 # Sizes and defaults of the stable canary samples.
 FULL_SAMPLE_LIMIT = 1000
 MAX_SAMPLE_ROWS = 1000
@@ -25,12 +21,6 @@ SYMMETRIC_RELATIONS = frozenset(
     {"family", "synonym", "antonym", "variant", "see_also"}
 )
 
-# Labels of the UW Observatory field columns that name other words.
-# The lexical reader maps them to relations (``UW_LINKS``) and the
-# Stage 00c lift keeps the columns they label.
-OBSERVATORIUM_SEE_ALSO_LABEL = "Odsyłacze"
-OBSERVATORIUM_VARIANT_LABEL = "Warianty"
-
 # Namespace of the XML attribute names and the identifier attribute in
 # it, as ``ElementTree`` spells them in attribute keys.
 XML_NS = "{http://www.w3.org/XML/1998/namespace}"
@@ -41,9 +31,6 @@ __all__ = [
     "MAX_SAMPLE_BYTES",
     "MAX_SAMPLE_ROWS",
     "MIN_SAMPLE_ROWS",
-    "MORFEUSZ_COLUMNS",
-    "OBSERVATORIUM_SEE_ALSO_LABEL",
-    "OBSERVATORIUM_VARIANT_LABEL",
     "SAMPLE_MODULUS",
     "SYMMETRIC_RELATIONS",
     "XML_ID",

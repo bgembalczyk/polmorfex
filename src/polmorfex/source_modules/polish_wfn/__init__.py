@@ -5,7 +5,7 @@ from functools import partial
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.functions import adapt
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import ZIP_EXPORTERS
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
@@ -25,7 +25,7 @@ LIFTS.register(
 
 ADAPTERS.register(
     "polish_wfn",
-    partial(adapt, adapter=wfn),
+    partial(Row.adapt, adapter=wfn),
 )
 
 SOURCE_READERS.register(

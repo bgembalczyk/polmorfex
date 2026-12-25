@@ -11,6 +11,7 @@ from polmorfex.sources.source_error import SourceError
 from polmorfex.sources.source_file import SourceFile
 
 if TYPE_CHECKING:
+    from collections.abc import Collection
     from pathlib import Path
 
 
@@ -56,6 +57,16 @@ class SourceManifest:
             files=tuple(SourceFile.from_schema(f) for f in schema.files),
             license_spdx=schema.license.spdx if schema.license else None,
         )
+
+    @classmethod
+    def load_public(
+        cls, manifest_path: Path, licenses: Collection[str]
+    ) -> SourceManifest | None:
+        """Load the manifest if its license is in ``licenses``."""
+        manifest = cls.load(manifest_path)
+        if manifest.license_spdx in licenses:
+            return manifest
+        return None
 
     def resolve_file(self, item: SourceFile, downloads_dir: Path) -> Path:
         """Local filesystem path for one declared source file."""

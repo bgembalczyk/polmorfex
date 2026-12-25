@@ -4,11 +4,10 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, NamedTuple
 
-from polmorfex.pipeline.lifted_tables.constants import PLWN_DC
-
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
+PLWN_DC = "{https://globalwordnet.github.io/schemas/dc/}"
 PLWN_DC_TYPE_KEY = f"{PLWN_DC}type"
 PLWN_DC_DESC_KEY = f"{PLWN_DC}description"
 PLWN_DC_ID_KEY = f"{PLWN_DC}identifier"

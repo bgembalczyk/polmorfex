@@ -4,7 +4,9 @@ import json
 from itertools import groupby
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.normalized_words.functions import element, text
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words.functions import element
+from polmorfex.pipeline.normalized_words.normalized import Normalized
 from polmorfex.readers import Entry
 from polmorfex.readers.base import single_word
 from polmorfex.readers.base.entry import (
@@ -33,7 +35,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from xml.etree.ElementTree import Element
 
-    from polmorfex.pipeline.types import Normalized, Row, SenseRelation
+    from polmorfex.source_modules.plwordnet.types import SenseRelation
 
 
 def relation_of(
@@ -80,7 +82,7 @@ def collect_senses(params: SenseParams) -> tuple[list[Sense], bool]:
             params.sense_word[sid] = word
             params.synset_words.setdefault(synset, []).append(word)
         params.synset_origins.setdefault(
-            synset, {**params.origin, "source_field": "Sense.synset"}
+            synset, Row({**params.origin, "source_field": "Sense.synset"})
         )
         senses.append(
             Sense(
@@ -100,10 +102,12 @@ def collect_senses(params: SenseParams) -> tuple[list[Sense], bool]:
                     rel.attrib["target"],
                     rel,
                     plwn_sense_relation(rel),
-                    {
-                        **params.origin,
-                        "source_field": "Sense.SenseRelation",
-                    },
+                    Row(
+                        {
+                            **params.origin,
+                            "source_field": "Sense.SenseRelation",
+                        }
+                    ),
                 )
             )
     return senses, diminutive
@@ -117,16 +121,18 @@ def register_synsets(
     for row in rows:
         if row["synset"]:
             synsets.setdefault(
-                text(row, "synset_id"),
+                row.text("synset_id"),
                 (
                     int(row["synset_position"]),
                     row["synset"],
-                    {
-                        "source_file": row["source_file"],
-                        "source_table": "synsets",
-                        "source_row": row["synset_row"],
-                        "source_field": "record",
-                    },
+                    Row(
+                        {
+                            "source_file": row["source_file"],
+                            "source_table": "synsets",
+                            "source_row": row["synset_row"],
+                            "source_field": "record",
+                        }
+                    ),
                 ),
             )
 
@@ -140,8 +146,8 @@ def entry_of(
     diminutive: bool,
 ) -> Normalized:
     """Build the normalized entry yielded for one lexical word."""
-    pos = text(first, "part_of_speech")
-    return (
+    pos = first.text("part_of_speech")
+    return Normalized(
         Entry(
             word,
             word,
@@ -153,7 +159,7 @@ def entry_of(
                 ),
             ),
             senses=tuple(senses),
-            node=Node(text(first, "entry_id")),
+            node=Node(first.text("entry_id")),
         ),
         first,
     )
@@ -172,19 +178,21 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
     ):
         group_rows = tuple(group)
         first = group_rows[0]
-        written = text(first, "written_form").strip()
+        written = first.text("written_form").strip()
         word = single_word(written)
         if not written or word in PLWN_SKIP:
             continue
-        origin = {
-            key: first[key]
-            for key in (
-                "source_file",
-                "source_table",
-                "source_row",
-                "source_field",
-            )
-        }
+        origin = Row(
+            {
+                key: first[key]
+                for key in (
+                    "source_file",
+                    "source_table",
+                    "source_row",
+                    "source_field",
+                )
+            }
+        )
         # Stage 00b does not keep the tag of the root element.
         elem = element({"tag": "LexicalEntry", **json.loads(first["entry"])})
         senses, diminutive = collect_senses(
@@ -227,10 +235,10 @@ def plwn_relations(found: Collected) -> Iterator[Normalized]:
             rel,
             (sid, target),
         )
-        yield Entry("", links=link, relations=(relation,)), origin
+        yield Normalized(Entry("", links=link, relations=(relation,)), origin)
     for sid, words in found.synset_words.items():
         for entry in plwn_links({}, [], {sid: words}, []):
-            yield entry, found.synset_origins[sid]
+            yield Normalized(entry, found.synset_origins[sid])
     for sid, (_, payload, origin) in sorted(
         found.synsets.items(), key=lambda item: item[1][0]
     ):
@@ -245,8 +253,8 @@ def plwn_relations(found: Collected) -> Iterator[Normalized]:
             mapped = "hypernym" if is_hypernym else ""
             relations.append(relation_of("", "", mapped, rel, (sid, target)))
         for entry in plwn_hypernym_links(found.synset_words, hypernyms):
-            yield entry, origin
-        yield (
+            yield Normalized(entry, origin)
+        yield Normalized(
             Entry(
                 "",
                 senses=(

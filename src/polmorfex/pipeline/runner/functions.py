@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.io import locked_roots
 from polmorfex.core.source_flags import select_sources
-from polmorfex.pipeline.runner.constants import STAGES
+from polmorfex.pipeline.constants import STAGES
 from polmorfex.pipeline.runner.dataclasses import (
     PipelineOptions,
     StageDefinition,
@@ -15,7 +15,6 @@ from polmorfex.pipeline.runner.registry import (
     STAGE_DIRS,
     STAGE_SPECS,
 )
-from polmorfex.pipeline.runner.stage_tasks import stage_tasks
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.runner.protocols import StageResult
@@ -47,18 +46,13 @@ def validate_stage_specs(
         raise ValueError(msg) from exc
 
 
-def stage_range(opts: PipelineOptions) -> range:
-    """Return the indexes of the stages selected by ``opts``."""
-    return opts.stage_range()
-
-
 def execute(
     opts: PipelineOptions,
     indices: range,
 ) -> tuple[dict[str, StageResult], float]:
     """Run the stages; return their results and the elapsed seconds."""
     t0 = time.perf_counter()
-    tasks = stage_tasks(opts)
+    tasks = opts.stage_tasks()
     results: dict[str, StageResult] = {}
     for index in indices:
         results[STAGES[index]] = tasks[index]()
@@ -71,7 +65,7 @@ def run_pipeline(
     """Run the inclusive stage range under a pipeline directory lock."""
     validate_stage_specs()
     opts = options if options is not None else PipelineOptions()
-    indices = stage_range(opts)
+    indices = opts.stage_range()
     # Refuse unknown and unsupported sources before touching any output.
     manifests = select_sources(opts.sources_dir, opts.source_ids)
     if not manifests:

@@ -3,14 +3,13 @@
 import json
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.normalized_words.functions import text
 from polmorfex.readers.base import Entry, tag_pos_meta
 from polmorfex.readers.base.entry import Analysis, Context
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def nkjp_entry(form: str, lemma: str, tag: str, rich_tag: str | None) -> Entry:
@@ -35,7 +34,7 @@ def nkjp(row: Row) -> Iterator[Entry]:
     coarse = json.loads(row.get("cposes") or "null")
     nps = json.loads(row.get("nps") or "null")
     entry = nkjp_entry(
-        text(row, "word"),
+        row.text("word"),
         lemma,
         tag if isinstance(tag, str) else "",
         tag if isinstance(tag, str) else pos if isinstance(pos, str) else None,

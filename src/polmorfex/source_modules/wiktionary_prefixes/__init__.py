@@ -9,7 +9,6 @@ from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.adapters import affixes
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.text_cleanup import (
@@ -19,6 +18,9 @@ from polmorfex.pipeline.text_cleanup import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.source_modules._families.wiktionary_affixes.adapter import (
+    affixes,
+)
 from polmorfex.source_modules.wiktionary_prefixes.broken_items import (
     BROKEN_ITEMS,
 )

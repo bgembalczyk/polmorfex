@@ -6,7 +6,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from xml.etree.ElementTree import Element
 
-    from polmorfex.pipeline.types import Row, SenseRelation
+    from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.source_modules.plwordnet.types import SenseRelation
 
 
 @dataclass(frozen=True, slots=True)

@@ -8,11 +8,10 @@ from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.adapters import affixes
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
-from polmorfex.pipeline.singleton_lists.dataclasses import TableSplit
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
+from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     WIKTIONARY_PLACEHOLDER_COLS,
@@ -20,6 +19,9 @@ from polmorfex.pipeline.text_cleanup import (
 )
 from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.source_modules._families.wiktionary_affixes.adapter import (
+    affixes,
+)
 from polmorfex.source_modules.wiktionary_suffixes.corrections import (
     CORRECTIONS,
 )

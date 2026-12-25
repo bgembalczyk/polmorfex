@@ -7,7 +7,6 @@ from polmorfex.core.paths import (
     DEFAULT_RAW_SOURCES_DIR,
     DEFAULT_SOURCE_WORDS_DIR,
 )
-from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.pipeline.stage_options import StageOptions
 
 if TYPE_CHECKING:
@@ -21,10 +20,3 @@ class SourceWordsOptions(StageOptions):
     raw_dir: Path = DEFAULT_RAW_SOURCES_DIR
     output_dir: Path = DEFAULT_SOURCE_WORDS_DIR
     sources: tuple[str, ...] = ()
-
-
-@dataclass(frozen=True, slots=True)
-class SourceWordsResult(SourceTableResult):
-    """Summary of the exported tables."""
-
-    deferred: int = 0

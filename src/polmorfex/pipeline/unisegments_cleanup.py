@@ -9,7 +9,6 @@ import json
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import escape, json_text, unescape
-from polmorfex.pipeline.lifted_tables.constants import UD_FEATURES
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -20,6 +19,31 @@ COMPACT_FEATURES_KEY = "compacted_features"
 INCONSISTENT_ANIMACY_REASON = "inconsistent_animacy"
 SEGMENTATION_MISMATCH_REASON = "segmentation_span_mismatch"
 UNRESTORABLE_FEATURES_REASON = "unrestorable_features"
+
+UD_FEATURES = (
+    "AdpType",
+    "Animacy",
+    "Aspect",
+    "Case",
+    "Clitic",
+    "ConjType",
+    "Degree",
+    "Gender",
+    "Mood",
+    "Number",
+    "Number[psor]",
+    "NumForm",
+    "NumType",
+    "Person",
+    "Poss",
+    "PrepCase",
+    "PronType",
+    "Tense",
+    "Variant",
+    "VerbForm",
+    "VerbType",
+    "Voice",
+)
 
 _FEATURE_PREFIX = "annotation_json.UD_feats."
 _SPAN_COLUMN = "annotation_json.segmentation.span"

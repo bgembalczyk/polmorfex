@@ -2,7 +2,7 @@
 
 A Stage 00b JSON list column qualifies for unwrapping when the share of
 multi-element lists among all non-empty lists in full source data is
-strictly below 1% (``SINGLETON_THRESHOLD``).
+strictly below 1%.
 
 For every qualifying column:
 - rows with a multi-element list in at least one qualifying column are
@@ -22,7 +22,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part
-from polmorfex.pipeline.lifted_tables.join import join_object
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.lifted_tables.spread import spread_object
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
@@ -38,38 +38,20 @@ from polmorfex.pipeline.singleton_lists.constants import (
     UNWRAPPED_LABELLED,
     UNWRAPPED_OBJECTS,
 )
-from polmorfex.pipeline.singleton_lists.dataclasses import (
-    CompactSenseIndexSpec,
-    ShapeConstantSpec,
-    TableSplit,
-)
 from polmorfex.pipeline.singleton_lists.registry import (
     SHAPE_CONSTANT_COLUMNS,
     TABLE_SPLITS,
 )
+from polmorfex.pipeline.singleton_lists.table_split import TableSplit
+from polmorfex.pipeline.singleton_lists.unwrapped_row import UnwrappedRow
 
 if TYPE_CHECKING:
     import re
     from collections.abc import Mapping, Sequence
 
-
-def compact_sense_index_cell(cell: str, spec: CompactSenseIndexSpec) -> str:
-    """Encode ``"1.1"`` as ``""`` and ``"<N>.1"`` as bare ``"<N>"``."""
-    if not cell:
-        return "-"
-    if cell == "null":
-        return cell
-    value = json.loads(cell)
-    if not isinstance(value, str) or not value.endswith(spec.suffix):
-        msg = f"Unexpected {spec.column} value: {value!r}"
-        raise ValueError(msg)
-    if value == spec.default:
-        return ""
-    stem = value.removesuffix(spec.suffix)
-    if not stem.isdigit():
-        msg = f"Expected numeric prefix in {spec.column}: {value!r}"
-        raise ValueError(msg)
-    return stem
+    from polmorfex.pipeline.singleton_lists.dataclasses import (
+        ShapeConstantSpec,
+    )
 
 
 def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
@@ -212,10 +194,10 @@ def shape_constant_columns_for(
     }
 
 
-def _fill_shape(value: object, leaf_value: str) -> object:
+def fill_shape(value: object, leaf_value: str) -> object:
     """Replace non-null leaves in nested lists with ``leaf_value``."""
     if isinstance(value, list):
-        return [_fill_shape(item, leaf_value) for item in value]
+        return [fill_shape(item, leaf_value) for item in value]
     if value is None:
         return None
     return leaf_value
@@ -225,7 +207,7 @@ def fill_json_shape(template_cell: str, leaf_value: str) -> str:
     """Return a JSON cell mirroring ``template_cell`` with one leaf."""
     if not template_cell:
         return ""
-    return json_text(_fill_shape(json.loads(template_cell), leaf_value))
+    return json_text(fill_shape(json.loads(template_cell), leaf_value))
 
 
 def shape_constant_hits(
@@ -397,7 +379,7 @@ def _is_excluded(
     return any(pat.match(item) is not None for pat in patterns)
 
 
-def _strip_values(
+def strip_values(
     value: object,
     excluded: frozenset[str],
     patterns: tuple[re.Pattern[str], ...] = (),
@@ -405,7 +387,7 @@ def _strip_values(
     """Recursively strip excluded strings from nested lists."""
     if isinstance(value, list):
         return [
-            _strip_values(item, excluded, patterns)
+            strip_values(item, excluded, patterns)
             for item in value
             if not _is_excluded(item, excluded, patterns)
         ]
@@ -420,7 +402,7 @@ def filter_cell_values(
     """Strip excluded values and patterns from JSON list ``cell``."""
     if not cell or (not excluded and not patterns):
         return cell
-    return json_text(_strip_values(json.loads(cell), excluded, patterns))
+    return json_text(strip_values(json.loads(cell), excluded, patterns))
 
 
 def filter_row_values(
@@ -443,27 +425,27 @@ def filter_row_values(
     return updated
 
 
-def _has_non_null(value: object) -> bool:
+def has_non_null(value: object) -> bool:
     """Return whether nested JSON ``value`` has any non-null scalar."""
     if value is None:
         return False
     if isinstance(value, list):
-        return any(_has_non_null(item) for item in value)
+        return any(has_non_null(item) for item in value)
     if isinstance(value, dict):
-        return any(_has_non_null(item) for item in value.values())
+        return any(has_non_null(item) for item in value.values())
     return True
 
 
-def _has_value(value: object) -> bool:
+def has_value(value: object) -> bool:
     """Return whether nested JSON ``value`` has a non-blank scalar."""
     if value is None:
         return False
     if isinstance(value, str):
         return bool(value.strip())
     if isinstance(value, list):
-        return any(_has_value(item) for item in value)
+        return any(has_value(item) for item in value)
     if isinstance(value, dict):
-        return any(_has_value(item) for item in value.values())
+        return any(has_value(item) for item in value.values())
     return True
 
 
@@ -475,7 +457,7 @@ def cell_has_non_null(cell: str) -> bool:
         value = json.loads(cell)
     except json.JSONDecodeError:
         return True
-    return _has_non_null(value)
+    return has_non_null(value)
 
 
 def cell_has_value(cell: str) -> bool:
@@ -486,7 +468,7 @@ def cell_has_value(cell: str) -> bool:
         value = json.loads(cell)
     except json.JSONDecodeError:
         return bool(cell.strip())
-    return _has_value(value)
+    return has_value(value)
 
 
 def sparse_hits(
@@ -589,7 +571,7 @@ def filter_unwrapped_labelled(
     }
 
 
-def _spread_labelled_group(
+def spread_labelled_group(
     row: Mapping[str, str],
     prefix: str,
     labels: Sequence[str],
@@ -631,7 +613,7 @@ def spread_unwrapped_labelled(
     }
     out = {name: cell for name, cell in row.items() if name not in replaced}
     for prefix, labels in labelled.items():
-        _spread_labelled_group(row, prefix, labels, out)
+        spread_labelled_group(row, prefix, labels, out)
     return out
 
 
@@ -698,7 +680,7 @@ def unwrap_row(
     row: Mapping[str, str],
     columns: Sequence[str],
     depths: Mapping[str, int] | None = None,
-) -> tuple[dict[str, str], tuple[str, ...]]:
+) -> UnwrappedRow:
     """Unwrap singleton-list ``columns`` of ``row`` or mark it deferred.
 
     When at least one qualifying column holds a multi-element list, the
@@ -706,7 +688,7 @@ def unwrap_row(
     column names.
     """
     if not columns:
-        return dict(row), ()
+        return UnwrappedRow(dict(row), ())
     depth_map = depths or {}
     unwrapped: dict[str, str] = {}
     multi: list[str] = []
@@ -717,8 +699,8 @@ def unwrap_row(
         else:
             unwrapped[column] = new_cell
     if multi:
-        return dict(row), tuple(multi)
-    return {**row, **unwrapped}, ()
+        return UnwrappedRow(dict(row), tuple(multi))
+    return UnwrappedRow({**row, **unwrapped}, ())
 
 
 def rewrap_cell(cell: str, depth: int = 1) -> str:
@@ -732,7 +714,7 @@ def rewrap_cell(cell: str, depth: int = 1) -> str:
     return f"[{current}]"
 
 
-def _has_non_empty_sibling(
+def has_non_empty_sibling(
     cells: Mapping[str, str],
     column: str,
     unwrapped: set[str],
@@ -774,7 +756,7 @@ def rewrap_cells(
             continue
         cell = updated[column]
         depth = depth_map.get(column, 1)
-        if cell == "[]" and _has_non_empty_sibling(
+        if cell == "[]" and has_non_empty_sibling(
             cells, column, unwrapped_set, lists
         ):
             updated[column] = "[[]]"
@@ -833,7 +815,7 @@ def join_unwrapped_objects(
     cells: Mapping[str, str],
     objects: Mapping[str, Sequence[str]],
     list_columns: Mapping[str, Sequence[str]] | None = None,
-) -> dict[str, str]:
+) -> Row:
     """Rebuild unwrapped single-object columns from their key columns.
 
     When all key columns are empty, an empty object ``"{}"`` is told
@@ -841,11 +823,11 @@ def join_unwrapped_objects(
     same lifted list in ``list_columns``.
     """
     if not objects:
-        return dict(cells)
-    updated = dict(cells)
+        return Row(cells)
+    updated = Row(cells)
     lists = list_columns or {}
     for name, keys in objects.items():
-        text = join_object(updated, name, keys)
+        text = updated.join_object(name, keys)
         if text == "{}":
             parent, sep, child = name.rpartition(SEPARATOR)
             siblings = lists.get(parent) if sep else None

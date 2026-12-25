@@ -13,8 +13,8 @@ from polmorfex.pipeline.source_words import (
     TOKEN_ROWS as SOURCE_TOKEN_ROWS,
 )
 from polmorfex.pipeline.source_words import (
+    SourceWords,
     SourceWordsOptions,
-    export_source_words,
 )
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
@@ -244,7 +244,7 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
     sources = tmp_path / "sources"
     write_manifest(sources / "lexical" / "ccpl", ["ccpl.zip"], "git")
     write_ccpl(tmp_path / "raw", rows)
-    result = export_source_words(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,

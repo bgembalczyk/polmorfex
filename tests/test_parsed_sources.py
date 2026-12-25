@@ -5,16 +5,16 @@ from typing import TYPE_CHECKING
 import pyarrow.parquet as pq
 
 from polmorfex.core.io import dump_yaml
-from polmorfex.pipeline.normalized_words import ADAPTERS
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words import ADAPTERS, Normalized
 from polmorfex.pipeline.parsed_parquet import (
     PARQUET_FILENAME,
-    functions,
-    write_parquet,
+    Written,
 )
+from polmorfex.pipeline.parsed_parquet import written as written_module
 from polmorfex.pipeline.parsed_sources import (
+    ParsedSources,
     ParsedSourcesOptions,
-    encode,
-    parse_sources,
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import Entry
@@ -39,20 +39,25 @@ def test_entry_export_round_trips_source_values(
         links=(("kot", "kotek", "family"),),
         inflection=(("lemat", "inny"), 2, "subst"),
     )
-    row = "\t".join(encode(entry, "sgjp"))
+    row = "\t".join(entry.encode("sgjp"))
     assert "\n" not in row
 
-    origin = {
-        "source_file": "words.tsv",
-        "source_table": "records",
-        "source_row": "1",
-        "source_field": "form",
-    }
+    origin = Row(
+        {
+            "source_file": "words.tsv",
+            "source_table": "records",
+            "source_row": "1",
+            "source_field": "form",
+        }
+    )
     other = Entry("drugi", homonym="2")
     path = tmp_path / PARQUET_FILENAME
-    monkeypatch.setattr(functions, "ROW_GROUP_SIZE", 1)
-    records = [(entry, origin), (other, origin)]
-    written = write_parquet(path, "sgjp", records)
+    monkeypatch.setattr(written_module, "ROW_GROUP_SIZE", 1)
+    records = [
+        Normalized(entry, origin),
+        Normalized(other, origin),
+    ]
+    written = Written.write_parquet(path, "sgjp", records)
     assert written.rows == len(records)
     assert not list(tmp_path.glob("*.full"))
     assert read_entries(path) == [entry, other]
@@ -96,7 +101,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     )
     sources = tmp_path / "sources"
     write_manifest(sources / "lexical" / "morphynet", ["words.tsv"], "git")
-    result = parse_sources(
+    result = ParsedSources.parse(
         ParsedSourcesOptions(
             sources_dir=sources,
             source_words_dir=native,
@@ -136,13 +141,13 @@ def test_every_extractor_has_a_native_normalization_adapter() -> None:
 
 def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:
     """Optional columns with only empty cells are not written."""
-    origin = {"source_table": "records", "source_field": "form"}
+    origin = Row({"source_table": "records", "source_field": "form"})
     records = [
-        (Entry("kot", "kot", token=True), origin),
-        (Entry("pies", "pies", token=True), origin),
+        Normalized(Entry("kot", "kot", token=True), origin),
+        Normalized(Entry("pies", "pies", token=True), origin),
     ]
     path = tmp_path / PARQUET_FILENAME
-    written = write_parquet(path, "x", records)
+    written = Written.write_parquet(path, "x", records)
     assert written.columns == (
         "form",
         "lemma",
@@ -162,9 +167,9 @@ def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:
 
 def test_required_columns_stay_when_they_are_empty(tmp_path: Path) -> None:
     """A source with no form still has the six columns."""
-    origin = {"source_table": "records", "source_field": "form"}
+    origin = Row({"source_table": "records", "source_field": "form"})
     path = tmp_path / PARQUET_FILENAME
-    written = write_parquet(path, "x", [(Entry(""), origin)])
+    written = Written.write_parquet(path, "x", [Normalized(Entry(""), origin)])
     assert written.columns == (
         "form",
         "token",
@@ -177,16 +182,16 @@ def test_required_columns_stay_when_they_are_empty(tmp_path: Path) -> None:
 
 def test_a_column_with_one_value_is_kept(tmp_path: Path) -> None:
     """One row of a source is enough to have the column."""
-    origin = {"source_table": "records", "source_field": "form"}
+    origin = Row({"source_table": "records", "source_field": "form"})
     path = tmp_path / PARQUET_FILENAME
     records = [
-        (Entry("a"), origin),
-        (
+        Normalized(Entry("a"), origin),
+        Normalized(
             Entry("b", inflection=(("b",), 1, "x"), links=(("b", "c", "r"),)),
             origin,
         ),
     ]
-    written = write_parquet(path, "x", records)
+    written = Written.write_parquet(path, "x", records)
     assert {"inflection", "links"} <= set(written.columns)
     assert read_entries(path) == [
         Entry("a"),

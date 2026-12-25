@@ -2,20 +2,10 @@
 
 import re
 import shutil
-import time
 from contextlib import ExitStack
-from functools import partial
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import (
-    atomic_stage,
-    load_yaml,
-    write_summary_yaml,
-)
-from polmorfex.core.parallel import parallel_map, worker_count
-from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
-from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.ccpl_cleanup import (
     CCPL_SOURCE,
     CcplTokenContext,
@@ -97,22 +87,30 @@ from polmorfex.pipeline.singleton_lists import (
     unwrapped_labelled_for,
     unwrapped_objects_for,
 )
-from polmorfex.pipeline.source_words.dataclasses import (
-    SourceWordsOptions,
-    SourceWordsResult,
-)
 from polmorfex.pipeline.source_words.registry import reshape_of
 from polmorfex.pipeline.source_words.table_writers import TableWriters
+from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
+    CellCleanup,
+)
+from polmorfex.pipeline.source_words.table_writers.column_layout import (
+    ColumnLayout,
+)
+from polmorfex.pipeline.source_words.table_writers.row_checks import (
+    RowChecks,
+)
+from polmorfex.pipeline.source_words.table_writers.table_files import (
+    TableFiles,
+)
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
 )
-from polmorfex.pipeline.word_extraction import RawSource
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
+    from collections.abc import Iterator
 
+    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.source_words.reshape import Reshape
-    from polmorfex.pipeline.types import Row
+    from polmorfex.pipeline.word_extraction import RawSource
 
 
 def table_rows(
@@ -232,8 +230,8 @@ def _write_table_rows(
         return
     for key, row in rows:
         writers.write(stack, table, path, row, key)
-    if writers.row_compactor is not None:
-        writers.row_compactor.finish()
+    if writers.layout.row_compactor is not None:
+        writers.layout.row_compactor.finish()
 
 
 def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
@@ -330,9 +328,6 @@ def export_table(
     active_columns = _with_synthetic_columns(source, active_columns)
     dictionary_specs = dictionary_columns_for(source, active_columns)
     split_ids = split_id_columns_for(source, active_columns, mapped=mapped)
-    splits = {
-        s.table_name: s for s in table_splits_for(source, active_columns)
-    }
     name = Path(first["path"]).with_suffix(TSV_SUFFIX)
     path = root / (Path(source) / name.name if len(files) > 1 else name)
     plwn_writer = _make_plwn_writer(
@@ -342,84 +337,109 @@ def export_table(
         options=options,
     )
     compact_index = COMPACT_SENSE_INDEX.get(source)
-    writers = TableWriters(
-        root=root,
-        source=source,
-        columns=columns,
+    layout = ColumnLayout(
         active_columns=active_columns,
-        json_columns=json_list,
-        unwrapped=unwrapped,
-        unwrapped_depths=unwrapped_depths,
-        unwrapped_objs=unwrapped_objs,
-        unwrapped_labelled=unwrapped_labelled,
         sparse=sparse,
-        required=required,
-        self_form_of=self_form_of,
         constants=constants,
-        mapped=mapped,
-        derived_prefixes=derived_prefixes,
-        derived_templates=derived_templates,
-        compact_bools=tuple(
-            c
-            for c in COMPACT_BOOL_COLUMNS.get(source, ())
-            if c in kept_columns
-        ),
-        unquoted_json=tuple(
-            c
-            for c in UNQUOTED_JSON_COLUMNS.get(source, ())
-            if c in kept_columns
-        ),
-        shape_constants=shape_constants,
-        filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
-        filtered_patterns={
-            k: tuple(re.compile(p) for p in pats)
-            for k, pats in filtered_patterns.items()
-        },
-        uniform_lists=uniform_lists,
-        form_deferral=form_deferral,
-        form_header_rule=form_header_rule,
-        forms_source_rule=forms_source_rule,
-        forms_sense_index_rule=forms_sense_index_rule_for(
-            source, active_columns
-        ),
-        compact_sense_index=(
-            compact_index
-            if compact_index is not None
-            and compact_index.column in active_columns
-            else None
-        ),
         derived_head_rules=derived_head_rules,
-        template_filters=template_filters,
+        companions=companions,
+        dictionary_specs=dictionary_specs,
+        splits={
+            s.table_name: s for s in table_splits_for(source, active_columns)
+        },
+        source=source,
         clean_etymology=source in ETYMOLOGY_CLEANUP_SOURCES,
         clean_related=(
             source in RELATED_CLEANUP_SOURCES
             and set(RELATED_SOURCE_COLUMNS) <= set(active_columns)
         ),
-        clean_pl_forms=(
-            source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
-        ),
         clean_pl_etymology=(
             source in PL_CLEANUP_SOURCES
             and {"etymology_texts", "etymology_links"} <= set(active_columns)
         ),
+        forms_source_rule=forms_source_rule,
+        forms_sense_index_rule=forms_sense_index_rule_for(
+            source, active_columns
+        ),
+        row_compactor=RowCompactor.of(source, active_columns),
+        uw_index=(
+            uw_index(record.cells for record in raw.records_in(table, files))
+            if source == UW_SOURCE
+            else None
+        ),
+    )
+    table_files = TableFiles(
+        root=root, source=source, public=public, layout=layout
+    )
+    writers = TableWriters(
+        files=table_files,
+        checks=RowChecks(
+            files=table_files,
+            layout=layout,
+            self_form_of=self_form_of,
+            required=required,
+            shape_constants=shape_constants,
+            template_filters=template_filters,
+            derived_prefixes=derived_prefixes,
+            derived_templates=derived_templates,
+            mapped=mapped,
+            mapped_values={},
+            unwrapped=unwrapped,
+            unwrapped_depths=unwrapped_depths,
+            unwrapped_objs=unwrapped_objs,
+            unwrapped_labelled=unwrapped_labelled,
+            filtered_values={
+                k: frozenset(v) for k, v in filtered_values.items()
+            },
+            filtered_patterns={
+                k: tuple(re.compile(p) for p in pats)
+                for k, pats in filtered_patterns.items()
+            },
+            form_deferral=form_deferral,
+            form_header_rule=form_header_rule,
+            text_cleanup=TEXT_CLEANUP_SPECS.get(source),
+        ),
+        columns=columns,
+        layout=layout,
+        json_columns=json_list,
+        cells=CellCleanup(
+            layout=layout,
+            json_columns=json_list,
+            text_cleanup=TEXT_CLEANUP_SPECS.get(source),
+            files=table_files,
+            compact_bools=tuple(
+                c
+                for c in COMPACT_BOOL_COLUMNS.get(source, ())
+                if c in kept_columns
+            ),
+            unquoted_json=tuple(
+                c
+                for c in UNQUOTED_JSON_COLUMNS.get(source, ())
+                if c in kept_columns
+            ),
+            conditional_defaults=conditional_defaults_for(
+                source, active_columns
+            ),
+            compact_sense_index=(
+                compact_index
+                if compact_index is not None
+                and compact_index.column in active_columns
+                else None
+            ),
+            clean_pl_forms=(
+                source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
+            ),
+        ),
+        uniform_lists=uniform_lists,
         plwn_writer=plwn_writer,
-        text_cleanup=TEXT_CLEANUP_SPECS.get(source),
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
-        companions=companions,
-        dictionary_specs=dictionary_specs,
         shared_cells=shared_cells_for(
             source, expand_column_names(active_columns, split_ids)
         ),
         row_folder=_row_folder(raw, table, files, columns),
-        conditional_defaults=conditional_defaults_for(source, active_columns),
         split_ids=split_ids,
-        splits=splits,
-        public=public,
         active={},
-        deferred={},
-        deferred_by_reason={},
-        deferred_by_cols={},
         deferred_forms={},
         deferred_forms_reasons={},
         deferred_forms_rows={},
@@ -471,7 +491,6 @@ def export_table(
         pl_ety_link_rows={},
         pl_deferred={},
         pl_deferred_reasons={},
-        text_cleanup_stats={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},
@@ -480,21 +499,13 @@ def export_table(
         shared_writers={},
         shared_ids={},
         dict_ids={},
-        mapped_values={},
-        row_compactor=RowCompactor.of(source, active_columns),
-        uw_index=(
-            uw_index(record.cells for record in raw.records_in(table, files))
-            if source == UW_SOURCE
-            else None
-        ),
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)
     writers.finalize_etymology_nodes()
-    base_lifted = reshaped.describe(first) if reshaped else {}
     return _collect_table_summaries(
         writers,
-        base_lifted,
+        reshaped.describe(first) if reshaped else {},
         plwn_writer,
     )
 
@@ -553,88 +564,3 @@ def export_source(
     if plwn_state is not None:
         _attach_plwn_links(root, tables, plwn_state, public=is_public)
     return raw.source, tables, rows, deferred
-
-
-@atomic_stage(SourceWordsOptions, preserve=lambda opts: bool(opts.sources))
-def export_source_words(
-    options: SourceWordsOptions | None = None,
-) -> SourceWordsResult:
-    """Copy the completed Stage 00a tables as tab-separated tables."""
-    t0 = time.perf_counter()
-    opts = options if options is not None else SourceWordsOptions()
-    raw_summary = cast(
-        "dict[str, Any]",
-        load_yaml(
-            (opts.raw_dir / SUMMARY_FILENAME).read_text(encoding="utf-8")
-        ),
-    )
-    table_names: Iterable[str] = raw_summary["tables"]
-    selected = tuple(dict.fromkeys(opts.sources)) or tuple(sorted(table_names))
-    require_supported(selected)
-    opts.output_dir.mkdir(parents=True, exist_ok=True)
-    summary_path = opts.output_dir / SUMMARY_FILENAME
-    summary: dict[str, Any] = (
-        cast(
-            "dict[str, Any]",
-            load_yaml(summary_path.read_text(encoding="utf-8")),
-        )
-        if summary_path.is_file()
-        else {
-            "stage": SOURCE_WORDS_DIRNAME,
-            "description": "Stage 00a tables as tab-separated tables.",
-            "tables": {},
-            "stats": {
-                "per_source": {},
-                "total_records": 0,
-                "deferred_per_source": {},
-                "total_deferred": 0,
-            },
-        }
-    )
-    summary["stats"].setdefault("deferred_per_source", {})
-    if not opts.sources:
-        summary["tables"] = {}
-        summary["stats"]["per_source"] = {}
-        summary["stats"]["deferred_per_source"] = {}
-    public = public_source_ids(opts.sources_dir)
-    inputs = [
-        RawSource(opts.raw_dir, source, raw_summary["tables"][source])
-        for source in selected
-    ]
-    for source, tables, count, deferred_count in parallel_map(
-        partial(export_source, opts.output_dir, public),
-        inputs,
-        min(len(inputs), worker_count(opts.workers)),
-    ):
-        summary["tables"][source] = tables
-        summary["stats"]["per_source"][source] = count
-        if deferred_count:
-            summary["stats"]["deferred_per_source"][source] = deferred_count
-        else:
-            summary["stats"]["deferred_per_source"].pop(source, None)
-        summary["stats"]["total_records"] = sum(
-            summary["stats"]["per_source"].values()
-        )
-        summary["stats"]["total_deferred"] = sum(
-            summary["stats"]["deferred_per_source"].values()
-        )
-        summary["tables"] = dict(sorted(summary["tables"].items()))
-        summary["stats"]["per_source"] = dict(
-            sorted(summary["stats"]["per_source"].items())
-        )
-        summary["stats"]["deferred_per_source"] = dict(
-            sorted(summary["stats"]["deferred_per_source"].items())
-        )
-    write_summary_yaml(summary_path, summary, public_keys=("stats",))
-    return SourceWordsResult(
-        summary_path=summary_path,
-        sources=len(selected),
-        records=sum(
-            summary["stats"]["per_source"][source] for source in selected
-        ),
-        elapsed_seconds=round(time.perf_counter() - t0, 2),
-        deferred=sum(
-            summary["stats"]["deferred_per_source"].get(source, 0)
-            for source in selected
-        ),
-    )
