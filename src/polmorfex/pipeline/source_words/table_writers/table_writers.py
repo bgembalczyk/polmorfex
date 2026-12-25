@@ -39,7 +39,6 @@ from polmorfex.pipeline.etymology_cleanup import (
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
-    DEFERRED_FORM_COLUMNS,
     DEFERRED_FORMS_KEY,
     DERIVED_FORMS_SENSE_INDEX_KEY,
     DERIVED_FORMS_SOURCE_KEY,
@@ -48,8 +47,6 @@ from polmorfex.pipeline.form_cleanup import (
     FORMS_SENSE_INDEX_EXCEPTION_COLUMNS,
     FORMS_SOURCE_EXCEPTION_COLUMNS,
     ROW_KEY_COLUMNS,
-    DeferredFormRow,
-    FormDeferralRule,
     derived_forms_sense_index_summary,
     derived_forms_source_summary,
     extract_forms_sense_index_exception,
@@ -57,11 +54,7 @@ from polmorfex.pipeline.form_cleanup import (
     split_deferred_forms,
 )
 from polmorfex.pipeline.form_headers import (
-    FORM_HEADER_COLUMNS,
     FORM_HEADERS_KEY,
-    FormHeaderRow,
-    FormHeaderRule,
-    extract_form_headers,
 )
 from polmorfex.pipeline.inflected_cleanup import (
     DERIVED_HEAD_TEMPLATES_KEY,
@@ -248,6 +241,12 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.table_writers.companions import (
         Companions,
     )
+    from polmorfex.pipeline.source_words.table_writers.deferred_forms import (
+        DeferredForms,
+    )
+    from polmorfex.pipeline.source_words.table_writers.form_headers import (
+        FormHeaders,
+    )
     from polmorfex.pipeline.source_words.table_writers.list_cleanup import (
         ListCleanup,
     )
@@ -345,13 +344,9 @@ class TableWriters:
     row_folder: RowFolder | None
     shared: SharedCells
     companions: Companions
+    form_deferred: DeferredForms
+    headers: FormHeaders
     active: dict[str, TableTsvWriter]
-    deferred_forms: dict[str, TableTsvWriter]
-    deferred_forms_reasons: dict[str, dict[str, int]]
-    deferred_forms_rows: dict[str, int]
-    form_headers: dict[str, TableTsvWriter]
-    form_headers_rows: dict[str, int]
-    form_headers_standard: dict[str, int]
     forms_source_exc_writers: dict[str, TableTsvWriter]
     forms_source_matched: dict[str, int]
     forms_si_exc_writers: dict[str, TableTsvWriter]
@@ -575,13 +570,13 @@ class TableWriters:
                 processed, self.checks.form_deferral
             )
             if deferred_items:
-                df_writer = self._deferred_forms_writer(
+                df_writer = self.form_deferred.writer(
                     stack,
                     active_part,
                     active_target,
                     self.checks.form_deferral,
                 )
-                self._write_deferred_forms(
+                self.form_deferred.write(
                     df_writer,
                     active_part,
                     (record_row, processed, deferred_items),
@@ -591,7 +586,7 @@ class TableWriters:
         if self.checks.form_header_rule and self.layout.part_has_col(
             active_part, "forms.form"
         ):
-            processed = self._extract_form_headers(
+            processed = self.headers.extract(
                 stack,
                 (active_part, active_target),
                 (record_row, processed),
@@ -1453,97 +1448,6 @@ class TableWriters:
         values = expand_row_values(exc_cols, exc_row, self.shared.split_ids)
         self.files.write_row(writer, values, sampling)
 
-    def _deferred_forms_writer(
-        self,
-        stack: ExitStack,
-        part: str,
-        active_target: Path,
-        rule: FormDeferralRule,
-    ) -> TableTsvWriter:
-        """Return or open the deferred-forms TSV writer for ``part``."""
-        if part not in self.deferred_forms:
-            fname = self.layout.sidecar_name(
-                part, f"{rule.table_name}{TSV_SUFFIX}"
-            )
-            deferred_target = (
-                self.files.root
-                / DEFERRED_DIRNAME
-                / active_target.relative_to(self.files.root).with_name(fname)
-            )
-            self.deferred_forms[part] = TableTsvWriter.open(
-                stack, deferred_target, list(DEFERRED_FORM_COLUMNS)
-            )
-        return self.deferred_forms[part]
-
-    def _write_deferred_forms(
-        self,
-        writer: TableTsvWriter,
-        part: str,
-        record: tuple[int, dict[str, str], tuple[DeferredFormRow, ...]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream malformed form elements to the deferred-forms TSV."""
-        record_row, row, items = record
-        reasons = self.deferred_forms_reasons.setdefault(part, {})
-        self.deferred_forms_rows[part] = (
-            self.deferred_forms_rows.get(part, 0) + 1
-        )
-        for item in items:
-            values = item.to_cells(record_row, row)
-            self.files.write_row(writer, values, sampling)
-            reasons[item.reason] = reasons.get(item.reason, 0) + 1
-
-    def _extract_form_headers(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> dict[str, str]:
-        """Strip table headers from ``forms.*`` and log exceptions."""
-        rule = self.checks.form_header_rule
-        if rule is None:
-            return record[1]
-        part, active_target = location
-        record_row, row = record
-        updated, exceptions, is_standard = extract_form_headers(row, rule)
-        if is_standard:
-            self.form_headers_standard[part] = (
-                self.form_headers_standard.get(part, 0) + 1
-            )
-            return updated
-        if exceptions:
-            self._write_form_headers(
-                stack,
-                (part, active_target),
-                (record_row, exceptions),
-                sampling,
-                rule,
-            )
-        return updated
-
-    def _write_form_headers(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, tuple[FormHeaderRow, ...]],
-        sampling: tuple[bool, str],
-        rule: FormHeaderRule,
-    ) -> None:
-        """Stream non-standard headers to ``form_table_headers``."""
-        part = location[0]
-        record_row, items = payload
-        writer = self.files.sidecar_writer(
-            stack,
-            self.form_headers,
-            location,
-            (rule.table_name, FORM_HEADER_COLUMNS),
-        )
-        self.form_headers_rows[part] = self.form_headers_rows.get(part, 0) + 1
-        for item in items:
-            values = item.to_cells(record_row)
-            self.files.write_row(writer, values, sampling)
-
     def _plwn_summary(
         self, summary: dict[str, Any], part: str, part_cols_set: set[str]
     ) -> dict[str, Any]:
@@ -1578,13 +1482,13 @@ class TableWriters:
                 self.deferred_rows.deferred_by_reason[part],
                 self.deferred_rows.deferred_by_cols[part],
             )
-        if part in self.deferred_forms:
-            summary[DEFERRED_FORMS_KEY] = self.deferred_forms[
+        if part in self.form_deferred.deferred_forms:
+            summary[DEFERRED_FORMS_KEY] = self.form_deferred.deferred_forms[
                 part
             ].deferred_forms_summary(
                 self.files.root,
-                self.deferred_forms_reasons[part],
-                self.deferred_forms_rows[part],
+                self.form_deferred.deferred_forms_reasons[part],
+                self.form_deferred.deferred_forms_rows[part],
             )
         if part in self.etymology_nodes:
             summary[ETYMOLOGY_NODES_KEY] = self.etymology_nodes[
@@ -1599,16 +1503,16 @@ class TableWriters:
         self._apply_pl_etymology_metadata(summary, part)
         self._apply_pl_deferred_metadata(summary, part)
         if self.checks.form_header_rule and (
-            part in self.form_headers
-            or self.form_headers_standard.get(part, 0) > 0
+            part in self.headers.form_headers
+            or self.headers.form_headers_standard.get(part, 0) > 0
         ):
             summary[FORM_HEADERS_KEY] = TableTsvWriter.form_headers_summary(
                 self.files.root,
-                self.form_headers.get(part),
+                self.headers.form_headers.get(part),
                 self.checks.form_header_rule,
                 (
-                    self.form_headers_rows.get(part, 0),
-                    self.form_headers_standard.get(part, 0),
+                    self.headers.form_headers_rows.get(part, 0),
+                    self.headers.form_headers_standard.get(part, 0),
                 ),
             )
         self._apply_derived_row_metadata(summary, part)

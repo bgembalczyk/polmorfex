@@ -98,6 +98,12 @@ from polmorfex.pipeline.source_words.table_writers.column_layout import (
 from polmorfex.pipeline.source_words.table_writers.companions import (
     Companions,
 )
+from polmorfex.pipeline.source_words.table_writers.deferred_forms import (
+    DeferredForms,
+)
+from polmorfex.pipeline.source_words.table_writers.form_headers import (
+    FormHeaders,
+)
 from polmorfex.pipeline.source_words.table_writers.list_cleanup import (
     ListCleanup,
 )
@@ -460,13 +466,11 @@ def export_table(
         row_folder=_row_folder(raw, table, files, columns),
         shared=shared,
         companions=Companions(files=table_files, layout=layout, shared=shared),
+        form_deferred=DeferredForms(files=table_files, layout=layout),
+        headers=FormHeaders(
+            files=table_files, form_header_rule=form_header_rule
+        ),
         active={},
-        deferred_forms={},
-        deferred_forms_reasons={},
-        deferred_forms_rows={},
-        form_headers={},
-        form_headers_rows={},
-        form_headers_standard={},
         forms_source_exc_writers={},
         forms_source_matched={},
         forms_si_exc_writers={},
