@@ -200,10 +200,6 @@ from polmorfex.pipeline.related_cleanup import (
     collocation_template,
     extract_related_rows,
 )
-from polmorfex.pipeline.row_compaction import (
-    LEXEMES_KEY,
-    ROW_COMPACTION_KEY,
-)
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -278,6 +274,9 @@ from polmorfex.pipeline.singleton_lists import (
     unwrap_row,
 )
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
+from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
+    CompactedRows,
+)
 from polmorfex.pipeline.text_cleanup import (
     TextCleanupSpec,
     TextCleanupStats,
@@ -287,7 +286,6 @@ from polmorfex.pipeline.text_cleanup import (
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
     COMPACT_FEATURES_KEY,
-    UNISEGMENTS_SOURCE,
     compact_row,
     unisegments_deferral_hit,
 )
@@ -478,7 +476,11 @@ class TableWriters:
         default_factory=dict
     )
     ccpl_context: CcplTokenContext | None = None
-    lexemes: dict[str, TableTsvWriter] = field(default_factory=dict)
+    compacted: CompactedRows = field(init=False)
+
+    def __post_init__(self) -> None:
+        """Build the compaction helper from the files and the layout."""
+        self.compacted = CompactedRows(files=self.files, layout=self.layout)
 
     def _deferral_trigger(
         self,
@@ -576,15 +578,11 @@ class TableWriters:
             return list(PLWN_SYNSET_COLUMNS)
         return list(PLWN_ENTRY_COLUMNS)
 
-    def _compacts(self) -> bool:
-        """Return whether rows are stored without derivable values."""
-        return self.files.source == UNISEGMENTS_SOURCE
-
     def _header(self, part_cols: list[str]) -> list[str]:
         """Return the header of an active table with ``part_cols``."""
         if self.plwn_writer is not None:
             return self._plwn_columns()
-        if self._compacts():
+        if self.layout.compacts():
             return list(COMPACT_COLUMNS)
         return self._stored_names(part_cols)
 
@@ -594,7 +592,7 @@ class TableWriters:
         """Run the checks which one source has of its own."""
         if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
-        if self._compacts():
+        if self.layout.compacts():
             return unisegments_deferral_hit(
                 processed, self.layout.active_columns
             )
@@ -667,7 +665,9 @@ class TableWriters:
                 (sampled, word),
             )
             return
-        compacted = self._compact_row(stack, (part, target), processed)
+        compacted = self.compacted.compact_row(
+            stack, (part, target), processed
+        )
         if compacted is None:
             return
         processed = compacted
@@ -719,7 +719,7 @@ class TableWriters:
                 stack, (active_part, active_target), part_cols, processed
             )
         )
-        if self._compacts():
+        if self.layout.compacts():
             values = tuple(compact_row(processed).values())
         writer.write_public(
             values,
@@ -727,48 +727,6 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
-
-    def _compact_row(
-        self, stack: ExitStack, location: tuple[str, Path], row: dict[str, str]
-    ) -> dict[str, str] | None:
-        """Return the stored form of ``row``, or None if left out.
-
-        Its lexeme is written if this is the first row that has it.
-        """
-        if self.layout.row_compactor is None:
-            return row
-        compacted = self.layout.row_compactor.compact(row)
-        if compacted is None:
-            return None
-        if lexeme := self.layout.row_compactor.intern_lexeme(compacted):
-            rule = self.layout.row_compactor.rules.lexemes
-            writer = self.files.sidecar_writer(
-                stack,
-                self.lexemes,
-                location,
-                (rule.name, (rule.key_column, *rule.columns)),
-            )
-            lemma = lexeme[1]
-            self.files.write_row(writer, lexeme, (in_sample([lemma]), lemma))
-        return compacted
-
-    def _apply_compaction_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach the rules of the row compactor and its lexemes."""
-        if self.layout.row_compactor is None:
-            return
-        rule = self.layout.row_compactor.rules.lexemes
-        summary[ROW_COMPACTION_KEY] = {
-            **self.layout.row_compactor.summary(),
-            LEXEMES_KEY: {
-                **self.lexemes[part].summary(self.files.root),
-                "columns": [rule.key_column, *rule.columns],
-                "json_columns": [],
-                "key_column": rule.key_column,
-                "source_columns": self.layout.active_columns,
-            },
-        }
 
     def _stored_names(self, columns: list[str]) -> list[str]:
         """Return the names of the written ``columns``."""
@@ -2328,7 +2286,7 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self._apply_paradigm_metadata(summary, part)
-        self._apply_compaction_metadata(summary, part)
+        self.compacted.apply_compaction_metadata(summary, part)
         self._apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary
@@ -2544,7 +2502,7 @@ class TableWriters:
         self._apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
-        if self._compacts():
+        if self.layout.compacts():
             summary[COMPACT_FEATURES_KEY] = {"restored_columns": part_cols}
             summary["columns"] = list(COMPACT_COLUMNS)
             summary["json_columns"] = []

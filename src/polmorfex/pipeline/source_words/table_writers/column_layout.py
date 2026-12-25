@@ -14,6 +14,7 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
 from polmorfex.pipeline.obserwatorium_uw_cleanup import uw_columns
 from polmorfex.pipeline.related_cleanup import RELATED_SOURCE_COLUMNS
 from polmorfex.pipeline.singleton_lists import drop_columns
+from polmorfex.pipeline.unisegments_cleanup import UNISEGMENTS_SOURCE
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.form_cleanup import (
@@ -47,6 +48,10 @@ class ColumnLayout:
     forms_sense_index_rule: FormsSenseIndexRule | None
     row_compactor: RowCompactor | None = None
     uw_index: UwIndex | None = None
+
+    def compacts(self) -> bool:
+        """Return whether rows of this table are compacted."""
+        return self.source == UNISEGMENTS_SOURCE
 
     def matching_split(self, row: dict[str, str]) -> TableSplit | None:
         """Return the first matching split rule for ``row``, if any."""
