@@ -1315,7 +1315,7 @@ dotyczyła etapów 01–02 i została wycięta, bo ich kod jest poza `master`
 od 2026-12-24 (gałęzie `stage/*`; tekst w
 `agents/narzedzia/zadania-etapow-poza-master.md`).
 
-- [ ] Każdy etap ma zawsze odmawiać publikacji wyniku, który nachodzi
+- [x] Każdy etap ma zawsze odmawiać publikacji wyniku, który nachodzi
   na domyślny katalog pobrań `DEFAULT_DOWNLOADS_DIR`: sam katalog,
   jego podkatalog lub katalog nadrzędny (decyzja użytkownika
   2026-12-24). Dodać to w `roots()` w `core/io/utils.py`, po pętli po

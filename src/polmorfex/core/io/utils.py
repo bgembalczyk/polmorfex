@@ -4,6 +4,8 @@ from dataclasses import fields, is_dataclass, replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from polmorfex.core.paths import DEFAULT_DOWNLOADS_DIR
+
 if TYPE_CHECKING:
     from _typeshed import DataclassInstance
 
@@ -40,4 +42,14 @@ def roots(options: DataclassInstance, output: Path) -> set[Path]:
             raise ValueError(msg)
         if item.name not in {"downloads_dir", "sources_dir"}:
             root_dirs.add(source.parent)
+    downloads = DEFAULT_DOWNLOADS_DIR.resolve()
+    resolved = output.resolve()
+    inside = resolved.is_relative_to(downloads)
+    above = downloads.is_relative_to(resolved)
+    if inside or above:
+        msg = (
+            "Stage output overlaps the downloads directory: "
+            f"{output} and {downloads}"
+        )
+        raise ValueError(msg)
     return root_dirs
