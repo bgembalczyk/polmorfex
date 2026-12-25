@@ -10,15 +10,15 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from polmorfex.core.morphology import canonical_word
-from polmorfex.pipeline.nested_columns import to_arrow
+from polmorfex.core.nested_values import to_arrow
 from polmorfex.pipeline.parsed_parquet.constants import (
     ENTRY_COLUMNS,
-    NESTED,
     REQUIRED,
     ROW_GROUP_SIZE,
     SCHEMA,
 )
 from polmorfex.pipeline.parsed_parquet.named_tuples import Written
+from polmorfex.readers.base.entry import NESTED
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence

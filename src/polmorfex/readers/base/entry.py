@@ -1,6 +1,6 @@
 """The shared record of one occurrence of a word."""
 
-from typing import NamedTuple
+from typing import NamedTuple, get_type_hints
 
 from polmorfex.core.types import Inflection, RelationKey  # noqa: TC001
 
@@ -162,3 +162,11 @@ class Entry(NamedTuple):
     # The category and the qualifiers as the source writes them.
     source_category: str = ""
     source_qualifiers: str = ""
+
+
+# The fields that are not text; those after ``homonym`` are nested.
+NESTED = tuple(
+    name
+    for name in Entry._fields[Entry._fields.index("homonym") + 1 :]
+    if get_type_hints(Entry)[name] is not str
+)

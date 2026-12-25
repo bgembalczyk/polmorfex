@@ -1,6 +1,5 @@
 """Nested Arrow columns derived from the types of ``Entry`` fields."""
 
-import json
 from types import UnionType
 from typing import (
     TYPE_CHECKING,
@@ -16,7 +15,6 @@ import pyarrow as pa
 from polmorfex.pipeline.types import SCALARS
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
     from typing import Protocol, TypeGuard
 
     class RecordType(Protocol):
@@ -24,13 +22,6 @@ if TYPE_CHECKING:
 
         def __call__(self, **fields: object) -> object:
             """Build a record from its field values."""
-            ...
-
-    class RecordValue(Protocol):
-        """A ``NamedTuple`` instance with named fields."""
-
-        def __iter__(self) -> Iterator[object]:
-            """Iterate over the field values in order."""
             ...
 
 
@@ -63,40 +54,3 @@ def arrow_type(kind: object) -> pa.DataType:
         )
     # After the checks above, any remaining key is a plain type.
     return SCALARS[cast("type", kind)]
-
-
-def to_arrow(value: object) -> object:
-    """Turn a value into what ``pyarrow.array`` accepts."""
-    if value is None or isinstance(value, str | int | bool):
-        return value
-    if hasattr(value, "_fields"):
-        record = cast("RecordValue", value)
-        return {
-            name: to_arrow(item)
-            for name, item in zip(
-                get_type_hints(type(record)), record, strict=True
-            )
-        }
-    return [to_arrow(item) for item in cast("Iterable[object]", value)]
-
-
-def pruned(value: object) -> object:
-    """Drop the empty keys of records, so a sample stays readable."""
-    if isinstance(value, dict):
-        kept = {key: pruned(item) for key, item in value.items()}
-        return {
-            key: item
-            for key, item in kept.items()
-            if item not in ("", None, [], {})
-        }
-    if isinstance(value, list):
-        return [pruned(item) for item in value]
-    return value
-
-
-def render_json(value: object) -> str:
-    """Render a nested value as compact JSON, or nothing if empty."""
-    encoded = pruned(to_arrow(value))
-    if encoded in (None, [], ()):
-        return ""
-    return json.dumps(encoded, ensure_ascii=False, separators=(",", ":"))

@@ -11,19 +11,19 @@ from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import escape, sample_path_of, thinning_hash
 from polmorfex.core.io.sampled_line_writer import LineSampler
 from polmorfex.core.morphology import canonical_word
+from polmorfex.core.nested_values import render_json
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.nested_columns import render_json
 from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import (
     ENTRY_COLUMNS,
-    NESTED,
     PARQUET_FILENAME,
     PROVENANCE,
     write_parquet,
 )
 from polmorfex.pipeline.parsed_sources.constants import COLUMNS
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from polmorfex.readers.base.entry import NESTED
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence

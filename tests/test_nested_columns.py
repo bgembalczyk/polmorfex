@@ -4,10 +4,12 @@ from typing import TYPE_CHECKING
 
 import pyarrow as pa
 
-from polmorfex.pipeline.nested_columns import (
-    arrow_type,
+from polmorfex.core.nested_values import (
     render_json,
     to_arrow,
+)
+from polmorfex.pipeline.nested_columns import (
+    arrow_type,
 )
 from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import (
