@@ -11,11 +11,6 @@ from polmorfex.core.io import (
     json_text,
 )
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.ccpl_cleanup import (
-    CCPL_SOURCE,
-    CcplTokenContext,
-    ccpl_deferral_hit,
-)
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
     ConditionalDefault,
@@ -66,7 +61,6 @@ from polmorfex.pipeline.form_cleanup import (
     DeferredFormRow,
     DictionaryColumnSpec,
     FormDeferralRule,
-    TemplateFilterRule,
     deduplicate_row_lists,
     deduplicate_slot_tags,
     derived_forms_sense_index_summary,
@@ -122,7 +116,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     alternative_cells,
     etymology_templates_summary,
     inflection_template_summary,
-    kaikki_en_deferral_hit,
     long_etymology_cells,
     paradigm_mismatch,
     paradigm_summary,
@@ -226,8 +219,6 @@ from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATED_ROWS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
-    DEFERRED_SPLIT_COLUMN_REASON,
-    DEFERRED_SPLIT_VALUE_REASON,
     DERIVED_PREFIX_COLUMNS_KEY,
     DERIVED_TEMPLATE_COLUMNS_KEY,
     EMPTY_LIST_COLUMNS,
@@ -237,13 +228,9 @@ from polmorfex.pipeline.singleton_lists import (
     FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
-    MISSING_REQUIRED_REASON,
     MULTI_ELEMENT_REASON,
-    NON_CONSTANT_REASON,
     REQUIRED_COLUMNS_KEY,
-    SELF_FORM_OF_REASON,
     SHAPE_CONSTANT_COLUMNS_KEY,
-    SPARSE_COLUMN_REASON,
     SPARSE_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
     UNQUOTED_JSON_COLUMNS_KEY,
@@ -252,11 +239,6 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
     CompactSenseIndexSpec,
-    DerivedPrefixSpec,
-    DerivedTemplateSpec,
-    ShapeConstantSpec,
-    TableSplit,
-    cell_has_non_null,
     collapse_uniform_row,
     drop_columns,
     expand_columns,
@@ -264,11 +246,6 @@ from polmorfex.pipeline.singleton_lists import (
     filter_row_values,
     filter_unwrapped_labelled,
     filter_unwrapped_objects,
-    missing_required_hits,
-    non_constant_hits,
-    self_form_of_hits,
-    shape_constant_hits,
-    sparse_hits,
     spread_unwrapped_labelled,
     spread_unwrapped_objects,
     unwrap_row,
@@ -287,7 +264,6 @@ from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
     COMPACT_FEATURES_KEY,
     compact_row,
-    unisegments_deferral_hit,
 )
 
 if TYPE_CHECKING:
@@ -296,9 +272,15 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
+    from polmorfex.pipeline.ccpl_cleanup import (
+        CcplTokenContext,
+    )
     from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
+    )
+    from polmorfex.pipeline.source_words.table_writers.row_checks import (
+        RowChecks,
     )
     from polmorfex.pipeline.source_words.table_writers.table_files import (
         TableFiles,
@@ -377,27 +359,21 @@ class TableWriters:
 
     files: TableFiles
     layout: ColumnLayout
+    checks: RowChecks
     columns: list[str]
     json_columns: list[str]
     unwrapped: tuple[str, ...]
     unwrapped_depths: dict[str, int]
     unwrapped_objs: dict[str, tuple[str, ...]]
     unwrapped_labelled: dict[str, tuple[str, ...]]
-    required: tuple[str, ...]
-    self_form_of: tuple[str, str] | None
-    mapped: dict[str, str]
-    derived_prefixes: dict[str, DerivedPrefixSpec]
-    derived_templates: dict[str, DerivedTemplateSpec]
     compact_bools: tuple[str, ...]
     unquoted_json: tuple[str, ...]
-    shape_constants: dict[str, ShapeConstantSpec]
     filtered_values: dict[str, frozenset[str]]
     filtered_patterns: dict[str, tuple[re.Pattern[str], ...]]
     uniform_lists: tuple[str, ...]
     form_deferral: FormDeferralRule | None
     form_header_rule: FormHeaderRule | None
     compact_sense_index: CompactSenseIndexSpec | None
-    template_filters: tuple[TemplateFilterRule, ...]
     clean_pl_forms: bool
     plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None
     text_cleanup: TextCleanupSpec | None
@@ -471,7 +447,6 @@ class TableWriters:
     shared_writers: dict[str, TableTsvWriter]
     shared_ids: dict[tuple[str, ...], str]
     dict_ids: dict[tuple[str, str], dict[str, str]]
-    mapped_values: dict[tuple[str, str], dict[str, str]]
     uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
         default_factory=dict
     )
@@ -481,61 +456,6 @@ class TableWriters:
     def __post_init__(self) -> None:
         """Build the compaction helper from the files and the layout."""
         self.compacted = CompactedRows(files=self.files, layout=self.layout)
-
-    def _deferral_trigger(
-        self,
-        processed: dict[str, str],
-        ccpl_context: CcplTokenContext | None = None,
-    ) -> tuple[str, tuple[str, ...]]:
-        """Return ``(reason, columns)`` if ``processed`` must defer."""
-        checks = (
-            (SPARSE_COLUMN_REASON, sparse_hits(processed, self.layout.sparse)),
-            (
-                MISSING_REQUIRED_REASON,
-                missing_required_hits(processed, self.required),
-            ),
-            (
-                NON_CONSTANT_REASON,
-                non_constant_hits(processed, self.layout.constants),
-            ),
-            (
-                NON_CONSTANT_REASON,
-                shape_constant_hits(processed, self.shape_constants),
-            ),
-            (
-                SELF_FORM_OF_REASON,
-                self_form_of_hits(processed, self.self_form_of),
-            ),
-        )
-        for reason, hits in checks:
-            if hits:
-                return reason, hits
-        if self.files.source == CCPL_SOURCE:
-            return ccpl_deferral_hit(processed, ccpl_context)
-        return "", ()
-
-    @staticmethod
-    def _split_deferral(
-        processed: dict[str, str], split: TableSplit
-    ) -> tuple[str, tuple[str, ...]]:
-        """Check split-level constants, deferred values, and columns."""
-        if bad_const := non_constant_hits(
-            processed, dict(split.constant_columns)
-        ):
-            return NON_CONSTANT_REASON, bad_const
-        if val_hits := tuple(
-            col
-            for col, val in split.defer_values
-            if processed.get(col, "") == val
-        ):
-            return DEFERRED_SPLIT_VALUE_REASON, val_hits
-        if col_hits := tuple(
-            col
-            for col in split.defer_non_null_columns
-            if cell_has_non_null(processed.get(col, ""))
-        ):
-            return DEFERRED_SPLIT_COLUMN_REASON, col_hits
-        return "", ()
 
     def _prepare_row(
         self,
@@ -556,14 +476,18 @@ class TableWriters:
             processed = spread_unwrapped_labelled(
                 processed, self.unwrapped_labelled
             )
-        reason, defer_cols = self._deferral_trigger(processed, ccpl_context)
+        reason, defer_cols = self.checks.deferral_trigger(
+            processed, ccpl_context
+        )
         if not defer_cols and self.text_cleanup is not None:
             processed, _ = clear_placeholders(processed, self.text_cleanup)
         matched_split = (
             None if defer_cols else self.layout.matching_split(processed)
         )
         if matched_split is not None:
-            reason, defer_cols = self._split_deferral(processed, matched_split)
+            reason, defer_cols = self.checks.split_deferral(
+                processed, matched_split
+            )
         if defer_cols:
             return row, reason, defer_cols
         if self.filtered_values or self.filtered_patterns:
@@ -586,34 +510,22 @@ class TableWriters:
             return list(COMPACT_COLUMNS)
         return self._stored_names(part_cols)
 
-    def _source_deferral(
-        self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
-    ) -> tuple[str, tuple[str, ...]]:
-        """Run the checks which one source has of its own."""
-        if self.files.source == KAIKKI_EN_SOURCE:
-            return kaikki_en_deferral_hit(processed, nodes)
-        if self.layout.compacts():
-            return unisegments_deferral_hit(
-                processed, self.layout.active_columns
-            )
-        return "", ()
-
     def _check_post_prepare_deferral(
         self, part: str, processed: dict[str, str]
     ) -> tuple[tuple[EtymologyNode, ...], str, tuple[str, ...]]:
         """Run etymology, derived-prefix, and mapped-column checks."""
-        ety_nodes, bad_ety = self._check_etymology(processed)
+        ety_nodes, bad_ety = self.checks.check_etymology(processed)
         if bad_ety:
             return (), UNPARSABLE_ETYMOLOGY_REASON, bad_ety
         if mod_cols := deferred_etymology_modifier_columns(ety_nodes):
             return (), ETYMOLOGY_NODE_MODIFIER_REASON, mod_cols
-        reason, hits = self._source_deferral(processed, ety_nodes)
+        reason, hits = self.checks.source_deferral(processed, ety_nodes)
         if hits:
             return (), reason, hits
         if bad_forms := self._paradigm_mismatch(processed):
             return (), PARADIGM_MISMATCH_REASON, bad_forms
-        self._validate_derived_prefixes(processed)
-        if bad_mapped := self._check_mapped_for_row(part, processed):
+        self.checks.validate_derived_prefixes(processed)
+        if bad_mapped := self.checks.check_mapped_for_row(part, processed):
             return (), AMBIGUOUS_MAPPED_REASON, bad_mapped
         return ety_nodes, "", ()
 
@@ -851,7 +763,7 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
-        if self.template_filters:
+        if self.checks.template_filters:
             processed = self._filter_templates(
                 active_part, processed, part_cols_set
             )
@@ -1280,84 +1192,6 @@ class TableWriters:
         col_counts = self.deferred_by_cols.setdefault(part, {})
         col_counts[cols_text] = col_counts.get(cols_text, 0) + 1
 
-    def _validate_derived_prefixes(self, processed: dict[str, str]) -> None:
-        """Raise if a derived-prefix column violates its rule."""
-        for target_col, spec in self.derived_prefixes.items():
-            src_val = processed.get(spec.source, "")
-            tgt_val = processed.get(target_col, "")
-            if not src_val:
-                if tgt_val:
-                    msg = f"Unexpected {target_col!r}={tgt_val!r}"
-                    raise ValueError(msg)
-                continue
-            expected = json_text(
-                str(json.loads(src_val)).split(spec.separator, 1)[0]
-            )
-            if tgt_val != expected:
-                msg = (
-                    f"Derived prefix invariant failed for {target_col!r}: "
-                    f"got {tgt_val!r}, expected {expected!r}"
-                )
-                raise ValueError(msg)
-        for target_col, tmpl in self.derived_templates.items():
-            src_val = processed.get(tmpl.source, "")
-            tgt_val = processed.get(target_col, "")
-            expected = f"{tmpl.prefix}{src_val}" if src_val else ""
-            if tgt_val != expected:
-                msg = (
-                    f"Derived template invariant failed for {target_col!r}: "
-                    f"got {tgt_val!r}, expected {expected!r}"
-                )
-                raise ValueError(msg)
-
-    def _check_mapped_for_row(
-        self, part: str, processed: dict[str, str]
-    ) -> tuple[str, ...]:
-        """Record mapped values for the row's target table part."""
-        if not self.mapped:
-            return ()
-        matched_split = self.layout.matching_split(processed)
-        hint = matched_split.table_name if matched_split else part
-        return self._record_mapped(hint, processed)
-
-    def _record_mapped(
-        self, part: str, row: dict[str, str]
-    ) -> tuple[str, ...]:
-        """Record ``source -> target`` pairs or report conflicts."""
-        conflicts: list[str] = []
-        pending: list[tuple[tuple[str, str], str, str]] = []
-        for target, src in self.mapped.items():
-            src_val = row.get(src, "")
-            tgt_val = row.get(target, "")
-            if not src_val:
-                if tgt_val:
-                    conflicts.append(target)
-                continue
-            key = (part, target)
-            mapping = self.mapped_values.get(key)
-            if mapping is not None and src_val in mapping:
-                if mapping[src_val] != tgt_val:
-                    conflicts.append(target)
-            else:
-                pending.append((key, src_val, tgt_val))
-        if conflicts:
-            return tuple(conflicts)
-        for key, src_val, tgt_val in pending:
-            self.mapped_values.setdefault(key, {})[src_val] = tgt_val
-        return ()
-
-    def _check_etymology(
-        self, row: dict[str, str]
-    ) -> tuple[tuple[EtymologyNode, ...], tuple[str, ...]]:
-        """Parse etymology args and return extracted nodes or errors."""
-        if not self.layout.clean_etymology:
-            return (), ()
-        temp_row = row
-        for rule in self.template_filters:
-            temp_row, _ = filter_template_group(temp_row, rule)
-        _, nodes, bad = clean_etymology_row(temp_row)
-        return nodes, bad
-
     def _write_etymology_nodes(
         self,
         stack: ExitStack,
@@ -1465,7 +1299,7 @@ class TableWriters:
     ) -> dict[str, str]:
         """Remove auxiliary templates across synchronized columns."""
         updated = row
-        for rule in self.template_filters:
+        for rule in self.checks.template_filters:
             if not set(rule.columns) <= part_cols:
                 continue
             updated, removed = filter_template_group(updated, rule)
@@ -2425,11 +2259,11 @@ class TableWriters:
             (
                 *omitted,
                 *part_consts,
-                *self.mapped,
-                *self.derived_prefixes,
+                *self.checks.mapped,
+                *self.checks.derived_prefixes,
                 *self.compact_bools,
                 *self.unquoted_json,
-                *self.shape_constants,
+                *self.checks.shape_constants,
                 *companion_cols,
                 *part_derived_head,
                 *part_derived_src,
@@ -2768,7 +2602,7 @@ class TableWriters:
             col for _, cols in self.layout.companions_for(part) for col in cols
         }
         part_all_cols = part_cols_set | part_comp_cols
-        part_required = [c for c in self.required if c in part_all_cols]
+        part_required = [c for c in self.checks.required if c in part_all_cols]
         if part_required:
             summary[REQUIRED_COLUMNS_KEY] = part_required
         if part_consts := self.layout.constants_for(part):
@@ -2788,23 +2622,27 @@ class TableWriters:
             target: {
                 "source": src,
                 "mapping": dict(
-                    sorted(self.mapped_values.get((part, target), {}).items())
+                    sorted(
+                        self.checks.mapped_values.get(
+                            (part, target), {}
+                        ).items()
+                    )
                 ),
             }
-            for target, src in self.mapped.items()
-            if (part, target) in self.mapped_values
+            for target, src in self.checks.mapped.items()
+            if (part, target) in self.checks.mapped_values
         }
         if part_mapped:
             summary[MAPPED_COLUMNS_KEY] = part_mapped
-        if self.derived_prefixes:
+        if self.checks.derived_prefixes:
             summary[DERIVED_PREFIX_COLUMNS_KEY] = {
                 target: {"source": spec.source, "separator": spec.separator}
-                for target, spec in self.derived_prefixes.items()
+                for target, spec in self.checks.derived_prefixes.items()
             }
-        if self.derived_templates:
+        if self.checks.derived_templates:
             summary[DERIVED_TEMPLATE_COLUMNS_KEY] = {
                 target: {"source": spec.source, "prefix": spec.prefix}
-                for target, spec in self.derived_templates.items()
+                for target, spec in self.checks.derived_templates.items()
             }
         part_compact_bools = [
             c for c in self.compact_bools if c in part_cols_set
@@ -2814,13 +2652,13 @@ class TableWriters:
         part_unquoted = [c for c in self.unquoted_json if c in part_cols_set]
         if part_unquoted:
             summary[UNQUOTED_JSON_COLUMNS_KEY] = part_unquoted
-        if self.shape_constants:
+        if self.checks.shape_constants:
             summary[SHAPE_CONSTANT_COLUMNS_KEY] = {
                 col: {
                     "template": spec.template_column,
                     "value": spec.leaf_value,
                 }
-                for col, spec in self.shape_constants.items()
+                for col, spec in self.checks.shape_constants.items()
             }
         part_comp_cols = {
             col for _, cols in self.layout.companions_for(part) for col in cols
@@ -2895,7 +2733,7 @@ class TableWriters:
                     (part, rule.group), 0
                 ),
             }
-            for rule in self.template_filters
+            for rule in self.checks.template_filters
             if set(rule.columns) <= part_cols_set
         }
         if part_tmpl_filt:

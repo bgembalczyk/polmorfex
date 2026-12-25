@@ -92,6 +92,9 @@ from polmorfex.pipeline.source_words.table_writers import TableWriters
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     ColumnLayout,
 )
+from polmorfex.pipeline.source_words.table_writers.row_checks import (
+    RowChecks,
+)
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
 )
@@ -362,9 +365,22 @@ def export_table(
             else None
         ),
     )
+    table_files = TableFiles(
+        root=root, source=source, public=public, layout=layout
+    )
     writers = TableWriters(
-        files=TableFiles(
-            root=root, source=source, public=public, layout=layout
+        files=table_files,
+        checks=RowChecks(
+            files=table_files,
+            layout=layout,
+            self_form_of=self_form_of,
+            required=required,
+            shape_constants=shape_constants,
+            template_filters=template_filters,
+            derived_prefixes=derived_prefixes,
+            derived_templates=derived_templates,
+            mapped=mapped,
+            mapped_values={},
         ),
         columns=columns,
         layout=layout,
@@ -373,11 +389,6 @@ def export_table(
         unwrapped_depths=unwrapped_depths,
         unwrapped_objs=unwrapped_objs,
         unwrapped_labelled=unwrapped_labelled,
-        required=required,
-        self_form_of=self_form_of,
-        mapped=mapped,
-        derived_prefixes=derived_prefixes,
-        derived_templates=derived_templates,
         compact_bools=tuple(
             c
             for c in COMPACT_BOOL_COLUMNS.get(source, ())
@@ -388,7 +399,6 @@ def export_table(
             for c in UNQUOTED_JSON_COLUMNS.get(source, ())
             if c in kept_columns
         ),
-        shape_constants=shape_constants,
         filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
         filtered_patterns={
             k: tuple(re.compile(p) for p in pats)
@@ -403,7 +413,6 @@ def export_table(
             and compact_index.column in active_columns
             else None
         ),
-        template_filters=template_filters,
         clean_pl_forms=(
             source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
         ),
@@ -481,15 +490,13 @@ def export_table(
         shared_writers={},
         shared_ids={},
         dict_ids={},
-        mapped_values={},
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)
     writers.finalize_etymology_nodes()
-    base_lifted = reshaped.describe(first) if reshaped else {}
     return _collect_table_summaries(
         writers,
-        base_lifted,
+        reshaped.describe(first) if reshaped else {},
         plwn_writer,
     )
 
