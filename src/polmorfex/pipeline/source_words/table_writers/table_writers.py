@@ -42,18 +42,10 @@ from polmorfex.pipeline.form_cleanup import (
     DEFERRED_FORMS_KEY,
     DICTIONARY_COLUMNS_KEY,
     FILTERED_TEMPLATES_KEY,
-    ROW_KEY_COLUMNS,
     split_deferred_forms,
 )
 from polmorfex.pipeline.form_headers import (
     FORM_HEADERS_KEY,
-)
-from polmorfex.pipeline.inflected_cleanup import (
-    DERIVED_HEAD_TEMPLATES_KEY,
-    LEMMA_HEAD_COLUMNS,
-    derived_head_summary,
-    extract_inflected_head_templates,
-    extract_lemma_head_args2,
 )
 from polmorfex.pipeline.item_deferral import (
     DEFERRED_ITEMS_KEY,
@@ -64,31 +56,7 @@ from polmorfex.pipeline.item_deferral import (
     split_broken_items,
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
-    ALTERNATIVE_COLUMNS,
-    ALTERNATIVES_KEY,
-    ALTERNATIVES_TABLE,
-    ETYMOLOGY_LONG_COLUMNS,
-    ETYMOLOGY_TEMPLATES_KEY,
-    ETYMOLOGY_TEMPLATES_TABLE,
-    FORM_COLUMNS,
-    HEAD_ARG1_TAGS,
-    HEAD_ARG_TAGS_KEY,
-    INFLECTED_PART,
-    INFLECTION_EXCEPTIONS_COLUMNS,
-    INFLECTION_EXCEPTIONS_TABLE,
-    INFLECTION_TEMPLATE_COLUMN,
-    INFLECTION_TEMPLATE_KEY,
-    KAIKKI_EN_SOURCE,
     PARADIGM_COLUMNS,
-    PARADIGM_KEY,
-    PARADIGM_PART,
-    alternative_cells,
-    etymology_templates_summary,
-    inflection_template_summary,
-    long_etymology_cells,
-    paradigm_summary,
-    predict_inflection_template,
-    strip_head_arg_tags,
 )
 from polmorfex.pipeline.lifted_tables.constants import (
     DEPTHS_KEY,
@@ -169,7 +137,6 @@ from polmorfex.pipeline.sense_coverage import decode_sense
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
     expand_column_names,
-    expand_row_values,
     split_id_metadata,
 )
 from polmorfex.pipeline.singleton_lists import (
@@ -206,9 +173,13 @@ from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
 )
+from polmorfex.pipeline.source_words.table_writers.derived_heads import (
+    DerivedHeads,
+)
 from polmorfex.pipeline.source_words.table_writers.dictionaries import (
     Dictionaries,
 )
+from polmorfex.pipeline.source_words.table_writers.paradigms import Paradigms
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
     COMPACT_FEATURES_KEY,
@@ -343,8 +314,6 @@ class TableWriters:
     headers: FormHeaders
     active: dict[str, TableTsvWriter]
     form_exceptions: FormExceptions
-    head_exc_writers: dict[str, TableTsvWriter]
-    head_matched: dict[str, int]
     etymology_nodes: dict[str, TableTsvWriter]
     etymology_nodes_rows: dict[str, int]
     etymology_nodes_paths: dict[str, Path]
@@ -352,9 +321,6 @@ class TableWriters:
     etymology_links: dict[str, TableTsvWriter]
     etymology_links_rows: dict[str, int]
     deferred_links: dict[str, TableTsvWriter]
-    alternatives: dict[str, TableTsvWriter]
-    long_etymology: dict[str, TableTsvWriter]
-    inflection_exceptions: dict[str, TableTsvWriter]
     related_writers: dict[str, TableTsvWriter]
     related_rows_count: dict[str, int]
     related_phrases_writers: dict[str, TableTsvWriter]
@@ -387,6 +353,8 @@ class TableWriters:
     compacted: CompactedRows = field(init=False)
     deferred_rows: DeferredRows = field(init=False)
     dictionaries: Dictionaries = field(init=False)
+    derived_heads: DerivedHeads = field(init=False)
+    paradigms: Paradigms = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
@@ -395,6 +363,10 @@ class TableWriters:
             files=self.files, columns=self.columns
         )
         self.dictionaries = Dictionaries(files=self.files, layout=self.layout)
+        self.derived_heads = DerivedHeads(
+            files=self.files, layout=self.layout, shared=self.shared
+        )
+        self.paradigms = Paradigms(files=self.files, layout=self.layout)
 
     def _plwn_columns(self) -> list[str]:
         """Return physical header columns when normalizing plWordNet."""
@@ -490,7 +462,7 @@ class TableWriters:
                 (writer.rows + 1, ety_nodes),
                 (sampled, word),
             )
-        self._write_long_etymology(
+        self.paradigms.write_long_etymology(
             stack,
             (active_part, active_target),
             (writer.rows + 1, processed, ety_nodes),
@@ -583,7 +555,7 @@ class TableWriters:
                 (record_row, processed),
                 sampling,
             )
-        self._write_alternatives(
+        self.paradigms.write_alternatives(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -643,13 +615,13 @@ class TableWriters:
         # Last user of the full list of forms: it may shorten it.
         self.cells.compact_pl_cells(processed)
         self.cells.compact_sense_index_cell(processed, part_cols_set)
-        self._extract_derived_heads(
+        self.derived_heads.extract_derived_heads(
             stack,
             (active_part, active_target),
             (record_row, processed),
             sampling,
         )
-        self._compact_records(
+        self.paradigms.compact_records(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -690,58 +662,6 @@ class TableWriters:
         )
         return processed
 
-    def _compact_records(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Drop derivable values, keeping the inflection exceptions."""
-        part = location[0]
-        record_row, row = record
-        if self.layout.derives_inflection(part):
-            actual = row.get(INFLECTION_TEMPLATE_COLUMN, "")
-            if actual != predict_inflection_template(row):
-                writer = self.files.sidecar_writer(
-                    stack,
-                    self.inflection_exceptions,
-                    location,
-                    (
-                        INFLECTION_EXCEPTIONS_TABLE,
-                        INFLECTION_EXCEPTIONS_COLUMNS,
-                    ),
-                )
-                values = (str(record_row), actual)
-                self.files.write_row(writer, values, sampling)
-        if self.layout.strips_head_tags(part):
-            row["senses.tags"] = strip_head_arg_tags(row)
-
-    def _write_long_etymology(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, dict[str, str], tuple[EtymologyNode, ...]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream the templates which the node table does not hold."""
-        part = location[0]
-        record_row, row, nodes = payload
-        if not self.layout.moves_etymology(part):
-            return
-        etymon = next(
-            (n.template_name for n in nodes if n.template_index == 0), ""
-        )
-        for cells in long_etymology_cells(row, etymon):
-            writer = self.files.sidecar_writer(
-                stack,
-                self.long_etymology,
-                location,
-                (ETYMOLOGY_TEMPLATES_TABLE, ETYMOLOGY_LONG_COLUMNS),
-            )
-            values = (str(record_row), *cells)
-            self.files.write_row(writer, values, sampling)
-
     def _clean_uw(
         self,
         stack: ExitStack,
@@ -768,44 +688,6 @@ class TableWriters:
                     writer, (str(record_row), *values), sampling
                 )
         return cells
-
-    def _write_alternatives(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream the forms outside the columns to a long table."""
-        part = location[0]
-        record_row, row = record
-        if not (
-            self.layout.is_paradigm(part)
-            or (
-                self.files.source == KAIKKI_EN_SOURCE
-                and part == INFLECTED_PART
-            )
-        ):
-            return
-        if not (cells := alternative_cells(row, part)):
-            return
-        writer = self.files.sidecar_writer(
-            stack,
-            self.alternatives,
-            location,
-            (
-                ALTERNATIVES_TABLE,
-                (self._alternatives_key(part), *ALTERNATIVE_COLUMNS),
-            ),
-        )
-        for form, tags in cells:
-            values = (str(record_row), form, tags)
-            self.files.write_row(writer, values, sampling)
-
-    @staticmethod
-    def _alternatives_key(part: str) -> str:
-        """Return the row-key column of an alternatives table."""
-        return "record_row" if part == PARADIGM_PART else "inflected_row"
 
     def _write_etymology_nodes(
         self,
@@ -1325,54 +1207,6 @@ class TableWriters:
                 lvals = (str(record_row), *link)
                 self.files.write_row(lwriter, lvals, sampling)
 
-    def _extract_derived_heads(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Validate head templates and record args.2 exceptions."""
-        part, active_target = location
-        rule = self.layout.derived_head_rules.get(part)
-        if rule is None:
-            return
-        record_row, row = record
-        extract = (
-            extract_lemma_head_args2
-            if rule.columns == LEMMA_HEAD_COLUMNS
-            else extract_inflected_head_templates
-        )
-        exc_cell, matched = extract(row)
-        if matched:
-            self.head_matched[part] = self.head_matched.get(part, 0) + 1
-            return
-        if exc_cell is None:
-            msg = "Missing args.2 value for head-template exception"
-            raise ValueError(msg)
-        exc_cols = [rule.key_column, "head_templates.args.2"]
-        if part not in self.head_exc_writers:
-            target = active_target.with_name(
-                f"{rule.exceptions_table}{TSV_SUFFIX}"
-            )
-            self.head_exc_writers[part] = TableTsvWriter.open(
-                stack,
-                target,
-                expand_column_names(exc_cols, self.shared.split_ids),
-            )
-        writer = self.head_exc_writers[part]
-        row_key = (
-            str(record_row)
-            if rule.key_column in ROW_KEY_COLUMNS
-            else row.get(rule.key_column, "")
-        )
-        exc_row = {
-            rule.key_column: row_key,
-            "head_templates.args.2": exc_cell,
-        }
-        values = expand_row_values(exc_cols, exc_row, self.shared.split_ids)
-        self.files.write_row(writer, values, sampling)
-
     def _plwn_summary(
         self, summary: dict[str, Any], part: str, part_cols_set: set[str]
     ) -> dict[str, Any]:
@@ -1441,7 +1275,7 @@ class TableWriters:
                 ),
             )
         self._apply_derived_row_metadata(summary, part)
-        self._apply_paradigm_metadata(summary, part)
+        self.paradigms.apply_paradigm_metadata(summary, part)
         self.compacted.apply_compaction_metadata(summary, part)
         self._apply_uw_metadata(summary, part)
         _ = part_cols_set
@@ -1470,44 +1304,6 @@ class TableWriters:
             },
         )
 
-    def _apply_paradigm_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach the paradigm rule and the alternatives table."""
-        if self.layout.is_paradigm(part):
-            summary[PARADIGM_KEY] = paradigm_summary()
-        if self.layout.strips_head_tags(part):
-            summary[HEAD_ARG_TAGS_KEY] = {
-                arg: sorted(tags) for arg, tags in HEAD_ARG1_TAGS.items()
-            }
-        if self.layout.derives_inflection(part):
-            rule = inflection_template_summary()
-            if exc_writer := self.inflection_exceptions.get(part):
-                exc = exc_writer.summary(self.files.root)
-                exc["columns"] = list(INFLECTION_EXCEPTIONS_COLUMNS)
-                exc["json_columns"] = [INFLECTION_TEMPLATE_COLUMN]
-                rule["exceptions_file"] = exc
-            summary[INFLECTION_TEMPLATE_KEY] = rule
-        if self.layout.moves_etymology(part):
-            entry = etymology_templates_summary()
-            if long_writer := self.long_etymology.get(part):
-                entry |= long_writer.summary(self.files.root)
-                entry["columns"] = list(ETYMOLOGY_LONG_COLUMNS)
-                entry["json_columns"] = list(ETYMOLOGY_LONG_COLUMNS[2:])
-            summary[ETYMOLOGY_TEMPLATES_KEY] = entry
-        if writer := self.alternatives.get(part):
-            key = self._alternatives_key(part)
-            entry = writer.summary(self.files.root)
-            entry["columns"] = [key, *ALTERNATIVE_COLUMNS]
-            entry["json_columns"] = list(ALTERNATIVE_COLUMNS)
-            entry["key_column"] = key
-            entry["restored_columns"] = (
-                list(FORM_COLUMNS)
-                if self.layout.is_paradigm(part)
-                else ["forms.form", "forms.source", "forms.tags"]
-            )
-            summary[ALTERNATIVES_KEY] = entry
-
     def active_summary(
         self, part: str, base_lifted: dict[str, Any]
     ) -> dict[str, Any]:
@@ -1516,7 +1312,9 @@ class TableWriters:
         relocated = self.layout.relocated(part)
         part_cols_set = {*part_cols, *relocated}
         omitted = self.layout.omitted_for(part)
-        if part in self.alternatives and not self.layout.is_paradigm(part):
+        if part in self.paradigms.alternatives and not self.layout.is_paradigm(
+            part
+        ):
             kept = {"forms.form", "forms.source", "forms.tags"}
             omitted = tuple(col for col in omitted if col not in kept)
         part_consts = self.layout.constants_for(part)
@@ -1683,7 +1481,7 @@ class TableWriters:
             summary[DERIVED_ROWS_KEY] = entry
         self.form_exceptions.apply_forms_source_metadata(summary, part)
         self.form_exceptions.apply_forms_sense_index_metadata(summary, part)
-        self._apply_head_metadata(summary, part)
+        self.derived_heads.apply_head_metadata(summary, part)
 
     def _apply_pl_etymology_metadata(
         self, summary: dict[str, Any], part: str
@@ -1828,32 +1626,6 @@ class TableWriters:
                 strip_tsv_column(
                     node_path.with_name(f"sample_{node_path.name}"), column
                 )
-
-    def _apply_head_metadata(self, summary: dict[str, Any], part: str) -> None:
-        """Attach head-template reconstruction metadata."""
-        rule = self.layout.derived_head_rules.get(part)
-        if rule is None:
-            return
-        exc_entry: dict[str, Any] | None = None
-        if exc_writer := self.head_exc_writers.get(part):
-            entry: dict[str, Any] = exc_writer.summary(self.files.root)
-            exc_cols = [rule.key_column, "head_templates.args.2"]
-            exc_json = [c for c in exc_cols if c not in ROW_KEY_COLUMNS]
-            entry["columns"] = expand_column_names(
-                exc_cols, self.shared.split_ids
-            )
-            entry["json_columns"] = expand_column_names(
-                exc_json, self.shared.split_ids
-            )
-            exc_split = split_id_metadata(exc_cols, self.shared.split_ids)
-            if exc_split:
-                entry[SPLIT_ID_COLUMNS_KEY] = exc_split
-            exc_entry = entry
-        summary[DERIVED_HEAD_TEMPLATES_KEY] = derived_head_summary(
-            rule,
-            self.head_matched.get(part, 0),
-            exc_entry,
-        )
 
     def _apply_column_metadata(
         self,

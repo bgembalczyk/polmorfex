@@ -475,8 +475,6 @@ def export_table(
             files=table_files, form_header_rule=form_header_rule
         ),
         active={},
-        head_exc_writers={},
-        head_matched={},
         etymology_nodes={},
         etymology_nodes_rows={},
         etymology_nodes_paths={},
@@ -484,9 +482,6 @@ def export_table(
         etymology_links={},
         etymology_links_rows={},
         deferred_links={},
-        alternatives={},
-        long_etymology={},
-        inflection_exceptions={},
         related_writers={},
         related_rows_count={},
         related_phrases_writers={},
