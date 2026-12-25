@@ -5,11 +5,13 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.form_cleanup import (
     FormsSenseIndexRule,
     extract_forms_sense_index_exception,
 )
 from polmorfex.pipeline.pl_cleanup import (
+    clean_pl_forms_row,
     join_link_target,
     split_link_target,
     split_malformed_forms,
@@ -411,3 +413,51 @@ def test_word_defer_reason(
 ) -> None:
     """A related word with a note, markup or wrong tags is broken."""
     assert word_defer_reason(word, tags)[0] == reason
+
+
+def test_soft_hyphen_is_stripped_from_forms() -> None:
+    """An invisible soft hyphen is not part of a form."""
+    row, stats = clean_pl_forms_row(
+        {"forms.form": json_text(["dwu\xadpokojowy", "kot"])}
+    )
+    assert json.loads(row["forms.form"]) == ["dwupokojowy", "kot"]
+    assert stats.zero_width_stripped == 1
+
+
+@pytest.mark.parametrize(
+    ("form", "headword", "broken"),
+    [
+        ("tylko po „ku” Bolechowu", "Bolechów", True),
+        ("Kaletów albo Kalet", "Kalety", True),
+        ("anodowanie!", "anodowanie", True),
+        ("numizmat <", "numizmat", True),
+        ("Ahoj!", "ahoj!", False),
+        ("albo", "albo", False),
+        ("lublin", "Lublin", False),
+    ],
+)
+def test_note_in_form_is_broken(
+    form: str, headword: str, *, broken: bool
+) -> None:
+    """A note in a form is broken unless the headword holds it."""
+    row = {"forms.form": json_text([form]), "word": json_text(headword)}
+    assert bool(split_malformed_forms(row)[1]) is broken
+
+
+@pytest.mark.parametrize(
+    ("gloss", "broken"),
+    [
+        ("() kot", True),
+        ("zob. ( ) kot", True),
+        (", gw. (Poznań) sufit", True),
+        ("- tańczyć", True),
+        ("lp , kot", True),
+        ("-izm", False),
+        ("(o kocie) mruczeć", False),
+    ],
+)
+def test_broken_gloss_start(gloss: str, *, broken: bool) -> None:
+    """A gloss starting with a leftover is deferred whole."""
+    row, items = split_malformed_gloss({"senses.glosses": json_text(gloss)})
+    assert bool(items) is broken
+    assert row["senses.glosses"] == ("" if broken else json_text(gloss))

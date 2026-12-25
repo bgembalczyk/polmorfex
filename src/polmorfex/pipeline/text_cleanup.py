@@ -18,7 +18,7 @@ TEXT_CLEANUP_KEY = "text_cleanup"
 
 # An ellipsis which starts a cell or one of its meanings.
 _ELLIPSIS_RE = re.compile(r"(?<!\S)…\s*")
-_ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
+ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
 WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
     "variants",
     "meaning_en",
@@ -149,7 +149,7 @@ def _clean_json_strings(
         zw_changed = False
         nl_changed = False
         if strip_zw:
-            cleaned = _ZERO_WIDTH_RE.sub("", updated)
+            cleaned = ZERO_WIDTH_RE.sub("", updated)
             if cleaned != updated:
                 updated = cleaned
                 zw_changed = True

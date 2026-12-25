@@ -17,7 +17,9 @@ from polmorfex.core.source_registry import (
 )
 from polmorfex.pipeline.etymology_cleanup import LINK_WITHOUT_LANGUAGE_REASON
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.pl_compaction import split_gloss_label
 from polmorfex.pipeline.sense_coverage import covers, decode_sense
+from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
@@ -58,6 +60,13 @@ _FORM_QUALIFIER_RE = re.compile(
     r"(?<!\w)(przest|char|daw|rzad)\.|(?<!\w)mzw(?!\w)"
 )
 _BAD_GLOSS_END = (";", ",", ":")
+# Empty brackets, a comma, a dash or ``lp ,`` where a meaning starts.
+_BAD_GLOSS_START_RE = re.compile(r"\( ?\)|,|[-\u2013\u2014] |lp ,")
+# Words and signs of a note, which a form may hold only if its
+# headword holds them.
+_FORM_NOTE_RES = tuple(
+    map(re.compile, (r"\A(?i:tylko po)\b", r"\b(?:lub|albo)\b", "!", "[<>]"))
+)
 
 CITATION_SUFFIX = "^([potrzebne źródło])"
 QUALIFIER_TAGS: dict[str, str] = {
@@ -77,6 +86,7 @@ class PlFormCleanupStats:
     """Counters for ``forms.form`` artifact cleanup in Kaikki PL."""
 
     citation_stripped: int = 0
+    zero_width_stripped: int = 0
     newline_split: int = 0
     slash_split: int = 0
     qualifier_tagged: int = 0
@@ -85,6 +95,7 @@ class PlFormCleanupStats:
     def merge(self, other: PlFormCleanupStats) -> None:
         """Accumulate counters from ``other``."""
         self.citation_stripped += other.citation_stripped
+        self.zero_width_stripped += other.zero_width_stripped
         self.newline_split += other.newline_split
         self.slash_split += other.slash_split
         self.qualifier_tagged += other.qualifier_tagged
@@ -94,6 +105,7 @@ class PlFormCleanupStats:
         """Serialize counters for ``SUMMARY.yaml``."""
         return {
             "citation_stripped": self.citation_stripped,
+            "zero_width_stripped": self.zero_width_stripped,
             "newline_split": self.newline_split,
             "slash_split": self.slash_split,
             "qualifier_tagged": self.qualifier_tagged,
@@ -114,6 +126,8 @@ def _split_form_value(
     form: str, stats: PlFormCleanupStats
 ) -> list[tuple[str, str]]:
     """Return ``[(cleaned_form, extra_tag), ...]`` for one form."""
+    form, invisible = ZERO_WIDTH_RE.subn("", form)
+    stats.zero_width_stripped += bool(invisible)
     if CITATION_SUFFIX in form:
         form = form.replace(CITATION_SUFFIX, "")
         stats.citation_stripped += 1
@@ -147,7 +161,7 @@ def _append_variant_tags(
 def clean_pl_forms_row(
     row: Mapping[str, str],
 ) -> tuple[dict[str, str], PlFormCleanupStats]:
-    """Clean citation tags and split unambiguous variant forms."""
+    """Clean invisible characters, citations and variant forms."""
     stats = PlFormCleanupStats()
     forms_raw = row.get("forms.form", "")
     if not forms_raw:
@@ -177,7 +191,7 @@ def clean_pl_forms_row(
         variants = (
             _split_form_value(fm, stats) if isinstance(fm, str) else [(fm, "")]
         )
-        if len(variants) == 1 and variants[0] == (fm, ""):
+        if variants == [(fm, "")]:
             out_forms.append(fm)
             out_tags.append(tgs)
             out_si.append(si)
@@ -232,6 +246,10 @@ def _is_malformed_form(form: str, headword: str) -> bool:
             _FORM_QUALIFIER_RE.search(form) is not None
             and _FORM_QUALIFIER_RE.search(headword) is None
         )
+        or any(
+            note.search(form) and not note.search(headword)
+            for note in _FORM_NOTE_RES
+        )
     )
 
 
@@ -282,11 +300,13 @@ def split_malformed_forms(
 def split_malformed_gloss(
     row: Mapping[str, str],
 ) -> tuple[dict[str, str], list[PlDeferred]]:
-    """Move a truncated or citation-marked gloss out of ``row``."""
+    """Move a broken or citation-marked gloss out of ``row``."""
     cell = row.get("senses.glosses", "")
     gloss = json.loads(cell) if cell else None
     if not isinstance(gloss, str) or not (
-        gloss.endswith(_BAD_GLOSS_END) or "^(" in gloss
+        gloss.endswith(_BAD_GLOSS_END)
+        or "^(" in gloss
+        or _BAD_GLOSS_START_RE.match(split_gloss_label(gloss)[1])
     ):
         return dict(row), []
     item = PlDeferred(
