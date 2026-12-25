@@ -317,20 +317,7 @@ if TYPE_CHECKING:
 _ITEM_TABLE_COLUMNS = {**PL_DEFERRED_COLUMNS, ITEMS_TABLE: ITEMS_COLUMNS}
 
 
-def open_writer(
-    stack: ExitStack, target: Path, columns: list[str]
-) -> SampledTsvWriter:
-    """Open a ``SampledTsvWriter`` for ``target`` and its sample."""
-    return SampledTsvWriter(
-        stack,
-        (target, target.with_name(f"sample_{target.name}")),
-        columns,
-    )
-
-
-def _prune_lifted_mappings(
-    filtered: dict[str, Any], omitted: set[str]
-) -> None:
+def prune_lifted_mappings(filtered: dict[str, Any], omitted: set[str]) -> None:
     """Drop omitted leaves and emptied parent mappings iteratively."""
     changed = True
     while changed:
@@ -372,7 +359,7 @@ def filter_sparse_metadata(
             "columns": drop_columns(tokens["columns"], sparse),
             "positions": drop_columns(tokens["positions"], sparse),
         }
-    _prune_lifted_mappings(filtered, omitted)
+    prune_lifted_mappings(filtered, omitted)
     if DEPTHS_KEY in filtered:
         depths = {
             name: depth
@@ -1063,7 +1050,7 @@ class TableWriters:
             active_target = target.with_name(f"{active_part}{TSV_SUFFIX}")
         part_cols = self._columns_for(active_part)
         if active_part not in self.active:
-            self.active[active_part] = open_writer(
+            self.active[active_part] = SampledTsvWriter.open(
                 stack,
                 active_target,
                 self._header(part_cols),
@@ -1594,7 +1581,7 @@ class TableWriters:
         """Return the companion writer, opening the table once."""
         if wkey not in self.companion_writers:
             target = active_target.with_name(f"{spec.table_name}{TSV_SUFFIX}")
-            self.companion_writers[wkey] = open_writer(
+            self.companion_writers[wkey] = SampledTsvWriter.open(
                 stack,
                 target,
                 expand_column_names(comp_cols, self.split_ids),
@@ -1672,12 +1659,12 @@ class TableWriters:
         sampled, word = sampling
         if part not in self.active:
             header = self._header(self._columns_for(part))
-            self.active[part] = open_writer(stack, target, header)
+            self.active[part] = SampledTsvWriter.open(stack, target, header)
         if part not in self.deferred:
             deferred_target = (
                 self.root / DEFERRED_DIRNAME / target.relative_to(self.root)
             )
-            self.deferred[part] = open_writer(
+            self.deferred[part] = SampledTsvWriter.open(
                 stack,
                 deferred_target,
                 [*self.columns, *DEFER_METADATA_COLUMNS],
@@ -1791,7 +1778,7 @@ class TableWriters:
         if part not in self.etymology_nodes:
             fname = self._sidecar_name(part, f"etymology_nodes{TSV_SUFFIX}")
             target = active_target.with_name(fname)
-            self.etymology_nodes[part] = open_writer(
+            self.etymology_nodes[part] = SampledTsvWriter.open(
                 stack, target, list(ETYMOLOGY_NODE_COLUMNS)
             )
             self.etymology_nodes_paths[part] = target
@@ -1964,7 +1951,7 @@ class TableWriters:
             dict_target = active_target.with_name(
                 f"{spec.table_name}{TSV_SUFFIX}"
             )
-            self.dict_writers[key] = open_writer(
+            self.dict_writers[key] = SampledTsvWriter.open(
                 stack, dict_target, [spec.key_column, spec.dict_value_column]
             )
         dict_writer = self.dict_writers[key]
@@ -2208,10 +2195,12 @@ class TableWriters:
                     / DEFERRED_DIRNAME
                     / active_target.relative_to(self.root).with_name(fname)
                 )
-                self.related_colloc_deferred_writers[part] = open_writer(
-                    stack,
-                    deferred_target,
-                    list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS),
+                self.related_colloc_deferred_writers[part] = (
+                    SampledTsvWriter.open(
+                        stack,
+                        deferred_target,
+                        list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS),
+                    )
                 )
             def_writer = self.related_colloc_deferred_writers[part]
             reasons = self.related_colloc_deferred_reasons.setdefault(part, {})
@@ -2300,7 +2289,7 @@ class TableWriters:
             target = active_target.with_name(
                 self._sidecar_name(part, f"related_tags_schemas{TSV_SUFFIX}")
             )
-            self.related_tags_writers[part] = open_writer(
+            self.related_tags_writers[part] = SampledTsvWriter.open(
                 stack, target, list(RELATED_TAGS_SCHEMA_COLUMNS)
             )
         writer = self.related_tags_writers[part]
@@ -2383,7 +2372,7 @@ class TableWriters:
                     / DEFERRED_DIRNAME
                     / active_target.relative_to(self.root).with_name(fname)
                 )
-                self.pl_deferred[key] = open_writer(
+                self.pl_deferred[key] = SampledTsvWriter.open(
                     stack, target, list(_ITEM_TABLE_COLUMNS[item.table])
                 )
             self._write_row(
@@ -2534,7 +2523,7 @@ class TableWriters:
             target = active_target.with_name(
                 f"{rule.exceptions_table}{TSV_SUFFIX}"
             )
-            self.head_exc_writers[part] = open_writer(
+            self.head_exc_writers[part] = SampledTsvWriter.open(
                 stack, target, expand_column_names(exc_cols, self.split_ids)
             )
         writer = self.head_exc_writers[part]
@@ -2565,7 +2554,7 @@ class TableWriters:
                 / DEFERRED_DIRNAME
                 / active_target.relative_to(self.root).with_name(fname)
             )
-            self.deferred_forms[part] = open_writer(
+            self.deferred_forms[part] = SampledTsvWriter.open(
                 stack, deferred_target, list(DEFERRED_FORM_COLUMNS)
             )
         return self.deferred_forms[part]
@@ -2676,7 +2665,7 @@ class TableWriters:
         name, columns = table
         if part not in writers:
             fname = self._sidecar_name(part, f"{name}{TSV_SUFFIX}")
-            writers[part] = open_writer(
+            writers[part] = SampledTsvWriter.open(
                 stack, active_target.with_name(fname), list(columns)
             )
         return writers[part]

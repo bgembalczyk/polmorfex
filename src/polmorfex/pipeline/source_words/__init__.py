@@ -26,7 +26,6 @@ from polmorfex.pipeline.source_words.source_words import SourceWords
 from polmorfex.pipeline.source_words.table_writers import (
     TableWriters,
     deferred_summary,
-    open_writer,
 )
 
 __all__ = [
@@ -39,7 +38,6 @@ __all__ = [
     "deferred_summary",
     "export_source",
     "export_table",
-    "open_writer",
     "reshape_of",
     "table_rows",
 ]

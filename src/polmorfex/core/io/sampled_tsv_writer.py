@@ -1,6 +1,6 @@
 """The ``SampledTsvWriter`` class."""
 
-from typing import TYPE_CHECKING, override
+from typing import TYPE_CHECKING, Self, override
 
 from polmorfex.core.io.functions import thinning_hash
 from polmorfex.core.io.sampled_line_writer import SampledLineWriter
@@ -43,6 +43,20 @@ class SampledTsvWriter(SampledLineWriter):
         super().__init__(stack, paths, columns, sample_columns)
         self._write_full_line("\t".join(self.columns) + "\n")
         self.write_header()
+
+    @classmethod
+    def open(
+        cls,
+        stack: ExitStack,
+        target: Path,
+        columns: list[str],
+    ) -> Self:
+        """Open this writer for ``target`` and its sample."""
+        return cls(
+            stack,
+            (target, target.with_name(f"sample_{target.name}")),
+            columns,
+        )
 
     def _key_hash(self, cells: Sequence[str]) -> int:
         count = self.key_columns or len(cells)
