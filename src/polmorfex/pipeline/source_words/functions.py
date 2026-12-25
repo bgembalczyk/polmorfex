@@ -98,8 +98,26 @@ from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     ColumnLayout,
 )
+from polmorfex.pipeline.source_words.table_writers.companions import (
+    Companions,
+)
+from polmorfex.pipeline.source_words.table_writers.deferred_forms import (
+    DeferredForms,
+)
+from polmorfex.pipeline.source_words.table_writers.form_exceptions import (
+    FormExceptions,
+)
+from polmorfex.pipeline.source_words.table_writers.form_headers import (
+    FormHeaders,
+)
+from polmorfex.pipeline.source_words.table_writers.list_cleanup import (
+    ListCleanup,
+)
 from polmorfex.pipeline.source_words.table_writers.row_checks import (
     RowChecks,
+)
+from polmorfex.pipeline.source_words.table_writers.shared_cells import (
+    SharedCells,
 )
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
@@ -233,7 +251,7 @@ def _write_table_rows(
         for kept in writers.row_folder.fold(rows):
             writers.write_kept(stack, table, path, kept)
         if duplicates := writers.row_folder.duplicates:
-            writers.dropped_dup_rows[table] = duplicates
+            writers.list_cleanup.dropped_dup_rows[table] = duplicates
         return
     for key, row in rows:
         writers.write(stack, table, path, row, key)
@@ -297,8 +315,10 @@ def export_table(
     columns, json_list = _input_columns(reshaped, first)
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
-    unwrapped_objs = unwrapped_objects_for(source, unwrapped)
-    unwrapped_labelled = unwrapped_labelled_for(source, unwrapped)
+    unwrapped_objs, unwrapped_labelled = (
+        unwrapped_objects_for(source, unwrapped),
+        unwrapped_labelled_for(source, unwrapped),
+    )
     expanded_columns = expand_labelled_columns(
         expand_columns(columns, unwrapped_objs), unwrapped_labelled
     )
@@ -418,6 +438,13 @@ def export_table(
         checks,
         table_rows(raw, table, files, reshaped),
     )
+    shared = SharedCells(
+        files=table_files,
+        split_ids=split_ids,
+        shared_cells=shared_cells_for(
+            source, expand_column_names(active_columns, split_ids)
+        ),
+    )
     writers = TableWriters(
         files=table_files,
         checks=checks,
@@ -452,47 +479,28 @@ def export_table(
                 source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
             ),
         ),
+        list_cleanup=ListCleanup(
+            columns=columns,
+            layout=layout,
+            template_filters=template_filters,
+            dedup_groups=dedup_groups,
+        ),
         uniform_lists=uniform_lists,
         plwn_writer=plwn_writer,
-        dedup_groups=dedup_groups,
         # A row folder drops the duplicates itself, before folding.
         deduplicate_rows=(
             source in DEDUPLICATE_ROWS
             and derived_rows_for(source, columns) is None
         ),
-        shared_cells=shared_cells_for(
-            source, expand_column_names(active_columns, split_ids)
-        ),
         row_folder=_row_folder(raw, table, files, columns),
-        split_ids=split_ids,
+        shared=shared,
+        companions=Companions(files=table_files, layout=layout, shared=shared),
+        form_deferred=DeferredForms(files=table_files, layout=layout),
+        form_exceptions=FormExceptions(files=table_files, layout=layout),
+        headers=FormHeaders(
+            files=table_files, form_header_rule=form_header_rule
+        ),
         active={},
-        deferred_forms={},
-        deferred_forms_reasons={},
-        deferred_forms_rows={},
-        form_headers={},
-        form_headers_rows={},
-        form_headers_standard={},
-        forms_source_exc_writers={},
-        forms_source_matched={},
-        forms_si_exc_writers={},
-        forms_si_matched={},
-        forms_si_replaced={},
-        head_exc_writers={},
-        head_matched={},
-        dedup_removed={},
-        dedup_affected={},
-        tmpl_filtered_removed={},
-        tmpl_filtered_affected={},
-        etymology_nodes={},
-        etymology_nodes_rows={},
-        etymology_nodes_paths={},
-        etymology_nodes_varying={},
-        etymology_links={},
-        etymology_links_rows={},
-        deferred_links={},
-        alternatives={},
-        long_etymology={},
-        inflection_exceptions={},
         related_writers={},
         related_rows_count={},
         related_phrases_writers={},
@@ -508,18 +516,11 @@ def export_table(
         pl_ety_link_rows={},
         pl_deferred={},
         pl_deferred_reasons={},
-        seen_rows={},
-        dropped_dup_rows={},
-        companion_writers={},
-        dict_writers={},
         derived_exceptions={},
-        shared_writers={},
-        shared_ids={},
-        dict_ids={},
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)
-    writers.finalize_etymology_nodes()
+    writers.etymology_sidecars.finalize_etymology_nodes()
     return _collect_table_summaries(
         writers,
         reshaped.describe(first) if reshaped else {},
