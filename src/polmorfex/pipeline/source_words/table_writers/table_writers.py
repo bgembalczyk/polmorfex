@@ -48,7 +48,6 @@ from polmorfex.pipeline.form_cleanup import (
     FORMS_SENSE_INDEX_EXCEPTION_COLUMNS,
     FORMS_SOURCE_EXCEPTION_COLUMNS,
     ROW_KEY_COLUMNS,
-    CompanionTableSpec,
     DeferredFormRow,
     FormDeferralRule,
     derived_forms_sense_index_summary,
@@ -184,15 +183,9 @@ from polmorfex.pipeline.sample_words import (
 from polmorfex.pipeline.sense_coverage import decode_sense
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
-    SplitIdSpec,
     expand_column_names,
     expand_row_values,
     split_id_metadata,
-)
-from polmorfex.pipeline.shared_cells import (
-    SHARED_CELLS_KEY,
-    SharedCells,
-    fold_names,
 )
 from polmorfex.pipeline.singleton_lists import (
     COMPACT_BOOL_COLUMNS_KEY,
@@ -252,11 +245,17 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
+    from polmorfex.pipeline.source_words.table_writers.companions import (
+        Companions,
+    )
     from polmorfex.pipeline.source_words.table_writers.list_cleanup import (
         ListCleanup,
     )
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
         RowChecks,
+    )
+    from polmorfex.pipeline.source_words.table_writers.shared_cells import (
+        SharedCells,
     )
     from polmorfex.pipeline.source_words.table_writers.table_files import (
         TableFiles,
@@ -344,8 +343,8 @@ class TableWriters:
     plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None
     deduplicate_rows: bool
     row_folder: RowFolder | None
-    shared_cells: SharedCells | None
-    split_ids: dict[str, SplitIdSpec]
+    shared: SharedCells
+    companions: Companions
     active: dict[str, TableTsvWriter]
     deferred_forms: dict[str, TableTsvWriter]
     deferred_forms_reasons: dict[str, dict[str, int]]
@@ -394,10 +393,7 @@ class TableWriters:
     pl_ety_link_rows: dict[str, int]
     pl_deferred: dict[tuple[str, str], TableTsvWriter]
     pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
-    companion_writers: dict[tuple[str, str], TableTsvWriter]
     derived_exceptions: dict[str, TableTsvWriter]
-    shared_writers: dict[str, TableTsvWriter]
-    shared_ids: dict[tuple[str, ...], str]
     uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
         default_factory=dict
     )
@@ -426,7 +422,7 @@ class TableWriters:
             return self._plwn_columns()
         if self.layout.compacts():
             return list(COMPACT_COLUMNS)
-        return self._stored_names(part_cols)
+        return self.shared.stored_names(part_cols)
 
     def _open_active(self, stack: ExitStack, part: str, target: Path) -> None:
         """Open the active TSV of ``part`` once, with its header."""
@@ -523,7 +519,7 @@ class TableWriters:
                 key=word,
             )
             if self.plwn_writer is not None
-            else self._stored_values(
+            else self.shared.stored_values(
                 stack, (active_part, active_target), part_cols, processed
             )
         )
@@ -535,44 +531,6 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
-
-    def _stored_names(self, columns: list[str]) -> list[str]:
-        """Return the names of the written ``columns``."""
-        names = expand_column_names(columns, self.split_ids)
-        if self.shared_cells is None:
-            return names
-        return fold_names(names, self.shared_cells)
-
-    def _stored_values(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        columns: list[str],
-        row: dict[str, str],
-    ) -> tuple[str, ...]:
-        """Return the written cells, storing the shared ones once."""
-        values = expand_row_values(columns, row, self.split_ids)
-        spec = self.shared_cells
-        if spec is None:
-            return values
-        names = expand_column_names(columns, self.split_ids)
-        cells = dict(zip(names, values, strict=True))
-        shared = tuple(cells[name] for name in spec.columns)
-        number = self.shared_ids.get(shared)
-        if number is None:
-            number = self.shared_ids[shared] = str(len(self.shared_ids) + 1)
-            writer = self.files.sidecar_writer(
-                stack,
-                self.shared_writers,
-                location,
-                (spec.table_name, (spec.key_column, *spec.columns)),
-            )
-            word = cells[spec.word_column]
-            self.files.write_row(
-                writer, (number, *shared), (in_sample([word]), word)
-            )
-        cells[spec.key_column] = number
-        return tuple(cells[name] for name in fold_names(names, spec))
 
     def write_kept(
         self, stack: ExitStack, part: str, target: Path, kept: KeptRow
@@ -738,7 +696,7 @@ class TableWriters:
             (record_row, processed.get("etymology_links", "")),
             sampling,
         )
-        self._write_companions(
+        self.companions.write_companions(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -862,82 +820,6 @@ class TableWriters:
     def _alternatives_key(part: str) -> str:
         """Return the row-key column of an alternatives table."""
         return "record_row" if part == PARADIGM_PART else "inflected_row"
-
-    def _companion_writer(
-        self,
-        stack: ExitStack,
-        wkey: tuple[str, str],
-        active_target: Path,
-        spec: CompanionTableSpec,
-        comp_cols: list[str],
-    ) -> TableTsvWriter:
-        """Return the companion writer, opening the table once."""
-        if wkey not in self.companion_writers:
-            target = active_target.with_name(f"{spec.table_name}{TSV_SUFFIX}")
-            self.companion_writers[wkey] = TableTsvWriter.open(
-                stack,
-                target,
-                expand_column_names(comp_cols, self.split_ids),
-            )
-        return self.companion_writers[wkey]
-
-    def _companion_row_key(
-        self,
-        record_row: int,
-        processed: dict[str, str],
-        spec: CompanionTableSpec,
-    ) -> str:
-        """Return the companion key: row number or source cell."""
-        return (
-            str(record_row)
-            if spec.key_column in ROW_KEY_COLUMNS
-            else processed.get(spec.key_column, "")
-        )
-
-    def _write_companions(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write split companion columns linked by row or key."""
-        part, active_target = location
-        record_row, processed = record
-        for spec, val_cols in self.layout.companions_for(part):
-            empty_vals = {"", spec.default_value}
-            if not any(
-                processed.get(col, "") not in empty_vals for col in val_cols
-            ):
-                continue
-            wkey = (part, spec.table_name)
-            if spec.long_format_column:
-                val_col = val_cols[0]
-                raw_items = processed.get(val_col, "")
-                items = json.loads(raw_items) if raw_items else []
-                if not items:
-                    continue
-                comp_cols = [spec.key_column, spec.long_format_column]
-                writer = self._companion_writer(
-                    stack, wkey, active_target, spec, comp_cols
-                )
-                row_key = self._companion_row_key(record_row, processed, spec)
-                for item in items:
-                    pair = (row_key, json_text(item))
-                    self.files.write_row(writer, pair, sampling)
-                continue
-            comp_cols = [spec.key_column, *spec.context_columns, *val_cols]
-            writer = self._companion_writer(
-                stack, wkey, active_target, spec, comp_cols
-            )
-            row_key = self._companion_row_key(record_row, processed, spec)
-            comp_row = {
-                spec.key_column: row_key,
-                **{c: processed.get(c, "") for c in spec.context_columns},
-                **{c: processed.get(c, "") for c in val_cols},
-            }
-            values = expand_row_values(comp_cols, comp_row, self.split_ids)
-            self.files.write_row(writer, values, sampling)
 
     def _write_etymology_nodes(
         self,
@@ -1554,7 +1436,9 @@ class TableWriters:
                 f"{rule.exceptions_table}{TSV_SUFFIX}"
             )
             self.head_exc_writers[part] = TableTsvWriter.open(
-                stack, target, expand_column_names(exc_cols, self.split_ids)
+                stack,
+                target,
+                expand_column_names(exc_cols, self.shared.split_ids),
             )
         writer = self.head_exc_writers[part]
         row_key = (
@@ -1566,7 +1450,7 @@ class TableWriters:
             rule.key_column: row_key,
             "head_templates.args.2": exc_cell,
         }
-        values = expand_row_values(exc_cols, exc_row, self.split_ids)
+        values = expand_row_values(exc_cols, exc_row, self.shared.split_ids)
         self.files.write_row(writer, values, sampling)
 
     def _deferred_forms_writer(
@@ -1920,11 +1804,13 @@ class TableWriters:
         summary = self.active[part].summary(self.files.root)
         if self.plwn_writer is not None:
             return self._plwn_summary(summary, part, part_cols_set)
-        summary["columns"] = self._stored_names(part_cols)
+        summary["columns"] = self.shared.stored_names(part_cols)
         summary["json_columns"] = expand_column_names(
-            active_json, self.split_ids
+            active_json, self.shared.split_ids
         )
-        if part_split_ids := split_id_metadata(part_cols, self.split_ids):
+        if part_split_ids := split_id_metadata(
+            part_cols, self.shared.split_ids
+        ):
             summary[SPLIT_ID_COLUMNS_KEY] = part_split_ids
         if part_unwrapped:
             summary[UNWRAPPED_LISTS_KEY] = part_unwrapped
@@ -1945,7 +1831,7 @@ class TableWriters:
                 name: list(labels)
                 for name, labels in active_unwrapped_labelled.items()
             }
-        self._apply_shared_metadata(summary, part)
+        self.shared.apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
         if self.layout.compacts():
@@ -1953,22 +1839,6 @@ class TableWriters:
             summary["columns"] = list(COMPACT_COLUMNS)
             summary["json_columns"] = []
         return self._finish_active_summary(summary, part, part_cols_set)
-
-    def _apply_shared_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach the table of the shared cells."""
-        spec = self.shared_cells
-        if spec is None or part not in self.shared_writers:
-            return
-        entry = self.shared_writers[part].summary(self.files.root)
-        entry["columns"] = [spec.key_column, *spec.columns]
-        entry["json_columns"] = [
-            name for name in spec.columns if name in summary["json_columns"]
-        ]
-        entry["key_column"] = spec.key_column
-        entry["value_columns"] = list(spec.columns)
-        summary[SHARED_CELLS_KEY] = entry
 
     def _apply_derived_row_metadata(
         self, summary: dict[str, Any], part: str
@@ -2187,11 +2057,13 @@ class TableWriters:
             entry: dict[str, Any] = exc_writer.summary(self.files.root)
             exc_cols = [rule.key_column, "head_templates.args.2"]
             exc_json = [c for c in exc_cols if c not in ROW_KEY_COLUMNS]
-            entry["columns"] = expand_column_names(exc_cols, self.split_ids)
-            entry["json_columns"] = expand_column_names(
-                exc_json, self.split_ids
+            entry["columns"] = expand_column_names(
+                exc_cols, self.shared.split_ids
             )
-            exc_split = split_id_metadata(exc_cols, self.split_ids)
+            entry["json_columns"] = expand_column_names(
+                exc_json, self.shared.split_ids
+            )
+            exc_split = split_id_metadata(exc_cols, self.shared.split_ids)
             if exc_split:
                 entry[SPLIT_ID_COLUMNS_KEY] = exc_split
             exc_entry = entry
@@ -2356,13 +2228,13 @@ class TableWriters:
         part_companions = {
             spec.table_name: TableTsvWriter.companion_summary(
                 self.files.root,
-                self.companion_writers.get((part, spec.table_name)),
+                self.companions.companion_writers.get((part, spec.table_name)),
                 spec,
                 val_cols,
-                self.split_ids,
+                self.shared.split_ids,
             )
             for spec, val_cols in self.layout.companions_for(part)
-            if (part, spec.table_name) in self.companion_writers
+            if (part, spec.table_name) in self.companions.companion_writers
             or spec.always_record
         }
         if part_companions:

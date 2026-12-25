@@ -95,11 +95,17 @@ from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     ColumnLayout,
 )
+from polmorfex.pipeline.source_words.table_writers.companions import (
+    Companions,
+)
 from polmorfex.pipeline.source_words.table_writers.list_cleanup import (
     ListCleanup,
 )
 from polmorfex.pipeline.source_words.table_writers.row_checks import (
     RowChecks,
+)
+from polmorfex.pipeline.source_words.table_writers.shared_cells import (
+    SharedCells,
 )
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
@@ -281,8 +287,10 @@ def export_table(
         )
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
-    unwrapped_objs = unwrapped_objects_for(source, unwrapped)
-    unwrapped_labelled = unwrapped_labelled_for(source, unwrapped)
+    unwrapped_objs, unwrapped_labelled = (
+        unwrapped_objects_for(source, unwrapped),
+        unwrapped_labelled_for(source, unwrapped),
+    )
     expanded_columns = expand_labelled_columns(
         expand_columns(columns, unwrapped_objs), unwrapped_labelled
     )
@@ -374,6 +382,13 @@ def export_table(
     table_files = TableFiles(
         root=root, source=source, public=public, layout=layout
     )
+    shared = SharedCells(
+        files=table_files,
+        split_ids=split_ids,
+        shared_cells=shared_cells_for(
+            source, expand_column_names(active_columns, split_ids)
+        ),
+    )
     writers = TableWriters(
         files=table_files,
         checks=RowChecks(
@@ -442,11 +457,9 @@ def export_table(
         uniform_lists=uniform_lists,
         plwn_writer=plwn_writer,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
-        shared_cells=shared_cells_for(
-            source, expand_column_names(active_columns, split_ids)
-        ),
         row_folder=_row_folder(raw, table, files, columns),
-        split_ids=split_ids,
+        shared=shared,
+        companions=Companions(files=table_files, layout=layout, shared=shared),
         active={},
         deferred_forms={},
         deferred_forms_reasons={},
@@ -495,10 +508,7 @@ def export_table(
         pl_ety_link_rows={},
         pl_deferred={},
         pl_deferred_reasons={},
-        companion_writers={},
         derived_exceptions={},
-        shared_writers={},
-        shared_ids={},
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)
