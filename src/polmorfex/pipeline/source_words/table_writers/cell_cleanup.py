@@ -1,8 +1,8 @@
 """Cell cleanup of scalar, JSON, and PL cells in rows."""
 
 import json
-from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.io import (
     escape,
@@ -13,15 +13,28 @@ from polmorfex.pipeline.conditional_defaults import (
 )
 from polmorfex.pipeline.pl_compaction import compact_pl_cells
 from polmorfex.pipeline.singleton_lists import (
+    COMPACT_SENSE_INDEX_KEY,
     EMPTY_LIST_COLUMNS,
+    EMPTY_LIST_COLUMNS_KEY,
     EMPTY_NULL_COLUMNS,
+    EMPTY_NULL_COLUMNS_KEY,
     CompactSenseIndexSpec,
+)
+from polmorfex.pipeline.text_cleanup import (
+    TextCleanupStats,
+    clean_text_row,
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from polmorfex.pipeline.source_words.table_writers.column_layout import (
+        ColumnLayout,
+    )
     from polmorfex.pipeline.source_words.table_writers.table_files import (
         TableFiles,
     )
+    from polmorfex.pipeline.text_cleanup import TextCleanupSpec
 
 
 @dataclass(slots=True)
@@ -34,6 +47,12 @@ class CellCleanup:
     conditional_defaults: tuple[ConditionalDefault, ...]
     compact_sense_index: CompactSenseIndexSpec | None
     clean_pl_forms: bool
+    layout: ColumnLayout
+    json_columns: list[str]
+    text_cleanup: TextCleanupSpec | None
+    text_cleanup_stats: dict[str, TextCleanupStats] = field(
+        default_factory=dict
+    )
 
     def compact_scalars(
         self, row: dict[str, str], part_cols: set[str]
@@ -89,3 +108,73 @@ class CellCleanup:
         ):
             col = self.compact_sense_index.column
             row[col] = self.compact_sense_index.compact_cell(row.get(col, ""))
+
+    def count_placeholders(
+        self, active_part: str, row: Mapping[str, str], part_cols: list[str]
+    ) -> None:
+        """Count exact placeholder cells replaced in ``active_part``."""
+        spec = self.text_cleanup
+        if spec is None or not spec.placeholder:
+            return
+        ph_cols = set(spec.placeholder_columns) & set(part_cols)
+        ph_count = sum(
+            1 for col in ph_cols if row.get(col) == spec.placeholder
+        )
+        if ph_count:
+            self.text_cleanup_stats.setdefault(
+                active_part, TextCleanupStats()
+            ).placeholders_cleared += ph_count
+
+    def apply_text_cleanup(
+        self, active_part: str, row: dict[str, str], part_cols: set[str]
+    ) -> dict[str, str]:
+        """Run configured text cleanup and accumulate stats."""
+        if self.text_cleanup is None:
+            return row
+        comp_cols = {
+            col
+            for _, cols in self.layout.companions_for(active_part)
+            for col in cols
+        }
+        updated, text_stats = clean_text_row(
+            row,
+            self.text_cleanup,
+            part_cols | comp_cols,
+            json_cols=set(self.json_columns),
+        )
+        self.text_cleanup_stats.setdefault(
+            active_part, TextCleanupStats()
+        ).merge(text_stats)
+        return updated
+
+    def apply_empty_and_compact_metadata(
+        self, summary: dict[str, Any], part: str, part_cols_set: set[str]
+    ) -> None:
+        """Attach empty-cell, text-cleanup, and sense_index metadata."""
+        part_empty_null = [
+            c
+            for c in EMPTY_NULL_COLUMNS.get(self.files.source, ())
+            if c in part_cols_set
+        ]
+        if part_empty_null:
+            summary[EMPTY_NULL_COLUMNS_KEY] = part_empty_null
+        part_empty_list = [
+            c
+            for c in EMPTY_LIST_COLUMNS.get(self.files.source, ())
+            if c in part_cols_set
+        ]
+        if part_empty_list:
+            summary[EMPTY_LIST_COLUMNS_KEY] = part_empty_list
+        if self.text_cleanup is not None:
+            self.text_cleanup_stats.get(
+                part, TextCleanupStats()
+            ).apply_summary(summary, self.text_cleanup, part_cols_set)
+        if (
+            self.compact_sense_index
+            and self.compact_sense_index.column in part_cols_set
+        ):
+            summary[COMPACT_SENSE_INDEX_KEY] = {
+                "column": self.compact_sense_index.column,
+                "default": self.compact_sense_index.default,
+                "suffix": self.compact_sense_index.suffix,
+            }

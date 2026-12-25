@@ -403,6 +403,9 @@ def export_table(
         layout=layout,
         json_columns=json_list,
         cells=CellCleanup(
+            layout=layout,
+            json_columns=json_list,
+            text_cleanup=TEXT_CLEANUP_SPECS.get(source),
             files=table_files,
             compact_bools=tuple(
                 c
@@ -488,7 +491,6 @@ def export_table(
         pl_ety_link_rows={},
         pl_deferred={},
         pl_deferred_reasons={},
-        text_cleanup_stats={},
         seen_rows={},
         dropped_dup_rows={},
         companion_writers={},

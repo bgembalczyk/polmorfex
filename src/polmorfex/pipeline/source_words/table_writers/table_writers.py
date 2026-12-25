@@ -204,17 +204,12 @@ from polmorfex.pipeline.shared_cells import (
 )
 from polmorfex.pipeline.singleton_lists import (
     COMPACT_BOOL_COLUMNS_KEY,
-    COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
     DEDUPLICATED_ROWS_KEY,
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
     DERIVED_PREFIX_COLUMNS_KEY,
     DERIVED_TEMPLATE_COLUMNS_KEY,
-    EMPTY_LIST_COLUMNS,
-    EMPTY_LIST_COLUMNS_KEY,
-    EMPTY_NULL_COLUMNS,
-    EMPTY_NULL_COLUMNS_KEY,
     FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
@@ -240,10 +235,6 @@ from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
 )
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
-)
-from polmorfex.pipeline.text_cleanup import (
-    TextCleanupStats,
-    clean_text_row,
 )
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
@@ -409,7 +400,6 @@ class TableWriters:
     pl_ety_link_rows: dict[str, int]
     pl_deferred: dict[tuple[str, str], TableTsvWriter]
     pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
-    text_cleanup_stats: dict[str, TextCleanupStats]
     seen_rows: dict[str, set[bytes]]
     dropped_dup_rows: dict[str, int]
     companion_writers: dict[tuple[str, str], TableTsvWriter]
@@ -508,7 +498,7 @@ class TableWriters:
                 self._header(part_cols),
             )
         writer = self.active[active_part]
-        self._count_placeholders(active_part, row, part_cols)
+        self.cells.count_placeholders(active_part, row, part_cols)
         processed = self._transform_active_row(
             stack,
             (part, active_part, active_target),
@@ -744,7 +734,7 @@ class TableWriters:
         )
         self.cells.clear_null_cells(processed, part_cols_set)
         self.cells.compact_scalars(processed, part_cols_set)
-        processed = self._apply_text_cleanup(
+        processed = self.cells.apply_text_cleanup(
             active_part, processed, part_cols_set
         )
         processed = self._clean_uw(
@@ -893,44 +883,6 @@ class TableWriters:
     def _alternatives_key(part: str) -> str:
         """Return the row-key column of an alternatives table."""
         return "record_row" if part == PARADIGM_PART else "inflected_row"
-
-    def _count_placeholders(
-        self, active_part: str, row: Mapping[str, str], part_cols: list[str]
-    ) -> None:
-        """Count exact placeholder cells replaced in ``active_part``."""
-        spec = self.checks.text_cleanup
-        if spec is None or not spec.placeholder:
-            return
-        ph_cols = set(spec.placeholder_columns) & set(part_cols)
-        ph_count = sum(
-            1 for col in ph_cols if row.get(col) == spec.placeholder
-        )
-        if ph_count:
-            self.text_cleanup_stats.setdefault(
-                active_part, TextCleanupStats()
-            ).placeholders_cleared += ph_count
-
-    def _apply_text_cleanup(
-        self, active_part: str, row: dict[str, str], part_cols: set[str]
-    ) -> dict[str, str]:
-        """Run configured text cleanup and accumulate stats."""
-        if self.checks.text_cleanup is None:
-            return row
-        comp_cols = {
-            col
-            for _, cols in self.layout.companions_for(active_part)
-            for col in cols
-        }
-        updated, text_stats = clean_text_row(
-            row,
-            self.checks.text_cleanup,
-            part_cols | comp_cols,
-            json_cols=set(self.json_columns),
-        )
-        self.text_cleanup_stats.setdefault(
-            active_part, TextCleanupStats()
-        ).merge(text_stats)
-        return updated
 
     def _clean_etymology_active(
         self, part: str, row: dict[str, str]
@@ -2505,38 +2457,6 @@ class TableWriters:
             summary[FILTERED_VALUE_PATTERNS_KEY] = part_patterns
         self._apply_collection_metadata(summary, part, part_cols_set)
 
-    def _apply_empty_and_compact_metadata(
-        self, summary: dict[str, Any], part: str, part_cols_set: set[str]
-    ) -> None:
-        """Attach empty-cell, text-cleanup, and sense_index metadata."""
-        part_empty_null = [
-            c
-            for c in EMPTY_NULL_COLUMNS.get(self.files.source, ())
-            if c in part_cols_set
-        ]
-        if part_empty_null:
-            summary[EMPTY_NULL_COLUMNS_KEY] = part_empty_null
-        part_empty_list = [
-            c
-            for c in EMPTY_LIST_COLUMNS.get(self.files.source, ())
-            if c in part_cols_set
-        ]
-        if part_empty_list:
-            summary[EMPTY_LIST_COLUMNS_KEY] = part_empty_list
-        if self.checks.text_cleanup is not None:
-            self.text_cleanup_stats.get(
-                part, TextCleanupStats()
-            ).apply_summary(summary, self.checks.text_cleanup, part_cols_set)
-        if (
-            self.cells.compact_sense_index
-            and self.cells.compact_sense_index.column in part_cols_set
-        ):
-            summary[COMPACT_SENSE_INDEX_KEY] = {
-                "column": self.cells.compact_sense_index.column,
-                "default": self.cells.compact_sense_index.default,
-                "suffix": self.cells.compact_sense_index.suffix,
-            }
-
     def _apply_collection_metadata(
         self,
         summary: dict[str, Any],
@@ -2547,7 +2467,9 @@ class TableWriters:
         part_uniform = [c for c in self.uniform_lists if c in part_cols_set]
         if part_uniform:
             summary[UNIFORM_LISTS_KEY] = part_uniform
-        self._apply_empty_and_compact_metadata(summary, part, part_cols_set)
+        self.cells.apply_empty_and_compact_metadata(
+            summary, part, part_cols_set
+        )
         part_tmpl_filt = {
             rule.group: {
                 "excluded_names": sorted(rule.excluded_names),
