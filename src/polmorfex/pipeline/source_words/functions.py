@@ -89,6 +89,9 @@ from polmorfex.pipeline.singleton_lists import (
 )
 from polmorfex.pipeline.source_words.registry import reshape_of
 from polmorfex.pipeline.source_words.table_writers import TableWriters
+from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
+    CellCleanup,
+)
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     ColumnLayout,
 )
@@ -399,26 +402,32 @@ def export_table(
         columns=columns,
         layout=layout,
         json_columns=json_list,
-        compact_bools=tuple(
-            c
-            for c in COMPACT_BOOL_COLUMNS.get(source, ())
-            if c in kept_columns
-        ),
-        unquoted_json=tuple(
-            c
-            for c in UNQUOTED_JSON_COLUMNS.get(source, ())
-            if c in kept_columns
+        cells=CellCleanup(
+            files=table_files,
+            compact_bools=tuple(
+                c
+                for c in COMPACT_BOOL_COLUMNS.get(source, ())
+                if c in kept_columns
+            ),
+            unquoted_json=tuple(
+                c
+                for c in UNQUOTED_JSON_COLUMNS.get(source, ())
+                if c in kept_columns
+            ),
+            conditional_defaults=conditional_defaults_for(
+                source, active_columns
+            ),
+            compact_sense_index=(
+                compact_index
+                if compact_index is not None
+                and compact_index.column in active_columns
+                else None
+            ),
+            clean_pl_forms=(
+                source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
+            ),
         ),
         uniform_lists=uniform_lists,
-        compact_sense_index=(
-            compact_index
-            if compact_index is not None
-            and compact_index.column in active_columns
-            else None
-        ),
-        clean_pl_forms=(
-            source in PL_CLEANUP_SOURCES and "forms.form" in active_columns
-        ),
         plwn_writer=plwn_writer,
         dedup_groups=dedup_groups,
         deduplicate_rows=source in DEDUPLICATE_ROWS,
@@ -426,7 +435,6 @@ def export_table(
             source, expand_column_names(active_columns, split_ids)
         ),
         row_folder=_row_folder(raw, table, files, columns),
-        conditional_defaults=conditional_defaults_for(source, active_columns),
         split_ids=split_ids,
         active={},
         deferred_forms={},

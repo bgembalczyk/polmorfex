@@ -7,14 +7,11 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
-    escape,
     json_text,
 )
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
-    ConditionalDefault,
-    encode_defaults,
 )
 from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
 from polmorfex.pipeline.derived_rows import (
@@ -154,7 +151,6 @@ from polmorfex.pipeline.pl_cleanup import (
     split_malformed_gloss,
     split_pl_links,
 )
-from polmorfex.pipeline.pl_compaction import compact_pl_cells
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRY_COLUMNS,
     PLWN_SYNSET_COLUMNS,
@@ -231,7 +227,6 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_LIST_DEPTHS_KEY,
     UNWRAPPED_LISTS_KEY,
     UNWRAPPED_OBJECTS_KEY,
-    CompactSenseIndexSpec,
     collapse_uniform_row,
     drop_columns,
     expand_columns,
@@ -265,6 +260,9 @@ if TYPE_CHECKING:
         CcplTokenContext,
     )
     from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
+        CellCleanup,
+    )
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
@@ -349,17 +347,13 @@ class TableWriters:
     files: TableFiles
     layout: ColumnLayout
     checks: RowChecks
+    cells: CellCleanup
     columns: list[str]
     json_columns: list[str]
-    compact_bools: tuple[str, ...]
-    unquoted_json: tuple[str, ...]
     uniform_lists: tuple[str, ...]
-    compact_sense_index: CompactSenseIndexSpec | None
-    clean_pl_forms: bool
     plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None
     dedup_groups: dict[str, tuple[str, ...]]
     deduplicate_rows: bool
-    conditional_defaults: tuple[ConditionalDefault, ...]
     row_folder: RowFolder | None
     shared_cells: SharedCells | None
     split_ids: dict[str, SplitIdSpec]
@@ -734,8 +728,8 @@ class TableWriters:
             sampling,
         )
         # Last user of the full list of forms: it may shorten it.
-        self._compact_pl_cells(processed)
-        self._compact_sense_index_cell(processed, part_cols_set)
+        self.cells.compact_pl_cells(processed)
+        self.cells.compact_sense_index_cell(processed, part_cols_set)
         self._extract_derived_heads(
             stack,
             (active_part, active_target),
@@ -748,8 +742,8 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
-        self._clear_null_cells(processed, part_cols_set)
-        self._compact_scalars(processed, part_cols_set)
+        self.cells.clear_null_cells(processed, part_cols_set)
+        self.cells.compact_scalars(processed, part_cols_set)
         processed = self._apply_text_cleanup(
             active_part, processed, part_cols_set
         )
@@ -937,45 +931,6 @@ class TableWriters:
             active_part, TextCleanupStats()
         ).merge(text_stats)
         return updated
-
-    def _compact_scalars(
-        self, row: dict[str, str], part_cols: set[str]
-    ) -> None:
-        """Compact boolean flags, JSON strings, and default values."""
-        encode_defaults(self.conditional_defaults, row)
-        for col in self.compact_bools:
-            if col not in part_cols:
-                continue
-            val = row.get(col, "")
-            if val == "false":
-                row[col] = ""
-            elif val == "true":
-                row[col] = "1"
-            elif val:
-                msg = f"Expected boolean JSON cell in {col!r}, got {val!r}"
-                raise ValueError(msg)
-        for col in self.unquoted_json:
-            if col not in part_cols:
-                continue
-            val = row.get(col, "")
-            if not val:
-                continue
-            parsed = json.loads(val)
-            if not isinstance(parsed, str):
-                msg = f"Expected string JSON cell in {col!r}, got {parsed!r}"
-                raise TypeError(msg)
-            row[col] = escape(parsed)
-
-    def _clear_null_cells(
-        self, row: dict[str, str], part_cols: set[str]
-    ) -> None:
-        """Replace JSON ``"null"``/``"[]"`` with ``""`` per config."""
-        for col in EMPTY_NULL_COLUMNS.get(self.files.source, ()):
-            if col in part_cols and row.get(col) == "null":
-                row[col] = ""
-        for col in EMPTY_LIST_COLUMNS.get(self.files.source, ()):
-            if col in part_cols and row.get(col) == "[]":
-                row[col] = ""
 
     def _clean_etymology_active(
         self, part: str, row: dict[str, str]
@@ -1603,7 +1558,7 @@ class TableWriters:
         self, part: str, row: dict[str, str]
     ) -> dict[str, str]:
         """Clean citation tags and split unambiguous form variants."""
-        if not self.clean_pl_forms:
+        if not self.cells.clean_pl_forms:
             return row
         updated, stats = clean_pl_forms_row(row)
         self.pl_form_stats.setdefault(part, PlFormCleanupStats()).merge(stats)
@@ -1618,7 +1573,7 @@ class TableWriters:
     ) -> dict[str, str]:
         """Move broken Kaikki PL forms, glosses and links aside."""
         record_row, row = record
-        if not self.clean_pl_forms:
+        if not self.cells.clean_pl_forms:
             return row
         row, forms = split_malformed_forms(row)
         row, glosses = split_malformed_gloss(row)
@@ -1743,22 +1698,6 @@ class TableWriters:
             for link in link_rows:
                 lvals = (str(record_row), *link)
                 self.files.write_row(lwriter, lvals, sampling)
-
-    def _compact_pl_cells(self, row: dict[str, str]) -> None:
-        """Shorten the Kaikki PL cells that can be rebuilt."""
-        if self.clean_pl_forms:
-            compact_pl_cells(row)
-
-    def _compact_sense_index_cell(
-        self, row: dict[str, str], part_cols: set[str]
-    ) -> None:
-        """Compact ``senses.sense_index`` when configured."""
-        if (
-            self.compact_sense_index
-            and self.compact_sense_index.column in part_cols
-        ):
-            col = self.compact_sense_index.column
-            row[col] = self.compact_sense_index.compact_cell(row.get(col, ""))
 
     def _extract_forms_sense_index(
         self,
@@ -2124,9 +2063,9 @@ class TableWriters:
             else ()
         )
         part_compact_si = (
-            (self.compact_sense_index.column,)
-            if self.compact_sense_index
-            and self.compact_sense_index.column in part_cols_set
+            (self.cells.compact_sense_index.column,)
+            if self.cells.compact_sense_index
+            and self.cells.compact_sense_index.column in part_cols_set
             else ()
         )
         part_extracted_links = (
@@ -2145,8 +2084,8 @@ class TableWriters:
                 *part_consts,
                 *self.checks.mapped,
                 *self.checks.derived_prefixes,
-                *self.compact_bools,
-                *self.unquoted_json,
+                *self.cells.compact_bools,
+                *self.cells.unquoted_json,
                 *self.checks.shape_constants,
                 *companion_cols,
                 *part_derived_head,
@@ -2529,11 +2468,13 @@ class TableWriters:
                 for target, spec in self.checks.derived_templates.items()
             }
         part_compact_bools = [
-            c for c in self.compact_bools if c in part_cols_set
+            c for c in self.cells.compact_bools if c in part_cols_set
         ]
         if part_compact_bools:
             summary[COMPACT_BOOL_COLUMNS_KEY] = part_compact_bools
-        part_unquoted = [c for c in self.unquoted_json if c in part_cols_set]
+        part_unquoted = [
+            c for c in self.cells.unquoted_json if c in part_cols_set
+        ]
         if part_unquoted:
             summary[UNQUOTED_JSON_COLUMNS_KEY] = part_unquoted
         if self.checks.shape_constants:
@@ -2587,13 +2528,13 @@ class TableWriters:
                 part, TextCleanupStats()
             ).apply_summary(summary, self.checks.text_cleanup, part_cols_set)
         if (
-            self.compact_sense_index
-            and self.compact_sense_index.column in part_cols_set
+            self.cells.compact_sense_index
+            and self.cells.compact_sense_index.column in part_cols_set
         ):
             summary[COMPACT_SENSE_INDEX_KEY] = {
-                "column": self.compact_sense_index.column,
-                "default": self.compact_sense_index.default,
-                "suffix": self.compact_sense_index.suffix,
+                "column": self.cells.compact_sense_index.column,
+                "default": self.cells.compact_sense_index.default,
+                "suffix": self.cells.compact_sense_index.suffix,
             }
 
     def _apply_collection_metadata(
@@ -2634,10 +2575,10 @@ class TableWriters:
         }
         if part_dedup:
             summary[DEDUPLICATED_LISTS_KEY] = part_dedup
-        if self.conditional_defaults:
+        if self.cells.conditional_defaults:
             summary[CONDITIONAL_DEFAULTS_KEY] = {
                 rule.column: rule.metadata()
-                for rule in self.conditional_defaults
+                for rule in self.cells.conditional_defaults
             }
         part_dicts = {
             spec.column: self.dict_writers[
