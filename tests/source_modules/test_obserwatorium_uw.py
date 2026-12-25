@@ -7,7 +7,6 @@ import pytest
 
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
-    join_cells,
     lifted_columns,
     original_columns,
 )
@@ -152,11 +151,11 @@ def test_observatory_fields_get_columns_by_label() -> None:
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
     assert names == ["fields", "headword", "senses", "tags", "dataset"]
-    back = json.loads(join_cells(row, names, summary)["fields"])
+    back = json.loads(row.join_cells(names, summary)["fields"])
     # The order of the labels is the one of the columns.
     assert back == [{"label": "Wymowa", "html": "<p>t</p>"}]
     empty = lift.split_cells(uw_cells(""))
-    assert join_cells(empty, names, summary)["fields"] == ""
+    assert empty.join_cells(names, summary)["fields"] == ""
 
 
 def test_observatory_fields_that_cannot_come_back_are_refused() -> None:

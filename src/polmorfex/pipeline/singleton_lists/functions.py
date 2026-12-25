@@ -22,7 +22,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part
-from polmorfex.pipeline.lifted_tables.join import join_object
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.lifted_tables.spread import spread_object
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
@@ -833,7 +833,7 @@ def join_unwrapped_objects(
     cells: Mapping[str, str],
     objects: Mapping[str, Sequence[str]],
     list_columns: Mapping[str, Sequence[str]] | None = None,
-) -> dict[str, str]:
+) -> Row:
     """Rebuild unwrapped single-object columns from their key columns.
 
     When all key columns are empty, an empty object ``"{}"`` is told
@@ -841,11 +841,11 @@ def join_unwrapped_objects(
     same lifted list in ``list_columns``.
     """
     if not objects:
-        return dict(cells)
-    updated = dict(cells)
+        return Row(cells)
+    updated = Row(cells)
     lists = list_columns or {}
     for name, keys in objects.items():
-        text = join_object(updated, name, keys)
+        text = updated.join_object(name, keys)
         if text == "{}":
             parent, sep, child = name.rpartition(SEPARATOR)
             siblings = lists.get(parent) if sep else None

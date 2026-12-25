@@ -7,7 +7,6 @@ import pytest
 
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
-    join_cells,
     lifted_columns,
     original_columns,
 )
@@ -50,14 +49,14 @@ def test_unisegments_annotation_keys_become_columns_and_come_back() -> None:
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
     assert names == ["form", "annotation_json", "dataset"]
-    back = join_cells(row, names, summary)
+    back = row.join_cells(names, summary)
     # The dropped PPM and annot_name do not come back.
     assert json.loads(back["annotation_json"].replace('\\"', '"')) == {
         "UD_feats": "Case=Nom|Number=Sing",
         "segmentation": [{"span": [0, 1]}],
     }
     empty = lift.split_cells(cells | {"annotation_json": "{}"})
-    assert join_cells(empty, names, summary)["annotation_json"] == "{}"
+    assert empty.join_cells(names, summary)["annotation_json"] == "{}"
     with pytest.raises(ValueError, match="outside the columns"):
         lift.split_cells(cells | {"annotation_json": "not json"})
 
@@ -73,7 +72,7 @@ def test_unisegments_features_of_several_tokens_come_back() -> None:
         "Aspect=Imp||||Clitic=Yes|Number=Sing",
     ):
         row = lift.split_cells(unisegments_cells(feats))
-        back = join_cells(row, names, summary)["annotation_json"]
+        back = row.join_cells(names, summary)["annotation_json"]
         assert json.loads(back.replace('\\"', '"'))["UD_feats"] == feats
     row = lift.split_cells(unisegments_cells("Aspect=Imp||Number=Plur"))
     assert row["annotation_json.UD_feats.Aspect"] == '["Imp",null]'

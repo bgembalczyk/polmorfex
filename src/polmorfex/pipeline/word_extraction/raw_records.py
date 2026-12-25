@@ -47,7 +47,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     KaikkiEnFormRestorer,
 )
 from polmorfex.pipeline.lifted_tables import (
-    join_cells,
     lifted_columns,
     original_columns,
 )
@@ -216,7 +215,7 @@ def _restore_cells(
     dictionaries: dict[str, LoadedDictionary],
     restorers: tuple[KaikkiEnFormRestorer, HeadTemplateRestorer],
     row_num: int,
-) -> dict[str, str]:
+) -> Row:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
     kaikki_forms, head_restorer = restorers
     cells = _restore_scalar_cells(cells, summary, dictionaries)
@@ -248,7 +247,7 @@ def _restore_cells(
     if summary.get(UNIFORM_LISTS_KEY):
         msg = "Collapsed uniform lists cannot be restored"
         raise ValueError(msg)
-    return cells
+    return Row(cells)
 
 
 _RESTORE_CELL_KEYS = (
@@ -305,7 +304,7 @@ def _merge_side_tables(
 
 def _stored_cells(
     header: list[str], values: tuple[str, ...], summary: dict[str, Any]
-) -> dict[str, str]:
+) -> Row:
     """Return one row, with compacted and mapped columns rebuilt."""
     cells = dict(zip(header, values, strict=True))
     if compacted := summary.get(COMPACT_FEATURES_KEY):
@@ -313,7 +312,7 @@ def _stored_cells(
     mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
         cells = expand_mapped_cells(cells, mapped_cols)
-    return cells
+    return Row(cells)
 
 
 def read_tsv_records(
@@ -395,7 +394,7 @@ def read_tsv_records(
         out_cells = (
             Row(cells)
             if plwn_synsets.active or plwn_entries.active or not need_join
-            else join_cells(cells, names, summary)
+            else cells.join_cells(names, summary)
         )
         yield Record(
             file,

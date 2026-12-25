@@ -8,7 +8,6 @@ import pytest
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
     Lift,
-    join_cells,
     lifted_columns,
     original_columns,
 )
@@ -74,7 +73,7 @@ def test_kaikki_columns_join_back_to_the_lists_of_objects() -> None:
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
     assert names == ["forms", "senses", "word", "dataset"]
-    back = join_cells(row, names, summary)
+    back = row.join_cells(names, summary)
     assert json.loads(back["forms"]) == json.loads(cells["forms"])
     assert back["senses"] == ""
     assert back["word"] == cells["word"]

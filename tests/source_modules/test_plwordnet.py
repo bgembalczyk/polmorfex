@@ -15,7 +15,6 @@ from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables import (
     Lift,
-    join_cells,
     lifted_columns,
     original_columns,
 )
@@ -145,7 +144,7 @@ def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
     assert names == ["id", "written_form", "record"]
-    back = json.loads(join_cells(row, names, summary)["record"])
+    back = json.loads(row.join_cells(names, summary)["record"])
     # Neither the tag of the entry, its attributes, the whitespace, nor
     # the attributes of the lemma (already in ``written_form``) stay.
     assert back == {
@@ -170,7 +169,7 @@ def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:
     assert row["record.children.attributes.relType"] == '[null,"hypernym"]'
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
-    back = json.loads(join_cells(row, names, summary)["record"])
+    back = json.loads(row.join_cells(names, summary)["record"])
     assert back == {
         "attributes": {"ili": "i1", "partOfSpeech": "n"},
         "children": SYNSET["children"],
@@ -191,7 +190,7 @@ def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:
         }
     )
     assert bare["record.children.tag"] == ""
-    back = json.loads(join_cells(bare, names, summary)["record"])
+    back = json.loads(bare.join_cells(names, summary)["record"])
     assert "children" not in back
 
 

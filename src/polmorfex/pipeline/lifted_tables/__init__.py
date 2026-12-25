@@ -47,12 +47,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
 )
 from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.join import (
-    join_cells,
-    join_column,
-    join_features,
-    join_labelled,
-    join_list,
-    join_object,
     lifted_columns,
     original_columns,
 )
@@ -79,12 +73,6 @@ __all__ = [
     "Keys",
     "Lift",
     "check_labelled",
-    "join_cells",
-    "join_column",
-    "join_features",
-    "join_labelled",
-    "join_list",
-    "join_object",
     "lifted_columns",
     "original_columns",
     "part",
