@@ -28,7 +28,6 @@ from polmorfex.pipeline.inflected_cleanup import (
     LEMMA_HEAD_COLUMNS,
     DerivedHeadRule,
 )
-from polmorfex.pipeline.lifted_tables.functions import kept_keys
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import kaikki
@@ -219,7 +218,7 @@ LIFTS.register(
     "kaikki_enwiktionary",
     Lift(
         KAIKKI_EN_DROP,
-        kept_keys(KAIKKI_EN_LISTS, KAIKKI_EN_SKIP, KAIKKI_EN_DROP),
+        KAIKKI_EN_LISTS.kept_keys(KAIKKI_EN_SKIP, KAIKKI_EN_DROP),
         skip=KAIKKI_EN_SKIP,
         depths=KAIKKI_EN_DEPTHS,
     ),

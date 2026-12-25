@@ -15,7 +15,6 @@ from polmorfex.pipeline.form_cleanup import (
     DictionaryColumnSpec,
     FormsSenseIndexRule,
 )
-from polmorfex.pipeline.lifted_tables.functions import kept_keys
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import kaikki
@@ -142,7 +141,7 @@ LIFTS.register(
     "kaikki_plwiktionary",
     Lift(
         KAIKKI_PL_DROP,
-        kept_keys(KAIKKI_PL_LISTS, KAIKKI_PL_SKIP, KAIKKI_PL_DROP),
+        KAIKKI_PL_LISTS.kept_keys(KAIKKI_PL_SKIP, KAIKKI_PL_DROP),
         skip=KAIKKI_PL_SKIP,
         depths=KAIKKI_PL_DEPTHS,
     ),

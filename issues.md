@@ -1056,7 +1056,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 
 ### REF-343 — klasa `Keys` z metodą `kept_keys`
 
-- [ ] Zamienić alias `Keys` z `src/polmorfex/pipeline/types.py` na klasę
+- [x] Zamienić alias `Keys` z `src/polmorfex/pipeline/types.py` na klasę
   `Keys(dict[str, tuple[str, ...]])` w `lifted_tables/keys.py`,
   a funkcję `kept_keys` z `lifted_tables/functions.py` na jej metodę
   `kept_keys(skip, drop)`, która zwraca `Keys`. Decyzja użytkownika
@@ -1078,6 +1078,14 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_kaikki_enwiktionary.py`
   i `test_source_words.py`.
+- Wykonanie (2026-12-25): klasa `Keys` z metodą `kept_keys(skip, drop)`
+  w `lifted_tables/keys.py`; alias `Keys` z `pipeline/types.py` i
+  funkcja `kept_keys` usunięte; pola `Lift` i stałe `KAIKKI_*_SKIP`
+  opisane typem `Mapping[str, tuple[str, ...]]`; `KAIKKI_EN_LISTS` i
+  `KAIKKI_PL_LISTS` instancjami `Keys`, rejestracje obu źródeł
+  wołają metodę `KAIKKI_*_LISTS.kept_keys(...)`; eksporty
+  `lifted_tables/__init__.py` zaktualizowane (brak aliasu). Bramki
+  (ruff, mypy, lint-imports) zielone, 571 testów przeszło.
 
 ### REF-344 — przenieść stałe źródeł z `lifted_tables/constants.py`
 

@@ -28,9 +28,9 @@ from polmorfex.pipeline.lifted_tables.spread import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
 
-    from polmorfex.pipeline.types import Keys, Row
+    from polmorfex.pipeline.types import Row
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,12 +40,12 @@ class Lift:
     registry: ClassVar[SourceRegistry[Lift]] = SourceRegistry("LIFTS", {})
 
     drop: frozenset[str] = frozenset()
-    lists: Keys = field(default_factory=dict)
-    objects: Keys = field(default_factory=dict)
+    lists: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    objects: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
     escaped: frozenset[str] = frozenset()
-    skip: Keys = field(default_factory=dict)
-    features: Keys = field(default_factory=dict)
-    labelled: Keys = field(default_factory=dict)
+    skip: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    features: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    labelled: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
     # Nested lists of objects (the children of the children of an
     # XML element), by the number of nesting levels.
     depths: dict[str, int] = field(default_factory=dict)

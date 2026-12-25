@@ -45,10 +45,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     LISTS_KEY,
     SEPARATOR,
 )
-from polmorfex.pipeline.lifted_tables.functions import (
-    kept_keys,
-    part,
-)
+from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.join import (
     join_cells,
     join_column,
@@ -59,6 +56,7 @@ from polmorfex.pipeline.lifted_tables.join import (
     lifted_columns,
     original_columns,
 )
+from polmorfex.pipeline.lifted_tables.keys import Keys
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.lifted_tables.spread import (
@@ -78,6 +76,7 @@ __all__ = [
     "LIFTS",
     "LISTS_KEY",
     "SEPARATOR",
+    "Keys",
     "Lift",
     "check_labelled",
     "join_cells",
@@ -86,7 +85,6 @@ __all__ = [
     "join_labelled",
     "join_list",
     "join_object",
-    "kept_keys",
     "lifted_columns",
     "original_columns",
     "part",

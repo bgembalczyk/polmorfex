@@ -2,63 +2,68 @@
 
 from typing import TYPE_CHECKING
 
+from polmorfex.pipeline.lifted_tables.keys import Keys
+
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Keys
-KAIKKI_PL_LISTS: Keys = {
-    "antonyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
-    "categories": ("name", "kind", "parents", "source", "orig"),
-    "forms": ("form", "tags", "sense_index", "raw_tags"),
-    "holonyms": ("word", "sense_index", "tags", "topics"),
-    "hypernyms": ("word", "sense_index", "topics", "tags", "raw_tags"),
-    "hyphenations": ("parts",),
-    "hyponyms": ("word", "sense_index", "tags", "raw_tags", "topics"),
-    "meronyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
-    "related": (
-        "word",
-        "sense_index",
-        "tags",
-        "translation",
-        "raw_tags",
-        "topics",
-    ),
-    "senses": (
-        "glosses",
-        "sense_index",
-        "examples",
-        "id",
-        "topics",
-        "notes",
-        "raw_tags",
-        "tags",
-        "form_of",
-        "categories",
-        "attestations",
-    ),
-    "senses.categories": ("name", "kind", "parents", "source", "orig"),
-    "senses.form_of": ("word",),
-    "sounds": (
-        "ipa",
-        "tags",
-        "audio",
-        "ogg_url",
-        "mp3_url",
-        "wav_url",
-        "homophone",
-        "oga_url",
-        "sense_index",
-    ),
-    "synonyms": (
-        "word",
-        "sense_index",
-        "tags",
-        "topics",
-        "raw_tags",
-        "translation",
-    ),
-}
+    from collections.abc import Mapping
+
+KAIKKI_PL_LISTS = Keys(
+    {
+        "antonyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
+        "categories": ("name", "kind", "parents", "source", "orig"),
+        "forms": ("form", "tags", "sense_index", "raw_tags"),
+        "holonyms": ("word", "sense_index", "tags", "topics"),
+        "hypernyms": ("word", "sense_index", "topics", "tags", "raw_tags"),
+        "hyphenations": ("parts",),
+        "hyponyms": ("word", "sense_index", "tags", "raw_tags", "topics"),
+        "meronyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
+        "related": (
+            "word",
+            "sense_index",
+            "tags",
+            "translation",
+            "raw_tags",
+            "topics",
+        ),
+        "senses": (
+            "glosses",
+            "sense_index",
+            "examples",
+            "id",
+            "topics",
+            "notes",
+            "raw_tags",
+            "tags",
+            "form_of",
+            "categories",
+            "attestations",
+        ),
+        "senses.categories": ("name", "kind", "parents", "source", "orig"),
+        "senses.form_of": ("word",),
+        "sounds": (
+            "ipa",
+            "tags",
+            "audio",
+            "ogg_url",
+            "mp3_url",
+            "wav_url",
+            "homophone",
+            "oga_url",
+            "sense_index",
+        ),
+        "synonyms": (
+            "word",
+            "sense_index",
+            "tags",
+            "topics",
+            "raw_tags",
+            "translation",
+        ),
+    }
+)
 
 
-KAIKKI_PL_SKIP: Keys = {
+KAIKKI_PL_SKIP: Mapping[str, tuple[str, ...]] = {
     "related": ("translation", "topics"),
     "senses": ("examples", "notes", "attestations"),
 }

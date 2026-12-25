@@ -24,7 +24,6 @@ type SenseRelation = tuple[str, str, Element, str, Row]
 
 
 # Lifted tables types
-type Keys = dict[str, tuple[str, ...]]
 type Splitter = Callable[[Row], Row]
 
 
