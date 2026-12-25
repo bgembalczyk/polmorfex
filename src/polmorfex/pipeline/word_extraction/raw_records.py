@@ -377,6 +377,7 @@ def read_tsv_records(
         raw_cells = _stored_cells(header, values, summary, dictionaries)
         _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
         _merge_side_tables(position, raw_cells, companions, uw)
+        plwn_entries.number_into(position, raw_cells)
         pl_etymology.merge_texts_into(position, raw_cells)
         cells = (
             _restore_cells(

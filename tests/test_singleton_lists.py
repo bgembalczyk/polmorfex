@@ -3829,8 +3829,8 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     ent_path = raw_wn / "plwordnet" / "lexical_entries.jsonl"
     ent_path.parent.mkdir(parents=True, exist_ok=True)
     entry = {
-        "position": 42,
-        "id": "plwn-ent-42",
+        "position": 1,
+        "id": "plwn-ent-1",
         "written_form": "budynkowy ",
         "part_of_speech": "a",
         "record": {
@@ -3906,7 +3906,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     syn_meta = wn_tbls["synsets"]
     assert "dataset" not in le_meta["columns"]
     assert "id" not in le_meta["columns"]
-    assert le_meta["columns"] == ["position", "written_form", "part_of_speech"]
+    assert le_meta["columns"] == ["written_form", "part_of_speech"]
     assert le_meta["constant_columns"] == {"dataset": "plwordnet"}
     assert le_meta["derived_template_columns"] == {
         "id": {"source": "position", "prefix": "plwn-ent-"}
@@ -3918,7 +3918,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     raw = RawSource(wn_out, "plwordnet", summary["tables"]["plwordnet"])
     le_back = next(iter(raw.records("lexical_entries")))
     syn_back = next(iter(raw.records("synsets")))
-    assert le_back.cells["id"] == "plwn-ent-42"
+    assert le_back.cells["id"] == "plwn-ent-1"
     assert le_back.cells["dataset"] == "plwordnet"
     assert le_back.cells["written_form"] == "budynkowy"
     assert json.loads(le_back.cells["record"]) == {

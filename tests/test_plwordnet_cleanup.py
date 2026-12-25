@@ -484,7 +484,7 @@ def test_texts_are_cleaned(tmp_path: Path) -> None:
     assert children["plwn-unt-a"] == [{"tag": "Example", "text": clean}]
     assert [child["text"] for child in children["plwn-syn-x"]] == [clean] * 2
     path = out / "plwordnet/lexical_entries.tsv"
-    assert table_lines(path)[0][-2] == "dwa słowa"
+    assert table_lines(path) == [["dwa słowa", "n"]]
 
 
 def test_placeholder_and_repeated_examples(tmp_path: Path) -> None:
@@ -613,3 +613,25 @@ def test_relations_that_cannot_be_true_are_deferred(tmp_path: Path) -> None:
         "antonym_in_synset": 2,
         "antonym_across_parts_of_speech": 2,
     }
+
+
+def test_entry_position_and_id_come_back(tmp_path: Path) -> None:
+    """``position`` is the row of an entry and is not stored."""
+    out, tables = export(
+        tmp_path,
+        [entry(1, {"a": ("x", [])}), entry(2, {"b": ("x", [])})],
+        [synset(3, "x", [])],
+    )
+    meta = tables["wn.xml.gz"]["lexical_entries"]
+    assert meta["columns"] == ["written_form", "part_of_speech"]
+    rows = RawSource(out, "plwordnet", tables).records("lexical_entries")
+    assert [(row.cells["position"], row.cells["id"]) for row in rows] == [
+        ("1", "plwn-ent-1"),
+        ("2", "plwn-ent-2"),
+    ]
+
+
+def test_entry_out_of_its_row_is_refused(tmp_path: Path) -> None:
+    """A ``position`` other than the row number would be lost."""
+    with pytest.raises(ValueError, match="Entry 2 is not in row 1"):
+        export(tmp_path, [entry(2, {"a": ("x", [])})], [synset(3, "x", [])])

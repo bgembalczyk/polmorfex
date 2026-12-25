@@ -63,11 +63,8 @@ _CODE_LENGTH = 4
 PLWN_SYNSETS_KEY = "plwordnet_synsets"
 PLWN_ENTRIES_KEY = "plwordnet_entries"
 PLWN_SYNSET_COLUMNS: tuple[str, ...] = ("id", "ili", "definition")
-PLWN_ENTRY_COLUMNS: tuple[str, ...] = (
-    "position",
-    "written_form",
-    "part_of_speech",
-)
+# ``position`` of an entry is its row number.
+PLWN_ENTRY_COLUMNS: tuple[str, ...] = ("written_form", "part_of_speech")
 PLWN_ENTRY_SOURCE_COLUMNS: frozenset[str] = frozenset(
     {
         "record.children.tag",
@@ -454,6 +451,11 @@ class PlWordNetEntryMerger:
         """Return whether entry reconstruction is active."""
         return self._active
 
+    def number_into(self, row_num: int, cells: dict[str, str]) -> None:
+        """Set ``position``, from which the ``id`` of an entry comes."""
+        if self._active:
+            cells["position"] = str(row_num)
+
     def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Rebuild ``record`` JSON for 1-based entry ``row_num``."""
         if not self._active:
@@ -779,13 +781,13 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         *,
         sampled: bool,
         key: str,
-    ) -> tuple[str, str, str]:
+    ) -> tuple[str, str]:
         """Extract one entry and stream senses, relations, examples."""
         (position, written_form, pos), senses = extract_plwn_entry(row)
         headword = clean_text(unescape(written_form))
         self.state.entry_forms.append(headword)
         self.state.entry_pos.append(unescape(pos))
-        if len(self.state.entry_pos) != row_num:
+        if {int(position), len(self.state.entry_pos)} != {row_num}:
             msg = f"Entry {position} is not in row {len(self.state.entry_pos)}"
             raise ValueError(msg)
         for sense_id, synset_id, relations, examples in senses:
@@ -806,7 +808,7 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
                 self._stream_examples(
                     stack, sense_row, usable, sampled=sampled, key=key
                 )
-        return position, escape(headword), pos
+        return escape(headword), pos
 
     def summary(self) -> dict[str, Any]:
         """Build ``plwordnet_entries`` SUMMARY metadata."""
