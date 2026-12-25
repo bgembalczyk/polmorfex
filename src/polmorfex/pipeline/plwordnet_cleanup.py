@@ -18,7 +18,9 @@ from polmorfex.core.io import (
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.plwordnet_relations import (
+    PLWN_ALSO,
     PLWN_ID_SUFFIXES,
+    PLWN_ONE_WAY_ALSO,
     PLWN_RELATION_KEYS,
     PlwnNodes,
     PlwnRelation,
@@ -82,7 +84,7 @@ PLWN_ENTRY_SOURCE_COLUMNS: frozenset[str] = frozenset(
 PLWN_SENSE_COLUMNS: tuple[str, ...] = ("entry_row", "sense_id", "synset_row")
 PLWN_SENSE_REL_COLUMNS: tuple[str, ...] = (
     "sense_row",
-    "relation",
+    "relation_row",
     "target_row",
 )
 PLWN_SENSE_EX_COLUMNS: tuple[str, ...] = ("sense_row", "text")
@@ -97,7 +99,7 @@ PLWN_SYNSET_SOURCE_COLUMNS: frozenset[str] = frozenset(
 )
 PLWN_SYNSET_REL_COLUMNS: tuple[str, ...] = (
     "synset_row",
-    "relation",
+    "relation_row",
     "target_row",
 )
 PLWN_SYNSET_EX_COLUMNS: tuple[str, ...] = ("synset_row", "text")
@@ -239,9 +241,11 @@ class _NodeChildren:
         if path := paths.get("relation_types_file"):
             self._types = load_relation_types(path)
         if path := paths.get("relations_file"):
+            # ``relation_row`` is the row of the type of the relation.
+            keys = list(self._types)
             self._relations = with_inverses(
                 (
-                    (int(row), relation, int(target))
+                    (int(row), keys[int(relation) - 1], int(target))
                     for row, relation, target in _read_columns(
                         path, rel_columns
                     )
@@ -494,18 +498,23 @@ def _write_relations(
     root: Path,
     target: Path,
     columns: tuple[str, ...],
-    nodes: PlwnNodes,
+    found: tuple[PlwnNodes, list[tuple[int, str, int]], list[str]],
     *,
     public: bool,
 ) -> dict[str, Any]:
-    """Write one side of the relations of ``nodes``."""
-    relations = without_inverses(nodes)
+    """Write one side of the relations of the nodes.
+
+    ``found`` are the nodes, the kept relations and the relation keys
+    in the order of ``relation_types.tsv``.
+    """
+    nodes, relations, keys = found
+    type_rows = {key: row for row, key in enumerate(keys, start=1)}
     if not relations:
         return {}
     with ExitStack() as stack:
         writer = open_sampled_tsv(stack, target, columns)
         for row, relation, target_row in relations:
-            cells = (str(row), escape(relation), str(target_row))
+            cells = (str(row), str(type_rows[relation]), str(target_row))
             sampled, key = nodes.sampling[row - 1]
             writer.write_public(
                 cells,
@@ -597,6 +606,13 @@ def write_plwn_links(
     below the key and the ones of its deferred relations.
     """
     defer_wrong_sense_relations(state)
+    senses = without_inverses(state.senses)
+    synsets = without_inverses(state.synsets)
+    if any(key == PLWN_ONE_WAY_ALSO for _, key, _ in senses + synsets):
+        state.types[PLWN_ONE_WAY_ALSO] = state.types[PLWN_ALSO]._replace(
+            inverse=""
+        )
+    keys = sorted(state.types)
     types = write_plwn_relation_types(
         root, directory, state.types, public=public
     )
@@ -607,23 +623,25 @@ def write_plwn_links(
     if types is not None:
         shared["relation_types_file"] = types
     found = {}
-    for key, name, columns, nodes in (
+    for key, name, columns, nodes, kept in (
         (
             PLWN_ENTRIES_KEY,
             "sense_relations.tsv",
             PLWN_SENSE_REL_COLUMNS,
             state.senses,
+            senses,
         ),
         (
             PLWN_SYNSETS_KEY,
             "synset_relations.tsv",
             PLWN_SYNSET_REL_COLUMNS,
             state.synsets,
+            synsets,
         ),
     ):
         target = directory / name
         relations = _write_relations(
-            root, target, columns, nodes, public=public
+            root, target, columns, (nodes, kept, keys), public=public
         )
         found[key] = (
             relations | shared,

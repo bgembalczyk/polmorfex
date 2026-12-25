@@ -57,9 +57,13 @@ PLWN_INVERSES: dict[str, str] = {
 _ANY_INVERSE = PLWN_INVERSES | {
     kept: dropped for dropped, kept in PLWN_INVERSES.items()
 }
-# ``also`` is not here: thousands of its relations have no inverse.
+# Thousands of ``also`` relations have no inverse. They are stored under
+# this key, which has the ``relType`` of ``also``.
+PLWN_ALSO = "also"
+PLWN_ONE_WAY_ALSO = "also:one_way"
 PLWN_SYMMETRIC_RELATIONS = frozenset(
     {
+        PLWN_ALSO,
         "eq_synonym",
         "attribute",
         "derivation",
@@ -337,7 +341,11 @@ def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
         numbered.append((row, relation, nodes.rows[target]))
     known = set(numbered)
     kept: list[tuple[int, str, int]] = []
-    for row, relation, target_row in numbered:
+    for row, key, target_row in numbered:
+        one_way = key == PLWN_ALSO and (
+            row == target_row or (target_row, key, row) not in known
+        )
+        relation = PLWN_ONE_WAY_ALSO if one_way else key
         inverse = inverse_of(relation)
         symmetric = inverse == relation
         if inverse and (

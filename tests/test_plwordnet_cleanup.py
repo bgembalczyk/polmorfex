@@ -266,7 +266,8 @@ def test_only_malformed_definitions_are_deferred(tmp_path: Path) -> None:
         ("other:plwn:19", "other:plwn:19"),
         ("other:plwn:80", ""),
         ("other:plwn:3447", ""),
-        ("also", ""),
+        ("also", "also"),
+        ("also:one_way", ""),
     ],
 )
 def test_inverse_keeps_the_number(relation_key: str, inverse: str) -> None:
@@ -307,6 +308,8 @@ def test_inverse_relations_come_back_in_order(tmp_path: Path) -> None:
             relation("syn", "z", "eq_synonym"),
         ],
     }
+    # ``x`` and ``y`` point at each other; ``z`` only points at ``x``.
+    synsets["x"].insert(0, relation("syn", "y", "also"))
     out, tables = export(
         tmp_path,
         [
@@ -324,12 +327,18 @@ def test_inverse_relations_come_back_in_order(tmp_path: Path) -> None:
         **{f"plwn-unt-{name}": found for name, found in senses.items()},
         **{f"plwn-syn-{name}": found for name, found in synsets.items()},
     }
-    assert [
-        line[1] for line in table_lines(out / "plwordnet/sense_relations.tsv")
-    ] == ["other:plwn:19", "derivation", "feminine"]
-    assert [
-        line[1] for line in table_lines(out / "plwordnet/synset_relations.tsv")
-    ] == ["also", "hypernym", "eq_synonym", "also"]
+    types = table_lines(out / "plwordnet/relation_types.tsv")
+    stored = {
+        level: [
+            types[int(line[1]) - 1][0]
+            for line in table_lines(out / f"plwordnet/{level}_relations.tsv")
+        ]
+        for level in ("sense", "synset")
+    }
+    assert stored == {
+        "sense": ["other:plwn:19", "derivation", "feminine"],
+        "synset": ["also:one_way", "hypernym", "eq_synonym", "also"],
+    }
 
 
 @pytest.mark.parametrize(
