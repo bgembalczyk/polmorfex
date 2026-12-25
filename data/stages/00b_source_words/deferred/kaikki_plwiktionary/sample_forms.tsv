@@ -95,6 +95,8 @@ record_row	form	tags	sense_index	defer_reason	defer_columns	sources
 7251	"sprzymierzeńcy, sprzymierzeńce"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 7717	"reżyserzy, reżyserowie"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 7717	"reżyserzy, reżyserowie"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8434	"anodowanie!"	["vocative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+8442	"eloksalowanie!"	["vocative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 8450	"archanioły mzw"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 8450	"archanioły mzw"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 8450	"archanieli / archanioły mzw"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
@@ -130,10 +132,12 @@ record_row	form	tags	sense_index	defer_reason	defer_columns	sources
 9785	"ekonomowie, ekonomi"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 9785	"ekonomowie, ekonomi"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 10148	"nie"	["plural","first-person","second-person","third-person","past","participle"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
+10633	"Kaletów albo Kalet"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 10896	"Nowych Sączy / Nowych Sączów"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 11025	"przest. Saksonij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 11267	"niech śmią / śmieją"	["plural","third-person","imperative"]	"3.1"	malformed_form	forms.form	kaikki_plwiktionary
 11267	"nie śmiąc / śmiejąc"	["singular","plural","first-person","second-person","third-person","contemporary","adverbial","participle"]	"3.1"	malformed_form	forms.form	kaikki_plwiktionary
+12474	"Królestwo Szwecji!"	["vocative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 12563	"dwom ogniom / dwu ogniom"	["dative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 14489	"rzad. zowię się"	["singular","first-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
 14489	"rzad. zowę się"	["singular","first-person","present"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
@@ -176,6 +180,8 @@ record_row	form	tags	sense_index	defer_reason	defer_columns	sources
 23732	"niesłonienie się / słonięcie się"	["singular","plural","first-person","second-person","third-person","gerund"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
 24257	"uklęknął / ukląkł był"	["singular","third-person","pluperfect"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 26711	"przymierzalni (przymierzalń)"	["genitive","plural"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+27306	"abiuracji lub abiuracyj"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+27369	"deterioracji lub deterioracyj"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 27460	"paziowie, pazie"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 27460	"paziów, pazi"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 27460	"paziów, pazi"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
@@ -341,10 +347,23 @@ record_row	form	tags	sense_index	defer_reason	defer_columns	sources
 53452	"(tylko po „ku”) Berezowu Niżnemu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 53453	"(tylko po „ku”) Berezowu Średniemu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 53454	"(tylko po „ku”) Berezowu Wyżnemu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53474	"tylko po „ku” Białaszowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 53476	"char. Kacapij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 53480	"char. Przedlitawij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 53482	"char. Zalitawij"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 53624	"char. Bieńkowych Wiszń"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53630	"tylko po „ku” Bitkowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53632	"tylko po „ku” Błażowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53641	"tylko po „ku” Bohdaszowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53670	"tylko po „ku” Bolechowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53677	"tylko po „ku” Borszczowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53687	"tylko po „ku” Bouszowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53701	"tylko po „ku” Boruchowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53708	"tylko po „ku” Borszowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53726	"tylko po „ku” Brajłowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53730	"tylko po „ku” Broszniowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53801	"tylko po „ku” Budyłowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+53802	"tylko po „ku” Budzanowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 54107	"Kamieni Koszyrskich / Kamieniów Koszyrskich"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 54194	"Kołomyi / char. Kołomyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 55636	"trakcji właściwych / przest. trakcyj właściwych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
@@ -360,9 +379,13 @@ record_row	form	tags	sense_index	defer_reason	defer_columns	sources
 65031	"krenelażów, krenelaży"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 65055	"zrzędów, zrzęd"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 65055	"zrzędów, zrzędy"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+65630	"tylko po „ku” Ursynowu"	["dative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 66931	"dzidzi, dzidź"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+67536	"tylko po „ku” Ostrowu Wielkopolskiemu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 68736	"nie"	["plural","first-person","second-person","third-person","passive","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 68861	"Macedonii Północnych / przest. Macedonij Północnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69674	"numizmata<ref name=\"doro"	["nominative","plural","obsolete"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+69674	">"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 69816	"Pantaleonowie, Pantaleoni"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 69816	"Pantaleonowie, Pantaleoni"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 69854	"dziesięciu przykazaniami Bożych, dziesięcioma przykazaniami Bożych"	["instrumental","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
@@ -391,6 +414,7 @@ record_row	form	tags	sense_index	defer_reason	defer_columns	sources
 72350	"dobrzy łotrzy / dobrzy łotrowie"	["potential","rare","vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 73291	"(tylko po „ku”) Michniowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 73597	"Usnarzów Górnych / Usnarzy Górnych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+73612	"tylko po \"ku\" Ostrowu Tumskiemu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 73736	"jarzębia pospolitego / jarzębu pospolitego"	["genitive","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 73834	"jarzębia zwyczajnego / jarzębu zwyczajnego"	["genitive","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 76366	"wyświetl / wyświetlij się"	["singular","second-person","imperative"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
@@ -438,6 +462,7 @@ record_row	form	tags	sense_index	defer_reason	defer_columns	sources
 85503	"+(e)m zdynamizowaś się był"	["singular","second-person","pluperfect"]	"2.1"	malformed_form	forms.form	kaikki_plwiktionary
 85510	"nie"	["plural","first-person","second-person","third-person","past","participle"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 86383	"borkarni, borkarń"	["genitive","plural"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+88049	"tylko po „ku” Rzyszczowu"	["dative","singular","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
 88284	"owocarzy, owocarzów"	["genitive","plural","rare"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
 88284	"owocarzy, owocarzów"	["accusative","plural","rare"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
 88557	"komunikacji zbiorowych / przest. komunikacyj zbiorowych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary

@@ -656,10 +656,10 @@ jednym znaczeniu) jest w tabelach aktywnych, a 37 826 w
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `forms.form` | JSON, lista tekstów | Formy odmiany bez powtórzeń i bez form zapisanych przepisem (62 916 wierszy). |
+| `forms.form` | liczba całkowita | `pattern_id` z `forms_endings.tsv`: formy odmiany bez powtórzeń i bez form zapisanych przepisem, jako końcówki hasła (62 916 wierszy). |
 | `forms.tags` | liczba całkowita | `schema_id` z `forms_tags_schemas.tsv`: lista tagów wszystkich form, także tych z przepisu. |
-| `pos_title` | JSON, tekst | Część mowy po polsku, np. `"rzeczownik"`; wyznacza `pos` (`mapped_columns`). |
-| `senses.glosses` | JSON, tekst | Definicja bez etykiety z `gloss_label`; pusta w 102 rekordach z definicją w `deferred/`. |
+| `pos_title` | liczba całkowita | `pos_title_id` z `pos_titles.tsv`: część mowy po polsku, np. `"rzeczownik"`; wyznacza `pos` (`mapped_columns`). |
+| `senses.glosses` | JSON, tekst | Definicja bez etykiety z `gloss_label`; pusta w 178 rekordach z definicją w `deferred/`. |
 | `senses.sense_index` | tekst | Skrócony numer znaczenia: pusty to `1.1`, `2` to `2.1`, `-` to brak w źródle (`compact_sense_index`). |
 | `senses.id.hash` | JSON, tekst | Hash z identyfikatora znaczenia; resztę wyznaczają `word` i `pos` (`split_id_columns`). |
 | `senses.topics` | liczba całkowita | `schema_id` z `senses_topics_schemas.tsv` (27 436 wierszy). |
@@ -667,20 +667,27 @@ jednym znaczeniu) jest w tabelach aktywnych, a 37 826 w
 | `tags` | liczba całkowita | `schema_id` z `tags_schemas.tsv`: rodzaj, aspekt, przechodniość itp. (75 293). |
 | `word` | JSON, tekst | Hasło. |
 | `forms.recipe` | liczba całkowita | `recipe_id` z `forms_recipes.tsv` (5 714). |
-| `gloss_label` | liczba całkowita | `label_id` z `gloss_labels.tsv` (17 388). |
+| `gloss_label` | liczba całkowita | `label_id` z `gloss_labels.tsv` (17 387). |
 
 Słowniki (numer i wartość):
 
 | Tabela | Wiersze | Wartość |
 | --- | --- | --- |
-| `forms_tags_schemas.tsv` | 526 | lista list tagów form |
+| `forms_endings.tsv` | 11 092 | wzorzec końcówek form |
+| `pos_titles.tsv` | 40 | część mowy po polsku |
+| `forms_tags_schemas.tsv` | 527 | lista list tagów form |
 | `forms_recipes.tsv` | 132 | przepis na formy złożone |
 | `gloss_labels.tsv` | 251 | początek definicji, np. `"zob."`, `"aspekt dokonany od:"` |
 | `tags_schemas.tsv` | 77 | lista cech hasła |
 | `senses_tags_schemas.tsv` | 430 | lista cech znaczenia |
 | `senses_topics_schemas.tsv` | 870 | lista tematów znaczenia |
-| `related_tags_schemas.tsv` | 180 | lista cech wyrazu pokrewnego |
-| `collocation_templates.tsv` | 1 193 | szablon kolokacji z `{}` w miejscu formy |
+| `related_tags_schemas.tsv` | 179 | lista cech wyrazu pokrewnego |
+
+Wzorzec końcówek to `[cut, [końcówki]]`: każda forma to hasło bez
+ostatnich `cut` znaków z kolejną końcówką, np. `[0,["a","u"]]` przy haśle
+`płot` daje `płota` i `płotu`. Wspólny początek liczony jest dla hasła
+i wszystkich form zapisanych w `forms.form`. Czytnik odtwarza z wzorca
+formy, a potem formy z przepisu.
 
 Przepis to lista tak długa jak pełna lista form rekordu: `null` przy formie
 zapisanej w `forms.form`, a przy formie złożonej `[przed, po, baza]`, gdzie
@@ -692,12 +699,11 @@ Tabele związane z rekordem przez `record_row`:
 | Tabela | Wiersze | Kolumny |
 | --- | --- | --- |
 | `records_categories.tsv` | 16 784 | `category`: kategoria znaczenia, bez czterech technicznych (`filtered_values`) |
-| `etymology.tsv` | 32 077 | `text`: jedyny fragment etymologii |
-| `etymology_links.tsv` | 55 425 | `display`, `page` (pusta, gdy równa `display`), `lang` (pusty to `język polski`; `#…` to nietypowa kotwica bez zmian) |
-| `related.tsv` | 222 778 | `relation` (`forma żeńska`, `forma męska` lub pusta), `word`, `tags_id`, `sense_index` (`=` to numer znaczenia rekordu, pusty to brak) |
-| `related_phrases.tsv` | 50 020 | wyrażenia bez cech: `word`, `sense_index` (pusty to numer znaczenia rekordu) |
-| `related_repeats.tsv` | 2 959 | `source_row`: wcześniejszy rekord z tą samą listą w `related.tsv` |
-| `related_collocations.tsv` | 25 330 | `template_id`, `form` (pusta to hasło); wiersz bez `template_id` zaczyna kolejny blok |
+| `etymology.tsv` | 14 561 | `text`: jedyny fragment etymologii, gdy nie wynika z linków (10 wierszy pustych: brak tekstu) |
+| `etymology_links.tsv` | 55 403 | `display`, `page` (pusta, gdy równa `display`), `lang` (pusty to `język polski`) |
+| `related.tsv` | 222 153 | `relation` (`forma żeńska`, `forma męska` lub pusta), `word`, `tags_id`, `sense_index` (`=` to numer znaczenia rekordu, pusty to brak) |
+| `related_phrases.tsv` | 30 485 | wyrażenia bez cech: `word`, `sense_index` (pusty to numer znaczenia rekordu) |
+| `related_repeats.tsv` | 2 923 | `source_row`: wcześniejszy rekord z tą samą listą w `related.tsv` |
 | `forms_sense_index_exceptions.tsv` | 50 | rekordy, których formy nie mają numeru znaczenia |
 
 Pozostałe reguły (kod:
@@ -717,7 +723,20 @@ Pozostałe reguły (kod:
 - `categories.{name,kind,source,orig}` i `dataset` są stałe
   (`constant_columns`), a `senses.categories.{kind,source}` wynikają
   z układu kategorii (`shape_constant_columns`).
-- Etap 00c nie czyta kolokacji.
+- Znaki zerowej szerokości, głównie miękki łącznik U+00AD, są usuwane
+  z form (1 151 form, `zero_width_stripped`).
+- Linki z kotwicą będącą kodem języka (`#la`, `#pl`, `#en`…) albo nazwą
+  języka w nawiasie dostają w `lang` tę nazwę. Pierwotna kotwica nie jest
+  zachowana, więc czytnik i 00c oddają cel w standardowej postaci
+  `strona#strona (język)`. W czterech rekordach powstał przez to
+  zdublowany link.
+- Tekst etymologii równy `pol.` i `display` linków połączonym ` + `, gdy
+  wszystkie linki rekordu są polskie, nie jest zapisany (17 131 rekordów,
+  klucz `derived_text`). Rekord z linkami i bez wiersza w `etymology.tsv`
+  dostaje taki tekst; wiersz z pustym `text` oznacza brak tekstu.
+- Kolokacje (wpisy z `•` w `related.word`, 3 194) usunięto na prośbę
+  użytkownika, jak listy relacji znaczeniowych. Zostają w 00a, a
+  `SUMMARY.yaml` podaje ich liczbę (`dropped_collocations`).
 
 Odłożone rekordy: `multi_element_list` 28 817 (wiele znaczeń lub fragmentów
 etymologii), `sparse_column` 7 621, `non_constant_column` 1 358 (inne
@@ -731,11 +750,39 @@ aktywny:
 
 | Tabela | `defer_reason` i liczba |
 | --- | --- |
-| `forms.tsv` | `malformed_form` 442, `form_of_other_sense` 95 |
-| `glosses.tsv` | `malformed_gloss` 102 |
-| `related.tsv` | `ellipsis` 574, `cross_reference` 302, `truncated` 99, `citation` 2 |
-| `related_collocations.tsv` | `collocation_tags` 1, `unexpected_collocation_sense_index` 1 |
-| `etymology_links.tsv` | `link_without_language` 11 788 |
+| `forms.tsv` | `malformed_form` 467, `form_of_other_sense` 95 |
+| `glosses.tsv` | `malformed_gloss` 178 |
+| `related.tsv` | `phrase_without_headword` 19 465, `grammar_note` 631, `ellipsis` 574, `cross_reference` 302, `truncated` 99, `relation_tag_conflict` 45, `slash_list` 43, `joined_words` 38, `embedded_label` 22, `explanation` 12, `citation` 2, `sentence` 2, `markup` 1 |
+| `etymology_links.tsv` | `link_without_language` 11 788, `ambiguous_language` 13, `self_reference` 6, `language_mismatch` 3 |
+| `etymology.tsv` | `abbreviation_only` 373, `malformed_etymology` 18, `cross_reference` 4 |
+
+Reguły (odkładany jest sam element, rekord zostaje):
+
+- **Frazy** (wpisy bez tagów ze znaczeniem): `phrase_without_headword`, gdy
+  fraza nie zawiera hasła ani formy dłuższej niż 2 znaki, żadne jej słowo
+  nie jest hasłem ani formą, nie zawiera rdzenia słowa hasła (pierwsze
+  `max(3, długość - 3)` znaków) i nie dzieli słowa dłuższego niż 2 znaki
+  z innymi wyrazami pokrewnymi rekordu. Reguła odkłada też część dobrych
+  fraz krótkich haseł (np. `dostać hysia` przy `hyś`). Dalej: co najmniej
+  dwa ` / ` (`slash_list`), początek `forma żeńska`, `forma męska`, `gw.`,
+  `reg.` (`embedded_label`), `=` (`explanation`), zdanie dłuższe niż 45
+  znaków (`sentence`).
+- **Pozostałe wyrazy**: końcówka `lm nmos`, `lm mos`, `mos`
+  (`grammar_note`), kropka ze spacją między słowami (`joined_words`),
+  etykieta na początku (`embedded_label`), `=`, znaczniki (`markup`),
+  `forma męska` z tagiem `feminine` bez `masculine` lub odwrotnie
+  (`relation_tag_conflict`). Liczby w tabeli liczą każdy rekord osobno,
+  także listy zapisane raz w `related_repeats.tsv` (unikalnych par
+  `grammar_note` jest 542, `joined_words` 28).
+- **Formy**: poza dotychczasowymi regułami początek `tylko po`, słowo `lub`
+  lub `albo`, `!`, `<`, `>`, chyba że ma je także hasło.
+- **Glosy**: po odcięciu etykiety zaczynają się od `()`, przecinka,
+  myślnika ze spacją lub `lp ,`.
+- **Linki**: kotwica bez jednego języka (`#gr`, `#hbs`), polski link
+  zapisany greką, polski link do samego hasła.
+- **Teksty etymologii**: sam skrót, odesłanie `zobacz też: Indeks:`, tekst
+  zepsuty (bez liter, początek `<`, `,`, `:`, końcowe `<`, `()`, `[[`,
+  `|` między literami).
 
 Nie są zachowane: `lang` (zawsze `język polski`), `lang_code` (zawsze `pl`),
 `proverbs`, `translations`, `holonyms`, `meronyms`, `hyphenations`,
@@ -743,6 +790,19 @@ Nie są zachowane: `lang` (zawsze `język polski`), `lang_code` (zawsze `pl`),
 klucze `translation` i `topics`, a w `senses` klucze `examples`, `notes`
 i `attestations`. Cztery listy relacji znaczeniowych usunięto na wyraźną
 prośbę, więc etap 00c nie dostaje z nich słów ani powiązań.
+
+Pomiar z 2026-12-25 (tabele aktywne bez próbek):
+
+| Tabela | Wiersze | Bajty |
+| --- | --- | --- |
+| `records.tsv` | 88 989 | 26 388 877 → 7 857 380 |
+| `forms_endings.tsv` | 11 092 | 5 281 655 |
+| `etymology.tsv` | 32 077 → 14 561 | 1 286 211 → 768 085 |
+| `etymology_links.tsv` | 55 425 → 55 403 | 1 282 374 → 1 283 353 |
+| `related.tsv` | 222 778 → 222 153 | 5 163 954 → 5 145 107 |
+| `related_phrases.tsv` | 50 020 → 30 485 | 1 258 079 → 895 727 |
+| `related_collocations.tsv`, `collocation_templates.tsv` | usunięte | 529 380 → 0 |
+| Łącznie aktywne | 498 071 → 444 946 | 37 638 422 → 22 961 376 |
 
 ### kaikki_enwiktionary (200 176 wierszy źródłowych)
 

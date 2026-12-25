@@ -3,7 +3,7 @@ stats:
   per_source:
     ccpl: 542336
     kaikki_enwiktionary: 97627
-    kaikki_plwiktionary: 1372797
+    kaikki_plwiktionary: 1357247
     morphynet: 117422
     nkjp1m: 1215875
     obserwatorium_uw: 1888
@@ -14,7 +14,7 @@ stats:
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 973
     wiktionary_suffixes: 4540
-  total_records: 20164363
+  total_records: 20148813
 tables:
   ccpl/sample_entries.tsv:
     path: ccpl/sample_entries.tsv
@@ -62,7 +62,7 @@ tables:
     path: kaikki_plwiktionary/sample_entries.tsv
     storage: git
     rows: 100
-    bytes: 98893
+    bytes: 99345
     columns:
     - form
     - lemma
