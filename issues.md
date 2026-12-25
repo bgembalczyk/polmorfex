@@ -771,7 +771,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzja użytkownika
 
 Zaktualizowane 2026-12-25 do obecnego kodu.
 
-- [ ] Zamienić funkcję `load_public_manifest` z
+- [x] Zamienić funkcję `load_public_manifest` z
   `src/polmorfex/core/source_flags/functions.py` na metodę klasową
   `SourceManifest.load_public` w
   `src/polmorfex/sources/source_manifest.py`, obok istniejącej `load`.
@@ -784,12 +784,12 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
   ) -> SourceManifest | None: ...
   ```
 
-- [ ] Usunąć starą funkcję oraz jej import i wpis w `__all__`
+- [x] Usunąć starą funkcję oraz jej import i wpis w `__all__`
   w `core/source_flags/__init__.py`. Nie zostawiać aliasu.
 - `PUBLIC_LICENSES` i `SPECS_BY_ID` leżą w `core/source_flags`, które
   importuje `polmorfex.sources`, więc ich import w `source_manifest.py`
   utworzyłby cykl. Dozwolone licencje przekazuje wywołujący.
-- [ ] Licencje zależą też od źródła (`SourceSpec.extra_licenses`,
+- [x] Licencje zależą też od źródła (`SourceSpec.extra_licenses`,
   REF-299), więc dodać w `core/source_flags/functions.py` funkcję
   `public_licenses(source_id: str) -> frozenset[str]`, która łączy
   `PUBLIC_LICENSES` z `extra_licenses` specyfikacji (źródło bez
@@ -797,13 +797,22 @@ Zaktualizowane 2026-12-25 do obecnego kodu.
   `SourceManifest.load_public(path, public_licenses(path.parent.name))`:
   `load` sprawdza, że `id` manifestu to nazwa katalogu.
 - Zachować `SourceError` dla błędnego manifestu.
-- [ ] Przestawić testy z `tests/test_sources.py`, które wołają starą
+- [x] Przestawić testy z `tests/test_sources.py`, które wołają starą
   funkcję; pokryć licencję dozwoloną, niedozwoloną, dodatkową dla źródła
   i jej brak.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_sources.py`
   i `test_source_registry.py`.
+- Wykonanie (2026-12-25): `load_public_manifest` zastąpione metodą
+  `SourceManifest.load_public(path, licenses)`; dodano
+  `public_licenses(source_id)` w `core/source_flags/functions.py`
+  (PUBLIC_LICENSES plus `extra_licenses` specyfikacji), a
+  `public_source_ids` woła metodę z tymi licencjami. Testy w
+  `test_sources.py` pokrywają licencję dozwoloną, niedozwoloną,
+  dodatkową dla źródła i jej brak oraz `SourceError` dla
+  uszkodzonego manifestu. Bramki zielone: ruff, mypy --strict,
+  lint-imports, pytest (571 passed).
 
 ### REF-316 — `export_raw_sources` jako metoda klasy `RawSources` (etap 00a)
 

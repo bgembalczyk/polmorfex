@@ -10,8 +10,8 @@ from polmorfex.core.source_flags.constants import (
 )
 from polmorfex.sources import (
     SourceError,
+    SourceManifest,
     discover_manifests,
-    load_manifest,
     select_manifests,
 )
 
@@ -19,26 +19,25 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-    from polmorfex.sources import SourceManifest
 
+def public_licenses(source_id: str) -> frozenset[str]:
+    """Licenses accepted for ``source_id``.
 
-def load_public_manifest(path: Path) -> SourceManifest | None:
-    """Load the manifest at ``path`` if its license is accepted."""
-    manifest = load_manifest(path)
-    license_spdx = manifest.license_spdx
-    if license_spdx in PUBLIC_LICENSES:
-        return manifest
-    spec = SPECS_BY_ID.get(manifest.source_id)
-    if spec is not None and license_spdx in spec.extra_licenses:
-        return manifest
-    return None
+    ``PUBLIC_LICENSES`` plus the spec's ``extra_licenses``; a source
+    without a spec has only ``PUBLIC_LICENSES``.
+    """
+    spec = SPECS_BY_ID.get(source_id)
+    if spec is None:
+        return PUBLIC_LICENSES
+    return PUBLIC_LICENSES | spec.extra_licenses
 
 
 def public_source_ids(sources_dir: Path) -> frozenset[str]:
     """Return the ids of the sources whose values may be committed."""
     found: set[str] = set()
     for path in sources_dir.glob("*/*/SOURCE.yaml"):
-        manifest = load_public_manifest(path)
+        licenses = public_licenses(path.parent.name)
+        manifest = SourceManifest.load_public(path, licenses)
         if manifest is not None:
             found.add(manifest.source_id)
     return frozenset(found)
