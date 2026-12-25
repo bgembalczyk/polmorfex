@@ -18,8 +18,18 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words import Normalized
+from polmorfex.pipeline.word_extraction import RawSource, extract_words
 from polmorfex.readers import Entry
-from tests.test_helpers import DC, ENTRY, SYNSET, staged
+from polmorfex.source_modules.plwordnet.constants import PLWN_SKIP
+from tests.test_helpers import (
+    DC,
+    ENTRY,
+    SYNSET,
+    load_yaml_mapping,
+    staged,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -83,8 +93,11 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         '<Synset id="plwn-syn-4" ili="" partOfSpeech="n"/>'
         '<Synset id="plwn-syn-5" ili="" partOfSpeech="n">'
         '<SynsetRelation target="plwn-syn-1" relType="hyponym"/>'
+        '<SynsetRelation target="plwn-syn-6" relType="hyponym"/>'
         "</Synset>"
-        '<Synset id="plwn-syn-6" ili="" partOfSpeech="v"/>'
+        '<Synset id="plwn-syn-6" ili="" partOfSpeech="v">'
+        '<SynsetRelation target="plwn-syn-5" relType="hypernym"/>'
+        "</Synset>"
         "</Lexicon></LexicalResource>"
     )
     path = tmp_path / "plwordnet.xml.gz"
@@ -101,6 +114,19 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         Entry("pies", "pies", "N"),
         Entry("ssak", "ssak", "N"),
     ]
+    # The synset of the skipped headword stays, without a word.
+    summary = load_yaml_mapping((tmp_path / "native/SUMMARY.yaml").read_text())
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    raw = RawSource(
+        tmp_path / "native", "plwordnet", summary["tables"]["plwordnet"]
+    )
+    rows = Row.read(extract_words(raw, scratch))
+    assert "plwn-syn-6" in {
+        sense.id
+        for entry, _ in Normalized.normalize_words("plwordnet", rows)
+        for sense in entry.senses
+    }
     assert links == [
         ("kot", "koci", "family"),
         ("kot", "pies", "antonym"),
@@ -111,6 +137,30 @@ def test_plwordnet_reads_lemmas_qualifiers_and_relations(
         ("kot", "ssak", "hypernym"),
         ("kocur", "ssak", "hypernym"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("headword", "skipped"),
+    [
+        ("CZASOWNIK", True),
+        ("GERUNDIUM odczasownikowe", True),
+        ("ZACZĄĆ_NDK", True),
+        ("CZASOWNIK - PROCES NDK oznaczający zmianę", True),
+        ("zrobienie _AKT_ DK", True),
+        ("zmiana STAN-u", True),
+        ("czasownik", False),
+        ("CZASOWNIKOWY", False),
+        ("typ: CZASOWNIK", False),
+        ("AKTA", False),
+        ("STANY Zjednoczone", False),
+        ("stan", False),
+    ],
+)
+def test_plwordnet_skips_only_names_of_classes(
+    headword: str, *, skipped: bool
+) -> None:
+    """Capital class names are not words; other headwords are."""
+    assert bool(PLWN_SKIP.search(headword)) == skipped
 
 
 def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
