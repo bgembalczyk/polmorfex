@@ -1346,13 +1346,13 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 | `export_file` | `Tables.export_file(path)` |
 | `export` | klasowa `ExportedJob.export(root, public, flat, items)` |
 
-- [ ] Przenieść funkcje do `tables.py`. `ExportedJob` z metodą `export`
+- [x] Przenieść funkcje do `tables.py`. `ExportedJob` z metodą `export`
   przenieść do `raw_sources/exported_job.py`.
-- [ ] Usunąć `tabular.py` i `named_tuples.py`. W `xml_export.py` zostają
+- [x] Usunąć `tabular.py` i `named_tuples.py`. W `xml_export.py` zostają
   `xml_name`, `tag_name` i `xml_data`, a w `json_export.py` tylko
   `json_records`. `functions.py` po REF-316 jest pusty, więc usunąć
   też ten plik.
-- [ ] Pakiety `ccpl` i `plwordnet` rejestrują
+- [x] Pakiety `ccpl` i `plwordnet` rejestrują
   `Tables.export_xml_zip` i `Tables.export_wordnet`, a
   `polish_wfn/raw_export.py` woła `tables.tabular(…)`.
 - `tables.py` zacznie importować `hooks.py`, więc `hooks.py` ma
@@ -1360,12 +1360,18 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
   cykl.
 - `export_xml_zip` tylko pomija `path`, ale zgodnie z poleceniem
   zostaje osobną metodą.
-- [ ] Usunąć eksporty starych nazw z `raw_sources/__init__.py`, bez
+- [x] Usunąć eksporty starych nazw z `raw_sources/__init__.py`, bez
   aliasów.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_raw_sources.py`
   i `tests/source_modules/`.
+- Wykonanie (2026-12-25): krok a — eksport 00a jako metody `Tables`
+  (commit 1dd00474); krok b — `ExportedJob` z klasową metodą `export`
+  w `raw_sources/exported_job.py`, `raw_sources.py` używa
+  `partial(ExportedJob.export, …)`, usunięte `named_tuples.py` i
+  `functions.py`, `__init__.py` bez starych eksportów; bramki zielone
+  (ruff, mypy --strict, lint-imports, 575 testów).
 
 ### REF-363 — `runner`: publiczne nazwy
 

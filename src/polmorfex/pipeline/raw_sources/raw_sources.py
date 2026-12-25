@@ -18,7 +18,7 @@ from polmorfex.pipeline.raw_sources.dataclasses import (
     Input,
     RawSourcesOptions,
 )
-from polmorfex.pipeline.raw_sources.functions import export
+from polmorfex.pipeline.raw_sources.exported_job import ExportedJob
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.sources import is_reference_file, resolve_file_path
 
@@ -70,7 +70,7 @@ class RawSources(SourceTableResult):
         input_files: dict[str, dict[str, dict[str, object]]] = {}
         for exported in parallel_map(
             partial(
-                export,
+                ExportedJob.export,
                 opts.output_dir,
                 public_source_ids(opts.sources_dir),
                 flat,

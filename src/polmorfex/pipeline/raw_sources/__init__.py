@@ -12,9 +12,8 @@ from polmorfex.pipeline.raw_sources.dataclasses import (
     Input,
     RawSourcesOptions,
 )
-from polmorfex.pipeline.raw_sources.functions import export
+from polmorfex.pipeline.raw_sources.exported_job import ExportedJob
 from polmorfex.pipeline.raw_sources.json_export import json_records
-from polmorfex.pipeline.raw_sources.named_tuples import ExportedJob
 from polmorfex.pipeline.raw_sources.raw_sources import RawSources
 from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.raw_sources.xml_export import (
@@ -35,7 +34,6 @@ __all__ = [
     "RawSources",
     "RawSourcesOptions",
     "Tables",
-    "export",
     "json_records",
     "tag_name",
     "xml_data",
