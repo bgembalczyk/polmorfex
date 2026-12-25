@@ -4089,6 +4089,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
                 ["remonter", "remonter#French"],
                 ["French", "French#English"],
             ],
+            "etymology_text": "From French remonter.",
             "senses": [make_sense("remonta", "noun", "feminine")],
             "dataset": "kaikki_enwiktionary",
         },
@@ -4116,6 +4117,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
             "head_templates",
             "etymology_templates",
             "etymology_links",
+            "etymology_text",
             "senses",
         ],
     )
@@ -5135,6 +5137,7 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
                 ["volley", "volley#English"],
                 ["English", "en#Language"],
             ],
+            "etymology_text": "From English volley.",
             "senses": [
                 {
                     "tags": ["inanimate", "masculine"],
@@ -5178,6 +5181,7 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
             "head_templates",
             "etymology_templates",
             "etymology_links",
+            "etymology_text",
             "senses",
         ],
     )

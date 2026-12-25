@@ -52,6 +52,9 @@ class Lift:
     nullable: frozenset[str] = frozenset()
     # The lifts of the tables of a source, by the name of the table.
     tables: dict[str, Lift] = field(default_factory=dict)
+    # Dropped columns which the rows still carry, as they were, for
+    # the rules of Stage 00b; no table stores them.
+    context: frozenset[str] = frozenset()
 
     @classmethod
     def of(cls, source: str, path: str = "") -> Lift:
@@ -157,6 +160,8 @@ class Lift:
         for name, cell in cells.items():
             if name not in self.drop:
                 self.spread(name, cell, row)
+            elif name in self.context:
+                row[name] = cell
         return row
 
     def spread_list(self, name: str, cell: str, row: dict[str, str]) -> None:

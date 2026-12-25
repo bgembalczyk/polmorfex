@@ -594,3 +594,9 @@ KAIKKI_EN_LEMMA_ONLY_COLUMNS: tuple[str, ...] = (
     "forms.tags",
     "inflection_templates.name",
 )
+
+
+# ``(word, display)`` of the etymology links to linguistic terms.
+KAIKKI_EN_GLOSSARY_LINKS = frozenset(
+    {("dnia", "Adverbialization"), ("Giza", "mazurzenie")}
+)

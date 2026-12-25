@@ -31,6 +31,7 @@ from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_NODE_COLUMNS,
     ETYMOLOGY_NODE_DEFAULTS,
     ETYMOLOGY_NODES_KEY,
+    GLOSSARY_LINKS,
     LINK_WITHOUT_LANGUAGE_REASON,
     EtymologyLinkRow,
     EtymologyNode,
@@ -109,6 +110,7 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     alternative_cells,
     etymology_templates_summary,
     inflection_template_summary,
+    link_reasons,
     long_etymology_cells,
     paradigm_summary,
     predict_inflection_template,
@@ -412,6 +414,9 @@ class TableWriters:
         default_factory=dict
     )
     ccpl_context: CcplTokenContext | None = None
+    deferred_link_reasons: dict[str, dict[str, int]] = field(
+        default_factory=dict
+    )
     compacted: CompactedRows = field(init=False)
     deferred_rows: DeferredRows = field(init=False)
 
@@ -756,7 +761,7 @@ class TableWriters:
         self._write_etymology_links(
             stack,
             (part, active_part, active_target),
-            (record_row, processed.get("etymology_links", "")),
+            (record_row, processed),
             sampling,
         )
         self._write_companions(
@@ -1015,7 +1020,7 @@ class TableWriters:
         self,
         stack: ExitStack,
         location: tuple[str, str, Path],
-        payload: tuple[int, str],
+        record: tuple[int, dict[str, str]],
         sampling: tuple[bool, str],
     ) -> None:
         """Stream extracted ``etymology_links`` to relational TSV."""
@@ -1025,13 +1030,13 @@ class TableWriters:
             and self.layout.part_has_col(part, "etymology_links")
         ):
             return
-        record_row, cell = payload
-        link_rows = extract_etymology_links(cell)
-        if deferred := [x for x in link_rows if x.without_language]:
+        record_row, row = record
+        links = extract_etymology_links(row.get("etymology_links", ""))
+        link_rows, deferred = self._split_links(row, links)
+        if deferred:
             self._write_deferred_links(
                 stack, (part, active_target), (record_row, deferred), sampling
             )
-        link_rows = tuple(x for x in link_rows if not x.without_language)
         if not link_rows:
             return
         writer = self.files.sidecar_writer(
@@ -1047,14 +1052,41 @@ class TableWriters:
             values = link.to_cells(record_row)
             self.files.write_row(writer, values, sampling)
 
+    def _split_links(
+        self, row: dict[str, str], links: tuple[EtymologyLinkRow, ...]
+    ) -> tuple[list[EtymologyLinkRow], list[tuple[EtymologyLinkRow, str]]]:
+        """Split ``links`` into kept ones and deferred ones."""
+        named = [link for link in links if not link.without_language]
+        reasons = (
+            link_reasons(
+                row,
+                [link.display for link in named],
+                GLOSSARY_LINKS.get(self.files.source, frozenset()),
+            )
+            if self.files.source == KAIKKI_EN_SOURCE
+            else [""] * len(named)
+        )
+        found = dict(
+            zip((link.link_index for link in named), reasons, strict=True)
+        )
+        kept: list[EtymologyLinkRow] = []
+        deferred: list[tuple[EtymologyLinkRow, str]] = []
+        for link in links:
+            reason = found.get(link.link_index, LINK_WITHOUT_LANGUAGE_REASON)
+            if reason:
+                deferred.append((link, reason))
+            else:
+                kept.append(link)
+        return kept, deferred
+
     def _write_deferred_links(
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        payload: tuple[int, list[EtymologyLinkRow]],
+        payload: tuple[int, list[tuple[EtymologyLinkRow, str]]],
         sampling: tuple[bool, str],
     ) -> None:
-        """Stream links naming no language to the deferred TSV."""
+        """Stream the deferred links to their TSV."""
         part, active_target = location
         record_row, links = payload
         deferred_target = (
@@ -1071,13 +1103,17 @@ class TableWriters:
                 (*DEFERRED_LINK_COLUMNS, *DEFER_METADATA_COLUMNS),
             ),
         )
-        for link in links:
+        counts = self.deferred_link_reasons.setdefault(part, {})
+        for link, reason in links:
             values = (
                 *link.to_deferred_cells(record_row),
-                LINK_WITHOUT_LANGUAGE_REASON,
-                "anchor",
+                reason,
+                "anchor"
+                if reason == LINK_WITHOUT_LANGUAGE_REASON
+                else "display",
             )
             self.files.write_row(writer, values, sampling)
+            counts[reason] = counts.get(reason, 0) + 1
 
     def _filter_templates(
         self, part: str, row: dict[str, str], part_cols: set[str]
@@ -2276,7 +2312,9 @@ class TableWriters:
                 *DEFER_METADATA_COLUMNS,
             ]
             entry["json_columns"] = list(DEFERRED_LINK_JSON_COLUMNS)
-            entry["reasons"] = {LINK_WITHOUT_LANGUAGE_REASON: writer.rows}
+            entry["reasons"] = dict(
+                sorted(self.deferred_link_reasons[part].items())
+            )
             summary[DEFERRED_LINKS_KEY] = entry
 
     def _constant_node_columns(self, part: str) -> tuple[str, ...]:

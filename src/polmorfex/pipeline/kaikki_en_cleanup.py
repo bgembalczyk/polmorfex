@@ -35,6 +35,23 @@ CENSORED_SPELLING_REASON = "censored_spelling"
 EMPTY_GLOSS_REASON = "empty_gloss"
 CONTRADICTORY_GENDER_REASON = "contradictory_gender"
 WRONG_SURNAME_DECLENSION_REASON = "wrong_surname_declension"
+ETYMOLOGY_TREE_LINK_REASON = "etymology_tree_link"
+COMPARISON_LINK_REASON = "comparison_link"
+GLOSSARY_LINK_REASON = "glossary_link"
+ETYMOLOGY_TEXT_COLUMN = "etymology_text"
+_TREE_HEADING = "Etymology tree"
+# A tree ends with ``Polish <word>``, then comes one description line.
+_TREE_LINES = 3
+# A comparison runs from a marker to the first end of it. A closing
+# bracket does not end it, as the next language may follow.
+_COMPARISON_RE = re.compile(
+    r"\b(?:Compare|compare|Cf\.|cf\.|See also|see also|Cognates?"
+    r"|Doublet of|doublet of)(?!\w)"
+)
+_COMPARISON_END_RE = re.compile(
+    r"\.(?=\s|$)|;|ultimately|By surface analysis|borrowed|derived"
+    r"|inherited|, from"
+)
 _SURNAME_CATEGORY = "Polish surnames"
 _SURNAME_ENDING = "nia"
 # Endings of a feminine surname declined like a foreign word.
@@ -224,6 +241,67 @@ def wrong_surname_forms(row: Mapping[str, str]) -> dict[int, str]:
         for index, form in enumerate(_value(row, "forms.form") or [])
         if str(form).endswith(_FOREIGN_ENDINGS)
     }
+
+
+def _description(word: str, text: str) -> str:
+    """Return ``text`` without its etymology tree."""
+    if not text.startswith(_TREE_HEADING):
+        return text
+    lines = text.split("\n")
+    if (
+        len(lines) < _TREE_LINES
+        or lines[0] != _TREE_HEADING
+        or lines[-2] != f"Polish {word}"
+    ):
+        msg = f"Unexpected etymology tree of {word!r}"
+        raise ValueError(msg)
+    return lines[-1]
+
+
+def _only_compared(display: str, text: str) -> bool:
+    """Return whether ``text`` names ``display`` only to compare."""
+    spans: list[tuple[int, int]] = []
+    for marker in _COMPARISON_RE.finditer(text):
+        end = _COMPARISON_END_RE.search(text, marker.end())
+        spans.append((marker.start(), end.start() if end else len(text)))
+    return all(
+        any(
+            start <= found.start() and found.start() + len(display) <= end
+            for start, end in spans
+        )
+        for found in re.finditer(f"(?={re.escape(display)})", text)
+    )
+
+
+def link_reasons(
+    row: Mapping[str, str],
+    displays: Sequence[str],
+    glossary: frozenset[tuple[str, str]],
+) -> list[str]:
+    """Return why each link is not an origin of the word, or ``""``.
+
+    ``glossary`` holds the ``(word, display)`` pairs of links to
+    linguistic terms.
+    """
+    if not displays:
+        return []
+    word = str(_value(row, "word"))
+    text = str(_value(row, ETYMOLOGY_TEXT_COLUMN) or "")
+    description = _description(word, text)
+    reasons: list[str] = []
+    for display in displays:
+        if display not in description:
+            if description == text:
+                msg = f"Link {display!r} of {word!r} is not in its etymology"
+                raise ValueError(msg)
+            reasons.append(ETYMOLOGY_TREE_LINK_REASON)
+        elif _only_compared(display, description):
+            reasons.append(COMPARISON_LINK_REASON)
+        elif (word, display) in glossary:
+            reasons.append(GLOSSARY_LINK_REASON)
+        else:
+            reasons.append("")
+    return reasons
 
 
 def _paradigm_pos(tags: Sequence[str]) -> str:

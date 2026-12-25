@@ -28,6 +28,7 @@ from polmorfex.core.io import (
     str_column,
 )
 from polmorfex.core.source_registry import (
+    SourceRegistry,
     SourceSet,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
@@ -50,6 +51,10 @@ ETYMOLOGY_NODE_MODIFIER_COLUMNS: tuple[str, ...] = (
 )
 ETYMOLOGY_CLEANUP_SOURCES: SourceSet = SourceSet(
     "ETYMOLOGY_CLEANUP_SOURCES", set()
+)
+# ``(word, display)`` of the links to linguistic terms of a source.
+GLOSSARY_LINKS: SourceRegistry[frozenset[tuple[str, str]]] = SourceRegistry(
+    "GLOSSARY_LINKS", {}
 )
 ETYMON_TEMPLATES = frozenset({"ety", "etymon"})
 ETYMOLOGY_ARG_COLUMNS: tuple[str, ...] = (

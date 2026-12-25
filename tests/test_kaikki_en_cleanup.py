@@ -18,6 +18,7 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
+    link_reasons,
     paradigm_mismatch,
     paradigm_summary,
 )
@@ -168,10 +169,11 @@ def test_link_without_language_round_trip(tmp_path: Path) -> None:
                 "word": "radiomonter",
                 "pos": "noun",
                 "etymology_links": links,
+                "etymology_text": "From monter and radio.",
                 "dataset": "kaikki_enwiktionary",
             }
         ],
-        json_columns=["word", "pos", "etymology_links"],
+        json_columns=["word", "pos", "etymology_links", "etymology_text"],
     )
     out = tmp_path / "00b"
     SourceWords.export(
@@ -423,6 +425,74 @@ def test_helper_templates_do_not_keep_a_form(head: str, table: str) -> None:
         "records",
     )
     assert matched == table
+
+
+_TREE = "Etymology tree\nLatin radiusbor.\nPolish radio\n"
+
+
+@pytest.mark.parametrize(
+    ("display", "text", "reason"),
+    [
+        ("radius", _TREE + "From German Radio.", "etymology_tree_link"),
+        ("Radio", _TREE + "From German Radio.", ""),
+        (
+            "radio",
+            "From x. Compare English (radio), radio.",
+            "comparison_link",
+        ),
+        ("radio", "Compare radio. From radio.", ""),
+        ("radio", "Compare code, ultimately from radio.", ""),
+        ("mazurzenie", "Due to mazurzenie.", "glossary_link"),
+    ],
+)
+def test_link_reasons(display: str, text: str, reason: str) -> None:
+    """A tree, comparison or glossary link is not an origin."""
+    row = {"word": '"radio"', "etymology_text": json.dumps(text)}
+    glossary = frozenset({("radio", "mazurzenie")})
+    assert link_reasons(row, [display], glossary) == [reason]
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["Etymology tree\nPolish radio", "From nothing.", ""],
+)
+def test_link_reasons_unexpected_text(text: str) -> None:
+    """A broken tree or a link outside the text stops the export."""
+    row = {"word": '"radio"', "etymology_text": json.dumps(text)}
+    with pytest.raises(ValueError, match="'radio'"):
+        link_reasons(row, ["German"], frozenset())
+
+
+def test_etymology_text_is_not_stored(tmp_path: Path) -> None:
+    """``etymology_text`` reaches the rules but no table."""
+    write_manifest(tmp_path / "sources", _SOURCE)
+    record = {
+        "word": "radio",
+        "pos": "noun",
+        "etymology_links": [["radio", "radio#Latin"], ["x", "x#Latin"]],
+        "etymology_text": _TREE + "From x.",
+        "dataset": _SOURCE,
+    }
+    write_raw_jsonl(
+        tmp_path / "raw",
+        _SOURCE,
+        "en.jsonl.gz",
+        [record, record | {"word": "k*rwa"}],
+        json_columns=["word", "pos", "etymology_links", "etymology_text"],
+    )
+    out = tmp_path / "00b"
+    SourceWords.export(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=tmp_path / "sources",
+            output_dir=out,
+            sources=(_SOURCE,),
+        )
+    )
+    tables = [*out.rglob("*.tsv"), out / "SUMMARY.yaml"]
+    assert (out / "deferred" / _SOURCE / "records.tsv") in tables
+    for path in tables:
+        assert "etymology_text" not in path.read_text("utf-8"), path
 
 
 @pytest.mark.parametrize(

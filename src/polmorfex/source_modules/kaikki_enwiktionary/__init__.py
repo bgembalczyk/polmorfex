@@ -6,7 +6,10 @@ from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
-from polmorfex.pipeline.etymology_cleanup import ETYMOLOGY_CLEANUP_SOURCES
+from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_CLEANUP_SOURCES,
+    GLOSSARY_LINKS,
+)
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES,
     DEDUPLICATED_LISTS,
@@ -28,7 +31,10 @@ from polmorfex.pipeline.inflected_cleanup import (
     LEMMA_HEAD_COLUMNS,
     DerivedHeadRule,
 )
-from polmorfex.pipeline.kaikki_en_cleanup import wrong_surname_forms
+from polmorfex.pipeline.kaikki_en_cleanup import (
+    ETYMOLOGY_TEXT_COLUMN,
+    wrong_surname_forms,
+)
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
@@ -59,6 +65,7 @@ from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
     KAIKKI_EN_DEPTHS,
     KAIKKI_EN_DROP,
+    KAIKKI_EN_GLOSSARY_LINKS,
     KAIKKI_EN_HEAD_TEMPLATE_ARGS,
     KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
     KAIKKI_EN_LEMMA_ONLY_COLUMNS,
@@ -83,6 +90,8 @@ SAMPLE_FIELDS.register(
 )
 
 ETYMOLOGY_CLEANUP_SOURCES.register("kaikki_enwiktionary")
+
+GLOSSARY_LINKS.register("kaikki_enwiktionary", KAIKKI_EN_GLOSSARY_LINKS)
 
 FORM_DEFERRAL_RULES.register(
     "kaikki_enwiktionary",
@@ -223,6 +232,7 @@ LIFTS.register(
         KAIKKI_EN_LISTS.kept_keys(KAIKKI_EN_SKIP, KAIKKI_EN_DROP),
         skip=KAIKKI_EN_SKIP,
         depths=KAIKKI_EN_DEPTHS,
+        context=frozenset({ETYMOLOGY_TEXT_COLUMN}),
     ),
 )
 
