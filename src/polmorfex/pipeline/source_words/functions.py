@@ -496,11 +496,9 @@ def export_table(
         pl_deferred={},
         pl_deferred_reasons={},
         companion_writers={},
-        dict_writers={},
         derived_exceptions={},
         shared_writers={},
         shared_ids={},
-        dict_ids={},
     )
     with ExitStack() as stack:
         _write_table_rows(stack, writers, raw, (table, files, path), reshaped)

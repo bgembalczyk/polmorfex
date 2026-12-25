@@ -50,15 +50,12 @@ from polmorfex.pipeline.form_cleanup import (
     ROW_KEY_COLUMNS,
     CompanionTableSpec,
     DeferredFormRow,
-    DictionaryColumnSpec,
     FormDeferralRule,
-    deduplicate_slot_tags,
     derived_forms_sense_index_summary,
     derived_forms_source_summary,
     extract_forms_sense_index_exception,
     extract_forms_source_exception,
     split_deferred_forms,
-    strip_implicit_tag,
 )
 from polmorfex.pipeline.form_headers import (
     FORM_HEADER_COLUMNS,
@@ -231,6 +228,9 @@ from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
 )
+from polmorfex.pipeline.source_words.table_writers.dictionaries import (
+    Dictionaries,
+)
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
     COMPACT_FEATURES_KEY,
@@ -395,17 +395,16 @@ class TableWriters:
     pl_deferred: dict[tuple[str, str], TableTsvWriter]
     pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
     companion_writers: dict[tuple[str, str], TableTsvWriter]
-    dict_writers: dict[tuple[str, str], TableTsvWriter]
     derived_exceptions: dict[str, TableTsvWriter]
     shared_writers: dict[str, TableTsvWriter]
     shared_ids: dict[tuple[str, ...], str]
-    dict_ids: dict[tuple[str, str], dict[str, str]]
     uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
         default_factory=dict
     )
     ccpl_context: CcplTokenContext | None = None
     compacted: CompactedRows = field(init=False)
     deferred_rows: DeferredRows = field(init=False)
+    dictionaries: Dictionaries = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
@@ -413,6 +412,7 @@ class TableWriters:
         self.deferred_rows = DeferredRows(
             files=self.files, columns=self.columns
         )
+        self.dictionaries = Dictionaries(files=self.files, layout=self.layout)
 
     def _plwn_columns(self) -> list[str]:
         """Return physical header columns when normalizing plWordNet."""
@@ -729,7 +729,7 @@ class TableWriters:
             sampling,
         )
         if self.layout.dictionary_specs:
-            processed = self._encode_dictionaries(
+            processed = self.dictionaries.encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
             )
         self._write_etymology_links(
@@ -1040,91 +1040,6 @@ class TableWriters:
                 "anchor",
             )
             self.files.write_row(writer, values, sampling)
-
-    @staticmethod
-    def _dict_key(part: str, spec: DictionaryColumnSpec) -> tuple[str, str]:
-        """Return writer/ID map key for ``spec`` in ``part``."""
-        if spec.share_with_splits:
-            return "", spec.column
-        return part, spec.column
-
-    def _intern_dict_value(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        spec: DictionaryColumnSpec,
-        encoded_val: str,
-    ) -> str:
-        """Return or assign a deterministic ID for ``encoded_val``."""
-        part, active_target = location
-        key = self._dict_key(part, spec)
-        mapping = self.dict_ids.setdefault(key, {})
-        item_id = mapping.get(encoded_val)
-        if item_id is not None:
-            return item_id
-        item_id = str(len(mapping) + 1)
-        mapping[encoded_val] = item_id
-        if key not in self.dict_writers:
-            dict_target = active_target.with_name(
-                f"{spec.table_name}{TSV_SUFFIX}"
-            )
-            self.dict_writers[key] = TableTsvWriter.open(
-                stack, dict_target, [spec.key_column, spec.dict_value_column]
-            )
-        dict_writer = self.dict_writers[key]
-        pair = (item_id, encoded_val)
-        dict_writer.write_public(
-            pair,
-            self.files.public_row(dict_writer, pair),
-            sampled=True,
-            key=item_id,
-        )
-        return item_id
-
-    def _encode_dictionaries(
-        self,
-        stack: ExitStack,
-        part: str,
-        active_target: Path,
-        row: dict[str, str],
-        part_cols: set[str],
-    ) -> dict[str, str]:
-        """Replace dictionary-encoded cells with stable IDs."""
-        updated = dict(row)
-        location = (part, active_target)
-        for spec in self.layout.dict_specs_for(part):
-            if spec.column not in part_cols:
-                continue
-            val = updated.get(spec.column, "")
-            if not val:
-                continue
-            if spec.element_wise:
-                items = json.loads(val)
-                ids = [
-                    int(
-                        self._intern_dict_value(
-                            stack, location, spec, json_text(item)
-                        )
-                    )
-                    for item in items
-                ]
-                if spec.sort_element_ids:
-                    ids.sort()
-                updated[spec.column] = json_text(ids)
-            else:
-                encoded = val
-                if spec.dedup_slot_tags:
-                    encoded, _ = deduplicate_slot_tags(encoded)
-                if spec.implicit_tag:
-                    encoded = strip_implicit_tag(
-                        encoded,
-                        spec.implicit_tag,
-                        sorted_list=spec.sorted_list,
-                    )
-                updated[spec.column] = self._intern_dict_value(
-                    stack, location, spec, encoded
-                )
-        return updated
 
     def _extract_forms_source(
         self,
@@ -1911,7 +1826,8 @@ class TableWriters:
             spec.column
             for spec in self.layout.dict_specs_for(part)
             if not spec.element_wise
-            and self._dict_key(part, spec) in self.dict_writers
+            and self.dictionaries.dict_key(part, spec)
+            in self.dictionaries.dict_writers
         )
         companion_cols = tuple(
             col for _, cols in self.layout.companions_for(part) for col in cols
@@ -2428,11 +2344,12 @@ class TableWriters:
                 for rule in self.cells.conditional_defaults
             }
         part_dicts = {
-            spec.column: self.dict_writers[
-                self._dict_key(part, spec)
+            spec.column: self.dictionaries.dict_writers[
+                self.dictionaries.dict_key(part, spec)
             ].dictionary_summary(self.files.root, spec)
             for spec in self.layout.dict_specs_for(part)
-            if self._dict_key(part, spec) in self.dict_writers
+            if self.dictionaries.dict_key(part, spec)
+            in self.dictionaries.dict_writers
         }
         if part_dicts:
             summary[DICTIONARY_COLUMNS_KEY] = part_dicts
