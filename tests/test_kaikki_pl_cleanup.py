@@ -24,6 +24,7 @@ from polmorfex.pipeline.pl_compaction import (
 from polmorfex.pipeline.related_cleanup import (
     collocation_pattern,
     collocation_template,
+    phrase_defer_reason,
     related_defer_reason,
 )
 from polmorfex.pipeline.source_words import (
@@ -361,3 +362,24 @@ def test_gloss_label_round_trip(tmp_path: Path) -> None:
     labels = out / "kaikki_plwiktionary" / "gloss_labels.tsv"
     assert "rzecz. odczas. od" in labels.read_text("utf-8")
     assert json.loads(read_back[0]["senses"]) == record["senses"]
+
+
+@pytest.mark.parametrize(
+    ("phrase", "reason"),
+    [
+        ("drogowa", "phrase_without_headword"),
+        ("germanofobski", ""),
+        ("germ czar", ""),
+        ("bez infrastruktura", ""),
+        ("dobry inżynier", ""),
+        ("germano a / b / c", "slash_list"),
+        ("gw. germano", "embedded_label"),
+        ("germano = niemiecki", "explanation"),
+        ("Germano to bardzo dobre i długie zdanie o niczym.", "sentence"),
+        ("Germano krótkie zdanie.", ""),
+    ],
+)
+def test_phrase_defer_reason(phrase: str, reason: str) -> None:
+    """A phrase must name the headword or a related word of it."""
+    forms = ["germano-", "infrastruktura"]
+    assert phrase_defer_reason(phrase, forms, {"inżynier"}) == reason

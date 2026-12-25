@@ -77,6 +77,65 @@ CITATION_REASON = "citation"
 _CROSS_REFERENCES = ("zob.", "por.", "zobacz też", "zobacz słowa")
 
 
+PHRASE_WITHOUT_HEADWORD_REASON = "phrase_without_headword"
+SLASH_LIST_REASON = "slash_list"
+EMBEDDED_LABEL_REASON = "embedded_label"
+EXPLANATION_REASON = "explanation"
+SENTENCE_REASON = "sentence"
+_PHRASE_LABELS = (*RELATION_LABELS, "gw.", "reg.")
+_WORD_RE = re.compile(r"\w+")
+# A word or form this short is not looked for inside other words.
+_SHORT_WORD = 2
+_STEM_MIN = 3
+_SENTENCE_MIN = 45
+
+
+def phrase_defer_reason(
+    phrase: str, forms: list[str], others: set[str]
+) -> str:
+    """Return why an untagged phrase is broken, or an empty string.
+
+    ``forms`` are the headword and its forms, ``others`` the words of
+    the related words of the record, all lower case.
+    """
+    text = phrase.lower()
+    if not _names_headword(text, forms, others):
+        return PHRASE_WITHOUT_HEADWORD_REASON
+    if text.count(" / ") > 1:
+        return SLASH_LIST_REASON
+    if text.startswith(_PHRASE_LABELS):
+        return EMBEDDED_LABEL_REASON
+    if "=" in text:
+        return EXPLANATION_REASON
+    if (
+        phrase[:1].isupper()
+        and phrase.endswith(".")
+        and len(phrase) > _SENTENCE_MIN
+    ):
+        return SENTENCE_REASON
+    return ""
+
+
+def _names_headword(text: str, forms: list[str], others: set[str]) -> bool:
+    """Tell whether a phrase has anything to do with its headword.
+
+    ponytail: a stem is just the word without three letters, so some
+    good phrases of short headwords are deferred too.
+    """
+    words = set(_WORD_RE.findall(text))
+    stems = (
+        word[: max(_STEM_MIN, len(word) - _STEM_MIN)]
+        for word in _WORD_RE.findall(forms[0])
+        if len(word) >= _STEM_MIN
+    )
+    return (
+        any(len(form) > _SHORT_WORD and form in text for form in forms)
+        or not words.isdisjoint(forms)
+        or any(stem in text for stem in stems)
+        or any(len(word) > _SHORT_WORD for word in words & others)
+    )
+
+
 def related_defer_reason(word: str) -> str:
     """Return why a related word is broken, or an empty string."""
     if "…" in word or word == "...":
@@ -274,12 +333,18 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
                 notes.self_references += 1
             items.append((word, si_val, tag_val))
 
+    forms = [
+        str(form).lower()
+        for form in [headword, *json.loads(row.get("forms.form", "") or "[]")]
+    ]
     kept = drop_poorer_duplicates(items)
+    poorer = len(items) - len(kept)
+    kept = _defer_phrases(kept, forms, deferred)
     related, phrases = _encode_related(kept, row_sense)
     return RelatedSplit(
         related,
         phrases,
-        len(items) - len(kept),
+        poorer,
         collocations,
         deferred,
         notes,
@@ -291,6 +356,34 @@ def _is_phrase(item: tuple[str, object, object]) -> bool:
     """Tell whether an entry is an untagged phrase with a sense."""
     _, sense, tags = item
     return tags is None and isinstance(sense, str) and bool(sense)
+
+
+def _defer_phrases(
+    kept: list[tuple[str, object, object]],
+    forms: list[str],
+    deferred: list[PlDeferred],
+) -> list[tuple[str, object, object]]:
+    """Move the broken phrases of ``kept`` to ``deferred``."""
+    others = {
+        found
+        for item in kept
+        if not _is_phrase(item)
+        for found in _WORD_RE.findall(split_relation(item[0])[1].lower())
+    }
+    active = []
+    for item in kept:
+        reason = (
+            phrase_defer_reason(item[0], forms, others)
+            if _is_phrase(item)
+            else ""
+        )
+        if reason:
+            deferred.append(
+                PlDeferred("related", item, reason, "related.word")
+            )
+        else:
+            active.append(item)
+    return active
 
 
 def _encode_related(
