@@ -23,10 +23,7 @@ from polmorfex.pipeline.source_words.registry import (
 )
 from polmorfex.pipeline.source_words.reshape import Reshape
 from polmorfex.pipeline.source_words.source_words import SourceWords
-from polmorfex.pipeline.source_words.table_writers import (
-    TableWriters,
-    deferred_summary,
-)
+from polmorfex.pipeline.source_words.table_writers import TableWriters
 
 __all__ = [
     "RESHAPED",
@@ -35,7 +32,6 @@ __all__ = [
     "SourceWords",
     "SourceWordsOptions",
     "TableWriters",
-    "deferred_summary",
     "export_source",
     "export_table",
     "reshape_of",

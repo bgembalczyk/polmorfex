@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.io import (
-    SampledTsvWriter,
     escape,
     json_text,
 )
@@ -36,11 +35,9 @@ from polmorfex.pipeline.etymology_cleanup import (
     DEFERRED_LINK_JSON_COLUMNS,
     DEFERRED_LINKS_KEY,
     ETYMOLOGY_LINK_COLUMNS,
-    ETYMOLOGY_LINK_JSON_COLUMNS,
     ETYMOLOGY_LINKS_KEY,
     ETYMOLOGY_NODE_COLUMNS,
     ETYMOLOGY_NODE_DEFAULTS,
-    ETYMOLOGY_NODE_JSON_COLUMNS,
     ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
     LINK_WITHOUT_LANGUAGE_REASON,
@@ -57,7 +54,6 @@ from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
     DEFERRED_FORM_COLUMNS,
-    DEFERRED_FORM_JSON_COLUMNS,
     DEFERRED_FORMS_KEY,
     DERIVED_FORMS_SENSE_INDEX_KEY,
     DERIVED_FORMS_SOURCE_KEY,
@@ -85,11 +81,9 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.form_headers import (
     FORM_HEADER_COLUMNS,
-    FORM_HEADER_JSON_COLUMNS,
     FORM_HEADERS_KEY,
     FormHeaderRow,
     FormHeaderRule,
-    default_rule_summary,
     extract_form_headers,
 )
 from polmorfex.pipeline.inflected_cleanup import (
@@ -290,6 +284,7 @@ from polmorfex.pipeline.singleton_lists import (
     spread_unwrapped_objects,
     unwrap_row,
 )
+from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 from polmorfex.pipeline.text_cleanup import (
     TextCleanupSpec,
     TextCleanupStats,
@@ -380,173 +375,6 @@ def filter_sparse_metadata(
     return filtered
 
 
-def deferred_summary(
-    root: Path,
-    writer: SampledTsvWriter,
-    columns: tuple[list[str], list[str]],
-    reasons: dict[str, int],
-    by_columns: dict[str, int],
-) -> dict[str, Any]:
-    """Return the summary dictionary of one deferred table."""
-    all_columns, json_columns = columns
-    entry = writer.summary(root)
-    entry["columns"] = [*all_columns, *DEFER_METADATA_COLUMNS]
-    entry["json_columns"] = list(json_columns)
-    entry["reasons"] = dict(sorted(reasons.items()))
-    entry["by_columns"] = dict(sorted(by_columns.items()))
-    return entry
-
-
-def deferred_forms_summary(
-    root: Path,
-    writer: SampledTsvWriter,
-    reasons: dict[str, int],
-    affected_rows: int,
-) -> dict[str, Any]:
-    """Return the summary dictionary of a deferred-forms table."""
-    entry = writer.summary(root)
-    entry["columns"] = list(DEFERRED_FORM_COLUMNS)
-    entry["json_columns"] = list(DEFERRED_FORM_JSON_COLUMNS)
-    entry["affected_rows"] = affected_rows
-    entry["reasons"] = dict(sorted(reasons.items()))
-    return entry
-
-
-def dictionary_summary(
-    root: Path,
-    writer: SampledTsvWriter,
-    spec: DictionaryColumnSpec,
-) -> dict[str, Any]:
-    """Return the summary dictionary of a lookup-dictionary table."""
-    val_col = spec.dict_value_column
-    entry = writer.summary(root)
-    entry["columns"] = [spec.key_column, val_col]
-    entry["json_columns"] = [val_col] if spec.json_encoded else []
-    entry["key_column"] = spec.key_column
-    entry["value_column"] = val_col
-    if spec.element_wise:
-        entry["element_wise"] = True
-    if spec.sort_element_ids:
-        entry["sorted"] = True
-    if spec.implicit_tag:
-        entry["implicit_tag"] = spec.implicit_tag
-    if spec.sorted_list:
-        entry["sorted"] = True
-    if spec.dedup_slot_tags:
-        entry["dedup_slot_tags"] = True
-    return entry
-
-
-def companion_summary(
-    root: Path,
-    writer: SampledTsvWriter | None,
-    spec: CompanionTableSpec,
-    value_columns: tuple[str, ...],
-    split_ids: dict[str, SplitIdSpec] | None = None,
-) -> dict[str, Any]:
-    """Return the summary dictionary of a companion TSV table."""
-    entry: dict[str, Any] = {}
-    splits = split_ids or {}
-    if writer is not None:
-        entry = writer.summary(root)
-        if spec.long_format_column:
-            raw_cols = [spec.key_column, spec.long_format_column]
-            raw_json = [
-                *(
-                    [spec.key_column]
-                    if spec.key_column not in ROW_KEY_COLUMNS
-                    else []
-                ),
-                spec.long_format_column,
-            ]
-        else:
-            raw_cols = [
-                spec.key_column,
-                *spec.context_columns,
-                *value_columns,
-            ]
-            raw_json = [
-                *(
-                    [spec.key_column]
-                    if spec.key_column not in ROW_KEY_COLUMNS
-                    else []
-                ),
-                *spec.context_columns,
-                *value_columns,
-            ]
-        entry["columns"] = expand_column_names(raw_cols, splits)
-        entry["json_columns"] = expand_column_names(raw_json, splits)
-        if comp_split := split_id_metadata(raw_cols, splits):
-            entry[SPLIT_ID_COLUMNS_KEY] = comp_split
-    entry["key_column"] = spec.key_column
-    entry["value_columns"] = list(value_columns)
-    if spec.long_format_column:
-        entry["long_format_column"] = spec.long_format_column
-    if spec.default_value:
-        entry["default_value"] = spec.default_value
-    return entry
-
-
-def etymology_nodes_summary(
-    root: Path,
-    writer: SampledTsvWriter,
-    affected_rows: int,
-    *,
-    constant: tuple[str, ...] = (),
-) -> dict[str, Any]:
-    """Return the summary dictionary of ``etymology_nodes.tsv``."""
-    entry = writer.summary(root)
-    cols = [col for col in ETYMOLOGY_NODE_COLUMNS if col not in constant]
-    for column in constant:
-        entry[f"default_{column}"] = json.loads(
-            ETYMOLOGY_NODE_DEFAULTS[column]
-        )
-    if constant:
-        entry["bytes"] = writer.path.stat().st_size
-        sample_entry = entry["sample_file"]
-        if isinstance(sample_entry, dict):
-            sample_entry["columns"] = [
-                col for col in sample_entry["columns"] if col not in constant
-            ]
-            sample_entry["bytes"] = writer.sample_path.stat().st_size
-    entry["columns"] = cols
-    entry["json_columns"] = list(ETYMOLOGY_NODE_JSON_COLUMNS)
-    entry["affected_rows"] = affected_rows
-    return entry
-
-
-def etymology_links_summary(
-    root: Path,
-    writer: SampledTsvWriter,
-    affected_rows: int,
-) -> dict[str, Any]:
-    """Return the summary dictionary of ``etymology_links.tsv``."""
-    entry = writer.summary(root)
-    entry["columns"] = list(ETYMOLOGY_LINK_COLUMNS)
-    entry["json_columns"] = list(ETYMOLOGY_LINK_JSON_COLUMNS)
-    entry["affected_rows"] = affected_rows
-    return entry
-
-
-def form_headers_summary(
-    root: Path,
-    writer: SampledTsvWriter | None,
-    rule: FormHeaderRule,
-    counts: tuple[int, int],
-) -> dict[str, Any]:
-    """Return the summary dictionary of ``form_table_headers``."""
-    affected_rows, standard_rows = counts
-    entry: dict[str, Any] = {}
-    if writer is not None:
-        entry = writer.summary(root)
-        entry["columns"] = list(FORM_HEADER_COLUMNS)
-        entry["json_columns"] = list(FORM_HEADER_JSON_COLUMNS)
-        entry["affected_rows"] = affected_rows
-    entry["standard_rows"] = standard_rows
-    entry["default_rule"] = default_rule_summary(rule)
-    return entry
-
-
 @dataclass(slots=True)
 class TableWriters:
     """Active and deferred TSV writers for one Stage 00b table."""
@@ -596,78 +424,78 @@ class TableWriters:
     split_ids: dict[str, SplitIdSpec]
     splits: dict[str, TableSplit]
     public: bool
-    active: dict[str, SampledTsvWriter]
-    deferred: dict[str, SampledTsvWriter]
+    active: dict[str, TableTsvWriter]
+    deferred: dict[str, TableTsvWriter]
     deferred_by_reason: dict[str, dict[str, int]]
     deferred_by_cols: dict[str, dict[str, int]]
-    deferred_forms: dict[str, SampledTsvWriter]
+    deferred_forms: dict[str, TableTsvWriter]
     deferred_forms_reasons: dict[str, dict[str, int]]
     deferred_forms_rows: dict[str, int]
-    form_headers: dict[str, SampledTsvWriter]
+    form_headers: dict[str, TableTsvWriter]
     form_headers_rows: dict[str, int]
     form_headers_standard: dict[str, int]
-    forms_source_exc_writers: dict[str, SampledTsvWriter]
+    forms_source_exc_writers: dict[str, TableTsvWriter]
     forms_source_matched: dict[str, int]
-    forms_si_exc_writers: dict[str, SampledTsvWriter]
+    forms_si_exc_writers: dict[str, TableTsvWriter]
     forms_si_matched: dict[str, int]
     forms_si_replaced: dict[str, int]
-    head_exc_writers: dict[str, SampledTsvWriter]
+    head_exc_writers: dict[str, TableTsvWriter]
     head_matched: dict[str, int]
     dedup_removed: dict[tuple[str, str], int]
     dedup_affected: dict[tuple[str, str], int]
     tmpl_filtered_removed: dict[tuple[str, str], int]
     tmpl_filtered_affected: dict[tuple[str, str], int]
-    etymology_nodes: dict[str, SampledTsvWriter]
+    etymology_nodes: dict[str, TableTsvWriter]
     etymology_nodes_rows: dict[str, int]
     etymology_nodes_paths: dict[str, Path]
     etymology_nodes_varying: dict[str, set[str]]
-    etymology_links: dict[str, SampledTsvWriter]
+    etymology_links: dict[str, TableTsvWriter]
     etymology_links_rows: dict[str, int]
-    deferred_links: dict[str, SampledTsvWriter]
-    alternatives: dict[str, SampledTsvWriter]
-    long_etymology: dict[str, SampledTsvWriter]
-    inflection_exceptions: dict[str, SampledTsvWriter]
-    related_writers: dict[str, SampledTsvWriter]
+    deferred_links: dict[str, TableTsvWriter]
+    alternatives: dict[str, TableTsvWriter]
+    long_etymology: dict[str, TableTsvWriter]
+    inflection_exceptions: dict[str, TableTsvWriter]
+    related_writers: dict[str, TableTsvWriter]
     related_rows_count: dict[str, int]
-    related_phrases_writers: dict[str, SampledTsvWriter]
-    related_repeats_writers: dict[str, SampledTsvWriter]
+    related_phrases_writers: dict[str, TableTsvWriter]
+    related_repeats_writers: dict[str, TableTsvWriter]
     related_lists: dict[str, tuple[str, dict[str, int]]]
     related_poorer: dict[str, int]
-    related_tags_writers: dict[str, SampledTsvWriter]
+    related_tags_writers: dict[str, TableTsvWriter]
     related_tags_ids: dict[str, dict[str, str]]
-    related_colloc_writers: dict[str, SampledTsvWriter]
-    colloc_template_writers: dict[str, SampledTsvWriter]
+    related_colloc_writers: dict[str, TableTsvWriter]
+    colloc_template_writers: dict[str, TableTsvWriter]
     colloc_template_ids: dict[str, dict[str, str]]
     related_colloc_affected: dict[str, int]
     related_colloc_items: dict[str, int]
-    related_colloc_deferred_writers: dict[str, SampledTsvWriter]
+    related_colloc_deferred_writers: dict[str, TableTsvWriter]
     related_colloc_deferred_reasons: dict[str, dict[str, int]]
     related_colloc_deferred_by_cols: dict[str, dict[str, int]]
     related_notes: dict[str, RelatedNotes]
     pl_form_stats: dict[str, PlFormCleanupStats]
-    pl_ety_writers: dict[str, SampledTsvWriter]
+    pl_ety_writers: dict[str, TableTsvWriter]
     pl_ety_rows: dict[str, int]
-    pl_ety_link_writers: dict[str, SampledTsvWriter]
+    pl_ety_link_writers: dict[str, TableTsvWriter]
     pl_ety_link_rows: dict[str, int]
-    pl_deferred: dict[tuple[str, str], SampledTsvWriter]
+    pl_deferred: dict[tuple[str, str], TableTsvWriter]
     pl_deferred_reasons: dict[tuple[str, str], dict[str, int]]
     text_cleanup_stats: dict[str, TextCleanupStats]
     seen_rows: dict[str, set[bytes]]
     dropped_dup_rows: dict[str, int]
-    companion_writers: dict[tuple[str, str], SampledTsvWriter]
-    dict_writers: dict[tuple[str, str], SampledTsvWriter]
-    derived_exceptions: dict[str, SampledTsvWriter]
-    shared_writers: dict[str, SampledTsvWriter]
+    companion_writers: dict[tuple[str, str], TableTsvWriter]
+    dict_writers: dict[tuple[str, str], TableTsvWriter]
+    derived_exceptions: dict[str, TableTsvWriter]
+    shared_writers: dict[str, TableTsvWriter]
     shared_ids: dict[tuple[str, ...], str]
     dict_ids: dict[tuple[str, str], dict[str, str]]
     mapped_values: dict[tuple[str, str], dict[str, str]]
     uw_index: UwIndex | None = None
-    uw_writers: dict[str, dict[str, SampledTsvWriter]] = field(
+    uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
         default_factory=dict
     )
     ccpl_context: CcplTokenContext | None = None
     row_compactor: RowCompactor | None = None
-    lexemes: dict[str, SampledTsvWriter] = field(default_factory=dict)
+    lexemes: dict[str, TableTsvWriter] = field(default_factory=dict)
 
     def _deferral_trigger(
         self,
@@ -1050,7 +878,7 @@ class TableWriters:
             active_target = target.with_name(f"{active_part}{TSV_SUFFIX}")
         part_cols = self._columns_for(active_part)
         if active_part not in self.active:
-            self.active[active_part] = SampledTsvWriter.open(
+            self.active[active_part] = TableTsvWriter.open(
                 stack,
                 active_target,
                 self._header(part_cols),
@@ -1577,11 +1405,11 @@ class TableWriters:
         active_target: Path,
         spec: CompanionTableSpec,
         comp_cols: list[str],
-    ) -> SampledTsvWriter:
+    ) -> TableTsvWriter:
         """Return the companion writer, opening the table once."""
         if wkey not in self.companion_writers:
             target = active_target.with_name(f"{spec.table_name}{TSV_SUFFIX}")
-            self.companion_writers[wkey] = SampledTsvWriter.open(
+            self.companion_writers[wkey] = TableTsvWriter.open(
                 stack,
                 target,
                 expand_column_names(comp_cols, self.split_ids),
@@ -1659,12 +1487,12 @@ class TableWriters:
         sampled, word = sampling
         if part not in self.active:
             header = self._header(self._columns_for(part))
-            self.active[part] = SampledTsvWriter.open(stack, target, header)
+            self.active[part] = TableTsvWriter.open(stack, target, header)
         if part not in self.deferred:
             deferred_target = (
                 self.root / DEFERRED_DIRNAME / target.relative_to(self.root)
             )
-            self.deferred[part] = SampledTsvWriter.open(
+            self.deferred[part] = TableTsvWriter.open(
                 stack,
                 deferred_target,
                 [*self.columns, *DEFER_METADATA_COLUMNS],
@@ -1778,7 +1606,7 @@ class TableWriters:
         if part not in self.etymology_nodes:
             fname = self._sidecar_name(part, f"etymology_nodes{TSV_SUFFIX}")
             target = active_target.with_name(fname)
-            self.etymology_nodes[part] = SampledTsvWriter.open(
+            self.etymology_nodes[part] = TableTsvWriter.open(
                 stack, target, list(ETYMOLOGY_NODE_COLUMNS)
             )
             self.etymology_nodes_paths[part] = target
@@ -1951,7 +1779,7 @@ class TableWriters:
             dict_target = active_target.with_name(
                 f"{spec.table_name}{TSV_SUFFIX}"
             )
-            self.dict_writers[key] = SampledTsvWriter.open(
+            self.dict_writers[key] = TableTsvWriter.open(
                 stack, dict_target, [spec.key_column, spec.dict_value_column]
             )
         dict_writer = self.dict_writers[key]
@@ -2196,7 +2024,7 @@ class TableWriters:
                     / active_target.relative_to(self.root).with_name(fname)
                 )
                 self.related_colloc_deferred_writers[part] = (
-                    SampledTsvWriter.open(
+                    TableTsvWriter.open(
                         stack,
                         deferred_target,
                         list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS),
@@ -2219,7 +2047,7 @@ class TableWriters:
         stack: ExitStack,
         location: tuple[str, Path],
         payload: tuple[int, dict[str, str], list[RelatedCollocationRow]],
-        output: tuple[SampledTsvWriter, tuple[bool, str]],
+        output: tuple[TableTsvWriter, tuple[bool, str]],
     ) -> None:
         """Write one template row per fragment of the collocations."""
         record_row, row, items = payload
@@ -2289,7 +2117,7 @@ class TableWriters:
             target = active_target.with_name(
                 self._sidecar_name(part, f"related_tags_schemas{TSV_SUFFIX}")
             )
-            self.related_tags_writers[part] = SampledTsvWriter.open(
+            self.related_tags_writers[part] = TableTsvWriter.open(
                 stack, target, list(RELATED_TAGS_SCHEMA_COLUMNS)
             )
         writer = self.related_tags_writers[part]
@@ -2372,7 +2200,7 @@ class TableWriters:
                     / DEFERRED_DIRNAME
                     / active_target.relative_to(self.root).with_name(fname)
                 )
-                self.pl_deferred[key] = SampledTsvWriter.open(
+                self.pl_deferred[key] = TableTsvWriter.open(
                     stack, target, list(_ITEM_TABLE_COLUMNS[item.table])
                 )
             self._write_row(
@@ -2523,7 +2351,7 @@ class TableWriters:
             target = active_target.with_name(
                 f"{rule.exceptions_table}{TSV_SUFFIX}"
             )
-            self.head_exc_writers[part] = SampledTsvWriter.open(
+            self.head_exc_writers[part] = TableTsvWriter.open(
                 stack, target, expand_column_names(exc_cols, self.split_ids)
             )
         writer = self.head_exc_writers[part]
@@ -2545,7 +2373,7 @@ class TableWriters:
         part: str,
         active_target: Path,
         rule: FormDeferralRule,
-    ) -> SampledTsvWriter:
+    ) -> TableTsvWriter:
         """Return or open the deferred-forms TSV writer for ``part``."""
         if part not in self.deferred_forms:
             fname = self._sidecar_name(part, f"{rule.table_name}{TSV_SUFFIX}")
@@ -2554,14 +2382,14 @@ class TableWriters:
                 / DEFERRED_DIRNAME
                 / active_target.relative_to(self.root).with_name(fname)
             )
-            self.deferred_forms[part] = SampledTsvWriter.open(
+            self.deferred_forms[part] = TableTsvWriter.open(
                 stack, deferred_target, list(DEFERRED_FORM_COLUMNS)
             )
         return self.deferred_forms[part]
 
     def _write_deferred_forms(
         self,
-        writer: SampledTsvWriter,
+        writer: TableTsvWriter,
         part: str,
         record: tuple[int, dict[str, str], tuple[DeferredFormRow, ...]],
         sampling: tuple[bool, str],
@@ -2629,7 +2457,7 @@ class TableWriters:
             self._write_row(writer, values, sampling)
 
     def _public_row(
-        self, writer: SampledTsvWriter, values: tuple[str, ...]
+        self, writer: TableTsvWriter, values: tuple[str, ...]
     ) -> list[str] | None:
         """Return the sample row matching ``writer.sample_columns``."""
         if not self.public:
@@ -2640,7 +2468,7 @@ class TableWriters:
 
     def _write_row(
         self,
-        writer: SampledTsvWriter,
+        writer: TableTsvWriter,
         values: tuple[str, ...],
         sampling: tuple[bool, str],
     ) -> None:
@@ -2656,16 +2484,16 @@ class TableWriters:
     def _sidecar_writer(
         self,
         stack: ExitStack,
-        writers: dict[str, SampledTsvWriter],
+        writers: dict[str, TableTsvWriter],
         location: tuple[str, Path],
         table: tuple[str, Sequence[str]],
-    ) -> SampledTsvWriter:
+    ) -> TableTsvWriter:
         """Return the sidecar writer of ``part``, opening it once."""
         part, active_target = location
         name, columns = table
         if part not in writers:
             fname = self._sidecar_name(part, f"{name}{TSV_SUFFIX}")
-            writers[part] = SampledTsvWriter.open(
+            writers[part] = TableTsvWriter.open(
                 stack, active_target.with_name(fname), list(columns)
             )
         return writers[part]
@@ -2678,9 +2506,8 @@ class TableWriters:
         summary["json_columns"] = []
         self._apply_column_metadata(summary, part, part_cols_set)
         if part in self.deferred:
-            summary["deferred_file"] = deferred_summary(
+            summary["deferred_file"] = self.deferred[part].deferred_summary(
                 self.root,
-                self.deferred[part],
                 (self.columns, self.json_columns),
                 self.deferred_by_reason[part],
                 self.deferred_by_cols[part],
@@ -2695,24 +2522,25 @@ class TableWriters:
     ) -> dict[str, Any]:
         """Attach sidecar summaries to an active table summary."""
         if part in self.deferred:
-            summary["deferred_file"] = deferred_summary(
+            summary["deferred_file"] = self.deferred[part].deferred_summary(
                 self.root,
-                self.deferred[part],
                 (self.columns, self.json_columns),
                 self.deferred_by_reason[part],
                 self.deferred_by_cols[part],
             )
         if part in self.deferred_forms:
-            summary[DEFERRED_FORMS_KEY] = deferred_forms_summary(
+            summary[DEFERRED_FORMS_KEY] = self.deferred_forms[
+                part
+            ].deferred_forms_summary(
                 self.root,
-                self.deferred_forms[part],
                 self.deferred_forms_reasons[part],
                 self.deferred_forms_rows[part],
             )
         if part in self.etymology_nodes:
-            summary[ETYMOLOGY_NODES_KEY] = etymology_nodes_summary(
+            summary[ETYMOLOGY_NODES_KEY] = self.etymology_nodes[
+                part
+            ].etymology_nodes_summary(
                 self.root,
-                self.etymology_nodes[part],
                 self.etymology_nodes_rows[part],
                 constant=self._constant_node_columns(part),
             )
@@ -2724,7 +2552,7 @@ class TableWriters:
             part in self.form_headers
             or self.form_headers_standard.get(part, 0) > 0
         ):
-            summary[FORM_HEADERS_KEY] = form_headers_summary(
+            summary[FORM_HEADERS_KEY] = TableTsvWriter.form_headers_summary(
                 self.root,
                 self.form_headers.get(part),
                 self.form_header_rule,
@@ -3014,7 +2842,7 @@ class TableWriters:
 
     def _related_file(
         self,
-        writer: SampledTsvWriter,
+        writer: TableTsvWriter,
         columns: tuple[str, ...],
         json_columns: tuple[str, ...],
     ) -> dict[str, Any]:
@@ -3113,9 +2941,10 @@ class TableWriters:
     ) -> None:
         """Attach ``etymology_links.tsv`` summary metadata."""
         if part in self.etymology_links:
-            summary[ETYMOLOGY_LINKS_KEY] = etymology_links_summary(
+            summary[ETYMOLOGY_LINKS_KEY] = self.etymology_links[
+                part
+            ].etymology_links_summary(
                 self.root,
-                self.etymology_links[part],
                 self.etymology_links_rows[part],
             )
         if writer := self.deferred_links.get(part):
@@ -3372,18 +3201,16 @@ class TableWriters:
                 for rule in self.conditional_defaults
             }
         part_dicts = {
-            spec.column: dictionary_summary(
-                self.root,
-                self.dict_writers[self._dict_key(part, spec)],
-                spec,
-            )
+            spec.column: self.dict_writers[
+                self._dict_key(part, spec)
+            ].dictionary_summary(self.root, spec)
             for spec in self._dict_specs_for(part)
             if self._dict_key(part, spec) in self.dict_writers
         }
         if part_dicts:
             summary[DICTIONARY_COLUMNS_KEY] = part_dicts
         part_companions = {
-            spec.table_name: companion_summary(
+            spec.table_name: TableTsvWriter.companion_summary(
                 self.root,
                 self.companion_writers.get((part, spec.table_name)),
                 spec,

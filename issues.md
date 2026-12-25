@@ -1497,10 +1497,10 @@ i `dataclasses.py`.
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 2026-12-24 dla `pipeline/source_words/table_writers.py`.
 
-- [ ] `_prune_lifted_mappings` → `prune_lifted_mappings`.
-- [ ] `open_writer` → metoda klasowa `SampledTsvWriter.open` w
+- [x] `_prune_lifted_mappings` → `prune_lifted_mappings`.
+- [x] `open_writer` → metoda klasowa `SampledTsvWriter.open` w
   `core/io/sampled_tsv_writer.py`.
-- [ ] Siedem funkcji `*_summary` (`deferred_summary`,
+- [x] Siedem funkcji `*_summary` (`deferred_summary`,
   `deferred_forms_summary`, `dictionary_summary`, `companion_summary`,
   `etymology_nodes_summary`, `etymology_links_summary`,
   `form_headers_summary`) jako metody nowej klasy
@@ -1510,7 +1510,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
   `core` nie może go importować (kontrakt `lint-imports`).
   `companion_summary` i `form_headers_summary` są statyczne, bo
   dostają też `writer=None`.
-- [ ] `TableWriters` otwiera i przechowuje `TableTsvWriter`. Usunąć
+- [x] `TableWriters` otwiera i przechowuje `TableTsvWriter`. Usunąć
   eksporty `open_writer` i `deferred_summary` z `source_words`.
   Bez aliasów.
 - Metoda `deferred_summary` w `plwordnet_writer_base.py` to coś innego
@@ -1519,6 +1519,16 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_words.py`
   i `test_singleton_lists.py`.
+- Wykonanie (2026-12-25): REF-370a i REF-370b zakończone.
+  `_prune_lifted_mappings` → `prune_lifted_mappings` (commit `2b2d73ef`).
+  Siedem funkcji `*_summary` przeniesione do
+  `source_words/table_tsv_writer.py` jako metody klasy
+  `TableTsvWriter(SampledTsvWriter)`; `companion_summary` i
+  `form_headers_summary` jako `@staticmethod`. Pola `TableWriters` i
+  helpery zmienione na `TableTsvWriter`, wywołania `.open(...)` na
+  `TableTsvWriter.open(...)`. Eksport `deferred_summary` usunięty z
+  `source_words/__init__.py` (bez aliasów). Bramki zielone: ruff,
+  mypy --strict (274 plików), lint-imports, pytest 575 passed.
 
 ### REF-371 — podzielić `TableWriters` na mniejsze klasy
 
