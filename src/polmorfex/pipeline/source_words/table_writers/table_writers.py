@@ -13,7 +13,11 @@ from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
 )
-from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
+from polmorfex.pipeline.constants import (
+    SENTENCE_START_COLUMN,
+    TOKEN_ROWS_SUMMARY_KEY,
+    TSV_SUFFIX,
+)
 from polmorfex.pipeline.derived_rows import (
     DERIVED_ROWS_KEY,
     EXCEPTIONS_COLUMNS,
@@ -137,6 +141,12 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
+from polmorfex.pipeline.nkjp_cleanup import (
+    NKJP_LEMMAS_KEY,
+    NKJP_SOURCE,
+    clean_token_cells,
+    lemmas_metadata,
+)
 from polmorfex.pipeline.obserwatorium_uw_cleanup import (
     UW_JSON_COLUMNS,
     UW_KEY,
@@ -471,6 +481,9 @@ class TableWriters:
             if defer_cols:
                 processed = row
         if defer_cols:
+            if SENTENCE_START_COLUMN in row:
+                msg = f"A deferred token would shift the sentences: {row}"
+                raise ValueError(msg)
             self._open_active(stack, part, target)
             self.deferred_rows.write(
                 stack,
@@ -742,6 +755,12 @@ class TableWriters:
             sampling,
         )
         processed = self._defer_listed_items(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
+        processed = self._clean_tokens(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -1488,6 +1507,23 @@ class TableWriters:
             )
         return row
 
+    def _clean_tokens(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Shorten the NKJP1M cells and move broken lemmas aside."""
+        record_row, row = record
+        if self.files.source != NKJP_SOURCE or "lemmas" not in row:
+            return row
+        if items := clean_token_cells(row):
+            self._write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
+        return row
+
     def _write_pl_deferred(
         self,
         stack: ExitStack,
@@ -2074,6 +2110,8 @@ class TableWriters:
                 name: list(labels)
                 for name, labels in active_unwrapped_labelled.items()
             }
+        if self.files.source == NKJP_SOURCE and "lemmas" in part_cols_set:
+            summary[NKJP_LEMMAS_KEY] = lemmas_metadata()
         self._apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)

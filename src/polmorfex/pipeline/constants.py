@@ -25,6 +25,7 @@ TSV_SUFFIX = ".tsv"
 # not secrets (S105 false positives on "TOKEN").
 TOKEN_ROWS_SUMMARY_KEY = "token_rows"  # noqa: S105
 TOKEN_RECORD_COLUMN = "sentence"  # noqa: S105
+SENTENCE_START_COLUMN = "sentence_start"
 TOKEN_INDEX_COLUMN = "token_index"  # noqa: S105
 
 # The words that put a record in the public samples, by source, in
@@ -60,6 +61,7 @@ __all__ = [
     "SAMPLE_LISTED_FIELDS",
     "SAMPLE_SEPARATORS",
     "SAMPLE_TOKEN_COLUMNS",
+    "SENTENCE_START_COLUMN",
     "STAGES",
     "TOKEN_INDEX_COLUMN",
     "TOKEN_RECORD_COLUMN",

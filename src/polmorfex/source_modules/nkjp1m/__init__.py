@@ -41,6 +41,7 @@ DICTIONARY_COLUMNS.register(
             table_name="tags_schemas",
             key_column="tag_id",
             value_column="tags",
+            json_encoded=False,
         ),
     ),
 )
@@ -76,7 +77,7 @@ COMPACT_BOOL_COLUMNS.register(
 
 UNQUOTED_JSON_COLUMNS.register(
     "nkjp1m",
-    ("tokens", "lemmas"),
+    ("tokens", "lemmas", "tags"),
 )
 
 DERIVED_PREFIX_COLUMNS.register(
@@ -89,6 +90,7 @@ TOKEN_ROWS.register(
     TokenRows(
         ("cposes", "lemmas", "nps", "poses", "tags", "tokens"),
         shared=("dataset",),
+        starts=True,
     ),
 )
 

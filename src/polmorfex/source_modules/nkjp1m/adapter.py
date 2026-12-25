@@ -14,15 +14,17 @@ if TYPE_CHECKING:
 
 def nkjp_entry(form: str, lemma: str, tag: str, rich_tag: str | None) -> Entry:
     """Normalize one token and its optional rich annotation."""
-    base, _, homonym = lemma.partition(":")
     meta = tag_pos_meta(rich_tag) if rich_tag is not None else 0
     return Entry(
         form,
-        base,
+        lemma,
         tag,
         token=True,
-        inflection=((base,), meta, tag if rich_tag is None else rich_tag),
-        homonym=homonym,
+        inflection=(
+            ((lemma,), meta, tag if rich_tag is None else rich_tag)
+            if lemma
+            else None
+        ),
     )
 
 

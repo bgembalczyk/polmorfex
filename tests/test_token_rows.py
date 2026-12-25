@@ -6,9 +6,11 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.pipeline.constants import (
+    SENTENCE_START_COLUMN,
     TOKEN_INDEX_COLUMN,
     TOKEN_RECORD_COLUMN,
 )
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.source_words import (
     TOKEN_ROWS as SOURCE_TOKEN_ROWS,
 )
@@ -26,6 +28,7 @@ from polmorfex.source_modules.ccpl.table import (
     TOKEN_ROWS,
     split_record,
 )
+from polmorfex.source_modules.nkjp1m.adapter import nkjp
 from tests.test_helpers import (
     NKJP_COLUMNS,
     ccpl_record,
@@ -105,10 +108,10 @@ def test_nkjp1m_tokens_are_scalars_of_their_columns() -> None:
         "dataset": "nkjp1m",
     }
     rows = nkjp.explode(cells, 5)
-    assert nkjp.columns_of(list(cells))[:2] == [
-        TOKEN_RECORD_COLUMN,
-        TOKEN_INDEX_COLUMN,
-    ]
+    assert nkjp.columns_of(list(cells))[0] == SENTENCE_START_COLUMN
+    assert [r[SENTENCE_START_COLUMN] for r in rows] == ["1", ""]
+    with pytest.raises(ValueError, match="no tokens"):
+        nkjp.explode(dict.fromkeys(cells, ""), 2)
     assert [(r["tokens"], r["nps"], r["dataset"]) for r in rows] == [
         ('"Kot"', "false", "nkjp1m"),
         ('"śpi"', "true", "nkjp1m"),
@@ -126,23 +129,18 @@ def test_the_summary_describes_the_rows() -> None:
 
 
 def test_export_writes_a_row_for_each_nkjp1m_token(tmp_path: Path) -> None:
-    """The table has the sentence and token numbers first."""
+    """Only the first token of each sentence is marked."""
     directory, tables = export_nkjp(tmp_path)
     entry = tables["nkjp1m"]["records"]
     lines = (directory / entry["path"]).read_text("utf-8").splitlines()
     assert lines[0].split("\t") == [
-        TOKEN_RECORD_COLUMN,
-        TOKEN_INDEX_COLUMN,
+        SENTENCE_START_COLUMN,
         "lemmas",
         "nps",
         "tags",
         "tokens",
     ]
-    assert [line.split("\t")[:2] for line in lines[1:]] == [
-        ["1", "1"],
-        ["1", "2"],
-        ["2", "1"],
-    ]
+    assert [line.split("\t")[0] for line in lines[1:]] == ["1", "", "1"]
     assert entry["rows"] == len(lines) - 1
     assert entry["token_rows"]["columns"] == NKJP_COLUMNS
 
@@ -284,3 +282,87 @@ def test_a_lex_under_the_sentence_is_accepted_and_not_kept() -> None:
     cells = sentence([token("a"), lex])
     assert json.loads(cells["orth"]) == ["a"]
     assert "lex" not in cells
+
+
+def test_nkjp1m_lemmas_are_left_out_deferred_and_read_back(
+    tmp_path: Path,
+) -> None:
+    """A lemma equal to the token is empty, a broken one deferred."""
+    words = [
+        # token, lemma, tag
+        ("Kot", "kot", "subst:sg:nom:m2"),
+        ("i", "i", "conj"),
+        ("em", "em", "aglt:sg:pri:imperf:wok"),
+        ("śmy", "być", "aglt:pl:pri:imperf:nwok"),
+        ("ż", "+ż", "qub"),
+        ("+", "+", "interp"),
+        ("--", "-", "interp"),
+        (":", ":", "interp"),
+        ("http://a.pl", "http://a.pl", "subst:sg:nom:n"),
+        ("_", "_", "interp"),
+        ("pro\xadszył", "proszyć", "praet:sg:m1:imperf"),
+    ]
+    tokens, lemmas, tags = (
+        list(column) for column in zip(*words, strict=True)
+    )
+    sentence_row = {
+        "cposes": ["X"] * len(words),
+        "lemmas": lemmas,
+        "nps": [False] * len(words),
+        "poses": [tag.partition(":")[0] for tag in tags],
+        "tags": tags,
+        "tokens": tokens,
+        "split": "train",
+        "dataset": "nkjp1m",
+    }
+    directory, tables = export_nkjp(tmp_path, [sentence_row, sentence_row])
+    entry = tables["nkjp1m"]["records"]
+    lines = (directory / entry["path"]).read_text("utf-8").splitlines()
+    stored = [line.split("\t")[1] for line in lines[1 : len(words) + 1]]
+    assert stored == [
+        "kot",
+        "",
+        "_",
+        "być",
+        "_",
+        "",
+        "-",
+        "",
+        "",
+        "",
+        "proszyć",
+    ]
+    assert lines[1].split("\t")[3] != '"subst:sg:nom:m2"'
+    deferred = entry["deferred_items"]
+    assert deferred["reasons"] == {
+        "affix_notation_lemma": 2,
+        "wrong_agglutinate_lemma": 2,
+    }
+    records = list(
+        read_raw_records(directory / entry["path"], "nkjp1m", "records", entry)
+    )
+    assert [r.number for r in records] == [1] * len(words) + [2] * len(words)
+    assert [r.cells["token_index"] for r in records[: len(words)]] == [
+        str(n) for n in range(1, len(words) + 1)
+    ]
+    read = [json.loads(r.cells["lemmas"]) for r in records[: len(words)]]
+    assert read == [
+        "" if token in {"em", "ż"} else lemma for token, lemma, _ in words
+    ]
+    assert json.loads(records[len(words) - 1].cells["tokens"]) == "proszył"
+    assert json.loads(records[0].cells["tags"]) == "subst:sg:nom:m2"
+
+    entries = [
+        next(
+            nkjp(
+                Row(
+                    r.cells,
+                    word=json.loads(r.cells["tokens"]),
+                    source_row=str(r.number),
+                )
+            )
+        )
+        for r in records[: len(words)]
+    ]
+    assert [(e.lemma, e.homonym) for e in entries] == [(v, "") for v in read]
+    assert [e.inflection is None for e in entries] == [not v for v in read]
