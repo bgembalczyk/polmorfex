@@ -730,7 +730,8 @@ Pozostałe reguły (kod:
   zachowana, więc czytnik i 00c oddają cel w standardowej postaci
   `strona#strona (język)`. W czterech rekordach powstał przez to
   zdublowany link.
-- Tekst etymologii równy `pol.` i `display` linków połączonym ` + `, gdy
+- Tekst etymologii złożony z `pol.`, spacji i `display` linków
+  połączonych ` + ` (np. `pol. a- + kot`), gdy
   wszystkie linki rekordu są polskie, nie jest zapisany (17 131 rekordów,
   klucz `derived_text`). Rekord z linkami i bez wiersza w `etymology.tsv`
   dostaje taki tekst; wiersz z pustym `text` oznacza brak tekstu.
