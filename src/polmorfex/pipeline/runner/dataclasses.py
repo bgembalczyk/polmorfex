@@ -5,10 +5,13 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.paths import DEFAULT_DOWNLOADS_DIR, DEFAULT_STAGES_DIR
 from polmorfex.pipeline.runner.constants import STAGES
+from polmorfex.pipeline.runner.stage_tasks import BUILDERS, StagePaths
 from polmorfex.pipeline.stage_options import StageOptions
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+    from polmorfex.pipeline.runner.protocols import StageTask
 
 _RANGE_START_ALIASES: dict[str, str] = {"00": "00a"}
 _RANGE_END_ALIASES: dict[str, str] = {"00": "00c"}
@@ -45,3 +48,8 @@ class PipelineOptions(StageOptions):
             msg = f"Reversed stage range: {start}..{end}"
             raise ValueError(msg)
         return range(first, last + 1)
+
+    def stage_tasks(self) -> tuple[StageTask, ...]:
+        """Bind every stage task to this run's options and paths."""
+        paths = StagePaths.of(self.stages_dir)
+        return tuple(BUILDERS[stage](paths, self) for stage in STAGES)

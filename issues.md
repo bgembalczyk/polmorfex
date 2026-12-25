@@ -1391,7 +1391,7 @@ Polecenie użytkownika 2026-12-24.
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24 dotyczące `pipeline/runner/stage_tasks.py`.
 
-- [ ] Zamienić na metody `StagePaths`:
+- [x] Zamienić na metody `StagePaths`:
 
   | Funkcja | Metoda |
   | --- | --- |
@@ -1400,17 +1400,24 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   | `_build_source_words` | `source_words_task` |
   | `_build_parsed_sources` | `parsed_sources_task` |
 
-- [ ] Metody mają sygnaturę `(self, opts)`; poprawić `StageBuilder`.
-- [ ] Zamienić `stage_tasks(opts)` na
+- [x] Metody mają sygnaturę `(self, opts)`; poprawić `StageBuilder`.
+- [x] Zamienić `stage_tasks(opts)` na
   `PipelineOptions.stage_tasks()` w `runner/dataclasses.py`
   i usunąć eksport funkcji z `runner/__init__.py`.
-- [ ] `_BUILDERS` zmienić na `BUILDERS`, bo czyta je drugi moduł.
-- [ ] Usunąć funkcję `stage_range` z `runner/functions.py` i jej
+- [x] `_BUILDERS` zmienić na `BUILDERS`, bo czyta je drugi moduł.
+- [x] Usunąć funkcję `stage_range` z `runner/functions.py` i jej
   eksport; tylko woła `PipelineOptions.stage_range()` (decyzja
   użytkownika 2026-12-24).
 - `run_pipeline` i `execute` zostają funkcjami i zwracają parę
   `(etapy, sekundy)`: klasę wyniku usunięto na polecenie użytkownika
   2026-12-24.
+- Wykonane 2026-12-25: fabryki etapów jako metody `StagePaths`
+  (`of`, `raw_sources_task`, `source_words_task`,
+  `parsed_sources_task`) i `BUILDERS`; iteracja etapów przeniesiona
+  do `PipelineOptions.stage_tasks()`; usunięto funkcję `stage_range`
+  z `functions.py` oraz eksporty `stage_range`/`stage_tasks` z
+  `runner/__init__.py`; ruff, mypy --strict, lint-imports i 575
+  testów przeszły.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_run_pipeline.py`
