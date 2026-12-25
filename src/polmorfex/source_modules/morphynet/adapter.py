@@ -3,12 +3,13 @@
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import records, tabular
+from polmorfex.pipeline.normalized_words.normalized import Normalized
 from polmorfex.readers.base.entry import Entry
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.types import Normalized, Row
+    from polmorfex.pipeline.types import Row
 
 
 def morphynet_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
@@ -44,4 +45,4 @@ def morphynet(rows: Iterable[Row]) -> Iterator[Normalized]:
         for entry, field in zip(
             entries, ("source_word", "target_word"), strict=True
         ):
-            yield entry, {**row, "source_field": field}
+            yield Normalized(entry, {**row, "source_field": field})

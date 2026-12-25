@@ -13,7 +13,7 @@ from polmorfex.core.io.sampled_line_writer import LineSampler
 from polmorfex.core.morphology import canonical_word
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.nested_columns import render_json
-from polmorfex.pipeline.normalized_words import normalize_words
+from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import (
     ENTRY_COLUMNS,
     NESTED,
@@ -27,7 +27,6 @@ from polmorfex.pipeline.word_extraction import RawSource, extract_words
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
-    from polmorfex.pipeline.types import Normalized
     from polmorfex.readers import Entry
 
 
@@ -88,7 +87,7 @@ def sample_rows(
 ) -> Iterator[Normalized]:
     """Collect a TSV sample as the records pass through to Parquet."""
     for item in items:
-        form = escape(sample_key(item[0]))
+        form = escape(sample_key(item.entry))
         sampler.sample(
             sampled=in_canary_sample(form, SAMPLE_MODULUS),
             public_line=partial(sample_line, item, source),
@@ -133,7 +132,9 @@ def export(
             lambda line: thinning_hash(line.split("\t", 1)[0]),
         )
         sampler.write_header()
-        items = normalize_words(source, extract_words(native, Path(scratch)))
+        items = Normalized.normalize_words(
+            source, extract_words(native, Path(scratch))
+        )
         written = write_parquet(
             path,
             source,

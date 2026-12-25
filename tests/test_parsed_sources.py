@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import pyarrow.parquet as pq
 
 from polmorfex.core.io import dump_yaml
-from polmorfex.pipeline.normalized_words import ADAPTERS
+from polmorfex.pipeline.normalized_words import ADAPTERS, Normalized
 from polmorfex.pipeline.parsed_parquet import (
     PARQUET_FILENAME,
     functions,
@@ -51,7 +51,10 @@ def test_entry_export_round_trips_source_values(
     other = Entry("drugi", homonym="2")
     path = tmp_path / PARQUET_FILENAME
     monkeypatch.setattr(functions, "ROW_GROUP_SIZE", 1)
-    records = [(entry, origin), (other, origin)]
+    records = [
+        Normalized(entry, origin),
+        Normalized(other, origin),
+    ]
     written = write_parquet(path, "sgjp", records)
     assert written.rows == len(records)
     assert not list(tmp_path.glob("*.full"))
@@ -138,8 +141,8 @@ def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:
     """Optional columns with only empty cells are not written."""
     origin = {"source_table": "records", "source_field": "form"}
     records = [
-        (Entry("kot", "kot", token=True), origin),
-        (Entry("pies", "pies", token=True), origin),
+        Normalized(Entry("kot", "kot", token=True), origin),
+        Normalized(Entry("pies", "pies", token=True), origin),
     ]
     path = tmp_path / PARQUET_FILENAME
     written = write_parquet(path, "x", records)
@@ -164,7 +167,7 @@ def test_required_columns_stay_when_they_are_empty(tmp_path: Path) -> None:
     """A source with no form still has the six columns."""
     origin = {"source_table": "records", "source_field": "form"}
     path = tmp_path / PARQUET_FILENAME
-    written = write_parquet(path, "x", [(Entry(""), origin)])
+    written = write_parquet(path, "x", [Normalized(Entry(""), origin)])
     assert written.columns == (
         "form",
         "token",
@@ -180,8 +183,8 @@ def test_a_column_with_one_value_is_kept(tmp_path: Path) -> None:
     origin = {"source_table": "records", "source_field": "form"}
     path = tmp_path / PARQUET_FILENAME
     records = [
-        (Entry("a"), origin),
-        (
+        Normalized(Entry("a"), origin),
+        Normalized(
             Entry("b", inflection=(("b",), 1, "x"), links=(("b", "c", "r"),)),
             origin,
         ),

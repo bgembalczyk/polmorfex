@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
     from pathlib import Path
 
-    from polmorfex.pipeline.types import Normalized
+    from polmorfex.pipeline.normalized_words import Normalized
 
 # ``pyarrow.compute`` has overloads that the stubs do not follow.
 COMPUTE: Any = pc

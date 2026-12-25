@@ -1138,7 +1138,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzja użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-23.
 
-- [ ] Zamienić alias `type Normalized = tuple[Entry, Row]` z
+- [x] Zamienić alias `type Normalized = tuple[Entry, Row]` z
   `pipeline/types.py` na klasę w nowym pliku
   `normalized_words/normalized.py`, a funkcję `normalize_words` z
   `normalized_words/registry.py` na jej metodę klasową.
@@ -1169,7 +1169,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   a testy, które tworzą pary wpis–pochodzenie dla `write_parquet`
   (`test_parsed_sources.py`, `test_nested_columns.py`,
   `test_kaikki_rich_00c.py`), tworzą `Normalized`.
-- [ ] REF-377: `types.py` nie może importować `Normalized`, więc alias
+- [x] REF-377: `types.py` nie może importować `Normalized`, więc alias
   `Adapter` przenieść do nowego `normalized_words/types.py`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,

@@ -7,6 +7,7 @@ from polmorfex.pipeline.normalized_words.functions import (
     records,
     text,
 )
+from polmorfex.pipeline.normalized_words.normalized import Normalized
 from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import (
     AffixInfo,
@@ -20,7 +21,7 @@ from polmorfex.readers.lexical import (
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
 
-    from polmorfex.pipeline.types import Normalized, Row
+    from polmorfex.pipeline.types import Row
 
 
 def kaikki(
@@ -33,7 +34,7 @@ def kaikki(
         for entry, field in kaikki_entries(
             json_fields(row), form_source, lists
         ):
-            yield entry, {**row, "source_field": field}
+            yield Normalized(entry, {**row, "source_field": field})
 
 
 def listed(value: str) -> tuple[str, ...]:
@@ -67,14 +68,14 @@ def affixes(rows: Iterable[Row], kind: str) -> Iterator[Normalized]:
             examples,
             listed(text(row, "sources")),
         )
-        yield (
+        yield Normalized(
             Entry("", affix=f"{name}:{kind}", affix_info=info),
             {**row, "source_field": kind},
         )
         for entry in wiktionary_affix_entries(
             name, text(row, "examples"), kind
         ):
-            yield (
+            yield Normalized(
                 entry._replace(
                     relations=(
                         Relation(

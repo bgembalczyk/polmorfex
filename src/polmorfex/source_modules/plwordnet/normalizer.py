@@ -5,6 +5,7 @@ from itertools import groupby
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.normalized_words.functions import element, text
+from polmorfex.pipeline.normalized_words.normalized import Normalized
 from polmorfex.readers import Entry
 from polmorfex.readers.base import single_word
 from polmorfex.readers.base.entry import (
@@ -33,7 +34,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
     from xml.etree.ElementTree import Element
 
-    from polmorfex.pipeline.types import Normalized, Row, SenseRelation
+    from polmorfex.pipeline.types import Row, SenseRelation
 
 
 def relation_of(
@@ -141,7 +142,7 @@ def entry_of(
 ) -> Normalized:
     """Build the normalized entry yielded for one lexical word."""
     pos = text(first, "part_of_speech")
-    return (
+    return Normalized(
         Entry(
             word,
             word,
@@ -227,10 +228,10 @@ def plwn_relations(found: Collected) -> Iterator[Normalized]:
             rel,
             (sid, target),
         )
-        yield Entry("", links=link, relations=(relation,)), origin
+        yield Normalized(Entry("", links=link, relations=(relation,)), origin)
     for sid, words in found.synset_words.items():
         for entry in plwn_links({}, [], {sid: words}, []):
-            yield entry, found.synset_origins[sid]
+            yield Normalized(entry, found.synset_origins[sid])
     for sid, (_, payload, origin) in sorted(
         found.synsets.items(), key=lambda item: item[1][0]
     ):
@@ -245,8 +246,8 @@ def plwn_relations(found: Collected) -> Iterator[Normalized]:
             mapped = "hypernym" if is_hypernym else ""
             relations.append(relation_of("", "", mapped, rel, (sid, target)))
         for entry in plwn_hypernym_links(found.synset_words, hypernyms):
-            yield entry, origin
-        yield (
+            yield Normalized(entry, origin)
+        yield Normalized(
             Entry(
                 "",
                 senses=(

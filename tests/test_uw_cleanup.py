@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.pipeline.normalized_words.registry import normalize_words
+from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
@@ -94,7 +94,7 @@ def _export(
         extracted,
     )
     entries = {}
-    for entry, _ in normalize_words("obserwatorium_uw", words):
+    for entry, _ in Normalized.normalize_words("obserwatorium_uw", words):
         entries[entry.form or entry.analyses[0].form] = entry
     return tables, entries
 

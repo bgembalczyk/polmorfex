@@ -9,6 +9,7 @@ from polmorfex.pipeline.nested_columns import (
     render_json,
     to_arrow,
 )
+from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import (
     write_parquet,
 )
@@ -49,7 +50,9 @@ def test_nested_columns_round_trip_through_parquet(tmp_path: Path) -> None:
     """The table keeps nested columns and reads them back as entries."""
     path = tmp_path / "entries.parquet"
     written = write_parquet(
-        path, "x", [(full_entry(), ORIGIN), (Entry("kot"), ORIGIN)]
+        path,
+        "x",
+        [Normalized(full_entry(), ORIGIN), Normalized(Entry("kot"), ORIGIN)],
     )
     assert {"analyses", "parts", "context", "morphs"} <= set(written.columns)
     assert "templates" not in written.columns

@@ -8,7 +8,7 @@ import pyarrow.parquet as pq
 from polmorfex.cli import app
 from polmorfex.core.io import load_yaml
 from polmorfex.pipeline.nested_columns import is_record, unwrapped
-from polmorfex.pipeline.normalized_words import normalize_words
+from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.raw_sources import (
     RawSources,
     RawSourcesOptions,
@@ -1064,7 +1064,7 @@ def staged(
         RawSource(native, source_id, summary["tables"][source_id]),
         extracted,
     )
-    actual = list(normalize_words(source_id, words))
+    actual = list(Normalized.normalize_words(source_id, words))
     flat = Entry._fields.index("homonym") + 1
     assert all(meta["source_table"] for _, meta in actual)
     return [

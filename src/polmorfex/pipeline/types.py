@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import pyarrow as pa
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Callable, Iterator
     from xml.etree.ElementTree import Element
 
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
@@ -15,8 +15,6 @@ if TYPE_CHECKING:
 
 # Normalized words types
 type Row = dict[str, str]
-type Normalized = tuple[Entry, Row]
-type Adapter = Callable[[Iterable[Row]], Iterator[Normalized]]
 type RowAdapter = Callable[[Row], Iterator[Entry]]
 # A plWordNet sense relation: source id, target id, the
 # <SenseRelation> element, the relation kind, and the origin row.
