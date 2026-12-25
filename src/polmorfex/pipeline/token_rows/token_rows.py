@@ -53,14 +53,14 @@ class TokenRows:
 
     def describe(self) -> dict[str, Any]:
         """Return what ``from_summary`` needs to read the rows."""
-        return {
-            TOKEN_ROWS_SUMMARY_KEY: {
-                "columns": list(self.columns),
-                "positions": list(self.positions),
-                "numbered": self.numbered,
-                "starts": self.starts,
-            }
+        described: dict[str, Any] = {
+            "columns": list(self.columns),
+            "positions": list(self.positions),
+            "numbered": self.numbered,
         }
+        if self.starts:
+            described["starts"] = True
+        return {TOKEN_ROWS_SUMMARY_KEY: described}
 
     @classmethod
     def from_summary(cls, summary: Mapping[str, Any]) -> TokenRows | None:
