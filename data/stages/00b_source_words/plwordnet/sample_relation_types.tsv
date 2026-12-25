@@ -1,6 +1,7 @@
 relation	rel_type	dc_type	dc_identifier	dc_description	inverse	sources
 agent	agent				involved_agent	plwordnet
-also	also					plwordnet
+also	also				also	plwordnet
+also:one_way	also					plwordnet
 anto_converse	anto_converse				anto_converse	plwordnet
 anto_gradable	anto_gradable				anto_gradable	plwordnet
 anto_simple	anto_simple				anto_simple	plwordnet

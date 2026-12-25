@@ -442,11 +442,21 @@ tables:
     - defer_reason
     - defer_columns
     - sources
+  deferred/plwordnet/sample_sense_examples.tsv:
+    path: deferred/plwordnet/sample_sense_examples.tsv
+    storage: git
+    rows: 82
+    bytes: 6436
+    columns:
+    - sense_id
+    - text
+    - defer_reason
+    - sources
   deferred/plwordnet/sample_sense_relations.tsv:
     path: deferred/plwordnet/sample_sense_relations.tsv
     storage: git
-    rows: 308
-    bytes: 75404
+    rows: 353
+    bytes: 82040
     columns:
     - source_id
     - target_id
@@ -461,8 +471,8 @@ tables:
   deferred/plwordnet/sample_synset_definitions.tsv:
     path: deferred/plwordnet/sample_synset_definitions.tsv
     storage: git
-    rows: 7
-    bytes: 1089
+    rows: 87
+    bytes: 8739
     columns:
     - synset_id
     - definition
@@ -1047,17 +1057,16 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 3215
+    bytes: 2573
     columns:
-    - position
     - written_form
     - part_of_speech
     - sources
   plwordnet/sample_relation_types.tsv:
     path: plwordnet/sample_relation_types.tsv
     storage: git
-    rows: 112
-    bytes: 7076
+    rows: 113
+    bytes: 7112
     columns:
     - relation
     - rel_type
@@ -1079,10 +1088,10 @@ tables:
     path: plwordnet/sample_sense_relations.tsv
     storage: git
     rows: 100
-    bytes: 3735
+    bytes: 2661
     columns:
     - sense_row
-    - relation
+    - relation_row
     - target_row
     - sources
   plwordnet/sample_senses.tsv:
@@ -1108,10 +1117,10 @@ tables:
     path: plwordnet/sample_synset_relations.tsv
     storage: git
     rows: 100
-    bytes: 3268
+    bytes: 2593
     columns:
     - synset_row
-    - relation
+    - relation_row
     - target_row
     - sources
   plwordnet/sample_synsets.tsv:
