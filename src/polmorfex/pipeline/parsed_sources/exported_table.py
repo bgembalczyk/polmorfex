@@ -12,7 +12,7 @@ from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import (
     PARQUET_FILENAME,
     PROVENANCE,
-    write_parquet,
+    Written,
 )
 from polmorfex.pipeline.parsed_sources.constants import COLUMNS
 from polmorfex.pipeline.word_extraction import RawSource, extract_words
@@ -49,7 +49,7 @@ class ExportedTable(NamedTuple):
             items = Normalized.normalize_words(
                 source, Row.read(extract_words(native, Path(scratch)))
             )
-            written = write_parquet(
+            written = Written.write_parquet(
                 path,
                 source,
                 sampler.sample_items(

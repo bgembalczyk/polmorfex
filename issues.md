@@ -1288,16 +1288,16 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 | `has_values` | `Written._has_values` |
 | `keep_columns` | `Written._keep_columns` |
 
-- [ ] `Written` przenieść z `named_tuples.py` do
+- [x] `Written` przenieść z `named_tuples.py` do
   `parsed_parquet/written.py` razem z metodami i stałą `COMPUTE`,
   potrzebną tylko tam. Usunąć `functions.py` i `named_tuples.py`.
-- [ ] Uprościć typ argumentu: w `pipeline/types.py` dodać
+- [x] Uprościć typ argumentu: w `pipeline/types.py` dodać
   `type ParquetRow = tuple[object, ...]` i
   `type ParquetBatch = Sequence[ParquetRow]`, a w sygnaturze użyć
   `arrow_table(batch: ParquetBatch)`.
-- [ ] Usunąć eksporty starych nazw z `parsed_parquet/__init__.py`, bez
+- [x] Usunąć eksporty starych nazw z `parsed_parquet/__init__.py`, bez
   aliasów.
-- [ ] Testy wołają `Written.write_parquet`. `test_parsed_sources.py`
+- [x] Testy wołają `Written.write_parquet`. `test_parsed_sources.py`
   podmienia `ROW_GROUP_SIZE` w module `functions`; po zmianie ma to
   robić w `written`, inaczej test się nie powiedzie.
 - `ExportedTable.export` (REF-354) woła `write_parquet`.

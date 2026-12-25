@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import pyarrow as pa
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Sequence
 
     from polmorfex.pipeline.word_extraction.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
@@ -13,6 +13,11 @@ if TYPE_CHECKING:
 
 # Word extraction types
 type Extractor = Callable[[RawSource, WordTable], None]
+
+
+# Parquet row and row-group batch types
+type ParquetRow = tuple[object, ...]
+type ParquetBatch = Sequence[ParquetRow]
 
 
 # Arrow types of the scalar Python types, keyed by the Python type.

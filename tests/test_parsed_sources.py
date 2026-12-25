@@ -9,9 +9,9 @@ from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import ADAPTERS, Normalized
 from polmorfex.pipeline.parsed_parquet import (
     PARQUET_FILENAME,
-    functions,
-    write_parquet,
+    Written,
 )
+from polmorfex.pipeline.parsed_parquet import written as written_module
 from polmorfex.pipeline.parsed_sources import (
     ParsedSources,
     ParsedSourcesOptions,
@@ -52,12 +52,12 @@ def test_entry_export_round_trips_source_values(
     )
     other = Entry("drugi", homonym="2")
     path = tmp_path / PARQUET_FILENAME
-    monkeypatch.setattr(functions, "ROW_GROUP_SIZE", 1)
+    monkeypatch.setattr(written_module, "ROW_GROUP_SIZE", 1)
     records = [
         Normalized(entry, origin),
         Normalized(other, origin),
     ]
-    written = write_parquet(path, "sgjp", records)
+    written = Written.write_parquet(path, "sgjp", records)
     assert written.rows == len(records)
     assert not list(tmp_path.glob("*.full"))
     assert read_entries(path) == [entry, other]
@@ -147,7 +147,7 @@ def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:
         Normalized(Entry("pies", "pies", token=True), origin),
     ]
     path = tmp_path / PARQUET_FILENAME
-    written = write_parquet(path, "x", records)
+    written = Written.write_parquet(path, "x", records)
     assert written.columns == (
         "form",
         "lemma",
@@ -169,7 +169,7 @@ def test_required_columns_stay_when_they_are_empty(tmp_path: Path) -> None:
     """A source with no form still has the six columns."""
     origin = Row({"source_table": "records", "source_field": "form"})
     path = tmp_path / PARQUET_FILENAME
-    written = write_parquet(path, "x", [Normalized(Entry(""), origin)])
+    written = Written.write_parquet(path, "x", [Normalized(Entry(""), origin)])
     assert written.columns == (
         "form",
         "token",
@@ -191,7 +191,7 @@ def test_a_column_with_one_value_is_kept(tmp_path: Path) -> None:
             origin,
         ),
     ]
-    written = write_parquet(path, "x", records)
+    written = Written.write_parquet(path, "x", records)
     assert {"inflection", "links"} <= set(written.columns)
     assert read_entries(path) == [
         Entry("a"),

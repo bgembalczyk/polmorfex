@@ -12,9 +12,7 @@ from polmorfex.pipeline.nested_columns import (
     arrow_type,
 )
 from polmorfex.pipeline.normalized_words import Normalized
-from polmorfex.pipeline.parsed_parquet import (
-    write_parquet,
-)
+from polmorfex.pipeline.parsed_parquet import Written
 from polmorfex.readers import Entry
 from polmorfex.readers.base.entry import (
     Context,
@@ -51,7 +49,7 @@ def test_values_survive_arrow_encoding() -> None:
 def test_nested_columns_round_trip_through_parquet(tmp_path: Path) -> None:
     """The table keeps nested columns and reads them back as entries."""
     path = tmp_path / "entries.parquet"
-    written = write_parquet(
+    written = Written.write_parquet(
         path,
         "x",
         [Normalized(full_entry(), ORIGIN), Normalized(Entry("kot"), ORIGIN)],
