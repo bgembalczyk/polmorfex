@@ -2,9 +2,10 @@
 
 import json
 import re
+import unicodedata
 from collections import defaultdict
 from contextlib import ExitStack
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 from polmorfex.core.io import (
@@ -30,12 +31,15 @@ from polmorfex.pipeline.plwordnet_relations import (
 )
 from polmorfex.pipeline.plwordnet_writer_base import (
     MALFORMED_DEFINITION_REASON,
+    PLACEHOLDER_EXAMPLE_REASON,
     PLWN_SOURCE,
+    SYNONYM_DEFINITION_REASON,
     PlWordNetWriterBase,
     file_meta,
     open_sampled_tsv,
     strip_prefix,
 )
+from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
@@ -45,6 +49,10 @@ PLWN_UNIT_PREFIX = "plwn-unt-"
 # A definition cut to "og.", with the rest of a tag, or with a stray
 # mark before its text.
 _MALFORMED_DEFINITION = re.compile(r"^og\.$|<as[0-9A-F]{3}>|^[$.:] ")
+_SPACE_RUN = re.compile("[ \u00a0]+")
+_TWO_LETTERS = re.compile(r"[^\W\d_]{2}")
+# The longest example of small letters which is a code, not a phrase.
+_CODE_LENGTH = 4
 
 PLWN_SYNSETS_KEY = "plwordnet_synsets"
 PLWN_ENTRIES_KEY = "plwordnet_entries"
@@ -95,6 +103,18 @@ PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("relation", *RelationType._fields)
 def _is_malformed_definition(definition: str) -> bool:
     """Return whether a definition is cut or has a stray mark."""
     return _MALFORMED_DEFINITION.search(definition) is not None
+
+
+def clean_text(text: str) -> str:
+    """Return an example, a definition or a headword in clean form."""
+    text = _SPACE_RUN.sub(" ", ZERO_WIDTH_RE.sub("", text)).strip(" ")
+    return unicodedata.normalize("NFC", text)
+
+
+def _is_placeholder_example(text: str) -> bool:
+    """Return whether an example has no words, only a mark or code."""
+    code = len(text) <= _CODE_LENGTH and text.isalpha() and text.islower()
+    return code or not _TWO_LETTERS.search(text)
 
 
 def _relation_columns(row: Mapping[str, str], prefix: str) -> list[list[Any]]:
@@ -583,9 +603,24 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
 
     ex_rows: int = 0
     position_offset: int | None = None
+    _headwords: defaultdict[str, set[str]] = field(
+        default_factory=lambda: defaultdict(set)
+    )
     rel_table: ClassVar[str] = "synset_relations.tsv"
     ex_table: ClassVar[str] = "synset_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SYNSET_EX_COLUMNS
+
+    def _is_headword(self, synset_id: str, definition: str) -> bool:
+        """Return whether a definition only repeats a headword."""
+        if not self._headwords:
+            forms = self.state.entry_forms
+            if not forms:
+                msg = "plWordNet synsets come before the lexical entries"
+                raise ValueError(msg)
+            for entry_row, linked in self.state.links:
+                self._headwords[linked].add(forms[entry_row - 1].casefold())
+        found = definition.removesuffix(".").casefold()
+        return found in self._headwords.get(synset_id, ())
 
     def write_row(
         self,
@@ -598,12 +633,18 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
     ) -> tuple[str, str, str]:
         """Extract one synset row and stream relations/examples."""
         flat, relations, examples = extract_plwn_synset(row)
-        position, short_id, ili, pos, definition = flat
+        position, short_id, ili, pos, raw_definition = flat
+        definition = clean_text(raw_definition)
+        reason = ""
         if _is_malformed_definition(definition):
+            reason = MALFORMED_DEFINITION_REASON
+        elif definition and self._is_headword(row["id"], definition):
+            reason = SYNONYM_DEFINITION_REASON
+        if reason:
             self._defer(
                 stack,
                 "synset_definitions",
-                (row["id"], escape(definition), MALFORMED_DEFINITION_REASON),
+                (row["id"], escape(raw_definition), reason),
                 sampled=sampled,
                 key=key,
             )
@@ -625,7 +666,11 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
         if examples:
             self.ex_rows += 1
             self._stream_examples(
-                stack, row_num, examples, sampled=sampled, key=key
+                stack,
+                row_num,
+                [clean_text(text) for text in examples],
+                sampled=sampled,
+                key=key,
             )
         return (escape(shorten_id(short_id)), escape(ili), escape(definition))
 
@@ -644,9 +689,37 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
     """Write normalized plWordNet lexical entry companion tables."""
 
     ex_affected: int = 0
+    duplicate_examples: int = 0
     rel_table: ClassVar[str] = "sense_relations.tsv"
     ex_table: ClassVar[str] = "sense_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SENSE_EX_COLUMNS
+
+    def _usable_examples(
+        self,
+        stack: ExitStack,
+        sense_id: str,
+        texts: list[str],
+        *,
+        sampled: bool,
+        key: str,
+    ) -> list[str]:
+        """Return the clean examples of one sense, each one once."""
+        kept: dict[str, None] = {}
+        for text in texts:
+            cleaned = clean_text(text)
+            if _is_placeholder_example(cleaned):
+                self._defer(
+                    stack,
+                    "sense_examples",
+                    (sense_id, escape(text), PLACEHOLDER_EXAMPLE_REASON),
+                    sampled=sampled,
+                    key=key,
+                )
+            elif cleaned in kept:
+                self.duplicate_examples += 1
+            else:
+                kept[cleaned] = None
+        return list(kept)
 
     def write_row(
         self,
@@ -658,28 +731,33 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         key: str,
     ) -> tuple[str, str, str]:
         """Extract one entry and stream senses, relations, examples."""
-        flat, senses = extract_plwn_entry(row)
-        self.state.entry_pos.append(unescape(flat[2]))
+        (position, written_form, pos), senses = extract_plwn_entry(row)
+        headword = clean_text(unescape(written_form))
+        self.state.entry_forms.append(headword)
+        self.state.entry_pos.append(unescape(pos))
         if len(self.state.entry_pos) != row_num:
-            msg = f"Entry {flat[0]} is not in row {len(self.state.entry_pos)}"
+            msg = f"Entry {position} is not in row {len(self.state.entry_pos)}"
             raise ValueError(msg)
         for sense_id, synset_id, relations, examples in senses:
+            unit_id = f"{PLWN_UNIT_PREFIX}{sense_id}"
             sense_row = self._add_node(
                 stack,
                 self.state.senses,
-                f"{PLWN_UNIT_PREFIX}{sense_id}",
+                unit_id,
                 relations,
                 sampling=(sampled, key),
             )
             self.state.links.append(
                 (row_num, f"{PLWN_SYNSET_PREFIX}{synset_id}")
             )
-            if examples:
+            if usable := self._usable_examples(
+                stack, unit_id, examples, sampled=sampled, key=key
+            ):
                 self.ex_affected += 1
                 self._stream_examples(
-                    stack, sense_row, examples, sampled=sampled, key=key
+                    stack, sense_row, usable, sampled=sampled, key=key
                 )
-        return flat
+        return position, escape(headword), pos
 
     def summary(self) -> dict[str, Any]:
         """Build ``plwordnet_entries`` SUMMARY metadata."""
@@ -687,5 +765,6 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
             "unit_id_prefix": PLWN_UNIT_PREFIX,
             "synset_id_prefix": PLWN_SYNSET_PREFIX,
             "id_suffixes": dict(PLWN_ID_SUFFIXES),
+            "removed_duplicate_examples": self.duplicate_examples,
             **self._examples_entry(self.ex_affected),
         }

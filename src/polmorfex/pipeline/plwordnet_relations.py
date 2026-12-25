@@ -225,6 +225,8 @@ class PlwnState:
     synsets: PlwnNodes = field(default_factory=PlwnNodes)
     # The entry row and the full synset identifier of each sense.
     links: list[tuple[int, str]] = field(default_factory=list)
+    # The headword of each entry.
+    entry_forms: list[str] = field(default_factory=list)
     # The part of speech of each entry and of each synset.
     entry_pos: list[str] = field(default_factory=list)
     synset_pos: list[str] = field(default_factory=list)

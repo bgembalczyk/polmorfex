@@ -449,3 +449,82 @@ def test_derived_synset_columns_come_back(tmp_path: Path) -> None:
         )
         for row in rows
     ] == [("3", "plwn-syn-x", "a"), ("4", "plwn-syn-y", "v")]
+
+
+def test_texts_are_cleaned(tmp_path: Path) -> None:
+    """Zero-width marks and space runs go; a thin space stays."""
+    dirty = "\u200bczes\u0301c\u0301\xa0\xa0 sło\xadwo\u2009x\ufeff "
+    clean = "cześć słowo\u2009x"
+    raw = entry(1, {"a": ("x", [{"tag": "Example", "text": dirty}])})
+    raw["written_form"] = "dwa\xa0 sło\u200bwa"
+    out, tables = export(
+        tmp_path,
+        [raw],
+        [
+            synset(
+                2,
+                "x",
+                [
+                    {"tag": "Definition", "text": dirty},
+                    {"tag": "Example", "text": dirty},
+                ],
+            )
+        ],
+    )
+    children = read_children(out, tables)
+    assert children["plwn-unt-a"] == [{"tag": "Example", "text": clean}]
+    assert [child["text"] for child in children["plwn-syn-x"]] == [clean] * 2
+    path = out / "plwordnet/lexical_entries.tsv"
+    assert table_lines(path)[0][-2] == "dwa słowa"
+
+
+def test_placeholder_and_repeated_examples(tmp_path: Path) -> None:
+    """Marks and codes are deferred; a repeat in a sense is dropped."""
+    bad = [".", "-", "0", "O", "xcs", "posp"]
+    good = ["abcde", "Xcs", "posp.", "kotek", "PL"]
+    examples = [
+        {"tag": "Example", "text": text}
+        for text in [*bad, *good, "kotek", " kotek"]
+    ]
+    out, tables = export(
+        tmp_path,
+        [entry(1, {"a": ("x", examples), "b": ("x", examples[-2:])})],
+        [synset(2, "x", [])],
+    )
+    children = read_children(out, tables)
+    assert [child["text"] for child in children["plwn-unt-a"]] == good
+    assert [child["text"] for child in children["plwn-unt-b"]] == ["kotek"]
+    path = out / "deferred/plwordnet/sense_examples.tsv"
+    assert table_lines(path) == [
+        ["plwn-unt-a", text, "placeholder_example"] for text in bad
+    ]
+    meta = tables["wn.xml.gz"]["lexical_entries"]
+    assert (
+        meta["plwordnet_entries"]["removed_duplicate_examples"]
+        == len(examples[-2:]) + 1
+    )
+
+
+def test_definition_that_is_a_headword_is_deferred(tmp_path: Path) -> None:
+    """A definition must say more than a headword of its synset."""
+    names = ["x", "y", "z"]
+    definitions = ["Słowo1.", "słowo1 i coś.", "słowo1"]
+    out, tables = export(
+        tmp_path,
+        [
+            entry(1, {"a": ("x", []), "b": ("y", [])}),
+            entry(2, {"c": ("z", [])}),
+        ],
+        [
+            synset(number, name, [{"tag": "Definition", "text": text}])
+            for number, (name, text) in enumerate(
+                zip(names, definitions, strict=True), start=3
+            )
+        ],
+    )
+    path = out / "deferred/plwordnet/synset_definitions.tsv"
+    assert table_lines(path) == [
+        ["plwn-syn-x", "Słowo1.", "synonym_as_definition"]
+    ]
+    children = read_children(out, tables)
+    assert [len(children[f"plwn-syn-{name}"]) for name in names] == [0, 1, 1]

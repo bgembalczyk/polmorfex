@@ -1,5 +1,6 @@
 """Shared base state for normalized plWordNet table writers."""
 
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, ClassVar
 
@@ -23,6 +24,8 @@ if TYPE_CHECKING:
 PLWN_SOURCE = "plwordnet"
 EXPORT_COMPATIBILITY_REASON = "export_compatibility"
 MALFORMED_DEFINITION_REASON = "malformed_definition"
+SYNONYM_DEFINITION_REASON = "synonym_as_definition"
+PLACEHOLDER_EXAMPLE_REASON = "placeholder_example"
 _DEFERRED_RELATION_COLUMNS = (
     "source_id",
     "target_id",
@@ -34,20 +37,12 @@ _DEFERRED_RELATION_COLUMNS = (
     "dc_type",
     DEFER_REASON_COLUMN,
 )
-# The columns and the only reason of each table of deferred elements.
+# The columns of each table of deferred elements.
 _DEFERRED_TABLES = {
-    "sense_relations": (
-        _DEFERRED_RELATION_COLUMNS,
-        EXPORT_COMPATIBILITY_REASON,
-    ),
-    "synset_relations": (
-        _DEFERRED_RELATION_COLUMNS,
-        EXPORT_COMPATIBILITY_REASON,
-    ),
-    "synset_definitions": (
-        ("synset_id", "definition", DEFER_REASON_COLUMN),
-        MALFORMED_DEFINITION_REASON,
-    ),
+    "sense_relations": _DEFERRED_RELATION_COLUMNS,
+    "synset_relations": _DEFERRED_RELATION_COLUMNS,
+    "synset_definitions": ("synset_id", "definition", DEFER_REASON_COLUMN),
+    "sense_examples": ("sense_id", "text", DEFER_REASON_COLUMN),
 }
 
 
@@ -90,6 +85,9 @@ class PlWordNetWriterBase:
     public: bool = True
     ex_writer: SampledTsvWriter | None = None
     _deferred: dict[str, SampledTsvWriter] = field(default_factory=dict)
+    _reasons: defaultdict[str, Counter[str]] = field(
+        default_factory=lambda: defaultdict(Counter)
+    )
     rel_table: ClassVar[str]
     ex_table: ClassVar[str]
     ex_columns: ClassVar[tuple[str, ...]]
@@ -103,7 +101,7 @@ class PlWordNetWriterBase:
         sampled: bool,
         key: str,
     ) -> None:
-        """Write one element to a table below ``deferred/``."""
+        """Write one element, whose last value is the reason."""
         writer = self._deferred.get(table)
         if writer is None:
             writer = open_sampled_tsv(
@@ -112,9 +110,10 @@ class PlWordNetWriterBase:
                 / DEFERRED_DIRNAME
                 / self.directory.relative_to(self.root)
                 / f"{table}{TSV_SUFFIX}",
-                _DEFERRED_TABLES[table][0],
+                _DEFERRED_TABLES[table],
             )
             self._deferred[table] = writer
+        self._reasons[table][values[-1]] += 1
         writer.write_public(
             values,
             [*values, PLWN_SOURCE] if self.public else None,
@@ -151,9 +150,8 @@ class PlWordNetWriterBase:
         """Build SUMMARY entries for the deferred elements."""
         entries: dict[str, Any] = {}
         for table, writer in self._deferred.items():
-            columns, reason = _DEFERRED_TABLES[table]
-            meta = file_meta(self.root, writer, columns)
-            meta["reasons"] = {reason: writer.rows}
+            meta = file_meta(self.root, writer, _DEFERRED_TABLES[table])
+            meta["reasons"] = dict(self._reasons[table])
             entries[f"deferred_{table}_file"] = meta
         return entries
 
