@@ -135,21 +135,21 @@ DEDUPLICATED_LISTS.register(
     },
 )
 
+_HELPER_TEMPLATES = TemplateFilterRule(
+    group="etymology_templates",
+    name_column="etymology_templates.name",
+    columns=(
+        "etymology_templates.name",
+        "etymology_templates.args.1",
+        "etymology_templates.args.2",
+        "etymology_templates.args.3",
+    ),
+    excluded_names=HELPER_ETYMOLOGY_TEMPLATES,
+)
+
 TEMPLATE_FILTERS.register(
     "kaikki_enwiktionary",
-    (
-        TemplateFilterRule(
-            group="etymology_templates",
-            name_column="etymology_templates.name",
-            columns=(
-                "etymology_templates.name",
-                "etymology_templates.args.1",
-                "etymology_templates.args.2",
-                "etymology_templates.args.3",
-            ),
-            excluded_names=HELPER_ETYMOLOGY_TEMPLATES,
-        ),
-    ),
+    (_HELPER_TEMPLATES,),
 )
 
 COMPANION_TABLES.register(
@@ -328,6 +328,10 @@ TABLE_SPLITS.register(
                 "senses.tags",
                 "senses.id",
             ),
+            # Only ``head`` rows: the reader rebuilds ``head`` and
+            # ``pl``, which ``za niedługo`` (``pl-adv``) lacks.
+            ignored_templates=_HELPER_TEMPLATES,
+            ignored_if=("head_templates.name", '"head"'),
         ),
         TableSplit(
             table_name="declinable_forms",

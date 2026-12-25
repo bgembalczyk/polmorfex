@@ -21,6 +21,7 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     paradigm_mismatch,
     paradigm_summary,
 )
+from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
@@ -399,6 +400,29 @@ def test_compact_records_round_trip(tmp_path: Path) -> None:
         for column in columns[2:]:
             got = json.loads(cells.get(column) or "null")
             assert got == original.get(column), (original["word"], column)
+
+
+@pytest.mark.parametrize(
+    ("head", "table"),
+    [("head", "inflected_forms"), ("pl-adv", "records")],
+)
+def test_helper_templates_do_not_keep_a_form(head: str, table: str) -> None:
+    """A form with only helper templates is an inflected form."""
+    row = {
+        "word": '"dram"',
+        "head_templates.name": json.dumps(head),
+        "senses.form_of.word": '["drama"]',
+        "etymology_templates.name": '["nonlemma"]',
+    }
+    matched = next(
+        (
+            split.table_name
+            for split in TABLE_SPLITS[_SOURCE]
+            if split.matches(row)
+        ),
+        "records",
+    )
+    assert matched == table
 
 
 @pytest.mark.parametrize(
