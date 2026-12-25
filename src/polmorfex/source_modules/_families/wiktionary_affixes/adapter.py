@@ -2,6 +2,7 @@
 
 from typing import TYPE_CHECKING
 
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.functions import (
     records,
     text,
@@ -16,8 +17,6 @@ from polmorfex.readers.lexical import wiktionary_affix_entries
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
-
-    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def listed(value: str) -> tuple[str, ...]:
@@ -53,7 +52,7 @@ def affixes(rows: Iterable[Row], kind: str) -> Iterator[Normalized]:
         )
         yield Normalized(
             Entry("", affix=f"{name}:{kind}", affix_info=info),
-            {**row, "source_field": kind},
+            Row({**row, "source_field": kind}),
         )
         for entry in wiktionary_affix_entries(
             name, text(row, "examples"), kind
@@ -70,5 +69,5 @@ def affixes(rows: Iterable[Row], kind: str) -> Iterator[Normalized]:
                         ),
                     )
                 ),
-                {**row, "source_field": "examples"},
+                Row({**row, "source_field": "examples"}),
             )

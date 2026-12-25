@@ -13,6 +13,7 @@ from polmorfex.pipeline.form_cleanup import (
     load_column_dictionaries,
     resolve_dictionary_path,
 )
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.row_compaction import (
     LEXEMES_KEY,
     ROW_COMPACTION_KEY,
@@ -145,7 +146,7 @@ def read_compacted_records(
     constants: dict[str, str] = summary.get(CONSTANT_COLUMNS_KEY, {})
     number = 0
     for values, derived_tag in _restored_rows(path, summary, names):
-        cells = dict(zip(names, values, strict=True))
+        cells = Row(zip(names, values, strict=True))
         cells.update(constants)
         number += 1
         yield Record(file, table, number, cells)
@@ -156,4 +157,4 @@ def read_compacted_records(
                 derived.tag_column: derived_tag,
             }
             number += 1
-            yield Record(file, table, number, {**cells, **changed})
+            yield Record(file, table, number, Row({**cells, **changed}))

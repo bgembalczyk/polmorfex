@@ -23,12 +23,11 @@ import msgspec
 from polmorfex.core.io import read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import SourceRegistry
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.lifted_tables.row import Row
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
     from pathlib import Path
-
-    from polmorfex.pipeline.lifted_tables.row import Row
 
 DERIVED_ROWS_KEY = "derived_row_families"
 EXCEPTIONS_TABLE = "derived_rows_exceptions"
@@ -357,7 +356,7 @@ class DerivedRowRestorer:
         for derived in derived_rows:
             if derived.tag in missing:
                 continue
-            made = cells.copy()
+            made = Row(cells)
             made[self._form] = (
                 f"{derived.prefix}{cells[self._form]}{derived.suffix}"
             )

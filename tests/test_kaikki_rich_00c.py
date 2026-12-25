@@ -3,6 +3,7 @@
 import json
 from typing import TYPE_CHECKING
 
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import (
     write_parquet,
@@ -275,7 +276,9 @@ def test_kaikki_keeps_categories_multiword_relations_and_extra(
     # Verify full Parquet round-trip.
     parquet_path = tmp_path / "entries.parquet"
     items = [
-        Normalized(entry, {"source_table": "records", "source_field": field})
+        Normalized(
+            entry, Row({"source_table": "records", "source_field": field})
+        )
         for entry, field in pairs
     ]
     write_parquet(parquet_path, "kaikki_plwiktionary", items)

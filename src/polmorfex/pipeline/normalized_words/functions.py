@@ -5,12 +5,12 @@ from itertools import groupby
 from typing import TYPE_CHECKING, Any
 from xml.etree.ElementTree import Element
 
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.normalized import Normalized
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
 
-    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.normalized_words.types import RowAdapter
     from polmorfex.readers import Entry
 
@@ -69,7 +69,8 @@ def adapt(
     for row in records(rows) if once else rows:
         for entry in adapter(row):
             yield Normalized(
-                entry, row if field is None else {**row, "source_field": field}
+                entry,
+                row if field is None else Row({**row, "source_field": field}),
             )
 
 

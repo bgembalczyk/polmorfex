@@ -8,6 +8,7 @@ from xml.etree.ElementTree import Element, ParseError
 from defusedxml import ElementTree as DefusedET
 
 from polmorfex.core.io import json_text
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.source_modules.ccpl.table.constants import (
     AGLT_FIELDS,
     AGLUTINANTS,
@@ -40,8 +41,6 @@ from polmorfex.source_modules.ccpl.table.scan import Scan
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
-
-    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def check(*, valid: bool, record: dict[str, Any]) -> None:
@@ -325,7 +324,7 @@ def split_record(cells: Mapping[str, str]) -> Row:
     )
 
     record = json.loads(cells["record"])
-    row = dict.fromkeys(SENTENCE_COLUMNS, "")
+    row = Row(dict.fromkeys(SENTENCE_COLUMNS, ""))
     row["dataset"] = cells["dataset"]
     if record.keys() >= ERROR_KEYS:
         check(valid=record.keys() == ERROR_KEYS, record=record)

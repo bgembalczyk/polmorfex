@@ -18,11 +18,10 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part
+from polmorfex.pipeline.lifted_tables.row import Row
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-
-    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 def original_columns(
@@ -54,7 +53,7 @@ def join_cells(
     summary: Mapping[str, Any],
 ) -> Row:
     """Rebuild the lifted columns ``names`` from their key columns."""
-    return {name: join_column(cells, name, summary) for name in names}
+    return Row({name: join_column(cells, name, summary) for name in names})
 
 
 def join_column(

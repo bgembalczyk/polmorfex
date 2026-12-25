@@ -12,7 +12,7 @@ from polmorfex.core.io import escape, sample_path_of, thinning_hash
 from polmorfex.core.io.sampled_line_writer import LineSampler
 from polmorfex.core.morphology import canonical_word
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.lifted_tables.row import read_rows
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.nested_columns import render_json
 from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import (
@@ -134,7 +134,7 @@ def export(
         )
         sampler.write_header()
         items = Normalized.normalize_words(
-            source, read_rows(extract_words(native, Path(scratch)))
+            source, Row.read(extract_words(native, Path(scratch)))
         )
         written = write_parquet(
             path,

@@ -4,11 +4,11 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline import lifted_tables
+from polmorfex.pipeline.lifted_tables.row import Row
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
 
-    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.lifted_tables.types import Splitter
     from polmorfex.pipeline.token_rows import TokenRows
     from polmorfex.pipeline.word_extraction import Record
@@ -72,6 +72,6 @@ class Reshape:
         """Return the rows of ``record`` in the sentence ``number``."""
         cells = split(record.cells)
         if self.tokens:
-            cells = {name: cells[name] for name in columns}
+            cells = Row({name: cells[name] for name in columns})
             return self.tokens.explode(cells, number)
         return [cells]

@@ -2,6 +2,7 @@
 
 import json
 
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.readers.base.entry import Feature, Node
 from polmorfex.readers.lexical import kaikki_entries
 from polmorfex.source_modules._families.morfeusz.entries import tab_entry
@@ -41,7 +42,7 @@ def test_nkjp_token_keeps_its_levels_place_and_spacing() -> None:
         "source_row": "7",
         "token_index": "2",
     }
-    (entry,) = nkjp(row)
+    (entry,) = nkjp(Row(row))
     (analysis,) = entry.analyses
     assert (analysis.pos, analysis.coarse_pos) == ("subst", "N")
     assert analysis.tag == "subst:pl:acc:n:pt"
@@ -65,7 +66,7 @@ def test_ccpl_token_keeps_every_analysis_with_its_tag() -> None:
     ]
     token = {"tag": "tok", "children": [{"tag": "orth", "text": "mama"}, *lex]}
     row = {"token_record": json.dumps(token), "ns": "false"}
-    ((entry, _),) = ccpl([row])
+    ((entry, _),) = ccpl([Row(row)])
     assert [(a.lemma, a.tag) for a in entry.analyses] == [
         ("mama", "subst:sg:nom:f"),
         ("mamić", "fin:sg:ter"),
@@ -89,7 +90,7 @@ def test_unisegments_keeps_features_upos_and_character_spans() -> None:
         "segmentation": "angel + a",
         "annotation_json": json.dumps(annotation),
     }
-    (entry,) = unisegments(row)
+    (entry,) = unisegments(Row(row))
     (analysis,) = entry.analyses
     assert analysis.pos == "PROPN"
     assert [(f.name, f.value) for f in analysis.features] == [
@@ -196,12 +197,14 @@ def test_wfn_keeps_the_nodes_of_homographs_apart() -> None:
     first, second = (
         next(
             wfn(
-                {
-                    "node_id": node,
-                    "word": "zamek",
-                    "parent_id": parent,
-                    "parent_word": base,
-                }
+                Row(
+                    {
+                        "node_id": node,
+                        "word": "zamek",
+                        "parent_id": parent,
+                        "parent_word": base,
+                    }
+                )
             )
         )
         for node, parent, base in (("1", "2", "zamykać"), ("3", "4", "zamek"))
@@ -224,7 +227,12 @@ def test_an_affix_without_examples_is_still_an_entry() -> None:
         "sources": "en",
     }
     ((entry, origin),) = affixes(
-        [row | {"source_file": "f", "source_table": "t", "source_row": "1"}],
+        [
+            Row(
+                row
+                | {"source_file": "f", "source_table": "t", "source_row": "1"}
+            )
+        ],
         "prefix",
     )
     assert entry.form == ""

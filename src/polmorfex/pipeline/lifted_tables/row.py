@@ -9,15 +9,15 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-# The cells of one record, keyed by column name.
-type Row = dict[str, str]
+class Row(dict[str, str]):
+    """The cells of one record of Stage 00b, keyed by column name."""
 
-
-def read_rows(path: Path) -> Iterator[Row]:
-    """Yield the records of the Stage 00b TSV file at ``path``."""
-    with path.open(encoding="utf-8") as handle:
-        header = split_tsv_line(next(handle))
-        yield from (
-            dict(zip(header, split_tsv_line(line), strict=True))
-            for line in handle
-        )
+    @classmethod
+    def read(cls, path: Path) -> Iterator[Row]:
+        """Yield the records of the Stage 00b TSV file at ``path``."""
+        with path.open(encoding="utf-8") as handle:
+            header = split_tsv_line(next(handle))
+            yield from (
+                cls(zip(header, split_tsv_line(line), strict=True))
+                for line in handle
+            )

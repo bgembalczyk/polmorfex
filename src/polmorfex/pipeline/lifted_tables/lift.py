@@ -19,6 +19,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import is_present, part
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.lifted_tables.spread import (
     check_objects,
     pick,
@@ -29,8 +30,6 @@ from polmorfex.pipeline.lifted_tables.spread import (
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-
-    from polmorfex.pipeline.lifted_tables.row import Row
 
 
 @dataclass(frozen=True, slots=True)
@@ -154,7 +153,7 @@ class Lift:
 
     def split_cells(self, cells: Mapping[str, str]) -> Row:
         """Return the cells of a Stage 00a row as the columns of 00b."""
-        row: Row = {}
+        row: Row = Row()
         for name, cell in cells.items():
             if name not in self.drop:
                 self.spread(name, cell, row)
@@ -186,7 +185,7 @@ class Lift:
         A ``nested`` object (itself a key of a lifted column) may be
         missing, which leaves its key columns empty.
         """
-        found: Row = {}
+        found: dict[str, str] = {}
         if name in self.lists:
             self.spread_list(name, cell, found)
         elif name in self.labelled:

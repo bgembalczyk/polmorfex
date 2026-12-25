@@ -52,6 +52,7 @@ from polmorfex.pipeline.lifted_tables import (
     original_columns,
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
+from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_KEY, UwMerger
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
 from polmorfex.pipeline.pl_compaction import (
@@ -118,13 +119,13 @@ if TYPE_CHECKING:
 
 def _parse_jsonl_rows(
     lines: Iterable[str | bytes], file: str, summary: dict[str, Any]
-) -> Iterator[dict[str, str]]:
+) -> Iterator[Row]:
     """Return the cells of each of the Stage 00a JSON ``lines``."""
     structured = set(summary["json_columns"])
     defaults = dict.fromkeys(summary["columns"], "")
     for line in lines:
         values = json.loads(line)
-        cells = defaults.copy()
+        cells = Row(defaults)
         for key, value in values.items():
             cells[key] = (
                 json_text(value) if key in structured else escape(str(value))
@@ -151,13 +152,13 @@ def read_jsonl_records(
 
 def read_scattered_rows(
     tables: Sequence[tuple[Path, str, dict[str, Any]]], key_column: str
-) -> dict[str, list[dict[str, str]]]:
+) -> dict[str, list[Row]]:
     """Return the rows of the keys that stand in several places.
 
     ``tables`` are the path, file and summary of Stage 00a tables read
     one after the other.
     """
-    found: dict[str, list[dict[str, str]]] = {}
+    found: dict[str, list[Row]] = {}
     described = {path: (file, summary) for path, file, summary in tables}
     for path, line in scattered_lines(tuple(described), key_column):
         for row in _parse_jsonl_rows((line,), *described[path]):
@@ -392,7 +393,7 @@ def read_tsv_records(
         plwn_entries.merge_into(position, cells)
         related.merge_into(position, cells)
         out_cells = (
-            cells
+            Row(cells)
             if plwn_synsets.active or plwn_entries.active or not need_join
             else join_cells(cells, names, summary)
         )
