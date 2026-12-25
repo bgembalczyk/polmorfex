@@ -854,13 +854,19 @@ class TableWriters:
         record: tuple[int, dict[str, str]],
         sampling: tuple[bool, str],
     ) -> dict[str, str]:
-        """Resolve UW references and write their long tables."""
+        """Resolve UW references; write long and deferred tables."""
         record_row, row = record
         if self.layout.uw_index is None:
             return row
         if location[0] == UW_REDIRECTS_PART:
-            return uw_redirect_row(row, self.layout.uw_index)
-        cells, tables = uw_record_row(row, self.layout.uw_index)
+            cells, items = uw_redirect_row(row, self.layout.uw_index)
+            tables: dict[str, list[tuple[str, ...]]] = {}
+        else:
+            cells, tables, items = uw_record_row(row, self.layout.uw_index)
+        if items:
+            self._write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
         for name, rows in tables.items():
             writer = self.files.sidecar_writer(
                 stack,

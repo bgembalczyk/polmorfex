@@ -78,13 +78,14 @@ def _export(
         )
     )
     tables = {}
-    for path in (out / "obserwatorium_uw").glob("[!s]*.tsv"):
-        header, *lines = path.read_text("utf-8").splitlines()
-        names = split_tsv_line(header + "\n")
-        tables[path.stem] = [
-            dict(zip(names, split_tsv_line(line + "\n"), strict=True))
-            for line in lines
-        ]
+    for prefix, folder in (("", out), ("deferred/", out / "deferred")):
+        for path in (folder / "obserwatorium_uw").glob("[!s]*.tsv"):
+            header, *lines = path.read_text("utf-8").splitlines()
+            names = split_tsv_line(header + "\n")
+            tables[prefix + path.stem] = [
+                dict(zip(names, split_tsv_line(line + "\n"), strict=True))
+                for line in lines
+            ]
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     extracted = tmp_path / "words"
     extracted.mkdir()
@@ -248,10 +249,11 @@ def test_examples_end_at_their_source(tmp_path: Path) -> None:
     """Sources cut examples, however they are spelled."""
     html = (
         "Mam <strong>ko</strong><strong>ta</strong>,\r<br/>i psa "
-        '(<a href="u1">Źródło</a>).\r<br/>\r<br/>... Kot <b>Kota</b> '
-        '<b> </b>(<a href="u2">Źródł0)</a>.\r<br/>„<b>kotem</b>!” '
-        '<b>kotem</b> (<a href="u3">(Żródło)</a>)'
-        '\r<br/>Dwa [<a href="u4">Źródło</a>].'
+        '(<a href="http://a.pl/1">Źródło</a>).\r<br/>\r<br/>'
+        "... Kot <b>Kota</b> "
+        '<b> </b>(<a href="http://a.pl/2">Źródł0)</a>.\r<br/>„<b>kotem</b>!” '
+        '<b>kotem</b> (<a href="https://a.pl/3">(Żródło)</a>)'
+        '\r<br/>Dwa [<a href="http://a.pl/4">Źródło</a>].'
         "\r<br/>Trzy (źródło)\r<br/>Bez źródła."
     )
     tables, entries = _export(
@@ -277,10 +279,10 @@ def test_examples_end_at_their_source(tmp_path: Path) -> None:
     ]
     assert entries["kot"].senses[0].examples == tuple(texts)
     assert [r["source_url"] for r in tables["examples"]] == [
-        '"u1"',
-        '"u2"',
-        '"u3"',
-        '"u4"',
+        '"http://a.pl/1"',
+        '"http://a.pl/2"',
+        '"https://a.pl/3"',
+        '"http://a.pl/4"',
         "",
         "",
     ]
@@ -314,6 +316,33 @@ def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
     assert [r["form"] for r in tables["attested_forms"]] == [
         '"kultura \\"dej\\""',
         '"Z"',
+    ]
+
+
+def test_broken_addresses_and_removed_comments(tmp_path: Path) -> None:
+    """A broken address or a removed comment is deferred alone."""
+    html = (
+        'Raz (<a href="http://no horom">Źródło</a>)<br/>'
+        '[komentarz usunięty przez autora] (<a href="Źródło">Źródło</a>)'
+        '<br/>O [komentarz usunięty] (<a href="http://a.pl/x?y">Źródło</a>)'
+    )
+    record = _record(1, "kot", senses=[("Przykłady użycia", "x", html)])
+    tables, entries = _export(tmp_path, [record])
+    assert entries["kot"].senses[0].examples == (
+        "Raz",
+        "O [komentarz usunięty]",
+    )
+    assert [r["source_url"] for r in tables["examples"]] == [
+        "",
+        '"http://a.pl/x?y"',
+    ]
+    assert [
+        (r["item"], r["defer_reason"], r["defer_columns"])
+        for r in tables["deferred/records_items"]
+    ] == [
+        ("1", "malformed_url", "examples.source_url"),
+        ("2", "removed_comment", "examples.text"),
+        ("2", "removed_comment", "examples.source_url"),
     ]
 
 

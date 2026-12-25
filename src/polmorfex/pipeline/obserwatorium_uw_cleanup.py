@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Any, override
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.item_deferral import DeferredItem
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Mapping, Sequence
@@ -109,6 +110,10 @@ _SOURCE_WORD = re.compile(
     r"facebook|https?:|dostęp|zasł|rozmowa|post prywatny", re.IGNORECASE
 )
 _SPACES = re.compile("[ \xa0]+")
+_WEB_ADDRESS = re.compile(r"https?://[^\s/]+\.\S+")
+_REMOVED_COMMENT = re.compile(r"\[komentarz usunięty[^\]]*\]")
+MALFORMED_URL_REASON = "malformed_url"
+REMOVED_COMMENT_REASON = "removed_comment"
 _BEFORE_SOURCE = re.compile(r"[(\[]\s*$")
 # A source that was written without its link.
 _UNLINKED_SOURCE = re.compile(r"\(\s*[źżz]r[óo]d[łl][o0]\s*\)", re.IGNORECASE)
@@ -561,29 +566,34 @@ def _cell(row: Mapping[str, str], column: str) -> tuple[str, str]:
     return _value(row, column), _value(row, html)
 
 
-def uw_redirect_row(row: Mapping[str, str], index: UwIndex) -> dict[str, str]:
-    """Return the cells of a redirect with its resolved target."""
+def uw_redirect_row(
+    row: Mapping[str, str], index: UwIndex
+) -> tuple[dict[str, str], list[DeferredItem]]:
+    """Return the cells of a redirect and its broken values."""
     cells = dict(row)
     _split_years(cells)
     _drop_notice(cells)
     target, homonym, sense, label = _redirect(
         *_cell(row, ENTRY_REFERENCES), index
     ).cells()
-    return {
-        **cells,
-        "target": target,
-        "target_homonym": homonym,
-        "target_sense": sense,
-        "label": label,
-        "note": cells.get(INFORMATION, ""),
-    }
+    cells.update(
+        target=target,
+        target_homonym=homonym,
+        target_sense=sense,
+        label=label,
+        note=cells.get(INFORMATION, ""),
+    )
+    return cells, []
 
 
 def uw_record_row(
     row: Mapping[str, str], index: UwIndex
-) -> tuple[dict[str, str], dict[str, list[tuple[str, ...]]]]:
-    """Return the cells of a record and its rows of long tables."""
+) -> tuple[
+    dict[str, str], dict[str, list[tuple[str, ...]]], list[DeferredItem]
+]:
+    """Return a record, its long tables and its broken values."""
     cells = dict(row)
+    deferred: list[DeferredItem] = []
     _split_years(cells)
     _drop_notice(cells)
     tables: dict[str, list[tuple[str, ...]]] = {}
@@ -609,14 +619,41 @@ def uw_record_row(
             (ENTRY_LEVEL, *target.cells()) for target in targets
         )
         cells[BACKGROUND] = ""
-    _add_variants_and_examples(row, index, tables)
-    return cells, tables
+    _add_variants_and_examples(row, index, tables, deferred)
+    return cells, tables, deferred
+
+
+def _example_row(
+    number: str, example: _Example, deferred: list[DeferredItem]
+) -> tuple[str, str, str] | None:
+    """Return the row of an example without its broken values."""
+    text = json_text(example.text)
+    url = json_text(example.url) if example.url else ""
+    if _REMOVED_COMMENT.fullmatch(example.text):
+        deferred.extend(
+            DeferredItem(number, value, REMOVED_COMMENT_REASON, column)
+            for column, value in (
+                ("examples.text", text),
+                ("examples.source_url", url),
+            )
+            if value
+        )
+        return None
+    if url and not _WEB_ADDRESS.fullmatch(example.url):
+        deferred.append(
+            DeferredItem(
+                number, url, MALFORMED_URL_REASON, "examples.source_url"
+            )
+        )
+        url = ""
+    return number, text, url
 
 
 def _add_variants_and_examples(
     row: Mapping[str, str],
     index: UwIndex,
     tables: dict[str, list[tuple[str, ...]]],
+    deferred: list[DeferredItem],
 ) -> None:
     """Add the long tables of variants, examples and bold forms."""
     text, html = _cell(row, SENSE_VARIANTS)
@@ -638,13 +675,8 @@ def _add_variants_and_examples(
     ]
     cell = _parse(examples_text, examples_html)
     for number, example in enumerate(_examples(cell), start=1):
-        tables.setdefault(EXAMPLES_TABLE, []).append(
-            (
-                str(number),
-                json_text(example.text),
-                json_text(example.url) if example.url else "",
-            )
-        )
+        if kept := _example_row(str(number), example, deferred):
+            tables.setdefault(EXAMPLES_TABLE, []).append(kept)
         forms.extend(
             ("example", str(number), json_text(form))
             for form in _forms(cell, example.start, example.end)
