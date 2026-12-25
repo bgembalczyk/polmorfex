@@ -243,6 +243,9 @@ from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
     CompactedRows,
 )
+from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
+    DeferredRows,
+)
 from polmorfex.pipeline.text_cleanup import (
     TextCleanupStats,
     clean_text_row,
@@ -361,9 +364,6 @@ class TableWriters:
     shared_cells: SharedCells | None
     split_ids: dict[str, SplitIdSpec]
     active: dict[str, TableTsvWriter]
-    deferred: dict[str, TableTsvWriter]
-    deferred_by_reason: dict[str, dict[str, int]]
-    deferred_by_cols: dict[str, dict[str, int]]
     deferred_forms: dict[str, TableTsvWriter]
     deferred_forms_reasons: dict[str, dict[str, int]]
     deferred_forms_rows: dict[str, int]
@@ -429,10 +429,14 @@ class TableWriters:
     )
     ccpl_context: CcplTokenContext | None = None
     compacted: CompactedRows = field(init=False)
+    deferred_rows: DeferredRows = field(init=False)
 
     def __post_init__(self) -> None:
-        """Build the compaction helper from the files and the layout."""
+        """Build the helper classes from files, layout and columns."""
         self.compacted = CompactedRows(files=self.files, layout=self.layout)
+        self.deferred_rows = DeferredRows(
+            files=self.files, columns=self.columns
+        )
 
     def _plwn_columns(self) -> list[str]:
         """Return physical header columns when normalizing plWordNet."""
@@ -447,6 +451,12 @@ class TableWriters:
         if self.layout.compacts():
             return list(COMPACT_COLUMNS)
         return self._stored_names(part_cols)
+
+    def _open_active(self, stack: ExitStack, part: str, target: Path) -> None:
+        """Open the active TSV of ``part`` once, with its header."""
+        if part not in self.active:
+            header = self._header(self.layout.columns_for(part))
+            self.active[part] = TableTsvWriter.open(stack, target, header)
 
     def write(
         self,
@@ -477,7 +487,8 @@ class TableWriters:
             if defer_cols:
                 processed = row
         if defer_cols:
-            self._write_deferred(
+            self._open_active(stack, part, target)
+            self.deferred_rows.write(
                 stack,
                 (part, target),
                 (processed, reason, defer_cols),
@@ -1058,49 +1069,6 @@ class TableWriters:
             }
             values = expand_row_values(comp_cols, comp_row, self.split_ids)
             self.files.write_row(writer, values, sampling)
-
-    def _write_deferred(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[dict[str, str], str, tuple[str, ...]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write one deferred row with its reason and columns."""
-        part, target = location
-        processed, reason, defer_cols = payload
-        sampled, word = sampling
-        if part not in self.active:
-            header = self._header(self.layout.columns_for(part))
-            self.active[part] = TableTsvWriter.open(stack, target, header)
-        if part not in self.deferred:
-            deferred_target = (
-                self.files.root
-                / DEFERRED_DIRNAME
-                / target.relative_to(self.files.root)
-            )
-            self.deferred[part] = TableTsvWriter.open(
-                stack,
-                deferred_target,
-                [*self.columns, *DEFER_METADATA_COLUMNS],
-            )
-        cols_text = ",".join(defer_cols)
-        values = (
-            *(processed[column] for column in self.columns),
-            reason,
-            cols_text,
-        )
-        writer = self.deferred[part]
-        writer.write_public(
-            values,
-            self.files.public_row(writer, values),
-            sampled=sampled,
-            key=word,
-        )
-        reason_counts = self.deferred_by_reason.setdefault(part, {})
-        reason_counts[reason] = reason_counts.get(reason, 0) + 1
-        col_counts = self.deferred_by_cols.setdefault(part, {})
-        col_counts[cols_text] = col_counts.get(cols_text, 0) + 1
 
     def _write_etymology_nodes(
         self,
@@ -1972,12 +1940,14 @@ class TableWriters:
         summary["columns"] = self._plwn_columns()
         summary["json_columns"] = []
         self._apply_column_metadata(summary, part, part_cols_set)
-        if part in self.deferred:
-            summary["deferred_file"] = self.deferred[part].deferred_summary(
+        if part in self.deferred_rows.deferred:
+            summary["deferred_file"] = self.deferred_rows.deferred[
+                part
+            ].deferred_summary(
                 self.files.root,
                 (self.columns, self.json_columns),
-                self.deferred_by_reason[part],
-                self.deferred_by_cols[part],
+                self.deferred_rows.deferred_by_reason[part],
+                self.deferred_rows.deferred_by_cols[part],
             )
         return summary
 
@@ -1988,12 +1958,14 @@ class TableWriters:
         part_cols_set: set[str],
     ) -> dict[str, Any]:
         """Attach sidecar summaries to an active table summary."""
-        if part in self.deferred:
-            summary["deferred_file"] = self.deferred[part].deferred_summary(
+        if part in self.deferred_rows.deferred:
+            summary["deferred_file"] = self.deferred_rows.deferred[
+                part
+            ].deferred_summary(
                 self.files.root,
                 (self.columns, self.json_columns),
-                self.deferred_by_reason[part],
-                self.deferred_by_cols[part],
+                self.deferred_rows.deferred_by_reason[part],
+                self.deferred_rows.deferred_by_cols[part],
             )
         if part in self.deferred_forms:
             summary[DEFERRED_FORMS_KEY] = self.deferred_forms[
