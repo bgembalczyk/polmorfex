@@ -1,7 +1,7 @@
 """Tests of the Kaikki PL cleanup rules of Stage 00b."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
@@ -20,7 +20,9 @@ from polmorfex.pipeline.pl_cleanup import (
     split_pl_links,
 )
 from polmorfex.pipeline.pl_compaction import (
+    decode_endings,
     decode_forms,
+    encode_endings,
     encode_forms,
     split_gloss_label,
 )
@@ -322,8 +324,8 @@ def test_recipe_with_sense_index_exception(tmp_path: Path) -> None:
     }
     out, table, read_back = _round_trip(tmp_path, [record])
     assert "forms.recipe" in table["columns"]
-    records = out / "kaikki_plwiktionary" / "records.tsv"
-    assert '["czytał"]' in records.read_text("utf-8")
+    patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
+    assert patterns.read_text("utf-8").endswith('1\t[1,["ł"]]\n')
     exceptions = table["derived_forms_sense_index"]["exceptions_file"]
     assert exceptions["rows"] == 1
     assert json.loads(read_back[0]["forms"]) == forms
@@ -560,3 +562,51 @@ def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
         "od: a- + kot",
         "",
     ]
+
+
+def test_forms_endings_round_trip(tmp_path: Path) -> None:
+    """Forms and part of speech come back from their dictionaries."""
+    words = {
+        "kot": ["kota", "kotu", "kot"],
+        "płot": ["płota", "płotu", "płot"],
+        "iść": ["idę", "szedł"],
+        "miły": ["milszy", "bardziej miły"],
+        "bać się": ["boję się", "bał się"],
+    }
+    records = [
+        {
+            "word": word,
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [{"glosses": ["x"], "sense_index": "1.1"}],
+            "forms": [{"form": form, "tags": ["genitive"]} for form in forms],
+        }
+        for word, forms in words.items()
+    ]
+    out, table, restored = _round_trip(tmp_path, records)
+    assert "forms.form" in table["dictionary_columns"]
+    patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
+    # "kot" and "płot" share one pattern.
+    assert len(patterns.read_text("utf-8").splitlines()) == len(words)
+    for original, cells in zip(records, restored, strict=True):
+        forms = [f["form"] for f in cast("list[Any]", original["forms"])]
+        assert [f["form"] for f in json.loads(cells["forms"])] == forms
+        assert json.loads(cells["pos_title"]) == "rzeczownik"
+        assert json.loads(cells["pos"]) == "noun"
+
+
+@pytest.mark.parametrize(
+    ("headword", "forms", "pattern"),
+    [
+        ("kot", ["kota", "kot"], [0, ["a", ""]]),
+        ("iść", ["idę", "szedł"], [3, ["idę", "szedł"]]),
+        ("pies", ["psa"], [3, ["sa"]]),
+        ("kot", [], [0, []]),
+    ],
+)
+def test_endings_pattern(
+    headword: str, forms: list[str], pattern: list[object]
+) -> None:
+    """Forms are stored as endings of the headword."""
+    assert encode_endings(headword, forms) == pattern
+    assert decode_endings(headword, pattern) == forms

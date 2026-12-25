@@ -6084,6 +6084,8 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert set(pl_tbl[DICTIONARY_COLUMNS_KEY]) == {
+        "forms.form",
+        "pos_title",
         "forms.tags",
         "tags",
         "senses.tags",

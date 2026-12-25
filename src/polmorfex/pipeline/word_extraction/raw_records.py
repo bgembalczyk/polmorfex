@@ -304,7 +304,10 @@ def _merge_side_tables(
 
 
 def _stored_cells(
-    header: list[str], values: tuple[str, ...], summary: dict[str, Any]
+    header: list[str],
+    values: tuple[str, ...],
+    summary: dict[str, Any],
+    dictionaries: dict[str, LoadedDictionary],
 ) -> Row:
     """Return one row, with compacted and mapped columns rebuilt."""
     cells = Row(zip(header, values, strict=True))
@@ -312,7 +315,14 @@ def _stored_cells(
         cells = Row(restore_row(cells, compacted["restored_columns"]))
     mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
-        cells = Row(expand_mapped_cells(cells, mapped_cols))
+        # A source column may still hold a dictionary id here.
+        sources = {str(spec["source"]) for spec in mapped_cols.values()}
+        decoded = expand_dictionary_cells(
+            cells,
+            {k: v for k, v in dictionaries.items() if k in sources},
+        )
+        mapped = expand_mapped_cells(decoded, mapped_cols)
+        cells = Row(cells | {name: mapped[name] for name in mapped_cols})
     return cells
 
 
@@ -364,7 +374,7 @@ def read_tsv_records(
     rows = TokenRows.from_summary(summary)
     numbered = rows is not None and rows.numbered
     for position, values in enumerate(shared.rows(), start=1):
-        raw_cells = _stored_cells(header, values, summary)
+        raw_cells = _stored_cells(header, values, summary, dictionaries)
         _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
         _merge_side_tables(position, raw_cells, companions, uw)
         pl_etymology.merge_texts_into(position, raw_cells)
