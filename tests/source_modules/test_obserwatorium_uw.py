@@ -27,7 +27,8 @@ def test_uw_takes_the_origin_from_tags(tmp_path: Path) -> None:
         "obserwatorium_uw",
         tmp_path,
         '{"headword": "preper", "tags": [{"label": "Pochodzenie angielskie"}'
-        ', {"label": "Derywat prosty"}]}\n'
+        ', {"label": "Derywat prosty"}], "senses": [{"fields": '
+        '[{"label": "Definicja", "text": "d"}]}]}\n'
         '{"headword": "nowy rok, nowy ja", "tags": []}\n',
     )
     assert entries == [

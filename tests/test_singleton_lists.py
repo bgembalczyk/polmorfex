@@ -1137,6 +1137,9 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     ]
 
 
+_DEFINED = [{"fields": [{"label": "Definicja", "text": "d", "html": ""}]}]
+
+
 def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     tmp_path: Path,
 ) -> None:
@@ -1162,6 +1165,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                         "html": "x",
                     }
                 ],
+                "senses": _DEFINED,
                 "dataset": "obserwatorium_uw",
             },
             {
@@ -1170,7 +1174,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                 "dataset": "obserwatorium_uw",
             },
         ],
-        json_columns=["headword", "fields"],
+        json_columns=["headword", "fields", "senses"],
     )
     uw_res = SourceWords.export(
         SourceWordsOptions(
@@ -3296,7 +3300,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
                 "html": "<p>x</p>",
             }
         ],
-        "senses": [],
+        "senses": _DEFINED,
         "tags": [{"label": "Wykrzyknik"}],
         "dataset": "obserwatorium_uw",
     }
@@ -3312,7 +3316,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
                     "html": "<p>a</p>",
                 }
             ],
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Rzeczownik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3325,7 +3329,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
                     "html": "<p>b</p>",
                 }
             ],
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Rzeczownik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3386,7 +3390,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         {
             "headword": "uwu",
             "fields": std_field,
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Wykrzyknik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3491,7 +3495,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         SPARSE_COLUMN_REASON: 1,
     }
 
-    # Stage 00c restores 0-sense and 1-sense rows losslessly.
+    # Stage 00c restores the 1-sense rows losslessly.
     read_back = list(
         RawSource(
             out,
@@ -3500,7 +3504,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         ).records("records")
     )
     assert len(read_back) == TWO
-    assert json.loads(read_back[0].cells["senses"]) == []
+    assert len(json.loads(read_back[0].cells["senses"])) == 1
     definition, examples = _without_html(records[1]["senses"][0]["fields"])
     assert json.loads(read_back[1].cells["senses"]) == [
         {"fields": [definition, {**examples, "text": ["Mam kota."]}]}
@@ -3617,14 +3621,14 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
         {
             "headword": "kot",
             "fields": std_field,
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Rzeczownik"}, {"label": "Derywat prosty"}],
             "dataset": "obserwatorium_uw",
         },
         {
             "headword": "pies",
             "fields": std_field,
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [
                 {"label": "Derywat prosty"},
                 {"label": "Rzeczownik"},
@@ -3729,7 +3733,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
                     "html": "",
                 }
             ],
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Rzeczownik"}],
             "dataset": "obserwatorium_uw",
         },

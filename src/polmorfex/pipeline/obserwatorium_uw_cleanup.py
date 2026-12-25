@@ -11,6 +11,9 @@ from typing import TYPE_CHECKING, Any, override
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.item_deferral import DeferredItem
+from polmorfex.pipeline.singleton_lists.constants import (
+    MISSING_REQUIRED_REASON,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator, Mapping, Sequence
@@ -110,6 +113,7 @@ PHRASE_NOT_FORM_REASON = "phrase_not_form"
 MALFORMED_FORM_REASON = "malformed_form"
 SELF_REFERENCE_REASON = "self_reference"
 UNKNOWN_TARGET_REASON = "unknown_target"
+DUPLICATE_RECORD_REASON = "duplicate_record"
 # Too few redirects have these to keep a column.
 SPARSE_VALUE_REASON = "sparse_value"
 _WORD = re.compile(r"\w+")
@@ -169,6 +173,8 @@ class UwIndex:
     with_separator: re.Pattern[str] | None
     # Headwords without their homonym numbers.
     titles: frozenset[str]
+    # Capitalized copies of another headword with the same examples.
+    duplicates: frozenset[str]
 
     def knows(self, target: str, homonym: str) -> bool:
         """Tell whether a headword is the target of a reference."""
@@ -183,11 +189,23 @@ class UwIndex:
         return self.by_url.get(_url_key(href), "")
 
 
+def _sense_examples(cells: Mapping[str, str]) -> str:
+    """Return the example texts of the Stage 00a senses."""
+    return "\n".join(
+        _plain(field["text"])
+        for sense in json.loads(cells.get("senses") or "[]")
+        for field in sense.get("fields", ())
+        if field["label"] == "Przykłady użycia" and field.get("text")
+    )
+
+
 def uw_index(records: Iterable[Mapping[str, str]]) -> UwIndex:
     """Index the headwords of the Stage 00a cells of ``records``."""
     headwords: set[str] = set()
     by_id: dict[str, str] = {}
     by_url: dict[str, str] = {}
+    # Spellings of one word which share their examples.
+    spellings: dict[tuple[str, str], set[str]] = {}
     for cells in records:
         values: dict[str, Any] = {
             name: json.loads(cells[name])
@@ -197,6 +215,9 @@ def uw_index(records: Iterable[Mapping[str, str]]) -> UwIndex:
         if not (headword := _plain(str(values.get("headword") or ""))):
             continue
         headwords.add(headword)
+        if examples := _sense_examples(cells):
+            key = headword.casefold(), examples
+            spellings.setdefault(key, set()).add(headword)
         if "id" in values:
             by_id[str(values["id"])] = headword
         for name in ("url", "lookup_url"):
@@ -217,6 +238,13 @@ def uw_index(records: Iterable[Mapping[str, str]]) -> UwIndex:
         by_url,
         re.compile("|".join(patterns)) if patterns else None,
         frozenset(split_homonym(word)[0] for word in headwords),
+        frozenset(
+            word
+            for words in spellings.values()
+            if any(word == word.lower() for word in words)
+            for word in words
+            if word != word.lower()
+        ),
     )
 
 
@@ -624,6 +652,21 @@ def _cell(row: Mapping[str, str], column: str) -> tuple[str, str]:
     """Return the text and HTML of the field of a ``.text`` column."""
     html = column.removesuffix(".text") + ".html"
     return _value(row, column), _value(row, html)
+
+
+def uw_deferral(
+    row: Mapping[str, str], index: UwIndex, *, redirect: bool
+) -> tuple[str, tuple[str, ...]]:
+    """Return why a whole row is deferred, and the columns at fault."""
+    if redirect:
+        target = _redirect(*_cell(row, ENTRY_REFERENCES), index)
+        if not index.knows(target.target, target.homonym):
+            return UNKNOWN_TARGET_REASON, (ENTRY_REFERENCES,)
+    elif _plain(_value(row, "headword")) in index.duplicates:
+        return DUPLICATE_RECORD_REASON, ("headword",)
+    elif not _value(row, SENSE_DEFINITION):
+        return MISSING_REQUIRED_REASON, (SENSE_DEFINITION,)
+    return "", ()
 
 
 def uw_redirect_row(

@@ -43,6 +43,9 @@ def _record(
             for label, text, html in items
         ]
 
+    # Only a redirect may lack a definition by default.
+    if senses is None and [f[0] for f in fields or []][:1] != ["Odsyłacze"]:
+        senses = [("Definicja", "d", "")]
     return {
         "id": number,
         "headword": headword,
@@ -297,7 +300,9 @@ def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
         '(<a href="http://a.pl">Źródło</a>, 0:14)<br/>Pia\u0328ć z\u0301le'
     )
     record = _record(
-        1, "kultura dej", senses=[("Przykłady użycia", "x", html)]
+        1,
+        "kultura dej",
+        senses=[("Definicja", "d", ""), ("Przykłady użycia", "x", html)],
     )
     tables, entries = _export(tmp_path, [record])
     assert entries["kultura dej"].senses[0].examples == (
@@ -324,7 +329,8 @@ def test_broken_addresses_and_removed_comments(tmp_path: Path) -> None:
         '[komentarz usunięty przez autora] (<a href="Źródło">Źródło</a>)'
         '<br/>O [komentarz usunięty] (<a href="http://a.pl/x?y">Źródło</a>)'
     )
-    record = _record(1, "kot", senses=[("Przykłady użycia", "x", html)])
+    senses = [("Definicja", "d", ""), ("Przykłady użycia", "x", html)]
+    record = _record(1, "kot", senses=senses)
     tables, entries = _export(tmp_path, [record])
     assert entries["kot"].senses[0].examples == (
         "Raz",
@@ -375,6 +381,42 @@ def test_repeated_self_and_unknown_references(tmp_path: Path) -> None:
     ]
 
 
+def test_whole_rows_are_deferred(tmp_path: Path) -> None:
+    """Duplicates, no definition and no target take a row away."""
+    senses = [
+        ("Definicja", "d", ""),
+        ("Przykłady użycia", "Ta sama koza.", ""),
+    ]
+    records = [
+        _record(1, "Myko", senses=senses),
+        _record(2, "myko", senses=senses),
+        _record(3, "Konfa"),
+        _record(4, "konfa"),
+        _record(5, "prolifer", senses=[]),
+        _record(6, "anti", fields=[("Odsyłacze", "zob. nic", "")]),
+        _record(7, "pies", fields=[("Odsyłacze", "zob. konfa", "")]),
+    ]
+    tables, _ = _export(tmp_path, records)
+    assert [r["headword"] for r in tables["records"]] == [
+        '"myko"',
+        '"Konfa"',
+        '"konfa"',
+    ]
+    assert [r["headword"] for r in tables["redirects"]] == ['"pies"']
+    assert [
+        (r["headword"], r["defer_reason"], r["defer_columns"])
+        for r in tables["deferred/records"]
+    ] == [
+        ('"Myko"', "duplicate_record", "headword"),
+        (
+            '"prolifer"',
+            "missing_required_column",
+            "senses.fields.Definicja.text",
+        ),
+        ('"anti"', "unknown_target", "fields.Odsyłacze.text"),
+    ]
+
+
 @pytest.mark.parametrize(
     ("form", "headword", "reason"),
     [
@@ -408,7 +450,8 @@ def test_bold_text_that_is_no_form(
 def test_mislabeled_variants_are_examples(tmp_path: Path, name: str) -> None:
     """Two headwords keep their examples under ``Warianty``."""
     html = 'Jeden (<a href="u1">Źródło</a>)<br/>Dwa (<a href="u2">Źródło</a>)'
-    record = _record(1, name, senses=[("Warianty", "x", html)])
+    senses = [("Definicja", "d", ""), ("Warianty", "x", html)]
+    record = _record(1, name, senses=senses)
     tables, entries = _export(tmp_path, [record])
     assert "variants" not in tables
     assert entries[name].senses[0].examples == ("Jeden", "Dwa")
@@ -417,7 +460,8 @@ def test_mislabeled_variants_are_examples(tmp_path: Path, name: str) -> None:
 
 def test_changed_mislabeled_source_is_refused(tmp_path: Path) -> None:
     """The rule fails once the source puts variants there again."""
-    record = _record(1, "patourbanistyka", senses=[("Warianty", "a, b", "")])
+    senses = [("Definicja", "d", ""), ("Warianty", "a, b", "")]
+    record = _record(1, "patourbanistyka", senses=senses)
     with pytest.raises(ValueError, match="moved in the source"):
         _export(tmp_path, [record])
 
@@ -470,6 +514,7 @@ def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
 def test_a_remark_under_variants_is_refused(tmp_path: Path) -> None:
     """A sentence is no variant, so the source has changed."""
     text = "Wariant jest niezgodny z polską normą."
-    record = _record(1, "kot", senses=[("Warianty", text, "")])
+    senses = [("Definicja", "d", ""), ("Warianty", text, "")]
+    record = _record(1, "kot", senses=senses)
     with pytest.raises(ValueError, match="No variant"):
         _export(tmp_path, [record])

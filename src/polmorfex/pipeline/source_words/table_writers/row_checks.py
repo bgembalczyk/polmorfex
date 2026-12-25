@@ -35,6 +35,10 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
     paradigm_mismatch,
 )
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    UW_REDIRECTS_PART,
+    uw_deferral,
+)
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     DEFERRED_SPLIT_COLUMN_REASON,
@@ -161,6 +165,13 @@ class RowChecks:
         self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
     ) -> tuple[str, tuple[str, ...]]:
         """Run the checks which one source has of its own."""
+        if self.layout.uw_index is not None:
+            split = self.layout.matching_split(processed)
+            return uw_deferral(
+                processed,
+                self.layout.uw_index,
+                redirect=bool(split and split.table_name == UW_REDIRECTS_PART),
+            )
         if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
         if self.layout.compacts():
