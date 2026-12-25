@@ -40,6 +40,24 @@ class CompactSenseIndexSpec:
     default: str = "1.1"
     suffix: str = ".1"
 
+    def compact_cell(self, cell: str) -> str:
+        """Encode ``"1.1"`` as ``""`` and ``"<N>.1"`` as ``"<N>"``."""
+        if not cell:
+            return "-"
+        if cell == "null":
+            return cell
+        value = json.loads(cell)
+        if not isinstance(value, str) or not value.endswith(self.suffix):
+            msg = f"Unexpected {self.column} value: {value!r}"
+            raise ValueError(msg)
+        if value == self.default:
+            return ""
+        stem = value.removesuffix(self.suffix)
+        if not stem.isdigit():
+            msg = f"Expected numeric prefix in {self.column}: {value!r}"
+            raise ValueError(msg)
+        return stem
+
 
 def _only_alternatives(row: Mapping[str, str]) -> bool:
     """Return whether every form of ``row`` is a sourceless variant."""

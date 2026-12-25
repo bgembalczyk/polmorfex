@@ -275,7 +275,6 @@ from polmorfex.pipeline.singleton_lists import (
     TableSplit,
     cell_has_non_null,
     collapse_uniform_row,
-    compact_sense_index_cell,
     drop_columns,
     expand_columns,
     expand_labelled_columns,
@@ -2469,9 +2468,7 @@ class TableWriters:
             and self.compact_sense_index.column in part_cols
         ):
             col = self.compact_sense_index.column
-            row[col] = compact_sense_index_cell(
-                row.get(col, ""), self.compact_sense_index
-            )
+            row[col] = self.compact_sense_index.compact_cell(row.get(col, ""))
 
     def _extract_forms_sense_index(
         self,

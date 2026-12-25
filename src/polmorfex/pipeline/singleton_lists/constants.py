@@ -37,7 +37,6 @@ DEFERRED_SPLIT_VALUE_REASON = "deferred_split_value"
 DEFERRED_SPLIT_COLUMN_REASON = "deferred_split_column"
 AMBIGUOUS_MAPPED_REASON = "ambiguous_mapped_column"
 SELF_FORM_OF_REASON = "self_referential_form_of"
-SINGLETON_THRESHOLD = 0.01
 SPARSE_NULL_THRESHOLD = 0.99
 
 SINGLETON_LISTS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
@@ -196,7 +195,6 @@ __all__ = [
     "SHAPE_CONSTANT_COLUMNS_KEY",
     "SINGLETON_LISTS",
     "SINGLETON_LIST_DEPTHS",
-    "SINGLETON_THRESHOLD",
     "SPARSE_COLUMNS",
     "SPARSE_COLUMNS_KEY",
     "SPARSE_COLUMN_REASON",
