@@ -108,12 +108,7 @@ def _references(
     tables: dict[str, list[dict[str, str]]],
 ) -> list[tuple[str, ...]]:
     return [
-        (
-            row["target"],
-            row["target_homonym"],
-            row["target_sense"],
-            row["label"],
-        )
+        (row["target"], row["target_homonym"], row["target_sense"])
         for row in tables["references"]
     ]
 
@@ -147,15 +142,16 @@ def test_references_become_one_target_a_row(tmp_path: Path) -> None:
             _record(4, "as II"),
             _record(5, "cyberchondryk"),
             _record(6, "kultura dej"),
+            _record(7, "bank żywności"),
         ],
     )
     assert _references(tables) == [
-        ('"ten uczuć, gdy"', "", "", ""),
-        ('"urlop psi"', "", "", ""),
-        ('"as"', "II", "2", ""),
-        ('"cyberchondryk"', "", "", '"cyberhondryk"'),
-        ('"kultura dej"', "", "", ""),
-        ('"bank żywności"', "", "", ""),
+        ('"ten uczuć, gdy"', "", ""),
+        ('"urlop psi"', "", ""),
+        ('"as"', "II", "2"),
+        ('"cyberchondryk"', "", ""),
+        ('"kultura dej"', "", ""),
+        ('"bank żywności"', "", ""),
     ]
     assert [r.other for r in entries["kot"].relations] == [
         "ten uczuć, gdy",
@@ -186,7 +182,7 @@ def test_pointer_and_prose_cells_move(tmp_path: Path) -> None:
             _record(2, "leming"),
         ],
     )
-    assert _references(tables) == [('"leming"', "", "", "")]
+    assert _references(tables) == [('"leming"', "", "")]
     assert tables["references"][0]["level"] == "entry"
     fields = dict(entries["kot"].fields)
     assert fields["Informacje dodatkowe"] == sentence
@@ -348,6 +344,37 @@ def test_broken_addresses_and_removed_comments(tmp_path: Path) -> None:
     ]
 
 
+def test_repeated_self_and_unknown_references(tmp_path: Path) -> None:
+    """A target stays once; one leading nowhere is deferred."""
+    senses = [
+        ("Definicja", "d", ""),
+        ("Odsyłacze", "por. leming, as, as II, kot I, kot II", ""),
+    ]
+    record = _record(
+        1,
+        "kot I",
+        fields=[("Odsyłacze", "por. leming", "")],
+        senses=senses,
+    )
+    others = [_record(2, "kot II"), _record(3, "leming")]
+    tables, _ = _export(tmp_path, [record, *others, _record(4, "as I")])
+    assert [
+        (r["level"], r["target"], r["target_homonym"])
+        for r in tables["references"]
+    ] == [
+        ("entry", '"leming"', ""),
+        ("sense", '"as"', ""),
+        ("sense", '"kot"', "II"),
+    ]
+    assert [
+        (r["item"], r["value"], r["defer_reason"])
+        for r in tables["deferred/records_items"]
+    ] == [
+        ("sense", '"as II"', "unknown_target"),
+        ("sense", '"kot I"', "self_reference"),
+    ]
+
+
 @pytest.mark.parametrize(
     ("form", "headword", "reason"),
     [
@@ -418,6 +445,7 @@ def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
             ("Informacje dodatkowe", f"{notice} Uwaga.", ""),
         ],
     )
+    redirect["tags"] += [{"label": "Opracowane w 2022"}]
     tables, entries = _export(tmp_path, [record, redirect])
     (row,) = tables["records"]
     assert (row["headword"], row["homonym"]) == ('"as"', '"II"')
@@ -425,7 +453,14 @@ def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
     assert [r["label"] for r in tables["tags_labels"]] == ['"Rzeczownik"']
     (moved,) = tables["redirects"]
     assert (moved["target"], moved["target_homonym"]) == ('"as"', "II")
-    assert moved["note"] == '"Uwaga."'
+    assert not {"note", "target_sense", "developed_year"} & moved.keys()
+    assert [
+        (r["value"], r["defer_reason"], r["defer_columns"])
+        for r in tables["deferred/redirects_records_items"]
+    ] == [
+        ('"Uwaga."', "sparse_value", "redirects.note"),
+        ("2022", "sparse_value", "redirects.developed_year"),
+    ]
     entry = entries["as"]
     assert (entry.homonym, entry.labels) == ("II", ("Rzeczownik",))
     assert not entry.fields

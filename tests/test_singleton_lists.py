@@ -3395,8 +3395,8 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
             "fields": [
                 {
                     "label": "Odsyłacze",
-                    "text": "zob. kotek",
-                    "html": "zob. <a>kotek</a>",
+                    "text": "zob. uwu",
+                    "html": "zob. <a>uwu</a>",
                 }
             ],
             "senses": [
@@ -3506,7 +3506,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         {"fields": [definition, {**examples, "text": ["Mam kota."]}]}
     ]
     (reference,) = json.loads(read_back[1].cells["fields"])
-    assert [item["target"] for item in reference["text"]] == ["kotek"]
+    assert [item["target"] for item in reference["text"]] == ["uwu"]
 
 
 def test_stage00b_uw_leaves_the_html_in_stage00a(
@@ -3549,6 +3549,21 @@ def test_stage00b_uw_leaves_the_html_in_stage00a(
                 }
             ],
             "senses": [],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "szkło",
+            "fields": [
+                {
+                    "label": "Informacja o pochodzeniu jednostki",
+                    "text": "x",
+                    "html": "",
+                }
+            ],
+            "senses": [
+                {"fields": [{"label": "Definicja", "text": "d", "html": ""}]}
+            ],
             "tags": [{"label": "Rzeczownik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3697,8 +3712,8 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
             "fields": [
                 {
                     "label": "Odsyłacze",
-                    "text": "zob. cel\u200b",
-                    "html": "<p>zob.\r\ncel\xad</p>",
+                    "text": "zob. hasło\u200b",
+                    "html": "<p>zob.\r\nhasło\xad</p>",
                 }
             ],
             "senses": [],
@@ -3768,12 +3783,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
         "homonym",
         "target",
         "target_homonym",
-        "target_sense",
-        "label",
-        "note",
         "tags.label",
-        "registered_year",
-        "developed_year",
     ]
     raw = RawSource(
         out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
@@ -3789,8 +3799,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
         "label": "Definicja",
         "text": "znaczenie",
     }
-    target = dict.fromkeys(("target_homonym", "target_sense", "label"), "")
-    target = {"target": "cel", **target}
+    target = {"target": "hasło", "target_homonym": ""}
     assert json.loads(red_back[0].cells["fields"]) == [
         {"label": "Odsyłacze", "text": [target]}
     ]

@@ -31,7 +31,6 @@ UW_TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
         "target",
         "target_homonym",
         "target_sense",
-        "label",
     ),
     VARIANTS_TABLE: ("record_row", "variant"),
     EXAMPLES_TABLE: ("record_row", "example_index", "text", "source_url"),
@@ -39,7 +38,6 @@ UW_TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
 }
 UW_JSON_COLUMNS = (
     "target",
-    "label",
     "variant",
     "text",
     "source_url",
@@ -74,15 +72,7 @@ _MOVED_COLUMNS = (
     SENSE_VARIANTS,
     SENSE_EXAMPLES,
 )
-_REDIRECT_COLUMNS = {
-    ENTRY_REFERENCES: (
-        "target",
-        "target_homonym",
-        "target_sense",
-        "label",
-    ),
-    INFORMATION: ("note",),
-}
+_REDIRECT_COLUMNS = {ENTRY_REFERENCES: ("target", "target_homonym")}
 
 HOMONYM = re.compile(r"^(.*?)(?: ([IVX]+))?$", re.DOTALL)
 _ZERO_WIDTH = re.compile("[\u200b\ufeff\xad]")
@@ -118,6 +108,10 @@ FORM_FRAGMENT_REASON = "form_fragment"
 UNRELATED_FORM_REASON = "unrelated_form"
 PHRASE_NOT_FORM_REASON = "phrase_not_form"
 MALFORMED_FORM_REASON = "malformed_form"
+SELF_REFERENCE_REASON = "self_reference"
+UNKNOWN_TARGET_REASON = "unknown_target"
+# Too few redirects have these to keep a column.
+SPARSE_VALUE_REASON = "sparse_value"
 _WORD = re.compile(r"\w+")
 _DOUBLE_QUOTES = re.compile('["\u201c\u201d\u201e]')
 # A form this much shorter than a phrase is only a part of it.
@@ -173,6 +167,14 @@ class UwIndex:
     by_id: dict[str, str]
     by_url: dict[str, str]
     with_separator: re.Pattern[str] | None
+    # Headwords without their homonym numbers.
+    titles: frozenset[str]
+
+    def knows(self, target: str, homonym: str) -> bool:
+        """Tell whether a headword is the target of a reference."""
+        if homonym:
+            return f"{target} {homonym}" in self.headwords
+        return target in self.titles
 
     def linked(self, href: str) -> str:
         """Return the headword a link leads to, or nothing."""
@@ -214,6 +216,7 @@ def uw_index(records: Iterable[Mapping[str, str]]) -> UwIndex:
         by_id,
         by_url,
         re.compile("|".join(patterns)) if patterns else None,
+        frozenset(split_homonym(word)[0] for word in headwords),
     )
 
 
@@ -473,16 +476,10 @@ class _Target:
     target: str
     homonym: str
     sense: str
-    label: str
 
-    def cells(self) -> tuple[str, str, str, str]:
-        """Return the cells of the reference tables."""
-        return (
-            json_text(self.target),
-            self.homonym,
-            self.sense,
-            json_text(self.label) if self.label else "",
-        )
+    def cells(self) -> tuple[str, str, str]:
+        """Return the cells of the reference table."""
+        return json_text(self.target), self.homonym, self.sense
 
 
 def _target(piece: str, link: str, index: UwIndex) -> _Target | None:
@@ -499,8 +496,7 @@ def _target(piece: str, link: str, index: UwIndex) -> _Target | None:
     found = piece
     if piece not in index.headwords and link:
         found = index.linked(link) or piece
-    target, homonym = split_homonym(found)
-    return _Target(target, homonym, sense, piece if piece != found else "")
+    return _Target(*split_homonym(found), sense)
 
 
 def _is_sentence(text: str) -> bool:
@@ -575,8 +571,11 @@ def uw_columns(part: str, columns: Sequence[str]) -> list[str]:
     The HTML stays in stage 00a; the tables keep what it said.
     """
     redirect = part == UW_REDIRECTS_PART
-    replaced = dict(_REDIRECT_COLUMNS) if redirect else {}
-    replaced[TAGS] = (TAGS, *YEAR_COLUMNS.values())
+    replaced = (
+        {**_REDIRECT_COLUMNS, INFORMATION: ()}
+        if redirect
+        else {TAGS: (TAGS, *YEAR_COLUMNS.values())}
+    )
     return [
         new
         for name in columns
@@ -634,17 +633,20 @@ def uw_redirect_row(
     cells = dict(row)
     _split_years(cells)
     _drop_notice(cells)
-    target, homonym, sense, label = _redirect(
-        *_cell(row, ENTRY_REFERENCES), index
-    ).cells()
+    target = _redirect(*_cell(row, ENTRY_REFERENCES), index)
+    sparse = {
+        "target_sense": target.sense,
+        "note": cells.pop(INFORMATION, ""),
+        **{name: cells.pop(name) for name in YEAR_COLUMNS.values()},
+    }
     cells.update(
-        target=target,
-        target_homonym=homonym,
-        target_sense=sense,
-        label=label,
-        note=cells.get(INFORMATION, ""),
+        target=json_text(target.target), target_homonym=target.homonym
     )
-    return cells, []
+    return cells, [
+        DeferredItem("", value, SPARSE_VALUE_REASON, f"redirects.{name}")
+        for name, value in sparse.items()
+        if value
+    ]
 
 
 def uw_record_row(
@@ -658,6 +660,7 @@ def uw_record_row(
     _split_years(cells)
     _drop_notice(cells)
     tables: dict[str, list[tuple[str, ...]]] = {}
+    references: list[tuple[str, _Target]] = []
     for level, column in (
         (ENTRY_LEVEL, ENTRY_REFERENCES),
         (SENSE_LEVEL, SENSE_REFERENCES),
@@ -672,16 +675,48 @@ def uw_record_row(
                 "\n".join(filter(None, (information, text)))
             )
             continue
-        tables.setdefault(REFERENCES_TABLE, []).extend(
-            (level, *target.cells()) for target in targets
-        )
+        references.extend((level, target) for target in targets)
     if targets := _pointer(*_cell(row, BACKGROUND), index):
-        tables.setdefault(REFERENCES_TABLE, []).extend(
-            (ENTRY_LEVEL, *target.cells()) for target in targets
-        )
+        references.extend((ENTRY_LEVEL, target) for target in targets)
         cells[BACKGROUND] = ""
+    headword = _plain(_value(row, "headword"))
+    _add_references(references, headword, index, tables, deferred)
     _add_variants_and_examples(row, index, tables, deferred)
     return cells, tables, deferred
+
+
+def _add_references(
+    references: Iterable[tuple[str, _Target]],
+    headword: str,
+    index: UwIndex,
+    tables: dict[str, list[tuple[str, ...]]],
+    deferred: list[DeferredItem],
+) -> None:
+    """Add each target once, unless it leads nowhere else."""
+    own = split_homonym(headword)
+    seen: set[_Target] = set()
+    for level, target in references:
+        if target in seen:
+            continue
+        seen.add(target)
+        if (target.target, target.homonym) == own:
+            reason = SELF_REFERENCE_REASON
+        elif not index.knows(target.target, target.homonym):
+            reason = UNKNOWN_TARGET_REASON
+        else:
+            tables.setdefault(REFERENCES_TABLE, []).append(
+                (level, *target.cells())
+            )
+            continue
+        name = " ".join(filter(None, (target.target, target.homonym)))
+        deferred.extend(
+            DeferredItem(level, value, reason, f"references.{column}")
+            for column, value in (
+                ("target", json_text(name)),
+                ("target_sense", target.sense),
+            )
+            if value
+        )
 
 
 def _example_row(
@@ -834,13 +869,9 @@ class UwMerger:
             target = {
                 "target": _value(cells, "target"),
                 "target_homonym": cells.pop("target_homonym", ""),
-                "target_sense": cells.pop("target_sense", ""),
-                "label": _value(cells, "label"),
             }
             cells.pop("target", None)
-            cells.pop("label", None)
             cells[ENTRY_REFERENCES] = json_text([target])
-            cells[INFORMATION] = cells.pop("note", "")
             return
         references = self._tables.get(REFERENCES_TABLE, {}).get(row_num, [])
         for level, column in (
