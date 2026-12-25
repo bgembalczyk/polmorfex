@@ -1,11 +1,9 @@
-"""Key tables of the Kaikki sources (Wiktionary EN and PL)."""
+"""Key tables of the Kaikki Wiktionary EN source."""
 
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.types import Keys
-
-
 KAIKKI_EN_LISTS: Keys = {
     "antonyms": ("word", "source", "tags"),
     "categories": (
@@ -250,58 +248,8 @@ KAIKKI_EN_LISTS: Keys = {
     ),
     "synonyms": ("word", "source", "_dis1", "tags", "english", "translation"),
 }
-KAIKKI_PL_LISTS: Keys = {
-    "antonyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
-    "categories": ("name", "kind", "parents", "source", "orig"),
-    "forms": ("form", "tags", "sense_index", "raw_tags"),
-    "holonyms": ("word", "sense_index", "tags", "topics"),
-    "hypernyms": ("word", "sense_index", "topics", "tags", "raw_tags"),
-    "hyphenations": ("parts",),
-    "hyponyms": ("word", "sense_index", "tags", "raw_tags", "topics"),
-    "meronyms": ("word", "sense_index", "tags", "topics", "raw_tags"),
-    "related": (
-        "word",
-        "sense_index",
-        "tags",
-        "translation",
-        "raw_tags",
-        "topics",
-    ),
-    "senses": (
-        "glosses",
-        "sense_index",
-        "examples",
-        "id",
-        "topics",
-        "notes",
-        "raw_tags",
-        "tags",
-        "form_of",
-        "categories",
-        "attestations",
-    ),
-    "senses.categories": ("name", "kind", "parents", "source", "orig"),
-    "senses.form_of": ("word",),
-    "sounds": (
-        "ipa",
-        "tags",
-        "audio",
-        "ogg_url",
-        "mp3_url",
-        "wav_url",
-        "homophone",
-        "oga_url",
-        "sense_index",
-    ),
-    "synonyms": (
-        "word",
-        "sense_index",
-        "tags",
-        "topics",
-        "raw_tags",
-        "translation",
-    ),
-}
+
+
 # The keys of the lists of Kaikki that Stage 00c does not read. Of the
 # lists of related words it reads only the ``word``.
 KAIKKI_EN_SKIP: Keys = {
@@ -346,10 +294,8 @@ KAIKKI_EN_SKIP: Keys = {
     ),
     "senses.categories": ("kind", "source", "_dis"),
 }
-KAIKKI_PL_SKIP: Keys = {
-    "related": ("translation", "topics"),
-    "senses": ("examples", "notes", "attestations"),
-}
+
+
 KAIKKI_EN_DEPTHS: dict[str, int] = {
     "senses.alt_of": 2,
     "senses.categories": 2,
@@ -357,10 +303,8 @@ KAIKKI_EN_DEPTHS: dict[str, int] = {
     "senses.form_of": 2,
     "senses.related": 2,
 }
-KAIKKI_PL_DEPTHS: dict[str, int] = {
-    "senses.categories": 2,
-    "senses.form_of": 2,
-}
+
+
 # Keys of single JSON objects produced after unwrapping near-singleton
 # template lists in Kaikki EN.
 KAIKKI_EN_HEAD_TEMPLATE_ARGS: tuple[str, ...] = (
@@ -420,6 +364,8 @@ KAIKKI_EN_HEAD_TEMPLATE_ARGS: tuple[str, ...] = (
     "sup",
     "unmarr",
 )
+
+
 KAIKKI_EN_INFLECTION_TEMPLATE_ARGS: tuple[str, ...] = (
     "1",
     "10",
@@ -492,6 +438,8 @@ KAIKKI_EN_INFLECTION_TEMPLATE_ARGS: tuple[str, ...] = (
     "vocs",
     "width",
 )
+
+
 KAIKKI_EN_DROP = frozenset(
     {
         "lang",
@@ -514,25 +462,13 @@ KAIKKI_EN_DROP = frozenset(
         "hyponyms",
     }
 )
-KAIKKI_PL_DROP = frozenset(
-    {
-        "lang",
-        "lang_code",
-        "proverbs",
-        "translations",
-        "holonyms",
-        "meronyms",
-        "hyphenations",
-        "sounds",
-        "antonyms",
-        "hypernyms",
-        "hyponyms",
-        "synonyms",
-    }
-)
+
+
 # Template-argument keys kept in active Kaikki EN Stage 00b tables.
 KAIKKI_EN_KEPT_ETYMOLOGY_ARGS = frozenset({"1", "2", "3"})
 KAIKKI_EN_KEPT_HEAD_ARGS = frozenset({"1", "2"})
+
+
 # Columns deferred to ``deferred/`` and omitted from active Stage 00b
 # tables: >99%-null columns plus explicitly deferred Kaikki EN fields
 # (categories, top-level and sense-level derived/related, alt_of,
@@ -575,12 +511,16 @@ KAIKKI_EN_SPARSE_COLUMNS: tuple[str, ...] = (
     "senses.raw_tags",
     "senses.senseid",
 )
+
+
 KAIKKI_EN_REQUIRED_COLUMNS: tuple[str, ...] = (
     "head_templates.name",
     "head_templates.args.1",
     "senses.tags",
     "senses.categories.name",
 )
+
+
 # Technical Wiktionary maintenance categories stripped from active
 # ``senses.categories.name`` cells in Stage 00b.
 KAIKKI_EN_ADMIN_CATEGORIES: tuple[str, ...] = (
@@ -601,6 +541,8 @@ KAIKKI_EN_ADMIN_CATEGORIES: tuple[str, ...] = (
     "Polish terms with collocations",
     "Quotations using quoted-in parameter",
 )
+
+
 # Regex patterns matching technical Wiktionary maintenance categories
 # stripped from active ``senses.categories.name`` cells in Stage 00b.
 KAIKKI_EN_ADMIN_CATEGORY_PATTERNS: tuple[str, ...] = (
@@ -612,6 +554,8 @@ KAIKKI_EN_ADMIN_CATEGORY_PATTERNS: tuple[str, ...] = (
         r"|redundant (?:alt|target) parameters|redundant wikilinks)$"
     ),
 )
+
+
 # Columns that are always empty in Kaikki EN inflected-form entries
 # and omitted from the split ``inflected_forms`` table.
 KAIKKI_EN_LEMMA_ONLY_COLUMNS: tuple[str, ...] = (
@@ -624,33 +568,4 @@ KAIKKI_EN_LEMMA_ONLY_COLUMNS: tuple[str, ...] = (
     "forms.source",
     "forms.tags",
     "inflection_templates.name",
-)
-KAIKKI_PL_SPARSE_COLUMNS: tuple[str, ...] = (
-    "categories.parents",
-    "forms.raw_tags",
-    "raw_tags",
-    "related.raw_tags",
-    "senses.raw_tags",
-    "senses.form_of.word",
-    "senses.categories.parents",
-    "senses.categories.orig",
-)
-KAIKKI_PL_REQUIRED_COLUMNS: tuple[str, ...] = ("pos_title",)
-# Columns expected to hold a constant value in active Kaikki PL rows;
-# non-matching rows move to ``deferred/`` and the columns are stored
-# once in ``SUMMARY.yaml`` (``constant_columns``).
-KAIKKI_PL_CONSTANT_COLUMNS: dict[str, str] = {
-    "categories.name": '["Polski (indeks)"]',
-    "categories.kind": '["other"]',
-    "categories.source": '["w"]',
-    "categories.orig": '["polski (indeks)"]',
-    "dataset": "kaikki_plwiktionary",
-}
-# Technical Wiktionary maintenance categories stripped from active
-# ``senses.categories.name`` cells in Stage 00b.
-KAIKKI_PL_ADMIN_CATEGORIES: tuple[str, ...] = (
-    "Cudzysłowy w parametrze „hasło”",
-    "Hasła wymagające uzupełnienia źródeł",
-    "Nieznany region",
-    "Zerwane miękkie przekierowania",
 )

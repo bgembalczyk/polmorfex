@@ -16,16 +16,6 @@ from polmorfex.pipeline.form_cleanup import (
     FormsSenseIndexRule,
 )
 from polmorfex.pipeline.lifted_tables.functions import kept_keys
-from polmorfex.pipeline.lifted_tables.kaikki_keys import (
-    KAIKKI_PL_ADMIN_CATEGORIES,
-    KAIKKI_PL_CONSTANT_COLUMNS,
-    KAIKKI_PL_DEPTHS,
-    KAIKKI_PL_DROP,
-    KAIKKI_PL_LISTS,
-    KAIKKI_PL_REQUIRED_COLUMNS,
-    KAIKKI_PL_SKIP,
-    KAIKKI_PL_SPARSE_COLUMNS,
-)
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import kaikki
@@ -56,6 +46,16 @@ from polmorfex.pipeline.singleton_lists.registry import (
 from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical.constants import PL_LISTS
+from polmorfex.source_modules.kaikki_plwiktionary.constants import (
+    KAIKKI_PL_ADMIN_CATEGORIES,
+    KAIKKI_PL_CONSTANT_COLUMNS,
+    KAIKKI_PL_DEPTHS,
+    KAIKKI_PL_DROP,
+    KAIKKI_PL_LISTS,
+    KAIKKI_PL_REQUIRED_COLUMNS,
+    KAIKKI_PL_SKIP,
+    KAIKKI_PL_SPARSE_COLUMNS,
+)
 
 SPECS_BY_ID.register(
     "kaikki_plwiktionary",

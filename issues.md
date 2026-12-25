@@ -971,7 +971,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzje użytkownika
 
 ### REF-341 — przenieść `kaikki_keys.py` do pakietów źródeł Kaikki
 
-- [ ] Przenieść stałe z
+- [x] Przenieść stałe z
   `src/polmorfex/pipeline/lifted_tables/kaikki_keys.py` do
   `src/polmorfex/source_modules/` i usunąć stary plik. Decyzja
   użytkownika 2026-12-23. Plik zawiera 21 stałych i żadna nie jest
@@ -990,6 +990,14 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Decyzje użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_kaikki_enwiktionary.py`,
   `test_singleton_lists.py` i `test_source_modules.py`.
+- Wykonanie (2026-12-25): stałe przeniesione bez zmian (nazwy, wartości,
+  kolejność, komentarze) — 13 `KAIKKI_EN_*` do
+  `source_modules/kaikki_enwiktionary/constants.py` i 8 `KAIKKI_PL_*` do
+  `source_modules/kaikki_plwiktionary/constants.py`; stary plik usunięty,
+  bez reeksportu w `lifted_tables` i bez `_families/kaikki/`. Importy
+  zaktualizowane w `__init__.py` obu pakietów i w
+  `tests/test_singleton_lists.py`. Bramki zielone: ruff, ruff format,
+  mypy --strict, lint-imports, pytest (571 passed).
 
 ### REF-342 — klasa `Row` z metodami składania i odczytu kolumn
 

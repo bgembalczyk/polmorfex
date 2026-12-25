@@ -29,19 +29,6 @@ from polmorfex.pipeline.inflected_cleanup import (
     DerivedHeadRule,
 )
 from polmorfex.pipeline.lifted_tables.functions import kept_keys
-from polmorfex.pipeline.lifted_tables.kaikki_keys import (
-    KAIKKI_EN_ADMIN_CATEGORIES,
-    KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
-    KAIKKI_EN_DEPTHS,
-    KAIKKI_EN_DROP,
-    KAIKKI_EN_HEAD_TEMPLATE_ARGS,
-    KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
-    KAIKKI_EN_LEMMA_ONLY_COLUMNS,
-    KAIKKI_EN_LISTS,
-    KAIKKI_EN_REQUIRED_COLUMNS,
-    KAIKKI_EN_SKIP,
-    KAIKKI_EN_SPARSE_COLUMNS,
-)
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.adapters import kaikki
@@ -67,6 +54,19 @@ from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical.constants import EN_LISTS
+from polmorfex.source_modules.kaikki_enwiktionary.constants import (
+    KAIKKI_EN_ADMIN_CATEGORIES,
+    KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
+    KAIKKI_EN_DEPTHS,
+    KAIKKI_EN_DROP,
+    KAIKKI_EN_HEAD_TEMPLATE_ARGS,
+    KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
+    KAIKKI_EN_LEMMA_ONLY_COLUMNS,
+    KAIKKI_EN_LISTS,
+    KAIKKI_EN_REQUIRED_COLUMNS,
+    KAIKKI_EN_SKIP,
+    KAIKKI_EN_SPARSE_COLUMNS,
+)
 
 SPECS_BY_ID.register(
     "kaikki_enwiktionary",

@@ -33,10 +33,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     INFLECTION_TEMPLATE_KEY,
     paradigm_summary,
 )
-from polmorfex.pipeline.lifted_tables.kaikki_keys import (
-    KAIKKI_EN_ADMIN_CATEGORIES,
-    KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
-)
 from polmorfex.pipeline.pl_cleanup import (
     _QUAL_PREFIX_RE,
     _SAFE_SLASH_RE,
@@ -100,6 +96,10 @@ from polmorfex.pipeline.word_extraction import (
     read_raw_records,
 )
 from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
+from polmorfex.source_modules.kaikki_enwiktionary.constants import (
+    KAIKKI_EN_ADMIN_CATEGORIES,
+    KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
+)
 from tests.test_helpers import TWO, load_yaml_mapping, write_raw_jsonl
 from tests.test_helpers import (
     singleton_lists_write_manifest as write_manifest,
