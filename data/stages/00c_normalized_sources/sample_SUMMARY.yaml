@@ -6,9 +6,10 @@ stats:
     kaikki_plwiktionary: 13774
     morphynet: 58711
     nkjp1m: 418427
+    obserwatorium_uw: 1054
     polish_wfn: 262887
     unisegments_metamorphosis: 125
-  total_records: 1344833
+  total_records: 1345887
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -237,6 +238,57 @@ tables:
     columns:
     - tag_id
     - tags
+    - sources
+  obserwatorium_uw/sample_attested_forms.tsv:
+    path: obserwatorium_uw/sample_attested_forms.tsv
+    storage: git
+    rows: 0
+    bytes: 38
+    columns:
+    - record_row
+    - example_index
+    - form
+    - sources
+  obserwatorium_uw/sample_records.tsv:
+    path: obserwatorium_uw/sample_records.tsv
+    storage: git
+    rows: 0
+    bytes: 88
+    columns:
+    - headword
+    - senses.fields.Definicja.text
+    - tags.label
+    - registered_year
+    - developed_year
+    - sources
+  obserwatorium_uw/sample_redirects.tsv:
+    path: obserwatorium_uw/sample_redirects.tsv
+    storage: git
+    rows: 0
+    bytes: 35
+    columns:
+    - headword
+    - target
+    - tags.label
+    - sources
+  obserwatorium_uw/sample_references.tsv:
+    path: obserwatorium_uw/sample_references.tsv
+    storage: git
+    rows: 0
+    bytes: 32
+    columns:
+    - record_row
+    - level
+    - target
+    - sources
+  obserwatorium_uw/sample_variants.tsv:
+    path: obserwatorium_uw/sample_variants.tsv
+    storage: git
+    rows: 0
+    bytes: 27
+    columns:
+    - record_row
+    - variant
     - sources
   polish_wfn/sample_records.tsv:
     path: polish_wfn/sample_records.tsv

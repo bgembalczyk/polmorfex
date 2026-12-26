@@ -44,6 +44,15 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
             "tags_schemas.tsv",
         }
     ),
+    "obserwatorium_uw": frozenset(
+        {
+            "attested_forms.tsv",
+            "records.tsv",
+            "redirects.tsv",
+            "references.tsv",
+            "variants.tsv",
+        }
+    ),
 }
 
 __all__ = ["COLUMNS", "COPIED_SOURCES", "COPIED_SOURCE_TABLES"]
