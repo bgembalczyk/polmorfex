@@ -232,3 +232,18 @@ CASES = [
 
 
 DEFINED = [{"fields": [{"label": "Definicja", "text": "d", "html": ""}]}]
+
+
+STRINGS = (
+    "",
+    "plain",
+    'quote"inside',
+    "back\\slash",
+    "tab\tseparated",
+    "line\nbreak",
+    "carriage\rreturn",
+    "\x00\x01\x1f",
+    "zażółć gęślą jaźń",
+    "emoji 😀🚀",
+    'mixed "quote\\and\tcontrol\x01end',
+)

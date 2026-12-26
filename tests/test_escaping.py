@@ -1,20 +1,7 @@
 """Tests for TSV cell escaping in ``polmorfex.core.io`` (REF-263)."""
 
 from polmorfex.core.io import escape, unescape
-
-STRINGS = (
-    "",
-    "plain",
-    'quote"inside',
-    "back\\slash",
-    "tab\tseparated",
-    "line\nbreak",
-    "carriage\rreturn",
-    "\x00\x01\x1f",
-    "zażółć gęślą jaźń",
-    "emoji 😀🚀",
-    'mixed "quote\\and\tcontrol\x01end',
-)
+from tests.helpers import STRINGS
 
 
 def test_escape_round_trip() -> None:

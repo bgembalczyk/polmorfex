@@ -2363,7 +2363,7 @@ Plik ma 1122 linie, żadnego testu i 64 definicje na poziomie modułu.
 
 Polecenie użytkownika 2026-12-24.
 
-- [ ] Przenieść `STRINGS` z `tests/test_escaping.py` do
+- [x] Przenieść `STRINGS` z `tests/test_escaping.py` do
   `tests/helpers/constants.py`, bez zmiany nazwy i wartości; dodać do
   `__all__` i importować w teście z `tests.helpers`.
 - Powiązane: REF-397 (`constants.py` pakietu). Jeśli plik jeszcze nie
