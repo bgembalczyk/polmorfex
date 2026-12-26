@@ -8,9 +8,11 @@ stats:
     nkjp1m: 418427
     obserwatorium_uw: 1054
     plwordnet: 194771
+    polimorf: 4543095
     polish_wfn: 262887
+    sgjp: 3901929
     unisegments_metamorphosis: 125
-  total_records: 1540658
+  total_records: 9985682
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -309,6 +311,42 @@ tables:
     - synset_row
     - part_of_speech
     - sources
+  polimorf/sample_derived_rows_exceptions.tsv:
+    path: polimorf/sample_derived_rows_exceptions.tsv
+    storage: git
+    rows: 68
+    bytes: 2561
+    columns:
+    - record_row
+    - tag
+    - sources
+  polimorf/sample_lexemes.tsv:
+    path: polimorf/sample_lexemes.tsv
+    storage: git
+    rows: 100
+    bytes: 2261
+    columns:
+    - lemma
+    - sources
+  polimorf/sample_records.tsv:
+    path: polimorf/sample_records.tsv
+    storage: git
+    rows: 281
+    bytes: 9206
+    columns:
+    - form
+    - lexeme_row
+    - tag
+    - sources
+  polimorf/sample_tags_schemas.tsv:
+    path: polimorf/sample_tags_schemas.tsv
+    storage: git
+    rows: 505
+    bytes: 19707
+    columns:
+    - tag_id
+    - tag
+    - sources
   polish_wfn/sample_records.tsv:
     path: polish_wfn/sample_records.tsv
     storage: git
@@ -319,6 +357,42 @@ tables:
     - word
     - parent_id
     - dataset
+  sgjp/sample_derived_rows_exceptions.tsv:
+    path: sgjp/sample_derived_rows_exceptions.tsv
+    storage: git
+    rows: 68
+    bytes: 2285
+    columns:
+    - record_row
+    - tag
+    - sources
+  sgjp/sample_lexemes.tsv:
+    path: sgjp/sample_lexemes.tsv
+    storage: git
+    rows: 100
+    bytes: 1905
+    columns:
+    - lemma
+    - sources
+  sgjp/sample_records.tsv:
+    path: sgjp/sample_records.tsv
+    storage: git
+    rows: 251
+    bytes: 7233
+    columns:
+    - form
+    - lexeme_row
+    - tag
+    - sources
+  sgjp/sample_tags_schemas.tsv:
+    path: sgjp/sample_tags_schemas.tsv
+    storage: git
+    rows: 437
+    bytes: 14467
+    columns:
+    - tag_id
+    - tag
+    - sources
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git

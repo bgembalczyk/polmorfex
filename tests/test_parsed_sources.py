@@ -124,7 +124,7 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
     """Copy only ``COPIED_SOURCES`` verbatim, without ``deferred``."""
     native = tmp_path / "words"
     (native / "ccpl").mkdir(parents=True)
-    (native / "sgjp").mkdir(parents=True)
+    (native / "wiktionary_prefixes").mkdir(parents=True)
     (native / "deferred" / "ccpl").mkdir(parents=True)
     ccpl_data = "orth\tlex.base\nno\tno\n"
     sample_data = "orth\tlex.base\nno\tno\n"
@@ -135,8 +135,8 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
     (native / "deferred" / "ccpl" / "records.tsv").write_text(
         "orth\nignored\n", encoding="utf-8"
     )
-    (native / "sgjp" / "records.tsv").write_text(
-        "form\nkot\n", encoding="utf-8"
+    (native / "wiktionary_prefixes" / "records.tsv").write_text(
+        "prefix\nnie\n", encoding="utf-8"
     )
     (native / "SUMMARY.yaml").write_text(
         dump_yaml(
@@ -156,10 +156,10 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
                             },
                         }
                     },
-                    "sgjp": {
-                        "s.tab": {
+                    "wiktionary_prefixes": {
+                        "prefixes.tsv": {
                             "records": {
-                                "path": "sgjp/records.tsv",
+                                "path": "wiktionary_prefixes/records.tsv",
                                 "rows": 1,
                             }
                         }
@@ -184,7 +184,9 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
                 "ccpl",
                 "morphynet",
                 "nkjp1m",
+                "polimorf",
                 "polish_wfn",
+                "sgjp",
                 "unisegments_metamorphosis",
             }
         )
@@ -199,7 +201,7 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
         encoding="utf-8"
     ) == sample_data
     assert not (output / "deferred").exists()
-    assert not (output / "sgjp").exists()
+    assert not (output / "wiktionary_prefixes").exists()
     summary = load_yaml_mapping(
         result.summary_path.read_text(encoding="utf-8")
     )
