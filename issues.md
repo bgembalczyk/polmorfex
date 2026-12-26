@@ -1010,6 +1010,33 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `test_source_words.py`
   i `test_singleton_lists.py`.
 
+### REF-410 — upublicznić funkcje i uprościć typy wyników w `source_words/functions.py`
+
+- [ ] W `src/polmorfex/pipeline/source_words/functions.py` upublicznić
+  funkcje `_written_cells` i `_count_records` przez usunięcie wiodącego
+  `_` (`written_cells`, `count_records`) oraz zaktualizować ich
+  wywołania w `list_records`.
+- [ ] Uprościć typy wyników `input_columns`, `written_cells`
+  (`_written_cells`) i `count_records` (`_count_records`) albo zastąpić
+  je dedykowanymi klasami:
+  - `input_columns`: zastąpić `tuple[list[str], list[str]]` nazwanym
+    typem (np. klasą z polami `columns` i `json_columns`) i zaktualizować
+    wywołanie w `RawSource.export_table` (spójnie z REF-409).
+  - `written_cells`: zastąpić
+    `Callable[[dict[str, str]], tuple[Mapping[str, str], Hit]]` klasą
+    wywoływalną lub uproszczonym typem wynikowym dla pary
+    `(komórki, trafienie)`, uzgadniając kontrakt z `RecordLists`
+    i `TableEncoder.written`.
+  - `count_records`: uprościć `list[dict[str, str]]` albo zastąpić go
+    nazwanym typem/klasą wynikową i zaktualizować użycie w `list_records`.
+- Zachować kolejność przygotowania komórek, zliczania powtórzeń,
+  obsługi `TableEncoder` i `ITEM_DEFERRAL_SPECS` oraz zgodność bajtową
+  wyjścia etapu 00b.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_words.py`
+  i `test_singleton_lists.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
