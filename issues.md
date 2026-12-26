@@ -1259,6 +1259,11 @@ SRC-07m, krok e na końcu.
   korzystać z haków, a wspólny zapis odroczonych elementów obsługiwać
   także inne źródła. Zachować liczniki w `SUMMARY.yaml`, format TSV
   odroczonych elementów i odtwarzanie etymologii z tabel bocznych.
+  W `pl_cleanup/functions.py` upublicznić `_strip_qualifier`,
+  `_append_variant_tags`, `_is_malformed_form`, `_link_reason`,
+  `_listed_link_reason`, `_etymology_reason` i `_anchor_language`
+  przez usunięcie wiodącego `_`. Zaktualizować wywołania, zachowując
+  sygnatury i reguły czyszczenia.
 
 ### SRC-09 — `nkjp1m`
 
