@@ -26,8 +26,8 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
-from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
 from polmorfex.source_modules.obserwatorium_uw.constants import (
@@ -177,7 +177,7 @@ TEXT_CLEANUP_SPECS.register(
 SOURCE_READERS.register(
     "obserwatorium_uw",
     partial(
-        native_words,
+        RawSource.native_words,
         fields=("headword",),
         tables=("records", "redirects"),
     ),

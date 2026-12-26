@@ -120,12 +120,18 @@ from polmorfex.pipeline.source_words.table_writers.table_files import (
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
 )
+from polmorfex.pipeline.word_extraction.cells import cell_value
+from polmorfex.pipeline.word_extraction.native import native_names
 from polmorfex.pipeline.word_extraction.raw_records import (
     native_columns,
     read_scattered_rows,
 )
 from polmorfex.pipeline.word_extraction.record import Record
-from polmorfex.pipeline.word_extraction.registry import FILE_ORDER
+from polmorfex.pipeline.word_extraction.registry import (
+    FILE_ORDER,
+    SOURCE_READERS,
+)
+from polmorfex.pipeline.word_extraction.word_table import WordTable
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
@@ -504,3 +510,60 @@ class RawSource:
         if plwn_state is not None:
             attach_plwn_links(root, tables, plwn_state, public=is_public)
         return ExportedSource(self.source, tables, rows, deferred)
+
+    def extract_words(self, directory: Path) -> Path:
+        """Write the word table of this source into ``directory``.
+
+        The table has one row per word, with the native cells of the
+        record it comes from, and is returned as ``words.tsv``.
+        """
+        with ExitStack() as stack:
+            out = WordTable(stack, directory, self.source, public=False)
+            SOURCE_READERS[self.source](self, out)
+        return directory / "words.tsv"
+
+    def native_words(
+        self,
+        out: WordTable,
+        *,
+        fields: tuple[str, ...],
+        tables: tuple[str, ...] = ("records",),
+        lists: tuple[str, ...] = (),
+    ) -> None:
+        """Export the words of the ``fields`` and ``lists``.
+
+        The tables to read are the ones named in ``tables``.
+        """
+        active_tables = tuple(
+            name
+            for name in tables
+            if any(name in ft for ft in self.files.values())
+        )
+        columns = tuple(
+            dict.fromkeys(
+                name for name in active_tables for name in self.columns(name)
+            )
+        )
+        out.start(native_names(columns))
+        for current in active_tables:
+            for record in self.records(current):
+                values = record.values_for(columns)
+                json_cells = record.file.endswith(
+                    (".json", ".jsonl", ".jsonl.gz", ".parquet")
+                )
+                emitted = False
+                for field in fields:
+                    word = cell_value(
+                        record.cells.get(field, ""), json_cell=json_cells
+                    )
+                    words = (
+                        re.split(r"[/,;]", word) if field in lists else [word]
+                    )
+                    for value in words:
+                        # Separators belong to the source's list syntax.
+                        item = value.strip() if field in lists else value
+                        if item and (field not in lists or item != "-"):
+                            out.write(item, record, field, values)
+                            emitted = True
+                if not emitted:
+                    out.write("", record, fields[0], values)

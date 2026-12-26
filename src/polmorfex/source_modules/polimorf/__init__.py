@@ -23,7 +23,7 @@ from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     DEDUPLICATE_ROWS,
 )
-from polmorfex.pipeline.word_extraction.native import native_words
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
 from polmorfex.source_modules._families.morfeusz.compaction import (
@@ -52,7 +52,7 @@ HEADERLESS.register(
 
 SOURCE_READERS.register(
     "polimorf",
-    partial(native_words, fields=("form",)),
+    partial(RawSource.native_words, fields=("form",)),
 )
 
 CONSTANT_COLUMNS.register(

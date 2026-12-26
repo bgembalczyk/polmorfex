@@ -13,7 +13,6 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.word_extraction import extract_words
 from tests.test_helpers import (
     load_yaml_mapping,
     singleton_lists_write_manifest,
@@ -94,12 +93,9 @@ def _export(
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     extracted = tmp_path / "words"
     extracted.mkdir()
-    words = extract_words(
-        RawSource(
-            out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
-        ),
-        extracted,
-    )
+    words = RawSource(
+        out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
+    ).extract_words(extracted)
     entries = {}
     for entry, _ in Normalized.normalize_words(
         "obserwatorium_uw", Row.read(words)

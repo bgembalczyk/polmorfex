@@ -1697,16 +1697,16 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 2026-12-24. Po REF-372 (`RawSource` w `source_words/raw_source.py`)
 i REF-353 (rodzina `kaikki`).
 
-- [ ] `native_words` i `extract_words` jako metody `RawSource`. Pakiety
+- [x] `native_words` i `extract_words` jako metody `RawSource`. Pakiety
   źródeł rejestrują `partial(RawSource.native_words, …)`,
   a `parsed_sources` i testy wołają `raw.extract_words(directory)`.
-- [ ] Usunąć `word_extraction/functions.py`. W `native.py` zostaje tylko
+- [x] Usunąć `word_extraction/functions.py`. W `native.py` zostaje tylko
   `native_names`, której polecenie nie obejmuje (używają jej też
   ekstraktory Kaikki, `polish_wfn` i `nkjp1m`); zmienić docstring.
-- [ ] Przenieść `word_extraction/kaikki.py` do
+- [x] Przenieść `word_extraction/kaikki.py` do
   `source_modules/_families/kaikki/extractor.py`, bo używają go oba
   źródła Kaikki.
-- [ ] Usunąć eksporty przeniesionych nazw z
+- [x] Usunąć eksporty przeniesionych nazw z
   `word_extraction/__init__.py`, bez aliasów.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,

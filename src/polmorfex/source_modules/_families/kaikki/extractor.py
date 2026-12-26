@@ -1,4 +1,4 @@
-"""Kaikki extractor of the ``word_extraction`` stage."""
+"""Kaikki extractor shared by the Kaikki Wiktionary sources (EN, PL)."""
 
 import json
 from itertools import chain

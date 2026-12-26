@@ -15,7 +15,6 @@ from polmorfex.pipeline.parsed_parquet import (
     Written,
 )
 from polmorfex.pipeline.parsed_sources.constants import COLUMNS
-from polmorfex.pipeline.word_extraction import extract_words
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.raw_source import RawSource
@@ -50,7 +49,7 @@ class ExportedTable(NamedTuple):
             )
             sampler.write_header()
             items = Normalized.normalize_words(
-                source, Row.read(extract_words(native, Path(scratch)))
+                source, Row.read(native.extract_words(Path(scratch)))
             )
             written = Written.write_parquet(
                 path,

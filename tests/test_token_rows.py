@@ -20,10 +20,7 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.token_rows import TokenRows
-from polmorfex.pipeline.word_extraction import (
-    Record,
-    extract_words,
-)
+from polmorfex.pipeline.word_extraction import Record
 from polmorfex.source_modules.ccpl.table import (
     TOKEN_ROWS,
     split_record,
@@ -257,7 +254,7 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tables = summary["tables"]["ccpl"]
     scratch = tmp_path / "scratch"
     scratch.mkdir()
-    table = extract_words(RawSource(directory, "ccpl", tables), scratch)
+    table = RawSource(directory, "ccpl", tables).extract_words(scratch)
     header, *lines = table.read_text(encoding="utf-8").splitlines()
     found = [
         dict(zip(header.split("\t"), line.split("\t"), strict=True))

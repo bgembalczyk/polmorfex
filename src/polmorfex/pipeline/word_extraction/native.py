@@ -1,20 +1,15 @@
-"""Native table extractors of the ``word_extraction`` stage.
+"""Native column names of the ``word_extraction`` stage.
 
-These serve the sources without their own structure; the registry
-reaches them through ``partial(native_words, ...)``.
+They serve the extractors that rename native columns before writing
+their own table layout.
 """
 
-import re
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.word_extraction.cells import cell_value
 from polmorfex.pipeline.word_extraction.constants import BASE_COLUMNS
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-
-    from polmorfex.pipeline.source_words.raw_source import RawSource
-    from polmorfex.pipeline.word_extraction.word_table import WordTable
 
 
 def native_names(columns: Sequence[str]) -> tuple[str, ...]:
@@ -23,45 +18,3 @@ def native_names(columns: Sequence[str]) -> tuple[str, ...]:
         f"raw_{name}" if name in BASE_COLUMNS else name or "raw_unnamed_column"
         for name in columns
     )
-
-
-def native_words(
-    source: RawSource,
-    out: WordTable,
-    *,
-    fields: tuple[str, ...],
-    tables: tuple[str, ...] = ("records",),
-    lists: tuple[str, ...] = (),
-) -> None:
-    """Export the words of the ``fields`` and ``lists`` of table(s)."""
-    active_tables = tuple(
-        name
-        for name in tables
-        if any(name in ft for ft in source.files.values())
-    )
-    columns = tuple(
-        dict.fromkeys(
-            name for name in active_tables for name in source.columns(name)
-        )
-    )
-    out.start(native_names(columns))
-    for current in active_tables:
-        for record in source.records(current):
-            values = record.values_for(columns)
-            json_cells = record.file.endswith(
-                (".json", ".jsonl", ".jsonl.gz", ".parquet")
-            )
-            emitted = False
-            for field in fields:
-                word = cell_value(
-                    record.cells.get(field, ""), json_cell=json_cells
-                )
-                words = re.split(r"[/,;]", word) if field in lists else [word]
-                for value in words:
-                    # Separators belong to the source's list syntax.
-                    item = value.strip() if field in lists else value
-                    if item and (field not in lists or item != "-"):
-                        out.write(item, record, field, values)
-                        emitted = True
-            if not emitted:
-                out.write("", record, fields[0], values)

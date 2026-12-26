@@ -85,10 +85,7 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
-from polmorfex.pipeline.word_extraction import (
-    Record,
-    extract_words,
-)
+from polmorfex.pipeline.word_extraction import Record
 from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
@@ -2147,7 +2144,7 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     raw_src = RawSource(
         out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
     )
-    words_path = extract_words(raw_src, extracted)
+    words_path = raw_src.extract_words(extracted)
     lines = words_path.read_text("utf-8").splitlines()
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]

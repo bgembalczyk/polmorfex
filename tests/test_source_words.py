@@ -15,10 +15,10 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction import (
     Record,
 )
-from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from tests.test_helpers import (
     SENTENCE,
@@ -43,7 +43,7 @@ def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(
         SOURCE_READERS._items,  # noqa: SLF001
         "demo",
-        partial(native_words, fields=("sentence",)),
+        partial(RawSource.native_words, fields=("sentence",)),
     )
 
 

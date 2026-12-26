@@ -41,10 +41,12 @@ from polmorfex.pipeline.singleton_lists.registry import (
     COMPACT_SENSE_INDEX,
     SHAPE_CONSTANT_COLUMNS,
 )
-from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical.constants import PL_LISTS
 from polmorfex.source_modules._families.kaikki.adapter import kaikki
+from polmorfex.source_modules._families.kaikki.extractor import (
+    kaikki as kaikki_,
+)
 from polmorfex.source_modules.kaikki_plwiktionary.constants import (
     KAIKKI_PL_ADMIN_CATEGORIES,
     KAIKKI_PL_CONSTANT_COLUMNS,
