@@ -53,6 +53,12 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
             "variants.tsv",
         }
     ),
+    "plwordnet": frozenset(
+        {
+            "lexical_entries.tsv",
+            "synset_pos_exceptions.tsv",
+        }
+    ),
 }
 
 __all__ = ["COLUMNS", "COPIED_SOURCES", "COPIED_SOURCE_TABLES"]

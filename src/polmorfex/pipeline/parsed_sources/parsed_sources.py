@@ -58,27 +58,32 @@ def _copy_node(
 ) -> tuple[dict[str, Any] | None, int]:
     """Copy selected non-deferred Stage 00b files under ``node``."""
     raw_path = node.get("path")
-    has_file = isinstance(raw_path, str)
-    if isinstance(raw_path, str):
-        if not _is_kept_path(raw_path, allowed_files):
-            return None, 0
+    keep_own = not isinstance(raw_path, str) or _is_kept_path(
+        raw_path, allowed_files
+    )
+    if isinstance(raw_path, str) and keep_own:
         _copy_file(src_root, dst_root, raw_path)
     copied: dict[str, Any] = {}
-    rows = int(node.get("rows", 0)) if has_file else 0
+    rows = (
+        int(node.get("rows") or 0)
+        if isinstance(raw_path, str) and keep_own
+        else 0
+    )
     for key, value in node.items():
         if key.startswith("deferred_"):
             continue
         if key == "sample_file" and isinstance(value, dict):
-            _copy_sample(src_root, dst_root, value)
-            copied[key] = value
+            if keep_own:
+                _copy_sample(src_root, dst_root, value)
+                copied[key] = value
         elif isinstance(value, dict):
             child, child_rows = _copy_node(
                 src_root, dst_root, value, allowed_files=allowed_files
             )
             if child is not None:
                 copied[key] = child
-                rows += 0 if has_file else child_rows
-        else:
+                rows += 0 if isinstance(raw_path, str) else child_rows
+        elif keep_own:
             copied[key] = value
     return (copied, rows) if copied else (None, 0)
 

@@ -344,6 +344,96 @@ def test_parse_copies_only_selected_tables_for_kaikki(tmp_path: Path) -> None:
     }
 
 
+def test_parse_copies_selected_child_under_skipped_parent(
+    tmp_path: Path,
+) -> None:
+    """Keep allowed nested files when their parent file is omitted."""
+    native = tmp_path / "words"
+    src = native / "plwordnet"
+    src.mkdir(parents=True)
+    for name in (
+        "lexical_entries.tsv",
+        "sample_lexical_entries.tsv",
+        "synsets.tsv",
+        "sample_synsets.tsv",
+        "synset_pos_exceptions.tsv",
+        "sample_synset_pos_exceptions.tsv",
+    ):
+        (src / name).write_text(f"{name}\n", encoding="utf-8")
+    entry_rows = 3
+    (native / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "plwordnet": {
+                        "wn.xml.gz": {
+                            "lexical_entries": {
+                                "path": "plwordnet/lexical_entries.tsv",
+                                "rows": entry_rows,
+                                "sample_file": {
+                                    "path": (
+                                        "plwordnet/sample_lexical_entries.tsv"
+                                    ),
+                                    "rows": entry_rows,
+                                },
+                            },
+                            "synsets": {
+                                "path": "plwordnet/synsets.tsv",
+                                "rows": 2,
+                                "sample_file": {
+                                    "path": "plwordnet/sample_synsets.tsv",
+                                    "rows": 2,
+                                },
+                                "plwordnet_synsets": {
+                                    "pos_exceptions_file": {
+                                        "path": (
+                                            "plwordnet/"
+                                            "synset_pos_exceptions.tsv"
+                                        ),
+                                        "rows": 1,
+                                        "sample_file": {
+                                            "path": (
+                                                "plwordnet/sample_"
+                                                "synset_pos_exceptions.tsv"
+                                            ),
+                                            "rows": 1,
+                                        },
+                                    }
+                                },
+                            },
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
+    )
+    dst = output / "plwordnet"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "lexical_entries.tsv",
+        "sample_lexical_entries.tsv",
+        "sample_synset_pos_exceptions.tsv",
+        "synset_pos_exceptions.tsv",
+    ]
+    assert result.records == entry_rows
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
+    synsets = summary["tables"]["plwordnet"]["wn.xml.gz"]["synsets"]
+    assert "path" not in synsets
+    assert "sample_file" not in synsets
+    assert "pos_exceptions_file" in synsets["plwordnet_synsets"]
+
+
 def test_every_extractor_has_a_native_normalization_adapter() -> None:
     """No registered source can accidentally bypass Stage 00b."""
     assert ADAPTERS.keys() == SOURCE_READERS.keys()

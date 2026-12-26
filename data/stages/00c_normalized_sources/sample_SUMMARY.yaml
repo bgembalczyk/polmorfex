@@ -7,9 +7,10 @@ stats:
     morphynet: 58711
     nkjp1m: 418427
     obserwatorium_uw: 1054
+    plwordnet: 194771
     polish_wfn: 262887
     unisegments_metamorphosis: 125
-  total_records: 1345887
+  total_records: 1540658
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -289,6 +290,24 @@ tables:
     columns:
     - record_row
     - variant
+    - sources
+  plwordnet/sample_lexical_entries.tsv:
+    path: plwordnet/sample_lexical_entries.tsv
+    storage: git
+    rows: 100
+    bytes: 2573
+    columns:
+    - written_form
+    - part_of_speech
+    - sources
+  plwordnet/sample_synset_pos_exceptions.tsv:
+    path: plwordnet/sample_synset_pos_exceptions.tsv
+    storage: git
+    rows: 100
+    bytes: 1841
+    columns:
+    - synset_row
+    - part_of_speech
     - sources
   polish_wfn/sample_records.tsv:
     path: polish_wfn/sample_records.tsv
