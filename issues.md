@@ -1252,10 +1252,13 @@ SRC-07m, krok e na końcu.
   `source_modules/_families/kaikki/`.
 - [ ] SRC-08e: `git mv` `pl_cleanup`, `pl_compaction` i `related_cleanup`
   do `source_modules/kaikki_plwiktionary/`. Razem z `pl_cleanup`
-  przenieść `pl_form_cleanup_stats.py` z klasą `PlFormCleanupStats`.
-  Przenieść jej użycia do kodu źródła po wydzieleniu haków w SRC-08a,
-  żeby `pipeline` nie importował pakietu Kaikki PL. Zachować nazwy,
-  wartości i kolejność liczników w `SUMMARY.yaml`.
+  przenieść `pl_form_cleanup_stats.py`, `pl_etymology_merger.py`
+  i `pl_deferred.py`. Użycia `PlFormCleanupStats`, `PlEtymologyMerger`
+  i `PlDeferred` przenieść do kodu źródła przy wydzielaniu haków
+  zapisu, odczytu i obsługi haseł powiązanych (SRC-08a–c). Rdzeń ma
+  korzystać z haków, a wspólny zapis odroczonych elementów obsługiwać
+  także inne źródła. Zachować liczniki w `SUMMARY.yaml`, format TSV
+  odroczonych elementów i odtwarzanie etymologii z tabel bocznych.
 
 ### SRC-09 — `nkjp1m`
 
