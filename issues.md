@@ -1450,11 +1450,24 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `test_sgjp.py`, żeby pytest nadal aplikował fiksturę `unlisted`).
   Zaktualizować importy w `tests/source_modules/test_sgjp.py` oraz
   `tests/test_listed_deferral.py` (usunąć import `test_sgjp`).
+- [ ] Przenieść z `tests/source_modules/test_polimorf.py` do
+  `tests/helpers/` (np. nowy moduł `tests/helpers/polimorf.py`
+  z eksportem w `tests/helpers/__init__.py`): `COLUMNS`, `COMMON`,
+  `Cells`, `KOT`, `FIRM`, `KTO`, `PO`, `export` (np. jako
+  `export_polimorf`, żeby nie kolidowało z `tests.helpers.export`),
+  `stored`, `restored`, `escaped` oraz współdzieloną z `test_sgjp.py`
+  definicję `pytestmark` (z zachowaniem przypisania `pytestmark` na
+  poziomie modułu `test_polimorf.py`). Rozważyć przeniesienie także
+  `AFF` i `NEG`, żeby całkowicie usunąć import `test_polimorf` z
+  `tests/test_listed_deferral.py`. Zaktualizować importy w
+  `tests/source_modules/test_polimorf.py`
+  i `tests/test_listed_deferral.py`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza
   `tests/source_modules/test_wiktionary_prefixes.py`,
-  `tests/source_modules/test_sgjp.py`
+  `tests/source_modules/test_sgjp.py`,
+  `tests/source_modules/test_polimorf.py`
   i `tests/test_listed_deferral.py`.
 
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
