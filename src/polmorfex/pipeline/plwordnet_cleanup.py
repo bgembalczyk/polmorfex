@@ -44,7 +44,11 @@ from polmorfex.pipeline.plwordnet_writer_base import (
     open_sampled_tsv,
     strip_prefix,
 )
-from polmorfex.pipeline.singleton_lists.constants import DEFERRED_DIRNAME
+from polmorfex.pipeline.singleton_lists.constants import (
+    CONSTANT_COLUMNS_KEY,
+    DEFERRED_DIRNAME,
+    DERIVED_TEMPLATE_COLUMNS_KEY,
+)
 from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 
 if TYPE_CHECKING:
@@ -316,6 +320,21 @@ class PlWordNetSynsetMerger:
         """Return whether synset reconstruction is active."""
         return self._active
 
+    @classmethod
+    def native_columns(cls, summary: Mapping[str, Any]) -> list[str] | None:
+        """Return the columns of a synset table, else ``None``."""
+        if PLWN_SYNSETS_KEY not in summary:
+            return None
+        return [
+            "position",
+            "id",
+            "record",
+            *summary.get(CONSTANT_COLUMNS_KEY, ()),
+        ]
+
+    def number_into(self, row_num: int, cells: dict[str, str]) -> None:
+        """Do nothing; the position of a synset is set when merged."""
+
     def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Rebuild the cells of the synset in 1-based ``row_num``."""
         if not self._active:
@@ -450,6 +469,20 @@ class PlWordNetEntryMerger:
     def active(self) -> bool:
         """Return whether entry reconstruction is active."""
         return self._active
+
+    @classmethod
+    def native_columns(cls, summary: Mapping[str, Any]) -> list[str] | None:
+        """Return the columns of an entry table, else ``None``."""
+        if PLWN_ENTRIES_KEY not in summary:
+            return None
+        return [
+            "position",
+            "written_form",
+            "part_of_speech",
+            *summary.get(DERIVED_TEMPLATE_COLUMNS_KEY, ()),
+            "record",
+            *summary.get(CONSTANT_COLUMNS_KEY, ()),
+        ]
 
     def number_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Set ``position``, from which the ``id`` of an entry comes."""
