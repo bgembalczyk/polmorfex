@@ -35,13 +35,6 @@ from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
 )
 from polmorfex.pipeline.form_cleanup.forms_source_rule import FormsSourceRule
 from polmorfex.pipeline.form_cleanup.functions import (
-    COMPANION_TABLES,
-    DEDUPLICATED_LISTS,
-    DERIVED_FORMS_SENSE_INDEX_RULES,
-    DERIVED_FORMS_SOURCE_RULES,
-    DICTIONARY_COLUMNS,
-    FORM_DEFERRAL_RULES,
-    TEMPLATE_FILTERS,
     CompanionMerger,
     FormsSenseIndexRestorer,
     FormsSourceRestorer,
@@ -70,6 +63,15 @@ from polmorfex.pipeline.form_cleanup.functions import (
     strip_implicit_tag,
     template_filters_for,
     write_kept_forms,
+)
+from polmorfex.pipeline.form_cleanup.registries import (
+    COMPANION_TABLES,
+    DEDUPLICATED_LISTS,
+    DERIVED_FORMS_SENSE_INDEX_RULES,
+    DERIVED_FORMS_SOURCE_RULES,
+    DICTIONARY_COLUMNS,
+    FORM_DEFERRAL_RULES,
+    TEMPLATE_FILTERS,
 )
 from polmorfex.pipeline.form_cleanup.template_filter_rule import (
     TemplateFilterRule,

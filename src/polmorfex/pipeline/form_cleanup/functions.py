@@ -12,9 +12,6 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
-from polmorfex.core.source_registry import (
-    SourceRegistry,
-)
 from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup.constants import (
     COMPANION_TABLES_KEY,
@@ -31,6 +28,15 @@ from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
     FormsSenseIndexRule,
 )
 from polmorfex.pipeline.form_cleanup.forms_source_rule import FormsSourceRule
+from polmorfex.pipeline.form_cleanup.registries import (
+    COMPANION_TABLES,
+    DEDUPLICATED_LISTS,
+    DERIVED_FORMS_SENSE_INDEX_RULES,
+    DERIVED_FORMS_SOURCE_RULES,
+    DICTIONARY_COLUMNS,
+    FORM_DEFERRAL_RULES,
+    TEMPLATE_FILTERS,
+)
 from polmorfex.pipeline.form_cleanup.template_filter_rule import (
     TemplateFilterRule,
 )
@@ -50,37 +56,6 @@ if TYPE_CHECKING:
         FormDeferralRule,
     )
     from polmorfex.pipeline.form_cleanup.form_item import FormItem
-
-
-FORM_DEFERRAL_RULES: SourceRegistry[FormDeferralRule] = SourceRegistry(
-    "FORM_DEFERRAL_RULES",
-    {},
-)
-
-
-DICTIONARY_COLUMNS: SourceRegistry[tuple[DictionaryColumnSpec, ...]] = (
-    SourceRegistry(
-        "DICTIONARY_COLUMNS",
-        {},
-    )
-)
-
-# Lifted list groups whose exact duplicate items (across all active
-# columns in the group) are deduplicated, keeping first occurrences.
-DEDUPLICATED_LISTS: SourceRegistry[dict[str, tuple[str, ...]]] = (
-    SourceRegistry(
-        "DEDUPLICATED_LISTS",
-        {},
-    )
-)
-
-
-TEMPLATE_FILTERS: SourceRegistry[tuple[TemplateFilterRule, ...]] = (
-    SourceRegistry(
-        "TEMPLATE_FILTERS",
-        {},
-    )
-)
 
 
 def template_filters_for(
@@ -139,14 +114,6 @@ def filter_template_group(
         items = json.loads(cell)
         updated[col] = json_text([items[i] for i in kept])
     return updated, removed
-
-
-COMPANION_TABLES: SourceRegistry[tuple[CompanionTableSpec, ...]] = (
-    SourceRegistry(
-        "COMPANION_TABLES",
-        {},
-    )
-)
 
 
 def companion_tables_for(
@@ -674,12 +641,6 @@ def merge_deferred_forms(
     return forms, sources, tags
 
 
-DERIVED_FORMS_SOURCE_RULES: SourceRegistry[FormsSourceRule] = SourceRegistry(
-    "DERIVED_FORMS_SOURCE_RULES",
-    {},
-)
-
-
 def forms_source_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormsSourceRule | None:
@@ -897,14 +858,6 @@ class FormsSourceRestorer(_ExceptionStreamRestorer):
             rule,
         )
         cells[rule.source_column] = json_text(predicted)
-
-
-DERIVED_FORMS_SENSE_INDEX_RULES: SourceRegistry[FormsSenseIndexRule] = (
-    SourceRegistry(
-        "DERIVED_FORMS_SENSE_INDEX_RULES",
-        {},
-    )
-)
 
 
 def forms_sense_index_rule_for(
