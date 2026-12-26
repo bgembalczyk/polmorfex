@@ -56,6 +56,9 @@ class UwSidecars:
             tables: dict[str, list[tuple[str, ...]]] = {}
         else:
             cells, tables, items = uw_record_row(row, self.layout.uw_index)
+            if self.layout.uw_listed is not None:
+                tables, listed = self.layout.uw_listed.narrow(tables)
+                items = [*items, *listed]
         if items:
             self.pl_cleanup.write_pl_deferred(
                 stack, location, (record_row, items), sampling

@@ -40,6 +40,8 @@ from polmorfex.pipeline.nkjp_cleanup import NKJP_SOURCE, token_deferral
 from polmorfex.pipeline.obserwatorium_uw_cleanup import (
     UW_REDIRECTS_PART,
     uw_deferral,
+    uw_record_row,
+    uw_redirect_row,
 )
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
@@ -67,6 +69,7 @@ from polmorfex.pipeline.singleton_lists import (
 )
 from polmorfex.pipeline.text_cleanup import (
     TextCleanupSpec,
+    clean_text_row,
     clear_placeholders,
 )
 from polmorfex.pipeline.unisegments_cleanup import (
@@ -107,6 +110,7 @@ class RowChecks:
     form_deferral: FormDeferralRule | None
     form_header_rule: FormHeaderRule | None
     text_cleanup: TextCleanupSpec | None
+    json_columns: frozenset[str]
 
     def deferral_trigger(
         self,
@@ -168,12 +172,7 @@ class RowChecks:
     ) -> tuple[str, tuple[str, ...]]:
         """Run the checks which one source has of its own."""
         if self.layout.uw_index is not None:
-            split = self.layout.matching_split(processed)
-            return uw_deferral(
-                processed,
-                self.layout.uw_index,
-                redirect=bool(split and split.table_name == UW_REDIRECTS_PART),
-            )
+            return self._uw_deferral(processed)
         if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
         if self.files.source == NKJP_SOURCE and "lemmas" in processed:
@@ -183,6 +182,43 @@ class RowChecks:
                 processed, self.layout.active_columns
             )
         return "", ()
+
+    def _is_redirect(self, processed: dict[str, str]) -> bool:
+        """Tell whether a UW row is a redirect."""
+        split = self.layout.matching_split(processed)
+        return bool(split and split.table_name == UW_REDIRECTS_PART)
+
+    def _uw_deferral(
+        self, processed: dict[str, str]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Run the old UW checks, then the listed conditions."""
+        if (index := self.layout.uw_index) is None:
+            return "", ()
+        redirect = self._is_redirect(processed)
+        reason, hits = uw_deferral(processed, index, redirect=redirect)
+        if hits or self.layout.uw_listed is None:
+            return reason, hits
+        _, cells, _ = self.uw_cleaned(processed)
+        return self.layout.uw_listed.record_hit(cells, redirect=redirect)
+
+    def uw_cleaned(
+        self, processed: dict[str, str]
+    ) -> tuple[bool, dict[str, str], dict[str, list[tuple[str, ...]]]]:
+        """Return a UW row as it would be written, with long tables."""
+        redirect = self._is_redirect(processed)
+        row, _ = clean_text_row(
+            processed,
+            self.text_cleanup,
+            set(processed),
+            json_cols=set(self.json_columns),
+        )
+        index = self.layout.uw_index
+        if index is None:
+            return redirect, row, {}
+        if redirect:
+            return redirect, uw_redirect_row(row, index)[0], {}
+        cells, tables, _ = uw_record_row(row, index)
+        return redirect, cells, tables
 
     def validate_derived_prefixes(self, processed: dict[str, str]) -> None:
         """Raise if a derived-prefix column violates its rule."""

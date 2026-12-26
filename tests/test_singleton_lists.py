@@ -1121,6 +1121,7 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
 _DEFINED = [{"fields": [{"label": "Definicja", "text": "d", "html": ""}]}]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     tmp_path: Path,
 ) -> None:
@@ -1617,6 +1618,7 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
     assert [json.loads(r.cells["word"]) for r in read_back] == ["kot"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_uw_defers_sparse_and_missing_required(
     tmp_path: Path,
 ) -> None:
@@ -3145,6 +3147,7 @@ def test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary(
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
     tmp_path: Path,
 ) -> None:
@@ -3233,6 +3236,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
     assert all(r.cells["dataset"] == "obserwatorium_uw" for r in read_back)
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
     tmp_path: Path,
 ) -> None:
@@ -3373,6 +3377,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
     assert [item["target"] for item in reference["text"]] == ["uwu"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_uw_leaves_the_html_in_stage00a(
     tmp_path: Path,
 ) -> None:
@@ -3464,6 +3469,7 @@ def test_stage00b_uw_leaves_the_html_in_stage00a(
     )
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_uw_normalizes_tags_label_dictionary(
     tmp_path: Path,
 ) -> None:
@@ -3566,6 +3572,7 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
         assert json.loads(rec.cells["tags"]) == expected
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
     """Split UW redirects, share tags dictionary, and strip noise."""
     sources = tmp_path / "sources"

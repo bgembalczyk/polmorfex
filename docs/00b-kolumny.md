@@ -534,10 +534,10 @@ kolejność, inny tag, `disamb` różne od `1`, atrybut `ann` poza `chan` i
 
 ## Słowniki i sieci semantyczne
 
-### obserwatorium_uw (`records.tsv` 1 347, `redirects.tsv` 538 i 5 tabel pomocniczych)
+### obserwatorium_uw (`records.tsv` 535, `redirects.tsv` 519 i 5 tabel pomocniczych)
 
 Słownik neologizmów polskich Obserwatorium Językowego UW. Z 2 903 rekordów
-00a w tabelach aktywnych jest 1 885, 1 005 jest
+00a w tabelach aktywnych jest 1 054, 1 836 jest
 w `deferred/obserwatorium_uw/records.tsv`, a 13 to usunięte dokładne
 duplikaty (`deduplicated_rows`). Tabele aktywne nie zawierają HTML: pełny
 HTML pól zostaje w 00a. Reguły są
@@ -547,24 +547,14 @@ w [`obserwatorium_uw_cleanup.py`](../src/polmorfex/pipeline/obserwatorium_uw_cle
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `fields.Informacje dodatkowe.text` | JSON, tekst | Dodatkowe informacje o haśle (335 wierszy), bez zdania o awarii witryny. |
-| `fields.Informacja o pochodzeniu jednostki.text` | JSON, tekst | Pochodzenie jednostki (361). |
-| `fields.Informacje pozajęzykowe.text` | JSON, tekst | Informacje pozajęzykowe (213). |
-| `fields.Informacja o rodzimości/obcości jednostki.text` | JSON, tekst | Ocena rodzimości lub obcości (234). |
-| `fields.Informacja słowotwórcza.text` | JSON, tekst | Budowa słowotwórcza (195). |
-| `headword` | JSON, tekst | Hasło, np. `"smartfonistka"`. |
-| `homonym` | tekst | Numer homonimu oddzielony od hasła, np. `I` (24). |
-| `senses.fields.Definicja.text` | JSON, tekst | Definicja jedynego znaczenia (1 347). |
+| `headword` | JSON, tekst | Hasło, np. `"smartfonistka"`; każde raz. |
+| `senses.fields.Definicja.text` | JSON, tekst | Definicja jedynego znaczenia. |
 | `tags.label` | JSON, lista liczb całkowitych | Identyfikatory `label_id` z `tags_labels.tsv`, np. `[1,2,3]`. |
-| `registered_year`, `developed_year` | liczba całkowita | Rok z etykiet „Zarejestrowane w …” i „Opracowane w …” (1 342 i 1 344). |
+| `registered_year`, `developed_year` | liczba całkowita | Rok z etykiet „Zarejestrowane w …” i „Opracowane w …”. |
 
 `redirects.tsv` (hasła, które tylko odsyłają do innego hasła) ma `headword`,
-`homonym` i `tags.label` jak wyżej oraz:
-
-| Kolumna | Typ | Zawartość |
-| --- | --- | --- |
-| `target` | JSON, tekst | Hasło docelowe, np. `"preppers"`. |
-| `target_homonym` | tekst | Numer homonimu celu (17 wierszy). |
+`tags.label` jak wyżej i `target` (JSON, tekst): hasło docelowe, np.
+`"preppers"`.
 
 Numer znaczenia celu, pole `Informacje dodatkowe` i lata przekierowań
 (6 wartości) są w `deferred/` z powodem `sparse_value`.
@@ -573,12 +563,24 @@ Tabele pomocnicze, związane z `records.tsv` przez `record_row`:
 
 | Tabela | Wiersze | Kolumny |
 | --- | --- | --- |
-| `references.tsv` | 5 275 | `level` (`entry`: odsyłacz hasła, `sense`: znaczenia), `target`, `target_homonym` jak w `redirects.tsv`, `target_sense`: numer z dopisku `w zn. N` |
-| `examples.tsv` | 6 180 | `example_index` (od 1), `text`, `source_url` (pusty w 92) |
-| `variants.tsv` | 318 | `variant` |
-| `attested_forms.tsv` | 7 964 | `example_index` (pusty dla formy z definicji), `form`: forma wyróżniona pogrubieniem |
+| `references.tsv` | 2 288 | `level` (`entry`: odsyłacz hasła, `sense`: znaczenia), `target` jak w `redirects.tsv` |
+| `examples.tsv` | 2 253 | `example_index` (od 1, z lukami po odłożonych), `text`, `source_url` |
+| `variants.tsv` | 56 | `variant` |
+| `attested_forms.tsv` | 3 088 | `example_index` (pusty dla formy z definicji), `form`: forma wyróżniona pogrubieniem |
 
-`tags_labels.tsv` (32 wiersze: `label_id`, `label`) to słownik etykiet obu
+136 form ma `example_index` przykładu, który jest odłożony: `attested_forms`
+nie ma warunku i te formy zostają.
+
+Kolumny, które po odłożeniu mają jedną wartość (pustą), nie są zapisywane
+(`dropped_columns`), a odczyt je wstawia:
+
+| Tabela | Kolumny |
+| --- | --- |
+| `records.tsv` | `homonym` i pięć pól `.text`: `Informacje dodatkowe`, `Informacja o pochodzeniu jednostki`, `Informacje pozajęzykowe`, `Informacja o rodzimości/obcości jednostki`, `Informacja słowotwórcza` |
+| `redirects.tsv` | `homonym`, `target_homonym` |
+| `references.tsv` | `target_homonym`, `target_sense` |
+
+`tags_labels.tsv` (24 wiersze: `label_id`, `label`) to słownik etykiet obu
 tabel głównych.
 
 Zasady:
@@ -602,30 +604,65 @@ Zasady:
 - Hasła `patourbanistyka` i `spornoseksualizm` mają w źródle przykłady pod
   etykietą `Warianty`; są w `examples.tsv`.
 
-Powody odłożenia rekordów: `sparse_column` 803, `multi_element_list` 191
-(wiele znaczeń), `missing_required_column` 9 (8 bez `headword` lub
-`tags.label`, 1 hasło opracowane bez definicji), `duplicate_record` 1 (hasło
-różniące się od innego tylko wielkością liter, z tymi samymi przykładami;
-zostaje zapis małymi literami), `unknown_target` 1 (przekierowanie do hasła,
-którego nie ma).
+Powody odłożenia całych rekordów (także przekierowań):
+
+| `defer_reason` | Liczba | Kiedy |
+| --- | ---: | --- |
+| `sparse_column` | 803 | rzadkie pole |
+| `optional_field` | 801 | niepuste któreś z pięciu pól `.text` z tabeli wyżej |
+| `multi_element_list` | 191 | wiele znaczeń |
+| `repeated_headword` | 18 | `headword` powtórzony w tej samej tabeli (8 haseł, 10 przekierowań) |
+| `headword_with_homonym` | 10 | niepusty `homonym` (1 i 9) |
+| `missing_required_column` | 9 | 8 bez `headword` lub `tags.label`, 1 hasło opracowane bez definicji |
+| `missing_year` | 2 | brak `registered_year` lub `developed_year` |
+| `duplicate_record` | 1 | hasło różniące się od innego tylko wielkością liter, z tymi samymi przykładami |
+| `unknown_target` | 1 | przekierowanie do hasła, którego nie ma |
+
+Od `optional_field`, `repeated_headword`, `headword_with_homonym`
+i `missing_year` (także `target_with_homonym` przekierowań i powodów
+elementów niżej) to decyzja użytkownika z 2026-12-26: odkładają także
+poprawne dane. Warunki dotyczą komórek po czyszczeniu i dotychczasowych
+odłożeniach; wiersz ma pierwszy pasujący powód. Zbiór znanych haseł liczony
+jest z całego 00a, więc odsyłacz do odłożonego hasła zostaje.
 
 Pojedyncze wartości rekordów z tabel aktywnych są
-w `deferred/obserwatorium_uw/records_items.tsv` (234)
+w `deferred/obserwatorium_uw/records_items.tsv` (370)
 i `redirects_records_items.tsv` (6): `record_row`, `item` (`example_index`
 dla przykładu i formy, `level` dla odsyłacza), `value`, `defer_reason`,
 `defer_columns` (`tabela.kolumna`).
 
-| `defer_reason` | Liczba | Kiedy |
-| --- | --- | --- |
-| `form_fragment` | 178 | hasło ma kilka słów, a forma mniej i jest krótsza niż 75% hasła |
-| `unrelated_form` | 12 | hasło to jedno słowo, a forma ma inny początek i żadnej jego trójki liter |
-| `phrase_not_form` | 2 | forma ma co najmniej 5 słów więcej niż hasło |
+| `defer_reason` | Wartości | Kiedy |
+| --- | ---: | --- |
+| `repeated_source_url` | 202 | `source_url` powtórzony w `examples.tsv` (101 przykładów) |
+| `form_fragment` | 47 | hasło ma kilka słów, a forma mniej i jest krótsza niż 75% hasła |
+| `target_with_homonym` | 37 | odsyłacz z niepustym `target_homonym` |
+| `missing_source_url` | 24 | przykład bez adresu |
+| `repeated_text` | 14 | `text` powtórzony w `examples.tsv` (7 przykładów) |
+| `target_with_sense` | 12 | odsyłacz z niepustym `target_sense` (6 odsyłaczy) |
+| `unknown_target` | 12 | odsyłacz do hasła, którego nie ma |
+| `unrelated_form` | 11 | hasło to jedno słowo, a forma ma inny początek i żadnej jego trójki liter |
+| `self_reference` | 3 | odsyłacz hasła do siebie |
 | `malformed_form` | 2 | niesparowany cudzysłów lub nawias albo `,,` |
-| `unknown_target` | 25 | odsyłacz do hasła, którego nie ma |
-| `self_reference` | 5 | odsyłacz hasła do siebie |
-| `malformed_url` | 9 | `source_url` nie jest adresem `http(s)` bez spacji |
-| `removed_comment` | 1 | cały przykład to `[komentarz usunięty…]` |
-| `sparse_value` | 6 | rzadkie pola przekierowań |
+| `malformed_url` | 2 | `source_url` nie jest adresem `http(s)` bez spacji |
+| `phrase_not_form` | 2 | forma ma co najmniej 5 słów więcej niż hasło |
+| `repeated_variant` | 2 | `variant` powtórzony w `variants.tsv` |
+| `sparse_value` | 6 | rzadkie pola przekierowań (`redirects_records_items.tsv`) |
+
+Przykład ma po wierszu na `examples.text` i `examples.source_url`, a
+odsyłacz na `references.target` i `references.target_sense`. Elementy
+rekordu odłożonego w całości zostają tylko w jego oryginalnych komórkach.
+
+Pomiar z 2026-12-26:
+
+| Tabela | Wiersze | Bajty |
+| --- | --- | --- |
+| `records.tsv` | 1 347 → 535 | 671 609 → 136 675 |
+| `redirects.tsv` | 538 → 519 | 19 737 → 17 706 |
+| `references.tsv` | 5 275 → 2 288 | 138 071 → 54 409 |
+| `examples.tsv` | 6 180 → 2 253 | 1 985 858 → 718 169 |
+| `variants.tsv` | 318 → 56 | 6 444 → 1 110 |
+| `attested_forms.tsv` | 7 964 → 3 088 | 168 720 → 63 461 |
+| Łącznie aktywne (ze słownikiem) | | 2 991 624 → 992 487 |
 
 Odłożone rekordy zachowują kolumny `.text` i `.html` wszystkich zapisywanych
 etykiet, w tym rzadkich, których tabele aktywne nie mają:

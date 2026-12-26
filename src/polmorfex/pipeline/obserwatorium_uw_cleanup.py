@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from typing import TYPE_CHECKING, Any, override
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.item_deferral import DeferredItem
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -69,6 +70,14 @@ _REWRITTEN = re.compile(
 )
 INFORMATION = "fields.Informacje dodatkowe.text"
 BACKGROUND = "fields.Informacje pozajęzykowe.text"
+# A record with any of these fields is deferred.
+OPTIONAL_COLUMNS = (
+    INFORMATION,
+    "fields.Informacja o pochodzeniu jednostki.text",
+    BACKGROUND,
+    "fields.Informacja o rodzimości/obcości jednostki.text",
+    "fields.Informacja słowotwórcza.text",
+)
 _MOVED_COLUMNS = (
     ENTRY_REFERENCES,
     SENSE_REFERENCES,
@@ -116,6 +125,17 @@ UNKNOWN_TARGET_REASON = "unknown_target"
 DUPLICATE_RECORD_REASON = "duplicate_record"
 # Too few redirects have these to keep a column.
 SPARSE_VALUE_REASON = "sparse_value"
+# Listed by the user on 2026-12-26; they defer correct data too.
+OPTIONAL_FIELD_REASON = "optional_field"
+REPEATED_HEADWORD_REASON = "repeated_headword"
+HEADWORD_WITH_HOMONYM_REASON = "headword_with_homonym"
+MISSING_YEAR_REASON = "missing_year"
+TARGET_WITH_HOMONYM_REASON = "target_with_homonym"
+TARGET_WITH_SENSE_REASON = "target_with_sense"
+REPEATED_VARIANT_REASON = "repeated_variant"
+REPEATED_TEXT_REASON = "repeated_text"
+REPEATED_URL_REASON = "repeated_source_url"
+MISSING_URL_REASON = "missing_source_url"
 _WORD = re.compile(r"\w+")
 _DOUBLE_QUOTES = re.compile('["\u201c\u201d\u201e]')
 # A form this much shorter than a phrase is only a part of it.
@@ -751,15 +771,36 @@ def _add_references(
                 (level, *target.cells())
             )
             continue
-        name = " ".join(filter(None, (target.target, target.homonym)))
-        deferred.extend(
-            DeferredItem(level, value, reason, f"references.{column}")
-            for column, value in (
-                ("target", json_text(name)),
-                ("target_sense", target.sense),
-            )
-            if value
+        deferred.extend(_reference_items(level, target, reason))
+
+
+def _reference_items(
+    level: str, target: _Target, reason: str
+) -> list[DeferredItem]:
+    """Return the deferred values of one reference."""
+    name = " ".join(filter(None, (target.target, target.homonym)))
+    return [
+        DeferredItem(level, value, reason, f"references.{column}")
+        for column, value in (
+            ("target", json_text(name)),
+            ("target_sense", target.sense),
         )
+        if value
+    ]
+
+
+def _example_items(
+    number: str, text: str, url: str, reason: str
+) -> list[DeferredItem]:
+    """Return the deferred values of one example."""
+    return [
+        DeferredItem(number, value, reason, column)
+        for column, value in (
+            ("examples.text", text),
+            ("examples.source_url", url),
+        )
+        if value
+    ]
 
 
 def _example_row(
@@ -770,12 +811,7 @@ def _example_row(
     url = json_text(example.url) if example.url else ""
     if _REMOVED_COMMENT.fullmatch(example.text):
         deferred.extend(
-            DeferredItem(number, value, REMOVED_COMMENT_REASON, column)
-            for column, value in (
-                ("examples.text", text),
-                ("examples.source_url", url),
-            )
-            if value
+            _example_items(number, text, url, REMOVED_COMMENT_REASON)
         )
         return None
     if url and not _WEB_ADDRESS.fullmatch(example.url):
@@ -840,6 +876,137 @@ def _add_forms(
             tables.setdefault(FORMS_TABLE, []).append((number, cell))
 
 
+def _repeated(values: Iterable[str]) -> frozenset[str]:
+    """Return the non-empty values which occur more than once."""
+    counts = Counter(value for value in values if value)
+    return frozenset(value for value, count in counts.items() if count > 1)
+
+
+@dataclass(frozen=True, slots=True)
+class UwListed:
+    """The listed conditions, with the values which repeat today."""
+
+    headwords: frozenset[str]
+    redirect_headwords: frozenset[str]
+    variants: frozenset[str]
+    texts: frozenset[str]
+    urls: frozenset[str]
+
+    def record_hit(
+        self, cells: Mapping[str, str], *, redirect: bool
+    ) -> tuple[str, tuple[str, ...]]:
+        """Return why a cleaned record or redirect is deferred."""
+        headword, homonym = split_homonym(_value(cells, "headword"))
+        words = self.redirect_headwords if redirect else self.headwords
+        found: tuple[tuple[str, tuple[str, ...], bool], ...]
+        shared = (
+            (REPEATED_HEADWORD_REASON, ("headword",), headword in words),
+            (HEADWORD_WITH_HOMONYM_REASON, ("headword",), bool(homonym)),
+        )
+        if redirect:
+            found = (
+                *shared,
+                (
+                    TARGET_WITH_HOMONYM_REASON,
+                    (ENTRY_REFERENCES,),
+                    bool(cells.get("target_homonym")),
+                ),
+            )
+        else:
+            filled = tuple(
+                name for name in OPTIONAL_COLUMNS if cells.get(name)
+            )
+            years = all(cells.get(name) for name in YEAR_COLUMNS.values())
+            found = (
+                (OPTIONAL_FIELD_REASON, filled, bool(filled)),
+                *shared,
+                (MISSING_YEAR_REASON, (TAGS,), not years),
+            )
+        return next(
+            ((reason, columns) for reason, columns, hit in found if hit),
+            ("", ()),
+        )
+
+    def narrow(
+        self, tables: Mapping[str, Sequence[tuple[str, ...]]]
+    ) -> tuple[dict[str, list[tuple[str, ...]]], list[DeferredItem]]:
+        """Split the long rows of a record into kept and deferred."""
+        kept: dict[str, list[tuple[str, ...]]] = {}
+        deferred: list[DeferredItem] = []
+        for name, rows in tables.items():
+            for cells in rows:
+                if items := self._items(name, cells):
+                    deferred.extend(items)
+                else:
+                    kept.setdefault(name, []).append(cells)
+        return kept, deferred
+
+    def _items(self, table: str, cells: tuple[str, ...]) -> list[DeferredItem]:
+        """Return the deferred values of one row of a long table."""
+        if table == REFERENCES_TABLE:
+            level, target, homonym, sense = cells
+            reason = (
+                TARGET_WITH_HOMONYM_REASON
+                if homonym
+                else TARGET_WITH_SENSE_REASON
+                if sense
+                else ""
+            )
+            found = _Target(json.loads(target), homonym, sense)
+            return _reference_items(level, found, reason) if reason else []
+        if table == VARIANTS_TABLE and cells[0] in self.variants:
+            return [
+                DeferredItem(
+                    "",
+                    cells[0],
+                    REPEATED_VARIANT_REASON,
+                    "variants.variant",
+                )
+            ]
+        if table == EXAMPLES_TABLE:
+            number, text, url = cells
+            reason = (
+                REPEATED_TEXT_REASON
+                if text in self.texts
+                else REPEATED_URL_REASON
+                if url in self.urls
+                else ""
+                if url
+                else MISSING_URL_REASON
+            )
+            return _example_items(number, text, url, reason) if reason else []
+        return []
+
+
+def uw_listed(
+    rows: Iterable[
+        tuple[
+            bool,
+            Mapping[str, str],
+            Mapping[str, Sequence[tuple[str, ...]]],
+        ]
+    ],
+) -> UwListed:
+    """Find the repeats of ``(redirect, cells, long tables)`` rows."""
+    headwords: tuple[list[str], list[str]] = [], []
+    variants: list[str] = []
+    texts: list[str] = []
+    urls: list[str] = []
+    for redirect, cells, tables in rows:
+        headwords[redirect].append(split_homonym(_value(cells, "headword"))[0])
+        variants.extend(row[0] for row in tables.get(VARIANTS_TABLE, ()))
+        for _, text, url in tables.get(EXAMPLES_TABLE, ()):
+            texts.append(text)
+            urls.append(url)
+    return UwListed(
+        _repeated(headwords[False]),
+        _repeated(headwords[True]),
+        _repeated(variants),
+        _repeated(texts),
+        _repeated(urls),
+    )
+
+
 def uw_metadata(
     columns: Sequence[str], tables: Mapping[str, dict[str, Any]]
 ) -> dict[str, Any]:
@@ -870,18 +1037,20 @@ def _decoded(column: str, cell: str) -> str:
 
 
 def _read_long(
-    path: Path, columns: Sequence[str]
+    path: Path, columns: Sequence[str], dropped: Mapping[str, str]
 ) -> dict[int, list[dict[str, str]]]:
-    """Read a long table, grouped by its ``record_row``."""
+    """Read a long table, grouped by its ``record_row``.
+
+    ``dropped`` names the columns left out of the file, with their cell.
+    """
+    stored = [name for name in columns if name not in dropped]
     rows: dict[int, list[dict[str, str]]] = {}
-    for batch in read_tsv_batches_arrow(path, list(columns)):
+    for batch in read_tsv_batches_arrow(path, stored):
         for values in zip(
-            *(str_column(batch, name) for name in columns), strict=True
+            *(str_column(batch, name) for name in stored), strict=True
         ):
-            item = {
-                name: _decoded(name, value)
-                for name, value in zip(columns, values, strict=True)
-            }
+            cells = {**dropped, **dict(zip(stored, values, strict=True))}
+            item = {name: _decoded(name, cells[name]) for name in columns}
             rows.setdefault(int(item.pop("record_row")), []).append(item)
     return rows
 
@@ -900,6 +1069,7 @@ class UwMerger:
                     table_path, str(summary["path"]), str(entry["path"])
                 ),
                 UW_TABLE_COLUMNS[name],
+                entry.get(DROPPED_COLUMNS_KEY, {}),
             )
             for name, entry in (meta or {}).get("tables", {}).items()
         }

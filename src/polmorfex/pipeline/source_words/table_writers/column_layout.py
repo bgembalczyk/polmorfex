@@ -26,7 +26,10 @@ if TYPE_CHECKING:
     )
     from polmorfex.pipeline.inflected_cleanup import DerivedHeadRule
     from polmorfex.pipeline.kaikki_deferral import KaikkiListed
-    from polmorfex.pipeline.obserwatorium_uw_cleanup import UwIndex
+    from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+        UwIndex,
+        UwListed,
+    )
     from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 
 
@@ -48,6 +51,8 @@ class ColumnLayout:
     forms_source_rule: FormsSourceRule | None
     forms_sense_index_rule: FormsSenseIndexRule | None
     uw_index: UwIndex | None = None
+    # Set for UW once the repeats are counted.
+    uw_listed: UwListed | None = None
     # Set for the Kaikki sources once their repeats are counted.
     listed: KaikkiListed | None = None
 

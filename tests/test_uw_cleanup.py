@@ -11,7 +11,9 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.test_helpers import (
+    load_yaml_mapping,
     singleton_lists_write_manifest,
     write_raw_jsonl,
 )
@@ -101,6 +103,7 @@ def _texts(tables: dict[str, list[dict[str, str]]]) -> list[str]:
     return [json.loads(row["text"]) for row in tables["examples"]]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_references_become_one_target_a_row(tmp_path: Path) -> None:
     """Comma, phrase, homonym, sense and typo targets stay whole."""
     html = (
@@ -143,6 +146,7 @@ def test_references_become_one_target_a_row(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_pointer_and_prose_cells_move(tmp_path: Path) -> None:
     """``zob. X`` is a reference; a sentence is information."""
     sentence = "Znaleziono poświadczenia dwóch form tego wyrazu."
@@ -168,6 +172,7 @@ def test_pointer_and_prose_cells_move(tmp_path: Path) -> None:
     assert not kot.get("fields.Informacje pozajęzykowe.text")
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_variants_keep_known_phrases_whole(tmp_path: Path) -> None:
     """Known phrases and parentheses with commas are one variant."""
     text = "sorry, mamy taki klimat; sheee(...s)sh (np. a, b)"
@@ -188,6 +193,7 @@ def test_variants_keep_known_phrases_whole(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_redirects_are_never_split(tmp_path: Path) -> None:
     """A redirect has one target, with or without HTML."""
     name = "kozak w necie, pizda w świecie"
@@ -216,6 +222,7 @@ def test_redirects_are_never_split(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_examples_end_at_their_source(tmp_path: Path) -> None:
     """Sources cut examples, however they are spelled."""
     html = (
@@ -262,6 +269,7 @@ def test_examples_end_at_their_source(tmp_path: Path) -> None:
     ] == [("", '"Kot"'), ("1", '"kota"'), ("2", '"Kota"'), ("3", '"kotem"')]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
     """Plain sources cut examples; forms keep what closes them."""
     html = (
@@ -293,6 +301,7 @@ def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_broken_addresses_and_removed_comments(tmp_path: Path) -> None:
     """A broken address or a removed comment is deferred alone."""
     html = (
@@ -318,6 +327,7 @@ def test_broken_addresses_and_removed_comments(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_repeated_self_and_unknown_references(tmp_path: Path) -> None:
     """A target stays once; one leading nowhere is deferred."""
     senses = [
@@ -349,6 +359,7 @@ def test_repeated_self_and_unknown_references(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_whole_rows_are_deferred(tmp_path: Path) -> None:
     """Duplicates, no definition and no target take a row away."""
     senses = [
@@ -415,6 +426,7 @@ def test_bold_text_that_is_no_form(
 
 
 @pytest.mark.parametrize("name", ["patourbanistyka", "spornoseksualizm"])
+@pytest.mark.usefixtures("unlisted")
 def test_mislabeled_variants_are_examples(tmp_path: Path, name: str) -> None:
     """Two headwords keep their examples under ``Warianty``."""
     html = 'Jeden (<a href="u1">Źródło</a>)<br/>Dwa (<a href="u2">Źródło</a>)'
@@ -434,6 +446,7 @@ def test_changed_mislabeled_source_is_refused(tmp_path: Path) -> None:
         _export(tmp_path, [record])
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
     """Homonym numbers and years have columns; the notice goes."""
     notice = (
@@ -484,3 +497,166 @@ def test_a_remark_under_variants_is_refused(tmp_path: Path) -> None:
     record = _record(1, "kot", senses=senses)
     with pytest.raises(ValueError, match="No variant"):
         _export(tmp_path, [record])
+
+
+_YEARS = [{"label": "Zarejestrowane w 2021"}, {"label": "Opracowane w 2022"}]
+
+
+def _listed(
+    number: int,
+    headword: str,
+    fields: list[tuple[str, str, str]] | None = None,
+    senses: list[tuple[str, str, str]] | None = None,
+) -> dict[str, Any]:
+    """Return a record which no listed condition takes by itself."""
+    record = _record(number, headword, senses=senses)
+    del record["fields"]
+    if fields:
+        record["fields"] = [
+            {"label": label, "text": text, **({"html": html} if html else {})}
+            for label, text, html in fields
+        ]
+    record["tags"] += _YEARS
+    return record
+
+
+def _reasons(rows: list[dict[str, str]]) -> list[tuple[str, str, str]]:
+    return [
+        (
+            json.loads(row["headword"]),
+            row["defer_reason"],
+            row["defer_columns"],
+        )
+        for row in rows
+    ]
+
+
+def test_listed_records_and_redirects_are_deferred(tmp_path: Path) -> None:
+    """The first listed reason takes a whole row, redirects too."""
+    origin = "fields.Informacja o pochodzeniu jednostki.text"
+    word_field = "fields.Informacja słowotwórcza.text"
+    redirect = [("Odsyłacze", "zob. kot", "")]
+    records = [
+        _listed(1, "kot"),
+        _listed(
+            2,
+            "pochodny",
+            fields=[
+                ("Informacja słowotwórcza", "b", ""),
+                ("Informacja o pochodzeniu jednostki", "a", ""),
+            ],
+        ),
+        _listed(3, "dwa", senses=[("Definicja", "a", "")]),
+        _listed(4, "dwa", senses=[("Definicja", "b", "")]),
+        _listed(5, "as II"),
+        _listed(6, "rok") | {"tags": [{"label": "Rzeczownik"}]},
+        # Its twin has a field, so both headwords still repeat.
+        _listed(7, "para"),
+        _listed(8, "para", fields=[("Informacje dodatkowe", "x", "")]),
+        _listed(9, "pies", redirect, []),
+        # A headword of a record does not count for a redirect.
+        _listed(10, "kot", redirect, []),
+        _listed(11, "lis", redirect, []),
+        _listed(12, "lis", [("Odsyłacze", "zob. as II", "")], []),
+        _listed(13, "ryś I", redirect, []),
+        _listed(14, "łoś", [("Odsyłacze", "zob. as II", "")], []),
+    ]
+    tables = _export(tmp_path, records)
+    assert [r["headword"] for r in tables["records"]] == ['"kot"']
+    assert [r["headword"] for r in tables["redirects"]] == [
+        '"pies"',
+        '"kot"',
+    ]
+    assert _reasons(tables["deferred/records"]) == [
+        ("pochodny", "optional_field", f"{origin},{word_field}"),
+        ("dwa", "repeated_headword", "headword"),
+        ("dwa", "repeated_headword", "headword"),
+        ("as II", "headword_with_homonym", "headword"),
+        ("rok", "missing_year", "tags.label"),
+        ("para", "repeated_headword", "headword"),
+        ("para", "optional_field", "fields.Informacje dodatkowe.text"),
+        ("lis", "repeated_headword", "headword"),
+        ("lis", "repeated_headword", "headword"),
+        ("ryś I", "headword_with_homonym", "headword"),
+        ("łoś", "target_with_homonym", "fields.Odsyłacze.text"),
+    ]
+    assert "homonym" not in tables["records"][0]
+    assert origin not in tables["records"][0]
+    assert not {"homonym", "target_homonym"} & tables["redirects"][0].keys()
+
+
+def test_listed_elements_are_deferred_and_columns_restored(
+    tmp_path: Path,
+) -> None:
+    """Listed rows of the long tables move aside; the record stays."""
+    refs = "as II, pies w zn. 2, lis"
+    examples = (
+        'Ten sam (<a href="https://a.pl/1">Źródło</a>)<br/>'
+        'Ten sam (<a href="https://a.pl/2">Źródło</a>)<br/>'
+        'Drugi (<a href="https://a.pl/3">Źródło</a>)<br/>'
+        'Trzeci (<a href="https://a.pl/3">Źródło</a>)<br/>'
+        "Bez adresu (Źródło)<br/>"
+        'Czysty (<a href="https://a.pl/4">Źródło</a>)'
+    )
+    records = [
+        _listed(
+            1,
+            "kot",
+            senses=[
+                ("Definicja", "d", ""),
+                ("Odsyłacze", refs, ""),
+                ("Warianty", "kocur, mruczek", ""),
+                ("Przykłady użycia", "x", examples),
+            ],
+        ),
+        # Deferred whole, yet its variant still counts.
+        _listed(
+            2,
+            "koc II",
+            senses=[("Definicja", "d", ""), ("Warianty", "mruczek", "")],
+        ),
+        _listed(3, "as II"),
+        _listed(4, "pies"),
+        _listed(5, "lis"),
+    ]
+    tables = _export(tmp_path, records)
+    assert [r["target"] for r in tables["references"]] == ['"lis"']
+    assert [r["variant"] for r in tables["variants"]] == ['"kocur"']
+    assert _texts(tables) == ["Czysty"]
+    assert not {"target_homonym", "target_sense"} & (
+        tables["references"][0].keys()
+    )
+    assert [
+        (r["value"], r["defer_reason"], r["defer_columns"])
+        for r in tables["deferred/records_items"]
+    ] == [
+        ('"as II"', "target_with_homonym", "references.target"),
+        ('"pies"', "target_with_sense", "references.target"),
+        ("2", "target_with_sense", "references.target_sense"),
+        ('"mruczek"', "repeated_variant", "variants.variant"),
+        ('"Ten sam"', "repeated_text", "examples.text"),
+        ('"https://a.pl/1"', "repeated_text", "examples.source_url"),
+        ('"Ten sam"', "repeated_text", "examples.text"),
+        ('"https://a.pl/2"', "repeated_text", "examples.source_url"),
+        ('"Drugi"', "repeated_source_url", "examples.text"),
+        ('"https://a.pl/3"', "repeated_source_url", "examples.source_url"),
+        ('"Trzeci"', "repeated_source_url", "examples.text"),
+        ('"https://a.pl/3"', "repeated_source_url", "examples.source_url"),
+        ('"Bez adresu"', "missing_source_url", "examples.text"),
+    ]
+    out = tmp_path / "00b"
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
+    source = RawSource(
+        out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
+    )
+    cells = next(iter(source.records("records"))).cells
+    (sense,) = json.loads(cells["senses"])
+    fields = {f["label"]: f["text"] for f in sense["fields"]}
+    assert fields["Odsyłacze"] == [
+        {
+            "level": "sense",
+            "target": "lis",
+            "target_homonym": "",
+            "target_sense": "",
+        }
+    ]

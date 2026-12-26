@@ -10,6 +10,10 @@ from polmorfex.pipeline.kaikki_deferral import (
 )
 from polmorfex.pipeline.kaikki_en_cleanup import KAIKKI_EN_SOURCE
 from polmorfex.pipeline.nkjp_cleanup import NKJP_SOURCE
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    OPTIONAL_COLUMNS,
+    UW_SOURCE,
+)
 from polmorfex.pipeline.singleton_lists import DEFERRED_DIRNAME
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 
@@ -58,6 +62,11 @@ DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
     NKJP_SOURCE: {
         "records": {"sentence_start": "", "lemmas": "", "nps": ""},
     },
+    UW_SOURCE: {
+        "records": dict.fromkeys((*OPTIONAL_COLUMNS, "homonym"), ""),
+        "redirects": {"homonym": "", "target_homonym": ""},
+        "references": {"target_homonym": "", "target_sense": ""},
+    },
 }
 
 
@@ -82,8 +91,12 @@ class TableFiles:
 
     def dropped(self, target: Path) -> dict[str, str]:
         """Return the columns left out of the table at ``target``."""
-        if DEFERRED_DIRNAME in target.relative_to(self.root).parts or (
+        uncounted = (
             self.layout.listed is None and self.source in KAIKKI_LISTED_SOURCES
+        ) or (self.layout.uw_listed is None and self.source == UW_SOURCE)
+        if (
+            uncounted
+            or DEFERRED_DIRNAME in target.relative_to(self.root).parts
         ):
             return {}
         return DROPPED_COLUMNS.get(self.source, {}).get(target.stem, {})

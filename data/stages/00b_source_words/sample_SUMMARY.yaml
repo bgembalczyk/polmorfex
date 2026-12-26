@@ -6,7 +6,7 @@ stats:
     kaikki_plwiktionary: 30500
     morphynet: 58711
     nkjp1m: 418427
-    obserwatorium_uw: 1885
+    obserwatorium_uw: 1054
     plwordnet: 427977
     polimorf: 6472014
     polish_wfn: 262887
@@ -14,15 +14,15 @@ stats:
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 13975659
+  total_records: 13974828
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 151603
     kaikki_plwiktionary: 96315
     nkjp1m: 797448
-    obserwatorium_uw: 1005
+    obserwatorium_uw: 1836
     unisegments_metamorphosis: 2
-  total_deferred: 1296014
+  total_deferred: 1296845
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -971,15 +971,9 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 307
+    bytes: 88
     columns:
-    - fields.Informacje dodatkowe.text
-    - fields.Informacja o pochodzeniu jednostki.text
-    - fields.Informacje pozajęzykowe.text
-    - fields.Informacja o rodzimości/obcości jednostki.text
-    - fields.Informacja słowotwórcza.text
     - headword
-    - homonym
     - senses.fields.Definicja.text
     - tags.label
     - registered_year
@@ -989,25 +983,21 @@ tables:
     path: obserwatorium_uw/sample_redirects.tsv
     storage: git
     rows: 0
-    bytes: 58
+    bytes: 35
     columns:
     - headword
-    - homonym
     - target
-    - target_homonym
     - tags.label
     - sources
   obserwatorium_uw/sample_references.tsv:
     path: obserwatorium_uw/sample_references.tsv
     storage: git
     rows: 0
-    bytes: 60
+    bytes: 32
     columns:
     - record_row
     - level
     - target
-    - target_homonym
-    - target_sense
     - sources
   obserwatorium_uw/sample_tags_labels.tsv:
     path: obserwatorium_uw/sample_tags_labels.tsv

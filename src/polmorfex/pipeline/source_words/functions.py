@@ -1,5 +1,6 @@
 """Functions of the ``source_words`` stage."""
 
+from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.ccpl_cleanup import (
@@ -10,6 +11,8 @@ from polmorfex.pipeline.kaikki_deferral import (
     KAIKKI_LISTED_SOURCES,
     KaikkiListed,
 )
+from polmorfex.pipeline.kaikki_en_cleanup import RECORDS_PART
+from polmorfex.pipeline.obserwatorium_uw_cleanup import uw_listed
 from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
@@ -146,3 +149,21 @@ def count_listed(
     if listed.source in KAIKKI_LISTED_SOURCES:
         counted = listed.count((item.row for item in rows), checks)
         checks.layout.listed = counted
+
+
+def count_uw(checks: RowChecks, rows: Iterator[SourceRow]) -> None:
+    """Count the repeats of the UW tables before writing them."""
+    if checks.layout.uw_index is None:
+        return
+    unlisted = replace(checks, mapped_values={})
+    kept = []
+    # Identical rows are written once, so they are counted once.
+    for row in {tuple(item.row.items()): item.row for item in rows}.values():
+        processed, _, hits = unlisted.prepare_row(row)
+        if not hits:
+            _, _, hits = unlisted.check_post_prepare_deferral(
+                RECORDS_PART, processed
+            )
+        if not hits:
+            kept.append(unlisted.uw_cleaned(processed))
+    checks.layout.uw_listed = uw_listed(kept)

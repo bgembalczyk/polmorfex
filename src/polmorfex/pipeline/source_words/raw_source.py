@@ -79,6 +79,7 @@ from polmorfex.pipeline.source_words.exported_source import ExportedSource
 from polmorfex.pipeline.source_words.functions import (
     attach_plwn_links,
     count_listed,
+    count_uw,
     input_columns,
     make_plwn_writer,
     row_folder,
@@ -376,7 +377,9 @@ class RawSource:
             form_deferral=form_deferral,
             form_header_rule=form_header_rule,
             text_cleanup=TEXT_CLEANUP_SPECS.get(source),
+            json_columns=frozenset(json_list),
         )
+        count_uw(checks, self.table_rows(table, files, reshaped))
         count_listed(
             KaikkiListed(source, split_ids, dedup_groups, compact_index),
             checks,
