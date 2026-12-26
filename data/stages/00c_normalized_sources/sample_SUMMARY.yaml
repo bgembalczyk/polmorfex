@@ -3,10 +3,11 @@ stats:
   per_source:
     ccpl: 542336
     kaikki_enwiktionary: 48573
+    kaikki_plwiktionary: 13774
     morphynet: 58711
     polish_wfn: 262887
     unisegments_metamorphosis: 125
-  total_records: 912632
+  total_records: 926406
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -116,6 +117,94 @@ tables:
     columns:
     - record_row
     - head_templates.name
+    - sources
+  kaikki_plwiktionary/sample_etymology_links.tsv:
+    path: kaikki_plwiktionary/sample_etymology_links.tsv
+    storage: git
+    rows: 100
+    bytes: 3499
+    columns:
+    - record_row
+    - display
+    - sources
+  kaikki_plwiktionary/sample_forms_endings.tsv:
+    path: kaikki_plwiktionary/sample_forms_endings.tsv
+    storage: git
+    rows: 741
+    bytes: 151431
+    columns:
+    - pattern_id
+    - cut
+    - endings
+    - sources
+  kaikki_plwiktionary/sample_forms_tags_schemas.tsv:
+    path: kaikki_plwiktionary/sample_forms_tags_schemas.tsv
+    storage: git
+    rows: 173
+    bytes: 74346
+    columns:
+    - schema_id
+    - forms.tags
+    - sources
+  kaikki_plwiktionary/sample_pos_titles.tsv:
+    path: kaikki_plwiktionary/sample_pos_titles.tsv
+    storage: git
+    rows: 13
+    bytes: 534
+    columns:
+    - pos_title_id
+    - pos_title
+    - sources
+  kaikki_plwiktionary/sample_records.tsv:
+    path: kaikki_plwiktionary/sample_records.tsv
+    storage: git
+    rows: 100
+    bytes: 10628
+    columns:
+    - forms.form
+    - forms.tags
+    - pos_title
+    - senses.glosses
+    - senses.id.hash
+    - tags
+    - word
+    - sources
+  kaikki_plwiktionary/sample_related.tsv:
+    path: kaikki_plwiktionary/sample_related.tsv
+    storage: git
+    rows: 100
+    bytes: 3997
+    columns:
+    - record_row
+    - word
+    - tags_id
+    - sources
+  kaikki_plwiktionary/sample_related_phrases.tsv:
+    path: kaikki_plwiktionary/sample_related_phrases.tsv
+    storage: git
+    rows: 100
+    bytes: 4787
+    columns:
+    - record_row
+    - word
+    - sources
+  kaikki_plwiktionary/sample_related_tags_schemas.tsv:
+    path: kaikki_plwiktionary/sample_related_tags_schemas.tsv
+    storage: git
+    rows: 88
+    bytes: 3971
+    columns:
+    - schema_id
+    - tags
+    - sources
+  kaikki_plwiktionary/sample_tags_schemas.tsv:
+    path: kaikki_plwiktionary/sample_tags_schemas.tsv
+    storage: git
+    rows: 34
+    bytes: 1650
+    columns:
+    - schema_id
+    - tags
     - sources
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv

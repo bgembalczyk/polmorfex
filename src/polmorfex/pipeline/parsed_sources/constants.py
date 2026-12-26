@@ -30,6 +30,19 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
             "records_head_name_exceptions.tsv",
         }
     ),
+    "kaikki_plwiktionary": frozenset(
+        {
+            "etymology_links.tsv",
+            "forms_endings.tsv",
+            "forms_tags_schemas.tsv",
+            "pos_titles.tsv",
+            "records.tsv",
+            "related.tsv",
+            "related_phrases.tsv",
+            "related_tags_schemas.tsv",
+            "tags_schemas.tsv",
+        }
+    ),
 }
 
 __all__ = ["COLUMNS", "COPIED_SOURCES", "COPIED_SOURCE_TABLES"]
