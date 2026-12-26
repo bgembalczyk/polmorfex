@@ -68,7 +68,6 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
     clear_placeholders,
 )
-from polmorfex.pipeline.unisegments_cleanup import UniSegmentsCompaction
 
 if TYPE_CHECKING:
     import re
@@ -172,10 +171,8 @@ class RowChecks:
             return kaikki_en_deferral_hit(processed, nodes)
         if self.files.source == NKJP_SOURCE and "lemmas" in processed:
             return token_deferral(processed)
-        if self.layout.compacts():
-            return UniSegmentsCompaction.deferral(
-                processed, self.layout.active_columns
-            )
+        if (compaction := self.layout.compaction()) is not None:
+            return compaction.deferral(processed, self.layout.active_columns)
         return "", ()
 
     def _is_redirect(self, processed: dict[str, str]) -> bool:

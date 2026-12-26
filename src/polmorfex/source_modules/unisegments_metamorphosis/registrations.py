@@ -12,11 +12,15 @@ from polmorfex.pipeline.listed_deferral import (
 )
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
+from polmorfex.pipeline.row_compaction import ROW_COMPACTIONS
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     SINGLETON_LISTS,
 )
-from polmorfex.pipeline.unisegments_cleanup import UD_FEATURES
+from polmorfex.pipeline.unisegments_cleanup import (
+    UD_FEATURES,
+    UniSegmentsCompaction,
+)
 from polmorfex.source_modules.unisegments_metamorphosis.broken_items import (
     BROKEN_ITEMS,
 )
@@ -81,3 +85,5 @@ LISTED_CONDITIONS.register(
         Condition("form_with_other_feats", "other_feats"),
     ),
 )
+
+ROW_COMPACTIONS.register("unisegments_metamorphosis", UniSegmentsCompaction())

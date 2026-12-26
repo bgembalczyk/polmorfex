@@ -57,6 +57,7 @@ from polmorfex.pipeline.nkjp_cleanup import (
 from polmorfex.pipeline.related_cleanup import (
     RELATED_SOURCE_COLUMNS,
 )
+from polmorfex.pipeline.row_compaction import COMPACT_FEATURES_KEY
 from polmorfex.pipeline.sample_words import (
     in_sample,
     row_words,
@@ -114,11 +115,6 @@ from polmorfex.pipeline.source_words.table_writers.related_sidecars import (
 )
 from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
     UwSidecars,
-)
-from polmorfex.pipeline.unisegments_cleanup import (
-    COMPACT_COLUMNS,
-    COMPACT_FEATURES_KEY,
-    UniSegmentsCompaction,
 )
 
 if TYPE_CHECKING:
@@ -292,8 +288,8 @@ class TableWriters:
         """Return the header of an active table with ``part_cols``."""
         if self.encoder is not None:
             return list(self.encoder.columns)
-        if self.layout.compacts():
-            return list(COMPACT_COLUMNS)
+        if (compaction := self.layout.compaction()) is not None:
+            return list(compaction.columns)
         return self.shared.stored_names(part_cols)
 
     def _open_active(self, stack: ExitStack, part: str, target: Path) -> None:
@@ -397,8 +393,8 @@ class TableWriters:
                 stack, (active_part, active_target), part_cols, processed
             )
         )
-        if self.layout.compacts():
-            values = tuple(UniSegmentsCompaction.compact(processed).values())
+        if (compaction := self.layout.compaction()) is not None:
+            values = tuple(compaction.compact(processed).values())
         writer.write_public(
             values,
             self.files.public_row(writer, values),
@@ -902,9 +898,9 @@ class TableWriters:
         self.shared.apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
-        if self.layout.compacts():
+        if (compaction := self.layout.compaction()) is not None:
             summary[COMPACT_FEATURES_KEY] = {"restored_columns": part_cols}
-            summary["columns"] = list(COMPACT_COLUMNS)
+            summary["columns"] = list(compaction.columns)
             summary["json_columns"] = []
         return self._finish_active_summary(summary, part, part_cols_set)
 
