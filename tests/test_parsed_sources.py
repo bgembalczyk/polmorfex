@@ -180,7 +180,13 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
     )
     assert (
         frozenset(
-            {"ccpl", "morphynet", "polish_wfn", "unisegments_metamorphosis"}
+            {
+                "ccpl",
+                "morphynet",
+                "nkjp1m",
+                "polish_wfn",
+                "unisegments_metamorphosis",
+            }
         )
         == COPIED_SOURCES
     )

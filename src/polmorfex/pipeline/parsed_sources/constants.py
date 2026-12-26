@@ -9,6 +9,7 @@ COPIED_SOURCES: frozenset[str] = frozenset(
     {
         "ccpl",
         "morphynet",
+        "nkjp1m",
         "polish_wfn",
         "unisegments_metamorphosis",
     }

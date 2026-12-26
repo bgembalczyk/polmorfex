@@ -5,9 +5,10 @@ stats:
     kaikki_enwiktionary: 48573
     kaikki_plwiktionary: 13774
     morphynet: 58711
+    nkjp1m: 418427
     polish_wfn: 262887
     unisegments_metamorphosis: 125
-  total_records: 926406
+  total_records: 1344833
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -219,6 +220,24 @@ tables:
     - morpheme
     - affix_type
     - dataset
+  nkjp1m/sample_records.tsv:
+    path: nkjp1m/sample_records.tsv
+    storage: git
+    rows: 100
+    bytes: 1705
+    columns:
+    - tags
+    - tokens
+    - sources
+  nkjp1m/sample_tags_schemas.tsv:
+    path: nkjp1m/sample_tags_schemas.tsv
+    storage: git
+    rows: 233
+    bytes: 6481
+    columns:
+    - tag_id
+    - tags
+    - sources
   polish_wfn/sample_records.tsv:
     path: polish_wfn/sample_records.tsv
     storage: git
