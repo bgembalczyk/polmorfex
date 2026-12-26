@@ -966,6 +966,22 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   z dodatkowymi danymi użyć nazwanych typów lub klas. Zaktualizować
   wywołania, zachowując kolejność kontroli, powody i kolumny odłożenia.
   Uzgodnić zmiany metod Obserwatorium UW z SRC-10.
+- [ ] Usunąć z `ColumnLayout` (`table_writers/column_layout.py`)
+  parametry i metody specyficzne dla konkretnych źródeł
+  (`clean_etymology`, `clean_pl_etymology`, `clean_related`,
+  `derived_head_rules`, `uw_index`, `uw_listed`, `listed`,
+  `is_paradigm`, `is_records`, `strips_head_tags`,
+  `derives_inflection`, `derives_head_name`, `moves_etymology`,
+  `relocated`, `derived_elsewhere` oraz wywołanie `uw_columns`).
+  Przenieść je do podklas dziedziczących po `ColumnLayout` dla
+  odpowiednich źródeł (wybieranych przez rejestr), pozostawiając
+  w bazowym `ColumnLayout` wyłącznie ogólny układ kolumn i podziały.
+  Zaktualizować `RawSource.export_table` i wywołania oraz uzgodnić
+  podział z SRC-07, SRC-08 i SRC-10.
+- [ ] Uprościć typ zwracany przez `ColumnLayout.dict_specs_for`
+  w `table_writers/column_layout.py` albo zastąpić go dedykowaną klasą.
+  Zaktualizować wywołania w `table_writers.py` i `dictionaries.py`,
+  zachowując dobór specyfikacji słowników dla części i podtabel.
 - Weryfikacja obejmuje zgodność bajtową TSV, próbek oraz `SUMMARY.yaml`,
   w tym kolejność kluczy, i standardowe bramki projektu.
 
@@ -1348,6 +1364,8 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
 - [ ] SRC-07h: kontrole i czyszczenie etymologii.
 - [ ] SRC-07i: etymologia, odczyt.
 - [ ] SRC-07j: paradygmaty, zapis i układ kolumn.
+  Wydzielić pola i metody Kaikki EN z `ColumnLayout` do podklasy
+  dziedziczącej po `ColumnLayout` (zgodnie z REF-408).
 - [ ] SRC-07k: paradygmaty, kontrole wiersza.
 - [ ] SRC-07l: paradygmaty, odczyt.
 - [ ] SRC-07m: `git mv` `form_headers`, `inflected_cleanup`
@@ -1373,7 +1391,9 @@ SRC-07m, krok e na końcu.
   Po wydzieleniu wspólnego zapisu odroczeń w SRC-07a sprawdzić
   pozostałe użycia `PlCleanup`. Gdy zostanie wyłącznie logika Kaikki PL,
   przenieść klasę do `source_modules/kaikki_plwiktionary/` i podłączyć
-  ją przez haki źródła.
+  ją przez haki źródła. Wydzielić pola i obsługę Kaikki PL
+  (`clean_pl_etymology`, `clean_related`, `listed`) z bazowego
+  `ColumnLayout` do podklasy (zgodnie z REF-408).
 - [ ] SRC-08b: czyszczenie PL, odczyt.
 - [ ] SRC-08c: hasła powiązane (`related_cleanup`), zapis i odczyt.
   Uprościć typ wyniku `RelatedMerger._related_items` z
@@ -1455,6 +1475,9 @@ SRC-07m, krok e na końcu.
      w pakiecie źródła, wybieraną przez rejestr, albo istniejące haki
      źródłowe. Zachować działanie zliczania powtórzeń w `count_uw`
      i powiązać typy wyników metod z REF-408.
+     Wydzielić pola `uw_index`, `uw_listed` oraz wywołanie `uw_columns`
+     z bazowego `ColumnLayout` do podklasy `ColumnLayout` w pakiecie
+     źródła (zgodnie z REF-408).
   3. Przenieść pakiet czyszczenia i `uw_sidecars.py`. Uruchamiać
      `UwSidecars` przez haki źródła i zachować format tabel bocznych
      oraz wpisów w `SUMMARY.yaml`.
