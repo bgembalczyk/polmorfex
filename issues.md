@@ -2297,9 +2297,9 @@ Przydział testów:
 Zaktualizowane 2026-12-25 do obecnego kodu (część o czytniku testowym
 odpadła razem z jego klasą bazową). Polecenie użytkownika 2026-12-24.
 
-- [ ] Utworzyć pakiet `tests/helpers/` z `__init__.py`, który tylko
+- [x] Utworzyć pakiet `tests/helpers/` z `__init__.py`, który tylko
   importuje i eksportuje.
-- [ ] Przenieść strategię `json_values` z `tests/test_properties.py` do
+- [x] Przenieść strategię `json_values` z `tests/test_properties.py` do
   `tests/helpers/strategies.py`, a używaną przez nią stałą `TEXT` do
   `tests/helpers/constants.py`; test importuje obie z `tests.helpers`.
 - `polmorfex.readers.base.json_values` to inna funkcja (czyta plik) —
