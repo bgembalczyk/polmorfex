@@ -166,12 +166,11 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 10628
+    bytes: 5534
     columns:
     - forms.form
     - forms.tags
     - pos_title
-    - senses.glosses
     - senses.id.hash
     - tags
     - word

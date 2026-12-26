@@ -446,6 +446,92 @@ def test_parse_copies_selected_child_under_skipped_parent(
     assert "pos_exceptions_file" in synsets["plwordnet_synsets"]
 
 
+def test_parse_drops_configured_columns_when_copying(tmp_path: Path) -> None:
+    """Drop configured columns from copied TSV tables and samples."""
+    native = tmp_path / "words"
+    src = native / "kaikki_plwiktionary"
+    src.mkdir(parents=True)
+    (src / "records.tsv").write_text(
+        'forms.form\tsenses.glosses\tword\n1\t"definicja"\t"kot"\n',
+        encoding="utf-8",
+    )
+    (src / "sample_records.tsv").write_text(
+        'forms.form\tsenses.glosses\tword\tsources\n1\t"definicja"\t"kot"\t'
+        "kaikki_plwiktionary\n",
+        encoding="utf-8",
+    )
+    (native / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "kaikki_plwiktionary": {
+                        "pl.jsonl.gz": {
+                            "records": {
+                                "path": "kaikki_plwiktionary/records.tsv",
+                                "rows": 1,
+                                "bytes": 46,
+                                "columns": [
+                                    "forms.form",
+                                    "senses.glosses",
+                                    "word",
+                                ],
+                                "json_columns": ["senses.glosses", "word"],
+                                "sample_file": {
+                                    "path": (
+                                        "kaikki_plwiktionary/"
+                                        "sample_records.tsv"
+                                    ),
+                                    "rows": 1,
+                                    "bytes": 74,
+                                    "columns": [
+                                        "forms.form",
+                                        "senses.glosses",
+                                        "word",
+                                        "sources",
+                                    ],
+                                },
+                            }
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
+    )
+    assert (output / "kaikki_plwiktionary" / "records.tsv").read_text(
+        encoding="utf-8"
+    ) == 'forms.form\tword\n1\t"kot"\n'
+    assert (output / "kaikki_plwiktionary" / "sample_records.tsv").read_text(
+        encoding="utf-8"
+    ) == 'forms.form\tword\tsources\n1\t"kot"\tkaikki_plwiktionary\n'
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
+    rec = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert rec["columns"] == ["forms.form", "word"]
+    assert rec["json_columns"] == ["word"]
+    assert rec["sample_file"]["columns"] == ["forms.form", "word", "sources"]
+    assert (
+        rec["bytes"]
+        == (output / "kaikki_plwiktionary" / "records.tsv").stat().st_size
+    )
+    assert (
+        rec["sample_file"]["bytes"]
+        == (output / "kaikki_plwiktionary" / "sample_records.tsv")
+        .stat()
+        .st_size
+    )
+
+
 def test_every_extractor_has_a_native_normalization_adapter() -> None:
     """No registered source can accidentally bypass Stage 00b."""
     assert ADAPTERS.keys() == SOURCE_READERS.keys()

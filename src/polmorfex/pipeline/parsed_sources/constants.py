@@ -65,4 +65,14 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
     ),
 }
 
-__all__ = ["COLUMNS", "COPIED_SOURCES", "COPIED_SOURCE_TABLES"]
+# Columns excluded when copying selected Stage 00b TSV tables to 00c.
+DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
+    ("kaikki_plwiktionary", "records.tsv"): frozenset({"senses.glosses"}),
+}
+
+__all__ = [
+    "COLUMNS",
+    "COPIED_SOURCES",
+    "COPIED_SOURCE_TABLES",
+    "DROPPED_TABLE_COLUMNS",
+]
