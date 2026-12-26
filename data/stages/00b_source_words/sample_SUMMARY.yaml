@@ -2,7 +2,7 @@ stage: 00b_source_words
 stats:
   per_source:
     ccpl: 542336
-    kaikki_enwiktionary: 48694
+    kaikki_enwiktionary: 48573
     kaikki_plwiktionary: 30500
     morphynet: 58711
     nkjp1m: 1215875
@@ -14,14 +14,14 @@ stats:
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 14773228
+  total_records: 14773107
   deferred_per_source:
     ccpl: 249641
-    kaikki_enwiktionary: 151482
+    kaikki_enwiktionary: 151603
     kaikki_plwiktionary: 96315
     obserwatorium_uw: 1005
     unisegments_metamorphosis: 2
-  total_deferred: 498445
+  total_deferred: 498566
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -51,6 +51,18 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv:
+    path: deferred/kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv
+    storage: git
+    rows: 19
+    bytes: 1816
+    columns:
+    - record_row
+    - form
+    - tags
+    - defer_reason
+    - defer_columns
+    - sources
   deferred/kaikki_enwiktionary/sample_declinable_forms_forms.tsv:
     path: deferred/kaikki_enwiktionary/sample_declinable_forms_forms.tsv
     storage: git
@@ -73,8 +85,8 @@ tables:
   deferred/kaikki_enwiktionary/sample_etymology_links.tsv:
     path: deferred/kaikki_enwiktionary/sample_etymology_links.tsv
     storage: git
-    rows: 354
-    bytes: 37902
+    rows: 444
+    bytes: 44208
     columns:
     - record_row
     - link_index
@@ -106,8 +118,8 @@ tables:
   deferred/kaikki_enwiktionary/sample_etymology_templates.tsv:
     path: deferred/kaikki_enwiktionary/sample_etymology_templates.tsv
     storage: git
-    rows: 75
-    bytes: 6727
+    rows: 86
+    bytes: 7527
     columns:
     - record_row
     - template_index
@@ -630,12 +642,11 @@ tables:
   kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv
     storage: git
-    rows: 37
-    bytes: 2128
+    rows: 18
+    bytes: 702
     columns:
     - record_row
     - form
-    - tags
     - sources
   kaikki_enwiktionary/sample_declinable_forms_categories.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms_categories.tsv
@@ -667,8 +678,8 @@ tables:
   kaikki_enwiktionary/sample_etymology_links.tsv:
     path: kaikki_enwiktionary/sample_etymology_links.tsv
     storage: git
-    rows: 308
-    bytes: 14408
+    rows: 174
+    bytes: 8382
     columns:
     - record_row
     - link_index
@@ -678,8 +689,8 @@ tables:
   kaikki_enwiktionary/sample_etymology_nodes.tsv:
     path: kaikki_enwiktionary/sample_etymology_nodes.tsv
     storage: git
-    rows: 163
-    bytes: 7815
+    rows: 156
+    bytes: 7483
     columns:
     - record_row
     - relation
@@ -689,8 +700,8 @@ tables:
   kaikki_enwiktionary/sample_etymology_templates.tsv:
     path: kaikki_enwiktionary/sample_etymology_templates.tsv
     storage: git
-    rows: 51
-    bytes: 2112
+    rows: 29
+    bytes: 1194
     columns:
     - record_row
     - template_index
@@ -748,8 +759,8 @@ tables:
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
-    rows: 657
-    bytes: 38443
+    rows: 536
+    bytes: 31356
     columns:
     - head_templates.args.1
     - pos
@@ -760,8 +771,8 @@ tables:
   kaikki_enwiktionary/sample_records_categories.tsv:
     path: kaikki_enwiktionary/sample_records_categories.tsv
     storage: git
-    rows: 509
-    bytes: 23137
+    rows: 414
+    bytes: 18878
     columns:
     - record_row
     - category
@@ -769,8 +780,8 @@ tables:
   kaikki_enwiktionary/sample_records_head_name_exceptions.tsv:
     path: kaikki_enwiktionary/sample_records_head_name_exceptions.tsv
     storage: git
-    rows: 17
-    bytes: 620
+    rows: 14
+    bytes: 518
     columns:
     - record_row
     - head_templates.name
@@ -778,8 +789,8 @@ tables:
   kaikki_enwiktionary/sample_records_tags_schemas.tsv:
     path: kaikki_enwiktionary/sample_records_tags_schemas.tsv
     storage: git
-    rows: 72
-    bytes: 3486
+    rows: 68
+    bytes: 3300
     columns:
     - schema_id
     - senses.tags

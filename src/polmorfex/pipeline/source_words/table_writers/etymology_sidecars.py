@@ -12,7 +12,6 @@ from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINKS_KEY,
     ETYMOLOGY_NODE_COLUMNS,
     ETYMOLOGY_NODE_DEFAULTS,
-    GLOSSARY_LINKS,
     LINK_WITHOUT_LANGUAGE_REASON,
     EtymologyLinkRow,
     EtymologyNode,
@@ -22,11 +21,12 @@ from polmorfex.pipeline.etymology_cleanup import (
 from polmorfex.pipeline.kaikki_deferral import (
     LINK_WITH_SENSE_REASON,
     LINK_WITH_TARGET_PAGE_REASON,
+    MULTIPLE_LINKS_REASON,
     NODE_TABLE,
     DeferredCells,
+    link_deferrals,
     node_reason,
 )
-from polmorfex.pipeline.kaikki_en_cleanup import KAIKKI_EN_SOURCE, link_reasons
 from polmorfex.pipeline.singleton_lists import (
     DEFER_METADATA_COLUMNS,
     DEFERRED_DIRNAME,
@@ -119,29 +119,15 @@ class EtymologySidecars:
         self, row: dict[str, str], links: tuple[EtymologyLinkRow, ...]
     ) -> tuple[list[EtymologyLinkRow], list[tuple[EtymologyLinkRow, str]]]:
         """Split ``links`` into kept ones and deferred ones."""
-        named = [link for link in links if not link.without_language]
-        reasons = (
-            link_reasons(
-                row,
-                [link.display for link in named],
-                GLOSSARY_LINKS.get(self.files.source, frozenset()),
-            )
-            if self.files.source == KAIKKI_EN_SOURCE
-            else [""] * len(named)
+        listed = self.layout.listed
+        reasons = link_deferrals(
+            row, links, self.files.source, listed=listed is not None
         )
-        found = dict(
-            zip((link.link_index for link in named), reasons, strict=True)
-        )
+        if listed is not None:
+            reasons = listed.narrow_links(links, reasons)
         kept: list[EtymologyLinkRow] = []
         deferred: list[tuple[EtymologyLinkRow, str]] = []
-        for link in links:
-            reason = found.get(link.link_index, LINK_WITHOUT_LANGUAGE_REASON)
-            if not reason and self.layout.listed is not None:
-                _, _, _, page, _, sense = link.to_cells(0)
-                if page:
-                    reason = LINK_WITH_TARGET_PAGE_REASON
-                elif sense:
-                    reason = LINK_WITH_SENSE_REASON
+        for link, reason in zip(links, reasons, strict=True):
             if reason:
                 deferred.append((link, reason))
             else:
@@ -213,6 +199,7 @@ class EtymologySidecars:
             LINK_WITHOUT_LANGUAGE_REASON: "anchor",
             LINK_WITH_TARGET_PAGE_REASON: "target_page",
             LINK_WITH_SENSE_REASON: "anchor",
+            MULTIPLE_LINKS_REASON: "record_row",
         }
         for link, reason in links:
             values = (

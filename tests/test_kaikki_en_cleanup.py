@@ -629,7 +629,8 @@ def test_link_anchor_which_cannot_be_split() -> None:
 )
 def test_alternative_reason(tags: list[str], reason: str) -> None:
     """Only one plain alternative of a form stays."""
-    assert alternative_reason([('"x"', cell) for cell in tags])[0] == reason
+    cells = [('"x"', cell) for cell in tags]
+    assert alternative_reason(cells, "inflected_row")[0] == reason
 
 
 @pytest.mark.parametrize(
@@ -770,6 +771,12 @@ def test_listed_records_are_deferred(tmp_path: Path) -> None:
         _form_record("kosa", "Hash0013", "kos"),
         _form_record("kosu", "Hash0013", "kos"),
         *adjectives,
+        _listed("rak", "Hash0014"),
+        _listed("lin", "Hash0014"),
+        # The hash repeats only in a deferred record: these stay.
+        _listed("sum", "Hash0003"),
+        _listed("wrona", "Hash0004"),
+        _listed("lis", "Hash0005"),
     ]
     out, _ = _export_listed(tmp_path, records)
     active = out / _SOURCE
@@ -785,9 +792,11 @@ def test_listed_records_are_deferred(tmp_path: Path) -> None:
         ("kosu", "repeated_sense_hash"),
         ("bity", "repeated_sense_hash"),
         ("myty", "repeated_sense_hash"),
+        ("rak", "repeated_sense_hash"),
+        ("lin", "repeated_sense_hash"),
     ]
     for name, words in (
-        ("records", ["las", "kot"]),
+        ("records", ["las", "kot", "sum", "wrona", "lis"]),
         ("inflected_forms", ["kot"]),
         ("declinable_forms", ["szyty"]),
     ):
@@ -806,6 +815,17 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         ),
         _form_record("kosa", "Hash0003", "kos", ["alternative", "rare"]),
     ]
+    for word, sense, extra in (
+        ("bity", "Hash0011", [["alternative"]]),
+        ("myty", "Hash0012", [["alternative"], ["alternative"]]),
+        ("szyty", "Hash0013", [["alternative", "rare"]]),
+    ):
+        record = _adjective_record(word, sense)
+        record["forms"] += [
+            {"form": f"{word}{index}", "tags": tags}
+            for index, tags in enumerate(extra)
+        ]
+        variants.append(record)
     tree = {"name": "ety", "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*a"}}
     lemmas = [
         _listed(
@@ -863,6 +883,25 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         )
         for word, sense in (("jak", "Hash0007"), ("tur", "Hash0008"))
     ]
+    lemmas += [
+        _listed(
+            word,
+            sense,
+            etymology_templates=[
+                {"name": name, "args": {"1": "pl", "2": "x"}} for name in names
+            ],
+            etymology_links=[[d, f"{d}#English"] for d in displays],
+            etymology_text=f"From English {', '.join(displays)}.",
+        )
+        for word, sense, names, displays in (
+            ("sęp", "Hash0009", ("dbt", "bor"), ("aa", "bb")),
+            # ``aa`` repeats a link which is deferred itself.
+            ("żuk", "Hash0010", (), ("aa",)),
+            ("ryś", "Hash0014", (), ("cc",)),
+            ("łoś", "Hash0015", (), ("cc",)),
+            ("kret", "Hash0016", (), ("dd",)),
+        )
+    ]
     out, tables = _export_listed(tmp_path, [*variants, *lemmas])
     deferred = out / "deferred" / _SOURCE
     assert [
@@ -874,11 +913,28 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         ("3", "alternative_with_other_tags"),
     ]
     assert [
+        (row["record_row"], row["defer_reason"], row["defer_columns"])
+        for row in _rows(deferred / "declinable_forms_alternatives.tsv")
+    ] == [
+        ("2", "multiple_alternatives", "record_row"),
+        ("2", "multiple_alternatives", "record_row"),
+        ("3", "alternative_with_other_tags", "tags"),
+    ]
+    split = tables["en.jsonl.gz"]["declinable_forms"]
+    summary = split["deferred_elements"]["alternatives"]
+    assert summary["columns"][0] == "record_row"
+    kept = _rows(out / _SOURCE / "declinable_forms_alternatives.tsv")
+    assert [(row["record_row"], list(row)) for row in kept] == [
+        ("1", ["record_row", "form"])
+    ]
+    assert [
         (row["template_index"], row["defer_reason"])
         for row in _rows(deferred / "etymology_templates.tsv")
     ] == [
         ("1", "template_of_other_language"),
         ("2", "template_with_third_arg"),
+        ("0", "multiple_templates"),
+        ("1", "multiple_templates"),
     ]
     assert [
         (row["record_row"], row["defer_reason"])
@@ -891,8 +947,20 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         ("5", "repeated_term"),
     ]
     assert [
-        row["defer_reason"] for row in _rows(deferred / "etymology_links.tsv")
-    ] == ["link_with_target_page", "link_with_sense"]
+        (row["defer_reason"], row["defer_columns"])
+        for row in _rows(deferred / "etymology_links.tsv")
+    ] == [
+        ("link_with_target_page", "target_page"),
+        ("link_with_sense", "anchor"),
+        ("multiple_links", "record_row"),
+        ("multiple_links", "record_row"),
+        ("repeated_display", "display"),
+        ("repeated_display", "display"),
+        ("repeated_display", "display"),
+    ]
+    assert [
+        row["display"] for row in _rows(out / _SOURCE / "etymology_links.tsv")
+    ] == ['"volley"', '"dd"']
     # The template of a deferred node is not written either.
     assert [
         row["record_row"]
@@ -935,19 +1003,24 @@ def test_dropped_columns_are_restored(
             etymology_text="From English volley.",
         ),
     ]
+    adjective = _adjective_record("bity", "Hash0002")
+    adjective["forms"].append({"form": "bit", "tags": ["alternative"]})
+    records.append(adjective)
 
     def read(directory: Path) -> tuple[Path, list[dict[str, str]]]:
         out, tables = _export_listed(directory, records)
         raw = RawSource(out, _SOURCE, tables)
         return out, [
             dict(record.cells)
-            for table in ("records", "inflected_forms")
+            for table in ("records", "inflected_forms", "declinable_forms")
             for record in raw.records(table)
         ]
 
     out, shortened = read(tmp_path / "listed")
     header = (out / _SOURCE / "records.tsv").read_text("utf-8")
     assert "forms.form" not in header.splitlines()[0].split("\t")
+    variants = out / _SOURCE / "declinable_forms_alternatives.tsv"
+    assert "tags" not in variants.read_text("utf-8").splitlines()[0]
     request.getfixturevalue("unlisted")
     full = read(tmp_path / "full")[1]
     # The deferred template is the only difference.

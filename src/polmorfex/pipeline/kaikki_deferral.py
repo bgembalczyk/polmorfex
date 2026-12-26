@@ -1,10 +1,11 @@
 """The closed lists of Kaikki rows which Stage 00b defers.
 
-The user chose these conditions on 2026-12-25. They defer correct data
-too, such as lemmas with their forms and senses with topics. A whole
-record keeps its original cells, an element leaves its record active.
-The conditions of related words and Polish links are in
-``related_cleanup`` and ``pl_cleanup``.
+The user chose these conditions on 2026-12-25 and added some for the
+English source on 2026-12-26. They defer correct data too, such as
+lemmas with their forms and senses with topics. A whole record keeps its
+original cells, an element leaves its record active. The conditions of
+related words and Polish links are in ``related_cleanup`` and
+``pl_cleanup``.
 """
 
 from collections import Counter
@@ -15,8 +16,15 @@ from polmorfex.core.io import json_text
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_NODE_COLUMNS,
     ETYMOLOGY_NODE_JSON_COLUMNS,
+    GLOSSARY_LINKS,
+    LINK_WITHOUT_LANGUAGE_REASON,
+    clean_etymology_row,
+    extract_etymology_links,
 )
-from polmorfex.pipeline.form_cleanup import deduplicate_row_lists
+from polmorfex.pipeline.form_cleanup import (
+    deduplicate_row_lists,
+    filter_template_group,
+)
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVE_COLUMNS,
     ALTERNATIVES_TABLE,
@@ -26,6 +34,7 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     KAIKKI_EN_SOURCE,
     PARADIGM_PART,
     RECORDS_PART,
+    link_reasons,
 )
 from polmorfex.pipeline.pl_cleanup import (
     clean_pl_forms_row,
@@ -43,7 +52,10 @@ from polmorfex.pipeline.sense_id import expand_row_values
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
 
-    from polmorfex.pipeline.etymology_cleanup import EtymologyNode
+    from polmorfex.pipeline.etymology_cleanup import (
+        EtymologyLinkRow,
+        EtymologyNode,
+    )
     from polmorfex.pipeline.sense_id import SplitIdSpec
     from polmorfex.pipeline.singleton_lists import CompactSenseIndexSpec
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
@@ -63,6 +75,7 @@ DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
             "senses.form_of.word": "",
         },
         "inflected_forms_alternatives": {"tags": '["alternative"]'},
+        "declinable_forms_alternatives": {"tags": '["alternative"]'},
         "etymology_templates": {"args.1": '"pl"', "args.3": "null"},
         "etymology_nodes": {
             "node_id": "1",
@@ -106,6 +119,9 @@ NESTED_NODE_REASON = "nested_node"
 LINK_WITH_TARGET_PAGE_REASON = "link_with_target_page"
 LINK_WITH_SENSE_REASON = "link_with_sense"
 MULTIPLE_CATEGORIES_REASON = "multiple_categories"
+MULTIPLE_TEMPLATES_REASON = "multiple_templates"
+MULTIPLE_LINKS_REASON = "multiple_links"
+REPEATED_DISPLAY_REASON = "repeated_display"
 
 _PLAIN_ALTERNATIVE = json_text(["alternative"])
 _POLISH_ARG = json_text("pl")
@@ -148,10 +164,12 @@ def _filled(row: Mapping[str, str], column: str) -> bool:
     return row.get(column, "") not in {"", "null"}
 
 
-def alternative_reason(cells: Sequence[tuple[str, str]]) -> tuple[str, str]:
+def alternative_reason(
+    cells: Sequence[tuple[str, str]], key_column: str
+) -> tuple[str, str]:
     """Return ``(reason, column)`` of the form variants of one row."""
     if len(cells) > 1:
-        return MULTIPLE_ALTERNATIVES_REASON, "inflected_row"
+        return MULTIPLE_ALTERNATIVES_REASON, key_column
     if any(tags != _PLAIN_ALTERNATIVE for _, tags in cells):
         return ALTERNATIVE_WITH_TAGS_REASON, "tags"
     return "", ""
@@ -193,6 +211,43 @@ def node_reason(
     return "", ""
 
 
+def link_deferrals(
+    row: Mapping[str, str],
+    links: Sequence[EtymologyLinkRow],
+    source: str,
+    *,
+    listed: bool,
+) -> list[str]:
+    """Return why each link of one record defers, or ``""``.
+
+    The conditions which compare links are not applied here.
+    """
+    named = [link for link in links if not link.without_language]
+    reasons = (
+        link_reasons(
+            row,
+            [link.display for link in named],
+            GLOSSARY_LINKS.get(source, frozenset()),
+        )
+        if source == KAIKKI_EN_SOURCE
+        else [""] * len(named)
+    )
+    found = dict(
+        zip((link.link_index for link in named), reasons, strict=True)
+    )
+    out: list[str] = []
+    for link in links:
+        reason = found.get(link.link_index, LINK_WITHOUT_LANGUAGE_REASON)
+        if not reason and listed:
+            _, _, _, page, _, sense = link.to_cells(0)
+            if page:
+                reason = LINK_WITH_TARGET_PAGE_REASON
+            elif sense:
+                reason = LINK_WITH_SENSE_REASON
+        out.append(reason)
+    return out
+
+
 @dataclass(slots=True)
 class KaikkiListed:
     """What the listed conditions of one Kaikki source need.
@@ -209,6 +264,25 @@ class KaikkiListed:
     hashes: set[tuple[str, str]] = field(default_factory=set)
     terms: set[str] = field(default_factory=set)
     phrases: set[str] = field(default_factory=set)
+    displays: set[str] = field(default_factory=set)
+
+    def narrow_links(
+        self, links: Sequence[EtymologyLinkRow], reasons: list[str]
+    ) -> list[str]:
+        """Defer English links which are not alone and unique."""
+        if self.source != KAIKKI_EN_SOURCE:
+            return reasons
+        many = reasons.count("") > 1
+        return [
+            reason
+            or (MULTIPLE_LINKS_REASON if many else "")
+            or (
+                REPEATED_DISPLAY_REASON
+                if link.display in self.displays
+                else ""
+            )
+            for link, reason in zip(links, reasons, strict=True)
+        ]
 
     def _hash(self, row: Mapping[str, str]) -> str:
         """Return the ``senses.id.hash`` cell of ``row``."""
@@ -247,19 +321,27 @@ class KaikkiListed:
     ) -> tuple[str, tuple[str, ...]]:
         """Check one row of one of the three English tables."""
         if part == RECORDS_PART:
-            forms = tuple(
-                column
-                for column in ("forms.form", "forms.tags")
-                if _filled(row, column)
-            )
-            if forms:
-                return LEMMA_WITH_FORMS_REASON, forms
-            if _filled(row, "senses.form_of.word"):
-                return LEMMA_WITH_FORM_OF_REASON, ("senses.form_of.word",)
+            reason, columns = self._lemma_hit(row)
+            if reason:
+                return reason, columns
         if part != PARADIGM_PART and (part, row.get("word", "")) in self.words:
             return REPEATED_WORD_REASON, ("word",)
-        if part != RECORDS_PART and (part, self._hash(row)) in self.hashes:
+        if (part, self._hash(row)) in self.hashes:
             return REPEATED_SENSE_HASH_REASON, ("senses.id.hash",)
+        return "", ()
+
+    @staticmethod
+    def _lemma_hit(row: Mapping[str, str]) -> tuple[str, tuple[str, ...]]:
+        """Return why an English lemma row has forms of its own."""
+        forms = tuple(
+            column
+            for column in ("forms.form", "forms.tags")
+            if _filled(row, column)
+        )
+        if forms:
+            return LEMMA_WITH_FORMS_REASON, forms
+        if _filled(row, "senses.form_of.word"):
+            return LEMMA_WITH_FORM_OF_REASON, ("senses.form_of.word",)
         return "", ()
 
     def _pl_record_hit(
@@ -305,6 +387,26 @@ class KaikkiListed:
             yield "hashes", (part, self._hash(row))
         yield from (("terms", node.term) for node in nodes if node.term)
 
+    def _displays(self, row: dict[str, str], checks: RowChecks) -> list[str]:
+        """Return the displays of the links which would be written."""
+        if not (
+            checks.layout.clean_etymology
+            and checks.layout.part_has_col(RECORDS_PART, "etymology_links")
+        ):
+            return []
+        for rule in checks.template_filters:
+            row, _ = filter_template_group(row, rule)
+        row, _, _ = clean_etymology_row(row)
+        if columns := self.dedup_groups.get("etymology_links"):
+            row, _ = deduplicate_row_lists(row, {"etymology_links": columns})
+        links = extract_etymology_links(row.get("etymology_links", ""))
+        reasons = link_deferrals(row, links, self.source, listed=True)
+        return [
+            link.display
+            for link, reason in zip(links, reasons, strict=True)
+            if not reason
+        ]
+
     def count(
         self, rows: Iterable[dict[str, str]], checks: RowChecks
     ) -> KaikkiListed:
@@ -315,8 +417,12 @@ class KaikkiListed:
         """
         checks = replace(checks, mapped_values={})
         seen: dict[str, Counter[object]] = {
-            name: Counter() for name in ("words", "hashes", "terms", "phrases")
+            name: Counter()
+            for name in ("words", "hashes", "terms", "phrases", "displays")
         }
+        # Word, hash and link displays of the English lemma rows. The
+        # repeated words must be known before the rest is counted.
+        lemmas: list[tuple[str, str, list[str]]] = []
         for row in rows:
             processed, _, hits = checks.prepare_row(row)
             if hits:
@@ -334,6 +440,24 @@ class KaikkiListed:
                 nodes = ()
             for name, value in self._values(part, processed, nodes):
                 seen[name][value] += 1
+            if (
+                self.source == KAIKKI_EN_SOURCE
+                and part == RECORDS_PART
+                and not self._lemma_hit(checks.stored_forms(processed))[0]
+            ):
+                lemmas.append(
+                    (
+                        processed.get("word", ""),
+                        self._hash(processed),
+                        self._displays(processed, checks),
+                    )
+                )
+        for word, sense_hash, displays in lemmas:
+            if seen["words"][RECORDS_PART, word] > 1:
+                continue
+            if sense_hash:
+                seen["hashes"][RECORDS_PART, sense_hash] += 1
+            seen["displays"].update(displays)
         repeated: dict[str, Any] = {
             name: {value for value, count in counts.items() if count > 1}
             for name, counts in seen.items()

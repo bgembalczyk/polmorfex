@@ -20,145 +20,138 @@ record_row	relation	lang	term	sources
 22	"ubor"	"la"	"avē̆"	kaikki_enwiktionary
 24	"der"	"la"	"inter"	kaikki_enwiktionary
 25	"der"	"la"	"minium"	kaikki_enwiktionary
-26	"bor"	"it"	"finito"	kaikki_enwiktionary
-27	"der"	"grc"	"συν-"	kaikki_enwiktionary
-28	"der"	"grc"	"λῐ́πος"	kaikki_enwiktionary
-29	"der"	"grc"	"ἱστός"	kaikki_enwiktionary
-30	"der"	"grc"	"ἥλιος"	kaikki_enwiktionary
-31	"ubor"	"la"	"quasi-"	kaikki_enwiktionary
-32	"bor"	"nds-de"	"Knagge"	kaikki_enwiktionary
-33	"der"	"grc"	"μετα-"	kaikki_enwiktionary
-35	"ubor"	"fr"	"tête-à-tête"	kaikki_enwiktionary
-36	"lbor"	"grc"	"παρα-"	kaikki_enwiktionary
-40	"bor"	"en"	"props"	kaikki_enwiktionary
-43	"lbor"	"la"	"prō-"	kaikki_enwiktionary
-44	"lbor"	"grc"	"ὑδρο-"	kaikki_enwiktionary
-45	"der"	"la"	"post"	kaikki_enwiktionary
-46	"der"	"grc"	"μαγνῆτις"	kaikki_enwiktionary
-47	"clipping"		"bardzo"	kaikki_enwiktionary
-48	"clipping"		"na razie"	kaikki_enwiktionary
-49	"clipping"		"maksimum"	kaikki_enwiktionary
-50	"der"	"grc"	"πᾰν-"	kaikki_enwiktionary
-51	"bf"		"liszka"	kaikki_enwiktionary
-52	"bor"	"de"	"Fahne"	kaikki_enwiktionary
-54	"deverbal"		"ratować"	kaikki_enwiktionary
-57	"ubor"	"en"	"fifty-fifty"	kaikki_enwiktionary
-59	"der"	"grc"	"ὅλος"	kaikki_enwiktionary
-61	"ubor"	"la"	"implicite"	kaikki_enwiktionary
-62	"der"	"grc"	"ὤν"	kaikki_enwiktionary
-63	"bor"	"en"	"tiptop"	kaikki_enwiktionary
-64	"der"	"grc"	"ἁπλόος"	kaikki_enwiktionary
-68	"bf"		"spokojnie"	kaikki_enwiktionary
-70	"ubor"	"la"	"stricte"	kaikki_enwiktionary
-74	"clipping"		"Klemens"	kaikki_enwiktionary
-77	"deverbal"		"dbać"	kaikki_enwiktionary
-82	"inh"	"zlw-opl"	"trochę"	kaikki_enwiktionary
-84	"lbor"	"la"	"notā bene"	kaikki_enwiktionary
-86	"der"	"grc"	"λόγος"	kaikki_enwiktionary
-89	"inh"	"sla-pro"	"*opakъ"	kaikki_enwiktionary
-93	"deverbal"		"zaradzić"	kaikki_enwiktionary
-96	"der"	"grc"	"γλῶττα"	kaikki_enwiktionary
-99	"der"	"grc"	"ὄρνις"	kaikki_enwiktionary
-100	"der"	"grc"	"ὄρος"	kaikki_enwiktionary
-102	"der"	"grc"	"στενός"	kaikki_enwiktionary
-104	"der"	"grc"	"καρδία"	kaikki_enwiktionary
-105	"der"	"grc"	"ὅμοιος"	kaikki_enwiktionary
-106	"lbor"	"la"	"multum"	kaikki_enwiktionary
-109	"inh"	"sla-pro"	"*vъz dľ̥žь"	kaikki_enwiktionary
-112	"deverbal"		"fukać"	kaikki_enwiktionary
-123	"calque"	"fr"	"fait accompli"	kaikki_enwiktionary
-128	"calque"	"de"	"Konzentrationslager"	kaikki_enwiktionary
-129	"deverbal"		"rypać"	kaikki_enwiktionary
-132	"calque"	"de"	"da liegt der Hund begraben"	kaikki_enwiktionary
-136	"lbor"	"la"	"co-"	kaikki_enwiktionary
-143	"inh"	"sla-pro"	"*-ťi"	kaikki_enwiktionary
-144	"der"	"grc"	"μέλος"	kaikki_enwiktionary
-172	"deverbal"		"jadać"	kaikki_enwiktionary
-185	"deverbal"		"użalić"	kaikki_enwiktionary
-188	"lbor"	"la"	"servus"	kaikki_enwiktionary
-191	"deverbal"		"zbijać"	kaikki_enwiktionary
-197	"clipping"		"kedyz"	kaikki_enwiktionary
-201	"der"	"grc"	"μανός"	kaikki_enwiktionary
-206	"der"	"grc"	"ἀμφί"	kaikki_enwiktionary
-207	"der"	"grc"	"μυελός"	kaikki_enwiktionary
-211	"lbor"	"la"	"vice-"	kaikki_enwiktionary
-254	"inh"	"sla-pro"	"*xytati"	kaikki_enwiktionary
-263	"bor"	"de"	"Schluss"	kaikki_enwiktionary
-264	"calque"	"ru"	"пока́ что"	kaikki_enwiktionary
-316	"inh"	"sla-pro"	"*ovъde"	kaikki_enwiktionary
-327	"bor"	"uk"	"на поги́бель"	kaikki_enwiktionary
-333	"inh"	"zlw-opl"	"mudzić"	kaikki_enwiktionary
-336	"inh"	"sla-pro"	"*zèmь"	kaikki_enwiktionary
-342	"der"	"grc"	"ξένος"	kaikki_enwiktionary
-343	"bor"	"grc"	"ὀξύς"	kaikki_enwiktionary
-344	"der"	"la"	"cortex"	kaikki_enwiktionary
-346	"der"	"grc"	"ἴσος"	kaikki_enwiktionary
-348	"der"	"grc"	"γάλα"	kaikki_enwiktionary
-349	"der"	"grc"	"γυναικός"	kaikki_enwiktionary
-350	"der"	"grc"	"γλυκύς"	kaikki_enwiktionary
-351	"der"	"grc"	"γλῶσσᾰ"	kaikki_enwiktionary
-352	"der"	"la"	"granulum"	kaikki_enwiktionary
-353	"der"	"grc"	"ὑγρός"	kaikki_enwiktionary
-354	"der"	"grc"	"ὕψος"	kaikki_enwiktionary
-356	"bor"	"ru"	"опя́ть"	kaikki_enwiktionary
-358	"der"	"grc"	"σκληρός"	kaikki_enwiktionary
-361	"bor"	"ru"	"наоборо́т"	kaikki_enwiktionary
-377	"inh"	"sla-pro"	"*po ty"	kaikki_enwiktionary
-421	"deverbal"		"wynosić"	kaikki_enwiktionary
-449	"inh"	"zlw-opl"	"wżdy"	kaikki_enwiktionary
-487	"bor"	"uk"	"ди́ба"	kaikki_enwiktionary
-488	"bor"	"de"	"Glocke"	kaikki_enwiktionary
-492	"inh"	"zlw-opl"	"bezlisz"	kaikki_enwiktionary
-498	"clipping"		"Franciszek"	kaikki_enwiktionary
-499	"clipping"		"Łukasz"	kaikki_enwiktionary
-500	"ellipsis"		"w obrosę"	kaikki_enwiktionary
-504	"lbor"	"la"	"Nepomucenus"	kaikki_enwiktionary
-507	"clipping"		"Wichtora"	kaikki_enwiktionary
-515	"bor"	"de"	"Hangsel"	kaikki_enwiktionary
-516	"bor"	"de"	"Bolzen"	kaikki_enwiktionary
-518	"inh"	"zlw-opl"	"cetno"	kaikki_enwiktionary
-522	"deverbal"		"omanić"	kaikki_enwiktionary
-523	"deverbal"		"przepuścić"	kaikki_enwiktionary
-528	"deverbal"		"chachmęcić"	kaikki_enwiktionary
-529	"lbor"	"la"	"socius"	kaikki_enwiktionary
-532	"deverbal"		"pokraczać"	kaikki_enwiktionary
-534	"bor"	"de"	"Speil"	kaikki_enwiktionary
-537	"clipping"		"jakkolwiek"	kaikki_enwiktionary
-538	"deverbal"		"naprószyć"	kaikki_enwiktionary
-540	"clipping"		"jednoraz"	kaikki_enwiktionary
-543	"deverbal"		"zważyć"	kaikki_enwiktionary
-544	"bf"		"kołowrotek"	kaikki_enwiktionary
-545	"deverbal"		"jęknąć"	kaikki_enwiktionary
-546	"bor"	"de"	"Ordnung"	kaikki_enwiktionary
-549	"deverbal"		"podklepać"	kaikki_enwiktionary
-550	"inh"	"zlw-opl"	"pośrodek"	kaikki_enwiktionary
-552	"deverbal"		"dziakać"	kaikki_enwiktionary
-559	"deverbal"		"zgłębić"	kaikki_enwiktionary
-560	"bor"	"cs"	"honem"	kaikki_enwiktionary
-564	"deverbal"		"przerąbać"	kaikki_enwiktionary
-567	"deverbal"		"ględać"	kaikki_enwiktionary
-569	"deverbal"		"nasadzić"	kaikki_enwiktionary
-571	"deverbal"		"poskutać"	kaikki_enwiktionary
-572	"deverbal"		"spławić"	kaikki_enwiktionary
-576	"deverbal"		"przekomarzać"	kaikki_enwiktionary
-577	"deverbal"		"wyćwiczyć"	kaikki_enwiktionary
-580	"clipping"		"powiadać"	kaikki_enwiktionary
-582	"deverbal"		"namleć"	kaikki_enwiktionary
-584	"deverbal"		"odmachnąć"	kaikki_enwiktionary
-586	"deverbal"		"zachcieć"	kaikki_enwiktionary
-589	"deverbal"		"palić"	kaikki_enwiktionary
-590	"clipping"		"wszędzie"	kaikki_enwiktionary
-592	"deverbal"		"przełazić"	kaikki_enwiktionary
-593	"deverbal"		"upodobać"	kaikki_enwiktionary
-595	"inh"	"zlw-opl"	"wszegdy"	kaikki_enwiktionary
-599	"inh"	"sla-pro"	"*ščupati"	kaikki_enwiktionary
-603	"deverbal"		"odrzynać"	kaikki_enwiktionary
-615	"deverbal"		"obstać"	kaikki_enwiktionary
-616	"bor"	"ru"	"уничто́жить"	kaikki_enwiktionary
-626	"deverbal"		"upędzić"	kaikki_enwiktionary
-627	"deverbal"		"zdzierać"	kaikki_enwiktionary
-641	"clipping"		"kędy"	kaikki_enwiktionary
-644	"deverbal"		"skręcić"	kaikki_enwiktionary
-645	"deverbal"		"sporządzić"	kaikki_enwiktionary
-646	"deverbal"		"wydzierżawić"	kaikki_enwiktionary
-647	"bor"	"de"	"Ausschuss"	kaikki_enwiktionary
+26	"der"	"grc"	"συν-"	kaikki_enwiktionary
+27	"der"	"grc"	"λῐ́πος"	kaikki_enwiktionary
+28	"der"	"grc"	"ἱστός"	kaikki_enwiktionary
+29	"der"	"grc"	"ἥλιος"	kaikki_enwiktionary
+30	"ubor"	"la"	"quasi-"	kaikki_enwiktionary
+31	"bor"	"nds-de"	"Knagge"	kaikki_enwiktionary
+32	"der"	"grc"	"μετα-"	kaikki_enwiktionary
+34	"ubor"	"fr"	"tête-à-tête"	kaikki_enwiktionary
+35	"lbor"	"grc"	"παρα-"	kaikki_enwiktionary
+39	"bor"	"en"	"props"	kaikki_enwiktionary
+42	"lbor"	"la"	"prō-"	kaikki_enwiktionary
+43	"lbor"	"grc"	"ὑδρο-"	kaikki_enwiktionary
+44	"der"	"la"	"post"	kaikki_enwiktionary
+45	"der"	"grc"	"μαγνῆτις"	kaikki_enwiktionary
+46	"clipping"		"bardzo"	kaikki_enwiktionary
+47	"clipping"		"na razie"	kaikki_enwiktionary
+48	"clipping"		"maksimum"	kaikki_enwiktionary
+49	"der"	"grc"	"πᾰν-"	kaikki_enwiktionary
+50	"bf"		"liszka"	kaikki_enwiktionary
+51	"bor"	"de"	"Fahne"	kaikki_enwiktionary
+53	"deverbal"		"ratować"	kaikki_enwiktionary
+56	"der"	"grc"	"ὅλος"	kaikki_enwiktionary
+58	"der"	"grc"	"ὤν"	kaikki_enwiktionary
+59	"bor"	"en"	"tiptop"	kaikki_enwiktionary
+60	"der"	"grc"	"ἁπλόος"	kaikki_enwiktionary
+64	"bf"		"spokojnie"	kaikki_enwiktionary
+66	"ubor"	"la"	"stricte"	kaikki_enwiktionary
+70	"clipping"		"Klemens"	kaikki_enwiktionary
+73	"deverbal"		"dbać"	kaikki_enwiktionary
+77	"inh"	"zlw-opl"	"trochę"	kaikki_enwiktionary
+79	"lbor"	"la"	"notā bene"	kaikki_enwiktionary
+81	"der"	"grc"	"λόγος"	kaikki_enwiktionary
+83	"inh"	"sla-pro"	"*opakъ"	kaikki_enwiktionary
+85	"deverbal"		"zaradzić"	kaikki_enwiktionary
+88	"der"	"grc"	"γλῶττα"	kaikki_enwiktionary
+91	"der"	"grc"	"ὄρνις"	kaikki_enwiktionary
+92	"der"	"grc"	"ὄρος"	kaikki_enwiktionary
+94	"der"	"grc"	"στενός"	kaikki_enwiktionary
+96	"der"	"grc"	"καρδία"	kaikki_enwiktionary
+97	"der"	"grc"	"ὅμοιος"	kaikki_enwiktionary
+100	"inh"	"sla-pro"	"*vъz dľ̥žь"	kaikki_enwiktionary
+103	"deverbal"		"fukać"	kaikki_enwiktionary
+113	"calque"	"fr"	"fait accompli"	kaikki_enwiktionary
+117	"calque"	"de"	"Konzentrationslager"	kaikki_enwiktionary
+118	"deverbal"		"rypać"	kaikki_enwiktionary
+121	"calque"	"de"	"da liegt der Hund begraben"	kaikki_enwiktionary
+125	"lbor"	"la"	"co-"	kaikki_enwiktionary
+130	"inh"	"sla-pro"	"*-ťi"	kaikki_enwiktionary
+131	"der"	"grc"	"μέλος"	kaikki_enwiktionary
+147	"deverbal"		"jadać"	kaikki_enwiktionary
+158	"deverbal"		"użalić"	kaikki_enwiktionary
+161	"lbor"	"la"	"servus"	kaikki_enwiktionary
+162	"deverbal"		"zbijać"	kaikki_enwiktionary
+168	"clipping"		"kedyz"	kaikki_enwiktionary
+170	"der"	"grc"	"μανός"	kaikki_enwiktionary
+175	"der"	"grc"	"ἀμφί"	kaikki_enwiktionary
+176	"der"	"grc"	"μυελός"	kaikki_enwiktionary
+179	"lbor"	"la"	"vice-"	kaikki_enwiktionary
+209	"inh"	"sla-pro"	"*xytati"	kaikki_enwiktionary
+215	"calque"	"ru"	"пока́ что"	kaikki_enwiktionary
+254	"inh"	"sla-pro"	"*ovъde"	kaikki_enwiktionary
+259	"bor"	"uk"	"на поги́бель"	kaikki_enwiktionary
+264	"inh"	"zlw-opl"	"mudzić"	kaikki_enwiktionary
+267	"inh"	"sla-pro"	"*zèmь"	kaikki_enwiktionary
+270	"der"	"grc"	"ξένος"	kaikki_enwiktionary
+271	"bor"	"grc"	"ὀξύς"	kaikki_enwiktionary
+272	"der"	"la"	"cortex"	kaikki_enwiktionary
+274	"der"	"grc"	"ἴσος"	kaikki_enwiktionary
+276	"der"	"grc"	"γάλα"	kaikki_enwiktionary
+277	"der"	"grc"	"γυναικός"	kaikki_enwiktionary
+278	"der"	"grc"	"γλυκύς"	kaikki_enwiktionary
+279	"der"	"grc"	"γλῶσσᾰ"	kaikki_enwiktionary
+280	"der"	"la"	"granulum"	kaikki_enwiktionary
+281	"der"	"grc"	"ὑγρός"	kaikki_enwiktionary
+282	"der"	"grc"	"ὕψος"	kaikki_enwiktionary
+284	"bor"	"ru"	"опя́ть"	kaikki_enwiktionary
+286	"der"	"grc"	"σκληρός"	kaikki_enwiktionary
+289	"bor"	"ru"	"наоборо́т"	kaikki_enwiktionary
+303	"inh"	"sla-pro"	"*po ty"	kaikki_enwiktionary
+339	"deverbal"		"wynosić"	kaikki_enwiktionary
+355	"inh"	"zlw-opl"	"wżdy"	kaikki_enwiktionary
+385	"bor"	"uk"	"ди́ба"	kaikki_enwiktionary
+386	"bor"	"de"	"Glocke"	kaikki_enwiktionary
+388	"inh"	"zlw-opl"	"bezlisz"	kaikki_enwiktionary
+393	"clipping"		"Franciszek"	kaikki_enwiktionary
+394	"clipping"		"Łukasz"	kaikki_enwiktionary
+395	"ellipsis"		"w obrosę"	kaikki_enwiktionary
+399	"clipping"		"Wichtora"	kaikki_enwiktionary
+406	"bor"	"de"	"Hangsel"	kaikki_enwiktionary
+407	"bor"	"de"	"Bolzen"	kaikki_enwiktionary
+409	"inh"	"zlw-opl"	"cetno"	kaikki_enwiktionary
+412	"deverbal"		"omanić"	kaikki_enwiktionary
+413	"deverbal"		"przepuścić"	kaikki_enwiktionary
+418	"deverbal"		"chachmęcić"	kaikki_enwiktionary
+419	"lbor"	"la"	"socius"	kaikki_enwiktionary
+422	"deverbal"		"pokraczać"	kaikki_enwiktionary
+424	"bor"	"de"	"Speil"	kaikki_enwiktionary
+427	"clipping"		"jakkolwiek"	kaikki_enwiktionary
+428	"deverbal"		"naprószyć"	kaikki_enwiktionary
+430	"clipping"		"jednoraz"	kaikki_enwiktionary
+433	"deverbal"		"zważyć"	kaikki_enwiktionary
+434	"bf"		"kołowrotek"	kaikki_enwiktionary
+435	"deverbal"		"jęknąć"	kaikki_enwiktionary
+436	"bor"	"de"	"Ordnung"	kaikki_enwiktionary
+438	"inh"	"zlw-opl"	"pośrodek"	kaikki_enwiktionary
+439	"deverbal"		"dziakać"	kaikki_enwiktionary
+445	"deverbal"		"zgłębić"	kaikki_enwiktionary
+446	"bor"	"cs"	"honem"	kaikki_enwiktionary
+450	"deverbal"		"przerąbać"	kaikki_enwiktionary
+453	"deverbal"		"ględać"	kaikki_enwiktionary
+455	"deverbal"		"nasadzić"	kaikki_enwiktionary
+457	"deverbal"		"poskutać"	kaikki_enwiktionary
+458	"deverbal"		"spławić"	kaikki_enwiktionary
+462	"deverbal"		"przekomarzać"	kaikki_enwiktionary
+463	"deverbal"		"wyćwiczyć"	kaikki_enwiktionary
+466	"clipping"		"powiadać"	kaikki_enwiktionary
+468	"deverbal"		"namleć"	kaikki_enwiktionary
+470	"deverbal"		"odmachnąć"	kaikki_enwiktionary
+472	"deverbal"		"zachcieć"	kaikki_enwiktionary
+475	"deverbal"		"palić"	kaikki_enwiktionary
+476	"clipping"		"wszędzie"	kaikki_enwiktionary
+478	"deverbal"		"przełazić"	kaikki_enwiktionary
+479	"deverbal"		"upodobać"	kaikki_enwiktionary
+481	"inh"	"zlw-opl"	"wszegdy"	kaikki_enwiktionary
+485	"inh"	"sla-pro"	"*ščupati"	kaikki_enwiktionary
+489	"deverbal"		"odrzynać"	kaikki_enwiktionary
+499	"deverbal"		"obstać"	kaikki_enwiktionary
+500	"bor"	"ru"	"уничто́жить"	kaikki_enwiktionary
+510	"deverbal"		"upędzić"	kaikki_enwiktionary
+511	"deverbal"		"zdzierać"	kaikki_enwiktionary
+524	"clipping"		"kędy"	kaikki_enwiktionary
+525	"deverbal"		"skręcić"	kaikki_enwiktionary
+526	"deverbal"		"sporządzić"	kaikki_enwiktionary
+527	"deverbal"		"wydzierżawić"	kaikki_enwiktionary
+528	"bor"	"de"	"Ausschuss"	kaikki_enwiktionary

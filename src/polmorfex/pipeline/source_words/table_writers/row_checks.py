@@ -322,10 +322,10 @@ class RowChecks:
         split = self.layout.matching_split(processed)
         part = split.table_name if split else RECORDS_PART
         return self.layout.listed.record_hit(
-            part, self._stored_forms(processed)
+            part, self.stored_forms(processed)
         )
 
-    def _stored_forms(self, processed: dict[str, str]) -> dict[str, str]:
+    def stored_forms(self, processed: dict[str, str]) -> dict[str, str]:
         """Return the row with the forms which would be written."""
         row = processed
         if self.form_deferral and self.layout.part_has_col(
@@ -341,4 +341,4 @@ class RowChecks:
         split = self.layout.matching_split(processed)
         if split is None or not self.layout.is_paradigm(split.table_name):
             return ()
-        return paradigm_mismatch(self._stored_forms(processed))
+        return paradigm_mismatch(self.stored_forms(processed))

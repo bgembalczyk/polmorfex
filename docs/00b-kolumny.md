@@ -917,10 +917,10 @@ na gałęzi): 1 357 247 → 536 793 wierszy.
 Polskie hasła angielskiego Wikisłownika. Aktywne rekordy są podzielone
 na trzy tabele główne:
 
-- `records.tsv` (5 kolumn, 657 wierszy): lematy i wpisy z etymologią.
+- `records.tsv` (5 kolumn, 536 wierszy): lematy i wpisy z etymologią.
   Kolumny: `head_templates.args.1`, `pos`, `senses.tags`, `senses.id.hash`,
-  `word`. Lematy z listą form, odesłaniem `form_of` i hasła powtórzone są
-  odłożone.
+  `word`. Lematy z listą form, odesłaniem `form_of`, hasła powtórzone
+  i rekordy z powtórzonym `senses.id.hash` są odłożone.
 - `inflected_forms.tsv` (5 kolumn, 46 412 wierszy): wpisy z niepustym
   `senses.form_of.word` i bez pól lematowych, także te, których jedyne
   formy to warianty (tag `alternative`, bez `forms.source`). Przy haśle
@@ -940,19 +940,19 @@ Wiersze tabel pomocniczych są związane z tabelą główną numerem wiersza
 - `records_categories.tsv`, `inflected_forms_categories.tsv`,
   `declinable_forms_categories.tsv` przechowują zachowane kategorie.
 - `inflected_forms_alternatives.tsv` (157 wierszy; `inflected_row`, `form`)
-  i `declinable_forms_alternatives.tsv` (37 wierszy; `form`, `tags`) to
-  warianty form, których nie wyznacza żadna reguła.
+  i `declinable_forms_alternatives.tsv` (18 wierszy; `record_row`, `form`)
+  to warianty form, których nie wyznacza żadna reguła.
 - `inflected_forms_head_args2_exceptions.tsv` (251) i
   `declinable_forms_head_args2_exceptions.tsv` (4) to wyjątki od reguł
   `head_templates.args.2`.
-- `records_head_name_exceptions.tsv` (17 wierszy): `record_row`,
+- `records_head_name_exceptions.tsv` (14 wierszy): `record_row`,
   `head_templates.name` spoza reguły.
-- `etymology_templates.tsv` (51 wierszy): `record_row`, `template_index`,
+- `etymology_templates.tsv` (29 wierszy): `record_row`, `template_index`,
   `name`, `args.2` szablonów, których nie wyznacza tabela węzłów.
-- `etymology_nodes.tsv` (163 węzły): `record_row`, `relation`, `lang`,
+- `etymology_nodes.tsv` (156 węzłów): `record_row`, `relation`, `lang`,
   `term`. Stałe `template_index`, `arg_index` i `uncertain` są
   w `SUMMARY.yaml`.
-- `etymology_links.tsv` (308 wierszy): `record_row`, `link_index`,
+- `etymology_links.tsv` (174 wiersze): `record_row`, `link_index`,
   `display`, `lang`. Linki odłożone zostawiają luki w `link_index`.
 
 Jak w `kaikki_plwiktionary`, kolumny o jednej wartości po odłożeniu wierszy
@@ -962,6 +962,7 @@ nie są zapisywane (`dropped_columns`):
 | --- | --- | --- |
 | `records.tsv` | `forms.form`, `forms.tags`, `senses.form_of.word` | pusta |
 | `inflected_forms_alternatives.tsv` | `tags` | `["alternative"]` |
+| `declinable_forms_alternatives.tsv` | `tags` | `["alternative"]` |
 | `etymology_templates.tsv` | `args.1` | `"pl"` |
 | | `args.3` | `null` |
 | `etymology_nodes.tsv` | `template_name` | `"ety"` |
@@ -1009,7 +1010,7 @@ Kategorie administracyjne są usuwane według nazw i wzorców
 `Pages with N entries`, `Pages with etymology trees` i
 `Pages using catfix`. Kategorie językowe pozostają aktywne.
 
-Pozostałe 151 482 rekordy trafiają do
+Pozostałe 151 603 rekordy trafiają do
 `deferred/kaikki_enwiktionary/records.tsv`:
 
 | `defer_reason` | Wiersze |
@@ -1019,7 +1020,7 @@ Pozostałe 151 482 rekordy trafiają do
 | `missing_required_column` | 1 626 |
 | `lemma_with_forms` (`forms.form` lub `forms.tags`) | 951 |
 | `repeated_word` (hasło powtórzone w tabeli) | 662 |
-| `repeated_sense_hash` (`senses.id.hash` powtórzony) | 619 |
+| `repeated_sense_hash` (`senses.id.hash` powtórzony) | 740 |
 | `lemma_with_form_of` | 51 |
 | `etymology_node_modifier` | 32 |
 | `self_referential_form_of` | 26 |
@@ -1042,23 +1043,33 @@ Odłożone elementy, których rekord zostaje aktywny:
 
 | Tabela | `defer_reason` | Liczba | Warunek |
 | --- | --- | ---: | --- |
-| `etymology_links.tsv` | `etymology_tree_link` | 276 | link występuje tylko w drzewie etymologicznym |
-| | `comparison_link` | 47 | link występuje tylko w porównaniu |
+| `etymology_links.tsv` | `etymology_tree_link` | 272 | link występuje tylko w drzewie etymologicznym |
+| | `comparison_link` | 40 | link występuje tylko w porównaniu |
 | | `link_with_target_page` | 27 | strona celu nie wynika z `display` |
 | | `link_with_sense` | 2 | link z kotwicą znaczenia |
 | | `link_without_language` | 1 | link bez kotwicy i poza `Reconstruction:` |
 | | `glossary_link` | 1 | termin z listy |
-| `etymology_templates.tsv` | `template_of_other_language` | 38 | `args.1` inne niż `"pl"` |
-| | `template_with_third_arg` | 37 | niepuste `args.3` |
+| | `multiple_links` | 96 | więcej niż jeden pozostały link rekordu |
+| | `repeated_display` | 5 | `display` powtórzony w tabeli |
+| `etymology_templates.tsv` | `template_of_other_language` | 34 | `args.1` inne niż `"pl"` |
+| | `template_with_third_arg` | 36 | niepuste `args.3` |
+| | `multiple_templates` | 16 | więcej niż jeden pozostały szablon rekordu |
 | `etymology_nodes.tsv` | `multiple_nodes` | 4 | więcej niż jeden węzeł rekordu |
 | | `template_not_ety` | 4 | `template_name` inne niż `"ety"` |
 | `inflected_forms_alternatives.tsv` | `multiple_alternatives` | 8 | więcej niż jeden wariant formy |
 | | `alternative_with_other_tags` | 4 | `tags` inne niż `["alternative"]` |
+| `declinable_forms_alternatives.tsv` | `multiple_alternatives` | 10 | więcej niż jeden wariant formy |
+| | `alternative_with_other_tags` | 9 | `tags` inne niż `["alternative"]` |
 | `declinable_forms_forms.tsv` | `error_unrecognized_form`, `orphaned_table_header` | 16 250 | błędnie zinterpretowane formy |
 
 Reguły `repeated_term` i `nested_node` węzłów nie mają dziś wierszy.
 Nowe warunki (od `lemma_with_forms`, `link_with_target_page` i elementów
 niżej) to decyzja użytkownika z 2026-12-25: odkładają także poprawne dane.
+Z 2026-12-26 pochodzą: powtórzony `senses.id.hash` w `records.tsv`,
+`multiple_templates`, `multiple_links`, `repeated_display` i warianty
+w `declinable_forms_alternatives.tsv`. Powtórzenia są liczone po wszystkich
+wcześniejszych odłożeniach, a przed tymi warunkami. Elementy rekordu
+odłożonego w całości zostają tylko w `records.tsv`.
 
 Powody linków są sprawdzane w kolejności z tabeli i każdy link ma jeden.
 Reguły porównują `display` z `etymology_text`, który jest w wierszu tylko
@@ -1106,6 +1117,18 @@ Znikły `forms_tags_schemas.tsv`, `form_table_headers.tsv` i wyjątki
 `records_form_exceptions.tsv`, `records_head_args2_exceptions.tsv`,
 `records_inflection_template_exceptions.tsv`. Wiersze słów 00c (etap na
 gałęzi): 97 627 → 83 011 wierszy.
+
+Pomiar z 2026-12-26 (druga porcja warunków użytkownika):
+
+| Tabela | Wiersze | Kolumny | Bajty |
+| --- | --- | --- | --- |
+| `records.tsv` | 657 → 536 | 5 | 25 295 → 20 628 |
+| `records_categories.tsv` | 509 → 414 | 2 | 12 949 → 10 590 |
+| `declinable_forms_alternatives.tsv` | 37 → 18 | 3 → 2 | 1 380 → 334 |
+| `etymology_templates.tsv` | 51 → 29 | 4 | 1 084 → 606 |
+| `etymology_nodes.tsv` | 163 → 156 | 4 | 4 547 → 4 355 |
+| `etymology_links.tsv` | 308 → 174 | 4 | 8 240 → 4 894 |
+| Łącznie aktywne (z pomocniczymi) | 50 638 → 50 233 | | 2 242 392 → 2 230 156 |
 
 Wiersze w `deferred/kaikki_enwiktionary/records.tsv` zachowują
 oryginalne kolumny przed rozpakowaniem list i obiektów oraz oryginalne

@@ -1,38 +1,19 @@
-record_row	form	tags	sources
-4	"tniejsy"	["alternative"]	kaikki_enwiktionary
-17	"ciężejszy"	["alternative"]	kaikki_enwiktionary
-17	"ciészy"	["alternative"]	kaikki_enwiktionary
-18	"nacięzsy"	["alternative"]	kaikki_enwiktionary
-26	"dalniejsy"	["alternative"]	kaikki_enwiktionary
-290	"twardziejsy"	["alternative","Łowicz"]	kaikki_enwiktionary
-295	"krótciejszy"	["alternative"]	kaikki_enwiktionary
-301	"namniejszy"	["alternative","Middle","Polish"]	kaikki_enwiktionary
-324	"nástarszy"	["alternative"]	kaikki_enwiktionary
-372	"naczęstszy"	["alternative","Middle","Polish"]	kaikki_enwiktionary
-483	"podobniejsy"	["alternative"]	kaikki_enwiktionary
-507	"bystrzejsy"	["alternative"]	kaikki_enwiktionary
-520	"dłujższy"	["alternative"]	kaikki_enwiktionary
-520	"długsy"	["alternative"]	kaikki_enwiktionary
-520	"dłujsy"	["alternative"]	kaikki_enwiktionary
-520	"dujsy"	["alternative"]	kaikki_enwiktionary
-521	"nádługsy"	["alternative"]	kaikki_enwiktionary
-639	"przekonywujący"	["alternative","proscribed"]	kaikki_enwiktionary
-639	"przekonywający"	["alternative"]	kaikki_enwiktionary
-926	"bodziocy"	["alternative"]	kaikki_enwiktionary
-1023	"zwan"	["alternative","Middle","Polish"]	kaikki_enwiktionary
-1168	"miękcejsy"	["alternative","Łowicz"]	kaikki_enwiktionary
-1276	"bardziej jadowity"	["alternative"]	kaikki_enwiktionary
-1277	"najbardziej jadowity"	["alternative"]	kaikki_enwiktionary
-1422	"dobrzejsy"	["alternative"]	kaikki_enwiktionary
-1422	"dôbréjsy"	["alternative"]	kaikki_enwiktionary
-1472	"chorsy"	["alternative"]	kaikki_enwiktionary
-1499	"naucony"	["alternative"]	kaikki_enwiktionary
-1511	"zátracony"	["alternative"]	kaikki_enwiktionary
-1529	"rozcapierzuny"	["alternative","Łowicz"]	kaikki_enwiktionary
-1541	"ostrzygnięty"	["alternative"]	kaikki_enwiktionary
-1557	"przyłozóny"	["alternative","Łowicz"]	kaikki_enwiktionary
-1560	"ûwaluny"	["alternative","Łowicz"]	kaikki_enwiktionary
-1561	"wywaluny"	["alternative","Łowicz"]	kaikki_enwiktionary
-1588	"dopolóny"	["alternative"]	kaikki_enwiktionary
-1589	"fołdowany"	["alternative"]	kaikki_enwiktionary
-1592	"gónióny"	["alternative"]	kaikki_enwiktionary
+record_row	form	sources
+4	"tniejsy"	kaikki_enwiktionary
+18	"nacięzsy"	kaikki_enwiktionary
+26	"dalniejsy"	kaikki_enwiktionary
+295	"krótciejszy"	kaikki_enwiktionary
+324	"nástarszy"	kaikki_enwiktionary
+483	"podobniejsy"	kaikki_enwiktionary
+507	"bystrzejsy"	kaikki_enwiktionary
+521	"nádługsy"	kaikki_enwiktionary
+926	"bodziocy"	kaikki_enwiktionary
+1276	"bardziej jadowity"	kaikki_enwiktionary
+1277	"najbardziej jadowity"	kaikki_enwiktionary
+1472	"chorsy"	kaikki_enwiktionary
+1499	"naucony"	kaikki_enwiktionary
+1511	"zátracony"	kaikki_enwiktionary
+1541	"ostrzygnięty"	kaikki_enwiktionary
+1588	"dopolóny"	kaikki_enwiktionary
+1589	"fołdowany"	kaikki_enwiktionary
+1592	"gónióny"	kaikki_enwiktionary

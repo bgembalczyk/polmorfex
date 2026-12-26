@@ -16,7 +16,7 @@ manifest; wszystkie są w `lexical/`. Poza `master` albo poza potokiem są:
 - etap 00c (znormalizowane źródła) i etapy 01–04, które budują z niego listę
   słów, relacje i segmentacje: są na gałęziach `stage/*` (zob.
   [`README.md`](README.md));
-- dane odłożone w 00b (`data/stages/00b_source_words/deferred/`): 437 655
+- dane odłożone w 00b (`data/stages/00b_source_words/deferred/`): 498 566
   rekordów i pojedyncze elementy (formy, relacje, linki), których odczyt tabel
   nie oddaje. Trzeba je naprawić albo rozdzielić (np. rekordy Kaikki z wieloma
   znaczeniami).

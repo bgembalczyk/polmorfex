@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.kaikki_deferral import (
+    MULTIPLE_TEMPLATES_REASON,
     DeferredCells,
     alternative_reason,
     template_reason,
@@ -131,12 +132,24 @@ class Paradigms:
         etymon = next(
             (n.template_name for n in nodes if n.template_index == 0), ""
         )
-        for cells in long_etymology_cells(row, etymon):
-            reason, column = (
+        templates = [
+            (
+                cells,
                 template_reason(cells)
                 if self.layout.listed is not None
-                else ("", "")
+                else ("", ""),
             )
+            for cells in long_etymology_cells(row, etymon)
+        ]
+        if (
+            self.layout.listed is not None
+            and sum(not reason for _, (reason, _) in templates) > 1
+        ):
+            many = (MULTIPLE_TEMPLATES_REASON, "record_row")
+            templates = [
+                (cells, hit if hit[0] else many) for cells, hit in templates
+            ]
+        for cells, (reason, column) in templates:
             if reason:
                 # The reader would rebuild the omitted template.
                 if etymon and cells[0] == "0":
@@ -181,8 +194,10 @@ class Paradigms:
             return []
         if not (cells := alternative_cells(row, part)):
             return []
-        if self.layout.listed is not None and part == INFLECTED_PART:
-            reason, column = alternative_reason(cells)
+        if self.layout.listed is not None:
+            reason, column = alternative_reason(
+                cells, self.alternatives_key(part)
+            )
             if reason:
                 return [
                     DeferredCells(ALTERNATIVES_TABLE, cell, reason, column)

@@ -4,507 +4,412 @@ record_row	category	sources
 5	"Polish phrasebook"	kaikki_enwiktionary
 6	"Chełmno Polish"	kaikki_enwiktionary
 22	"Polish greetings"	kaikki_enwiktionary
-32	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-37	"Polish diminutives of female given names"	kaikki_enwiktionary
-37	"Polish female given names"	kaikki_enwiktionary
-37	"Polish given names"	kaikki_enwiktionary
-37	"Polish terms suffixed with -a"	kaikki_enwiktionary
-38	"Kuyavian Polish"	kaikki_enwiktionary
-39	"Polish greetings"	kaikki_enwiktionary
-41	"Kielce Polish"	kaikki_enwiktionary
-41	"Podhale Polish"	kaikki_enwiktionary
-41	"Podlachia Polish"	kaikki_enwiktionary
-41	"Western Kraków Polish"	kaikki_enwiktionary
-41	"Łęczyca Polish"	kaikki_enwiktionary
-47	"Przemyśl Polish"	kaikki_enwiktionary
-48	"Polish farewells"	kaikki_enwiktionary
-49	"Polish particles"	kaikki_enwiktionary
-51	"Łowicz Polish"	kaikki_enwiktionary
-51	"Polish back-formations"	kaikki_enwiktionary
-52	"Central Greater Poland Polish"	kaikki_enwiktionary
-52	"Poznań Polish"	kaikki_enwiktionary
-52	"Urban Polish"	kaikki_enwiktionary
-52	"Zagórze Polish"	kaikki_enwiktionary
-54	"Far Masovian Polish"	kaikki_enwiktionary
-54	"Polish deverbals"	kaikki_enwiktionary
-58	"Polish onomatopoeias"	kaikki_enwiktionary
-60	"Polish internationalisms"	kaikki_enwiktionary
-71	"Polish pronouns"	kaikki_enwiktionary
-74	"Kuyavian Polish"	kaikki_enwiktionary
-74	"Polish diminutives of male given names"	kaikki_enwiktionary
-74	"Polish given names"	kaikki_enwiktionary
-74	"Polish male given names"	kaikki_enwiktionary
-77	"Zagórze Polish"	kaikki_enwiktionary
-77	"Polish deverbals"	kaikki_enwiktionary
-82	"Polish particles"	kaikki_enwiktionary
-83	"Kociewie Polish"	kaikki_enwiktionary
-83	"Malbork Polish"	kaikki_enwiktionary
-84	"Polish particles"	kaikki_enwiktionary
-87	"Polish particles"	kaikki_enwiktionary
-88	"Polish terms prefixed with mimo-"	kaikki_enwiktionary
-93	"Polish deverbals"	kaikki_enwiktionary
-93	"Przemyśl Polish"	kaikki_enwiktionary
-94	"Łowicz Polish"	kaikki_enwiktionary
-97	"Polish particles"	kaikki_enwiktionary
-101	"Polish phrasebook"	kaikki_enwiktionary
-110	"Łowicz Polish"	kaikki_enwiktionary
-111	"Polish prepositions"	kaikki_enwiktionary
-112	"Lasovia Polish"	kaikki_enwiktionary
-112	"Polish deverbals"	kaikki_enwiktionary
-113	"Polish greetings"	kaikki_enwiktionary
-113	"Polish phrasebook"	kaikki_enwiktionary
-114	"Middle Polish"	kaikki_enwiktionary
-114	"Polish particles"	kaikki_enwiktionary
-115	"Kuyavian Polish"	kaikki_enwiktionary
-119	"Far Masovian Polish"	kaikki_enwiktionary
-119	"Polish back-formations"	kaikki_enwiktionary
-119	"Polish terms suffixed with -no"	kaikki_enwiktionary
-124	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-124	"Far Masovian Polish"	kaikki_enwiktionary
-124	"Kielce Polish"	kaikki_enwiktionary
-126	"Polish internationalisms"	kaikki_enwiktionary
-127	"Polish particles"	kaikki_enwiktionary
-129	"Far Masovian Polish"	kaikki_enwiktionary
-129	"Polish deverbals"	kaikki_enwiktionary
-135	"Żywiec Polish"	kaikki_enwiktionary
-139	"Polish surnames"	kaikki_enwiktionary
-141	"Polish given names"	kaikki_enwiktionary
-141	"Polish male given names"	kaikki_enwiktionary
-142	"Polish animal commands"	kaikki_enwiktionary
-142	"Polish onomatopoeias"	kaikki_enwiktionary
-146	"Polish proverbs"	kaikki_enwiktionary
-150	"Polish pre-1936 spellings"	kaikki_enwiktionary
-151	"Polish proverbs"	kaikki_enwiktionary
-153	"Kuyavian Polish"	kaikki_enwiktionary
-153	"Polish diminutives of female given names"	kaikki_enwiktionary
-153	"Polish female given names"	kaikki_enwiktionary
-153	"Polish given names"	kaikki_enwiktionary
-153	"Polish terms suffixed with -cha"	kaikki_enwiktionary
-154	"Polish given names"	kaikki_enwiktionary
-154	"Polish male given names"	kaikki_enwiktionary
-155	"Polish male surnames"	kaikki_enwiktionary
-155	"Polish surnames"	kaikki_enwiktionary
+31	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+36	"Polish diminutives of female given names"	kaikki_enwiktionary
+36	"Polish female given names"	kaikki_enwiktionary
+36	"Polish given names"	kaikki_enwiktionary
+36	"Polish terms suffixed with -a"	kaikki_enwiktionary
+37	"Kuyavian Polish"	kaikki_enwiktionary
+38	"Polish greetings"	kaikki_enwiktionary
+40	"Kielce Polish"	kaikki_enwiktionary
+40	"Podhale Polish"	kaikki_enwiktionary
+40	"Podlachia Polish"	kaikki_enwiktionary
+40	"Western Kraków Polish"	kaikki_enwiktionary
+40	"Łęczyca Polish"	kaikki_enwiktionary
+46	"Przemyśl Polish"	kaikki_enwiktionary
+47	"Polish farewells"	kaikki_enwiktionary
+48	"Polish particles"	kaikki_enwiktionary
+50	"Łowicz Polish"	kaikki_enwiktionary
+50	"Polish back-formations"	kaikki_enwiktionary
+51	"Central Greater Poland Polish"	kaikki_enwiktionary
+51	"Poznań Polish"	kaikki_enwiktionary
+51	"Urban Polish"	kaikki_enwiktionary
+51	"Zagórze Polish"	kaikki_enwiktionary
+53	"Far Masovian Polish"	kaikki_enwiktionary
+53	"Polish deverbals"	kaikki_enwiktionary
+55	"Polish onomatopoeias"	kaikki_enwiktionary
+57	"Polish internationalisms"	kaikki_enwiktionary
+67	"Polish pronouns"	kaikki_enwiktionary
+70	"Kuyavian Polish"	kaikki_enwiktionary
+70	"Polish diminutives of male given names"	kaikki_enwiktionary
+70	"Polish given names"	kaikki_enwiktionary
+70	"Polish male given names"	kaikki_enwiktionary
+73	"Zagórze Polish"	kaikki_enwiktionary
+73	"Polish deverbals"	kaikki_enwiktionary
+77	"Polish particles"	kaikki_enwiktionary
+78	"Kociewie Polish"	kaikki_enwiktionary
+78	"Malbork Polish"	kaikki_enwiktionary
+79	"Polish particles"	kaikki_enwiktionary
+82	"Polish terms prefixed with mimo-"	kaikki_enwiktionary
+85	"Polish deverbals"	kaikki_enwiktionary
+85	"Przemyśl Polish"	kaikki_enwiktionary
+86	"Łowicz Polish"	kaikki_enwiktionary
+89	"Polish particles"	kaikki_enwiktionary
+93	"Polish phrasebook"	kaikki_enwiktionary
+101	"Łowicz Polish"	kaikki_enwiktionary
+102	"Polish prepositions"	kaikki_enwiktionary
+103	"Lasovia Polish"	kaikki_enwiktionary
+103	"Polish deverbals"	kaikki_enwiktionary
+104	"Middle Polish"	kaikki_enwiktionary
+104	"Polish particles"	kaikki_enwiktionary
+105	"Kuyavian Polish"	kaikki_enwiktionary
+109	"Far Masovian Polish"	kaikki_enwiktionary
+109	"Polish back-formations"	kaikki_enwiktionary
+109	"Polish terms suffixed with -no"	kaikki_enwiktionary
+114	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+114	"Far Masovian Polish"	kaikki_enwiktionary
+114	"Kielce Polish"	kaikki_enwiktionary
+116	"Polish internationalisms"	kaikki_enwiktionary
+118	"Far Masovian Polish"	kaikki_enwiktionary
+118	"Polish deverbals"	kaikki_enwiktionary
+124	"Żywiec Polish"	kaikki_enwiktionary
+129	"Polish animal commands"	kaikki_enwiktionary
+129	"Polish onomatopoeias"	kaikki_enwiktionary
+133	"Polish proverbs"	kaikki_enwiktionary
+136	"Polish pre-1936 spellings"	kaikki_enwiktionary
+137	"Polish proverbs"	kaikki_enwiktionary
+138	"Kuyavian Polish"	kaikki_enwiktionary
+138	"Polish diminutives of female given names"	kaikki_enwiktionary
+138	"Polish female given names"	kaikki_enwiktionary
+138	"Polish given names"	kaikki_enwiktionary
+138	"Polish terms suffixed with -cha"	kaikki_enwiktionary
+139	"Lasovia Polish"	kaikki_enwiktionary
+140	"Polish proverbs"	kaikki_enwiktionary
+141	"Zagórze Polish"	kaikki_enwiktionary
+142	"Polish pronouns"	kaikki_enwiktionary
+143	"Polish pronouns"	kaikki_enwiktionary
+145	"Polish phrasebook"	kaikki_enwiktionary
+145	"Polish toasts"	kaikki_enwiktionary
+147	"Kielce Polish"	kaikki_enwiktionary
+147	"Polish deverbals"	kaikki_enwiktionary
 156	"Polish male surnames"	kaikki_enwiktionary
 156	"Polish surnames"	kaikki_enwiktionary
-157	"Polish male surnames"	kaikki_enwiktionary
-157	"Polish surnames"	kaikki_enwiktionary
+156	"Polish terms suffixed with -owicz"	kaikki_enwiktionary
 158	"Lasovia Polish"	kaikki_enwiktionary
-159	"Polish surnames"	kaikki_enwiktionary
-160	"Polish proverbs"	kaikki_enwiktionary
-161	"Zagórze Polish"	kaikki_enwiktionary
-162	"Polish pronouns"	kaikki_enwiktionary
-164	"Polish pronouns"	kaikki_enwiktionary
-168	"Polish surnames"	kaikki_enwiktionary
+158	"Polish deverbals"	kaikki_enwiktionary
+159	"Polish internationalisms"	kaikki_enwiktionary
+160	"Polish pluralia tantum"	kaikki_enwiktionary
+161	"Polish greetings"	kaikki_enwiktionary
+162	"Kielce Polish"	kaikki_enwiktionary
+162	"Polish deverbals"	kaikki_enwiktionary
+165	"Polish proverbs"	kaikki_enwiktionary
+166	"Eastern Kraków Polish"	kaikki_enwiktionary
+168	"Kielce Polish"	kaikki_enwiktionary
+169	"Polish interrogative pronouns"	kaikki_enwiktionary
 169	"Polish pronouns"	kaikki_enwiktionary
-170	"Polish phrasebook"	kaikki_enwiktionary
-170	"Polish toasts"	kaikki_enwiktionary
 172	"Kielce Polish"	kaikki_enwiktionary
-172	"Polish deverbals"	kaikki_enwiktionary
-179	"Polish male surnames"	kaikki_enwiktionary
-179	"Polish surnames"	kaikki_enwiktionary
-181	"Polish surnames"	kaikki_enwiktionary
-183	"Polish male surnames"	kaikki_enwiktionary
-183	"Polish surnames"	kaikki_enwiktionary
-183	"Polish terms suffixed with -owicz"	kaikki_enwiktionary
-185	"Lasovia Polish"	kaikki_enwiktionary
-185	"Polish deverbals"	kaikki_enwiktionary
-186	"Polish internationalisms"	kaikki_enwiktionary
-187	"Polish pluralia tantum"	kaikki_enwiktionary
-188	"Polish greetings"	kaikki_enwiktionary
-189	"Polish female surnames"	kaikki_enwiktionary
-189	"Polish surnames"	kaikki_enwiktionary
-190	"Polish female surnames"	kaikki_enwiktionary
-190	"Polish surnames"	kaikki_enwiktionary
-191	"Kielce Polish"	kaikki_enwiktionary
-191	"Polish deverbals"	kaikki_enwiktionary
-194	"Polish proverbs"	kaikki_enwiktionary
-195	"Eastern Kraków Polish"	kaikki_enwiktionary
-197	"Kielce Polish"	kaikki_enwiktionary
-200	"Polish interrogative pronouns"	kaikki_enwiktionary
-200	"Polish pronouns"	kaikki_enwiktionary
-203	"Kielce Polish"	kaikki_enwiktionary
-208	"Polish onomatopoeias"	kaikki_enwiktionary
-209	"Polish univerbations"	kaikki_enwiktionary
-210	"Polish determiners"	kaikki_enwiktionary
-215	"Polish pronouns"	kaikki_enwiktionary
-216	"Polish pronouns"	kaikki_enwiktionary
+177	"Polish onomatopoeias"	kaikki_enwiktionary
+178	"Polish univerbations"	kaikki_enwiktionary
+184	"Polish particles"	kaikki_enwiktionary
+185	"Polish particles"	kaikki_enwiktionary
+188	"Polish onomatopoeias"	kaikki_enwiktionary
+189	"Zagórze Polish"	kaikki_enwiktionary
+190	"Polish particles"	kaikki_enwiktionary
+191	"Polish prepositions"	kaikki_enwiktionary
+192	"Polish prepositions"	kaikki_enwiktionary
+193	"Polish prepositions"	kaikki_enwiktionary
+194	"Polish prepositions"	kaikki_enwiktionary
+199	"Polish prepositions"	kaikki_enwiktionary
+205	"Polish prepositions"	kaikki_enwiktionary
+206	"Polish prepositions"	kaikki_enwiktionary
+207	"Polish prepositions"	kaikki_enwiktionary
+209	"Kielce Polish"	kaikki_enwiktionary
+209	"Lasovia Polish"	kaikki_enwiktionary
+209	"Przemyśl Polish"	kaikki_enwiktionary
+209	"Zagórze Polish"	kaikki_enwiktionary
+209	"Żywiec Polish"	kaikki_enwiktionary
+213	"Polish particles"	kaikki_enwiktionary
+216	"Polish univerbations"	kaikki_enwiktionary
+217	"Zagórze Polish"	kaikki_enwiktionary
+217	"Polish onomatopoeias"	kaikki_enwiktionary
+218	"Polish particles"	kaikki_enwiktionary
 219	"Polish particles"	kaikki_enwiktionary
 220	"Polish particles"	kaikki_enwiktionary
-227	"Polish onomatopoeias"	kaikki_enwiktionary
-228	"Zagórze Polish"	kaikki_enwiktionary
+221	"Polish particles"	kaikki_enwiktionary
+222	"Polish particles"	kaikki_enwiktionary
+228	"Polish particles"	kaikki_enwiktionary
 229	"Polish particles"	kaikki_enwiktionary
-230	"Polish particles"	kaikki_enwiktionary
-231	"Polish particles"	kaikki_enwiktionary
-233	"Zagórze Polish"	kaikki_enwiktionary
-234	"Polish prepositions"	kaikki_enwiktionary
-235	"Polish prepositions"	kaikki_enwiktionary
-236	"Polish prepositions"	kaikki_enwiktionary
-237	"Polish prepositions"	kaikki_enwiktionary
-242	"Polish prepositions"	kaikki_enwiktionary
-244	"Polish prepositions"	kaikki_enwiktionary
-249	"Polish prepositions"	kaikki_enwiktionary
-250	"Polish prepositions"	kaikki_enwiktionary
-251	"Polish prepositions"	kaikki_enwiktionary
-252	"Polish prepositions"	kaikki_enwiktionary
-254	"Kielce Polish"	kaikki_enwiktionary
-254	"Lasovia Polish"	kaikki_enwiktionary
-254	"Przemyśl Polish"	kaikki_enwiktionary
-254	"Zagórze Polish"	kaikki_enwiktionary
-254	"Żywiec Polish"	kaikki_enwiktionary
-258	"Polish particles"	kaikki_enwiktionary
-259	"Polish particles"	kaikki_enwiktionary
+234	"Polish particles"	kaikki_enwiktionary
+240	"Polish particles"	kaikki_enwiktionary
+240	"Polish univerbations"	kaikki_enwiktionary
+241	"Polish prepositions"	kaikki_enwiktionary
+253	"Polish prepositions"	kaikki_enwiktionary
 260	"Polish particles"	kaikki_enwiktionary
-265	"Polish univerbations"	kaikki_enwiktionary
-268	"Zagórze Polish"	kaikki_enwiktionary
-268	"Polish onomatopoeias"	kaikki_enwiktionary
-271	"Polish prepositions"	kaikki_enwiktionary
-272	"Polish prepositions"	kaikki_enwiktionary
-273	"Polish particles"	kaikki_enwiktionary
-274	"Polish particles"	kaikki_enwiktionary
-275	"Polish particles"	kaikki_enwiktionary
-276	"Polish particles"	kaikki_enwiktionary
-277	"Polish particles"	kaikki_enwiktionary
-283	"Polish particles"	kaikki_enwiktionary
-284	"Polish particles"	kaikki_enwiktionary
-289	"Polish particles"	kaikki_enwiktionary
-299	"Polish particles"	kaikki_enwiktionary
-299	"Polish univerbations"	kaikki_enwiktionary
-300	"Polish prepositions"	kaikki_enwiktionary
-313	"Polish prepositions"	kaikki_enwiktionary
-328	"Polish particles"	kaikki_enwiktionary
-329	"Polish particles"	kaikki_enwiktionary
-333	"Łowicz Polish"	kaikki_enwiktionary
-335	"Polish particles"	kaikki_enwiktionary
-336	"Przemyśl Polish"	kaikki_enwiktionary
-338	"Polish particles"	kaikki_enwiktionary
-339	"Polish particles"	kaikki_enwiktionary
-340	"Polish particles"	kaikki_enwiktionary
-341	"Polish onomatopoeias"	kaikki_enwiktionary
-345	"Polish terms suffixed with -ować"	kaikki_enwiktionary
-371	"Łowicz Polish"	kaikki_enwiktionary
-373	"Polish prepositions"	kaikki_enwiktionary
-374	"Polish prepositions"	kaikki_enwiktionary
-375	"Kuyavian Polish"	kaikki_enwiktionary
-375	"Lasovia Polish"	kaikki_enwiktionary
-375	"Near Masovian Polish"	kaikki_enwiktionary
-377	"Kielce Polish"	kaikki_enwiktionary
-381	"Polish proverbs"	kaikki_enwiktionary
-382	"Polish proverbs"	kaikki_enwiktionary
-385	"Polish diminutives of female given names"	kaikki_enwiktionary
-385	"Polish female given names"	kaikki_enwiktionary
-385	"Polish given names"	kaikki_enwiktionary
-385	"Polish terms suffixed with -ia"	kaikki_enwiktionary
-391	"Polish particles"	kaikki_enwiktionary
-392	"Polish particles"	kaikki_enwiktionary
-393	"Polish particles"	kaikki_enwiktionary
-394	"Middle Polish"	kaikki_enwiktionary
-394	"Podlachia Polish"	kaikki_enwiktionary
-394	"Polish particles"	kaikki_enwiktionary
-394	"Polish terms suffixed with -ć"	kaikki_enwiktionary
-395	"Polish terms suffixed with -ż"	kaikki_enwiktionary
-398	"Polish prepositions"	kaikki_enwiktionary
-400	"Polish onomatopoeias"	kaikki_enwiktionary
-404	"Polish pre-1936 spellings"	kaikki_enwiktionary
-407	"Polish particles"	kaikki_enwiktionary
-411	"Polish particles"	kaikki_enwiktionary
-421	"Polish deverbals"	kaikki_enwiktionary
-424	"Polish particles"	kaikki_enwiktionary
-425	"Polish particles"	kaikki_enwiktionary
-426	"Polish particles"	kaikki_enwiktionary
-427	"Polish particles"	kaikki_enwiktionary
-428	"Polish particles"	kaikki_enwiktionary
-429	"Polish particles"	kaikki_enwiktionary
-430	"Polish particles"	kaikki_enwiktionary
-431	"Polish particles"	kaikki_enwiktionary
-432	"Polish particles"	kaikki_enwiktionary
-434	"Polish particles"	kaikki_enwiktionary
-443	"Polish particles"	kaikki_enwiktionary
-449	"Polish particles"	kaikki_enwiktionary
-451	"Polish particles"	kaikki_enwiktionary
-454	"Polish prepositions"	kaikki_enwiktionary
-455	"Polish particles"	kaikki_enwiktionary
-458	"Polish prepositions"	kaikki_enwiktionary
-463	"Polish particles"	kaikki_enwiktionary
-466	"Polish particles"	kaikki_enwiktionary
-467	"Polish particles"	kaikki_enwiktionary
-468	"Polish particles"	kaikki_enwiktionary
-469	"Polish particles"	kaikki_enwiktionary
-470	"Polish particles"	kaikki_enwiktionary
-471	"Polish particles"	kaikki_enwiktionary
-472	"Polish particles"	kaikki_enwiktionary
-479	"Polish particles"	kaikki_enwiktionary
-479	"Polish pleonastic compounds"	kaikki_enwiktionary
-483	"Polish interrogative pronouns"	kaikki_enwiktionary
-483	"Polish pronouns"	kaikki_enwiktionary
-487	"Polish terms with secondary nasalization"	kaikki_enwiktionary
-488	"Chełmno Polish"	kaikki_enwiktionary
-488	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-489	"Polish greetings"	kaikki_enwiktionary
-491	"Polish male surnames"	kaikki_enwiktionary
-491	"Polish surnames"	kaikki_enwiktionary
-492	"Middle Polish"	kaikki_enwiktionary
-495	"Polish greetings"	kaikki_enwiktionary
-496	"Polish litotes"	kaikki_enwiktionary
-498	"Kuyavian Polish"	kaikki_enwiktionary
-498	"Polish given names"	kaikki_enwiktionary
-498	"Polish male given names"	kaikki_enwiktionary
-499	"Kuyavian Polish"	kaikki_enwiktionary
-499	"Polish given names"	kaikki_enwiktionary
-499	"Polish male given names"	kaikki_enwiktionary
-500	"Kuyavian Polish"	kaikki_enwiktionary
-500	"Polish ellipses"	kaikki_enwiktionary
-501	"Kuyavian Polish"	kaikki_enwiktionary
-502	"Kuyavian Polish"	kaikki_enwiktionary
-502	"Polish diminutives of female given names"	kaikki_enwiktionary
-502	"Polish female given names"	kaikki_enwiktionary
-502	"Polish given names"	kaikki_enwiktionary
-502	"Polish terms suffixed with -cha"	kaikki_enwiktionary
-503	"Kuyavian Polish"	kaikki_enwiktionary
-503	"Polish diminutives of female given names"	kaikki_enwiktionary
-503	"Polish female given names"	kaikki_enwiktionary
-503	"Polish given names"	kaikki_enwiktionary
-503	"Polish terms suffixed with -ka"	kaikki_enwiktionary
-504	"Polish male surnames"	kaikki_enwiktionary
-504	"Polish surnames"	kaikki_enwiktionary
-505	"Kuyavian Polish"	kaikki_enwiktionary
-505	"Polish diminutives of female given names"	kaikki_enwiktionary
-505	"Polish female given names"	kaikki_enwiktionary
-505	"Polish given names"	kaikki_enwiktionary
-505	"Polish terms suffixed with -cha"	kaikki_enwiktionary
-506	"Kuyavian Polish"	kaikki_enwiktionary
-506	"Polish diminutives of female given names"	kaikki_enwiktionary
-506	"Polish female given names"	kaikki_enwiktionary
-506	"Polish given names"	kaikki_enwiktionary
-506	"Polish terms suffixed with -ka"	kaikki_enwiktionary
-506	"Polish terms suffixed with -sia"	kaikki_enwiktionary
-507	"Kuyavian Polish"	kaikki_enwiktionary
-507	"Polish diminutives of female given names"	kaikki_enwiktionary
-507	"Polish female given names"	kaikki_enwiktionary
-507	"Polish given names"	kaikki_enwiktionary
-508	"Kuyavian Polish"	kaikki_enwiktionary
-508	"Polish terms with secondary nasalization"	kaikki_enwiktionary
-509	"Kuyavian Polish"	kaikki_enwiktionary
-509	"Polish terms suffixed with -ądź"	kaikki_enwiktionary
-510	"Kuyavian Polish"	kaikki_enwiktionary
-510	"Polish terms prefixed with ob-"	kaikki_enwiktionary
-511	"Kuyavian Polish"	kaikki_enwiktionary
-511	"Polish diminutives of female given names"	kaikki_enwiktionary
-511	"Polish female given names"	kaikki_enwiktionary
-511	"Polish given names"	kaikki_enwiktionary
-511	"Polish terms suffixed with -ia"	kaikki_enwiktionary
-512	"Kuyavian Polish"	kaikki_enwiktionary
-513	"Kuyavian Polish"	kaikki_enwiktionary
-513	"Polish female given names"	kaikki_enwiktionary
-513	"Polish given names"	kaikki_enwiktionary
-513	"Polish terms interfixed with -ch-"	kaikki_enwiktionary
-513	"Polish terms suffixed with -owa"	kaikki_enwiktionary
-514	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-514	"Kuyavian Polish"	kaikki_enwiktionary
-515	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-516	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-517	"Polish prepositions"	kaikki_enwiktionary
-518	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-519	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-520	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-521	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-521	"Polish given names"	kaikki_enwiktionary
-521	"Polish male given names"	kaikki_enwiktionary
-522	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-522	"Polish deverbals"	kaikki_enwiktionary
+264	"Łowicz Polish"	kaikki_enwiktionary
+266	"Polish particles"	kaikki_enwiktionary
+267	"Przemyśl Polish"	kaikki_enwiktionary
+269	"Polish onomatopoeias"	kaikki_enwiktionary
+273	"Polish terms suffixed with -ować"	kaikki_enwiktionary
+299	"Łowicz Polish"	kaikki_enwiktionary
+301	"Polish prepositions"	kaikki_enwiktionary
+302	"Polish prepositions"	kaikki_enwiktionary
+303	"Kielce Polish"	kaikki_enwiktionary
+307	"Polish proverbs"	kaikki_enwiktionary
+308	"Polish proverbs"	kaikki_enwiktionary
+311	"Polish diminutives of female given names"	kaikki_enwiktionary
+311	"Polish female given names"	kaikki_enwiktionary
+311	"Polish given names"	kaikki_enwiktionary
+311	"Polish terms suffixed with -ia"	kaikki_enwiktionary
+316	"Middle Polish"	kaikki_enwiktionary
+316	"Podlachia Polish"	kaikki_enwiktionary
+316	"Polish particles"	kaikki_enwiktionary
+316	"Polish terms suffixed with -ć"	kaikki_enwiktionary
+317	"Polish terms suffixed with -ż"	kaikki_enwiktionary
+319	"Polish prepositions"	kaikki_enwiktionary
+320	"Polish onomatopoeias"	kaikki_enwiktionary
+324	"Polish pre-1936 spellings"	kaikki_enwiktionary
+326	"Polish particles"	kaikki_enwiktionary
+339	"Polish deverbals"	kaikki_enwiktionary
+343	"Polish particles"	kaikki_enwiktionary
+349	"Polish particles"	kaikki_enwiktionary
+355	"Polish particles"	kaikki_enwiktionary
+357	"Polish particles"	kaikki_enwiktionary
+360	"Polish prepositions"	kaikki_enwiktionary
+361	"Polish particles"	kaikki_enwiktionary
+364	"Polish prepositions"	kaikki_enwiktionary
+366	"Polish particles"	kaikki_enwiktionary
+368	"Polish particles"	kaikki_enwiktionary
+369	"Polish particles"	kaikki_enwiktionary
+370	"Polish particles"	kaikki_enwiktionary
+371	"Polish particles"	kaikki_enwiktionary
+372	"Polish particles"	kaikki_enwiktionary
+377	"Polish particles"	kaikki_enwiktionary
+377	"Polish pleonastic compounds"	kaikki_enwiktionary
+381	"Polish interrogative pronouns"	kaikki_enwiktionary
+381	"Polish pronouns"	kaikki_enwiktionary
+385	"Polish terms with secondary nasalization"	kaikki_enwiktionary
+386	"Chełmno Polish"	kaikki_enwiktionary
+386	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+388	"Middle Polish"	kaikki_enwiktionary
+391	"Polish greetings"	kaikki_enwiktionary
+393	"Kuyavian Polish"	kaikki_enwiktionary
+393	"Polish given names"	kaikki_enwiktionary
+393	"Polish male given names"	kaikki_enwiktionary
+394	"Kuyavian Polish"	kaikki_enwiktionary
+394	"Polish given names"	kaikki_enwiktionary
+394	"Polish male given names"	kaikki_enwiktionary
+395	"Kuyavian Polish"	kaikki_enwiktionary
+395	"Polish ellipses"	kaikki_enwiktionary
+396	"Kuyavian Polish"	kaikki_enwiktionary
+397	"Kuyavian Polish"	kaikki_enwiktionary
+397	"Polish diminutives of female given names"	kaikki_enwiktionary
+397	"Polish female given names"	kaikki_enwiktionary
+397	"Polish given names"	kaikki_enwiktionary
+397	"Polish terms suffixed with -cha"	kaikki_enwiktionary
+398	"Kuyavian Polish"	kaikki_enwiktionary
+398	"Polish diminutives of female given names"	kaikki_enwiktionary
+398	"Polish female given names"	kaikki_enwiktionary
+398	"Polish given names"	kaikki_enwiktionary
+398	"Polish terms suffixed with -ka"	kaikki_enwiktionary
+398	"Polish terms suffixed with -sia"	kaikki_enwiktionary
+399	"Kuyavian Polish"	kaikki_enwiktionary
+399	"Polish diminutives of female given names"	kaikki_enwiktionary
+399	"Polish female given names"	kaikki_enwiktionary
+399	"Polish given names"	kaikki_enwiktionary
+400	"Kuyavian Polish"	kaikki_enwiktionary
+400	"Polish terms with secondary nasalization"	kaikki_enwiktionary
+401	"Kuyavian Polish"	kaikki_enwiktionary
+401	"Polish terms suffixed with -ądź"	kaikki_enwiktionary
+402	"Kuyavian Polish"	kaikki_enwiktionary
+402	"Polish terms prefixed with ob-"	kaikki_enwiktionary
+403	"Kuyavian Polish"	kaikki_enwiktionary
+403	"Polish diminutives of female given names"	kaikki_enwiktionary
+403	"Polish female given names"	kaikki_enwiktionary
+403	"Polish given names"	kaikki_enwiktionary
+403	"Polish terms suffixed with -ia"	kaikki_enwiktionary
+404	"Kuyavian Polish"	kaikki_enwiktionary
+405	"Kuyavian Polish"	kaikki_enwiktionary
+405	"Polish female given names"	kaikki_enwiktionary
+405	"Polish given names"	kaikki_enwiktionary
+405	"Polish terms interfixed with -ch-"	kaikki_enwiktionary
+405	"Polish terms suffixed with -owa"	kaikki_enwiktionary
+406	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+407	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+408	"Polish prepositions"	kaikki_enwiktionary
+409	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+410	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+411	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+412	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+412	"Polish deverbals"	kaikki_enwiktionary
+413	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+413	"Polish deverbals"	kaikki_enwiktionary
+414	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+415	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+416	"Lasovia Polish"	kaikki_enwiktionary
+417	"Far Masovian Polish"	kaikki_enwiktionary
+417	"Polish onomatopoeias"	kaikki_enwiktionary
+418	"Chełmno Polish"	kaikki_enwiktionary
+420	"Far Masovian Polish"	kaikki_enwiktionary
+421	"Far Masovian Polish"	kaikki_enwiktionary
+422	"Far Masovian Polish"	kaikki_enwiktionary
+422	"Polish deverbals"	kaikki_enwiktionary
+423	"Far Masovian Polish"	kaikki_enwiktionary
+424	"Far Masovian Polish"	kaikki_enwiktionary
+425	"Far Masovian Polish"	kaikki_enwiktionary
+425	"Polish onomatopoeias"	kaikki_enwiktionary
+425	"Polish terms suffixed with -ać"	kaikki_enwiktionary
+426	"Far Masovian Polish"	kaikki_enwiktionary
+427	"Far Masovian Polish"	kaikki_enwiktionary
+428	"Far Masovian Polish"	kaikki_enwiktionary
+428	"Polish deverbals"	kaikki_enwiktionary
+428	"Polish pluralia tantum"	kaikki_enwiktionary
+429	"Far Masovian Polish"	kaikki_enwiktionary
+430	"Far Masovian Polish"	kaikki_enwiktionary
+431	"Far Masovian Polish"	kaikki_enwiktionary
+432	"Far Masovian Polish"	kaikki_enwiktionary
+432	"Kielce Polish"	kaikki_enwiktionary
+432	"Lasovia Polish"	kaikki_enwiktionary
+432	"Podegrodzie Polish"	kaikki_enwiktionary
+432	"Przemyśl Polish"	kaikki_enwiktionary
+432	"Łowicz Polish"	kaikki_enwiktionary
+433	"Far Masovian Polish"	kaikki_enwiktionary
+433	"Polish deverbals"	kaikki_enwiktionary
+434	"Eastern Kraków Polish"	kaikki_enwiktionary
+434	"Polish back-formations"	kaikki_enwiktionary
+435	"Kociewie Polish"	kaikki_enwiktionary
+435	"Polish deverbals"	kaikki_enwiktionary
+436	"Central Greater Poland Polish"	kaikki_enwiktionary
+436	"Poznań Polish"	kaikki_enwiktionary
+436	"Urban Polish"	kaikki_enwiktionary
+437	"Malbork Polish"	kaikki_enwiktionary
+437	"Kociewie Polish"	kaikki_enwiktionary
+438	"Central Greater Poland Polish"	kaikki_enwiktionary
+438	"Poznań Polish"	kaikki_enwiktionary
+438	"Urban Polish"	kaikki_enwiktionary
+439	"Kociewie Polish"	kaikki_enwiktionary
+439	"Polish deverbals"	kaikki_enwiktionary
+440	"Kociewie Polish"	kaikki_enwiktionary
+440	"Polish terms suffixed with -ować"	kaikki_enwiktionary
+441	"Chełmno Polish"	kaikki_enwiktionary
+441	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+442	"Chełmno Polish"	kaikki_enwiktionary
+442	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+443	"Żywiec Polish"	kaikki_enwiktionary
+444	"Żywiec Polish"	kaikki_enwiktionary
+445	"Polish deverbals"	kaikki_enwiktionary
+445	"Żywiec Polish"	kaikki_enwiktionary
+446	"Żywiec Polish"	kaikki_enwiktionary
+447	"Polish diminutives of male given names"	kaikki_enwiktionary
+447	"Polish given names"	kaikki_enwiktionary
+447	"Polish male given names"	kaikki_enwiktionary
+447	"Polish terms suffixed with -ś"	kaikki_enwiktionary
+447	"Żywiec Polish"	kaikki_enwiktionary
+448	"Polish deverbals"	kaikki_enwiktionary
+448	"Żywiec Polish"	kaikki_enwiktionary
+449	"Przemyśl Polish"	kaikki_enwiktionary
+450	"Polish deverbals"	kaikki_enwiktionary
+450	"Przemyśl Polish"	kaikki_enwiktionary
+451	"Przemyśl Polish"	kaikki_enwiktionary
+452	"Przemyśl Polish"	kaikki_enwiktionary
+453	"Polish deverbals"	kaikki_enwiktionary
+453	"Przemyśl Polish"	kaikki_enwiktionary
+454	"Przemyśl Polish"	kaikki_enwiktionary
+455	"Polish deverbals"	kaikki_enwiktionary
+455	"Przemyśl Polish"	kaikki_enwiktionary
+456	"Regional Polish"	kaikki_enwiktionary
+457	"Kielce Polish"	kaikki_enwiktionary
+457	"Polish deverbals"	kaikki_enwiktionary
+458	"Kielce Polish"	kaikki_enwiktionary
+458	"Polish deverbals"	kaikki_enwiktionary
+459	"Kielce Polish"	kaikki_enwiktionary
+461	"Kielce Polish"	kaikki_enwiktionary
+462	"Kielce Polish"	kaikki_enwiktionary
+462	"Polish deverbals"	kaikki_enwiktionary
+462	"Polish pluralia tantum"	kaikki_enwiktionary
+463	"Kielce Polish"	kaikki_enwiktionary
+463	"Polish deverbals"	kaikki_enwiktionary
+464	"Kielce Polish"	kaikki_enwiktionary
+464	"Polish onomatopoeias"	kaikki_enwiktionary
+465	"Kielce Polish"	kaikki_enwiktionary
+465	"Polish terms prefixed with od-"	kaikki_enwiktionary
+466	"Kielce Polish"	kaikki_enwiktionary
+467	"Kielce Polish"	kaikki_enwiktionary
+468	"Biecz Polish"	kaikki_enwiktionary
+468	"Polish deverbals"	kaikki_enwiktionary
+469	"Biecz Polish"	kaikki_enwiktionary
+470	"Biecz Polish"	kaikki_enwiktionary
+470	"Polish deverbals"	kaikki_enwiktionary
+471	"Biecz Polish"	kaikki_enwiktionary
+472	"Biecz Polish"	kaikki_enwiktionary
+472	"Polish deverbals"	kaikki_enwiktionary
+473	"Zagórze Polish"	kaikki_enwiktionary
+473	"Western Kraków Polish"	kaikki_enwiktionary
+474	"Podegrodzie Polish"	kaikki_enwiktionary
+475	"Podegrodzie Polish"	kaikki_enwiktionary
+475	"Polish deverbals"	kaikki_enwiktionary
+476	"Podegrodzie Polish"	kaikki_enwiktionary
+477	"Lasovia Polish"	kaikki_enwiktionary
+478	"Lasovia Polish"	kaikki_enwiktionary
+478	"Polish deverbals"	kaikki_enwiktionary
+479	"Lasovia Polish"	kaikki_enwiktionary
+479	"Polish deverbals"	kaikki_enwiktionary
+481	"Lasovia Polish"	kaikki_enwiktionary
+482	"Middle Polish"	kaikki_enwiktionary
+484	"Polish diminutives of female given names"	kaikki_enwiktionary
+484	"Polish female given names"	kaikki_enwiktionary
+484	"Polish given names"	kaikki_enwiktionary
+484	"Polish back-formations"	kaikki_enwiktionary
+484	"Polish terms suffixed with -uś"	kaikki_enwiktionary
+485	"Podlachia Polish"	kaikki_enwiktionary
+485	"Suwałki Polish"	kaikki_enwiktionary
+486	"Eastern Kraków Polish"	kaikki_enwiktionary
+486	"Polish pluralia tantum"	kaikki_enwiktionary
+487	"Far Masovian Polish"	kaikki_enwiktionary
+488	"Far Masovian Polish"	kaikki_enwiktionary
+489	"Eastern Kraków Polish"	kaikki_enwiktionary
+489	"Polish deverbals"	kaikki_enwiktionary
+489	"Polish pluralia tantum"	kaikki_enwiktionary
+490	"Kuyavian Polish"	kaikki_enwiktionary
+490	"Polish prepositions"	kaikki_enwiktionary
+490	"Łowicz Polish"	kaikki_enwiktionary
+491	"Kielce Polish"	kaikki_enwiktionary
+492	"Far Masovian Polish"	kaikki_enwiktionary
+493	"Middle Polish"	kaikki_enwiktionary
+495	"Far Masovian Polish"	kaikki_enwiktionary
+496	"Lasovia Polish"	kaikki_enwiktionary
+499	"Masovian Borderland Polish"	kaikki_enwiktionary
+499	"Polish deverbals"	kaikki_enwiktionary
+499	"Polish pluralia tantum"	kaikki_enwiktionary
+500	"Masovian Borderland Polish"	kaikki_enwiktionary
+501	"Łowicz Polish"	kaikki_enwiktionary
+502	"Łowicz Polish"	kaikki_enwiktionary
+503	"Łowicz Polish"	kaikki_enwiktionary
+504	"Łowicz Polish"	kaikki_enwiktionary
+505	"Łowicz Polish"	kaikki_enwiktionary
+506	"Łowicz Polish"	kaikki_enwiktionary
+507	"Łowicz Polish"	kaikki_enwiktionary
+508	"Łowicz Polish"	kaikki_enwiktionary
+509	"Łowicz Polish"	kaikki_enwiktionary
+510	"Polish deverbals"	kaikki_enwiktionary
+510	"Łowicz Polish"	kaikki_enwiktionary
+511	"Polish deverbals"	kaikki_enwiktionary
+511	"Polish pluralia tantum"	kaikki_enwiktionary
+511	"Łowicz Polish"	kaikki_enwiktionary
+512	"Polish terms suffixed with -ać"	kaikki_enwiktionary
+512	"Łowicz Polish"	kaikki_enwiktionary
+513	"Podhale Polish"	kaikki_enwiktionary
+514	"Polish cow names"	kaikki_enwiktionary
+514	"Western Kraków Polish"	kaikki_enwiktionary
+515	"Podhale Polish"	kaikki_enwiktionary
+515	"Polish animal names"	kaikki_enwiktionary
+516	"Western Kraków Polish"	kaikki_enwiktionary
+517	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
+517	"Western Kraków Polish"	kaikki_enwiktionary
+519	"Eastern Kraków Polish"	kaikki_enwiktionary
+520	"Polish minced oaths"	kaikki_enwiktionary
+521	"Podhale Polish"	kaikki_enwiktionary
+521	"Polish animal names"	kaikki_enwiktionary
+522	"Podlachia Polish"	kaikki_enwiktionary
 523	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-523	"Polish deverbals"	kaikki_enwiktionary
-524	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-525	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-526	"Lasovia Polish"	kaikki_enwiktionary
-527	"Far Masovian Polish"	kaikki_enwiktionary
-527	"Polish onomatopoeias"	kaikki_enwiktionary
-528	"Chełmno Polish"	kaikki_enwiktionary
-530	"Far Masovian Polish"	kaikki_enwiktionary
-531	"Far Masovian Polish"	kaikki_enwiktionary
-532	"Far Masovian Polish"	kaikki_enwiktionary
-532	"Polish deverbals"	kaikki_enwiktionary
-533	"Far Masovian Polish"	kaikki_enwiktionary
-534	"Far Masovian Polish"	kaikki_enwiktionary
-535	"Far Masovian Polish"	kaikki_enwiktionary
-535	"Polish onomatopoeias"	kaikki_enwiktionary
-535	"Polish terms suffixed with -ać"	kaikki_enwiktionary
-536	"Far Masovian Polish"	kaikki_enwiktionary
-537	"Far Masovian Polish"	kaikki_enwiktionary
-538	"Far Masovian Polish"	kaikki_enwiktionary
-538	"Polish deverbals"	kaikki_enwiktionary
-538	"Polish pluralia tantum"	kaikki_enwiktionary
-539	"Far Masovian Polish"	kaikki_enwiktionary
-540	"Far Masovian Polish"	kaikki_enwiktionary
-541	"Far Masovian Polish"	kaikki_enwiktionary
-542	"Far Masovian Polish"	kaikki_enwiktionary
-542	"Kielce Polish"	kaikki_enwiktionary
-542	"Lasovia Polish"	kaikki_enwiktionary
-542	"Podegrodzie Polish"	kaikki_enwiktionary
-542	"Przemyśl Polish"	kaikki_enwiktionary
-542	"Łowicz Polish"	kaikki_enwiktionary
-543	"Far Masovian Polish"	kaikki_enwiktionary
-543	"Polish deverbals"	kaikki_enwiktionary
-544	"Eastern Kraków Polish"	kaikki_enwiktionary
-544	"Polish back-formations"	kaikki_enwiktionary
-545	"Kociewie Polish"	kaikki_enwiktionary
-545	"Polish deverbals"	kaikki_enwiktionary
-546	"Central Greater Poland Polish"	kaikki_enwiktionary
-546	"Poznań Polish"	kaikki_enwiktionary
-546	"Urban Polish"	kaikki_enwiktionary
-547	"Malbork Polish"	kaikki_enwiktionary
-547	"Kociewie Polish"	kaikki_enwiktionary
-548	"Kociewie Polish"	kaikki_enwiktionary
-548	"Malbork Polish"	kaikki_enwiktionary
-549	"Kociewie Polish"	kaikki_enwiktionary
-549	"Polish deverbals"	kaikki_enwiktionary
-549	"Polish pluralia tantum"	kaikki_enwiktionary
-550	"Central Greater Poland Polish"	kaikki_enwiktionary
-550	"Poznań Polish"	kaikki_enwiktionary
-550	"Urban Polish"	kaikki_enwiktionary
-551	"Chełmno Polish"	kaikki_enwiktionary
-551	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-552	"Kociewie Polish"	kaikki_enwiktionary
-552	"Polish deverbals"	kaikki_enwiktionary
-553	"Kociewie Polish"	kaikki_enwiktionary
-553	"Polish terms suffixed with -ować"	kaikki_enwiktionary
-554	"Chełmno Polish"	kaikki_enwiktionary
-554	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-555	"Chełmno Polish"	kaikki_enwiktionary
-555	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-556	"Żywiec Polish"	kaikki_enwiktionary
-557	"Żywiec Polish"	kaikki_enwiktionary
-558	"Żywiec Polish"	kaikki_enwiktionary
-559	"Polish deverbals"	kaikki_enwiktionary
-559	"Żywiec Polish"	kaikki_enwiktionary
-560	"Żywiec Polish"	kaikki_enwiktionary
-561	"Polish diminutives of male given names"	kaikki_enwiktionary
-561	"Polish given names"	kaikki_enwiktionary
-561	"Polish male given names"	kaikki_enwiktionary
-561	"Polish terms suffixed with -ś"	kaikki_enwiktionary
-561	"Żywiec Polish"	kaikki_enwiktionary
-562	"Polish deverbals"	kaikki_enwiktionary
-562	"Żywiec Polish"	kaikki_enwiktionary
-563	"Przemyśl Polish"	kaikki_enwiktionary
-564	"Polish deverbals"	kaikki_enwiktionary
-564	"Przemyśl Polish"	kaikki_enwiktionary
-565	"Przemyśl Polish"	kaikki_enwiktionary
-566	"Przemyśl Polish"	kaikki_enwiktionary
-567	"Polish deverbals"	kaikki_enwiktionary
-567	"Przemyśl Polish"	kaikki_enwiktionary
-568	"Przemyśl Polish"	kaikki_enwiktionary
-569	"Polish deverbals"	kaikki_enwiktionary
-569	"Przemyśl Polish"	kaikki_enwiktionary
-570	"Regional Polish"	kaikki_enwiktionary
-571	"Kielce Polish"	kaikki_enwiktionary
-571	"Polish deverbals"	kaikki_enwiktionary
-572	"Kielce Polish"	kaikki_enwiktionary
-572	"Polish deverbals"	kaikki_enwiktionary
-573	"Kielce Polish"	kaikki_enwiktionary
-575	"Kielce Polish"	kaikki_enwiktionary
-576	"Kielce Polish"	kaikki_enwiktionary
-576	"Polish deverbals"	kaikki_enwiktionary
-576	"Polish pluralia tantum"	kaikki_enwiktionary
-577	"Kielce Polish"	kaikki_enwiktionary
-577	"Polish deverbals"	kaikki_enwiktionary
-578	"Kielce Polish"	kaikki_enwiktionary
-578	"Polish onomatopoeias"	kaikki_enwiktionary
-579	"Kielce Polish"	kaikki_enwiktionary
-579	"Polish terms prefixed with od-"	kaikki_enwiktionary
-580	"Kielce Polish"	kaikki_enwiktionary
-581	"Kielce Polish"	kaikki_enwiktionary
-582	"Biecz Polish"	kaikki_enwiktionary
-582	"Polish deverbals"	kaikki_enwiktionary
-583	"Biecz Polish"	kaikki_enwiktionary
-584	"Biecz Polish"	kaikki_enwiktionary
-584	"Polish deverbals"	kaikki_enwiktionary
-585	"Biecz Polish"	kaikki_enwiktionary
-586	"Biecz Polish"	kaikki_enwiktionary
-586	"Polish deverbals"	kaikki_enwiktionary
-587	"Zagórze Polish"	kaikki_enwiktionary
-587	"Western Kraków Polish"	kaikki_enwiktionary
-588	"Podegrodzie Polish"	kaikki_enwiktionary
-589	"Podegrodzie Polish"	kaikki_enwiktionary
-589	"Polish deverbals"	kaikki_enwiktionary
-590	"Podegrodzie Polish"	kaikki_enwiktionary
-591	"Lasovia Polish"	kaikki_enwiktionary
-592	"Lasovia Polish"	kaikki_enwiktionary
-592	"Polish deverbals"	kaikki_enwiktionary
-593	"Lasovia Polish"	kaikki_enwiktionary
-593	"Polish deverbals"	kaikki_enwiktionary
-595	"Lasovia Polish"	kaikki_enwiktionary
-596	"Middle Polish"	kaikki_enwiktionary
-598	"Polish diminutives of female given names"	kaikki_enwiktionary
-598	"Polish female given names"	kaikki_enwiktionary
-598	"Polish given names"	kaikki_enwiktionary
-598	"Polish back-formations"	kaikki_enwiktionary
-598	"Polish terms suffixed with -uś"	kaikki_enwiktionary
-599	"Podlachia Polish"	kaikki_enwiktionary
-599	"Suwałki Polish"	kaikki_enwiktionary
-600	"Eastern Kraków Polish"	kaikki_enwiktionary
-600	"Polish pluralia tantum"	kaikki_enwiktionary
-601	"Far Masovian Polish"	kaikki_enwiktionary
-602	"Far Masovian Polish"	kaikki_enwiktionary
-603	"Eastern Kraków Polish"	kaikki_enwiktionary
-603	"Polish deverbals"	kaikki_enwiktionary
-603	"Polish pluralia tantum"	kaikki_enwiktionary
-604	"Kuyavian Polish"	kaikki_enwiktionary
-604	"Polish prepositions"	kaikki_enwiktionary
-604	"Łowicz Polish"	kaikki_enwiktionary
-605	"Kielce Polish"	kaikki_enwiktionary
-606	"Far Masovian Polish"	kaikki_enwiktionary
-607	"Middle Polish"	kaikki_enwiktionary
-609	"Far Masovian Polish"	kaikki_enwiktionary
-610	"Lasovia Polish"	kaikki_enwiktionary
-611	"Polish particles"	kaikki_enwiktionary
-612	"Polish particles"	kaikki_enwiktionary
-615	"Masovian Borderland Polish"	kaikki_enwiktionary
-615	"Polish deverbals"	kaikki_enwiktionary
-615	"Polish pluralia tantum"	kaikki_enwiktionary
-616	"Masovian Borderland Polish"	kaikki_enwiktionary
-617	"Łowicz Polish"	kaikki_enwiktionary
-618	"Łowicz Polish"	kaikki_enwiktionary
-619	"Łowicz Polish"	kaikki_enwiktionary
-620	"Łowicz Polish"	kaikki_enwiktionary
-621	"Łowicz Polish"	kaikki_enwiktionary
-622	"Łowicz Polish"	kaikki_enwiktionary
-623	"Łowicz Polish"	kaikki_enwiktionary
-624	"Łowicz Polish"	kaikki_enwiktionary
-625	"Łowicz Polish"	kaikki_enwiktionary
-626	"Polish deverbals"	kaikki_enwiktionary
-626	"Łowicz Polish"	kaikki_enwiktionary
-627	"Polish deverbals"	kaikki_enwiktionary
-627	"Polish pluralia tantum"	kaikki_enwiktionary
-627	"Łowicz Polish"	kaikki_enwiktionary
-628	"Polish terms suffixed with -ać"	kaikki_enwiktionary
-628	"Łowicz Polish"	kaikki_enwiktionary
-629	"Podhale Polish"	kaikki_enwiktionary
-630	"Polish cow names"	kaikki_enwiktionary
-630	"Western Kraków Polish"	kaikki_enwiktionary
-631	"Podhale Polish"	kaikki_enwiktionary
-631	"Polish animal names"	kaikki_enwiktionary
-632	"Western Kraków Polish"	kaikki_enwiktionary
-633	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-633	"Western Kraków Polish"	kaikki_enwiktionary
-635	"Eastern Kraków Polish"	kaikki_enwiktionary
-636	"Polish minced oaths"	kaikki_enwiktionary
-637	"Podhale Polish"	kaikki_enwiktionary
-637	"Polish animal names"	kaikki_enwiktionary
-638	"Podlachia Polish"	kaikki_enwiktionary
-639	"Chełmno-Dobrzyń Polish"	kaikki_enwiktionary
-640	"Łowicz Polish"	kaikki_enwiktionary
-641	"Łowicz Polish"	kaikki_enwiktionary
-642	"Łowicz Polish"	kaikki_enwiktionary
-643	"Łowicz Polish"	kaikki_enwiktionary
-644	"Polish deverbals"	kaikki_enwiktionary
-644	"Łowicz Polish"	kaikki_enwiktionary
-645	"Polish deverbals"	kaikki_enwiktionary
-645	"Łowicz Polish"	kaikki_enwiktionary
-646	"Polish deverbals"	kaikki_enwiktionary
-646	"Łowicz Polish"	kaikki_enwiktionary
-647	"Zagórze Polish"	kaikki_enwiktionary
-648	"Zagórze Polish"	kaikki_enwiktionary
-649	"Eastern Kraków Polish"	kaikki_enwiktionary
-650	"Zagórze Polish"	kaikki_enwiktionary
-651	"Zagórze Polish"	kaikki_enwiktionary
-654	"Polish particles"	kaikki_enwiktionary
-655	"Polish particles"	kaikki_enwiktionary
+524	"Łowicz Polish"	kaikki_enwiktionary
+525	"Polish deverbals"	kaikki_enwiktionary
+525	"Łowicz Polish"	kaikki_enwiktionary
+526	"Polish deverbals"	kaikki_enwiktionary
+526	"Łowicz Polish"	kaikki_enwiktionary
+527	"Polish deverbals"	kaikki_enwiktionary
+527	"Łowicz Polish"	kaikki_enwiktionary
+528	"Zagórze Polish"	kaikki_enwiktionary
+529	"Zagórze Polish"	kaikki_enwiktionary
+530	"Eastern Kraków Polish"	kaikki_enwiktionary
+531	"Zagórze Polish"	kaikki_enwiktionary
+532	"Zagórze Polish"	kaikki_enwiktionary
