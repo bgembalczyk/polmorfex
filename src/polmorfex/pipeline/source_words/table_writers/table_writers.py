@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.sampling import in_canary_sample
+from polmorfex.pipeline.ccpl_cleanup import CCPL_SOURCE
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
 )
@@ -56,8 +57,10 @@ from polmorfex.pipeline.nkjp_cleanup import (
     lemmas_metadata,
 )
 from polmorfex.pipeline.plwordnet_cleanup import (
+    PLWN_ENTRIES_KEY,
     PLWN_ENTRY_COLUMNS,
     PLWN_SYNSET_COLUMNS,
+    PLWN_SYNSETS_KEY,
     PlWordNetEntryWriter,
     PlWordNetSynsetWriter,
 )
@@ -99,6 +102,7 @@ from polmorfex.pipeline.singleton_lists import (
     filter_unwrapped_labelled,
     filter_unwrapped_objects,
 )
+from polmorfex.pipeline.source_words.functions import iter_ccpl_rows
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
@@ -136,6 +140,8 @@ if TYPE_CHECKING:
         CcplTokenContext,
     )
     from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.pipeline.source_words.raw_source import RawSource
+    from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
         CellCleanup,
     )
@@ -452,6 +458,30 @@ class TableWriters:
                 (in_sample(words), sample_key(words, kept.key)),
             )
 
+    def write_rows(
+        self,
+        stack: ExitStack,
+        raw: RawSource,
+        location: tuple[str, list[str], Path],
+        reshaped: Reshape | None,
+    ) -> None:
+        """Stream the rows of one table into these writers."""
+        table, files, path = location
+        if raw.source == CCPL_SOURCE and reshaped is not None:
+            for item in iter_ccpl_rows(raw, table, files, reshaped):
+                self.ccpl_context = item.context
+                self.write(stack, table, path, item.row, item.key)
+            return
+        rows = raw.table_rows(table, files, reshaped)
+        if self.row_folder is not None:
+            for kept in self.row_folder.fold(rows):
+                self.write_kept(stack, table, path, kept)
+            if duplicates := self.row_folder.duplicates:
+                self.list_cleanup.dropped_dup_rows[table] = duplicates
+            return
+        for item in rows:
+            self.write(stack, table, path, item.row, item.key)
+
     def _write_etymology_nodes(
         self,
         stack: ExitStack,
@@ -721,6 +751,24 @@ class TableWriters:
         self.uw_sidecars.apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary
+
+    def collect_summaries(
+        self, base_lifted: dict[str, Any]
+    ) -> dict[str, dict[str, Any]]:
+        """Build per-part summaries after the table export finishes."""
+        out: dict[str, dict[str, Any]] = {}
+        for part in self.active:
+            summary = self.active_summary(part, base_lifted)
+            if self.plwn_writer is not None:
+                key = (
+                    PLWN_SYNSETS_KEY
+                    if isinstance(self.plwn_writer, PlWordNetSynsetWriter)
+                    else PLWN_ENTRIES_KEY
+                )
+                summary[key] = self.plwn_writer.summary()
+                summary |= self.plwn_writer.deferred_summary()
+            out[part] = summary
+        return out
 
     def active_summary(
         self, part: str, base_lifted: dict[str, Any]

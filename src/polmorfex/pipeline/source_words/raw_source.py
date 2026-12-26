@@ -78,13 +78,11 @@ from polmorfex.pipeline.singleton_lists import (
 from polmorfex.pipeline.source_words.exported_source import ExportedSource
 from polmorfex.pipeline.source_words.functions import (
     attach_plwn_links,
-    collect_table_summaries,
     count_listed,
     input_columns,
     make_plwn_writer,
     row_folder,
     with_synthetic_columns,
-    write_table_rows,
 )
 from polmorfex.pipeline.source_words.registry import reshape_of
 from polmorfex.pipeline.source_words.source_row import SourceRow
@@ -464,14 +462,10 @@ class RawSource:
             derived_exceptions={},
         )
         with ExitStack() as stack:
-            write_table_rows(
-                stack, writers, self, (table, files, path), reshaped
-            )
+            writers.write_rows(stack, self, (table, files, path), reshaped)
         writers.etymology_sidecars.finalize_etymology_nodes()
-        return collect_table_summaries(
-            writers,
-            reshaped.describe(first) if reshaped else {},
-            plwn_writer,
+        return writers.collect_summaries(
+            reshaped.describe(first) if reshaped else {}
         )
 
     def export_source(

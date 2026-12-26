@@ -1617,19 +1617,19 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 2026-12-24. `export_source_words` przenosi REF-317. Kod CCPL
 i plWordNet z tego pliku przenoszą REF-380 i REF-379.
 
-- [ ] `table_rows`, `export_table`, `export_source` jako metody
+- [x] `table_rows`, `export_table`, `export_source` jako metody
   `RawSource`. Przenieść przy tym klasę z `word_extraction/` do
   `source_words/raw_source.py`: w starym miejscu import kodu etapu 00b
   daje cykl. Bez reeksportu; poprawić importy w `parsed_sources`,
   `types.py`, ekstraktorach i testach.
-- [ ] Zamiast krotek zwracać klasy `SourceRow(key, row, context=None)`
+- [x] Zamiast krotek zwracać klasy `SourceRow(key, row, context=None)`
   (`table_rows` i wiersze CCPL) oraz
   `ExportedSource(source, tables, rows, deferred)` (`export_source`),
   w osobnych modułach. `export_table` nadal zwraca słownik tabel.
 - `RowFolder.fold` w `pipeline/derived_rows.py` rozpakowuje dziś pary
   `(klucz, wiersz)`; ma czytać `item.key` i `item.row`. `SourceRow`
   importować tam tylko pod `TYPE_CHECKING`.
-- [ ] `_write_table_rows` → `TableWriters.write_rows`,
+- [x] `_write_table_rows` → `TableWriters.write_rows`,
   `_collect_table_summaries` → `TableWriters.collect_summaries`
   (bez parametru `plwn_writer`, który jest polem klasy).
 - `_make_plwn_writer`, `_attach_plwn_links`, `_iter_ccpl_rows`,
@@ -1642,6 +1642,10 @@ i plWordNet z tego pliku przenoszą REF-380 i REF-379.
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_ccpl_cleanup.py`, `test_plwordnet_cleanup.py`
   i `test_run_pipeline.py`.
+- Wykonanie (2026-12-25): kroki a–c zakończone (98ae76d1, 4cf32408,
+  c001cbc8 i REF-372c: `write_table_rows`/`collect_table_summaries`
+  jako `TableWriters.write_rows`/`collect_summaries`); bramki zielone
+  (ruff, mypy --strict, lint-imports, pytest 727).
 
 ### REF-373 — `word_extraction/raw_records.py`: metody `Record`
 

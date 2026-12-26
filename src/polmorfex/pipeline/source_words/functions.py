@@ -3,7 +3,6 @@
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.ccpl_cleanup import (
-    CCPL_SOURCE,
     ccpl_sentence_contexts,
 )
 from polmorfex.pipeline.derived_rows import RowFolder, derived_rows_for
@@ -16,10 +15,8 @@ from polmorfex.pipeline.pl_cleanup import (
 )
 from polmorfex.pipeline.pl_compaction import PL_SYNTHETIC_COLUMNS
 from polmorfex.pipeline.plwordnet_cleanup import (
-    PLWN_ENTRIES_KEY,
     PLWN_ENTRY_SOURCE_COLUMNS,
     PLWN_SYNSET_SOURCE_COLUMNS,
-    PLWN_SYNSETS_KEY,
     PlWordNetEntryWriter,
     PlWordNetSynsetWriter,
     write_plwn_links,
@@ -32,13 +29,11 @@ from polmorfex.pipeline.source_words.source_row import SourceRow
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
-    from contextlib import ExitStack
     from pathlib import Path
 
     from polmorfex.pipeline.plwordnet_relations import PlwnState
     from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.source_words.reshape import Reshape
-    from polmorfex.pipeline.source_words.table_writers import TableWriters
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
         RowChecks,
     )
@@ -111,31 +106,6 @@ def iter_ccpl_rows(
             yield SourceRow(key, row, ctx)
 
 
-def write_table_rows(
-    stack: ExitStack,
-    writers: TableWriters,
-    raw: RawSource,
-    location: tuple[str, list[str], Path],
-    reshaped: Reshape | None,
-) -> None:
-    """Stream rows of one table into ``writers``."""
-    table, files, path = location
-    if raw.source == CCPL_SOURCE and reshaped is not None:
-        for item in iter_ccpl_rows(raw, table, files, reshaped):
-            writers.ccpl_context = item.context
-            writers.write(stack, table, path, item.row, item.key)
-        return
-    rows = raw.table_rows(table, files, reshaped)
-    if writers.row_folder is not None:
-        for kept in writers.row_folder.fold(rows):
-            writers.write_kept(stack, table, path, kept)
-        if duplicates := writers.row_folder.duplicates:
-            writers.list_cleanup.dropped_dup_rows[table] = duplicates
-        return
-    for item in rows:
-        writers.write(stack, table, path, item.row, item.key)
-
-
 def with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
     """Add the columns that the Kaikki PL compaction fills in."""
     if source in PL_CLEANUP_SOURCES and "forms.form" in columns:
@@ -176,24 +146,3 @@ def count_listed(
     if listed.source in KAIKKI_LISTED_SOURCES:
         counted = listed.count((item.row for item in rows), checks)
         checks.layout.listed = counted
-
-
-def collect_table_summaries(
-    writers: TableWriters,
-    base_lifted: dict[str, Any],
-    plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
-) -> dict[str, dict[str, Any]]:
-    """Build per-part summary dicts after table export finishes."""
-    out: dict[str, dict[str, Any]] = {}
-    for part in writers.active:
-        summary = writers.active_summary(part, base_lifted)
-        if plwn_writer is not None:
-            key = (
-                PLWN_SYNSETS_KEY
-                if isinstance(plwn_writer, PlWordNetSynsetWriter)
-                else PLWN_ENTRIES_KEY
-            )
-            summary[key] = plwn_writer.summary()
-            summary |= plwn_writer.deferred_summary()
-        out[part] = summary
-    return out
