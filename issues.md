@@ -1141,6 +1141,33 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `tests/test_listed_deferral.py`
   i `tests/test_source_words.py`.
 
+### REF-415 — podzielić `pipeline/item_deferral.py` na pakiet i uprościć wynik `split_broken_items`
+
+- [ ] Zamienić `src/polmorfex/pipeline/item_deferral.py` na pakiet
+  `src/polmorfex/pipeline/item_deferral/` zgodny z układem REF-378:
+  - `constants.py`: `DEFERRED_ITEMS_KEY`, `ITEMS_TABLE`,
+    `ITEMS_COLUMNS` (z `__all__`),
+  - `dataclasses.py`: `BrokenItem`, `ItemDeferralSpec`,
+  - `deferred_item.py`: klasa `DeferredItem`,
+  - `registry.py`: rejestr `ITEM_DEFERRAL_SPECS`,
+  - `functions.py`: `split_broken_items`,
+  - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
+    dotychczasowych importów `from polmorfex.pipeline.item_deferral import …`).
+- [ ] Uprościć typ zwracany przez `split_broken_items`
+  (`tuple[dict[str, str], list[DeferredItem]]`) przez nazwany typ
+  wynikowy lub klasę z polami na zaktualizowany wiersz i listę
+  odłożonych elementów. Zaktualizować wywołania w
+  `pipeline/source_words/functions.py` oraz testach
+  (`tests/source_modules/test_wiktionary_suffixes.py`,
+  `tests/source_modules/test_wiktionary_prefixes.py`).
+- Zachować brak cykli importów, walidację brakujących wartości,
+  1-indeksowane pozycje w listach i format tabeli `records_items`
+  oraz klucza `deferred_items` w `SUMMARY.yaml`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_wiktionary_suffixes.py`,
+  `test_wiktionary_prefixes.py` i `test_source_words.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
