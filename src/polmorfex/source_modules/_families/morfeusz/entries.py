@@ -5,8 +5,6 @@ from polmorfex.readers.base import (
     COMMON_NAME,
     Entry,
     InflectionMeta,
-    common_lemma_pos_flag,
-    qualifier_meta,
     tag_pos_meta,
 )
 from polmorfex.source_modules._families.morfeusz.constants import (
@@ -27,7 +25,7 @@ def tab_meta(parts: list[str]) -> int:
     )
     if not sem or COMMON_NAME in sem.split("|"):
         meta |= InflectionMeta.HAS_COMMON
-        meta |= common_lemma_pos_flag(tag.split(":", 1)[0])
+        meta |= InflectionMeta.from_lemma_pos(tag.split(":", 1)[0])
     else:
         meta |= InflectionMeta.HAS_PROPER
     qual = (
@@ -35,7 +33,7 @@ def tab_meta(parts: list[str]) -> int:
         if len(parts) > TAB_QUALIFIER_COL
         else ""
     )
-    meta |= qualifier_meta(qual)
+    meta |= InflectionMeta.from_qualifiers(qual)
     return int(meta)
 
 

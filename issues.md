@@ -1905,7 +1905,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Przenieść do `InflectionMeta`
+- [x] Przenieść do `InflectionMeta`
   (`readers/base/inflection_meta.py`) jako metody klasowe
   i usunąć funkcje:
 
@@ -1914,7 +1914,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   | `common_lemma_pos_flag(pos)` | `InflectionMeta.from_lemma_pos(pos)` |
   | `qualifier_meta(raw_qual)` | `InflectionMeta.from_qualifiers(raw_qual)` |
 
-- [ ] Zaktualizować wywołania w `tab_meta` (jedyny użytkownik; po
+- [x] Zaktualizować wywołania w `tab_meta` (jedyny użytkownik; po
   REF-301 w rodzinie `morfeusz`) oraz usunąć eksporty
   z `readers/base/__init__.py`, bez aliasów.
 - `InflectionMeta` to `IntEnum`; metody klasowe nie stają się elementami
