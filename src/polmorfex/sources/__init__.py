@@ -6,9 +6,7 @@ from polmorfex.sources.constants import (
 from polmorfex.sources.manifest import (
     discover_manifests,
     is_reference_file,
-    load_manifest,
     raw_source_path,
-    resolve_file_path,
     select_manifests,
 )
 from polmorfex.sources.manifest_schema import StorageMode
@@ -24,8 +22,6 @@ __all__ = [
     "StorageMode",
     "discover_manifests",
     "is_reference_file",
-    "load_manifest",
     "raw_source_path",
-    "resolve_file_path",
     "select_manifests",
 ]

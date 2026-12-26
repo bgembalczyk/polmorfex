@@ -2121,13 +2121,25 @@ użytkowników.
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Usunąć z `sources/manifest.py` i z eksportów `sources/__init__.py`
+- [x] Usunąć z `sources/manifest.py` i z eksportów `sources/__init__.py`
   dwie funkcje, które tylko delegują do metod, bez aliasów:
 
   | Funkcja | Zamiast niej | Wywołania |
   | --- | --- | --- |
   | `load_manifest(path)` | `SourceManifest.load(path)` | `discover_manifests`, `test_sources.py`, `test_helpers.py` |
   | `resolve_file_path(manifest, item, downloads_dir)` | `manifest.resolve_file(item, downloads_dir)` | eksport etapu 00a (`pipeline/raw_sources/`) |
+
+  - Wykonane (2026-12-26): usunięto obie funkcje z `manifest.py`
+    (bez aliasów) oraz ich importy i wpisy w `__all__` w
+    `sources/__init__.py`; `discover_manifests` woła teraz
+    `SourceManifest.load`, testy (`test_sources.py`, `test_helpers.py`)
+    używają `SourceManifest.load`, a eksport etapu 00a
+    (`pipeline/raw_sources/raw_sources.py`) woła
+    `manifest.resolve_file(item, opts.downloads_dir)`; zbędny import
+    `SourceFile` (tylko `TYPE_CHECKING`) zniknął z `manifest.py`.
+    Bramki: ruff check/format, mypy --strict, lint-imports (3 kept),
+    pytest (727 passed), `grep -rnwE "load_manifest|resolve_file_path"
+    src tests` pusty.
 
 - `is_reference_file`, `discover_manifests`, `select_manifests`
   i `raw_source_path` zostają w `manifest.py`.

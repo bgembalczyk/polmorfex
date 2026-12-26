@@ -50,7 +50,7 @@ from polmorfex.readers.base.entry import (
     Sense,
 )
 from polmorfex.source_modules.ccpl.table import TOKEN_ROWS, Found, split_record
-from polmorfex.sources import load_manifest
+from polmorfex.sources import SourceManifest
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -1077,7 +1077,7 @@ def staged(
 def read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
     """Read the entries of ``source_id`` from the given ``contents``."""
     (manifest,) = SOURCES_DIR.glob(f"*/{source_id}/SOURCE.yaml")
-    files = load_manifest(manifest).files
+    files = SourceManifest.load(manifest).files
     paths = []
     for item, content in zip(files, contents, strict=True):
         paths.append(tmp_path / item.path)
