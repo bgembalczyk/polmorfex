@@ -107,6 +107,7 @@ from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_FEATURES_KEY,
     restore_row,
 )
+from polmorfex.pipeline.word_extraction.constants import RESTORE_CELL_KEYS
 from polmorfex.pipeline.word_extraction.record import Record
 
 if TYPE_CHECKING:
@@ -114,7 +115,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _parse_jsonl_rows(
+def parse_jsonl_rows(
     lines: Iterable[str | bytes], file: str, summary: dict[str, Any]
 ) -> Iterator[Row]:
     """Return the cells of each of the Stage 00a JSON ``lines``."""
@@ -142,7 +143,7 @@ def read_jsonl_records(
 ) -> Iterator[Record]:
     """Read Stage 00a JSONL rows as ``Record``s."""
     with path.open(encoding="utf-8") as handle:
-        rows = _parse_jsonl_rows(handle, file, summary)
+        rows = parse_jsonl_rows(handle, file, summary)
         for number, cells in enumerate(rows, start=1):
             yield Record(file, table, number, cells)
 
@@ -158,7 +159,7 @@ def read_scattered_rows(
     found: dict[str, list[Row]] = {}
     described = {path: (file, summary) for path, file, summary in tables}
     for path, line in scattered_lines(tuple(described), key_column):
-        for row in _parse_jsonl_rows((line,), *described[path]):
+        for row in parse_jsonl_rows((line,), *described[path]):
             found.setdefault(row[key_column], []).append(row)
     return found
 
@@ -210,7 +211,7 @@ def _restore_scalar_cells(
     return _restore_derived_prefixes(cells, summary)
 
 
-def _restore_cells(
+def restore_cells(
     cells: dict[str, str],
     summary: dict[str, Any],
     dictionaries: dict[str, LoadedDictionary],
@@ -251,35 +252,20 @@ def _restore_cells(
     return Row(cells)
 
 
-_RESTORE_CELL_KEYS = (
-    CONSTANT_COLUMNS_KEY,
-    COMPACT_BOOL_COLUMNS_KEY,
-    UNQUOTED_JSON_COLUMNS_KEY,
-    DERIVED_TEMPLATE_COLUMNS_KEY,
-    DERIVED_PREFIX_COLUMNS_KEY,
-    UNWRAPPED_OBJECTS_KEY,
-    UNWRAPPED_LABELLED_KEY,
-    COMPACT_SENSE_INDEX_KEY,
-    UNWRAPPED_LISTS_KEY,
-    SHAPE_CONSTANT_COLUMNS_KEY,
-    UNIFORM_LISTS_KEY,
-)
-
-
-def _needs_restore_cells(
+def needs_restore_cells(
     summary: dict[str, Any],
     dictionaries: dict[str, LoadedDictionary],
     head_restorer: HeadTemplateRestorer,
 ) -> bool:
-    """Return whether ``_restore_cells`` needs to run."""
+    """Return whether ``restore_cells`` needs to run."""
     return (
         bool(dictionaries)
         or head_restorer.active
-        or any(summary.get(key) for key in _RESTORE_CELL_KEYS)
+        or any(summary.get(key) for key in RESTORE_CELL_KEYS)
     )
 
 
-def _restore_ids(
+def restore_ids(
     cells: dict[str, str],
     position: int,
     kaikki_forms: KaikkiEnFormRestorer,
@@ -291,7 +277,7 @@ def _restore_ids(
         restore_ids(cells)
 
 
-def _merge_side_tables(
+def merge_side_tables(
     position: int,
     cells: dict[str, str],
     companions: CompanionMerger,
@@ -303,7 +289,7 @@ def _merge_side_tables(
     uw.merge_into(position, cells)
 
 
-def _stored_cells(
+def stored_cells(
     header: list[str],
     values: tuple[str, ...],
     summary: dict[str, Any],
@@ -333,7 +319,7 @@ def read_tsv_records(
     shared = SharedCellsReader(path, summary)
     header = shared.header
     split_ids = cast("dict[str, Any]", summary.get(SPLIT_ID_COLUMNS_KEY, {}))
-    restore_ids = compile_split_id_restorer(split_ids) if split_ids else None
+    id_restorer = compile_split_id_restorer(split_ids) if split_ids else None
     has_lifted = bool(lifted_columns(summary))
     names = native_columns(summary)
     dictionaries = load_column_dictionaries(path, summary)
@@ -351,12 +337,12 @@ def read_tsv_records(
     kaikki_forms = KaikkiEnFormRestorer(
         path, summary, dictionaries, etymology_nodes
     )
-    needs_restore_cells = (
-        _needs_restore_cells(summary, dictionaries, head_restorer)
+    restoring = (
+        needs_restore_cells(summary, dictionaries, head_restorer)
         or kaikki_forms.decodes
     )
     need_join = has_lifted and (
-        needs_restore_cells
+        restoring
         or bool(summary.get(MAPPED_COLUMNS_KEY))
         or companions.active
         or forms_source.active
@@ -375,22 +361,22 @@ def read_tsv_records(
     numbered = rows is not None and rows.numbered
     sentences = SentenceNumbers() if rows and rows.starts else None
     for position, values in enumerate(shared.rows(), start=1):
-        raw_cells = _stored_cells(header, values, summary, dictionaries)
+        raw_cells = stored_cells(header, values, summary, dictionaries)
         if sentences:
             sentences.restore_into(raw_cells)
-        _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
-        _merge_side_tables(position, raw_cells, companions, uw)
+        restore_ids(raw_cells, position, kaikki_forms, id_restorer)
+        merge_side_tables(position, raw_cells, companions, uw)
         plwn_entries.number_into(position, raw_cells)
         pl_etymology.merge_texts_into(position, raw_cells)
         cells = (
-            _restore_cells(
+            restore_cells(
                 raw_cells,
                 summary,
                 dictionaries,
                 (kaikki_forms, head_restorer),
                 row_num=position,
             )
-            if needs_restore_cells
+            if restoring
             else raw_cells
         )
         if forms_source.active:
