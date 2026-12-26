@@ -118,7 +118,7 @@ from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
     COMPACT_FEATURES_KEY,
-    compact_row,
+    UniSegmentsCompaction,
 )
 
 if TYPE_CHECKING:
@@ -398,7 +398,7 @@ class TableWriters:
             )
         )
         if self.layout.compacts():
-            values = tuple(compact_row(processed).values())
+            values = tuple(UniSegmentsCompaction.compact(processed).values())
         writer.write_public(
             values,
             self.files.public_row(writer, values),

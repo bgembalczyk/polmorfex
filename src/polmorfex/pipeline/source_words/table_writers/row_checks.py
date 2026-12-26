@@ -68,9 +68,7 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
     clear_placeholders,
 )
-from polmorfex.pipeline.unisegments_cleanup import (
-    unisegments_deferral_hit,
-)
+from polmorfex.pipeline.unisegments_cleanup import UniSegmentsCompaction
 
 if TYPE_CHECKING:
     import re
@@ -175,7 +173,7 @@ class RowChecks:
         if self.files.source == NKJP_SOURCE and "lemmas" in processed:
             return token_deferral(processed)
         if self.layout.compacts():
-            return unisegments_deferral_hit(
+            return UniSegmentsCompaction.deferral(
                 processed, self.layout.active_columns
             )
         return "", ()
