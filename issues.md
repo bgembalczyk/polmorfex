@@ -654,6 +654,17 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   zależności `form_cleanup` i `singleton_lists`, żeby potrzebne importy
   działały na poziomie modułu. Zachować filtrowanie ignorowanych
   szablonów i warunki kierowania wierszy do podtabel.
+- [ ] W `src/polmorfex/pipeline/singleton_lists/functions.py` zmienić
+  `_is_excluded` na publiczne `is_excluded`. Uprościć typy wyników
+  `filtered_values_for`, `filtered_value_patterns_for`,
+  `filter_unwrapped_objects`, `unwrapped_labelled_for`,
+  `filter_unwrapped_labelled` i `unwrapped_objects_for`, które dziś
+  zwracają `dict[str, tuple[str, ...]]`. Zachować kolejność kolumn,
+  filtrowanie wartości i wzorców oraz obsługę pomijanych kluczy i etykiet.
+- [ ] Przenieść `unwrap_row` i `join_unwrapped_objects` z tego samego
+  modułu do klas wynikowych `UnwrappedRow` i `Row` jako metody klasowe.
+  Zaktualizować wywołania, eksporty i testy. Zachować wykrywanie list
+  wieloelementowych, odtwarzanie obiektów JSON i brak cykli importów.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
