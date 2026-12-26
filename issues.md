@@ -1399,6 +1399,21 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/source_modules/test_unisegments_metamorphosis.py`
   i `tests/source_modules/test_unisegments_metamorphosis_stage00b.py`.
 
+### REF-424 — upublicznić stałe w `wiktionary_prefixes/broken_items.py`
+
+- [ ] W `src/polmorfex/source_modules/wiktionary_prefixes/broken_items.py`
+  zmienić 12 stałych na publiczne (usunąć wiodący `_`):
+  `_LOST_EXPONENT`, `_TEMPLATE_RESIDUE`, `_MERGED_ETYMOLOGIES`,
+  `_EXAMPLE_WITHOUT_AFFIX`, `_MISSPELLED_EXAMPLE`,
+  `_LANGUAGE_NAME_ONLY`, `_TRUNCATED_ETYMOLOGY`, `_CROSS_REFERENCE`,
+  `_MEANINGS`, `_BROKEN_ETYMOLOGIES`, `_ETYMOLOGIES` i `_EXAMPLES`.
+  Zaktualizować ich użycia w module i zachować `BROKEN_ITEMS`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza
+  `tests/source_modules/test_wiktionary_prefixes.py`
+  i `tests/source_modules/test_wiktionary_affixes_stage00b.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
