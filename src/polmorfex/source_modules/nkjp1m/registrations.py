@@ -2,6 +2,8 @@
 
 from functools import partial
 
+from polmorfex.core.source_flags.constants import SPECS_BY_ID
+from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
 from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
@@ -27,6 +29,11 @@ from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.nkjp1m.adapter import nkjp
 from polmorfex.source_modules.nkjp1m.extractor import nkjp as native_nkjp
 from polmorfex.source_modules.nkjp1m.sample_words import nkjp_words
+
+SPECS_BY_ID.register(
+    "nkjp1m",
+    SourceSpec.of("nkjp1m"),
+)
 
 SAMPLE_TOKEN_COLUMNS.register(
     "nkjp1m",

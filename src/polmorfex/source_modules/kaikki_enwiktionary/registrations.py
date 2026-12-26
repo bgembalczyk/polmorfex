@@ -3,7 +3,6 @@
 from functools import partial
 
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
-from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.etymology_cleanup import (
@@ -78,11 +77,7 @@ from polmorfex.source_modules.kaikki_enwiktionary.constants import (
 
 SPECS_BY_ID.register(
     "kaikki_enwiktionary",
-    SourceSpec.of(
-        "kaikki_enwiktionary",
-        Capability.DICTIONARY,
-        Capability.RELATIONS,
-    ),
+    SourceSpec.of("kaikki_enwiktionary"),
 )
 
 SAMPLE_FIELDS.register(

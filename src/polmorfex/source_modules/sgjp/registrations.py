@@ -2,6 +2,8 @@
 
 from functools import partial
 
+from polmorfex.core.source_flags.constants import SPECS_BY_ID
+from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS,
 )
@@ -39,6 +41,11 @@ from polmorfex.source_modules._families.morfeusz.compaction import (
 )
 from polmorfex.source_modules._families.morfeusz.constants import (
     MORFEUSZ_COLUMNS,
+)
+
+SPECS_BY_ID.register(
+    "sgjp",
+    SourceSpec.of("sgjp"),
 )
 
 SAMPLE_FIELDS.register(

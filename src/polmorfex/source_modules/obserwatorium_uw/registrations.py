@@ -3,7 +3,6 @@
 from functools import partial
 
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
-from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.form_cleanup import (
@@ -185,7 +184,7 @@ SOURCE_READERS.register(
 
 SPECS_BY_ID.register(
     "obserwatorium_uw",
-    SourceSpec.of("obserwatorium_uw", Capability.RELATIONS),
+    SourceSpec.of("obserwatorium_uw"),
 )
 
 EXTRA_SPLIT_IDS.register(

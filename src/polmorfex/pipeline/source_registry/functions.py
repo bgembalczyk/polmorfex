@@ -15,13 +15,12 @@ def validate_source_registry() -> None:
     """Verify the registries of the installed source packages agree.
 
     A source is installed when its package registered an adapter. The
-    other registries must name exactly those sources; the specs may
-    also name a source that keeps a bit in the masks but whose package
-    is not installed.
+    other registries must name exactly those sources.
     """
     installed = set(ADAPTERS)
     required: tuple[tuple[str, set[str]], ...] = (
         ("SOURCE_READERS", set(SOURCE_READERS)),
+        ("SPECS_BY_ID", set(SPECS_BY_ID)),
     )
     for name, keys in required:
         missing = sorted(installed - keys)
@@ -32,19 +31,6 @@ def validate_source_registry() -> None:
                 f"missing={missing}, extra={extra}"
             )
             raise ValueError(msg)
-    known = set(SPECS_BY_ID)
-    absent = sorted(installed - known)
-    unflagged = sorted(
-        source_id
-        for source_id in known - installed
-        if SPECS_BY_ID[source_id].flag is None
-    )
-    if absent or unflagged:
-        msg = (
-            "SPECS_BY_ID out of sync with the installed sources: "
-            f"unregistered={absent}, without_package={unflagged}"
-        )
-        raise ValueError(msg)
 
     optional: tuple[tuple[str, set[str]], ...] = (
         ("HEADERLESS", set(HEADERLESS)),

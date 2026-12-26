@@ -1,7 +1,6 @@
 """Registrations of the ``ccpl`` source."""
 
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
-from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
@@ -38,7 +37,7 @@ from polmorfex.source_modules.ccpl.table.constants import SEGMENT_COLUMNS
 
 SPECS_BY_ID.register(
     "ccpl",
-    SourceSpec.of("ccpl", Capability.RELATIONS),
+    SourceSpec.of("ccpl"),
 )
 
 SAMPLE_TOKEN_COLUMNS.register(
