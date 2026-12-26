@@ -145,7 +145,7 @@ def export(
 
 
 def read_children(out: Path, tables: Summary) -> dict[str, list[Child]]:
-    """Return the children of each sense and synset read back."""
+    """Return the children of each sense and synset for 00c."""
     raw = RawSource(out, "plwordnet", tables)
     found = {}
     for row in raw.records("lexical_entries"):

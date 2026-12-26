@@ -1,5 +1,7 @@
 """Registrations of the ``nkjp1m`` source."""
 
+from functools import partial
+
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
@@ -9,6 +11,8 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
 from polmorfex.pipeline.sample_words import RECORD_WORDS
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -23,6 +27,9 @@ from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.pipeline.source_words.registry import TOKEN_ROWS
 from polmorfex.pipeline.token_cells import TOKEN_CELLS
 from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.source_modules.nkjp1m.adapter import nkjp
+from polmorfex.source_modules.nkjp1m.extractor import nkjp as native_nkjp
 from polmorfex.source_modules.nkjp1m.lemmas import NkjpLemmas
 from polmorfex.source_modules.nkjp1m.sample_words import nkjp_words
 
@@ -103,3 +110,13 @@ DROPPED_COLUMNS.register(
 )
 
 TOKEN_CELLS.register("nkjp1m", NkjpLemmas())
+
+ADAPTERS.register(
+    "nkjp1m",
+    partial(Row.adapt, adapter=nkjp, once=False),
+)
+
+SOURCE_READERS.register(
+    "nkjp1m",
+    native_nkjp,
+)

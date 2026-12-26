@@ -1,0 +1,278 @@
+"""Tests for the Stage 00c source exports."""
+
+from typing import TYPE_CHECKING
+
+import pyarrow.parquet as pq
+
+from polmorfex.core.io import dump_yaml
+from polmorfex.core.types import Inflection
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words import ADAPTERS, Normalized
+from polmorfex.pipeline.parsed_parquet import (
+    PARQUET_FILENAME,
+    Written,
+)
+from polmorfex.pipeline.parsed_parquet import written as written_module
+from polmorfex.pipeline.parsed_sources import (
+    COPIED_SOURCES,
+    ParsedSources,
+    ParsedSourcesOptions,
+)
+from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
+from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.pipeline.word_extraction import SOURCE_READERS
+from polmorfex.readers import Entry
+from tests.helpers import load_yaml_mapping, read_entries
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    import pytest
+
+
+def test_entry_export_round_trips_source_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Tabs, quotes, line breaks and grouped lemmas stay lossless."""
+    entry = Entry(
+        'słowo\n"\\',
+        "lemat",
+        "subst",
+        qualifiers="a\tb",
+        token=True,
+        links=(("kot", "kotek", "family"),),
+        inflection=Inflection(("lemat", "inny"), 2, "subst"),
+    )
+    row = "\t".join(entry.encode("sgjp"))
+    assert "\n" not in row
+
+    origin = Row(
+        {
+            "source_file": "words.tsv",
+            "source_table": "records",
+            "source_row": "1",
+            "source_field": "form",
+        }
+    )
+    other = Entry("drugi", homonym="2")
+    path = tmp_path / PARQUET_FILENAME
+    monkeypatch.setattr(written_module, "ROW_GROUP_SIZE", 1)
+    records = [
+        Normalized(entry, origin),
+        Normalized(other, origin),
+    ]
+    written = Written.write_parquet(path, "sgjp", records)
+    assert written.rows == len(records)
+    assert not list(tmp_path.glob("*.full"))
+    assert read_entries(path) == [entry, other]
+
+
+def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
+    """Both entries from one derivation identify the original fields."""
+    native = tmp_path / "words"
+    source = native / "morphynet"
+    source.mkdir(parents=True)
+    columns = [
+        "source_word",
+        "target_word",
+        "source_pos",
+        "target_pos",
+        "morpheme",
+        "affix_type",
+        "dataset",
+    ]
+    (source / "records.tsv").write_text(
+        "\t".join(columns) + "\nkot\tkotek\tN\tN\tek\tsuffix\tmorphynet\n",
+        encoding="utf-8",
+    )
+    table = {
+        "records": {
+            "path": "morphynet/records.tsv",
+            "columns": columns,
+            "json_columns": [],
+        }
+    }
+    output = tmp_path / "normalized"
+    exported = ExportedTable.export(
+        output,
+        frozenset({"morphynet"}),
+        RawSource(native, "morphynet", {"words.tsv": table}),
+    )
+    path = output / exported.path
+    rows = pq.read_table(path).to_pylist()
+    assert [row["source_field"] for row in rows] == [
+        "source_word",
+        "target_word",
+    ]
+    assert {row["source_table"] for row in rows} == {"records"}
+    assert "source_row" not in rows[0]
+    assert "source_file" not in rows[0]
+    assert [row["form"] for row in rows] == ["kot", "kotek"]
+    # Only the columns with a value are in the table and its sample.
+    kept = exported.columns
+    assert pq.read_schema(path).names == kept
+    assert {"form", "token", "form_key", "sources"} <= set(kept)
+    assert {"affix", "pos", "links"} <= set(kept)
+    assert not {"name_type", "inflection", "homonym"} & set(kept)
+    sample = path.with_name("sample_entries.tsv")
+    header = sample.read_text(encoding="utf-8").split("\n", 1)[0]
+    assert header.split("\t") == kept
+    assert exported.sample_file["columns"] == kept
+
+
+def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
+    """Copy only ``COPIED_SOURCES`` verbatim, without ``deferred``."""
+    native = tmp_path / "words"
+    (native / "ccpl").mkdir(parents=True)
+    (native / "sgjp").mkdir(parents=True)
+    (native / "deferred" / "ccpl").mkdir(parents=True)
+    ccpl_data = "orth\tlex.base\nno\tno\n"
+    sample_data = "orth\tlex.base\nno\tno\n"
+    (native / "ccpl" / "records.tsv").write_text(ccpl_data, encoding="utf-8")
+    (native / "ccpl" / "sample_records.tsv").write_text(
+        sample_data, encoding="utf-8"
+    )
+    (native / "deferred" / "ccpl" / "records.tsv").write_text(
+        "orth\nignored\n", encoding="utf-8"
+    )
+    (native / "sgjp" / "records.tsv").write_text(
+        "form\nkot\n", encoding="utf-8"
+    )
+    (native / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "ccpl": {
+                        "records": {
+                            "path": "ccpl/records.tsv",
+                            "rows": 1,
+                            "sample_file": {
+                                "path": "ccpl/sample_records.tsv",
+                                "rows": 1,
+                            },
+                            "deferred_file": {
+                                "path": "deferred/ccpl/records.tsv",
+                                "rows": 1,
+                            },
+                        }
+                    },
+                    "sgjp": {
+                        "s.tab": {
+                            "records": {
+                                "path": "sgjp/records.tsv",
+                                "rows": 1,
+                            }
+                        }
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
+    )
+    assert (
+        frozenset(
+            {"ccpl", "morphynet", "polish_wfn", "unisegments_metamorphosis"}
+        )
+        == COPIED_SOURCES
+    )
+    assert result.sources == 1
+    assert result.records == 1
+    assert (output / "ccpl" / "records.tsv").read_text(
+        encoding="utf-8"
+    ) == ccpl_data
+    assert (output / "ccpl" / "sample_records.tsv").read_text(
+        encoding="utf-8"
+    ) == sample_data
+    assert not (output / "deferred").exists()
+    assert not (output / "sgjp").exists()
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
+    assert list(summary["tables"]) == ["ccpl"]
+    assert "deferred_file" not in summary["tables"]["ccpl"]["records"]
+    assert summary["stats"] == {
+        "per_source": {"ccpl": 1},
+        "total_records": 1,
+    }
+
+
+def test_every_extractor_has_a_native_normalization_adapter() -> None:
+    """No registered source can accidentally bypass Stage 00b."""
+    assert ADAPTERS.keys() == SOURCE_READERS.keys()
+
+
+def test_a_column_without_values_is_not_written(tmp_path: Path) -> None:
+    """Optional columns with only empty cells are not written."""
+    origin = Row({"source_table": "records", "source_field": "form"})
+    records = [
+        Normalized(Entry("kot", "kot", token=True), origin),
+        Normalized(Entry("pies", "pies", token=True), origin),
+    ]
+    path = tmp_path / PARQUET_FILENAME
+    written = Written.write_parquet(path, "x", records)
+    assert written.columns == (
+        "form",
+        "lemma",
+        "token",
+        "form_key",
+        "lemma_key",
+        "sources",
+        "source_table",
+        "source_field",
+    )
+    assert pq.read_schema(path).names == list(written.columns)
+    assert read_entries(path) == [
+        Entry("kot", "kot", token=True),
+        Entry("pies", "pies", token=True),
+    ]
+
+
+def test_required_columns_stay_when_they_are_empty(tmp_path: Path) -> None:
+    """A source with no form still has the six columns."""
+    origin = Row({"source_table": "records", "source_field": "form"})
+    path = tmp_path / PARQUET_FILENAME
+    written = Written.write_parquet(path, "x", [Normalized(Entry(""), origin)])
+    assert written.columns == (
+        "form",
+        "token",
+        "form_key",
+        "sources",
+        "source_table",
+        "source_field",
+    )
+
+
+def test_a_column_with_one_value_is_kept(tmp_path: Path) -> None:
+    """One row of a source is enough to have the column."""
+    origin = Row({"source_table": "records", "source_field": "form"})
+    path = tmp_path / PARQUET_FILENAME
+    records = [
+        Normalized(Entry("a"), origin),
+        Normalized(
+            Entry(
+                "b",
+                inflection=Inflection(("b",), 1, "x"),
+                links=(("b", "c", "r"),),
+            ),
+            origin,
+        ),
+    ]
+    written = Written.write_parquet(path, "x", records)
+    assert {"inflection", "links"} <= set(written.columns)
+    assert read_entries(path) == [
+        Entry("a"),
+        Entry(
+            "b",
+            inflection=Inflection(("b",), 1, "x"),
+            links=(("b", "c", "r"),),
+        ),
+    ]

@@ -4,7 +4,10 @@ import json
 
 import pytest
 
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.source_modules.ccpl.adapter import ccpl
 from polmorfex.source_modules.ccpl.table import (
+    build_token,
     split_record,
 )
 from tests.helpers import (
@@ -209,3 +212,39 @@ def test_ambiguous_analyses_are_not_merged() -> None:
     )
     assert json.loads(row["orth"]) == ["kupiła", "m"]
     assert json.loads(row["segments.orth"]) == [[], []]
+
+
+def test_stage_00c_gets_the_merged_form_with_its_lemma_and_tag() -> None:
+    """The entry of the merged token is ``kupiłam``, ``kupić``."""
+    rows = merge([("kupiła", "kupić", PRAET), ("m", "być", AGLT)], joined={0})
+    cells = {
+        name: json.dumps(value, ensure_ascii=False)
+        for name, value in rows[0].items()
+    }
+    token = build_token(cells)
+    assert [s["orth"] for s in token["segments"]] == ["kupiła", "m"]
+    entries = list(
+        ccpl(
+            [
+                Row(
+                    {
+                        "parse_error": "",
+                        "token_record": json.dumps(token),
+                        "ns": cells["ns"],
+                    }
+                )
+            ]
+        )
+    )
+    entry = entries[0][0]
+    assert [(p.text, p.start, p.end) for p in entry.parts] == [
+        ("kupiła", 0, 6),
+        ("m", 6, 7),
+    ]
+    assert [p.analyses[0].lemma for p in entry.parts] == ["kupić", "być"]
+    assert entry.parts[1].analyses[0].tag == AGLT
+    assert (entry.form, entry.lemma, entry.pos) == (
+        "kupiłam",
+        "kupić",
+        "praet:sg:f:pri:perf",
+    )

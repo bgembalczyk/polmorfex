@@ -24,7 +24,7 @@ def options(tmp_path: Path) -> PipelineOptions:
         stages_dir=tmp_path / "stages",
         workers=1,
         source_ids=frozenset({"morphynet", "sgjp"}),
-        to_stage="00b",
+        to_stage="00c",
     )
 
 

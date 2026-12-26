@@ -23,3 +23,12 @@ source_modules =
     polmorfex.core
 forbidden_modules =
     polmorfex.pipeline
+
+[importlinter:contract:types-bez-pipeline]
+name = Aliasy potoku nie importuja modulow potoku
+type = forbidden
+source_modules =
+    polmorfex.pipeline.types
+forbidden_modules =
+    polmorfex.pipeline.*
+allow_indirect_imports = True

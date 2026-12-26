@@ -5,6 +5,7 @@ import json
 from hypothesis import given, settings
 
 from polmorfex.core.io import escape, json_text, unescape
+from polmorfex.core.morphology import canonical_word
 from tests.helpers import TEXT, json_values
 
 
@@ -13,6 +14,14 @@ from tests.helpers import TEXT, json_values
 def test_escape_unescape_round_trip(value: str) -> None:
     """``unescape`` undoes ``escape`` for every text."""
     assert unescape(escape(value)) == value
+
+
+@settings(derandomize=True)
+@given(value=TEXT)
+def test_canonical_word_is_idempotent(value: str) -> None:
+    """Applying ``canonical_word`` twice changes nothing."""
+    once = canonical_word(value)
+    assert canonical_word(once) == once
 
 
 @settings(derandomize=True)

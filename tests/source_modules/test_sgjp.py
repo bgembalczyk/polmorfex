@@ -170,7 +170,7 @@ def stored_rows(out: Path, table: str = "records") -> list[list[str]]:
 
 
 def restored_rows(out: Path) -> list[dict[str, str]]:
-    """Return the rows read back from the tables."""
+    """Return the rows Stage 00c sees."""
     files = {"sgjp.tab": {"records": table_summary(out)}}
     return [
         record.cells

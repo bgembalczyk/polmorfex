@@ -219,3 +219,27 @@ STRINGS = (
     "emoji 😀🚀",
     'mixed "quote\\and\tcontrol\x01end',
 )
+
+
+CASES = [
+    ("Dom", "dom"),
+    ("  dom  ", "dom"),
+    ("do\u00admu", "domu"),
+    ("do\u200bmu", "domu"),
+    ("do\tmu", "do mu"),
+    ("do\nmu", "do mu"),
+    ("dom?", "dom"),
+    ("dom{{ref}}", "dom"),
+    ("i/lub", "i/lub"),
+    ("lub/", "lub"),
+    ("c+a", "c+a"),
+    ("a|b", "a|b"),
+    ("", ""),
+    ("   ", ""),
+    ("123", ""),
+    ("-", ""),
+    ("ó", "ó"),
+    ("o\u0301", "ó"),
+    ("O\u0301", "ó"),
+    ("İ", "i\u0307"),
+]

@@ -1,0 +1,126 @@
+form	lemma	upos	segmentation	gender	aspect	case	degree	number	sources
+angela	Angela	PROPN	angel + a	Fem		Nom		Sing	unisegments_metamorphosis
+christian	Christian	PROPN	christian	Masc.Hum		Nom		Sing	unisegments_metamorphosis
+gerwazyna	Gerwazyna	PROPN	gerwazyn + a	Fem		Nom		Sing	unisegments_metamorphosis
+hynek	Hynek	PROPN	hynek	Masc.Hum		Nom		Sing	unisegments_metamorphosis
+oliveira	Oliveira	PROPN	oliveir + a	Masc.Hum		Nom		Sing	unisegments_metamorphosis
+salander	Salander	PROPN	salander	Masc.Hum		Nom		Sing	unisegments_metamorphosis
+swann	Swann	PROPN	swann	Masc.Hum		Nom		Sing	unisegments_metamorphosis
+sylas	Sylas	PROPN	sylas	Masc.Hum		Nom		Sing	unisegments_metamorphosis
+aby	aby	SCONJ	a + by						unisegments_metamorphosis
+ależ	ależ	PART	ale + ż						unisegments_metamorphosis
+babcia	babcia	NOUN	babci + a	Fem		Nom		Sing	unisegments_metamorphosis
+beztrosko	beztrosko	ADV	bez + trosk + o				Pos		unisegments_metamorphosis
+bowiem	bowiem	SCONJ	bo + wie + m						unisegments_metamorphosis
+broń	broń	NOUN	broń	Fem		Nom		Sing	unisegments_metamorphosis
+chyba	chyba	PART	chyb + a						unisegments_metamorphosis
+cierpienie	cierpienie	NOUN	cierpi + e + ni + e	Neut		Acc		Sing	unisegments_metamorphosis
+ciszę	cisza	NOUN	cisz + ę	Fem		Acc		Sing	unisegments_metamorphosis
+ciągle	ciągle	ADV	ciąg + l + e				Pos		unisegments_metamorphosis
+cmentarzu	cmentarz	NOUN	cmentarz + u	Masc.Inan		Loc		Sing	unisegments_metamorphosis
+ludzie	człowiek	NOUN	ludz + ie	Masc.Hum		Nom		Plur	unisegments_metamorphosis
+dalej	daleko	ADV	dal + ej				Cmp		unisegments_metamorphosis
+daszkiem	daszek	NOUN	dasz + ki + em	Masc.Inan		Ins		Sing	unisegments_metamorphosis
+datę	data	NOUN	dat + ę	Fem		Acc		Sing	unisegments_metamorphosis
+dawać	dawać	VERB	d + a + w + a + ć		Imp				unisegments_metamorphosis
+dobrego	dobry	ADJ	dobr + ego	Neut		Gen	Pos	Sing	unisegments_metamorphosis
+drugiej	drugi	ADJ	drugi + ej	Fem		Gen	Pos	Sing	unisegments_metamorphosis
+dużo	dużo	ADV	duż + o				Pos		unisegments_metamorphosis
+dwudziesty	dwudziesty	ADJ	dw + u + dzies + t + y	Masc.Inan		Nom	Pos	Sing	unisegments_metamorphosis
+epoki	epoka	NOUN	epok + i	Fem		Gen		Sing	unisegments_metamorphosis
+formy	forma	NOUN	form + y	Fem		Gen		Sing	unisegments_metamorphosis
+grubsza	gruby	ADJ	grub + sz + a	Fem		Nom	Cmp	Sing	unisegments_metamorphosis
+głos	głos	NOUN	głos	Masc.Inan		Acc		Sing	unisegments_metamorphosis
+głowy	głowa	NOUN	głow + y	Fem		Gen		Sing	unisegments_metamorphosis
+historię	historia	NOUN	histori + ę	Fem		Acc		Sing	unisegments_metamorphosis
+szło	iść	VERB	sz + ł + o	Neut	Imp			Sing	unisegments_metamorphosis
+jazdy	jazda	NOUN	jazd + y	Fem		Gen		Sing	unisegments_metamorphosis
+jednak	jednak	PART	jedn + ak						unisegments_metamorphosis
+karmić	karmić	VERB	karm + i + ć		Imp				unisegments_metamorphosis
+kieszeni	kieszeń	NOUN	kieszen + i	Fem		Loc		Sing	unisegments_metamorphosis
+kobieta	kobieta	NOUN	kobiet + a	Fem		Nom		Sing	unisegments_metamorphosis
+kolejna	kolejny	ADJ	kolej + n + a	Fem		Nom	Pos	Sing	unisegments_metamorphosis
+końcu	koniec	NOUN	końc + u	Masc.Inan		Loc		Sing	unisegments_metamorphosis
+krótko	krótko	ADV	krót + k + o				Pos		unisegments_metamorphosis
+lekką	lekki	ADJ	lek + k + ą	Fem		Ins	Pos	Sing	unisegments_metamorphosis
+miejsce	miejsce	NOUN	miejsc + e	Neut		Acc		Sing	unisegments_metamorphosis
+mocno	mocno	ADV	moc + n + o				Pos		unisegments_metamorphosis
+myślał	myśleć	VERB	myśl + a + ł	Masc.Hum	Imp			Sing	unisegments_metamorphosis
+najwyraźniej	najwyraźniej	PART	naj + wy + raź + n + iej						unisegments_metamorphosis
+naprawdę	naprawdę	PART	na + praw + d + ę						unisegments_metamorphosis
+nie	nie	CCONJ	nie						unisegments_metamorphosis
+niechętnie	niechętnie	ADV	nie + chęt + n + ie				Pos		unisegments_metamorphosis
+niemiecki	niemiecki	ADJ	niemiec + k + i	Masc.Hum		Nom	Pos	Sing	unisegments_metamorphosis
+niewielkiego	niewielki	ADJ	nie + wiel + ki + ego	Masc.Inan		Gen	Pos	Sing	unisegments_metamorphosis
+nocy	noc	NOUN	noc + y	Fem		Loc		Sing	unisegments_metamorphosis
+obecnością	obecność	NOUN	obec + n + ości + ą	Fem		Ins		Sing	unisegments_metamorphosis
+oczywiście	oczywiście	ADV	ocz + y + w + iśc + ie				Pos		unisegments_metamorphosis
+oczyścić	oczyścić	VERB	o + czyśc + i + ć		Perf				unisegments_metamorphosis
+oddech	oddech	NOUN	od + dech	Masc.Inan		Acc		Sing	unisegments_metamorphosis
+otarła	otrzeć	VERB	o + tar + ł + a	Fem	Perf			Sing	unisegments_metamorphosis
+panu	pan	NOUN	pan + u	Masc.Hum		Dat		Sing	unisegments_metamorphosis
+par	para	NOUN	par	Fem		Gen		Plur	unisegments_metamorphosis
+patrzyli	patrzyć	VERB	patrz + y + l + i	Masc.Hum	Imp			Plur	unisegments_metamorphosis
+paznokcie	paznokieć	NOUN	paz + nokc + ie	Masc.Inan		Acc		Plur	unisegments_metamorphosis
+padło	paść	VERB	pad + ł + o	Neut	Perf			Sing	unisegments_metamorphosis
+pewnością	pewność	NOUN	pewn + ości + ą	Fem		Ins		Sing	unisegments_metamorphosis
+pierwsze	pierwszy	ADJ	pierw + sz + e	Neut		Acc	Pos	Sing	unisegments_metamorphosis
+pięknie	pięknie	ADV	piękn + ie				Pos		unisegments_metamorphosis
+początku	początek	NOUN	po + cząt + k + u	Masc.Inan		Gen		Sing	unisegments_metamorphosis
+podobno	podobno	PART	po + dob + n + o						unisegments_metamorphosis
+podobny	podobny	ADJ	po + dob + n + y	Masc.Inan		Nom	Pos	Sing	unisegments_metamorphosis
+prezes	prezes	NOUN	prezes	Masc.Hum		Nom		Sing	unisegments_metamorphosis
+przekonała	przekonać	VERB	prze + kon + a + ł + a	Fem	Perf			Sing	unisegments_metamorphosis
+przewagę	przewaga	NOUN	prze + wag + ę	Fem		Acc		Sing	unisegments_metamorphosis
+przeżyć	przeżyć	VERB	prze + ży + ć		Perf				unisegments_metamorphosis
+przyniosła	przynieść	VERB	przy + nios + ł + a	Fem	Perf			Sing	unisegments_metamorphosis
+przynosił	przynosić	VERB	przy + nos + i + ł	Masc.Hum	Imp			Sing	unisegments_metamorphosis
+przyszłości	przyszłość	NOUN	przy + sz + ł + ośc + i	Fem		Loc		Sing	unisegments_metamorphosis
+pytał	pytać	VERB	pyt + a + ł	Masc.Hum	Imp			Sing	unisegments_metamorphosis
+później	późno	ADV	późn + iej				Cmp		unisegments_metamorphosis
+rodzinna	rodzinny	ADJ	rodz + in + n + a	Fem		Nom	Pos	Sing	unisegments_metamorphosis
+lat	rok	NOUN	lat	Masc.Inan		Gen		Plur	unisegments_metamorphosis
+rynku	rynek	NOUN	rynk + u	Masc.Inan		Loc		Sing	unisegments_metamorphosis
+rzeczy	rzecz	NOUN	rzecz + y	Fem		Gen		Plur	unisegments_metamorphosis
+rzeki	rzeka	NOUN	rzek + i	Fem		Gen		Sing	unisegments_metamorphosis
+sensem	sens	NOUN	sens + em	Masc.Inan		Ins		Sing	unisegments_metamorphosis
+sir	sir	NOUN	sir	Masc.Hum		Nom		Sing	unisegments_metamorphosis
+skłonność	skłonność	NOUN	s + kłon + n + ość	Fem		Acc		Sing	unisegments_metamorphosis
+spojrzenia	spojrzenie	NOUN	s + po + jrze + ni + a	Neut		Nom		Plur	unisegments_metamorphosis
+sposób	sposób	NOUN	s + po + sób	Masc.Inan		Acc		Sing	unisegments_metamorphosis
+sprawach	sprawa	NOUN	s + praw + ach	Fem		Loc		Plur	unisegments_metamorphosis
+stron	strona	NOUN	stron	Fem		Gen		Plur	unisegments_metamorphosis
+szarym	szary	ADJ	szar + ym	Masc.Inan		Loc	Pos	Sing	unisegments_metamorphosis
+szkole	szkoła	NOUN	szkol + e	Fem		Loc		Sing	unisegments_metamorphosis
+trudem	trud	NOUN	trud + em	Masc.Inan		Ins		Sing	unisegments_metamorphosis
+typu	typ	NOUN	typ + u	Masc.Inan		Gen		Sing	unisegments_metamorphosis
+ukłucie	ukłucie	NOUN	u + kłuci + e	Neut		Acc		Sing	unisegments_metamorphosis
+uliczce	uliczka	NOUN	ulicz + c + e	Fem		Loc		Sing	unisegments_metamorphosis
+umowy	umowa	NOUN	u + mow + y	Fem		Gen		Sing	unisegments_metamorphosis
+ułożył	ułożyć	VERB	u + łoż + y + ł	Masc.Hum	Perf			Sing	unisegments_metamorphosis
+uśmiechnął	uśmiechnąć	VERB	u + śmiech + ną + ł	Masc.Hum	Perf			Sing	unisegments_metamorphosis
+ważniejsze	ważny	ADJ	waż + ni + ej + sz + e	Neut		Nom	Cmp	Sing	unisegments_metamorphosis
+wcześniej	wcześnie	ADV	w + cześ + n + iej				Cmp		unisegments_metamorphosis
+wesoło	wesoło	ADV	wesoł + o				Pos		unisegments_metamorphosis
+wizyt	wizyta	NOUN	wizyt	Fem		Gen		Plur	unisegments_metamorphosis
+wodą	woda	NOUN	wod + ą	Fem		Ins		Sing	unisegments_metamorphosis
+wracali	wracać	VERB	wrac + a + l + i	Masc.Hum	Imp			Plur	unisegments_metamorphosis
+wspólnego	wspólny	ADJ	w + spól + n + ego	Neut		Gen	Pos	Sing	unisegments_metamorphosis
+wydając	wydawać	VERB	wy + d + a + jąc		Imp				unisegments_metamorphosis
+własne	własny	ADJ	włas + n + e	Neut		Acc	Pos	Plur	unisegments_metamorphosis
+właśnie	właśnie	PART	właś + n + ie						unisegments_metamorphosis
+zadanie	zadanie	NOUN	za + d + a + ni + e	Neut		Nom		Sing	unisegments_metamorphosis
+zapytał	zapytać	VERB	za + pyt + a + ł	Masc.Hum	Perf			Sing	unisegments_metamorphosis
+zniknęła	zniknąć	VERB	z + nik + nę + ł + a	Fem	Perf			Sing	unisegments_metamorphosis
+znosić	znosić	VERB	z + nos + i + ć		Imp				unisegments_metamorphosis
+znów	znów	PART	z + nów						unisegments_metamorphosis
+zrobić	zrobić	VERB	z + rob + i + ć		Perf				unisegments_metamorphosis
+zwrócił	zwrócić	VERB	z + wróc + i + ł	Masc.Hum	Perf			Sing	unisegments_metamorphosis
+złota	złoto	NOUN	złot + a	Neut		Gen		Sing	unisegments_metamorphosis
+łóżku	łóżko	NOUN	łóż + k + u	Neut		Loc		Sing	unisegments_metamorphosis
+ścianie	ściana	NOUN	ścian + ie	Fem		Loc		Sing	unisegments_metamorphosis
+śmiercią	śmierć	NOUN	śmierci + ą	Fem		Ins		Sing	unisegments_metamorphosis
+śnieg	śnieg	NOUN	śnieg	Masc.Inan		Nom		Sing	unisegments_metamorphosis
+śniło	śnić	VERB	śn + i + ł + o	Neut	Imp			Sing	unisegments_metamorphosis
+śpiew	śpiew	NOUN	śpiew	Masc.Inan		Acc		Sing	unisegments_metamorphosis
+żona	żona	NOUN	żon + a	Fem		Nom		Sing	unisegments_metamorphosis

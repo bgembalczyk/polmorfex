@@ -1,4 +1,4 @@
-"""Restorer of ``head_templates`` columns of Stage 00b."""
+"""Restorer of ``head_templates`` columns in Stage 00c."""
 
 import json
 from typing import TYPE_CHECKING, Any, cast
@@ -35,7 +35,7 @@ if TYPE_CHECKING:
 
 
 class HeadTemplateRestorer:
-    """Restore ``head_templates.{name,args.1,args.2}`` of Stage 00b."""
+    """Restore ``head_templates.{name,args.1,args.2}`` in Stage 00c."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
         """Load optional ``head_templates.args.2`` exceptions table."""

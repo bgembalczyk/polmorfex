@@ -31,7 +31,7 @@ A key column may be lifted again when its name is listed too (as in:
 JSON. The order of the keys inside an object is not kept. A key that is
 neither listed nor in ``skip`` (keys of an object or of the objects of
 a list that are accepted but not kept), or a ``null`` value, is
-refused. ``describe`` gives what reading needs to
+refused. ``describe`` gives what Stage 00c needs to
 join the columns back, innermost first.
 """
 
