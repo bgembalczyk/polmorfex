@@ -1041,8 +1041,12 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   - `written_cells`: zastąpić
     `Callable[[dict[str, str]], tuple[Mapping[str, str], Hit]]` klasą
     wywoływalną lub uproszczonym typem wynikowym dla pary
-    `(komórki, trafienie)`, uzgadniając kontrakt z `RecordLists`
-    i `TableEncoder.written`.
+    `(komórki, trafienie)`, uzgadniając kontrakt z `RecordLists`,
+    protokołem `TableEncoder.written` (`pipeline/source_words/hooks.py`)
+    oraz implementacjami `PlWordNetSynsetWriter.written`
+    (`source_modules/plwordnet/cleanup/plwn_synset_writer.py`)
+    i `PlWordNetEntryWriter.written` (`plwn_entry_writer.py`), tak aby
+    uprościć także typ zwracany przez `PlWordNetSynsetWriter.written`.
   - `count_records`: uprościć `list[dict[str, str]]` albo zastąpić go
     nazwanym typem/klasą wynikową i zaktualizować użycie w `list_records`.
 - Zachować kolejność przygotowania komórek, zliczania powtórzeń,
