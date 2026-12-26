@@ -1,9 +1,9 @@
 """Class of the ``parsed_sources`` stage."""
 
+import shutil
 import time
 from dataclasses import dataclass
-from functools import partial
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import (
     atomic_stage,
@@ -11,17 +11,51 @@ from polmorfex.core.io import (
     prepare_output_dir,
     write_summary_yaml,
 )
-from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import PARSED_SOURCES_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import (
-    public_source_ids,
     require_supported,
     select_sources,
 )
+from polmorfex.pipeline.parsed_sources.constants import COPIED_SOURCES
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
-from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
 from polmorfex.pipeline.source_table_result import SourceTableResult
-from polmorfex.pipeline.source_words.raw_source import RawSource
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+def _copy_file(src_root: Path, dst_root: Path, rel: str) -> None:
+    """Copy one relative file while preserving metadata."""
+    target = dst_root / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src_root / rel, target)
+
+
+def _copy_node(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+) -> tuple[dict[str, Any], int]:
+    """Copy non-deferred Stage 00b files referenced by ``node``."""
+    copied: dict[str, Any] = {}
+    rows = 0
+    if isinstance(path := node.get("path"), str):
+        _copy_file(src_root, dst_root, path)
+        rows += int(node.get("rows", 0))
+    for key, value in node.items():
+        if key == "deferred_file":
+            continue
+        if key == "sample_file" and isinstance(value, dict):
+            if isinstance(sample_path := value.get("path"), str):
+                _copy_file(src_root, dst_root, sample_path)
+            copied[key] = value
+        elif isinstance(value, dict):
+            child, child_rows = _copy_node(src_root, dst_root, value)
+            copied[key] = child
+            rows += child_rows
+        else:
+            copied[key] = value
+    return copied, rows
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,11 +67,10 @@ class ParsedSources(SourceTableResult):
     def parse(
         options: ParsedSourcesOptions | None = None,
     ) -> ParsedSources:
-        """Export the parsed entries from each configured source."""
+        """Copy selected Stage 00b tables verbatim into Stage 00c."""
         t0 = time.perf_counter()
         opts = options if options is not None else ParsedSourcesOptions()
         summary_path = prepare_output_dir(opts.output_dir)
-        workers = worker_count(opts.workers)
         summary = cast(
             "dict[str, Any]",
             load_yaml(
@@ -56,32 +89,23 @@ class ParsedSources(SourceTableResult):
         if missing := selected - available.keys():
             msg = f"Missing Stage 00b sources: {', '.join(sorted(missing))}"
             raise ValueError(msg)
-        inputs = [
-            RawSource(opts.source_words_dir, source, available[source])
-            for source in sorted(selected)
-        ]
-        public = public_source_ids(opts.sources_dir)
-        processes = max(1, min(len(inputs), workers))
-        exported = list(
-            parallel_map(
-                partial(ExportedTable.export, opts.output_dir, public),
-                inputs,
-                processes,
+        tables: dict[str, dict[str, Any]] = {}
+        counts: dict[str, int] = {}
+        for source in sorted(selected & COPIED_SOURCES):
+            copied, rows = _copy_node(
+                opts.source_words_dir, opts.output_dir, available[source]
             )
-        )
-        tables = {table.source: table.summary() for table in exported}
-        counts = {
-            table.source: table.rows
-            for table in sorted(exported, key=lambda table: table.source)
-        }
+            tables[source] = copied
+            counts[source] = rows
         write_summary_yaml(
             summary_path,
             {
                 "stage": PARSED_SOURCES_DIRNAME,
                 "description": (
-                    "Normalized source records before merging and filtering."
+                    "Exact copy of Stage 00b tables for sources awaiting"
+                    " normalization."
                 ),
-                "tables": dict(sorted(tables.items())),
+                "tables": tables,
                 "stats": {
                     "per_source": counts,
                     "total_records": sum(counts.values()),

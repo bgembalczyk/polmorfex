@@ -2,267 +2,58 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 542336
-    kaikki_enwiktionary: 83011
-    kaikki_plwiktionary: 536793
-    morphynet: 117422
-    nkjp1m: 1215875
-    obserwatorium_uw: 1885
-    plwordnet: 815255
-    polimorf: 8273601
+    morphynet: 58711
     polish_wfn: 262887
-    sgjp: 7458563
-    unisegments_metamorphosis: 198
-    wiktionary_prefixes: 973
-    wiktionary_suffixes: 4538
-  total_records: 19313337
+    unisegments_metamorphosis: 125
+  total_records: 864059
 tables:
-  ccpl/sample_entries.tsv:
-    path: ccpl/sample_entries.tsv
+  ccpl/sample_records.tsv:
+    path: ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 16738
+    bytes: 5380
     columns:
-    - form
-    - lemma
-    - pos
-    - token
-    - analyses
-    - context
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  kaikki_enwiktionary/sample_entries.tsv:
-    path: kaikki_enwiktionary/sample_entries.tsv
+    - orth
+    - lex.base
+    - lex.ctag
+    - ns
+    - dataset
+  morphynet/sample_records.tsv:
+    path: morphynet/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 52716
+    bytes: 4630
     columns:
-    - form
-    - lemma
-    - pos
-    - qualifiers
-    - affix
-    - token
-    - origin
-    - analyses
-    - senses
-    - templates
-    - etymology
-    - relations
-    - affix_info
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  kaikki_plwiktionary/sample_entries.tsv:
-    path: kaikki_plwiktionary/sample_entries.tsv
-    storage: git
-    rows: 100
-    bytes: 49103
-    columns:
-    - form
-    - lemma
-    - pos
-    - qualifiers
-    - affix
-    - token
-    - links
-    - analyses
-    - senses
-    - etymology
-    - relations
-    - affix_info
-    - fields
-    - labels
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  morphynet/sample_entries.tsv:
-    path: morphynet/sample_entries.tsv
-    storage: git
-    rows: 100
-    bytes: 10413
-    columns:
-    - form
-    - lemma
-    - pos
-    - affix
-    - token
-    - links
-    - base_pos
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  nkjp1m/sample_entries.tsv:
-    path: nkjp1m/sample_entries.tsv
-    storage: git
-    rows: 100
-    bytes: 25472
-    columns:
-    - form
-    - lemma
-    - pos
-    - token
-    - inflection
-    - analyses
-    - context
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  obserwatorium_uw/sample_entries.tsv:
-    path: obserwatorium_uw/sample_entries.tsv
+    - source_word
+    - target_word
+    - source_pos
+    - target_pos
+    - morpheme
+    - affix_type
+    - dataset
+  polish_wfn/sample_records.tsv:
+    path: polish_wfn/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 152
+    bytes: 31
+    columns:
+    - node_id
+    - word
+    - parent_id
+    - dataset
+  unisegments_metamorphosis/sample_records.tsv:
+    path: unisegments_metamorphosis/sample_records.tsv
+    storage: git
+    rows: 125
+    bytes: 9560
     columns:
     - form
     - lemma
-    - qualifiers
-    - token
-    - origin
-    - links
-    - homonym
-    - analyses
-    - senses
-    - etymology
-    - relations
-    - fields
-    - labels
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  plwordnet/sample_entries.tsv:
-    path: plwordnet/sample_entries.tsv
-    storage: git
-    rows: 100
-    bytes: 52668
-    columns:
-    - form
-    - lemma
-    - pos
-    - qualifiers
-    - token
-    - links
-    - analyses
-    - senses
-    - relations
-    - node
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  polimorf/sample_entries.tsv:
-    path: polimorf/sample_entries.tsv
-    storage: git
-    rows: 501
-    bytes: 77851
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - token
-    - inflection
-    - source_category
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  polish_wfn/sample_entries.tsv:
-    path: polish_wfn/sample_entries.tsv
-    storage: git
-    rows: 0
-    bytes: 65
-    columns:
-    - form
-    - token
-    - links
-    - node
-    - form_key
-    - sources
-    - source_table
-    - source_field
-  sgjp/sample_entries.tsv:
-    path: sgjp/sample_entries.tsv
-    storage: git
-    rows: 456
-    bytes: 70145
-    columns:
-    - form
-    - lemma
-    - pos
-    - name_type
-    - qualifiers
-    - token
-    - inflection
-    - homonym
-    - source_category
-    - source_qualifiers
-    - form_key
-    - lemma_key
-    - sources
-    - source_table
-    - source_field
-  unisegments_metamorphosis/sample_entries.tsv:
-    path: unisegments_metamorphosis/sample_entries.tsv
-    storage: git
-    rows: 198
-    bytes: 79996
-    columns:
-    - form
-    - lemma
-    - pos
+    - upos
     - segmentation
-    - token
-    - inflection
-    - analyses
-    - morphs
-    - form_key
-    - lemma_key
+    - gender
+    - aspect
+    - case
+    - degree
+    - number
     - sources
-    - source_table
-    - source_field
-  wiktionary_prefixes/sample_entries.tsv:
-    path: wiktionary_prefixes/sample_entries.tsv
-    storage: git
-    rows: 973
-    bytes: 203087
-    columns:
-    - form
-    - affix
-    - token
-    - relations
-    - affix_info
-    - form_key
-    - sources
-    - source_table
-    - source_field
-  wiktionary_suffixes/sample_entries.tsv:
-    path: wiktionary_suffixes/sample_entries.tsv
-    storage: git
-    rows: 100
-    bytes: 17506
-    columns:
-    - form
-    - affix
-    - token
-    - relations
-    - affix_info
-    - form_key
-    - sources
-    - source_table
-    - source_field

@@ -14,12 +14,15 @@ from polmorfex.pipeline.parsed_parquet import (
 )
 from polmorfex.pipeline.parsed_parquet import written as written_module
 from polmorfex.pipeline.parsed_sources import (
+    COPIED_SOURCES,
     ParsedSources,
     ParsedSourcesOptions,
 )
+from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import Entry
-from tests.helpers import load_yaml_mapping, read_entries, write_manifest
+from tests.helpers import load_yaml_mapping, read_entries
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -82,35 +85,20 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
         "\t".join(columns) + "\nkot\tkotek\tN\tN\tek\tsuffix\tmorphynet\n",
         encoding="utf-8",
     )
-    (native / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "morphynet": {
-                        "words.tsv": {
-                            "records": {
-                                "path": "morphynet/records.tsv",
-                                "columns": columns,
-                                "json_columns": [],
-                            }
-                        }
-                    }
-                }
-            }
-        ),
-        encoding="utf-8",
+    table = {
+        "records": {
+            "path": "morphynet/records.tsv",
+            "columns": columns,
+            "json_columns": [],
+        }
+    }
+    output = tmp_path / "normalized"
+    exported = ExportedTable.export(
+        output,
+        frozenset({"morphynet"}),
+        RawSource(native, "morphynet", {"words.tsv": table}),
     )
-    sources = tmp_path / "sources"
-    write_manifest(sources / "lexical" / "morphynet", ["words.tsv"], "git")
-    result = ParsedSources.parse(
-        ParsedSourcesOptions(
-            sources_dir=sources,
-            source_words_dir=native,
-            output_dir=tmp_path / "normalized",
-            workers=1,
-        )
-    )
-    path = result.summary_path.parent / "morphynet" / PARQUET_FILENAME
+    path = output / exported.path
     rows = pq.read_table(path).to_pylist()
     assert [row["source_field"] for row in rows] == [
         "source_word",
@@ -121,10 +109,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert "source_file" not in rows[0]
     assert [row["form"] for row in rows] == ["kot", "kotek"]
     # Only the columns with a value are in the table and its sample.
-    summary = load_yaml_mapping(
-        result.summary_path.read_text(encoding="utf-8")
-    )
-    kept = summary["tables"]["morphynet"]["columns"]
+    kept = exported.columns
     assert pq.read_schema(path).names == kept
     assert {"form", "token", "form_key", "sources"} <= set(kept)
     assert {"affix", "pos", "links"} <= set(kept)
@@ -132,7 +117,92 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     sample = path.with_name("sample_entries.tsv")
     header = sample.read_text(encoding="utf-8").split("\n", 1)[0]
     assert header.split("\t") == kept
-    assert summary["tables"]["morphynet"]["sample_file"]["columns"] == kept
+    assert exported.sample_file["columns"] == kept
+
+
+def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
+    """Copy only ``COPIED_SOURCES`` verbatim, without ``deferred``."""
+    native = tmp_path / "words"
+    (native / "ccpl").mkdir(parents=True)
+    (native / "sgjp").mkdir(parents=True)
+    (native / "deferred" / "ccpl").mkdir(parents=True)
+    ccpl_data = "orth\tlex.base\nno\tno\n"
+    sample_data = "orth\tlex.base\nno\tno\n"
+    (native / "ccpl" / "records.tsv").write_text(ccpl_data, encoding="utf-8")
+    (native / "ccpl" / "sample_records.tsv").write_text(
+        sample_data, encoding="utf-8"
+    )
+    (native / "deferred" / "ccpl" / "records.tsv").write_text(
+        "orth\nignored\n", encoding="utf-8"
+    )
+    (native / "sgjp" / "records.tsv").write_text(
+        "form\nkot\n", encoding="utf-8"
+    )
+    (native / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "ccpl": {
+                        "records": {
+                            "path": "ccpl/records.tsv",
+                            "rows": 1,
+                            "sample_file": {
+                                "path": "ccpl/sample_records.tsv",
+                                "rows": 1,
+                            },
+                            "deferred_file": {
+                                "path": "deferred/ccpl/records.tsv",
+                                "rows": 1,
+                            },
+                        }
+                    },
+                    "sgjp": {
+                        "s.tab": {
+                            "records": {
+                                "path": "sgjp/records.tsv",
+                                "rows": 1,
+                            }
+                        }
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
+    )
+    assert (
+        frozenset(
+            {"ccpl", "morphynet", "polish_wfn", "unisegments_metamorphosis"}
+        )
+        == COPIED_SOURCES
+    )
+    assert result.sources == 1
+    assert result.records == 1
+    assert (output / "ccpl" / "records.tsv").read_text(
+        encoding="utf-8"
+    ) == ccpl_data
+    assert (output / "ccpl" / "sample_records.tsv").read_text(
+        encoding="utf-8"
+    ) == sample_data
+    assert not (output / "deferred").exists()
+    assert not (output / "sgjp").exists()
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
+    assert list(summary["tables"]) == ["ccpl"]
+    assert "deferred_file" not in summary["tables"]["ccpl"]["records"]
+    assert summary["stats"] == {
+        "per_source": {"ccpl": 1},
+        "total_records": 1,
+    }
 
 
 def test_every_extractor_has_a_native_normalization_adapter() -> None:
