@@ -865,6 +865,21 @@ commit po spójnym etapie, bez `git push`).
   podczas importu i reset flagi `loading` po błędzie. Uruchomić
   `ruff`, `mypy --strict`, `lint-imports` i `pytest`.
 
+### REF-406 — metody elementu XML w eksporcie 00a
+
+- [ ] Utworzyć klasę dziedziczącą po `xml.etree.ElementTree.Element`
+  i przenieść do niej `xml_name`, `tag_name` oraz `xml_data` z
+  `src/polmorfex/pipeline/raw_sources/xml_export.py` jako metody
+  instancji. Przepiąć wywołania w `raw_sources/tables.py`.
+- [ ] Skonfigurować tworzenie nowej klasy w obu ścieżkach parsowania
+  przez `defusedxml`. Uwzględnić elementy potomne, komentarze i
+  instrukcje przetwarzania w dokumentach z archiwów ZIP. Zachować
+  strumieniowe przetwarzanie i zwalnianie poddrzew plWordNet.
+- Weryfikacja obejmuje dotychczasowe rekordy JSONL, przestrzenie nazw,
+  tekst przed i po elementach, ścieżki wydzielonych zdań i obsługę
+  błędnego XML. Uruchomić testy `test_raw_sources.py` i standardowe
+  bramki projektu.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
