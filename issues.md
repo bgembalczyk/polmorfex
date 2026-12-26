@@ -1462,12 +1462,18 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/test_listed_deferral.py`. Zaktualizować importy w
   `tests/source_modules/test_polimorf.py`
   i `tests/test_listed_deferral.py`.
+- [ ] Przenieść `make_sense` z
+  `tests/source_modules/test_kaikki_enwiktionary_etymology.py` do
+  `tests/helpers/` (np. `tests/helpers/cells.py` obok `kaikki_cells`,
+  z eksportem w `tests/helpers/__init__.py`) i zaktualizować import
+  w `test_kaikki_enwiktionary_etymology.py`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza
   `tests/source_modules/test_wiktionary_prefixes.py`,
   `tests/source_modules/test_sgjp.py`,
-  `tests/source_modules/test_polimorf.py`
+  `tests/source_modules/test_polimorf.py`,
+  `tests/source_modules/test_kaikki_enwiktionary_etymology.py`
   i `tests/test_listed_deferral.py`.
 
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
