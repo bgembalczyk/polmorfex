@@ -618,6 +618,19 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   i `_covers_row_sense` na `flush_section`, `apply_header_item`,
   `starts_new_section` i `covers_row_sense`. Zaktualizować wywołania
   i zachować sygnatury oraz wyniki czyszczenia form.
+- [ ] Uprościć typy wyników ośmiu funkcji z
+  `src/polmorfex/pipeline/form_cleanup/functions.py`
+  (`filter_template_group`, `companion_tables_for`,
+  `deduplicated_lists_for`, `deduplicate_list_group`,
+  `deduplicate_row_lists`, `load_form_lists`, `split_deferred_forms`,
+  `merge_deferred_forms`). W razie potrzeby użyć nazwanych typów
+  z polami lub przenieść operacje do metod klas zwracających te typy.
+  Rozważyć wspólny typ trzech zsynchronizowanych list `forms.*` dla
+  `load_form_lists` i `merge_deferred_forms`. Zaktualizować wywołania.
+- Weryfikacja obejmuje kolejność i synchronizację list, liczniki
+  usuniętych pozycji, dopasowanie kolumn tabel towarzyszących oraz
+  odzyskanie pierwotnych list po scaleniu odłożonych form. Uruchomić
+  testy czyszczenia form i standardowe bramki projektu.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
