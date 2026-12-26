@@ -102,7 +102,7 @@ def count_listed(
 
 def count_uw(checks: RowChecks, rows: Iterator[SourceRow]) -> None:
     """Count the repeats of the UW tables before writing them."""
-    if checks.layout.uw_index is None:
+    if checks.layout.cleaner is None:
         return
     unlisted = replace(checks, mapped_values={})
     kept = []

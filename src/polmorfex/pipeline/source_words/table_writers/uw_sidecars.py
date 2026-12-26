@@ -3,15 +3,7 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup import (
-    UW_JSON_COLUMNS,
-    UW_KEY,
-    UW_REDIRECTS_PART,
-    UW_TABLE_COLUMNS,
-    uw_metadata,
-    uw_record_row,
-    uw_redirect_row,
-)
+from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_REDIRECTS_PART
 
 if TYPE_CHECKING:
     from contextlib import ExitStack
@@ -49,16 +41,13 @@ class UwSidecars:
     ) -> dict[str, str]:
         """Resolve UW references; write long and deferred tables."""
         record_row, row = record
-        if self.layout.uw_index is None:
+        if (cleaner := self.layout.cleaner) is None:
             return row
-        if location[0] == UW_REDIRECTS_PART:
-            cells, items = uw_redirect_row(row, self.layout.uw_index)
-            tables: dict[str, list[tuple[str, ...]]] = {}
-        else:
-            cells, tables, items = uw_record_row(row, self.layout.uw_index)
-            if self.layout.uw_listed is not None:
-                tables, listed = self.layout.uw_listed.narrow(tables)
-                items = [*items, *listed]
+        redirect = location[0] == UW_REDIRECTS_PART
+        cells, tables, items = cleaner.clean(row, redirect=redirect)
+        if not redirect and self.layout.uw_listed is not None:
+            tables, listed = self.layout.uw_listed.narrow(tables)
+            items = [*items, *listed]
         if items:
             self.pl_cleanup.write_pl_deferred(
                 stack, location, (record_row, items), sampling
@@ -68,7 +57,7 @@ class UwSidecars:
                 stack,
                 self.uw_writers.setdefault(name, {}),
                 location,
-                (name, UW_TABLE_COLUMNS[name]),
+                (name, cleaner.table_columns(name)),
             )
             for values in rows:
                 self.files.write_row(
@@ -78,20 +67,10 @@ class UwSidecars:
 
     def apply_uw_metadata(self, summary: dict[str, Any], part: str) -> None:
         """Attach the UW long tables and how to read them back."""
-        if self.layout.uw_index is None:
+        if self.layout.cleaner is None:
             return
-        columns = summary["columns"]
-        summary["json_columns"] = [
-            *summary["json_columns"],
-            *(
-                name
-                for name in columns
-                if name in UW_JSON_COLUMNS
-                and name not in summary["json_columns"]
-            ),
-        ]
-        summary[UW_KEY] = uw_metadata(
-            columns,
+        self.layout.cleaner.apply_metadata(
+            summary,
             {
                 name: writers[part].summary(self.files.root)
                 for name, writers in self.uw_writers.items()

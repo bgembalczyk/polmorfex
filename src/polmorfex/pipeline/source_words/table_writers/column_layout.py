@@ -12,7 +12,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     PARADIGM_PART,
     RECORDS_PART,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup import uw_columns
 from polmorfex.pipeline.related_cleanup import RELATED_SOURCE_COLUMNS
 from polmorfex.pipeline.row_compaction import ROW_COMPACTIONS
 from polmorfex.pipeline.singleton_lists import drop_columns
@@ -27,12 +26,10 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.inflected_cleanup import DerivedHeadRule
     from polmorfex.pipeline.kaikki_deferral import KaikkiListed
     from polmorfex.pipeline.listed_deferral import RecordLists
-    from polmorfex.pipeline.obserwatorium_uw_cleanup import (
-        UwIndex,
-        UwListed,
-    )
+    from polmorfex.pipeline.obserwatorium_uw_cleanup import UwListed
     from polmorfex.pipeline.row_compaction import RowCompaction
     from polmorfex.pipeline.singleton_lists.table_split import TableSplit
+    from polmorfex.pipeline.table_cleanup import TableCleaner
 
 
 @dataclass(slots=True)
@@ -52,7 +49,7 @@ class ColumnLayout:
     clean_related: bool
     forms_source_rule: FormsSourceRule | None
     forms_sense_index_rule: FormsSenseIndexRule | None
-    uw_index: UwIndex | None = None
+    cleaner: TableCleaner | None = None
     # Set for UW once the repeats are counted.
     uw_listed: UwListed | None = None
     # Set for the sources whose records leave on the user's lists.
@@ -197,8 +194,8 @@ class ColumnLayout:
     def columns_for(self, part: str) -> list[str]:
         """Return active TSV columns for ``part``."""
         columns = self.kept_columns_for(part)
-        if self.uw_index is not None:
-            return uw_columns(part, columns)
+        if self.cleaner is not None:
+            return self.cleaner.columns(part, columns)
         return columns
 
     def kept_columns_for(self, part: str) -> list[str]:

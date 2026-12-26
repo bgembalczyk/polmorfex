@@ -31,10 +31,6 @@ from polmorfex.pipeline.inflected_cleanup import (
 from polmorfex.pipeline.kaikki_deferral import (
     KaikkiListed,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup import (
-    UW_SOURCE,
-    uw_index,
-)
 from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
@@ -115,6 +111,7 @@ from polmorfex.pipeline.source_words.table_writers.shared_cells import (
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
 )
+from polmorfex.pipeline.table_cleanup import TABLE_CLEANERS
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
 )
@@ -357,11 +354,11 @@ class RawSource:
             forms_sense_index_rule=forms_sense_index_rule_for(
                 source, active_columns
             ),
-            uw_index=(
-                uw_index(
+            cleaner=(
+                factory(
                     record.cells for record in self.records_in(table, files)
                 )
-                if source == UW_SOURCE
+                if (factory := TABLE_CLEANERS.get(source)) is not None
                 else None
             ),
         )

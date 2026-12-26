@@ -31,12 +31,7 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
     paradigm_mismatch,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup import (
-    UW_REDIRECTS_PART,
-    uw_deferral,
-    uw_record_row,
-    uw_redirect_row,
-)
+from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_REDIRECTS_PART
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     DEFERRED_SPLIT_COLUMN_REASON,
@@ -165,7 +160,7 @@ class RowChecks:
         self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
     ) -> tuple[str, tuple[str, ...]]:
         """Run the checks which one source has of its own."""
-        if self.layout.uw_index is not None:
+        if self.layout.cleaner is not None:
             return self._uw_deferral(processed)
         if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
@@ -185,10 +180,10 @@ class RowChecks:
         self, processed: dict[str, str]
     ) -> tuple[str, tuple[str, ...]]:
         """Run the old UW checks, then the listed conditions."""
-        if (index := self.layout.uw_index) is None:
+        if (cleaner := self.layout.cleaner) is None:
             return "", ()
         redirect = self._is_redirect(processed)
-        reason, hits = uw_deferral(processed, index, redirect=redirect)
+        reason, hits = cleaner.deferral(processed, redirect=redirect)
         if hits or self.layout.uw_listed is None:
             return reason, hits
         _, cells, _ = self.uw_cleaned(processed)
@@ -200,12 +195,10 @@ class RowChecks:
         """Return a UW row as it would be written, with long tables."""
         redirect = self._is_redirect(processed)
         row = self.cleaned(processed)
-        index = self.layout.uw_index
-        if index is None:
+        cleaner = self.layout.cleaner
+        if cleaner is None:
             return redirect, row, {}
-        if redirect:
-            return redirect, uw_redirect_row(row, index)[0], {}
-        cells, tables, _ = uw_record_row(row, index)
+        cells, tables, _ = cleaner.clean(row, redirect=redirect)
         return redirect, cells, tables
 
     def validate_derived_prefixes(self, processed: dict[str, str]) -> None:
