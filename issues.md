@@ -949,6 +949,17 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 - [ ] Uprościć `dict[str, dict[str, Any]]` zwracany przez
   `collect_summaries` albo zastąpić go klasą wynikową. Dostosować
   `RawSource.export_table` i zachować format podsumowań dla wywołujących.
+- [ ] Zmniejszyć liczbę parametrów konstruktora `RowChecks` w
+  `table_writers/row_checks.py`. Wykorzystać istniejące obiekty
+  konfiguracji i wydzielić spójne odpowiedzialności. Zaktualizować
+  tworzenie obiektu w `RawSource.export_table`.
+- [ ] Uprościć typy wyników metod `deferral_trigger`, `split_deferral`,
+  `_uw_deferral`, `uw_cleaned`, `check_etymology`, `prepare_row`,
+  `check_post_prepare_deferral` i `listed_deferral`. Rozważyć użycie
+  istniejącego typu `Hit` dla powodu i kolumn odłożenia, a dla wyników
+  z dodatkowymi danymi użyć nazwanych typów lub klas. Zaktualizować
+  wywołania, zachowując kolejność kontroli, powody i kolumny odłożenia.
+  Uzgodnić zmiany metod Obserwatorium UW z SRC-10.
 - Weryfikacja obejmuje zgodność bajtową TSV, próbek oraz `SUMMARY.yaml`,
   w tym kolejność kluczy, i standardowe bramki projektu.
 
@@ -1414,6 +1425,11 @@ SRC-07m, krok e na końcu.
   2. Dodać haki zamiast `source == UW_SOURCE` w `raw_source.py` oraz
      wywołań z `column_layout.py`, `row_checks.py`, `table_writers.py`,
      `word_extraction/raw_records.py` i `record.py`.
+     Wydzielić `_uw_deferral` i `uw_cleaned` z ogólnego `RowChecks`,
+     wraz z rozpoznawaniem przekierowań. Rozważyć podklasę `RowChecks`
+     w pakiecie źródła, wybieraną przez rejestr, albo istniejące haki
+     źródłowe. Zachować działanie zliczania powtórzeń w `count_uw`
+     i powiązać typy wyników metod z REF-408.
   3. Przenieść pakiet czyszczenia i `uw_sidecars.py`. Uruchamiać
      `UwSidecars` przez haki źródła i zachować format tabel bocznych
      oraz wpisów w `SUMMARY.yaml`.
