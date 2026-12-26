@@ -1478,15 +1478,44 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `WORDS` z `tests/test_token_rows.py` do `tests/helpers/` (z eksportem
   w `tests/helpers/__init__.py`) i zaktualizować importy oraz użycia
   w `tests/test_token_rows.py`.
+- [ ] Przenieść z `tests/test_sources.py` do `tests/helpers/` (np.
+  `tests/helpers/manifests.py`): `write_manifest_text`
+  i `write_license_manifest`.
+- [ ] Przenieść `_demo_source` (jako nazwę publiczną) z
+  `tests/test_source_words.py` do `tests/helpers/`.
+- [ ] Przenieść z `tests/test_plwordnet_cleanup.py` do `tests/helpers/`
+  (np. nowy moduł `tests/helpers/plwordnet.py`, bez kolizji z istniejącą
+  nazwą `export`): `Child`, `Summary`, `NOTED`, `relation`, `entry`,
+  `synset`, `export`, `read_children`, `table_lines`,
+  `deferred_synsets` oraz współdzieloną definicję `pytestmark`
+  (z zachowaniem przypisania `pytestmark` w `test_plwordnet_cleanup.py`).
+- [ ] Przenieść z `tests/test_listed_deferral.py` do `tests/helpers/`
+  (np. `tests/helpers/listed_deferral.py`): `rows_of`, `reasons_of`,
+  `export_source`, `annotated`, `affix`, `IDENTIFIED`, `word`,
+  `defined`.
+- [ ] Przenieść z `tests/test_kaikki_pl_cleanup.py` do `tests/helpers/`
+  (np. `tests/helpers/kaikki_pl.py`, jako nazwy publiczne bez wiodącego
+  `_`): `_cell`, `_forms_row`, `_round_trip`, `_listed_record`,
+  `_phrases`.
+- [ ] Przenieść z `tests/test_kaikki_en_cleanup.py` do `tests/helpers/`
+  (np. `tests/helpers/kaikki_en.py`, jako nazwy publiczne bez wiodącego
+  `_` i bez kolizji nazw z innymi pomocnikami): `_SOURCE`, `_row`,
+  `_node`, `_paradigm_row`, `_record`, `_TREE`, `_declined`, `_listed`,
+  `_form_record`, `_adjective_record`, `_export_listed`, `_rows`,
+  `_words`.
+- [ ] Przenieść z `tests/test_downloads_guard.py` do `tests/helpers/`:
+  `GuardOptions` i `write_marker`.
+- [ ] Przenieść z `tests/test_decorators.py` do `tests/helpers/`:
+  `DemoOptions`, `build` i `named_build`.
+- [ ] Przenieść fiksturę `unlisted` z `tests/conftest.py` do
+  `tests/helpers/` (np. `tests/helpers/fixtures.py`), zachowując jej
+  automatyczne wykrywanie przez `pytest` (np. przez re-eksport lub
+  `pytest_plugins` w `tests/conftest.py`).
+- Dla wszystkich przeniesionych symboli dodać eksporty w
+  `tests/helpers/__init__.py` i zaktualizować importy w plikach testów.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`, zwłaszcza
-  `tests/source_modules/test_wiktionary_prefixes.py`,
-  `tests/source_modules/test_sgjp.py`,
-  `tests/source_modules/test_polimorf.py`,
-  `tests/source_modules/test_kaikki_enwiktionary_etymology.py`,
-  `tests/test_uw_cleanup.py`, `tests/test_token_rows.py`
-  i `tests/test_listed_deferral.py`.
+  `uv run pytest -q` (pełny zestaw testów).
 
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
