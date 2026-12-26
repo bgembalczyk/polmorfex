@@ -35,9 +35,7 @@ class SampledTsvWriter(SampledLineWriter):
         self.key_columns = 1
         sources = SourceColumns.of(columns)
         sample_columns = list(columns)
-        has_provenance = (
-            bool(sources.csv_indices or sources.flags) or "dataset" in columns
-        )
+        has_provenance = bool(sources.csv_indices) or "dataset" in columns
         if not has_provenance:
             sample_columns.append("sources")
         super().__init__(stack, paths, columns, sample_columns)

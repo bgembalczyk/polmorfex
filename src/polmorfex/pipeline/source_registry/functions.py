@@ -18,22 +18,16 @@ def validate_source_registry() -> None:
 
     A source is installed when its package said where the words of its
     rows are: in ``SAMPLE_FIELDS``, or in ``SAMPLE_TOKEN_COLUMNS`` for
-    rows of tokens. The other registries must name only those sources;
-    the specs may also name a source that keeps a bit in the masks but
-    whose package is not installed.
+    rows of tokens. The specs must name exactly those sources, and the
+    other registries only them.
     """
     installed = set(SAMPLE_FIELDS) | set(SAMPLE_TOKEN_COLUMNS)
-    known = set(SPECS_BY_ID)
-    absent = sorted(installed - known)
-    unflagged = sorted(
-        source_id
-        for source_id in known - installed
-        if SPECS_BY_ID[source_id].flag is None
-    )
-    if absent or unflagged:
+    missing = sorted(installed - set(SPECS_BY_ID))
+    extra = sorted(set(SPECS_BY_ID) - installed)
+    if missing or extra:
         msg = (
             "SPECS_BY_ID out of sync with the installed sources: "
-            f"unregistered={absent}, without_package={unflagged}"
+            f"missing={missing}, extra={extra}"
         )
         raise ValueError(msg)
 

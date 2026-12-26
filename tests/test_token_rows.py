@@ -23,7 +23,7 @@ from polmorfex.source_modules.ccpl.table import (
     TOKEN_ROWS,
     split_record,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     ccpl_record,
     error_record,
     export_nkjp,

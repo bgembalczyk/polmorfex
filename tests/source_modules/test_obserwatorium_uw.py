@@ -9,7 +9,7 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
-from tests.test_helpers import uw_cells
+from tests.helpers import uw_cells
 
 
 def test_observatory_fields_get_columns_by_label() -> None:

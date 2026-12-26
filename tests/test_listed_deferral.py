@@ -4,22 +4,22 @@ import json
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.listed_deferral import Condition
-from polmorfex.pipeline.plwordnet_relations import (
-    PLWN_DC_DESC_KEY,
-    PLWN_DC_ID_KEY,
-    PLWN_DC_TYPE_KEY,
-)
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from tests.source_modules import test_polimorf, test_sgjp
-from tests.test_helpers import (
+from polmorfex.source_modules.plwordnet.cleanup.constants import (
+    PLWN_DC_DESC_KEY,
+    PLWN_DC_ID_KEY,
+    PLWN_DC_TYPE_KEY,
+)
+from tests.helpers import (
     load_yaml_mapping,
     write_manifest,
     write_raw_jsonl,
 )
+from tests.source_modules import test_polimorf, test_sgjp
 from tests.test_plwordnet_cleanup import (
     entry,
     export,

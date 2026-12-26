@@ -17,7 +17,7 @@ from polmorfex.pipeline.source_words import (
 from polmorfex.pipeline.word_extraction import (
     Record,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     SENTENCE,
     export,
     export_files,

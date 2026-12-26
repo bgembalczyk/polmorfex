@@ -3,28 +3,9 @@
 import json
 
 from hypothesis import given, settings
-from hypothesis import strategies as st
 
 from polmorfex.core.io import escape, json_text, unescape
-
-# ``st.text()`` excludes surrogate code points, so every sample always
-# survives the JSON round-trips below.
-TEXT = st.text()
-
-
-def json_values() -> st.SearchStrategy[object]:
-    """Return a strategy of nested JSON-compatible values."""
-    scalars: st.SearchStrategy[object] = (
-        st.none()
-        | st.booleans()
-        | st.integers()
-        | st.floats(allow_nan=False, allow_infinity=False)
-        | TEXT
-    )
-    return st.recursive(
-        scalars,
-        lambda children: st.lists(children) | st.dictionaries(TEXT, children),
-    )
+from tests.helpers import TEXT, json_values
 
 
 @settings(derandomize=True)

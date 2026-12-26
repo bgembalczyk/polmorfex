@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from tests.test_helpers import export_wordnet_xml, read_jsonl
+from tests.helpers import export_wordnet_xml, read_jsonl
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -17,7 +17,7 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     DC,
     ENTRY,
     SYNSET,

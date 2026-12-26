@@ -38,8 +38,6 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup import (
 from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
-from polmorfex.pipeline.plwordnet_relations import PlwnState
-from polmorfex.pipeline.plwordnet_writer_base import PLWN_SOURCE
 from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_SOURCE_COLUMNS,
@@ -77,14 +75,13 @@ from polmorfex.pipeline.singleton_lists import (
 )
 from polmorfex.pipeline.source_words.exported_source import ExportedSource
 from polmorfex.pipeline.source_words.functions import (
-    attach_plwn_links,
     count_listed,
     input_columns,
     list_records,
-    make_plwn_writer,
     row_folder,
     with_synthetic_columns,
 )
+from polmorfex.pipeline.source_words.hooks import SOURCE_EXPORTS
 from polmorfex.pipeline.source_words.registry import reshape_of
 from polmorfex.pipeline.source_words.source_row import SourceRow
 from polmorfex.pipeline.source_words.table_writers import TableWriters
@@ -133,6 +130,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
     from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.pipeline.source_words.hooks import SourceExport
     from polmorfex.pipeline.source_words.reshape import Reshape
 
 
@@ -241,10 +239,10 @@ class RawSource:
         table: str,
         files: list[str],
         *,
-        options: tuple[bool, PlwnState | None] = (False, None),
+        options: tuple[bool, SourceExport | None] = (False, None),
     ) -> dict[str, dict[str, Any]]:
         """Copy ``table`` of ``files`` to TSVs and summarize them."""
-        public, _ = options
+        public, export = options
         source = self.source
         first = self.files[files[0]][table]
         reshaped = reshape_of(source)
@@ -308,11 +306,12 @@ class RawSource:
         split_ids = split_id_columns_for(source, active_columns, mapped=mapped)
         name = Path(first["path"]).with_suffix(TSV_SUFFIX)
         path = root / (Path(source) / name.name if len(files) > 1 else name)
-        plwn_writer = make_plwn_writer(
-            (root, path.parent),
-            (source, table),
-            active_columns,
-            options=options,
+        encoder = (
+            export.encoder(
+                (root, path.parent), table, active_columns, public=public
+            )
+            if export
+            else None
         )
         compact_index = COMPACT_SENSE_INDEX.get(source)
         layout = ColumnLayout(
@@ -382,7 +381,7 @@ class RawSource:
         list_records(
             checks,
             split_ids,
-            plwn_writer,
+            encoder,
             lambda: self.table_rows(table, files, reshaped),
         )
         count_listed(
@@ -439,7 +438,7 @@ class RawSource:
                 dedup_groups=dedup_groups,
             ),
             uniform_lists=uniform_lists,
-            plwn_writer=plwn_writer,
+            encoder=encoder,
             # A row folder drops the duplicates itself, before folding.
             deduplicate_rows=(
                 source in DEDUPLICATE_ROWS
@@ -486,20 +485,21 @@ class RawSource:
         else:
             groups = {file: [file] for file in files}
         is_public = self.source in public
-        plwn_state = PlwnState() if self.source == PLWN_SOURCE else None
+        factory = SOURCE_EXPORTS.get(self.source)
+        export = factory() if factory else None
         for key, members in groups.items():
             for table in self.files[members[0]]:
                 summaries = self.export_table(
                     root,
                     table,
                     members,
-                    options=(is_public, plwn_state),
+                    options=(is_public, export),
                 )
                 for name, summary in summaries.items():
                     tables.setdefault(key, {})[name] = summary
                     rows += int(summary["rows"])
                     if "deferred_file" in summary:
                         deferred += int(summary["deferred_file"]["rows"])
-        if plwn_state is not None:
-            attach_plwn_links(root, tables, plwn_state, public=is_public)
+        if export is not None:
+            export.finish(root, tables, public=is_public)
         return ExportedSource(self.source, tables, rows, deferred)

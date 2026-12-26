@@ -20,7 +20,7 @@ from polmorfex.pipeline.raw_sources.dataclasses import (
 )
 from polmorfex.pipeline.raw_sources.exported_job import ExportedJob
 from polmorfex.pipeline.source_table_result import SourceTableResult
-from polmorfex.sources import is_reference_file, resolve_file_path
+from polmorfex.sources import is_reference_file
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,7 +41,7 @@ class RawSources(SourceTableResult):
             Input(
                 manifest.source_id,
                 item.path,
-                resolve_file_path(manifest, item, opts.downloads_dir),
+                manifest.resolve_file(item, opts.downloads_dir),
                 item.split,
             )
             for manifest in manifests

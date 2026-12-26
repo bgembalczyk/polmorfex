@@ -17,7 +17,7 @@ from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     clean_text_row,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     write_manifest,
     write_raw_jsonl,
 )

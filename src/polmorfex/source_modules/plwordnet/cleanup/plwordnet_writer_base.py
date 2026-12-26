@@ -6,73 +6,26 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from polmorfex.core.io import SampledTsvWriter, escape
 from polmorfex.pipeline.constants import TSV_SUFFIX
-from polmorfex.pipeline.singleton_lists.constants import (
-    DEFER_REASON_COLUMN,
-    DEFERRED_DIRNAME,
+from polmorfex.pipeline.singleton_lists.constants import DEFERRED_DIRNAME
+from polmorfex.source_modules.plwordnet.cleanup.constants import (
+    DEFERRED_TABLES,
+    EXPORT_COMPATIBILITY_REASON,
+    PLWN_SOURCE,
+)
+from polmorfex.source_modules.plwordnet.cleanup.functions import (
+    file_meta,
+    open_sampled_tsv,
 )
 
 if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.pipeline.plwordnet_relations import (
-        PlwnNodes,
+    from polmorfex.source_modules.plwordnet.cleanup.plwn_nodes import PlwnNodes
+    from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
         PlwnRelation,
-        PlwnState,
     )
-
-PLWN_SOURCE = "plwordnet"
-EXPORT_COMPATIBILITY_REASON = "export_compatibility"
-MALFORMED_DEFINITION_REASON = "malformed_definition"
-SYNONYM_DEFINITION_REASON = "synonym_as_definition"
-PLACEHOLDER_EXAMPLE_REASON = "placeholder_example"
-REPEATED_EXAMPLE_REASON = "repeated_text"
-DEFERRED_SYNSET_REASON = "deferred_synset"
-DEFERRED_SENSE_COLUMNS = ("sense_id", "synset_id", DEFER_REASON_COLUMN)
-DEFERRED_RELATION_COLUMNS = (
-    "source_id",
-    "target_id",
-    "rel_type",
-    "note",
-    "dc_description",
-    "dc_identifier",
-    "dc_relation",
-    "dc_type",
-    DEFER_REASON_COLUMN,
-)
-# The columns of each table of deferred elements.
-_DEFERRED_TABLES = {
-    "sense_examples": ("sense_id", "text", DEFER_REASON_COLUMN),
-}
-
-
-def strip_prefix(value: str, prefix: str, label: str) -> str:
-    """Strip expected ``prefix`` from ``value`` or raise."""
-    if not value.startswith(prefix):
-        msg = f"Expected {label} with prefix {prefix!r}, got {value!r}"
-        raise ValueError(msg)
-    return value.removeprefix(prefix)
-
-
-def open_sampled_tsv(
-    stack: ExitStack, target: Path, columns: tuple[str, ...]
-) -> SampledTsvWriter:
-    """Open a ``SampledTsvWriter`` for a plWordNet companion TSV."""
-    return SampledTsvWriter(
-        stack,
-        (target, target.with_name(f"sample_{target.name}")),
-        list(columns),
-    )
-
-
-def file_meta(
-    root: Path, writer: SampledTsvWriter, columns: tuple[str, ...]
-) -> dict[str, Any]:
-    """Build SUMMARY metadata for one companion table file."""
-    meta: dict[str, Any] = writer.summary(root)
-    meta["columns"] = list(columns)
-    meta["json_columns"] = []
-    return meta
+    from polmorfex.source_modules.plwordnet.cleanup.plwn_state import PlwnState
 
 
 @dataclass(slots=True)
@@ -109,7 +62,7 @@ class PlWordNetWriterBase:
                 / DEFERRED_DIRNAME
                 / self.directory.relative_to(self.root)
                 / f"{table}{TSV_SUFFIX}",
-                _DEFERRED_TABLES[table],
+                DEFERRED_TABLES[table],
             )
             self._deferred[table] = writer
         self._reasons[table][values[-1]] += 1
@@ -124,7 +77,7 @@ class PlWordNetWriterBase:
         """Build SUMMARY entries for the deferred elements."""
         entries: dict[str, Any] = {}
         for table, writer in self._deferred.items():
-            meta = file_meta(self.root, writer, _DEFERRED_TABLES[table])
+            meta = file_meta(self.root, writer, DEFERRED_TABLES[table])
             meta["reasons"] = dict(self._reasons[table])
             entries[f"deferred_{table}_file"] = meta
         return entries

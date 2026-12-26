@@ -38,7 +38,7 @@ repos:
         args: [--fix=lf]
       - id: name-tests-test
         args: [--pytest-test-first]
-        exclude: ^tests/conftest\.py$
+        exclude: ^tests/(conftest\.py|helpers/)
       - id: trailing-whitespace
 
   # ---------------------------------------------------------------- python

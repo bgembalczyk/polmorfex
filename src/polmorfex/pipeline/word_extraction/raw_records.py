@@ -43,10 +43,6 @@ from polmorfex.pipeline.pl_compaction import (
     PL_SYNTHETIC_COLUMNS,
     restore_pl_cells,
 )
-from polmorfex.pipeline.plwordnet_cleanup import (
-    PLWN_ENTRIES_KEY,
-    PLWN_SYNSETS_KEY,
-)
 from polmorfex.pipeline.related_cleanup import (
     RELATED_KEY,
     RELATED_SOURCE_COLUMNS,
@@ -82,6 +78,7 @@ from polmorfex.pipeline.unisegments_cleanup import (
     restore_row,
 )
 from polmorfex.pipeline.word_extraction.constants import RESTORE_CELL_KEYS
+from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Sequence
@@ -295,19 +292,11 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     has_ety_links = ETYMOLOGY_LINKS_KEY in summary
     has_pl_ety = PL_ETYMOLOGY_KEY in summary
     has_related = RELATED_KEY in summary
-    if PLWN_SYNSETS_KEY in summary:
-        return [
-            "id",
-            "record",
-            *summary.get(CONSTANT_COLUMNS_KEY, ()),
-        ]
-    if PLWN_ENTRIES_KEY in summary:
-        return [
-            "written_form",
-            "part_of_speech",
-            "record",
-            *summary.get(CONSTANT_COLUMNS_KEY, ()),
-        ]
+    for classes in ROW_RESTORES.values():
+        for cls in classes:
+            restored = cls.native_columns(summary)
+            if restored is not None:
+                return restored
     uw_meta = summary.get(UW_KEY, {})
     replaced = set(uw_meta.get("replaced_columns", ()))
     stored = summary.get(COMPACT_FEATURES_KEY, {}).get(

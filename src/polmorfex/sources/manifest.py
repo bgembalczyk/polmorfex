@@ -1,14 +1,10 @@
 """Loading and validation of ``SOURCE.yaml`` manifests."""
 
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from polmorfex.sources.constants import REFERENCE_STEMS
 from polmorfex.sources.source_error import SourceError
 from polmorfex.sources.source_manifest import SourceManifest
-
-if TYPE_CHECKING:
-    from polmorfex.sources.source_file import SourceFile
 
 
 def is_reference_file(declared_path: str) -> bool:
@@ -17,11 +13,6 @@ def is_reference_file(declared_path: str) -> bool:
     return path.suffix.lower() == ".pdf" or path.stem.lower() in (
         REFERENCE_STEMS
     )
-
-
-def load_manifest(manifest_path: Path) -> SourceManifest:
-    """Load and validate a single ``SOURCE.yaml`` manifest."""
-    return SourceManifest.load(manifest_path)
 
 
 def discover_manifests(sources_dir: Path) -> list[SourceManifest]:
@@ -33,16 +24,7 @@ def discover_manifests(sources_dir: Path) -> list[SourceManifest]:
     if not paths:
         msg = f"No SOURCE.yaml manifests found in {sources_dir}"
         raise SourceError(msg)
-    return [load_manifest(path) for path in paths]
-
-
-def resolve_file_path(
-    manifest: SourceManifest,
-    item: SourceFile,
-    downloads_dir: Path,
-) -> Path:
-    """Return the local filesystem path for a declared source file."""
-    return manifest.resolve_file(item, downloads_dir)
+    return [SourceManifest.load(path) for path in paths]
 
 
 def raw_source_path(path: Path) -> Path:

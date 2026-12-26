@@ -3,15 +3,16 @@
 import io
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.polish_wfn.constants import WFN_MEMBER
+from polmorfex.source_modules.polish_wfn.constants import (
+    WFN_MEMBER,
+    WFN_RAW_COLUMNS,
+)
 
 if TYPE_CHECKING:
     import zipfile
     from pathlib import Path
 
     from polmorfex.pipeline.raw_sources.tables import Tables
-
-WFN_RAW_COLUMNS = ("node_id", "word", "field_3", "field_4", "parent_id")
 
 
 def export_wfn_archive(

@@ -7,7 +7,7 @@ import pytest
 from polmorfex.source_modules.ccpl.table import (
     split_record,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     AGLT,
     PRAET,
     UNCHANGED,

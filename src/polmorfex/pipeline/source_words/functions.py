@@ -3,9 +3,6 @@
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.ccpl_cleanup import (
-    ccpl_sentence_contexts,
-)
 from polmorfex.pipeline.conditional_defaults import (
     conditional_defaults_for,
     encode_defaults,
@@ -30,14 +27,6 @@ from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
 from polmorfex.pipeline.pl_compaction import PL_SYNTHETIC_COLUMNS
-from polmorfex.pipeline.plwordnet_cleanup import (
-    PLWN_ENTRY_SOURCE_COLUMNS,
-    PLWN_SYNSET_SOURCE_COLUMNS,
-    PlWordNetEntryWriter,
-    PlWordNetSynsetWriter,
-    write_plwn_links,
-)
-from polmorfex.pipeline.plwordnet_writer_base import PLWN_SOURCE
 from polmorfex.pipeline.sense_id import (
     expand_column_names,
     expand_row_values,
@@ -45,88 +34,20 @@ from polmorfex.pipeline.sense_id import (
 from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATE_ROWS,
 )
-from polmorfex.pipeline.source_words.source_row import SourceRow
 from polmorfex.pipeline.unisegments_cleanup import compact_row
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Mapping
-    from pathlib import Path
 
     from polmorfex.pipeline.listed_deferral import Hit
-    from polmorfex.pipeline.plwordnet_relations import PlwnState
     from polmorfex.pipeline.sense_id import SplitIdSpec
+    from polmorfex.pipeline.source_words.hooks import TableEncoder
     from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.source_words.reshape import Reshape
+    from polmorfex.pipeline.source_words.source_row import SourceRow
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
         RowChecks,
     )
-
-
-def make_plwn_writer(
-    location: tuple[Path, Path],
-    identity: tuple[str, str],
-    active_columns: list[str],
-    *,
-    options: tuple[bool, PlwnState | None],
-) -> PlWordNetSynsetWriter | PlWordNetEntryWriter | None:
-    """Create a plWordNet synset or entry writer when applicable."""
-    root, directory = location
-    source, table = identity
-    public, state = options
-    if source != PLWN_SOURCE or state is None:
-        return None
-    col_set = set(active_columns)
-    if table == "synsets" and col_set >= PLWN_SYNSET_SOURCE_COLUMNS:
-        return PlWordNetSynsetWriter(
-            root=root, directory=directory, state=state, public=public
-        )
-    if table == "lexical_entries" and col_set >= PLWN_ENTRY_SOURCE_COLUMNS:
-        return PlWordNetEntryWriter(
-            root=root, directory=directory, state=state, public=public
-        )
-    return None
-
-
-def attach_plwn_links(
-    root: Path,
-    tables: dict[str, dict[str, dict[str, Any]]],
-    state: PlwnState,
-    *,
-    public: bool,
-) -> None:
-    """Write the plWordNet tables of all rows and link them.
-
-    Each main table also gets the path of the other one.
-    """
-    entries = write_plwn_links(root, root / PLWN_SOURCE, state, public=public)
-    for file_tables in tables.values():
-        for table in file_tables.values():
-            for key in table.keys() & entries.keys():
-                links, deferred = entries[key]
-                table[key] |= links | {
-                    f"{name}_file": {"path": other["path"]}
-                    for name, other in file_tables.items()
-                    if other is not table
-                }
-                table.update(deferred)
-
-
-def iter_ccpl_rows(
-    raw: RawSource,
-    table: str,
-    files: list[str],
-    reshaped: Reshape,
-) -> Iterator[SourceRow]:
-    """Yield CCPL rows paired with sentence-level sequence context."""
-    first = raw.files[files[0]][table]
-    split = reshaped.splitter(first["path"])
-    columns = reshaped.columns(first)
-    for number, record in enumerate(raw.records_in(table, files), start=1):
-        key = f"{record.file}\t{record.number}"
-        sent_rows = list(reshaped.rows_for(record, number, split, columns))
-        contexts = ccpl_sentence_contexts(sent_rows)
-        for row, ctx in zip(sent_rows, contexts, strict=True):
-            yield SourceRow(key, row, ctx)
 
 
 def with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
@@ -201,7 +122,7 @@ def count_uw(checks: RowChecks, rows: Iterator[SourceRow]) -> None:
 def _written_cells(
     checks: RowChecks,
     split_ids: dict[str, SplitIdSpec],
-    plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
+    encoder: TableEncoder | None,
 ) -> Callable[[dict[str, str]], tuple[Mapping[str, str], Hit]]:
     """Return how a row of the table gives its cells and its fault."""
     source = checks.layout.source
@@ -211,8 +132,8 @@ def _written_cells(
     def written(processed: dict[str, str]) -> tuple[Mapping[str, str], Hit]:
         """Return the cells of a row and why its values are wrong."""
         cells = checks.cleaned(processed)
-        if plwn_writer is not None:
-            return plwn_writer.written(cells)
+        if encoder is not None:
+            return encoder.written(cells)
         if checks.layout.compacts():
             cells = compact_row(cells)
         if defaults:
@@ -243,9 +164,8 @@ def _written_cells(
 def _count_records(
     lists: RecordLists,
     checks: RowChecks,
-    plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
     rows: Iterator[SourceRow],
-) -> None:
+) -> list[dict[str, str]]:
     """Count the repeats among the rows which nothing else defers."""
     unlisted = replace(checks, mapped_values={})
     kept = []
@@ -259,14 +179,13 @@ def _count_records(
         if not hits and not checks.layout.matching_split(processed):
             kept.append(processed)
     lists.count(kept)
-    if isinstance(plwn_writer, PlWordNetEntryWriter):
-        plwn_writer.count_examples(map(checks.cleaned, kept))
+    return kept
 
 
 def list_records(
     checks: RowChecks,
     split_ids: dict[str, SplitIdSpec],
-    plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None,
+    encoder: TableEncoder | None,
     rows: Callable[[], Iterator[SourceRow]],
 ) -> None:
     """Prepare the listed conditions of the table, if it has any.
@@ -276,13 +195,12 @@ def list_records(
     count_uw(checks, rows())
     source = checks.layout.source
     conditions = LISTED_CONDITIONS.get(source, ())
-    if not (conditions or ITEM_DEFERRAL_SPECS.get(source) or plwn_writer):
+    if not (conditions or ITEM_DEFERRAL_SPECS.get(source) or encoder):
         return
-    lists = RecordLists(
-        conditions, _written_cells(checks, split_ids, plwn_writer)
-    )
-    if lists.counts():
-        _count_records(lists, checks, plwn_writer, rows())
-    if plwn_writer is not None:
-        plwn_writer.state.listed = bool(conditions)
+    lists = RecordLists(conditions, _written_cells(checks, split_ids, encoder))
+    kept = _count_records(lists, checks, rows()) if lists.counts() else []
+    if encoder is not None:
+        encoder.prepare_listed(
+            map(checks.cleaned, kept), listed=bool(conditions)
+        )
     checks.layout.record_lists = lists

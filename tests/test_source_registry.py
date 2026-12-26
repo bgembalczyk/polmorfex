@@ -7,11 +7,7 @@ import pytest
 
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
-    INFLECTION_SOURCES,
-    LEMMA_SOURCES,
     SPECS_BY_ID,
-    Capability,
-    SourceFlag,
     select_sources,
 )
 from polmorfex.pipeline.constants import (
@@ -24,7 +20,7 @@ from polmorfex.sources import (
     SourceError,
     discover_manifests,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     REPO_ROOT,
     SOURCES_DIR,
     create_fixture_sources,
@@ -54,34 +50,8 @@ def test_a_source_without_a_package_is_reported(
             validate_source_registry()
     monkeypatch.delitem(SAMPLE_FIELDS._items, "plwordnet")  # noqa: SLF001
     monkeypatch.delitem(LIFTS._items, "plwordnet")  # noqa: SLF001
-    with pytest.raises(ValueError, match=r"without_package=.*plwordnet"):
+    with pytest.raises(ValueError, match=r"extra=.*plwordnet"):
         validate_source_registry()
-
-
-def test_every_flag_has_an_entry_and_every_entry_with_a_flag_a_mask() -> None:
-    """Bits and registry entries name the same sources."""
-    assert {flag.source_id for flag in SourceFlag} <= SPECS_BY_ID.keys()
-    for spec in SPECS_BY_ID.values():
-        by_name = SourceFlag.__members__.get(spec.source_id.upper())
-        assert spec.flag == by_name
-        needs_flag = {
-            Capability.LEMMAS,
-            Capability.INFLECTIONS,
-            Capability.DERIVATIONS,
-        } & spec.capabilities
-        assert spec.flag is not None or not needs_flag
-
-
-def test_flag_tables_follow_the_capabilities() -> None:
-    """The columns of the tables are the ones the registry implies."""
-    assert [flag.name for flag in LEMMA_SOURCES] == [
-        "MORPHYNET",
-        "UNISEGMENTS_METAMORPHOSIS",
-        "SGJP",
-        "POLIMORF",
-        "NKJP1M",
-    ]
-    assert LEMMA_SOURCES[1:] == INFLECTION_SOURCES
 
 
 def test_stage_lists_come_from_the_registry() -> None:

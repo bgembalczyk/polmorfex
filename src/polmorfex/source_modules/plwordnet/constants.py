@@ -1,6 +1,6 @@
 """Constants of the plWordNet source."""
 
-from polmorfex.pipeline.plwordnet_relations import PLWN_DC
+PLWN_DC = "{https://globalwordnet.github.io/schemas/dc/}"
 
 # The attributes of the elements of plWordNet, as the names of the
 # keys of the JSON: a sense, and a relation of a sense or of a synset.
@@ -17,6 +17,7 @@ PLWN_RELATION_ATTRIBUTES = (
 
 
 __all__ = [
+    "PLWN_DC",
     "PLWN_RELATION_ATTRIBUTES",
     "PLWN_SENSE_ATTRIBUTES",
 ]
