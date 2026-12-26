@@ -649,6 +649,11 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `only_alternatives`. Zaktualizować wywołanie w `TableSplit.matches`
   i zachować regułę, że wiersz musi mieć wyłącznie warianty z tagiem
   `alternative` i bez wartości w `forms.source`.
+  Usunąć z `TableSplit.matches` lokalne importy `filter_template_group`
+  i `cell_has_value` oraz związane z nimi `noqa: PLC0415`. Uporządkować
+  zależności `form_cleanup` i `singleton_lists`, żeby potrzebne importy
+  działały na poziomie modułu. Zachować filtrowanie ignorowanych
+  szablonów i warunki kierowania wierszy do podtabel.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
