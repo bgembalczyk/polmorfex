@@ -590,14 +590,20 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `render_etymology_node` i `set_template_arg`. Zaktualizować importy
   i wywołania w `EtymologyNodeMerger`. Zachować format renderowanych
   węzłów i sposób zapisu argumentów szablonu w komórkach wiersza.
+- [ ] Przenieść `default_link_page` i `link_anchor` z
+  `pipeline/etymology_cleanup/etymology_link_row.py` do
+  `pipeline/etymology_cleanup/functions.py`. Zaktualizować użycia
+  w `EtymologyLinkRow` i `EtymologyLinkMerger`. Uwzględnić, że
+  `functions.py` importuje `EtymologyLinkRow`, aby uniknąć cyklu
+  importów. Zachować format stron rekonstrukcji i kotwic.
 - [ ] Uprościć typy wyników pięciu funkcji z
   `src/polmorfex/pipeline/etymology_cleanup/functions.py`
   (`_split_top_modifiers`, `clean_etymology_arg`,
   `_dedup_cleaned_templates`, `_clean_single_template`,
   `clean_etymology_row`). Tam, gdzie wynik składa się z kilku
   różnych wartości, użyć nazwanego typu z polami lub metody klasy
-  zwracającej taki obiekt. Uwzględnić publiczne nazwy z poprzedniego
-  punktu i zaktualizować wszystkie miejsca rozpakowujące wyniki.
+  zwracającej taki obiekt. Uwzględnić nazwy po upublicznieniu funkcji
+  i zaktualizować wszystkie miejsca rozpakowujące wyniki.
 - Weryfikacja obejmuje kolejność i indeksy węzłów po deduplikacji
   oraz zachowanie oryginalnego wiersza, gdy `clean_etymology_row`
   zgłasza kolumny do odłożenia. Uruchomić testy czyszczenia etymologii
