@@ -1,92 +1,53 @@
-"""Normalization and extraction of Kaikki PL ``related.*`` columns."""
+"""Functions of the Kaikki PL related cleanup package."""
 
 import json
-import re
-from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
-from polmorfex.core.source_registry import (
-    SourceSet,
-)
-from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
-from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.pl_cleanup import PlDeferred
+from polmorfex.pipeline.related_cleanup.constants import (
+    CITATION_REASON,
+    COLLOCATION_BULLET,
+    CROSS_REFERENCE_REASON,
+    CROSS_REFERENCES,
+    ELLIPSIS_REASON,
+    EMBEDDED_LABEL_REASON,
+    EXPLANATION_REASON,
+    GRAMMAR_NOTE_RE,
+    GRAMMAR_NOTE_REASON,
+    JOINED_WORDS_RE,
+    JOINED_WORDS_REASON,
+    MARKUP,
+    MARKUP_REASON,
+    OTHER_SENSE_PHRASE_REASON,
+    PHRASE_LABELS,
+    PHRASE_WITHOUT_HEADWORD_REASON,
+    RELATED_EQUAL_SENSE_MARKER,
+    RELATED_TAGS_SCHEMA_COLUMNS,
+    RELATION_LABELS,
+    RELATION_REASON,
+    RELATION_TAG_CONFLICT_REASON,
+    RELATION_TAGS,
+    REPEATED_PHRASE_REASON,
+    SENSE_INDEX_REASON,
+    SENTENCE_MIN,
+    SENTENCE_REASON,
+    SHORT_WORD,
+    SLASH_LIST_REASON,
+    STEM_MIN,
+    TRUNCATED_REASON,
+    WORD_LABELS,
+    WORD_RE,
+)
+from polmorfex.pipeline.related_cleanup.related_notes import RelatedNotes
+from polmorfex.pipeline.related_cleanup.related_phrase import RelatedPhrase
+from polmorfex.pipeline.related_cleanup.related_row import RelatedRow
+from polmorfex.pipeline.related_cleanup.related_split import RelatedSplit
 from polmorfex.pipeline.sense_coverage import decode_sense
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
-
-RELATED_KEY = "related_table"
-RELATED_CLEANUP_SOURCES: SourceSet = SourceSet(
-    "RELATED_CLEANUP_SOURCES", set()
-)
-RELATED_SOURCE_COLUMNS: tuple[str, str, str] = (
-    "related.word",
-    "related.sense_index",
-    "related.tags",
-)
-RELATED_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "relation",
-    "word",
-    "tags_id",
-    "sense_index",
-)
-RELATED_JSON_COLUMNS: tuple[str, ...] = ("word",)
-RELATED_PHRASES_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "word",
-    "sense_index",
-)
-RELATION_LABELS = ("forma żeńska", "forma męska")
-RELATED_TAGS_SCHEMA_COLUMNS: tuple[str, ...] = ("schema_id", "tags")
-RELATED_TAGS_SCHEMA_JSON_COLUMNS: tuple[str, ...] = ("tags",)
-RELATED_EQUAL_SENSE_MARKER = "="
-# Collocations are repeated template blocks, which are not kept.
-COLLOCATION_BULLET = "•"
-ELLIPSIS_REASON = "ellipsis"
-TRUNCATED_REASON = "truncated"
-CROSS_REFERENCE_REASON = "cross_reference"
-CITATION_REASON = "citation"
-_CROSS_REFERENCES = ("zob.", "por.", "zobacz też", "zobacz słowa")
-GRAMMAR_NOTE_REASON = "grammar_note"
-JOINED_WORDS_REASON = "joined_words"
-MARKUP_REASON = "markup"
-RELATION_TAG_CONFLICT_REASON = "relation_tag_conflict"
-_GRAMMAR_NOTE_RE = re.compile(r"(?<!\w)(?:lm n?mos|mos)\Z")
-_JOINED_WORDS_RE = re.compile(r"\w ?\. (?=\w)")
-_WORD_LABELS = (
-    "gw.",
-    "reg.",
-    "wykrz.",
-    "lub ",
-    *(f"{label}:" for label in RELATION_LABELS),
-)
-_MARKUP = frozenset("{}<>[]|")
-# The tag a relation label has, and the one which contradicts it.
-_RELATION_TAGS = {
-    "forma męska": ("masculine", "feminine"),
-    "forma żeńska": ("feminine", "masculine"),
-}
-
-
-PHRASE_WITHOUT_HEADWORD_REASON = "phrase_without_headword"
-RELATION_REASON = "word_with_relation"
-SENSE_INDEX_REASON = "word_with_sense_index"
-REPEATED_PHRASE_REASON = "repeated_phrase"
-OTHER_SENSE_PHRASE_REASON = "phrase_of_other_sense"
-SLASH_LIST_REASON = "slash_list"
-EMBEDDED_LABEL_REASON = "embedded_label"
-EXPLANATION_REASON = "explanation"
-SENTENCE_REASON = "sentence"
-_PHRASE_LABELS = (*RELATION_LABELS, "gw.", "reg.")
-_WORD_RE = re.compile(r"\w+")
-# A word or form this short is not looked for inside other words.
-_SHORT_WORD = 2
-_STEM_MIN = 3
-_SENTENCE_MIN = 45
 
 
 def phrase_defer_reason(
@@ -102,14 +63,14 @@ def phrase_defer_reason(
         return PHRASE_WITHOUT_HEADWORD_REASON
     if text.count(" / ") > 1:
         return SLASH_LIST_REASON
-    if text.startswith(_PHRASE_LABELS):
+    if text.startswith(PHRASE_LABELS):
         return EMBEDDED_LABEL_REASON
     if "=" in text:
         return EXPLANATION_REASON
     if (
         phrase[:1].isupper()
         and phrase.endswith(".")
-        and len(phrase) > _SENTENCE_MIN
+        and len(phrase) > SENTENCE_MIN
     ):
         return SENTENCE_REASON
     return ""
@@ -121,17 +82,17 @@ def _names_headword(text: str, forms: list[str], others: set[str]) -> bool:
     ponytail: a stem is just the word without three letters, so some
     good phrases of short headwords are deferred too.
     """
-    words = set(_WORD_RE.findall(text))
+    words = set(WORD_RE.findall(text))
     stems = (
-        word[: max(_STEM_MIN, len(word) - _STEM_MIN)]
-        for word in _WORD_RE.findall(forms[0])
-        if len(word) >= _STEM_MIN
+        word[: max(STEM_MIN, len(word) - STEM_MIN)]
+        for word in WORD_RE.findall(forms[0])
+        if len(word) >= STEM_MIN
     )
     return (
-        any(len(form) > _SHORT_WORD and form in text for form in forms)
+        any(len(form) > SHORT_WORD and form in text for form in forms)
         or not words.isdisjoint(forms)
         or any(stem in text for stem in stems)
-        or any(len(word) > _SHORT_WORD for word in words & others)
+        or any(len(word) > SHORT_WORD for word in words & others)
     )
 
 
@@ -146,7 +107,7 @@ def related_defer_reason(word: str) -> str:
         or word.endswith((",", "/", "=", " +"))
     ):
         return TRUNCATED_REASON
-    if word.startswith(_CROSS_REFERENCES):
+    if word.startswith(CROSS_REFERENCES):
         return CROSS_REFERENCE_REASON
     if "^(" in word:
         return CITATION_REASON
@@ -159,70 +120,18 @@ def word_defer_reason(word: str, tags: object) -> tuple[str, str]:
     The second value is the column which shows it.
     """
     for reason, broken in (
-        (GRAMMAR_NOTE_REASON, _GRAMMAR_NOTE_RE.search(word)),
-        (JOINED_WORDS_REASON, _JOINED_WORDS_RE.search(word)),
-        (EMBEDDED_LABEL_REASON, word.startswith(_WORD_LABELS)),
+        (GRAMMAR_NOTE_REASON, GRAMMAR_NOTE_RE.search(word)),
+        (JOINED_WORDS_REASON, JOINED_WORDS_RE.search(word)),
+        (EMBEDDED_LABEL_REASON, word.startswith(WORD_LABELS)),
         (EXPLANATION_REASON, "=" in word),
-        (MARKUP_REASON, not _MARKUP.isdisjoint(word)),
+        (MARKUP_REASON, not MARKUP.isdisjoint(word)),
     ):
         if broken:
             return reason, "related.word"
-    own, other = _RELATION_TAGS.get(split_relation(word)[0], ("", ""))
+    own, other = RELATION_TAGS.get(split_relation(word)[0], ("", ""))
     if isinstance(tags, list) and other in tags and own not in tags:
         return RELATION_TAG_CONFLICT_REASON, "related.tags"
     return "", ""
-
-
-@dataclass(frozen=True, slots=True)
-class RelatedRow:
-    """One normalized row of ``related.tsv``."""
-
-    relation: str
-    word: str
-    tags_json: str
-    sense_index_code: str
-
-    def to_cells(self, record_row: int, tags_id: str) -> tuple[str, ...]:
-        """Format this entry as a TSV row tuple."""
-        return (
-            str(record_row),
-            self.relation,
-            json_text(self.word),
-            tags_id,
-            self.sense_index_code,
-        )
-
-
-@dataclass(frozen=True, slots=True)
-class RelatedPhrase:
-    """One untagged phrase of ``related_phrases.tsv``."""
-
-    word: str
-    sense_index_code: str
-
-    def to_cells(self, record_row: int) -> tuple[str, ...]:
-        """Format this phrase as a TSV row tuple."""
-        return (str(record_row), json_text(self.word), self.sense_index_code)
-
-
-@dataclass(slots=True)
-class RelatedNotes:
-    """Counters for retained edge-case references in ``related``."""
-
-    self_references: int = 0
-
-
-@dataclass(slots=True)
-class RelatedSplit:
-    """The parts into which the ``related.*`` cells of a row split."""
-
-    related: list[RelatedRow]
-    phrases: list[RelatedPhrase]
-    poorer: int
-    collocations: int
-    deferred: list[PlDeferred]
-    notes: RelatedNotes
-    key: str = ""
 
 
 def extract_related_rows(
@@ -330,7 +239,7 @@ def _defer_phrases(
         found
         for item in kept
         if not _is_phrase(item)
-        for found in _WORD_RE.findall(split_relation(item[0])[1].lower())
+        for found in WORD_RE.findall(split_relation(item[0])[1].lower())
     }
     active = []
     for item in kept:
@@ -449,7 +358,7 @@ def split_relation(word: str) -> tuple[str, str]:
     return "", word
 
 
-def _iter_groups(
+def iter_groups(
     path: Path,
     columns: tuple[str, ...],
     dropped: Mapping[str, str] | None,
@@ -470,26 +379,7 @@ def _iter_groups(
         yield current_row, items
 
 
-class _GroupStream:
-    """Hand out the groups of a sidecar table row by row."""
-
-    def __init__(
-        self, groups: Iterator[tuple[int, list[tuple[str, ...]]]]
-    ) -> None:
-        """Read the first group of ``groups``."""
-        self._groups = groups
-        self._head = next(groups, None)
-
-    def take(self, row_num: int) -> list[tuple[str, ...]]:
-        """Return the rows of 1-based ``row_num``."""
-        if self._head is None or self._head[0] != row_num:
-            return []
-        items = self._head[1]
-        self._head = next(self._groups, None)
-        return items
-
-
-def _load_related_tags(path: Path) -> dict[str, object]:
+def load_related_tags(path: Path) -> dict[str, object]:
     """Load ``related_tags_schemas.tsv`` into a lookup dictionary."""
     lookup: dict[str, object] = {}
     for batch in read_tsv_batches_arrow(
@@ -500,90 +390,3 @@ def _load_related_tags(path: Path) -> dict[str, object]:
         for sid, val in zip(ids, vals, strict=True):
             lookup[sid] = json.loads(val)
     return lookup
-
-
-class RelatedMerger:
-    """Stream the related tables back into ``related.*`` cells."""
-
-    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Open the streams and load the tags schema dictionary."""
-        meta: Mapping[str, Any] | None = summary.get(RELATED_KEY)
-        self.active = meta is not None
-        self._tags: dict[str, object] = {}
-        self._marker = RELATED_EQUAL_SENSE_MARKER
-        self._headword = ""
-        empty: Iterator[tuple[int, list[tuple[str, ...]]]] = iter(())
-        self._related = self._phrases = _GroupStream(empty)
-        if meta is None:
-            return
-        self._marker = str(
-            meta.get("equal_sense_marker", RELATED_EQUAL_SENSE_MARKER)
-        )
-        table_rel = str(summary["path"])
-        tags_meta: Mapping[str, Any] | None = meta.get("tags_schemas_file")
-        if tags_meta and tags_meta.get("path"):
-            tags_path = resolve_dictionary_path(
-                table_path, table_rel, str(tags_meta["path"])
-            )
-            self._tags = _load_related_tags(tags_path)
-
-        def stream(
-            entry: Mapping[str, Any] | None, columns: tuple[str, ...]
-        ) -> _GroupStream:
-            if not entry or not entry.get("path"):
-                return _GroupStream(iter(()))
-            path = resolve_dictionary_path(
-                table_path, table_rel, str(entry["path"])
-            )
-            dropped = entry.get(DROPPED_COLUMNS_KEY)
-            return _GroupStream(_iter_groups(path, columns, dropped))
-
-        self._related = stream(meta, RELATED_COLUMNS)
-        self._phrases = stream(
-            meta.get("phrases_file"), RELATED_PHRASES_COLUMNS
-        )
-
-    @staticmethod
-    def _row_sense_index(cells: Mapping[str, str]) -> str:
-        """Return decoded ``senses.sense_index`` scalar."""
-        return decode_sense(cells.get("senses.sense_index", ""))
-
-    def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
-        """Restore ``related.*`` cells at 1-based ``row_num``."""
-        if not self.active:
-            return
-        headword = cells.get("word", "")
-        if headword != self._headword:
-            self._headword = headword
-        row_si = self._row_sense_index(cells)
-        items: list[tuple[object, object, object]] = [
-            (json.loads(word), sense or row_si, None)
-            for word, sense in self._phrases.take(row_num)
-        ]
-        items += self._related_items(row_num, row_si)
-        if not items:
-            cells.update(dict.fromkeys(RELATED_SOURCE_COLUMNS, ""))
-            return
-        for column, values in zip(
-            RELATED_SOURCE_COLUMNS, zip(*items, strict=True), strict=True
-        ):
-            cells[column] = json_text(list(values))
-
-    def _related_items(
-        self, row_num: int, row_si: str
-    ) -> list[tuple[object, object, object]]:
-        """Return ``(word, sense_index, tags)`` of ``related.tsv``."""
-        items: list[tuple[object, object, object]] = []
-        for relation, w_s, t_s, s_s in self._related.take(row_num):
-            word = json.loads(w_s)
-            sense: object = None
-            if s_s:
-                sense = row_si if s_s == self._marker else s_s
-            items.append(
-                (
-                    f"{relation} {word}" if relation else word,
-                    sense,
-                    self._tags[t_s] if t_s else None,
-                )
-            )
-        return items
