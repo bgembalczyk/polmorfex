@@ -484,13 +484,6 @@ def export_table(
         related_tags_writers={},
         related_tags_ids={},
         related_notes={},
-        pl_form_stats={},
-        pl_ety_writers={},
-        pl_ety_rows={},
-        pl_ety_link_writers={},
-        pl_ety_link_rows={},
-        pl_deferred={},
-        pl_deferred_reasons={},
         derived_exceptions={},
     )
     with ExitStack() as stack:
