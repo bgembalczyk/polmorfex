@@ -1292,6 +1292,15 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
 
 - [ ] SRC-07a: ogólny pisarz odroczonych elementów (`DeferredItems`)
   wydzielony z `PlCleanup`.
+  Przenieść `_ITEM_TABLE_COLUMNS` z `table_writers/pl_cleanup_writers.py`
+  do `table_writers/constants.py` jako publiczne `ITEM_TABLE_COLUMNS`
+  i dodać do `__all__`. Przenieść `_item_columns` z tego samego modułu
+  do `table_writers/functions.py` jako publiczne `item_columns`.
+  Przepiąć wywołania i zachować nagłówki, w tym klucz tabeli
+  alternatyw zależny od części danych.
+  Wspólny zapis odroczeń i ich metadanych obsługuje także Kaikki EN
+  oraz Obserwatorium UW. Wydzielić tę część do `DeferredItems`
+  i przepiąć jej użytkowników. Zachować format TSV i `SUMMARY.yaml`.
 - [ ] SRC-07b: warunki list Kaikki (`KaikkiListed`) za rejestrem
   `LISTED_CHECKS`.
 - [ ] SRC-07c: `TablePlugin` i nagłówki form, zapis.
@@ -1349,6 +1358,10 @@ Plan (2026-12-26): projekt haków jest w SRC-07. Kroki a–d wykonywać przed
 SRC-07m, krok e na końcu.
 
 - [ ] SRC-08a: czyszczenie PL (`pl_cleanup`, `pl_compaction`), zapis.
+  Po wydzieleniu wspólnego zapisu odroczeń w SRC-07a sprawdzić
+  pozostałe użycia `PlCleanup`. Gdy zostanie wyłącznie logika Kaikki PL,
+  przenieść klasę do `source_modules/kaikki_plwiktionary/` i podłączyć
+  ją przez haki źródła.
 - [ ] SRC-08b: czyszczenie PL, odczyt.
 - [ ] SRC-08c: hasła powiązane (`related_cleanup`), zapis i odczyt.
   Uprościć typ wyniku `RelatedMerger._related_items` z
