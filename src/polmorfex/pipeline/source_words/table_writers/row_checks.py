@@ -31,7 +31,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
     paradigm_mismatch,
 )
-from polmorfex.pipeline.nkjp_cleanup import NKJP_SOURCE, token_deferral
 from polmorfex.pipeline.obserwatorium_uw_cleanup import (
     UW_REDIRECTS_PART,
     uw_deferral,
@@ -68,6 +67,7 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
     clear_placeholders,
 )
+from polmorfex.pipeline.token_cells import TOKEN_CELLS
 
 if TYPE_CHECKING:
     import re
@@ -169,8 +169,9 @@ class RowChecks:
             return self._uw_deferral(processed)
         if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
-        if self.files.source == NKJP_SOURCE and "lemmas" in processed:
-            return token_deferral(processed)
+        token_cells = TOKEN_CELLS.get(self.files.source)
+        if token_cells is not None and "lemmas" in processed:
+            return token_cells.deferral(processed)
         if (compaction := self.layout.compaction()) is not None:
             return compaction.deferral(processed, self.layout.active_columns)
         return "", ()

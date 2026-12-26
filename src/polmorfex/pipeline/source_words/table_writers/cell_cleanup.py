@@ -11,7 +11,6 @@ from polmorfex.pipeline.conditional_defaults import (
     ConditionalDefault,
     encode_defaults,
 )
-from polmorfex.pipeline.nkjp_cleanup import NKJP_SOURCE, clean_token_cells
 from polmorfex.pipeline.pl_compaction import compact_pl_cells
 from polmorfex.pipeline.singleton_lists import (
     COMPACT_SENSE_INDEX_KEY,
@@ -25,6 +24,7 @@ from polmorfex.pipeline.text_cleanup import (
     TextCleanupStats,
     clean_text_row,
 )
+from polmorfex.pipeline.token_cells import TOKEN_CELLS
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -84,9 +84,10 @@ class CellCleanup:
             row[col] = escape(parsed)
 
     def compact_tokens(self, row: dict[str, str]) -> None:
-        """Shorten the unquoted NKJP1M cells which can be rebuilt."""
-        if self.files.source == NKJP_SOURCE and "lemmas" in row:
-            clean_token_cells(row)
+        """Shorten the unquoted token cells which can be rebuilt."""
+        token_cells = TOKEN_CELLS.get(self.files.source)
+        if token_cells is not None and "lemmas" in row:
+            token_cells.clean(row)
 
     def clear_null_cells(
         self, row: dict[str, str], part_cols: set[str]
