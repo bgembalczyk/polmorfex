@@ -83,9 +83,9 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
 from polmorfex.pipeline.word_extraction import (
-    RawSource,
     extract_words,
     read_raw_records,
 )

@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from typing import Any
 
     from polmorfex.pipeline.parsed_sources import ParsedSources
-    from polmorfex.pipeline.word_extraction import RawSource
+    from polmorfex.pipeline.source_words.raw_source import RawSource
 
 
 def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:

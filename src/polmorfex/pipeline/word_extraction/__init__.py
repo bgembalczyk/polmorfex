@@ -17,7 +17,6 @@ from polmorfex.pipeline.word_extraction.raw_records import (
     read_raw_records,
     read_tsv_records,
 )
-from polmorfex.pipeline.word_extraction.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.record import Record
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.pipeline.word_extraction.word_table import WordTable
@@ -31,7 +30,6 @@ __all__ = [
     "BASE_COLUMNS",
     "SOURCE_READERS",
     "XML_ID",
-    "RawSource",
     "Record",
     "WordTable",
     "cell_value",

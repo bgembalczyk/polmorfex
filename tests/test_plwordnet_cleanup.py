@@ -20,7 +20,7 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.word_extraction import RawSource
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.test_helpers import load_yaml_mapping
 from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 

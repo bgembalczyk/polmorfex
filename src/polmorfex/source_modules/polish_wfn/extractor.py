@@ -6,7 +6,7 @@ from polmorfex.core.io import unescape
 from polmorfex.pipeline.word_extraction.native import native_names
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.word_extraction.raw_source import RawSource
+    from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
 
 

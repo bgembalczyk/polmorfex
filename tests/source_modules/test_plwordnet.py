@@ -20,7 +20,8 @@ from polmorfex.pipeline.lifted_tables import (
 )
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import Normalized
-from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.pipeline.word_extraction import extract_words
 from polmorfex.readers import Entry
 from polmorfex.source_modules.plwordnet.constants import PLWN_SKIP
 from tests.test_helpers import (

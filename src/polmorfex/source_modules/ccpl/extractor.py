@@ -7,7 +7,7 @@ from polmorfex.pipeline.word_extraction.xml_nodes import children, text
 from polmorfex.source_modules.ccpl.table import build_token
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.word_extraction.raw_source import RawSource
+    from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
 
 

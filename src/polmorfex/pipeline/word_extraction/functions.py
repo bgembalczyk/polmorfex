@@ -9,7 +9,7 @@ from polmorfex.pipeline.word_extraction.word_table import WordTable
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from polmorfex.pipeline.word_extraction.raw_source import RawSource
+    from polmorfex.pipeline.source_words.raw_source import RawSource
 
 
 def extract_words(raw: RawSource, directory: Path) -> Path:

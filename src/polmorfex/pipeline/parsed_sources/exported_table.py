@@ -3,7 +3,7 @@
 from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
 
 from polmorfex.core.io import sample_path_of, thinning_hash
 from polmorfex.core.io.sampled_line_writer import LineSampler
@@ -15,7 +15,10 @@ from polmorfex.pipeline.parsed_parquet import (
     Written,
 )
 from polmorfex.pipeline.parsed_sources.constants import COLUMNS
-from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from polmorfex.pipeline.word_extraction import extract_words
+
+if TYPE_CHECKING:
+    from polmorfex.pipeline.source_words.raw_source import RawSource
 
 
 class ExportedTable(NamedTuple):

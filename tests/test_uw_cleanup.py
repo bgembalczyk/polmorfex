@@ -12,7 +12,8 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.pipeline.word_extraction import extract_words
 from tests.test_helpers import (
     load_yaml_mapping,
     singleton_lists_write_manifest,

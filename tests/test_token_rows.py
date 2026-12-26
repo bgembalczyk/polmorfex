@@ -18,9 +18,9 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
-    RawSource,
     extract_words,
     read_raw_records,
 )

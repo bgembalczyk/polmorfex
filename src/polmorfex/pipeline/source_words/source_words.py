@@ -12,7 +12,7 @@ from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.pipeline.source_words.dataclasses import SourceWordsOptions
 from polmorfex.pipeline.source_words.functions import export_source
-from polmorfex.pipeline.word_extraction import RawSource
+from polmorfex.pipeline.source_words.raw_source import RawSource
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

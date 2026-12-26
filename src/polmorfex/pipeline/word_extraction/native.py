@@ -13,7 +13,7 @@ from polmorfex.pipeline.word_extraction.constants import BASE_COLUMNS
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from polmorfex.pipeline.word_extraction.raw_source import RawSource
+    from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
 
 
