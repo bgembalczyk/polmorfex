@@ -880,6 +880,17 @@ commit po spójnym etapie, bez `git push`).
   błędnego XML. Uruchomić testy `test_raw_sources.py` i standardowe
   bramki projektu.
 
+### REF-407 — uprościć typ wyniku `execute` i `run_pipeline`
+
+- [ ] Uprościć wspólny typ zwracany przez `execute` i `run_pipeline`
+  w `src/polmorfex/pipeline/runner/functions.py`. Zastąpić powtórzoną
+  adnotację `tuple[dict[str, StageResult], float]` jednym nazwanym
+  aliasem typu. Zachować parę `(wyniki etapów, sekundy)` zgodnie
+  z decyzją o usunięciu klasy `PipelineResult` z 2026-12-24.
+- Weryfikacja obejmuje dotychczasowe rozpakowanie wyniku, kolejność
+  etapów i raportowanie czasu w CLI. Uruchomić `tests/test_run_pipeline.py`
+  i standardowe bramki projektu.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
