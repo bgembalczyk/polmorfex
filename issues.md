@@ -929,11 +929,16 @@ commit po spójnym etapie, bez `git push`).
 ### REF-408 — dalszy podział `TableWriters` w etapie 00b
 
 Kontynuacja REF-371. Zmiany dotyczą
-`src/polmorfex/pipeline/source_words/table_writers/table_writers.py`.
+pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 - [ ] Przenieść `prune_lifted_mappings` i `filter_sparse_metadata` do
   `src/polmorfex/pipeline/source_words/table_writers/functions.py`.
   Przepiąć importy i zachować dotychczasowe eksporty pakietu.
+- [ ] Przenieść `_AFFIX_DROPPED` i `DROPPED_COLUMNS` z `table_files.py`
+  do `table_writers/constants.py`. Upublicznić `AFFIX_DROPPED`, dodać
+  obie nazwy do `__all__` i zaktualizować `TableFiles.dropped`.
+  Zachować mapowania i wartości domyślne. Uzgodnić lokalizację
+  `DROPPED_COLUMNS` z rejestrem planowanym w SRC-09a0.
 - [ ] Podzielić `TableWriters` według odpowiedzialności. Wydzielić
   przygotowanie i zapis wierszy oraz budowę podsumowań do spójnych
   części. Wykorzystać istniejące klasy od układu kolumn, zapisu plików
