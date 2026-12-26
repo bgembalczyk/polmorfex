@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.normalized import Normalized
-from polmorfex.readers.lexical import kaikki_entries
+from polmorfex.source_modules._families.kaikki.entries import kaikki_entries
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

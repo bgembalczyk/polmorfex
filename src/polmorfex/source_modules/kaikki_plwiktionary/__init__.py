@@ -42,8 +42,8 @@ from polmorfex.pipeline.singleton_lists.registry import (
     SHAPE_CONSTANT_COLUMNS,
 )
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical.constants import PL_LISTS
 from polmorfex.source_modules._families.kaikki.adapter import kaikki
+from polmorfex.source_modules._families.kaikki.constants import PL_LISTS
 from polmorfex.source_modules._families.kaikki.extractor import (
     kaikki as kaikki_,
 )

@@ -1934,7 +1934,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 `source_modules/_families/` (SRC-00), a nie do pakietu jednego źródła.
 Po REF-301 i REF-353.
 
-- [ ] Przenieść, bez reeksportów w `readers`:
+- [x] Przenieść, bez reeksportów w `readers`:
 
   | Dziś w `readers/lexical/` | Nowe miejsce w `source_modules/_families/` |
   | --- | --- |
@@ -1943,16 +1943,16 @@ Po REF-301 i REF-353.
   | z `functions.py`: `qualifiers`, `affix_kind`, `etymology` | `kaikki/entries.py` (służą tylko temu kodowi) |
   | z `functions.py`: `wiktionary_affix_entries` | `wiktionary_affixes/entries.py` |
 
-- [ ] Stałe z `readers/lexical/constants.py` przenieść do
+- [x] Stałe z `readers/lexical/constants.py` przenieść do
   `_families/kaikki/constants.py`. Wyjątek: `KAIKKI_NOT_FORMS` nie ma
   użytkownika — usunąć razem z eksportem.
-- [ ] Pakiet `readers/lexical/` jest po tym pusty (`tab_entry` przenosi
+- [x] Pakiet `readers/lexical/` jest po tym pusty (`tab_entry` przenosi
   REF-301), więc go usunąć.
-- [ ] Zaktualizować importy w pakietach `kaikki_enwiktionary`,
+- [x] Zaktualizować importy w pakietach `kaikki_enwiktionary`,
   `kaikki_plwiktionary`, `wiktionary_prefixes`, `wiktionary_suffixes`,
   w adapterach rodzin i w testach (`test_rich_sources.py`,
   `test_kaikki_rich_00c.py`).
-- [ ] Poprawić odnośniki w `docs/00c-audyt.md` i wiki.
+- [x] Poprawić odnośniki w `docs/00c-audyt.md` i wiki.
 - `pipeline` i `readers` nie mogą importować `source_modules`.
   `lint-imports` tego nie wykryje, bo kontrakt warstw pomija
   `source_modules`, więc sprawdzić
@@ -1962,6 +1962,17 @@ Po REF-301 i REF-353.
   `uv run pytest -q`, zwłaszcza `test_rich_sources.py`,
   `test_kaikki_rich_00c.py`, `tests/source_modules/`
   i `test_source_modules.py`.
+- Wykonanie (2026-12-26): `git mv` — `kaikki_rich/` →
+  `_families/kaikki/rich/`, `functions.py` → `_families/kaikki/entries.py`
+  (krok a przeniósł już `wiktionary_affix_entries`), `constants.py` →
+  `_families/kaikki/constants.py`; usunięto niepotrzebne `KAIKKI_NOT_FORMS`
+  i cały pakiet `readers/lexical/` (bez reeksportów). Importy poprawione
+  w `kaikki_enwiktionary`, `kaikki_plwiktionary`, adapterze rodziny i
+  testach; odnośniki w `docs/00c-audyt.md` i wiki. Kontrola
+  `grep -rn "import.*source_modules" src/polmorfex/readers
+  src/polmorfex/pipeline` — zero trafień. Bramki: ruff check/format,
+  mypy --strict (377 plików), lint-imports (3 kontrakty), pytest
+  (727 passed).
 
 ### REF-385 — usunąć `readers/texts/`; kod do pakietów źródeł
 

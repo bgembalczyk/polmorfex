@@ -1,4 +1,4 @@
-"""Data classes of the ``kaikki_rich`` package."""
+"""Data classes of the ``rich`` package."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any

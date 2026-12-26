@@ -161,11 +161,11 @@ gramatyczne docierają do nich przez 02, tak jak wcześniej.
 ## Pełne zachowanie informacji Kaikki EN i PL (2026-12-20, gałąź `Antigravity`)
 
 Rozszerzono normalizację `kaikki_enwiktionary` i `kaikki_plwiktionary` w
-[`kaikki_rich/`](../src/polmorfex/readers/lexical/kaikki_rich/) i
-[`functions.py`](../src/polmorfex/readers/lexical/functions.py) (commit
-`5fb92be`), eliminując utratę informacji morfologicznych, fleksyjnych i
-słowotwórczych względem aktywnego 00b (`0` utraconych wystąpień dla
-wszystkich badanych kategorii):
+[`rich/`](../src/polmorfex/source_modules/_families/kaikki/rich/) i
+[`entries.py`](../src/polmorfex/source_modules/_families/kaikki/entries.py)
+(commit `5fb92be`), eliminując utratę informacji morfologicznych,
+fleksyjnych i słowotwórczych względem aktywnego 00b (`0` utraconych
+wystąpień dla wszystkich badanych kategorii):
 
 - **Afiksy (`prefix`, `suffix`, `interfix`):** przywrócono 901 haseł EN
   (7 125 form) i 311 haseł PL (3 083 form) jako rekordy z `form=""`,

@@ -9,8 +9,11 @@ from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.parsed_parquet import Written
 from polmorfex.readers.base.entry import Feature
-from polmorfex.readers.lexical import kaikki_entries
-from polmorfex.readers.lexical.constants import KAIKKI_LISTS, PL_LISTS
+from polmorfex.source_modules._families.kaikki.constants import (
+    KAIKKI_LISTS,
+    PL_LISTS,
+)
+from polmorfex.source_modules._families.kaikki.entries import kaikki_entries
 from tests.test_helpers import TWO, read_entries
 
 if TYPE_CHECKING:

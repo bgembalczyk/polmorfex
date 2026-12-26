@@ -1,4 +1,4 @@
-"""Functions of the ``kaikki_rich`` package."""
+"""Functions of the ``rich`` package."""
 
 import json
 from typing import Any
@@ -13,7 +13,7 @@ from polmorfex.readers.base.entry import (
     Sense,
     Template,
 )
-from polmorfex.readers.lexical.constants import (
+from polmorfex.source_modules._families.kaikki.constants import (
     KAIKKI_ASPECT_TAGS,
     KAIKKI_DERIVATION_TAGS,
     KAIKKI_HISTORICAL_TAGS,
@@ -26,8 +26,11 @@ from polmorfex.readers.lexical.constants import (
     KAIKKI_TABLE_META,
     KAIKKI_TEMPLATES,
 )
-from polmorfex.readers.lexical.kaikki_rich.dataclasses import ParsedForms
-from polmorfex.readers.lexical.kaikki_rich.inflection_table_state import (
+from polmorfex.source_modules._families.kaikki.rich.dataclasses import (
+    ParsedForms,
+)
+
+from .inflection_table_state import (
     InflectionTableState,
 )
 

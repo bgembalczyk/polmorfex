@@ -1,4 +1,4 @@
-"""Constants shared by the lexical readers."""
+"""Kaikki family constants shared by the Kaikki adapters."""
 
 from polmorfex.core.constants import (
     SYMMETRIC_RELATIONS,
@@ -56,7 +56,6 @@ KAIKKI_QUALIFIERS = {
 }
 # Rows of an inflection table that describe table metadata, not forms.
 KAIKKI_TABLE_META = frozenset({"table-tags", "inflection-template", "class"})
-KAIKKI_NOT_FORMS = KAIKKI_TABLE_META | {"romanization"}
 KAIKKI_INFLECTION_TAGS = frozenset({"comparative", "superlative"})
 KAIKKI_ASPECT_TAGS = frozenset(
     {
@@ -128,7 +127,6 @@ __all__ = [
     "KAIKKI_LINK_PARTS",
     "KAIKKI_LISTS",
     "KAIKKI_MIN_ETY_PARTS",
-    "KAIKKI_NOT_FORMS",
     "KAIKKI_POS",
     "KAIKKI_QUALIFIERS",
     "KAIKKI_REGIONAL_TAGS",

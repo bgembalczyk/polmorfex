@@ -1,7 +1,9 @@
 """What a Kaikki entry says besides its words: senses, templates."""
 
-from polmorfex.readers.lexical.kaikki_rich.dataclasses import ParsedForms
-from polmorfex.readers.lexical.kaikki_rich.functions import (
+from polmorfex.source_modules._families.kaikki.rich.dataclasses import (
+    ParsedForms,
+)
+from polmorfex.source_modules._families.kaikki.rich.functions import (
     classify_form_relation,
     extra_fields,
     kaikki_affix_info,
@@ -16,7 +18,8 @@ from polmorfex.readers.lexical.kaikki_rich.functions import (
     texts,
     words_of,
 )
-from polmorfex.readers.lexical.kaikki_rich.inflection_table_state import (
+
+from .inflection_table_state import (
     InflectionTableState,
 )
 

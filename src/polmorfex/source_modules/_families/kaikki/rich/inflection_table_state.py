@@ -5,7 +5,9 @@ from dataclasses import dataclass
 from typing import Any
 
 from polmorfex.readers.base.entry import Feature, Template
-from polmorfex.readers.lexical.constants import KAIKKI_INFLECTION
+from polmorfex.source_modules._families.kaikki.constants import (
+    KAIKKI_INFLECTION,
+)
 
 
 @dataclass(slots=True)

@@ -1,4 +1,4 @@
-"""Helper functions shared by the lexical source readers."""
+"""Kaikki family helpers shared by the Kaikki adapters."""
 
 from typing import TYPE_CHECKING, Any
 
@@ -12,7 +12,7 @@ from polmorfex.readers.base.entry import (
     Analysis,
     Feature,
 )
-from polmorfex.readers.lexical.constants import (
+from polmorfex.source_modules._families.kaikki.constants import (
     KAIKKI_AFFIX_POS,
     KAIKKI_AFFIXED,
     KAIKKI_BORROWED,
@@ -25,7 +25,7 @@ from polmorfex.readers.lexical.constants import (
     KAIKKI_SKIPPED,
     KAIKKI_WORD_LISTS,
 )
-from polmorfex.readers.lexical.kaikki_rich import (
+from polmorfex.source_modules._families.kaikki.rich import (
     kaikki_affix_info,
     kaikki_categories,
     kaikki_etymology,
