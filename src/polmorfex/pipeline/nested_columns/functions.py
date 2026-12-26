@@ -1,4 +1,4 @@
-"""Nested Arrow columns derived from the types of ``Entry`` fields."""
+"""Functions of the nested-columns package."""
 
 from types import UnionType
 from typing import (
@@ -15,14 +15,9 @@ import pyarrow as pa
 from polmorfex.pipeline.types import SCALARS
 
 if TYPE_CHECKING:
-    from typing import Protocol, TypeGuard
+    from typing import TypeGuard
 
-    class RecordType(Protocol):
-        """A ``NamedTuple`` class that builds its values from fields."""
-
-        def __call__(self, **fields: object) -> object:
-            """Build a record from its field values."""
-            ...
+    from polmorfex.pipeline.nested_columns.record_type import RecordType
 
 
 def is_record(kind: object) -> TypeGuard[RecordType]:
