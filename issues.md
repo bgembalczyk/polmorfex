@@ -1102,6 +1102,17 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `tests/source_modules/test_sgjp.py`
   i `tests/test_listed_deferral.py`.
 
+### REF-413 — upublicznić `_numbers` w `pipeline/sense_coverage.py`
+
+- [ ] W `src/polmorfex/pipeline/sense_coverage.py` zmienić funkcję
+  `_numbers` na publiczną `numbers` i zaktualizować jej wywołania
+  w `covers`. Zachować sygnaturę i reguły parsowania numerów znaczeń
+  oraz zakresów.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_kaikki_pl_cleanup.py`
+  i `test_singleton_lists.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
