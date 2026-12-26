@@ -1330,6 +1330,34 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   zmienić nazwę klasy `_NodeChildren` na publiczną `NodeChildren`
   i zaktualizować jej importy oraz użycia w `plwn_synset_merger.py`
   i `plwn_entry_merger.py`.
+- [ ] Przenieść `PLWN_REL_TYPE_COLUMNS` z
+  `plwordnet/cleanup/functions.py` do `plwordnet/cleanup/constants.py`
+  (dodać do `__all__`). Aby uniknąć cyklu z `relation_type.py`
+  (który importuje stałe z `constants.py`), zapisać krotkę nazw kolumn
+  wprost jako literały `("relation", "rel_type", "dc_type",
+  "dc_identifier", "dc_description", "inverse")`. Zaktualizować
+  import w `functions.py`.
+- [ ] W `src/polmorfex/source_modules/plwordnet/cleanup/functions.py`
+  upublicznić 12 funkcji przez usunięcie wiodącego `_`:
+  `_is_malformed_definition`, `_is_placeholder_example`,
+  `_relation_columns`, `_read_columns`, `_companion_paths`,
+  `_read_ids`, `_iter_keyed_examples`, `_write_relations`,
+  `_write_senses`, `_check_parts_of_speech`,
+  `_write_deferred_relations` i `_write_pos_exceptions`. Zaktualizować
+  wszystkie importy i wywołania w `functions.py`,
+  `plwn_synset_writer.py`, `plwn_entry_writer.py`,
+  `plwn_synset_merger.py`, `plwn_entry_merger.py` i `node_children.py`.
+- [ ] Uprościć typy wyników (lub zastąpić je nazwanymi typami/klasami)
+  9 funkcji w `plwordnet/cleanup/functions.py`:
+  `without_inverses`, `with_inverses`, `relation_columns`
+  (`_relation_columns`), `extract_plwn_synset`, `read_columns`
+  (`_read_columns`), `extract_plwn_entry`, `iter_keyed_examples`
+  (`_iter_keyed_examples`), `write_senses` (`_write_senses`)
+  i `write_plwn_links`. Uzgodnić typ wyniku `extract_plwn_entry`
+  z `PlWordNetEntryWriter._learn` i zaktualizować wszystkie wywołania
+  (`plwn_synset_writer.py`, `plwn_entry_writer.py`,
+  `plwn_synset_merger.py`, `plwn_entry_merger.py`, `node_children.py`,
+  `plwordnet/export.py` oraz testy).
 - Uproszczenie typu zwracanego przez `PlWordNetEntryWriter.written`
   (wspólny kontrakt `TableEncoder.written`) jest objęte zadaniem REF-410.
 - Zachować numerację wpisów, zliczanie sensów, strumieniowanie relacji
