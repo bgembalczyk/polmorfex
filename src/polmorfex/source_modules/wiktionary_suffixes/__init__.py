@@ -6,6 +6,7 @@ from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
+from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
@@ -21,6 +22,9 @@ from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules._families.wiktionary_affixes.adapter import (
     affixes,
+)
+from polmorfex.source_modules.wiktionary_suffixes.broken_items import (
+    BROKEN_ITEMS,
 )
 from polmorfex.source_modules.wiktionary_suffixes.corrections import (
     CORRECTIONS,
@@ -88,11 +92,12 @@ TEXT_CLEANUP_SPECS.register(
         ellipsis_columns=("meaning_pl",),
         correction_key="suffix",
         corrections=CORRECTIONS,
-        noted_prefixes=(
-            ("etymology_pl", "< (1.2) ", "broken_ety_1_2"),
-            ("etymology_pl", "łac -ārius -āri!um", "broken_ety_arium"),
-        ),
     ),
+)
+
+ITEM_DEFERRAL_SPECS.register(
+    "wiktionary_suffixes",
+    BROKEN_ITEMS,
 )
 
 SOURCE_READERS.register(

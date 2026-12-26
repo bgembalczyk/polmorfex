@@ -14,6 +14,7 @@ For every qualifying column:
 """
 
 import json
+from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.io import json_text
@@ -42,7 +43,6 @@ from polmorfex.pipeline.singleton_lists.registry import (
     SHAPE_CONSTANT_COLUMNS,
     TABLE_SPLITS,
 )
-from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.singleton_lists.unwrapped_row import UnwrappedRow
 
 if TYPE_CHECKING:
@@ -52,6 +52,7 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.singleton_lists.dataclasses import (
         ShapeConstantSpec,
     )
+    from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 
 
 def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
@@ -351,16 +352,15 @@ def table_splits_for(
             c for c in spec.defer_non_null_columns if c in present
         )
         result.append(
-            TableSplit(
-                spec.table_name,
-                spec.required_column,
-                empty_cols,
-                spec.exact_values,
-                const_cols,
-                spec.column_order,
-                defer_vals,
-                defer_cols,
-                tuple(c for c in spec.alternative_columns if c in present),
+            replace(
+                spec,
+                empty_columns=empty_cols,
+                constant_columns=const_cols,
+                defer_values=defer_vals,
+                defer_non_null_columns=defer_cols,
+                alternative_columns=tuple(
+                    c for c in spec.alternative_columns if c in present
+                ),
             )
         )
     return tuple(result)

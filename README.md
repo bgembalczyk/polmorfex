@@ -103,9 +103,10 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
   - `deferred/<źródło>/` zawiera dane odłożone, z kolumnami `defer_reason`
     i `defer_columns`: całe rekordy (`ccpl`, `kaikki_*`, `obserwatorium_uw`,
     `unisegments_metamorphosis`) albo pojedyncze elementy (`kaikki_*`,
-    `plwordnet`, `wiktionary_prefixes`). Są to m.in. dane zepsute,
-    hasła z wieloma znaczeniami, wartości z kolumn prawie pustych oraz
-    interpunkcja i nazwy własne z `ccpl`; 00c ich nie czyta.
+    `plwordnet`, `nkjp1m`, `wiktionary_*`, `unisegments_metamorphosis`).
+    Są to m.in. dane zepsute, hasła z wieloma znaczeniami, wartości z kolumn
+    prawie pustych oraz interpunkcja i nazwy własne z `ccpl`; 00c ich nie
+    czyta.
   - Części pól 00a, których nie czyta żaden etap, 00b nie zachowuje.
     W `kaikki_*` nie ma też list relacji znaczeniowych (`synonyms`,
     `antonyms`, `hypernyms`, `hyponyms`). Komplet danych jest w 00a.

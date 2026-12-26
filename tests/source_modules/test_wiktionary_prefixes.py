@@ -13,6 +13,10 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.text_cleanup import (
+    TEXT_CLEANUP_SPECS,
+    clean_text_row,
+)
 from polmorfex.readers import Entry
 from tests.test_helpers import (
     load_yaml_mapping,
@@ -143,3 +147,12 @@ def test_stage00b_defers_broken_items_and_keeps_them_restorable(
     ]["deferred_items"]
     assert entry["rows"] == len(items)
     assert entry["reasons"] == {"lost_exponent": len(items)}
+
+
+def test_the_indent_goes_and_the_number_of_a_meaning_stays() -> None:
+    """``::`` is only an indent before a meaning number."""
+    spec = TEXT_CLEANUP_SPECS["wiktionary_prefixes"]
+    cell = "tworzący; :: (1.1.1) oddalenia; a::b (1.1-3)"
+    row, stats = clean_text_row({"meaning_pl": cell}, spec, {"meaning_pl"})
+    assert row["meaning_pl"] == "tworzący; (1.1.1) oddalenia; a::b (1.1-3)"
+    assert stats.indent_markers_stripped == 1

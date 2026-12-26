@@ -18,7 +18,9 @@ TEXT_CLEANUP_KEY = "text_cleanup"
 
 # An ellipsis which starts a cell or one of its meanings.
 _ELLIPSIS_RE = re.compile(r"(?<!\S)…\s*")
-_ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
+# The wiki indent before the number of a meaning.
+_INDENT_RE = re.compile(r":: (?=\()")
+ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
 WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
     "variants",
     "meaning_en",
@@ -53,7 +55,7 @@ class TextCleanupSpec:
     normalize_newlines: bool = False
     strip_plain_columns: tuple[str, ...] = ()
     strip_nested_json_columns: tuple[str, ...] = ()
-    noted_prefixes: tuple[tuple[str, str, str], ...] = ()
+    indent_columns: tuple[str, ...] = ()
 
 
 TEXT_CLEANUP_SPECS: SourceRegistry[TextCleanupSpec] = SourceRegistry(
@@ -73,7 +75,7 @@ class TextCleanupStats:
     zero_width_cleaned_cells: int = 0
     newlines_normalized_cells: int = 0
     stripped_values: dict[str, int] = field(default_factory=dict)
-    noted_prefixes: dict[str, int] = field(default_factory=dict)
+    indent_markers_stripped: int = 0
 
     def merge(self, other: TextCleanupStats) -> None:
         """Add counters from ``other`` into ``self``."""
@@ -87,8 +89,7 @@ class TextCleanupStats:
             self.stripped_values[key] = (
                 self.stripped_values.get(key, 0) + count
             )
-        for key, count in other.noted_prefixes.items():
-            self.noted_prefixes[key] = self.noted_prefixes.get(key, 0) + count
+        self.indent_markers_stripped += other.indent_markers_stripped
 
     def apply_summary(
         self,
@@ -119,8 +120,8 @@ class TextCleanupStats:
             entry["stripped_values"] = dict(
                 sorted(self.stripped_values.items())
             )
-        if self.noted_prefixes:
-            entry["kept_notes"] = dict(sorted(self.noted_prefixes.items()))
+        if self.indent_markers_stripped:
+            entry["indent_markers_stripped"] = self.indent_markers_stripped
         if entry:
             summary[TEXT_CLEANUP_KEY] = entry
 
@@ -149,7 +150,7 @@ def _clean_json_strings(
         zw_changed = False
         nl_changed = False
         if strip_zw:
-            cleaned = _ZERO_WIDTH_RE.sub("", updated)
+            cleaned = ZERO_WIDTH_RE.sub("", updated)
             if cleaned != updated:
                 updated = cleaned
                 zw_changed = True
@@ -317,11 +318,8 @@ def clean_text_row(
         )
     if spec.strip_plain_columns or spec.strip_nested_json_columns:
         _apply_strip_cleanup(updated, spec, part_cols, stats)
-    for col, prefix, note_key in spec.noted_prefixes:
-        if col not in part_cols:
-            continue
-        if updated.get(col, "").startswith(prefix):
-            stats.noted_prefixes[note_key] = (
-                stats.noted_prefixes.get(note_key, 0) + 1
-            )
+    for col in spec.indent_columns:
+        if col in part_cols and col in updated:
+            updated[col], count = _INDENT_RE.subn("", updated[col])
+            stats.indent_markers_stripped += count
     return updated, stats

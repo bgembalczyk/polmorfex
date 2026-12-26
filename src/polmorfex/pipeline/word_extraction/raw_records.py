@@ -12,7 +12,11 @@ from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
     load_conditional_defaults,
 )
-from polmorfex.pipeline.constants import TOKEN_RECORD_COLUMN
+from polmorfex.pipeline.constants import (
+    SENTENCE_START_COLUMN,
+    TOKEN_INDEX_COLUMN,
+    TOKEN_RECORD_COLUMN,
+)
 from polmorfex.pipeline.derived_rows import (
     DERIVED_ROWS_KEY,
     DerivedRowRestorer,
@@ -42,6 +46,7 @@ from polmorfex.pipeline.inflected_cleanup import (
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVES_KEY,
     ETYMOLOGY_TEMPLATES_KEY,
+    HEAD_NAME_KEY,
     INFLECTION_TEMPLATE_KEY,
     PARADIGM_KEY,
     KaikkiEnFormRestorer,
@@ -52,6 +57,7 @@ from polmorfex.pipeline.lifted_tables import (
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.nkjp_cleanup import NKJP_LEMMAS_KEY, restore_lemma
 from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_KEY, UwMerger
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY, PlEtymologyMerger
 from polmorfex.pipeline.pl_compaction import (
@@ -68,10 +74,6 @@ from polmorfex.pipeline.related_cleanup import (
     RELATED_KEY,
     RELATED_SOURCE_COLUMNS,
     RelatedMerger,
-)
-from polmorfex.pipeline.row_compaction import (
-    LEXEMES_KEY,
-    ROW_COMPACTION_KEY,
 )
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
@@ -100,14 +102,10 @@ from polmorfex.pipeline.singleton_lists import (
     join_unwrapped_objects,
     rewrap_cells,
 )
-from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.pipeline.token_rows import SentenceNumbers, TokenRows
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_FEATURES_KEY,
     restore_row,
-)
-from polmorfex.pipeline.word_extraction.compacted_rows import (
-    is_compacted,
-    read_compacted_records,
 )
 from polmorfex.pipeline.word_extraction.record import Record
 
@@ -200,12 +198,15 @@ def _restore_scalar_cells(
     if compact_bools := summary.get(COMPACT_BOOL_COLUMNS_KEY):
         for col in compact_bools:
             cells[col] = "true" if cells.get(col, "") == "1" else "false"
+    # A dictionary may hold the plain values of an unquoted column.
+    if dictionaries:
+        cells = expand_dictionary_cells(cells, dictionaries)
     if unquoted := summary.get(UNQUOTED_JSON_COLUMNS_KEY):
         for col in unquoted:
             if raw := cells.get(col, ""):
                 cells[col] = json_text(unescape(raw))
-    if dictionaries:
-        cells = expand_dictionary_cells(cells, dictionaries)
+    if lemmas := summary.get(NKJP_LEMMAS_KEY):
+        restore_lemma(cells, lemmas)
     return _restore_derived_prefixes(cells, summary)
 
 
@@ -303,7 +304,10 @@ def _merge_side_tables(
 
 
 def _stored_cells(
-    header: list[str], values: tuple[str, ...], summary: dict[str, Any]
+    header: list[str],
+    values: tuple[str, ...],
+    summary: dict[str, Any],
+    dictionaries: dict[str, LoadedDictionary],
 ) -> Row:
     """Return one row, with compacted and mapped columns rebuilt."""
     cells = Row(zip(header, values, strict=True))
@@ -311,7 +315,14 @@ def _stored_cells(
         cells = Row(restore_row(cells, compacted["restored_columns"]))
     mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
-        cells = Row(expand_mapped_cells(cells, mapped_cols))
+        # A source column may still hold a dictionary id here.
+        sources = {str(spec["source"]) for spec in mapped_cols.values()}
+        decoded = expand_dictionary_cells(
+            cells,
+            {k: v for k, v in dictionaries.items() if k in sources},
+        )
+        mapped = expand_mapped_cells(decoded, mapped_cols)
+        cells = Row(cells | {name: mapped[name] for name in mapped_cols})
     return cells
 
 
@@ -362,10 +373,14 @@ def read_tsv_records(
     )
     rows = TokenRows.from_summary(summary)
     numbered = rows is not None and rows.numbered
+    sentences = SentenceNumbers() if rows and rows.starts else None
     for position, values in enumerate(shared.rows(), start=1):
-        raw_cells = _stored_cells(header, values, summary)
+        raw_cells = _stored_cells(header, values, summary, dictionaries)
+        if sentences:
+            sentences.restore_into(raw_cells)
         _restore_ids(raw_cells, position, kaikki_forms, restore_ids)
         _merge_side_tables(position, raw_cells, companions, uw)
+        plwn_entries.number_into(position, raw_cells)
         pl_etymology.merge_texts_into(position, raw_cells)
         cells = (
             _restore_cells(
@@ -437,9 +452,6 @@ def read_raw_records(
     if path.suffix == ".jsonl":
         yield from read_jsonl_records(path, file, table, summary)
         return
-    if is_compacted(summary):
-        yield from read_compacted_records(path, file, table, summary)
-        return
     records = read_tsv_records(path, file, table, summary)
     if CONDITIONAL_DEFAULTS_KEY in summary:
         records = _restore_defaults(records, summary)
@@ -488,11 +500,6 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
             "record",
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]
-    if ROW_COMPACTION_KEY in summary:
-        return [
-            *summary[ROW_COMPACTION_KEY][LEXEMES_KEY]["source_columns"],
-            *summary.get(CONSTANT_COLUMNS_KEY, ()),
-        ]
     uw_meta = summary.get(UW_KEY, {})
     replaced = set(uw_meta.get("replaced_columns", ()))
     stored = summary.get(COMPACT_FEATURES_KEY, {}).get(
@@ -518,9 +525,9 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
                     "restored_columns", ()
                 ),
                 *(
-                    (summary[INFLECTION_TEMPLATE_KEY]["column"],)
-                    if INFLECTION_TEMPLATE_KEY in summary
-                    else ()
+                    summary[key]["column"]
+                    for key in (INFLECTION_TEMPLATE_KEY, HEAD_NAME_KEY)
+                    if key in summary
                 ),
             )
         ),
@@ -532,7 +539,13 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *uw_meta.get("restored_columns", ()),
     ]
     columns = [name for name in columns if name not in replaced]
-    if TokenRows.from_summary(summary):
-        return columns
+    if rows := TokenRows.from_summary(summary):
+        if not rows.starts:
+            return columns
+        numbers = (TOKEN_RECORD_COLUMN, TOKEN_INDEX_COLUMN)
+        return [
+            *numbers,
+            *(name for name in columns if name != SENTENCE_START_COLUMN),
+        ]
     columns = [c for c in columns if c not in PL_SYNTHETIC_COLUMNS]
     return original_columns(columns, lifted_columns(summary))

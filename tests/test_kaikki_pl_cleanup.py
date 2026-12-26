@@ -1,30 +1,35 @@
 """Tests of the Kaikki PL cleanup rules of Stage 00b."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import pytest
 
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.form_cleanup import (
     FormsSenseIndexRule,
     extract_forms_sense_index_exception,
 )
 from polmorfex.pipeline.pl_cleanup import (
+    clean_pl_forms_row,
     join_link_target,
     split_link_target,
+    split_malformed_etymology,
     split_malformed_forms,
     split_malformed_gloss,
     split_pl_links,
 )
 from polmorfex.pipeline.pl_compaction import (
-    decode_forms,
+    decode_endings,
+    encode_endings,
     encode_forms,
     split_gloss_label,
 )
 from polmorfex.pipeline.related_cleanup import (
-    collocation_pattern,
-    collocation_template,
+    extract_related_rows,
+    phrase_defer_reason,
     related_defer_reason,
+    word_defer_reason,
 )
 from polmorfex.pipeline.source_words import (
     SourceWords,
@@ -69,7 +74,9 @@ def _round_trip(
         "kaikki_plwiktionary",
         "pl.jsonl.gz",
         records,
-        json_columns=list(dict.fromkeys(k for r in records for k in r))[:-1],
+        json_columns=list(
+            dict.fromkeys(k for r in records for k in r if k != "dataset")
+        ),
     )
     out = tmp_path / "00b"
     SourceWords.export(
@@ -211,8 +218,6 @@ def test_covering_sense_range_is_no_exception(
             "hytte",
             "język norweski (bokmål)",
         ),
-        ("canis#la", "canis", "#la"),
-        ("Buddha# Buddha", "Buddha", "# Buddha"),
     ],
 )
 def test_link_target_round_trip(target: str, page: str, lang: str) -> None:
@@ -221,8 +226,9 @@ def test_link_target_round_trip(target: str, page: str, lang: str) -> None:
     assert join_link_target(page, lang) == target
 
 
-def test_related_split_and_repeats_round_trip(tmp_path: Path) -> None:
-    """Phrases, relation labels and repeated lists are restored."""
+@pytest.mark.usefixtures("unlisted")
+def test_related_split_round_trip(tmp_path: Path) -> None:
+    """Phrases and relation labels are restored; repeats stay whole."""
     related = [
         {"word": "kot w butach", "sense_index": "1.1"},
         {"word": "forma żeńska kotka", "tags": ["noun"]},
@@ -243,30 +249,10 @@ def test_related_split_and_repeats_round_trip(tmp_path: Path) -> None:
     meta = table["related_table"]
     assert meta["removed_poorer_duplicates"] == TWO
     assert meta["phrases_file"]["rows"] == TWO
-    assert meta["rows"] == TWO
-    assert meta["repeats_file"]["rows"] == 1
-    repeats = out / "kaikki_plwiktionary" / "related_repeats.tsv"
-    assert repeats.read_text("utf-8").splitlines()[1] == "2\t1"
+    assert meta["rows"] == TWO * TWO
+    assert not (out / "kaikki_plwiktionary" / "related_repeats.tsv").exists()
     for restored in read_back:
         assert json.loads(restored["related"]) == related[:3]
-
-
-@pytest.mark.parametrize(
-    ("fragment", "template", "form"),
-    [
-        ("pan January", "pan {}", ""),
-        ("imieniny Januarego", "imieniny {}", "Januarego"),
-        ("January od Januarego", "January od Januarego", ""),
-        ("Januaryk", "Januaryk", ""),
-    ],
-)
-def test_collocation_template(fragment: str, template: str, form: str) -> None:
-    """Exactly one form of the record becomes a slot."""
-    pattern = collocation_pattern(["January", "Januarego"])
-    assert collocation_template(fragment, "January", pattern) == (
-        template,
-        form,
-    )
 
 
 @pytest.mark.parametrize(
@@ -296,19 +282,18 @@ def test_collocation_template(fragment: str, template: str, form: str) -> None:
 def test_forms_recipe_round_trip(
     headword: str, forms: list[str], literal: list[str]
 ) -> None:
-    """Compound forms are rebuilt from the headword or a form."""
+    """Compound forms leave the literal ones and give a recipe."""
     stored, recipe = encode_forms(headword, forms)
     assert stored == literal
-    assert decode_forms(headword, stored, recipe or [None] * len(forms)) == (
-        forms
-    )
+    assert bool(recipe) == (stored != forms)
 
 
-def test_recipe_with_sense_index_exception(tmp_path: Path) -> None:
-    """A record can have both a recipe and a sense exception."""
+@pytest.mark.usefixtures("unlisted")
+def test_endings_with_sense_index_exception(tmp_path: Path) -> None:
+    """A record can have both a pattern and a sense exception."""
     forms = [
         {"form": "czytał", "tags": ["past"], "sense_index": "2"},
-        {"form": "będę czytał", "tags": ["future"], "sense_index": "2"},
+        {"form": "czytała", "tags": ["future"], "sense_index": "2"},
     ]
     record = {
         "word": "czytać",
@@ -318,9 +303,8 @@ def test_recipe_with_sense_index_exception(tmp_path: Path) -> None:
         "senses": [{"glosses": ["a"], "sense_index": "1.1"}],
     }
     out, table, read_back = _round_trip(tmp_path, [record])
-    assert "forms.recipe" in table["columns"]
-    records = out / "kaikki_plwiktionary" / "records.tsv"
-    assert '["czytał"]' in records.read_text("utf-8")
+    patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
+    assert patterns.read_text("utf-8").endswith('1\t[1,["ł","ła"]]\n')
     exceptions = table["derived_forms_sense_index"]["exceptions_file"]
     assert exceptions["rows"] == 1
     assert json.loads(read_back[0]["forms"]) == forms
@@ -347,17 +331,417 @@ def test_split_gloss_label(gloss: str, label: str) -> None:
     assert gloss == (f"{found} {rest}" if found else rest)
 
 
-def test_gloss_label_round_trip(tmp_path: Path) -> None:
-    """The label is stored in a dictionary and put back."""
-    record = {
-        "word": "czytanie",
+@pytest.mark.parametrize(
+    ("phrase", "reason"),
+    [
+        ("drogowa", "phrase_without_headword"),
+        ("germanofobski", ""),
+        ("germ czar", ""),
+        ("bez infrastruktura", ""),
+        ("dobry inżynier", ""),
+        ("germano a / b / c", "slash_list"),
+        ("gw. germano", "embedded_label"),
+        ("germano = niemiecki", "explanation"),
+        ("Germano to bardzo dobre i długie zdanie o niczym.", "sentence"),
+        ("Germano krótkie zdanie.", ""),
+    ],
+)
+def test_phrase_defer_reason(phrase: str, reason: str) -> None:
+    """A phrase must name the headword or a related word of it."""
+    forms = ["germano-", "infrastruktura"]
+    assert phrase_defer_reason(phrase, forms, {"inżynier"}) == reason
+
+
+@pytest.mark.parametrize(
+    ("word", "tags", "reason"),
+    [
+        ("Polacy lm mos", None, "grammar_note"),
+        ("mos", None, "grammar_note"),
+        ("Samos", None, ""),
+        ("Uzbekistan . Uzbek", None, "joined_words"),
+        ("reg. śl. Achim", None, "joined_words"),
+        ("lincz (lynch)", None, ""),
+        ("lub kot", None, "embedded_label"),
+        ("forma żeńska: kotka", None, "embedded_label"),
+        ("kot=pies", None, "explanation"),
+        ("kot]", None, "markup"),
+        ("forma męska Karelka", ["feminine"], "relation_tag_conflict"),
+        ("forma męska Karel", ["feminine", "masculine"], ""),
+        ("forma żeńska kotka", ["feminine"], ""),
+        ("kici, kici", None, ""),
+        ("bać (się)", None, ""),
+    ],
+)
+def test_word_defer_reason(
+    word: str, tags: list[str] | None, reason: str
+) -> None:
+    """A related word with a note, markup or wrong tags is broken."""
+    assert word_defer_reason(word, tags)[0] == reason
+
+
+def test_soft_hyphen_is_stripped_from_forms() -> None:
+    """An invisible soft hyphen is not part of a form."""
+    row, stats = clean_pl_forms_row(
+        {"forms.form": json_text(["dwu\xadpokojowy", "kot"])}
+    )
+    assert json.loads(row["forms.form"]) == ["dwupokojowy", "kot"]
+    assert stats.zero_width_stripped == 1
+
+
+@pytest.mark.parametrize(
+    ("form", "headword", "broken"),
+    [
+        ("tylko po „ku” Bolechowu", "Bolechów", True),
+        ("Kaletów albo Kalet", "Kalety", True),
+        ("anodowanie!", "anodowanie", True),
+        ("numizmat <", "numizmat", True),
+        ("Ahoj!", "ahoj!", False),
+        ("albo", "albo", False),
+        ("lublin", "Lublin", False),
+    ],
+)
+def test_note_in_form_is_broken(
+    form: str, headword: str, *, broken: bool
+) -> None:
+    """A note in a form is broken unless the headword holds it."""
+    row = {"forms.form": json_text([form]), "word": json_text(headword)}
+    assert bool(split_malformed_forms(row)[1]) is broken
+
+
+@pytest.mark.parametrize(
+    ("gloss", "broken"),
+    [
+        ("() kot", True),
+        ("zob. ( ) kot", True),
+        (", gw. (Poznań) sufit", True),
+        ("- tańczyć", True),
+        ("lp , kot", True),
+        ("-izm", False),
+        ("(o kocie) mruczeć", False),
+    ],
+)
+def test_broken_gloss_start(gloss: str, *, broken: bool) -> None:
+    """A gloss starting with a leftover is deferred whole."""
+    row, items = split_malformed_gloss({"senses.glosses": json_text(gloss)})
+    assert bool(items) is broken
+    assert row["senses.glosses"] == ("" if broken else json_text(gloss))
+
+
+@pytest.mark.parametrize(
+    ("target", "page", "lang"),
+    [
+        ("canis#la", "canis", "język łaciński"),
+        ("kot#pl", "kot", ""),
+        ("anima ## anima (język łaciński)", "anima", "język łaciński"),
+        ("Brede#Brede(język_niemiecki)", "Brede", "język niemiecki"),
+        ("mówić# mówić (język polski)", "mówić", ""),
+        ("ζωή#gr", "ζωή", None),
+        ("kot#xx", "kot", None),
+        ("Buddha# Buddha", "Buddha", None),
+    ],
+)
+def test_unusual_anchor(target: str, page: str, lang: str | None) -> None:
+    """An unusual anchor gives a language, if it names a single one."""
+    assert split_link_target(target) == (page, lang)
+
+
+@pytest.mark.parametrize(
+    ("target", "reason"),
+    [
+        ("kot#kot (język polski)", "self_reference"),
+        ("pies#pies (język polski)", ""),
+        ("kot#kot (język łaciński)", ""),
+        ("τῆλε#τῆλε (język polski)", "language_mismatch"),
+        ("τῆλε#τῆλε (język starogrecki)", ""),
+        ("metnuti#hbs", "ambiguous_language"),
+        ("metnuti", "link_without_language"),
+    ],
+)
+def test_link_reason(target: str, reason: str) -> None:
+    """A link must name one language and another page."""
+    cell = json_text([["x", target]])
+    deferred = split_pl_links(cell, "kot")[1]
+    assert [item.reason for item in deferred] == ([reason] if reason else [])
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        ("łac.", "abbreviation_only"),
+        ("łac. canis", ""),
+        ("zobacz też: Indeks: Polski", "cross_reference"),
+        ("Od Indeksu ksiąg zakazanych", ""),
+        ("< (1.2)", "malformed_etymology"),
+        (":", "malformed_etymology"),
+        (", (2.1) franc.", "malformed_etymology"),
+        ("pol. geologia <", "malformed_etymology"),
+        ("stolica () kraju", "malformed_etymology"),
+        ("gr. ōv|um", "malformed_etymology"),
+        ("pol. a < łac. b", ""),
+    ],
+)
+def test_broken_etymology(text: str, reason: str) -> None:
+    """An abbreviation, a reference or a broken text is deferred."""
+    cell, items = split_malformed_etymology(json_text(text))
+    assert [item.reason for item in items] == ([reason] if reason else [])
+    assert cell == ("" if reason else json_text(text))
+
+
+def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
+    """A text made of Polish links is left out and restored."""
+    links = [
+        ["a-", "a-#a- (język polski)"],
+        ["kot", "kot#kot (język polski)"],
+    ]
+    cases = {
+        "akot": ("pol. a- + kot", links),
+        "bkot": ("łac.", links),
+        "ckot": ("od: a- + kot", links),
+        "dkot": ("", []),
+    }
+    records = [
+        {
+            "word": word,
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [{"glosses": ["x"], "sense_index": "1.1"}],
+            "forms": [{"form": f"{word}a", "tags": ["genitive"]}],
+        }
+        | ({"etymology_texts": [text]} if text else {})
+        | ({"etymology_links": found} if found else {})
+        for word, (text, found) in cases.items()
+    ]
+    out, _, restored = _round_trip(tmp_path, records)
+    stored = out / "kaikki_plwiktionary" / "etymology.tsv"
+    assert stored.read_text("utf-8").splitlines() == [
+        "record_row\ttext",
+        "2\t",
+        '3\t"od: a- + kot"',
+    ]
+    cells = [record.get("etymology_texts", "") for record in restored]
+    assert [json.loads(cell)[0] if cell else "" for cell in cells] == [
+        "pol. a- + kot",
+        "",
+        "od: a- + kot",
+        "",
+    ]
+
+
+@pytest.mark.usefixtures("unlisted")
+def test_forms_endings_round_trip(tmp_path: Path) -> None:
+    """Forms and part of speech come back from their dictionaries."""
+    words = {
+        "kot": ["kota", "kotu", "kot"],
+        "płot": ["płota", "płotu", "płot"],
+        "iść": ["idę", "szedł"],
+        "miły": ["milszy", "milsi"],
+        "bać się": ["boję się", "bał się"],
+    }
+    records = [
+        {
+            "word": word,
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [{"glosses": ["x"], "sense_index": "1.1"}],
+            "forms": [{"form": form, "tags": ["genitive"]} for form in forms],
+        }
+        for word, forms in words.items()
+    ]
+    out, table, restored = _round_trip(tmp_path, records)
+    assert "forms.form" in table["dictionary_columns"]
+    patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
+    # "kot" and "płot" share one pattern.
+    assert len(patterns.read_text("utf-8").splitlines()) == len(words)
+    for original, cells in zip(records, restored, strict=True):
+        forms = [f["form"] for f in cast("list[Any]", original["forms"])]
+        assert [f["form"] for f in json.loads(cells["forms"])] == forms
+        assert json.loads(cells["pos_title"]) == "rzeczownik"
+        assert json.loads(cells["pos"]) == "noun"
+
+
+@pytest.mark.parametrize(
+    ("headword", "forms", "pattern"),
+    [
+        ("kot", ["kota", "kot"], [0, ["a", ""]]),
+        ("iść", ["idę", "szedł"], [3, ["idę", "szedł"]]),
+        ("pies", ["psa"], [3, ["sa"]]),
+        ("kot", [], [0, []]),
+    ],
+)
+def test_endings_pattern(
+    headword: str, forms: list[str], pattern: list[object]
+) -> None:
+    """Forms are stored as endings of the headword."""
+    assert encode_endings(headword, forms) == pattern
+    assert decode_endings(headword, pattern) == forms
+
+
+@pytest.mark.parametrize(
+    ("display", "target", "reason"),
+    [
+        ("kot", "kot#kot (język polski)", ""),
+        ("Kot", "kot#kot (język polski)", "link_with_target_page"),
+        ("Cat", "cat#cat (język angielski)", "link_with_target_page"),
+        ("cat", "cat#cat (język angielski)", "link_with_other_language"),
+        # An earlier reason wins.
+        ("x", "kot#gr", "ambiguous_language"),
+    ],
+)
+def test_listed_link_conditions(
+    display: str, target: str, reason: str
+) -> None:
+    """Only Polish links to the displayed page stay."""
+    cell = json_text([[display, target]])
+    deferred = split_pl_links(cell, "pies", listed=True)[1]
+    assert [item.reason for item in deferred] == ([reason] if reason else [])
+
+
+def test_listed_related_conditions() -> None:
+    """Related words with a relation or a sense number move aside."""
+    words = [
+        "forma żeńska kotka",
+        "koci",
+        "kotek",
+        "kocur",
+        "kot w butach",
+        "czarny kot",
+        "kot dachowy",
+    ]
+    senses = [None, "1.1", "2.1", None, "1.1", "2.1", "1.1"]
+    tags = [["noun"], ["adjective"], ["noun"], ["noun"], None, None, None]
+    row = {
+        "word": _cell("kot"),
+        "senses.sense_index": _cell("1.1"),
+        "related.word": _cell(words),
+        "related.sense_index": _cell(senses),
+        "related.tags": _cell(tags),
+    }
+    split = extract_related_rows(row, {"kot dachowy"})
+    assert [(item.values[0], item.reason) for item in split.deferred] == [
+        ("forma żeńska kotka", "word_with_relation"),
+        # ``=`` in the table is a value too.
+        ("koci", "word_with_sense_index"),
+        ("kotek", "word_with_sense_index"),
+        ("czarny kot", "phrase_of_other_sense"),
+        ("kot dachowy", "repeated_phrase"),
+    ]
+    assert split.deferred[1].values[1] == "1.1"
+    assert [item.word for item in split.related] == ["kocur"]
+    assert [item.word for item in split.phrases] == ["kot w butach"]
+
+
+def _listed_record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
+    """Return a record which meets no condition, with ``fields``."""
+    sense: dict[str, Any] = {"glosses": ["a"], "sense_index": "1.1"}
+    return {
+        "word": word,
         "pos": "noun",
         "pos_title": "rzeczownik",
-        "forms": [{"form": "czytania", "tags": ["genitive"]}],
-        "senses": [{"glosses": ["rzecz. odczas. od czytać"]}],
+        "senses": [sense | fields.pop("sense", {})],
+    } | fields
+
+
+def _phrases(*words: str) -> list[dict[str, str]]:
+    """Return untagged phrases of the first sense."""
+    return [{"word": word, "sense_index": "1.1"} for word in words]
+
+
+def test_listed_rows_are_deferred(tmp_path: Path) -> None:
+    """Whole records and elements of the lists move aside."""
+    english = ["cat", "cat#cat (język angielski)"]
+    records = [
+        _listed_record("a", sense={"sense_index": "2.1"}),
+        _listed_record("b", sense={"topics": ["x"]}),
+        _listed_record("c", sense={"tags": ["x"]}),
+        # The recipe and the label are found before shortening.
+        _listed_record("miły", forms=[{"form": "bardziej miły"}]),
+        _listed_record("d", sense={"glosses": ["zob. pies"]}),
+        _listed_record(
+            "kot",
+            sense={
+                "categories": [
+                    {"name": name, "kind": "other", "source": "w"}
+                    for name in ("A", "B")
+                ]
+            },
+            forms=[{"form": "kota"}],
+            # "=" phrases are deferred already, so they do not count.
+            related=_phrases("kot i pies", "kot = x", "czarny kot"),
+            etymology_texts=["pol. a + cat"],
+            etymology_links=[["a", "a#a (język polski)"], english],
+        ),
+        _listed_record(
+            "pies",
+            related=_phrases("kot i pies", "pies = x", "kot = x pies"),
+            etymology_texts=["pol. a"],
+            etymology_links=[["a", "a#a (język polski)"], english],
+        ),
+    ]
+    out, table, read_back = _round_trip(tmp_path, records)
+    deferred = out / "deferred" / "kaikki_plwiktionary"
+    assert table["deferred_file"]["reasons"] == {
+        "forms_with_recipe": 1,
+        "gloss_with_label": 1,
+        "later_sense": 1,
+        "sense_with_tags": 1,
+        "sense_with_topics": 1,
     }
-    out, table, read_back = _round_trip(tmp_path, [record])
-    assert "gloss_label" in table["columns"]
-    labels = out / "kaikki_plwiktionary" / "gloss_labels.tsv"
-    assert "rzecz. odczas. od" in labels.read_text("utf-8")
-    assert json.loads(read_back[0]["senses"]) == record["senses"]
+
+    def reasons(name: str) -> list[tuple[str, str]]:
+        lines = (deferred / f"{name}.tsv").read_text("utf-8").splitlines()
+        return [
+            (line.split("\t")[0], line.split("\t")[-2]) for line in lines[1:]
+        ]
+
+    assert reasons("records_categories") == [
+        ("1", "multiple_categories"),
+        ("1", "multiple_categories"),
+    ]
+    assert reasons("related") == [
+        ("1", "explanation"),
+        ("1", "repeated_phrase"),
+        ("2", "explanation"),
+        ("2", "explanation"),
+        ("2", "repeated_phrase"),
+    ]
+    assert reasons("etymology_links") == [
+        ("1", "link_with_other_language"),
+        ("2", "link_with_other_language"),
+    ]
+    active = out / "kaikki_plwiktionary"
+    # The text no longer made of the links is stored.
+    assert (active / "etymology.tsv").read_text("utf-8").splitlines() == [
+        "record_row\ttext",
+        '1\t"pol. a + cat"',
+    ]
+    for name in ("forms_recipes", "gloss_labels", "records_categories"):
+        assert not (active / f"{name}.tsv").exists()
+    assert [json.loads(row["word"]) for row in read_back] == ["kot", "pies"]
+    assert [json.loads(row["etymology_texts"]) for row in read_back] == [
+        ["pol. a + cat"],
+        ["pol. a"],
+    ]
+    assert [
+        [item["word"] for item in json.loads(row["related"] or "[]")]
+        for row in read_back
+    ] == [["czarny kot"], []]
+
+
+def test_dropped_columns_are_restored(
+    tmp_path: Path, request: pytest.FixtureRequest
+) -> None:
+    """The left out columns of the Polish tables come back."""
+    records = [
+        _listed_record(
+            "kot",
+            forms=[{"form": "kota", "tags": ["plural"]}],
+            related=_phrases("czarny kot"),
+            etymology_texts=["pol. a"],
+            etymology_links=[["a", "a#a (język polski)"]],
+        )
+    ]
+    out, _, shortened = _round_trip(tmp_path / "listed", records)
+    header = out / "kaikki_plwiktionary" / "records.tsv"
+    assert "gloss_label" not in header.read_text("utf-8").split("\n")[0]
+    request.getfixturevalue("unlisted")
+    assert _round_trip(tmp_path / "full", records)[2] == shortened

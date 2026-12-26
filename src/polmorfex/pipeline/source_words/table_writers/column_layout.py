@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ETYMOLOGY_TEMPLATE_COLUMNS,
+    HEAD_NAME_COLUMN,
     INFLECTION_TEMPLATE_COLUMN,
     KAIKKI_EN_SOURCE,
     PARADIGM_COLUMNS,
@@ -24,8 +25,8 @@ if TYPE_CHECKING:
         FormsSourceRule,
     )
     from polmorfex.pipeline.inflected_cleanup import DerivedHeadRule
+    from polmorfex.pipeline.kaikki_deferral import KaikkiListed
     from polmorfex.pipeline.obserwatorium_uw_cleanup import UwIndex
-    from polmorfex.pipeline.row_compaction import RowCompactor
     from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 
 
@@ -46,8 +47,9 @@ class ColumnLayout:
     clean_related: bool
     forms_source_rule: FormsSourceRule | None
     forms_sense_index_rule: FormsSenseIndexRule | None
-    row_compactor: RowCompactor | None = None
     uw_index: UwIndex | None = None
+    # Set for the Kaikki sources once their repeats are counted.
+    listed: KaikkiListed | None = None
 
     def compacts(self) -> bool:
         """Return whether rows of this table are compacted."""
@@ -151,6 +153,12 @@ class ColumnLayout:
             "head_templates.args.1",
         )
 
+    def derives_head_name(self, part: str) -> bool:
+        """Return whether the head template name is derived."""
+        return self.is_records(
+            part, HEAD_NAME_COLUMN, "head_templates.args.1", "pos"
+        )
+
     def moves_etymology(self, part: str) -> bool:
         """Return whether templates are stored in their own table."""
         return self.clean_etymology and self.is_records(
@@ -162,6 +170,8 @@ class ColumnLayout:
         columns: list[str] = []
         if self.derives_inflection(part):
             columns.append(INFLECTION_TEMPLATE_COLUMN)
+        if self.derives_head_name(part):
+            columns.append(HEAD_NAME_COLUMN)
         if self.moves_etymology(part):
             columns.extend(ETYMOLOGY_TEMPLATE_COLUMNS)
         return tuple(columns)
@@ -233,9 +243,6 @@ class ColumnLayout:
             return cols
         if dropped:
             return drop_columns(self.active_columns, tuple(dropped))
-        if self.row_compactor is not None:
-            rule = self.row_compactor.rules.lexemes
-            return rule.stored_columns(self.active_columns)
         return self.active_columns
 
     def dedup_available_cols(self, part: str, part_cols: set[str]) -> set[str]:

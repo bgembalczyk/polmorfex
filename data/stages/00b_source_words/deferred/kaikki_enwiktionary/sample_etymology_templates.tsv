@@ -1,0 +1,76 @@
+record_row	template_index	name	args.1	args.2	args.3	defer_reason	defer_columns	sources
+5	0	"dercat"	"pl"	"zlw-opl"	"sla-pro"	template_with_third_arg	args.3	kaikki_enwiktionary
+34	0	"der"	"pl"	"grc"	"νευρο-"	template_with_third_arg	args.3	kaikki_enwiktionary
+39	0	"bor+"	"pl"	"en"	"hello"	template_with_third_arg	args.3	kaikki_enwiktionary
+52	1	"cog"	"csb"	"fana"		template_of_other_language	args.1	kaikki_enwiktionary
+52	2	"cog"	"szl"	"fana"		template_of_other_language	args.1	kaikki_enwiktionary
+53	0	"der"	"pl"	"grc"	"ἱερο-"	template_with_third_arg	args.3	kaikki_enwiktionary
+60	1	"cog"	"en"	"Indo-"	null	template_of_other_language	args.1	kaikki_enwiktionary
+60	2	"cog"	"fr"	"indo-"	null	template_of_other_language	args.1	kaikki_enwiktionary
+60	3	"cog"	"de"	"indo-"	null	template_of_other_language	args.1	kaikki_enwiktionary
+60	4	"der"	"pl"	"la"	"India"	template_with_third_arg	args.3	kaikki_enwiktionary
+82	1	"ncog"	"hu"	"egy kicsit"		template_of_other_language	args.1	kaikki_enwiktionary
+88	0	"af"	"pl"	"mimo-"	"chodzić"	template_with_third_arg	args.3	kaikki_enwiktionary
+113	0	"ncog"	"yi"	"וואָס הערט זיך"	null	template_of_other_language	args.1	kaikki_enwiktionary
+113	1	"ncog"	"fi"	"mitä kuuluu"	null	template_of_other_language	args.1	kaikki_enwiktionary
+114	0	"cog"	"ru"	"по́просту"	null	template_of_other_language	args.1	kaikki_enwiktionary
+118	0	"der"	"pl"	"fro"	"camphore"	template_with_third_arg	args.3	kaikki_enwiktionary
+118	1	"der"	"pl"	"la-med"	"camphora"	template_with_third_arg	args.3	kaikki_enwiktionary
+118	3	"cog"	"ms"	"kapur"	null	template_of_other_language	args.1	kaikki_enwiktionary
+119	0	"bf"	"pl"	"ścieżka"	"stedzka"	template_with_third_arg	args.3	kaikki_enwiktionary
+124	1	"bor"	"pl"	"de"	"jappen"	template_with_third_arg	args.3	kaikki_enwiktionary
+124	2	"der"	"pl"	"nds-de"	"gapen"	template_with_third_arg	args.3	kaikki_enwiktionary
+124	3	"der"	"pl"	"gml"	"gāpen"	template_with_third_arg	args.3	kaikki_enwiktionary
+126	1	"cog"	"en"	"mimeograph"	null	template_of_other_language	args.1	kaikki_enwiktionary
+133	0	"cal"	"pl"	"ru"	"подря́д"	template_with_third_arg	args.3	kaikki_enwiktionary
+140	0	"cog"	"en"	"thanks"	null	template_of_other_language	args.1	kaikki_enwiktionary
+140	1	"ncog"	"sk"	"díkes"	null	template_of_other_language	args.1	kaikki_enwiktionary
+183	0	"af"	"pl"	"be:Ігнат"	"-owicz"	template_with_third_arg	args.3	kaikki_enwiktionary
+186	1	"cog"	"en"	"giganto-"	null	template_of_other_language	args.1	kaikki_enwiktionary
+200	0	"cog"	"ru"	"на́ хуй"	null	template_of_other_language	args.1	kaikki_enwiktionary
+200	1	"cog"	"uk"	"на́ хуй"	null	template_of_other_language	args.1	kaikki_enwiktionary
+208	1	"cog"	"it"	"lippa"	null	template_of_other_language	args.1	kaikki_enwiktionary
+208	2	"cog"	"gl"	"lipe"	null	template_of_other_language	args.1	kaikki_enwiktionary
+208	3	"cog"	"sh"	"klȋs"	null	template_of_other_language	args.1	kaikki_enwiktionary
+209	0	"univ"	"pl"	"po"	"krótce"	template_with_third_arg	args.3	kaikki_enwiktionary
+212	0	"ncog"	"fr"	"putain de sa mère"	null	template_of_other_language	args.1	kaikki_enwiktionary
+212	1	"ncog"	"es"	"puta madre"	null	template_of_other_language	args.1	kaikki_enwiktionary
+236	0	"cal"	"pl"	"fr"	"relativement à"	template_with_third_arg	args.3	kaikki_enwiktionary
+242	0	"cog"	"en"	"on the strength of"	null	template_of_other_language	args.1	kaikki_enwiktionary
+258	0	"partial calque"	"pl"	"it"	"sul serio"	template_with_third_arg	args.3	kaikki_enwiktionary
+265	0	"univ"	"pl"	"na"	"prędce"	template_with_third_arg	args.3	kaikki_enwiktionary
+290	0	"cog"	"ru"	"на пусто́й желу́док"	null	template_of_other_language	args.1	kaikki_enwiktionary
+299	1	"ncog"	"en"	"in a way"	null	template_of_other_language	args.1	kaikki_enwiktionary
+302	0	"cog"	"fr"	"avoir lieu"	null	template_of_other_language	args.1	kaikki_enwiktionary
+343	1	"der"	"pl"	"grc"	"ὀξύς"	template_with_third_arg	args.3	kaikki_enwiktionary
+345	0	"bor+"	"pl"	"fr"	"légitimer"	template_with_third_arg	args.3	kaikki_enwiktionary
+345	1	"bor"	"pl"	"de"	"legitimieren"	template_with_third_arg	args.3	kaikki_enwiktionary
+345	3	"der"	"pl"	"la-med"	"legitimare"	template_with_third_arg	args.3	kaikki_enwiktionary
+345	4	"der"	"pl"	"la"	"lēgitimus"	template_with_third_arg	args.3	kaikki_enwiktionary
+379	1	"der"	"pl"	"sla-pro"	"*stežь"	template_with_third_arg	args.3	kaikki_enwiktionary
+394	1	"surf"	"pl"	"abo"	"-ć"	template_with_third_arg	args.3	kaikki_enwiktionary
+395	1	"surf"	"pl"	"ali"	"-ż"	template_with_third_arg	args.3	kaikki_enwiktionary
+397	0	"cog"	"ru"	"иди́ на́ хуй"	null	template_of_other_language	args.1	kaikki_enwiktionary
+397	1	"cog"	"uk"	"іди́ на́ хуй"	null	template_of_other_language	args.1	kaikki_enwiktionary
+422	0	"bor"	"pl"	"en"	"full"	template_with_third_arg	args.3	kaikki_enwiktionary
+422	1	"af"	"pl"	"na"	"English full"	template_with_third_arg	args.3	kaikki_enwiktionary
+423	0	"cog"	"fr"	"sur toute la ligne"	null	template_of_other_language	args.1	kaikki_enwiktionary
+438	0	"cog"	"ru"	"смея́ться в кула́к"	null	template_of_other_language	args.1	kaikki_enwiktionary
+454	0	"cog"	"uk"	"під дикто́вку"	null	template_of_other_language	args.1	kaikki_enwiktionary
+455	0	"bor+"	"pl"	"it"	"capisci"	template_with_third_arg	args.3	kaikki_enwiktionary
+488	1	"cog"	"csb"	"gloka"		template_of_other_language	args.1	kaikki_enwiktionary
+495	0	"cog"	"en"	"wassup"	null	template_of_other_language	args.1	kaikki_enwiktionary
+506	1	"af"	"pl"	"-sia"	"-ka"	template_with_third_arg	args.3	kaikki_enwiktionary
+510	0	"af"	"pl"	"ob-"	"świadczyć"	template_with_third_arg	args.3	kaikki_enwiktionary
+513	1	"af"	"pl"	"-ch-"	"-owa"	template_with_third_arg	args.3	kaikki_enwiktionary
+526	0	"af"	"pl"	"kucać"	"-yć"	template_with_third_arg	args.3	kaikki_enwiktionary
+529	1	"cog"	"en"	"socio-"		template_of_other_language	args.1	kaikki_enwiktionary
+529	2	"cog"	"fr"	"socio-"		template_of_other_language	args.1	kaikki_enwiktionary
+529	3	"cog"	"it"	"socio-"		template_of_other_language	args.1	kaikki_enwiktionary
+530	0	"bor+"	"pl"	"de"	"Memel"	template_with_third_arg	args.3	kaikki_enwiktionary
+550	1	"cog"	"szl"	"postrzodek"		template_of_other_language	args.1	kaikki_enwiktionary
+562	1	"der"	"pl"	"zlw-opl"	"pobłożyć"	template_with_third_arg	args.3	kaikki_enwiktionary
+579	0	"af"	"pl"	"od-"	"chrypnąć"	template_with_third_arg	args.3	kaikki_enwiktionary
+594	0	"cog"	"fr"	"quantité négligeable"	"tenir en quantité négligeable"	template_of_other_language	args.1	kaikki_enwiktionary
+596	0	"bor+"	"pl"	"zle-ort"	"голова"	template_with_third_arg	args.3	kaikki_enwiktionary
+636	0	"orthography"	"w"	null	null	template_of_other_language	args.1	kaikki_enwiktionary

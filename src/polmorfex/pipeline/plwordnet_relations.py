@@ -23,6 +23,11 @@ PLWN_RELATION_KEYS: tuple[str, ...] = (
     PLWN_DC_TYPE_KEY,
 )
 PLWN_NOTE_PREFIX = "Export compatibility: "
+# The type "męskość", from a feminine name to a masculine one.
+_MASCULINE = "other:plwn:3587"
+REVERSED_RELATION_REASON = "reversed_relation"
+ANTONYM_IN_SYNSET_REASON = "antonym_in_synset"
+ANTONYM_ACROSS_POS_REASON = "antonym_across_parts_of_speech"
 # Relation types whose every relation has an inverse of the other type,
 # with the same number.
 PLWN_INVERSES: dict[str, str] = {
@@ -52,9 +57,13 @@ PLWN_INVERSES: dict[str, str] = {
 _ANY_INVERSE = PLWN_INVERSES | {
     kept: dropped for dropped, kept in PLWN_INVERSES.items()
 }
-# ``also`` is not here: thousands of its relations have no inverse.
+# Thousands of ``also`` relations have no inverse. They are stored under
+# this key, which has the ``relType`` of ``also``.
+PLWN_ALSO = "also"
+PLWN_ONE_WAY_ALSO = "also:one_way"
 PLWN_SYMMETRIC_RELATIONS = frozenset(
     {
+        PLWN_ALSO,
         "eq_synonym",
         "attribute",
         "derivation",
@@ -205,6 +214,8 @@ class PlwnNodes:
     sampling: list[tuple[bool, str]] = field(default_factory=list)
     # The source row, the relation key and the full target identifier.
     relations: list[tuple[int, str, str]] = field(default_factory=list)
+    # The source row and the deferred cells of each other relation.
+    deferred: list[tuple[int, tuple[str, ...]]] = field(default_factory=list)
 
     def add(self, node_id: str, sampling: tuple[bool, str]) -> int:
         """Give the next row to a node and return the row."""
@@ -225,6 +236,8 @@ class PlwnState:
     synsets: PlwnNodes = field(default_factory=PlwnNodes)
     # The entry row and the full synset identifier of each sense.
     links: list[tuple[int, str]] = field(default_factory=list)
+    # The headword of each entry.
+    entry_forms: list[str] = field(default_factory=list)
     # The part of speech of each entry and of each synset.
     entry_pos: list[str] = field(default_factory=list)
     synset_pos: list[str] = field(default_factory=list)
@@ -255,6 +268,56 @@ def synset_parts_of_speech(
     return parts
 
 
+def _wrong_sense_relation(
+    state: PlwnState, row: int, relation: str, target_row: int
+) -> str:
+    """Return why a relation of two senses cannot be true, or ""."""
+    entry_row, synset_id = state.links[row - 1]
+    target_entry, target_synset = state.links[target_row - 1]
+    if relation == _MASCULINE:
+        source = state.entry_forms[entry_row - 1]
+        target = state.entry_forms[target_entry - 1]
+        if source.endswith("a") and not target.endswith("a"):
+            return REVERSED_RELATION_REASON
+    if relation.startswith("anto_"):
+        if synset_id == target_synset:
+            return ANTONYM_IN_SYNSET_REASON
+        if state.entry_pos[entry_row - 1] != state.entry_pos[target_entry - 1]:
+            return ANTONYM_ACROSS_POS_REASON
+    return ""
+
+
+def defer_wrong_sense_relations(state: PlwnState) -> None:
+    """Move the sense relations which cannot be true to ``deferred``.
+
+    It needs the synsets and parts of speech of all senses.
+    """
+    nodes = state.senses
+    names = list(nodes.rows)
+    kept: list[tuple[int, str, str]] = []
+    for row, relation, target in nodes.relations:
+        # ``without_inverses`` refuses an unknown target.
+        target_row = nodes.rows.get(target)
+        reason = target_row and _wrong_sense_relation(
+            state, row, relation, target_row
+        )
+        if not reason:
+            kept.append((row, relation, target))
+            continue
+        kind = state.types[relation]
+        cells = PlwnRelation(
+            target,
+            kind.rel_type,
+            "",
+            kind.dc_description,
+            kind.dc_identifier,
+            "",
+            kind.dc_type,
+        )
+        nodes.deferred.append((row, (names[row - 1], *cells, reason)))
+    nodes.relations = kept
+
+
 def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
     """Return ``(row, relation, target row)`` without inverses.
 
@@ -278,7 +341,11 @@ def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
         numbered.append((row, relation, nodes.rows[target]))
     known = set(numbered)
     kept: list[tuple[int, str, int]] = []
-    for row, relation, target_row in numbered:
+    for row, key, target_row in numbered:
+        one_way = key == PLWN_ALSO and (
+            row == target_row or (target_row, key, row) not in known
+        )
+        relation = PLWN_ONE_WAY_ALSO if one_way else key
         inverse = inverse_of(relation)
         symmetric = inverse == relation
         if inverse and (

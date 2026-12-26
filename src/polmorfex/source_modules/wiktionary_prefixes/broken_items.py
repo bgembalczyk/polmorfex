@@ -15,6 +15,10 @@ _MERGED_ETYMOLOGIES = "merged_etymologies"
 # A base word which starts like a variant of the prefix.
 _EXAMPLE_WITHOUT_AFFIX = "example_without_affix"
 _MISSPELLED_EXAMPLE = "misspelled_example"
+_LANGUAGE_NAME_ONLY = "language_name_only"
+_TRUNCATED_ETYMOLOGY = "truncated_etymology"
+# A pointer to another entry or place instead of a meaning.
+_CROSS_REFERENCE = "cross_reference"
 
 _MEANINGS = tuple(
     BrokenItem(prefix, "meaning_pl", value, reason)
@@ -45,6 +49,21 @@ _MEANINGS = tuple(
             _LOST_EXPONENT,
         ),
         ("zetta", "wikipedia zetta", _TEMPLATE_RESIDUE),
+        ("multi", "zob wielo-", _CROSS_REFERENCE),
+        ("na", "zob. przykłady", _CROSS_REFERENCE),
+    )
+)
+
+_BROKEN_ETYMOLOGIES = tuple(
+    BrokenItem(prefix, "etymology_pl", value, reason)
+    for prefix, value, reason in (
+        ("de", "łac", _LANGUAGE_NAME_ONLY),
+        (
+            "owo",
+            "łac ovum ōv|um, ~ī → jajo; dublet pol jajo",
+            _TEMPLATE_RESIDUE,
+        ),
+        ("geronto", "gr γέρων > D γέροντος → starzec", _TRUNCATED_ETYMOLOGY),
     )
 )
 
@@ -83,6 +102,6 @@ _EXAMPLES = (
 
 BROKEN_ITEMS = ItemDeferralSpec(
     key_column="prefix",
-    items=(*_MEANINGS, *_ETYMOLOGIES, *_EXAMPLES),
+    items=(*_MEANINGS, *_ETYMOLOGIES, *_BROKEN_ETYMOLOGIES, *_EXAMPLES),
     separators={"meaning_pl": "; ", "examples": ","},
 )

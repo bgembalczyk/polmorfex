@@ -1,5 +1,7 @@
 """Constants of the plWordNet reader."""
 
+import re
+
 from polmorfex.pipeline.plwordnet_relations import PLWN_DC
 
 PLWN_DC_TYPE = f"{PLWN_DC}type"
@@ -8,7 +10,13 @@ PLWN_DC_TYPE = f"{PLWN_DC}type"
 PLWN_POS = {"n": "N", "v": "V", "a": "J", "r": "R"}
 
 
-PLWN_SKIP = frozenset({"CZASOWNIK", "GERUNDIUM"})
+# A headword which names a class of synsets, not a word. ``_`` also
+# separates words.
+PLWN_SKIP = re.compile(
+    r"^(?:GERUNDIUM|CZASOWNIK|ZACZĄĆ)(?![^\W_])"
+    r"|(?<![^\W_])(?:WYPADEK|DZIAŁANIE|DZIAŁANIA|PROCES|AKT|ZDARZENIE"
+    r"|CZYNNOŚĆ|STAN)(?![^\W_])"
+)
 
 
 # The attributes of the elements of plWordNet, as the names of the

@@ -11,6 +11,7 @@ import re
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.etymology_cleanup import ETYMON_TEMPLATES
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 
@@ -31,6 +32,41 @@ FORM_WITHOUT_LEMMA_REASON = "form_without_lemma"
 INCONSISTENT_HEAD_TAGS_REASON = "inconsistent_head_tags"
 INCOMPLETE_ETYMOLOGY_REASON = "incomplete_etymology"
 INCONSISTENT_DEGREE_REASON = "inconsistent_degree"
+CENSORED_SPELLING_REASON = "censored_spelling"
+EMPTY_GLOSS_REASON = "empty_gloss"
+CONTRADICTORY_GENDER_REASON = "contradictory_gender"
+ETYMOLOGY_TREE_LINK_REASON = "etymology_tree_link"
+COMPARISON_LINK_REASON = "comparison_link"
+GLOSSARY_LINK_REASON = "glossary_link"
+ETYMOLOGY_TEXT_COLUMN = "etymology_text"
+_TREE_HEADING = "Etymology tree"
+# A tree ends with ``Polish <word>``, then comes one description line.
+_TREE_LINES = 3
+# A comparison runs from a marker to the first end of it. A closing
+# bracket does not end it, as the next language may follow.
+_COMPARISON_RE = re.compile(
+    r"\b(?:Compare|compare|Cf\.|cf\.|See also|see also|Cognates?"
+    r"|Doublet of|doublet of)(?!\w)"
+)
+_COMPARISON_END_RE = re.compile(
+    r"\.(?=\s|$)|;|ultimately|By surface analysis|borrowed|derived"
+    r"|inherited|, from"
+)
+HEAD_NAME_KEY = "derived_head_name"
+HEAD_NAME_COLUMN = "head_templates.name"
+HEAD_NAME_EXCEPTIONS_TABLE = "records_head_name_exceptions"
+HEAD_NAME_EXCEPTIONS_COLUMNS = ("record_row", HEAD_NAME_COLUMN)
+# ``head`` goes with ``args.1`` = ``pl``, the others follow ``pos``.
+_HEAD_ARG1, _HEAD_NAME = "pl", "head"
+_POS_HEAD_NAMES = {
+    "adv": "pl-adv",
+    "name": "pl-proper noun",
+    "noun": "pl-noun",
+    "verb": "pl-verb",
+}
+# ``(tags, args.1, source tags)`` of a form which repeats another
+# value: no ``args.1`` means any, no source tags means the word. The
+# tags are sorted and no source is itself derived.
 # ``senses.tags`` which a ``head_templates.args.1`` value implies.
 HEAD_ARG1_TAGS: dict[str, frozenset[str]] = {
     "f": frozenset({"feminine"}),
@@ -183,6 +219,12 @@ def _checks(
         yield INCOMPLETE_ETYMOLOGY_REASON, columns
     if _inconsistent_degree(_value(row, "word") or "", lemma, tags):
         yield INCONSISTENT_DEGREE_REASON, ("word", "senses.tags")
+    if "*" in (_value(row, "word") or ""):
+        yield CENSORED_SPELLING_REASON, ("word",)
+    if "no-gloss" in tags:
+        yield EMPTY_GLOSS_REASON, ("senses.tags",)
+    if {"animate", "inanimate"} <= tags:
+        yield CONTRADICTORY_GENDER_REASON, ("senses.tags",)
 
 
 def kaikki_en_deferral_hit(
@@ -190,6 +232,88 @@ def kaikki_en_deferral_hit(
 ) -> tuple[str, tuple[str, ...]]:
     """Return ``(reason, columns)`` if the record must be deferred."""
     return next(_checks(row, nodes), ("", ()))
+
+
+def _description(word: str, text: str) -> str:
+    """Return ``text`` without its etymology tree."""
+    if not text.startswith(_TREE_HEADING):
+        return text
+    lines = text.split("\n")
+    if (
+        len(lines) < _TREE_LINES
+        or lines[0] != _TREE_HEADING
+        or lines[-2] != f"Polish {word}"
+    ):
+        msg = f"Unexpected etymology tree of {word!r}"
+        raise ValueError(msg)
+    return lines[-1]
+
+
+def _only_compared(display: str, text: str) -> bool:
+    """Return whether ``text`` names ``display`` only to compare."""
+    spans: list[tuple[int, int]] = []
+    for marker in _COMPARISON_RE.finditer(text):
+        end = _COMPARISON_END_RE.search(text, marker.end())
+        spans.append((marker.start(), end.start() if end else len(text)))
+    return all(
+        any(
+            start <= found.start() and found.start() + len(display) <= end
+            for start, end in spans
+        )
+        for found in re.finditer(f"(?={re.escape(display)})", text)
+    )
+
+
+def link_reasons(
+    row: Mapping[str, str],
+    displays: Sequence[str],
+    glossary: frozenset[tuple[str, str]],
+) -> list[str]:
+    """Return why each link is not an origin of the word, or ``""``.
+
+    ``glossary`` holds the ``(word, display)`` pairs of links to
+    linguistic terms.
+    """
+    if not displays:
+        return []
+    word = str(_value(row, "word"))
+    text = str(_value(row, ETYMOLOGY_TEXT_COLUMN) or "")
+    description = _description(word, text)
+    reasons: list[str] = []
+    for display in displays:
+        if display not in description:
+            if description == text:
+                msg = f"Link {display!r} of {word!r} is not in its etymology"
+                raise ValueError(msg)
+            reasons.append(ETYMOLOGY_TREE_LINK_REASON)
+        elif _only_compared(display, description):
+            reasons.append(COMPARISON_LINK_REASON)
+        elif (word, display) in glossary:
+            reasons.append(GLOSSARY_LINK_REASON)
+        else:
+            reasons.append("")
+    return reasons
+
+
+def head_name_summary() -> dict[str, Any]:
+    """Return the rule restoring ``head_templates.name``."""
+    return {
+        "column": HEAD_NAME_COLUMN,
+        "arg_column": "head_templates.args.1",
+        "pos_column": "pos",
+        "arg_1": _HEAD_ARG1,
+        "arg_1_name": _HEAD_NAME,
+        "pos_names": dict(_POS_HEAD_NAMES),
+    }
+
+
+def predict_head_name(row: Mapping[str, str], rule: Mapping[str, Any]) -> str:
+    """Return the template name cell implied by ``args.1`` and pos."""
+    if _value(row, rule["arg_column"]) == rule["arg_1"]:
+        name = rule["arg_1_name"]
+    else:
+        name = rule["pos_names"].get(_value(row, rule["pos_column"]), "")
+    return json_text(name) if name else ""
 
 
 def _paradigm_pos(tags: Sequence[str]) -> str:
@@ -345,7 +469,8 @@ def _rows_by_position(
         table_path, str(summary["path"]), str(meta["path"])
     )
     columns = list(meta["columns"])
-    for batch in read_tsv_batches_arrow(path, columns):
+    constants = meta.get(DROPPED_COLUMNS_KEY)
+    for batch in read_tsv_batches_arrow(path, columns, constants):
         for key, *cells in zip(
             *(str_column(batch, column) for column in columns), strict=True
         ):
@@ -372,6 +497,8 @@ class KaikkiEnFormRestorer:
         self._etymology = summary.get(ETYMOLOGY_TEMPLATES_KEY)
         self._alternatives: dict[int, list[tuple[Any, Any]]] = {}
         self._inflection_exceptions: dict[int, str] = {}
+        self._head_name = summary.get(HEAD_NAME_KEY)
+        self._head_names: dict[int, str] = {}
         self._templates: dict[int, dict[int, list[str]]] = {}
         meta = summary.get(ALTERNATIVES_KEY)
         self._forms = self._paradigm is not None or meta is not None
@@ -385,6 +512,9 @@ class KaikkiEnFormRestorer:
         if exc := (self._inflection or {}).get("exceptions_file"):
             for row, (cell,) in _rows_by_position(table_path, summary, exc):
                 self._inflection_exceptions[row] = cell
+        if exc := (self._head_name or {}).get("exceptions_file"):
+            for row, (cell,) in _rows_by_position(table_path, summary, exc):
+                self._head_names[row] = cell
         if (moved := self._etymology) and moved.get("path"):
             for row, (index, *cells) in _rows_by_position(
                 table_path, summary, moved
@@ -398,7 +528,14 @@ class KaikkiEnFormRestorer:
     @property
     def decodes(self) -> bool:
         """Return whether ``restore_decoded`` has anything to do."""
-        return self._head_tags is not None or self._inflection is not None
+        return any(
+            rule is not None
+            for rule in (
+                self._head_tags,
+                self._inflection,
+                self._head_name,
+            )
+        )
 
     def restore_into(self, position: int, cells: dict[str, str]) -> None:
         """Rebuild the columns held by other tables, before decoding."""
@@ -409,6 +546,10 @@ class KaikkiEnFormRestorer:
 
     def restore_decoded(self, position: int, cells: dict[str, str]) -> None:
         """Rebuild what follows from the dictionary-decoded cells."""
+        if rule := self._head_name:
+            cells[rule["column"]] = self._head_names.get(
+                position, predict_head_name(cells, rule)
+            )
         if self._head_tags is not None:
             arg1 = _value(cells, "head_templates.args.1") or ""
             tags = json.loads(cells["senses.tags"])
@@ -453,10 +594,10 @@ class KaikkiEnFormRestorer:
         """Rebuild ``etymology_templates.*`` of the 1-based row."""
         rows = self._templates.get(position, {})
         etymon = self._nodes.etymon_name(position)
-        total = len(rows) + (1 if etymon and 0 not in rows else 0)
         names: list[Any] = []
         args: list[list[str | None]] = [[], [], []]
-        for index in range(total):
+        # Deferred templates leave gaps in the indices.
+        for index in sorted({*rows, *([0] if etymon else [])}):
             if index in rows:
                 name, *values = rows[index]
                 names.append(json.loads(name))

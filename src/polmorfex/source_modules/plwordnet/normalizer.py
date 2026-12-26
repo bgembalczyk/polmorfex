@@ -180,7 +180,11 @@ def plwn(rows: Iterable[Row]) -> Iterator[Normalized]:
         first = group_rows[0]
         written = first.text("written_form").strip()
         word = single_word(written)
-        if not written or word in PLWN_SKIP:
+        if not written:
+            continue
+        if PLWN_SKIP.search(written):
+            # Its synset stays, so the hierarchy does not break.
+            register_synsets(group_rows, synsets)
             continue
         origin = Row(
             {

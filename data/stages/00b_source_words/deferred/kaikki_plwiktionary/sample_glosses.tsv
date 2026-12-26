@@ -1,103 +1,24 @@
 record_row	gloss	sense_index	defer_reason	defer_columns	sources
-94	"przestępcza uderzenie w czoło^([potrzebne źródło])"	"2.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-2420	"gw. (Kaliskie, Szołajdy, Kujawy, Kieleckie, Opoczno, Zebrzydowice i Poznań)^([potrzebne źródło]) ale, przecież"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-2556	"gw. (Lwów) lok^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-3471	"gw. (Poznań) z, ze^([potrzebne źródło])"	"2.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-4790	"starożytna bliskowschodnia budowla sakralna,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-5734	"umniejszenie znaczenia jakiejś rzeczy, pojęcia, wydarzenia lub osoby^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-5886	"język urzędowy Fidżi,"	"2.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-6006	"język urzędowy Nauru,"	"2.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-6116	"język urzędowy Wysp Marshalla,"	"2.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-8113	"indywidualna broń długa zasilana amunicją pistoletową, z mechanizmem spustowym umożliwiającym strzelanie seriami,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-8114	"długa czarnoprochowa, odprzodowa, gładkolufowa broń palna wyposażona w lufę kalibru od 18 do 20 milimetrów,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-8514	"bezbarwny gaz, silnie dymiący na powietrzu,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-8515	"autobus czerpiący energię z koła zamachowego,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-8516	"lek o działaniu przeciwgrzybiczym,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-8759	"proces stosowany w produkcji wodoru,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-8762	"urządzenie do pomiaru przepływu,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-8876	"rodzaj zaworu stosowany w celach ochronnych,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-9422	"ogród botaniczny^([potrzebne źródło])"	"2.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-12420	"osoba sprzedająca nielegalnie bilety na widowiska, koncerty^([potrzebne źródło])"	"3.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-12478	"miasto w środkowej Szwecji,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-12494	"słodkowodna ryba z rodziny karpiowatych pochodząca ze wschodniej Azji; ,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-13364	"stolica Madery,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-13449	"stolica Jersey,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-13450	"stolica Irlandii Północnej,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-13451	"stolica Svalbardu,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-13653	"stolica Szkocji,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-13654	"stolica Wysp Alandzkich,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-16252	"waluta Malawi i Zambii; ,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-16281	"waluta Maroka i Zjednoczonych Emiratów Arabskich; ,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-18472	"zjawisko polegające na niekontrolowanym zginaniu ściskanego elementu,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-18473	"kształtownik o kształcie dwóch liter T połączonych podstawami,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-20723	"Brunei, rozszerzona nazwa państwa,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-21415	"prawdziwek, borowik szlachetny^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-23705	"gw. (Nowy Sącz) Stary Sącz^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-24417	"męski narząd kopulacyjny:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-25532	"rodzaj kryminału – książka, film lub gra fabularna, w której główny nacisk kładzie się na zagadkę dotyczącą tego, kto popełnił przestępstwo, najczęściej morderstwo^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-26035	"sport i forma rekreacji polegająca na lataniu przy użyciu paralotni:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-26273	"choroba zapalna dotycząca komórek mięśnia sercowego, tkanki śródmiąższowej i naczyń serca,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-26883	"specjalność naukowa zajmującą się badaniem wojen, konfliktów zbrojnych i rytmów wojowniczości w ujęciu interdyscyplinarnym,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-27835	"odcinek przewodu pokarmowego łączący gardło z żołądkiem,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-28690	"koreańska potrawa robiona z ryżu owiniętego wodorostami:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-28987	"miasto w Hercegowinie, stolica regionu:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-29542	"mlekowy, mleczny^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-30437	"okazywać komuś lekceważenie, kpić z kogoś:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-30898	"Cepphus columba, gatunek ptaka z rodziny alk, rodzaju nurników, występujący na północy Oceanu Spokojnego,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-30939	"Synthliboramphus antiquus, gatunek ptaka z rodziny alk gnieżdżący się u północnych wybrzeżach Pacyfiku, Azji i Ameryki Północnej:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-34232	"archipelag wysp na północy Oceanu Spokojnego,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-34411	"archipelag wysp na Oceanie Arktycznym między Morzem Barentsa a Morzem Karskim:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-34646	"uczony o wszechstronnej, encyklopedycznej wiedzy^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-34660	"bakteriofag z rodziny Myoviridae, wirus infekujący bakterie z gatunku Escherichia coli,"	"2.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-35024	"nauka o budowie skorupy ziemskiej oraz o procesach wpływających na nią,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-35947	"ręczne narzędzie do strugania i korowania drewna,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-36047	"gigantyczne drzewo Odyna z mitologii nordyckiej:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-37717	"wykonywanie zawodu bibliotekarza^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-42587	"nimfa wód lądowych, wodospadów, potoków, strumieni, źródeł rzek, jezior,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-43508	"Huang He, rzeka w północnych Chinach,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-43509	"Rzeka Żółta, rzeka w północnych Chinach,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-45277	"przeniesienie uprawnień władzy centralnej na lokalne organy władzy,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-46999	"nieumyte włosy^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-47159	"ciężka choroba bakteryjna z obecnością bakterii i ich toksyn we krwi,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-48767	"w grafice komputerowej: program komputerowy, zawierający zbiór instrukcji dla karty graficznej renderujący grafikę,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-50468	"zabijanie zdrowych zwierząt hodowlanych, zwykle dla mięsa,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-50684	"napomnieć kogoś podniesionym głosem, skrzyczeć kogoś^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-55892	"tradycyjna ozdoba bożonarodzeniowa w postaci snopu zboża,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-58065	"kołczan na strzały,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-64351	"marihuana^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-67177	"imię męskie,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-68858	"ilość soli (w procentach) w danym zbiorniku wodnym,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-70483	"odnoszący się do papieża Gelazego I; ,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-70620	"leworęczny, lewą ręką bardziej sprawny,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-71103	"miasto w północno-wschodniej Hiszpanii:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-71716	"pozioma belka wiążąca górne końce ustawionych szeregowo pali fundamentowych:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-73149	"osoba wynajdująca słabe punkty w systemach komputerowych, aby poinformować o nich właściciela^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-74981	"taki, który jest kiepski, absurdalny, idiotyczny, albo bezsensowny^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-74997	"reg. (Podkarpacie) osoba niezgrabnie poruszająca się, bez koordynacji, często na skutek spożycia alkoholu^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-75636	"gatunek roślin obcy florze naturalnej określonego terenu,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-79757	"określenie osoby cierpiącej na genodermatozę (skóra pergaminowa) i odznaczającej się badzo wysoką wrażliwością na promieniowanie ultrafioletowe światła słonecznego, które nieodwracalnie niszczy komórki skóry^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-80102	"miasto na Ukrainie:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-80106	"miasto na Ukrainie:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-80124	"miasto na Ukrainie:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-80759	"głośnik połączony z radiowęzłem przewodowo służący do transmitowania audycji radiowych^([potrzebne źródło])"	"2.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-80980	"^([potrzebne źródło]) …tworzący przymiotniki"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-81657	"ryba z rodziny Regalecidae, np. wstęgor królewski, która według legend, znaleziona na brzegu morza ma zwiastować katastrofę^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-81927	"zjawisko paranormalne lub przedmiot związany z parapsychologią^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-82246	"odnoszący się do Nicei, związany z jej kulturą i tradycjami^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-82641	"wieś oraz gmina położona w południowej Polsce; ,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-82648	"wieś oraz gmina położona w południowej Polsce; ,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-82847	"kobieta o prawicowych poglądach^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-83072	"być trochę zjadanym^([potrzebne źródło])"	"4.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-83337	"racuch z ciasta drożdżowego:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-83362	"miasto w południowo-wschodniej Słowacji, na styku Węgier, Słowacji i Ukrainy:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-85421	"aminokwas białkowy o charakterze zasadowym, względnie egzogenny, prekursor histaminy:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-85539	"urządzenie akceptujące puste opakowanie szklane, plastikowe bądź metalowe w zamian za kwotę pieniężną w postaci bonu lub paragonu,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-86125	"wada wzroku wynikająca z niedopasowania zdolności skupiającej oka do jego budowy anatomicznej:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-86269	"chemiczny zabieg stosowany w celu wysuszenia roślin uprawnych przed zbiorem:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-86272	"bakteria powodujaca zakażenie w przewodzie pokarmowym człowieka:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-86391	"białko zwiększające odporność organizmu, występujące w płynach i wydzielinach ustrojowych:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-86983	"mimowolne zaciskanie zębów,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-87937	"kobieta o lewicowych poglądach^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-87955	"organiczny związek chemiczny z grupy amin aromatycznych, metabolit nikotyny,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-88023	"przymusowa potrzeba liczenia lub wykonywania działań arytmetycznych:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
-88745	"wojna domowa w USA w latach 1861–1865,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+574	"gw. (Lwów) lok^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+1973	"umniejszenie znaczenia jakiejś rzeczy, pojęcia, wydarzenia lub osoby^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+3037	"indywidualna broń długa zasilana amunicją pistoletową, z mechanizmem spustowym umożliwiającym strzelanie seriami,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+5887	"kształtownik o kształcie dwóch liter T połączonych podstawami,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+7955	"gw. (Nowy Sącz) Stary Sącz^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+10134	"okazywać komuś lekceważenie, kpić z kogoś:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+11117	"uczony o wszechstronnej, encyklopedycznej wiedzy^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+11528	"ręczne narzędzie do strugania i korowania drewna,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+11995	"wykonywanie zawodu bibliotekarza^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+13676	"przeniesienie uprawnień władzy centralnej na lokalne organy władzy,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+15705	"zabijanie zdrowych zwierząt hodowlanych, zwykle dla mięsa,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+17704	"kołczan na strzały,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+22045	"imię męskie,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+24141	"osoba wynajdująca słabe punkty w systemach komputerowych, aby poinformować o nich właściciela^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+24764	"reg. (Podkarpacie) osoba niezgrabnie poruszająca się, bez koordynacji, często na skutek spożycia alkoholu^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+27395	"zjawisko paranormalne lub przedmiot związany z parapsychologią^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+27564	"odnoszący się do Nicei, związany z jej kulturą i tradycjami^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+27857	"kobieta o prawicowych poglądach^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+29086	"urządzenie akceptujące puste opakowanie szklane, plastikowe bądź metalowe w zamian za kwotę pieniężną w postaci bonu lub paragonu,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+29375	"chemiczny zabieg stosowany w celu wysuszenia roślin uprawnych przed zbiorem:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+29377	"bakteria powodujaca zakażenie w przewodzie pokarmowym człowieka:"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+30025	"kobieta o lewicowych poglądach^([potrzebne źródło])"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary
+30410	"wojna domowa w USA w latach 1861–1865,"	"1.1"	malformed_gloss	senses.glosses	kaikki_plwiktionary

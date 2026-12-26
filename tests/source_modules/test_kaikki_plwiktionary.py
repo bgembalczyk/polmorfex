@@ -4,6 +4,8 @@ import gzip
 import json
 from typing import TYPE_CHECKING
 
+import pytest
+
 from polmorfex.readers import Entry
 from tests.test_helpers import staged
 
@@ -11,6 +13,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_kaikki_skips_what_is_not_a_word(tmp_path: Path) -> None:
     """Table rows, multiword forms, affixes and foreign links drop."""
     entries = [

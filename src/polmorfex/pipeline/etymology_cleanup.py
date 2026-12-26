@@ -28,8 +28,10 @@ from polmorfex.core.io import (
     str_column,
 )
 from polmorfex.core.source_registry import (
+    SourceRegistry,
     SourceSet,
 )
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 
 if TYPE_CHECKING:
@@ -50,6 +52,10 @@ ETYMOLOGY_NODE_MODIFIER_COLUMNS: tuple[str, ...] = (
 )
 ETYMOLOGY_CLEANUP_SOURCES: SourceSet = SourceSet(
     "ETYMOLOGY_CLEANUP_SOURCES", set()
+)
+# ``(word, display)`` of the links to linguistic terms of a source.
+GLOSSARY_LINKS: SourceRegistry[frozenset[tuple[str, str]]] = SourceRegistry(
+    "GLOSSARY_LINKS", {}
 )
 ETYMON_TEMPLATES = frozenset({"ety", "etymon"})
 ETYMOLOGY_ARG_COLUMNS: tuple[str, ...] = (
@@ -735,8 +741,9 @@ class EtymologyNodeMerger:
             *ETYMOLOGY_NODE_JSON_COLUMNS,
             *ETYMOLOGY_NODE_MODIFIER_COLUMNS,
         )
-        header = read_tsv_header(node_path)
-        for batch in read_tsv_batches_arrow(node_path, header):
+        dropped = meta.get(DROPPED_COLUMNS_KEY, {})
+        header = [*read_tsv_header(node_path), *dropped]
+        for batch in read_tsv_batches_arrow(node_path, header, dropped):
             for raw in cast("list[dict[str, str]]", batch.to_pylist()):
                 row = {
                     key: json.loads(value)
@@ -904,7 +911,8 @@ class EtymologyLinkMerger:
             path, str(summary["path"]), str(meta["path"])
         )
         columns = list(ETYMOLOGY_LINK_COLUMNS)
-        for batch in read_tsv_batches_arrow(links_path, columns):
+        dropped = meta.get(DROPPED_COLUMNS_KEY)
+        for batch in read_tsv_batches_arrow(links_path, columns, dropped):
             row_nums = cast(
                 "list[str]", batch.column("record_row").to_pylist()
             )

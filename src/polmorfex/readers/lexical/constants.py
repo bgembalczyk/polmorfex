@@ -8,6 +8,19 @@ from polmorfex.core.constants import (
 # Affixes are kept as AffixInfo entries; signs are skipped.
 KAIKKI_AFFIX_POS = frozenset({"prefix", "suffix", "interfix"})
 KAIKKI_SKIPPED = frozenset({"punct", "symbol", "character"})
+# A sense with a size tag and no case tag is a word of its own.
+KAIKKI_SIZE_TAGS = frozenset({"diminutive", "augmentative"})
+KAIKKI_CASE_TAGS = frozenset(
+    {
+        "nominative",
+        "genitive",
+        "dative",
+        "accusative",
+        "instrumental",
+        "locative",
+        "vocative",
+    }
+)
 KAIKKI_POS = {
     "noun": "N",
     "name": "N",
@@ -117,6 +130,7 @@ __all__ = [
     "KAIKKI_AFFIX_POS",
     "KAIKKI_ASPECT_TAGS",
     "KAIKKI_BORROWED",
+    "KAIKKI_CASE_TAGS",
     "KAIKKI_DERIVATION_TAGS",
     "KAIKKI_HISTORICAL_TAGS",
     "KAIKKI_INFLECTION",
@@ -128,6 +142,7 @@ __all__ = [
     "KAIKKI_POS",
     "KAIKKI_QUALIFIERS",
     "KAIKKI_REGIONAL_TAGS",
+    "KAIKKI_SIZE_TAGS",
     "KAIKKI_SKIPPED",
     "KAIKKI_SYMMETRIC",
     "KAIKKI_TABLE_META",

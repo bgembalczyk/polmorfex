@@ -32,6 +32,10 @@ from polmorfex.pipeline.form_headers import (
 from polmorfex.pipeline.inflected_cleanup import (
     derived_head_rules_for,
 )
+from polmorfex.pipeline.kaikki_deferral import (
+    KAIKKI_LISTED_SOURCES,
+    KaikkiListed,
+)
 from polmorfex.pipeline.obserwatorium_uw_cleanup import (
     UW_SOURCE,
     uw_index,
@@ -55,7 +59,6 @@ from polmorfex.pipeline.related_cleanup import (
     RELATED_CLEANUP_SOURCES,
     RELATED_SOURCE_COLUMNS,
 )
-from polmorfex.pipeline.row_compaction import RowCompactor
 from polmorfex.pipeline.sense_id import (
     expand_column_names,
     split_id_columns_for,
@@ -202,11 +205,13 @@ def _attach_plwn_links(
     for file_tables in tables.values():
         for table in file_tables.values():
             for key in table.keys() & entries.keys():
-                table[key] |= entries[key] | {
+                links, deferred = entries[key]
+                table[key] |= links | {
                     f"{name}_file": {"path": other["path"]}
                     for name, other in file_tables.items()
                     if other is not table
                 }
+                table.update(deferred)
 
 
 def _iter_ccpl_rows(
@@ -245,11 +250,11 @@ def _write_table_rows(
     if writers.row_folder is not None:
         for kept in writers.row_folder.fold(rows):
             writers.write_kept(stack, table, path, kept)
+        if duplicates := writers.row_folder.duplicates:
+            writers.list_cleanup.dropped_dup_rows[table] = duplicates
         return
     for key, row in rows:
         writers.write(stack, table, path, row, key)
-    if writers.layout.row_compactor is not None:
-        writers.layout.row_compactor.finish()
 
 
 def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
@@ -267,8 +272,31 @@ def _row_folder(
     if spec is None:
         return None
     return RowFolder(
-        spec, columns, raw.scattered_rows(table, files, spec.key_column)
+        spec,
+        columns,
+        raw.scattered_rows(table, files, spec.key_column),
+        deduplicate=raw.source in DEDUPLICATE_ROWS,
     )
+
+
+def _input_columns(
+    reshaped: Reshape | None, first: dict[str, Any]
+) -> tuple[list[str], list[str]]:
+    """Return the columns of the input rows and the JSON ones."""
+    if reshaped is None:
+        return list(first["columns"]), list(first["json_columns"])
+    return reshaped.export_columns(first), reshaped.json_columns(first)
+
+
+def _count_listed(
+    listed: KaikkiListed,
+    checks: RowChecks,
+    rows: Iterator[tuple[str, Row]],
+) -> None:
+    """Count the repeats of a Kaikki table before writing it."""
+    if listed.source in KAIKKI_LISTED_SOURCES:
+        counted = listed.count((row for _, row in rows), checks)
+        checks.layout.listed = counted
 
 
 def export_table(
@@ -284,16 +312,7 @@ def export_table(
     source = raw.source
     first = raw.files[files[0]][table]
     reshaped = reshape_of(source)
-    if reshaped is None:
-        columns, json_list = (
-            list(first["columns"]),
-            list(first["json_columns"]),
-        )
-    else:
-        columns, json_list = (
-            reshaped.export_columns(first),
-            reshaped.json_columns(first),
-        )
+    columns, json_list = _input_columns(reshaped, first)
     unwrapped = singleton_columns_for(source, columns)
     unwrapped_depths = singleton_depths_for(source, unwrapped)
     unwrapped_objs, unwrapped_labelled = (
@@ -381,7 +400,6 @@ def export_table(
         forms_sense_index_rule=forms_sense_index_rule_for(
             source, active_columns
         ),
-        row_compactor=RowCompactor.of(source, active_columns),
         uw_index=(
             uw_index(record.cells for record in raw.records_in(table, files))
             if source == UW_SOURCE
@@ -390,6 +408,35 @@ def export_table(
     )
     table_files = TableFiles(
         root=root, source=source, public=public, layout=layout
+    )
+    checks = RowChecks(
+        files=table_files,
+        layout=layout,
+        self_form_of=self_form_of,
+        required=required,
+        shape_constants=shape_constants,
+        template_filters=template_filters,
+        derived_prefixes=derived_prefixes,
+        derived_templates=derived_templates,
+        mapped=mapped,
+        mapped_values={},
+        unwrapped=unwrapped,
+        unwrapped_depths=unwrapped_depths,
+        unwrapped_objs=unwrapped_objs,
+        unwrapped_labelled=unwrapped_labelled,
+        filtered_values={k: frozenset(v) for k, v in filtered_values.items()},
+        filtered_patterns={
+            k: tuple(re.compile(p) for p in pats)
+            for k, pats in filtered_patterns.items()
+        },
+        form_deferral=form_deferral,
+        form_header_rule=form_header_rule,
+        text_cleanup=TEXT_CLEANUP_SPECS.get(source),
+    )
+    _count_listed(
+        KaikkiListed(source, split_ids, dedup_groups, compact_index),
+        checks,
+        table_rows(raw, table, files, reshaped),
     )
     shared = SharedCells(
         files=table_files,
@@ -400,32 +447,7 @@ def export_table(
     )
     writers = TableWriters(
         files=table_files,
-        checks=RowChecks(
-            files=table_files,
-            layout=layout,
-            self_form_of=self_form_of,
-            required=required,
-            shape_constants=shape_constants,
-            template_filters=template_filters,
-            derived_prefixes=derived_prefixes,
-            derived_templates=derived_templates,
-            mapped=mapped,
-            mapped_values={},
-            unwrapped=unwrapped,
-            unwrapped_depths=unwrapped_depths,
-            unwrapped_objs=unwrapped_objs,
-            unwrapped_labelled=unwrapped_labelled,
-            filtered_values={
-                k: frozenset(v) for k, v in filtered_values.items()
-            },
-            filtered_patterns={
-                k: tuple(re.compile(p) for p in pats)
-                for k, pats in filtered_patterns.items()
-            },
-            form_deferral=form_deferral,
-            form_header_rule=form_header_rule,
-            text_cleanup=TEXT_CLEANUP_SPECS.get(source),
-        ),
+        checks=checks,
         columns=columns,
         layout=layout,
         json_columns=json_list,
@@ -465,7 +487,11 @@ def export_table(
         ),
         uniform_lists=uniform_lists,
         plwn_writer=plwn_writer,
-        deduplicate_rows=source in DEDUPLICATE_ROWS,
+        # A row folder drops the duplicates itself, before folding.
+        deduplicate_rows=(
+            source in DEDUPLICATE_ROWS
+            and derived_rows_for(source, columns) is None
+        ),
         row_folder=_row_folder(raw, table, files, columns),
         shared=shared,
         companions=Companions(files=table_files, layout=layout, shared=shared),
@@ -478,11 +504,10 @@ def export_table(
         related_writers={},
         related_rows_count={},
         related_phrases_writers={},
-        related_repeats_writers={},
-        related_lists={},
         related_poorer={},
         related_tags_writers={},
         related_tags_ids={},
+        related_collocations={},
         related_notes={},
         derived_exceptions={},
     )

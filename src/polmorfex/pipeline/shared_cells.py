@@ -1,9 +1,9 @@
 """Store cells that many rows of a table share once, in another table.
 
 The cells of the shared columns are taken together: each combination
-is a row of the shared table, and the rows of the main table have its
-number instead. The columns are those of the written table, after a
-column was split or its values replaced.
+is a row of the shared table, and the rows of the main table have the
+number of that row instead, counted from 1. The columns are those of
+the written table, after a column was split or its values replaced.
 """
 
 from dataclasses import dataclass
@@ -16,6 +16,7 @@ from polmorfex.core.io import (
     str_column,
 )
 from polmorfex.core.source_registry import SourceRegistry
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 
 if TYPE_CHECKING:
@@ -27,10 +28,12 @@ SHARED_CELLS_KEY = "shared_cells"
 
 @dataclass(frozen=True, slots=True)
 class SharedCells:
-    """The ``columns`` kept in ``table_name`` under ``key_column``.
+    """The ``columns`` kept in ``table_name``.
 
-    ``word_column`` is the column whose word puts a row of the shared
-    table in the public sample.
+    ``key_column`` is the column of the main table with the row number
+    in the shared table, which does not store it. ``word_column`` is
+    the column whose word puts a row of the shared table in the public
+    sample.
     """
 
     table_name: str
@@ -83,7 +86,9 @@ class SharedCellsReader:
         """Load the shared table, if the table has one."""
         self._path = table_path
         self._stored = read_tsv_header(table_path)
-        self.header = unfold_names(self._stored, summary)
+        dropped = summary.get(DROPPED_COLUMNS_KEY, {})
+        self._dropped = tuple(dropped.values())
+        self.header = [*unfold_names(self._stored, summary), *dropped]
         self._key = ""
         self._lookup: list[dict[str, str]] = []
         meta = summary.get(SHARED_CELLS_KEY)
@@ -95,8 +100,11 @@ class SharedCellsReader:
             table_path, str(summary["path"]), str(meta["path"])
         )
         self._lookup = [{} for _ in names]
-        for batch in read_tsv_batches_arrow(path, [self._key, *names]):
-            keys = str_column(batch, self._key)
+        rows = 0
+        for batch in read_tsv_batches_arrow(path, names):
+            numbers = range(rows + 1, rows + batch.num_rows + 1)
+            keys = [str(number) for number in numbers]
+            rows += batch.num_rows
             for name, lookup in zip(names, self._lookup, strict=True):
                 lookup.update(zip(keys, str_column(batch, name), strict=True))
 
@@ -113,4 +121,5 @@ class SharedCellsReader:
                     )
                 else:
                     columns.append(cells)
-            yield from zip(*columns, strict=True)
+            for stored in zip(*columns, strict=True):
+                yield (*stored, *self._dropped)

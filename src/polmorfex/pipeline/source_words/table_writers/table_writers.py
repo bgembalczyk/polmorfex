@@ -8,7 +8,11 @@ from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
 )
-from polmorfex.pipeline.constants import TOKEN_ROWS_SUMMARY_KEY, TSV_SUFFIX
+from polmorfex.pipeline.constants import (
+    SENTENCE_START_COLUMN,
+    TOKEN_ROWS_SUMMARY_KEY,
+    TSV_SUFFIX,
+)
 from polmorfex.pipeline.derived_rows import (
     DERIVED_ROWS_KEY,
     EXCEPTIONS_COLUMNS,
@@ -45,6 +49,12 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
+from polmorfex.pipeline.nkjp_cleanup import (
+    NKJP_LEMMAS_KEY,
+    NKJP_SOURCE,
+    clean_token_cells,
+    lemmas_metadata,
+)
 from polmorfex.pipeline.obserwatorium_uw_cleanup import (
     UW_JSON_COLUMNS,
     UW_KEY,
@@ -61,13 +71,11 @@ from polmorfex.pipeline.plwordnet_cleanup import (
     PlWordNetSynsetWriter,
 )
 from polmorfex.pipeline.related_cleanup import (
-    MAX_REPEAT_DISTANCE,
     RELATED_COLUMNS,
     RELATED_EQUAL_SENSE_MARKER,
     RELATED_JSON_COLUMNS,
     RELATED_KEY,
     RELATED_PHRASES_COLUMNS,
-    RELATED_REPEATS_COLUMNS,
     RELATED_SOURCE_COLUMNS,
     RELATED_TAGS_SCHEMA_COLUMNS,
     RELATED_TAGS_SCHEMA_JSON_COLUMNS,
@@ -112,10 +120,6 @@ from polmorfex.pipeline.singleton_lists import (
     filter_unwrapped_objects,
 )
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
-from polmorfex.pipeline.source_words.table_writers import related_collocations
-from polmorfex.pipeline.source_words.table_writers.compacted_rows import (
-    CompactedRows,
-)
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
 )
@@ -265,31 +269,25 @@ class TableWriters:
     related_writers: dict[str, TableTsvWriter]
     related_rows_count: dict[str, int]
     related_phrases_writers: dict[str, TableTsvWriter]
-    related_repeats_writers: dict[str, TableTsvWriter]
-    related_lists: dict[str, tuple[str, dict[str, int]]]
     related_poorer: dict[str, int]
     related_tags_writers: dict[str, TableTsvWriter]
     related_tags_ids: dict[str, dict[str, str]]
+    related_collocations: dict[str, int]
     related_notes: dict[str, RelatedNotes]
     derived_exceptions: dict[str, TableTsvWriter]
     uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
         default_factory=dict
     )
     ccpl_context: CcplTokenContext | None = None
-    compacted: CompactedRows = field(init=False)
     deferred_rows: DeferredRows = field(init=False)
     dictionaries: Dictionaries = field(init=False)
     derived_heads: DerivedHeads = field(init=False)
     paradigms: Paradigms = field(init=False)
     etymology_sidecars: EtymologySidecars = field(init=False)
-    related_collocations: related_collocations.RelatedCollocations = field(
-        init=False
-    )
     pl_cleanup: PlCleanup = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
-        self.compacted = CompactedRows(files=self.files, layout=self.layout)
         self.deferred_rows = DeferredRows(
             files=self.files, columns=self.columns
         )
@@ -299,9 +297,6 @@ class TableWriters:
         )
         self.paradigms = Paradigms(files=self.files, layout=self.layout)
         self.etymology_sidecars = EtymologySidecars(
-            files=self.files, layout=self.layout
-        )
-        self.related_collocations = related_collocations.RelatedCollocations(
             files=self.files, layout=self.layout
         )
         self.pl_cleanup = PlCleanup(
@@ -328,7 +323,9 @@ class TableWriters:
         """Open the active TSV of ``part`` once, with its header."""
         if part not in self.active:
             header = self._header(self.layout.columns_for(part))
-            self.active[part] = TableTsvWriter.open(stack, target, header)
+            self.active[part] = TableTsvWriter.open(
+                stack, target, header, self.files.dropped(target)
+            )
 
     def write(
         self,
@@ -361,6 +358,9 @@ class TableWriters:
             if defer_cols:
                 processed = row
         if defer_cols:
+            if SENTENCE_START_COLUMN in row:
+                msg = f"A deferred token would shift the sentences: {row}"
+                raise ValueError(msg)
             self._open_active(stack, part, target)
             self.deferred_rows.write(
                 stack,
@@ -369,12 +369,6 @@ class TableWriters:
                 (sampled, word),
             )
             return
-        compacted = self.compacted.compact_row(
-            stack, (part, target), processed
-        )
-        if compacted is None:
-            return
-        processed = compacted
         active_part = part
         active_target = target
         if matched_split := self.layout.matching_split(processed):
@@ -386,6 +380,7 @@ class TableWriters:
                 stack,
                 active_target,
                 self._header(part_cols),
+                self.files.dropped(active_target),
             )
         writer = self.active[active_part]
         self.cells.count_placeholders(active_part, row, part_cols)
@@ -398,16 +393,22 @@ class TableWriters:
         if ety_nodes and self.layout.part_has_col(
             active_part, "etymology_templates.name"
         ):
-            self.etymology_sidecars.write_etymology_nodes(
+            self._write_etymology_nodes(
                 stack,
                 (active_part, active_target),
                 (writer.rows + 1, ety_nodes),
                 (sampled, word),
             )
-        self.paradigms.write_long_etymology(
+        items = self.paradigms.write_long_etymology(
             stack,
             (active_part, active_target),
             (writer.rows + 1, processed, ety_nodes),
+            (sampled, word),
+        )
+        self.pl_cleanup.write_pl_deferred(
+            stack,
+            (active_part, active_target),
+            (writer.rows + 1, items),
             (sampled, word),
         )
         values: tuple[str, ...] = (
@@ -424,7 +425,13 @@ class TableWriters:
             )
         )
         if self.layout.compacts():
-            values = tuple(compact_row(processed).values())
+            compact = self.pl_cleanup.defer_listed_items(
+                stack,
+                (active_part, active_target),
+                (writer.rows + 1, compact_row(processed)),
+                (sampled, word),
+            )
+            values = tuple(compact.values())
         writer.write_public(
             values,
             self.files.public_row(writer, values),
@@ -457,6 +464,29 @@ class TableWriters:
                 values,
                 (in_sample(words), sample_key(words, kept.key)),
             )
+
+    def _write_etymology_nodes(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, tuple[EtymologyNode, ...]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Defer the listed nodes and write the others."""
+        record_row, nodes = payload
+        if self.layout.listed is not None:
+            nodes, items = self.etymology_sidecars.split_nodes(
+                record_row, nodes
+            )
+            if items:
+                self.pl_cleanup.write_pl_deferred(
+                    stack, location, (record_row, items), sampling
+                )
+            if not nodes:
+                return
+        self.etymology_sidecars.write_etymology_nodes(
+            stack, location, (record_row, nodes), sampling
+        )
 
     def _transform_active_row(
         self,
@@ -497,11 +527,14 @@ class TableWriters:
                 (record_row, processed),
                 sampling,
             )
-        self.paradigms.write_alternatives(
+        items = self.paradigms.write_alternatives(
             stack,
             (active_part, active_target),
             (record_row, processed),
             sampling,
+        )
+        self.pl_cleanup.write_pl_deferred(
+            stack, (active_part, active_target), (record_row, items), sampling
         )
         if self.checks.template_filters:
             processed = self.list_cleanup.filter_templates(
@@ -586,6 +619,12 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
+        processed = self._clean_tokens(
+            stack,
+            (active_part, active_target),
+            (record_row, processed),
+            sampling,
+        )
         if self.layout.dictionary_specs:
             processed = self.dictionaries.encode_dictionaries(
                 stack, active_part, active_target, processed, part_cols_set
@@ -593,14 +632,17 @@ class TableWriters:
         self.etymology_sidecars.write_etymology_links(
             stack,
             (part, active_part, active_target),
-            (record_row, processed.get("etymology_links", "")),
+            (record_row, processed),
             sampling,
         )
-        self.companions.write_companions(
+        items = self.companions.write_companions(
             stack,
             (active_part, active_target),
             (record_row, processed),
             sampling,
+        )
+        self.pl_cleanup.write_pl_deferred(
+            stack, (active_part, active_target), (record_row, items), sampling
         )
         return processed
 
@@ -611,13 +653,19 @@ class TableWriters:
         record: tuple[int, dict[str, str]],
         sampling: tuple[bool, str],
     ) -> dict[str, str]:
-        """Resolve UW references and write their long tables."""
+        """Resolve UW references; write long and deferred tables."""
         record_row, row = record
         if self.layout.uw_index is None:
             return row
         if location[0] == UW_REDIRECTS_PART:
-            return uw_redirect_row(row, self.layout.uw_index)
-        cells, tables = uw_record_row(row, self.layout.uw_index)
+            cells, items = uw_redirect_row(row, self.layout.uw_index)
+            tables: dict[str, list[tuple[str, ...]]] = {}
+        else:
+            cells, tables, items = uw_record_row(row, self.layout.uw_index)
+        if items:
+            self.pl_cleanup.write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
         for name, rows in tables.items():
             writer = self.files.sidecar_writer(
                 stack,
@@ -638,17 +686,13 @@ class TableWriters:
         record: tuple[int, dict[str, str]],
         sampling: tuple[bool, str],
     ) -> None:
-        """Split ``related.*`` into clean and collocation tables."""
+        """Split ``related.*`` into its tables."""
         if not self.layout.clean_related:
             return
-        part, active_target = location
+        part = location[0]
         record_row, row = record
-        headword = row.get("word", "")
-        known_word, lists = self.related_lists.get(part, ("", {}))
-        if headword != known_word:
-            lists = {}
-            self.related_lists[part] = (headword, lists)
-        split = extract_related_rows(row)
+        listed = self.layout.listed
+        split = extract_related_rows(row, listed.phrases if listed else None)
         if split.deferred:
             self.pl_cleanup.write_pl_deferred(
                 stack, location, (record_row, split.deferred), sampling
@@ -658,38 +702,17 @@ class TableWriters:
         )
         acc = self.related_notes.setdefault(part, RelatedNotes())
         acc.self_references += split.notes.self_references
-        if split.collocations:
-            self.related_collocations.write_related_collocations(
-                stack,
-                (part, active_target),
-                (record_row, row, split.collocations),
-                sampling,
-            )
+        self.related_collocations[part] = (
+            self.related_collocations.get(part, 0) + split.collocations
+        )
         if split.phrases:
             self._write_related_phrases(
                 stack, location, (record_row, split.phrases), sampling
             )
-        if not split.related:
-            return
-        source_row = lists.get(split.key)
-        if source_row is None:
-            lists[split.key] = record_row
+        if split.related:
             self._write_related_list(
                 stack, location, (record_row, split.related), sampling
             )
-            return
-        if record_row - source_row > MAX_REPEAT_DISTANCE:
-            msg = f"Repeated related list too far back at {record_row}"
-            raise ValueError(msg)
-        writer = self.files.sidecar_writer(
-            stack,
-            self.related_repeats_writers,
-            location,
-            ("related_repeats", RELATED_REPEATS_COLUMNS),
-        )
-        self.files.write_row(
-            writer, (str(record_row), str(source_row)), sampling
-        )
 
     def _write_related_phrases(
         self,
@@ -772,6 +795,23 @@ class TableWriters:
         )
         return item_id
 
+    def _clean_tokens(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Shorten the NKJP1M cells and move broken lemmas aside."""
+        record_row, row = record
+        if self.files.source != NKJP_SOURCE or "lemmas" not in row:
+            return row
+        if items := clean_token_cells(row):
+            self.pl_cleanup.write_pl_deferred(
+                stack, location, (record_row, items), sampling
+            )
+        return row
+
     def _plwn_summary(
         self, summary: dict[str, Any], part: str, part_cols_set: set[str]
     ) -> dict[str, Any]:
@@ -840,7 +880,6 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self.paradigms.apply_paradigm_metadata(summary, part)
-        self.compacted.apply_compaction_metadata(summary, part)
         self._apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary
@@ -1022,6 +1061,8 @@ class TableWriters:
                 name: list(labels)
                 for name, labels in active_unwrapped_labelled.items()
             }
+        if self.files.source == NKJP_SOURCE and "lemmas" in part_cols_set:
+            summary[NKJP_LEMMAS_KEY] = lemmas_metadata()
         self.shared.apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
@@ -1066,27 +1107,12 @@ class TableWriters:
             tags_entry["columns"] = list(RELATED_TAGS_SCHEMA_COLUMNS)
             tags_entry["json_columns"] = list(RELATED_TAGS_SCHEMA_JSON_COLUMNS)
             entry["tags_schemas_file"] = tags_entry
-        if collocations := self.related_collocations.collocations_entry(part):
-            entry["collocations_file"] = collocations
+        entry["dropped_collocations"] = self.related_collocations.get(part, 0)
         entry["removed_poorer_duplicates"] = self.related_poorer.get(part, 0)
-        for name, sidecars, columns, json_columns in (
-            (
-                "phrases_file",
-                self.related_phrases_writers,
-                RELATED_PHRASES_COLUMNS,
-                ("word",),
-            ),
-            (
-                "repeats_file",
-                self.related_repeats_writers,
-                RELATED_REPEATS_COLUMNS,
-                (),
-            ),
-        ):
-            if sidecar := sidecars.get(part):
-                entry[name] = self.files.related_file(
-                    sidecar, columns, json_columns
-                )
+        if phrases := self.related_phrases_writers.get(part):
+            entry["phrases_file"] = self.files.related_file(
+                phrases, RELATED_PHRASES_COLUMNS, ("word",)
+            )
         if notes := self.related_notes.get(part):
             entry["kept_notes"] = {"self_references": notes.self_references}
         summary[RELATED_KEY] = entry

@@ -43,8 +43,7 @@ def _rendered(label: str, items: list[dict[str, str]]) -> str:
     if label != OBSERVATORIUM_SEE_ALSO_LABEL:
         return ", ".join(item["variant"] for item in items)
     names = (
-        item.get("label")
-        or " ".join(filter(None, (item["target"], item["target_homonym"])))
+        " ".join(filter(None, (item["target"], item["target_homonym"])))
         for item in items
     )
     senses = (item.get("target_sense", "") for item in items)

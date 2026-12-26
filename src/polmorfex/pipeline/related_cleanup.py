@@ -9,6 +9,7 @@ from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
     SourceSet,
 )
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.pl_cleanup import PlDeferred
 from polmorfex.pipeline.sense_coverage import decode_sense
@@ -39,42 +40,99 @@ RELATED_PHRASES_COLUMNS: tuple[str, ...] = (
     "word",
     "sense_index",
 )
-RELATED_REPEATS_COLUMNS: tuple[str, ...] = ("record_row", "source_row")
 RELATION_LABELS = ("forma żeńska", "forma męska")
-# The reader keeps the lists of one headword; this bounds how far
-# back a repeated list may point.
-MAX_REPEAT_DISTANCE = 5
 RELATED_TAGS_SCHEMA_COLUMNS: tuple[str, ...] = ("schema_id", "tags")
 RELATED_TAGS_SCHEMA_JSON_COLUMNS: tuple[str, ...] = ("tags",)
-RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "template_id",
-    "form",
-)
-RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("form",)
-COLLOCATION_TEMPLATES_COLUMNS: tuple[str, ...] = ("template_id", "template")
-COLLOCATION_TEMPLATES_JSON_COLUMNS: tuple[str, ...] = ("template",)
-COLLOCATION_SEPARATOR = " • "
-COLLOCATION_SLOT = "{}"
-DEFERRED_RELATED_COLLOCATIONS_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "text",
-    "sense_index",
-    "tags",
-    "defer_reason",
-    "defer_columns",
-)
-DEFERRED_RELATED_COLLOCATIONS_JSON_COLUMNS: tuple[str, ...] = ("text", "tags")
-COLLOCATION_SENSE_INDEX_REASON = "unexpected_collocation_sense_index"
-COLLOCATION_TAGS_REASON = "collocation_tags"
-DEFERRED_COLLOCATION_TAG = '["no-singulative"]'
 RELATED_EQUAL_SENSE_MARKER = "="
+# Collocations are repeated template blocks, which are not kept.
 COLLOCATION_BULLET = "•"
 ELLIPSIS_REASON = "ellipsis"
 TRUNCATED_REASON = "truncated"
 CROSS_REFERENCE_REASON = "cross_reference"
 CITATION_REASON = "citation"
 _CROSS_REFERENCES = ("zob.", "por.", "zobacz też", "zobacz słowa")
+GRAMMAR_NOTE_REASON = "grammar_note"
+JOINED_WORDS_REASON = "joined_words"
+MARKUP_REASON = "markup"
+RELATION_TAG_CONFLICT_REASON = "relation_tag_conflict"
+_GRAMMAR_NOTE_RE = re.compile(r"(?<!\w)(?:lm n?mos|mos)\Z")
+_JOINED_WORDS_RE = re.compile(r"\w ?\. (?=\w)")
+_WORD_LABELS = (
+    "gw.",
+    "reg.",
+    "wykrz.",
+    "lub ",
+    *(f"{label}:" for label in RELATION_LABELS),
+)
+_MARKUP = frozenset("{}<>[]|")
+# The tag a relation label has, and the one which contradicts it.
+_RELATION_TAGS = {
+    "forma męska": ("masculine", "feminine"),
+    "forma żeńska": ("feminine", "masculine"),
+}
+
+
+PHRASE_WITHOUT_HEADWORD_REASON = "phrase_without_headword"
+RELATION_REASON = "word_with_relation"
+SENSE_INDEX_REASON = "word_with_sense_index"
+REPEATED_PHRASE_REASON = "repeated_phrase"
+OTHER_SENSE_PHRASE_REASON = "phrase_of_other_sense"
+SLASH_LIST_REASON = "slash_list"
+EMBEDDED_LABEL_REASON = "embedded_label"
+EXPLANATION_REASON = "explanation"
+SENTENCE_REASON = "sentence"
+_PHRASE_LABELS = (*RELATION_LABELS, "gw.", "reg.")
+_WORD_RE = re.compile(r"\w+")
+# A word or form this short is not looked for inside other words.
+_SHORT_WORD = 2
+_STEM_MIN = 3
+_SENTENCE_MIN = 45
+
+
+def phrase_defer_reason(
+    phrase: str, forms: list[str], others: set[str]
+) -> str:
+    """Return why an untagged phrase is broken, or an empty string.
+
+    ``forms`` are the headword and its forms, ``others`` the words of
+    the related words of the record, all lower case.
+    """
+    text = phrase.lower()
+    if not _names_headword(text, forms, others):
+        return PHRASE_WITHOUT_HEADWORD_REASON
+    if text.count(" / ") > 1:
+        return SLASH_LIST_REASON
+    if text.startswith(_PHRASE_LABELS):
+        return EMBEDDED_LABEL_REASON
+    if "=" in text:
+        return EXPLANATION_REASON
+    if (
+        phrase[:1].isupper()
+        and phrase.endswith(".")
+        and len(phrase) > _SENTENCE_MIN
+    ):
+        return SENTENCE_REASON
+    return ""
+
+
+def _names_headword(text: str, forms: list[str], others: set[str]) -> bool:
+    """Tell whether a phrase has anything to do with its headword.
+
+    ponytail: a stem is just the word without three letters, so some
+    good phrases of short headwords are deferred too.
+    """
+    words = set(_WORD_RE.findall(text))
+    stems = (
+        word[: max(_STEM_MIN, len(word) - _STEM_MIN)]
+        for word in _WORD_RE.findall(forms[0])
+        if len(word) >= _STEM_MIN
+    )
+    return (
+        any(len(form) > _SHORT_WORD and form in text for form in forms)
+        or not words.isdisjoint(forms)
+        or any(stem in text for stem in stems)
+        or any(len(word) > _SHORT_WORD for word in words & others)
+    )
 
 
 def related_defer_reason(word: str) -> str:
@@ -93,6 +151,26 @@ def related_defer_reason(word: str) -> str:
     if "^(" in word:
         return CITATION_REASON
     return ""
+
+
+def word_defer_reason(word: str, tags: object) -> tuple[str, str]:
+    """Return why a related word, not a phrase, is broken.
+
+    The second value is the column which shows it.
+    """
+    for reason, broken in (
+        (GRAMMAR_NOTE_REASON, _GRAMMAR_NOTE_RE.search(word)),
+        (JOINED_WORDS_REASON, _JOINED_WORDS_RE.search(word)),
+        (EMBEDDED_LABEL_REASON, word.startswith(_WORD_LABELS)),
+        (EXPLANATION_REASON, "=" in word),
+        (MARKUP_REASON, not _MARKUP.isdisjoint(word)),
+    ):
+        if broken:
+            return reason, "related.word"
+    own, other = _RELATION_TAGS.get(split_relation(word)[0], ("", ""))
+    if isinstance(tags, list) and other in tags and own not in tags:
+        return RELATION_TAG_CONFLICT_REASON, "related.tags"
+    return "", ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,77 +205,6 @@ class RelatedPhrase:
         return (str(record_row), json_text(self.word), self.sense_index_code)
 
 
-@dataclass(frozen=True, slots=True)
-class RelatedCollocationRow:
-    """One collocation block with ``•`` split from ``related``."""
-
-    text: str
-    sense_index: str
-    tags_json: str
-
-    def to_deferred_cells(
-        self, record_row: int, reason: str, cols: tuple[str, ...]
-    ) -> tuple[str, ...]:
-        """Format this deferred collocation row with metadata."""
-        return (
-            str(record_row),
-            json_text(self.text),
-            self.sense_index,
-            self.tags_json,
-            reason,
-            ",".join(cols),
-        )
-
-
-def collocation_deferral(
-    item: RelatedCollocationRow,
-    row_sense: str,
-) -> tuple[str, tuple[str, ...]]:
-    """Return ``(reason, columns)`` when a collocation must defer."""
-    cols: list[str] = []
-    if item.sense_index != row_sense:
-        cols.append("sense_index")
-    if item.tags_json == DEFERRED_COLLOCATION_TAG:
-        cols.append("tags")
-    elif item.tags_json:
-        msg = f"Unexpected non-empty collocation tags: {item.tags_json!r}"
-        raise ValueError(msg)
-    if not cols:
-        return "", ()
-    reason = (
-        COLLOCATION_SENSE_INDEX_REASON
-        if "sense_index" in cols
-        else COLLOCATION_TAGS_REASON
-    )
-    return reason, tuple(cols)
-
-
-def collocation_pattern(words: list[str]) -> re.Pattern[str]:
-    """Match any of ``words`` as a whole word, the longest first."""
-    ordered = sorted(set(words) - {""}, key=lambda word: (-len(word), word))
-    alternatives = "|".join(map(re.escape, ordered))
-    return re.compile(rf"(?<!\w)(?:{alternatives})(?!\w)")
-
-
-def collocation_template(
-    fragment: str, headword: str, pattern: re.Pattern[str]
-) -> tuple[str, str]:
-    """Return ``(template, form)`` of one collocation fragment.
-
-    The word found becomes ``{}`` if the fragment has only one form of
-    the record. An empty ``form`` stands for the headword.
-    """
-    if COLLOCATION_SLOT in fragment:
-        msg = f"Collocation contains {COLLOCATION_SLOT}: {fragment!r}"
-        raise ValueError(msg)
-    found = set(pattern.findall(fragment))
-    if len(found) != 1:
-        return fragment, ""
-    word = found.pop()
-    template = pattern.sub(COLLOCATION_SLOT, fragment)
-    return template, "" if word == headword else word
-
-
 @dataclass(slots=True)
 class RelatedNotes:
     """Counters for retained edge-case references in ``related``."""
@@ -212,17 +219,23 @@ class RelatedSplit:
     related: list[RelatedRow]
     phrases: list[RelatedPhrase]
     poorer: int
-    collocations: list[RelatedCollocationRow]
+    collocations: int
     deferred: list[PlDeferred]
     notes: RelatedNotes
     key: str = ""
 
 
-def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
-    """Split ``related.*`` into clean, collocation and broken rows."""
+def extract_related_rows(
+    row: Mapping[str, str], repeated_phrases: set[str] | None = None
+) -> RelatedSplit:
+    """Split ``related.*`` into clean and broken rows.
+
+    ``repeated_phrases`` also applies the listed conditions; it holds
+    the phrases which occur more than once in ``related_phrases``.
+    """
     words_raw = row.get("related.word", "")
     if not words_raw:
-        return RelatedSplit([], [], 0, [], [], RelatedNotes())
+        return RelatedSplit([], [], 0, 0, [], RelatedNotes())
     words = cast("list[object]", json.loads(words_raw))
     si_raw = row.get("related.sense_index", "")
     tags_raw = row.get("related.tags", "")
@@ -245,7 +258,7 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
     headword = headword_val if isinstance(headword_val, str) else ""
 
     items: list[tuple[str, object, object]] = []
-    collocations: list[RelatedCollocationRow] = []
+    collocations = 0
     deferred: list[PlDeferred] = []
     notes = RelatedNotes()
     for word_val, si_val, tag_val in zip(
@@ -253,33 +266,30 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
     ):
         word = word_val if isinstance(word_val, str) else ""
         if COLLOCATION_BULLET in word:
-            collocations.append(
-                RelatedCollocationRow(
-                    text=word,
-                    sense_index=si_val if isinstance(si_val, str) else "",
-                    tags_json="" if tag_val is None else json_text(tag_val),
-                )
-            )
-        elif reason := related_defer_reason(word):
+            collocations += 1
+        elif found := _entry_defer_reason((word, si_val, tag_val)):
             deferred.append(
-                PlDeferred(
-                    "related",
-                    (word, si_val, tag_val),
-                    reason,
-                    "related.word",
-                )
+                PlDeferred("related", (word, si_val, tag_val), *found)
             )
         else:
             if headword and word == headword:
                 notes.self_references += 1
             items.append((word, si_val, tag_val))
 
+    forms = [
+        str(form).lower()
+        for form in [headword, *json.loads(row.get("forms.form", "") or "[]")]
+    ]
     kept = drop_poorer_duplicates(items)
+    poorer = len(items) - len(kept)
+    kept = _defer_phrases(kept, forms, deferred)
+    if repeated_phrases is not None:
+        kept = _defer_listed(kept, row_sense, repeated_phrases, deferred)
     related, phrases = _encode_related(kept, row_sense)
     return RelatedSplit(
         related,
         phrases,
-        len(items) - len(kept),
+        poorer,
         collocations,
         deferred,
         notes,
@@ -287,10 +297,104 @@ def extract_related_rows(row: Mapping[str, str]) -> RelatedSplit:
     )
 
 
+def _entry_defer_reason(
+    item: tuple[str, object, object],
+) -> tuple[str, str] | None:
+    """Return the reason and column of a broken entry, if broken.
+
+    The rules of a phrase depend on the other words, so they are
+    applied by ``_defer_phrases``.
+    """
+    word, _, tags = item
+    if reason := related_defer_reason(word):
+        return reason, "related.word"
+    if _is_phrase(item):
+        return None
+    reason, column = word_defer_reason(word, tags)
+    return (reason, column) if reason else None
+
+
 def _is_phrase(item: tuple[str, object, object]) -> bool:
     """Tell whether an entry is an untagged phrase with a sense."""
     _, sense, tags = item
     return tags is None and isinstance(sense, str) and bool(sense)
+
+
+def _defer_phrases(
+    kept: list[tuple[str, object, object]],
+    forms: list[str],
+    deferred: list[PlDeferred],
+) -> list[tuple[str, object, object]]:
+    """Move the broken phrases of ``kept`` to ``deferred``."""
+    others = {
+        found
+        for item in kept
+        if not _is_phrase(item)
+        for found in _WORD_RE.findall(split_relation(item[0])[1].lower())
+    }
+    active = []
+    for item in kept:
+        reason = (
+            phrase_defer_reason(item[0], forms, others)
+            if _is_phrase(item)
+            else ""
+        )
+        if reason:
+            deferred.append(
+                PlDeferred("related", item, reason, "related.word")
+            )
+        else:
+            active.append(item)
+    return active
+
+
+def _sense_code(sense: object, row_sense: str) -> str:
+    """Return the written ``sense_index`` of a related word."""
+    if sense is None:
+        return ""
+    text = sense if isinstance(sense, str) else ""
+    if row_sense and text == row_sense:
+        return RELATED_EQUAL_SENSE_MARKER
+    return text
+
+
+def _defer_listed(
+    kept: list[tuple[str, object, object]],
+    row_sense: str,
+    repeated_phrases: set[str],
+    deferred: list[PlDeferred],
+) -> list[tuple[str, object, object]]:
+    """Move the related words of the listed conditions aside."""
+    active = []
+    for item in kept:
+        word, sense, _ = item
+        code = _sense_code(sense, row_sense)
+        if _is_phrase(item):
+            other = code not in {"", RELATED_EQUAL_SENSE_MARKER}
+            checks = (
+                (
+                    REPEATED_PHRASE_REASON,
+                    "related.word",
+                    word in repeated_phrases,
+                ),
+                (OTHER_SENSE_PHRASE_REASON, "related.sense_index", other),
+            )
+        else:
+            checks = (
+                (
+                    RELATION_REASON,
+                    "related.word",
+                    bool(split_relation(word)[0]),
+                ),
+                (SENSE_INDEX_REASON, "related.sense_index", bool(code)),
+            )
+        for reason, column, hit in checks:
+            if hit:
+                deferred.append(PlDeferred("related", item, reason, column))
+                break
+        else:
+            active.append(item)
+    return active
 
 
 def _encode_related(
@@ -300,13 +404,7 @@ def _encode_related(
     related: list[RelatedRow] = []
     phrases: list[RelatedPhrase] = []
     for word, si_val, tag_val in kept:
-        si_text = si_val if isinstance(si_val, str) else ""
-        if si_val is None:
-            si_code = ""
-        elif row_sense and si_text == row_sense:
-            si_code = RELATED_EQUAL_SENSE_MARKER
-        else:
-            si_code = si_text
+        si_code = _sense_code(si_val, row_sense)
         if _is_phrase((word, si_val, tag_val)):
             code = "" if si_code == RELATED_EQUAL_SENSE_MARKER else si_code
             phrases.append(RelatedPhrase(word, code))
@@ -352,12 +450,14 @@ def split_relation(word: str) -> tuple[str, str]:
 
 
 def _iter_groups(
-    path: Path, columns: tuple[str, ...]
+    path: Path,
+    columns: tuple[str, ...],
+    dropped: Mapping[str, str] | None,
 ) -> Iterator[tuple[int, list[tuple[str, ...]]]]:
     """Stream the rows of ``path`` grouped by ``record_row``."""
     current_row: int | None = None
     items: list[tuple[str, ...]] = []
-    for batch in read_tsv_batches_arrow(path, list(columns)):
+    for batch in read_tsv_batches_arrow(path, list(columns), dropped):
         cells = [str_column(batch, name) for name in columns]
         for r_s, *values in zip(*cells, strict=True):
             r_num = int(r_s)
@@ -412,9 +512,8 @@ class RelatedMerger:
         self._tags: dict[str, object] = {}
         self._marker = RELATED_EQUAL_SENSE_MARKER
         self._headword = ""
-        self._lists: dict[int, list[tuple[object, object, object]]] = {}
         empty: Iterator[tuple[int, list[tuple[str, ...]]]] = iter(())
-        self._related = self._phrases = self._repeats = _GroupStream(empty)
+        self._related = self._phrases = _GroupStream(empty)
         if meta is None:
             return
         self._marker = str(
@@ -436,14 +535,12 @@ class RelatedMerger:
             path = resolve_dictionary_path(
                 table_path, table_rel, str(entry["path"])
             )
-            return _GroupStream(_iter_groups(path, columns))
+            dropped = entry.get(DROPPED_COLUMNS_KEY)
+            return _GroupStream(_iter_groups(path, columns, dropped))
 
         self._related = stream(meta, RELATED_COLUMNS)
         self._phrases = stream(
             meta.get("phrases_file"), RELATED_PHRASES_COLUMNS
-        )
-        self._repeats = stream(
-            meta.get("repeats_file"), RELATED_REPEATS_COLUMNS
         )
 
     @staticmethod
@@ -458,17 +555,12 @@ class RelatedMerger:
         headword = cells.get("word", "")
         if headword != self._headword:
             self._headword = headword
-            self._lists.clear()
         row_si = self._row_sense_index(cells)
         items: list[tuple[object, object, object]] = [
             (json.loads(word), sense or row_si, None)
             for word, sense in self._phrases.take(row_num)
         ]
-        if repeat := self._repeats.take(row_num):
-            items += self._lists[int(repeat[0][0])]
-        else:
-            self._lists[row_num] = self._related_items(row_num, row_si)
-            items += self._lists[row_num]
+        items += self._related_items(row_num, row_si)
         if not items:
             cells.update(dict.fromkeys(RELATED_SOURCE_COLUMNS, ""))
             return

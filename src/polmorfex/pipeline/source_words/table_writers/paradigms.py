@@ -3,6 +3,11 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from polmorfex.pipeline.kaikki_deferral import (
+    DeferredCells,
+    alternative_reason,
+    template_reason,
+)
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVE_COLUMNS,
     ALTERNATIVES_KEY,
@@ -13,6 +18,10 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     FORM_COLUMNS,
     HEAD_ARG1_TAGS,
     HEAD_ARG_TAGS_KEY,
+    HEAD_NAME_COLUMN,
+    HEAD_NAME_EXCEPTIONS_COLUMNS,
+    HEAD_NAME_EXCEPTIONS_TABLE,
+    HEAD_NAME_KEY,
     INFLECTED_PART,
     INFLECTION_EXCEPTIONS_COLUMNS,
     INFLECTION_EXCEPTIONS_TABLE,
@@ -23,9 +32,11 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     PARADIGM_PART,
     alternative_cells,
     etymology_templates_summary,
+    head_name_summary,
     inflection_template_summary,
     long_etymology_cells,
     paradigm_summary,
+    predict_head_name,
     predict_inflection_template,
     strip_head_arg_tags,
 )
@@ -59,6 +70,9 @@ class Paradigms:
     inflection_exceptions: dict[str, TableTsvWriter] = field(
         default_factory=dict,
     )
+    head_name_exceptions: dict[str, TableTsvWriter] = field(
+        default_factory=dict,
+    )
 
     def compact_records(
         self,
@@ -86,6 +100,17 @@ class Paradigms:
                 self.files.write_row(writer, values, sampling)
         if self.layout.strips_head_tags(part):
             row["senses.tags"] = strip_head_arg_tags(row)
+        if self.layout.derives_head_name(part):
+            actual = row.get(HEAD_NAME_COLUMN, "")
+            if actual != predict_head_name(row, head_name_summary()):
+                writer = self.files.sidecar_writer(
+                    stack,
+                    self.head_name_exceptions,
+                    location,
+                    (HEAD_NAME_EXCEPTIONS_TABLE, HEAD_NAME_EXCEPTIONS_COLUMNS),
+                )
+                values = (str(record_row), actual)
+                self.files.write_row(writer, values, sampling)
 
     def write_long_etymology(
         self,
@@ -93,16 +118,36 @@ class Paradigms:
         location: tuple[str, Path],
         payload: tuple[int, dict[str, str], tuple[EtymologyNode, ...]],
         sampling: tuple[bool, str],
-    ) -> None:
-        """Stream the templates which the node table does not hold."""
+    ) -> list[DeferredCells]:
+        """Stream the templates which the node table does not hold.
+
+        Return the listed ones, which the caller moves aside.
+        """
+        items: list[DeferredCells] = []
         part = location[0]
         record_row, row, nodes = payload
         if not self.layout.moves_etymology(part):
-            return
+            return items
         etymon = next(
             (n.template_name for n in nodes if n.template_index == 0), ""
         )
         for cells in long_etymology_cells(row, etymon):
+            reason, column = (
+                template_reason(cells)
+                if self.layout.listed is not None
+                else ("", "")
+            )
+            if reason:
+                # The reader would rebuild the omitted template.
+                if etymon and cells[0] == "0":
+                    msg = f"A deferred template has nodes: {record_row}"
+                    raise ValueError(msg)
+                items.append(
+                    DeferredCells(
+                        ETYMOLOGY_TEMPLATES_TABLE, cells, reason, column
+                    )
+                )
+                continue
             writer = self.files.sidecar_writer(
                 stack,
                 self.long_etymology,
@@ -111,6 +156,7 @@ class Paradigms:
             )
             values = (str(record_row), *cells)
             self.files.write_row(writer, values, sampling)
+        return items
 
     def write_alternatives(
         self,
@@ -118,8 +164,11 @@ class Paradigms:
         location: tuple[str, Path],
         record: tuple[int, dict[str, str]],
         sampling: tuple[bool, str],
-    ) -> None:
-        """Stream the forms outside the columns to a long table."""
+    ) -> list[DeferredCells]:
+        """Stream the forms outside the columns to a long table.
+
+        Return the listed ones, which the caller moves aside.
+        """
         part = location[0]
         record_row, row = record
         if not (
@@ -129,9 +178,16 @@ class Paradigms:
                 and part == INFLECTED_PART
             )
         ):
-            return
+            return []
         if not (cells := alternative_cells(row, part)):
-            return
+            return []
+        if self.layout.listed is not None and part == INFLECTED_PART:
+            reason, column = alternative_reason(cells)
+            if reason:
+                return [
+                    DeferredCells(ALTERNATIVES_TABLE, cell, reason, column)
+                    for cell in cells
+                ]
         writer = self.files.sidecar_writer(
             stack,
             self.alternatives,
@@ -144,6 +200,7 @@ class Paradigms:
         for form, tags in cells:
             values = (str(record_row), form, tags)
             self.files.write_row(writer, values, sampling)
+        return []
 
     @staticmethod
     def alternatives_key(part: str) -> str:
@@ -187,3 +244,18 @@ class Paradigms:
                 else ["forms.form", "forms.source", "forms.tags"]
             )
             summary[ALTERNATIVES_KEY] = entry
+        self.apply_head_name_metadata(summary, part)
+
+    def apply_head_name_metadata(
+        self, summary: dict[str, Any], part: str
+    ) -> None:
+        """Attach the rules of the left out names and forms."""
+        if not self.layout.derives_head_name(part):
+            return
+        rule = head_name_summary()
+        if exc_writer := self.head_name_exceptions.get(part):
+            exc = exc_writer.summary(self.files.root)
+            exc["columns"] = list(HEAD_NAME_EXCEPTIONS_COLUMNS)
+            exc["json_columns"] = [HEAD_NAME_COLUMN]
+            rule["exceptions_file"] = exc
+        summary[HEAD_NAME_KEY] = rule

@@ -25,6 +25,9 @@ from polmorfex.pipeline.unisegments_cleanup import (
     unisegments_deferral_hit,
 )
 from polmorfex.pipeline.word_extraction import RawSource
+from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
+    unisegments,
+)
 from tests.test_helpers import (
     load_yaml_mapping,
     unisegments_cells,
@@ -306,3 +309,65 @@ def test_unisegments_stage00a_to_00b_round_trip(tmp_path: Path) -> None:
     got = json.loads(record.cells["annotation_json"].replace('\\"', '"'))
     assert got == json.loads(records[1]["annotation_json"])
     assert record.cells["dataset"] == source
+
+
+def test_wrong_annotations_are_deferred(tmp_path: Path) -> None:
+    """A wrong value is left out of the table and of Stage 00c."""
+    source = "unisegments_metamorphosis"
+    write_manifest(tmp_path / "sources", source)
+    records = [
+        {
+            "form": form,
+            "lemma": form,
+            "upos": upos,
+            "segmentation": form,
+            "annotation_json": json.dumps(
+                {
+                    "UD_feats": feats,
+                    "segmentation": [{"span": list(range(len(form)))}],
+                }
+            ),
+            "dataset": source,
+        }
+        for form, upos, feats in (
+            ("wami", "PRON", "Number=Plur|Person=1"),
+            ("nami", "PRON", "Number=Plur|Person=1"),
+            ("byle", "AUX", ""),
+        )
+    ]
+    write_raw_jsonl(
+        tmp_path / "raw",
+        source,
+        "pol-Metamorphosis.useg",
+        records,
+        json_columns=[],
+    )
+    out = tmp_path / "00b"
+    result = SourceWords.export(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=tmp_path / "sources",
+            output_dir=out,
+            sources=(source,),
+        )
+    )
+    assert (result.records, result.deferred) == (len(records), 0)
+    tables = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))[
+        "tables"
+    ][source]
+    entry = tables["pol-Metamorphosis.useg"]["records"]
+    assert entry["deferred_items"]["reasons"] == {"wrong_annotation": 2}
+    back = list(RawSource(out, source, tables).records("records"))
+    assert [r.cells["upos"] for r in back] == ["PRON", "PRON", ""]
+    analyses = [
+        analysis
+        for record in back
+        for entry in unisegments(record.cells)
+        for analysis in entry.analyses
+    ]
+    assert [a.pos for a in analyses] == ["PRON", "PRON", ""]
+    assert ["Person" in {f.name for f in a.features} for a in analyses] == [
+        False,
+        True,
+        False,
+    ]

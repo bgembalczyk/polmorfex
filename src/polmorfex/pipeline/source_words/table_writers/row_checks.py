@@ -32,8 +32,13 @@ from polmorfex.pipeline.form_headers import (
 from polmorfex.pipeline.kaikki_en_cleanup import (
     KAIKKI_EN_SOURCE,
     PARADIGM_MISMATCH_REASON,
+    RECORDS_PART,
     kaikki_en_deferral_hit,
     paradigm_mismatch,
+)
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    UW_REDIRECTS_PART,
+    uw_deferral,
 )
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
@@ -161,6 +166,13 @@ class RowChecks:
         self, processed: dict[str, str], nodes: tuple[EtymologyNode, ...]
     ) -> tuple[str, tuple[str, ...]]:
         """Run the checks which one source has of its own."""
+        if self.layout.uw_index is not None:
+            split = self.layout.matching_split(processed)
+            return uw_deferral(
+                processed,
+                self.layout.uw_index,
+                redirect=bool(split and split.table_name == UW_REDIRECTS_PART),
+            )
         if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
         if self.layout.compacts():
@@ -297,16 +309,36 @@ class RowChecks:
         self.validate_derived_prefixes(processed)
         if bad_mapped := self.check_mapped_for_row(part, processed):
             return (), AMBIGUOUS_MAPPED_REASON, bad_mapped
-        return ety_nodes, "", ()
+        # Last, so that the counts of the other reasons do not change.
+        reason, hits = self.listed_deferral(processed)
+        return (() if hits else ety_nodes), reason, hits
+
+    def listed_deferral(
+        self, processed: dict[str, str]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Apply the listed conditions of the Kaikki sources."""
+        if self.layout.listed is None:
+            return "", ()
+        split = self.layout.matching_split(processed)
+        part = split.table_name if split else RECORDS_PART
+        return self.layout.listed.record_hit(
+            part, self._stored_forms(processed)
+        )
+
+    def _stored_forms(self, processed: dict[str, str]) -> dict[str, str]:
+        """Return the row with the forms which would be written."""
+        row = processed
+        if self.form_deferral and self.layout.part_has_col(
+            RECORDS_PART, "forms.form"
+        ):
+            row, _ = split_deferred_forms(row, self.form_deferral)
+        if self.form_header_rule:
+            row, _, _ = extract_form_headers(row, self.form_header_rule)
+        return row
 
     def paradigm_mismatch(self, processed: dict[str, str]) -> tuple[str, ...]:
         """Check a paradigm row as it looks after form cleanup."""
         split = self.layout.matching_split(processed)
         if split is None or not self.layout.is_paradigm(split.table_name):
             return ()
-        row = processed
-        if self.form_deferral:
-            row, _ = split_deferred_forms(row, self.form_deferral)
-        if self.form_header_rule:
-            row, _, _ = extract_form_headers(row, self.form_header_rule)
-        return paradigm_mismatch(row)
+        return paradigm_mismatch(self._stored_forms(processed))

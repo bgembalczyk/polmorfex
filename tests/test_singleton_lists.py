@@ -42,13 +42,7 @@ from polmorfex.pipeline.pl_cleanup import (
 )
 from polmorfex.pipeline.plwordnet_relations import PLWN_DC
 from polmorfex.pipeline.related_cleanup import (
-    COLLOCATION_SENSE_INDEX_REASON,
-    COLLOCATION_TAGS_REASON,
-    DEFERRED_RELATED_COLLOCATIONS_COLUMNS,
-    RELATED_COLLOCATIONS_COLUMNS,
     RELATED_KEY,
-    RelatedCollocationRow,
-    collocation_deferral,
 )
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
@@ -588,6 +582,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     assert read_back[1].cells["inflection_templates"] == ""
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
     """Nested-object list columns flatten and reconstruct losslessly."""
     sources = tmp_path / "sources"
@@ -742,7 +737,7 @@ def test_stage00b_unisegments_keeps_rare_ud_feats_active(
         "kot": "Case=Nom|Number=Sing",
         "między": "AdpType=Prep",
         "jako": "ConjType=Pred",
-        "wasze": "Number[psor]=Plur|Poss=Yes",
+        "nasze": "Number[psor]=Plur|Poss=Yes",
         "widać": "VerbType=Quasi",
         "obaj": "NumForm=Word",
         "kilka": "NumType=Card",
@@ -995,6 +990,7 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     )
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     """Defer sparse, missing-required and non-constant PL rows."""
     sources = tmp_path / "sources"
@@ -1143,6 +1139,9 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     ]
 
 
+_DEFINED = [{"fields": [{"label": "Definicja", "text": "d", "html": ""}]}]
+
+
 def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     tmp_path: Path,
 ) -> None:
@@ -1168,6 +1167,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                         "html": "x",
                     }
                 ],
+                "senses": _DEFINED,
                 "dataset": "obserwatorium_uw",
             },
             {
@@ -1176,7 +1176,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
                 "dataset": "obserwatorium_uw",
             },
         ],
-        json_columns=["headword", "fields"],
+        json_columns=["headword", "fields", "senses"],
     )
     uw_res = SourceWords.export(
         SourceWordsOptions(
@@ -1352,6 +1352,7 @@ def test_stage00b_sparse_deferral_for_uw_and_plwordnet(
     ] == [["hypernym"], ["hyponym"]]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_unwraps_new_singleton_lists_and_defers_multi(
     tmp_path: Path,
 ) -> None:
@@ -1894,6 +1895,7 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     """Unwrap single-sense Kaikki EN rows and defer multi-sense rows."""
     sources = tmp_path / "sources"
@@ -2007,6 +2009,7 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     """Split Kaikki EN inflected forms into a narrower active table."""
     sources = tmp_path / "sources"
@@ -2170,6 +2173,7 @@ def test_collapse_uniform_lists() -> None:
     assert collapse_uniform_cell("") == ""
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_collapses_uniform_forms_source(
     tmp_path: Path,
 ) -> None:
@@ -2332,6 +2336,7 @@ def test_split_deferred_forms_handles_headers_and_roundtrips() -> None:
     assert rebuilt == (orig_forms, orig_sources, orig_tags)
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     tmp_path: Path,
 ) -> None:
@@ -2499,129 +2504,6 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     ] == records[0]["forms"]
 
 
-def test_stage00b_kaikki_en_normalizes_forms_tags_dictionary(
-    tmp_path: Path,
-) -> None:
-    """Replace repeated ``forms.tags`` with schema IDs and restore."""
-    sources = tmp_path / "sources"
-    write_manifest(sources, "kaikki_enwiktionary")
-    sense_kot = {
-        "glosses": ["word"],
-        "tags": ["masculine", "animal-not-person"],
-        "id": "en-kot-pl-noun-AbCdEf16",
-        "categories": [{"name": "Polish nouns"}],
-    }
-    sense_pies = {
-        "glosses": ["word"],
-        "tags": ["masculine", "animal-not-person"],
-        "id": "en-pies-pl-noun-AbCdEf16",
-        "categories": [{"name": "Polish nouns"}],
-    }
-    sense_live = {
-        "glosses": ["word"],
-        "tags": ["masculine", "not-comparable"],
-        "id": "en-live-pl-adv-AbCdEf16",
-        "categories": [{"name": "Polish nouns"}],
-    }
-    records: list[dict[str, Any]] = [
-        {
-            "word": "kot",
-            "pos": "noun",
-            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
-            "forms": [
-                {"form": "kota", "source": "declension", "tags": ["genitive"]},
-                {"form": "koty", "source": "declension", "tags": ["plural"]},
-            ],
-            "senses": [sense_kot],
-            "dataset": "kaikki_enwiktionary",
-        },
-        {
-            "word": "pies",
-            "pos": "noun",
-            "head_templates": [{"name": "pl-noun", "args": {"1": "m-anml"}}],
-            "forms": [
-                {"form": "psa", "source": "declension", "tags": ["genitive"]},
-                {"form": "psy", "source": "declension", "tags": ["plural"]},
-            ],
-            "senses": [sense_pies],
-            "dataset": "kaikki_enwiktionary",
-        },
-        {
-            "word": "live",
-            "pos": "adv",
-            "head_templates": [{"name": "pl-adv", "args": {"1": "-"}}],
-            "forms": [
-                {"form": "lajw", "tags": ["alternative"]},
-            ],
-            "senses": [sense_live],
-            "dataset": "kaikki_enwiktionary",
-        },
-    ]
-    write_raw_jsonl(
-        tmp_path / "raw",
-        "kaikki_enwiktionary",
-        "en.jsonl.gz",
-        records,
-        json_columns=["word", "pos", "head_templates", "forms", "senses"],
-    )
-    out = tmp_path / "00b"
-    SourceWords.export(
-        SourceWordsOptions(
-            raw_dir=tmp_path / "raw",
-            sources_dir=sources,
-            output_dir=out,
-            sources=("kaikki_enwiktionary",),
-        )
-    )
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
-    dict_meta = table[DICTIONARY_COLUMNS_KEY]["forms.tags"]
-    assert dict_meta["path"] == "kaikki_enwiktionary/forms_tags_schemas.tsv"
-    assert dict_meta["rows"] == TWO
-    assert dict_meta["key_column"] == "schema_id"
-    assert dict_meta["value_column"] == "forms.tags"
-    assert "forms.tags" not in table["json_columns"]
-
-    sample_summary = load_yaml_mapping(
-        (out / "sample_SUMMARY.yaml").read_text("utf-8")
-    )
-    assert (
-        "kaikki_enwiktionary/sample_forms_tags_schemas.tsv"
-        in sample_summary["tables"]
-    )
-
-    lines = (
-        (out / "kaikki_enwiktionary" / "records.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    hdr = lines[0].split("\t")
-    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert [r["forms.tags"] for r in rows] == ["1", "1", "2"]
-
-    schema_lines = (
-        (out / "kaikki_enwiktionary" / "forms_tags_schemas.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    assert schema_lines == [
-        "schema_id\tforms.tags",
-        '1\t[["genitive"],["plural"]]',
-        '2\t[["alternative"]]',
-    ]
-
-    # Stage 00c reconstructs original forms losslessly from dictionary.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    for rec, expected in zip(read_back, records, strict=True):
-        assert json.loads(rec.cells["forms"]) == expected["forms"]
-
-
 def test_fill_json_shape_preserves_nesting_and_nulls() -> None:
     """Shape filling mirrors list depth and keeps nulls intact."""
     assert fill_json_shape('[["a","b"],null,[]]', "other") == (
@@ -2631,6 +2513,7 @@ def test_fill_json_shape_preserves_nesting_and_nulls() -> None:
     assert fill_json_shape("", "w") == ""
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
     tmp_path: Path,
 ) -> None:
@@ -2767,6 +2650,7 @@ def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
         assert json.loads(rec.cells["senses"]) == expected["senses"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
     tmp_path: Path,
 ) -> None:
@@ -2887,6 +2771,7 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
     assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
     tmp_path: Path,
 ) -> None:
@@ -2970,6 +2855,7 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
         assert json.loads(rec.cells["forms"]) == expected["forms"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
     tmp_path: Path,
 ) -> None:
@@ -2983,17 +2869,17 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
             "pos_title": "czasownik",
             "forms": [
                 {
-                    "form": "będę czytać",
+                    "form": "poczytam",
                     "tags": ["singular", "future"],
                     "sense_index": "1.1",
                 },
                 {
-                    "form": "będę czytać",
+                    "form": "poczytam",
                     "tags": ["singular", "future"],
                     "sense_index": "1.1",
                 },
                 {
-                    "form": "będę czytać",
+                    "form": "poczytam",
                     "tags": ["singular", "future"],
                     "sense_index": "1.1, 1.2",
                 },
@@ -3302,7 +3188,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
                 "html": "<p>x</p>",
             }
         ],
-        "senses": [],
+        "senses": _DEFINED,
         "tags": [{"label": "Wykrzyknik"}],
         "dataset": "obserwatorium_uw",
     }
@@ -3318,7 +3204,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
                     "html": "<p>a</p>",
                 }
             ],
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Rzeczownik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3331,7 +3217,7 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
                     "html": "<p>b</p>",
                 }
             ],
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Rzeczownik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3392,7 +3278,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         {
             "headword": "uwu",
             "fields": std_field,
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Wykrzyknik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3401,8 +3287,8 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
             "fields": [
                 {
                     "label": "Odsyłacze",
-                    "text": "zob. kotek",
-                    "html": "zob. <a>kotek</a>",
+                    "text": "zob. uwu",
+                    "html": "zob. <a>uwu</a>",
                 }
             ],
             "senses": [
@@ -3497,7 +3383,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         SPARSE_COLUMN_REASON: 1,
     }
 
-    # Stage 00c restores 0-sense and 1-sense rows losslessly.
+    # Stage 00c restores the 1-sense rows losslessly.
     read_back = list(
         RawSource(
             out,
@@ -3506,13 +3392,13 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         ).records("records")
     )
     assert len(read_back) == TWO
-    assert json.loads(read_back[0].cells["senses"]) == []
+    assert len(json.loads(read_back[0].cells["senses"])) == 1
     definition, examples = _without_html(records[1]["senses"][0]["fields"])
     assert json.loads(read_back[1].cells["senses"]) == [
         {"fields": [definition, {**examples, "text": ["Mam kota."]}]}
     ]
     (reference,) = json.loads(read_back[1].cells["fields"])
-    assert [item["target"] for item in reference["text"]] == ["kotek"]
+    assert [item["target"] for item in reference["text"]] == ["uwu"]
 
 
 def test_stage00b_uw_leaves_the_html_in_stage00a(
@@ -3555,6 +3441,21 @@ def test_stage00b_uw_leaves_the_html_in_stage00a(
                 }
             ],
             "senses": [],
+            "tags": [{"label": "Rzeczownik"}],
+            "dataset": "obserwatorium_uw",
+        },
+        {
+            "headword": "szkło",
+            "fields": [
+                {
+                    "label": "Informacja o pochodzeniu jednostki",
+                    "text": "x",
+                    "html": "",
+                }
+            ],
+            "senses": [
+                {"fields": [{"label": "Definicja", "text": "d", "html": ""}]}
+            ],
             "tags": [{"label": "Rzeczownik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3608,14 +3509,14 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
         {
             "headword": "kot",
             "fields": std_field,
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Rzeczownik"}, {"label": "Derywat prosty"}],
             "dataset": "obserwatorium_uw",
         },
         {
             "headword": "pies",
             "fields": std_field,
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [
                 {"label": "Derywat prosty"},
                 {"label": "Rzeczownik"},
@@ -3703,8 +3604,8 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
             "fields": [
                 {
                     "label": "Odsyłacze",
-                    "text": "zob. cel\u200b",
-                    "html": "<p>zob.\r\ncel\xad</p>",
+                    "text": "zob. hasło\u200b",
+                    "html": "<p>zob.\r\nhasło\xad</p>",
                 }
             ],
             "senses": [],
@@ -3720,7 +3621,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
                     "html": "",
                 }
             ],
-            "senses": [],
+            "senses": _DEFINED,
             "tags": [{"label": "Rzeczownik"}],
             "dataset": "obserwatorium_uw",
         },
@@ -3774,12 +3675,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
         "homonym",
         "target",
         "target_homonym",
-        "target_sense",
-        "label",
-        "note",
         "tags.label",
-        "registered_year",
-        "developed_year",
     ]
     raw = RawSource(
         out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
@@ -3795,8 +3691,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
         "label": "Definicja",
         "text": "znaczenie",
     }
-    target = dict.fromkeys(("target_homonym", "target_sense", "label"), "")
-    target = {"target": "cel", **target}
+    target = {"target": "hasło", "target_homonym": ""}
     assert json.loads(red_back[0].cells["fields"]) == [
         {"label": "Odsyłacze", "text": [target]}
     ]
@@ -3822,8 +3717,8 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     ent_path = raw_wn / "plwordnet" / "lexical_entries.jsonl"
     ent_path.parent.mkdir(parents=True, exist_ok=True)
     entry = {
-        "position": 42,
-        "id": "plwn-ent-42",
+        "position": 1,
+        "id": "plwn-ent-1",
         "written_form": "budynkowy ",
         "part_of_speech": "a",
         "record": {
@@ -3899,7 +3794,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     syn_meta = wn_tbls["synsets"]
     assert "dataset" not in le_meta["columns"]
     assert "id" not in le_meta["columns"]
-    assert le_meta["columns"] == ["position", "written_form", "part_of_speech"]
+    assert le_meta["columns"] == ["written_form", "part_of_speech"]
     assert le_meta["constant_columns"] == {"dataset": "plwordnet"}
     assert le_meta["derived_template_columns"] == {
         "id": {"source": "position", "prefix": "plwn-ent-"}
@@ -3911,7 +3806,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     raw = RawSource(wn_out, "plwordnet", summary["tables"]["plwordnet"])
     le_back = next(iter(raw.records("lexical_entries")))
     syn_back = next(iter(raw.records("synsets")))
-    assert le_back.cells["id"] == "plwn-ent-42"
+    assert le_back.cells["id"] == "plwn-ent-1"
     assert le_back.cells["dataset"] == "plwordnet"
     assert le_back.cells["written_form"] == "budynkowy"
     assert json.loads(le_back.cells["record"]) == {
@@ -4049,7 +3944,6 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
     }
     assert suff_tables["records"]["text_cleanup"] == {
         "leading_ellipsis_stripped": 1,
-        "kept_notes": {"broken_ety_1_2": 1},
     }
     suff_src = RawSource(
         out, "wiktionary_suffixes", summary["tables"]["wiktionary_suffixes"]
@@ -4064,6 +3958,7 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
     assert sf_back[0].cells["dataset"] == "wiktionary_suffixes"
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     tmp_path: Path,
 ) -> None:
@@ -4089,6 +3984,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
                 ["remonter", "remonter#French"],
                 ["French", "French#English"],
             ],
+            "etymology_text": "From French remonter.",
             "senses": [make_sense("remonta", "noun", "feminine")],
             "dataset": "kaikki_enwiktionary",
         },
@@ -4116,6 +4012,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
             "head_templates",
             "etymology_templates",
             "etymology_links",
+            "etymology_text",
             "senses",
         ],
     )
@@ -4161,6 +4058,7 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     assert read_back[1].cells["etymology_templates"] == ""
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     tmp_path: Path,
 ) -> None:
@@ -4340,6 +4238,7 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     ) == ("1", '"uder"', '"frm"', '"volée"')
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_extracts_form_table_headers(
     tmp_path: Path,
 ) -> None:
@@ -4474,15 +4373,12 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
     assert hdr_meta["standard_rows"] == 1
     assert hdr_meta["affected_rows"] == TWO
 
-    # Active TSV and forms_tags_schemas.tsv omit technical headers.
+    # The active TSV omits technical headers.
     tsv_text = (out / "kaikki_enwiktionary" / "records.tsv").read_text("utf-8")
     assert "no-table-tags" not in tsv_text
-    schemas_text = (
-        out / "kaikki_enwiktionary" / "forms_tags_schemas.tsv"
-    ).read_text("utf-8")
-    assert "table-tags" not in schemas_text
-    assert "inflection-template" not in schemas_text
-    assert '"class"' not in schemas_text
+    assert "table-tags" not in tsv_text
+    assert "inflection-template" not in tsv_text
+    assert '"class"' not in tsv_text
 
     # Stage 00c reconstructs every row's forms list losslessly.
     read_back = list(
@@ -4824,6 +4720,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
         assert got_sense["categories"] == []
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
     tmp_path: Path,
 ) -> None:
@@ -4982,6 +4879,7 @@ def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
     assert "form_of" not in json.loads(read_back[0].cells["senses"])[0]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
     tmp_path: Path,
 ) -> None:
@@ -5110,6 +5008,7 @@ def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
     tmp_path: Path,
 ) -> None:
@@ -5135,6 +5034,7 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
                 ["volley", "volley#English"],
                 ["English", "en#Language"],
             ],
+            "etymology_text": "From English volley.",
             "senses": [
                 {
                     "tags": ["inanimate", "masculine"],
@@ -5178,6 +5078,7 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
             "head_templates",
             "etymology_templates",
             "etymology_links",
+            "etymology_text",
             "senses",
         ],
     )
@@ -5728,6 +5629,7 @@ def test_stage00b_kaikki_en_declinable_forms_deferral(
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_splits_inflection_template_name(
     tmp_path: Path,
 ) -> None:
@@ -6020,6 +5922,7 @@ def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
     """Verify PL dicts, records_categories, and compact sense_index."""
     sources = tmp_path / "sources"
@@ -6080,10 +5983,10 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     pl_tbl = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert set(pl_tbl[DICTIONARY_COLUMNS_KEY]) == {
+        "forms.form",
+        "pos_title",
         "forms.tags",
         "tags",
-        "senses.tags",
-        "senses.topics",
     }
     assert pl_tbl[COMPACT_SENSE_INDEX_KEY] == {
         "column": "senses.sense_index",
@@ -6112,8 +6015,9 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
             assert json.loads(rec.cells["forms"]) == expected["forms"]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
-    """Verify PL related normalization and collocation splitting."""
+    """Verify PL related normalization; collocations are dropped."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_plwiktionary")
     records: list[dict[str, Any]] = [
@@ -6198,49 +6102,9 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     rel_meta = pl_tbl[RELATED_KEY]
     expected_clean = 6
     assert rel_meta["rows"] == expected_clean
-    colloc_meta = rel_meta["collocations_file"]
-    assert colloc_meta["items"] == TWO
-    assert colloc_meta["affected_rows"] == TWO
-    assert colloc_meta["columns"] == list(RELATED_COLLOCATIONS_COLUMNS)
-    assert colloc_meta["json_columns"] == ["form"]
-    def_meta = colloc_meta["deferred_file"]
-    assert def_meta["path"] == (
-        "deferred/kaikki_plwiktionary/related_collocations.tsv"
-    )
-    assert def_meta["rows"] == TWO
-    assert def_meta["columns"] == list(DEFERRED_RELATED_COLLOCATIONS_COLUMNS)
-    assert def_meta["json_columns"] == ["text", "tags"]
-    assert def_meta["reasons"] == {
-        COLLOCATION_SENSE_INDEX_REASON: 1,
-        COLLOCATION_TAGS_REASON: 1,
-    }
-    assert def_meta["by_columns"] == {"sense_index": 1, "tags": 1}
+    assert rel_meta["dropped_collocations"] == len(records)
+    assert not list(out.rglob("*collocation*"))
     assert rel_meta["kept_notes"] == {"self_references": 1}
-    colloc_lines = (
-        (out / "kaikki_plwiktionary" / "related_collocations.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    assert colloc_lines[0].split("\t") == ["record_row", "template_id", "form"]
-    # Both headwords share the templates ``pan {}`` and ``święty {}``.
-    assert colloc_lines[1:] == ["1\t1\t", "1\t2\t", "2\t1\t", "2\t2\t"]
-    def_lines = (
-        (out / "deferred" / "kaikki_plwiktionary" / "related_collocations.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    assert def_lines[0].split("\t") == list(
-        DEFERRED_RELATED_COLLOCATIONS_COLUMNS
-    )
-    assert len(def_lines) == 1 + TWO
-    assert def_lines[1].startswith('3\t"Bielce • w Bielcach"\t1.1\t')
-    assert def_lines[1].endswith(f"\t{COLLOCATION_TAGS_REASON}\ttags")
-    assert def_lines[2].startswith(
-        '4\t"święta Felikula • dzień Felikuli"\t1\t'
-    )
-    assert def_lines[2].endswith(
-        f"\t{COLLOCATION_SENSE_INDEX_REASON}\tsense_index"
-    )
     read_back = list(
         RawSource(
             out,
@@ -6261,13 +6125,6 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     assert json.loads(read_back[3].cells["related"]) == [
         {"word": "Felikulanka"}
     ]
-    with pytest.raises(ValueError, match="Unexpected non-empty collocation"):
-        collocation_deferral(
-            RelatedCollocationRow(
-                text="x • y", sense_index="1.1", tags_json='["other"]'
-            ),
-            "1.1",
-        )
 
 
 def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:

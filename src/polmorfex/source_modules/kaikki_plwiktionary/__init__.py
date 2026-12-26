@@ -74,33 +74,24 @@ DICTIONARY_COLUMNS.register(
     "kaikki_plwiktionary",
     (
         DictionaryColumnSpec(
+            column="forms.form",
+            table_name="forms_endings",
+            key_column="pattern_id",
+            value_column="pattern",
+        ),
+        DictionaryColumnSpec(
+            column="pos_title",
+            table_name="pos_titles",
+            key_column="pos_title_id",
+        ),
+        DictionaryColumnSpec(
             column="forms.tags",
             table_name="forms_tags_schemas",
             dedup_slot_tags=True,
         ),
         DictionaryColumnSpec(
-            column="forms.recipe",
-            table_name="forms_recipes",
-            key_column="recipe_id",
-            value_column="recipe",
-        ),
-        DictionaryColumnSpec(
-            column="gloss_label",
-            table_name="gloss_labels",
-            key_column="label_id",
-            value_column="label",
-        ),
-        DictionaryColumnSpec(
             column="tags",
             table_name="tags_schemas",
-        ),
-        DictionaryColumnSpec(
-            column="senses.tags",
-            table_name="senses_tags_schemas",
-        ),
-        DictionaryColumnSpec(
-            column="senses.topics",
-            table_name="senses_topics_schemas",
         ),
     ),
 )

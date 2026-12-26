@@ -1,0 +1,9 @@
+record_row	template_index	template_name	arg_index	node_id	parent_node_id	relation	lang	term	uncertain	defer_reason	defer_columns	sources
+2	0	"ety"	3	1		"inh"	"zlw-opl"	"zima"	false	multiple_nodes	record_row	kaikki_enwiktionary
+2	0	"ety"	3	2	1	"inh"	"sla-pro"	"*zima"	false	multiple_nodes	record_row	kaikki_enwiktionary
+23	0	"etymon"	3	1		"lbor"	"la"	"prae-"	false	template_not_ety	template_name	kaikki_enwiktionary
+90	0	"ety"	3	1		"bor"	"de"	"Samum"	false	multiple_nodes	record_row	kaikki_enwiktionary
+90	0	"ety"	3	2	1	"uder"	"ar"	"سَمُوم"	false	multiple_nodes	record_row	kaikki_enwiktionary
+394	0	"etymon"	3	1		"inh"	"zlw-opl"	"aboć"	false	template_not_ety	template_name	kaikki_enwiktionary
+395	0	"etymon"	3	1		"inh"	"zlw-opl"	"aliż"	false	template_not_ety	template_name	kaikki_enwiktionary
+614	0	"etymon"	3	1		"bor"	"fr"	"gavroche"	false	template_not_ety	template_name	kaikki_enwiktionary

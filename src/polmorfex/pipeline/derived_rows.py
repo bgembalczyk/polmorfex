@@ -151,6 +151,8 @@ class RowFolder:
     spec: DerivedRowsSpec
     columns: Sequence[str]
     scattered: dict[str, list[Row]]
+    deduplicate: bool = False
+    duplicates: int = 0
     stats: dict[str, FamilyStats] = field(default_factory=dict)
     _tags: TagRules = field(init=False)
     _rest: Callable[[Row], tuple[str, ...]] = field(init=False)
@@ -176,11 +178,21 @@ class RowFolder:
         """Yield the rows to write, in the order of the source."""
         key_column = self.spec.key_column
         plans = {
-            key: iter(self._plan(members))
+            key: iter(self._plan(self._first_of_each(members, set())))
             for key, members in self.scattered.items()
         }
+        # Equal rows have one key, so only the rows of a key that stands
+        # in several places must be remembered.
+        seen: dict[str, set[tuple[str, ...]]] = {key: set() for key in plans}
         for key, run in groupby(rows, key=lambda item: item[1][key_column]):
             members = list(run)
+            if self.deduplicate:
+                new = self._first_of_each(
+                    [row for _, row in members], seen.get(key, set())
+                )
+                self.duplicates += len(members) - len(new)
+                kept = {id(row) for row in new}
+                members = [item for item in members if id(item[1]) in kept]
             plan = plans.get(key)
             if plan is None:
                 plan = iter(self._plan([row for _, row in members]))
@@ -190,6 +202,20 @@ class RowFolder:
                         self._tags.rows_of(row[self.spec.tag_column])
                     )
                     yield KeptRow(sample, row, is_base, missing)
+
+    def _first_of_each(
+        self, rows: list[Row], seen: set[tuple[str, ...]]
+    ) -> list[Row]:
+        """Return the rows not yet ``seen``, if duplicates go."""
+        if not self.deduplicate:
+            return rows
+        new: list[Row] = []
+        for row in rows:
+            cells = tuple(row.values())
+            if cells not in seen:
+                seen.add(cells)
+                new.append(row)
+        return new
 
     def _plan(self, rows: list[Row]) -> list[tuple[str, ...] | None]:
         """Return the missing tags of each row, or None to drop it."""

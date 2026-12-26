@@ -6,10 +6,15 @@ The recipe of a record is a list as long as its full list of forms:
 ``None`` for a form kept in ``forms.form``, else ``[before, after,
 base]``, where ``base`` is 0 for the headword and ``n`` for the n-th
 form of the full list.
+
+The kept forms are then stored as a pattern of endings shared by many
+words: ``[cut, endings]``, each form being the headword without its
+last ``cut`` characters and one of the ``endings``.
 """
 
 import json
 import re
+from itertools import takewhile
 from typing import cast
 
 from polmorfex.core.io import json_text
@@ -127,23 +132,18 @@ def encode_forms(headword: str, forms: list[str]) -> tuple[list[str], Recipe]:
     return literal, recipe if len(literal) < len(forms) else []
 
 
-def decode_forms(
-    headword: str, literal: list[str], recipe: Recipe
-) -> list[str]:
-    """Rebuild the full list of forms."""
-    stored = iter(literal)
-    full = [next(stored) if item is None else "" for item in recipe]
-    for index, item in enumerate(recipe):
-        if item is None:
-            continue
-        before, after, base = item
-        number = cast("int", base)
-        full[index] = compose(
-            str(before),
-            full[number - 1] if number else headword,
-            str(after),
-        )
-    return full
+def encode_endings(headword: str, forms: list[str]) -> list[object]:
+    """Return the pattern of ``forms`` as endings of the headword."""
+    columns = zip(headword, *forms, strict=False)
+    stem = len(list(takewhile(lambda chars: len(set(chars)) == 1, columns)))
+    return [len(headword) - stem, [form[stem:] for form in forms]]
+
+
+def decode_endings(headword: str, pattern: list[object]) -> list[str]:
+    """Rebuild the forms of a pattern of endings."""
+    cut, endings = cast("tuple[int, list[str]]", pattern)
+    stem = headword[: len(headword) - cut]
+    return [stem + ending for ending in endings]
 
 
 def split_gloss_label(gloss: str) -> tuple[str, str]:
@@ -175,18 +175,22 @@ def compact_pl_cells(row: dict[str, str]) -> None:
     headword = str(json.loads(row.get("word", "") or '""'))
     literal, recipe = encode_forms(headword, json.loads(cell))
     if recipe:
-        row["forms.form"] = json_text(literal)
         row[FORMS_RECIPE_COLUMN] = json_text(recipe)
+    row["forms.form"] = json_text(encode_endings(headword, literal))
 
 
 def restore_pl_cells(cells: dict[str, str]) -> None:
-    """Rebuild the cells that ``compact_pl_cells`` shortened."""
-    if label := cells.get(GLOSS_LABEL_COLUMN, ""):
-        rest = json.loads(cells["senses.glosses"])
-        cells["senses.glosses"] = json_text(f"{json.loads(label)} {rest}")
-    if recipe := cells.get(FORMS_RECIPE_COLUMN, ""):
-        headword = str(json.loads(cells.get("word", "") or '""'))
-        forms = decode_forms(
-            headword, json.loads(cells["forms.form"]), json.loads(recipe)
-        )
-        cells["forms.form"] = json_text(forms)
+    """Rebuild the forms that ``compact_pl_cells`` stored as endings.
+
+    Rows with a label or a recipe are deferred, so there is nothing
+    else to rebuild.
+    """
+    # Only the Kaikki PL rows have the recipe column.
+    if FORMS_RECIPE_COLUMN not in cells or not cells.get("forms.form", ""):
+        return
+    headword = str(json.loads(cells.get("word", "") or '""'))
+    forms = json.loads(cells["forms.form"])
+    # A list of forms starts with text, a pattern with a number.
+    if forms and isinstance(forms[0], int):
+        forms = decode_endings(headword, forms)
+    cells["forms.form"] = json_text(forms)

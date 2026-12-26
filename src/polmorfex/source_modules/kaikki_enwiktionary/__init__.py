@@ -6,7 +6,10 @@ from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
-from polmorfex.pipeline.etymology_cleanup import ETYMOLOGY_CLEANUP_SOURCES
+from polmorfex.pipeline.etymology_cleanup import (
+    ETYMOLOGY_CLEANUP_SOURCES,
+    GLOSSARY_LINKS,
+)
 from polmorfex.pipeline.form_cleanup import (
     COMPANION_TABLES,
     DEDUPLICATED_LISTS,
@@ -27,6 +30,9 @@ from polmorfex.pipeline.inflected_cleanup import (
     HEAD_ARGS2_EXCEPTION_TABLE,
     LEMMA_HEAD_COLUMNS,
     DerivedHeadRule,
+)
+from polmorfex.pipeline.kaikki_en_cleanup import (
+    ETYMOLOGY_TEXT_COLUMN,
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
@@ -58,6 +64,7 @@ from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
     KAIKKI_EN_DEPTHS,
     KAIKKI_EN_DROP,
+    KAIKKI_EN_GLOSSARY_LINKS,
     KAIKKI_EN_HEAD_TEMPLATE_ARGS,
     KAIKKI_EN_INFLECTION_TEMPLATE_ARGS,
     KAIKKI_EN_LEMMA_ONLY_COLUMNS,
@@ -83,6 +90,8 @@ SAMPLE_FIELDS.register(
 
 ETYMOLOGY_CLEANUP_SOURCES.register("kaikki_enwiktionary")
 
+GLOSSARY_LINKS.register("kaikki_enwiktionary", KAIKKI_EN_GLOSSARY_LINKS)
+
 FORM_DEFERRAL_RULES.register(
     "kaikki_enwiktionary",
     FormDeferralRule(
@@ -94,10 +103,6 @@ FORM_DEFERRAL_RULES.register(
 DICTIONARY_COLUMNS.register(
     "kaikki_enwiktionary",
     (
-        DictionaryColumnSpec(
-            column="forms.tags",
-            table_name="forms_tags_schemas",
-        ),
         DictionaryColumnSpec(
             column="senses.tags",
             table_name="records_tags_schemas",
@@ -133,21 +138,21 @@ DEDUPLICATED_LISTS.register(
     },
 )
 
+_HELPER_TEMPLATES = TemplateFilterRule(
+    group="etymology_templates",
+    name_column="etymology_templates.name",
+    columns=(
+        "etymology_templates.name",
+        "etymology_templates.args.1",
+        "etymology_templates.args.2",
+        "etymology_templates.args.3",
+    ),
+    excluded_names=HELPER_ETYMOLOGY_TEMPLATES,
+)
+
 TEMPLATE_FILTERS.register(
     "kaikki_enwiktionary",
-    (
-        TemplateFilterRule(
-            group="etymology_templates",
-            name_column="etymology_templates.name",
-            columns=(
-                "etymology_templates.name",
-                "etymology_templates.args.1",
-                "etymology_templates.args.2",
-                "etymology_templates.args.3",
-            ),
-            excluded_names=HELPER_ETYMOLOGY_TEMPLATES,
-        ),
-    ),
+    (_HELPER_TEMPLATES,),
 )
 
 COMPANION_TABLES.register(
@@ -221,6 +226,7 @@ LIFTS.register(
         KAIKKI_EN_LISTS.kept_keys(KAIKKI_EN_SKIP, KAIKKI_EN_DROP),
         skip=KAIKKI_EN_SKIP,
         depths=KAIKKI_EN_DEPTHS,
+        context=frozenset({ETYMOLOGY_TEXT_COLUMN}),
     ),
 )
 
@@ -326,6 +332,10 @@ TABLE_SPLITS.register(
                 "senses.tags",
                 "senses.id",
             ),
+            # Only ``head`` rows: the reader rebuilds ``head`` and
+            # ``pl``, which ``za niedługo`` (``pl-adv``) lacks.
+            ignored_templates=_HELPER_TEMPLATES,
+            ignored_if=("head_templates.name", '"head"'),
         ),
         TableSplit(
             table_name="declinable_forms",

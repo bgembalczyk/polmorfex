@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.constants import TSV_SUFFIX
+from polmorfex.pipeline.kaikki_deferral import DROPPED_COLUMNS
+from polmorfex.pipeline.singleton_lists import DEFERRED_DIRNAME
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 
 if TYPE_CHECKING:
@@ -31,9 +33,18 @@ class TableFiles:
         """Return the sample row matching ``writer.sample_columns``."""
         if not self.public:
             return None
-        if len(writer.sample_columns) > len(values):
+        if len(writer.sample_columns) > len(values) - len(writer.left_out):
             return [*values, self.source]
         return list(values)
+
+    def dropped(self, target: Path) -> dict[str, str]:
+        """Return the columns left out of the table at ``target``."""
+        if (
+            self.layout.listed is None
+            or DEFERRED_DIRNAME in target.relative_to(self.root).parts
+        ):
+            return {}
+        return DROPPED_COLUMNS.get(self.source, {}).get(target.stem, {})
 
     def write_row(
         self,
@@ -74,7 +85,8 @@ class TableFiles:
         name, columns = table
         if part not in writers:
             fname = self.layout.sidecar_name(part, f"{name}{TSV_SUFFIX}")
+            target = active_target.with_name(fname)
             writers[part] = TableTsvWriter.open(
-                stack, active_target.with_name(fname), list(columns)
+                stack, target, list(columns), self.dropped(target)
             )
         return writers[part]

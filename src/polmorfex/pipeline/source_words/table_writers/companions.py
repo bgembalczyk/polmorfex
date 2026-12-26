@@ -12,6 +12,12 @@ from polmorfex.pipeline.form_cleanup import (
     ROW_KEY_COLUMNS,
     CompanionTableSpec,
 )
+from polmorfex.pipeline.kaikki_deferral import (
+    CATEGORY_TABLE,
+    KAIKKI_PL_SOURCE,
+    MULTIPLE_CATEGORIES_REASON,
+    DeferredCells,
+)
 from polmorfex.pipeline.sense_id import (
     expand_column_names,
     expand_row_values,
@@ -81,8 +87,12 @@ class Companions:
         location: tuple[str, Path],
         record: tuple[int, dict[str, str]],
         sampling: tuple[bool, str],
-    ) -> None:
-        """Write split companion columns linked by row or key."""
+    ) -> list[DeferredCells]:
+        """Write split companion columns linked by row or key.
+
+        Return the listed categories, which the caller moves aside.
+        """
+        deferred: list[DeferredCells] = []
         part, active_target = location
         record_row, processed = record
         for spec, val_cols in self.layout.companions_for(part):
@@ -97,6 +107,22 @@ class Companions:
                 raw_items = processed.get(val_col, "")
                 items = json.loads(raw_items) if raw_items else []
                 if not items:
+                    continue
+                if (
+                    len(items) > 1
+                    and self.layout.listed is not None
+                    and self.files.source == KAIKKI_PL_SOURCE
+                    and spec.table_name == CATEGORY_TABLE
+                ):
+                    deferred.extend(
+                        DeferredCells(
+                            CATEGORY_TABLE,
+                            (json_text(item),),
+                            MULTIPLE_CATEGORIES_REASON,
+                            "record_row",
+                        )
+                        for item in items
+                    )
                     continue
                 comp_cols = [spec.key_column, spec.long_format_column]
                 writer = self.companion_writer(
@@ -121,3 +147,4 @@ class Companions:
                 comp_cols, comp_row, self.shared.split_ids
             )
             self.files.write_row(writer, values, sampling)
+        return deferred

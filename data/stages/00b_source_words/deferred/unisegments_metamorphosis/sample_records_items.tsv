@@ -1,0 +1,5 @@
+record_row	item	value	defer_reason	defer_columns	sources
+18		AUX	wrong_annotation	upos	unisegments_metamorphosis
+21		VERB	wrong_annotation	upos	unisegments_metamorphosis
+162		1	wrong_annotation	person	unisegments_metamorphosis
+176		1	wrong_annotation	person	unisegments_metamorphosis

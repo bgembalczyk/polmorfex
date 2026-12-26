@@ -1,5 +1,6 @@
 """Polish cleanup writers of the ``source_words`` stage."""
 
+import json
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -12,9 +13,16 @@ from polmorfex.pipeline.item_deferral import (
     DeferredItem,
     split_broken_items,
 )
+from polmorfex.pipeline.kaikki_deferral import (
+    DEFERRED_ELEMENT_COLUMNS,
+    DEFERRED_ELEMENT_JSON_COLUMNS,
+    DEFERRED_ELEMENTS_KEY,
+)
+from polmorfex.pipeline.kaikki_en_cleanup import KAIKKI_EN_SOURCE
 from polmorfex.pipeline.pl_cleanup import (
     PL_DEFERRED_COLUMNS,
     PL_DEFERRED_KEY,
+    PL_DERIVED_TEXT_KEY,
     PL_ETYMOLOGY_COLUMNS,
     PL_ETYMOLOGY_JSON_COLUMNS,
     PL_ETYMOLOGY_KEY,
@@ -25,7 +33,10 @@ from polmorfex.pipeline.pl_cleanup import (
     PlDeferred,
     PlFormCleanupStats,
     clean_pl_forms_row,
+    derived_text_summary,
     encode_pl_etymology_links,
+    is_derived_text,
+    split_malformed_etymology,
     split_malformed_forms,
     split_malformed_gloss,
     split_pl_links,
@@ -34,12 +45,14 @@ from polmorfex.pipeline.singleton_lists import (
     DEFERRED_DIRNAME,
 )
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
+from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
     from contextlib import ExitStack
     from pathlib import Path
 
+    from polmorfex.pipeline.kaikki_deferral import DeferredCells
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
@@ -48,7 +61,11 @@ if TYPE_CHECKING:
     )
 
 
-_ITEM_TABLE_COLUMNS = {**PL_DEFERRED_COLUMNS, ITEMS_TABLE: ITEMS_COLUMNS}
+_ITEM_TABLE_COLUMNS = {
+    **PL_DEFERRED_COLUMNS,
+    **DEFERRED_ELEMENT_COLUMNS,
+    ITEMS_TABLE: ITEMS_COLUMNS,
+}
 
 
 @dataclass(slots=True)
@@ -95,8 +112,17 @@ class PlCleanup:
         row, glosses = split_malformed_gloss(row)
         links: list[PlDeferred] = []
         if self.layout.clean_pl_etymology:
-            cell, links = split_pl_links(row.get("etymology_links", ""))
-            row = {**row, "etymology_links": cell}
+            headword = str(json.loads(row.get("word", "") or '""'))
+            cell, links = split_pl_links(
+                row.get("etymology_links", ""),
+                headword,
+                listed=self.layout.listed is not None,
+            )
+            text, texts = split_malformed_etymology(
+                row.get("etymology_texts", "")
+            )
+            row = {**row, "etymology_links": cell, "etymology_texts": text}
+            links += texts
         if items := [*forms, *glosses, *links]:
             self.write_pl_deferred(
                 stack, location, (record_row, items), sampling
@@ -114,6 +140,9 @@ class PlCleanup:
         record_row, row = record
         if (spec := ITEM_DEFERRAL_SPECS.get(self.files.source)) is None:
             return row
+        # Compacted rows have the listed columns only once compact.
+        if self.layout.compacts() and tuple(row) != COMPACT_COLUMNS:
+            return row
         row, items = split_broken_items(row, spec)
         if items:
             self.write_pl_deferred(
@@ -125,7 +154,9 @@ class PlCleanup:
         self,
         stack: ExitStack,
         location: tuple[str, Path],
-        payload: tuple[int, Sequence[PlDeferred | DeferredItem]],
+        payload: tuple[
+            int, Sequence[PlDeferred | DeferredItem | DeferredCells]
+        ],
         sampling: tuple[bool, str],
     ) -> None:
         """Stream broken items to their deferred TSVs."""
@@ -164,9 +195,11 @@ class PlCleanup:
             entry = writer.summary(self.files.root)
             columns = list(_ITEM_TABLE_COLUMNS[table])
             entry["columns"] = columns
-            # Only the Kaikki PL items hold JSON values.
-            entry["json_columns"] = (
-                [] if table == ITEMS_TABLE else columns[1:-2]
+            # The listed items hold no JSON values.
+            entry["json_columns"] = list(
+                DEFERRED_ELEMENT_JSON_COLUMNS.get(
+                    table, [] if table == ITEMS_TABLE else columns[1:-2]
+                )
             )
             entry["reasons"] = dict(
                 sorted(self.pl_deferred_reasons[owner, table].items())
@@ -175,7 +208,12 @@ class PlCleanup:
         if items := entries.pop(ITEMS_TABLE, None):
             summary[DEFERRED_ITEMS_KEY] = items
         if entries:
-            summary[PL_DEFERRED_KEY] = entries
+            key = (
+                DEFERRED_ELEMENTS_KEY
+                if self.files.source == KAIKKI_EN_SOURCE
+                else PL_DEFERRED_KEY
+            )
+            summary[key] = entries
 
     def write_pl_etymology(
         self,
@@ -190,7 +228,12 @@ class PlCleanup:
         part = location[0]
         record_row, row = record
         text_cell = row.get("etymology_texts", "")
-        if text_cell:
+        link_rows = encode_pl_etymology_links(row.get("etymology_links", ""))
+        # A record with links and no row has the text they make, so an
+        # empty row stands for no text.
+        if (text_cell or link_rows) and not is_derived_text(
+            text_cell, link_rows
+        ):
             writer = self.files.sidecar_writer(
                 stack,
                 self.pl_ety_writers,
@@ -200,7 +243,6 @@ class PlCleanup:
             self.pl_ety_rows[part] = self.pl_ety_rows.get(part, 0) + 1
             values = (str(record_row), text_cell)
             self.files.write_row(writer, values, sampling)
-        link_rows = encode_pl_etymology_links(row.get("etymology_links", ""))
         if link_rows:
             lwriter = self.files.sidecar_writer(
                 stack,
@@ -225,6 +267,7 @@ class PlCleanup:
             return
         entry: dict[str, Any] = {
             "default_target_lang": PL_ETYMOLOGY_LINK_DEFAULT_LANG,
+            PL_DERIVED_TEXT_KEY: derived_text_summary(),
         }
         if t_writer := self.pl_ety_writers.get(part):
             t_entry = t_writer.summary(self.files.root)

@@ -1,9 +1,10 @@
 """The ``TableTsvWriter`` class of the ``source_words`` stage."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Self, override
 
 from polmorfex.core.io import SampledTsvWriter
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_LINK_COLUMNS,
     ETYMOLOGY_LINK_JSON_COLUMNS,
@@ -33,11 +34,80 @@ from polmorfex.pipeline.sense_id import (
 from polmorfex.pipeline.singleton_lists import DEFER_METADATA_COLUMNS
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping, Sequence
+    from contextlib import ExitStack
     from pathlib import Path
 
 
 class TableTsvWriter(SampledTsvWriter):
-    """A source-words table TSV that knows how to summarize itself."""
+    """A source-words table TSV that knows how to summarize itself.
+
+    ``dropped`` names the columns which the file leaves out, as each of
+    them holds one cell; the summary keeps that cell.
+    """
+
+    logical: tuple[str, ...] = ()
+    left_out: dict[int, tuple[str, str]]
+
+    @classmethod
+    @override
+    def open(
+        cls,
+        stack: ExitStack,
+        target: Path,
+        columns: list[str],
+        dropped: Mapping[str, str] | None = None,
+    ) -> Self:
+        """Open this writer for ``target`` and its sample."""
+        cells = dropped or {}
+        writer = super().open(
+            stack, target, [name for name in columns if name not in cells]
+        )
+        writer.logical = tuple(columns)
+        writer.left_out = {
+            index: (name, cells[name])
+            for index, name in enumerate(columns)
+            if name in cells
+        }
+        return writer
+
+    def _without_left_out(self, cells: Sequence[str]) -> list[str]:
+        return [
+            cell
+            for index, cell in enumerate(cells)
+            if index not in self.left_out
+        ]
+
+    @override
+    def write_public(
+        self,
+        values: tuple[str, ...],
+        public: list[str] | None,
+        *,
+        sampled: bool,
+        key: str | None = None,
+    ) -> None:
+        """Write the row without the left out columns."""
+        if self.left_out:
+            for index, (name, cell) in self.left_out.items():
+                if values[index] != cell:
+                    msg = (
+                        f"{self.path.name} leaves out {name!r}, which holds"
+                        f" {values[index]!r} and not {cell!r}"
+                    )
+                    raise ValueError(msg)
+            values = tuple(self._without_left_out(values))
+            public = None if public is None else self._without_left_out(public)
+        super().write_public(values, public, sampled=sampled, key=key)
+
+    @override
+    def summary(self, root: Path) -> dict[str, Any]:
+        """Describe the table, with the cells which it leaves out."""
+        entry = super().summary(root)
+        if self.left_out:
+            entry["columns"] = list(self.logical)
+            entry[DROPPED_COLUMNS_KEY] = dict(self.left_out.values())
+        return entry
 
     def deferred_summary(
         self,
