@@ -1829,12 +1829,12 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24. Po REF-371, REF-372 i REF-373.
 
-- [ ] Przenieść `pipeline/plwordnet_cleanup.py`,
+- [x] Przenieść `pipeline/plwordnet_cleanup.py`,
   `pipeline/plwordnet_relations.py` i `pipeline/plwordnet_writer_base.py`
   do `source_modules/plwordnet/cleanup/`, bez reeksportów, z układem jak
   w REF-378: `constants.py`, `functions.py` i moduł na każdą klasę.
   `PLWN_DC` trafia do `source_modules/plwordnet/constants.py`.
-- [ ] `pipeline` nie importuje pakietów źródeł, więc dodać w
+- [x] `pipeline` nie importuje pakietów źródeł, więc dodać w
   `source_words/hooks.py` rejestr `SOURCE_EXPORTS` fabryk klasy, która
   trzyma stan eksportu jednego źródła (protokół `SourceExport`):
   - `encoder(table, columns, …)` — koder tabeli albo `None` (protokół
@@ -1845,10 +1845,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 
   Implementuje ją klasa w pakiecie `plwordnet`; zastępuje parametr
   `PlwnState | None` i pary `options` w `export_table`.
-- [ ] W `word_extraction/hooks.py` dodać rejestr `ROW_RESTORES` klas
+- [x] W `word_extraction/hooks.py` dodać rejestr `ROW_RESTORES` klas
   scalających tabele towarzyszące przy odczycie; zarejestrować
   `PlWordNetSynsetMerger` i `PlWordNetEntryMerger`.
-- [ ] W rdzeniu nazwy `plwn_*` zastąpić ogólnymi (np. `plwn_writer` →
+- [x] W rdzeniu nazwy `plwn_*` zastąpić ogólnymi (np. `plwn_writer` →
   `encoder`, `_plwn_columns` → `_encoded_columns`, `_plwn_summary` →
   `_encoded_summary`).
 - W `Record.read_tsv` pętla po klasach scalających może przekroczyć
@@ -1861,6 +1861,15 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `source_modules/test_plwordnet.py`,
   `test_plwordnet_cleanup.py` i `test_source_words.py`.
+- Wykonanie (2026-12-26): krok f — klasy z `plwordnet_cleanup.py`
+  przeniesione do osobnych modułów (`plwn_synset_merger.py`,
+  `plwn_entry_merger.py`, `plwn_synset_writer.py`,
+  `plwn_entry_writer.py`; współdzielony `_NodeChildren` w
+  `node_children.py`), funkcje wraz z `PLWN_REL_TYPE_COLUMNS` do
+  `functions.py`, `inverse_of` do `plwn_relation.py` (rozwiązanie
+  cyklu importów `functions` ↔ `plwn_relation`), stary plik usunięty,
+  `cleanup/__init__.py` eksportuje nazwy publiczne. Bramki zielone:
+  ruff, mypy --strict, lint-imports, pytest (727 testów).
 
 ### REF-380 — kod CCPL z `pipeline/` do pakietu źródła
 

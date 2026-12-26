@@ -7,11 +7,15 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_SOURCE,
     PLWN_SYNSET_SOURCE_COLUMNS,
 )
-from polmorfex.source_modules.plwordnet.cleanup.plwn_state import PlwnState
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_cleanup import (
-    PlWordNetEntryWriter,
-    PlWordNetSynsetWriter,
+from polmorfex.source_modules.plwordnet.cleanup.functions import (
     write_plwn_links,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwn_entry_writer import (
+    PlWordNetEntryWriter,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwn_state import PlwnState
+from polmorfex.source_modules.plwordnet.cleanup.plwn_synset_writer import (
+    PlWordNetSynsetWriter,
 )
 
 if TYPE_CHECKING:

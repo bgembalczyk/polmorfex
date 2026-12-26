@@ -20,9 +20,9 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
 )
 from polmorfex.source_modules.plwordnet.cleanup.functions import (
     expand_id,
-    inverse_of,
     shorten_id,
 )
+from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import inverse_of
 from tests.test_helpers import load_yaml_mapping
 from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 

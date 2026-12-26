@@ -3,15 +3,25 @@
 from typing import TYPE_CHECKING, NamedTuple
 
 from polmorfex.source_modules.plwordnet.cleanup.constants import (
+    ANY_INVERSE,
     PLWN_NOTE_PREFIX,
+    PLWN_SYMMETRIC_RELATIONS,
 )
-from polmorfex.source_modules.plwordnet.cleanup.functions import inverse_of
 from polmorfex.source_modules.plwordnet.cleanup.relation_type import (
     RelationType,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+
+
+def inverse_of(relation: str) -> str:
+    """Return the key of the inverse relation, or "" if it has none."""
+    if relation in PLWN_SYMMETRIC_RELATIONS:
+        return relation
+    rel_type, separator, number = relation.partition(":")
+    inverse = ANY_INVERSE.get(rel_type)
+    return f"{inverse}{separator}{number}" if inverse else ""
 
 
 class PlwnRelation(NamedTuple):

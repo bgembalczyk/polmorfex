@@ -20,8 +20,10 @@ from polmorfex.pipeline.source_words.hooks import SOURCE_EXPORTS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_cleanup import (
+from polmorfex.source_modules.plwordnet.cleanup.plwn_entry_merger import (
     PlWordNetEntryMerger,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwn_synset_merger import (
     PlWordNetSynsetMerger,
 )
 from polmorfex.source_modules.plwordnet.constants import (
