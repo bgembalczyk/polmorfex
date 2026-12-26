@@ -7,9 +7,9 @@ import pytest
 
 from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.etymology_cleanup import (
-    _LANG_PREFIX_RE,
     ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
+    LANG_PREFIX_RE,
     UNPARSABLE_ETYMOLOGY_REASON,
     EtymologyNodeMerger,
 )
@@ -6236,10 +6236,10 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
 
 def test_prefix_regex_groups_keep_results() -> None:
     """Match results of the prefix/slash regexes stay unchanged."""
-    lang = _LANG_PREFIX_RE.match("fr: bouche")
+    lang = LANG_PREFIX_RE.match("fr: bouche")
     assert lang is not None
     assert (lang.group(1), lang.group(2)) == ("fr", " bouche")
-    assert _LANG_PREFIX_RE.match("fr") is None
+    assert LANG_PREFIX_RE.match("fr") is None
     qual = QUAL_PREFIX_RE.match("przest. dawny")
     assert qual is not None
     assert (qual.group(1), qual.group(2)) == ("przest", "dawny")
