@@ -1576,14 +1576,14 @@ W koordynatorze zostają `write`, `write_kept`, `_transform_active_row`,
 
 Kroki, każdy osobnym commitem z zielonymi bramkami:
 
-- [ ] 1. Utworzyć pakiet i przenieść `TableWriters` bez zmian.
-- [ ] 2. `ColumnLayout` i `TableFiles` (używają ich pozostałe części).
-- [ ] 3. `RowChecks` i `DeferredRows`.
-- [ ] 4. `CellCleanup` i `ListCleanup`.
-- [ ] 5. `Dictionaries`, `Companions`, `SharedCells`.
-- [ ] 6. `DeferredForms`, `FormHeaders`, `FormExceptions`,
+- [x] 1. Utworzyć pakiet i przenieść `TableWriters` bez zmian.
+- [x] 2. `ColumnLayout` i `TableFiles` (używają ich pozostałe części).
+- [x] 3. `RowChecks` i `DeferredRows`.
+- [x] 4. `CellCleanup` i `ListCleanup`.
+- [x] 5. `Dictionaries`, `Companions`, `SharedCells`.
+- [x] 6. `DeferredForms`, `FormHeaders`, `FormExceptions`,
   `DerivedHeads`, `Paradigms`.
-- [ ] 7. `EtymologySidecars`, `RelatedSidecars`, `PlCleanup`,
+- [x] 7. `EtymologySidecars`, `RelatedSidecars`, `PlCleanup`,
   `UwSidecars`.
 
 Zasady:
@@ -1601,6 +1601,15 @@ Zasady:
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_token_rows.py` i `test_singleton_lists.py`.
+- Wykonanie (2026-12-25): kroki 1–7 zakończone. Ostatni krok
+  (REF-371g5) przeniósł `_clean_uw` i `_apply_uw_metadata` do
+  `table_writers/uw_sidecars.py` jako metody `clean_uw` i
+  `apply_uw_metadata` klasy `UwSidecars`; `TableWriters` tworzy ją w
+  `__post_init__` i woła przez `self.uw_sidecars`. Kolejność kroków w
+  `_transform_active_row` i kluczy SUMMARY.yaml bez zmian; bez
+  `noqa`, `type: ignore` i aliasów. Bramki zielone: ruff check,
+  ruff format, mypy --strict (297 plików), lint-imports (2 umowy),
+  pytest (727 passed).
 
 ### REF-372 — `source_words/functions.py`: metody `RawSource` i `TableWriters`
 

@@ -55,15 +55,6 @@ from polmorfex.pipeline.nkjp_cleanup import (
     clean_token_cells,
     lemmas_metadata,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup import (
-    UW_JSON_COLUMNS,
-    UW_KEY,
-    UW_REDIRECTS_PART,
-    UW_TABLE_COLUMNS,
-    uw_metadata,
-    uw_record_row,
-    uw_redirect_row,
-)
 from polmorfex.pipeline.plwordnet_cleanup import (
     PLWN_ENTRY_COLUMNS,
     PLWN_SYNSET_COLUMNS,
@@ -127,6 +118,9 @@ from polmorfex.pipeline.source_words.table_writers.pl_cleanup_writers import (
 )
 from polmorfex.pipeline.source_words.table_writers.related_sidecars import (
     RelatedSidecars,
+)
+from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
+    UwSidecars,
 )
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
@@ -259,9 +253,6 @@ class TableWriters:
     active: dict[str, TableTsvWriter]
     form_exceptions: FormExceptions
     derived_exceptions: dict[str, TableTsvWriter]
-    uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
-        default_factory=dict
-    )
     ccpl_context: CcplTokenContext | None = None
     deferred_rows: DeferredRows = field(init=False)
     dictionaries: Dictionaries = field(init=False)
@@ -270,6 +261,7 @@ class TableWriters:
     etymology_sidecars: EtymologySidecars = field(init=False)
     pl_cleanup: PlCleanup = field(init=False)
     related: RelatedSidecars = field(init=False)
+    uw_sidecars: UwSidecars = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
@@ -290,6 +282,11 @@ class TableWriters:
             clean_pl_forms=self.cells.clean_pl_forms,
         )
         self.related = RelatedSidecars(
+            files=self.files,
+            layout=self.layout,
+            pl_cleanup=self.pl_cleanup,
+        )
+        self.uw_sidecars = UwSidecars(
             files=self.files,
             layout=self.layout,
             pl_cleanup=self.pl_cleanup,
@@ -597,7 +594,7 @@ class TableWriters:
         processed = self.cells.apply_text_cleanup(
             active_part, processed, part_cols_set
         )
-        processed = self._clean_uw(
+        processed = self.uw_sidecars.clean_uw(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -635,39 +632,6 @@ class TableWriters:
             stack, (active_part, active_target), (record_row, items), sampling
         )
         return processed
-
-    def _clean_uw(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> dict[str, str]:
-        """Resolve UW references; write long and deferred tables."""
-        record_row, row = record
-        if self.layout.uw_index is None:
-            return row
-        if location[0] == UW_REDIRECTS_PART:
-            cells, items = uw_redirect_row(row, self.layout.uw_index)
-            tables: dict[str, list[tuple[str, ...]]] = {}
-        else:
-            cells, tables, items = uw_record_row(row, self.layout.uw_index)
-        if items:
-            self.pl_cleanup.write_pl_deferred(
-                stack, location, (record_row, items), sampling
-            )
-        for name, rows in tables.items():
-            writer = self.files.sidecar_writer(
-                stack,
-                self.uw_writers.setdefault(name, {}),
-                location,
-                (name, UW_TABLE_COLUMNS[name]),
-            )
-            for values in rows:
-                self.files.write_row(
-                    writer, (str(record_row), *values), sampling
-                )
-        return cells
 
     def _clean_tokens(
         self,
@@ -754,32 +718,9 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self.paradigms.apply_paradigm_metadata(summary, part)
-        self._apply_uw_metadata(summary, part)
+        self.uw_sidecars.apply_uw_metadata(summary, part)
         _ = part_cols_set
         return summary
-
-    def _apply_uw_metadata(self, summary: dict[str, Any], part: str) -> None:
-        """Attach the UW long tables and how to read them back."""
-        if self.layout.uw_index is None:
-            return
-        columns = summary["columns"]
-        summary["json_columns"] = [
-            *summary["json_columns"],
-            *(
-                name
-                for name in columns
-                if name in UW_JSON_COLUMNS
-                and name not in summary["json_columns"]
-            ),
-        ]
-        summary[UW_KEY] = uw_metadata(
-            columns,
-            {
-                name: writers[part].summary(self.files.root)
-                for name, writers in self.uw_writers.items()
-                if part in writers
-            },
-        )
 
     def active_summary(
         self, part: str, base_lifted: dict[str, Any]
