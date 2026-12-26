@@ -1,113 +1,25 @@
-"""Split and restore hyphen-delimited Kaikki identifier columns."""
+"""Functions of the sense-ID package."""
 
 import json
-import re
-from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.io import json_text, str_column
-from polmorfex.core.source_registry import (
-    SourceRegistry,
+from polmorfex.pipeline.sense_id.constants import (
+    EXTRA_SPLIT_IDS,
+    SENSE_ID_COLUMN,
+    SENSE_ID_COLUMNS,
+    SENSE_ID_CONSTANTS,
+    SENSE_ID_SEPARATOR,
+    TWO_PARTS,
 )
+from polmorfex.pipeline.sense_id.derived_id_part import DerivedIdPart
+from polmorfex.pipeline.sense_id.split_id_spec import SplitIdSpec
 
 if TYPE_CHECKING:
+    import re
     from collections.abc import Callable, Mapping, Sequence
 
     import pyarrow as pa
-
-SENSE_ID_COLUMN = "senses.id"
-SGJP_LEMMA_COLUMN = "lemma"
-SGJP_LEMMA_SEPARATOR = ":"
-SGJP_LEMMA_PARTS: tuple[str, ...] = ("lemma", "homonym")
-SGJP_LEMMA_OPTIONAL: tuple[str, ...] = ("homonym",)
-SPLIT_ID_COLUMNS_KEY = "split_id_columns"
-SENSE_ID_SEPARATOR = "-"
-_TWO_PARTS = 2
-SENSE_ID_HASH_COLUMN = "senses.id.hash"
-SENSE_ID_COLUMNS: tuple[str, ...] = (
-    "senses.id.edition",
-    "senses.id.word",
-    "senses.id.lang",
-    "senses.id.pos",
-    SENSE_ID_HASH_COLUMN,
-)
-SENSE_ID_CONSTANTS: SourceRegistry[dict[str, str]] = SourceRegistry(
-    "SENSE_ID_CONSTANTS",
-    {},
-)
-
-# Wiktextract sense IDs join 5 fields with "-"; the word and hash may
-# contain hyphens, POS may contain underscores (e.g. adv_phrase), and
-# collision hashes exceed 8 characters (e.g. ~TxGyYXK1).
-_SENSE_ID_RE = re.compile(
-    r"^(?P<lang>[a-z]+)-(?P<word>.+)-(?P<kind>[a-z]+)"
-    r"-(?P<pos>[a-z_]+)-(?P<hash>[A-Za-z0-9~-]{8,})$"
-)
-# SGJP lemmas have an optional single-colon homonym suffix.
-SGJP_LEMMA_RE = re.compile(r"^(?P<lemma>[^:]+)(?::(?P<homonym>[^:]+))?$")
-
-
-@dataclass(frozen=True, slots=True)
-class DerivedIdPart:
-    """Rule deriving a split ID part from another row column."""
-
-    from_column: str
-    replace: tuple[str, str] | None = None
-
-    def compute(self, row: Mapping[str, str]) -> str:
-        """Compute the expected decoded part string from ``row``."""
-        raw = row.get(self.from_column, "")
-        if not raw:
-            return ""
-        text = str(json.loads(raw))
-        if self.replace is not None:
-            old, new = self.replace
-            text = text.replace(old, new)
-        return text
-
-
-@dataclass(frozen=True, slots=True)
-class SplitIdSpec:
-    """Physical storage and invariants for a hyphen-split column."""
-
-    all_parts: tuple[str, ...]
-    stored_parts: tuple[str, ...]
-    constants: dict[str, str]
-    derived: dict[str, DerivedIdPart]
-    separator: str = SENSE_ID_SEPARATOR
-    pattern: re.Pattern[str] = _SENSE_ID_RE
-    optional_parts: tuple[str, ...] = ()
-    json_encoded: bool = True
-
-    def metadata(self) -> dict[str, Any]:
-        """Build ``split_id_columns`` SUMMARY metadata."""
-        meta: dict[str, Any] = {
-            "columns": list(self.stored_parts),
-            "separator": self.separator,
-        }
-        if self.stored_parts != self.all_parts:
-            meta["parts"] = list(self.all_parts)
-        if self.constants:
-            meta["constants"] = dict(self.constants)
-        if self.derived:
-            derived_meta: dict[str, Any] = {}
-            for part_col, rule in self.derived.items():
-                entry: dict[str, Any] = {"from_column": rule.from_column}
-                if rule.replace is not None:
-                    entry["replace"] = list(rule.replace)
-                derived_meta[part_col] = entry
-            meta["derived"] = derived_meta
-        if self.optional_parts:
-            meta["optional_parts"] = list(self.optional_parts)
-        if not self.json_encoded:
-            meta["json_encoded"] = False
-        return meta
-
-
-# Further split columns of a source, by column name.
-EXTRA_SPLIT_IDS: SourceRegistry[dict[str, SplitIdSpec]] = SourceRegistry(
-    "EXTRA_SPLIT_IDS"
-)
 
 
 def split_id_columns_for(
@@ -173,7 +85,7 @@ def _split_plain_parts(
     if not cell:
         return None
     if (
-        len(spec.all_parts) == _TWO_PARTS
+        len(spec.all_parts) == TWO_PARTS
         and spec.stored_parts == spec.all_parts
         and spec.optional_parts == (spec.all_parts[1],)
     ):
@@ -327,8 +239,8 @@ def _restore_one_split_id(
         not json_encoded
         and not constants
         and not derived
-        and len(all_parts) == _TWO_PARTS
-        and len(stored_cols) == _TWO_PARTS
+        and len(all_parts) == TWO_PARTS
+        and len(stored_cols) == TWO_PARTS
         and optional_raw == (all_parts[1],)
     ):
         first = cells.pop(stored_cols[0], "")
@@ -391,8 +303,8 @@ def compile_split_id_restorer(
             not json_encoded
             and not constants
             and not derived
-            and len(all_parts) == _TWO_PARTS
-            and len(stored_cols) == _TWO_PARTS
+            and len(all_parts) == TWO_PARTS
+            and len(stored_cols) == TWO_PARTS
             and optional_raw == (all_parts[1],)
         ):
             first_col, second_col = stored_cols
