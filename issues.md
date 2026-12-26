@@ -1251,7 +1251,11 @@ SRC-07m, krok e na końcu.
 - [ ] SRC-08d: `git mv` `kaikki_deferral.py` do
   `source_modules/_families/kaikki/`.
 - [ ] SRC-08e: `git mv` `pl_cleanup`, `pl_compaction` i `related_cleanup`
-  do `source_modules/kaikki_plwiktionary/`.
+  do `source_modules/kaikki_plwiktionary/`. Razem z `pl_cleanup`
+  przenieść `pl_form_cleanup_stats.py` z klasą `PlFormCleanupStats`.
+  Przenieść jej użycia do kodu źródła po wydzieleniu haków w SRC-08a,
+  żeby `pipeline` nie importował pakietu Kaikki PL. Zachować nazwy,
+  wartości i kolejność liczników w `SUMMARY.yaml`.
 
 ### SRC-09 — `nkjp1m`
 
