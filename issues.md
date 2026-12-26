@@ -1208,6 +1208,16 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
   Zachować wybór reguły z `FORM_HEADER_RULES` oraz zwracanie `None`,
   gdy źródło nie ma reguły lub brakuje wymaganych kolumn.
 - [ ] SRC-07d: `RecordRestorer` i nagłówki form, odczyt.
+  Przenieść `_iter_header_groups` i `_reinsert_headers` z
+  `pipeline/form_headers/form_header_merger.py` do
+  `pipeline/form_headers/functions.py` jako publiczne
+  `iter_header_groups` i `reinsert_headers`. Uprościć typ wyniku
+  `iter_header_groups`, np. przez nazwany typ grupy z numerem wiersza
+  i nagłówkami albo metodę klasy zwracającą takie grupy.
+  `reinsert_headers` nadal modyfikuje komórki w miejscu i zwraca `None`.
+  Zaktualizować wywołania w `FormHeaderMerger`. Zachować strumieniowe
+  grupowanie wierszy TSV na granicach partii, `NO_HEADERS_SENTINEL`
+  i odtwarzanie nagłówków na pierwotnych indeksach.
 - [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.
 - [ ] SRC-07f: szablony `head`, odczyt.
 - [ ] SRC-07g: tabele boczne etymologii, zapis.
