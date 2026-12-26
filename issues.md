@@ -985,6 +985,31 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 - Weryfikacja obejmuje zgodność bajtową TSV, próbek oraz `SUMMARY.yaml`,
   w tym kolejność kluczy, i standardowe bramki projektu.
 
+### REF-409 — podział `RawSource.export_table` w etapie 00b
+
+- [ ] Podzielić rozbudowaną metodę `RawSource.export_table` w
+  `src/polmorfex/pipeline/source_words/raw_source.py` (obecnie ponad
+  220 linii) na mniejsze, spójne elementy według odpowiedzialności:
+  wyznaczenie planu kolumn i reguł czyszczenia tabeli, zbudowanie
+  obiektów konfiguracji i pisarzy (`ColumnLayout`, `TableFiles`,
+  `RowChecks`, `SharedCells`, `CellCleanup`, `ListCleanup`,
+  `TableWriters`), wstępne przebiegi zliczające (`list_records`,
+  `count_listed`) oraz wykonanie zapisu i zebranie podsumowań.
+- [ ] Rozważyć wydzielenie pośredniej struktury lub metod pomocniczych
+  (albo klas budujących konfigurację), tak aby ograniczyć liczbę
+  zmiennych lokalnych i argumentów przekazywanych między etapami
+  przygotowania tabeli.
+- [ ] Uzgodnić zmiany z REF-408 (podział `TableWriters`, `RowChecks`,
+  `ColumnLayout` i wynik `collect_summaries`) oraz z SRC-07–SRC-10
+  (zastępowanie gałęzi dla konkretnych źródeł hakami).
+- Zachować kolejność przebiegów (`list_records` i `count_listed` przed
+  utworzeniem `row_folder` i zapisem wierszy), zgodność bajtową TSV,
+  próbek oraz `SUMMARY.yaml` (w tym kolejność kluczy).
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_words.py`
+  i `test_singleton_lists.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
