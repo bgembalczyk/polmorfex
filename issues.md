@@ -762,6 +762,19 @@ zakresu i ryzyka, żeby wykonawca nie musiał jej powtarzać. Obowiązują
 zasady z `AGENTS.md` (`ruff`, `mypy --strict`, hooki bez `--no-verify`,
 commit po spójnym etapie, bez `git push`).
 
+### REF-403 — przenieść stałe z `core/morphology` do `core/constants.py`
+
+- [ ] Przenieść `MORPH_SEPARATOR` i `RESERVED` z
+  `src/polmorfex/core/morphology/constants.py` do
+  `src/polmorfex/core/constants.py`. Zachować wartości i dodać obie
+  nazwy do `__all__` modułu docelowego.
+- [ ] Przepiąć import `RESERVED` w `core/filters/functions.py`,
+  sprawdzić pozostałe odwołania i usunąć pakiet
+  `src/polmorfex/core/morphology/`.
+- Weryfikacja obejmuje brak odwołań do usuniętego pakietu w kodzie
+  i testach oraz zachowanie reguł filtrowania słów. Uruchomić `ruff`,
+  `mypy --strict`, `lint-imports` i `pytest`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
