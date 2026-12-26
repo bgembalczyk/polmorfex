@@ -21,9 +21,7 @@ from polmorfex.readers.base.functions import (
 )
 from polmorfex.readers.base.inflection_meta import InflectionMeta
 from polmorfex.readers.base.tags import (
-    common_lemma_pos_flag,
     is_base_participle_gerund_tag,
-    qualifier_meta,
     tag_pos_meta,
 )
 
@@ -41,11 +39,9 @@ __all__ = [
     "RARE_QUALIFIERS",
     "Entry",
     "InflectionMeta",
-    "common_lemma_pos_flag",
     "is_base_participle_gerund_tag",
     "joined",
     "json_values",
-    "qualifier_meta",
     "single_word",
     "tag_pos_meta",
 ]

@@ -20,7 +20,7 @@ from polmorfex.sources import (
     SourceError,
     discover_manifests,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     REPO_ROOT,
     SOURCES_DIR,
     create_fixture_sources,

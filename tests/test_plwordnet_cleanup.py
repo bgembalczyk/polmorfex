@@ -6,23 +6,25 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.io import dump_yaml
-from polmorfex.pipeline.plwordnet_relations import (
-    PLWN_DC_DESC_KEY,
-    PLWN_DC_ID_KEY,
-    PLWN_DC_REL_KEY,
-    PLWN_DC_TYPE_KEY,
-    PLWN_ID_SUFFIXES,
-    expand_id,
-    inverse_of,
-    shorten_id,
-)
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from tests.test_helpers import load_yaml_mapping
-from tests.test_helpers import singleton_lists_write_manifest as write_manifest
+from polmorfex.source_modules.plwordnet.cleanup.constants import (
+    PLWN_DC_DESC_KEY,
+    PLWN_DC_ID_KEY,
+    PLWN_DC_REL_KEY,
+    PLWN_DC_TYPE_KEY,
+    PLWN_ID_SUFFIXES,
+)
+from polmorfex.source_modules.plwordnet.cleanup.functions import (
+    expand_id,
+    shorten_id,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import inverse_of
+from tests.helpers import load_yaml_mapping
+from tests.helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -19,7 +19,7 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from tests.test_helpers import (
+from tests.helpers import (
     create_fixture_sources,
     load_yaml_mapping,
     options,

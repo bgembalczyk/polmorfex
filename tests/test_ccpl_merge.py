@@ -10,7 +10,7 @@ from polmorfex.source_modules.ccpl.table import (
     build_token,
     split_record,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     AGLT,
     PRAET,
     UNCHANGED,

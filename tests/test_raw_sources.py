@@ -8,7 +8,7 @@ from polmorfex.pipeline.raw_sources import (
     RawSources,
     RawSourcesOptions,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     read_jsonl,
     write_manifest,
     write_reference_source,

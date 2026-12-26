@@ -4,7 +4,7 @@ import json
 
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.readers.base.entry import Feature, Node
-from polmorfex.readers.lexical import kaikki_entries
+from polmorfex.source_modules._families.kaikki.entries import kaikki_entries
 from polmorfex.source_modules._families.morfeusz.entries import tab_entry
 from polmorfex.source_modules._families.wiktionary_affixes.adapter import (
     affixes,

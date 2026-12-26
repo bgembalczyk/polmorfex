@@ -28,12 +28,12 @@ from polmorfex.pipeline.unisegments_cleanup import (
 from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
     unisegments,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     load_yaml_mapping,
     unisegments_cells,
     write_raw_jsonl,
 )
-from tests.test_helpers import singleton_lists_write_manifest as write_manifest
+from tests.helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path

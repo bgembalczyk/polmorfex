@@ -10,4 +10,14 @@ UNISEGMENTS_COLUMNS = (
     "annotation_json",
 )
 
-__all__ = ["UNISEGMENTS_COLUMNS"]
+# Coarse part of speech (Polish WFN) of each UniSegments UPOS tag.
+UPOS = {
+    "NOUN": "N",
+    "PROPN": "N",
+    "ADJ": "J",
+    "ADV": "R",
+    "VERB": "V",
+    "AUX": "V",
+}
+
+__all__ = ["UNISEGMENTS_COLUMNS", "UPOS"]

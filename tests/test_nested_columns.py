@@ -18,7 +18,7 @@ from polmorfex.readers.base.entry import (
     Context,
     Feature,
 )
-from tests.test_helpers import ORIGIN, decoded, full_entry, read_entries
+from tests.helpers import ORIGIN, decoded, full_entry, read_entries
 
 if TYPE_CHECKING:
     from pathlib import Path

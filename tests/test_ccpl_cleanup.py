@@ -1,17 +1,9 @@
 """Tests for strict Stage 00b deferral rules on CCPL tokens."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.pipeline.ccpl_cleanup import (
-    _CTAG_RE,
-    _REPEATED_RE,
-    CcplTokenContext,
-    ccpl_deferral_hit,
-    ccpl_sentence_contexts,
-)
 from polmorfex.pipeline.singleton_lists import (
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
@@ -23,185 +15,194 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from tests.test_helpers import load_yaml_mapping, write_raw_jsonl
-from tests.test_helpers import singleton_lists_write_manifest as write_manifest
+from polmorfex.source_modules.ccpl.cleanup.constants import (
+    CTAG_RE,
+    REPEATED_RE,
+)
+from polmorfex.source_modules.ccpl.cleanup.functions import (
+    ccpl_deferral_hit,
+    ccpl_sentence_contexts,
+)
+from polmorfex.source_modules.ccpl.cleanup.token_context import (
+    CcplTokenContext,
+)
+from tests.helpers import ccpl_token_row, load_yaml_mapping, write_raw_jsonl
+from tests.helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
-def _tok(
-    orth: str | None,
-    base: str | list[str],
-    ctag: str | list[str],
-    *,
-    ns: bool = False,
-) -> dict[str, str]:
-    """Build one unwrapped CCPL row mapping."""
-    return {
-        "orth": json.dumps(orth, ensure_ascii=False),
-        "lex.base": json.dumps(base, ensure_ascii=False),
-        "lex.ctag": json.dumps(ctag, ensure_ascii=False),
-        "ns": "true" if ns else "false",
-    }
-
-
 @pytest.mark.parametrize(
     ("row", "ctx", "expected_reason"),
     [
-        (_tok(None, "a", "subst:sg:nom:m1"), None, "ccpl_broken_token"),
-        (_tok("", "a", "subst:sg:nom:m1"), None, "ccpl_broken_token"),
-        (_tok("kot", [], []), None, "ccpl_broken_token"),
         (
-            _tok("pachnące", "pachnieć", "\tpact:sg:acc:n:imperf:aff"),
+            ccpl_token_row(None, "a", "subst:sg:nom:m1"),
+            None,
+            "ccpl_broken_token",
+        ),
+        (
+            ccpl_token_row("", "a", "subst:sg:nom:m1"),
+            None,
+            "ccpl_broken_token",
+        ),
+        (ccpl_token_row("kot", [], []), None, "ccpl_broken_token"),
+        (
+            ccpl_token_row(
+                "pachnące", "pachnieć", "\tpact:sg:acc:n:imperf:aff"
+            ),
             None,
             "ccpl_malformed_ctag",
         ),
         (
-            _tok("bank", "bank", "#subst:sg:acc:m3"),
+            ccpl_token_row("bank", "bank", "#subst:sg:acc:m3"),
             None,
             "ccpl_malformed_ctag",
         ),
-        (_tok("deild", "deilid", "ing"), None, "ccpl_malformed_ctag"),
-        (_tok(".", ".", "interp"), None, "ccpl_interp"),
-        (_tok("-Link", "-Link", "blank"), None, "ccpl_blank"),
         (
-            _tok("TP", "TP", "subst:sg:nom:m3"),
+            ccpl_token_row("deild", "deilid", "ing"),
+            None,
+            "ccpl_malformed_ctag",
+        ),
+        (ccpl_token_row(".", ".", "interp"), None, "ccpl_interp"),
+        (ccpl_token_row("-Link", "-Link", "blank"), None, "ccpl_blank"),
+        (
+            ccpl_token_row("TP", "TP", "subst:sg:nom:m3"),
             CcplTokenContext(next_is_blank=True),
             "ccpl_truncated_blank_head",
         ),
         (
-            _tok("@user", "@user", "subst:sg:nom:m1"),
+            ccpl_token_row("@user", "@user", "subst:sg:nom:m1"),
             None,
             "ccpl_anonymization_placeholder",
         ),
         (
-            _tok("10", "10", "adja"),
+            ccpl_token_row("10", "10", "adja"),
             None,
             "ccpl_non_alphabetic",
         ),
         (
-            _tok("привет", "привет", "subst:sg:nom:m3"),
+            ccpl_token_row("привет", "привет", "subst:sg:nom:m3"),
             None,
             "ccpl_non_latin_script",
         ),
         (
-            _tok("kot\ufe0f", "kot", "subst:sg:nom:m2"),
+            ccpl_token_row("kot\ufe0f", "kot", "subst:sg:nom:m2"),
             None,
             "ccpl_control_or_combining_char",
         ),
         (
-            _tok("foo", "foo", "xxx"),
+            ccpl_token_row("foo", "foo", "xxx"),
             None,
             "ccpl_foreign_xxx",
         ),
         (
-            _tok("bar", "bar", "ign"),
+            ccpl_token_row("bar", "bar", "ign"),
             None,
             "ccpl_unknown_ign",
         ),
         (
-            _tok("www.example.pl", "example", "subst:sg:nom:m3"),
+            ccpl_token_row("www.example.pl", "example", "subst:sg:nom:m3"),
             None,
             "ccpl_url_or_email",
         ),
         (
-            _tok("48h", "48h", "subst:sg:nom:m3"),
+            ccpl_token_row("48h", "48h", "subst:sg:nom:m3"),
             None,
             "ccpl_number_with_unit",
         ),
         (
-            _tok("1080x1920", "1080x1920", "subst:sg:nom:m3"),
+            ccpl_token_row("1080x1920", "1080x1920", "subst:sg:nom:m3"),
             None,
             "ccpl_code_or_id",
         ),
         (
-            _tok("bio-", "bio-", "adja"),
+            ccpl_token_row("bio-", "bio-", "adja"),
             None,
             "ccpl_combining_form",
         ),
         (
-            _tok("a_b", "a_b", "subst:sg:nom:m3"),
+            ccpl_token_row("a_b", "a_b", "subst:sg:nom:m3"),
             None,
             "ccpl_multiword",
         ),
         (
-            _tok("a+b", "a+b", "subst:sg:nom:m3"),
+            ccpl_token_row("a+b", "a+b", "subst:sg:nom:m3"),
             None,
             "ccpl_reserved_character",
         ),
         (
-            _tok("500plus", "plus", "subst:sg:nom:m3"),
+            ccpl_token_row("500plus", "plus", "subst:sg:nom:m3"),
             None,
             "ccpl_contains_digit",
         ),
         (
-            _tok("RAM-u", "ram", "subst:sg:gen:m3"),
+            ccpl_token_row("RAM-u", "ram", "subst:sg:gen:m3"),
             None,
             "ccpl_orth_punctuation_or_symbol",
         ),
         (
-            _tok("pendrive", "pen drive", "subst:sg:nom:m3"),
+            ccpl_token_row("pendrive", "pen drive", "subst:sg:nom:m3"),
             None,
             "ccpl_multiword_or_punct_base",
         ),
         (
-            _tok("xD", "xd", "interj"),
+            ccpl_token_row("xD", "xd", "interj"),
             None,
             "ccpl_emoticon",
         ),
         (
-            _tok("bummmm", "bum", "interj"),
+            ccpl_token_row("bummmm", "bum", "interj"),
             None,
             "ccpl_repeated_letters",
         ),
         (
-            _tok("XII", "xii", "num:pl:nom:m1:congr"),
+            ccpl_token_row("XII", "xii", "num:pl:nom:m1:congr"),
             None,
             "ccpl_roman_numeral",
         ),
         (
-            _tok("np", "naprzykład", "brev:pun"),
+            ccpl_token_row("np", "naprzykład", "brev:pun"),
             None,
             "ccpl_abbreviation",
         ),
         (
-            _tok("x", "x", "subst:sg:nom:m3"),
+            ccpl_token_row("x", "x", "subst:sg:nom:m3"),
             None,
             "ccpl_single_letter_non_functional",
         ),
         (
-            _tok("wieszwiecej", "wieszwiecej", "subst:sg:nom:m3"),
+            ccpl_token_row("wieszwiecej", "wieszwiecej", "subst:sg:nom:m3"),
             CcplTokenContext(prev_is_hash_ns=True),
             "ccpl_hashtag_token",
         ),
         (
-            _tok("mBank", "mbank", "subst:sg:nom:m3"),
+            ccpl_token_row("mBank", "mbank", "subst:sg:nom:m3"),
             None,
             "ccpl_camelcase",
         ),
         (
-            _tok("PKO", "PKO", "subst:sg:nom:m3"),
+            ccpl_token_row("PKO", "PKO", "subst:sg:nom:m3"),
             None,
             "ccpl_allcaps_base",
         ),
         (
-            _tok("Warszawie", "Warszawa", "subst:sg:loc:f"),
+            ccpl_token_row("Warszawie", "Warszawa", "subst:sg:loc:f"),
             None,
             "ccpl_proper_name_base",
         ),
         (
-            _tok("juz", "już", "qub"),
+            ccpl_token_row("juz", "już", "qub"),
             None,
             "ccpl_missing_diacritics",
         ),
         (
-            _tok("byc", "być", "inf:imperf"),
+            ccpl_token_row("byc", "być", "inf:imperf"),
             None,
             "ccpl_missing_diacritics",
         ),
         (
-            _tok("googlowałeś", "googlowałeś", "praet:sg:m1:imperf"),
+            ccpl_token_row("googlowałeś", "googlowałeś", "praet:sg:m1:imperf"),
             None,
             "ccpl_unlemmatized_past",
         ),
@@ -276,17 +277,17 @@ def test_ccpl_protected_tokens_stay_active(
     orth: str, base: str, ctag: str
 ) -> None:
     """Protected morphs, function words, and valid forms pass."""
-    assert ccpl_deferral_hit(_tok(orth, base, ctag)) == ("", ())
+    assert ccpl_deferral_hit(ccpl_token_row(orth, base, ctag)) == ("", ())
 
 
 def test_ccpl_sentence_contexts() -> None:
     """Sequence context flags hashtag and blank-head neighbors only."""
     rows = [
-        _tok("#", "#", "interp", ns=True),
-        _tok("trend", "trend", "subst:sg:nom:m3"),
-        _tok("Wi", "wi", "subst:sg:nom:m3", ns=True),
-        _tok("-Fi", "-Fi", "blank"),
-        _tok("kot", "kot", "subst:sg:nom:m2"),
+        ccpl_token_row("#", "#", "interp", ns=True),
+        ccpl_token_row("trend", "trend", "subst:sg:nom:m3"),
+        ccpl_token_row("Wi", "wi", "subst:sg:nom:m3", ns=True),
+        ccpl_token_row("-Fi", "-Fi", "blank"),
+        ccpl_token_row("kot", "kot", "subst:sg:nom:m2"),
     ]
     ctxs = ccpl_sentence_contexts(rows)
     assert [c.prev_is_hash_ns for c in ctxs] == [
@@ -451,10 +452,10 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
 
 def test_cleanup_regex_groups_keep_results() -> None:
     """Match/sub results of the regexes stay unchanged."""
-    assert _CTAG_RE.match("abc") is not None
-    assert _CTAG_RE.match("abc:sub") is not None
-    assert _CTAG_RE.match("Abc") is None
-    assert _REPEATED_RE.search("aaa") is not None
-    assert _REPEATED_RE.search("zaaaaz") is not None
-    assert _REPEATED_RE.search("aab") is None
-    assert _REPEATED_RE.sub(r"[\1]", "zaaaaz") == "z[a]z"
+    assert CTAG_RE.match("abc") is not None
+    assert CTAG_RE.match("abc:sub") is not None
+    assert CTAG_RE.match("Abc") is None
+    assert REPEATED_RE.search("aaa") is not None
+    assert REPEATED_RE.search("zaaaaz") is not None
+    assert REPEATED_RE.search("aab") is None
+    assert REPEATED_RE.sub(r"[\1]", "zaaaaz") == "z[a]z"

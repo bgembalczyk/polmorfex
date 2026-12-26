@@ -29,10 +29,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import KaikkiEnFormRestorer
 from polmorfex.pipeline.lifted_tables import lifted_columns
 from polmorfex.pipeline.obserwatorium_uw_cleanup import UwMerger
 from polmorfex.pipeline.pl_cleanup import PlEtymologyMerger
-from polmorfex.pipeline.plwordnet_cleanup import (
-    PlWordNetEntryMerger,
-    PlWordNetSynsetMerger,
-)
 from polmorfex.pipeline.related_cleanup import RelatedMerger
 from polmorfex.pipeline.sense_id import (
     SPLIT_ID_COLUMNS_KEY,
@@ -41,6 +37,7 @@ from polmorfex.pipeline.sense_id import (
 from polmorfex.pipeline.shared_cells import SharedCellsReader
 from polmorfex.pipeline.singleton_lists import MAPPED_COLUMNS_KEY
 from polmorfex.pipeline.token_rows import SentenceNumbers, TokenRows
+from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES, RowMerger
 from polmorfex.pipeline.word_extraction.raw_records import (
     merge_side_tables,
     native_columns,
@@ -56,6 +53,26 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.lifted_tables.row import Row
+
+
+def number_companions(
+    position: int,
+    cells: Row,
+    mergers: Sequence[RowMerger],
+) -> None:
+    """Call ``number_into`` of every registered row merger."""
+    for merger in mergers:
+        merger.number_into(position, cells)
+
+
+def merge_companions(
+    position: int,
+    cells: Row,
+    mergers: Sequence[RowMerger],
+) -> None:
+    """Call ``merge_into`` of every registered row merger."""
+    for merger in mergers:
+        merger.merge_into(position, cells)
 
 
 @dataclass(frozen=True, slots=True)
@@ -132,8 +149,11 @@ class Record:
         etymology_nodes = EtymologyNodeMerger(path, summary)
         etymology_links = EtymologyLinkMerger(path, summary)
         pl_etymology = PlEtymologyMerger(path, summary)
-        plwn_synsets = PlWordNetSynsetMerger(path, summary)
-        plwn_entries = PlWordNetEntryMerger(path, summary)
+        mergers = [
+            cls(path, summary)
+            for classes in ROW_RESTORES.values()
+            for cls in classes
+        ]
         related = RelatedMerger(path, summary)
         head_restorer = HeadTemplateRestorer(path, summary)
         kaikki_forms = KaikkiEnFormRestorer(
@@ -168,7 +188,7 @@ class Record:
                 sentences.restore_into(raw_cells)
             restore_ids(raw_cells, position, kaikki_forms, id_restorer)
             merge_side_tables(position, raw_cells, companions, uw)
-            plwn_entries.number_into(position, raw_cells)
+            number_companions(position, raw_cells, mergers)
             pl_etymology.merge_texts_into(position, raw_cells)
             cells = (
                 restore_cells(
@@ -191,12 +211,11 @@ class Record:
             if etymology_links.active or ETYMOLOGY_LINKS_KEY in summary:
                 etymology_links.merge_into(position, cells)
             pl_etymology.merge_links_into(position, cells)
-            plwn_synsets.merge_into(position, cells)
-            plwn_entries.merge_into(position, cells)
+            merge_companions(position, cells, mergers)
             related.merge_into(position, cells)
             out_cells = (
                 cells
-                if plwn_synsets.active or plwn_entries.active or not need_join
+                if any(m.active for m in mergers) or not need_join
                 else cells.join_cells(names, summary)
             )
             yield Record(

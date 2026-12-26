@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.ccpl_cleanup import CCPL_SOURCE
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
 )
@@ -56,14 +55,6 @@ from polmorfex.pipeline.nkjp_cleanup import (
     clean_token_cells,
     lemmas_metadata,
 )
-from polmorfex.pipeline.plwordnet_cleanup import (
-    PLWN_ENTRIES_KEY,
-    PLWN_ENTRY_COLUMNS,
-    PLWN_SYNSET_COLUMNS,
-    PLWN_SYNSETS_KEY,
-    PlWordNetEntryWriter,
-    PlWordNetSynsetWriter,
-)
 from polmorfex.pipeline.related_cleanup import (
     RELATED_SOURCE_COLUMNS,
 )
@@ -102,7 +93,7 @@ from polmorfex.pipeline.singleton_lists import (
     filter_unwrapped_labelled,
     filter_unwrapped_objects,
 )
-from polmorfex.pipeline.source_words.functions import iter_ccpl_rows
+from polmorfex.pipeline.source_words.hooks import ROW_ITERATORS
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
@@ -136,10 +127,8 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.pipeline.ccpl_cleanup import (
-        CcplTokenContext,
-    )
     from polmorfex.pipeline.lifted_tables.row import Row
+    from polmorfex.pipeline.source_words.hooks import TableEncoder
     from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
@@ -249,7 +238,7 @@ class TableWriters:
     columns: list[str]
     json_columns: list[str]
     uniform_lists: tuple[str, ...]
-    plwn_writer: PlWordNetSynsetWriter | PlWordNetEntryWriter | None
+    encoder: TableEncoder | None
     deduplicate_rows: bool
     row_folder: RowFolder | None
     shared: SharedCells
@@ -259,7 +248,7 @@ class TableWriters:
     active: dict[str, TableTsvWriter]
     form_exceptions: FormExceptions
     derived_exceptions: dict[str, TableTsvWriter]
-    ccpl_context: CcplTokenContext | None = None
+    row_context: object = None
     deferred_rows: DeferredRows = field(init=False)
     dictionaries: Dictionaries = field(init=False)
     derived_heads: DerivedHeads = field(init=False)
@@ -298,16 +287,10 @@ class TableWriters:
             pl_cleanup=self.pl_cleanup,
         )
 
-    def _plwn_columns(self) -> list[str]:
-        """Return physical header columns when normalizing plWordNet."""
-        if isinstance(self.plwn_writer, PlWordNetSynsetWriter):
-            return list(PLWN_SYNSET_COLUMNS)
-        return list(PLWN_ENTRY_COLUMNS)
-
     def _header(self, part_cols: list[str]) -> list[str]:
         """Return the header of an active table with ``part_cols``."""
-        if self.plwn_writer is not None:
-            return self._plwn_columns()
+        if self.encoder is not None:
+            return list(self.encoder.columns)
         if self.layout.compacts():
             return list(COMPACT_COLUMNS)
         return self.shared.stored_names(part_cols)
@@ -341,7 +324,7 @@ class TableWriters:
             else in_canary_sample(word, SAMPLE_MODULUS)
         )
         processed, reason, defer_cols = self.checks.prepare_row(
-            row, self.ccpl_context
+            row, self.row_context
         )
         ety_nodes: tuple[EtymologyNode, ...] = ()
         if not defer_cols:
@@ -405,14 +388,14 @@ class TableWriters:
             (sampled, word),
         )
         values: tuple[str, ...] = (
-            self.plwn_writer.write_row(
+            self.encoder.write_row(
                 stack,
                 writer.rows + 1,
                 processed,
                 sampled=sampled,
                 key=word,
             )
-            if self.plwn_writer is not None
+            if self.encoder is not None
             else self.shared.stored_values(
                 stack, (active_part, active_target), part_cols, processed
             )
@@ -467,9 +450,10 @@ class TableWriters:
     ) -> None:
         """Stream the rows of one table into these writers."""
         table, files, path = location
-        if raw.source == CCPL_SOURCE and reshaped is not None:
-            for item in iter_ccpl_rows(raw, table, files, reshaped):
-                self.ccpl_context = item.context
+        iterate = ROW_ITERATORS.get(raw.source)
+        if iterate is not None and reshaped is not None:
+            for item in iterate(raw, table, files, reshaped):
+                self.row_context = item.context
                 self.write(stack, table, path, item.row, item.key)
             return
         rows = raw.table_rows(table, files, reshaped)
@@ -680,11 +664,15 @@ class TableWriters:
             )
         return row
 
-    def _plwn_summary(
-        self, summary: dict[str, Any], part: str, part_cols_set: set[str]
+    def _encoded_summary(
+        self,
+        encoder: TableEncoder,
+        summary: dict[str, Any],
+        part: str,
+        part_cols_set: set[str],
     ) -> dict[str, Any]:
-        """Build simplified summary for normalized plWordNet tables."""
-        summary["columns"] = self._plwn_columns()
+        """Build simplified summary for an encoded table."""
+        summary["columns"] = list(encoder.columns)
         summary["json_columns"] = []
         self._apply_column_metadata(summary, part, part_cols_set)
         if part in self.deferred_rows.deferred:
@@ -759,14 +747,9 @@ class TableWriters:
         out: dict[str, dict[str, Any]] = {}
         for part in self.active:
             summary = self.active_summary(part, base_lifted)
-            if self.plwn_writer is not None:
-                key = (
-                    PLWN_SYNSETS_KEY
-                    if isinstance(self.plwn_writer, PlWordNetSynsetWriter)
-                    else PLWN_ENTRIES_KEY
-                )
-                summary[key] = self.plwn_writer.summary()
-                summary |= self.plwn_writer.deferred_summary()
+            if self.encoder is not None:
+                summary[self.encoder.summary_key] = self.encoder.summary()
+                summary |= self.encoder.deferred_summary()
             out[part] = summary
         return out
 
@@ -895,8 +878,10 @@ class TableWriters:
             or (self.layout.clean_pl_etymology and col == "etymology_texts")
         ]
         summary = self.active[part].summary(self.files.root)
-        if self.plwn_writer is not None:
-            return self._plwn_summary(summary, part, part_cols_set)
+        if self.encoder is not None:
+            return self._encoded_summary(
+                self.encoder, summary, part, part_cols_set
+            )
         summary["columns"] = self.shared.stored_names(part_cols)
         summary["json_columns"] = expand_column_names(
             active_json, self.shared.split_ids

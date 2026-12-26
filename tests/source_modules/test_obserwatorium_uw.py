@@ -15,7 +15,7 @@ from polmorfex.readers import Entry, json_values
 from polmorfex.readers.base.entry import Analysis, Feature
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
 from polmorfex.source_modules.obserwatorium_uw.functions import uw_entries
-from tests.test_helpers import read, uw_cells
+from tests.helpers import read, uw_cells
 
 if TYPE_CHECKING:
     from pathlib import Path

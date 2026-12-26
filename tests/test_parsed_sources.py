@@ -19,7 +19,7 @@ from polmorfex.pipeline.parsed_sources import (
 )
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import Entry
-from tests.test_helpers import load_yaml_mapping, read_entries, write_manifest
+from tests.helpers import load_yaml_mapping, read_entries, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path

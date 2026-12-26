@@ -1,6 +1,8 @@
 """Part of speech parsing of ``unisegments_metamorphosis``."""
 
-from polmorfex.readers.lexical.constants import UPOS
+from polmorfex.source_modules.unisegments_metamorphosis.constants import (
+    UPOS,
+)
 
 
 def unisegments_pos(upos: str, count: int) -> list[str]:

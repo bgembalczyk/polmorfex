@@ -22,7 +22,7 @@ from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
 if TYPE_CHECKING:
     from pathlib import Path
 
-from tests.test_helpers import (
+from tests.helpers import (
     EXPECTED_SAMPLE_ROWS,
     sample_after,
     sample_words,

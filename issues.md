@@ -280,7 +280,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 
 ### REF-274 — A4-7: pilot `doit` zamiast własnego `runner`/`run_manifest` (zadanie ręczne, poza kolejką Qwena)
 
-- [ ] Na osobnej gałęzi `pilot-doit` odwzorować DAG etapów
+- [x] Na osobnej gałęzi `pilot-doit` odwzorować DAG etapów
   (`pipeline/runner/`, 655 linii) i walidację zależności po skrótach
   (`pipeline/run_manifest/`, 477 linii) jako `dodo.py` (`file_dep`,
   `targets`, `uptodate`, `calc_dep`), funkcje etapów jako akcje Pythona;
@@ -291,6 +291,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 - 2026-12-24: `run_manifest` jest na gałęzi `feature/manifests`.
 - Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów).
 - Stan (2026-12-23): nie wykonano w ramach A4 — wymaga pełnego przebiegu potoku (godziny CPU) i osobnej decyzji; zostaje otwarte.
+- Zamknięte 2026-12-26 jako nieaktualne, bez wykonania (decyzja użytkownika): na `master` są tylko etapy 00a–00c w jednym ciągu, `runner` ma około 350 linii, a `run_manifest` jest na `feature/manifests`. Do tematu można wrócić przy scalaniu tej gałęzi albo gałęzi `stage/*`.
 
 Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruchomiona offline (`inspect.sh`, profil ze wszystkimi inspekcjami Pythona, YAML, Markdown, JSON, RegExp i ogólnymi) na stanie `bede9db`; surowe wyniki JSON (bez szumu): `agents/narzedzia/pycharm-inspect/wyniki-bede9db.tar.gz`, procedura w `agents/wiki/narzedzia-i-jakosc.md` (numery linii poniżej pochodzą ze stanu `bede9db` i mogły się przesunąć, szukać po treści). Pominięte jako szum (nie są zadaniami): `IncorrectFormatting` (4076; formatowanie rządzi `ruff format`), `LongLine` (1268; limit IDE 120 wobec 79 w ruff, głównie `.tsv`/`.lock`), `PyCompatibility` (3822; IDE nie miało ustawionego poziomu języka 3.14 i uznało kod za 2.7), `PyPackageRequirements` (4; IDE nie rozpoznaje `graphlib`/`contextvars` i grupy `dependency-groups` z `hypothesis` — ustawienie IDE), `EmptyDirectory` i `ProblematicWhitespace` (pliki lokalne IDE/danych). Z pierwotnie pominiętych ostrzeżeń naprawialnych w repo powstały REF-289 (`PyPep8Naming`), REF-290 (`PyProtectedMember`), REF-291 (`RegExpAnonymousGroup`) i REF-292 (`GrazieStyle`). Ostrzeżenia, których nie da się usunąć bez konfliktu z bramkami projektu: formatowanie IDE w `.py` (3010) wobec `ruff format`, w `.pre-commit-config.yaml` (26; `[a, b]` bez spacji wymusza `yamllint`), w `pyproject.toml` (5; wyrównane komentarze) i w `.md` (1035; styl tabel IDE), `LongLine` w `.md` (209; `MD013: false` w `.markdownlint-cli2.yaml` to świadoma decyzja) — wymagają zmiany ustawień IDE (formatter Ruff, poziom języka 3.14), nie kodu. Zadania z duplikatów (REF-275..280) wolno wykonywać dopiero po REF-273.
 
@@ -1828,12 +1829,12 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24. Po REF-371, REF-372 i REF-373.
 
-- [ ] Przenieść `pipeline/plwordnet_cleanup.py`,
+- [x] Przenieść `pipeline/plwordnet_cleanup.py`,
   `pipeline/plwordnet_relations.py` i `pipeline/plwordnet_writer_base.py`
   do `source_modules/plwordnet/cleanup/`, bez reeksportów, z układem jak
   w REF-378: `constants.py`, `functions.py` i moduł na każdą klasę.
   `PLWN_DC` trafia do `source_modules/plwordnet/constants.py`.
-- [ ] `pipeline` nie importuje pakietów źródeł, więc dodać w
+- [x] `pipeline` nie importuje pakietów źródeł, więc dodać w
   `source_words/hooks.py` rejestr `SOURCE_EXPORTS` fabryk klasy, która
   trzyma stan eksportu jednego źródła (protokół `SourceExport`):
   - `encoder(table, columns, …)` — koder tabeli albo `None` (protokół
@@ -1844,10 +1845,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 
   Implementuje ją klasa w pakiecie `plwordnet`; zastępuje parametr
   `PlwnState | None` i pary `options` w `export_table`.
-- [ ] W `word_extraction/hooks.py` dodać rejestr `ROW_RESTORES` klas
+- [x] W `word_extraction/hooks.py` dodać rejestr `ROW_RESTORES` klas
   scalających tabele towarzyszące przy odczycie; zarejestrować
   `PlWordNetSynsetMerger` i `PlWordNetEntryMerger`.
-- [ ] W rdzeniu nazwy `plwn_*` zastąpić ogólnymi (np. `plwn_writer` →
+- [x] W rdzeniu nazwy `plwn_*` zastąpić ogólnymi (np. `plwn_writer` →
   `encoder`, `_plwn_columns` → `_encoded_columns`, `_plwn_summary` →
   `_encoded_summary`).
 - W `Record.read_tsv` pętla po klasach scalających może przekroczyć
@@ -1860,26 +1861,40 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `source_modules/test_plwordnet.py`,
   `test_plwordnet_cleanup.py` i `test_source_words.py`.
+- Wykonanie (2026-12-26): krok f — klasy z `plwordnet_cleanup.py`
+  przeniesione do osobnych modułów (`plwn_synset_merger.py`,
+  `plwn_entry_merger.py`, `plwn_synset_writer.py`,
+  `plwn_entry_writer.py`; współdzielony `_NodeChildren` w
+  `node_children.py`), funkcje wraz z `PLWN_REL_TYPE_COLUMNS` do
+  `functions.py`, `inverse_of` do `plwn_relation.py` (rozwiązanie
+  cyklu importów `functions` ↔ `plwn_relation`), stary plik usunięty,
+  `cleanup/__init__.py` eksportuje nazwy publiczne. Bramki zielone:
+  ruff, mypy --strict, lint-imports, pytest (727 testów).
 
 ### REF-380 — kod CCPL z `pipeline/` do pakietu źródła
 
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24. Po REF-372 i REF-379.
 
-- [ ] Przenieść `pipeline/ccpl_cleanup.py` do `source_modules/ccpl/`,
+- [x] Przenieść `pipeline/ccpl_cleanup.py` do `source_modules/ccpl/`,
   bez reeksportu. Układ jak w REF-378: podpakiet `cleanup/`
   z `constants.py`, `functions.py` i `token_context.py`
   (`CcplTokenContext`).
-- [ ] Dodać w `source_words/hooks.py` rejestry:
+- [x] Dodać w `source_words/hooks.py` rejestry:
   - `ROW_ITERATORS` — wiersze tabeli (`SourceRow`) z kontekstem
     kontroli; tu trafia `_iter_ccpl_rows` jako `iter_ccpl_rows`
     w `source_modules/ccpl/rows.py`,
   - `DEFERRAL_CHECKS` — zależne od źródła powody odłożenia wiersza.
-- [ ] `TableWriters.ccpl_context` zastąpić przez
+- [x] `TableWriters.ccpl_context` zastąpić przez
   `row_context: object`. `ccpl_deferral_hit` ma przyjmować
   `context: object` i zawężać go przez `isinstance`; węższy typ
   parametru odrzuca `mypy`.
-- [ ] Zmienić import w `tests/test_ccpl_cleanup.py`.
+- [x] Zmienić import w `tests/test_ccpl_cleanup.py`.
+- Wykonanie (2026-12-26): krok c — stałe z `cleanup/functions.py`
+  do `cleanup/constants.py` (z `__all__`, nazwy bez podkreślenia),
+  `CcplTokenContext` do `cleanup/token_context.py`; importy
+  poprawione w `functions.py` i testach. Bramki zielone:
+  ruff, mypy --strict, lint-imports, pytest (727).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_ccpl_cleanup.py`
@@ -1890,7 +1905,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Przenieść do `InflectionMeta`
+- [x] Przenieść do `InflectionMeta`
   (`readers/base/inflection_meta.py`) jako metody klasowe
   i usunąć funkcje:
 
@@ -1899,7 +1914,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   | `common_lemma_pos_flag(pos)` | `InflectionMeta.from_lemma_pos(pos)` |
   | `qualifier_meta(raw_qual)` | `InflectionMeta.from_qualifiers(raw_qual)` |
 
-- [ ] Zaktualizować wywołania w `tab_meta` (jedyny użytkownik; po
+- [x] Zaktualizować wywołania w `tab_meta` (jedyny użytkownik; po
   REF-301 w rodzinie `morfeusz`) oraz usunąć eksporty
   z `readers/base/__init__.py`, bez aliasów.
 - `InflectionMeta` to `IntEnum`; metody klasowe nie stają się elementami
@@ -1919,7 +1934,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 `source_modules/_families/` (SRC-00), a nie do pakietu jednego źródła.
 Po REF-301 i REF-353.
 
-- [ ] Przenieść, bez reeksportów w `readers`:
+- [x] Przenieść, bez reeksportów w `readers`:
 
   | Dziś w `readers/lexical/` | Nowe miejsce w `source_modules/_families/` |
   | --- | --- |
@@ -1928,16 +1943,16 @@ Po REF-301 i REF-353.
   | z `functions.py`: `qualifiers`, `affix_kind`, `etymology` | `kaikki/entries.py` (służą tylko temu kodowi) |
   | z `functions.py`: `wiktionary_affix_entries` | `wiktionary_affixes/entries.py` |
 
-- [ ] Stałe z `readers/lexical/constants.py` przenieść do
+- [x] Stałe z `readers/lexical/constants.py` przenieść do
   `_families/kaikki/constants.py`. Wyjątek: `KAIKKI_NOT_FORMS` nie ma
   użytkownika — usunąć razem z eksportem.
-- [ ] Pakiet `readers/lexical/` jest po tym pusty (`tab_entry` przenosi
+- [x] Pakiet `readers/lexical/` jest po tym pusty (`tab_entry` przenosi
   REF-301), więc go usunąć.
-- [ ] Zaktualizować importy w pakietach `kaikki_enwiktionary`,
+- [x] Zaktualizować importy w pakietach `kaikki_enwiktionary`,
   `kaikki_plwiktionary`, `wiktionary_prefixes`, `wiktionary_suffixes`,
   w adapterach rodzin i w testach (`test_rich_sources.py`,
   `test_kaikki_rich_00c.py`).
-- [ ] Poprawić odnośniki w `docs/00c-audyt.md` i wiki.
+- [x] Poprawić odnośniki w `docs/00c-audyt.md` i wiki.
 - `pipeline` i `readers` nie mogą importować `source_modules`.
   `lint-imports` tego nie wykryje, bo kontrakt warstw pomija
   `source_modules`, więc sprawdzić
@@ -1947,6 +1962,17 @@ Po REF-301 i REF-353.
   `uv run pytest -q`, zwłaszcza `test_rich_sources.py`,
   `test_kaikki_rich_00c.py`, `tests/source_modules/`
   i `test_source_modules.py`.
+- Wykonanie (2026-12-26): `git mv` — `kaikki_rich/` →
+  `_families/kaikki/rich/`, `functions.py` → `_families/kaikki/entries.py`
+  (krok a przeniósł już `wiktionary_affix_entries`), `constants.py` →
+  `_families/kaikki/constants.py`; usunięto niepotrzebne `KAIKKI_NOT_FORMS`
+  i cały pakiet `readers/lexical/` (bez reeksportów). Importy poprawione
+  w `kaikki_enwiktionary`, `kaikki_plwiktionary`, adapterze rodziny i
+  testach; odnośniki w `docs/00c-audyt.md` i wiki. Kontrola
+  `grep -rn "import.*source_modules" src/polmorfex/readers
+  src/polmorfex/pipeline` — zero trafień. Bramki: ruff check/format,
+  mypy --strict (377 plików), lint-imports (3 kontrakty), pytest
+  (727 passed).
 
 ### REF-385 — usunąć `readers/texts/`; kod do pakietów źródeł
 
@@ -1996,10 +2022,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 `unisegments_metamorphosis`, `wiktionary_prefixes`,
 `wiktionary_suffixes`.
 
-- [ ] W każdym z tych pakietów przenieść rejestracje, z ich danymi
+- [x] W każdym z tych pakietów przenieść rejestracje, z ich danymi
   i potrzebnymi importami, do nowego `registrations.py`. Zachować
   kolejność i argumenty.
-- [ ] W `__init__.py` zostawić tylko docstring, import i eksport:
+- [x] W `__init__.py` zostawić tylko docstring, import i eksport:
 
   ```python
   from polmorfex.source_modules.<id> import registrations
@@ -2016,7 +2042,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   rejestrują.
 - Nikt spoza pakietów nie importuje nazw wprost z ich `__init__.py`,
   więc inne importy zostają.
-- [ ] Opisać układ na stronie wiki „Moduły źródeł”.
+- [x] Opisać układ na stronie wiki „Moduły źródeł”.
 - Na gałęziach `source/*` pakiety źródeł wyłączonych mają stary układ;
   po ich ponownym włączeniu przenieść rejestracje tak samo (zapisać to
   na tej samej stronie wiki).
@@ -2025,26 +2051,42 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `uv run pytest -q`, zwłaszcza `test_source_modules.py`,
   `test_source_registry.py` i `tests/source_modules/`; zawartość
   rejestrów przed i po ma być taka sama.
+- Wykonanie (2026-12-26): dla 13 pakietów jednym poleceniem
+  `git mv <pakiet>/__init__.py <pakiet>/registrations.py` (bez ręcznego
+  przepisywania — treść rejestracji przeniesiona 1:1, z poprawioną tylko
+  pierwszą linią docstringu w `registrations.py`: „Registrations of the
+  `<id>` source.”); nowe `__init__.py` ma docstring, import
+  `from polmorfex.source_modules.<id> import registrations` i
+  `__all__ = ["registrations"]`. Układ opisany na stronie wiki „Moduły
+  źródeł”, z notką o starym układzie na gałęziach `source/*`. Bramki
+  zielone: ruff check, ruff format, mypy --strict (390 plików),
+  lint-imports, pytest (727 testów).
 
 ### REF-389 — stałe `WFN_*` do `polish_wfn/constants.py`
 
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Przenieść `WFN_RAW_COLUMNS` z
+- [x] Przenieść `WFN_RAW_COLUMNS` z
   `source_modules/polish_wfn/raw_export.py` do nowego
   `source_modules/polish_wfn/constants.py` (z `__all__`, REF-298)
   i importować ją w `raw_export.py`. Wartość i kolejność kolumn bez
   zmian.
-- [ ] Przenieść tam też `WFN_MEMBER` z `pipeline/polish_wfn/constants.py`:
+- [x] Przenieść tam też `WFN_MEMBER` z `pipeline/polish_wfn/constants.py`:
   czytają ją tylko `raw_export.py` i
   `tests/source_modules/test_polish_wfn.py`.
-- [ ] Usunąć pakiet `pipeline/polish_wfn/`. Druga jego stała,
+- [x] Usunąć pakiet `pipeline/polish_wfn/`. Druga jego stała,
   `WFN_PARENT`, nie ma użytkowników.
 - Weryfikacja: `uv run ruff check src tests`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `source_modules/test_polish_wfn.py`
   i `test_raw_sources.py`.
+- Wykonane 2026-12-26 (commit REF-389): nowe
+  `source_modules/polish_wfn/constants.py` (`WFN_MEMBER`,
+  `WFN_RAW_COLUMNS`, bez zmian wartości); pakiet
+  `pipeline/polish_wfn/` usunięty razem z nieużywanym `WFN_PARENT`.
+  Bramki: ruff check, ruff format, mypy --strict (389 plików),
+  lint-imports (3 kontrakty), pytest (727 testów).
 
 ### REF-390 — `EXAMPLES_HEADING_RE` do `ojikm_slownik`; usunąć `ojikm.py`
 
@@ -2079,13 +2121,25 @@ użytkowników.
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Usunąć z `sources/manifest.py` i z eksportów `sources/__init__.py`
+- [x] Usunąć z `sources/manifest.py` i z eksportów `sources/__init__.py`
   dwie funkcje, które tylko delegują do metod, bez aliasów:
 
   | Funkcja | Zamiast niej | Wywołania |
   | --- | --- | --- |
   | `load_manifest(path)` | `SourceManifest.load(path)` | `discover_manifests`, `test_sources.py`, `test_helpers.py` |
   | `resolve_file_path(manifest, item, downloads_dir)` | `manifest.resolve_file(item, downloads_dir)` | eksport etapu 00a (`pipeline/raw_sources/`) |
+
+  - Wykonane (2026-12-26): usunięto obie funkcje z `manifest.py`
+    (bez aliasów) oraz ich importy i wpisy w `__all__` w
+    `sources/__init__.py`; `discover_manifests` woła teraz
+    `SourceManifest.load`, testy (`test_sources.py`, `test_helpers.py`)
+    używają `SourceManifest.load`, a eksport etapu 00a
+    (`pipeline/raw_sources/raw_sources.py`) woła
+    `manifest.resolve_file(item, opts.downloads_dir)`; zbędny import
+    `SourceFile` (tylko `TYPE_CHECKING`) zniknął z `manifest.py`.
+    Bramki: ruff check/format, mypy --strict, lint-imports (3 kept),
+    pytest (727 passed), `grep -rnwE "load_manifest|resolve_file_path"
+    src tests` pusty.
 
 - `is_reference_file`, `discover_manifests`, `select_manifests`
   i `raw_source_path` zostają w `manifest.py`.
@@ -2101,7 +2155,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Usunąć `tests/test_word_readers.py` i `tests/test_polish_wfn.py`.
+- [x] Usunąć `tests/test_word_readers.py` i `tests/test_polish_wfn.py`.
   Oba zawierają tylko docstring, bez testu i pomocnika, więc pokrycie
   się nie zmienia. Testy WFN są
   w `tests/source_modules/test_polish_wfn.py` i zostają.
@@ -2110,6 +2164,9 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   wzmianki pominąć.
 - Weryfikacja: `uv run pytest -q` (ta sama liczba testów przed i po);
   `grep -rn "test_word_readers" tests` nic nie zwraca.
+- Wykonane 2026-12-26: oba pliki usunięte; `uv run pytest -q` daje te
+  same 727 testów, `grep -rn "test_word_readers" tests` nic nie zwraca,
+  ruff i mypy --strict bez uwag.
 
 ### REF-395 — rozdzielić `tests/test_singleton_lists.py`
 
@@ -2120,14 +2177,18 @@ Plik ma ok. 6250 linii i 55 testów. Tylko kilka testuje sam
 `pipeline/singleton_lists`; reszta sprawdza etap 00b konkretnych źródeł,
 więc trafia obok ich testów.
 
-- [ ] Rozłożyć testy na pliki według przydziału poniżej. Ciał testów
+- [x] Rozłożyć testy na pliki według przydziału poniżej. Ciał testów
   i nazw nie zmieniać; każdy nowy plik dostaje docstring modułu i tylko
   potrzebne importy.
-- [ ] Funkcje pomocnicze: `make_sense` do
+- [x] Funkcje pomocnicze: `make_sense` do
   `test_kaikki_enwiktionary_etymology.py` (jedyni użytkownicy).
   `adecl_paradigm`, `us_rec` i `_without_html` są potrzebne w dwóch
   plikach, więc przenieść je do `tests/test_helpers.py`
   (`_without_html` pod nazwą `without_html`).
+- Wykonanie (2026-12-26): testy rozłożone na 12 nowych plików według
+  przydziału, `make_sense` w `test_kaikki_enwiktionary_etymology.py`,
+  `adecl_paradigm`/`us_rec`/`without_html`/`DEFINED` w `test_helpers.py`;
+  nazwy testów przed i po identyczne (727), bramki zielone.
 - Istniejących plików w `tests/source_modules/` nie rozbudowywać; nowe
   testy mają osobne pliki, żeby żaden nie urósł ponownie.
 - Weryfikacja: nazwy testów z `uv run pytest --collect-only -q` są przed
@@ -2236,9 +2297,9 @@ Przydział testów:
 Zaktualizowane 2026-12-25 do obecnego kodu (część o czytniku testowym
 odpadła razem z jego klasą bazową). Polecenie użytkownika 2026-12-24.
 
-- [ ] Utworzyć pakiet `tests/helpers/` z `__init__.py`, który tylko
+- [x] Utworzyć pakiet `tests/helpers/` z `__init__.py`, który tylko
   importuje i eksportuje.
-- [ ] Przenieść strategię `json_values` z `tests/test_properties.py` do
+- [x] Przenieść strategię `json_values` z `tests/test_properties.py` do
   `tests/helpers/strategies.py`, a używaną przez nią stałą `TEXT` do
   `tests/helpers/constants.py`; test importuje obie z `tests.helpers`.
 - `polmorfex.readers.base.json_values` to inna funkcja (czyta plik) —
@@ -2253,7 +2314,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 
 Plik ma 1122 linie, żadnego testu i 64 definicje na poziomie modułu.
 
-- [ ] Rozłożyć go na moduły pakietu `tests/helpers/` i usunąć
+- [x] Rozłożyć go na moduły pakietu `tests/helpers/` i usunąć
   `tests/test_helpers.py`. Ciał funkcji i nazw nie zmieniać.
 
 - `constants.py`: `NKJP_COLUMNS`, `REPO_ROOT`, `SOURCES_DIR`, `DC`,
@@ -2278,11 +2339,11 @@ Plik ma 1122 linie, żadnego testu i 64 definicje na poziomie modułu.
 - `sampling.py`: `sample_words`, `sample_after`, `sample_words_sentence`
 - `cli.py`: `parse_cli`
 
-- [ ] `write_tsv`, `write_external_manifest` i `EXPECTED_LCP` nie mają
+- [x] `write_tsv`, `write_external_manifest` i `EXPECTED_LCP` nie mają
   użytkowników — usunąć zamiast przenosić.
-- [ ] `tests/helpers/__init__.py`: tylko importy i `__all__`. Testy
+- [x] `tests/helpers/__init__.py`: tylko importy i `__all__`. Testy
   zmieniają jedynie `tests.test_helpers` na `tests.helpers`.
-- [ ] **Uwaga na ścieżkę z `__file__`:** w `tests/helpers/constants.py`
+- [x] **Uwaga na ścieżkę z `__file__`:** w `tests/helpers/constants.py`
   `REPO_ROOT` to `parents[2]`.
 - Jeśli przydział daje cykl importów, przenieść pomocnika do modułu,
   który go używa.
@@ -2290,12 +2351,19 @@ Plik ma 1122 linie, żadnego testu i 64 definicje na poziomie modułu.
   `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`;
   `grep -rn "test_helpers" tests` nic nie zwraca.
+- Wykonanie (2026-12-26): skrypt rozłożył plik na moduły `tests/helpers/`
+  (ccpl, cells, cli, fixtures, manifests, nkjp, raw_exports, sampling,
+  tables) i usunął `tests/test_helpers.py` wraz z `write_tsv`,
+  `write_external_manifest` i `EXPECTED_LCP`; dodano importy między
+  modułami (per-moduł, nie z `tests.helpers`) i poprawiono docstringi;
+  `tests.test_helpers` → `tests.helpers`; 727 testów przed i po; ruff,
+  mypy --strict, lint-imports i pytest zielone.
 
 ### REF-399 — `STRINGS` z `test_escaping.py` do `tests/helpers/`
 
 Polecenie użytkownika 2026-12-24.
 
-- [ ] Przenieść `STRINGS` z `tests/test_escaping.py` do
+- [x] Przenieść `STRINGS` z `tests/test_escaping.py` do
   `tests/helpers/constants.py`, bez zmiany nazwy i wartości; dodać do
   `__all__` i importować w teście z `tests.helpers`.
 - Powiązane: REF-397 (`constants.py` pakietu). Jeśli plik jeszcze nie
@@ -2307,9 +2375,12 @@ Polecenie użytkownika 2026-12-24.
 
 Polecenie użytkownika 2026-12-24.
 
-- [ ] Przenieść `_tok` z `tests/test_ccpl_cleanup.py` do
+- [x] Przenieść `_tok` z `tests/test_ccpl_cleanup.py` do
   `tests/helpers/ccpl.py` pod nazwą `ccpl_token_row`, dodać do `__all__`
   i zaktualizować wszystkie wywołania w teście. Ciała nie zmieniać.
+  (2026-12-26: wykonane; `import json` usunięte z testu, bo jedynym
+  użytknikiem był `_tok`; 42 wywołania podmienione, `ruff format`
+  podzielił 4 przekroczone linie; 727 testów przechodzi.)
 - Nie nazywać go `tok`: w pomocnikach jest już `tok` (dziś
   w `test_helpers.py`), który zwraca XML tokenu.
 - `import json` w teście zostaje tylko, jeśli coś innego go używa.
@@ -2344,6 +2415,39 @@ czytały maski i kolumny `in_<źródło>`; `LEMMA_SOURCES`,
 - Weryfikacja: `uv run ruff check src tests`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+
+### REF-402 — nie tworzyć pustych plików próbek
+
+Polecenie użytkownika 2026-12-26: próbka, która poza nagłówkiem nie ma
+żadnego wiersza, nie ma powstawać. Dotyczy próbek TSV i JSONL (pusty
+plik). W repozytorium jest dziś 15 takich plików w `data/stages/`
+(źródła bez publicznych wierszy, m.in. `obserwatorium_uw`
+i `polish_wfn`).
+
+- [ ] Załatwić to w jednym miejscu, w `LineSampler`
+  (`core/io/sampled_line_writer.py`), przez który przechodzą wszystkie
+  próbki. Gdy po zamknięciu nie zostaje żaden wiersz, pliku próbki nie
+  ma (usunąć także plik z poprzedniego przebiegu), a `sample_summary`
+  nie daje wpisu.
+- [ ] Wpis `sample_file` pomijać w `SUMMARY.yaml`, a przez to także
+  w `sample_SUMMARY.yaml` (`write_summary_yaml`). Poprawić miejsca,
+  które zakładają, że wpis lub plik istnieje: `SampledLineWriter.summary`,
+  `LineSampler.keep_columns`, `ExportedTable`
+  (`pipeline/parsed_sources/exported_table.py`)
+  i `etymology_nodes_summary`
+  (`pipeline/source_words/table_tsv_writer.py`).
+- [ ] Dodać testy: próbka bez wierszy (TSV i JSONL) nie tworzy pliku
+  ani wpisu `sample_file`; próbka z wierszami bez zmian.
+- [ ] Usunąć puste próbki z `data/stages/` (`git rm`) wraz z ich
+  wpisami w śledzonych `sample_SUMMARY.yaml`; nie uruchamiać potoku.
+  Poprawić `docs/00b-kolumny.md`, `docs/00c-audyt.md` i wiki, jeśli
+  opisują próbki.
+- Pełne pliki (bez przedrostka `sample_`) i próbki z wierszami zostają
+  bez zmian.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_core.py`, `test_raw_sources.py`,
+  `test_source_words.py` i `test_parsed_sources.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
@@ -2500,7 +2604,7 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
 
 ### REF-46 — `Input` (warunkowo)
 
-- [ ] Rozszerzyć klasę `Input` w
+- [x] Rozszerzyć klasę `Input` w
   `src/polmorfex/pipeline/raw_sources/dataclasses.py`.
 
 - W `functions.py:116`, w pętli `export`, dla
@@ -2514,6 +2618,10 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
   w funkcjach I/O.
 
 Weryfikacja — `test_raw_sources.py`, bajtowe porównanie 00a.
+
+Zamknięte 2026-12-26 jako nieaktualne, bez wykonania (decyzja
+użytkownika): pętla jest w `ExportedJob.export`, a opis pliku to sam
+rozmiar, więc metoda `Input.export_into` niczego by nie uprościła.
 
 ### REF-69 — `PairAnnotations`
 
@@ -2751,6 +2859,53 @@ przez REF-401.
 - Testy: `tests/test_kaikki_en_cleanup.py`,
   `tests/test_singleton_lists.py`.
 
+Plan przeniesienia (2026-12-26, decyzja użytkownika: pełne przeniesienie
+w małych krokach). Najpierw haki w miejscu, potem `git mv`. Rdzeń nie
+może importować `source_modules`; wyniki muszą być bajt w bajt takie
+same, także kolejność kluczy w `SUMMARY.yaml` i kolejność kolumn.
+
+Projekt haków (każdy krok dodaje tylko metody, których sam używa):
+
+- Zapis: klasa bazowa `TablePlugin` (wszystkie metody puste) i rejestr
+  `TABLE_PLUGINS: SourceRegistry[tuple[type[TablePlugin], ...]]`
+  w `pipeline/source_words/table_plugin.py`; `__init__(source, columns)`
+  i `bind(...)` z pisarzami. Etapy przekształcania wiersza w kolejności
+  obecnych wywołań: `after_form_deferral`, `before_list_dedup`,
+  `after_list_dedup`, `after_form_exceptions`, `before_null_cleanup`,
+  `before_companions`, po wierszu `after_row`, na końcu `finalize`.
+  Kontrole: `row_check`, `stored_forms`. Układ kolumn: `relocated`,
+  `dropped_columns`, `available_columns`, `derived_columns`,
+  `json_dropped`. SUMMARY: `metadata_before_deferred`,
+  `metadata_after_deferred`, `metadata_after_derived`.
+- Odczyt (Stage 00c): klasa bazowa `RecordRestorer` i rejestr
+  `RECORD_RESTORERS` w `pipeline/word_extraction/hooks.py`; metody:
+  `active`, `decodes`, `restore_ids`, `texts_into`, `decode`, `merge`,
+  `merge_last` oraz classmethods `columns_before_forms_source`
+  i `columns_after`, każda wywoływana tam, gdzie dziś stoi zastępowane
+  wywołanie w `record.py` i `raw_records.py`.
+- Klasa pluginu leży w osobnym module obok funkcji, z której korzysta
+  (np. `pipeline/form_headers/table_plugin.py`), bez reeksportu
+  w `__init__.py` pakietu (unika cykli).
+
+Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
+
+- [ ] SRC-07a: ogólny pisarz odroczonych elementów (`DeferredItems`)
+  wydzielony z `PlCleanup`.
+- [ ] SRC-07b: warunki list Kaikki (`KaikkiListed`) za rejestrem.
+- [ ] SRC-07c: `TablePlugin` i nagłówki form, zapis.
+- [ ] SRC-07d: `RecordRestorer` i nagłówki form, odczyt.
+- [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.
+- [ ] SRC-07f: szablony `head`, odczyt.
+- [ ] SRC-07g: tabele boczne etymologii, zapis.
+- [ ] SRC-07h: kontrole i czyszczenie etymologii.
+- [ ] SRC-07i: etymologia, odczyt.
+- [ ] SRC-07j: paradygmaty, zapis i układ kolumn.
+- [ ] SRC-07k: paradygmaty, kontrole wiersza.
+- [ ] SRC-07l: paradygmaty, odczyt.
+- [ ] SRC-07m: `git mv` `form_headers`, `inflected_cleanup`
+  i `etymology_cleanup` do `source_modules/kaikki_enwiktionary/`.
+- [ ] SRC-07n: `git mv` `kaikki_en_cleanup` i pluginów paradygmatów tamże.
+
 ### SRC-08 — `kaikki_plwiktionary`
 
 - [ ] Przenieść kod polskiego i wspólnego Kaikki z `pipeline/`. Po SRC-07.
@@ -2762,6 +2917,17 @@ przez REF-401.
 - Testy: `tests/test_kaikki_pl_cleanup.py`,
   `tests/test_singleton_lists.py`, `tests/conftest.py`
   (`KAIKKI_LISTED_SOURCES`).
+
+Plan (2026-12-26): projekt haków jest w SRC-07. Kroki a–d wykonywać przed
+SRC-07m, krok e na końcu.
+
+- [ ] SRC-08a: czyszczenie PL (`pl_cleanup`, `pl_compaction`), zapis.
+- [ ] SRC-08b: czyszczenie PL, odczyt.
+- [ ] SRC-08c: hasła powiązane (`related_cleanup`), zapis i odczyt.
+- [ ] SRC-08d: `git mv` `kaikki_deferral.py` do
+  `source_modules/_families/kaikki/`.
+- [ ] SRC-08e: `git mv` `pl_cleanup`, `pl_compaction` i `related_cleanup`
+  do `source_modules/kaikki_plwiktionary/`.
 
 ### SRC-09 — `nkjp1m`
 

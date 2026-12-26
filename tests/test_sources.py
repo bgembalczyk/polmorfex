@@ -11,10 +11,9 @@ from polmorfex.sources import (
     SourceError,
     SourceManifest,
     discover_manifests,
-    load_manifest,
 )
 from polmorfex.sources.manifest_schema import ManifestSchema
-from tests.test_helpers import (
+from tests.helpers import (
     sources_write_manifest,
 )
 
@@ -39,7 +38,7 @@ def test_load_manifest_rejects_external_without_url(tmp_path: Path) -> None:
     )
 
     with pytest.raises(SourceError, match="requires a 'url'"):
-        load_manifest(manifest_path)
+        SourceManifest.load(manifest_path)
 
 
 def test_load_manifest_rejects_malformed_sha256(tmp_path: Path) -> None:
@@ -47,7 +46,7 @@ def test_load_manifest_rejects_malformed_sha256(tmp_path: Path) -> None:
     manifest_path = sources_write_manifest(tmp_path / "demo", "demo", "zz")
 
     with pytest.raises(SourceError, match="Invalid 'sha256'"):
-        load_manifest(manifest_path)
+        SourceManifest.load(manifest_path)
 
 
 def test_load_manifest_rejects_id_that_escapes_directory(
@@ -57,7 +56,7 @@ def test_load_manifest_rejects_id_that_escapes_directory(
     manifest_path = sources_write_manifest(tmp_path / "demo", "../../esc")
 
     with pytest.raises(SourceError, match="must equal its directory"):
-        load_manifest(manifest_path)
+        SourceManifest.load(manifest_path)
 
 
 def test_load_manifest_wraps_broken_yaml(tmp_path: Path) -> None:
@@ -66,7 +65,7 @@ def test_load_manifest_wraps_broken_yaml(tmp_path: Path) -> None:
     manifest_path.write_text("a: [", encoding="utf-8")
 
     with pytest.raises(SourceError, match="Cannot read manifest"):
-        load_manifest(manifest_path)
+        SourceManifest.load(manifest_path)
 
 
 def test_discover_manifests_rejects_missing_directory(
@@ -115,7 +114,7 @@ def test_load_manifest_reports_schema_violations(
     manifest_path = write_manifest_text(tmp_path, files)
 
     with pytest.raises(SourceError, match=message):
-        load_manifest(manifest_path)
+        SourceManifest.load(manifest_path)
 
 
 def test_manifest_json_schema_is_up_to_date() -> None:
