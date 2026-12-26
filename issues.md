@@ -1316,6 +1316,25 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/test_ccpl_recovery.py`, `tests/source_modules/test_ccpl.py`
   i `tests/source_modules/test_ccpl_stage00b.py`.
 
+### REF-422 — uprościć typy wyników `PlWordNetEntryWriter` w `plwordnet/cleanup/`
+
+- [ ] Uprościć typ zwracany przez `PlWordNetEntryWriter._learn`
+  (`tuple[str, str, list[tuple[str, str, list[PlwnRelation], list[str]]]]`)
+  w `src/polmorfex/source_modules/plwordnet/cleanup/plwn_entry_writer.py`,
+  zastępując zagnieżdżone krotki nazwanymi typami lub klasami wynikowymi
+  (np. na wpis z polami `headword`, `pos`, `senses` oraz nazwany typ
+  pojedynczego znaczenia spójny z `extract_plwn_entry`
+  w `plwordnet/cleanup/functions.py`). Zaktualizować wywołania w
+  `set_aside` i `write_row`.
+- Uproszczenie typu zwracanego przez `PlWordNetEntryWriter.written`
+  (wspólny kontrakt `TableEncoder.written`) jest objęte zadaniem REF-410.
+- Zachować numerację wpisów, zliczanie sensów, strumieniowanie relacji
+  i przykładów oraz zgodność bajtową wyjścia 00b dla plWordNet.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/test_plwordnet_cleanup.py`
+  i `tests/source_modules/test_plwordnet.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
