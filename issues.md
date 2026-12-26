@@ -584,6 +584,18 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `src/polmorfex/pipeline/etymology_cleanup/functions.py`
   (obecnie 12). Usunąć wiodący `_` z nazw, zaktualizować wywołania
   i importy oraz zachować sygnatury i wyniki przetwarzania etymologii.
+- [ ] Uprościć typy wyników pięciu funkcji z
+  `src/polmorfex/pipeline/etymology_cleanup/functions.py`
+  (`_split_top_modifiers`, `clean_etymology_arg`,
+  `_dedup_cleaned_templates`, `_clean_single_template`,
+  `clean_etymology_row`). Tam, gdzie wynik składa się z kilku
+  różnych wartości, użyć nazwanego typu z polami lub metody klasy
+  zwracającej taki obiekt. Uwzględnić publiczne nazwy z poprzedniego
+  punktu i zaktualizować wszystkie miejsca rozpakowujące wyniki.
+- Weryfikacja obejmuje kolejność i indeksy węzłów po deduplikacji
+  oraz zachowanie oryginalnego wiersza, gdy `clean_etymology_row`
+  zgłasza kolumny do odłożenia. Uruchomić testy czyszczenia etymologii
+  i standardowe bramki projektu.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
