@@ -1081,6 +1081,27 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `test_source_words.py`
   i `test_singleton_lists_sources.py`.
 
+### REF-412 — podzielić `pipeline/shared_cells.py` na pakiet
+
+- [ ] Zamienić `src/polmorfex/pipeline/shared_cells.py` na pakiet
+  `src/polmorfex/pipeline/shared_cells/` zgodny z układem REF-378:
+  - `constants.py`: `SHARED_CELLS_KEY` (z `__all__`),
+  - `shared_cells.py`: klasa `SharedCells`,
+  - `shared_cells_reader.py`: klasa `SharedCellsReader`,
+  - `registry.py`: rejestr `SHARED_CELLS`,
+  - `functions.py`: `shared_cells_for`, `fold_names`, `unfold_names`,
+  - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
+    dotychczasowych importów `from polmorfex.pipeline.shared_cells import …`).
+- [ ] Upewnić się, że w pakiecie nie ma cykli importów
+  (`constants` → klasy → `registry` → `functions` → `__init__`) oraz
+  zaktualizować ewentualne odnośniki w `docs/` i wiki.
+- Zachować działanie tabel współdzielonych (`lexemes.tsv`, klucz
+  `shared_cells` w `SUMMARY.yaml`) i zgodność bajtową wyjścia 00b.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/source_modules/test_sgjp.py`
+  i `tests/test_listed_deferral.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
