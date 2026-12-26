@@ -14,14 +14,6 @@ from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
 from polmorfex.pipeline.pl_compaction import PL_SYNTHETIC_COLUMNS
-from polmorfex.pipeline.plwordnet_cleanup import (
-    PLWN_ENTRY_SOURCE_COLUMNS,
-    PLWN_SYNSET_SOURCE_COLUMNS,
-    PlWordNetEntryWriter,
-    PlWordNetSynsetWriter,
-    write_plwn_links,
-)
-from polmorfex.pipeline.plwordnet_writer_base import PLWN_SOURCE
 from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATE_ROWS,
 )
@@ -29,63 +21,12 @@ from polmorfex.pipeline.source_words.source_row import SourceRow
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
-    from pathlib import Path
 
-    from polmorfex.pipeline.plwordnet_relations import PlwnState
     from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
         RowChecks,
     )
-
-
-def make_plwn_writer(
-    location: tuple[Path, Path],
-    identity: tuple[str, str],
-    active_columns: list[str],
-    *,
-    options: tuple[bool, PlwnState | None],
-) -> PlWordNetSynsetWriter | PlWordNetEntryWriter | None:
-    """Create a plWordNet synset or entry writer when applicable."""
-    root, directory = location
-    source, table = identity
-    public, state = options
-    if source != PLWN_SOURCE or state is None:
-        return None
-    col_set = set(active_columns)
-    if table == "synsets" and col_set >= PLWN_SYNSET_SOURCE_COLUMNS:
-        return PlWordNetSynsetWriter(
-            root=root, directory=directory, state=state, public=public
-        )
-    if table == "lexical_entries" and col_set >= PLWN_ENTRY_SOURCE_COLUMNS:
-        return PlWordNetEntryWriter(
-            root=root, directory=directory, state=state, public=public
-        )
-    return None
-
-
-def attach_plwn_links(
-    root: Path,
-    tables: dict[str, dict[str, dict[str, Any]]],
-    state: PlwnState,
-    *,
-    public: bool,
-) -> None:
-    """Write the plWordNet tables of all rows and link them.
-
-    Each main table also gets the path of the other one.
-    """
-    entries = write_plwn_links(root, root / PLWN_SOURCE, state, public=public)
-    for file_tables in tables.values():
-        for table in file_tables.values():
-            for key in table.keys() & entries.keys():
-                links, deferred = entries[key]
-                table[key] |= links | {
-                    f"{name}_file": {"path": other["path"]}
-                    for name, other in file_tables.items()
-                    if other is not table
-                }
-                table.update(deferred)
 
 
 def iter_ccpl_rows(

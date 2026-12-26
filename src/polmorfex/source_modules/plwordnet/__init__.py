@@ -20,6 +20,7 @@ from polmorfex.pipeline.singleton_lists.dataclasses import DerivedTemplateSpec
 from polmorfex.pipeline.singleton_lists.registry import (
     DERIVED_TEMPLATE_COLUMNS,
 )
+from polmorfex.pipeline.source_words.hooks import SOURCE_EXPORTS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
@@ -27,6 +28,7 @@ from polmorfex.source_modules.plwordnet.constants import (
     PLWN_RELATION_ATTRIBUTES,
     PLWN_SENSE_ATTRIBUTES,
 )
+from polmorfex.source_modules.plwordnet.export import PlWordNetExport
 from polmorfex.source_modules.plwordnet.extractor import wordnet
 from polmorfex.source_modules.plwordnet.normalizer import plwn
 
@@ -148,5 +150,7 @@ ROW_RESTORES.register(
     "plwordnet",
     (PlWordNetSynsetMerger, PlWordNetEntryMerger),
 )
+
+SOURCE_EXPORTS.register("plwordnet", PlWordNetExport)
 
 XML_GZ_EXPORTERS.register("plwordnet", Tables.export_wordnet)
