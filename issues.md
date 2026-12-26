@@ -1194,6 +1194,28 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `tests/source_modules/test_sgjp.py`
   i `tests/source_modules/test_polimorf.py`.
 
+### REF-417 — podzielić `pipeline/conditional_defaults.py` na pakiet
+
+- [ ] Zamienić `src/polmorfex/pipeline/conditional_defaults.py` na
+  pakiet `src/polmorfex/pipeline/conditional_defaults/` zgodny z układem
+  REF-378:
+  - `constants.py`: `CONDITIONAL_DEFAULTS_KEY` (z `__all__`),
+  - `conditional_default.py`: klasa `ConditionalDefault`,
+  - `registry.py`: rejestr `CONDITIONAL_DEFAULTS`,
+  - `functions.py`: `conditional_defaults_for`, `encode_defaults`,
+    `load_conditional_defaults`,
+  - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
+    dotychczasowych importów
+    `from polmorfex.pipeline.conditional_defaults import …`).
+- [ ] Zachować brak cykli importów (`constants` → `ConditionalDefault`
+  → `registry` → `functions` → `__init__`), działanie kodowania
+  i odtwarzania domyślnych wartości oraz wpis `conditional_defaults`
+  w `SUMMARY.yaml`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/source_modules/test_sgjp.py`
+  i `tests/source_modules/test_polimorf.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
