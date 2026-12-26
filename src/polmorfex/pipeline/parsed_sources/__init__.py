@@ -2,6 +2,7 @@
 
 from polmorfex.pipeline.parsed_sources.constants import (
     COLUMNS,
+    COPIED_SOURCE_TABLES,
     COPIED_SOURCES,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
@@ -10,6 +11,7 @@ from polmorfex.pipeline.parsed_sources.parsed_sources import ParsedSources
 __all__ = [
     "COLUMNS",
     "COPIED_SOURCES",
+    "COPIED_SOURCE_TABLES",
     "ParsedSources",
     "ParsedSourcesOptions",
 ]

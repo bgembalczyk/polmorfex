@@ -205,6 +205,139 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
     }
 
 
+def test_parse_copies_only_selected_tables_for_kaikki(tmp_path: Path) -> None:
+    """Copy only listed files and skip deferred and empty dicts."""
+    native = tmp_path / "words"
+    src = native / "kaikki_enwiktionary"
+    src.mkdir(parents=True)
+    for name in (
+        "records.tsv",
+        "sample_records.tsv",
+        "records_head_name_exceptions.tsv",
+        "sample_records_head_name_exceptions.tsv",
+        "records_categories.tsv",
+        "sample_records_categories.tsv",
+        "etymology_nodes.tsv",
+        "sample_etymology_nodes.tsv",
+    ):
+        (src / name).write_text(f"{name}\n", encoding="utf-8")
+    (native / "deferred" / "kaikki_enwiktionary").mkdir(parents=True)
+    (
+        native / "deferred" / "kaikki_enwiktionary" / "etymology_links.tsv"
+    ).write_text("deferred\n", encoding="utf-8")
+    record_rows = 5
+    (native / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "kaikki_enwiktionary": {
+                        "enwiktionary-pl.jsonl.gz": {
+                            "records": {
+                                "path": "kaikki_enwiktionary/records.tsv",
+                                "rows": record_rows,
+                                "sample_file": {
+                                    "path": (
+                                        "kaikki_enwiktionary/"
+                                        "sample_records.tsv"
+                                    ),
+                                    "rows": record_rows,
+                                },
+                                "companion_tables": {
+                                    "records_categories": {
+                                        "path": (
+                                            "kaikki_enwiktionary/"
+                                            "records_categories.tsv"
+                                        ),
+                                        "rows": 2,
+                                        "sample_file": {
+                                            "path": (
+                                                "kaikki_enwiktionary/"
+                                                "sample_records_categories.tsv"
+                                            ),
+                                            "rows": 2,
+                                        },
+                                    }
+                                },
+                                "etymology_nodes_file": {
+                                    "path": (
+                                        "kaikki_enwiktionary/"
+                                        "etymology_nodes.tsv"
+                                    ),
+                                    "rows": 1,
+                                    "sample_file": {
+                                        "path": (
+                                            "kaikki_enwiktionary/"
+                                            "sample_etymology_nodes.tsv"
+                                        ),
+                                        "rows": 1,
+                                    },
+                                },
+                                "deferred_etymology_links_file": {
+                                    "path": (
+                                        "deferred/kaikki_enwiktionary/"
+                                        "etymology_links.tsv"
+                                    ),
+                                    "rows": 3,
+                                },
+                                "derived_head_name": {
+                                    "exceptions_file": {
+                                        "path": (
+                                            "kaikki_enwiktionary/"
+                                            "records_head_name_exceptions.tsv"
+                                        ),
+                                        "rows": 1,
+                                        "sample_file": {
+                                            "path": (
+                                                "kaikki_enwiktionary/"
+                                                "sample_records_"
+                                                "head_name_exceptions.tsv"
+                                            ),
+                                            "rows": 1,
+                                        },
+                                    }
+                                },
+                            }
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
+    )
+    dst = output / "kaikki_enwiktionary"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "records_head_name_exceptions.tsv",
+        "sample_records.tsv",
+        "sample_records_head_name_exceptions.tsv",
+    ]
+    assert not (output / "deferred").exists()
+    assert result.records == record_rows
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
+    rec = summary["tables"]["kaikki_enwiktionary"]["enwiktionary-pl.jsonl.gz"][
+        "records"
+    ]
+    assert "companion_tables" not in rec
+    assert "etymology_nodes_file" not in rec
+    assert "deferred_etymology_links_file" not in rec
+    assert "exceptions_file" in rec["derived_head_name"]
+    assert summary["stats"] == {
+        "per_source": {"kaikki_enwiktionary": record_rows},
+        "total_records": record_rows,
+    }
+
+
 def test_every_extractor_has_a_native_normalization_adapter() -> None:
     """No registered source can accidentally bypass Stage 00b."""
     assert ADAPTERS.keys() == SOURCE_READERS.keys()

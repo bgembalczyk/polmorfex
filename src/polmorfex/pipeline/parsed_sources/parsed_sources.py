@@ -3,7 +3,8 @@
 import shutil
 import time
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, cast
+from pathlib import Path, PurePosixPath
+from typing import Any, cast
 
 from polmorfex.core.io import (
     atomic_stage,
@@ -16,12 +17,12 @@ from polmorfex.core.source_flags import (
     require_supported,
     select_sources,
 )
-from polmorfex.pipeline.parsed_sources.constants import COPIED_SOURCES
+from polmorfex.pipeline.parsed_sources.constants import (
+    COPIED_SOURCE_TABLES,
+    COPIED_SOURCES,
+)
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.source_table_result import SourceTableResult
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 
 def _copy_file(src_root: Path, dst_root: Path, rel: str) -> None:
@@ -31,31 +32,55 @@ def _copy_file(src_root: Path, dst_root: Path, rel: str) -> None:
     shutil.copy2(src_root / rel, target)
 
 
+def _is_kept_path(path: str, allowed_files: frozenset[str] | None) -> bool:
+    """Return whether a Stage 00b relative path should be copied."""
+    if path.startswith("deferred/"):
+        return False
+    if allowed_files is None:
+        return True
+    return PurePosixPath(path).name in allowed_files
+
+
+def _copy_sample(
+    src_root: Path, dst_root: Path, sample: dict[str, Any]
+) -> None:
+    """Copy a ``sample_file`` entry when its path is present."""
+    if isinstance(sample_path := sample.get("path"), str):
+        _copy_file(src_root, dst_root, sample_path)
+
+
 def _copy_node(
     src_root: Path,
     dst_root: Path,
     node: dict[str, Any],
-) -> tuple[dict[str, Any], int]:
-    """Copy non-deferred Stage 00b files referenced by ``node``."""
+    *,
+    allowed_files: frozenset[str] | None = None,
+) -> tuple[dict[str, Any] | None, int]:
+    """Copy selected non-deferred Stage 00b files under ``node``."""
+    raw_path = node.get("path")
+    has_file = isinstance(raw_path, str)
+    if isinstance(raw_path, str):
+        if not _is_kept_path(raw_path, allowed_files):
+            return None, 0
+        _copy_file(src_root, dst_root, raw_path)
     copied: dict[str, Any] = {}
-    rows = 0
-    if isinstance(path := node.get("path"), str):
-        _copy_file(src_root, dst_root, path)
-        rows += int(node.get("rows", 0))
+    rows = int(node.get("rows", 0)) if has_file else 0
     for key, value in node.items():
-        if key == "deferred_file":
+        if key.startswith("deferred_"):
             continue
         if key == "sample_file" and isinstance(value, dict):
-            if isinstance(sample_path := value.get("path"), str):
-                _copy_file(src_root, dst_root, sample_path)
+            _copy_sample(src_root, dst_root, value)
             copied[key] = value
         elif isinstance(value, dict):
-            child, child_rows = _copy_node(src_root, dst_root, value)
-            copied[key] = child
-            rows += child_rows
+            child, child_rows = _copy_node(
+                src_root, dst_root, value, allowed_files=allowed_files
+            )
+            if child is not None:
+                copied[key] = child
+                rows += 0 if has_file else child_rows
         else:
             copied[key] = value
-    return copied, rows
+    return (copied, rows) if copied else (None, 0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,12 +116,18 @@ class ParsedSources(SourceTableResult):
             raise ValueError(msg)
         tables: dict[str, dict[str, Any]] = {}
         counts: dict[str, int] = {}
-        for source in sorted(selected & COPIED_SOURCES):
+        enabled = COPIED_SOURCES | COPIED_SOURCE_TABLES.keys()
+        for source in sorted(selected & enabled):
+            allowed = COPIED_SOURCE_TABLES.get(source)
             copied, rows = _copy_node(
-                opts.source_words_dir, opts.output_dir, available[source]
+                opts.source_words_dir,
+                opts.output_dir,
+                available[source],
+                allowed_files=allowed,
             )
-            tables[source] = copied
-            counts[source] = rows
+            if copied is not None:
+                tables[source] = copied
+                counts[source] = rows
         write_summary_yaml(
             summary_path,
             {

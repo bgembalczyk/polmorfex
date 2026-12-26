@@ -14,4 +14,22 @@ COPIED_SOURCES: frozenset[str] = frozenset(
     }
 )
 
-__all__ = ["COLUMNS", "COPIED_SOURCES"]
+# Sources with selected Stage 00b tables copied into Stage 00c.
+COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
+    "kaikki_enwiktionary": frozenset(
+        {
+            "declinable_forms.tsv",
+            "declinable_forms_alternatives.tsv",
+            "declinable_forms_head_args2_exceptions.tsv",
+            "declinable_forms_tags_schemas.tsv",
+            "inflected_forms.tsv",
+            "inflected_forms_alternatives.tsv",
+            "inflected_forms_head_args2_exceptions.tsv",
+            "inflected_forms_tags_schemas.tsv",
+            "records.tsv",
+            "records_head_name_exceptions.tsv",
+        }
+    ),
+}
+
+__all__ = ["COLUMNS", "COPIED_SOURCES", "COPIED_SOURCE_TABLES"]
