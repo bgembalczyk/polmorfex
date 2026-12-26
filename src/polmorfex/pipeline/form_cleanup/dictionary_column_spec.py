@@ -8,6 +8,8 @@ class DictionaryColumnSpec:
     """Rule replacing repeated values with dictionary IDs.
 
     The values are JSON, or plain text if ``json_encoded`` is false.
+    With ``split_into`` each value is a JSON list, and the dictionary
+    stores its items in those columns.
     """
 
     column: str
@@ -22,8 +24,14 @@ class DictionaryColumnSpec:
     sorted_list: bool = False
     dedup_slot_tags: bool = False
     json_encoded: bool = True
+    split_into: tuple[str, ...] = ()
 
     @property
     def dict_value_column(self) -> str:
         """Return the value column name stored in the dictionary TSV."""
         return self.value_column or self.column
+
+    @property
+    def stored_columns(self) -> tuple[str, ...]:
+        """Return the columns of the values in the dictionary TSV."""
+        return self.split_into or (self.dict_value_column,)

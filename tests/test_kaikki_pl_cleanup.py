@@ -304,7 +304,7 @@ def test_endings_with_sense_index_exception(tmp_path: Path) -> None:
     }
     out, table, read_back = _round_trip(tmp_path, [record])
     patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
-    assert patterns.read_text("utf-8").endswith('1\t[1,["ł","ła"]]\n')
+    assert patterns.read_text("utf-8").endswith('1\t1\t["ł","ła"]\n')
     exceptions = table["derived_forms_sense_index"]["exceptions_file"]
     assert exceptions["rows"] == 1
     assert json.loads(read_back[0]["forms"]) == forms
@@ -550,8 +550,12 @@ def test_forms_endings_round_trip(tmp_path: Path) -> None:
     out, table, restored = _round_trip(tmp_path, records)
     assert "forms.form" in table["dictionary_columns"]
     patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
+    lines = patterns.read_text("utf-8").splitlines()
+    assert lines[:2] == ["pattern_id\tcut\tendings", '1\t0\t["a","u",""]']
     # "kot" and "płot" share one pattern.
-    assert len(patterns.read_text("utf-8").splitlines()) == len(words)
+    assert len(lines) == len(words)
+    dictionary = table["dictionary_columns"]["forms.form"]
+    assert dictionary["value_columns"] == ["cut", "endings"]
     for original, cells in zip(records, restored, strict=True):
         forms = [f["form"] for f in cast("list[Any]", original["forms"])]
         assert [f["form"] for f in json.loads(cells["forms"])] == forms
@@ -745,3 +749,61 @@ def test_dropped_columns_are_restored(
     assert "gloss_label" not in header.read_text("utf-8").split("\n")[0]
     request.getfixturevalue("unlisted")
     assert _round_trip(tmp_path / "full", records)[2] == shortened
+
+
+def test_repeated_etymology_texts_are_deferred(tmp_path: Path) -> None:
+    """A repeated text moves aside; links keep an empty row."""
+    link = [["kot", "kot#kot (język polski)"]]
+    # The text and the links of each word.
+    cases = {
+        "ala": ("od: ala", []),
+        "bela": ("od: ala", link),
+        "cela": ("od: cela", []),
+        # Its twin is in a deferred record, so this text stays.
+        "dola": ("od: dola", []),
+        "ela": ("od: dola", []),
+        # The text of the links is not stored, so it is not counted.
+        "fala": ("pol. kot", link),
+        "gala": ("pol. kot", link),
+    }
+    records = [
+        {
+            "word": word,
+            "pos": "noun",
+            "pos_title": "rzeczownik",
+            "senses": [
+                {"glosses": ["x"], "sense_index": "1.1"}
+                | ({"tags": ["literary"]} if word == "ela" else {})
+            ],
+            "forms": [{"form": f"{word}a", "tags": ["genitive"]}],
+            "etymology_texts": [text],
+        }
+        | ({"etymology_links": links} if links else {})
+        for word, (text, links) in cases.items()
+    ]
+    out, table, restored = _round_trip(tmp_path, records)
+    stored = out / "kaikki_plwiktionary" / "etymology.tsv"
+    assert stored.read_text("utf-8").splitlines() == [
+        "record_row\ttext",
+        "2\t",
+        '3\t"od: cela"',
+        '4\t"od: dola"',
+    ]
+    deferred = out / "deferred" / "kaikki_plwiktionary" / "etymology.tsv"
+    assert [
+        line.split("\t")[:3]
+        for line in deferred.read_text("utf-8").splitlines()[1:]
+    ] == [
+        ["1", '"od: ala"', "repeated_text"],
+        ["2", '"od: ala"', "repeated_text"],
+    ]
+    assert table["pl_deferred"]["etymology"]["reasons"] == {"repeated_text": 2}
+    cells = [record.get("etymology_texts", "") for record in restored]
+    assert [json.loads(cell)[0] if cell else "" for cell in cells] == [
+        "",
+        "",
+        "od: cela",
+        "od: dola",
+        "pol. kot",
+        "pol. kot",
+    ]

@@ -17,6 +17,7 @@ from polmorfex.pipeline.kaikki_deferral import (
     DEFERRED_ELEMENT_COLUMNS,
     DEFERRED_ELEMENT_JSON_COLUMNS,
     DEFERRED_ELEMENTS_KEY,
+    REPEATED_TEXT_REASON,
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVES_TABLE,
@@ -243,6 +244,23 @@ class PlCleanup:
         record_row, row = record
         text_cell = row.get("etymology_texts", "")
         link_rows = encode_pl_etymology_links(row.get("etymology_links", ""))
+        listed = self.layout.listed
+        if (
+            listed is not None
+            and text_cell in listed.texts
+            and not is_derived_text(text_cell, link_rows)
+        ):
+            item = PlDeferred(
+                "etymology",
+                (json.loads(text_cell),),
+                REPEATED_TEXT_REASON,
+                "etymology_texts",
+            )
+            self.write_pl_deferred(
+                stack, location, (record_row, [item]), sampling
+            )
+            # With links, an empty row stays: no row means derived text.
+            text_cell = ""
         # A record with links and no row has the text they make, so an
         # empty row stands for no text.
         if (text_cell or link_rows) and not is_derived_text(

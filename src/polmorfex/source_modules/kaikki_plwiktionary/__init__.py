@@ -70,7 +70,7 @@ DICTIONARY_COLUMNS.register(
             column="forms.form",
             table_name="forms_endings",
             key_column="pattern_id",
-            value_column="pattern",
+            split_into=("cut", "endings"),
         ),
         DictionaryColumnSpec(
             column="pos_title",

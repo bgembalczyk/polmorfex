@@ -316,8 +316,8 @@ tables:
   deferred/kaikki_plwiktionary/sample_etymology.tsv:
     path: deferred/kaikki_plwiktionary/sample_etymology.tsv
     storage: git
-    rows: 135
-    bytes: 9245
+    rows: 262
+    bytes: 21612
     columns:
     - record_row
     - text
@@ -799,7 +799,7 @@ tables:
     path: kaikki_plwiktionary/sample_etymology.tsv
     storage: git
     rows: 100
-    bytes: 6598
+    bytes: 6688
     columns:
     - record_row
     - text
@@ -817,10 +817,11 @@ tables:
     path: kaikki_plwiktionary/sample_forms_endings.tsv
     storage: git
     rows: 821
-    bytes: 236655
+    bytes: 235017
     columns:
     - pattern_id
-    - pattern
+    - cut
+    - endings
     - sources
   kaikki_plwiktionary/sample_forms_sense_index_exceptions.tsv:
     path: kaikki_plwiktionary/sample_forms_sense_index_exceptions.tsv

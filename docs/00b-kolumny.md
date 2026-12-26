@@ -769,18 +769,20 @@ Słowniki (numer i wartość):
 | `tags_schemas.tsv` | 64 | lista cech hasła |
 | `related_tags_schemas.tsv` | 109 | lista cech wyrazu pokrewnego |
 
-Wzorzec końcówek to `[cut, [końcówki]]`: każda forma to hasło bez
-ostatnich `cut` znaków z kolejną końcówką, np. `[0,["a","u"]]` przy haśle
-`płot` daje `płota` i `płotu`. Wspólny początek liczony jest dla hasła
-i wszystkich form zapisanych w `forms.form`. Czytnik odtwarza z wzorca
-formy, a potem formy z przepisu.
+`forms_endings.tsv` ma kolumny `pattern_id`, `cut` (liczba całkowita)
+i `endings` (JSON, lista tekstów): każda forma to hasło bez ostatnich `cut`
+znaków z kolejną końcówką, np. `cut` 0 i `endings` `["a","u"]` przy haśle
+`płot` dają `płota` i `płotu`. Wspólny początek liczony jest dla hasła
+i wszystkich form zapisanych w `forms.form`. Czytnik składa z obu kolumn
+wzorzec `[cut, [końcówki]]` i odtwarza z niego formy, a potem formy
+z przepisu.
 
 Tabele związane z rekordem przez `record_row`:
 
 | Tabela | Wiersze | Kolumny |
 | --- | --- | --- |
 | `records_categories.tsv` | 994 | `category`: kategoria znaczenia, bez czterech technicznych (`filtered_values`) |
-| `etymology.tsv` | 3 724 | `text`: jedyny fragment etymologii, gdy nie wynika z linków (1 wiersz pusty: brak tekstu) |
+| `etymology.tsv` | 3 603 | `text`: jedyny fragment etymologii, gdy nie wynika z linków (7 wierszy pustych: brak tekstu albo tekst odłożony) |
 | `etymology_links.tsv` | 12 923 | `display` |
 | `related.tsv` | 83 313 | `word`, `tags_id` |
 | `related_phrases.tsv` | 13 582 | wyrażenia bez cech: `word` |
@@ -853,14 +855,18 @@ aktywny:
 | `records_categories.tsv` | `multiple_categories` 11 |
 | `related.tsv` | `phrase_without_headword` 7 299, `word_with_relation` 3 603, `repeated_phrase` 405, `grammar_note` 265, `cross_reference` 129, `ellipsis` 96, `word_with_sense_index` 54, `truncated` 33, `relation_tag_conflict` 31, `joined_words` 21, `phrase_of_other_sense` 8, `embedded_label` 6, `explanation` 3, `sentence` 2, `citation` 1, `slash_list` 1 |
 | `etymology_links.tsv` | `link_with_other_language` 3 788, `link_without_language` 3 330, `link_with_target_page` 205, `self_reference` 1 |
-| `etymology.tsv` | `abbreviation_only` 130, `malformed_etymology` 5 |
+| `etymology.tsv` | `abbreviation_only` 130, `repeated_text` 127, `malformed_etymology` 5 |
 
 Warunki `word_with_relation`, `word_with_sense_index`, `repeated_phrase`
 (fraza występuje w tabeli więcej niż raz), `phrase_of_other_sense`,
 `link_with_target_page`, `link_with_other_language`, `multiple_categories`
 i powody rekordów `later_sense`, `sense_with_topics`, `sense_with_tags`,
 `gloss_with_label`, `forms_with_recipe` to decyzja użytkownika
-z 2026-12-25: odkładają także poprawne dane.
+z 2026-12-25: odkładają także poprawne dane. Z 2026-12-26 pochodzi
+`repeated_text` (też decyzja użytkownika): tekst z `etymology.tsv`
+powtórzony w tabeli, liczony tylko w rekordach, które zostają aktywne, bez
+tekstów wynikających z linków. Gdy rekord ma linki, w tabeli zostaje wiersz
+z pustym `text` (6 wierszy), bo bez niego odczyt wyliczyłby tekst z linków.
 
 Reguły (odkładany jest sam element, rekord zostaje):
 
@@ -911,6 +917,14 @@ Pomiar z 2026-12-25, przed i po odłożeniu wierszy z list użytkownika
 Znikły `forms_recipes.tsv`, `gloss_labels.tsv`, `senses_tags_schemas.tsv`,
 `senses_topics_schemas.tsv` i `related_repeats.tsv`. Wiersze słów 00c (etap
 na gałęzi): 1 357 247 → 536 793 wierszy.
+
+Pomiar z 2026-12-26 (powtórzone teksty etymologii i podział `pattern`):
+
+| Tabela | Wiersze | Kolumny | Bajty |
+| --- | --- | --- | --- |
+| `etymology.tsv` | 3 724 → 3 603 | 2 | 191 305 → 185 330 |
+| `forms_endings.tsv` | 1 708 | 2 → 3 | 467 302 → 463 890 |
+| Łącznie aktywne (ze słownikami) | 147 134 → 147 013 | | 5 575 126 → 5 565 739 |
 
 ### kaikki_enwiktionary (200 176 wierszy źródłowych)
 

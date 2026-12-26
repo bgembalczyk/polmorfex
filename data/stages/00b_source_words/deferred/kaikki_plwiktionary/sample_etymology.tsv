@@ -1,19 +1,35 @@
 record_row	text	defer_reason	defer_columns	sources
 20	"rum."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 34	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+106	"franc. clochard"	repeated_text	etymology_texts	kaikki_plwiktionary
 107	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+160	"zob. pąs"	repeated_text	etymology_texts	kaikki_plwiktionary
 195	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+223	"zob. apostazja"	repeated_text	etymology_texts	kaikki_plwiktionary
 228	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 260	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 368	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+379	"gr. θῆτα"	repeated_text	etymology_texts	kaikki_plwiktionary
+404	"łac. locum"	repeated_text	etymology_texts	kaikki_plwiktionary
+448	"gr. ῥῶ"	repeated_text	etymology_texts	kaikki_plwiktionary
 640	", (2.2) rum. țap; niem. Zapfen"	malformed_etymology	etymology_texts	kaikki_plwiktionary
+702	"zob. salam"	repeated_text	etymology_texts	kaikki_plwiktionary
 734	"celt."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+742	"łac. lăc, lactis + ōvum, ōvī → mleko + jajko"	repeated_text	etymology_texts	kaikki_plwiktionary
+743	"łac. ōvum, ōvī + lăc, lactis → jajko + mleko"	repeated_text	etymology_texts	kaikki_plwiktionary
+749	"łac. lăc, lactis + ōvum, ōvī → mleko + jajko"	repeated_text	etymology_texts	kaikki_plwiktionary
+750	"łac. ōvum, ōvī + lăc, lactis → jajko + mleko"	repeated_text	etymology_texts	kaikki_plwiktionary
 777	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+781	"od Kopenhaga"	repeated_text	etymology_texts	kaikki_plwiktionary
+782	"od Kopenhaga"	repeated_text	etymology_texts	kaikki_plwiktionary
+861	"ang. gay"	repeated_text	etymology_texts	kaikki_plwiktionary
+874	"łac. locum"	repeated_text	etymology_texts	kaikki_plwiktionary
 1248	"germ."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 1931	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 2288	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 2303	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 2341	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+2364	"franc. z łac."	repeated_text	etymology_texts	kaikki_plwiktionary
 2370	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 2409	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 2505	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
@@ -42,95 +58,206 @@ record_row	text	defer_reason	defer_columns	sources
 2861	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 2880	"germ."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 2890	"germ."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+2909	"franc. z łac."	repeated_text	etymology_texts	kaikki_plwiktionary
 2932	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+2969	"gr. θῆτα"	repeated_text	etymology_texts	kaikki_plwiktionary
+2970	"gr. ῥῶ"	repeated_text	etymology_texts	kaikki_plwiktionary
 2975	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 3082	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+3102	"gr. φαρμακευτικός"	repeated_text	etymology_texts	kaikki_plwiktionary
+3103	"gr. φαρμακευτικός"	repeated_text	etymology_texts	kaikki_plwiktionary
+3105	"gr. φαρμακευτικός"	repeated_text	etymology_texts	kaikki_plwiktionary
 3142	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 3163	"tur."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 3173	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 3314	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 3345	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 3400	"niem."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+3659	"niem. Archivalien"	repeated_text	etymology_texts	kaikki_plwiktionary
 3808	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 3813	"gr. βάθος + σκάφος (báthos|skáphos) (głębia + statek, kadłub statku)"	malformed_etymology	etymology_texts	kaikki_plwiktionary
 3901	"< (2.1)"	malformed_etymology	etymology_texts	kaikki_plwiktionary
+3905	"łac. stella → gwiazda"	repeated_text	etymology_texts	kaikki_plwiktionary
+3915	"ang. gay"	repeated_text	etymology_texts	kaikki_plwiktionary
+4236	"franc. clochard"	repeated_text	etymology_texts	kaikki_plwiktionary
 4340	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 4347	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+4506	"od Police"	repeated_text	etymology_texts	kaikki_plwiktionary
+4507	"od Police"	repeated_text	etymology_texts	kaikki_plwiktionary
+4528	"franc. macabre"	repeated_text	etymology_texts	kaikki_plwiktionary
 4551	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 4663	"dźwięk."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 4676	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 4679	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+4681	"Według \"Moraliów\" Plutarcha spartańska matka synowi, który szedł na wojnę, wręczała tarczę i mówiła: \"z tym albo na tym\", tj. wróć jako zwycięzca z tarczą albo niech mi przyniosą twoje ciało na tarczy."	repeated_text	etymology_texts	kaikki_plwiktionary
 4694	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 4858	"stfranc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 4882	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+4892	"zob. Alzacja"	repeated_text	etymology_texts	kaikki_plwiktionary
+4893	"zob. Alzacja"	repeated_text	etymology_texts	kaikki_plwiktionary
 5110	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 5111	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 5122	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+5180	"łac. quantum"	repeated_text	etymology_texts	kaikki_plwiktionary
+5234	"łac. claustrum + fobia"	repeated_text	etymology_texts	kaikki_plwiktionary
+5235	"łac. claustrum + fobia"	repeated_text	etymology_texts	kaikki_plwiktionary
+5250	"ang. Jessica"	repeated_text	etymology_texts	kaikki_plwiktionary
+5324	"ang. Labour Party (Partia Pracy)"	repeated_text	etymology_texts	kaikki_plwiktionary
+5383	"ang. Labour Party (Partia Pracy)"	repeated_text	etymology_texts	kaikki_plwiktionary
 5960	"germ."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 5965	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 6176	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+6497	"franc. châtain"	repeated_text	etymology_texts	kaikki_plwiktionary
+6498	"franc. châtain"	repeated_text	etymology_texts	kaikki_plwiktionary
+6537	"łac. claustrum + fobia"	repeated_text	etymology_texts	kaikki_plwiktionary
+6577	"franc. macabre"	repeated_text	etymology_texts	kaikki_plwiktionary
+6610	"ang. billboard"	repeated_text	etymology_texts	kaikki_plwiktionary
+6634	"płac. peremptorius"	repeated_text	etymology_texts	kaikki_plwiktionary
+6635	"płac. peremptorius"	repeated_text	etymology_texts	kaikki_plwiktionary
 6646	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 6682	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 6822	"prasł."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+6874	"Według \"Moraliów\" Plutarcha spartańska matka synowi, który szedł na wojnę, wręczała tarczę i mówiła: \"z tym albo na tym\", tj. wróć jako zwycięzca z tarczą albo niech mi przyniosą twoje ciało na tarczy."	repeated_text	etymology_texts	kaikki_plwiktionary
 7066	"germ."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 7205	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+7255	"ang. balconing < ang. balcony + -ing"	repeated_text	etymology_texts	kaikki_plwiktionary
+7256	"ang. balconing < ang. balcony + -ing"	repeated_text	etymology_texts	kaikki_plwiktionary
 7258	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 7593	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+7605	"zob. salam"	repeated_text	etymology_texts	kaikki_plwiktionary
+7608	"zob. salam alejkum"	repeated_text	etymology_texts	kaikki_plwiktionary
+7609	"zob. salam alejkum"	repeated_text	etymology_texts	kaikki_plwiktionary
+7620	"ang. bestseller"	repeated_text	etymology_texts	kaikki_plwiktionary
 7625	"jap."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 7626	"jap."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 7681	"< (2.2)"	malformed_etymology	etymology_texts	kaikki_plwiktionary
 7932	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+7969	"gr. εὕρηκα (heúrēka) → znalazłem; przypisywane Archimedesowi, który miał z tym okrzykiem wyskoczyć z wanny, gdy odkrył prawo dotyczące siły wyporu, nazwane później jego imieniem – prawem Archimedesa"	repeated_text	etymology_texts	kaikki_plwiktionary
 8044	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+8079	"zob. pąs"	repeated_text	etymology_texts	kaikki_plwiktionary
+8080	"zob. pąs"	repeated_text	etymology_texts	kaikki_plwiktionary
+8081	"zob. pąs"	repeated_text	etymology_texts	kaikki_plwiktionary
 8409	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+8460	"franc. dancing, ang. dancing"	repeated_text	etymology_texts	kaikki_plwiktionary
+8471	"od francuskiej nazwy Wybrzeża Kości Słoniowej: franc. Côte d'Ivoire"	repeated_text	etymology_texts	kaikki_plwiktionary
+8472	"od francuskiej nazwy Wybrzeża Kości Słoniowej: franc. Côte d'Ivoire"	repeated_text	etymology_texts	kaikki_plwiktionary
 8597	"niem."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 8975	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 8976	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 8993	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+9082	"gr. φυτόν (fitón) → roślina"	repeated_text	etymology_texts	kaikki_plwiktionary
 9151	"germ."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 9168	"hebr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+9239	"łac. stella → gwiazda"	repeated_text	etymology_texts	kaikki_plwiktionary
+9286	"łac. precarius → zdany na prośbę, łaskę"	repeated_text	etymology_texts	kaikki_plwiktionary
+9287	"łac. precarius → zdany na prośbę, łaskę"	repeated_text	etymology_texts	kaikki_plwiktionary
 9291	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+9322	"ang. mahjong < chiń. 麻将 (májiàng) lub kant. 麻將 (maa4 zoeng3)"	repeated_text	etymology_texts	kaikki_plwiktionary
 9414	"wł."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 9436	"prasł."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 9442	"hin."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+9524	"łac. Rita"	repeated_text	etymology_texts	kaikki_plwiktionary
 9529	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 9668	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+9887	"ang. bestseller"	repeated_text	etymology_texts	kaikki_plwiktionary
 9960	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 9967	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+10064	"W roku 1620 chory psychicznie szlachcic Michał Piekarski dokonał nieudanego zamachu na życie króla Polski Zygmunta III Wazy. W trakcie śledztwa torturowany Piekarski składał nonsensowne zeznania (zob. też Michał Piekarski w Wikipedii), co było źródłem powtarzanego później powiedzenia."	repeated_text	etymology_texts	kaikki_plwiktionary
+10065	"W roku 1620 chory psychicznie szlachcic Michał Piekarski dokonał nieudanego zamachu na życie króla Polski Zygmunta III Wazy. W trakcie śledztwa torturowany Piekarski składał nonsensowne zeznania (zob. też Michał Piekarski w Wikipedii), co było źródłem powtarzanego później powiedzenia."	repeated_text	etymology_texts	kaikki_plwiktionary
+10264	"niem. Archivalien"	repeated_text	etymology_texts	kaikki_plwiktionary
 10321	"wł."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 10496	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 10906	"hebr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 11121	"hiszp."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+11289	"łac. tertius"	repeated_text	etymology_texts	kaikki_plwiktionary
+11290	"łac. tertius"	repeated_text	etymology_texts	kaikki_plwiktionary
 11307	"franc."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+11697	"łac. Paschasius < łac. Pascha < gr. Πάσχα < hebr. פסח, aram. פסחא"	repeated_text	etymology_texts	kaikki_plwiktionary
+11698	"łac. Paschasius < łac. Pascha < gr. Πάσχα < hebr. פסח, aram. פסחא"	repeated_text	etymology_texts	kaikki_plwiktionary
 11730	"germ."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 11821	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 11887	"tur."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 11888	"tur."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+12123	"rzecz. odczas. od zaproponować"	repeated_text	etymology_texts	kaikki_plwiktionary
+12124	"rzecz. odczas. od zaproponować"	repeated_text	etymology_texts	kaikki_plwiktionary
 12210	"gr."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+13322	"jap. やくざ"	repeated_text	etymology_texts	kaikki_plwiktionary
+13460	"pol. Antiochia < łac. Antiochia < gr. Ἀντιόχεια"	repeated_text	etymology_texts	kaikki_plwiktionary
+13461	"pol. Antiochia < łac. Antiochia < gr. Ἀντιόχεια"	repeated_text	etymology_texts	kaikki_plwiktionary
 13911	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 13958	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+13971	"czes. vrhcáby"	repeated_text	etymology_texts	kaikki_plwiktionary
+13972	"czes. vrhcáby"	repeated_text	etymology_texts	kaikki_plwiktionary
+13973	"zob. warcaby"	repeated_text	etymology_texts	kaikki_plwiktionary
+13974	"zob. warcaby"	repeated_text	etymology_texts	kaikki_plwiktionary
+14249	"pol. NATO + -owski < ang. NATO"	repeated_text	etymology_texts	kaikki_plwiktionary
+14250	"pol. NATO + -owski < ang. NATO"	repeated_text	etymology_texts	kaikki_plwiktionary
+14303	"łac. doctor honoris causa"	repeated_text	etymology_texts	kaikki_plwiktionary
 14423	"ros."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+14473	"gr. εὕρηκα (heúrēka) → znalazłem; przypisywane Archimedesowi, który miał z tym okrzykiem wyskoczyć z wanny, gdy odkrył prawo dotyczące siły wyporu, nazwane później jego imieniem – prawem Archimedesa"	repeated_text	etymology_texts	kaikki_plwiktionary
 14806	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 14855	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 15016	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 15017	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 15297	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+15684	"ang. Texan"	repeated_text	etymology_texts	kaikki_plwiktionary
+15685	"ang. Texan"	repeated_text	etymology_texts	kaikki_plwiktionary
 15888	"tur."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+15898	"wł. granulo < łac. granulum → ziarenko"	repeated_text	etymology_texts	kaikki_plwiktionary
+15899	"wł. granulo < łac. granulum → ziarenko"	repeated_text	etymology_texts	kaikki_plwiktionary
+16083	"łac. Florentius < łac. florens < łac. floreo < łac. flos → kwiat"	repeated_text	etymology_texts	kaikki_plwiktionary
+16084	"łac. Florentius < łac. florens < łac. floreo < łac. flos → kwiat"	repeated_text	etymology_texts	kaikki_plwiktionary
+16118	"franc. cafetière"	repeated_text	etymology_texts	kaikki_plwiktionary
+16119	"franc. cafetière"	repeated_text	etymology_texts	kaikki_plwiktionary
+16123	"ang. billboard"	repeated_text	etymology_texts	kaikki_plwiktionary
 16279	"litew."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 19147	"germ."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+19181	"gr. Κανδάκη"	repeated_text	etymology_texts	kaikki_plwiktionary
+19182	"gr. Κανδάκη"	repeated_text	etymology_texts	kaikki_plwiktionary
+20267	"łac. doctor honoris causa"	repeated_text	etymology_texts	kaikki_plwiktionary
+20742	"ang. Jessica"	repeated_text	etymology_texts	kaikki_plwiktionary
+20753	"łac. Rita"	repeated_text	etymology_texts	kaikki_plwiktionary
 21385	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 21633	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 22149	"arab."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+22222	"jap. やくざ"	repeated_text	etymology_texts	kaikki_plwiktionary
+22728	"ang. mahjong < chiń. 麻将 (májiàng) lub kant. 麻將 (maa4 zoeng3)"	repeated_text	etymology_texts	kaikki_plwiktionary
 23176	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 23180	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 23398	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 23399	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+23458	"zob. apostazja"	repeated_text	etymology_texts	kaikki_plwiktionary
+23607	"gr. μύκης (múkēs) → grzyb"	repeated_text	etymology_texts	kaikki_plwiktionary
+23608	"gr. μύκης (múkēs) → grzyb"	repeated_text	etymology_texts	kaikki_plwiktionary
+23918	"arab. قمران (Kumran); od arabskiej nazwy lokalizacji nad Morzem Martwym, gdzie odkryto szereg dokumentów starożytnej wspólnoty religijnej"	repeated_text	etymology_texts	kaikki_plwiktionary
+23919	"arab. قمران (Kumran); od arabskiej nazwy lokalizacji nad Morzem Martwym, gdzie odkryto szereg dokumentów starożytnej wspólnoty religijnej"	repeated_text	etymology_texts	kaikki_plwiktionary
+23955	"łac. quantum"	repeated_text	etymology_texts	kaikki_plwiktionary
 23956	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+24088	"gr. περί (perí) < praindoeur. *peri"	repeated_text	etymology_texts	kaikki_plwiktionary
+24089	"gr. περί (perí) < praindoeur. *peri"	repeated_text	etymology_texts	kaikki_plwiktionary
 24242	"dźwięk."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+24291	"franc. dancing, ang. dancing"	repeated_text	etymology_texts	kaikki_plwiktionary
+24303	"gr. γλυκύς (glukús) → słodki"	repeated_text	etymology_texts	kaikki_plwiktionary
+24304	"gr. γλυκύς (glukús) → słodki"	repeated_text	etymology_texts	kaikki_plwiktionary
 24630	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 24631	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+25018	"gr. φυτόν (fitón) → roślina"	repeated_text	etymology_texts	kaikki_plwiktionary
 25151	"ang."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+25982	"gr. ὠτ- (ōt-) < gr. οὖς (oûs) → ucho"	repeated_text	etymology_texts	kaikki_plwiktionary
+25983	"gr. ὠτ- (ōt-) < gr. οὖς (oûs) → ucho"	repeated_text	etymology_texts	kaikki_plwiktionary
 26179	"stpol."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 26184	"stpol."	abbreviation_only	etymology_texts	kaikki_plwiktionary
 26185	"stpol."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+26210	"prasł. *ljutostь → wściekłość"	repeated_text	etymology_texts	kaikki_plwiktionary
+26211	"prasł. *ljutostь → wściekłość"	repeated_text	etymology_texts	kaikki_plwiktionary
 26300	"łac."	abbreviation_only	etymology_texts	kaikki_plwiktionary
+26369	"ang. freegan"	repeated_text	etymology_texts	kaikki_plwiktionary
+26370	"ang. freegan"	repeated_text	etymology_texts	kaikki_plwiktionary
+26371	"ang. freegan"	repeated_text	etymology_texts	kaikki_plwiktionary
+26790	"prasł. *-i-"	repeated_text	etymology_texts	kaikki_plwiktionary
+26791	"prasł. *-i-"	repeated_text	etymology_texts	kaikki_plwiktionary
+26864	"łac. Fabiānus"	repeated_text	etymology_texts	kaikki_plwiktionary
+26865	"łac. Fabiānus"	repeated_text	etymology_texts	kaikki_plwiktionary
+26938	"przym. pol. świąteczny → związany ze świętem; przypadający w święto; będący świętem"	repeated_text	etymology_texts	kaikki_plwiktionary
+26939	"przym. pol. świąteczny → związany ze świętem; przypadający w święto; będący świętem"	repeated_text	etymology_texts	kaikki_plwiktionary
 29198	"łac. ōv|um, ~ī → jajo; dublet pol. jajo"	malformed_etymology	etymology_texts	kaikki_plwiktionary

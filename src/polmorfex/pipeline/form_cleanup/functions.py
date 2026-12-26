@@ -271,12 +271,18 @@ def load_column_dictionaries(
             table_path, table_rel, str(meta["path"])
         )
         key_col = str(meta["key_column"])
-        val_col = str(meta["value_column"])
+        split = [str(name) for name in meta.get("value_columns", ())]
+        val_cols = split or [str(meta["value_column"])]
         lookup: dict[str, str] = {}
-        for batch in read_tsv_batches_arrow(dict_path, [key_col, val_col]):
+        for batch in read_tsv_batches_arrow(dict_path, [key_col, *val_cols]):
             keys = str_column(batch, key_col)
-            vals = str_column(batch, val_col)
-            lookup.update(zip(keys, vals, strict=True))
+            vals = [str_column(batch, name) for name in val_cols]
+            values = (
+                (f"[{','.join(cells)}]" for cells in zip(*vals, strict=True))
+                if split
+                else vals[0]
+            )
+            lookup.update(zip(keys, values, strict=True))
         loaded[column] = LoadedDictionary(
             lookup=lookup,
             element_wise=bool(meta.get("element_wise", False)),

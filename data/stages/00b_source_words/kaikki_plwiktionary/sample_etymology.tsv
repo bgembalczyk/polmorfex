@@ -6,12 +6,12 @@ record_row	text	sources
 651	"łac. Teresia; źródłosłów dla pol. Terespol oraz pol. Teresin"	kaikki_plwiktionary
 660	"łac. phileo 'lubię, mam skłonność' < gr. φιλία → miłość, przyjaźń"	kaikki_plwiktionary
 723	"ang. dandies, lm od dandy"	kaikki_plwiktionary
-781	"od Kopenhaga"	kaikki_plwiktionary
 839	"stpol. dwa dzieścia < pol. dwa dziesięcia < prasł. *dъva desęti"	kaikki_plwiktionary
 863	"prasł. *vědti, por. sanskr. वेद (véda)"	kaikki_plwiktionary
 930	"stpol. leny → leniwy"	kaikki_plwiktionary
 1112	"ang. playboy < ang. play + boy"	kaikki_plwiktionary
 1137	"ang. sexual, franc. sexuel < franc. sexe (płeć) < łac. sexus (płeć)"	kaikki_plwiktionary
+2360	"prasł. *tělesьnъ"	kaikki_plwiktionary
 2377	"łac. assertorius"	kaikki_plwiktionary
 2413	"łac. ingerere"	kaikki_plwiktionary
 2485	"pol. pod + ciśnienie"	kaikki_plwiktionary
@@ -19,6 +19,7 @@ record_row	text	sources
 2844	"łac. Renatus < łac. renatus → odmłodzony, ponownie narodzony"	kaikki_plwiktionary
 2907	"łac. Prima Aprilis"	kaikki_plwiktionary
 2985	"pol. filtrować z franc. filtration z franc. filtre od łac. filtrum pochodzenia germańskiego"	kaikki_plwiktionary
+3244	"pol. efekt < łac. effectus"	kaikki_plwiktionary
 3249	"w mitologii greckiej dostojna postawa cechująca bogów olimpijskich"	kaikki_plwiktionary
 3585	"franc. sceptique"	kaikki_plwiktionary
 3607	"zdrobn. od mało"	kaikki_plwiktionary
@@ -26,23 +27,21 @@ record_row	text	sources
 3891	"franc. déforestation"	kaikki_plwiktionary
 4088	"rzecz. odczas. od interweniować"	kaikki_plwiktionary
 4098	"rzecz. odczas. od nauczyć"	kaikki_plwiktionary
-4507	"od Police"	kaikki_plwiktionary
 4849	"łac. Gordianus"	kaikki_plwiktionary
 4859	"franc. punaise → pluskwa"	kaikki_plwiktionary
 5068	"sanskr. निर्वाण (nirvāṇa), por. pali nibbāna (निब्बान)"	kaikki_plwiktionary
 5092	"ang. e-learning"	kaikki_plwiktionary
-5234	"łac. claustrum + fobia"	kaikki_plwiktionary
+5337	"gr. -λογία < gr. λόγος → mowa, rozprawa, traktat"	kaikki_plwiktionary
+5514	"ang. net + book → sieć + książka; przez analogię do notebook"	kaikki_plwiktionary
 6043	"franc. mitaine"	kaikki_plwiktionary
 6316	"zob. farmakologia"	kaikki_plwiktionary
 6540	"łac. sedes → to na czym się siedzi"	kaikki_plwiktionary
-7256	"ang. balconing < ang. balcony + -ing"	kaikki_plwiktionary
 7816	"pol. światło + czuły < kalka z niem. lichtempfindlich"	kaikki_plwiktionary
 7889	"ang. net + pol. etykieta"	kaikki_plwiktionary
 8172	"ang. raster"	kaikki_plwiktionary
 8345	"łac. exterminatio → zniszczyć"	kaikki_plwiktionary
 8393	"ang. mailing"	kaikki_plwiktionary
 8869	"arab. عقال"	kaikki_plwiktionary
-9287	"łac. precarius → zdany na prośbę, łaskę"	kaikki_plwiktionary
 9604	"ang. long + playing"	kaikki_plwiktionary
 9891	"łac. trachea → tchawica"	kaikki_plwiktionary
 9940	"pra- + babka"	kaikki_plwiktionary
@@ -97,5 +96,6 @@ record_row	text	sources
 26383	"pol. zakalić < czes. zakaliti < czes. zákal"	kaikki_plwiktionary
 26434	"łac. Clementinus"	kaikki_plwiktionary
 26542	"Od imienia papieża Grzegorza XIII, który wprowadził go w 1582 roku w miejsce kalendarza juliańskiego."	kaikki_plwiktionary
+26784	"gr. τυφλός (typhlós) → niewidomy"	kaikki_plwiktionary
 27245	"rzecz. odczas. pol. dopasowywać (por. pol. dopasować)"	kaikki_plwiktionary
 29901	"franc. dés-"	kaikki_plwiktionary

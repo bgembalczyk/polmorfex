@@ -145,12 +145,15 @@ class TableTsvWriter(SampledTsvWriter):
         spec: DictionaryColumnSpec,
     ) -> dict[str, Any]:
         """Return the summary dictionary of a dictionary table."""
-        val_col = spec.dict_value_column
+        columns = spec.stored_columns
         entry = self.summary(root)
-        entry["columns"] = [spec.key_column, val_col]
-        entry["json_columns"] = [val_col] if spec.json_encoded else []
+        entry["columns"] = [spec.key_column, *columns]
+        entry["json_columns"] = list(columns) if spec.json_encoded else []
         entry["key_column"] = spec.key_column
-        entry["value_column"] = val_col
+        if spec.split_into:
+            entry["value_columns"] = list(columns)
+        else:
+            entry["value_column"] = spec.dict_value_column
         if spec.element_wise:
             entry["element_wise"] = True
         if spec.sort_element_ids:

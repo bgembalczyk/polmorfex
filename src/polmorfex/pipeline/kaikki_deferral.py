@@ -1,13 +1,14 @@
 """The closed lists of Kaikki rows which Stage 00b defers.
 
-The user chose these conditions on 2026-12-25 and added some for the
-English source on 2026-12-26. They defer correct data too, such as
+The user chose these conditions on 2026-12-25 and added some on
+2026-12-26. They defer correct data too, such as
 lemmas with their forms and senses with topics. A whole record keeps its
 original cells, an element leaves its record active. The conditions of
 related words and Polish links are in ``related_cleanup`` and
 ``pl_cleanup``.
 """
 
+import json
 from collections import Counter
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any
@@ -38,8 +39,12 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
 )
 from polmorfex.pipeline.pl_cleanup import (
     clean_pl_forms_row,
+    encode_pl_etymology_links,
+    is_derived_text,
+    split_malformed_etymology,
     split_malformed_forms,
     split_malformed_gloss,
+    split_pl_links,
 )
 from polmorfex.pipeline.pl_compaction import (
     FORMS_RECIPE_COLUMN,
@@ -122,6 +127,7 @@ MULTIPLE_CATEGORIES_REASON = "multiple_categories"
 MULTIPLE_TEMPLATES_REASON = "multiple_templates"
 MULTIPLE_LINKS_REASON = "multiple_links"
 REPEATED_DISPLAY_REASON = "repeated_display"
+REPEATED_TEXT_REASON = "repeated_text"
 
 _PLAIN_ALTERNATIVE = json_text(["alternative"])
 _POLISH_ARG = json_text("pl")
@@ -265,6 +271,7 @@ class KaikkiListed:
     terms: set[str] = field(default_factory=set)
     phrases: set[str] = field(default_factory=set)
     displays: set[str] = field(default_factory=set)
+    texts: set[str] = field(default_factory=set)
 
     def narrow_links(
         self, links: Sequence[EtymologyLinkRow], reasons: list[str]
@@ -375,11 +382,19 @@ class KaikkiListed:
         part: str,
         row: Mapping[str, str],
         nodes: Sequence[EtymologyNode],
+        checks: RowChecks,
     ) -> Iterable[tuple[str, object]]:
         """Yield the values of ``row`` which must not repeat."""
         if self.source == KAIKKI_PL_SOURCE:
             split = extract_related_rows(self._preview(row))
             yield from (("phrases", p.word) for p in split.phrases)
+            # Only the texts of the records which stay are compared.
+            if (
+                checks.layout.clean_pl_etymology
+                and not self._pl_record_hit(checks.stored_forms(dict(row)))[0]
+                and (text := self._etymology_text(row))
+            ):
+                yield "texts", text
             return
         if part != PARADIGM_PART:
             yield "words", (part, row.get("word", ""))
@@ -407,6 +422,17 @@ class KaikkiListed:
             if not reason
         ]
 
+    def _etymology_text(self, row: Mapping[str, str]) -> str:
+        """Return the text ``etymology.tsv`` would hold for ``row``."""
+        row = self._preview(row)
+        headword = str(json.loads(row.get("word", "") or '""'))
+        links, _ = split_pl_links(
+            row.get("etymology_links", ""), headword, listed=True
+        )
+        text, _ = split_malformed_etymology(row.get("etymology_texts", ""))
+        derived = is_derived_text(text, encode_pl_etymology_links(links))
+        return "" if derived or text == "null" else text
+
     def count(
         self, rows: Iterable[dict[str, str]], checks: RowChecks
     ) -> KaikkiListed:
@@ -418,7 +444,14 @@ class KaikkiListed:
         checks = replace(checks, mapped_values={})
         seen: dict[str, Counter[object]] = {
             name: Counter()
-            for name in ("words", "hashes", "terms", "phrases", "displays")
+            for name in (
+                "words",
+                "hashes",
+                "terms",
+                "phrases",
+                "displays",
+                "texts",
+            )
         }
         # Word, hash and link displays of the English lemma rows. The
         # repeated words must be known before the rest is counted.
@@ -438,7 +471,7 @@ class KaikkiListed:
                 part, "etymology_templates.name"
             ):
                 nodes = ()
-            for name, value in self._values(part, processed, nodes):
+            for name, value in self._values(part, processed, nodes, checks):
                 seen[name][value] += 1
             if (
                 self.source == KAIKKI_EN_SOURCE

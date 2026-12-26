@@ -68,13 +68,18 @@ class Dictionaries:
                 f"{spec.table_name}{TSV_SUFFIX}"
             )
             self.dict_writers[key] = TableTsvWriter.open(
-                stack, dict_target, [spec.key_column, spec.dict_value_column]
+                stack, dict_target, [spec.key_column, *spec.stored_columns]
             )
         dict_writer = self.dict_writers[key]
-        pair = (item_id, encoded_val)
+        cells = (
+            tuple(json_text(part) for part in json.loads(encoded_val))
+            if spec.split_into
+            else (encoded_val,)
+        )
+        values = (item_id, *cells)
         dict_writer.write_public(
-            pair,
-            self.files.public_row(dict_writer, pair),
+            values,
+            self.files.public_row(dict_writer, values),
             sampled=True,
             key=item_id,
         )
