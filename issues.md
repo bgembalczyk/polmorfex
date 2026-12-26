@@ -1053,6 +1053,21 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `test_source_words.py`
   i `test_singleton_lists.py`.
 
+### REF-411 — przenieść `merge_companions` do `word_extraction/functions.py`
+
+- [ ] Przenieść funkcję `merge_companions` z
+  `src/polmorfex/pipeline/word_extraction/record.py` do nowego modułu
+  `src/polmorfex/pipeline/word_extraction/functions.py`, tak aby
+  `record.py` zawierał wyłącznie klasę `Record`.
+- [ ] Zaktualizować importy w `word_extraction/record.py` (przenieść
+  importy używane tylko przez `merge_companions`, m.in. `RowMerger`
+  i `Sequence`, do `functions.py`). Zachować sygnaturę i kolejność
+  wywołań `merge_into` zarejestrowanych klas scalających.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_source_words.py`
+  i `test_singleton_lists_sources.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
