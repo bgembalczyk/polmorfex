@@ -1113,6 +1113,34 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `test_kaikki_pl_cleanup.py`
   i `test_singleton_lists.py`.
 
+### REF-414 — rozdzielić `pipeline/listed_deferral.py` na moduły, `types.py` i `constants.py`
+
+- [ ] Przenieść alias typu `Hit` z
+  `src/polmorfex/pipeline/listed_deferral.py` do nowego modułu
+  `src/polmorfex/pipeline/types.py`.
+- [ ] Przenieść stałą `NO_HIT` z `pipeline/listed_deferral.py` do
+  `src/polmorfex/pipeline/constants.py` (z importem `Hit` z
+  `pipeline/types.py`) i dodać `NO_HIT` do `__all__`.
+- [ ] Przenieść klasy `Condition` i `RecordLists` do osobnych plików
+  (np. zamieniając `pipeline/listed_deferral.py` w pakiet
+  `src/polmorfex/pipeline/listed_deferral/` z modułami `condition.py`,
+  `record_lists.py`, `registry.py` dla `LISTED_CONDITIONS`
+  i `__init__.py` z eksportami).
+- [ ] Zaktualizować importy `Hit` i `NO_HIT` w całym kodzie (m.in.
+  `source_modules/plwordnet/cleanup/plwn_synset_writer.py`,
+  `plwn_entry_writer.py`, `pipeline/source_words/functions.py`,
+  `pipeline/source_words/hooks.py`, `pipeline/listed_deferral/`)
+  oraz sprawdzić importy `Condition`, `RecordLists` i `LISTED_CONDITIONS`
+  w rejestracjach źródeł i testach (`tests/test_listed_deferral.py`,
+  `tests/conftest.py`). Uzgodnić użycie `Hit` i `RecordLists` z REF-408
+  i REF-410.
+- Zachować brak cykli importów (`types` → `constants` → klasy →
+  `registry`), kolejność warunków odkładania i zgodność wyjścia 00b.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/test_listed_deferral.py`
+  i `tests/test_source_words.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
