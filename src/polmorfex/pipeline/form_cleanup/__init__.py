@@ -1,22 +1,16 @@
 """Public names of the ``form_cleanup`` package."""
 
-from polmorfex.pipeline.form_cleanup.functions import (
-    COMPANION_TABLES,
+from polmorfex.pipeline.form_cleanup.constants import (
     COMPANION_TABLES_KEY,
-    DEDUPLICATED_LISTS,
     DEDUPLICATED_LISTS_KEY,
     DEFERRED_FORM_COLUMNS,
     DEFERRED_FORM_JSON_COLUMNS,
     DEFERRED_FORMS_KEY,
     DERIVED_FORMS_SENSE_INDEX_KEY,
-    DERIVED_FORMS_SENSE_INDEX_RULES,
     DERIVED_FORMS_SOURCE_KEY,
-    DERIVED_FORMS_SOURCE_RULES,
-    DICTIONARY_COLUMNS,
     DICTIONARY_COLUMNS_KEY,
     ERROR_FORM_REASON,
     FILTERED_TEMPLATES_KEY,
-    FORM_DEFERRAL_RULES,
     FORMS_SENSE_INDEX_EXCEPTION_COLUMNS,
     FORMS_SENSE_INDEX_EXCEPTION_TABLE,
     FORMS_SOURCE_EXCEPTION_COLUMNS,
@@ -26,6 +20,14 @@ from polmorfex.pipeline.form_cleanup.functions import (
     ORPHANED_HEADER_REASON,
     ROW_KEY_COLUMNS,
     TABLE_HEADER_TAGS,
+)
+from polmorfex.pipeline.form_cleanup.functions import (
+    COMPANION_TABLES,
+    DEDUPLICATED_LISTS,
+    DERIVED_FORMS_SENSE_INDEX_RULES,
+    DERIVED_FORMS_SOURCE_RULES,
+    DICTIONARY_COLUMNS,
+    FORM_DEFERRAL_RULES,
     TEMPLATE_FILTERS,
     CompanionMerger,
     CompanionTableSpec,

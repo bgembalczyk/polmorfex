@@ -16,60 +16,24 @@ from polmorfex.core.source_registry import (
     SourceRegistry,
 )
 from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
+from polmorfex.pipeline.form_cleanup.constants import (
+    COMPANION_TABLES_KEY,
+    DERIVED_FORMS_SENSE_INDEX_KEY,
+    DERIVED_FORMS_SOURCE_KEY,
+    DICTIONARY_COLUMNS_KEY,
+    ERROR_FORM_REASON,
+    FORMS_SENSE_INDEX_EXCEPTION_TABLE,
+    FORMS_SOURCE_EXCEPTION_TABLE,
+    FORMS_SOURCE_NULL_TAGS,
+    ORPHANED_HEADER_REASON,
+    ROW_KEY_COLUMNS,
+    TABLE_HEADER_TAGS,
+)
 from polmorfex.pipeline.sense_coverage import covers, decode_sense
 from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
-
-DEFERRED_FORMS_KEY = "deferred_forms_file"
-DICTIONARY_COLUMNS_KEY = "dictionary_columns"
-DEDUPLICATED_LISTS_KEY = "deduplicated_lists"
-FILTERED_TEMPLATES_KEY = "filtered_templates"
-COMPANION_TABLES_KEY = "companion_tables"
-DERIVED_FORMS_SOURCE_KEY = "derived_forms_source"
-FORMS_SOURCE_EXCEPTION_TABLE = "forms_source_exceptions"
-FORMS_SOURCE_EXCEPTION_COLUMNS: tuple[str, str] = (
-    "record_row",
-    "forms.source",
-)
-DERIVED_FORMS_SENSE_INDEX_KEY = "derived_forms_sense_index"
-FORMS_SENSE_INDEX_EXCEPTION_TABLE = "forms_sense_index_exceptions"
-FORMS_SENSE_INDEX_EXCEPTION_COLUMNS: tuple[str, str] = (
-    "record_row",
-    "forms.sense_index",
-)
-FORMS_SOURCE_NULL_TAGS = frozenset({"comparative", "superlative", "dialectal"})
-ROW_KEY_COLUMNS = frozenset({"record_row", "inflected_row"})
-ERROR_FORM_REASON = "error_unrecognized_form"
-ORPHANED_HEADER_REASON = "orphaned_table_header"
-TABLE_HEADER_TAGS = frozenset({"table-tags", "inflection-template", "class"})
-
-DEFERRED_FORM_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "word",
-    "pos",
-    "senses.id",
-    "form_index",
-    "form",
-    "source",
-    "tags",
-    "table_tags",
-    "inflection_template",
-    "table_class",
-    "defer_reason",
-)
-DEFERRED_FORM_JSON_COLUMNS: tuple[str, ...] = (
-    "word",
-    "pos",
-    "senses.id",
-    "form",
-    "source",
-    "tags",
-    "table_tags",
-    "inflection_template",
-    "table_class",
-)
 
 
 @dataclass(frozen=True, slots=True)
@@ -145,19 +109,6 @@ class TemplateFilterRule:
     excluded_names: frozenset[str]
 
 
-HELPER_ETYMOLOGY_TEMPLATES = frozenset(
-    {
-        "etydate",
-        "glossary",
-        "lg",
-        "lit",
-        "m-g",
-        "mdash",
-        "nonlemma",
-        "ref",
-        "yesno",
-    }
-)
 TEMPLATE_FILTERS: SourceRegistry[tuple[TemplateFilterRule, ...]] = (
     SourceRegistry(
         "TEMPLATE_FILTERS",
