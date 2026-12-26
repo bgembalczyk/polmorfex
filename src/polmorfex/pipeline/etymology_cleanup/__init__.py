@@ -28,12 +28,14 @@ from polmorfex.pipeline.etymology_cleanup.etymology_link_merger import (
 from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
     EtymologyLinkRow,
 )
+from polmorfex.pipeline.etymology_cleanup.etymology_node import EtymologyNode
 from polmorfex.pipeline.etymology_cleanup.etymology_node_merger import (
     EtymologyNodeMerger,
 )
-from polmorfex.pipeline.etymology_cleanup.functions import (
-    EtymologyNode,
+from polmorfex.pipeline.etymology_cleanup.etymology_parse_error import (
     EtymologyParseError,
+)
+from polmorfex.pipeline.etymology_cleanup.functions import (
     clean_etymology_arg,
     clean_etymology_row,
     deferred_etymology_modifier_columns,

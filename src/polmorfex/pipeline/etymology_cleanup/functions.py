@@ -15,9 +15,8 @@ Cleans Wiktionary ``etymology_templates.args.{1,2,3}`` values in
 
 import ast
 import json
-from dataclasses import dataclass, replace
-from html.parser import HTMLParser
-from typing import TYPE_CHECKING, override
+from dataclasses import replace
+from typing import TYPE_CHECKING
 
 from polmorfex.core.io import (
     json_text,
@@ -37,65 +36,15 @@ from polmorfex.pipeline.etymology_cleanup.constants import (
 from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
     EtymologyLinkRow,
 )
+from polmorfex.pipeline.etymology_cleanup.etymology_node import EtymologyNode
+from polmorfex.pipeline.etymology_cleanup.etymology_parse_error import (
+    EtymologyParseError,
+)
+from polmorfex.pipeline.etymology_cleanup.html_text_stripper import strip_html
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
     from pathlib import Path
-
-
-class EtymologyParseError(ValueError):
-    """Raised when an etymology argument cannot be reliably parsed."""
-
-
-class _HtmlTextStripper(HTMLParser):
-    """Extract plain text from HTML fragments via stdlib HTMLParser."""
-
-    def __init__(self) -> None:
-        super().__init__()
-        self._parts: list[str] = []
-
-    @override
-    def handle_data(self, data: str) -> None:
-        self._parts.append(data)
-
-    def text(self) -> str:
-        """Return joined plain text."""
-        return "".join(self._parts)
-
-
-@dataclass(frozen=True, slots=True)
-class EtymologyNode:
-    """One structured node in an extracted etymology tree."""
-
-    template_index: int
-    template_name: str
-    arg_index: int
-    node_id: int
-    parent_node_id: int | None
-    relation: str
-    lang: str
-    term: str
-    sense_id: str
-    alt: str
-    gloss: str
-    uncertain: bool
-
-    def to_cells(self, record_row: int) -> tuple[str, ...]:
-        """Format this node as a TSV row tuple."""
-        return (
-            str(record_row),
-            str(self.template_index),
-            json_text(self.template_name),
-            str(self.arg_index),
-            str(self.node_id),
-            str(self.parent_node_id)
-            if self.parent_node_id is not None
-            else "",
-            json_text(self.relation) if self.relation else "",
-            json_text(self.lang) if self.lang else "",
-            json_text(self.term) if self.term else "",
-            "true" if self.uncertain else "false",
-        )
 
 
 def deferred_etymology_modifier_columns(
@@ -107,14 +56,6 @@ def deferred_etymology_modifier_columns(
         for col in ETYMOLOGY_NODE_MODIFIER_COLUMNS
         if any(getattr(node, col) for node in nodes)
     )
-
-
-def _strip_html(text: str) -> str:
-    """Strip HTML tags from ``text`` using stdlib ``HTMLParser``."""
-    stripper = _HtmlTextStripper()
-    stripper.feed(text)
-    stripper.close()
-    return _WHITESPACE_RE.sub(" ", stripper.text()).strip()
 
 
 def _find_matching_angle(text: str, start: int) -> int:
@@ -355,7 +296,7 @@ def clean_etymology_arg(
         and _HTML_TAG_RE.search(text)
         and not _KNOWN_MOD_RE.search(text)
     ):
-        cleaned = _strip_html(text)
+        cleaned = strip_html(text)
         if "<" in cleaned or ">" in cleaned:
             msg = f"Leftover angle brackets after HTML strip: {raw!r}"
             raise EtymologyParseError(msg)
