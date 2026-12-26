@@ -1316,7 +1316,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/test_ccpl_recovery.py`, `tests/source_modules/test_ccpl.py`
   i `tests/source_modules/test_ccpl_stage00b.py`.
 
-### REF-422 — uprościć typy wyników `PlWordNetEntryWriter` w `plwordnet/cleanup/`
+### REF-422 — porządki w pakiecie `plwordnet/cleanup/`
 
 - [ ] Uprościć typ zwracany przez `PlWordNetEntryWriter._learn`
   (`tuple[str, str, list[tuple[str, str, list[PlwnRelation], list[str]]]]`)
@@ -1326,6 +1326,10 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   pojedynczego znaczenia spójny z `extract_plwn_entry`
   w `plwordnet/cleanup/functions.py`). Zaktualizować wywołania w
   `set_aside` i `write_row`.
+- [ ] W `src/polmorfex/source_modules/plwordnet/cleanup/node_children.py`
+  zmienić nazwę klasy `_NodeChildren` na publiczną `NodeChildren`
+  i zaktualizować jej importy oraz użycia w `plwn_synset_merger.py`
+  i `plwn_entry_merger.py`.
 - Uproszczenie typu zwracanego przez `PlWordNetEntryWriter.written`
   (wspólny kontrakt `TableEncoder.written`) jest objęte zadaniem REF-410.
 - Zachować numerację wpisów, zliczanie sensów, strumieniowanie relacji
