@@ -1110,13 +1110,11 @@ def read_entries(path: Path) -> list[Entry]:
     """Return the entries of ``path``, absent columns as defaults."""
     entries = []
     for row in pq.read_table(path).to_pylist():
-        # ``links`` and ``inflection`` are stored as structs of names.
+        # ``links`` is stored as a struct of names; ``inflection`` is a
+        # struct whose names are the fields of ``Inflection``.
         if "links" in row:
             row["links"] = tuple(
                 tuple(link.values()) for link in row["links"] or ()
             )
-        if meta := row.get("inflection"):
-            lemmas = tuple(meta["lemmas"])
-            row["inflection"] = (lemmas, meta["meta"], meta["tag"])
         entries.append(cast("Entry", decoded(Entry, row)))
     return entries

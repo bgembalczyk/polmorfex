@@ -1720,11 +1720,11 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24. Metoda `record_into` odpada: jej treść (zbieranie par dla
 etapu 02) usunięto z `master`.
 
-- [ ] Alias `Inflection` w `core/types.py` zamienić w tym samym pliku na
+- [x] Alias `Inflection` w `core/types.py` zamienić w tym samym pliku na
   `NamedTuple` z polami `lemmas`, `meta` i `tag`. Osobny moduł wymagałby
   nowego `# noqa: TC001` w `readers/base/entry.py`, bo
   `get_type_hints(Entry)` potrzebuje importu w czasie działania.
-- [ ] Zamiast krotek tworzyć `Inflection(...)`: `tab_entry` (rodzina
+- [x] Zamiast krotek tworzyć `Inflection(...)`: `tab_entry` (rodzina
   `morfeusz`), adaptery `nkjp1m` i `unisegments_metamorphosis` oraz testy
   `test_parsed_sources.py`. W `test_canonical_word.py` czytać
   `first.inflection.lemmas` zamiast `[0]`.

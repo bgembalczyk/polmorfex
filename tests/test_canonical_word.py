@@ -89,5 +89,5 @@ def test_unisegments_entries_carry_the_pos_of_each_lemma() -> None:
     ]
     first = entries[0]
     assert first.inflection is not None
-    assert first.inflection[0] == ("chcieć", "by", "być")
+    assert first.inflection.lemmas == ("chcieć", "by", "być")
     assert all(item.inflection is None for item in entries[1:])

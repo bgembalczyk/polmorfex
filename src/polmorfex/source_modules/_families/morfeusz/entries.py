@@ -1,5 +1,6 @@
 """Entry builders for the Morfeusz tab-delimited rows."""
 
+from polmorfex.core.types import Inflection
 from polmorfex.readers.base import (
     COMMON_NAME,
     Entry,
@@ -55,7 +56,9 @@ def tab_entry(parts: list[str]) -> Entry:
         tag,
         category,
         qualifiers,
-        inflection=((parts[1].split(":", 1)[0],), tab_meta(parts), tag),
+        inflection=Inflection(
+            (parts[1].split(":", 1)[0],), tab_meta(parts), tag
+        ),
         homonym=homonym,
         # Only where normalizing lost something: ``nazwa_pospolita``
         # is not the same as no category, ``a,b`` not as ``a|b``.

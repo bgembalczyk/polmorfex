@@ -9,7 +9,8 @@ from polmorfex.core.nested_values import render_json
 from polmorfex.core.types import Inflection, RelationKey  # noqa: TC001
 
 # The import above stays at runtime: ``get_type_hints(Entry)`` in
-# ``pipeline/parsed_parquet/constants.py`` resolves ``links``.
+# ``pipeline/parsed_parquet/constants.py`` resolves ``links`` and
+# ``inflection``.
 
 
 class Feature(NamedTuple):

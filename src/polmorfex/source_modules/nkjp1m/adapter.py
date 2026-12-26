@@ -3,6 +3,7 @@
 import json
 from typing import TYPE_CHECKING
 
+from polmorfex.core.types import Inflection
 from polmorfex.readers.base import Entry, tag_pos_meta
 from polmorfex.readers.base.entry import Analysis, Context
 
@@ -20,11 +21,11 @@ def nkjp_entry(form: str, lemma: str, tag: str, rich_tag: str | None) -> Entry:
         lemma,
         tag,
         token=True,
-        inflection=(
-            ((lemma,), meta, tag if rich_tag is None else rich_tag)
-            if lemma
-            else None
-        ),
+        inflection=Inflection(
+            (lemma,), meta, tag if rich_tag is None else rich_tag
+        )
+        if lemma
+        else None,
     )
 
 
