@@ -487,6 +487,7 @@ def test_broken_etymology(text: str, reason: str) -> None:
     assert cell == ("" if reason else json_text(text))
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
     """A text made of Polish links is left out and restored."""
     links = [
@@ -511,13 +512,14 @@ def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
         | ({"etymology_links": found} if found else {})
         for word, (text, found) in cases.items()
     ]
-    out, _, restored = _round_trip(tmp_path, records)
+    out, table, restored = _round_trip(tmp_path, records)
     stored = out / "kaikki_plwiktionary" / "etymology.tsv"
     assert stored.read_text("utf-8").splitlines() == [
         "record_row\ttext",
-        "2\t",
         '3\t"od: a- + kot"',
     ]
+    derived = table["etymology_tables"]["derived_text"]
+    assert derived["no_text_rows"] == [2]
     cells = [record.get("etymology_texts", "") for record in restored]
     assert [json.loads(cell)[0] if cell else "" for cell in cells] == [
         "pol. a- + kot",
@@ -642,6 +644,8 @@ def _listed_record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
         "pos": "noun",
         "pos_title": "rzeczownik",
         "senses": [sense | fields.pop("sense", {})],
+        "forms": [{"form": f"{word}a", "tags": ["genitive"]}],
+        "tags": ["masculine"],
     } | fields
 
 
@@ -668,7 +672,7 @@ def test_listed_rows_are_deferred(tmp_path: Path) -> None:
                     for name in ("A", "B")
                 ]
             },
-            forms=[{"form": "kota"}],
+            forms=[{"form": "kota", "tags": ["genitive"]}],
             # "=" phrases are deferred already, so they do not count.
             related=_phrases("kot i pies", "kot = x", "czarny kot"),
             etymology_texts=["pol. a + cat"],
@@ -776,6 +780,7 @@ def test_repeated_etymology_texts_are_deferred(tmp_path: Path) -> None:
                 | ({"tags": ["literary"]} if word == "ela" else {})
             ],
             "forms": [{"form": f"{word}a", "tags": ["genitive"]}],
+            "tags": ["masculine"],
             "etymology_texts": [text],
         }
         | ({"etymology_links": links} if links else {})
@@ -785,7 +790,6 @@ def test_repeated_etymology_texts_are_deferred(tmp_path: Path) -> None:
     stored = out / "kaikki_plwiktionary" / "etymology.tsv"
     assert stored.read_text("utf-8").splitlines() == [
         "record_row\ttext",
-        "2\t",
         '3\t"od: cela"',
         '4\t"od: dola"',
     ]
@@ -807,3 +811,84 @@ def test_repeated_etymology_texts_are_deferred(tmp_path: Path) -> None:
         "pol. kot",
         "pol. kot",
     ]
+
+
+def test_records_and_words_which_lack_something(tmp_path: Path) -> None:
+    """Records without a part and words without tags move aside."""
+
+    def record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
+        return _listed_record(word, **fields)
+
+    def untagged(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
+        found = record(word, **fields)
+        del found["tags"]
+        return found
+
+    def forms(*texts: str) -> list[dict[str, Any]]:
+        return [{"form": text, "tags": ["genitive"]} for text in texts]
+
+    word = [{"word": "kocur", "tags": ["noun"]}, {"word": "koci"}]
+    records = [
+        untagged("ala", sense={"glosses": ["x;"]}, forms=[]),
+        record("ola", sense={"glosses": []}),
+        # Its only form is broken, so no form is left.
+        untagged("ula", forms=forms("nie")),
+        untagged("ela"),
+        # One list of endings with two cuts.
+        record("xa", forms=forms("xu")),
+        record("kot", forms=forms("kotu")),
+        # One list of endings with one cut.
+        record("dom", forms=forms("domy")),
+        record("sok", forms=forms("soky")),
+        # The twins of its text and phrase leave with their record.
+        record(
+            "bor",
+            etymology_texts=["od: b"],
+            related=[*_phrases("bor i las"), *word],
+        ),
+        untagged(
+            "las",
+            etymology_texts=["od: b"],
+            related=_phrases("bor i las"),
+        ),
+        record(
+            "kos",
+            etymology_links=[["a", "a#a (język polski)"]],
+            forms=forms("kosa"),
+        ),
+    ]
+    out, table, restored = _round_trip(tmp_path, records)
+    deferred = out / "deferred" / "kaikki_plwiktionary"
+    lines = (deferred / "records.tsv").read_text("utf-8").splitlines()
+    names = lines[0].split("\t")
+    rows = [dict(zip(names, line.split("\t"), strict=True)) for line in lines]
+    assert [
+        (json.loads(r["word"]), r["defer_reason"], r["defer_columns"])
+        for r in rows[1:]
+    ] == [
+        ("ala", "malformed_gloss", "senses.glosses"),
+        ("ola", "missing_gloss", "senses.glosses"),
+        ("ula", "missing_forms", "forms.form,forms.tags"),
+        ("ela", "missing_tags", "tags"),
+        ("xa", "repeated_form_endings", "forms.form"),
+        ("kot", "repeated_form_endings", "forms.form"),
+        ("las", "missing_tags", "tags"),
+    ]
+    assert not (deferred / "glosses.tsv").exists()
+    assert not (deferred / "forms.tsv").exists()
+    assert table["pl_deferred"]["related"]["reasons"] == {
+        "repeated_phrase": 1,
+        "word_without_tags": 1,
+    }
+    assert table["pl_deferred"]["etymology"]["reasons"] == {"repeated_text": 1}
+    assert [json.loads(r["word"]) for r in restored] == [
+        "dom",
+        "sok",
+        "bor",
+        "kos",
+    ]
+    assert [w["word"] for w in json.loads(restored[2]["related"])] == ["kocur"]
+    # A text made of its links would not be in the source.
+    assert restored[2]["etymology_texts"] == ""
+    assert restored[3]["etymology_texts"] == ""
+    assert restored[3]["etymology_links"]

@@ -8,6 +8,7 @@ from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.pl_cleanup.constants import (
     PL_DERIVED_TEXT_KEY,
     PL_ETYMOLOGY_KEY,
+    PL_NO_TEXT_KEY,
 )
 from polmorfex.pipeline.pl_cleanup.functions import (
     derive_etymology_text,
@@ -31,10 +32,15 @@ class PlEtymologyMerger:
         self._text_head: tuple[int, str] | None = None
         self._link_stream: Iterator[tuple[int, list[list[str]]]] = iter(())
         self._link_head: tuple[int, list[list[str]]] | None = None
-        self._derived_text: Mapping[str, str] | None = None
+        self._derived_text: Mapping[str, Any] | None = None
+        self._no_text: frozenset[int] = frozenset()
         if meta is None:
             return
         self._derived_text = meta.get(PL_DERIVED_TEXT_KEY)
+        if self._derived_text:
+            self._no_text = frozenset(
+                self._derived_text.get(PL_NO_TEXT_KEY, ())
+            )
         table_rel = str(summary["path"])
         text_meta: Mapping[str, Any] | None = meta.get("texts_file")
         if text_meta and text_meta.get("path"):
@@ -63,6 +69,7 @@ class PlEtymologyMerger:
             self._text_head = next(self._text_stream, None)
         elif (
             self._derived_text
+            and row_num not in self._no_text
             and self._link_head is not None
             and self._link_head[0] == row_num
         ):

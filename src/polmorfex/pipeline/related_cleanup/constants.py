@@ -60,6 +60,7 @@ RELATION_TAGS = {
 PHRASE_WITHOUT_HEADWORD_REASON = "phrase_without_headword"
 RELATION_REASON = "word_with_relation"
 SENSE_INDEX_REASON = "word_with_sense_index"
+WITHOUT_TAGS_REASON = "word_without_tags"
 REPEATED_PHRASE_REASON = "repeated_phrase"
 OTHER_SENSE_PHRASE_REASON = "phrase_of_other_sense"
 SLASH_LIST_REASON = "slash_list"
@@ -111,6 +112,7 @@ __all__ = [
     "SLASH_LIST_REASON",
     "STEM_MIN",
     "TRUNCATED_REASON",
+    "WITHOUT_TAGS_REASON",
     "WORD_LABELS",
     "WORD_RE",
 ]

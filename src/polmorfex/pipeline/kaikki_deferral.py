@@ -46,6 +46,7 @@ from polmorfex.pipeline.pl_cleanup import (
     split_malformed_gloss,
     split_pl_links,
 )
+from polmorfex.pipeline.pl_cleanup.constants import MALFORMED_GLOSS_REASON
 from polmorfex.pipeline.pl_compaction import (
     FORMS_RECIPE_COLUMN,
     GLOSS_LABEL_COLUMN,
@@ -96,6 +97,10 @@ REPEATED_DISPLAY_REASON = "repeated_display"
 REPEATED_TEXT_REASON = "repeated_text"
 TEMPLATE_SECOND_ARG_REASON = "template_with_second_arg"
 NODE_WITHOUT_LANGUAGE_REASON = "node_without_language"
+MISSING_GLOSS_REASON = "missing_gloss"
+MISSING_FORMS_REASON = "missing_forms"
+MISSING_TAGS_REASON = "missing_tags"
+REPEATED_FORM_ENDINGS_REASON = "repeated_form_endings"
 
 _PLAIN_ALTERNATIVE = json_text(["alternative"])
 _POLISH_ARG = json_text("pl")
@@ -250,6 +255,11 @@ def link_deferrals(
     return out
 
 
+def _endings(pattern: object) -> str:
+    """Return the list of endings of a ``[cut, endings]`` cell."""
+    return json_text(json.loads(str(pattern))[1])
+
+
 @dataclass(slots=True)
 class KaikkiListed:
     """What the listed conditions of one Kaikki source need.
@@ -268,6 +278,8 @@ class KaikkiListed:
     phrases: set[str] = field(default_factory=set)
     displays: set[str] = field(default_factory=set)
     texts: set[str] = field(default_factory=set)
+    # Lists of endings shared by different patterns of forms.
+    endings: set[str] = field(default_factory=set)
 
     def narrow_links(
         self, links: Sequence[EtymologyLinkRow], reasons: list[str]
@@ -317,7 +329,10 @@ class KaikkiListed:
         """
         if self.source == KAIKKI_EN_SOURCE:
             return self._en_record_hit(part, row)
-        return self._pl_record_hit(row)
+        reason, columns = self._pl_record_hit(row)
+        if reason:
+            return reason, columns
+        return self._pl_gap_hit(row)
 
     def _en_record_hit(
         self, part: str, row: Mapping[str, str]
@@ -363,14 +378,40 @@ class KaikkiListed:
         ):
             if _filled(row, column):
                 return reason, (column,)
-        preview = self._preview(row)
-        compact_pl_cells(preview)
+        preview = self._pl_cells(row)
         for column, reason in (
             (FORMS_RECIPE_COLUMN, FORMS_WITH_RECIPE_REASON),
             (GLOSS_LABEL_COLUMN, GLOSS_WITH_LABEL_REASON),
         ):
             if preview[column]:
                 return reason, (column,)
+        return "", ()
+
+    def _pl_cells(self, row: Mapping[str, str]) -> dict[str, str]:
+        """Return a Polish row with the cells which would be written."""
+        preview = self._preview(row)
+        compact_pl_cells(preview)
+        return preview
+
+    def _pl_gap_hit(
+        self, row: Mapping[str, str]
+    ) -> tuple[str, tuple[str, ...]]:
+        """Check a Polish record which the other conditions keep."""
+        cells = self._pl_cells(row)
+        if cells.get("senses.glosses", "") in {"", "null", "[]"}:
+            broken = split_malformed_gloss(row)[1]
+            reason = MALFORMED_GLOSS_REASON if broken else MISSING_GLOSS_REASON
+            return reason, ("senses.glosses",)
+        if empty := tuple(
+            column
+            for column in ("forms.form", "forms.tags")
+            if not cells.get(column)
+        ):
+            return MISSING_FORMS_REASON, empty
+        if not cells.get("tags"):
+            return MISSING_TAGS_REASON, ("tags",)
+        if _endings(cells["forms.form"]) in self.endings:
+            return REPEATED_FORM_ENDINGS_REASON, ("forms.form",)
         return "", ()
 
     def _values(
@@ -384,11 +425,15 @@ class KaikkiListed:
         if self.source == KAIKKI_PL_SOURCE:
             split = extract_related_rows(self._preview(row))
             yield from (("phrases", p.word) for p in split.phrases)
-            # Only the texts of the records which stay are compared.
-            if (
-                checks.layout.clean_pl_etymology
-                and not self._pl_record_hit(checks.stored_forms(dict(row)))[0]
-                and (text := self._etymology_text(row))
+            # Only the records which stay are compared, as they are
+            # without the conditions on what they lack.
+            stored = checks.stored_forms(dict(row))
+            if self._pl_record_hit(stored)[0]:
+                return
+            if pattern := self._pl_cells(stored).get("forms.form"):
+                yield "patterns", pattern
+            if checks.layout.clean_pl_etymology and (
+                text := self._etymology_text(row)
             ):
                 yield "texts", text
             return
@@ -447,6 +492,7 @@ class KaikkiListed:
                 "phrases",
                 "displays",
                 "texts",
+                "patterns",
             )
         }
         # Word, hash and link displays of the English lemma rows. The
@@ -487,6 +533,8 @@ class KaikkiListed:
             if sense_hash:
                 seen["hashes"][RECORDS_PART, sense_hash] += 1
             seen["displays"].update(displays)
+        # A pattern counts once, however many records use it.
+        seen["endings"] = Counter(map(_endings, seen.pop("patterns")))
         repeated: dict[str, Any] = {
             name: {value for value, count in counts.items() if count > 1}
             for name, counts in seen.items()

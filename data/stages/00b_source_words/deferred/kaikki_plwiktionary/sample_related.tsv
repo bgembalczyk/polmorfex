@@ -1,101 +1,101 @@
 record_row	word	sense_index	tags	defer_reason	defer_columns	sources
-463	"frank albański"	"1.1"	null	repeated_phrase	related.word	kaikki_plwiktionary
-660	"zobacz słowa kończące się na „-filia”"	"1.1"	null	cross_reference	related.word	kaikki_plwiktionary
-1399	"forma męska Apijczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-1442	"forma męska numeanin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-1482	"forma żeńska Asmarka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-1645	"forma żeńska Saudyjka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-1670	"forma żeńska Egipcjanka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-1729	"forma żeńska Mongołka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-1881	"forma męska Nowozelandczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-2625	"forma żeńska Zygmunta"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-2952	"próg"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-2952	"system"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-2952	"arytmetyka"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-2952	"kampania"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-2952	"komisja"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-2952	"lista"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-2952	"ordynacja"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-2952	"ulotka"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-2952	"prawo"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-3743	"forma męska dębiczanin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-5719	"dworzec kolejowy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-5719	"zakład karny"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-5933	"zarośla"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-8345	"bezpośrednia"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-8345	"masowa"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-8345	"planowa"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-8345	"całkowita"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-8345	"dokonywać"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-8345	"ludności"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-10464	"ptaszek"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-10464	"kogut"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-10464	"gryf"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11136	"forma żeńska marzycielka"	null	null	word_with_relation	related.word	kaikki_plwiktionary
-11603	"klimat"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"basen"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"rów"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"płaskowyż"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"grzbiet"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"batial"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"bentos"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"zbiornik"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"akwen"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"prąd"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"port"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"eskortowiec"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"jacht"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"jachting"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"kajak"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"kecz"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"katamaran"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"liniowiec"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"holownik"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"kuter"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"ruler"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"transport"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"rejs"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"przybój"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"jedwab"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"żeglarz"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"archeolog"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"pas transmisyjny"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"drobnicowiec"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"okręt badawczy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"okręt hydrograficzny"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"okręt patrolowy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"okręt podwodny"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"okręt szkolny"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"statek pasażerski"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11603	"statek towarowy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-11837	"forma męska Bachorczanin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-11869	"jesienna"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-12009	"błyskotliwy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-12009	"dostojny"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-12009	"anonimowy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-12009	"pierwszy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-12009	"forma żeńska rozmówczyni"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-12448	"forma żeńska sychemitka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-12450	"forma męska salezjanin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-13514	"powiat"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-15535	"forma męska żołynianin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-15631	"forma męska żegocianin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-15652	"list"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-16181	"bardzo"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-16181	"nazbyt"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-16382	"forma żeńska żarczyczanka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-19717	"forma żeńska Arubanka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-19725	"forma męska Hercegowińczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-19801	"forma męska Balearczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-20126	"forma męska ratyzbończyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-20249	"forma męska kapsztadczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-20633	"forma męska kioskarz"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-22043	"forma męska diarysta"	null	null	word_with_relation	related.word	kaikki_plwiktionary
-23043	"forma żeńska władysławianka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-23382	"forma żeńska ludobójczyni"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-23822	"Ziębice lm nmos"	null	["noun"]	grammar_note	related.word	kaikki_plwiktionary
-24110	"forma męska Wiesław"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-25696	"forma żeńska gamerka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
-26132	"gloss"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
-28562	"forma męska rekordzista"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
-29567	"forma żeńska racjonalizatorka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+9	"strudzony"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+268	"frank albański"	"1.1"	null	repeated_phrase	related.word	kaikki_plwiktionary
+391	"zobacz słowa kończące się na „-filia”"	"1.1"	null	cross_reference	related.word	kaikki_plwiktionary
+862	"forma męska Apijczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+900	"forma męska numeanin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+934	"forma żeńska Asmarka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+1077	"forma żeńska Egipcjanka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+1113	"forma żeńska Mongołka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+1113	"mongolistyczny"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+1251	"forma męska Nowozelandczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+1518	"łącznik"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+1518	"połączyć"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+1518	"przyłączyć"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+1518	"łączny"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+1547	"śliczniuteńki"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+1547	"śliczniutko"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+1649	"forma żeńska Zygmunta"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+1649	"Zygmuntowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+1649	"Zygmuntowski"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+2282	"forma męska dębiczanin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+2642	"literowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+2642	"literalny"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+3245	"dworzec kolejowy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+3245	"zakład karny"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+3695	"nowiowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+4115	"ugodowiec"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+4226	"stawać"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+4253	"bezpośrednia"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4253	"masowa"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4253	"planowa"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4253	"całkowita"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4253	"dokonywać"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4253	"ludności"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4273	"mailingować"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+4273	"e-mailowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+4273	"mailingowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+4273	"mejlowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+4599	"kangurowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+4658	"dyplomata"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4658	"kraj"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4658	"polityk"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+4658	"region"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+5424	"dzienny"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+5503	"forma żeńska marzycielka"	null	null	word_with_relation	related.word	kaikki_plwiktionary
+5786	"forma męska Bachorczanin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+5805	"jesienna"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+5850	"błyskotliwy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+5850	"dostojny"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+5850	"anonimowy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+5850	"pierwszy"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+5850	"forma żeńska rozmówczyni"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+5950	"psowaty"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+5950	"pieski"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+6089	"zniszczony"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+6089	"zniszczalny"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+6127	"forma żeńska sychemitka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+6129	"forma męska salezjanin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+6129	"saletski"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+6453	"pospolity"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+6453	"niepospolicie"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+7561	"forma żeńska żonianka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+7564	"forma męska żołynianin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+7629	"forma męska żegocianin"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+7945	"forma żeńska żarczyczanka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+8375	"forma żeńska ukcianka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+8393	"forma żeńska ulesianka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+8602	"diaboliczny"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+8602	"diabelny"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+8602	"diablo"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+8602	"diabelnie"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+8602	"diabolicznie"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+8602	"diabelsko"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+10151	"forma żeńska Arubanka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+10151	"arubski"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+10155	"forma męska Hercegowińczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+10169	"forma żeńska Palauanka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+10230	"forma męska Balearczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+10400	"forma żeńska Szampanka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+10503	"forma męska riazańczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+10549	"forma męska ratyzbończyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+10660	"forma męska kapsztadczyk"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+10889	"forma męska kioskarz"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+11363	"Przyszowice lm nmos"	null	["noun"]	grammar_note	related.word	kaikki_plwiktionary
+11977	"forma żeńska władysławianka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+12160	"forma żeńska ludobójczyni"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+12245	"latarniany"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+12351	"Ziębice lm nmos"	null	["noun"]	grammar_note	related.word	kaikki_plwiktionary
+12372	"haft"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+12372	"mikroregion"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+12372	"strój"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+12372	"melodie"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+12372	"miejscowości"	"1.1"	null	phrase_without_headword	related.word	kaikki_plwiktionary
+12487	"forma męska Wiesław"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+12961	"forma żeńska gamerka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+12961	"gamingowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+13449	"cukierkowy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+13449	"cukierniczy"	null	null	word_without_tags	related.tags	kaikki_plwiktionary
+13578	"forma męska rekordzista"	null	["masculine"]	word_with_relation	related.word	kaikki_plwiktionary
+13656	"forma żeńska racjonalizatorka"	null	["feminine"]	word_with_relation	related.word	kaikki_plwiktionary
+13656	"racjonalny"	null	null	word_without_tags	related.tags	kaikki_plwiktionary

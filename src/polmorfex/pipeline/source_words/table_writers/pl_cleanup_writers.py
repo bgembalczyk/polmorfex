@@ -43,6 +43,7 @@ from polmorfex.pipeline.pl_cleanup import (
     split_malformed_gloss,
     split_pl_links,
 )
+from polmorfex.pipeline.pl_cleanup.constants import PL_NO_TEXT_KEY
 from polmorfex.pipeline.singleton_lists import (
     DEFERRED_DIRNAME,
 )
@@ -90,6 +91,7 @@ class PlCleanup:
     pl_form_stats: dict[str, PlFormCleanupStats] = field(default_factory=dict)
     pl_ety_writers: dict[str, TableTsvWriter] = field(default_factory=dict)
     pl_ety_rows: dict[str, int] = field(default_factory=dict)
+    pl_no_text: dict[str, list[int]] = field(default_factory=dict)
     pl_ety_link_writers: dict[str, TableTsvWriter] = field(
         default_factory=dict
     )
@@ -235,13 +237,12 @@ class PlCleanup:
             self.write_pl_deferred(
                 stack, location, (record_row, [item]), sampling
             )
-            # With links, an empty row stays: no row means derived text.
             text_cell = ""
-        # A record with links and no row has the text they make, so an
-        # empty row stands for no text.
-        if (text_cell or link_rows) and not is_derived_text(
-            text_cell, link_rows
-        ):
+        # A record with links and no row has the text they make, so the
+        # rows without a text are listed in the summary.
+        if link_rows and not text_cell:
+            self.pl_no_text.setdefault(part, []).append(record_row)
+        if text_cell and not is_derived_text(text_cell, link_rows):
             writer = self.files.sidecar_writer(
                 stack,
                 self.pl_ety_writers,
@@ -273,9 +274,12 @@ class PlCleanup:
             summary[PL_FORMS_CLEANUP_KEY] = stats.to_summary()
         if not self.layout.clean_pl_etymology:
             return
+        derived: dict[str, Any] = derived_text_summary()
+        if rows := self.pl_no_text.get(part):
+            derived[PL_NO_TEXT_KEY] = rows
         entry: dict[str, Any] = {
             "default_target_lang": PL_ETYMOLOGY_LINK_DEFAULT_LANG,
-            PL_DERIVED_TEXT_KEY: derived_text_summary(),
+            PL_DERIVED_TEXT_KEY: derived,
         }
         if t_writer := self.pl_ety_writers.get(part):
             t_entry = t_writer.summary(self.files.root)

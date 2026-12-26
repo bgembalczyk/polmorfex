@@ -36,6 +36,7 @@ from polmorfex.pipeline.related_cleanup.constants import (
     SLASH_LIST_REASON,
     STEM_MIN,
     TRUNCATED_REASON,
+    WITHOUT_TAGS_REASON,
     WORD_LABELS,
     WORD_RE,
 )
@@ -275,8 +276,9 @@ def _defer_listed(
 ) -> list[tuple[str, object, object]]:
     """Move the related words of the listed conditions aside."""
     active = []
+    checks: tuple[tuple[str, str, bool], ...]
     for item in kept:
-        word, sense, _ = item
+        word, sense, tags = item
         code = _sense_code(sense, row_sense)
         if _is_phrase(item):
             other = code not in {"", RELATED_EQUAL_SENSE_MARKER}
@@ -296,6 +298,7 @@ def _defer_listed(
                     bool(split_relation(word)[0]),
                 ),
                 (SENSE_INDEX_REASON, "related.sense_index", bool(code)),
+                (WITHOUT_TAGS_REASON, "related.tags", tags is None),
             )
         for reason, column, hit in checks:
             if hit:

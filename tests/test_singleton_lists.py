@@ -2937,6 +2937,7 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_strips_technical_categories(
     tmp_path: Path,
 ) -> None:
@@ -3070,6 +3071,7 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
     assert "categories" not in json.loads(read_back[1].cells["senses"])[0]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary(
     tmp_path: Path,
 ) -> None:
@@ -5804,6 +5806,7 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
     assert json.loads(record.cells["inflection_templates"]) == odd
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
     """Verify PL sense ID hash, link dedup, and slot tag dedup."""
     sources = tmp_path / "sources"
@@ -6107,6 +6110,7 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
     """Verify PL form cleanup and etymology table extraction."""
     sources = tmp_path / "sources"

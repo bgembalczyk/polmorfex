@@ -1,126 +1,125 @@
 record_row	form	tags	sense_index	defer_reason	defer_columns	sources
-222	"apologii (apologij)"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-2634	"sprzymierzeńcy, sprzymierzeńce"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-2634	"sprzymierzeńcy, sprzymierzeńce"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-2915	"reżyserzy, reżyserowie"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-2915	"reżyserzy, reżyserowie"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-8994	"przymierzalni (przymierzalń)"	["genitive","plural"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
-9174	"deterioracji lub deterioracyj"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-11313	"wydzy, wygi"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-11313	"wygów, wyg"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-11313	"wygów, wygi"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-11313	"wydzy, wygi"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-11313	"wydzy, wygi"	["depreciative","nominative","vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-13676	"decentralizacji, decentralizacyj"	["genitive","plural","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-15829	"przest. dyskrecyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-21113	"okrutnicy, okrutniki"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-21113	"okrutnicy, okrutniki"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-23000	"numizmata<ref name=\"doro"	["nominative","plural","obsolete"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-23000	">"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-23059	"Pantaleonowie, Pantaleoni"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-23059	"Pantaleonowie, Pantaleoni"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-23163	"krajowcu, krajowcze"	["vocative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-23186	"chemii budowlanych / przest. chemij budowlanych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-26807	"oczu ( ócz"	["genitive","plural","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-26807	"ok, oczów) ciemieniowych"	["genitive","plural","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-26807	"oczami / okami ciemieniowych"	["locative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-26939	"dni(e) świąteczne"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-26939	"dni(e) świąteczne"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-26939	"dni(e) świąteczne"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
-30200	"owocarzy, owocarzów"	["genitive","plural","rare"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
-30200	"owocarzy, owocarzów"	["accusative","plural","rare"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
-30421	"zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnicki"	["comparative"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnicki"	["nominative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnicki"	["accusative","singular","masculine","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnicki"	["vocative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"bardziej zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnicki"	["superlative"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnicki"	["nominative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnicki"	["accusative","singular","masculine","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnicki"	["vocative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
-30421	"najbardziej zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+129	"apologii (apologij)"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1657	"sprzymierzeńcy, sprzymierzeńce"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1657	"sprzymierzeńcy, sprzymierzeńce"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1862	"reżyserzy, reżyserowie"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+1862	"reżyserzy, reżyserowie"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+4549	"przymierzalni (przymierzalń)"	["genitive","plural"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+4634	"deterioracji lub deterioracyj"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+5569	"wydzy, wygi"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+5569	"wygów, wyg"	["genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+5569	"wygów, wygi"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+5569	"wydzy, wygi"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+5569	"wydzy, wygi"	["depreciative","nominative","vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+7687	"przest. dyskrecyj"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+11048	"okrutnicy, okrutniki"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+11048	"okrutnicy, okrutniki"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+11959	"numizmata<ref name=\"doro"	["nominative","plural","obsolete"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+11959	">"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+11991	"Pantaleonowie, Pantaleoni"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+11991	"Pantaleonowie, Pantaleoni"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+12051	"krajowcu, krajowcze"	["vocative","singular"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+12064	"chemii budowlanych / przest. chemij budowlanych"	["potential","rare","genitive","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+13370	"oczu ( ócz"	["genitive","plural","rare"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+13370	"ok, oczów) ciemieniowych"	["genitive","plural","dated"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+13370	"oczami / okami ciemieniowych"	["locative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+13410	"dni(e) świąteczne"	["nominative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+13410	"dni(e) świąteczne"	["accusative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+13410	"dni(e) świąteczne"	["vocative","plural"]	"1.1"	malformed_form	forms.form	kaikki_plwiktionary
+13737	"owocarzy, owocarzów"	["genitive","plural","rare"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+13737	"owocarzy, owocarzów"	["accusative","plural","rare"]	"1"	malformed_form	forms.form	kaikki_plwiktionary
+13759	"zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnicki"	["comparative"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnicki"	["nominative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnicki"	["accusative","singular","masculine","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnicki"	["vocative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"bardziej zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnicki"	["superlative"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnicki"	["nominative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnicka"	["nominative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickie"	["nominative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójniccy"	["nominative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickie"	["nominative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickiego"	["genitive","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickiej"	["genitive","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickiego"	["genitive","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickich"	["genitive","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickiemu"	["dative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickiej"	["dative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickiemu"	["dative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickim"	["dative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickiego"	["accusative","singular","masculine","animate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnicki"	["accusative","singular","masculine","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnicką"	["accusative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickie"	["accusative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickich"	["accusative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickie"	["accusative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickim"	["instrumental","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnicką"	["instrumental","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickim"	["instrumental","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickimi"	["instrumental","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickim"	["locative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickiej"	["locative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickim"	["locative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickich"	["locative","plural","masculine","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnicki"	["vocative","singular","masculine","animate","inanimate"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnicka"	["vocative","singular","feminine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickie"	["vocative","singular","neuter"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójniccy"	["vocative","plural","masculine"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary
+13759	"najbardziej zbójnickie"	["vocative","plural","nonvirile"]	"1.2"	form_of_other_sense	forms.sense_index	kaikki_plwiktionary

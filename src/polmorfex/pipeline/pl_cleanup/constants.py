@@ -20,6 +20,8 @@ PL_ETYMOLOGY_LINK_DEFAULT_LANG = "język polski"
 # A text made of the displays of Polish links is not stored.
 PL_DERIVED_TEXT_KEY = "derived_text"
 DERIVED_TEXT = {"prefix": "pol. ", "separator": " + "}
+# Rows with links and no text, so none is made of the links.
+PL_NO_TEXT_KEY = "no_text_rows"
 # Language codes which some anchors hold instead of a name. ``gr`` and
 # ``hbs`` name more than one language, so they are not here.
 ANCHOR_LANGUAGES = {
@@ -126,6 +128,7 @@ __all__ = [
     "PL_ETYMOLOGY_LINK_DEFAULT_LANG",
     "PL_ETYMOLOGY_LINK_JSON_COLUMNS",
     "PL_FORMS_CLEANUP_KEY",
+    "PL_NO_TEXT_KEY",
     "QUALIFIER_TAGS",
     "QUAL_PREFIX_RE",
     "SAFE_SLASH_RE",
