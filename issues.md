@@ -1367,6 +1367,20 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `tests/test_plwordnet_cleanup.py`
   i `tests/source_modules/test_plwordnet.py`.
 
+### REF-423 — upublicznić stałe w `unisegments_metamorphosis/cleanup/constants.py`
+
+- [ ] W `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/constants.py`
+  zmienić `_KEPT_COLUMNS`, `_OWN_COLUMNS` i `_STORED_FEATURES` na
+  publiczne `KEPT_COLUMNS`, `OWN_COLUMNS` i `STORED_FEATURES` (oraz
+  dodać `__all__` obejmujące stałe modułu).
+- [ ] Zaktualizować użycia w `COMPACT_COLUMNS` oraz importy i odwołania
+  w `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/compaction.py`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza
+  `tests/source_modules/test_unisegments_metamorphosis.py`
+  i `tests/source_modules/test_unisegments_metamorphosis_stage00b.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
