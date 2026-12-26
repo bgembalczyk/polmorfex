@@ -7,6 +7,7 @@ import pyarrow.parquet as pq
 
 from polmorfex.cli import app
 from polmorfex.core.io import load_yaml
+from polmorfex.pipeline.kaikki_en_cleanup import paradigm_summary
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.nested_columns import is_record, unwrapped
 from polmorfex.pipeline.normalized_words import Normalized
@@ -1118,3 +1119,51 @@ def read_entries(path: Path) -> list[Entry]:
             )
         entries.append(cast("Entry", decoded(Entry, row)))
     return entries
+
+
+def adecl_paradigm(word: str) -> list[dict[str, Any]]:
+    """Return the regular declension forms of an adjectival ``word``."""
+    rule = paradigm_summary()
+    return [
+        {
+            "form": word.removesuffix("y") + ending,
+            "source": "declension",
+            "tags": tags,
+        }
+        for ending, tags in zip(rule["endings"], rule["tags"], strict=True)
+    ]
+
+
+def us_rec(form: str, feats: str) -> dict[str, Any]:
+    """Build a record dict with the given form and feats."""
+    payload = json.dumps(
+        {
+            "UD_feats": feats,
+            "segmentation": [{"span": list(range(len(form)))}],
+        }
+    )
+    return {
+        "form": form,
+        "lemma": form,
+        "upos": "VERB",
+        "segmentation": form,
+        "annotation_json": payload,
+        "dataset": "unisegments_metamorphosis",
+    }
+
+
+def without_html[T](value: T) -> T:
+    """Return UW values as 00b reads them back, without the HTML."""
+    if isinstance(value, dict):
+        kept = {
+            key: without_html(item)
+            for key, item in value.items()
+            if key != "html"
+        }
+        return cast("T", kept)
+    if isinstance(value, list):
+        return cast("T", [without_html(item) for item in value])
+    return value
+
+
+DEFINED = [{"fields": [{"label": "Definicja", "text": "d", "html": ""}]}]

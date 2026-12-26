@@ -2177,14 +2177,18 @@ Plik ma ok. 6250 linii i 55 testów. Tylko kilka testuje sam
 `pipeline/singleton_lists`; reszta sprawdza etap 00b konkretnych źródeł,
 więc trafia obok ich testów.
 
-- [ ] Rozłożyć testy na pliki według przydziału poniżej. Ciał testów
+- [x] Rozłożyć testy na pliki według przydziału poniżej. Ciał testów
   i nazw nie zmieniać; każdy nowy plik dostaje docstring modułu i tylko
   potrzebne importy.
-- [ ] Funkcje pomocnicze: `make_sense` do
+- [x] Funkcje pomocnicze: `make_sense` do
   `test_kaikki_enwiktionary_etymology.py` (jedyni użytkownicy).
   `adecl_paradigm`, `us_rec` i `_without_html` są potrzebne w dwóch
   plikach, więc przenieść je do `tests/test_helpers.py`
   (`_without_html` pod nazwą `without_html`).
+- Wykonanie (2026-12-26): testy rozłożone na 12 nowych plików według
+  przydziału, `make_sense` w `test_kaikki_enwiktionary_etymology.py`,
+  `adecl_paradigm`/`us_rec`/`without_html`/`DEFINED` w `test_helpers.py`;
+  nazwy testów przed i po identyczne (727), bramki zielone.
 - Istniejących plików w `tests/source_modules/` nie rozbudowywać; nowe
   testy mają osobne pliki, żeby żaden nie urósł ponownie.
 - Weryfikacja: nazwy testów z `uv run pytest --collect-only -q` są przed
