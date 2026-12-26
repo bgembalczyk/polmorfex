@@ -1781,7 +1781,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Zamienić każdy z poniższych modułów w pakiet o tej samej nazwie,
+- [x] Zamienić każdy z poniższych modułów w pakiet o tej samej nazwie,
   z układem: `constants.py`, `functions.py`, `types.py`, `errors.py`
   (tylko gdy jest co w nich umieścić) i po jednym module na klasę.
 
@@ -1810,7 +1810,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   (`Protocol` importowany w czasie działania). `to_arrow`, `pruned`,
   `render_json` i `RecordValue` przenosi wcześniej REF-354.
 - Nowe `constants.py` mają mieć `__all__` (REF-298).
-- [ ] Poprawić odnośniki w `README.md`, `docs/00c-audyt.md` i wiki.
+- [x] Poprawić odnośniki w `README.md`, `docs/00c-audyt.md` i wiki.
 - `form_cleanup/functions.py` i `etymology_cleanup/functions.py`
   pozostaną duże; polecenie nie obejmuje ich dalszego podziału.
 - Zadanie wykonywać modułami, każdy osobnym commitem z zielonymi
@@ -1819,6 +1819,9 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_singleton_lists.py`,
   `test_nested_columns.py` i `test_source_words.py`.
+- Wykonanie (2026-12-26): wszystkie 10 modułów podzielone na pakiety
+  krokami REF-378a–j8; ostatni krok j8 przeniósł klasy i helpery
+  `form_cleanup` do modułów pakietu; bramki zielone.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 

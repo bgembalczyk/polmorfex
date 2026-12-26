@@ -1,5 +1,6 @@
 """Public names of the ``form_cleanup`` package."""
 
+from polmorfex.pipeline.form_cleanup.companion_merger import CompanionMerger
 from polmorfex.pipeline.form_cleanup.companion_table_spec import (
     CompanionTableSpec,
 )
@@ -28,17 +29,22 @@ from polmorfex.pipeline.form_cleanup.deferred_form_row import DeferredFormRow
 from polmorfex.pipeline.form_cleanup.dictionary_column_spec import (
     DictionaryColumnSpec,
 )
+from polmorfex.pipeline.form_cleanup.exception_stream_restorer import (
+    ExceptionStreamRestorer,
+)
 from polmorfex.pipeline.form_cleanup.form_deferral_rule import FormDeferralRule
 from polmorfex.pipeline.form_cleanup.form_item import FormItem
+from polmorfex.pipeline.form_cleanup.forms_sense_index_restorer import (
+    FormsSenseIndexRestorer,
+)
 from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
     FormsSenseIndexRule,
 )
+from polmorfex.pipeline.form_cleanup.forms_source_restorer import (
+    FormsSourceRestorer,
+)
 from polmorfex.pipeline.form_cleanup.forms_source_rule import FormsSourceRule
 from polmorfex.pipeline.form_cleanup.functions import (
-    CompanionMerger,
-    FormsSenseIndexRestorer,
-    FormsSourceRestorer,
-    LoadedDictionary,
     companion_tables_for,
     deduplicate_list_group,
     deduplicate_row_lists,
@@ -64,6 +70,7 @@ from polmorfex.pipeline.form_cleanup.functions import (
     template_filters_for,
     write_kept_forms,
 )
+from polmorfex.pipeline.form_cleanup.loaded_dictionary import LoadedDictionary
 from polmorfex.pipeline.form_cleanup.registries import (
     COMPANION_TABLES,
     DEDUPLICATED_LISTS,
@@ -73,6 +80,7 @@ from polmorfex.pipeline.form_cleanup.registries import (
     FORM_DEFERRAL_RULES,
     TEMPLATE_FILTERS,
 )
+from polmorfex.pipeline.form_cleanup.section_state import SectionState
 from polmorfex.pipeline.form_cleanup.template_filter_rule import (
     TemplateFilterRule,
 )
@@ -108,6 +116,7 @@ __all__ = [
     "CompanionTableSpec",
     "DeferredFormRow",
     "DictionaryColumnSpec",
+    "ExceptionStreamRestorer",
     "FormDeferralRule",
     "FormItem",
     "FormsSenseIndexRestorer",
@@ -115,6 +124,7 @@ __all__ = [
     "FormsSourceRestorer",
     "FormsSourceRule",
     "LoadedDictionary",
+    "SectionState",
     "TemplateFilterRule",
     "companion_tables_for",
     "deduplicate_list_group",

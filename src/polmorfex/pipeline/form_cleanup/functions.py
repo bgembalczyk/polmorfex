@@ -7,27 +7,19 @@ lists and preserving inflection-table header context.
 """
 
 import json
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
-from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup.constants import (
-    COMPANION_TABLES_KEY,
-    DERIVED_FORMS_SENSE_INDEX_KEY,
-    DERIVED_FORMS_SOURCE_KEY,
     DICTIONARY_COLUMNS_KEY,
     ERROR_FORM_REASON,
-    FORMS_SOURCE_NULL_TAGS,
     ORPHANED_HEADER_REASON,
     ROW_KEY_COLUMNS,
 )
 from polmorfex.pipeline.form_cleanup.deferred_form_row import DeferredFormRow
-from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
-    FormsSenseIndexRule,
-)
 from polmorfex.pipeline.form_cleanup.forms_source_rule import FormsSourceRule
+from polmorfex.pipeline.form_cleanup.loaded_dictionary import LoadedDictionary
 from polmorfex.pipeline.form_cleanup.registries import (
     COMPANION_TABLES,
     DEDUPLICATED_LISTS,
@@ -37,6 +29,7 @@ from polmorfex.pipeline.form_cleanup.registries import (
     FORM_DEFERRAL_RULES,
     TEMPLATE_FILTERS,
 )
+from polmorfex.pipeline.form_cleanup.section_state import SectionState
 from polmorfex.pipeline.form_cleanup.template_filter_rule import (
     TemplateFilterRule,
 )
@@ -56,6 +49,9 @@ if TYPE_CHECKING:
         FormDeferralRule,
     )
     from polmorfex.pipeline.form_cleanup.form_item import FormItem
+    from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
+        FormsSenseIndexRule,
+    )
 
 
 def template_filters_for(
@@ -141,94 +137,6 @@ def companion_tables_for(
     return tuple(result)
 
 
-def _iter_long_companion_file(
-    path: Path, key_col: str, long_col: str, val_col: str
-) -> Iterator[tuple[int, dict[str, str]]]:
-    """Stream grouped ``(row_num, {val_col: json_list})`` entries."""
-    current_row: int | None = None
-    items: list[object] = []
-    for batch in read_tsv_batches_arrow(path, [key_col, long_col]):
-        keys = str_column(batch, key_col)
-        vals = str_column(batch, long_col)
-        for key_s, val_s in zip(keys, vals, strict=True):
-            row_num = int(key_s)
-            if current_row is not None and row_num != current_row:
-                yield current_row, {val_col: json_text(items)}
-                items = []
-            current_row = row_num
-            items.append(json.loads(val_s))
-    if current_row is not None:
-        yield current_row, {val_col: json_text(items)}
-
-
-class CompanionMerger:
-    """Join row-streamed companion TSVs onto rows."""
-
-    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Open the streaming iterators of the companion tables."""
-        self._streams: list[
-            tuple[
-                tuple[str, ...],
-                str,
-                Iterator[tuple[int, dict[str, str]]],
-                tuple[int, dict[str, str]] | None,
-            ]
-        ] = []
-        raw_tables: Mapping[str, Mapping[str, Any]] = summary.get(
-            COMPANION_TABLES_KEY, {}
-        )
-        if not raw_tables:
-            return
-        table_rel = str(summary["path"])
-        for meta in raw_tables.values():
-            key_col = str(meta["key_column"])
-            val_cols = tuple(str(c) for c in meta["value_columns"])
-            default_val = str(meta.get("default_value", ""))
-            rel_path = meta.get("path")
-            long_col = str(meta.get("long_format_column", ""))
-            if key_col not in ROW_KEY_COLUMNS or (
-                rel_path and not (long_col and len(val_cols) == 1)
-            ):
-                msg = f"Unsupported companion table of {key_col!r}"
-                raise ValueError(msg)
-            if rel_path:
-                comp_path = resolve_dictionary_path(
-                    table_path, table_rel, str(rel_path)
-                )
-                stream = _iter_long_companion_file(
-                    comp_path, key_col, long_col, val_cols[0]
-                )
-                head = next(stream, None)
-            else:
-                stream = iter(())
-                head = None
-            self._streams.append((val_cols, default_val, stream, head))
-
-    @property
-    def active(self) -> bool:
-        """Return whether at least one companion table is attached."""
-        return bool(self._streams)
-
-    def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
-        """Inject companion column values for 1-based ``row_num``."""
-        for idx, (val_cols, default_val, stream, head) in enumerate(
-            self._streams
-        ):
-            if head is not None and head[0] == row_num:
-                cells.update(head[1])
-                for col in val_cols:
-                    cells.setdefault(col, default_val)
-                self._streams[idx] = (
-                    val_cols,
-                    default_val,
-                    stream,
-                    next(stream, None),
-                )
-            else:
-                for col in val_cols:
-                    cells.setdefault(col, default_val)
-
-
 def deduplicated_lists_for(
     source: str, columns: Sequence[str]
 ) -> dict[str, tuple[str, ...]]:
@@ -309,16 +217,6 @@ def resolve_dictionary_path(
     depth = len(Path(table_rel_path).parts)
     stage_root = table_path.parents[depth - 1]
     return stage_root / dict_rel_path
-
-
-@dataclass(frozen=True, slots=True)
-class LoadedDictionary:
-    """Loaded lookup dictionary and reconstruction options."""
-
-    lookup: dict[str, str]
-    element_wise: bool = False
-    implicit_tag: str = ""
-    sorted_list: bool = False
 
 
 def deduplicate_slot_tags(cell: str) -> tuple[str, int]:
@@ -425,18 +323,6 @@ def expand_dictionary_cells(
     return updated
 
 
-@dataclass(slots=True)
-class _SectionState:
-    """Header context for one inflection table within ``forms.*``."""
-
-    table_tags: str | None = None
-    inflection_template: str | None = None
-    table_class: str | None = None
-    header_indices: list[int] = field(default_factory=list)
-    kept_forms: int = 0
-    deferred_forms: int = 0
-
-
 def form_deferral_rule_for(
     source: str, columns: Sequence[str]
 ) -> FormDeferralRule | None:
@@ -451,7 +337,7 @@ def form_deferral_rule_for(
 
 
 def _flush_section(
-    section: _SectionState,
+    section: SectionState,
     lists: tuple[list[object], list[object], list[object]],
     kept_set: set[int],
     deferred: list[DeferredFormRow],
@@ -478,7 +364,7 @@ def _flush_section(
 
 
 def _apply_header_item(
-    section: _SectionState,
+    section: SectionState,
     idx: int,
     form_val: str | None,
     item_tags: set[str],
@@ -494,7 +380,7 @@ def _apply_header_item(
     section.header_indices.append(idx)
 
 
-def _starts_new_section(section: _SectionState, item_tags: set[str]) -> bool:
+def _starts_new_section(section: SectionState, item_tags: set[str]) -> bool:
     """Tell whether a header item begins a new inflection table."""
     if "table-tags" in item_tags:
         return True
@@ -552,7 +438,7 @@ def split_deferred_forms(
 
     kept_set: set[int] = set()
     deferred: list[DeferredFormRow] = []
-    section = _SectionState()
+    section = SectionState()
 
     for idx, (fm, src, tags) in enumerate(
         zip(forms, sources, tags_list, strict=True)
@@ -563,7 +449,7 @@ def split_deferred_forms(
         if rule.header_tags & item_tags:
             if _starts_new_section(section, item_tags):
                 _flush_section(section, loaded, kept_set, deferred)
-                section = _SectionState()
+                section = SectionState()
             _apply_header_item(
                 section, idx, fm if isinstance(fm, str) else None, item_tags
             )
@@ -683,7 +569,7 @@ def predict_forms_source(
     return predicted
 
 
-def _decode_forms_source_list(cell: str, expected_len: int) -> list[object]:
+def decode_forms_source_list(cell: str, expected_len: int) -> list[object]:
     """Decode raw or uniform-collapsed ``forms.source`` as a list."""
     if not cell:
         return [None] * expected_len
@@ -699,7 +585,7 @@ def _decode_forms_source_list(cell: str, expected_len: int) -> list[object]:
     return [parsed] * expected_len
 
 
-def _decode_str_cell(cell: str) -> str:
+def decode_str_cell(cell: str) -> str:
     """Decode a JSON string cell (or singleton string list) to str."""
     if not cell:
         return ""
@@ -723,13 +609,13 @@ def extract_forms_source_exception(
     if not tags_cell:
         return None, False
     tags_list = cast("list[object]", json.loads(tags_cell))
-    actual = _decode_forms_source_list(
+    actual = decode_forms_source_list(
         row.get(rule.source_column, ""), len(tags_list)
     )
     predicted = predict_forms_source(
         tags_list,
-        _decode_str_cell(row.get(rule.template_column, "")),
-        _decode_str_cell(row.get(rule.pos_column, "")),
+        decode_str_cell(row.get(rule.template_column, "")),
+        decode_str_cell(row.get(rule.pos_column, "")),
         rule,
     )
     if actual == predicted:
@@ -759,7 +645,7 @@ def derived_forms_source_summary(
     return entry
 
 
-def _iter_forms_source_exceptions(
+def iter_forms_source_exceptions(
     path: Path, source_col: str, dropped: Mapping[str, str] | None
 ) -> Iterator[tuple[int, str]]:
     """Stream ``(record_row, forms.source)`` exception pairs."""
@@ -769,95 +655,6 @@ def _iter_forms_source_exceptions(
         vals = str_column(batch, source_col)
         for row_s, val_s in zip(rows, vals, strict=True):
             yield int(row_s), val_s
-
-
-class _ExceptionStreamRestorer:
-    """Share the exception stream handling of Stage 00c restorers."""
-
-    _active: bool
-    _stream: Iterator[tuple[int, str]] | None
-    _head: tuple[int, str] | None
-
-    @property
-    def active(self) -> bool:
-        """Return whether the restoration applies."""
-        return self._active
-
-    def _take_exception(self, row_num: int) -> str | None:
-        """Pop the exception cell recorded for 1-based ``row_num``."""
-        if self._head is None or self._head[0] != row_num:
-            return None
-        _, exc_cell = self._head
-        self._head = (
-            next(self._stream, None) if self._stream is not None else None
-        )
-        return exc_cell
-
-
-class FormsSourceRestorer(_ExceptionStreamRestorer):
-    """Restore computable ``forms.source`` lists in Stage 00c."""
-
-    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Load optional ``forms_source_exceptions`` stream and rule."""
-        meta: Mapping[str, Any] | None = summary.get(DERIVED_FORMS_SOURCE_KEY)
-        self._active = meta is not None
-        self._stream: Iterator[tuple[int, str]] | None = None
-        self._head: tuple[int, str] | None = None
-        self._rule = FormsSourceRule()
-        if meta is None:
-            return
-        self._rule = FormsSourceRule(
-            source_column=str(meta.get("column", "forms.source")),
-            tags_column=str(meta.get("tags_column", "forms.tags")),
-            template_column=str(
-                meta.get("template_column", "inflection_templates.name")
-            ),
-            pos_column=str(meta.get("pos_column", "pos")),
-            null_if_contains=str(meta.get("null_if_contains", "alternative")),
-            null_if_subset=frozenset(
-                str(t)
-                for t in meta.get("null_if_subset", FORMS_SOURCE_NULL_TAGS)
-            ),
-            declension_value=str(meta.get("declension_value", "declension")),
-            conjugation_value=str(
-                meta.get("conjugation_value", "conjugation")
-            ),
-        )
-        exc_meta: Mapping[str, Any] | None = meta.get("exceptions_file")
-        if exc_meta and exc_meta.get("path"):
-            exc_path = resolve_dictionary_path(
-                table_path, str(summary["path"]), str(exc_meta["path"])
-            )
-            stream = _iter_forms_source_exceptions(
-                exc_path,
-                self._rule.source_column,
-                exc_meta.get(DROPPED_COLUMNS_KEY),
-            )
-            self._stream = stream
-            self._head = next(stream, None)
-
-    def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
-        """Reconstruct ``forms.source`` for 1-based ``row_num``."""
-        if not self._active:
-            return
-        exc_cell = self._take_exception(row_num)
-        rule = self._rule
-        tags_cell = cells.get(rule.tags_column, "")
-        if not tags_cell:
-            cells[rule.source_column] = exc_cell or ""
-            return
-        tags_list = cast("list[object]", json.loads(tags_cell))
-        if exc_cell is not None:
-            expanded = _decode_forms_source_list(exc_cell, len(tags_list))
-            cells[rule.source_column] = json_text(expanded)
-            return
-        predicted = predict_forms_source(
-            tags_list,
-            _decode_str_cell(cells.get(rule.template_column, "")),
-            _decode_str_cell(cells.get(rule.pos_column, "")),
-            rule,
-        )
-        cells[rule.source_column] = json_text(predicted)
 
 
 def forms_sense_index_rule_for(
@@ -922,60 +719,3 @@ def derived_forms_sense_index_summary(
     if exceptions_entry is not None:
         entry["exceptions_file"] = exceptions_entry
     return entry
-
-
-class FormsSenseIndexRestorer(_ExceptionStreamRestorer):
-    """Restore derived ``forms.sense_index`` lists in Stage 00c."""
-
-    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Load optional ``forms_sense_index_exceptions`` stream."""
-        meta: Mapping[str, Any] | None = summary.get(
-            DERIVED_FORMS_SENSE_INDEX_KEY
-        )
-        self._active = meta is not None
-        self._stream: Iterator[tuple[int, str]] | None = None
-        self._head: tuple[int, str] | None = None
-        self._rule = FormsSenseIndexRule()
-        if meta is None:
-            return
-        self._rule = FormsSenseIndexRule(
-            target_column=str(meta.get("column", "forms.sense_index")),
-            source_column=str(meta.get("source_column", "senses.sense_index")),
-            forms_column=str(meta.get("forms_column", "forms.form")),
-        )
-        exc_meta: Mapping[str, Any] | None = meta.get("exceptions_file")
-        if exc_meta and exc_meta.get("path"):
-            exc_path = resolve_dictionary_path(
-                table_path, str(summary["path"]), str(exc_meta["path"])
-            )
-            stream = _iter_forms_source_exceptions(
-                exc_path,
-                self._rule.target_column,
-                exc_meta.get(DROPPED_COLUMNS_KEY),
-            )
-            self._stream = stream
-            self._head = next(stream, None)
-
-    def restore_into(self, row_num: int, cells: dict[str, str]) -> None:
-        """Reconstruct ``forms.sense_index`` for 1-based ``row_num``."""
-        if not self._active:
-            return
-        exc_cell = self._take_exception(row_num)
-        rule = self._rule
-        forms_cell = cells.get(rule.forms_column, "")
-        if not forms_cell:
-            cells[rule.target_column] = ""
-            return
-        length = len(cast("list[object]", json.loads(forms_cell)))
-        if exc_cell is not None:
-            if not exc_cell or exc_cell == "null":
-                cells[rule.target_column] = ""
-                return
-            expanded = _decode_forms_source_list(exc_cell, length)
-            cells[rule.target_column] = json_text(expanded)
-            return
-        default_val = _decode_str_cell(cells.get(rule.source_column, ""))
-        if not default_val:
-            cells[rule.target_column] = ""
-            return
-        cells[rule.target_column] = json_text([default_val] * length)
