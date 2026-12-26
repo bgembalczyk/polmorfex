@@ -7,7 +7,7 @@ from polmorfex.core.source_registry import (
 )
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.types import Extractor
+    from polmorfex.pipeline.word_extraction.types import Extractor
 
 # Register one source at a time; each has its own native word table.
 SOURCE_READERS: SourceRegistry[Extractor] = SourceRegistry(

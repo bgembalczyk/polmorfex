@@ -21,7 +21,7 @@ from polmorfex.core.source_flags import (
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
 from polmorfex.pipeline.source_table_result import SourceTableResult
-from polmorfex.pipeline.word_extraction import RawSource
+from polmorfex.pipeline.source_words.raw_source import RawSource
 
 
 @dataclass(frozen=True, slots=True)

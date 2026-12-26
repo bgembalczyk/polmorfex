@@ -5,7 +5,7 @@ from functools import partial
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
-from polmorfex.pipeline.word_extraction.native import native_words
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.morphynet.adapter import morphynet
 
@@ -33,5 +33,5 @@ HEADERLESS.register(
 
 SOURCE_READERS.register(
     "morphynet",
-    partial(native_words, fields=("source_word", "target_word")),
+    partial(RawSource.native_words, fields=("source_word", "target_word")),
 )

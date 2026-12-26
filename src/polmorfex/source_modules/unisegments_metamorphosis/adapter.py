@@ -3,6 +3,7 @@
 import json
 from typing import TYPE_CHECKING
 
+from polmorfex.core.types import Inflection
 from polmorfex.readers.base import InflectionMeta
 from polmorfex.readers.base.entry import (
     Analysis,
@@ -35,7 +36,9 @@ def unisegments_entries(lines_iter: Iterable[str]) -> Iterator[Entry]:
                 lemma,
                 tags[i],
                 segmentation=segmentation.replace(" ", ""),
-                inflection=(group, int(InflectionMeta.HAS_NON_BREV), "")
+                inflection=Inflection(
+                    group, int(InflectionMeta.HAS_NON_BREV), ""
+                )
                 if i == 0
                 else None,
             )

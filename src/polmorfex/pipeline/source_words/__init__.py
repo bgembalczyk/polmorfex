@@ -1,7 +1,7 @@
 """Stage 00b: the Stage 00a tables, copied as tab-separated tables.
 
 Every record of every table of a source becomes one row, with the cells
-in the form that ``read_raw_records`` gives them: structured values as
+in the form that ``Record.read`` gives them: structured values as
 compact JSON text, other values as escaped text, and a missing key as
 an empty cell. Some sources are reshaped: ``lifted_tables`` drops
 columns and gives the keys of JSON values columns of their own,
@@ -11,11 +11,6 @@ for each token. The words of the records are found in Stage 00c.
 """
 
 from polmorfex.pipeline.source_words.dataclasses import SourceWordsOptions
-from polmorfex.pipeline.source_words.functions import (
-    export_source,
-    export_table,
-    table_rows,
-)
 from polmorfex.pipeline.source_words.registry import (
     RESHAPED,
     TOKEN_ROWS,
@@ -32,8 +27,5 @@ __all__ = [
     "SourceWords",
     "SourceWordsOptions",
     "TableWriters",
-    "export_source",
-    "export_table",
     "reshape_of",
-    "table_rows",
 ]

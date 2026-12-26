@@ -17,8 +17,8 @@ from polmorfex.pipeline import PipelineOptions, run_pipeline
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
-    export_source,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.test_helpers import (
     create_fixture_sources,
     load_yaml_mapping,
@@ -27,10 +27,11 @@ from tests.test_helpers import (
 
 if TYPE_CHECKING:
     from pathlib import Path
-    from typing import Any
 
     from polmorfex.pipeline.parsed_sources import ParsedSources
-    from polmorfex.pipeline.word_extraction import RawSource
+    from polmorfex.pipeline.source_words.exported_source import (
+        ExportedSource,
+    )
 
 
 def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
@@ -114,13 +115,13 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
         for file in path.rglob("*")
         if file.is_file()
     }
-    original = export_source
+    original = RawSource.export_source
 
     def interrupted(
-        root: Path, public: frozenset[str], raw: RawSource
-    ) -> tuple[str, dict[str, dict[str, dict[str, Any]]], int, int]:
+        raw: RawSource, root: Path, public: frozenset[str]
+    ) -> ExportedSource:
         """Export a source, raising after the morphynet export."""
-        result = original(root, public, raw)
+        result = original(raw, root, public)
         if raw.source == "morphynet":
             msg = "interrupted after writing a source"
             raise RuntimeError(msg)
@@ -128,10 +129,7 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
 
     retry = replace(opts, from_stage="00b", to_stage="00b")
     with monkeypatch.context() as patch:
-        patch.setattr(
-            "polmorfex.pipeline.source_words.source_words.export_source",
-            interrupted,
-        )
+        patch.setattr(RawSource, "export_source", interrupted)
         with pytest.raises(RuntimeError, match="interrupted"):
             run_pipeline(retry)
     assert {

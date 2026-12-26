@@ -7,9 +7,9 @@ import pytest
 
 from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.etymology_cleanup import (
-    _LANG_PREFIX_RE,
     ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
+    LANG_PREFIX_RE,
     UNPARSABLE_ETYMOLOGY_REASON,
     EtymologyNodeMerger,
 )
@@ -34,11 +34,11 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     paradigm_summary,
 )
 from polmorfex.pipeline.pl_cleanup import (
-    _QUAL_PREFIX_RE,
-    _SAFE_SLASH_RE,
     PL_DEFERRED_KEY,
     PL_ETYMOLOGY_KEY,
     PL_FORMS_CLEANUP_KEY,
+    QUAL_PREFIX_RE,
+    SAFE_SLASH_RE,
 )
 from polmorfex.pipeline.plwordnet_relations import PLWN_DC
 from polmorfex.pipeline.related_cleanup import (
@@ -83,12 +83,9 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
-from polmorfex.pipeline.word_extraction import (
-    RawSource,
-    extract_words,
-    read_raw_records,
-)
+from polmorfex.pipeline.word_extraction import Record
 from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
@@ -565,7 +562,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
 
     # Stage 00c reconstructs full template lists.
     read_back = list(
-        read_raw_records(
+        Record.read(
             out / table["path"],
             "enwiktionary-pl.jsonl.gz",
             "records",
@@ -686,7 +683,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         )
         table = summary["tables"][src][fname]["records"]
         read_back = list(
-            read_raw_records(out_dir / table["path"], fname, "records", table)
+            Record.read(out_dir / table["path"], fname, "records", table)
         )
         assert len(read_back) == 1
         for col in jcols:
@@ -2147,7 +2144,7 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     raw_src = RawSource(
         out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
     )
-    words_path = extract_words(raw_src, extracted)
+    words_path = raw_src.extract_words(extracted)
     lines = words_path.read_text("utf-8").splitlines()
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
@@ -6239,13 +6236,13 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
 
 def test_prefix_regex_groups_keep_results() -> None:
     """Match results of the prefix/slash regexes stay unchanged."""
-    lang = _LANG_PREFIX_RE.match("fr: bouche")
+    lang = LANG_PREFIX_RE.match("fr: bouche")
     assert lang is not None
     assert (lang.group(1), lang.group(2)) == ("fr", " bouche")
-    assert _LANG_PREFIX_RE.match("fr") is None
-    qual = _QUAL_PREFIX_RE.match("przest. dawny")
+    assert LANG_PREFIX_RE.match("fr") is None
+    qual = QUAL_PREFIX_RE.match("przest. dawny")
     assert qual is not None
     assert (qual.group(1), qual.group(2)) == ("przest", "dawny")
-    assert _QUAL_PREFIX_RE.match("now. modny") is None
-    assert _SAFE_SLASH_RE.match("kot / przest. bywać") is not None
-    assert _SAFE_SLASH_RE.match("kot / kot, kota") is None
+    assert QUAL_PREFIX_RE.match("now. modny") is None
+    assert SAFE_SLASH_RE.match("kot / przest. bywać") is not None
+    assert SAFE_SLASH_RE.match("kot / kot, kota") is None

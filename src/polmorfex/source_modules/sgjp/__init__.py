@@ -29,7 +29,7 @@ from polmorfex.pipeline.sense_id import (
 )
 from polmorfex.pipeline.shared_cells import SHARED_CELLS, SharedCells
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
-from polmorfex.pipeline.word_extraction.native import native_words
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
 from polmorfex.source_modules._families.morfeusz.compaction import (
@@ -58,7 +58,7 @@ HEADERLESS.register(
 
 SOURCE_READERS.register(
     "sgjp",
-    partial(native_words, fields=("form",)),
+    partial(RawSource.native_words, fields=("form",)),
 )
 
 TABULAR_RULES.register("sgjp", TabularRules(morfeusz=True))

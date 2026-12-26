@@ -55,10 +55,12 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
-from polmorfex.pipeline.word_extraction.kaikki import kaikki as kaikki_
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.readers.lexical.constants import EN_LISTS
 from polmorfex.source_modules._families.kaikki.adapter import kaikki
+from polmorfex.source_modules._families.kaikki.extractor import (
+    kaikki as kaikki_,
+)
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,

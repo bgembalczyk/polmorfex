@@ -18,7 +18,7 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.readers import Entry
 
 if TYPE_CHECKING:
@@ -119,7 +119,7 @@ def extract(directory: Path, tables: dict[str, Any], tmp: Path) -> list[Any]:
     """Return the rows of the word table of the NKJP1M export."""
     scratch = tmp / "scratch"
     scratch.mkdir()
-    table = extract_words(RawSource(directory, "nkjp1m", tables), scratch)
+    table = RawSource(directory, "nkjp1m", tables).extract_words(scratch)
     header, *lines = table.read_text(encoding="utf-8").splitlines()
     return [
         dict(zip(header.split("\t"), line.split("\t"), strict=True))
@@ -1061,10 +1061,9 @@ def staged(
     summary = load_yaml_mapping((native / "SUMMARY.yaml").read_text("utf-8"))
     extracted = tmp_path / "extracted"
     extracted.mkdir()
-    words = extract_words(
-        RawSource(native, source_id, summary["tables"][source_id]),
-        extracted,
-    )
+    words = RawSource(
+        native, source_id, summary["tables"][source_id]
+    ).extract_words(extracted)
     actual = list(Normalized.normalize_words(source_id, Row.read(words)))
     flat = Entry._fields.index("homonym") + 1
     assert all(meta["source_table"] for _, meta in actual)
@@ -1111,13 +1110,11 @@ def read_entries(path: Path) -> list[Entry]:
     """Return the entries of ``path``, absent columns as defaults."""
     entries = []
     for row in pq.read_table(path).to_pylist():
-        # ``links`` and ``inflection`` are stored as structs of names.
+        # ``links`` is stored as a struct of names; ``inflection`` is a
+        # struct whose names are the fields of ``Inflection``.
         if "links" in row:
             row["links"] = tuple(
                 tuple(link.values()) for link in row["links"] or ()
             )
-        if meta := row.get("inflection"):
-            lemmas = tuple(meta["lemmas"])
-            row["inflection"] = (lemmas, meta["meta"], meta["tag"])
         entries.append(cast("Entry", decoded(Entry, row)))
     return entries

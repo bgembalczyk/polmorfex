@@ -1532,6 +1532,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 
 ### REF-371 — podzielić `TableWriters` na mniejsze klasy
 
+Zaktualizowane 2026-12-26: na `master` usunięto zapis kolokacji
+(`fd350a4e`) i klasę `CompactedRows`, więc klas `RelatedCollocations`
+i `CompactedRows` nie ma.
+
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24: `TableWriters` to god object (dziś 115 pól, 107 metod, ok.
 2850 linii). Przenieść do osobnego pliku i podzielić na części
@@ -1554,15 +1558,13 @@ argumenty w `export_table`.
 | `Dictionaries` | `dict_*`: `_dict_key`, `_intern_dict_value`, `_encode_dictionaries` |
 | `Companions` | `companion_*`: `_companion_writer`, `_companion_row_key`, `_write_companions` |
 | `SharedCells` | `shared_*`, `split_ids`: `_stored_names`, `_stored_values`, `_apply_shared_metadata` |
-| `CompactedRows` | `row_compactor`, `lexemes`: `_compact_row`, `_apply_compaction_metadata`, `_compacts` |
 | `DeferredForms` | `deferred_forms*`: `_deferred_forms_writer`, `_write_deferred_forms` |
 | `FormHeaders` | `form_header*`: `_extract_form_headers`, `_write_form_headers` |
 | `FormExceptions` | `forms_source*`, `forms_s*_*`: `_extract_forms_source`, `_extract_forms_sense_index`, `_apply_forms_*_metadata` |
 | `DerivedHeads` | `derived_head_rules`, `head_*`: `_extract_derived_heads`, `_apply_head_metadata` |
 | `Paradigms` | `alternatives`, `inflection_exceptions`, `long_etymology`: `_write_alternatives`, `_alternatives_key`, `_compact_records`, `_write_long_etymology`, `_apply_paradigm_metadata` |
 | `EtymologySidecars` | `etymology_*`, `deferred_links`: `_write_etymology_nodes`, `_write_etymology_links`, `_write_deferred_links`, `_constant_node_columns`, `finalize_etymology_nodes`, `_apply_etymology_links_metadata` |
-| `RelatedSidecars` | `related_*` bez `related_colloc*`: `_write_related`, `_write_related_phrases`, `_write_related_list`, `_intern_related_tags`, `_apply_related_metadata` |
-| `RelatedCollocations` | `related_colloc*`, `colloc_template_*`: `_write_related_collocations`, `_write_collocation_fragments`, `_intern_template`, `_collocations_entry` |
+| `RelatedSidecars` | `related_*`: `_write_related`, `_write_related_phrases`, `_write_related_list`, `_intern_related_tags`, `_apply_related_metadata` |
 | `PlCleanup` | `pl_*`: `_clean_pl_forms`, `_defer_pl_items`, `_defer_listed_items`, `_write_pl_deferred`, `_apply_pl_deferred_metadata`, `_write_pl_etymology`, `_apply_pl_etymology_metadata` |
 | `UwSidecars` | `uw_*`: `_clean_uw`, `_apply_uw_metadata` |
 
@@ -1574,15 +1576,15 @@ W koordynatorze zostają `write`, `write_kept`, `_transform_active_row`,
 
 Kroki, każdy osobnym commitem z zielonymi bramkami:
 
-- [ ] 1. Utworzyć pakiet i przenieść `TableWriters` bez zmian.
-- [ ] 2. `ColumnLayout` i `TableFiles` (używają ich pozostałe części).
-- [ ] 3. `RowChecks` i `DeferredRows`.
-- [ ] 4. `CellCleanup` i `ListCleanup`.
-- [ ] 5. `Dictionaries`, `Companions`, `SharedCells`, `CompactedRows`.
-- [ ] 6. `DeferredForms`, `FormHeaders`, `FormExceptions`,
+- [x] 1. Utworzyć pakiet i przenieść `TableWriters` bez zmian.
+- [x] 2. `ColumnLayout` i `TableFiles` (używają ich pozostałe części).
+- [x] 3. `RowChecks` i `DeferredRows`.
+- [x] 4. `CellCleanup` i `ListCleanup`.
+- [x] 5. `Dictionaries`, `Companions`, `SharedCells`.
+- [x] 6. `DeferredForms`, `FormHeaders`, `FormExceptions`,
   `DerivedHeads`, `Paradigms`.
-- [ ] 7. `EtymologySidecars`, `RelatedSidecars`,
-  `RelatedCollocations`, `PlCleanup`, `UwSidecars`.
+- [x] 7. `EtymologySidecars`, `RelatedSidecars`, `PlCleanup`,
+  `UwSidecars`.
 
 Zasady:
 
@@ -1599,6 +1601,15 @@ Zasady:
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_token_rows.py` i `test_singleton_lists.py`.
+- Wykonanie (2026-12-25): kroki 1–7 zakończone. Ostatni krok
+  (REF-371g5) przeniósł `_clean_uw` i `_apply_uw_metadata` do
+  `table_writers/uw_sidecars.py` jako metody `clean_uw` i
+  `apply_uw_metadata` klasy `UwSidecars`; `TableWriters` tworzy ją w
+  `__post_init__` i woła przez `self.uw_sidecars`. Kolejność kroków w
+  `_transform_active_row` i kluczy SUMMARY.yaml bez zmian; bez
+  `noqa`, `type: ignore` i aliasów. Bramki zielone: ruff check,
+  ruff format, mypy --strict (297 plików), lint-imports (2 umowy),
+  pytest (727 passed).
 
 ### REF-372 — `source_words/functions.py`: metody `RawSource` i `TableWriters`
 
@@ -1606,19 +1617,19 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 2026-12-24. `export_source_words` przenosi REF-317. Kod CCPL
 i plWordNet z tego pliku przenoszą REF-380 i REF-379.
 
-- [ ] `table_rows`, `export_table`, `export_source` jako metody
+- [x] `table_rows`, `export_table`, `export_source` jako metody
   `RawSource`. Przenieść przy tym klasę z `word_extraction/` do
   `source_words/raw_source.py`: w starym miejscu import kodu etapu 00b
   daje cykl. Bez reeksportu; poprawić importy w `parsed_sources`,
   `types.py`, ekstraktorach i testach.
-- [ ] Zamiast krotek zwracać klasy `SourceRow(key, row, context=None)`
+- [x] Zamiast krotek zwracać klasy `SourceRow(key, row, context=None)`
   (`table_rows` i wiersze CCPL) oraz
   `ExportedSource(source, tables, rows, deferred)` (`export_source`),
   w osobnych modułach. `export_table` nadal zwraca słownik tabel.
 - `RowFolder.fold` w `pipeline/derived_rows.py` rozpakowuje dziś pary
   `(klucz, wiersz)`; ma czytać `item.key` i `item.row`. `SourceRow`
   importować tam tylko pod `TYPE_CHECKING`.
-- [ ] `_write_table_rows` → `TableWriters.write_rows`,
+- [x] `_write_table_rows` → `TableWriters.write_rows`,
   `_collect_table_summaries` → `TableWriters.collect_summaries`
   (bez parametru `plwn_writer`, który jest polem klasy).
 - `_make_plwn_writer`, `_attach_plwn_links`, `_iter_ccpl_rows`,
@@ -1631,13 +1642,17 @@ i plWordNet z tego pliku przenoszą REF-380 i REF-379.
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_ccpl_cleanup.py`, `test_plwordnet_cleanup.py`
   i `test_run_pipeline.py`.
+- Wykonanie (2026-12-25): kroki a–c zakończone (98ae76d1, 4cf32408,
+  c001cbc8 i REF-372c: `write_table_rows`/`collect_table_summaries`
+  jako `TableWriters.write_rows`/`collect_summaries`); bramki zielone
+  (ruff, mypy --strict, lint-imports, pytest 727).
 
 ### REF-373 — `word_extraction/raw_records.py`: metody `Record`
 
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Przenieść wszystko, co tworzy `Record`, do
+- [x] Przenieść wszystko, co tworzy `Record`, do
   `word_extraction/record.py` jako metody klasowe:
 
   | Funkcja | Metoda |
@@ -1645,22 +1660,19 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   | `read_raw_records` | `Record.read` (istnieje, przejmuje treść) |
   | `read_jsonl_records` | `Record.read_jsonl` |
   | `read_tsv_records` | `Record.read_tsv` |
-  | `read_compacted_records` (`compacted_rows.py`) | `Record.read_compacted` |
   | `_restore_defaults` | `Record._restore_defaults` |
   | `_restore_derived_rows` | `Record._restore_derived_rows` |
 
-- [ ] Usunąć z `Record.read` import lokalny i `# noqa: PLC0415`: gdy
-  `raw_records.py` i `compacted_rows.py` nie importują `Record`, cykl
-  znika.
-- [ ] Usunąć eksporty trzech funkcji z `word_extraction/__init__.py`,
+- [x] Usunąć z `Record.read` import lokalny i `# noqa: PLC0415`: gdy
+  `raw_records.py` nie importuje `Record`, cykl znika.
+- [x] Usunąć eksporty trzech funkcji z `word_extraction/__init__.py`,
   bez aliasów. Testy i docstringi w `token_rows/__init__.py`
   i `source_words/__init__.py` przestawić na `Record.read`.
-- [ ] Funkcje, które woła teraz `record.py`, upublicznić (bez
+- [x] Funkcje, które woła teraz `record.py`, upublicznić (bez
   podkreślenia): w `raw_records.py` `_parse_jsonl_rows`,
   `_restore_cells`, `_needs_restore_cells`, `_restore_ids`,
-  `_merge_side_tables` i `_stored_cells`, a w `compacted_rows.py`
-  `_restored_rows` i `_SUPPORTED_KEYS`.
-- [ ] `_RESTORE_CELL_KEYS` → `RESTORE_CELL_KEYS` w
+  `_merge_side_tables` i `_stored_cells`.
+- [x] `_RESTORE_CELL_KEYS` → `RESTORE_CELL_KEYS` w
   `word_extraction/constants.py`.
 - W `read_tsv` zmienną lokalną `needs_restore_cells` nazwać
   `restoring`. Pod nazwą funkcji dałaby `UnboundLocalError`.
@@ -1671,6 +1683,13 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_singleton_lists.py`, `test_token_rows.py`,
   `source_modules/test_sgjp.py` i `source_modules/test_polimorf.py`.
+- Wykonanie (2026-12-25): kroki a i b — funkcje pomocnicze
+  upublicznione w `raw_records.py`, `RESTORE_CELL_KEYS` w
+  `constants.py`, a `read_raw_records`, `read_jsonl_records`,
+  `read_tsv_records`, `_restore_defaults` i `_restore_derived_rows`
+  jako metody `Record` w `record.py`; cykl importów zniknął,
+  `raw_records.py` nie importuje `Record`; testy i docstringi
+  przepisane na `Record.read`. Bramki zielone (727 testów).
 
 ### REF-374 — ekstraktory 00b: metody `RawSource`, kod w pakietach
 
@@ -1678,16 +1697,16 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 2026-12-24. Po REF-372 (`RawSource` w `source_words/raw_source.py`)
 i REF-353 (rodzina `kaikki`).
 
-- [ ] `native_words` i `extract_words` jako metody `RawSource`. Pakiety
+- [x] `native_words` i `extract_words` jako metody `RawSource`. Pakiety
   źródeł rejestrują `partial(RawSource.native_words, …)`,
   a `parsed_sources` i testy wołają `raw.extract_words(directory)`.
-- [ ] Usunąć `word_extraction/functions.py`. W `native.py` zostaje tylko
+- [x] Usunąć `word_extraction/functions.py`. W `native.py` zostaje tylko
   `native_names`, której polecenie nie obejmuje (używają jej też
   ekstraktory Kaikki, `polish_wfn` i `nkjp1m`); zmienić docstring.
-- [ ] Przenieść `word_extraction/kaikki.py` do
+- [x] Przenieść `word_extraction/kaikki.py` do
   `source_modules/_families/kaikki/extractor.py`, bo używają go oba
   źródła Kaikki.
-- [ ] Usunąć eksporty przeniesionych nazw z
+- [x] Usunąć eksporty przeniesionych nazw z
   `word_extraction/__init__.py`, bez aliasów.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
@@ -1701,11 +1720,11 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24. Metoda `record_into` odpada: jej treść (zbieranie par dla
 etapu 02) usunięto z `master`.
 
-- [ ] Alias `Inflection` w `core/types.py` zamienić w tym samym pliku na
+- [x] Alias `Inflection` w `core/types.py` zamienić w tym samym pliku na
   `NamedTuple` z polami `lemmas`, `meta` i `tag`. Osobny moduł wymagałby
   nowego `# noqa: TC001` w `readers/base/entry.py`, bo
   `get_type_hints(Entry)` potrzebuje importu w czasie działania.
-- [ ] Zamiast krotek tworzyć `Inflection(...)`: `tab_entry` (rodzina
+- [x] Zamiast krotek tworzyć `Inflection(...)`: `tab_entry` (rodzina
   `morfeusz`), adaptery `nkjp1m` i `unisegments_metamorphosis` oraz testy
   `test_parsed_sources.py`. W `test_canonical_word.py` czytać
   `first.inflection.lemmas` zamiast `[0]`.
@@ -1723,17 +1742,17 @@ etapu 02) usunięto z `master`.
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] `src/polmorfex/pipeline/types.py` nie może importować niczego
+- [x] `src/polmorfex/pipeline/types.py` nie może importować niczego
   z `polmorfex.pipeline`, także pod `TYPE_CHECKING`. Dziś importuje
   `RawSource` i `WordTable`. Importy z `core` i `readers` zostają.
-- [ ] Alias `Extractor`, który z nich korzysta, przenieść do nowego
+- [x] Alias `Extractor`, który z nich korzysta, przenieść do nowego
   `word_extraction/types.py` i poprawić import w
   `word_extraction/registry.py`, bez reeksportu w `types.py`. Import
   `RawSource` ma iść z miejsca, w którym klasa jest po REF-372.
-- [ ] Sprawdzić, że po REF-342 i REF-352 w `types.py` nie zostały
+- [x] Sprawdzić, że po REF-342 i REF-352 w `types.py` nie zostały
   `Adapter`, `RowAdapter`, `Splitter` ani `SenseRelation`; jeśli
   zostały, przenieść je według tych zadań.
-- [ ] Dodać do `.importlinter` kontrakt, który pilnuje tej reguły:
+- [x] Dodać do `.importlinter` kontrakt, który pilnuje tej reguły:
 
   ```ini
   [importlinter:contract:types-bez-pipeline]
@@ -1749,13 +1768,20 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+- Wykonanie (2026-12-26): alias `Extractor` przeniesiony do
+  `word_extraction/types.py` z importem `RawSource` z
+  `source_words/raw_source.py`; `pipeline/types.py` bez importów z
+  `pipeline`; kontrakt `types-bez-pipeline` w `.importlinter`. Brak
+  `Adapter`, `RowAdapter`, `Splitter`, `SenseRelation`. Bramki (ruff,
+  ruff format, mypy --strict, lint-imports) zielone, 727 testów
+  przeszło.
 
 ### REF-378 — podzielić 10 modułów `pipeline/` na pakiety
 
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Zamienić każdy z poniższych modułów w pakiet o tej samej nazwie,
+- [x] Zamienić każdy z poniższych modułów w pakiet o tej samej nazwie,
   z układem: `constants.py`, `functions.py`, `types.py`, `errors.py`
   (tylko gdy jest co w nich umieścić) i po jednym module na klasę.
 
@@ -1784,7 +1810,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   (`Protocol` importowany w czasie działania). `to_arrow`, `pruned`,
   `render_json` i `RecordValue` przenosi wcześniej REF-354.
 - Nowe `constants.py` mają mieć `__all__` (REF-298).
-- [ ] Poprawić odnośniki w `README.md`, `docs/00c-audyt.md` i wiki.
+- [x] Poprawić odnośniki w `README.md`, `docs/00c-audyt.md` i wiki.
 - `form_cleanup/functions.py` i `etymology_cleanup/functions.py`
   pozostaną duże; polecenie nie obejmuje ich dalszego podziału.
 - Zadanie wykonywać modułami, każdy osobnym commitem z zielonymi
@@ -1793,6 +1819,9 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_singleton_lists.py`,
   `test_nested_columns.py` i `test_source_words.py`.
+- Wykonanie (2026-12-26): wszystkie 10 modułów podzielone na pakiety
+  krokami REF-378a–j8; ostatni krok j8 przeniósł klasy i helpery
+  `form_cleanup` do modułów pakietu; bramki zielone.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
@@ -2087,7 +2116,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-Plik ma 6394 linie i 56 testów. Tylko kilka testuje sam
+Plik ma ok. 6250 linii i 55 testów. Tylko kilka testuje sam
 `pipeline/singleton_lists`; reszta sprawdza etap 00b konkretnych źródeł,
 więc trafia obok ich testów.
 
@@ -2183,7 +2212,6 @@ Przydział testów:
 - `test_stage00b_kaikki_en_collapses_uniform_forms_source`
 - `test_split_deferred_forms_handles_headers_and_roundtrips`
 - `test_stage00b_kaikki_en_defers_error_forms_to_separate_table`
-- `test_stage00b_kaikki_en_normalizes_forms_tags_dictionary`
 - `test_stage00b_kaikki_en_stage3_categories_and_forms_source`
 - `test_stage00b_kaikki_en_stage5_declinable_forms_split`
 
@@ -2290,6 +2318,32 @@ Polecenie użytkownika 2026-12-24.
 - Weryfikacja: `uv run pytest -q` (ta sama liczba testów),
   `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`.
+
+### REF-401 — usunąć nieużywane bity `SourceFlag` i `Capability`
+
+2026-12-26, z przeglądu zadań SRC. Na `master` nie ma etapów, które
+czytały maski i kolumny `in_<źródło>`; `LEMMA_SOURCES`,
+`INFLECTION_SOURCES` i `Capability` czytają tylko testy. Po REF-389.
+
+- [ ] Usunąć `SourceFlag`, `Capability`, `ALL_SOURCES`, `LEMMA_SOURCES`,
+  `INFLECTION_SOURCES` i pola `SourceSpec.flag` oraz
+  `SourceSpec.capabilities` (z pakietów źródeł usunąć argumenty
+  `Capability.*`).
+- [ ] `core/io/source_columns.py`: zostaje tylko sprawdzenie kolumn
+  `sources` i `*_sources` użyte w `SampledTsvWriter`; usunąć
+  `SourceFlagColumn`. Zachowanie próbek bez zmian.
+- [ ] Wpisy `SPECS_BY_ID` dla `morphynet`,
+  `unisegments_metamorphosis`, `sgjp`, `polimorf`, `nkjp1m`
+  i `polish_wfn` przenieść do `__init__.py` ich pakietów (jak w `ccpl`);
+  uprościć `validate_source_registry`.
+- [ ] Usunąć testy bitów w `tests/test_source_registry.py`; poprawić
+  `docs/` i wiki.
+- Nie ruszać `DISABLED_BY_DEFAULT` (rejestrują w nim gałęzie
+  `source/*`) ani nazwy pakietu `core/source_flags` (importują ją
+  gałęzie). Gałąź `source/korba` przywraca bit przez revert commita.
+- Weryfikacja: `uv run ruff check src tests`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
@@ -2542,19 +2596,27 @@ Są to odrębne przypadki od dataclassów. Ewentualna metoda budowania
 wiersza lub wyniku na nich wymaga osobnego uzasadnienia; nie przewiduje
 się migracji reprezentacji tych typów w powyższych zadaniach.
 
-## Moduły źródeł (2026-12-20)
+## Moduły źródeł (2026-12-20, zaktualizowane 2026-12-26)
 
-Stan po `9c57d84`. Kod każdego z 26 źródeł jest dziś rozproszony po
-czytnikach (`readers/`), ekstraktorach 00b (`word_extraction`), adapterach
-00c (`normalized_words`), konfiguracji tabel (`raw_sources`, `lifted_tables`,
-`singleton_lists`, `source_words`, `sample_words`), etapach 01–04 oraz
-testach i dokumentacji. AUD-18 dodał `SourceBinding`
-(`pipeline/source_registry.py`), który łączy te elementy w jednym
-miejscu, ale tylko jako walidację rejestrów; kod nadal leży w modułach
-rdzenia, a rdzeń zawiera rozgałęzienia `if source == "…"`. Poniższe zadania
-wydzielają kod każdego źródła do osobnego modułu. Dla źródeł obecnie
-wyłączonych (13 pozycji `DISABLED_BY_DEFAULT`) moduł ma żyć na osobnym
-branchu, a na `master` nie ma go być.
+Cel: kod jednego źródła leży w `source_modules/<id>/`, a kod dwóch
+źródeł w `source_modules/_families/<rodzina>/`. Stan 2026-12-26: na
+`master` są etapy 00a–00c; czytniki, ekstraktory, adaptery, rejestracje
+i testy 13 źródeł są już w pakietach, a źródła wyłączone na gałęziach
+`source/*`. W rdzeniu zostały moduły czyszczenia kilku źródeł,
+porównania identyfikatorów źródeł i sześć wpisów `SPECS_BY_ID`.
+
+Wspólne reguły otwartych zadań:
+
+- `pipeline` i `readers` nie importują `source_modules`. Rdzeń woła kod
+  źródła przez rejestry w `source_words/hooks.py`
+  i `word_extraction/hooks.py` (zakładają je REF-379 i REF-380).
+- Bez reeksportów; układ pakietu jak w REF-378 (`constants.py`,
+  `functions.py`, moduł na klasę). Kroki na tyle małe, żeby każdy dało
+  się wykonać i sprawdzić osobno.
+- Pliki wyjściowe 00a–00c i kolejność kluczy w `SUMMARY.yaml` bez zmian.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q` i porównanie plików zapisywanych w testach.
 
 ### SRC-00 — wspólny mechanizm i reguły (P1, warunek wstępny SRC-01…26)
 
@@ -2629,258 +2691,116 @@ Kryterium ukończenia — jest jeden udokumentowany sposób dodania i
 usunięcia źródła bez edycji rdzenia, rdzeń nie zawiera identyfikatorów
 źródeł, a `SourceBinding` jest budowany z pakietów.
 
-### SRC-01 — `morphynet` (domyślne)
+Uwaga 2026-12-26: warunki z `golden.json`, `CODE_GROUPS`,
+etapami 01–04 i zamrażaniem gałęzi są nieaktualne; obowiązują reguły
+z początku sekcji. Decyzja o bitach `SourceFlag` jest zastąpiona
+przez REF-401.
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `morphynet` do pakietu `src/polmorfex/source_modules/morphynet/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/morphynet_reader.py` (`MorphyNetReader`) i jego parser w `src/polmorfex/readers/lexical/parsers.py`
-  - ekstraktor 00b: `native_words(source_word, target_word)` w `word_extraction/functions.py`
-  - adapter 00c `adapters.morphynet` (src/polmorfex/pipeline/normalized_words/adapters.py)
-  - kolumny bez nagłówka w `src/polmorfex/pipeline/raw_sources/constants.py` i kolumny próbki w `src/polmorfex/pipeline/sample_words.py`
-  - szczególne ścieżki w `src/polmorfex/pipeline/word_relations/functions.py` (wybór źródła derywacji, odczyt `links`; ok. linii 98, 305–309, 432, 475)
-  - bit `SourceFlag.MORPHYNET` i kolumna `in_morphynet`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): bit i kolumny `in_*` — wspólny mechanizm flag (SRC-00).
-- Testy do przeniesienia lub rozdzielenia: `tests/test_derivational_segmentation.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_parsed_sources.py`, fragmenty `tests/test_polish_wfn.py`.
-- Dokumentacja: sekcja MorphyNet w `docs/00b-kolumny.md`.
-- Manifest: `data/sources/lexical/morphynet/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+### SRC-01 — `morphynet`
 
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `morphynet` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+- [x] Zamknięte 2026-12-26: kod źródła jest w pakiecie. Pozostały wpis
+  w `core/source_flags/constants.py` i bit `SourceFlag` usuwa REF-401.
 
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+### SRC-02 — `unisegments_metamorphosis`
 
-### SRC-02 — `unisegments_metamorphosis` (domyślne)
+- [ ] Przenieść `pipeline/unisegments_cleanup.py` (`compact_row`,
+  `restore_row`, `unisegments_deferral_hit`, stałe) do
+  `source_modules/unisegments_metamorphosis/cleanup/`. Po REF-380.
+- Rdzeń używa go w `source_words/table_writers/` (`table_writers.py`,
+  `row_checks.py`, `column_layout.py`, `pl_cleanup_writers.py`, w tym
+  `source == UNISEGMENTS_SOURCE`) i w `word_extraction/raw_records.py`.
+- Haki: powód odłożenia przez `DEFERRAL_CHECKS` (REF-380), odtwarzanie
+  przez `ROW_RESTORES` (REF-379), zwarte kolumny cech przez nowy rejestr.
+- Importy w `tests/source_modules/test_unisegments_metamorphosis.py`
+  i `tests/test_singleton_lists.py`.
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `unisegments_metamorphosis` do pakietu `src/polmorfex/source_modules/unisegments_metamorphosis/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/unisegments_metamorphosis_reader.py` (`UnisegmentsMetamorphosisReader`)
-  - ekstraktor 00b `native_words(form)`; wpis `Lift` w `lifted_tables/registry.py` (kolumny `annotation_json`, `UD_feats.*`)
-  - adapter 00c `adapters.unisegments` z `morph_of` (ręczne granice morfów i cechy UD)
-  - obsługa tabeli w `src/polmorfex/pipeline/raw_sources/tabular.py` (ok. linii 28) i kolumny w `src/polmorfex/pipeline/raw_sources/constants.py`
-  - czytanie granic w `src/polmorfex/pipeline/manual_segmentations/` (etap 04: `manual_segmentations.tsv`, cechy UD)
-  - bit `SourceFlag.UNISEGMENTS_METAMORPHOSIS` (kolumna `in_metamorphosis`)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): interfejs `Morph` i `Analysis` w `readers/base` (wspólne dla wielu źródeł).
-- Testy do przeniesienia lub rozdzielenia: `tests/test_manual_segmentations.py`, `tests/test_source_words.py`, fragmenty `tests/test_stage_contracts.py`.
-- Dokumentacja: sekcje UniSegments w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
-- Manifest: `data/sources/lexical/unisegments_metamorphosis/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+### SRC-03 — `sgjp`
 
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `unisegments_metamorphosis` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+- [x] Zamknięte 2026-12-26: kod źródła jest w pakiecie i w rodzinie
+  `_families/morfeusz/`. Wpis w rdzeniu i bit `SourceFlag` usuwa REF-401.
 
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+### SRC-04 — `wiktionary_prefixes`
 
-### SRC-03 — `sgjp` (domyślne)
+- [x] Zamknięte 2026-12-26: zostało tylko `wiktionary_affix_entries`
+  w `readers/lexical/functions.py`; przenosi je REF-383.
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `sgjp` do pakietu `src/polmorfex/source_modules/sgjp/`.
-- Kod do wydzielenia:
-  - czytnik `SgjpReader` w `src/polmorfex/readers/lexical/tab_reader.py` (wspólny plik z PoliMorf — rodzina Morfeusz)
-  - ekstraktor 00b `native_words(form)`
-  - adapter 00c `adapters.morfeusz` przez `adapt(..., once=False)` (wspólny z PoliMorf)
-  - kolumny Morfeusza w `src/polmorfex/pipeline/raw_sources/constants.py` (`MORFEUSZ_COLUMNS`), warunki w `raw_sources/tabular.py` (ok. linii 37–46), kolumny próbki w `sample_words.py`
-  - bit `SourceFlag.SGJP`, kolumna `in_sgjp`; rola słownika fleksyjnego w 01/02/03d (źródło tagów i homonimów)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): `tab_reader.py`, `morfeusz`, `MORFEUSZ_COLUMNS` — rodzina Morfeusz `_families/morfeusz/` wspólna z `polimorf`.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_base_lemmas_and_relations.py`, `tests/test_inflectional_segmentation.py`, `tests/test_morph_inventory.py`, `tests/test_words.py`, `tests/test_golden.py`.
-- Dokumentacja: sekcja SGJP w `docs/00b-kolumny.md`.
-- Manifest: `data/sources/lexical/sgjp/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+### SRC-05 — `wiktionary_suffixes`
 
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `sgjp` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+- [x] Zamknięte 2026-12-26: jak SRC-04; przenosi REF-383.
 
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+### SRC-06 — `ccpl`
 
-### SRC-04 — `wiktionary_prefixes` (domyślne)
+- [x] Zamknięte 2026-12-26: `pipeline/ccpl_cleanup.py` i `iter_ccpl_rows`
+  przenosi REF-380. Eksport XML zostaje w `raw_sources/tables.py`
+  (REF-358).
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `wiktionary_prefixes` do pakietu `src/polmorfex/source_modules/wiktionary_prefixes/`.
-- Kod do wydzielenia:
-  - czytnik `WiktionaryPrefixesReader` w `src/polmorfex/readers/lexical/wiktionary_affix_reader.py` (wspólny plik z przyrostkami)
-  - ekstraktor 00b `native_words(prefix, variants, examples)` oraz wpis `Lift` (`revid_en`, `revid_pl`)
-  - adapter 00c `adapters.affixes(kind="prefix")` (wspólny z przyrostkami)
-  - `AFFIX_LISTS` w `src/polmorfex/pipeline/polish_wfn/constants.py` i `sample_words.py` (kolumny próbki)
-  - źródło wariantów afiksów dla `parsed_affixes` (zaufane warianty WFN)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): czytnik, adapter i `AFFIX_LISTS` wspólne z `wiktionary_suffixes` — rodzina `_families/wiktionary_affixes/`.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_polish_wfn.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_stage_contracts.py`, `tests/test_word_readers.py`.
-- Dokumentacja: sekcje list afiksów w `docs/00b-kolumny.md`.
-- Manifest: `data/sources/lexical/wiktionary_prefixes/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+### SRC-07 — `kaikki_enwiktionary`
 
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `wiktionary_prefixes` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+- [ ] Przenieść kod angielskiego Kaikki z `pipeline/`. Po REF-383 i SRC-10;
+  wykonywać w podanej kolejności, każdy punkt osobno.
+  1. Porównania `source == KAIKKI_EN_SOURCE` w `table_writers/`
+     (`column_layout.py`, `paradigms.py`, `etymology_sidecars.py`,
+     `row_checks.py`, `pl_cleanup_writers.py`) i w `kaikki_deferral.py`
+     zastąpić rejestrami rejestrowanymi w pakiecie źródła.
+  2. `form_headers/` i `inflected_cleanup/` do
+     `source_modules/kaikki_enwiktionary/`.
+  3. `kaikki_en_cleanup.py` tam samo.
+  4. `etymology_cleanup/` tam samo. Stałe, których używają
+     `kaikki_deferral.py` i `pl_cleanup/`, przenieść dopiero razem
+     z tym kodem (SRC-08) albo zostawić w rdzeniu jako ogólne.
+- Testy: `tests/test_kaikki_en_cleanup.py`,
+  `tests/test_singleton_lists.py`.
 
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+### SRC-08 — `kaikki_plwiktionary`
 
-### SRC-05 — `wiktionary_suffixes` (domyślne)
+- [ ] Przenieść kod polskiego i wspólnego Kaikki z `pipeline/`. Po SRC-07.
+  1. Porównania `source == KAIKKI_PL_SOURCE` (`companions.py`,
+     `kaikki_deferral.py`) zastąpić rejestrami.
+  2. `pl_cleanup/`, `pl_compaction.py` i `related_cleanup/` do
+     `source_modules/kaikki_plwiktionary/`.
+  3. `kaikki_deferral.py` (oba źródła) do `_families/kaikki/`.
+- Testy: `tests/test_kaikki_pl_cleanup.py`,
+  `tests/test_singleton_lists.py`, `tests/conftest.py`
+  (`KAIKKI_LISTED_SOURCES`).
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `wiktionary_suffixes` do pakietu `src/polmorfex/source_modules/wiktionary_suffixes/`.
-- Kod do wydzielenia:
-  - czytnik `WiktionarySuffixesReader` w `src/polmorfex/readers/lexical/wiktionary_affix_reader.py`
-  - ekstraktor 00b `native_words(suffix, variants, examples)`, `Lift` (`revid_en`, `revid_pl`)
-  - adapter 00c `adapters.affixes(kind="suffix")`
-  - `AFFIX_LISTS` w `src/polmorfex/pipeline/polish_wfn/constants.py`, kolumny próbki w `sample_words.py`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): jak w `wiktionary_prefixes` — rodzina `_families/wiktionary_affixes/`.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_polish_wfn.py`, `tests/test_base_lemmas_and_relations.py`, `tests/test_source_registry.py`, `tests/test_stage_contracts.py`.
-- Dokumentacja: sekcje list afiksów w `docs/00b-kolumny.md`.
-- Manifest: `data/sources/lexical/wiktionary_suffixes/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+### SRC-09 — `nkjp1m`
 
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `wiktionary_suffixes` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+- [ ] Przenieść `pipeline/nkjp_cleanup.py` (`broken_lemma`,
+  `clean_token_cells`, `lemmas_metadata`, `restore_lemma`, stałe) do
+  `source_modules/nkjp1m/`. Po SRC-02.
+- Rdzeń: `source_words/table_writers/table_writers.py` (dwa porównania
+  z `NKJP_SOURCE`) i `word_extraction/raw_records.py`
+  (`restore_lemma`); zastąpić hakami. `token_rows` jest wspólne z CCPL
+  i zostaje w rdzeniu.
+- Wpis w `SPECS_BY_ID` i bit `SourceFlag` usuwa REF-401.
 
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+### SRC-10 — `obserwatorium_uw`
 
-### SRC-06 — `ccpl` (all-sources)
+- [ ] Przenieść `pipeline/obserwatorium_uw_cleanup.py` (931 linii)
+  i `source_words/table_writers/uw_sidecars.py` do
+  `source_modules/obserwatorium_uw/cleanup/`. Po SRC-09.
+  1. Podzielić moduł na pakiet w miejscu (jak REF-378).
+  2. Dodać haki zamiast `source == UW_SOURCE` w `raw_source.py` oraz
+     wywołań z `column_layout.py`, `row_checks.py`, `table_writers.py`,
+     `word_extraction/raw_records.py` i `record.py`.
+  3. Przenieść pakiet.
+- Testy: `tests/test_uw_cleanup.py`,
+  `tests/source_modules/test_obserwatorium_uw.py`.
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `ccpl` do pakietu `src/polmorfex/source_modules/ccpl/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/ccpl_reader.py` (`CcplReader`)
-  - pakiet `src/polmorfex/pipeline/ccpl_table/` (`constants`, `functions`, `tokens`) — scalanie aglutynantów, odzyskiwanie tokenów, `split_record`
-  - ekstraktor 00b `ccpl`, `build_token` w `word_extraction/functions.py`; `Reshape` CCPL w `src/polmorfex/pipeline/source_words.py`; `TokenRows` CCPL
-  - eksport XML 00a: `src/polmorfex/pipeline/raw_sources/xml_export.py` (ok. linii 114) i `raw_sources/functions.py` (ok. linii 54)
-  - wpisy CCPL w `src/polmorfex/pipeline/singleton_lists.py` (`lex.base`, `lex.ctag`) i `sample_words.py` (`TOKEN_COLUMNS`)
-  - adapter 00c `adapters.ccpl`, `ccpl_analyses`, `ccpl_parts`, `element` (src/polmorfex/pipeline/normalized_words/adapters.py)
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): eksport XML (`xml_export.py`) wspólny z KORBA — rodzina `_families/xml/`; `token_rows` jest ogólny i zostaje w rdzeniu.
-- REF-358: eksport XML zostaje w rdzeniu jako metody `Tables`, bez
-  rodziny `_families/xml/`.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_ccpl_merge.py`, `tests/test_ccpl_recovery.py`, `tests/test_token_rows.py`, `tests/test_rich_sources.py`, `tests/test_singleton_lists.py`, `tests/test_raw_sources.py`.
-- Dokumentacja: sekcja CCPL w `docs/00b-kolumny.md` i w `docs/00c-audyt.md`.
-- Manifest: `data/sources/lexical/ccpl/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+### SRC-11 — `plwordnet`
 
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `ccpl` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
+- [x] Zamknięte 2026-12-26: moduły czyszczenia i haki przenosi REF-379.
 
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+### SRC-12 — `polimorf`
 
-### SRC-07 — `kaikki_enwiktionary` (all-sources)
+- [x] Zamknięte 2026-12-26: kod źródła jest w pakiecie i w rodzinie
+  `_families/morfeusz/`; reguły etapu 02 są na gałęzi etapu. Wpis
+  w rdzeniu i bit `SourceFlag` usuwa REF-401.
 
-- [ ] Wydzielić cały kod dotyczący wyłącznie `kaikki_enwiktionary` do pakietu `src/polmorfex/source_modules/kaikki_enwiktionary/`.
-- Kod do wydzielenia:
-  - czytnik `KaikkiEnWiktionaryReader` w `src/polmorfex/readers/lexical/kaikki_reader.py` i `src/polmorfex/readers/lexical/kaikki_rich.py` (wspólne z PL)
-  - ekstraktor 00b `kaikki` oraz adapter 00c `adapters.kaikki(reader=KaikkiEnWiktionaryReader)`
-  - wpisy `Lift` w `src/polmorfex/pipeline/lifted_tables/registry.py` i klucze w `src/polmorfex/pipeline/lifted_tables/kaikki_keys.py`
-  - wpisy EN w `src/polmorfex/pipeline/singleton_lists.py` (`head_templates`, `inflection_templates`, obiekty rozpakowywane)
-  - kolumny próbki w `sample_words.py`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): czytnik, `kaikki_rich.py`, adapter — rodzina `_families/kaikki/` wspólna z `kaikki_plwiktionary`. Klucze z `kaikki_keys.py` nie są wspólne; rozdziela je REF-341.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_singleton_lists.py`, `tests/test_source_words.py`, `tests/test_kaikki_rich_00c.py`.
-- Dokumentacja: sekcje Kaikki EN w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
-- Manifest: `data/sources/lexical/kaikki_enwiktionary/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
+### SRC-13 — `polish_wfn`
 
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `kaikki_enwiktionary` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
-
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
-
-### SRC-08 — `kaikki_plwiktionary` (all-sources)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `kaikki_plwiktionary` do pakietu `src/polmorfex/source_modules/kaikki_plwiktionary/`.
-- Kod do wydzielenia:
-  - czytnik `KaikkiPlWiktionaryReader` w `src/polmorfex/readers/lexical/kaikki_reader.py`
-  - ekstraktor 00b `kaikki` i adapter 00c `adapters.kaikki(reader=KaikkiPlWiktionaryReader)`
-  - wpisy `Lift` w `src/polmorfex/pipeline/lifted_tables/registry.py` i klucze w `lifted_tables/kaikki_keys.py`
-  - kolumny próbki w `sample_words.py`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): jak w `kaikki_enwiktionary` — rodzina `_families/kaikki/`. Klucze z `kaikki_keys.py` rozdziela REF-341.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_singleton_lists.py`, `tests/test_kaikki_rich_00c.py`, `tests/test_sample_words.py`.
-- Dokumentacja: sekcje Kaikki PL w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
-- Manifest: `data/sources/lexical/kaikki_plwiktionary/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `kaikki_plwiktionary` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
-
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
-
-### SRC-09 — `nkjp1m` (all-sources)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `nkjp1m` do pakietu `src/polmorfex/source_modules/nkjp1m/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/nkjp1m_reader.py` (`Nkjp1mReader`)
-  - ekstraktor 00b `nkjp`, adapter 00c `adapters.nkjp`; wpis `Lift` w `lifted_tables/registry.py`
-  - `TokenRows` NKJP1M w `src/polmorfex/pipeline/source_words.py` (ok. linii 106), rozdzielanie wejścia `SPLIT_SOURCES` w `raw_sources/constants.py`, obsługa w `sample_words.py` (ok. linii 57 i 114)
-  - frekwencje i tagi: `nkjp1m_freq` w `src/polmorfex/pipeline/relation_tables/`, `src/polmorfex/pipeline/morph_inventory/`, `src/polmorfex/pipeline/morph_stats/`, `src/polmorfex/pipeline/inflectional_segmentation/`, `src/polmorfex/pipeline/typed_segments.py`
-  - `NON_DICT_SOURCES` w `src/polmorfex/pipeline/constants.py`; reguła odrzucania par tylko-NKJP1M w `relation_partition/functions.py` (ok. linii 315–347)
-  - tę regułę przenosi REF-359
-  - bit `SourceFlag.NKJP1M`, kolumna `in_nkjp1m`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): mechanizm masek źródeł i kolumn `in_*` (SRC-00); kolumna `nkjp1m_freq` należy do kontraktu tabel 02/04, więc jej nazwa wymaga decyzji przy wydzielaniu.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_raw_sources.py`, `tests/test_token_rows.py`, `tests/test_source_words.py`, `tests/test_inflectional_segmentation.py`, `tests/test_morph_inventory.py`, `tests/test_stage_contracts.py`.
-- Dokumentacja: sekcja NKJP1M w `docs/00b-kolumny.md`.
-- Manifest: `data/sources/lexical/nkjp1m/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `nkjp1m` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
-
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
-
-### SRC-10 — `obserwatorium_uw` (all-sources)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `obserwatorium_uw` do pakietu `src/polmorfex/source_modules/obserwatorium_uw/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/observatorium_uw_reader.py` (`ObserwatoriumUwReader`)
-  - ekstraktor 00b `native_words(headword)`; wpis `Lift` w `lifted_tables/registry.py`
-  - adapter 00c `adapters.uw`; kolumny próbki w `sample_words.py`
-- Testy do przeniesienia lub rozdzielenia: `tests/test_word_readers.py`, `tests/test_singleton_lists.py`, `tests/test_source_words.py`.
-- Dokumentacja: sekcja UW w `docs/00b-kolumny.md`; uwaga: licencja `NOASSERTION`, brak próbek.
-- Manifest: `data/sources/lexical/obserwatorium_uw/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `obserwatorium_uw` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
-
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
-
-### SRC-11 — `plwordnet` (all-sources)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `plwordnet` do pakietu `src/polmorfex/source_modules/plwordnet/`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/plwordnet_reader.py` (`PlWordNetReader`)
-  - ekstraktor 00b `wordnet`; wpis `Lift` z listami list i polami opcjonalnymi (`record.*`)
-  - adapter 00c `src/polmorfex/pipeline/normalized_words/plwn.py` (`plwn`, odtwarzanie znacznika korzenia)
-  - eksport XML `.xml.gz` w `src/polmorfex/pipeline/raw_sources/functions.py` (ok. linii 101); kolumny próbki w `sample_words.py`
-  - akceptacja niestandardowej licencji `LicenseRef-plWordNet` w
-    `PUBLIC_LICENSES` — osobne zadanie REF-299.
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): ogólne mechanizmy `Lift` (`lifted_tables`) zostają w rdzeniu; wpis rejestru przechodzi do modułu.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_source_words.py`, `tests/test_word_readers.py`, `tests/test_raw_sources.py`, `tests/test_sources.py`.
-- Dokumentacja: sekcje plWordNet w `docs/00b-kolumny.md` i `docs/00c-audyt.md`.
-- Manifest: `data/sources/lexical/plwordnet/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `plwordnet` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
-
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
-
-### SRC-12 — `polimorf` (all-sources)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `polimorf` do pakietu `src/polmorfex/source_modules/polimorf/`.
-- Kod do wydzielenia:
-  - czytnik `PolimorfReader` w `src/polmorfex/readers/lexical/tab_reader.py` (wspólny plik z SGJP)
-  - ekstraktor 00b `native_words(form)`; adapter 00c `adapters.morfeusz` (wspólny z SGJP)
-  - kolumny Morfeusza i warunki w `raw_sources/tabular.py`; kolumny próbki w `sample_words.py`
-  - reguły PoliMorf: `resolve_source_conflicts` w `src/polmorfex/pipeline/relation_partition/functions.py` (ok. linii 315–347: pary tylko-PoliMorf na wielolematowych słowach), kolejka `deferred/polimorf_only_conflict.tsv` w `relation_tables/` i opcja `polimorf_conflict_sample_modulus` w `word_relations/`
-  - samą regułę przenosi REF-359; kolejka i opcja zostają tutaj
-  - komendy CLI odwołujące się do PoliMorf w `src/polmorfex/cli/commands.py`
-  - bit `SourceFlag.POLIMORF`, kolumna `in_polimorf`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): rodzina Morfeusz `_families/morfeusz/` wspólna z `sgjp`.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_base_lemmas_and_relations.py`, `tests/test_inflectional_segmentation.py`, `tests/test_morph_inventory.py`, `tests/test_golden.py`.
-- Dokumentacja: sekcja PoliMorf w `docs/00b-kolumny.md`; kolejka `deferred/polimorf_only_conflict` w wiki 02.
-- Manifest: `data/sources/lexical/polimorf/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polimorf` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
-
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
-
-### SRC-13 — `polish_wfn` (all-sources)
-
-- [ ] Wydzielić cały kod dotyczący wyłącznie `polish_wfn` do pakietu `src/polmorfex/source_modules/polish_wfn/`.
-- REF-357 przenosi `merge_polish_wfn` i `write_wfn_deferred`.
-- Kod do wydzielenia:
-  - czytnik `src/polmorfex/readers/lexical/polish_wfn_reader.py` (`PolishWfnReader`)
-  - ekstraktor 00b `wfn`; adapter 00c `adapters.wfn`; wpis `Lift` (`field_3`, `field_4`)
-  - pakiet `src/polmorfex/pipeline/polish_wfn/` (`constants`, `functions`, `__init__`): `parsed_affixes`, wiarygodność formantu, zależność od `AFFIX_LISTS`
-  - ścieżki WFN w `src/polmorfex/pipeline/word_relations/functions.py` (ok. linii 99, 305–319, 434, 486), eksport w `raw_sources/functions.py` (ok. linii 56), kolumny próbki w `sample_words.py`
-  - bit `SourceFlag.POLISH_WFN`; kolejka `deferred/polish_wfn.tsv`
-- Kod wspólny (zostaje w rdzeniu lub rodzinie): zależność od `wiktionary_prefixes` i `wiktionary_suffixes` (listy afiksów) musi być jawna w SRC-00.
-- Testy do przeniesienia lub rozdzielenia: `tests/test_polish_wfn.py`, `tests/test_public_projection.py`, `tests/test_raw_sources.py`, `tests/test_words.py`, `tests/test_golden.py`.
-- Dokumentacja: sekcja WFN w `docs/00b-kolumny.md`; strona `etapy/02.md` w wiki.
-- Manifest: `data/sources/lexical/polish_wfn/SOURCE.yaml` (grupa `lexical`).
-- Źródło jest włączone, więc moduł zostaje na `master`; zadanie nie zmienia wyników etapów.
-
-Kryterium ukończenia — w rdzeniu nie ma kodu ani identyfikatora `polish_wfn` poza rejestracją pakietu; wyniki 00a–04 są identyczne.
-
-Wykonanie częściowe (2026-12-23, `opencode`): czytnik, adapter 00c, ekstraktor 00b, parsery, funkcje i stałe czytnika, a dla ccpl pakiet `table/`, dla plWordNet normalizator, a dla źródeł lokalnych pobieracz — w `source_modules/<id>/`; testy źródła w `tests/source_modules/test_<id>.py`. Zostają w rdzeniu (do REF): moduły czyszczenia 00b (`ccpl_cleanup`, `plwordnet_cleanup`, `*_cleanup` Kaikki) wołane z `table_writers.py`, gałęzie MorphyNet i WFN w etapie 02 oraz `SourceSpec` siedmiu źródeł z bitem `SourceFlag`.
+- [x] Zamknięte 2026-12-26: pakiet `pipeline/polish_wfn/` usuwa REF-389,
+  a wpis w `SPECS_BY_ID` i bit `SourceFlag` REF-401.
 
 ## Globalny audyt potoku (2026-12-18)
 

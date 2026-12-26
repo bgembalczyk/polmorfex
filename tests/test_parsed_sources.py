@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import pyarrow.parquet as pq
 
 from polmorfex.core.io import dump_yaml
+from polmorfex.core.types import Inflection
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import ADAPTERS, Normalized
 from polmorfex.pipeline.parsed_parquet import (
@@ -37,7 +38,7 @@ def test_entry_export_round_trips_source_values(
         qualifiers="a\tb",
         token=True,
         links=(("kot", "kotek", "family"),),
-        inflection=(("lemat", "inny"), 2, "subst"),
+        inflection=Inflection(("lemat", "inny"), 2, "subst"),
     )
     row = "\t".join(entry.encode("sgjp"))
     assert "\n" not in row
@@ -187,7 +188,11 @@ def test_a_column_with_one_value_is_kept(tmp_path: Path) -> None:
     records = [
         Normalized(Entry("a"), origin),
         Normalized(
-            Entry("b", inflection=(("b",), 1, "x"), links=(("b", "c", "r"),)),
+            Entry(
+                "b",
+                inflection=Inflection(("b",), 1, "x"),
+                links=(("b", "c", "r"),),
+            ),
             origin,
         ),
     ]
@@ -195,5 +200,9 @@ def test_a_column_with_one_value_is_kept(tmp_path: Path) -> None:
     assert {"inflection", "links"} <= set(written.columns)
     assert read_entries(path) == [
         Entry("a"),
-        Entry("b", inflection=(("b",), 1, "x"), links=(("b", "c", "r"),)),
+        Entry(
+            "b",
+            inflection=Inflection(("b",), 1, "x"),
+            links=(("b", "c", "r"),),
+        ),
     ]

@@ -7,7 +7,7 @@ from polmorfex.core.io import escape, json_text, unescape
 from polmorfex.pipeline.word_extraction.xml_nodes import children
 
 if TYPE_CHECKING:
-    from polmorfex.pipeline.word_extraction.raw_source import RawSource
+    from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.word_extraction.word_table import WordTable
 
 

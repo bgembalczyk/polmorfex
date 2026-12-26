@@ -18,12 +18,9 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.token_rows import TokenRows
-from polmorfex.pipeline.word_extraction import (
-    RawSource,
-    extract_words,
-    read_raw_records,
-)
+from polmorfex.pipeline.word_extraction import Record
 from polmorfex.source_modules.ccpl.table import (
     TOKEN_ROWS,
     split_record,
@@ -152,7 +149,7 @@ def test_the_reader_gives_a_record_for_each_row_of_tokens(
     directory, tables = export_nkjp(tmp_path)
     entry = tables["nkjp1m"]["records"]
     records = list(
-        read_raw_records(directory / entry["path"], "nkjp1m", "records", entry)
+        Record.read(directory / entry["path"], "nkjp1m", "records", entry)
     )
     assert [r.number for r in records] == [1, 1, 2]
     assert [r.cells["tokens"] for r in records] == [
@@ -257,7 +254,7 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tables = summary["tables"]["ccpl"]
     scratch = tmp_path / "scratch"
     scratch.mkdir()
-    table = extract_words(RawSource(directory, "ccpl", tables), scratch)
+    table = RawSource(directory, "ccpl", tables).extract_words(scratch)
     header, *lines = table.read_text(encoding="utf-8").splitlines()
     found = [
         dict(zip(header.split("\t"), line.split("\t"), strict=True))
@@ -339,7 +336,7 @@ def test_nkjp1m_lemmas_are_left_out_deferred_and_read_back(
         "wrong_agglutinate_lemma": 2,
     }
     records = list(
-        read_raw_records(directory / entry["path"], "nkjp1m", "records", entry)
+        Record.read(directory / entry["path"], "nkjp1m", "records", entry)
     )
     assert [r.number for r in records] == [1] * len(words) + [2] * len(words)
     assert [r.cells["token_index"] for r in records[: len(words)]] == [

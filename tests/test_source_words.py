@@ -15,10 +15,10 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction import (
-    read_raw_records,
+    Record,
 )
-from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from tests.test_helpers import (
     SENTENCE,
@@ -43,7 +43,7 @@ def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(
         SOURCE_READERS._items,  # noqa: SLF001
         "demo",
-        partial(native_words, fields=("sentence",)),
+        partial(RawSource.native_words, fields=("sentence",)),
     )
 
 
@@ -72,14 +72,14 @@ def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
         "json_columns": ["label", "sentence"],
     }
     original = list(
-        read_raw_records(
+        Record.read(
             tmp_path / "raw" / "demo" / "records.jsonl",
             "train.jsonl",
             "records",
             raw_entry,
         )
     )
-    copied = list(read_raw_records(table, "train.jsonl", "records", entry))
+    copied = list(Record.read(table, "train.jsonl", "records", entry))
     assert copied == original
     assert [row.cells["label"] for row in copied] == ["4", "null", ""]
     assert (directory / "demo" / "sample_records.tsv").is_file()
@@ -109,7 +109,7 @@ def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
     assert table["rows"] == len(lines)
     assert table["columns"] == columns
     records = list(
-        read_raw_records(directory / table["path"], "demo", "records", table)
+        Record.read(directory / table["path"], "demo", "records", table)
     )
     assert [(row.file, row.number) for row in records] == [
         ("demo", 1),

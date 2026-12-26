@@ -14,8 +14,8 @@ from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     SINGLETON_LISTS,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.unisegments_cleanup import UD_FEATURES
-from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
     unisegments,
@@ -70,7 +70,7 @@ ITEM_DEFERRAL_SPECS.register(
 
 SOURCE_READERS.register(
     "unisegments_metamorphosis",
-    partial(native_words, fields=("form",)),
+    partial(RawSource.native_words, fields=("form",)),
 )
 
 TABULAR_RULES.register(

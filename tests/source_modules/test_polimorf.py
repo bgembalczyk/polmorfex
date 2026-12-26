@@ -15,10 +15,10 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
 )
-from polmorfex.pipeline.word_extraction import RawSource
 from tests.test_helpers import load_yaml_mapping, write_manifest
 
 if TYPE_CHECKING:

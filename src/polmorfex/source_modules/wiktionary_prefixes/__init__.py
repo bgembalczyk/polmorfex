@@ -11,12 +11,12 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     WIKTIONARY_PLACEHOLDER_COLS,
     TextCleanupSpec,
 )
-from polmorfex.pipeline.word_extraction.native import native_words
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules._families.wiktionary_affixes.adapter import (
     affixes,
@@ -71,7 +71,7 @@ ITEM_DEFERRAL_SPECS.register(
 SOURCE_READERS.register(
     "wiktionary_prefixes",
     partial(
-        native_words,
+        RawSource.native_words,
         fields=("prefix", "variants", "examples"),
         lists=("variants", "examples"),
     ),

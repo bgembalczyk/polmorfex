@@ -22,7 +22,7 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.word_extraction import RawSource, extract_words
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.test_helpers import load_yaml_mapping, write_raw_jsonl
 from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 
@@ -438,9 +438,9 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
 
     scratch = tmp_path / "scratch"
     scratch.mkdir()
-    words_path = extract_words(
-        RawSource(out, "ccpl", summary["tables"]["ccpl"]), scratch
-    )
+    words_path = RawSource(
+        out, "ccpl", summary["tables"]["ccpl"]
+    ).extract_words(scratch)
     w_hdr, *w_lines = words_path.read_text("utf-8").splitlines()
     w_rows = [
         dict(zip(w_hdr.split("\t"), ln.split("\t"), strict=True))
