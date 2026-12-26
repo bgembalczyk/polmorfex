@@ -27,9 +27,11 @@ from tests.test_helpers import (
 
 if TYPE_CHECKING:
     from pathlib import Path
-    from typing import Any
 
     from polmorfex.pipeline.parsed_sources import ParsedSources
+    from polmorfex.pipeline.source_words.exported_source import (
+        ExportedSource,
+    )
     from polmorfex.pipeline.source_words.raw_source import RawSource
 
 
@@ -118,7 +120,7 @@ def test_interruption_preserves_old_stage_and_retry_cleans_work(
 
     def interrupted(
         root: Path, public: frozenset[str], raw: RawSource
-    ) -> tuple[str, dict[str, dict[str, dict[str, Any]]], int, int]:
+    ) -> ExportedSource:
         """Export a source, raising after the morphynet export."""
         result = original(root, public, raw)
         if raw.source == "morphynet":

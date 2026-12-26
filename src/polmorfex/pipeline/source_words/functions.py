@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.ccpl_cleanup import (
     CCPL_SOURCE,
-    CcplTokenContext,
     ccpl_sentence_contexts,
 )
 from polmorfex.pipeline.conditional_defaults import conditional_defaults_for
@@ -90,7 +89,9 @@ from polmorfex.pipeline.singleton_lists import (
     unwrapped_labelled_for,
     unwrapped_objects_for,
 )
+from polmorfex.pipeline.source_words.exported_source import ExportedSource
 from polmorfex.pipeline.source_words.registry import reshape_of
+from polmorfex.pipeline.source_words.source_row import SourceRow
 from polmorfex.pipeline.source_words.table_writers import TableWriters
 from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
     CellCleanup,
@@ -129,7 +130,6 @@ from polmorfex.pipeline.text_cleanup import (
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.source_words.reshape import Reshape
 
@@ -139,7 +139,7 @@ def table_rows(
     table: str,
     files: list[str],
     reshaped: Reshape | None,
-) -> Iterator[tuple[str, Row]]:
+) -> Iterator[SourceRow]:
     """Yield the rows of the ``table`` of ``files`` with a sample key.
 
     The rows of one record have the same key. If the rows are tokens,
@@ -154,7 +154,7 @@ def table_rows(
                     " has keys outside its columns"
                 )
                 raise ValueError(msg)
-            yield f"{record.file}\t{record.number}", record.cells
+            yield SourceRow(f"{record.file}\t{record.number}", record.cells)
         return
     first = raw.files[files[0]][table]
     split = reshaped.splitter(first["path"])
@@ -162,7 +162,7 @@ def table_rows(
     for number, record in enumerate(raw.records_in(table, files), start=1):
         key = f"{record.file}\t{record.number}"
         for row in reshaped.rows_for(record, number, split, columns):
-            yield key, row
+            yield SourceRow(key, row)
 
 
 def _make_plwn_writer(
@@ -219,7 +219,7 @@ def _iter_ccpl_rows(
     table: str,
     files: list[str],
     reshaped: Reshape,
-) -> Iterator[tuple[str, Row, CcplTokenContext]]:
+) -> Iterator[SourceRow]:
     """Yield CCPL rows paired with sentence-level sequence context."""
     first = raw.files[files[0]][table]
     split = reshaped.splitter(first["path"])
@@ -229,7 +229,7 @@ def _iter_ccpl_rows(
         sent_rows = list(reshaped.rows_for(record, number, split, columns))
         contexts = ccpl_sentence_contexts(sent_rows)
         for row, ctx in zip(sent_rows, contexts, strict=True):
-            yield key, row, ctx
+            yield SourceRow(key, row, ctx)
 
 
 def _write_table_rows(
@@ -242,9 +242,9 @@ def _write_table_rows(
     """Stream rows of one table into ``writers``."""
     table, files, path = location
     if raw.source == CCPL_SOURCE and reshaped is not None:
-        for key, row, ctx in _iter_ccpl_rows(raw, table, files, reshaped):
-            writers.ccpl_context = ctx
-            writers.write(stack, table, path, row, key)
+        for item in _iter_ccpl_rows(raw, table, files, reshaped):
+            writers.ccpl_context = item.context
+            writers.write(stack, table, path, item.row, item.key)
         return
     rows = table_rows(raw, table, files, reshaped)
     if writers.row_folder is not None:
@@ -253,8 +253,8 @@ def _write_table_rows(
         if duplicates := writers.row_folder.duplicates:
             writers.list_cleanup.dropped_dup_rows[table] = duplicates
         return
-    for key, row in rows:
-        writers.write(stack, table, path, row, key)
+    for item in rows:
+        writers.write(stack, table, path, item.row, item.key)
 
 
 def _with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
@@ -291,11 +291,11 @@ def _input_columns(
 def _count_listed(
     listed: KaikkiListed,
     checks: RowChecks,
-    rows: Iterator[tuple[str, Row]],
+    rows: Iterator[SourceRow],
 ) -> None:
     """Count the repeats of a Kaikki table before writing it."""
     if listed.source in KAIKKI_LISTED_SOURCES:
-        counted = listed.count((row for _, row in rows), checks)
+        counted = listed.count((item.row for item in rows), checks)
         checks.layout.listed = counted
 
 
@@ -536,7 +536,7 @@ def _collect_table_summaries(
 
 def export_source(
     root: Path, public: frozenset[str], raw: RawSource
-) -> tuple[str, dict[str, dict[str, dict[str, Any]]], int, int]:
+) -> ExportedSource:
     """Copy every table of one source and return its summary."""
     shutil.rmtree(root / raw.source, ignore_errors=True)
     shutil.rmtree(root / DEFERRED_DIRNAME / raw.source, ignore_errors=True)
@@ -566,4 +566,4 @@ def export_source(
                     deferred += int(summary["deferred_file"]["rows"])
     if plwn_state is not None:
         _attach_plwn_links(root, tables, plwn_state, public=is_public)
-    return raw.source, tables, rows, deferred
+    return ExportedSource(raw.source, tables, rows, deferred)

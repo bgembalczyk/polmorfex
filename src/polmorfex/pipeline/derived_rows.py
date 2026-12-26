@@ -29,6 +29,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
     from pathlib import Path
 
+    from polmorfex.pipeline.source_words.source_row import SourceRow
+
 DERIVED_ROWS_KEY = "derived_row_families"
 EXCEPTIONS_TABLE = "derived_rows_exceptions"
 EXCEPTIONS_COLUMNS = ("record_row", "tag")
@@ -174,7 +176,7 @@ class RowFolder:
         self._families = {}
         self.stats = {family.name: FamilyStats() for family in spec.families}
 
-    def fold(self, rows: Iterable[tuple[str, Row]]) -> Iterator[KeptRow]:
+    def fold(self, rows: Iterable[SourceRow]) -> Iterator[KeptRow]:
         """Yield the rows to write, in the order of the source."""
         key_column = self.spec.key_column
         plans = {
@@ -184,24 +186,24 @@ class RowFolder:
         # Equal rows have one key, so only the rows of a key that stands
         # in several places must be remembered.
         seen: dict[str, set[tuple[str, ...]]] = {key: set() for key in plans}
-        for key, run in groupby(rows, key=lambda item: item[1][key_column]):
+        for key, run in groupby(rows, key=lambda item: item.row[key_column]):
             members = list(run)
             if self.deduplicate:
                 new = self._first_of_each(
-                    [row for _, row in members], seen.get(key, set())
+                    [item.row for item in members], seen.get(key, set())
                 )
                 self.duplicates += len(members) - len(new)
                 kept = {id(row) for row in new}
-                members = [item for item in members if id(item[1]) in kept]
+                members = [item for item in members if id(item.row) in kept]
             plan = plans.get(key)
             if plan is None:
-                plan = iter(self._plan([row for _, row in members]))
-            for (sample, row), missing in zip(members, plan, strict=False):
+                plan = iter(self._plan([item.row for item in members]))
+            for item, missing in zip(members, plan, strict=False):
                 if missing is not None:
                     is_base = bool(
-                        self._tags.rows_of(row[self.spec.tag_column])
+                        self._tags.rows_of(item.row[self.spec.tag_column])
                     )
-                    yield KeptRow(sample, row, is_base, missing)
+                    yield KeptRow(item.key, item.row, is_base, missing)
 
     def _first_of_each(
         self, rows: list[Row], seen: set[tuple[str, ...]]
