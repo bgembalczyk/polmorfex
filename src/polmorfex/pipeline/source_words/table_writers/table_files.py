@@ -28,6 +28,13 @@ if TYPE_CHECKING:
     )
 
 
+_AFFIX_DROPPED = {
+    "variants": "",
+    "meaning_pl": "",
+    "etymology_pl": "",
+    "sources": "en",
+}
+
 # The conditions leave one value in these columns, so the tables do not
 # hold them: table file, column, stored cell.
 DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
@@ -76,6 +83,8 @@ DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
     "unisegments_metamorphosis": {
         "records": {"person": "", "pron_type": "", "other_feats": ""},
     },
+    "wiktionary_prefixes": {"records": _AFFIX_DROPPED},
+    "wiktionary_suffixes": {"records": _AFFIX_DROPPED},
 }
 
 

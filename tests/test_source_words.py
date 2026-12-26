@@ -170,7 +170,7 @@ def test_00b_sample_does_not_duplicate_dataset_with_sources(
         json.dumps(
             {
                 "prefix": "a",
-                "sources": "en,pl",
+                "sources": "en",
                 "dataset": "wiktionary_prefixes",
             }
         )
@@ -229,7 +229,7 @@ def test_00b_sample_does_not_duplicate_dataset_with_sources(
     )
     assert pref_lines == [
         "prefix\tsources",
-        "a\ten,pl",
+        "a\twiktionary_prefixes",
     ]
     out_summary = load_yaml_mapping(
         (out / "SUMMARY.yaml").read_text(encoding="utf-8")

@@ -315,7 +315,7 @@ rekord (`wrong_annotation`): `person` przy `wami` i `wasze` (`1` zamiast
 `2`), `upos` przy `byle` (`AUX`) i `jesteśmy` (`VERB`, choć `jesteś` ma
 `AUX`).
 
-### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 317 wierszy)
+### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 139 wierszy)
 
 Przedrostki wyciągnięte z angielskiego i polskiego Wikisłownika. Brak
 wartości to pusta komórka (w pliku źródłowym `-`). Numery wersji stron
@@ -324,74 +324,79 @@ wartości to pusta komórka (w pliku źródłowym `-`). Numery wersji stron
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `prefix` | tekst | Przedrostek, np. `a`, `aero`, `afro`. |
-| `variants` | tekst | Warianty przedrostka (puste w ok. 91%). |
+| `prefix` | tekst | Przedrostek, np. `aktyno`, `akusto`. |
 | `meaning_en` | tekst | Znaczenie z angielskiego Wikisłownika. |
-| `meaning_pl` | tekst | Znaczenia z polskiego Wikisłownika, rozdzielone średnikiem i spacją (puste w ok. 60%). |
 | `source_languages` | tekst | Kody języków pochodzenia według angielskiego Wikisłownika, np. `grc`, `la`, `zlw-opl`. |
-| `etymology_pl` | tekst | Etymologia z polskiego Wikisłownika (puste w ok. 71%). |
 | `examples` | tekst | Słowa z przykładów użycia, rozdzielone przecinkami. |
-| `sources` | tekst | Skąd pochodzi wpis: `en`, `pl` lub `en,pl`. |
 
-21 wartości zepsutych przez import z Wikisłownika lub błędnych
-trafia do `deferred/wiktionary_prefixes/records_items.tsv` (z próbką
-`sample_records_items.tsv`); nic nie jest poprawiane, a wiersz zostaje.
-Kolumny: `record_row` (wiersz w `records.tsv`), `item` (pozycja elementu
-od 1; pusta, gdy odłożono całą komórkę), `value`, `defer_reason`,
-`defer_columns` (nazwa kolumny). Wstawienie elementów na ich pozycje
-odtwarza tabelę sprzed odłożenia. Lista wartości jest jawna
-(`source_modules/wiktionary_prefixes/broken_items.py`); gdy przedrostek
-jest w danych, a wartości brakuje, eksport kończy się błędem.
+Kolumny `variants`, `meaning_pl` i `etymology_pl` są pominięte jako zawsze
+puste, a `sources` jako stale równa `en`.
 
-| `defer_reason` | Liczba | Co odłożono |
-| --- | --- | --- |
-| `lost_exponent` | 4 | znaczenia ze zgubioną potęgą (`106` zamiast 10⁶) |
-| `template_residue` | 5 | resztki szablonu Wikipedii (`wikipedia kilo`) i etymologia `owo` |
-| `merged_etymologies` | 5 | całe etymologie sklejone z kilku znaczeń |
-| `example_without_affix` | 2 | `szokować` i `sypać` przy przedrostku `z` |
+178 z 317 rekordów jest w `deferred/wiktionary_prefixes/records.tsv`,
+z kolumnami i wartościami 00a. 21 wartości zepsutych przez import
+z Wikisłownika lub błędnych (lista
+w `source_modules/wiktionary_prefixes/broken_items.py`; gdy przedrostek jest
+w danych, a wartości brakuje, eksport kończy się błędem) odkłada 17
+rekordów w całości. Powodem jest pierwsza wartość rekordu z listy,
+a `defer_columns` wymienia wszystkie zepsute kolumny.
+
+| `defer_reason` | Rekordów | Warunek |
+| --- | ---: | --- |
+| `lost_exponent` | 3 | zgubiona potęga (`106` zamiast 10⁶) |
+| `template_residue` | 3 | resztki szablonu Wikipedii i etymologia `owo` |
+| `merged_etymologies` | 5 | etymologia sklejona z kilku znaczeń |
+| `example_without_affix` | 1 | `szokować` i `sypać` przy przedrostku `z` |
 | `misspelled_example` | 1 | `heksamtr` przy przedrostku `heksa` |
 | `language_name_only` | 1 | etymologia będąca samą nazwą języka (`de`) |
 | `truncated_etymology` | 1 | urwana etymologia `geronto` |
 | `cross_reference` | 2 | `zob wielo-` (`multi`), `zob. przykłady` (`na`) |
+| `affix_with_variants` | 27 | niepuste `variants` |
+| `missing_meaning_en` | 31 | puste `meaning_en` |
+| `affix_with_meaning_pl` | 78 | niepuste `meaning_pl` |
+| `missing_source_languages` | 25 | puste `source_languages` |
 
-W `meaning_pl` usuwane jest też wcięcie `::` przed numerem znaczenia
-(18 miejsc w `nad`, `nie` i `od`). Numer, np. `(1.1.1)`, zostaje, bo tylko
-on mówi, które znaczenie jest podrzędne.
+Warunek `affix_with_etymology_pl` (niepuste `etymology_pl`) nie dał własnych
+rekordów: każdy taki ma wcześniejszy powód.
 
-### wiktionary_suffixes (`records.tsv` 445 i `suffix_forms.tsv` 3 016 wierszy)
+### wiktionary_suffixes (`records.tsv` 213 i `suffix_forms.tsv` 3 016 wierszy)
 
 Przyrostki z tych samych źródeł. `records.tsv` ma kolumny jak w przedrostkach
-(też bez `revid_en` i `revid_pl`), ale zamiast `prefix`:
+(też bez `revid_en`, `revid_pl` i kolumn pominiętych przez warunki), ale
+zamiast `prefix`:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `suffix` | tekst | Przyrostek, np. `a`, `ach`, `achna`. |
-| `kind` | tekst | `suffix` (335 wierszy) lub `suffix,suffix_form` (110, zapis jest też odmienioną formą innego przyrostka). |
+| `suffix` | tekst | Przyrostek, np. `aczka`, `ada`. |
+| `kind` | tekst | `suffix` (160 wierszy) lub `suffix,suffix_form` (53, zapis jest też odmienioną formą innego przyrostka). |
 
 Wiersze, które są tylko odmienionymi formami przyrostków, są
 w `suffix_forms.tsv` z kolumnami `suffix` i `meaning_en`; ich `kind`
 (`suffix_form`), `sources` (`en`) i `dataset` są w `constant_columns`.
-Z polskiego Wikisłownika pochodzi 179 wierszy `records.tsv`; w pozostałych
-`meaning_pl` i `etymology_pl` są puste.
+Warunki użytkownika nie dotyczą tej tabeli i nie liczą jej powtórzeń.
+
+232 z 445 rekordów `records.tsv` jest
+w `deferred/wiktionary_suffixes/records.tsv`, z oryginalnymi wartościami.
+16 wartości z listy
+(`source_modules/wiktionary_suffixes/broken_items.py`) odkłada 15 rekordów
+w całości.
+
+| `defer_reason` | Rekordów | Warunek |
+| --- | ---: | --- |
+| `template_residue` | 2 | etymologie `arium` i `alny` |
+| `language_name_only` | 4 | etymologie `ant`, `cki`, `gnozja`, `izm` |
+| `truncated_etymology` | 1 | etymologia `owicz` |
+| `cross_reference` | 6 | etymologie i znaczenia będące tylko odsyłaczem `zob` |
+| `wrong_example` | 2 | `pomoże` przy `ż` i `że` |
+| `affix_with_variants` | 39 | niepuste `variants` |
+| `repeated_meaning_en` | 41 | powtórzone `meaning_en` |
+| `missing_meaning_en` | 39 | puste `meaning_en` |
+| `affix_with_meaning_pl` | 98 | niepuste `meaning_pl` |
+
+Warunek `affix_with_etymology_pl` nie dał własnych rekordów.
 
 28 komórek `meaning_en` i `etymology_pl`, z których import z wiki zgubił
 treść szablonów, poprawia jawna tabela w
 `source_modules/wiktionary_suffixes/corrections.py` (źródła: glosy Kaikki).
-W przedrostkach i przyrostkach usuwane są wielokropki z początku
-`meaning_pl` i każdego jego znaczenia; wielokropek po słowie zostaje.
-
-Szesnaście wartości z jawnej listy
-(`source_modules/wiktionary_suffixes/broken_items.py`) trafia do
-`deferred/wiktionary_suffixes/records_items.tsv`, już po poprawkach.
-`record_row` to wiersz w `records.tsv`.
-
-| `defer_reason` | Liczba | Co odłożono |
-| --- | --- | --- |
-| `template_residue` | 2 | etymologie `arium` i `alny` |
-| `language_name_only` | 4 | etymologie `ant`, `cki`, `gnozja`, `izm` |
-| `truncated_etymology` | 1 | etymologia `owicz` |
-| `cross_reference` | 7 | etymologie `fobia`, `terapia`, `yna` i znaczenia `yk`, `ysko`, `yzm`, `yna` (tylko `zob -ina#pl -ina`) |
-| `wrong_example` | 2 | `pomoże` przy `ż` i `że` |
 
 ## Korpusy
 

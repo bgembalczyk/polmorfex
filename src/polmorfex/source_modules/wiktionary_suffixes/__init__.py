@@ -7,6 +7,10 @@ from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
+from polmorfex.pipeline.listed_deferral import (
+    LISTED_CONDITIONS,
+    Condition,
+)
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
@@ -85,4 +89,15 @@ TEXT_CLEANUP_SPECS.register(
 ITEM_DEFERRAL_SPECS.register(
     "wiktionary_suffixes",
     BROKEN_ITEMS,
+)
+
+LISTED_CONDITIONS.register(
+    "wiktionary_suffixes",
+    (
+        Condition("affix_with_variants", "variants"),
+        Condition("repeated_meaning_en", "meaning_en", "repeated"),
+        Condition("missing_meaning_en", "meaning_en", "empty"),
+        Condition("affix_with_meaning_pl", "meaning_pl"),
+        Condition("affix_with_etymology_pl", "etymology_pl"),
+    ),
 )

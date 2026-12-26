@@ -234,6 +234,86 @@ def test_unisegments_listed_records(tmp_path: Path) -> None:
     assert not (deferred.parent / "records_items.tsv").exists()
 
 
+def affix(key: str, name: str, **cells: str) -> dict[str, str]:
+    """Return a raw affix record which no condition takes."""
+    return {
+        key: name,
+        "variants": "-",
+        "meaning_en": f"about {name}",
+        "meaning_pl": "-",
+        "source_languages": "la",
+        "etymology_pl": "-",
+        "examples": "x",
+        "sources": "en",
+        "dataset": "",
+    } | cells
+
+
+def test_prefix_conditions_and_dropped_columns(tmp_path: Path) -> None:
+    """The first condition gives the reason; ``sources`` is ``en``."""
+    records = [
+        affix("prefix", "a"),
+        affix("prefix", "b", variants="bb", meaning_en="-"),
+        affix("prefix", "c", meaning_en="-"),
+        affix("prefix", "d", meaning_pl="o", sources="en,pl"),
+        affix("prefix", "e", source_languages="-"),
+        affix("prefix", "f", etymology_pl="gr", sources="pl"),
+    ]
+    for record in records:
+        record["dataset"] = "wiktionary_prefixes"
+    out, tables = export_source(tmp_path, "wiktionary_prefixes", records)
+    deferred = out / "deferred/wiktionary_prefixes/records.tsv"
+    assert reasons_of(deferred, "prefix") == [
+        ("b", "affix_with_variants"),
+        ("c", "missing_meaning_en"),
+        ("d", "affix_with_meaning_pl"),
+        ("e", "missing_source_languages"),
+        ("f", "affix_with_etymology_pl"),
+    ]
+    assert rows_of(deferred)[0]["meaning_en"] == "-"
+    table = tables["data.tsv"]["records"]
+    assert table["dropped_columns"]["sources"] == "en"
+    raw = RawSource(out, "wiktionary_prefixes", tables)
+    (back,) = raw.records("records")
+    assert back.cells["sources"] == "en"
+    assert back.cells["meaning_pl"] == ""
+
+
+def test_suffix_repeats_are_counted_in_records_only(tmp_path: Path) -> None:
+    """``suffix_forms`` is not counted; a deferred record is."""
+    records = [
+        affix("suffix", "a"),
+        affix("suffix", "b", meaning_en="twice"),
+        affix("suffix", "c", meaning_en="twice"),
+        affix("suffix", "d", meaning_en="once more", variants="dd"),
+        affix("suffix", "e", meaning_en="once more"),
+        affix(
+            "suffix",
+            "f",
+            meaning_en="about a",
+            variants="-",
+            meaning_pl="-",
+            source_languages="-",
+            examples="-",
+        )
+        | {"kind": "suffix_form"},
+    ]
+    for record in records:
+        record["dataset"] = "wiktionary_suffixes"
+        record.setdefault("kind", "suffix")
+    out, tables = export_source(tmp_path, "wiktionary_suffixes", records)
+    deferred = out / "deferred/wiktionary_suffixes/records.tsv"
+    assert reasons_of(deferred, "suffix") == [
+        ("b", "repeated_meaning_en"),
+        ("c", "repeated_meaning_en"),
+        ("d", "affix_with_variants"),
+        ("e", "repeated_meaning_en"),
+    ]
+    raw = RawSource(out, "wiktionary_suffixes", tables)
+    assert [r.cells["suffix"] for r in raw.records("records")] == ["a"]
+    assert [r.cells["suffix"] for r in raw.records("suffix_forms")] == ["f"]
+
+
 IDENTIFIED = {
     PLWN_DC_DESC_KEY: "mieszkaniec",
     PLWN_DC_ID_KEY: "plwn:58",

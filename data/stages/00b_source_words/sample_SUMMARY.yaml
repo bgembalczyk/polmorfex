@@ -12,9 +12,9 @@ stats:
     polish_wfn: 262887
     sgjp: 3901929
     unisegments_metamorphosis: 125
-    wiktionary_prefixes: 317
-    wiktionary_suffixes: 3461
-  total_records: 10127516
+    wiktionary_prefixes: 139
+    wiktionary_suffixes: 3229
+  total_records: 10127106
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 151603
@@ -25,7 +25,9 @@ stats:
     polimorf: 2352046
     sgjp: 2230450
     unisegments_metamorphosis: 75
-  total_deferred: 5991290
+    wiktionary_prefixes: 178
+    wiktionary_suffixes: 232
+  total_deferred: 5991700
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -676,30 +678,41 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
-  deferred/wiktionary_prefixes/sample_records_items.tsv:
-    path: deferred/wiktionary_prefixes/sample_records_items.tsv
+  deferred/wiktionary_prefixes/sample_records.tsv:
+    path: deferred/wiktionary_prefixes/sample_records.tsv
     storage: git
-    rows: 21
-    bytes: 2158
+    rows: 178
+    bytes: 48241
     columns:
-    - record_row
-    - item
-    - value
+    - prefix
+    - variants
+    - meaning_en
+    - meaning_pl
+    - source_languages
+    - etymology_pl
+    - examples
+    - sources
+    - dataset
     - defer_reason
     - defer_columns
-    - sources
-  deferred/wiktionary_suffixes/sample_records_items.tsv:
-    path: deferred/wiktionary_suffixes/sample_records_items.tsv
+  deferred/wiktionary_suffixes/sample_records.tsv:
+    path: deferred/wiktionary_suffixes/sample_records.tsv
     storage: git
-    rows: 16
-    bytes: 1171
+    rows: 232
+    bytes: 64034
     columns:
-    - record_row
-    - item
-    - value
+    - suffix
+    - kind
+    - variants
+    - meaning_en
+    - meaning_pl
+    - source_languages
+    - etymology_pl
+    - examples
+    - sources
+    - dataset
     - defer_reason
     - defer_columns
-    - sources
   kaikki_enwiktionary/sample_declinable_forms.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
@@ -1271,30 +1284,24 @@ tables:
   wiktionary_prefixes/sample_records.tsv:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
-    rows: 317
-    bytes: 43146
+    rows: 139
+    bytes: 7954
     columns:
     - prefix
-    - variants
     - meaning_en
-    - meaning_pl
     - source_languages
-    - etymology_pl
     - examples
     - sources
   wiktionary_suffixes/sample_records.tsv:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
-    rows: 445
-    bytes: 67820
+    rows: 213
+    bytes: 20149
     columns:
     - suffix
     - kind
-    - variants
     - meaning_en
-    - meaning_pl
     - source_languages
-    - etymology_pl
     - examples
     - sources
   wiktionary_suffixes/sample_suffix_forms.tsv:
