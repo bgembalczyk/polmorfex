@@ -638,6 +638,12 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   elementu lub metodę klasy zwracającą takie elementy. Zaktualizować
   `CompanionMerger`, zachowując strumieniowy odczyt TSV, kolejność
   oraz grupowanie po numerze wiersza także na granicach partii.
+- [ ] Upublicznić `_split_id_parts`, `_split_plain_parts`,
+  `_validate_id_invariants`, `_extract_stored_id_parts`
+  i `_derive_part_value` w `src/polmorfex/pipeline/sense_id/functions.py`
+  przez usunięcie wiodącego `_`. Zaktualizować wszystkie wywołania
+  i zachować sygnatury oraz reguły rozbijania, walidacji i odtwarzania
+  identyfikatorów.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
