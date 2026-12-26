@@ -9,8 +9,17 @@ from polmorfex.pipeline.plwordnet_relations import (
     PLWN_DC_ID_KEY,
     PLWN_DC_TYPE_KEY,
 )
+from polmorfex.pipeline.source_words import (
+    SourceWords,
+    SourceWordsOptions,
+)
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.source_modules import test_polimorf, test_sgjp
+from tests.test_helpers import (
+    load_yaml_mapping,
+    write_manifest,
+    write_raw_jsonl,
+)
 from tests.test_plwordnet_cleanup import (
     entry,
     export,
@@ -142,6 +151,87 @@ def test_polimorf_lexemes_with_category_or_qualifier(tmp_path: Path) -> None:
     ]
     assert test_polimorf.stored(out, "lexemes") == ["kot", "ale"]
     assert test_polimorf.restored(out, tables) == kept
+
+
+def export_source(
+    tmp_path: Path, source: str, records: list[dict[str, str]]
+) -> tuple[Path, dict[str, Any]]:
+    """Export one source of one raw table."""
+    write_manifest(tmp_path / "sources" / source, ["data.tsv"], "git")
+    write_raw_jsonl(
+        tmp_path / "raw",
+        source,
+        "data.tsv",
+        records,
+        json_columns=[],
+    )
+    out = tmp_path / "words"
+    SourceWords.export(
+        SourceWordsOptions(
+            raw_dir=tmp_path / "raw",
+            sources_dir=tmp_path / "sources",
+            output_dir=out,
+            sources=(source,),
+        )
+    )
+    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
+    return out, summary["tables"][source]
+
+
+def annotated(
+    form: str, lemma: str, upos: str = "NOUN", feats: str = ""
+) -> dict[str, str]:
+    """Return a raw UniSegments record of one morph."""
+    return {
+        "form": form,
+        "lemma": lemma,
+        "upos": upos,
+        "segmentation": form,
+        "annotation_json": json.dumps(
+            {
+                "UD_feats": feats,
+                "segmentation": [{"span": list(range(len(form)))}],
+            }
+        ),
+        "dataset": "unisegments_metamorphosis",
+    }
+
+
+def test_unisegments_listed_records(tmp_path: Path) -> None:
+    """Each listed column is counted and tested on its own."""
+    records = [
+        annotated("dom", "dom"),
+        annotated("psa", "p1"),
+        annotated("psa", "p2"),
+        annotated("kota", "kot"),
+        annotated("kotu", "kot"),
+        annotated("u", "u", upos="", feats="Person=1"),
+        annotated("my", "my", feats="Person=1|PronType=Prs"),
+        annotated("kto", "kto", feats="PronType=Int"),
+        annotated("nim", "on", feats="Variant=Long"),
+    ]
+    out, tables = export_source(tmp_path, "unisegments_metamorphosis", records)
+    deferred = out / "deferred/unisegments_metamorphosis/records.tsv"
+    assert reasons_of(deferred, "form") == [
+        ("psa", "repeated_form"),
+        ("psa", "repeated_form"),
+        ("kota", "repeated_lemma"),
+        ("kotu", "repeated_lemma"),
+        ("u", "missing_upos"),
+        ("my", "form_with_person"),
+        ("kto", "form_with_pron_type"),
+        ("nim", "form_with_other_feats"),
+    ]
+    table = tables["data.tsv"]["records"]
+    assert table["dropped_columns"] == {
+        "person": "",
+        "pron_type": "",
+        "other_feats": "",
+    }
+    raw = RawSource(out, "unisegments_metamorphosis", tables)
+    (record,) = raw.records("records")
+    assert record.cells["form"] == "dom"
+    assert not (deferred.parent / "records_items.tsv").exists()
 
 
 IDENTIFIED = {

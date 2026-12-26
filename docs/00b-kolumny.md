@@ -248,24 +248,39 @@ Polska sieć słowotwórcza 0.5: drzewo „słowo pochodzi od słowa”. Z pliku
 | `parent_id` | liczba całkowita | `node_id` słowa, od którego pochodzi to słowo. Puste (ok. 28%), gdy słowo jest korzeniem. |
 | `dataset` | tekst | `polish_wfn`. |
 
-### unisegments_metamorphosis (`unisegments_metamorphosis/records.tsv`, 198 wierszy)
+### unisegments_metamorphosis (`unisegments_metamorphosis/records.tsv`, 125 wierszy)
 
 Ręczna segmentacja morfologiczna form (UniSegments 1.5). Z 200 rekordów
-00a dwa formy z kilku tokenów (`chciałabym`, `miałam`) są w
-`deferred/unisegments_metamorphosis/records.tsv` z kolumnami
-`annotation_json.*` i oryginalnymi wartościami
-(`multi_element_list`). Pozostałe wiersze mają kolejność z 00a.
-Komórki to zwykły tekst, pusta komórka oznacza brak cechy.
+00a 75 jest w `deferred/unisegments_metamorphosis/records.tsv`
+z kolumnami `annotation_json.*` i oryginalnymi wartościami. Pozostałe
+wiersze mają kolejność z 00a. Komórki to zwykły tekst, pusta komórka
+oznacza brak cechy.
+
+| `defer_reason` | Rekordów | Warunek |
+| --- | ---: | --- |
+| `multi_element_list` | 2 | forma z kilku tokenów (`chciałabym`, `miałam`) |
+| `wrong_annotation` | 4 | błędna adnotacja z listy (niżej) |
+| `repeated_form` | 5 | powtórzone `form` |
+| `repeated_lemma` | 42 | powtórzone `lemma` |
+| `form_with_person` | 10 | niepuste `person` |
+| `form_with_pron_type` | 7 | niepuste `pron_type` |
+| `form_with_other_feats` | 5 | niepuste `other_feats` |
+
+Warunki `repeated_segmentation` (powtórzone `segmentation`) i `missing_upos`
+(puste `upos`) nie dały własnych rekordów: wszystkie spełniające je
+rekordy mają wcześniejszy powód.
 
 | Kolumna | Zawartość |
 | --- | --- |
-| `form` | Segmentowana forma, np. `angela`, `nim`. |
+| `form` | Segmentowana forma, np. `angela`. |
 | `lemma` | Lemat. |
 | `upos` | Część mowy w Universal Dependencies (`NOUN`, `VERB`, `ADJ`, `DET` itd.). |
 | `segmentation` | Morfy rozdzielone ` + `, np. `angel + a`. |
 | `gender` | UD `Gender` z `Animacy`: `Masc.Hum`, `Masc.Inan`, `Fem`, `Neut`. |
-| `aspect`, `case`, `degree`, `number`, `person`, `pron_type` | Cechy UD `Aspect`, `Case`, `Degree`, `Number`, `Person`, `PronType`. |
-| `other_feats` | Pozostałe cechy w zapisie UD (`PrepCase=Pre\|Variant=Long`), alfabetycznie bez względu na wielkość liter; niepusta w 17 wierszach. |
+| `aspect`, `case`, `degree`, `number` | Cechy UD `Aspect`, `Case`, `Degree`, `Number`. |
+
+Kolumny `person`, `pron_type` i `other_feats` są pominięte, bo po odłożeniu
+zawsze byłyby puste.
 
 Czego tabela nie zawiera (kod:
 [`unisegments_cleanup.py`](../src/polmorfex/pipeline/unisegments_cleanup.py);
@@ -295,11 +310,10 @@ odtwarza pełne cechy i spany; inaczej wiersz trafia do `deferred/`
 z 00a nie zachowano.
 
 Cztery błędne adnotacje z jawnej listy
-(`source_modules/unisegments_metamorphosis/broken_items.py`) trafiają do
-`deferred/unisegments_metamorphosis/records_items.tsv` (układ jak w
-przedrostkach, powód `wrong_annotation`), a ich komórki są puste:
-`person` przy `wami` i `wasze` (`1` zamiast `2`), `upos` przy `byle`
-(`AUX`) i `jesteśmy` (`VERB`, choć `jesteś` ma `AUX`).
+(`source_modules/unisegments_metamorphosis/broken_items.py`) odkładają cały
+rekord (`wrong_annotation`): `person` przy `wami` i `wasze` (`1` zamiast
+`2`), `upos` przy `byle` (`AUX`) i `jesteśmy` (`VERB`, choć `jesteś` ma
+`AUX`).
 
 ### wiktionary_prefixes (`wiktionary_prefixes/records.tsv`, 317 wierszy)
 

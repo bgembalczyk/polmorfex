@@ -4,6 +4,10 @@ from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
+from polmorfex.pipeline.listed_deferral import (
+    LISTED_CONDITIONS,
+    Condition,
+)
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -56,4 +60,17 @@ ITEM_DEFERRAL_SPECS.register(
 
 TABULAR_RULES.register(
     "unisegments_metamorphosis", TabularRules(annotated=True)
+)
+
+LISTED_CONDITIONS.register(
+    "unisegments_metamorphosis",
+    (
+        Condition("repeated_form", "form", "repeated"),
+        Condition("repeated_lemma", "lemma", "repeated"),
+        Condition("repeated_segmentation", "segmentation", "repeated"),
+        Condition("missing_upos", "upos", "empty"),
+        Condition("form_with_person", "person"),
+        Condition("form_with_pron_type", "pron_type"),
+        Condition("form_with_other_feats", "other_feats"),
+    ),
 )

@@ -73,6 +73,9 @@ DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
         "lexemes": {"homonym": "", "name_category": "", "qualifier": ""},
     },
     "polimorf": {"lexemes": {"name_category": "", "qualifier": ""}},
+    "unisegments_metamorphosis": {
+        "records": {"person": "", "pron_type": "", "other_feats": ""},
+    },
 }
 
 
