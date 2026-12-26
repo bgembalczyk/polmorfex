@@ -1467,14 +1467,20 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/helpers/` (np. `tests/helpers/cells.py` obok `kaikki_cells`,
   z eksportem w `tests/helpers/__init__.py`) i zaktualizować import
   w `test_kaikki_enwiktionary_etymology.py`.
+- [ ] Przenieść z `tests/test_uw_cleanup.py` do `tests/helpers/`
+  (np. nowy moduł `tests/helpers/uw.py`, jako nazwy publiczne bez
+  wiodącego `_` i bez kolizji z istniejącymi eksportami, z eksportem
+  w `tests/helpers/__init__.py`): `_URL`, `_link`, `_record`,
+  `_export`, `_references`, `_texts`, `_YEARS`, `_listed` i `_reasons`.
+  Zaktualizować importy i wywołania w `tests/test_uw_cleanup.py`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza
   `tests/source_modules/test_wiktionary_prefixes.py`,
   `tests/source_modules/test_sgjp.py`,
   `tests/source_modules/test_polimorf.py`,
-  `tests/source_modules/test_kaikki_enwiktionary_etymology.py`
-  i `tests/test_listed_deferral.py`.
+  `tests/source_modules/test_kaikki_enwiktionary_etymology.py`,
+  `tests/test_uw_cleanup.py` i `tests/test_listed_deferral.py`.
 
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
