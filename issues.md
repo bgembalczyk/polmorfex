@@ -2067,20 +2067,26 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Przenieść `WFN_RAW_COLUMNS` z
+- [x] Przenieść `WFN_RAW_COLUMNS` z
   `source_modules/polish_wfn/raw_export.py` do nowego
   `source_modules/polish_wfn/constants.py` (z `__all__`, REF-298)
   i importować ją w `raw_export.py`. Wartość i kolejność kolumn bez
   zmian.
-- [ ] Przenieść tam też `WFN_MEMBER` z `pipeline/polish_wfn/constants.py`:
+- [x] Przenieść tam też `WFN_MEMBER` z `pipeline/polish_wfn/constants.py`:
   czytają ją tylko `raw_export.py` i
   `tests/source_modules/test_polish_wfn.py`.
-- [ ] Usunąć pakiet `pipeline/polish_wfn/`. Druga jego stała,
+- [x] Usunąć pakiet `pipeline/polish_wfn/`. Druga jego stała,
   `WFN_PARENT`, nie ma użytkowników.
 - Weryfikacja: `uv run ruff check src tests`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `source_modules/test_polish_wfn.py`
   i `test_raw_sources.py`.
+- Wykonane 2026-12-26 (commit REF-389): nowe
+  `source_modules/polish_wfn/constants.py` (`WFN_MEMBER`,
+  `WFN_RAW_COLUMNS`, bez zmian wartości); pakiet
+  `pipeline/polish_wfn/` usunięty razem z nieużywanym `WFN_PARENT`.
+  Bramki: ruff check, ruff format, mypy --strict (389 plików),
+  lint-imports (3 kontrakty), pytest (727 testów).
 
 ### REF-390 — `EXAMPLES_HEADING_RE` do `ojikm_slownik`; usunąć `ojikm.py`
 

@@ -3,11 +3,11 @@
 import zipfile
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.polish_wfn.constants import WFN_MEMBER
 from polmorfex.pipeline.raw_sources import (
     RawSources,
     RawSourcesOptions,
 )
+from polmorfex.source_modules.polish_wfn.constants import WFN_MEMBER
 from tests.test_helpers import read_jsonl, write_manifest
 
 if TYPE_CHECKING:
