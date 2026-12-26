@@ -1192,6 +1192,13 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
 - [ ] SRC-07b: warunki list Kaikki (`KaikkiListed`) za rejestrem
   `LISTED_CHECKS`.
 - [ ] SRC-07c: `TablePlugin` i nagłówki form, zapis.
+  Uprościć typ wyniku `extract_form_headers` z
+  `src/polmorfex/pipeline/form_headers/functions.py`. Zastąpić krotkę
+  nazwanym typem z polami na wiersz, nagłówki wyjątków i informację
+  o standardowym nagłówku lub przenieść operację do metody klasy
+  zwracającej taki obiekt. Zaktualizować wywołania w `row_checks.py`
+  i `table_writers/form_headers.py`. Zachować obsługę standardowych
+  nagłówków, wyjątków i znacznika `NO_HEADERS_SENTINEL`.
 - [ ] SRC-07d: `RecordRestorer` i nagłówki form, odczyt.
 - [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.
 - [ ] SRC-07f: szablony `head`, odczyt.
