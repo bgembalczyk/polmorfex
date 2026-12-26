@@ -1279,8 +1279,10 @@ SRC-07m, krok e na końcu.
 - [ ] SRC-08d: `git mv` `kaikki_deferral.py` do
   `source_modules/_families/kaikki/`.
 - [ ] SRC-08e: `git mv` `pl_cleanup`, `pl_compaction` i `related_cleanup`
-  do `source_modules/kaikki_plwiktionary/`. Razem z `pl_cleanup`
-  przenieść `pl_form_cleanup_stats.py`, `pl_etymology_merger.py`
+  do `source_modules/kaikki_plwiktionary/`. Przenieść cały pakiet
+  `related_cleanup`, w tym `functions.py`, po wydzieleniu haków
+  zapisu i odczytu w SRC-08c. Razem z `pl_cleanup` przenieść
+  `pl_form_cleanup_stats.py`, `pl_etymology_merger.py`
   i `pl_deferred.py`. Użycia `PlFormCleanupStats`, `PlEtymologyMerger`
   i `PlDeferred` przenieść do kodu źródła przy wydzielaniu haków
   zapisu, odczytu i obsługi haseł powiązanych (SRC-08a–c). Rdzeń ma
