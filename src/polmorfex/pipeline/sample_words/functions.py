@@ -1,31 +1,20 @@
-"""The words of a record that put it in the public samples.
-
-Every sample of the pipeline is chosen by word: a row is in it if the
-hash of its word is divisible by ``SAMPLE_MODULUS``. The tables of
-Stages 00a and 00b hold the records of the sources, which have one
-word, or several. A record is in their samples if any of the words
-named here is among the sampled words. This way the words of the
-samples of Stage 00c and the later stages can be found in the records
-they come from. The words are those that Stage 00c reads from the same
-cells (``SOURCE_READERS`` in ``word_extraction``), except that a Kaikki
-entry has its headword only, not the words of its lists.
-"""
+"""Functions of the sample-words package."""
 
 import json
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.core.source_registry import SourceRegistry
 from polmorfex.pipeline.constants import (
     SAMPLE_FIELDS,
     SAMPLE_LISTED_FIELDS,
     SAMPLE_SEPARATORS,
     SAMPLE_TOKEN_COLUMNS,
 )
+from polmorfex.pipeline.sample_words.constants import RECORD_WORDS
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Collection, Iterable, Mapping
+    from collections.abc import Collection, Iterable, Mapping
 
 
 def listed_words(value: object, *, listed: bool) -> list[str]:
@@ -42,11 +31,6 @@ def listed_words(value: object, *, listed: bool) -> list[str]:
         for part in parts
         if (word := part.strip()) and not (listed and word == "-")
     ]
-
-
-type RecordWords = Callable[[Mapping[str, Any]], list[str]]
-# Sources whose words are not in the plain fields of their records.
-RECORD_WORDS: SourceRegistry[RecordWords] = SourceRegistry("RECORD_WORDS")
 
 
 def record_words(source: str, record: Mapping[str, Any]) -> list[str]:
