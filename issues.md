@@ -1288,6 +1288,30 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `tests/test_ccpl_cleanup.py`
   i `tests/source_modules/test_ccpl_stage00b.py`.
 
+### REF-421 — usunąć lokalne importy i uprościć typy wyników w `ccpl/table/functions.py`
+
+- [ ] Usunąć lokalne importy (`# noqa: PLC0415`) z funkcji
+  `recover_token` i `split_record` w
+  `src/polmorfex/source_modules/ccpl/table/functions.py`. Przerwać cykl
+  między `functions.py` i `tokens.py` (obecnie `tokens.py` importuje
+  `check` z `functions.py`), np. przenosząc `check` do osobnego modułu
+  pomocniczego lub porządkując zależności wewnątrz `ccpl/table/`,
+  i przenieść importy `blank` oraz `split_token` na poziom modułu.
+- [ ] Uprościć typy wyników `merge_at`
+  (`tuple[int, dict[str, Any]] | None`), `merge_verbs`
+  (`tuple[list[dict[str, Any]], list[int]]`) i `recover_token`
+  (`tuple[dict[str, Any], bool] | None`) przez nazwane typy wynikowe
+  (np. w `ccpl/table/named_tuples.py`) lub klasy z polami. Zaktualizować
+  wywołania w `recover_tokens`, `split_record` oraz eksporty
+  `ccpl/table/__init__.py`.
+- Zachować reguły łączenia form czasowników, odzyskiwania uszkodzonego
+  XML i zgodność bajtową wyjścia 00b dla CCPL.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/test_ccpl_merge.py`,
+  `tests/test_ccpl_recovery.py`, `tests/source_modules/test_ccpl.py`
+  i `tests/source_modules/test_ccpl_stage00b.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
