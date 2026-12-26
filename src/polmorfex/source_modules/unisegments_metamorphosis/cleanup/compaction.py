@@ -11,58 +11,22 @@ from typing import TYPE_CHECKING, ClassVar
 
 from polmorfex.core.io import escape, json_text, unescape
 
+from .constants import (
+    _KEPT_COLUMNS,
+    _OWN_COLUMNS,
+    _STORED_FEATURES,
+    COMPACT_COLUMNS,
+    INCONSISTENT_ANIMACY_REASON,
+    SEGMENTATION_MISMATCH_REASON,
+    UD_FEATURES,
+    UNRESTORABLE_FEATURES_REASON,
+)
+
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-INCONSISTENT_ANIMACY_REASON = "inconsistent_animacy"
-SEGMENTATION_MISMATCH_REASON = "segmentation_span_mismatch"
-UNRESTORABLE_FEATURES_REASON = "unrestorable_features"
-
-UD_FEATURES = (
-    "AdpType",
-    "Animacy",
-    "Aspect",
-    "Case",
-    "Clitic",
-    "ConjType",
-    "Degree",
-    "Gender",
-    "Mood",
-    "Number",
-    "Number[psor]",
-    "NumForm",
-    "NumType",
-    "Person",
-    "Poss",
-    "PrepCase",
-    "PronType",
-    "Tense",
-    "Variant",
-    "VerbForm",
-    "VerbType",
-    "Voice",
-)
-
 _FEATURE_PREFIX = "annotation_json.UD_feats."
 _SPAN_COLUMN = "annotation_json.segmentation.span"
-_KEPT_COLUMNS = ("form", "lemma", "upos", "segmentation")
-# Table columns holding one UD feature each.
-_OWN_COLUMNS = {
-    "aspect": "Aspect",
-    "case": "Case",
-    "degree": "Degree",
-    "number": "Number",
-    "person": "Person",
-    "pron_type": "PronType",
-}
-COMPACT_COLUMNS: tuple[str, ...] = (
-    *_KEPT_COLUMNS,
-    "gender",
-    *_OWN_COLUMNS,
-    "other_feats",
-)
-# ``Gender`` and ``Animacy`` share the ``gender`` column.
-_STORED_FEATURES = {"Gender", "Animacy", *_OWN_COLUMNS.values()}
 _MORPH_SEPARATOR = " + "
 
 

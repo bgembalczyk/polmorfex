@@ -16,7 +16,7 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.unisegments_cleanup import (
+from polmorfex.source_modules.unisegments_metamorphosis.cleanup import (
     COMPACT_COLUMNS,
     INCONSISTENT_ANIMACY_REASON,
     SEGMENTATION_MISMATCH_REASON,

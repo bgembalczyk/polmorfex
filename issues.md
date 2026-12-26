@@ -1136,7 +1136,7 @@ Wspólne reguły otwartych zadań:
 
 ### SRC-02 — `unisegments_metamorphosis`
 
-- [ ] Przenieść `pipeline/unisegments_cleanup.py` (`compact_row`,
+- [x] Przenieść `pipeline/unisegments_cleanup.py` (`compact_row`,
   `restore_row`, `unisegments_deferral_hit`, stałe) do
   `source_modules/unisegments_metamorphosis/cleanup/`. Po REF-380.
 - Rdzeń używa go w `source_words/table_writers/` (`table_writers.py`,
@@ -1146,6 +1146,11 @@ Wspólne reguły otwartych zadań:
   przez `ROW_RESTORES` (REF-379), zwarte kolumny cech przez nowy rejestr.
 - Importy w `tests/source_modules/test_unisegments_metamorphosis.py`
   i `tests/test_singleton_lists.py`.
+- Wykonanie (2026-12-26): przeniesiono jako
+  `source_modules/unisegments_metamorphosis/cleanup/`
+  (`compaction.py`, `constants.py`, `__init__.py`); poprawiono importy
+  w `registrations.py` i testach oraz link w `docs/00b-kolumny.md`;
+  usunięto linie modułu z `docs/zaleznosci-importow.md`. Bramki zielone.
 
 ### SRC-07 — `kaikki_enwiktionary`
 
