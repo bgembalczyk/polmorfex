@@ -1168,6 +1168,32 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `test_wiktionary_suffixes.py`,
   `test_wiktionary_prefixes.py` i `test_source_words.py`.
 
+### REF-416 — podzielić `pipeline/derived_rows.py` na pakiet
+
+- [ ] Zamienić `src/polmorfex/pipeline/derived_rows.py` na pakiet
+  `src/polmorfex/pipeline/derived_rows/` zgodny z układem REF-378:
+  - `constants.py`: `DERIVED_ROWS_KEY`, `EXCEPTIONS_TABLE`,
+    `EXCEPTIONS_COLUMNS`, `EXCEPTIONS_FILE_KEY` (z `__all__`),
+  - `dataclasses.py` (i ewentualnie `named_tuples.py`): czyste rekordy
+    danych (`DerivedRow`, `BaseRule`, `DerivedFamily`,
+    `DerivedRowsSpec`, `KeptRow`, `FamilyStats`),
+  - `registry.py`: rejestr `DERIVED_ROWS`,
+  - `tag_rules.py`: klasa `TagRules`,
+  - `row_folder.py`: klasa `RowFolder`,
+  - `derived_row_restorer.py`: klasa `DerivedRowRestorer`,
+  - `functions.py`: `derived_rows_for`, `scattered_lines`,
+  - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
+    dotychczasowych importów `from polmorfex.pipeline.derived_rows import …`).
+- [ ] Zachować brak cykli importów (`constants` → rekordy danych →
+  `TagRules` → `RowFolder` / `DerivedRowRestorer` → `registry` /
+  `functions` → `__init__`), działanie składania i odtwarzania wierszy
+  pochodnych oraz format `derived_rows_exceptions.tsv`
+  i `derived_row_families` w `SUMMARY.yaml`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/source_modules/test_sgjp.py`
+  i `tests/source_modules/test_polimorf.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
