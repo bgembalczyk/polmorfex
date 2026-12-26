@@ -53,7 +53,6 @@ from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
     PlwnRelation,
     PlwnState,
     RelationType,
-    defer_wrong_sense_relations,
     expand_id,
     shorten_id,
     synset_parts_of_speech,
@@ -606,7 +605,7 @@ def write_plwn_links(
     Return the SUMMARY entries of each main table by its key: the ones
     below the key and the ones of its deferred relations.
     """
-    defer_wrong_sense_relations(state)
+    state.defer_wrong_sense_relations()
     senses = without_inverses(state.senses)
     synsets = without_inverses(state.synsets)
     if any(key == PLWN_ONE_WAY_ALSO for _, key, _ in senses + synsets):
