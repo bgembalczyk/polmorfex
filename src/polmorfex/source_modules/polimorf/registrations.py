@@ -25,6 +25,7 @@ from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     DEDUPLICATE_ROWS,
 )
+from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.source_modules._families.morfeusz.compaction import (
     NAME_CATEGORY,
     NEGATION,
@@ -99,4 +100,9 @@ LISTED_CONDITIONS.register(
         Condition("lexeme_with_name_category", "name_category"),
         Condition("lexeme_with_qualifier", "qualifier"),
     ),
+)
+
+DROPPED_COLUMNS.register(
+    "polimorf",
+    {"lexemes": {"name_category": "", "qualifier": ""}},
 )

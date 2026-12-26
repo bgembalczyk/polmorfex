@@ -11,6 +11,10 @@ from polmorfex.pipeline.listed_deferral import (
     Condition,
 )
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
+from polmorfex.pipeline.source_words.dropped_columns import (
+    AFFIX_DROPPED,
+    DROPPED_COLUMNS,
+)
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     WIKTIONARY_PLACEHOLDER_COLS,
@@ -65,3 +69,5 @@ LISTED_CONDITIONS.register(
         Condition("affix_with_etymology_pl", "etymology_pl"),
     ),
 )
+
+DROPPED_COLUMNS.register("wiktionary_prefixes", {"records": AFFIX_DROPPED})

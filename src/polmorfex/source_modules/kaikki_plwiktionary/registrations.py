@@ -12,6 +12,7 @@ from polmorfex.pipeline.form_cleanup import (
     DictionaryColumnSpec,
     FormsSenseIndexRule,
 )
+from polmorfex.pipeline.kaikki_deferral import KAIKKI_PL_SOURCE
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.pl_cleanup import PL_CLEANUP_SOURCES
@@ -37,6 +38,7 @@ from polmorfex.pipeline.singleton_lists.registry import (
     COMPACT_SENSE_INDEX,
     SHAPE_CONSTANT_COLUMNS,
 )
+from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.source_modules.kaikki_plwiktionary.constants import (
     KAIKKI_PL_ADMIN_CATEGORIES,
     KAIKKI_PL_CONSTANT_COLUMNS,
@@ -223,5 +225,22 @@ SHAPE_CONSTANT_COLUMNS.register(
             template_column="senses.categories.name",
             leaf_value="w",
         ),
+    },
+)
+
+DROPPED_COLUMNS.register(
+    KAIKKI_PL_SOURCE,
+    {
+        "records": {
+            "senses.sense_index": "",
+            "senses.topics": "",
+            "senses.tags": "",
+            "forms.recipe": "",
+            "gloss_label": "",
+        },
+        "related": {"relation": "", "sense_index": ""},
+        "related_phrases": {"sense_index": ""},
+        "etymology_links": {"page": "", "lang": ""},
+        "forms_sense_index_exceptions": {"forms.sense_index": ""},
     },
 )

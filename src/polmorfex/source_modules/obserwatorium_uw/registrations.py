@@ -9,7 +9,11 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.obserwatorium_uw_cleanup import HOMONYM
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    HOMONYM,
+    OPTIONAL_COLUMNS,
+    UW_SOURCE,
+)
 from polmorfex.pipeline.sense_id import EXTRA_SPLIT_IDS, SplitIdSpec
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
@@ -21,6 +25,7 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
+from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.source_modules.obserwatorium_uw.constants import (
     OBSERVATORIUM_LABELS,
@@ -178,5 +183,14 @@ EXTRA_SPLIT_IDS.register(
             pattern=HOMONYM,
             optional_parts=("homonym",),
         ),
+    },
+)
+
+DROPPED_COLUMNS.register(
+    UW_SOURCE,
+    {
+        "records": dict.fromkeys((*OPTIONAL_COLUMNS, "homonym"), ""),
+        "redirects": {"homonym": "", "target_homonym": ""},
+        "references": {"target_homonym": "", "target_sense": ""},
     },
 )
