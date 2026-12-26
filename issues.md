@@ -1199,6 +1199,9 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
   zwracającej taki obiekt. Zaktualizować wywołania w `row_checks.py`
   i `table_writers/form_headers.py`. Zachować obsługę standardowych
   nagłówków, wyjątków i znacznika `NO_HEADERS_SENTINEL`.
+  Zmienić też `_matches_default_headers` na publiczną funkcję
+  `matches_default_headers` w tym samym module, aktualizując jej
+  wywołanie w `extract_form_headers` i zachowując reguły dopasowania.
 - [ ] SRC-07d: `RecordRestorer` i nagłówki form, odczyt.
 - [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.
 - [ ] SRC-07f: szablony `head`, odczyt.
