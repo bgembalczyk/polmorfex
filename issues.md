@@ -1333,6 +1333,12 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
 - [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.
 - [ ] SRC-07f: szablony `head`, odczyt.
 - [ ] SRC-07g: tabele boczne etymologii, zapis.
+  Uprościć typy wyników `EtymologySidecars.split_nodes` i `_split_links`
+  w `source_words/table_writers/etymology_sidecars.py`. Rozważyć
+  nazwane typy lub klasy wynikowe z polami na zachowane i odłożone
+  elementy oraz nazwany typ odłożonego linku z powodem odłożenia.
+  Dostosować wywołania w `TableWriters` i `write_etymology_links`.
+  Zachować kolejność elementów, powody odłożenia i format tabel.
 - [ ] SRC-07h: kontrole i czyszczenie etymologii.
 - [ ] SRC-07i: etymologia, odczyt.
 - [ ] SRC-07j: paradygmaty, zapis i układ kolumn.
