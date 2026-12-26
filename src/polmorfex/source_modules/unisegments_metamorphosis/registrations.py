@@ -17,12 +17,12 @@ from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     SINGLETON_LISTS,
 )
-from polmorfex.pipeline.unisegments_cleanup import (
-    UD_FEATURES,
-    UniSegmentsCompaction,
-)
 from polmorfex.source_modules.unisegments_metamorphosis.broken_items import (
     BROKEN_ITEMS,
+)
+from polmorfex.source_modules.unisegments_metamorphosis.cleanup import (
+    UD_FEATURES,
+    UniSegmentsCompaction,
 )
 from polmorfex.source_modules.unisegments_metamorphosis.constants import (
     UNISEGMENTS_COLUMNS,

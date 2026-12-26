@@ -164,7 +164,6 @@ w `pipeline/`. Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `stage_options` — runtime: 1; TC/local: 0
   - `text_cleanup` — runtime: 5; TC/local: 1
   - `token_rows` — runtime: 0; TC/local: 2
-  - `unisegments_cleanup` — runtime: 6; TC/local: 0
   - `word_extraction` — runtime: 3; TC/local: 1
 - `token_rows` importuje:
   - `constants` — runtime: 4; TC/local: 0
@@ -189,7 +188,6 @@ w `pipeline/`. Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `shared_cells` — runtime: 2; TC/local: 0
   - `singleton_lists` — runtime: 31; TC/local: 0
   - `token_rows` — runtime: 3; TC/local: 0
-  - `unisegments_cleanup` — runtime: 2; TC/local: 0
 
 ### Cykle
 

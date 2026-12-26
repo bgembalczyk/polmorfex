@@ -283,7 +283,7 @@ Kolumny `person`, `pron_type` i `other_feats` są pominięte, bo po odłożeniu
 zawsze byłyby puste.
 
 Czego tabela nie zawiera (kod:
-[`unisegments_cleanup.py`](../src/polmorfex/pipeline/unisegments_cleanup.py);
+[`compaction.py`](../src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/compaction.py);
 odczyt włącza klucz `compacted_features` w `SUMMARY.yaml`):
 
 - `dataset` jest stałą (`constant_columns`).
