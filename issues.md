@@ -1532,6 +1532,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenia użytkownika
 
 ### REF-371 — podzielić `TableWriters` na mniejsze klasy
 
+Zaktualizowane 2026-12-26: na `master` usunięto zapis kolokacji
+(`fd350a4e`) i klasę `CompactedRows`, więc klas `RelatedCollocations`
+i `CompactedRows` nie ma.
+
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24: `TableWriters` to god object (dziś 115 pól, 107 metod, ok.
 2850 linii). Przenieść do osobnego pliku i podzielić na części
@@ -1554,15 +1558,13 @@ argumenty w `export_table`.
 | `Dictionaries` | `dict_*`: `_dict_key`, `_intern_dict_value`, `_encode_dictionaries` |
 | `Companions` | `companion_*`: `_companion_writer`, `_companion_row_key`, `_write_companions` |
 | `SharedCells` | `shared_*`, `split_ids`: `_stored_names`, `_stored_values`, `_apply_shared_metadata` |
-| `CompactedRows` | `row_compactor`, `lexemes`: `_compact_row`, `_apply_compaction_metadata`, `_compacts` |
 | `DeferredForms` | `deferred_forms*`: `_deferred_forms_writer`, `_write_deferred_forms` |
 | `FormHeaders` | `form_header*`: `_extract_form_headers`, `_write_form_headers` |
 | `FormExceptions` | `forms_source*`, `forms_s*_*`: `_extract_forms_source`, `_extract_forms_sense_index`, `_apply_forms_*_metadata` |
 | `DerivedHeads` | `derived_head_rules`, `head_*`: `_extract_derived_heads`, `_apply_head_metadata` |
 | `Paradigms` | `alternatives`, `inflection_exceptions`, `long_etymology`: `_write_alternatives`, `_alternatives_key`, `_compact_records`, `_write_long_etymology`, `_apply_paradigm_metadata` |
 | `EtymologySidecars` | `etymology_*`, `deferred_links`: `_write_etymology_nodes`, `_write_etymology_links`, `_write_deferred_links`, `_constant_node_columns`, `finalize_etymology_nodes`, `_apply_etymology_links_metadata` |
-| `RelatedSidecars` | `related_*` bez `related_colloc*`: `_write_related`, `_write_related_phrases`, `_write_related_list`, `_intern_related_tags`, `_apply_related_metadata` |
-| `RelatedCollocations` | `related_colloc*`, `colloc_template_*`: `_write_related_collocations`, `_write_collocation_fragments`, `_intern_template`, `_collocations_entry` |
+| `RelatedSidecars` | `related_*`: `_write_related`, `_write_related_phrases`, `_write_related_list`, `_intern_related_tags`, `_apply_related_metadata` |
 | `PlCleanup` | `pl_*`: `_clean_pl_forms`, `_defer_pl_items`, `_defer_listed_items`, `_write_pl_deferred`, `_apply_pl_deferred_metadata`, `_write_pl_etymology`, `_apply_pl_etymology_metadata` |
 | `UwSidecars` | `uw_*`: `_clean_uw`, `_apply_uw_metadata` |
 
@@ -1578,11 +1580,11 @@ Kroki, każdy osobnym commitem z zielonymi bramkami:
 - [ ] 2. `ColumnLayout` i `TableFiles` (używają ich pozostałe części).
 - [ ] 3. `RowChecks` i `DeferredRows`.
 - [ ] 4. `CellCleanup` i `ListCleanup`.
-- [ ] 5. `Dictionaries`, `Companions`, `SharedCells`, `CompactedRows`.
+- [ ] 5. `Dictionaries`, `Companions`, `SharedCells`.
 - [ ] 6. `DeferredForms`, `FormHeaders`, `FormExceptions`,
   `DerivedHeads`, `Paradigms`.
-- [ ] 7. `EtymologySidecars`, `RelatedSidecars`,
-  `RelatedCollocations`, `PlCleanup`, `UwSidecars`.
+- [ ] 7. `EtymologySidecars`, `RelatedSidecars`, `PlCleanup`,
+  `UwSidecars`.
 
 Zasady:
 
@@ -1645,21 +1647,18 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   | `read_raw_records` | `Record.read` (istnieje, przejmuje treść) |
   | `read_jsonl_records` | `Record.read_jsonl` |
   | `read_tsv_records` | `Record.read_tsv` |
-  | `read_compacted_records` (`compacted_rows.py`) | `Record.read_compacted` |
   | `_restore_defaults` | `Record._restore_defaults` |
   | `_restore_derived_rows` | `Record._restore_derived_rows` |
 
 - [ ] Usunąć z `Record.read` import lokalny i `# noqa: PLC0415`: gdy
-  `raw_records.py` i `compacted_rows.py` nie importują `Record`, cykl
-  znika.
+  `raw_records.py` nie importuje `Record`, cykl znika.
 - [ ] Usunąć eksporty trzech funkcji z `word_extraction/__init__.py`,
   bez aliasów. Testy i docstringi w `token_rows/__init__.py`
   i `source_words/__init__.py` przestawić na `Record.read`.
 - [ ] Funkcje, które woła teraz `record.py`, upublicznić (bez
   podkreślenia): w `raw_records.py` `_parse_jsonl_rows`,
   `_restore_cells`, `_needs_restore_cells`, `_restore_ids`,
-  `_merge_side_tables` i `_stored_cells`, a w `compacted_rows.py`
-  `_restored_rows` i `_SUPPORTED_KEYS`.
+  `_merge_side_tables` i `_stored_cells`.
 - [ ] `_RESTORE_CELL_KEYS` → `RESTORE_CELL_KEYS` w
   `word_extraction/constants.py`.
 - W `read_tsv` zmienną lokalną `needs_restore_cells` nazwać
@@ -2087,7 +2086,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-Plik ma 6394 linie i 56 testów. Tylko kilka testuje sam
+Plik ma ok. 6250 linii i 55 testów. Tylko kilka testuje sam
 `pipeline/singleton_lists`; reszta sprawdza etap 00b konkretnych źródeł,
 więc trafia obok ich testów.
 
@@ -2183,7 +2182,6 @@ Przydział testów:
 - `test_stage00b_kaikki_en_collapses_uniform_forms_source`
 - `test_split_deferred_forms_handles_headers_and_roundtrips`
 - `test_stage00b_kaikki_en_defers_error_forms_to_separate_table`
-- `test_stage00b_kaikki_en_normalizes_forms_tags_dictionary`
 - `test_stage00b_kaikki_en_stage3_categories_and_forms_source`
 - `test_stage00b_kaikki_en_stage5_declinable_forms_split`
 
