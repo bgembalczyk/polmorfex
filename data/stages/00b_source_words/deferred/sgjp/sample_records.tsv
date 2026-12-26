@@ -1,0 +1,136 @@
+form	lemma	tag	name_category	qualifier	dataset	defer_reason	defer_columns
+Ampulskiej	Ampulska	subst:sg:dat.loc:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Ampulskiej	Ampulska	subst:sg:gen:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Bachorzyny	Bachorzyn	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Bartczyszyn	Bartczyszyn:Sm1	subst:sg:nom:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Bartczyszyn	Bartczyszyn:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	lemma_with_homonym	homonym
+Drzewucka	Drzewucka	subst:sg:nom:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Drzewucka	Drzewucka	subst:sg:voc:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Frańczakami	Frańczak:Sm1	subst:pl:inst:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Gibcom	Gibiec:Sm1	subst:pl:dat:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Gibowiczem	Gibowicz:Sm1	subst:sg:inst:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Hatłasowi	Hatłas:Sm1	subst:sg:dat:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Jaskierscy	Jaskierski	subst:pl:nom.voc:m1	nazwisko		sgjp	lexeme_with_name_category	name_category
+Jeżach	Jeż:Sm1	subst:pl:loc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Jeżach	Jeże	subst:pl:loc:n:pt	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Karchach	Karch:Sm1	subst:pl:loc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Kokotowu	Kokotów	subst:sg:dat:m3	nazwa_geograficzna	arch._(tylko_po_\"ku\")	sgjp	lexeme_with_name_category	name_category
+Kłaczkiewiczowie	Kłaczkiewicz:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Liburskie	Liburska	subst:pl:nom.acc.voc:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Liburskie	Liburski	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	lexeme_with_name_category	name_category
+Lizińskich	Lizińska	subst:pl:gen:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Lizińskich	Lizińska	subst:pl:loc:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Lizińskich	Liziński	subst:pl:gen.acc:m1	nazwisko		sgjp	lexeme_with_name_category	name_category
+Lizińskich	Liziński	subst:pl:loc:m1	nazwisko		sgjp	lexeme_with_name_category	name_category
+Majtka	Majtka:Sm1	subst:sg:nom:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Majtka	Majtka:Sf	subst:sg:nom:f	nazwisko		sgjp	lemma_with_homonym	homonym
+Maniakowskiego	Maniakowski	subst:sg:gen.acc:m1	nazwisko		sgjp	lexeme_with_name_category	name_category
+Mardasowi	Mardas:Sm1	subst:sg:dat:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Mendów	Mende:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Nicewiczem	Nicewicz:Sm1	subst:sg:inst:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Nowaczkami	Nowaczek:Sm1	subst:pl:inst:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Omsku	Omsk	subst:sg:loc:m3	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Omsku	Omsk	subst:sg:voc:m3	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Opydy	Opyd:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	lemma_with_homonym	homonym
+Opydy	Opydo:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	lemma_with_homonym	homonym
+Opydy	Opydo:Sm1	subst:sg:gen:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Pompera	Pomper:Sm1	subst:sg:gen.acc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Pustułem	Pustuł:Sm1	subst:sg:inst:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Randzie	Randzio:Sm1	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	lemma_with_homonym	homonym
+Rzężawami	Rzężawy	subst:pl:inst:n:pt	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+SUDANAIR-ach	SUDANAIR	subst:pl:loc:m3	nazwa_firmy		sgjp	lexeme_with_name_category	name_category
+Smogurowie	Smogur:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Spiczynie	Spiczyn	subst:sg:loc:m3	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Spiczynie	Spiczyn	subst:sg:voc:m3	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Stechurze	Stechura:Sm1	subst:sg:dat.loc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Stechurze	Stechura:Sf	subst:sg:dat.loc:f	nazwisko		sgjp	lemma_with_homonym	homonym
+Stenderowie	Stendera:Sm1	subst:pl:nom.voc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Strycharskiemu	Strycharski	subst:sg:dat:m1	nazwisko		sgjp	lexeme_with_name_category	name_category
+Trejdów	Trejda:Sm1	subst:pl:gen.acc:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Urwanami	Urwan:Sm1	subst:pl:inst:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Waloniach	Walonia	subst:pl:loc:f	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Wodnickiej	Wodnicka	subst:sg:dat.loc:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Wodnickiej	Wodnicka	subst:sg:gen:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Wrąbczynem	Wrąbczyn	subst:sg:inst:m3	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Wysoczan	Wysoczany	subst:pl:gen:n:pt	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Węglowymi	Węglowa	subst:pl:inst:f	człon_nazwy_geograficznej		sgjp	lexeme_with_name_category	name_category
+Zabełczami	Zabełcze	subst:pl:inst:n:ncol	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Zajdzińskiemu	Zajdziński	subst:sg:dat:m1	nazwisko		sgjp	lexeme_with_name_category	name_category
+angobowałobym	angobować	cond:sg:n:pri:imperf		rzad.	sgjp	lexeme_with_qualifier	qualifier
+baboszami	babosz	subst:pl:inst:m3	nazwa_pospolita	daw.	sgjp	lexeme_with_qualifier	qualifier
+druczkowano	druczkować	imps:imperf		techn.	sgjp	lexeme_with_qualifier	qualifier
+dukostwami	dukostwo	subst:pl:inst:n:ncol	nazwa_pospolita	daw.	sgjp	lexeme_with_qualifier	qualifier
+dwukoleśność	dwukoleśność	subst:sg:acc:f	nazwa_pospolita	daw.	sgjp	lexeme_with_qualifier	qualifier
+dwukoleśność	dwukoleśność	subst:sg:nom:f	nazwa_pospolita	daw.	sgjp	lexeme_with_qualifier	qualifier
+dyżurna	dyżurny:A	adj:sg:nom.voc:f:pos			sgjp	lemma_with_homonym	homonym
+grzebącego	grześć	pact:sg:acc:m1.m2:imperf:aff		daw.	sgjp	lexeme_with_qualifier	qualifier
+grzebącego	grześć	pact:sg:gen:m1.m2.m3.n:imperf:aff		daw.	sgjp	lexeme_with_qualifier	qualifier
+instrumentalizacji	instrumentalizacja	subst:pl:gen:f	nazwa_pospolita	hom.	sgjp	lexeme_with_qualifier	qualifier
+jeżach	jeż:Sm2	subst:pl:loc:m2	nazwa_pospolita	zool.	sgjp	lemma_with_homonym	homonym
+jeżach	jeż:Sm3	subst:pl:loc:m3	nazwa_pospolita		sgjp	lemma_with_homonym	homonym
+niekiepkującemu	kiepkować	pact:sg:dat:m1.m2.m3.n:imperf:neg		daw.	sgjp	lexeme_with_qualifier	qualifier
+kipnąłem	kipnąć	praet:sg:m1.m2.m3:pri:perf		pot.	sgjp	lexeme_with_qualifier	qualifier
+kropidlakami	kropidlak	subst:pl:inst:m2	nazwa_pospolita	mikol.	sgjp	lexeme_with_qualifier	qualifier
+krwiożerno	krwiożerny	adja		przest.	sgjp	lexeme_with_qualifier	qualifier
+lotnielibyście	lotnieć	cond:pl:m1:sec:imperf		rzad.	sgjp	lexeme_with_qualifier	qualifier
+majtka	majtek	subst:sg:gen.acc:m1	nazwa_pospolita	przest.,żegl.	sgjp	lexeme_with_qualifier	qualifier
+nienabzdyczeniem	nabzdyczyć	ger:sg:inst:n:perf:neg		pot.	sgjp	lexeme_with_qualifier	qualifier
+naimającą	naimać	pact:sg:acc.inst:f:imperf:aff		daw.	sgjp	lexeme_with_qualifier	qualifier
+nasiekiwani	nasiekiwać	ppas:pl:nom.voc:m1:imperf:aff		gwar.	sgjp	lexeme_with_qualifier	qualifier
+ostrokręgom	ostrokrąg	subst:pl:dat:m3	nazwa_pospolita	daw.	sgjp	lexeme_with_qualifier	qualifier
+pasznym	paszny	adj:pl:dat:m1.m2.m3.f.n:pos		daw.	sgjp	lexeme_with_qualifier	qualifier
+pasznym	paszny	adj:sg:inst:m1.m2.m3.n:pos		daw.	sgjp	lexeme_with_qualifier	qualifier
+pasznym	paszny	adj:sg:loc:m1.m2.m3.n:pos		daw.	sgjp	lexeme_with_qualifier	qualifier
+podhumorzeniu	podhumorzyć	ger:sg:dat.loc:n:perf:aff		rzad.	sgjp	lexeme_with_qualifier	qualifier
+niepodkryślonych	podkryślić	ppas:pl:acc:m1:perf:neg		daw.	sgjp	lexeme_with_qualifier	qualifier
+niepodkryślonych	podkryślić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg		daw.	sgjp	lexeme_with_qualifier	qualifier
+poistnielibyśmy	poistnieć	cond:pl:m1:pri:perf		rzad.	sgjp	lexeme_with_qualifier	qualifier
+pomiarę	pomiara	subst:sg:acc:f	nazwa_pospolita	daw.	sgjp	lexeme_with_qualifier	qualifier
+powstawałobym	powstawać:Vp	cond:sg:n:pri:perf			sgjp	lemma_with_homonym	homonym
+powstawałobym	powstawać:Vi	cond:sg:n:pri:imperf			sgjp	lemma_with_homonym	homonym
+pożytkowałaś	pożytkować	praet:sg:f:sec:imperf		daw.	sgjp	lexeme_with_qualifier	qualifier
+przesłoniona	przesłonić	ppas:sg:nom.voc:f:perf:aff		przest.	sgjp	lexeme_with_qualifier	qualifier
+przykładniejszym	przykładny	adj:pl:dat:m1.m2.m3.f.n:com		daw.	sgjp	lexeme_with_qualifier	qualifier
+przykładniejszym	przykładny	adj:sg:inst:m1.m2.m3.n:com		daw.	sgjp	lexeme_with_qualifier	qualifier
+przykładniejszym	przykładny	adj:sg:loc:m1.m2.m3.n:com		daw.	sgjp	lexeme_with_qualifier	qualifier
+przytulice	przytulica	subst:pl:nom.acc.voc:f	nazwa_pospolita	przest.	sgjp	lexeme_with_qualifier	qualifier
+półzwiązało	półzwiązać	praet:sg:n:perf		rzad.	sgjp	lexeme_with_qualifier	qualifier
+półzwiązało	półzwiązać	praet:sg:n:ter:perf		rzad.	sgjp	lexeme_with_qualifier	qualifier
+rabiałyśmy	rabiać	praet:pl:m2.m3.f.n:pri:imperf		daw.	sgjp	lexeme_with_qualifier	qualifier
+randzie	rand	subst:sg:loc:m2	nazwa_pospolita	monet.	sgjp	lexeme_with_qualifier	qualifier
+randzie	rand	subst:sg:voc:m2	nazwa_pospolita	monet.	sgjp	lexeme_with_qualifier	qualifier
+rozmuzykowanej	rozmuzykować	ppas:sg:gen.dat.loc:f:perf:aff		przest.	sgjp	lexeme_with_qualifier	qualifier
+rzeszność	rzeszność	subst:sg:acc:f	nazwa_pospolita	indyw.	sgjp	lexeme_with_qualifier	qualifier
+rzeszność	rzeszność	subst:sg:nom:f	nazwa_pospolita	indyw.	sgjp	lexeme_with_qualifier	qualifier
+samokształceń	samokształcić	ger:pl:gen:n:imperf:aff		rzad.	sgjp	lexeme_with_qualifier	qualifier
+nieskowyknięciom	skowyknąć	ger:pl:dat:n:perf:neg		daw.	sgjp	lexeme_with_qualifier	qualifier
+spółdziałające	spółdziałać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		przest.	sgjp	lexeme_with_qualifier	qualifier
+spółdziałające	spółdziałać	pact:sg:nom.acc.voc:n:imperf:aff		przest.	sgjp	lexeme_with_qualifier	qualifier
+sysuni	sysun	subst:pl:nom.voc:m1	nazwa_pospolita	daw.	sgjp	lexeme_with_qualifier	qualifier
+urównuję	urównywać	fin:sg:pri:imperf		przest.	sgjp	lexeme_with_qualifier	qualifier
+woltoamperomierzom	woltoamperomierz	subst:pl:dat:m3	nazwa_pospolita	elektr.	sgjp	lexeme_with_qualifier	qualifier
+woltoamperomierzów	woltoamperomierz	subst:pl:gen:m3	nazwa_pospolita	rzad.,elektr.	sgjp	lexeme_with_qualifier	qualifier
+wydyma	wydymać:Vp	fin:sg:ter:perf		wulg.	sgjp	lemma_with_homonym	homonym
+wydyma	wydymać:Vi	fin:sg:ter:imperf			sgjp	lemma_with_homonym	homonym
+wygawrowałoby	wygawrować	cond:sg:n:ter:perf		łow.	sgjp	lexeme_with_qualifier	qualifier
+wyjebywani	wyjebywać	ppas:pl:nom.voc:m1:imperf:aff		przen.,rzad.,wulg.	sgjp	lexeme_with_qualifier	qualifier
+wyplewianym	wyplewiać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff		reg.	sgjp	lexeme_with_qualifier	qualifier
+wyplewianym	wyplewiać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff		reg.	sgjp	lexeme_with_qualifier	qualifier
+wytatarujesz	wytatarować	fin:sg:sec:perf		daw.	sgjp	lexeme_with_qualifier	qualifier
+wywiłam	wywić	praet:sg:f:pri:perf		daw.	sgjp	lexeme_with_qualifier	qualifier
+wyślepiane	wyślepiać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		przest.	sgjp	lexeme_with_qualifier	qualifier
+wyślepiane	wyślepiać	ppas:sg:nom.acc.voc:n:imperf:aff		przest.	sgjp	lexeme_with_qualifier	qualifier
+zadawniłaś	zadawnić	praet:sg:f:sec:perf		daw.	sgjp	lexeme_with_qualifier	qualifier
+zagrzęzanie	zagrzęzać	ger:sg:nom.acc:n:imperf:aff		rzad.	sgjp	lexeme_with_qualifier	qualifier
+zagrzęźnięta	zagrzęznąć	ppas:sg:nom.voc:f:perf:aff		przest.	sgjp	lexeme_with_qualifier	qualifier
+zakładcą	zakładca	subst:sg:inst:m1	nazwa_pospolita	daw.	sgjp	lexeme_with_qualifier	qualifier
+zaoczeń	zaoczyć	ger:pl:gen:n:perf:aff		rzad.	sgjp	lexeme_with_qualifier	qualifier
+zmorfologizowali	zmorfologizować	praet:pl:m1:perf		jęz.	sgjp	lexeme_with_qualifier	qualifier
+zmorfologizowali	zmorfologizować	praet:pl:m1:ter:perf		jęz.	sgjp	lexeme_with_qualifier	qualifier
+znajdującego	znajdywać	pact:sg:acc:m1.m2:imperf:aff		rzad.	sgjp	lexeme_with_qualifier	qualifier
+znajdującego	znajdywać	pact:sg:gen:m1.m2.m3.n:imperf:aff		rzad.	sgjp	lexeme_with_qualifier	qualifier
+Łobaczewskie	Łobaczewska	subst:pl:nom.acc.voc:f	nazwisko		sgjp	lexeme_with_name_category	name_category
+Łobaczewskie	Łobaczewski	depr:pl:nom.acc.voc:m2	nazwisko		sgjp	lexeme_with_name_category	name_category
+Świechocinami	Świechocin	subst:pl:inst:m3	nazwa_geograficzna		sgjp	lexeme_with_name_category	name_category
+Żychlewicz	Żychlewicz:Sm1	subst:sg:nom:m1	nazwisko		sgjp	lemma_with_homonym	homonym
+Żychlewicz	Żychlewicz:Sf	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		sgjp	lemma_with_homonym	homonym

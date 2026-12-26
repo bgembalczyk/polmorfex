@@ -1,101 +1,101 @@
-lemma	name_category	qualifier	sources
-aloploidalność			polimorf
-aprowizatorka			polimorf
-Bartczyszyn	nazwisko		polimorf
-bartokowski			polimorf
-Błocian	nazwisko		polimorf
-Broneczek	imię		polimorf
-calowy			polimorf
-ćpać			polimorf
-ćwierćton			polimorf
-dębiczanka			polimorf
-dimorfizm			polimorf
-Drzewucka	nazwisko		polimorf
-dwuboista			polimorf
-dwukoleśność		daw.	polimorf
-dyżurna			polimorf
-Famielec	nazwisko		polimorf
-Harań	nazwisko		polimorf
-kapslowy			polimorf
-klubowiec			polimorf
-kobylańskość			polimorf
-kondylomat			polimorf
-Kopik	nazwisko		polimorf
-kostropaty			polimorf
-kreskowany			polimorf
-krętowłosość			polimorf
-Krykowski	nazwisko		polimorf
-Kunas	nazwisko		polimorf
-łęknickość			polimorf
-Majtka	nazwisko		polimorf
-matinka			polimorf
-menopauzalny			polimorf
-nasiarczanie			polimorf
-nasłupność			polimorf
-nieaerodynamiczność			polimorf
-niebeludżyjski			polimorf
-niebeztroskość			polimorf
-niedobrzańskość			polimorf
-niedragońskość			polimorf
-niejarzmowość			polimorf
-niejukagirski			polimorf
-niełącki			polimorf
-niełęgowatość			polimorf
-niemalutenieczko			polimorf
-niemorałowość			polimorf
-nienardowość			polimorf
-nieniebieściuchny			polimorf
-nieozdrowieńczość			polimorf
-niepoużytkowość			polimorf
-nieprzeciwślimakowy			polimorf
-nierutecki			polimorf
-niesiedmiowodność			polimorf
-nieskagerracki			polimorf
-nieskwierzyńskość			polimorf
-niesybiracki			polimorf
-niewkurzającość			polimorf
-nieżywność			polimorf
-nota			polimorf
-obchodowość			polimorf
-okółkowaty		rzad.	polimorf
-Paszuk	nazwisko		polimorf
-Pławin	nazwa_geograficzna		polimorf
-powątpiewać			polimorf
-proklamować			polimorf
-przeciwpołudnik			polimorf
-przedsprzedaż			polimorf
-Radówek	nazwa_geograficzna		polimorf
-reobaza			polimorf
-rozżerać			polimorf
-rzeszność		indyw.	polimorf
-samouczący			polimorf
-smakowicie			polimorf
-sowietologia			polimorf
-sowietologia		hom.	polimorf
-sowietologia		arch.|char.	polimorf
-Stanienda	nazwisko		polimorf
-Stefa	imię		polimorf
-Styrczula	nazwisko		polimorf
-Styrczula	nazwisko	hom.	polimorf
-Styrczula	nazwisko	char.	polimorf
-Sukta	nazwisko		polimorf
-Swadzim	nazwa_geograficzna		polimorf
-symultanizm			polimorf
-szerokootworowy			polimorf
-szymanowski			polimorf
-Szymanowski	nazwisko		polimorf
-świrk			polimorf
-Świrk	nazwisko		polimorf
-terpenoid			polimorf
-timokratyczny			polimorf
-tłoczliwy			polimorf
-tyroksyna			polimorf
-uprzykrzać			polimorf
-usprzętowić		rzad.	polimorf
-utrwalać			polimorf
-wszechbłękit		daw.	polimorf
-wylękniony			polimorf
-zakatalogować			polimorf
-Zarzetka	nazwa_geograficzna		polimorf
-zdrutowywać			polimorf
-Żychlewicz	nazwisko		polimorf
+lemma	sources
+aloploidalność	polimorf
+androginia	polimorf
+aprowizatorka	polimorf
+bartokowski	polimorf
+busolowy	polimorf
+calowy	polimorf
+ceklarz	polimorf
+ćpać	polimorf
+ćwierćton	polimorf
+defekator	polimorf
+dębiczanka	polimorf
+dimorfizm	polimorf
+dwuboista	polimorf
+dyżurna	polimorf
+filomatyczny	polimorf
+gardłacz	polimorf
+gobijski	polimorf
+kapslowy	polimorf
+klubowiec	polimorf
+kobylańskość	polimorf
+kondylomat	polimorf
+kostropaty	polimorf
+kreskowany	polimorf
+krętowłosość	polimorf
+latynoamerykanizacja	polimorf
+łęknickość	polimorf
+matinka	polimorf
+menopauzalny	polimorf
+mruknąć	polimorf
+nadszarpać	polimorf
+nasiarczanie	polimorf
+nasłupność	polimorf
+nieaerodynamiczność	polimorf
+niebeludżyjski	polimorf
+niebeztroskość	polimorf
+nieczarnożylskość	polimorf
+niedobrzańskość	polimorf
+niedragońskość	polimorf
+niejarzmowość	polimorf
+niejukagirski	polimorf
+niekolportersko	polimorf
+niełącki	polimorf
+niełęgowatość	polimorf
+niemalutenieczko	polimorf
+niemorałowość	polimorf
+nienardowość	polimorf
+nieniebieściuchny	polimorf
+nieobłączystość	polimorf
+nieorganoleptyczność	polimorf
+nieosietny	polimorf
+nieozdrowieńczość	polimorf
+niepoużytkowość	polimorf
+nieprzeciwślimakowy	polimorf
+nierudonośność	polimorf
+nierutecki	polimorf
+niesiedmiowodność	polimorf
+nieskagerracki	polimorf
+nieskwierzyńskość	polimorf
+niesybiracki	polimorf
+nieszpulowość	polimorf
+nieursuskość	polimorf
+niewkurzającość	polimorf
+nieżywność	polimorf
+nota	polimorf
+obchodowość	polimorf
+oddaność	polimorf
+podchmielać	polimorf
+pokrakowatość	polimorf
+pomaluśku	polimorf
+powątpiewać	polimorf
+proboszczowski	polimorf
+proklamować	polimorf
+proszoność	polimorf
+przeciwpołudnik	polimorf
+przedsprzedaż	polimorf
+przydźwięczeć	polimorf
+reobaza	polimorf
+rozżerać	polimorf
+samouczący	polimorf
+Saudyjczyk	polimorf
+siedlczanka	polimorf
+smakowicie	polimorf
+sowietologia	polimorf
+stuła	polimorf
+symultanizm	polimorf
+szerokootworowy	polimorf
+szymanowski	polimorf
+świrk	polimorf
+terpenoid	polimorf
+tiazol	polimorf
+timokratyczny	polimorf
+tłoczliwy	polimorf
+tyroksyna	polimorf
+uprzykrzać	polimorf
+utrwalać	polimorf
+wsiąkły	polimorf
+wylękniony	polimorf
+wymoczkowaty	polimorf
+zakatalogować	polimorf
+zdrutowywać	polimorf

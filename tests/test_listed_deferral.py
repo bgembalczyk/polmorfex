@@ -10,6 +10,7 @@ from polmorfex.pipeline.plwordnet_relations import (
     PLWN_DC_TYPE_KEY,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
+from tests.source_modules import test_polimorf, test_sgjp
 from tests.test_plwordnet_cleanup import (
     entry,
     export,
@@ -49,6 +50,98 @@ def test_condition_tests() -> None:
     for test, cell, expected in cases:
         condition = Condition("reason", "column", test)  # type: ignore[arg-type]
         assert condition.holds(cell, repeated) is expected
+
+
+def test_sgjp_lexemes_leave_with_all_their_rows(tmp_path: Path) -> None:
+    """Derived rows of a listed lexeme are deferred, not lost."""
+    kept = [
+        "kot kot subst:sg:nom:m2 nazwa_pospolita",
+        "ale ale conj",
+    ]
+    past = "praet:sg:m1.m2.m3"
+    aside = [
+        ("Kot Kot:Sm1 subst:sg:nom:m1 nazwisko", "lemma_with_homonym"),
+        (
+            "Abel Abel subst:sg:nom:m1 imię daw.",
+            "lexeme_with_name_category",
+        ),
+        # No category in the source is ``-`` in the table.
+        ("kto kto subst:sg:nom:m1", "lexeme_with_name_category"),
+        (
+            "bity bić ppas:sg:nom:m1:imperf:aff _ daw.",
+            "lexeme_with_qualifier",
+        ),
+        (
+            "niebity bić ppas:sg:nom:m1:imperf:neg _ daw.",
+            "lexeme_with_qualifier",
+        ),
+        (f"bił bić {past}:imperf _ daw.", "lexeme_with_qualifier"),
+        (f"bił bić {past}:ter:imperf _ daw.", "lexeme_with_qualifier"),
+        (
+            "biłby bić cond:sg:m1.m2.m3:ter:imperf _ daw.",
+            "lexeme_with_qualifier",
+        ),
+    ]
+    out = test_sgjp.export_sgjp(
+        tmp_path, [*kept, *(line for line, _ in aside)]
+    )
+    deferred = out / "deferred/sgjp/records.tsv"
+    assert reasons_of(deferred, "form") == [
+        (line.split()[0], reason) for line, reason in aside
+    ]
+    assert rows_of(deferred)[0]["lemma"] == "Kot:Sm1"
+    assert test_sgjp.stored_rows(out, "lexemes") == [["kot"], ["ale"]]
+    shared = test_sgjp.table_summary(out)["shared_cells"]
+    assert shared["dropped_columns"] == {
+        "homonym": "",
+        "name_category": "",
+        "qualifier": "",
+    }
+    test_sgjp.assert_round_trip(out, kept)
+
+
+def test_sgjp_scattered_rows_are_paired_without_deferred_ones(
+    tmp_path: Path,
+) -> None:
+    """A lemma in two places loses only its listed lexeme."""
+    plain = [
+        "robiony robić ppas:sg:nom:m1:imperf:aff",
+        "nierobiony robić ppas:sg:nom:m1:imperf:neg",
+    ]
+    listed = [f"{line} _ daw." for line in plain]
+    other = "ale ale conj"
+    out = test_sgjp.export_sgjp(
+        tmp_path, [plain[0], other, listed[0], listed[1], plain[1]]
+    )
+    assert [row[0] for row in test_sgjp.stored_rows(out)] == [
+        "robiony",
+        "ale",
+    ]
+    assert len(rows_of(out / "deferred/sgjp/records.tsv")) == len(listed)
+    test_sgjp.assert_round_trip(out, [*plain, other])
+
+
+def test_polimorf_lexemes_with_category_or_qualifier(tmp_path: Path) -> None:
+    """Only ``lemma`` is left in the lexemes."""
+    kept = [test_polimorf.KOT, ("ale", "ale", "conj", "", "")]
+    rows = [
+        *kept,
+        test_polimorf.FIRM,
+        test_polimorf.PO,
+        test_polimorf.KTO,
+        test_polimorf.AFF,
+        test_polimorf.NEG,
+    ]
+    out, tables = test_polimorf.export(tmp_path, rows)
+    assert reasons_of(out / "deferred/polimorf/records.tsv", "form") == [
+        ("Żabka", "lexeme_with_name_category"),
+        ("po", "lexeme_with_qualifier"),
+        ("kto", "lexeme_with_name_category"),
+        ("czytany", "lexeme_with_qualifier"),
+        ("nieczytany", "lexeme_with_qualifier"),
+    ]
+    assert test_polimorf.stored(out, "lexemes") == ["kot", "ale"]
+    assert test_polimorf.restored(out, tables) == kept
 
 
 IDENTIFIED = {

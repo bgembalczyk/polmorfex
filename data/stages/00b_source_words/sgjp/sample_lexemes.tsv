@@ -1,101 +1,101 @@
-lemma	homonym	name_category	qualifier	sources
-Bartczyszyn	Sm1	nazwisko		sgjp
-Bartczyszyn	Sf	nazwisko		sgjp
-Broneczek		imię		sgjp
-Błocian	Sm1	nazwisko		sgjp
-Błocian	Sf	nazwisko		sgjp
-Drzewucka		nazwisko		sgjp
-Famielec	Sm1	nazwisko		sgjp
-Famielec	Sf	nazwisko		sgjp
-Harań	Sm1	nazwisko		sgjp
-Harań	Sf	nazwisko		sgjp
-Kopik	Sm1	nazwisko		sgjp
-Kopik	Sf	nazwisko		sgjp
-Krykowski		nazwisko		sgjp
-Kunas	Sm1	nazwisko		sgjp
-Kunas	Sf	nazwisko		sgjp
-Majtka	Sm1	nazwisko		sgjp
-Majtka	Sf	nazwisko		sgjp
-Paszuk	Sm1	nazwisko		sgjp
-Paszuk	Sf	nazwisko		sgjp
-Pławin		nazwa_geograficzna		sgjp
-Radówek		nazwa_geograficzna		sgjp
-Stanienda	Sm1	nazwisko		sgjp
-Stanienda	Sf	nazwisko		sgjp
-Stefa		imię		sgjp
-Styrczula	Sm1	nazwisko		sgjp
-Styrczula	Sf	nazwisko	char.	sgjp
-Styrczula	Sf	nazwisko		sgjp
-Styrczula	Sf	nazwisko	hom.	sgjp
-Sukta	Sm1	nazwisko		sgjp
-Sukta	Sf	nazwisko		sgjp
-Swadzim		nazwa_geograficzna		sgjp
-Szymanowski		nazwisko		sgjp
-Zarzetka		nazwa_geograficzna		sgjp
-aloploidalność				sgjp
-bartokowski				sgjp
-calowy				sgjp
-dwuboista				sgjp
-dwukoleśność			daw.	sgjp
-dyżurna				sgjp
-dębiczanka				sgjp
-kapslowy				sgjp
-klubowiec	Sm1			sgjp
-klubowiec	Sm3			sgjp
-kobylańskość				sgjp
-kostropaty				sgjp
-kreskowany				sgjp
-krętowłosość				sgjp
-matinka				sgjp
-menopauzalny				sgjp
-nasiarczanie				sgjp
-nasłupność				sgjp
-niebeztroskość				sgjp
-niedragońskość				sgjp
-niejarzmowość				sgjp
-niejukagirski				sgjp
-niemalutenieczko				sgjp
-niemorałowość				sgjp
-nienardowość				sgjp
-nieniebieściuchny				sgjp
-nieozdrowieńczość				sgjp
-niepoużytkowość				sgjp
-niesiedmiowodność				sgjp
-nieskwierzyńskość				sgjp
-niesybiracki				sgjp
-niewkurzającość				sgjp
-niełącki				sgjp
-niełęgowatość				sgjp
-nieżywność				sgjp
-nota				sgjp
-obchodowość				sgjp
-okółkowaty			rzad.	sgjp
-powątpiewać				sgjp
-proklamować				sgjp
-przeciwpołudnik				sgjp
-rozżerać				sgjp
-rzeszność			indyw.	sgjp
-samouczący				sgjp
-smakowicie				sgjp
-sowietologia				sgjp
-sowietologia			hom.	sgjp
-sowietologia			arch.,char.	sgjp
-symultanizm				sgjp
-symultanizm			niepopr.	sgjp
-szymanowski				sgjp
-terpenoid				sgjp
-tyroksyna				sgjp
-tłoczliwy				sgjp
-uprzykrzać				sgjp
-usprzętowić			rzad.	sgjp
-utrwalać				sgjp
-wszechbłękit			daw.	sgjp
-wylękniony				sgjp
-ćpać				sgjp
-łęknickość				sgjp
-Świrk	Sm1	nazwisko		sgjp
-Świrk	Sf	nazwisko		sgjp
-świrk	Sm2			sgjp
-świrk	Sm3			sgjp
-Żychlewicz	Sm1	nazwisko		sgjp
-Żychlewicz	Sf	nazwisko		sgjp
+lemma	sources
+Saudyjczyk	sgjp
+aloploidalność	sgjp
+androginia	sgjp
+bartokowski	sgjp
+brygadowy	sgjp
+busolowy	sgjp
+calowy	sgjp
+ceklarz	sgjp
+defekator	sgjp
+dwuboista	sgjp
+dyżurna	sgjp
+dębiczanka	sgjp
+filomatyczny	sgjp
+kapslowy	sgjp
+kobylańskość	sgjp
+kostropaty	sgjp
+kreskowany	sgjp
+krętowłosość	sgjp
+latynoamerykanizacja	sgjp
+matinka	sgjp
+mechanizatorski	sgjp
+menopauzalny	sgjp
+mruknąć	sgjp
+nadszarpać	sgjp
+nasiarczanie	sgjp
+nasłupność	sgjp
+nieaerodynamiczność	sgjp
+nieandrzejkowy	sgjp
+niebeztroskość	sgjp
+niebukieciarski	sgjp
+niecykliczny	sgjp
+nieczarnożylskość	sgjp
+niedobrzańskość	sgjp
+niedonkichotowski	sgjp
+niedragońskość	sgjp
+niegalluksowy	sgjp
+niegermanofobsko	sgjp
+niejarzmowość	sgjp
+niejukagirski	sgjp
+niekolportersko	sgjp
+niemalutenieczko	sgjp
+niemorałowość	sgjp
+nienardowość	sgjp
+nieniebieściuchny	sgjp
+nieobłączystość	sgjp
+nieorganoleptyczność	sgjp
+nieosietny	sgjp
+nieozdrowieńczość	sgjp
+niepoużytkowość	sgjp
+nierelacyjność	sgjp
+nierudonośność	sgjp
+niesiedmiowodność	sgjp
+nieskwierzyńskość	sgjp
+niespolnie	sgjp
+niesybiracki	sgjp
+nieszpulowość	sgjp
+nieursuskość	sgjp
+niewkurzającość	sgjp
+niewolnomyślicielskość	sgjp
+niełącki	sgjp
+niełęgowatość	sgjp
+nieżywność	sgjp
+nota	sgjp
+obchodowość	sgjp
+oddaność	sgjp
+opłotkowość	sgjp
+podchmielać	sgjp
+pokrakowatość	sgjp
+pomaluśku	sgjp
+powątpiewać	sgjp
+proboszczowski	sgjp
+proklamować	sgjp
+proszoność	sgjp
+przeciwpołudnik	sgjp
+przedsprzedaż	sgjp
+przydźwięczeć	sgjp
+rozżerać	sgjp
+samouczący	sgjp
+siedlczanka	sgjp
+smakowicie	sgjp
+sowietologia	sgjp
+stuła	sgjp
+symultanizm	sgjp
+sztutowski	sgjp
+szymanowski	sgjp
+terpenoid	sgjp
+tiazol	sgjp
+tyroksyna	sgjp
+tłoczliwy	sgjp
+uprzykrzać	sgjp
+utrwalać	sgjp
+wsiąkły	sgjp
+wylękniony	sgjp
+wymoczkowaty	sgjp
+zakatalogować	sgjp
+zdrutowywać	sgjp
+ćpać	sgjp
+ćwierćton	sgjp
+łopatologicznie	sgjp
+łęknickość	sgjp

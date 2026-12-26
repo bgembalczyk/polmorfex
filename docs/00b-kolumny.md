@@ -94,11 +94,27 @@ tabel.
 
 ## Słowniki fleksyjne
 
-### sgjp (`sgjp/records.tsv`, 5 708 373 wiersze, i 3 tabele pomocnicze)
+### sgjp (`sgjp/records.tsv`, 3 901 929 wierszy, i 3 tabele pomocnicze)
 
 Słownik gramatyczny języka polskiego: jedna forma wyrazu na wiersz. Tabela
 nie ma wierszy, które wynikają z innych (niżej). Odczyt odtwarza
-z niej wszystkie 7 458 563 wiersze 00a.
+z niej 5 228 113 z 7 458 563 wierszy 00a, a pozostałe 2 230 450 są
+w `deferred/sgjp/records.tsv`.
+
+Leksem odchodzi ze wszystkimi formami, także tymi, których tabela nie
+zapisuje (`:neg`, formy osobowe):
+
+| `defer_reason` | Warunek w `lexemes.tsv` | Leksemów | Wierszy 00a |
+| --- | --- | ---: | ---: |
+| `lemma_with_homonym` | niepusty `homonym` | 78 313 | 675 514 |
+| `lexeme_with_name_category` | niepusta `name_category` | 129 424 | 560 497 |
+| `lexeme_with_qualifier` | niepusty `qualifier` | 52 037 | 994 439 |
+
+Leksem może spełniać kilka warunków; wiersze liczy pierwszy z nich.
+`name_category` jest oceniana tak, jak stałaby w tabeli: pusta przy
+`subst` i `depr` to `nazwa_pospolita` i leksem zostaje, a `-` go odkłada.
+Lista użytkownika odkłada też wiersze z pustym `tag`; w danych ich nie ma,
+więc nie ma takiej reguły.
 
 `records.tsv`:
 
@@ -108,23 +124,20 @@ z niej wszystkie 7 458 563 wiersze 00a.
 | `lexeme_row` | liczba całkowita | Numer wiersza w `lexemes.tsv`. |
 | `tag` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
 
-`lexemes.tsv` (409 506 wierszy; klucz `shared_cells` w `SUMMARY.yaml`):
+`lexemes.tsv` (229 318 wierszy; klucz `shared_cells` w `SUMMARY.yaml`):
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `lemma` | tekst | Lemat bez dodatku po dwukropku, np. `Bedra`. |
-| `homonym` | tekst | Dodatek SGJP po dwukropku (kod homonimu i klasy fleksyjnej), np. `Sm1`, `Sm1_pt`. Pusty, gdy lemat nie ma homonimów. Odczyt skleja go z lematem (`Bedra:Sm1`). |
-| `name_category` | tekst | Kategoria nazwy, np. `nazwisko`, `imię`, `nazwa_geograficzna\|nazwisko`. Pusta i `-` mają znaczenie zależne od tagu (niżej). |
-| `qualifier` | tekst | Kwalifikator użycia, np. `daw.`, `przest.`, `rzad.`, `pot.`. Wartości łączy przecinek, a w 1 085 wierszach źródła `\|`. |
+| `lemma` | tekst | Lemat, np. `Saudyjczyk`. |
 
-Kluczem jest cała czwórka, bo formy jednego lematu mogą mieć różne
-kwalifikatory. Tabela nie ma kolumny z numerem: leksem to numer jej
-wiersza, liczony od 1 bez nagłówka.
+Kolumny `homonym`, `name_category` i `qualifier` są pominięte, bo po
+odłożeniu zawsze byłyby puste. Kluczem jest cała czwórka. Tabela nie ma
+kolumny z numerem: leksem to numer jej wiersza, liczony od 1 bez nagłówka.
 
-`tags_schemas.tsv` (509 tagów): `tag_id` i `tag`, zwykły tekst, np.
+`tags_schemas.tsv` (437 tagów): `tag_id` i `tag`, zwykły tekst, np.
 `subst:pl:dat:m1`. Nie ma w niej tagów, które mają tylko wiersze pominięte.
 
-`derived_rows_exceptions.tsv` (164 wiersze): `record_row` (numer wiersza
+`derived_rows_exceptions.tsv` (68 wierszy): `record_row` (numer wiersza
 podstawowego w `records.tsv`) i `tag` formy, której źródło nie ma, choć
 tworzy ją reguła.
 
@@ -132,14 +145,12 @@ Co odtwarza odczyt, według reguł z `SUMMARY.yaml`:
 
 - `dataset` (`constant_columns`) ma zawsze wartość `sgjp`.
 - `name_category` (`conditional_defaults`): przy tagach `subst` i `depr`
-  pusta komórka to `nazwa_pospolita`, a `-` to brak kategorii w źródle (170
-  wierszy zaimków, np. `kto`). Przy innych tagach pusta komórka to brak
-  kategorii. Eksport przerywa dosłowne `-` w źródle i kategoria przy innym
-  tagu.
-- Wiersze `:neg` (`derived_row_families`, `negation`, 853 404 wiersze):
+  to `nazwa_pospolita`, a przy innych brak kategorii. `homonym`
+  i `qualifier` są puste.
+- Wiersze `:neg` (`derived_row_families`, `negation`, 651 164 wiersze):
   każdy wiersz z tagiem `…:aff` ma też wiersz z `nie` przed formą i tagiem
   `…:neg`. Wiersz bez pary przerywa eksport.
-- Osobowe formy `praet` i `cond` (`personal_past`, 896 786 wierszy): forma
+- Osobowe formy `praet` i `cond` (`personal_past`, 675 020 wierszy): forma
   podstawowa z końcówką. Tag podstawowy to
   `praet:<liczba>:<rodzaj>:<aspekt>`, czasem z `:agl` lub `:nagl`.
 
@@ -155,16 +166,21 @@ Co odtwarza odczyt, według reguł z `SUMMARY.yaml`:
 
 Wiersze odtworzone mają pozostałe komórki wiersza podstawowego, stoją zaraz
 po nim i mają jego numer. Wyjątki od reguł form osobowych są dwojakie, a ich
-liczby są w `SUMMARY.yaml`: 164 formy, których źródło nie ma
-(`exceptions`, np. `dnieć` w 1. i 2. osobie), i 12 wierszy źródła z innym
-kwalifikatorem niż wiersz podstawowy (`rows_without_base`, np. `mdliłom`),
-które są zwykłymi wierszami `records.tsv`.
+liczby są w `SUMMARY.yaml`: 68 form, których źródło nie ma
+(`exceptions`, np. `dnieć` w 1. i 2. osobie), i wiersze źródła z innym
+kwalifikatorem niż wiersz podstawowy (`rows_without_base`, dziś 0),
+które byłyby zwykłymi wierszami `records.tsv`.
 
-### polimorf (`polimorf/records.tsv`, 6 472 014 wierszy, i 3 tabele pomocnicze)
+### polimorf (`polimorf/records.tsv`, 4 543 095 wierszy, i 3 tabele pomocnicze)
 
 PoliMorf (SGJP z Morfologikiem). Tabele są skrócone, a odczyt etapu 00b
 (`RawSource`, `read_raw_records`) oddaje kolumny z 00a: `form`, `lemma`,
-`tag`, `name_category`, `qualifier` i `dataset`, w 8 273 601 wierszach.
+`tag`, `name_category`, `qualifier` i `dataset`, w 5 921 555 wierszach.
+Pozostałe 2 352 046 wierszy (bez duplikatów) jest
+w `deferred/polimorf/records.tsv`: leksemy z niepustą `name_category`
+(`lexeme_with_name_category`, 113 790 leksemów i 1 265 148 wierszy) lub
+niepustym `qualifier` (`lexeme_with_qualifier`, 68 520 leksemów,
+1 086 898 wierszy), według tych samych zasad co w `sgjp`.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
@@ -172,20 +188,20 @@ PoliMorf (SGJP z Morfologikiem). Tabele są skrócone, a odczyt etapu 00b
 | `lexeme_row` | liczba całkowita | Numer wiersza w `lexemes.tsv`. |
 | `tag` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
 
-`lexemes.tsv` (428 831 wierszy; klucz `shared_cells`) ma każdą trójkę
-`lemma`, `name_category`, `qualifier` raz. Leksem to numer wiersza tej
-tabeli, liczony od 1 bez nagłówka.
+`lexemes.tsv` (266 161 wierszy; klucz `shared_cells`) ma każdy `lemma`
+raz. Leksem to numer wiersza tej tabeli, liczony od 1 bez nagłówka.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `lemma` | tekst | Lemat, bez dodatków po dwukropku (inaczej niż w `sgjp`). |
-| `name_category` | tekst | Kategoria nazwy, także złożona (`nazwa_pospolita\|nazwa_firmy`). Znaczenie pustej komórki i `-` zależy od tagu wiersza (jak w `sgjp`). |
-| `qualifier` | tekst | Kwalifikator użycia; `\"` to cudzysłów zapisany jak w JSON-ie. |
 
-`tags_schemas.tsv` (517 wierszy) ma kolumny `tag_id` i `tag`; tag jest
+Kolumny `name_category` i `qualifier` są pominięte, bo po odłożeniu zawsze
+byłyby puste.
+
+`tags_schemas.tsv` (505 wierszy) ma kolumny `tag_id` i `tag`; tag jest
 zwykłym tekstem, nie JSON-em.
 
-`derived_rows_exceptions.tsv` (132 wiersze): `record_row` i `tag` formy
+`derived_rows_exceptions.tsv` (68 wierszy): `record_row` i `tag` formy
 osobowej, której źródło nie ma, choć tworzy ją reguła (np. `brakłom`).
 
 Wiersz *n* tabeli nie jest rekordem *n* z 00a. Reguły są w `SUMMARY.yaml`
@@ -195,12 +211,10 @@ tej tabeli i stamtąd bierze je odczyt. Są te same co w `sgjp`:
 - `deduplicated_rows`: 232 084 pełne duplikaty pominięte przed składaniem
   wierszy; zostaje pierwsze wystąpienie. Wiersze różniące się
   kwalifikatorem lub kategorią nie są duplikatami.
-- `conditional_defaults`: przy tagach `subst` i `depr` pusta
-  `name_category` oznacza `nazwa_pospolita`, a `-` brak kategorii w
-  źródle (192 wiersze, głównie zaimki). Przy innych tagach pusta
-  komórka to brak kategorii.
-- `derived_row_families`: nie są zapisane 871 757 wierszy `:neg`
-  i 929 830 osobowych form `praet` i `cond`.
+- `conditional_defaults`: przy tagach `subst` i `depr` `name_category`
+  to `nazwa_pospolita`, a przy innych brak kategorii.
+- `derived_row_families`: nie jest zapisanych 676 386 wierszy `:neg`
+  i 702 074 osobowych form `praet` i `cond`.
 
 Przymiotniki i przysłówki na `nie-` z własnym lematem są zwykłymi
 wierszami.

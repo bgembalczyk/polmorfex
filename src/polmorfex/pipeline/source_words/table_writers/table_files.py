@@ -69,6 +69,10 @@ DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
         "references": {"target_homonym": "", "target_sense": ""},
     },
     "plwordnet": {"synsets": {"ili": ""}},
+    "sgjp": {
+        "lexemes": {"homonym": "", "name_category": "", "qualifier": ""},
+    },
+    "polimorf": {"lexemes": {"name_category": "", "qualifier": ""}},
 }
 
 

@@ -8,13 +8,13 @@ stats:
     nkjp1m: 418427
     obserwatorium_uw: 1054
     plwordnet: 316101
-    polimorf: 6472014
+    polimorf: 4543095
     polish_wfn: 262887
-    sgjp: 5708373
+    sgjp: 3901929
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 13862952
+  total_records: 10127589
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 151603
@@ -22,8 +22,10 @@ stats:
     nkjp1m: 797448
     obserwatorium_uw: 1836
     plwordnet: 111876
+    polimorf: 2352046
+    sgjp: 2230450
     unisegments_metamorphosis: 2
-  total_deferred: 1408721
+  total_deferred: 5991217
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -610,6 +612,34 @@ tables:
     - dataset
     - defer_reason
     - defer_columns
+  deferred/polimorf/sample_records.tsv:
+    path: deferred/polimorf/sample_records.tsv
+    storage: git
+    rows: 145
+    bytes: 14659
+    columns:
+    - form
+    - lemma
+    - tag
+    - name_category
+    - qualifier
+    - dataset
+    - defer_reason
+    - defer_columns
+  deferred/sgjp/sample_records.tsv:
+    path: deferred/sgjp/sample_records.tsv
+    storage: git
+    rows: 135
+    bytes: 12736
+    columns:
+    - form
+    - lemma
+    - tag
+    - name_category
+    - qualifier
+    - dataset
+    - defer_reason
+    - defer_columns
   deferred/unisegments_metamorphosis/sample_records.tsv:
     path: deferred/unisegments_metamorphosis/sample_records.tsv
     storage: git
@@ -1155,8 +1185,8 @@ tables:
   polimorf/sample_derived_rows_exceptions.tsv:
     path: polimorf/sample_derived_rows_exceptions.tsv
     storage: git
-    rows: 132
-    bytes: 4937
+    rows: 68
+    bytes: 2561
     columns:
     - record_row
     - tag
@@ -1165,17 +1195,15 @@ tables:
     path: polimorf/sample_lexemes.tsv
     storage: git
     rows: 100
-    bytes: 2656
+    bytes: 2261
     columns:
     - lemma
-    - name_category
-    - qualifier
     - sources
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
-    rows: 408
-    bytes: 13165
+    rows: 281
+    bytes: 9206
     columns:
     - form
     - lexeme_row
@@ -1184,8 +1212,8 @@ tables:
   polimorf/sample_tags_schemas.tsv:
     path: polimorf/sample_tags_schemas.tsv
     storage: git
-    rows: 517
-    bytes: 20217
+    rows: 505
+    bytes: 19707
     columns:
     - tag_id
     - tag
@@ -1203,8 +1231,8 @@ tables:
   sgjp/sample_derived_rows_exceptions.tsv:
     path: sgjp/sample_derived_rows_exceptions.tsv
     storage: git
-    rows: 164
-    bytes: 5701
+    rows: 68
+    bytes: 2285
     columns:
     - record_row
     - tag
@@ -1213,18 +1241,15 @@ tables:
     path: sgjp/sample_lexemes.tsv
     storage: git
     rows: 100
-    bytes: 2462
+    bytes: 1905
     columns:
     - lemma
-    - homonym
-    - name_category
-    - qualifier
     - sources
   sgjp/sample_records.tsv:
     path: sgjp/sample_records.tsv
     storage: git
-    rows: 368
-    bytes: 10387
+    rows: 251
+    bytes: 7233
     columns:
     - form
     - lexeme_row
@@ -1233,8 +1258,8 @@ tables:
   sgjp/sample_tags_schemas.tsv:
     path: sgjp/sample_tags_schemas.tsv
     storage: git
-    rows: 509
-    bytes: 17628
+    rows: 437
+    bytes: 14467
     columns:
     - tag_id
     - tag

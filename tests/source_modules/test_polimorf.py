@@ -20,6 +20,9 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
     from pathlib import Path
 
+# The tests of the writing mechanisms use rows which the lists take.
+pytestmark = pytest.mark.usefixtures("unlisted")
+
 COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier", "dataset")
 COMMON = "nazwa_pospolita"
 type Cells = tuple[str, ...]

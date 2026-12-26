@@ -1,0 +1,146 @@
+form	lemma	tag	name_category	qualifier	dataset	defer_reason	defer_columns
+Ampulskiej	Ampulska	subst:sg:dat.loc:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Ampulskiej	Ampulska	subst:sg:gen:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+angobowałobym	angobować	cond:sg:n:pri:imperf		rzad.	polimorf	lexeme_with_qualifier	qualifier
+baboszami	babosz	subst:pl:inst:m3	nazwa_pospolita	daw.	polimorf	lexeme_with_qualifier	qualifier
+Bachorzyny	Bachorzyn	subst:pl:nom.acc.voc:m3	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Bartczyszyn	Bartczyszyn	subst:sg:nom:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Bartczyszyn	Bartczyszyn	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+domarzną	domarznąć	fin:pl:ter:perf		rzad.	polimorf	lexeme_with_qualifier	qualifier
+druczkowano	druczkować	imps:imperf		techn.	polimorf	lexeme_with_qualifier	qualifier
+Drzewucka	Drzewucka	subst:sg:nom:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Drzewucka	Drzewucka	subst:sg:voc:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+dukostwami	dukostwo	subst:pl:inst:n:ncol	nazwa_pospolita	daw.	polimorf	lexeme_with_qualifier	qualifier
+dwukoleśność	dwukoleśność	subst:sg:acc:f	nazwa_pospolita	daw.	polimorf	lexeme_with_qualifier	qualifier
+dwukoleśność	dwukoleśność	subst:sg:nom:f	nazwa_pospolita	daw.	polimorf	lexeme_with_qualifier	qualifier
+Frańczakami	Frańczak	subst:pl:inst:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Gibcom	Gibiec	subst:pl:dat:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Gibowiczem	Gibowicz	subst:sg:inst:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+grzebącego	grześć	pact:sg:acc:m1.m2:imperf:aff		daw.	polimorf	lexeme_with_qualifier	qualifier
+grzebącego	grześć	pact:sg:gen:m1.m2.m3.n:imperf:aff		daw.	polimorf	lexeme_with_qualifier	qualifier
+Hatłasowi	Hatłas	subst:sg:dat:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Huygensów	Huygens	subst:pl:gen.acc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+instrumentalizacji	instrumentalizacja	subst:pl:gen:f	nazwa_pospolita	hom.	polimorf	lexeme_with_qualifier	qualifier
+Jaskierscy	Jaskierski	subst:pl:nom.voc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+jeżach	jeż	subst:pl:loc:m2	nazwa_pospolita	zool.	polimorf	lexeme_with_qualifier	qualifier
+Jeżach	Jeż	subst:pl:loc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Jeżach	Jeże	subst:pl:loc:n:pt	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Jeżach	Jeże	subst:pl:loc:n:pt	nazwa_geograficzna	rzad.	polimorf	lexeme_with_name_category	name_category
+Justowskiemu	Justowski	subst:sg:dat:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Karchach	Karch	subst:pl:loc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+niekiepkującemu	kiepkować	pact:sg:dat:m1.m2.m3.n:imperf:neg		daw.	polimorf	lexeme_with_qualifier	qualifier
+kipnąłem	kipnąć	praet:sg:m1.m2.m3:pri:perf		pot.	polimorf	lexeme_with_qualifier	qualifier
+Kłaczkiewiczowie	Kłaczkiewicz	subst:pl:nom.voc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Kokotowu	Kokotów	subst:sg:dat:m3	nazwa_geograficzna	arch._(tylko_po_\"ku\")	polimorf	lexeme_with_name_category	name_category
+kropidlakami	kropidlak	subst:pl:inst:m2	nazwa_pospolita	mikol.	polimorf	lexeme_with_qualifier	qualifier
+krwiożerno	krwiożerny	adja		przest.	polimorf	lexeme_with_qualifier	qualifier
+Liburskie	Liburska	subst:pl:nom.acc.voc:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Liburskie	Liburski	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	lexeme_with_name_category	name_category
+Lirscy	Lirski	subst:pl:nom.voc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Lizińskich	Lizińska	subst:pl:gen:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Lizińskich	Lizińska	subst:pl:loc:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Lizińskich	Liziński	subst:pl:gen.acc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Lizińskich	Liziński	subst:pl:loc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+lotnielibyście	lotnieć	cond:pl:m1:sec:imperf		rzad.	polimorf	lexeme_with_qualifier	qualifier
+Łobaczewskie	Łobaczewska	subst:pl:nom.acc.voc:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Łobaczewskie	Łobaczewski	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	lexeme_with_name_category	name_category
+majtka	majtek	subst:sg:gen.acc:m1	nazwa_pospolita	przest.|żegl.	polimorf	lexeme_with_qualifier	qualifier
+Majtka	Majtka	subst:sg:nom:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Majtka	Majtka	subst:sg:nom:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Maniakowskiego	Maniakowski	subst:sg:gen.acc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Mardasowi	Mardas	subst:sg:dat:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Mendów	Mende	subst:pl:gen.acc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+nienabzdyczeniem	nabzdyczyć	ger:sg:inst:n:perf:neg		pot.	polimorf	lexeme_with_qualifier	qualifier
+nadskakiwałyście	nadskakiwać	praet:pl:m2.m3.f.n:sec:imperf		daw.	polimorf	lexeme_with_qualifier	qualifier
+nagliło	naglić	praet:sg:n:imperf		rzad.	polimorf	lexeme_with_qualifier	qualifier
+nagliło	naglić	praet:sg:n:ter:imperf		rzad.	polimorf	lexeme_with_qualifier	qualifier
+naimającą	naimać	pact:sg:acc.inst:f:imperf:aff		daw.	polimorf	lexeme_with_qualifier	qualifier
+nasiekiwani	nasiekiwać	ppas:pl:nom.voc:m1:imperf:aff		gwar.	polimorf	lexeme_with_qualifier	qualifier
+Nicewiczem	Nicewicz	subst:sg:inst:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Nowaczkami	Nowaczek	subst:pl:inst:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Omsku	Omsk	subst:sg:loc:m3	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Omsku	Omsk	subst:sg:voc:m3	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Opydy	Opyd	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	lexeme_with_name_category	name_category
+Opydy	Opydo	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	lexeme_with_name_category	name_category
+Opydy	Opydo	subst:sg:gen:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+ostrokręgom	ostrokrąg	subst:pl:dat:m3	nazwa_pospolita	daw.	polimorf	lexeme_with_qualifier	qualifier
+pasznym	paszny	adj:pl:dat:m1.m2.m3.f.n:pos		daw.	polimorf	lexeme_with_qualifier	qualifier
+pasznym	paszny	adj:sg:inst:m1.m2.m3.n:pos		daw.	polimorf	lexeme_with_qualifier	qualifier
+pasznym	paszny	adj:sg:loc:m1.m2.m3.n:pos		daw.	polimorf	lexeme_with_qualifier	qualifier
+podhumorzeniu	podhumorzyć	ger:sg:dat.loc:n:perf:aff		rzad.	polimorf	lexeme_with_qualifier	qualifier
+niepodkryślonych	podkryślić	ppas:pl:acc:m1:perf:neg		daw.	polimorf	lexeme_with_qualifier	qualifier
+niepodkryślonych	podkryślić	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:neg		daw.	polimorf	lexeme_with_qualifier	qualifier
+poistnielibyśmy	poistnieć	cond:pl:m1:pri:perf		rzad.	polimorf	lexeme_with_qualifier	qualifier
+pomiarę	pomiara	subst:sg:acc:f	nazwa_pospolita	daw.	polimorf	lexeme_with_qualifier	qualifier
+Pompera	Pomper	subst:sg:gen.acc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+pożytkowałaś	pożytkować	praet:sg:f:sec:imperf		daw.	polimorf	lexeme_with_qualifier	qualifier
+półzwiązało	półzwiązać	praet:sg:n:perf		rzad.	polimorf	lexeme_with_qualifier	qualifier
+półzwiązało	półzwiązać	praet:sg:n:ter:perf		rzad.	polimorf	lexeme_with_qualifier	qualifier
+przesłoniona	przesłonić	ppas:sg:nom.voc:f:perf:aff		przest.	polimorf	lexeme_with_qualifier	qualifier
+przykładniejszym	przykładny	adj:pl:dat:m1.m2.m3.f.n:com		daw.	polimorf	lexeme_with_qualifier	qualifier
+przykładniejszym	przykładny	adj:sg:inst:m1.m2.m3.n:com		daw.	polimorf	lexeme_with_qualifier	qualifier
+przykładniejszym	przykładny	adj:sg:loc:m1.m2.m3.n:com		daw.	polimorf	lexeme_with_qualifier	qualifier
+przytulice	przytulica	subst:pl:nom.acc.voc:f	nazwa_pospolita	przest.	polimorf	lexeme_with_qualifier	qualifier
+Pustułem	Pustuł	subst:sg:inst:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+rabiałyśmy	rabiać	praet:pl:m2.m3.f.n:pri:imperf		daw.	polimorf	lexeme_with_qualifier	qualifier
+randzie	rand	subst:sg:loc:m2	nazwa_pospolita	monet.	polimorf	lexeme_with_qualifier	qualifier
+randzie	rand	subst:sg:voc:m2	nazwa_pospolita	monet.	polimorf	lexeme_with_qualifier	qualifier
+Randzie	Randzio	depr:pl:nom.acc.voc:m2	nazwisko		polimorf	lexeme_with_name_category	name_category
+rozmuzykowanej	rozmuzykować	ppas:sg:gen.dat.loc:f:perf:aff		przest.	polimorf	lexeme_with_qualifier	qualifier
+rzeszność	rzeszność	subst:sg:acc:f	nazwa_pospolita	indyw.	polimorf	lexeme_with_qualifier	qualifier
+rzeszność	rzeszność	subst:sg:nom:f	nazwa_pospolita	indyw.	polimorf	lexeme_with_qualifier	qualifier
+Rzężawami	Rzężawy	subst:pl:inst:n:pt	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Rzężawami	Rzężawy	subst:pl:inst:n:pt	nazwa_geograficzna	rzad.	polimorf	lexeme_with_name_category	name_category
+samokształceń	samokształcić	ger:pl:gen:n:imperf:aff		rzad.	polimorf	lexeme_with_qualifier	qualifier
+SARP-om	SARP	subst:pl:dat:m3	nazwa_organizacji		polimorf	lexeme_with_name_category	name_category
+nieskowyknięciom	skowyknąć	ger:pl:dat:n:perf:neg		daw.	polimorf	lexeme_with_qualifier	qualifier
+Smogurowie	Smogur	subst:pl:nom.voc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+spadochroniarzu	spadochroniarz	subst:sg:loc:m1	nazwa_pospolita	rzad.	polimorf	lexeme_with_qualifier	qualifier
+spadochroniarzu	spadochroniarz	subst:sg:voc:m1	nazwa_pospolita	rzad.	polimorf	lexeme_with_qualifier	qualifier
+Spiczynie	Spiczyn	subst:sg:loc:m3	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Spiczynie	Spiczyn	subst:sg:voc:m3	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+spółdziałające	spółdziałać	pact:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		przest.	polimorf	lexeme_with_qualifier	qualifier
+spółdziałające	spółdziałać	pact:sg:nom.acc.voc:n:imperf:aff		przest.	polimorf	lexeme_with_qualifier	qualifier
+Stechurze	Stechura	subst:sg:dat.loc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Stechurze	Stechura	subst:sg:dat.loc:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Stenderowie	Stendera	subst:pl:nom.voc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Strycharskiemu	Strycharski	subst:sg:dat:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+SUDANAIR-ach	SUDANAIR	subst:pl:loc:m3	nazwa_firmy		polimorf	lexeme_with_name_category	name_category
+sysuni	sysun	subst:pl:nom.voc:m1	nazwa_pospolita	daw.	polimorf	lexeme_with_qualifier	qualifier
+Świechocinami	Świechocin	subst:pl:inst:m3	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Timorką	Timorka	subst:sg:inst:f	nazwa_własna_osoby		polimorf	lexeme_with_name_category	name_category
+Trejdów	Trejda	subst:pl:gen.acc:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+urównuję	urównywać	fin:sg:pri:imperf		przest.	polimorf	lexeme_with_qualifier	qualifier
+Urwanami	Urwan	subst:pl:inst:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Waloniach	Walonia	subst:pl:loc:f	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Węglowymi	Węglowa	subst:pl:inst:f	człon_nazwy_geograficznej		polimorf	lexeme_with_name_category	name_category
+Wodnickiej	Wodnicka	subst:sg:dat.loc:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+Wodnickiej	Wodnicka	subst:sg:gen:f	nazwisko		polimorf	lexeme_with_name_category	name_category
+woltoamperomierzom	woltoamperomierz	subst:pl:dat:m3	nazwa_pospolita	elektr.	polimorf	lexeme_with_qualifier	qualifier
+woltoamperomierzom	woltoamperomierz	subst:pl:dat:m3	nazwa_pospolita	rzad.|elektr.	polimorf	lexeme_with_qualifier	qualifier
+woltoamperomierzów	woltoamperomierz	subst:pl:gen:m3	nazwa_pospolita	rzad.|elektr.	polimorf	lexeme_with_qualifier	qualifier
+Wrąbczynem	Wrąbczyn	subst:sg:inst:m3	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+wydyma	wydymać	fin:sg:ter:perf		wulg.	polimorf	lexeme_with_qualifier	qualifier
+wygawrowałoby	wygawrować	cond:sg:n:ter:perf		łow.	polimorf	lexeme_with_qualifier	qualifier
+wyjebywani	wyjebywać	ppas:pl:nom.voc:m1:imperf:aff		rzad.|wulg.|przen.	polimorf	lexeme_with_qualifier	qualifier
+wyplewianym	wyplewiać	ppas:pl:dat:m1.m2.m3.f.n:imperf:aff		reg.	polimorf	lexeme_with_qualifier	qualifier
+wyplewianym	wyplewiać	ppas:sg:inst.loc:m1.m2.m3.n:imperf:aff		reg.	polimorf	lexeme_with_qualifier	qualifier
+Wysoczan	Wysoczany	subst:pl:gen:n:pt	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+Wysoczan	Wysoczany	subst:pl:gen:n:pt	nazwa_geograficzna	rzad.	polimorf	lexeme_with_name_category	name_category
+wyślepiane	wyślepiać	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff		przest.	polimorf	lexeme_with_qualifier	qualifier
+wyślepiane	wyślepiać	ppas:sg:nom.acc.voc:n:imperf:aff		przest.	polimorf	lexeme_with_qualifier	qualifier
+wytatarujesz	wytatarować	fin:sg:sec:perf		daw.	polimorf	lexeme_with_qualifier	qualifier
+wywiłam	wywić	praet:sg:f:pri:perf		daw.	polimorf	lexeme_with_qualifier	qualifier
+Zabełczami	Zabełcze	subst:pl:inst:n:ncol	nazwa_geograficzna		polimorf	lexeme_with_name_category	name_category
+zadawniłaś	zadawnić	praet:sg:f:sec:perf		daw.	polimorf	lexeme_with_qualifier	qualifier
+zagrzęzanie	zagrzęzać	ger:sg:nom.acc:n:imperf:aff		rzad.	polimorf	lexeme_with_qualifier	qualifier
+zagrzęźnięta	zagrzęznąć	ppas:sg:nom.voc:f:perf:aff		przest.	polimorf	lexeme_with_qualifier	qualifier
+Zajdzińskiemu	Zajdziński	subst:sg:dat:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+zakładcą	zakładca	subst:sg:inst:m1	nazwa_pospolita	daw.	polimorf	lexeme_with_qualifier	qualifier
+zaoczeń	zaoczyć	ger:pl:gen:n:perf:aff		rzad.	polimorf	lexeme_with_qualifier	qualifier
+zmorfologizowali	zmorfologizować	praet:pl:m1:perf		jęz.	polimorf	lexeme_with_qualifier	qualifier
+zmorfologizowali	zmorfologizować	praet:pl:m1:ter:perf		jęz.	polimorf	lexeme_with_qualifier	qualifier
+znajdującego	znajdywać	pact:sg:acc:m1.m2:imperf:aff		rzad.	polimorf	lexeme_with_qualifier	qualifier
+znajdującego	znajdywać	pact:sg:gen:m1.m2.m3.n:imperf:aff		rzad.	polimorf	lexeme_with_qualifier	qualifier
+Żychlewicz	Żychlewicz	subst:sg:nom:m1	nazwisko		polimorf	lexeme_with_name_category	name_category
+Żychlewicz	Żychlewicz	subst:sg.pl:nom.gen.dat.acc.inst.loc.voc:f	nazwisko		polimorf	lexeme_with_name_category	name_category

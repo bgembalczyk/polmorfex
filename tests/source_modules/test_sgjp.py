@@ -17,6 +17,9 @@ from tests.test_helpers import load_yaml_mapping, write_manifest
 if TYPE_CHECKING:
     from pathlib import Path
 
+# The tests of the writing mechanisms use rows which the lists take.
+pytestmark = pytest.mark.usefixtures("unlisted")
+
 
 def test_sgjp_lemma_split_round_trip_and_errors(tmp_path: Path) -> None:
     """SGJP splits ``lemma:homonym`` and rejects malformed colons."""

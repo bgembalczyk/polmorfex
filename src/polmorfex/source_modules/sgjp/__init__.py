@@ -12,6 +12,10 @@ from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
 )
+from polmorfex.pipeline.listed_deferral import (
+    LISTED_CONDITIONS,
+    Condition,
+)
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.sense_id import (
@@ -98,4 +102,13 @@ EXTRA_SPLIT_IDS.register(
             json_encoded=False,
         ),
     },
+)
+
+LISTED_CONDITIONS.register(
+    "sgjp",
+    (
+        Condition("lemma_with_homonym", "homonym"),
+        Condition("lexeme_with_name_category", "name_category"),
+        Condition("lexeme_with_qualifier", "qualifier"),
+    ),
 )
