@@ -5,13 +5,6 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.pipeline.ccpl_cleanup import (
-    _CTAG_RE,
-    _REPEATED_RE,
-    CcplTokenContext,
-    ccpl_deferral_hit,
-    ccpl_sentence_contexts,
-)
 from polmorfex.pipeline.singleton_lists import (
     DEFER_COLUMNS_COLUMN,
     DEFER_REASON_COLUMN,
@@ -23,6 +16,13 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.source_modules.ccpl.cleanup.functions import (
+    _CTAG_RE,
+    _REPEATED_RE,
+    CcplTokenContext,
+    ccpl_deferral_hit,
+    ccpl_sentence_contexts,
+)
 from tests.test_helpers import load_yaml_mapping, write_raw_jsonl
 from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 

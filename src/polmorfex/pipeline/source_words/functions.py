@@ -2,9 +2,6 @@
 
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.ccpl_cleanup import (
-    ccpl_sentence_contexts,
-)
 from polmorfex.pipeline.derived_rows import RowFolder, derived_rows_for
 from polmorfex.pipeline.kaikki_deferral import (
     KAIKKI_LISTED_SOURCES,
@@ -17,34 +14,16 @@ from polmorfex.pipeline.pl_compaction import PL_SYNTHETIC_COLUMNS
 from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATE_ROWS,
 )
-from polmorfex.pipeline.source_words.source_row import SourceRow
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.source_words.reshape import Reshape
+    from polmorfex.pipeline.source_words.source_row import SourceRow
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
         RowChecks,
     )
-
-
-def iter_ccpl_rows(
-    raw: RawSource,
-    table: str,
-    files: list[str],
-    reshaped: Reshape,
-) -> Iterator[SourceRow]:
-    """Yield CCPL rows paired with sentence-level sequence context."""
-    first = raw.files[files[0]][table]
-    split = reshaped.splitter(first["path"])
-    columns = reshaped.columns(first)
-    for number, record in enumerate(raw.records_in(table, files), start=1):
-        key = f"{record.file}\t{record.number}"
-        sent_rows = list(reshaped.rows_for(record, number, split, columns))
-        contexts = ccpl_sentence_contexts(sent_rows)
-        for row, ctx in zip(sent_rows, contexts, strict=True):
-            yield SourceRow(key, row, ctx)
 
 
 def with_synthetic_columns(source: str, columns: list[str]) -> list[str]:
