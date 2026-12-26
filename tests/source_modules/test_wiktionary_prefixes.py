@@ -17,13 +17,28 @@ from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     clean_text_row,
 )
+from polmorfex.readers import Entry
 from tests.helpers import (
+    read,
     write_manifest,
     write_raw_jsonl,
 )
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+
+def test_affix_examples_are_words_and_affixes_are_not(tmp_path: Path) -> None:
+    """The listed affix only annotates its example words."""
+    entries = read(
+        "wiktionary_prefixes",
+        tmp_path,
+        "prefix\texamples\na\taspo\u0142eczny,atypowy\naktyno\t-\n",
+    )
+    assert entries == [
+        Entry("aspo\u0142eczny", affix="a:prefix"),
+        Entry("atypowy", affix="a:prefix"),
+    ]
 
 
 _SPEC = ItemDeferralSpec(

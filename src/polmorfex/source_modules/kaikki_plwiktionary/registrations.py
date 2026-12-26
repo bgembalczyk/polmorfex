@@ -1,5 +1,7 @@
 """Registrations of the ``kaikki_plwiktionary`` source."""
 
+from functools import partial
+
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
@@ -15,6 +17,7 @@ from polmorfex.pipeline.form_cleanup import (
 from polmorfex.pipeline.kaikki_deferral import KAIKKI_PL_SOURCE
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.pl_cleanup import PL_CLEANUP_SOURCES
 from polmorfex.pipeline.related_cleanup import RELATED_CLEANUP_SOURCES
 from polmorfex.pipeline.sense_id import SENSE_ID_CONSTANTS
@@ -39,6 +42,12 @@ from polmorfex.pipeline.singleton_lists.registry import (
     SHAPE_CONSTANT_COLUMNS,
 )
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.readers.lexical.constants import PL_LISTS
+from polmorfex.source_modules._families.kaikki.adapter import kaikki
+from polmorfex.source_modules._families.kaikki.extractor import (
+    kaikki as kaikki_,
+)
 from polmorfex.source_modules.kaikki_plwiktionary.constants import (
     KAIKKI_PL_ADMIN_CATEGORIES,
     KAIKKI_PL_CONSTANT_COLUMNS,
@@ -243,4 +252,14 @@ DROPPED_COLUMNS.register(
         "etymology_links": {"page": "", "lang": ""},
         "forms_sense_index_exceptions": {"forms.sense_index": ""},
     },
+)
+
+ADAPTERS.register(
+    "kaikki_plwiktionary",
+    partial(kaikki, form_source="declension", lists=PL_LISTS),
+)
+
+SOURCE_READERS.register(
+    "kaikki_plwiktionary",
+    kaikki_,
 )

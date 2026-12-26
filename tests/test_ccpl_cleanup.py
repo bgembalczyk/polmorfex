@@ -1,6 +1,5 @@
 """Tests for strict Stage 00b deferral rules on CCPL tokens."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -307,7 +306,7 @@ def test_ccpl_sentence_contexts() -> None:
     ]
 
 
-def test_ccpl_export_preserves_all_rows(
+def test_ccpl_export_preserves_all_rows_and_stage00c(
     tmp_path: Path,
 ) -> None:
     """Export routes rejected CCPL tokens to deferred with 0 loss."""
@@ -438,14 +437,17 @@ def test_ccpl_export_preserves_all_rows(
     assert all(r[DEFER_COLUMNS_COLUMN] for r in deferred)
     assert SPARSE_COLUMN_REASON not in reasons
 
-    records = list(
-        RawSource(out, "ccpl", summary["tables"]["ccpl"]).records("records")
-    )
-    assert [json.loads(r.cells["orth"]) for r in records] == [
-        "m",
-        "mi",
-        "byłem",
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    words_path = RawSource(
+        out, "ccpl", summary["tables"]["ccpl"]
+    ).extract_words(scratch)
+    w_hdr, *w_lines = words_path.read_text("utf-8").splitlines()
+    w_rows = [
+        dict(zip(w_hdr.split("\t"), ln.split("\t"), strict=True))
+        for ln in w_lines
     ]
+    assert [r["word"] for r in w_rows] == ["m", "mi", "byłem"]
 
 
 def test_cleanup_regex_groups_keep_results() -> None:

@@ -2,14 +2,6 @@
 
 ## Zadania refaktoryzacyjne (2026-12-21)
 
-2026-12-26: `master` kończy się na etapie 00b. Etap 00c jest na gałęzi
-`stage/00c_normalized_sources`; przed `stage/01_words` i wyższymi trzeba ją
-scalić. Do gałęzi należą REF-381 i REF-383 (ich kod, `readers/base/tags.py`,
-`readers/base/inflection_meta.py` i `readers/lexical/`, zniknął z `master`)
-oraz AUD-07 w części o 00c i jego konsumentach. W pozostałych otwartych
-zadaniach punkty o czytnikach, adapterach i ekstraktorach 00c nie dotyczą
-`master`.
-
 2026-12-24: na polecenie użytkownika usunięto klasy `TsvSampling`,
 `PipelineResult`, `ListColumnStats`, `SourceBinding`, `Reader` (razem
 z podklasami), `SourceInput`, `TagIconParser` i `BlockTextExtractor`.
@@ -1748,8 +1740,8 @@ się migracji reprezentacji tych typów w powyższych zadaniach.
 
 Cel: kod jednego źródła leży w `source_modules/<id>/`, a kod dwóch
 źródeł w `source_modules/_families/<rodzina>/`. Stan 2026-12-26: na
-`master` są etapy 00a–00b; czytniki, rejestracje i testy 13 źródeł są już
-w pakietach, a źródła wyłączone na gałęziach
+`master` są etapy 00a–00c; czytniki, ekstraktory, adaptery, rejestracje
+i testy 13 źródeł są już w pakietach, a źródła wyłączone na gałęziach
 `source/*`. W rdzeniu zostały moduły czyszczenia kilku źródeł,
 porównania identyfikatorów źródeł i sześć wpisów `SPECS_BY_ID`.
 
@@ -1761,7 +1753,7 @@ Wspólne reguły otwartych zadań:
 - Bez reeksportów; układ pakietu jak w REF-378 (`constants.py`,
   `functions.py`, moduł na klasę). Kroki na tyle małe, żeby każdy dało
   się wykonać i sprawdzić osobno.
-- Pliki wyjściowe 00a–00b i kolejność kluczy w `SUMMARY.yaml` bez zmian.
+- Pliki wyjściowe 00a–00c i kolejność kluczy w `SUMMARY.yaml` bez zmian.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q` i porównanie plików zapisywanych w testach.

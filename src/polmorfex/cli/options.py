@@ -20,6 +20,7 @@ from polmorfex.core.paths import (
 type StageName = Literal[
     "00a",
     "00b",
+    "00c",
     "00",
 ]
 type Workers = Annotated[
@@ -63,7 +64,7 @@ class RunArgs(DataDirArgs):
     """Options of the whole-pipeline ``run`` command."""
 
     from_stage: StageName = "00"
-    to_stage: StageName = "00b"
+    to_stage: StageName = "00c"
     stages_dir: Annotated[
         Path, Parameter(help="Root output directory for stage artifacts.")
     ] = DEFAULT_STAGES_DIR

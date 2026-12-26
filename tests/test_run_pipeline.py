@@ -3,7 +3,7 @@
 import subprocess
 import sys
 from dataclasses import replace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -28,6 +28,7 @@ from tests.helpers import (
 if TYPE_CHECKING:
     from pathlib import Path
 
+    from polmorfex.pipeline.parsed_sources import ParsedSources
     from polmorfex.pipeline.source_words.exported_source import (
         ExportedSource,
     )
@@ -50,8 +51,11 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
     assert tuple(stages) == (
         "00a",
         "00b",
+        "00c",
     )
     assert all(stage.summary_path.is_file() for stage in stages.values())
+
+    assert cast("ParsedSources", stages["00c"]).records > 0
 
 
 def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
@@ -82,10 +86,21 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
             stages_dir=stages,
             workers=1,
             source_ids=selected,
-            from_stage="00b",
+            from_stage="00c",
         )
     )
-    assert tuple(resumed) == ("00b",)
+    assert tuple(resumed) == ("00c",)
+    with pytest.raises(ValueError, match="Missing Stage 00b sources: sgjp"):
+        run_pipeline(
+            PipelineOptions(
+                sources_dir=sources,
+                downloads_dir=downloads,
+                stages_dir=stages,
+                workers=1,
+                source_ids=frozenset({"sgjp"}),
+                from_stage="00c",
+            )
+        )
 
 
 def test_interruption_preserves_old_stage_and_retry_cleans_work(

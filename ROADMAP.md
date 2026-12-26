@@ -8,7 +8,7 @@ Stan na 2026-12-26 (listy zasobów zewnętrznych: 2026-12-17). Przegląd kodu i 
 
 ### Źródła zebrane, a jeszcze niewykorzystane
 
-Etapy 00a i 00b na `master` czytają wszystkie 13 źródeł, które mają tu
+Etapy 00a–00c na `master` czytają wszystkie 13 źródeł, które mają tu
 manifest; wszystkie są w `lexical/`. Poza `master` albo poza potokiem są:
 
 - źródła wyłączone z linii głównej, w tym wszystkie z grupy `texts/`: każde

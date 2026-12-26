@@ -13,6 +13,14 @@ from polmorfex.pipeline.singleton_lists import (
     UNWRAPPED_OBJECTS_KEY,
 )
 
+BASE_COLUMNS = (
+    "word",
+    "source_file",
+    "source_table",
+    "source_row",
+    "source_field",
+)
+
 RESTORE_CELL_KEYS = (
     CONSTANT_COLUMNS_KEY,
     COMPACT_BOOL_COLUMNS_KEY,
@@ -26,4 +34,4 @@ RESTORE_CELL_KEYS = (
     UNIFORM_LISTS_KEY,
 )
 
-__all__ = ["RESTORE_CELL_KEYS"]
+__all__ = ["BASE_COLUMNS", "RESTORE_CELL_KEYS"]

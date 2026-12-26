@@ -5,8 +5,13 @@ from functools import partial
 from typing import TYPE_CHECKING
 
 from polmorfex.core.paths import (
+    PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
+)
+from polmorfex.pipeline.parsed_sources import (
+    ParsedSources,
+    ParsedSourcesOptions,
 )
 from polmorfex.pipeline.raw_sources import (
     RawSources,
@@ -33,6 +38,7 @@ class StagePaths:
 
     raw_sources_dir: Path
     source_words_dir: Path
+    parsed_sources_dir: Path
 
     @classmethod
     def of(cls, stages_dir: Path) -> StagePaths:
@@ -40,6 +46,7 @@ class StagePaths:
         return cls(
             raw_sources_dir=stages_dir / RAW_SOURCES_DIRNAME,
             source_words_dir=stages_dir / SOURCE_WORDS_DIRNAME,
+            parsed_sources_dir=stages_dir / PARSED_SOURCES_DIRNAME,
         )
 
     def raw_sources_task(self, opts: PipelineOptions) -> StageTask:
@@ -67,8 +74,22 @@ class StagePaths:
             ),
         )
 
+    def parsed_sources_task(self, opts: PipelineOptions) -> StageTask:
+        """Bind stage 00c: parse downloaded source files."""
+        return partial(
+            ParsedSources.parse,
+            ParsedSourcesOptions(
+                sources_dir=opts.sources_dir,
+                source_words_dir=self.source_words_dir,
+                output_dir=self.parsed_sources_dir,
+                workers=opts.workers,
+                source_ids=opts.source_ids,
+            ),
+        )
+
 
 BUILDERS: dict[str, StageBuilder] = {
     "00a": StagePaths.raw_sources_task,
     "00b": StagePaths.source_words_task,
+    "00c": StagePaths.parsed_sources_task,
 }

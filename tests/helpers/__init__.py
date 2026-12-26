@@ -27,6 +27,7 @@ from tests.helpers.cli import (
 )
 from tests.helpers.constants import (
     AGLT,
+    CASES,
     DC,
     DEFINED,
     ENTRY,
@@ -47,6 +48,14 @@ from tests.helpers.constants import (
     USAGE_ERROR,
     Token,
 )
+from tests.helpers.entries import (
+    ORIGIN,
+    decoded,
+    full_entry,
+    read,
+    read_entries,
+    staged,
+)
 from tests.helpers.fixtures import (
     create_fixture_sources,
     options,
@@ -61,6 +70,7 @@ from tests.helpers.manifests import (
 )
 from tests.helpers.nkjp import (
     export_nkjp,
+    extract,
     write_nkjp,
 )
 from tests.helpers.raw_exports import (
@@ -87,6 +97,7 @@ from tests.helpers.tables import (
 
 __all__ = [
     "AGLT",
+    "CASES",
     "DC",
     "DEFINED",
     "ENTRY",
@@ -95,6 +106,7 @@ __all__ = [
     "JSON_COLUMNS",
     "NKJP_COLUMNS",
     "NODES",
+    "ORIGIN",
     "PRAET",
     "REPO_ROOT",
     "SENTENCE",
@@ -113,17 +125,22 @@ __all__ = [
     "ccpl_recovery_forms",
     "ccpl_token_row",
     "create_fixture_sources",
+    "decoded",
     "error_record",
     "export",
     "export_files",
     "export_nkjp",
     "export_wordnet_xml",
+    "extract",
+    "full_entry",
     "json_values",
     "kaikki_cells",
     "load_yaml_mapping",
     "merge",
     "options",
     "parse_cli",
+    "read",
+    "read_entries",
     "read_jsonl",
     "sample_after",
     "sample_words",
@@ -132,6 +149,7 @@ __all__ = [
     "singleton_lists_write_manifest",
     "sources",
     "sources_write_manifest",
+    "staged",
     "staged_cells",
     "tok",
     "token",

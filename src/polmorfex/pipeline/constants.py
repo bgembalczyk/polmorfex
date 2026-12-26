@@ -11,6 +11,7 @@ from polmorfex.core.source_registry import (
 STAGES: tuple[str, ...] = (
     "00a",
     "00b",
+    "00c",
 )
 
 

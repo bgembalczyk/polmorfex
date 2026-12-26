@@ -9,6 +9,7 @@ from polmorfex.pipeline.listed_deferral import (
     LISTED_CONDITIONS,
     Condition,
 )
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import XML_GZ_EXPORTERS
 from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -22,6 +23,7 @@ from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.pipeline.source_words.hooks import SOURCE_EXPORTS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.plwordnet.cleanup.plwn_entry_merger import (
     PlWordNetEntryMerger,
 )
@@ -33,6 +35,8 @@ from polmorfex.source_modules.plwordnet.constants import (
     PLWN_SENSE_ATTRIBUTES,
 )
 from polmorfex.source_modules.plwordnet.export import PlWordNetExport
+from polmorfex.source_modules.plwordnet.extractor import wordnet
+from polmorfex.source_modules.plwordnet.normalizer import plwn
 
 # The non-standard license of plWordNet; only this source accepts it.
 PLWORDNET_LICENSE = "LicenseRef-plWordNet"
@@ -157,3 +161,13 @@ SOURCE_EXPORTS.register("plwordnet", PlWordNetExport)
 XML_GZ_EXPORTERS.register("plwordnet", Tables.export_wordnet)
 
 DROPPED_COLUMNS.register("plwordnet", {"synsets": {"ili": ""}})
+
+ADAPTERS.register(
+    "plwordnet",
+    plwn,
+)
+
+SOURCE_READERS.register(
+    "plwordnet",
+    wordnet,
+)

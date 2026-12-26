@@ -1,5 +1,7 @@
 """Registrations of the ``obserwatorium_uw`` source."""
 
+from functools import partial
+
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
@@ -9,6 +11,8 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.obserwatorium_uw_cleanup import HOMONYM, UW_SOURCE
 from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     OPTIONAL_COLUMNS,
@@ -25,7 +29,10 @@ from polmorfex.pipeline.singleton_lists.constants import (
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
+from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
+from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.source_modules.obserwatorium_uw.adapter import uw
 from polmorfex.source_modules.obserwatorium_uw.constants import (
     OBSERVATORIUM_LABELS,
     OBSERVATORIUM_SENSE_LABELS,
@@ -192,4 +199,18 @@ DROPPED_COLUMNS.register(
         "redirects": {"homonym": "", "target_homonym": ""},
         "references": {"target_homonym": "", "target_sense": ""},
     },
+)
+
+ADAPTERS.register(
+    "obserwatorium_uw",
+    partial(Row.adapt, adapter=uw),
+)
+
+SOURCE_READERS.register(
+    "obserwatorium_uw",
+    partial(
+        RawSource.native_words,
+        fields=("headword",),
+        tables=("records", "redirects"),
+    ),
 )

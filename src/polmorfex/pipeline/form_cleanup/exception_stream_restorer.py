@@ -1,4 +1,4 @@
-"""Shared exception-stream handling for the 00b restorers."""
+"""Shared exception-stream handling for stage 00c restorers."""
 
 from typing import TYPE_CHECKING
 
@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class ExceptionStreamRestorer:
-    """Share the exception stream handling of the 00b restorers."""
+    """Share the exception stream handling of Stage 00c restorers."""
 
     _active: bool
     _stream: Iterator[tuple[int, str]] | None

@@ -74,6 +74,10 @@ class Record:
     number: int
     cells: Row
 
+    def values_for(self, columns: Sequence[str]) -> tuple[str, ...]:
+        """Return the cells of this record for ``columns``."""
+        return tuple(self.cells.get(name, "") for name in columns)
+
     @classmethod
     def read(
         cls,

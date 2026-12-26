@@ -9,7 +9,7 @@ A table may instead mark only the first token of each sentence.
 
 The cells that belong to the sentence and not to a token are kept in
 one more row without ``token_index``, but only if the sentence has any
-or has no tokens at all. Reading puts the rows of a sentence back
+or has no tokens at all. Stage 00c puts the rows of a sentence back
 together in ``Record.read``.
 """
 

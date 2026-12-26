@@ -59,6 +59,7 @@ from polmorfex.source_modules.ccpl.table.functions import (
 from polmorfex.source_modules.ccpl.table.named_tuples import Found
 from polmorfex.source_modules.ccpl.table.tokens import (
     blank,
+    build_token,
     split_token,
     text_of,
 )
@@ -79,6 +80,7 @@ __all__ = [
     "TOKEN_ROWS",
     "Found",
     "blank",
+    "build_token",
     "check",
     "merge_verbs",
     "recover_tokens",

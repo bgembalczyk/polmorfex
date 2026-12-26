@@ -212,7 +212,7 @@ def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
     assert [r.cells["lemmas"] for r in records] == quoted
 
 
-def test_ccpl_tokens_are_read_back_from_the_rows_of_tokens(
+def test_ccpl_words_are_found_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
     """Valid CCPL tokens stay active; broken XML tokens defer."""
@@ -266,9 +266,16 @@ def test_ccpl_tokens_are_read_back_from_the_rows_of_tokens(
         (directory / "SUMMARY.yaml").read_text("utf-8")
     )
     tables = summary["tables"]["ccpl"]
-    back = list(RawSource(directory, "ccpl", tables).records("records"))
-    assert [json.loads(r.cells["orth"]) for r in back] == ["a", "kot", "i"]
-    assert "parse_error" not in back[-1].cells
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    table = RawSource(directory, "ccpl", tables).extract_words(scratch)
+    header, *lines = table.read_text(encoding="utf-8").splitlines()
+    found = [
+        dict(zip(header.split("\t"), line.split("\t"), strict=True))
+        for line in lines
+    ]
+    assert [r["word"] for r in found] == ["a", "kot", "i"]
+    assert "parse_error" not in found[-1]
     expected_deferred = 2
     assert result.deferred == expected_deferred
 

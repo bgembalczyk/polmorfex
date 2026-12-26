@@ -1,4 +1,4 @@
-"""Restores derived forms.sense_index lists of 00b tables."""
+"""Restores derived forms.sense_index lists in stage 00c."""
 
 import json
 from typing import TYPE_CHECKING, Any, cast
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 
 class FormsSenseIndexRestorer(ExceptionStreamRestorer):
-    """Restore derived ``forms.sense_index`` lists of 00b."""
+    """Restore derived ``forms.sense_index`` lists in Stage 00c."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
         """Load optional ``forms_sense_index_exceptions`` stream."""

@@ -69,7 +69,7 @@ REQUIRED_COLUMNS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
 
 # Columns expected to hold a constant JSON cell in active tables; rows
 # with any other value move to ``deferred/`` and the columns are
-# omitted from active TSVs (reconstructed when read, from metadata).
+# omitted from active TSVs (reconstructed in Stage 00c from metadata).
 CONSTANT_COLUMNS: SourceRegistry[dict[str, str]] = SourceRegistry(
     "CONSTANT_COLUMNS",
     {},
@@ -87,7 +87,7 @@ SELF_FORM_OF_CHECKS: SourceRegistry[tuple[str, str]] = SourceRegistry(
 )
 
 # Columns whose value is uniquely determined by another active column;
-# omitted from active TSV and reconstructed when read, from metadata.
+# omitted from active TSV and reconstructed in Stage 00c from metadata.
 MAPPED_COLUMNS: SourceRegistry[dict[str, str]] = SourceRegistry(
     "MAPPED_COLUMNS",
     {},
@@ -122,7 +122,7 @@ FILTERED_VALUE_PATTERNS: SourceRegistry[dict[str, tuple[str, ...]]] = (
 )
 
 # List columns whose uniform non-empty lists collapse to a single scalar
-# value and expand back when read, using a sibling list's length.
+# value and expand back in Stage 00c using a sibling list's length.
 UNIFORM_LISTS: SourceRegistry[tuple[str, ...]] = SourceRegistry(
     "UNIFORM_LISTS",
     {},

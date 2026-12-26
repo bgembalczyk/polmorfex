@@ -1,7 +1,8 @@
 """Source packages: everything specific to one source lives here.
 
-``source_modules/<id>/`` holds the table rules of the source with the
-manifest id ``<id>`` and registers them in the source registries.
+``source_modules/<id>/`` holds the reader, the 00b extractor, the 00c
+adapter and the table rules of the source with the manifest id ``<id>``
+and registers them in the registries of ``polmorfex.core.source_flags``.
 Removing a package removes the source; the rest of the code does not
 change (see ``agents/wiki`` page "Moduły źródeł").
 """

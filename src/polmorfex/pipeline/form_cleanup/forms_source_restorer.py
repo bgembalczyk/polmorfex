@@ -1,4 +1,4 @@
-"""Restores computable forms.source lists of 00b tables."""
+"""Restores computable forms.source lists in stage 00c."""
 
 import json
 from typing import TYPE_CHECKING, Any, cast
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 
 
 class FormsSourceRestorer(ExceptionStreamRestorer):
-    """Restore computable ``forms.source`` lists of 00b."""
+    """Restore computable ``forms.source`` lists in Stage 00c."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
         """Load optional ``forms_source_exceptions`` stream and rule."""

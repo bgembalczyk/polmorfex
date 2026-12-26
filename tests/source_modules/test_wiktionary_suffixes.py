@@ -1,5 +1,7 @@
 """Tests of the wiktionary_suffixes source package."""
 
+from typing import TYPE_CHECKING
+
 import pytest
 
 from polmorfex.pipeline.item_deferral import split_broken_items
@@ -7,9 +9,24 @@ from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     clean_text_row,
 )
+from polmorfex.readers import Entry
 from polmorfex.source_modules.wiktionary_suffixes.broken_items import (
     BROKEN_ITEMS,
 )
+from tests.helpers import read
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+def test_suffix_examples_name_their_suffix(tmp_path: Path) -> None:
+    """Rows without examples give nothing."""
+    entries = read(
+        "wiktionary_suffixes",
+        tmp_path,
+        "suffix\tkind\texamples\nka\tsuffix\tkotka\nach\tsuffix_form\t-\n",
+    )
+    assert entries == [Entry("kotka", affix="ka:suffix")]
 
 
 def test_correction_replaces_only_the_expected_cell() -> None:
