@@ -1,129 +1,24 @@
-"""Reusable Stage 00b plain-text and placeholder cleanup rules."""
+"""Functions of the text-cleanup package."""
 
 import json
-import re
-from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from polmorfex.core.io import json_text
-from polmorfex.core.source_registry import (
-    SourceRegistry,
+from polmorfex.pipeline.text_cleanup.constants import (
+    ELLIPSIS_RE,
+    INDENT_RE,
+    ZERO_WIDTH_RE,
+)
+from polmorfex.pipeline.text_cleanup.text_cleanup_stats import (
+    TextCleanupStats,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-EMPTY_PLACEHOLDERS_KEY = "empty_placeholders"
-TEXT_CLEANUP_KEY = "text_cleanup"
-
-# An ellipsis which starts a cell or one of its meanings.
-_ELLIPSIS_RE = re.compile(r"(?<!\S)…\s*")
-# The wiki indent before the number of a meaning.
-_INDENT_RE = re.compile(r":: (?=\()")
-ZERO_WIDTH_RE = re.compile(r"[\u200b\ufeff\xad]")
-WIKTIONARY_PLACEHOLDER_COLS: tuple[str, ...] = (
-    "variants",
-    "meaning_en",
-    "meaning_pl",
-    "source_languages",
-    "etymology_pl",
-    "examples",
-)
-
-
-@dataclass(frozen=True, slots=True)
-class CellCorrection:
-    """An explicit fix of one cell, and where the new value is from."""
-
-    key: str
-    column: str
-    old: str
-    new: str
-    source: str
-
-
-@dataclass(frozen=True, slots=True)
-class TextCleanupSpec:
-    """Declarative text normalization rules for one Stage 00b source."""
-
-    placeholder: str = ""
-    placeholder_columns: tuple[str, ...] = ()
-    ellipsis_columns: tuple[str, ...] = ()
-    correction_key: str = ""
-    corrections: tuple[CellCorrection, ...] = ()
-    strip_zero_width: bool = False
-    normalize_newlines: bool = False
-    strip_plain_columns: tuple[str, ...] = ()
-    strip_nested_json_columns: tuple[str, ...] = ()
-    indent_columns: tuple[str, ...] = ()
-
-
-TEXT_CLEANUP_SPECS: SourceRegistry[TextCleanupSpec] = SourceRegistry(
-    "TEXT_CLEANUP_SPECS",
-    {},
-)
-
-
-@dataclass(slots=True)
-class TextCleanupStats:
-    """Accumulated counters for Stage 00b text normalization."""
-
-    placeholders_cleared: int = 0
-    corrections_applied: int = 0
-    leading_ellipsis_stripped: int = 0
-    inner_ellipsis_stripped: int = 0
-    zero_width_cleaned_cells: int = 0
-    newlines_normalized_cells: int = 0
-    stripped_values: dict[str, int] = field(default_factory=dict)
-    indent_markers_stripped: int = 0
-
-    def merge(self, other: TextCleanupStats) -> None:
-        """Add counters from ``other`` into ``self``."""
-        self.placeholders_cleared += other.placeholders_cleared
-        self.corrections_applied += other.corrections_applied
-        self.leading_ellipsis_stripped += other.leading_ellipsis_stripped
-        self.inner_ellipsis_stripped += other.inner_ellipsis_stripped
-        self.zero_width_cleaned_cells += other.zero_width_cleaned_cells
-        self.newlines_normalized_cells += other.newlines_normalized_cells
-        for key, count in other.stripped_values.items():
-            self.stripped_values[key] = (
-                self.stripped_values.get(key, 0) + count
-            )
-        self.indent_markers_stripped += other.indent_markers_stripped
-
-    def apply_summary(
-        self,
-        summary: dict[str, Any],
-        spec: TextCleanupSpec,
-        part_cols: set[str],
-    ) -> None:
-        """Attach placeholder and text-cleanup metadata to summary."""
-        ph_cols = [c for c in spec.placeholder_columns if c in part_cols]
-        if spec.placeholder and ph_cols:
-            summary[EMPTY_PLACEHOLDERS_KEY] = {
-                "placeholder": spec.placeholder,
-                "columns": ph_cols,
-                "replaced_cells": self.placeholders_cleared,
-            }
-        entry: dict[str, Any] = {}
-        if self.corrections_applied:
-            entry["corrections_applied"] = self.corrections_applied
-        if self.leading_ellipsis_stripped:
-            entry["leading_ellipsis_stripped"] = self.leading_ellipsis_stripped
-        if self.inner_ellipsis_stripped:
-            entry["inner_ellipsis_stripped"] = self.inner_ellipsis_stripped
-        if self.zero_width_cleaned_cells:
-            entry["zero_width_cleaned_cells"] = self.zero_width_cleaned_cells
-        if self.newlines_normalized_cells:
-            entry["newlines_normalized_cells"] = self.newlines_normalized_cells
-        if self.stripped_values:
-            entry["stripped_values"] = dict(
-                sorted(self.stripped_values.items())
-            )
-        if self.indent_markers_stripped:
-            entry["indent_markers_stripped"] = self.indent_markers_stripped
-        if entry:
-            summary[TEXT_CLEANUP_KEY] = entry
+    from polmorfex.pipeline.text_cleanup.text_cleanup_spec import (
+        TextCleanupSpec,
+    )
 
 
 def clear_placeholders(
@@ -289,7 +184,7 @@ def _apply_ellipsis_cleanup(
         if col not in part_cols:
             continue
         val = updated.get(col, "")
-        cleaned, count = _ELLIPSIS_RE.subn("", val)
+        cleaned, count = ELLIPSIS_RE.subn("", val)
         if not count:
             continue
         updated[col] = cleaned
@@ -320,6 +215,6 @@ def clean_text_row(
         _apply_strip_cleanup(updated, spec, part_cols, stats)
     for col in spec.indent_columns:
         if col in part_cols and col in updated:
-            updated[col], count = _INDENT_RE.subn("", updated[col])
+            updated[col], count = INDENT_RE.subn("", updated[col])
             stats.indent_markers_stripped += count
     return updated, stats
