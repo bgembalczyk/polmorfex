@@ -644,6 +644,11 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   przez usunięcie wiodącego `_`. Zaktualizować wszystkie wywołania
   i zachować sygnatury oraz reguły rozbijania, walidacji i odtwarzania
   identyfikatorów.
+- [ ] Przenieść `_only_alternatives` z `singleton_lists/table_split.py`
+  do `singleton_lists/functions.py` jako publiczną funkcję
+  `only_alternatives`. Zaktualizować wywołanie w `TableSplit.matches`
+  i zachować regułę, że wiersz musi mieć wyłącznie warianty z tagiem
+  `alternative` i bez wartości w `forms.source`.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
