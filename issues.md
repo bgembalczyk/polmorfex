@@ -791,6 +791,17 @@ commit po spójnym etapie, bez `git push`).
   i niewspieranych identyfikatorów. Uruchomić `ruff`, `mypy --strict`,
   `lint-imports` i `pytest`.
 
+### REF-405 — przenieść `STATE` do `core/source_registry/constants.py`
+
+- [ ] Przenieść jeden współdzielony słownik `STATE` z
+  `src/polmorfex/core/source_registry/functions.py` do
+  `src/polmorfex/core/source_registry/constants.py` i dodać go do
+  `__all__` modułu docelowego. Zaktualizować import w `functions.py`
+  i zachować publiczny eksport `STATE` z `core.source_registry`.
+- Weryfikacja obejmuje leniwe ładowanie pakietów, odczyt rejestru
+  podczas importu i reset flagi `loading` po błędzie. Uruchomić
+  `ruff`, `mypy --strict`, `lint-imports` i `pytest`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
