@@ -1276,6 +1276,19 @@ SRC-07m, krok e na końcu.
   i `RelatedPhrase`. Dostosować odczyt grup i oba użycia `take`
   w `RelatedMerger`. Zachować strumieniowość, numerację od 1 i pusty
   wynik bez przesuwania strumienia, gdy numer wiersza nie pasuje.
+
+  W `src/polmorfex/pipeline/related_cleanup/functions.py` upublicznić
+  `_names_headword`, `_is_phrase`, `_defer_phrases`, `_sense_code`,
+  `_defer_listed` i `_encode_related` przez usunięcie wiodącego `_`.
+  Uprościć typy wyników `defer_phrases`, `defer_listed`,
+  `encode_related`, `drop_poorer_duplicates` i `iter_groups`. Uzgodnić
+  typ elementów zwracanych przez `iter_groups` z `GroupStream.take`
+  i zachować grupowanie również na granicy partii TSV.
+
+  Przenieść `extract_related_rows` do `RelatedSplit` jako metodę
+  klasową tworzącą wynik. Zaktualizować wywołania, eksporty i testy,
+  unikając cyklu importów między `functions.py` i `related_split.py`.
+  Zachować deduplikację, powody odłożenia i kolejność wyników.
 - [ ] SRC-08d: `git mv` `kaikki_deferral.py` do
   `source_modules/_families/kaikki/`.
 - [ ] SRC-08e: `git mv` `pl_cleanup`, `pl_compaction` i `related_cleanup`
