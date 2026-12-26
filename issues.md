@@ -1421,6 +1421,11 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `_EN`, `_PL`, `_EMPTY_MEANINGS`, `_CUT_MEANINGS`, `_OSC_START`,
   `_IN_START` i `_ETYMOLOGIES`. Zaktualizować ich użycia w module
   i zachować `CORRECTIONS`.
+- [ ] W `src/polmorfex/source_modules/wiktionary_suffixes/broken_items.py`
+  zmienić 5 stałych na publiczne (usunąć wiodący `_`):
+  `_TEMPLATE_RESIDUE`, `_LANGUAGE_NAME_ONLY`, `_TRUNCATED_ETYMOLOGY`,
+  `_CROSS_REFERENCE` i `_WRONG_EXAMPLE`. Zaktualizować ich użycia
+  w module i zachować `BROKEN_ITEMS`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza
