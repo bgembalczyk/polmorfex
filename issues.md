@@ -2375,9 +2375,12 @@ Polecenie użytkownika 2026-12-24.
 
 Polecenie użytkownika 2026-12-24.
 
-- [ ] Przenieść `_tok` z `tests/test_ccpl_cleanup.py` do
+- [x] Przenieść `_tok` z `tests/test_ccpl_cleanup.py` do
   `tests/helpers/ccpl.py` pod nazwą `ccpl_token_row`, dodać do `__all__`
   i zaktualizować wszystkie wywołania w teście. Ciała nie zmieniać.
+  (2026-12-26: wykonane; `import json` usunięte z testu, bo jedynym
+  użytknikiem był `_tok`; 42 wywołania podmienione, `ruff format`
+  podzielił 4 przekroczone linie; 727 testów przechodzi.)
 - Nie nazywać go `tok`: w pomocnikach jest już `tok` (dziś
   w `test_helpers.py`), który zwraca XML tokenu.
 - `import json` w teście zostaje tylko, jeśli coś innego go używa.

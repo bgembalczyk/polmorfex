@@ -96,6 +96,22 @@ def tok(form: str, base: str, ctag: str) -> str:
     )
 
 
+def ccpl_token_row(
+    orth: str | None,
+    base: str | list[str],
+    ctag: str | list[str],
+    *,
+    ns: bool = False,
+) -> dict[str, str]:
+    """Build one unwrapped CCPL row mapping."""
+    return {
+        "orth": json.dumps(orth, ensure_ascii=False),
+        "lex.base": json.dumps(base, ensure_ascii=False),
+        "lex.ctag": json.dumps(ctag, ensure_ascii=False),
+        "ns": "true" if ns else "false",
+    }
+
+
 def ccpl_recovery_forms(found: list[Found]) -> list[str]:
     """Return the forms of the recovered tokens."""
     return [item.token["orth"] for item in found]
