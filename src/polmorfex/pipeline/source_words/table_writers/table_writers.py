@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.constants import SAMPLE_MODULUS
 from polmorfex.core.sampling import in_canary_sample
-from polmorfex.pipeline.ccpl_cleanup import CCPL_SOURCE
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
 )
@@ -94,7 +93,7 @@ from polmorfex.pipeline.singleton_lists import (
     filter_unwrapped_labelled,
     filter_unwrapped_objects,
 )
-from polmorfex.pipeline.source_words.functions import iter_ccpl_rows
+from polmorfex.pipeline.source_words.hooks import ROW_ITERATORS
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
@@ -128,9 +127,6 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.pipeline.ccpl_cleanup import (
-        CcplTokenContext,
-    )
     from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.source_words.hooks import TableEncoder
     from polmorfex.pipeline.source_words.raw_source import RawSource
@@ -252,7 +248,7 @@ class TableWriters:
     active: dict[str, TableTsvWriter]
     form_exceptions: FormExceptions
     derived_exceptions: dict[str, TableTsvWriter]
-    ccpl_context: CcplTokenContext | None = None
+    row_context: object = None
     deferred_rows: DeferredRows = field(init=False)
     dictionaries: Dictionaries = field(init=False)
     derived_heads: DerivedHeads = field(init=False)
@@ -328,7 +324,7 @@ class TableWriters:
             else in_canary_sample(word, SAMPLE_MODULUS)
         )
         processed, reason, defer_cols = self.checks.prepare_row(
-            row, self.ccpl_context
+            row, self.row_context
         )
         ety_nodes: tuple[EtymologyNode, ...] = ()
         if not defer_cols:
@@ -454,9 +450,10 @@ class TableWriters:
     ) -> None:
         """Stream the rows of one table into these writers."""
         table, files, path = location
-        if raw.source == CCPL_SOURCE and reshaped is not None:
-            for item in iter_ccpl_rows(raw, table, files, reshaped):
-                self.ccpl_context = item.context
+        iterate = ROW_ITERATORS.get(raw.source)
+        if iterate is not None and reshaped is not None:
+            for item in iterate(raw, table, files, reshaped):
+                self.row_context = item.context
                 self.write(stack, table, path, item.row, item.key)
             return
         rows = raw.table_rows(table, files, reshaped)

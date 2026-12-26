@@ -7,11 +7,6 @@ from typing import TYPE_CHECKING
 from polmorfex.core.io import (
     json_text,
 )
-from polmorfex.pipeline.ccpl_cleanup import (
-    CCPL_SOURCE,
-    CcplTokenContext,
-    ccpl_deferral_hit,
-)
 from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_NODE_MODIFIER_REASON,
     UNPARSABLE_ETYMOLOGY_REASON,
@@ -64,6 +59,7 @@ from polmorfex.pipeline.singleton_lists import (
     spread_unwrapped_objects,
     unwrap_row,
 )
+from polmorfex.pipeline.source_words.hooks import DEFERRAL_CHECKS
 from polmorfex.pipeline.text_cleanup import (
     TextCleanupSpec,
     clear_placeholders,
@@ -110,7 +106,7 @@ class RowChecks:
     def deferral_trigger(
         self,
         processed: dict[str, str],
-        ccpl_context: CcplTokenContext | None = None,
+        row_context: object = None,
     ) -> tuple[str, tuple[str, ...]]:
         """Return ``(reason, columns)`` if ``processed`` must defer."""
         checks = (
@@ -135,8 +131,9 @@ class RowChecks:
         for reason, hits in checks:
             if hits:
                 return reason, hits
-        if self.files.source == CCPL_SOURCE:
-            return ccpl_deferral_hit(processed, ccpl_context)
+        check = DEFERRAL_CHECKS.get(self.files.source)
+        if check is not None:
+            return check(processed, row_context)
         return "", ()
 
     @staticmethod
@@ -260,7 +257,7 @@ class RowChecks:
     def prepare_row(
         self,
         row: dict[str, str],
-        ccpl_context: CcplTokenContext | None = None,
+        row_context: object = None,
     ) -> tuple[dict[str, str], str, tuple[str, ...]]:
         """Unwrap, spread objects, and check for deferral triggers."""
         processed, multi_cols = unwrap_row(
@@ -276,7 +273,7 @@ class RowChecks:
             processed = spread_unwrapped_labelled(
                 processed, self.unwrapped_labelled
             )
-        reason, defer_cols = self.deferral_trigger(processed, ccpl_context)
+        reason, defer_cols = self.deferral_trigger(processed, row_context)
         if not defer_cols and self.text_cleanup is not None:
             processed, _ = clear_placeholders(processed, self.text_cleanup)
         matched_split = (

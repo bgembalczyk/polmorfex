@@ -9,10 +9,14 @@ from typing import TYPE_CHECKING, Protocol
 from polmorfex.core.source_registry import SourceRegistry
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Iterator, Mapping
     from contextlib import ExitStack
     from pathlib import Path
     from typing import Any, ClassVar
+
+    from polmorfex.pipeline.source_words.raw_source import RawSource
+    from polmorfex.pipeline.source_words.reshape import Reshape
+    from polmorfex.pipeline.source_words.source_row import SourceRow
 
 
 class TableEncoder(Protocol):
@@ -62,6 +66,34 @@ class SourceExport(Protocol):
         """Write the tables shared by the whole source."""
 
 
+class RowIterator(Protocol):
+    """Iterate the rows of one source table with their contexts."""
+
+    def __call__(
+        self,
+        raw: RawSource,
+        table: str,
+        files: list[str],
+        reshaped: Reshape,
+    ) -> Iterator[SourceRow]:
+        """Yield the source rows of ``table``."""
+
+
+class DeferralCheck(Protocol):
+    """Return the source-specific deferral reason of one row."""
+
+    def __call__(
+        self, row: Mapping[str, str], context: object = None, /
+    ) -> tuple[str, tuple[str, ...]]:
+        """Return ``(reason, columns)`` for ``row``."""
+
+
 SOURCE_EXPORTS: SourceRegistry[type[SourceExport]] = SourceRegistry(
     "SOURCE_EXPORTS"
+)
+
+ROW_ITERATORS: SourceRegistry[RowIterator] = SourceRegistry("ROW_ITERATORS")
+
+DEFERRAL_CHECKS: SourceRegistry[DeferralCheck] = SourceRegistry(
+    "DEFERRAL_CHECKS"
 )

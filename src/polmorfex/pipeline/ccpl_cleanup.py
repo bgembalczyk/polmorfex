@@ -323,10 +323,14 @@ def _check_casing_and_errors(
 
 def ccpl_deferral_hit(
     row: Mapping[str, str],
-    context: CcplTokenContext | None = None,
+    context: object = None,
 ) -> tuple[str, tuple[str, ...]]:
     """Return ``(reason, columns)`` for a CCPL row, or ``("", ())``."""
-    ctx = context if context is not None else CcplTokenContext()
+    ctx = (
+        context
+        if isinstance(context, CcplTokenContext)
+        else CcplTokenContext()
+    )
     orth, base, ctag, broken = _check_broken(row)
     if broken is not None:
         return broken

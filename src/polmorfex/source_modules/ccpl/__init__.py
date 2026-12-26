@@ -3,6 +3,7 @@
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
+from polmorfex.pipeline.ccpl_cleanup import ccpl_deferral_hit
 from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import (
@@ -15,6 +16,11 @@ from polmorfex.pipeline.sample_words import RECORD_WORDS
 from polmorfex.pipeline.singleton_lists.constants import (
     SINGLETON_LISTS,
     SPARSE_COLUMNS,
+)
+from polmorfex.pipeline.source_words.functions import iter_ccpl_rows
+from polmorfex.pipeline.source_words.hooks import (
+    DEFERRAL_CHECKS,
+    ROW_ITERATORS,
 )
 from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.source_words.reshape import Reshape
@@ -76,3 +82,6 @@ ZIP_EXPORTERS.register("ccpl", Tables.export_xml_zip)
 XML_ARCHIVE_RULES.register("ccpl", XmlArchiveRules(root_row_when_empty=True))
 
 RECORD_WORDS.register("ccpl", ccpl_words)
+
+ROW_ITERATORS.register("ccpl", iter_ccpl_rows)
+DEFERRAL_CHECKS.register("ccpl", ccpl_deferral_hit)
