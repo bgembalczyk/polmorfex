@@ -1432,7 +1432,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/source_modules/test_wiktionary_suffixes.py`
   i `tests/source_modules/test_wiktionary_affixes_stage00b.py`.
 
-### REF-426 — przenieść stałe pomocnicze z testów do `tests/helpers/`
+### REF-426 — przenieść pomocniki i stałe z testów do `tests/helpers/`
 
 - [ ] Przenieść `_SPEC` z
   `tests/source_modules/test_wiktionary_prefixes.py` do
@@ -1440,10 +1440,22 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `WIKTIONARY_PREFIX_ITEM_SPEC`), dodać ją do `__all__`
   w `tests/helpers/__init__.py` i zaktualizować import oraz użycia
   w `tests/source_modules/test_wiktionary_prefixes.py`.
+- [ ] Przenieść z `tests/source_modules/test_sgjp.py` do `tests/helpers/`
+  (np. nowy moduł `tests/helpers/sgjp.py` analogicznie do `nkjp.py`
+  i `ccpl.py`, z eksportem w `tests/helpers/__init__.py`): `COLUMNS`
+  (np. jako `SGJP_COLUMNS`), `cells_of`, `export_sgjp`, `table_summary`,
+  `stored_rows`, `restored_rows`, `assert_round_trip` oraz definicję
+  markera `pytestmark` (`pytest.mark.usefixtures("unlisted")`, z
+  zachowaniem przypisania `pytestmark` na poziomie modułu
+  `test_sgjp.py`, żeby pytest nadal aplikował fiksturę `unlisted`).
+  Zaktualizować importy w `tests/source_modules/test_sgjp.py` oraz
+  `tests/test_listed_deferral.py` (usunąć import `test_sgjp`).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza
-  `tests/source_modules/test_wiktionary_prefixes.py`.
+  `tests/source_modules/test_wiktionary_prefixes.py`,
+  `tests/source_modules/test_sgjp.py`
+  i `tests/test_listed_deferral.py`.
 
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
