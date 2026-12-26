@@ -1269,6 +1269,13 @@ SRC-07m, krok e na końcu.
   nazwanego typu z polami na słowo, indeks znaczenia i tagi.
   Dostosować `merge_into` i zachować kolejność fraz oraz haseł,
   obsługę znacznika równego znaczenia i format kolumn `related.*`.
+  Uprościć także wynik `GroupStream.take` z
+  `src/polmorfex/pipeline/related_cleanup/group_stream.py`. Zastąpić
+  `list[tuple[str, ...]]` kolekcją nazwanych wierszy dostosowanych do
+  danych tabel haseł i fraz. Sprawdzić możliwość użycia `RelatedRow`
+  i `RelatedPhrase`. Dostosować odczyt grup i oba użycia `take`
+  w `RelatedMerger`. Zachować strumieniowość, numerację od 1 i pusty
+  wynik bez przesuwania strumienia, gdy numer wiersza nie pasuje.
 - [ ] SRC-08d: `git mv` `kaikki_deferral.py` do
   `source_modules/_families/kaikki/`.
 - [ ] SRC-08e: `git mv` `pl_cleanup`, `pl_compaction` i `related_cleanup`
