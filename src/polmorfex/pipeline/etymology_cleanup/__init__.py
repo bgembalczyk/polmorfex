@@ -28,9 +28,11 @@ from polmorfex.pipeline.etymology_cleanup.etymology_link_merger import (
 from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
     EtymologyLinkRow,
 )
+from polmorfex.pipeline.etymology_cleanup.etymology_node_merger import (
+    EtymologyNodeMerger,
+)
 from polmorfex.pipeline.etymology_cleanup.functions import (
     EtymologyNode,
-    EtymologyNodeMerger,
     EtymologyParseError,
     clean_etymology_arg,
     clean_etymology_row,
