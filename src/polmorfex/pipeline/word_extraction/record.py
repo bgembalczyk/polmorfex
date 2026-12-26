@@ -40,7 +40,7 @@ from polmorfex.pipeline.sense_id import (
 )
 from polmorfex.pipeline.shared_cells import SharedCellsReader
 from polmorfex.pipeline.singleton_lists import MAPPED_COLUMNS_KEY
-from polmorfex.pipeline.token_rows import SentenceNumbers, TokenRows
+from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.raw_records import (
     merge_side_tables,
     native_columns,
@@ -157,11 +157,8 @@ class Record:
         )
         rows = TokenRows.from_summary(summary)
         numbered = rows is not None and rows.numbered
-        sentences = SentenceNumbers() if rows and rows.starts else None
         for position, values in enumerate(shared.rows(), start=1):
             raw_cells = stored_cells(header, values, summary, dictionaries)
-            if sentences:
-                sentences.restore_into(raw_cells)
             restore_ids(raw_cells, position, kaikki_forms, id_restorer)
             merge_side_tables(position, raw_cells, companions, uw)
             plwn_entries.number_into(position, raw_cells)

@@ -4,7 +4,12 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.constants import TSV_SUFFIX
-from polmorfex.pipeline.kaikki_deferral import DROPPED_COLUMNS
+from polmorfex.pipeline.kaikki_deferral import (
+    KAIKKI_LISTED_SOURCES,
+    KAIKKI_PL_SOURCE,
+)
+from polmorfex.pipeline.kaikki_en_cleanup import KAIKKI_EN_SOURCE
+from polmorfex.pipeline.nkjp_cleanup import NKJP_SOURCE
 from polmorfex.pipeline.singleton_lists import DEFERRED_DIRNAME
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 
@@ -16,6 +21,44 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
+
+
+# The conditions leave one value in these columns, so the tables do not
+# hold them: table file, column, stored cell.
+DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
+    KAIKKI_EN_SOURCE: {
+        "records": {
+            "forms.form": "",
+            "forms.tags": "",
+            "senses.form_of.word": "",
+        },
+        "inflected_forms_alternatives": {"tags": '["alternative"]'},
+        "declinable_forms_alternatives": {"tags": '["alternative"]'},
+        "etymology_templates": {"args.1": '"pl"', "args.3": "null"},
+        "etymology_nodes": {
+            "node_id": "1",
+            "parent_node_id": "",
+            "template_name": '"ety"',
+        },
+        "etymology_links": {"target_page": "", "sense": ""},
+    },
+    KAIKKI_PL_SOURCE: {
+        "records": {
+            "senses.sense_index": "",
+            "senses.topics": "",
+            "senses.tags": "",
+            "forms.recipe": "",
+            "gloss_label": "",
+        },
+        "related": {"relation": "", "sense_index": ""},
+        "related_phrases": {"sense_index": ""},
+        "etymology_links": {"page": "", "lang": ""},
+        "forms_sense_index_exceptions": {"forms.sense_index": ""},
+    },
+    NKJP_SOURCE: {
+        "records": {"sentence_start": "", "lemmas": "", "nps": ""},
+    },
+}
 
 
 @dataclass(slots=True)
@@ -39,9 +82,8 @@ class TableFiles:
 
     def dropped(self, target: Path) -> dict[str, str]:
         """Return the columns left out of the table at ``target``."""
-        if (
-            self.layout.listed is None
-            or DEFERRED_DIRNAME in target.relative_to(self.root).parts
+        if DEFERRED_DIRNAME in target.relative_to(self.root).parts or (
+            self.layout.listed is None and self.source in KAIKKI_LISTED_SOURCES
         ):
             return {}
         return DROPPED_COLUMNS.get(self.source, {}).get(target.stem, {})

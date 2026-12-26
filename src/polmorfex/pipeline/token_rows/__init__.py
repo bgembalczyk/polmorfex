@@ -14,11 +14,9 @@ together in ``Record.read``.
 """
 
 from polmorfex.pipeline.token_rows.token_rows import (
-    SentenceNumbers,
     TokenRows,
 )
 
 __all__ = [
-    "SentenceNumbers",
     "TokenRows",
 ]

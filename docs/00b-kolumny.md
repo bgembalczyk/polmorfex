@@ -29,14 +29,10 @@ na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   od 1 bez nagłówka. W publicznych próbkach taki numer wskazuje wiersz
   pełnej tabeli, a nie próbki.
 - **Wiersze tokenów (`ccpl`, `nkjp1m`).** Wiersz to token, a nie rekord 00a.
-  W obu tabelach wiersze zdania stoją obok siebie w kolejności tokenów.
-  `nkjp1m` ma na początku kolumnę `sentence_start`: `1` w pierwszym tokenie
-  zdania, dalej pusta. Odczyt liczy z niej `sentence` (numer rekordu, czyli
-  zdania, w tabeli 00a, od 1 po wszystkich plikach źródła) i `token_index`
-  (numer tokenu w zdaniu od 1). `ccpl` granic zdań nie ma. Odczyt podaje te
-  wiersze wprost, bez składania ich w zdanie (`SUMMARY.yaml` ma klucz
-  `token_rows` z polem `numbered`, a w `nkjp1m` też `starts`); numerem
-  rekordu jest `sentence`, a bez niego kolejny numer wiersza.
+  Tokeny stoją w kolejności źródła. Żadna z dwóch tabel aktywnych nie ma
+  granic zdań ani numerów zdań: odczyt podaje wiersze wprost, bez składania
+  ich w zdanie (`SUMMARY.yaml` ma klucz `token_rows` z `numbered: false`),
+  a numerem rekordu jest numer wiersza.
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
 - **`dataset`** (identyfikator źródła) jest kolumną tylko w `ccpl`,
@@ -361,24 +357,27 @@ Szesnaście wartości z jawnej listy
 
 ## Korpusy
 
-### nkjp1m (`nkjp1m/records.tsv`, 1 215 875 wierszy, i `tags_schemas.tsv`)
+### nkjp1m (`nkjp1m/records.tsv`, 418 427 wierszy, i `tags_schemas.tsv`)
 
-Jeden wiersz to jeden token (wszystkich zdań jest 85 662). Zdanie
-zaczyna wiersz z `sentence_start` i trwa do następnego takiego wiersza.
+Jeden wiersz to jeden token. Z 1 215 875 tokenów (85 662 zdania) 418 427
+jest w tabeli aktywnej, a 797 448 w `deferred/nkjp1m/records.tsv`.
 Identyfikatory z oryginalnego korpusu (`nkjp_ids`, `nkjp_par`,
 `nkjp_sent`, `nkjp_text`) i podział zbioru `split` (`train`,
-`validation`, `test`; dodany przez 00a) nie są zachowane, więc zdania nie
-da się już przypisać do tekstu ani podziału.
+`validation`, `test`; dodany przez 00a) nie są zachowane.
+
+**Tabela aktywna nie ma granic zdań**: każdy pierwszy token zdania jest
+odłożony. Nie należy ich zgadywać.
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
-| `sentence_start` | `1` lub pusta | `1` w pierwszym tokenie zdania. |
-| `lemmas` | tekst | Lemat tokenu. Pusty, gdy równy tokenowi (638 658 wierszy). `_` w miejscu odłożonego lematu, gdy token nie jest `_`. |
-| `nps` | `1` lub pusta | `1`, gdy przed tokenem nie ma spacji (aglutynanty `-em`, `-eś`, partykuła `by`); 209 979 tokenów. |
 | `tags` | liczba całkowita | `tag_id` z `tags_schemas.tsv`. |
 | `tokens` | tekst | Forma tokenu, bez miękkiego łącznika (był w jednym: `prószył`). |
 
-`tags_schemas.tsv` (1 019 wierszy) ma `tag_id` i `tags`: pełny tag
+Kolumny o jednej wartości po odłożeniu tokenów nie są zapisywane
+(`dropped_columns`): `sentence_start`, `lemmas` i `nps`, wszystkie puste.
+Odczyt wstawia je z powrotem, a pusty lemat oznacza lemat równy tokenowi.
+
+`tags_schemas.tsv` (233 wiersze) ma `tag_id` i `tags`: pełny tag
 morfosyntaktyczny, np. `subst:sg:nom:m1`, jako zwykły tekst.
 
 Odczyt odtwarza dwie kolumny 00a: `poses` (klasa fleksyjna, np. `subst`) to
@@ -387,10 +386,31 @@ część tagu przed pierwszym `:` (`derived_prefix_columns`), a `cposes`
 40 klas (`mapped_columns`). Lemat równy tokenowi przywraca klucz
 `restated_lemmas`.
 
-22 złe lematy trafiają do `deferred/nkjp1m/records_items.tsv` (układ jak w
-`wiktionary_prefixes`, `item` pusty): `wrong_agglutinate_lemma` 4 (tag
-`aglt`, lemat inny niż `być`) i `affix_notation_lemma` 18 (lemat
-w zapisie `+ż`). Odczyt oddaje w ich miejsce pusty lemat.
+Odłożone tokeny (`deferred/nkjp1m/records.tsv`) mają oryginalne komórki
+tokenu (JSON), także `sentence_start` (`1` w pierwszym tokenie zdania),
+i `token_row`: numer tokenu w całym źródle, od 1. Wiersze aktywne wypełniają
+kolejno luki w `token_row`, więc z obu tabel składa się całe źródło
+z kolejnością i zdaniami.
+
+| `defer_reason` | Liczba | Warunek |
+| --- | ---: | --- |
+| `lemma_other_than_token` | 516 309 | lemat inny niż token |
+| `no_space_before` | 195 455 | przed tokenem nie ma spacji (`nps`) |
+| `sentence_start_token` | 85 662 | pierwszy token zdania |
+| `affix_notation_lemma` | 18 | lemat w zapisie `+ż` |
+| `wrong_agglutinate_lemma` | 4 | tag `aglt`, lemat inny niż `być` |
+
+Token ma jeden powód: najpierw dwa zepsute lematy, potem kolejno
+`sentence_start_token`, `lemma_other_than_token`, `no_space_before`. Trzy
+ostatnie warunki to decyzja użytkownika z 2026-12-26: odkładają także
+poprawne dane.
+
+Pomiar z 2026-12-26:
+
+| Tabela | Wiersze | Kolumny | Bajty |
+| --- | --- | --- | --- |
+| `records.tsv` | 1 215 875 → 418 427 | 5 → 2 | 19 010 980 → 3 266 438 |
+| `tags_schemas.tsv` | 1 019 → 233 | 2 | 26 221 → 4 842 |
 
 ### ccpl (`ccpl/records.tsv`, 542 336 wierszy)
 

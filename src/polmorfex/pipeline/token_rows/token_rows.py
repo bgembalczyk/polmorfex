@@ -30,9 +30,10 @@ class TokenRows:
     column: the order of the rows is all that is left of them, and a
     sentence that has no tokens and no cells of its own has no row.
 
-    ``starts`` rows are numbered too, but only the first token of each
-    sentence is marked, in ``sentence_start``. Every sentence must then
-    have a token and no cells of its own.
+    ``starts`` rows mark the first token of each sentence in
+    ``sentence_start``. Every sentence must then have a token and no
+    cells of its own. The mark is for the writer only: the rows are
+    read back as they stand.
     """
 
     columns: tuple[str, ...]
@@ -58,8 +59,6 @@ class TokenRows:
             "positions": list(self.positions),
             "numbered": self.numbered,
         }
-        if self.starts:
-            described["starts"] = True
         return {TOKEN_ROWS_SUMMARY_KEY: described}
 
     @classmethod
@@ -72,7 +71,6 @@ class TokenRows:
             tuple(described["columns"]),
             tuple(described["positions"]),
             numbered=described.get("numbered", True),
-            starts=described.get("starts", False),
         )
 
     def explode(self, cells: Mapping[str, str], number: int) -> list[Row]:
@@ -187,23 +185,3 @@ class TokenRows:
             )
             raise ValueError(msg)
         return set(found)
-
-
-@dataclass(slots=True)
-class SentenceNumbers:
-    """Number the rows of a ``starts`` table, in their order."""
-
-    sentence: int = 0
-    token: int = 0
-
-    def restore_into(self, cells: dict[str, str]) -> None:
-        """Replace the sentence mark of ``cells`` with the numbers."""
-        mark = cells.pop(SENTENCE_START_COLUMN)
-        if mark == "1":
-            self.sentence, self.token = self.sentence + 1, 0
-        elif mark or not self.sentence:
-            msg = f"Bad {SENTENCE_START_COLUMN!r} cell {mark!r}"
-            raise ValueError(msg)
-        self.token += 1
-        cells[TOKEN_RECORD_COLUMN] = str(self.sentence)
-        cells[TOKEN_INDEX_COLUMN] = str(self.token)

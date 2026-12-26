@@ -78,6 +78,7 @@ TOKEN_ROWS.register(
     TokenRows(
         ("cposes", "lemmas", "nps", "poses", "tags", "tokens"),
         shared=("dataset",),
+        numbered=False,
         starts=True,
     ),
 )

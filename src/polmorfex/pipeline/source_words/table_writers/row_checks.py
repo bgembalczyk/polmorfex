@@ -36,6 +36,7 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
     paradigm_mismatch,
 )
+from polmorfex.pipeline.nkjp_cleanup import NKJP_SOURCE, token_deferral
 from polmorfex.pipeline.obserwatorium_uw_cleanup import (
     UW_REDIRECTS_PART,
     uw_deferral,
@@ -175,6 +176,8 @@ class RowChecks:
             )
         if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
+        if self.files.source == NKJP_SOURCE and "lemmas" in processed:
+            return token_deferral(processed)
         if self.layout.compacts():
             return unisegments_deferral_hit(
                 processed, self.layout.active_columns

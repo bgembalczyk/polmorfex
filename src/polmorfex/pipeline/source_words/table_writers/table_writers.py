@@ -10,7 +10,6 @@ from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS_KEY,
 )
 from polmorfex.pipeline.constants import (
-    SENTENCE_START_COLUMN,
     TOKEN_ROWS_SUMMARY_KEY,
     TSV_SUFFIX,
 )
@@ -53,7 +52,7 @@ from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
 from polmorfex.pipeline.nkjp_cleanup import (
     NKJP_LEMMAS_KEY,
     NKJP_SOURCE,
-    clean_token_cells,
+    TOKEN_ROW_COLUMN,
     lemmas_metadata,
 )
 from polmorfex.pipeline.plwordnet_cleanup import (
@@ -271,8 +270,11 @@ class TableWriters:
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
+        numbers = (
+            [TOKEN_ROW_COLUMN] if self.files.source == NKJP_SOURCE else []
+        )
         self.deferred_rows = DeferredRows(
-            files=self.files, columns=self.columns
+            files=self.files, columns=[*numbers, *self.columns]
         )
         self.dictionaries = Dictionaries(files=self.files, layout=self.layout)
         self.derived_heads = DerivedHeads(
@@ -351,10 +353,10 @@ class TableWriters:
             if defer_cols:
                 processed = row
         if defer_cols:
-            if SENTENCE_START_COLUMN in row:
-                msg = f"A deferred token would shift the sentences: {row}"
-                raise ValueError(msg)
             self._open_active(stack, part, target)
+            if self.files.source == NKJP_SOURCE:
+                number = self._written_rows(part) + 1
+                processed = {**processed, TOKEN_ROW_COLUMN: str(number)}
             self.deferred_rows.write(
                 stack,
                 (part, target),
@@ -431,6 +433,11 @@ class TableWriters:
             sampled=sampled,
             key=word,
         )
+
+    def _written_rows(self, part: str) -> int:
+        """Count the active and deferred rows written for ``part``."""
+        deferred = self.deferred_rows.deferred.get(part)
+        return self.active[part].rows + (deferred.rows if deferred else 0)
 
     def write_kept(
         self, stack: ExitStack, part: str, target: Path, kept: KeptRow
@@ -621,6 +628,7 @@ class TableWriters:
         )
         self.cells.clear_null_cells(processed, part_cols_set)
         self.cells.compact_scalars(processed, part_cols_set)
+        self.cells.compact_tokens(processed)
         processed = self.cells.apply_text_cleanup(
             active_part, processed, part_cols_set
         )
@@ -631,12 +639,6 @@ class TableWriters:
             sampling,
         )
         processed = self.pl_cleanup.defer_listed_items(
-            stack,
-            (active_part, active_target),
-            (record_row, processed),
-            sampling,
-        )
-        processed = self._clean_tokens(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -663,23 +665,6 @@ class TableWriters:
         )
         return processed
 
-    def _clean_tokens(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> dict[str, str]:
-        """Shorten the NKJP1M cells and move broken lemmas aside."""
-        record_row, row = record
-        if self.files.source != NKJP_SOURCE or "lemmas" not in row:
-            return row
-        if items := clean_token_cells(row):
-            self.pl_cleanup.write_pl_deferred(
-                stack, location, (record_row, items), sampling
-            )
-        return row
-
     def _plwn_summary(
         self, summary: dict[str, Any], part: str, part_cols_set: set[str]
     ) -> dict[str, Any]:
@@ -692,7 +677,7 @@ class TableWriters:
                 part
             ].deferred_summary(
                 self.files.root,
-                (self.columns, self.json_columns),
+                (self.deferred_rows.columns, self.json_columns),
                 self.deferred_rows.deferred_by_reason[part],
                 self.deferred_rows.deferred_by_cols[part],
             )
@@ -710,7 +695,7 @@ class TableWriters:
                 part
             ].deferred_summary(
                 self.files.root,
-                (self.columns, self.json_columns),
+                (self.deferred_rows.columns, self.json_columns),
                 self.deferred_rows.deferred_by_reason[part],
                 self.deferred_rows.deferred_by_cols[part],
             )

@@ -5,7 +5,7 @@ stats:
     kaikki_enwiktionary: 48573
     kaikki_plwiktionary: 30500
     morphynet: 58711
-    nkjp1m: 1215875
+    nkjp1m: 418427
     obserwatorium_uw: 1885
     plwordnet: 427977
     polimorf: 6472014
@@ -14,14 +14,15 @@ stats:
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 14773107
+  total_records: 13975659
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 151603
     kaikki_plwiktionary: 96315
+    nkjp1m: 797448
     obserwatorium_uw: 1005
     unisegments_metamorphosis: 2
-  total_deferred: 498566
+  total_deferred: 1296014
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -426,18 +427,23 @@ tables:
     - defer_reason
     - defer_columns
     - sources
-  deferred/nkjp1m/sample_records_items.tsv:
-    path: deferred/nkjp1m/sample_records_items.tsv
+  deferred/nkjp1m/sample_records.tsv:
+    path: deferred/nkjp1m/sample_records.tsv
     storage: git
-    rows: 22
-    bytes: 1102
+    rows: 100
+    bytes: 10753
     columns:
-    - record_row
-    - item
-    - value
+    - token_row
+    - sentence_start
+    - cposes
+    - lemmas
+    - nps
+    - poses
+    - tags
+    - tokens
+    - dataset
     - defer_reason
     - defer_columns
-    - sources
   deferred/obserwatorium_uw/sample_records.tsv:
     path: deferred/obserwatorium_uw/sample_records.tsv
     storage: git
@@ -926,19 +932,16 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 3143
+    bytes: 1705
     columns:
-    - sentence_start
-    - lemmas
-    - nps
     - tags
     - tokens
     - sources
   nkjp1m/sample_tags_schemas.tsv:
     path: nkjp1m/sample_tags_schemas.tsv
     storage: git
-    rows: 489
-    bytes: 16052
+    rows: 233
+    bytes: 6481
     columns:
     - tag_id
     - tags

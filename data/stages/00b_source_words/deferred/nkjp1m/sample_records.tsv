@@ -1,0 +1,101 @@
+token_row	sentence_start	cposes	lemmas	nps	poses	tags	tokens	dataset	defer_reason	defer_columns
+15645		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+22339		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+22342		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+25212		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+38489		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+56122	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	sentence_start_token	sentence_start
+66342		"V"	"kontrolować"	false	"ppas"	"ppas:sg:gen:n:imperf:aff"	"kontrolowanego"	nkjp1m	lemma_other_than_token	lemmas
+66652		"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	lemma_other_than_token	lemmas
+76016		"A"	"refleksyjny"	false	"adj"	"adj:sg:inst:f:pos"	"refleksyjną"	nkjp1m	lemma_other_than_token	lemmas
+87476		"V"	"rozumieć"	false	"pact"	"pact:sg:inst:m1:imperf:aff"	"rozumiejącym"	nkjp1m	lemma_other_than_token	lemmas
+98803	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	sentence_start_token	sentence_start
+110688		"N"	"Reytan"	false	"subst"	"subst:sg:inst:m1"	"Reytanem"	nkjp1m	lemma_other_than_token	lemmas
+114592		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+138328		"A"	"podstawowy"	false	"adj"	"adj:sg:loc:n:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+140137	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	sentence_start_token	sentence_start
+147205		"V"	"zadbać"	false	"imps"	"imps:perf"	"zadbano"	nkjp1m	lemma_other_than_token	lemmas
+151896		"N"	"obcy"	false	"subst"	"subst:pl:inst:m1"	"obcymi"	nkjp1m	lemma_other_than_token	lemmas
+167662		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+173079		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+179097		"A"	"lwowski"	false	"adj"	"adj:sg:inst:m3:pos"	"Lwowskim"	nkjp1m	lemma_other_than_token	lemmas
+179585		"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m	lemma_other_than_token	lemmas
+180001		"N"	"Chyżne"	false	"subst"	"subst:sg:loc:n:ncol"	"Chyżnem"	nkjp1m	lemma_other_than_token	lemmas
+183599		"V"	"znajdować"	false	"pact"	"pact:sg:gen:n:imperf:aff"	"znajdującego"	nkjp1m	lemma_other_than_token	lemmas
+199148		"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	lemma_other_than_token	lemmas
+206372		"V"	"odsiedzieć"	false	"ger"	"ger:sg:gen:n:perf:aff"	"odsiedzenia"	nkjp1m	lemma_other_than_token	lemmas
+213737		"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m	lemma_other_than_token	lemmas
+226204	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"Podstawowym"	nkjp1m	sentence_start_token	sentence_start
+226664		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+241798		"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	lemma_other_than_token	lemmas
+247046		"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	lemma_other_than_token	lemmas
+255761		"V"	"zniszczyć"	false	"fin"	"fin:sg:ter:perf"	"zniszczy"	nkjp1m	lemma_other_than_token	lemmas
+272309		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+275280		"A"	"obcy"	false	"adj"	"adj:pl:inst:n:pos"	"obcymi"	nkjp1m	lemma_other_than_token	lemmas
+282994		"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m	lemma_other_than_token	lemmas
+310804		"N"	"Suwalszczyzna"	false	"subst"	"subst:sg:loc:f"	"Suwalszczyźnie"	nkjp1m	lemma_other_than_token	lemmas
+322829		"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m	lemma_other_than_token	lemmas
+328751		"N"	"Żyhaluk"	false	"subst"	"subst:sg:gen:m1"	"Żyhaluka"	nkjp1m	lemma_other_than_token	lemmas
+333414		"A"	"podstawowy"	true	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+334864		"A"	"podstawowy"	false	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+336990	1	"N"	"Webvan"	false	"subst"	"subst:sg:nom:m3"	"Webvan"	nkjp1m	sentence_start_token	sentence_start
+347668		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+351258		"A"	"podstawowy"	false	"adj"	"adj:sg:loc:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+367344		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"Ludzka"	nkjp1m	lemma_other_than_token	lemmas
+374691		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+392765		"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m	lemma_other_than_token	lemmas
+392885		"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m	lemma_other_than_token	lemmas
+393086		"N"	"Tare"	false	"subst"	"subst:sg:gen:m1"	"Tarego"	nkjp1m	lemma_other_than_token	lemmas
+413654		"V"	"przechylić"	false	"ppas"	"ppas:sg:nom:m2:perf:aff"	"przechylony"	nkjp1m	lemma_other_than_token	lemmas
+422906		"V"	"przyprawiać"	false	"pact"	"pact:sg:gen:n:imperf:aff"	"przyprawiającego"	nkjp1m	lemma_other_than_token	lemmas
+452964		"N"	"torba"	false	"subst"	"subst:pl:gen:f"	"toreb"	nkjp1m	lemma_other_than_token	lemmas
+467364	1	"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"Wyglądali"	nkjp1m	sentence_start_token	sentence_start
+516622		"V"	"zakupić"	false	"praet"	"praet:sg:m3:perf"	"zakupił"	nkjp1m	lemma_other_than_token	lemmas
+519170		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+525541		"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"wyglądali"	nkjp1m	lemma_other_than_token	lemmas
+553752	1	"X"	"Nota"	false	"xxx"	"xxx"	"NOTA"	nkjp1m	sentence_start_token	sentence_start
+554104	1	"N"	"nota"	false	"subst"	"subst:sg:nom:f"	"NOTA"	nkjp1m	sentence_start_token	sentence_start
+562015		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+568831		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+575587		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+596150		"A"	"niegodny"	false	"adj"	"adj:pl:loc:n:pos"	"niegodnych"	nkjp1m	lemma_other_than_token	lemmas
+616888		"V"	"znajdować"	false	"pact"	"pact:sg:acc:m1:imperf:aff"	"znajdującego"	nkjp1m	lemma_other_than_token	lemmas
+626786		"A"	"obcy"	false	"adj"	"adj:pl:inst:m1:pos"	"obcymi"	nkjp1m	lemma_other_than_token	lemmas
+631491		"A"	"niegodny"	false	"adj"	"adj:pl:acc:m1:pos"	"niegodnych"	nkjp1m	lemma_other_than_token	lemmas
+644995		"N"	"dyżurna"	false	"subst"	"subst:sg:nom:f"	"DYŻURNA"	nkjp1m	lemma_other_than_token	lemmas
+675095		"V"	"utopić"	false	"ppas"	"ppas:sg:nom:f:perf:aff"	"utopiona"	nkjp1m	lemma_other_than_token	lemmas
+685802		"N"	"zastępnik"	false	"subst"	"subst:sg:inst:m3"	"zastępnikiem"	nkjp1m	lemma_other_than_token	lemmas
+742563		"N"	"przekształcenie"	false	"subst"	"subst:pl:loc:n:ncol"	"przekształceniach"	nkjp1m	lemma_other_than_token	lemmas
+796111		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+797328		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+818266		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+847391	1	"V"	"wycisnąć"	false	"fin"	"fin:sg:pri:perf"	"Wycisnę"	nkjp1m	sentence_start_token	sentence_start
+863470		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+876964		"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	lemma_other_than_token	lemmas
+889363		"A"	"niegodny"	false	"adj"	"adj:pl:gen:f:pos"	"niegodnych"	nkjp1m	lemma_other_than_token	lemmas
+894222		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+914297		"V"	"zakupić"	false	"praet"	"praet:sg:m1:perf"	"zakupił"	nkjp1m	lemma_other_than_token	lemmas
+962107		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+966844		"A"	"nieformalny"	true	"adj"	"adj:pl:nom:f:pos"	"nieformalne"	nkjp1m	lemma_other_than_token	lemmas
+979827		"V"	"wydymać"	false	"fin"	"fin:sg:ter:imperf"	"wydyma"	nkjp1m	lemma_other_than_token	lemmas
+993143	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"Podstawowym"	nkjp1m	sentence_start_token	sentence_start
+995474		"V"	"znajdować"	false	"pact"	"pact:sg:gen:m3:imperf:aff"	"znajdującego"	nkjp1m	lemma_other_than_token	lemmas
+1026249		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"Ludzka"	nkjp1m	lemma_other_than_token	lemmas
+1027000	1	"N"	"dyżurna"	false	"subst"	"subst:sg:nom:f"	"Dyżurna"	nkjp1m	sentence_start_token	sentence_start
+1041963		"V"	"wyglądać"	false	"praet"	"praet:pl:m1:imperf"	"wyglądali"	nkjp1m	lemma_other_than_token	lemmas
+1063486		"A"	"podstawowy"	false	"adj"	"adj:sg:inst:m3:pos"	"podstawowym"	nkjp1m	lemma_other_than_token	lemmas
+1092291		"N"	"scenograf"	false	"subst"	"subst:pl:dat:m1"	"scenografom"	nkjp1m	lemma_other_than_token	lemmas
+1106485		"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	lemma_other_than_token	lemmas
+1107027		"A"	"dyżurny"	false	"adj"	"adj:sg:nom:f:pos"	"dyżurna"	nkjp1m	lemma_other_than_token	lemmas
+1107866		"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	lemma_other_than_token	lemmas
+1113191		"N"	"Chyżne"	false	"subst"	"subst:sg:loc:n:ncol"	"Chyżnem"	nkjp1m	lemma_other_than_token	lemmas
+1113205	1	"A"	"podstawowy"	false	"adj"	"adj:sg:inst:n:pos"	"Podstawowym"	nkjp1m	sentence_start_token	sentence_start
+1117262		"V"	"kontrolować"	false	"ppas"	"ppas:sg:gen:m3:imperf:aff"	"kontrolowanego"	nkjp1m	lemma_other_than_token	lemmas
+1153486		"V"	"zgadzać"	false	"praet"	"praet:sg:n:imperf"	"zgadzało"	nkjp1m	lemma_other_than_token	lemmas
+1171333		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+1171378		"A"	"ludzki"	false	"adj"	"adj:sg:nom:f:pos"	"ludzka"	nkjp1m	lemma_other_than_token	lemmas
+1183322		"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	lemma_other_than_token	lemmas
+1183328		"V"	"przywiązywać"	false	"fin"	"fin:pl:ter:imperf"	"przywiązują"	nkjp1m	lemma_other_than_token	lemmas
+1184354	1	"V"	"zwiększać"	false	"impt"	"impt:pl:pri:imperf"	"zwiększajmy"	nkjp1m	sentence_start_token	sentence_start
+1184355		"V"	"zwiększać"	false	"impt"	"impt:pl:pri:imperf"	"zwiększajmy"	nkjp1m	lemma_other_than_token	lemmas
+1199286	1	"A"	"korupcyjny"	false	"adj"	"adj:sg:nom:f:pos"	"Korupcyjna"	nkjp1m	sentence_start_token	sentence_start

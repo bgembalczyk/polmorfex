@@ -8,11 +8,6 @@ from polmorfex.core.io import (
     json_text,
     unescape,
 )
-from polmorfex.pipeline.constants import (
-    SENTENCE_START_COLUMN,
-    TOKEN_INDEX_COLUMN,
-    TOKEN_RECORD_COLUMN,
-)
 from polmorfex.pipeline.derived_rows import scattered_lines
 from polmorfex.pipeline.etymology_cleanup import ETYMOLOGY_LINKS_KEY
 from polmorfex.pipeline.form_cleanup import (
@@ -360,13 +355,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *uw_meta.get("restored_columns", ()),
     ]
     columns = [name for name in columns if name not in replaced]
-    if rows := TokenRows.from_summary(summary):
-        if not rows.starts:
-            return columns
-        numbers = (TOKEN_RECORD_COLUMN, TOKEN_INDEX_COLUMN)
-        return [
-            *numbers,
-            *(name for name in columns if name != SENTENCE_START_COLUMN),
-        ]
+    if TokenRows.from_summary(summary):
+        return columns
     columns = [c for c in columns if c not in PL_SYNTHETIC_COLUMNS]
     return original_columns(columns, lifted_columns(summary))
