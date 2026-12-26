@@ -36,7 +36,6 @@ from polmorfex.pipeline.lifted_tables import (
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.nkjp_cleanup import NKJP_LEMMAS_KEY, restore_lemma
 from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_KEY, UwMerger
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY
 from polmorfex.pipeline.pl_compaction import (
@@ -76,6 +75,7 @@ from polmorfex.pipeline.singleton_lists import (
     join_unwrapped_objects,
     rewrap_cells,
 )
+from polmorfex.pipeline.token_cells import RESTATED_LEMMAS_KEY, TOKEN_CELLS
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.constants import RESTORE_CELL_KEYS
 from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
@@ -162,8 +162,9 @@ def _restore_scalar_cells(
         for col in unquoted:
             if raw := cells.get(col, ""):
                 cells[col] = json_text(unescape(raw))
-    if lemmas := summary.get(NKJP_LEMMAS_KEY):
-        restore_lemma(cells, lemmas)
+    if lemmas := summary.get(RESTATED_LEMMAS_KEY):
+        for token_cells in TOKEN_CELLS.values():
+            token_cells.restore(cells, lemmas)
     return _restore_derived_prefixes(cells, summary)
 
 

@@ -48,12 +48,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part as lifted_part
-from polmorfex.pipeline.nkjp_cleanup import (
-    NKJP_LEMMAS_KEY,
-    NKJP_SOURCE,
-    TOKEN_ROW_COLUMN,
-    lemmas_metadata,
-)
 from polmorfex.pipeline.related_cleanup import (
     RELATED_SOURCE_COLUMNS,
 )
@@ -115,6 +109,11 @@ from polmorfex.pipeline.source_words.table_writers.related_sidecars import (
 )
 from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
     UwSidecars,
+)
+from polmorfex.pipeline.token_cells import (
+    RESTATED_LEMMAS_KEY,
+    TOKEN_CELLS,
+    TOKEN_ROW_COLUMN,
 )
 
 if TYPE_CHECKING:
@@ -255,7 +254,7 @@ class TableWriters:
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
         numbers = (
-            [TOKEN_ROW_COLUMN] if self.files.source == NKJP_SOURCE else []
+            [TOKEN_ROW_COLUMN] if TOKEN_CELLS.get(self.files.source) else []
         )
         self.deferred_rows = DeferredRows(
             files=self.files, columns=[*numbers, *self.columns]
@@ -413,7 +412,7 @@ class TableWriters:
         part, target = location
         row, reason, defer_cols = payload
         self._open_active(stack, part, target)
-        if self.files.source == NKJP_SOURCE:
+        if TOKEN_CELLS.get(self.files.source):
             number = self._written_rows(part) + 1
             row = {**row, TOKEN_ROW_COLUMN: str(number)}
         self.deferred_rows.write(
@@ -893,8 +892,10 @@ class TableWriters:
                 name: list(labels)
                 for name, labels in active_unwrapped_labelled.items()
             }
-        if self.files.source == NKJP_SOURCE and "lemmas" in part_cols_set:
-            summary[NKJP_LEMMAS_KEY] = lemmas_metadata()
+        if (
+            token_cells := TOKEN_CELLS.get(self.files.source)
+        ) is not None and "lemmas" in part_cols_set:
+            summary[RESTATED_LEMMAS_KEY] = token_cells.metadata()
         self.shared.apply_shared_metadata(summary, part)
         self._apply_column_metadata(summary, part, part_cols_set)
         summary.update(lifted_meta)
