@@ -2859,6 +2859,53 @@ przez REF-401.
 - Testy: `tests/test_kaikki_en_cleanup.py`,
   `tests/test_singleton_lists.py`.
 
+Plan przeniesienia (2026-12-26, decyzja użytkownika: pełne przeniesienie
+w małych krokach). Najpierw haki w miejscu, potem `git mv`. Rdzeń nie
+może importować `source_modules`; wyniki muszą być bajt w bajt takie
+same, także kolejność kluczy w `SUMMARY.yaml` i kolejność kolumn.
+
+Projekt haków (każdy krok dodaje tylko metody, których sam używa):
+
+- Zapis: klasa bazowa `TablePlugin` (wszystkie metody puste) i rejestr
+  `TABLE_PLUGINS: SourceRegistry[tuple[type[TablePlugin], ...]]`
+  w `pipeline/source_words/table_plugin.py`; `__init__(source, columns)`
+  i `bind(...)` z pisarzami. Etapy przekształcania wiersza w kolejności
+  obecnych wywołań: `after_form_deferral`, `before_list_dedup`,
+  `after_list_dedup`, `after_form_exceptions`, `before_null_cleanup`,
+  `before_companions`, po wierszu `after_row`, na końcu `finalize`.
+  Kontrole: `row_check`, `stored_forms`. Układ kolumn: `relocated`,
+  `dropped_columns`, `available_columns`, `derived_columns`,
+  `json_dropped`. SUMMARY: `metadata_before_deferred`,
+  `metadata_after_deferred`, `metadata_after_derived`.
+- Odczyt (Stage 00c): klasa bazowa `RecordRestorer` i rejestr
+  `RECORD_RESTORERS` w `pipeline/word_extraction/hooks.py`; metody:
+  `active`, `decodes`, `restore_ids`, `texts_into`, `decode`, `merge`,
+  `merge_last` oraz classmethods `columns_before_forms_source`
+  i `columns_after`, każda wywoływana tam, gdzie dziś stoi zastępowane
+  wywołanie w `record.py` i `raw_records.py`.
+- Klasa pluginu leży w osobnym module obok funkcji, z której korzysta
+  (np. `pipeline/form_headers/table_plugin.py`), bez reeksportu
+  w `__init__.py` pakietu (unika cykli).
+
+Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
+
+- [ ] SRC-07a: ogólny pisarz odroczonych elementów (`DeferredItems`)
+  wydzielony z `PlCleanup`.
+- [ ] SRC-07b: warunki list Kaikki (`KaikkiListed`) za rejestrem.
+- [ ] SRC-07c: `TablePlugin` i nagłówki form, zapis.
+- [ ] SRC-07d: `RecordRestorer` i nagłówki form, odczyt.
+- [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.
+- [ ] SRC-07f: szablony `head`, odczyt.
+- [ ] SRC-07g: tabele boczne etymologii, zapis.
+- [ ] SRC-07h: kontrole i czyszczenie etymologii.
+- [ ] SRC-07i: etymologia, odczyt.
+- [ ] SRC-07j: paradygmaty, zapis i układ kolumn.
+- [ ] SRC-07k: paradygmaty, kontrole wiersza.
+- [ ] SRC-07l: paradygmaty, odczyt.
+- [ ] SRC-07m: `git mv` `form_headers`, `inflected_cleanup`
+  i `etymology_cleanup` do `source_modules/kaikki_enwiktionary/`.
+- [ ] SRC-07n: `git mv` `kaikki_en_cleanup` i pluginów paradygmatów tamże.
+
 ### SRC-08 — `kaikki_plwiktionary`
 
 - [ ] Przenieść kod polskiego i wspólnego Kaikki z `pipeline/`. Po SRC-07.
@@ -2870,6 +2917,17 @@ przez REF-401.
 - Testy: `tests/test_kaikki_pl_cleanup.py`,
   `tests/test_singleton_lists.py`, `tests/conftest.py`
   (`KAIKKI_LISTED_SOURCES`).
+
+Plan (2026-12-26): projekt haków jest w SRC-07. Kroki a–d wykonywać przed
+SRC-07m, krok e na końcu.
+
+- [ ] SRC-08a: czyszczenie PL (`pl_cleanup`, `pl_compaction`), zapis.
+- [ ] SRC-08b: czyszczenie PL, odczyt.
+- [ ] SRC-08c: hasła powiązane (`related_cleanup`), zapis i odczyt.
+- [ ] SRC-08d: `git mv` `kaikki_deferral.py` do
+  `source_modules/_families/kaikki/`.
+- [ ] SRC-08e: `git mv` `pl_cleanup`, `pl_compaction` i `related_cleanup`
+  do `source_modules/kaikki_plwiktionary/`.
 
 ### SRC-09 — `nkjp1m`
 
