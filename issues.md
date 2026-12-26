@@ -1876,20 +1876,25 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24. Po REF-372 i REF-379.
 
-- [ ] Przenieść `pipeline/ccpl_cleanup.py` do `source_modules/ccpl/`,
+- [x] Przenieść `pipeline/ccpl_cleanup.py` do `source_modules/ccpl/`,
   bez reeksportu. Układ jak w REF-378: podpakiet `cleanup/`
   z `constants.py`, `functions.py` i `token_context.py`
   (`CcplTokenContext`).
-- [ ] Dodać w `source_words/hooks.py` rejestry:
+- [x] Dodać w `source_words/hooks.py` rejestry:
   - `ROW_ITERATORS` — wiersze tabeli (`SourceRow`) z kontekstem
     kontroli; tu trafia `_iter_ccpl_rows` jako `iter_ccpl_rows`
     w `source_modules/ccpl/rows.py`,
   - `DEFERRAL_CHECKS` — zależne od źródła powody odłożenia wiersza.
-- [ ] `TableWriters.ccpl_context` zastąpić przez
+- [x] `TableWriters.ccpl_context` zastąpić przez
   `row_context: object`. `ccpl_deferral_hit` ma przyjmować
   `context: object` i zawężać go przez `isinstance`; węższy typ
   parametru odrzuca `mypy`.
-- [ ] Zmienić import w `tests/test_ccpl_cleanup.py`.
+- [x] Zmienić import w `tests/test_ccpl_cleanup.py`.
+- Wykonanie (2026-12-26): krok c — stałe z `cleanup/functions.py`
+  do `cleanup/constants.py` (z `__all__`, nazwy bez podkreślenia),
+  `CcplTokenContext` do `cleanup/token_context.py`; importy
+  poprawione w `functions.py` i testach. Bramki zielone:
+  ruff, mypy --strict, lint-imports, pytest (727).
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_ccpl_cleanup.py`

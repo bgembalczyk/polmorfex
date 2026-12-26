@@ -6,9 +6,7 @@ Every rejected token row is routed losslessly to
 """
 
 import json
-import re
 import unicodedata
-from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.filters.functions import (
@@ -21,49 +19,24 @@ from polmorfex.core.filters.functions import (
     is_roman_numeral,
     is_url_or_email,
 )
+from polmorfex.source_modules.ccpl.cleanup.constants import (
+    BAD_UNICODE_CATEGORIES,
+    CAMELCASE_RE,
+    CTAG_RE,
+    EMOTICON_RE,
+    PAST_ENDINGS_RE,
+    PL_DIACRITICS,
+    REPEATED_RE,
+    ROMAN_CHECK_POS,
+    ROMAN_PROTECTED_POS,
+    SINGLE_LETTER_ALLOWED_POS,
+)
+from polmorfex.source_modules.ccpl.cleanup.token_context import (
+    CcplTokenContext,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-
-CCPL_SOURCE = "ccpl"
-
-_BAD_UNICODE_CATEGORIES = frozenset({"Cf", "Cc", "Cs", "Co", "Mn", "Mc", "Me"})
-_CTAG_RE = re.compile(r"^[a-z0-9]+(?::|$)")
-_EMOTICON_RE = re.compile(r"x+d+|d+x+")
-_REPEATED_RE = re.compile(r"(?P<znak>[a-ząćęłńóśźż])(?P=znak){2,}")
-_CAMELCASE_RE = re.compile(r"[a-ząćęłńóśźż][A-ZĄĆĘŁŃÓŚŹŻ]")
-_PAST_ENDINGS_RE = re.compile(
-    r"(?:ałem|ałam|iłem|iłam|yłem|yłam|ełem|ełam|"
-    r"ałeś|ałaś|iłeś|iłaś|yłeś|yłaś|ełeś|ełaś|"
-    r"aliśmy|ałyśmy|iliśmy|iłyśmy|yliśmy|yłyśmy|eliśmy|ełyśmy|"
-    r"aliście|ałyście|iliście|iłyście|yliście|yłyście|eliście|ełyście)$"
-)
-_PL_DIACRITICS: dict[str, str] = {
-    "ą": "a",
-    "ć": "c",
-    "ę": "e",
-    "ł": "l",
-    "ń": "n",
-    "ó": "o",
-    "ś": "s",
-    "ź": "z",
-    "ż": "z",
-}
-_ROMAN_PROTECTED_POS = frozenset(
-    {"ppron12", "ppron3", "prep", "conj", "comp", "qub", "aglt"}
-)
-_ROMAN_CHECK_POS = frozenset({"num", "adj", "subst", "brev"})
-_SINGLE_LETTER_ALLOWED_POS = frozenset(
-    {"prep", "conj", "qub", "comp", "interj", "aglt"}
-)
-
-
-@dataclass(frozen=True, slots=True)
-class CcplTokenContext:
-    """Adjacent-token flags inside one CCPL sentence."""
-
-    prev_is_hash_ns: bool = False
-    next_is_blank: bool = False
 
 
 def _token_has_blank_ctag(row: Mapping[str, str]) -> bool:
@@ -101,7 +74,7 @@ def ccpl_sentence_contexts(
 def _has_bad_unicode(text: str) -> bool:
     """Return True if ``text`` has control/format/combining chars."""
     return any(
-        unicodedata.category(ch) in _BAD_UNICODE_CATEGORIES for ch in text
+        unicodedata.category(ch) in BAD_UNICODE_CATEGORIES for ch in text
     )
 
 
@@ -117,7 +90,7 @@ def _is_missing_pl_diacritics(orth_low: str, base_low: str) -> bool:
     for ch_o, ch_b in zip(orth_low, base_low, strict=True):
         if ch_o == ch_b:
             continue
-        if _PL_DIACRITICS.get(ch_b) == ch_o:
+        if PL_DIACRITICS.get(ch_b) == ch_o:
             dropped = True
         else:
             return False
@@ -219,7 +192,7 @@ def _check_tag_pos(
     if (
         ctag != ctag.strip()
         or ctag.startswith("#")
-        or _CTAG_RE.match(ctag) is None
+        or CTAG_RE.match(ctag) is None
         or pos == "ing"
     ):
         return "ccpl_malformed_ctag", ("lex.ctag",)
@@ -243,33 +216,33 @@ def _check_word_shape(
     base_low = base.lower()
     is_roman = (
         is_roman_numeral(orth_low)
-        and pos not in _ROMAN_PROTECTED_POS
+        and pos not in ROMAN_PROTECTED_POS
         and (
             base_low == orth_low
-            or (pos in _ROMAN_CHECK_POS and base_low != "ten")
+            or (pos in ROMAN_CHECK_POS and base_low != "ten")
         )
     )
     rules: tuple[tuple[str, tuple[str, ...], bool], ...] = (
         (
             "ccpl_emoticon",
             ("orth",),
-            _EMOTICON_RE.fullmatch(orth_low) is not None,
+            EMOTICON_RE.fullmatch(orth_low) is not None,
         ),
         (
             "ccpl_repeated_letters",
             _pair_cols(
-                orth_hit=_REPEATED_RE.search(orth_low) is not None,
-                base_hit=_REPEATED_RE.search(base_low) is not None,
+                orth_hit=REPEATED_RE.search(orth_low) is not None,
+                base_hit=REPEATED_RE.search(base_low) is not None,
             ),
-            _REPEATED_RE.search(orth_low) is not None
-            or _REPEATED_RE.search(base_low) is not None,
+            REPEATED_RE.search(orth_low) is not None
+            or REPEATED_RE.search(base_low) is not None,
         ),
         ("ccpl_roman_numeral", ("orth",), is_roman),
         ("ccpl_abbreviation", ("lex.ctag",), pos == "brev"),
         (
             "ccpl_single_letter_non_functional",
             ("orth", "lex.ctag"),
-            len(orth) == 1 and pos not in _SINGLE_LETTER_ALLOWED_POS,
+            len(orth) == 1 and pos not in SINGLE_LETTER_ALLOWED_POS,
         ),
         ("ccpl_hashtag_token", ("orth",), ctx.prev_is_hash_ns),
     )
@@ -304,8 +277,8 @@ def _check_casing_and_errors(
 ) -> tuple[str, tuple[str, ...]] | None:
     """Check CamelCase, capitalized base, diacritics, and past verbs."""
     if cols := _pair_cols(
-        orth_hit=_CAMELCASE_RE.search(orth) is not None,
-        base_hit=_CAMELCASE_RE.search(base) is not None,
+        orth_hit=CAMELCASE_RE.search(orth) is not None,
+        base_hit=CAMELCASE_RE.search(base) is not None,
     ):
         return "ccpl_camelcase", cols
     if base[0].isupper():
@@ -316,7 +289,7 @@ def _check_casing_and_errors(
     base_low = base.lower()
     if _is_missing_pl_diacritics(orth_low, base_low):
         return "ccpl_missing_diacritics", ("orth", "lex.base")
-    if orth_low == base_low and _PAST_ENDINGS_RE.search(orth_low):
+    if orth_low == base_low and PAST_ENDINGS_RE.search(orth_low):
         return "ccpl_unlemmatized_past", ("orth", "lex.base")
     return None
 

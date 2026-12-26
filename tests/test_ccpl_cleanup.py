@@ -16,12 +16,16 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.source_modules.ccpl.cleanup.constants import (
+    CTAG_RE,
+    REPEATED_RE,
+)
 from polmorfex.source_modules.ccpl.cleanup.functions import (
-    _CTAG_RE,
-    _REPEATED_RE,
-    CcplTokenContext,
     ccpl_deferral_hit,
     ccpl_sentence_contexts,
+)
+from polmorfex.source_modules.ccpl.cleanup.token_context import (
+    CcplTokenContext,
 )
 from tests.test_helpers import load_yaml_mapping, write_raw_jsonl
 from tests.test_helpers import singleton_lists_write_manifest as write_manifest
@@ -451,10 +455,10 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
 
 def test_cleanup_regex_groups_keep_results() -> None:
     """Match/sub results of the regexes stay unchanged."""
-    assert _CTAG_RE.match("abc") is not None
-    assert _CTAG_RE.match("abc:sub") is not None
-    assert _CTAG_RE.match("Abc") is None
-    assert _REPEATED_RE.search("aaa") is not None
-    assert _REPEATED_RE.search("zaaaaz") is not None
-    assert _REPEATED_RE.search("aab") is None
-    assert _REPEATED_RE.sub(r"[\1]", "zaaaaz") == "z[a]z"
+    assert CTAG_RE.match("abc") is not None
+    assert CTAG_RE.match("abc:sub") is not None
+    assert CTAG_RE.match("Abc") is None
+    assert REPEATED_RE.search("aaa") is not None
+    assert REPEATED_RE.search("zaaaaz") is not None
+    assert REPEATED_RE.search("aab") is None
+    assert REPEATED_RE.sub(r"[\1]", "zaaaaz") == "z[a]z"
