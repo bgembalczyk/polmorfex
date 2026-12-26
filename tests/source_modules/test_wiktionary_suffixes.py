@@ -13,7 +13,7 @@ from polmorfex.readers import Entry
 from polmorfex.source_modules.wiktionary_suffixes.broken_items import (
     BROKEN_ITEMS,
 )
-from tests.test_helpers import read
+from tests.helpers import read
 
 if TYPE_CHECKING:
     from pathlib import Path

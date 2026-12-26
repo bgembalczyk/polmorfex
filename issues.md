@@ -2314,7 +2314,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 
 Plik ma 1122 linie, żadnego testu i 64 definicje na poziomie modułu.
 
-- [ ] Rozłożyć go na moduły pakietu `tests/helpers/` i usunąć
+- [x] Rozłożyć go na moduły pakietu `tests/helpers/` i usunąć
   `tests/test_helpers.py`. Ciał funkcji i nazw nie zmieniać.
 
 - `constants.py`: `NKJP_COLUMNS`, `REPO_ROOT`, `SOURCES_DIR`, `DC`,
@@ -2339,11 +2339,11 @@ Plik ma 1122 linie, żadnego testu i 64 definicje na poziomie modułu.
 - `sampling.py`: `sample_words`, `sample_after`, `sample_words_sentence`
 - `cli.py`: `parse_cli`
 
-- [ ] `write_tsv`, `write_external_manifest` i `EXPECTED_LCP` nie mają
+- [x] `write_tsv`, `write_external_manifest` i `EXPECTED_LCP` nie mają
   użytkowników — usunąć zamiast przenosić.
-- [ ] `tests/helpers/__init__.py`: tylko importy i `__all__`. Testy
+- [x] `tests/helpers/__init__.py`: tylko importy i `__all__`. Testy
   zmieniają jedynie `tests.test_helpers` na `tests.helpers`.
-- [ ] **Uwaga na ścieżkę z `__file__`:** w `tests/helpers/constants.py`
+- [x] **Uwaga na ścieżkę z `__file__`:** w `tests/helpers/constants.py`
   `REPO_ROOT` to `parents[2]`.
 - Jeśli przydział daje cykl importów, przenieść pomocnika do modułu,
   który go używa.
@@ -2351,6 +2351,13 @@ Plik ma 1122 linie, żadnego testu i 64 definicje na poziomie modułu.
   `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`;
   `grep -rn "test_helpers" tests` nic nie zwraca.
+- Wykonanie (2026-12-26): skrypt rozłożył plik na moduły `tests/helpers/`
+  (ccpl, cells, cli, fixtures, manifests, nkjp, raw_exports, sampling,
+  tables) i usunął `tests/test_helpers.py` wraz z `write_tsv`,
+  `write_external_manifest` i `EXPECTED_LCP`; dodano importy między
+  modułami (per-moduł, nie z `tests.helpers`) i poprawiono docstringi;
+  `tests.test_helpers` → `tests.helpers`; 727 testów przed i po; ruff,
+  mypy --strict, lint-imports i pytest zielone.
 
 ### REF-399 — `STRINGS` z `test_escaping.py` do `tests/helpers/`
 

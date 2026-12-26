@@ -8,7 +8,7 @@ from polmorfex.source_modules.ccpl.table import (
     split_record,
 )
 from polmorfex.source_modules.ccpl.table.constants import ORTH
-from tests.test_helpers import ccpl_recovery_forms, tok
+from tests.helpers import ccpl_recovery_forms, tok
 
 
 def test_each_token_is_read_on_its_own() -> None:

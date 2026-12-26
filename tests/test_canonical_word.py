@@ -15,7 +15,7 @@ from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
 from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
     unisegments_pos,
 )
-from tests.test_helpers import CASES
+from tests.helpers import CASES
 
 # Input and the key it must get; ``""`` means no key.
 

@@ -7,7 +7,7 @@ from polmorfex.pipeline.raw_sources import (
     RawSources,
     RawSourcesOptions,
 )
-from tests.test_helpers import read_jsonl, write_manifest
+from tests.helpers import read_jsonl, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -24,7 +24,7 @@ from polmorfex.source_modules.ccpl.table import (
     split_record,
     split_token,
 )
-from tests.test_helpers import FULL_TOKEN, staged
+from tests.helpers import FULL_TOKEN, staged
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -10,7 +10,7 @@ from polmorfex.pipeline.sample_words import (
     row_words,
     sample_key,
 )
-from tests.test_helpers import sample_words_sentence as sentence
+from tests.helpers import sample_words_sentence as sentence
 
 
 def test_the_word_of_a_record_is_the_one_of_its_field() -> None:

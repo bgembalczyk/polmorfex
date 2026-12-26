@@ -28,8 +28,8 @@ from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
 )
-from tests.test_helpers import TWO, load_yaml_mapping, write_raw_jsonl
-from tests.test_helpers import (
+from tests.helpers import TWO, load_yaml_mapping, write_raw_jsonl
+from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
 )
 

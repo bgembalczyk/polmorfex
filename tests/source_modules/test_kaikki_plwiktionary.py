@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from polmorfex.readers import Entry
-from tests.test_helpers import staged
+from tests.helpers import staged
 
 if TYPE_CHECKING:
     from pathlib import Path

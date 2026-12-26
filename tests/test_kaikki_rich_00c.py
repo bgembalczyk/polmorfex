@@ -14,7 +14,7 @@ from polmorfex.source_modules._families.kaikki.constants import (
     PL_LISTS,
 )
 from polmorfex.source_modules._families.kaikki.entries import kaikki_entries
-from tests.test_helpers import TWO, read_entries
+from tests.helpers import TWO, read_entries
 
 if TYPE_CHECKING:
     from pathlib import Path

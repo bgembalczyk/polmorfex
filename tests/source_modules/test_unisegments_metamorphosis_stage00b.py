@@ -12,8 +12,8 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
-from tests.test_helpers import load_yaml_mapping, us_rec, write_raw_jsonl
-from tests.test_helpers import (
+from tests.helpers import load_yaml_mapping, us_rec, write_raw_jsonl
+from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
 )
 

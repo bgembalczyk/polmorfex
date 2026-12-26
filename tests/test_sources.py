@@ -13,7 +13,7 @@ from polmorfex.sources import (
     discover_manifests,
 )
 from polmorfex.sources.manifest_schema import ManifestSchema
-from tests.test_helpers import (
+from tests.helpers import (
     sources_write_manifest,
 )
 

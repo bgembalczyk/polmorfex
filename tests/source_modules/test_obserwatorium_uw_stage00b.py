@@ -24,14 +24,14 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from tests.test_helpers import (
+from tests.helpers import (
     DEFINED,
     TWO,
     load_yaml_mapping,
     without_html,
     write_raw_jsonl,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
 )
 

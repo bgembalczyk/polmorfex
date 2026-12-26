@@ -20,7 +20,7 @@ from polmorfex.pipeline.word_extraction import (
     Record,
 )
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from tests.test_helpers import (
+from tests.helpers import (
     SENTENCE,
     export,
     export_files,

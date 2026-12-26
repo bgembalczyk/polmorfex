@@ -31,13 +31,13 @@ from polmorfex.pipeline.source_words import (
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction import Record
-from tests.test_helpers import (
+from tests.helpers import (
     TWO,
     adecl_paradigm,
     load_yaml_mapping,
     write_raw_jsonl,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
 )
 

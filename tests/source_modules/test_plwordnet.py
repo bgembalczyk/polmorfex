@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from tests.test_helpers import export_wordnet_xml, read_jsonl
+from tests.helpers import export_wordnet_xml, read_jsonl
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -23,7 +23,7 @@ from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.readers import Entry
 from polmorfex.source_modules.plwordnet.constants import PLWN_SKIP
-from tests.test_helpers import (
+from tests.helpers import (
     DC,
     ENTRY,
     SYNSET,

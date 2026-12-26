@@ -8,7 +8,7 @@ from polmorfex.pipeline.raw_sources import (
     RawSourcesOptions,
 )
 from polmorfex.source_modules.polish_wfn.constants import WFN_MEMBER
-from tests.test_helpers import read_jsonl, write_manifest
+from tests.helpers import read_jsonl, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 from typing import TYPE_CHECKING
 
 from polmorfex.readers import Entry
-from tests.test_helpers import staged
+from tests.helpers import staged
 
 if TYPE_CHECKING:
     from pathlib import Path

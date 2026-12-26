@@ -14,7 +14,7 @@ from polmorfex.pipeline.constants import STAGES
 if TYPE_CHECKING:
     from pathlib import Path
 
-from tests.test_helpers import USAGE_ERROR, parse_cli
+from tests.helpers import USAGE_ERROR, parse_cli
 
 
 @pytest.mark.parametrize("workers", ["-3", "0"])

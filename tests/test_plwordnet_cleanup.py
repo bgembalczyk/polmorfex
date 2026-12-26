@@ -23,8 +23,8 @@ from polmorfex.source_modules.plwordnet.cleanup.functions import (
     shorten_id,
 )
 from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import inverse_of
-from tests.test_helpers import load_yaml_mapping
-from tests.test_helpers import singleton_lists_write_manifest as write_manifest
+from tests.helpers import load_yaml_mapping
+from tests.helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path

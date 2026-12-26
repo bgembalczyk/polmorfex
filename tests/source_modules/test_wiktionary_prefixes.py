@@ -18,7 +18,7 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
 )
 from polmorfex.readers import Entry
-from tests.test_helpers import (
+from tests.helpers import (
     load_yaml_mapping,
     read,
     write_manifest,

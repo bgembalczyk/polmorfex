@@ -12,7 +12,7 @@ from polmorfex.pipeline.lifted_tables import (
     original_columns,
 )
 from polmorfex.pipeline.word_extraction import Record
-from tests.test_helpers import kaikki_cells
+from tests.helpers import kaikki_cells
 
 if TYPE_CHECKING:
     from pathlib import Path

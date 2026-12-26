@@ -33,8 +33,8 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from tests.test_helpers import TWO, load_yaml_mapping, write_raw_jsonl
-from tests.test_helpers import (
+from tests.helpers import TWO, load_yaml_mapping, write_raw_jsonl
+from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
 )
 

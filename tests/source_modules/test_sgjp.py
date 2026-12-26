@@ -12,7 +12,7 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from tests.test_helpers import load_yaml_mapping, write_manifest
+from tests.helpers import load_yaml_mapping, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path

@@ -27,8 +27,8 @@ from polmorfex.source_modules.ccpl.cleanup.functions import (
 from polmorfex.source_modules.ccpl.cleanup.token_context import (
     CcplTokenContext,
 )
-from tests.test_helpers import load_yaml_mapping, write_raw_jsonl
-from tests.test_helpers import singleton_lists_write_manifest as write_manifest
+from tests.helpers import load_yaml_mapping, write_raw_jsonl
+from tests.helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path

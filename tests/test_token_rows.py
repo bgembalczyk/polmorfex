@@ -26,7 +26,7 @@ from polmorfex.source_modules.ccpl.table import (
     split_record,
 )
 from polmorfex.source_modules.nkjp1m.adapter import nkjp
-from tests.test_helpers import (
+from tests.helpers import (
     NKJP_COLUMNS,
     ccpl_record,
     error_record,

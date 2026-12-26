@@ -18,7 +18,7 @@ from polmorfex.pipeline.word_extraction import Record
 from polmorfex.source_modules.plwordnet.constants import (
     PLWN_DC,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     DEFINED,
     TWO,
     load_yaml_mapping,
@@ -26,7 +26,7 @@ from tests.test_helpers import (
     without_html,
     write_raw_jsonl,
 )
-from tests.test_helpers import (
+from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
 )
 

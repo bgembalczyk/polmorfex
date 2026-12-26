@@ -1,11 +1,161 @@
-"""Shared test helpers (REF-396).
+"""Public names of the test helpers."""
 
-Package ``tests.helpers`` holds reusable helpers for the test suite.
-This module only re-exports public names; implementations live in the
-submodules.
-"""
+from tests.helpers.ccpl import (
+    ccpl_merge_forms,
+    ccpl_merge_sentence,
+    ccpl_record,
+    ccpl_recovery_forms,
+    error_record,
+    extract,
+    merge,
+    sentence,
+    tok,
+    token,
+    token_node,
+    write_ccpl,
+)
+from tests.helpers.cells import (
+    adecl_paradigm,
+    kaikki_cells,
+    unisegments_cells,
+    us_rec,
+    uw_cells,
+    without_html,
+)
+from tests.helpers.cli import (
+    parse_cli,
+)
+from tests.helpers.constants import (
+    AGLT,
+    CASES,
+    DC,
+    DEFINED,
+    ENTRY,
+    EXPECTED_SAMPLE_ROWS,
+    FULL_TOKEN,
+    JSON_COLUMNS,
+    NKJP_COLUMNS,
+    NODES,
+    ORIGIN,
+    PRAET,
+    REPO_ROOT,
+    SENTENCE,
+    SOURCES_DIR,
+    SYNSET,
+    TEXT,
+    TWO,
+    UNCHANGED,
+    USAGE_ERROR,
+    Token,
+)
+from tests.helpers.fixtures import (
+    create_fixture_sources,
+    full_entry,
+    options,
+    read,
+    sources,
+    staged,
+)
+from tests.helpers.manifests import (
+    load_yaml_mapping,
+    singleton_lists_write_manifest,
+    sources_write_manifest,
+    write_manifest,
+    write_unsupported_source,
+)
+from tests.helpers.nkjp import (
+    export_nkjp,
+    write_nkjp,
+)
+from tests.helpers.raw_exports import (
+    export,
+    export_files,
+    export_wordnet_xml,
+    write_files,
+    write_raw,
+    write_raw_jsonl,
+    write_reference_source,
+)
+from tests.helpers.sampling import (
+    sample_after,
+    sample_words,
+    sample_words_sentence,
+)
+from tests.helpers.strategies import (
+    json_values,
+)
+from tests.helpers.tables import (
+    decoded,
+    read_entries,
+    read_jsonl,
+)
 
-from tests.helpers.constants import TEXT
-from tests.helpers.strategies import json_values
-
-__all__ = ["TEXT", "json_values"]
+__all__ = [
+    "AGLT",
+    "CASES",
+    "DC",
+    "DEFINED",
+    "ENTRY",
+    "EXPECTED_SAMPLE_ROWS",
+    "FULL_TOKEN",
+    "JSON_COLUMNS",
+    "NKJP_COLUMNS",
+    "NODES",
+    "ORIGIN",
+    "PRAET",
+    "REPO_ROOT",
+    "SENTENCE",
+    "SOURCES_DIR",
+    "SYNSET",
+    "TEXT",
+    "TWO",
+    "UNCHANGED",
+    "USAGE_ERROR",
+    "Token",
+    "adecl_paradigm",
+    "ccpl_merge_forms",
+    "ccpl_merge_sentence",
+    "ccpl_record",
+    "ccpl_recovery_forms",
+    "create_fixture_sources",
+    "decoded",
+    "error_record",
+    "export",
+    "export_files",
+    "export_nkjp",
+    "export_wordnet_xml",
+    "extract",
+    "full_entry",
+    "json_values",
+    "kaikki_cells",
+    "load_yaml_mapping",
+    "merge",
+    "options",
+    "parse_cli",
+    "read",
+    "read_entries",
+    "read_jsonl",
+    "sample_after",
+    "sample_words",
+    "sample_words_sentence",
+    "sentence",
+    "singleton_lists_write_manifest",
+    "sources",
+    "sources_write_manifest",
+    "staged",
+    "tok",
+    "token",
+    "token_node",
+    "unisegments_cells",
+    "us_rec",
+    "uw_cells",
+    "without_html",
+    "write_ccpl",
+    "write_files",
+    "write_manifest",
+    "write_nkjp",
+    "write_raw",
+    "write_raw_jsonl",
+    "write_reference_source",
+    "write_unsupported_source",
+]
