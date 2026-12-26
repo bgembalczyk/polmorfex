@@ -1237,6 +1237,27 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
 
+### REF-419 — zmienić nazwę `source_modules/_families` na `source_modules/families`
+
+- [ ] Przenieść `src/polmorfex/source_modules/_families/` do
+  `src/polmorfex/source_modules/families/` (`git mv`).
+- [ ] W `src/polmorfex/source_modules/__init__.py` zaktualizować pętlę
+  automatycznego ładowania pakietów źródeł (`pkgutil.iter_modules`),
+  aby jawnie pomijała pakiet `families` (dotychczas pomijany tylko
+  przez warunek `not _info.name.startswith("_")`).
+- [ ] Zaktualizować importy z `polmorfex.source_modules._families`
+  na `polmorfex.source_modules.families` w
+  `source_modules/sgjp/registrations.py`
+  i `source_modules/polimorf/registrations.py` (oraz sprawdzić
+  pozostałe wystąpienia w `src/` i `tests/`).
+- [ ] Zaktualizować odnośniki w wiki (`agents/wiki/moduly-zrodel.md`,
+  `agents/wiki/architektura.md`) oraz uzgodnić ścieżkę z otwartymi
+  zadaniami SRC-08 / SRC-08d (`families/kaikki/`) i REF-418.
+- Weryfikacja: brak odwołań do `source_modules._families` w `src`
+  i `tests`, `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
