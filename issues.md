@@ -280,7 +280,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 
 ### REF-274 — A4-7: pilot `doit` zamiast własnego `runner`/`run_manifest` (zadanie ręczne, poza kolejką Qwena)
 
-- [ ] Na osobnej gałęzi `pilot-doit` odwzorować DAG etapów
+- [x] Na osobnej gałęzi `pilot-doit` odwzorować DAG etapów
   (`pipeline/runner/`, 655 linii) i walidację zależności po skrótach
   (`pipeline/run_manifest/`, 477 linii) jako `dodo.py` (`file_dep`,
   `targets`, `uptodate`, `calc_dep`), funkcje etapów jako akcje Pythona;
@@ -291,6 +291,7 @@ Zadania z audytu A4 (gotowe rozwiązania zamiast własnego kodu, 2026-12-23). Pe
 - 2026-12-24: `run_manifest` jest na gałęzi `feature/manifests`.
 - Warunek zakończenia: wyjście etapu identyczne bajt w bajt (skróty SHA-256 plików) z wyjściem sprzed zmiany na tym samym wejściu (zob. `agents/wiki/wydajnosc.md`, metoda pomiarów).
 - Stan (2026-12-23): nie wykonano w ramach A4 — wymaga pełnego przebiegu potoku (godziny CPU) i osobnej decyzji; zostaje otwarte.
+- Zamknięte 2026-12-26 jako nieaktualne, bez wykonania (decyzja użytkownika): na `master` są tylko etapy 00a–00c w jednym ciągu, `runner` ma około 350 linii, a `run_manifest` jest na `feature/manifests`. Do tematu można wrócić przy scalaniu tej gałęzi albo gałęzi `stage/*`.
 
 Zadania z audytu A5 (inspekcja kodu PyCharm 2026.3, 2026-12-23). Inspekcja uruchomiona offline (`inspect.sh`, profil ze wszystkimi inspekcjami Pythona, YAML, Markdown, JSON, RegExp i ogólnymi) na stanie `bede9db`; surowe wyniki JSON (bez szumu): `agents/narzedzia/pycharm-inspect/wyniki-bede9db.tar.gz`, procedura w `agents/wiki/narzedzia-i-jakosc.md` (numery linii poniżej pochodzą ze stanu `bede9db` i mogły się przesunąć, szukać po treści). Pominięte jako szum (nie są zadaniami): `IncorrectFormatting` (4076; formatowanie rządzi `ruff format`), `LongLine` (1268; limit IDE 120 wobec 79 w ruff, głównie `.tsv`/`.lock`), `PyCompatibility` (3822; IDE nie miało ustawionego poziomu języka 3.14 i uznało kod za 2.7), `PyPackageRequirements` (4; IDE nie rozpoznaje `graphlib`/`contextvars` i grupy `dependency-groups` z `hypothesis` — ustawienie IDE), `EmptyDirectory` i `ProblematicWhitespace` (pliki lokalne IDE/danych). Z pierwotnie pominiętych ostrzeżeń naprawialnych w repo powstały REF-289 (`PyPep8Naming`), REF-290 (`PyProtectedMember`), REF-291 (`RegExpAnonymousGroup`) i REF-292 (`GrazieStyle`). Ostrzeżenia, których nie da się usunąć bez konfliktu z bramkami projektu: formatowanie IDE w `.py` (3010) wobec `ruff format`, w `.pre-commit-config.yaml` (26; `[a, b]` bez spacji wymusza `yamllint`), w `pyproject.toml` (5; wyrównane komentarze) i w `.md` (1035; styl tabel IDE), `LongLine` w `.md` (209; `MD013: false` w `.markdownlint-cli2.yaml` to świadoma decyzja) — wymagają zmiany ustawień IDE (formatter Ruff, poziom języka 3.14), nie kodu. Zadania z duplikatów (REF-275..280) wolno wykonywać dopiero po REF-273.
 
@@ -2500,7 +2501,7 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
 
 ### REF-46 — `Input` (warunkowo)
 
-- [ ] Rozszerzyć klasę `Input` w
+- [x] Rozszerzyć klasę `Input` w
   `src/polmorfex/pipeline/raw_sources/dataclasses.py`.
 
 - W `functions.py:116`, w pętli `export`, dla
@@ -2514,6 +2515,10 @@ Weryfikacja — `test_words.py`, `test_public_projection.py`, oba silniki agrega
   w funkcjach I/O.
 
 Weryfikacja — `test_raw_sources.py`, bajtowe porównanie 00a.
+
+Zamknięte 2026-12-26 jako nieaktualne, bez wykonania (decyzja
+użytkownika): pętla jest w `ExportedJob.export`, a opis pliku to sam
+rozmiar, więc metoda `Input.export_into` niczego by nie uprościła.
 
 ### REF-69 — `PairAnnotations`
 
