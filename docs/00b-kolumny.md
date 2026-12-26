@@ -609,7 +609,7 @@ Tabele pomocnicze, związane z `records.tsv` przez `record_row`:
 | `references.tsv` | 2 288 | `level` (`entry`: odsyłacz hasła, `sense`: znaczenia), `target` jak w `redirects.tsv` |
 | `examples.tsv` | 2 253 | `example_index` (od 1, z lukami po odłożonych), `text`, `source_url` |
 | `variants.tsv` | 56 | `variant` |
-| `attested_forms.tsv` | 3 088 | `example_index` (pusty dla formy z definicji), `form`: forma wyróżniona pogrubieniem |
+| `attested_forms.tsv` | 2 508 | `example_index` (numer przykładu), `form`: forma wyróżniona pogrubieniem w przykładzie |
 
 136 form ma `example_index` przykładu, który jest odłożony: `attested_forms`
 nie ma warunku i te formy zostają.
@@ -669,13 +669,15 @@ odłożeniach; wiersz ma pierwszy pasujący powód. Zbiór znanych haseł liczon
 jest z całego 00a, więc odsyłacz do odłożonego hasła zostaje.
 
 Pojedyncze wartości rekordów z tabel aktywnych są
-w `deferred/obserwatorium_uw/records_items.tsv` (370)
+w `deferred/obserwatorium_uw/records_items.tsv` (950)
 i `redirects_records_items.tsv` (6): `record_row`, `item` (`example_index`
-dla przykładu i formy, `level` dla odsyłacza), `value`, `defer_reason`,
+dla przykładu i formy z przykładu, pusty dla formy z definicji, `level` dla
+odsyłacza), `value`, `defer_reason`,
 `defer_columns` (`tabela.kolumna`).
 
 | `defer_reason` | Wartości | Kiedy |
 | --- | ---: | --- |
+| `form_from_definition` | 580 | forma pogrubiona w definicji, a nie w przykładzie (decyzja użytkownika z 2026-12-26; sprawdzane po powodach form niżej; każde z 535 haseł zachowuje formę z przykładu) |
 | `repeated_source_url` | 202 | `source_url` powtórzony w `examples.tsv` (101 przykładów) |
 | `form_fragment` | 47 | hasło ma kilka słów, a forma mniej i jest krótsza niż 75% hasła |
 | `target_with_homonym` | 37 | odsyłacz z niepustym `target_homonym` |
@@ -707,6 +709,13 @@ Pomiar z 2026-12-26:
 | `attested_forms.tsv` | 7 964 → 3 088 | 168 720 → 63 461 |
 | Łącznie aktywne (ze słownikiem) | | 2 991 624 → 992 487 |
 
+Pomiar z 2026-12-26 (piąta porcja, formy z definicji):
+
+| Tabela | Wiersze | Bajty |
+| --- | --- | --- |
+| `attested_forms.tsv` | 3 088 → 2 508 | 63 461 → 52 024 |
+| Łącznie aktywne (ze słownikiem) | | 992 487 → 981 050 |
+
 Odłożone rekordy zachowują kolumny `.text` i `.html` wszystkich zapisywanych
 etykiet, w tym rzadkich, których tabele aktywne nie mają:
 `fields.{Warianty,Informacja gramatyczna,Informacja frazeologiczna}`,
@@ -717,8 +726,7 @@ etykiet `fields.{Wymowa,Informacja o wartościowaniu,Informacja o typie
 kontaktu,Kolokacje,Przykłady użycia}` oraz `senses.tags.label`.
 
 Nie są zachowane nigdzie w 00b: tekst odnośnika różny od hasła docelowego
-(dawna kolumna `label`, 27 wartości; kolumnę `origin` form zastępuje pusty
-`example_index`), `id`, `url`, `lookup_url`,
+(dawna kolumna `label`, 27 wartości), `id`, `url`, `lookup_url`,
 `headword_source`, pola redakcyjne (`Hasło opublikowane`, `Opracowanie
 hasła`, `Zgłoszenie hasła`, `Hasło zgłoszone`, `Hasło zaktualizowane`,
 `Aktualizacja hasła`), kolumny `.text` pięciu etykiet zapisywanych tylko jako

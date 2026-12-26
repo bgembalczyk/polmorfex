@@ -603,7 +603,7 @@ def test_listed_elements_are_deferred_and_columns_restored(
             1,
             "kot",
             senses=[
-                ("Definicja", "d", ""),
+                ("Definicja", "d kot", "d <b>kot</b>"),
                 ("Odsyłacze", refs, ""),
                 ("Warianty", "kocur, mruczek", ""),
                 ("Przykłady użycia", "x", examples),
@@ -623,6 +623,8 @@ def test_listed_elements_are_deferred_and_columns_restored(
     assert [r["target"] for r in tables["references"]] == ['"lis"']
     assert [r["variant"] for r in tables["variants"]] == ['"kocur"']
     assert _texts(tables) == ["Czysty"]
+    # A bold form of the definition has no example.
+    assert "attested_forms" not in tables
     assert not {"target_homonym", "target_sense"} & (
         tables["references"][0].keys()
     )
@@ -643,6 +645,7 @@ def test_listed_elements_are_deferred_and_columns_restored(
         ('"Trzeci"', "repeated_source_url", "examples.text"),
         ('"https://a.pl/3"', "repeated_source_url", "examples.source_url"),
         ('"Bez adresu"', "missing_source_url", "examples.text"),
+        ('"kot"', "form_from_definition", "attested_forms.form"),
     ]
     out = tmp_path / "00b"
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
@@ -659,4 +662,30 @@ def test_listed_elements_are_deferred_and_columns_restored(
             "target_homonym": "",
             "target_sense": "",
         }
+    ]
+
+
+def test_only_forms_of_examples_stay(tmp_path: Path) -> None:
+    """A bold form of the definition moves aside; a broken one first."""
+    example = '<b>kota</b> (<a href="https://a.pl/1">Źródło</a>)'
+    records = [
+        _listed(
+            1,
+            "kot",
+            senses=[
+                ("Definicja", "d", "d <b>kot</b> <b>kot,,a</b>"),
+                ("Przykłady użycia", "x", example),
+            ],
+        )
+    ]
+    tables = _export(tmp_path, records)
+    assert [
+        (r["example_index"], r["form"]) for r in tables["attested_forms"]
+    ] == [("1", '"kota"')]
+    assert [
+        (r["item"], r["value"], r["defer_reason"])
+        for r in tables["deferred/records_items"]
+    ] == [
+        ("", '"kot,,a"', "malformed_form"),
+        ("", '"kot"', "form_from_definition"),
     ]

@@ -136,6 +136,7 @@ REPEATED_VARIANT_REASON = "repeated_variant"
 REPEATED_TEXT_REASON = "repeated_text"
 REPEATED_URL_REASON = "repeated_source_url"
 MISSING_URL_REASON = "missing_source_url"
+DEFINITION_FORM_REASON = "form_from_definition"
 _WORD = re.compile(r"\w+")
 _DOUBLE_QUOTES = re.compile('["\u201c\u201d\u201e]')
 # A form this much shorter than a phrase is only a part of it.
@@ -954,6 +955,15 @@ class UwListed:
             )
             found = _Target(json.loads(target), homonym, sense)
             return _reference_items(level, found, reason) if reason else []
+        if table == FORMS_TABLE and not cells[0]:
+            return [
+                DeferredItem(
+                    "",
+                    cells[1],
+                    DEFINITION_FORM_REASON,
+                    "attested_forms.form",
+                )
+            ]
         if table == VARIANTS_TABLE and cells[0] in self.variants:
             return [
                 DeferredItem(
