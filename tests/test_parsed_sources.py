@@ -18,6 +18,9 @@ from polmorfex.pipeline.parsed_sources import (
     ParsedSources,
     ParsedSourcesOptions,
 )
+from polmorfex.pipeline.parsed_sources import (
+    parsed_sources as parsed_sources_module,
+)
 from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
@@ -120,7 +123,9 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert exported.sample_file["columns"] == kept
 
 
-def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
+def test_parse_copies_only_configured_00b_sources(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Copy only ``COPIED_SOURCES`` verbatim, without ``deferred``."""
     native = tmp_path / "words"
     (native / "ccpl").mkdir(parents=True)
@@ -169,15 +174,6 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
-    output = tmp_path / "normalized"
-    result = ParsedSources.parse(
-        ParsedSourcesOptions(
-            sources_dir=tmp_path / "sources",
-            source_words_dir=native,
-            output_dir=output,
-            workers=1,
-        )
-    )
     assert (
         frozenset(
             {
@@ -188,9 +184,23 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
                 "polish_wfn",
                 "sgjp",
                 "unisegments_metamorphosis",
+                "wiktionary_prefixes",
+                "wiktionary_suffixes",
             }
         )
         == COPIED_SOURCES
+    )
+    monkeypatch.setattr(
+        parsed_sources_module, "COPIED_SOURCES", frozenset({"ccpl"})
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
     )
     assert result.sources == 1
     assert result.records == 1

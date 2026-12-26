@@ -14,6 +14,8 @@ COPIED_SOURCES: frozenset[str] = frozenset(
         "polish_wfn",
         "sgjp",
         "unisegments_metamorphosis",
+        "wiktionary_prefixes",
+        "wiktionary_suffixes",
     }
 )
 

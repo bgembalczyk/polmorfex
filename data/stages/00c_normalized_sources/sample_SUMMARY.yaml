@@ -12,7 +12,9 @@ stats:
     polish_wfn: 262887
     sgjp: 3901929
     unisegments_metamorphosis: 125
-  total_records: 9985682
+    wiktionary_prefixes: 139
+    wiktionary_suffixes: 3229
+  total_records: 9989050
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -408,4 +410,36 @@ tables:
     - case
     - degree
     - number
+    - sources
+  wiktionary_prefixes/sample_records.tsv:
+    path: wiktionary_prefixes/sample_records.tsv
+    storage: git
+    rows: 139
+    bytes: 7954
+    columns:
+    - prefix
+    - meaning_en
+    - source_languages
+    - examples
+    - sources
+  wiktionary_suffixes/sample_records.tsv:
+    path: wiktionary_suffixes/sample_records.tsv
+    storage: git
+    rows: 213
+    bytes: 20149
+    columns:
+    - suffix
+    - kind
+    - meaning_en
+    - source_languages
+    - examples
+    - sources
+  wiktionary_suffixes/sample_suffix_forms.tsv:
+    path: wiktionary_suffixes/sample_suffix_forms.tsv
+    storage: git
+    rows: 100
+    bytes: 4869
+    columns:
+    - suffix
+    - meaning_en
     - sources
