@@ -1432,6 +1432,19 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/source_modules/test_wiktionary_suffixes.py`
   i `tests/source_modules/test_wiktionary_affixes_stage00b.py`.
 
+### REF-426 — przenieść stałe pomocnicze z testów do `tests/helpers/`
+
+- [ ] Przenieść `_SPEC` z
+  `tests/source_modules/test_wiktionary_prefixes.py` do
+  `tests/helpers/constants.py` jako publiczną, opisową stałą (np.
+  `WIKTIONARY_PREFIX_ITEM_SPEC`), dodać ją do `__all__`
+  w `tests/helpers/__init__.py` i zaktualizować import oraz użycia
+  w `tests/source_modules/test_wiktionary_prefixes.py`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza
+  `tests/source_modules/test_wiktionary_prefixes.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
