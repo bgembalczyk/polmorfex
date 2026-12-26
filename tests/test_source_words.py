@@ -1,7 +1,6 @@
 """Tests for the tabular copy of Stage 00a in Stage 00b."""
 
 import json
-from functools import partial
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -15,11 +14,9 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction import (
     Record,
 )
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from tests.test_helpers import (
     SENTENCE,
     export,
@@ -39,11 +36,6 @@ def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
         SPECS_BY_ID._items,  # noqa: SLF001
         "demo",
         SourceSpec.of("demo"),
-    )
-    monkeypatch.setitem(
-        SOURCE_READERS._items,  # noqa: SLF001
-        "demo",
-        partial(RawSource.native_words, fields=("sentence",)),
     )
 
 

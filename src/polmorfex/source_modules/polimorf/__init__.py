@@ -1,7 +1,5 @@
 """Registrations of ``polimorf``."""
 
-from functools import partial
-
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS,
 )
@@ -14,8 +12,6 @@ from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
 )
-from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.shared_cells import SHARED_CELLS, SharedCells
@@ -23,9 +19,6 @@ from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     DEDUPLICATE_ROWS,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
 from polmorfex.source_modules._families.morfeusz.compaction import (
     NAME_CATEGORY,
     NEGATION,
@@ -40,19 +33,9 @@ SAMPLE_FIELDS.register(
     ("form",),
 )
 
-ADAPTERS.register(
-    "polimorf",
-    partial(Row.adapt, adapter=morfeusz, once=False),
-)
-
 HEADERLESS.register(
     "polimorf",
     MORFEUSZ_COLUMNS,
-)
-
-SOURCE_READERS.register(
-    "polimorf",
-    partial(RawSource.native_words, fields=("form",)),
 )
 
 CONSTANT_COLUMNS.register(

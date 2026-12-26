@@ -87,7 +87,7 @@ def test_object_with_an_unknown_key_or_null_is_refused() -> None:
             Lift.of("kaikki_enwiktionary").split_cells(cells)
 
 
-def test_kaikki_keys_stage_00c_does_not_read_are_not_kept() -> None:
+def test_kaikki_keys_that_nothing_reads_are_not_kept() -> None:
     """Skipped keys are accepted, and dropped lists are not read."""
     lift = LIFTS["kaikki_enwiktionary"]
     cells = kaikki_cells() | {

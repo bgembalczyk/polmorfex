@@ -1,7 +1,5 @@
 """Registrations of ``nkjp1m``."""
 
-from functools import partial
-
 from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
 from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
@@ -9,8 +7,6 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
 from polmorfex.pipeline.sample_words import RECORD_WORDS
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -23,9 +19,6 @@ from polmorfex.pipeline.singleton_lists.dataclasses import DerivedPrefixSpec
 from polmorfex.pipeline.singleton_lists.registry import DERIVED_PREFIX_COLUMNS
 from polmorfex.pipeline.source_words.registry import TOKEN_ROWS
 from polmorfex.pipeline.token_rows import TokenRows
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules.nkjp1m.adapter import nkjp
-from polmorfex.source_modules.nkjp1m.extractor import nkjp as native_nkjp
 from polmorfex.source_modules.nkjp1m.sample_words import nkjp_words
 
 SAMPLE_TOKEN_COLUMNS.register(
@@ -51,11 +44,6 @@ LIFTS.register(
     Lift(
         frozenset({"nkjp_ids", "nkjp_par", "nkjp_sent", "nkjp_text", "split"})
     ),
-)
-
-ADAPTERS.register(
-    "nkjp1m",
-    partial(Row.adapt, adapter=nkjp, once=False),
 )
 
 SPLIT_SOURCES.register("nkjp1m")
@@ -92,11 +80,6 @@ TOKEN_ROWS.register(
         shared=("dataset",),
         starts=True,
     ),
-)
-
-SOURCE_READERS.register(
-    "nkjp1m",
-    native_nkjp,
 )
 
 RECORD_WORDS.register("nkjp1m", nkjp_words)

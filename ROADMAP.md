@@ -1,6 +1,6 @@
 # Dalszy rozwój
 
-Stan na 2026-12-25 (listy zasobów zewnętrznych: 2026-12-17). Przegląd kodu i jego otwarte punkty są w
+Stan na 2026-12-26 (listy zasobów zewnętrznych: 2026-12-17). Przegląd kodu i jego otwarte punkty są w
 [`issues.md`](issues.md), a opis pobranych zbiorów w
 [`data/sources/README.md`](data/sources/README.md).
 
@@ -8,16 +8,17 @@ Stan na 2026-12-25 (listy zasobów zewnętrznych: 2026-12-17). Przegląd kodu i 
 
 ### Źródła zebrane, a jeszcze niewykorzystane
 
-Etapy 00a–00c na `master` czytają wszystkie 13 źródeł, które mają tu
+Etapy 00a i 00b na `master` czytają wszystkie 13 źródeł, które mają tu
 manifest; wszystkie są w `lexical/`. Poza `master` albo poza potokiem są:
 
 - źródła wyłączone z linii głównej, w tym wszystkie z grupy `texts/`: każde
   ma gałąź `source/<id>` (opis w wiki, strona „Moduły źródeł”);
-- etapy 01–04, które budują z 00c listę słów, relacje i segmentacje: są na
-  gałęziach `stage/*` (zob. [`README.md`](README.md));
+- etap 00c (znormalizowane źródła) i etapy 01–04, które budują z niego listę
+  słów, relacje i segmentacje: są na gałęziach `stage/*` (zob.
+  [`README.md`](README.md));
 - dane odłożone w 00b (`data/stages/00b_source_words/deferred/`): 437 655
-  rekordów i pojedyncze elementy (formy, relacje, linki), których 00c nie
-  czyta. Trzeba je naprawić albo rozdzielić (np. rekordy Kaikki z wieloma
+  rekordów i pojedyncze elementy (formy, relacje, linki), których odczyt tabel
+  nie oddaje. Trzeba je naprawić albo rozdzielić (np. rekordy Kaikki z wieloma
   znaczeniami).
 
 ### Dane o słowach do wyciągnięcia

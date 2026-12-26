@@ -1,7 +1,5 @@
 """Registrations of ``kaikki_plwiktionary``."""
 
-from functools import partial
-
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
@@ -17,7 +15,6 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.pl_cleanup import PL_CLEANUP_SOURCES
 from polmorfex.pipeline.related_cleanup import RELATED_CLEANUP_SOURCES
 from polmorfex.pipeline.sense_id import SENSE_ID_CONSTANTS
@@ -40,12 +37,6 @@ from polmorfex.pipeline.singleton_lists.dataclasses import (
 from polmorfex.pipeline.singleton_lists.registry import (
     COMPACT_SENSE_INDEX,
     SHAPE_CONSTANT_COLUMNS,
-)
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical.constants import PL_LISTS
-from polmorfex.source_modules._families.kaikki.adapter import kaikki
-from polmorfex.source_modules._families.kaikki.extractor import (
-    kaikki as kaikki_,
 )
 from polmorfex.source_modules.kaikki_plwiktionary.constants import (
     KAIKKI_PL_ADMIN_CATEGORIES,
@@ -138,11 +129,6 @@ LIFTS.register(
         skip=KAIKKI_PL_SKIP,
         depths=KAIKKI_PL_DEPTHS,
     ),
-)
-
-ADAPTERS.register(
-    "kaikki_plwiktionary",
-    partial(kaikki, form_source="declension", lists=PL_LISTS),
 )
 
 PL_CLEANUP_SOURCES.register("kaikki_plwiktionary")
@@ -243,9 +229,4 @@ SHAPE_CONSTANT_COLUMNS.register(
             leaf_value="w",
         ),
     },
-)
-
-SOURCE_READERS.register(
-    "kaikki_plwiktionary",
-    kaikki_,
 )

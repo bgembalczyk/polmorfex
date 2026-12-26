@@ -117,7 +117,7 @@ class Lift:
         return [name for name in self.columns_of(original) if name in keep]
 
     def describe(self, original: Sequence[str]) -> dict[str, Any]:
-        """Return the lifted columns of a table, for Stage 00c."""
+        """Return the lifted columns of a table, for reading it."""
         original_set = set(original)
         found: dict[str, Any] = {
             LISTS_KEY: {

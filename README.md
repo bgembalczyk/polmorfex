@@ -56,7 +56,7 @@ Tabele do 1000
 wierszy danych włącznie zawierają w próbce wszystkie takie wiersze.
 Powyżej tego progu próbkę wybiera hasz BLAKE2b słowa wiersza,
 jeden moduł `SAMPLE_MODULUS` (16384) we wszystkich
-etapach 00a–00c
+etapach 00a–00b
 ([`constants.py`](src/polmorfex/core/constants.py),
 [`sampling.py`](src/polmorfex/core/sampling.py)). Dzięki temu te same
 słowa są w próbkach wszystkich etapów i widać, co się z nimi dzieje
@@ -105,8 +105,8 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
     `unisegments_metamorphosis`) albo pojedyncze elementy (`kaikki_*`,
     `plwordnet`, `nkjp1m`, `wiktionary_*`, `unisegments_metamorphosis`).
     Są to m.in. dane zepsute, hasła z wieloma znaczeniami, wartości z kolumn
-    prawie pustych oraz interpunkcja i nazwy własne z `ccpl`; 00c ich nie
-    czyta.
+    prawie pustych oraz interpunkcja i nazwy własne z `ccpl`; odczyt tabel
+    do nich nie sięga.
   - Części pól 00a, których nie czyta żaden etap, 00b nie zachowuje.
     W `kaikki_*` nie ma też list relacji znaczeniowych (`synonyms`,
     `antonyms`, `hypernyms`, `hyponyms`). Komplet danych jest w 00a.
@@ -114,70 +114,34 @@ tabeli jest dopełniana do 100 wierszy słowami o najmniejszym haszu.
     są scalane w jeden wiersz z tagiem SGJP; te wiersze są na razie
     w `deferred/`
     ([`source_modules/ccpl/table/`](src/polmorfex/source_modules/ccpl/table/__init__.py)).
-- **00c — znormalizowane źródła (`data/stages/00c_normalized_sources/`)**
-  osobny `entries.parquet` dla
-  każdego źródła, przed scalaniem i filtrowaniem słów. Zachowuje formę,
-  lemat, tagi, kwalifikatory, segmentacje, formanty, relacje, powtórzenia
-  i kolejność rekordów. Jawny schemat Arrow przechowuje `links` jako
-  listę struktur, a `inflection` jako strukturę z listą lematów, maską
-  metadanych i tagiem. Obok tych pól są zagnieżdżone kolumny z pełną
-  informacją źródła: `analyses` (każda analiza z lematem, homonimem,
-  UPOS, tagiem i cechami), `parts` (segmenty scalonych form CCPL),
-  `context` (zdanie, pozycja, odstępy), `morphs` (pozycje znaków
-  morfów), `senses`, `templates`, `etymology`, `relations` (rodzaj,
-  nazwa w źródle, kierunek, znaczenie, identyfikatory), `node`
-  (identyfikatory drzewa WFN i plWordNet), `affix_info` (warianty,
-  znaczenia, etymologia afiksu), `fields`, `labels` oraz
-  `source_category` i `source_qualifiers` (oryginalne wartości, gdy
-  normalizacja gubi rozróżnienie). Schemat wynika z adnotacji typów
-  ([`nested_columns.py`](src/polmorfex/pipeline/nested_columns.py)),
-  a zestawienie strat i zysków jest w
-  [`docs/00c-audyt.md`](docs/00c-audyt.md). Dla każdego źródła powstaje publiczna próbka
-  `sample_entries.tsv`, a wspólny `SUMMARY.yaml` podaje liczby rekordów
-  i kolumny każdej tabeli. Obowiązkowe są tylko `form`, `token`,
-  `form_key`, `sources`, `source_table` i `source_field`; każda inna
-  kolumna jest w tabeli i w jej próbce tylko wtedy, gdy ma wartość w
-  choć jednym wierszu źródła (np. CCPL ma 11 z 33 kolumn, a
-  `wiktionary_prefixes` 9). Brakująca kolumna ma przy odczycie
-  wartość domyślną pola `Entry`
-  ([`parsed_parquet/`](src/polmorfex/pipeline/parsed_parquet/)).
-  Starszy format `entries.tsv` nie jest obsługiwany.
-  00c korzysta wyłącznie z tabel etapu 00b i manifestów licencji. Na
-  początku każdego źródła wyciąga z nich słowa
-  ([`word_extraction/`](src/polmorfex/pipeline/word_extraction/)):
-  natywne hasła, formy, relacje do słów lub wystąpienia korpusowe, z
-  polami źródła, a dla tekstów z indeksem i zakresem znaków tokenu.
-  Pusty wpis zachowuje rekord bez słowa. Tymczasowa tabela słów nie
-  jest zachowywana. Pola `source_table` i
-  `source_field` wskazują tabelę i pole pierwotnego rekordu. Forma i lemat zostają takie, jak podało źródło; obok są `homonym`
-  (część lematu po `:`, np. `zamek:s1`) oraz kontrolne `form_key` i
-  `lemma_key`, czyli kanoniczny klucz słowa
-  ([`canonical_word`](src/polmorfex/core/morphology/functions.py): NFC,
-  bez znaków niewidocznych, małe litery), którego używają wszystkie etapy.
 
 Uruchomienie całego potoku albo poszczególnych kroków:
 
 ```sh
 uv run polmorfex run
 uv run polmorfex run --to-stage 00a
-uv run polmorfex run --from-stage 00c
+uv run polmorfex run --from-stage 00b
 ```
 
-Etapy 01, 02, 03a, 03b, 03c, 03d, 04 są poza `master`, na gałęziach
-`stage/01_words`, `stage/02_word_relations`, `stage/03a_base_lemmas`,
+Etapy 00c (znormalizowane źródła), 01, 02, 03a, 03b, 03c, 03d, 04 są poza
+`master`, na gałęziach `stage/00c_normalized_sources`, `stage/01_words`,
+`stage/02_word_relations`, `stage/03a_base_lemmas`,
 `stage/03b_segmentations`, `stage/03c_words`, `stage/03d_inflections`,
-`stage/04_morphs`. Każda z nich zawiera też etapy wcześniejsze, więc
-scalenie gałęzi do `master` przywraca potok aż do jej etapu.
+`stage/04_morphs`. Scalenie `stage/00c_normalized_sources`
+do `master` przywraca 00c. Gałęzie etapów 01–04 powstały, gdy 00c było
+jeszcze na `master`, więc Git uznaje jego usunięcie za nowszą zmianę i samo
+ich scalenie go nie przywraca: przed `stage/01_words` lub wyższą trzeba
+scalić `stage/00c_normalized_sources`. Gałęzie 01–04 nie mają też
+późniejszych porządków z `master`, więc ich scalenie wymaga rozwiązania
+konfliktów.
 
 Narzędzie do benchmarkowania potoku jest na gałęzi `feature/benchmark`.
 Manifesty przebiegu (`RUN_MANIFEST.yaml`) i hashe plików etapów są na gałęzi
 `feature/manifests`.
 
-Domyślnie `run` wykonuje etapy 00a–00c, korzystając z lokalnych plików.
-Granice zakresu są włączne;
-`00` oznacza grupę 00a–00c. Wznowienie korzysta
-z zapisanych wyników wymaganych etapów; 00c zgłasza błąd, gdy w wynikach 00b
-brakuje wybranego źródła.
+Domyślnie `run` wykonuje etapy 00a–00b, korzystając z lokalnych plików.
+Granice zakresu są włączne; `00` oznacza grupę 00a–00b. Wznowienie korzysta
+z zapisanych wyników wymaganych etapów.
 
 `run` korzysta ze wszystkich zadeklarowanych źródeł poza wyłączonymi w
 `DISABLED_BY_DEFAULT`

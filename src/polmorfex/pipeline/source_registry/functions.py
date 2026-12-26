@@ -1,37 +1,28 @@
 """Validation of the source registries."""
 
 from polmorfex.core.source_flags import SPECS_BY_ID
+from polmorfex.pipeline.constants import (
+    SAMPLE_FIELDS,
+    SAMPLE_TOKEN_COLUMNS,
+)
 from polmorfex.pipeline.lifted_tables import LIFTS
-from polmorfex.pipeline.normalized_words import ADAPTERS
 from polmorfex.pipeline.raw_sources import HEADERLESS
 from polmorfex.pipeline.singleton_lists import (
     SINGLETON_LISTS,
     UNWRAPPED_OBJECTS,
 )
-from polmorfex.pipeline.word_extraction import SOURCE_READERS
 
 
 def validate_source_registry() -> None:
     """Verify the registries of the installed source packages agree.
 
-    A source is installed when its package registered an adapter. The
-    other registries must name exactly those sources; the specs may
-    also name a source that keeps a bit in the masks but whose package
-    is not installed.
+    A source is installed when its package said where the words of its
+    rows are: in ``SAMPLE_FIELDS``, or in ``SAMPLE_TOKEN_COLUMNS`` for
+    rows of tokens. The other registries must name only those sources;
+    the specs may also name a source that keeps a bit in the masks but
+    whose package is not installed.
     """
-    installed = set(ADAPTERS)
-    required: tuple[tuple[str, set[str]], ...] = (
-        ("SOURCE_READERS", set(SOURCE_READERS)),
-    )
-    for name, keys in required:
-        missing = sorted(installed - keys)
-        extra = sorted(keys - installed)
-        if missing or extra:
-            msg = (
-                f"Registry {name} out of sync with ADAPTERS: "
-                f"missing={missing}, extra={extra}"
-            )
-            raise ValueError(msg)
+    installed = set(SAMPLE_FIELDS) | set(SAMPLE_TOKEN_COLUMNS)
     known = set(SPECS_BY_ID)
     absent = sorted(installed - known)
     unflagged = sorted(

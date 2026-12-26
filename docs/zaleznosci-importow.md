@@ -19,112 +19,182 @@ Każdą krawędź klasyfikuje się jako:
 - `TC/local` (type_checking/local) — import w bloku
   `TYPE_CHECKING` albo lokalny import wewnątrz funkcji.
 
-Stan odpowiada commitowi `ae733c9` (gałąź `opencode`).
+Stan z 2026-12-26, po przeniesieniu etapu 00c na gałąź
+`stage/00c_normalized_sources`. Liczby to liczby importowanych nazw.
 
 ## Aktualny graf importów
 
 ### Poziom 1: pakiety najwyższego poziomu
 
-Krawędzie liczone są między pakietami najwyższego poziomu
-(bez krawędzi wewnątrz pakietu). Jedynym węzłem spoza listy
-pakietów jest moduł `__main__.py`, który importuje `cli`
-(runtime: 1; TC/local: 0).
+Krawędzie liczone są między pakietami i modułami najwyższego poziomu
+(bez krawędzi wewnątrz pakietu).
 
+- `__main__` importuje:
+  - `cli` — runtime: 1; TC/local: 0
 - `cli` importuje:
-  - `core` — runtime: 16; TC/local: 0
-  - `pipeline` — runtime: 24; TC/local: 0
-  - `sources` — runtime: 2; TC/local: 0
-- `core` importuje:
-  - `sources` — runtime: 7; TC/local: 0
-- `pipeline` importuje:
-  - `core` — runtime: 461; TC/local: 0
-  - `readers` — runtime: 60; TC/local: 0
-  - `sources` — runtime: 9; TC/local: 0
-- `readers` importuje:
-  - `core` — runtime: 16; TC/local: 0
+  - `constants` — runtime: 1; TC/local: 0
+  - `core` — runtime: 3; TC/local: 0
+  - `pipeline` — runtime: 2; TC/local: 0
   - `sources` — runtime: 1; TC/local: 0
-- `sources` — nie importuje innych pakietów najwyższego
-  poziomu.
+- `core` importuje:
+  - `sources` — runtime: 4; TC/local: 0
+- `pipeline` importuje:
+  - `core` — runtime: 156; TC/local: 0
+  - `readers` — runtime: 1; TC/local: 0
+  - `sources` — runtime: 3; TC/local: 0
+- `source_modules` importuje:
+  - `core` — runtime: 22; TC/local: 0
+  - `pipeline` — runtime: 202; TC/local: 1
+  - `readers` — runtime: 1; TC/local: 0
 
 ### Poziom 2: podpakiety i moduły w `pipeline/`
 
 Węzłami są podpakiety (katalogi) oraz pojedyncze moduły bezpośrednio
-w `pipeline/` (`constants`,
-`etymology_cleanup`, `form_cleanup`, `form_headers`,
-`inflected_cleanup`, `nested_columns`, `sample_words`,
-`singleton_lists`, `source_registry`, `types`).
-Krawędzie liczone są bez importów wewnątrz jednego węzła.
+w `pipeline/`. Krawędzie liczone są bez importów wewnątrz jednego węzła.
 
-- `ccpl_table` importuje:
-  - `token_rows` — runtime: 1; TC/local: 0
-- `etymology_cleanup` importuje:
+- `derived_rows` importuje:
   - `form_cleanup` — runtime: 1; TC/local: 0
-  - `singleton_lists` — runtime: 1; TC/local: 0
+  - `lifted_tables` — runtime: 1; TC/local: 0
+  - `source_words` — runtime: 0; TC/local: 1
+- `etymology_cleanup` importuje:
+  - `constants` — runtime: 2; TC/local: 0
+  - `form_cleanup` — runtime: 2; TC/local: 0
 - `form_cleanup` importuje:
+  - `constants` — runtime: 2; TC/local: 0
+  - `sense_coverage` — runtime: 2; TC/local: 0
   - `singleton_lists` — runtime: 1; TC/local: 0
 - `form_headers` importuje:
-  - `form_cleanup` — runtime: 2; TC/local: 0
-  - `singleton_lists` — runtime: 1; TC/local: 0
+  - `form_cleanup` — runtime: 5; TC/local: 0
 - `inflected_cleanup` importuje:
+  - `form_cleanup` — runtime: 3; TC/local: 0
+  - `sense_id` — runtime: 3; TC/local: 0
+- `kaikki_deferral` importuje:
+  - `etymology_cleanup` — runtime: 2; TC/local: 1
   - `form_cleanup` — runtime: 1; TC/local: 0
+  - `kaikki_en_cleanup` — runtime: 8; TC/local: 0
+  - `pl_cleanup` — runtime: 3; TC/local: 0
+  - `pl_compaction` — runtime: 3; TC/local: 0
+  - `related_cleanup` — runtime: 1; TC/local: 0
+  - `sense_id` — runtime: 1; TC/local: 1
+  - `singleton_lists` — runtime: 0; TC/local: 1
+  - `source_words` — runtime: 0; TC/local: 1
+- `kaikki_en_cleanup` importuje:
+  - `constants` — runtime: 1; TC/local: 0
+  - `etymology_cleanup` — runtime: 1; TC/local: 2
+  - `form_cleanup` — runtime: 1; TC/local: 1
+- `nkjp_cleanup` importuje:
+  - `item_deferral` — runtime: 1; TC/local: 0
+  - `text_cleanup` — runtime: 1; TC/local: 0
+- `obserwatorium_uw_cleanup` importuje:
+  - `form_cleanup` — runtime: 1; TC/local: 0
+  - `item_deferral` — runtime: 1; TC/local: 0
   - `singleton_lists` — runtime: 1; TC/local: 0
-- `parsed_parquet` importuje:
-  - `nested_columns` — runtime: 3; TC/local: 0
-- `parsed_sources` importuje:
-  - `nested_columns` — runtime: 1; TC/local: 0
-  - `normalized_words` — runtime: 1; TC/local: 0
-  - `parsed_parquet` — runtime: 7; TC/local: 0
-  - `word_extraction` — runtime: 2; TC/local: 0
-- `polish_wfn` importuje:
-  - `types` — runtime: 1; TC/local: 0
+- `pl_cleanup` importuje:
+  - `constants` — runtime: 1; TC/local: 0
+  - `etymology_cleanup` — runtime: 1; TC/local: 0
+  - `form_cleanup` — runtime: 1; TC/local: 0
+  - `pl_compaction` — runtime: 1; TC/local: 0
+  - `sense_coverage` — runtime: 2; TC/local: 0
+  - `text_cleanup` — runtime: 1; TC/local: 0
+- `plwordnet_cleanup` importuje:
+  - `form_cleanup` — runtime: 1; TC/local: 0
+  - `plwordnet_relations` — runtime: 14; TC/local: 0
+  - `plwordnet_writer_base` — runtime: 9; TC/local: 0
+  - `singleton_lists` — runtime: 1; TC/local: 0
+  - `text_cleanup` — runtime: 1; TC/local: 0
+- `plwordnet_writer_base` importuje:
+  - `constants` — runtime: 1; TC/local: 0
+  - `plwordnet_relations` — runtime: 0; TC/local: 3
+  - `singleton_lists` — runtime: 2; TC/local: 0
 - `raw_sources` importuje:
   - `sample_words` — runtime: 3; TC/local: 0
-- `runner` importuje:
+  - `source_table_result` — runtime: 1; TC/local: 0
+  - `stage_options` — runtime: 1; TC/local: 0
+- `related_cleanup` importuje:
   - `constants` — runtime: 1; TC/local: 0
-  - `parsed_sources` — runtime: 2; TC/local: 0
+  - `form_cleanup` — runtime: 1; TC/local: 0
+  - `pl_cleanup` — runtime: 1; TC/local: 1
+  - `sense_coverage` — runtime: 2; TC/local: 0
+- `runner` importuje:
+  - `constants` — runtime: 4; TC/local: 0
   - `raw_sources` — runtime: 2; TC/local: 0
   - `source_words` — runtime: 2; TC/local: 0
+  - `stage_options` — runtime: 1; TC/local: 0
 - `sample_words` importuje:
-  - `ccpl_table` — runtime: 1; TC/local: 0
+  - `constants` — runtime: 4; TC/local: 0
+- `shared_cells` importuje:
+  - `constants` — runtime: 1; TC/local: 0
+  - `form_cleanup` — runtime: 1; TC/local: 0
 - `singleton_lists` importuje:
-  - `ccpl_table` — runtime: 1; TC/local: 0
-  - `lifted_tables` — runtime: 19; TC/local: 0
+  - `form_cleanup` — runtime: 0; TC/local: 2
+  - `lifted_tables` — runtime: 5; TC/local: 0
 - `source_registry` importuje:
-  - `lifted_tables` — runtime: 2; TC/local: 0
-  - `normalized_words` — runtime: 1; TC/local: 0
+  - `constants` — runtime: 2; TC/local: 0
+  - `lifted_tables` — runtime: 1; TC/local: 0
   - `raw_sources` — runtime: 1; TC/local: 0
   - `singleton_lists` — runtime: 2; TC/local: 0
-  - `word_extraction` — runtime: 2; TC/local: 0
+- `source_table_result` importuje:
+  - `stage_result` — runtime: 1; TC/local: 0
 - `source_words` importuje:
-  - `ccpl_table` — runtime: 1; TC/local: 0
-  - `etymology_cleanup` — runtime: 7; TC/local: 0
-  - `form_cleanup` — runtime: 21; TC/local: 0
-  - `form_headers` — runtime: 8; TC/local: 0
-  - `inflected_cleanup` — runtime: 6; TC/local: 0
-  - `lifted_tables` — runtime: 10; TC/local: 0
-  - `sample_words` — runtime: 3; TC/local: 0
-  - `singleton_lists` — runtime: 54; TC/local: 0
-  - `token_rows` — runtime: 2; TC/local: 0
-  - `word_extraction` — runtime: 1; TC/local: 0
+  - `ccpl_cleanup` — runtime: 5; TC/local: 2
+  - `conditional_defaults` — runtime: 4; TC/local: 0
+  - `constants` — runtime: 13; TC/local: 0
+  - `derived_rows` — runtime: 9; TC/local: 0
+  - `etymology_cleanup` — runtime: 28; TC/local: 1
+  - `form_cleanup` — runtime: 41; TC/local: 5
+  - `form_headers` — runtime: 12; TC/local: 0
+  - `inflected_cleanup` — runtime: 6; TC/local: 1
+  - `item_deferral` — runtime: 6; TC/local: 0
+  - `kaikki_deferral` — runtime: 19; TC/local: 2
+  - `kaikki_en_cleanup` — runtime: 46; TC/local: 0
+  - `lifted_tables` — runtime: 11; TC/local: 4
+  - `nkjp_cleanup` — runtime: 4; TC/local: 0
+  - `obserwatorium_uw_cleanup` — runtime: 12; TC/local: 1
+  - `pl_cleanup` — runtime: 22; TC/local: 0
+  - `pl_compaction` — runtime: 2; TC/local: 0
+  - `plwordnet_cleanup` — runtime: 11; TC/local: 0
+  - `plwordnet_relations` — runtime: 1; TC/local: 1
+  - `plwordnet_writer_base` — runtime: 2; TC/local: 0
+  - `related_cleanup` — runtime: 15; TC/local: 0
+  - `sample_words` — runtime: 4; TC/local: 0
+  - `sense_id` — runtime: 18; TC/local: 0
+  - `shared_cells` — runtime: 4; TC/local: 0
+  - `singleton_lists` — runtime: 85; TC/local: 1
+  - `source_table_result` — runtime: 1; TC/local: 0
+  - `stage_options` — runtime: 1; TC/local: 0
+  - `text_cleanup` — runtime: 5; TC/local: 1
+  - `token_rows` — runtime: 0; TC/local: 2
+  - `unisegments_cleanup` — runtime: 6; TC/local: 0
+  - `word_extraction` — runtime: 3; TC/local: 1
 - `token_rows` importuje:
+  - `constants` — runtime: 4; TC/local: 0
   - `lifted_tables` — runtime: 1; TC/local: 0
 - `word_extraction` importuje:
-  - `ccpl_table` — runtime: 1; TC/local: 0
-  - `etymology_cleanup` — runtime: 1; TC/local: 0
-  - `form_cleanup` — runtime: 5; TC/local: 0
+  - `conditional_defaults` — runtime: 2; TC/local: 0
+  - `constants` — runtime: 4; TC/local: 0
+  - `derived_rows` — runtime: 3; TC/local: 0
+  - `etymology_cleanup` — runtime: 4; TC/local: 0
+  - `form_cleanup` — runtime: 10; TC/local: 0
   - `form_headers` — runtime: 1; TC/local: 0
-  - `inflected_cleanup` — runtime: 2; TC/local: 0
-  - `lifted_tables` — runtime: 4; TC/local: 0
-  - `singleton_lists` — runtime: 14; TC/local: 0
-  - `token_rows` — runtime: 4; TC/local: 0
-  - `types` — runtime: 1; TC/local: 0
+  - `inflected_cleanup` — runtime: 3; TC/local: 0
+  - `kaikki_en_cleanup` — runtime: 7; TC/local: 0
+  - `lifted_tables` — runtime: 5; TC/local: 1
+  - `nkjp_cleanup` — runtime: 2; TC/local: 0
+  - `obserwatorium_uw_cleanup` — runtime: 3; TC/local: 0
+  - `pl_cleanup` — runtime: 2; TC/local: 0
+  - `pl_compaction` — runtime: 2; TC/local: 0
+  - `plwordnet_cleanup` — runtime: 4; TC/local: 0
+  - `related_cleanup` — runtime: 3; TC/local: 0
+  - `sense_id` — runtime: 4; TC/local: 0
+  - `shared_cells` — runtime: 2; TC/local: 0
+  - `singleton_lists` — runtime: 31; TC/local: 0
+  - `token_rows` — runtime: 3; TC/local: 0
+  - `unisegments_cleanup` — runtime: 2; TC/local: 0
 
 ### Cykle
 
-Na poziomie pakietów najwyższego poziomu cykle importów: brak
-(porządek: `cli`/`core`/`readers` -> `sources`/`pipeline` ->
-`core` -> `sources`; `pipeline` nie tworzy cyklu z `core` ani
-`readers`). Również wewnątrz `pipeline/` nie ma cykli.
+Cykli importów wykonywanych przy uruchomieniu nie ma ani między pakietami
+najwyższego poziomu, ani między węzłami `pipeline/`.
 
 ## Docelowy schemat warstw i kierunków importów
 
@@ -161,21 +231,16 @@ importów potwierdzi SRC-00. Dziś żaden pakiet go nie importuje.
 ### Pakiety wewnątrz `pipeline/`
 
 Kierunek importów jest zgodny z kolejnością etapów z krotki `STAGES`
-(`00a`, `00b`, `00c`):
+(`00a`, `00b`):
 moduły późniejszego etapu mogą importować moduły wcześniejszych etapów;
 import z etapu wcześniejszego do późniejszego jest wzbroniony.
 
 Mapowanie etapów na pakiety (zgodne z `STAGE_SPECS` w
 `src/polmorfex/pipeline/runner/constants.py`): `00a` -> `raw_sources`,
-`00b` -> `source_words`, `00c` -> `parsed_sources`.
+`00b` -> `source_words`.
 
-Moduły współdzielone (`types`, `constants`, `token_rows`, `ccpl_table`,
-`lifted_tables`, `singleton_lists`, `nested_columns`,
-`form_cleanup`, `form_headers`, `inflected_cleanup`,
-`etymology_cleanup`, `sample_words`, `normalized_words`,
-`word_extraction`, `parsed_parquet`, `polish_wfn`,
-`source_registry`) stanowią warstwę niższą
-niż etapy: moduły etapów mogą je importować swobodnie; moduły
+Pozostałe podpakiety i moduły `pipeline/` są współdzielone i stanowią
+warstwę niższą niż etapy: moduły etapów mogą je importować swobodnie; moduły
 współdzielone nie importują modułów etapów. Importy między modułami
 współdzielonymi są dozwolone, dopóki nie tworzą cykli (dziś cykli
 brak).
@@ -232,11 +297,10 @@ refaktoryzacji (propozycja nowego zadania REF) albo jest akceptowalne.
   odwrócony względem propozycji. Decyzja: wymaga refaktoryzacji
   (proponowane nowe REF: przenieść importowane typy źródeł do `core`
   albo przesunąć `core.io`/`core.source_flags` ponad `sources`).
-- `source_registry` importuje `raw_sources` (etap `00a`), a
-  `relations` importuje `parsed_sources`
-  (etap `00c`): moduł współdzielony importuje etap (po 1 krawędzi
-  runtime). Decyzja: wymaga refaktoryzacji (proponowane nowe REF:
-  wynieść wspólne typy/stałe do modułu współdzielonego poniżej etapów).
+- `source_registry` importuje `raw_sources` (etap `00a`): moduł
+  współdzielony importuje etap (1 krawędź runtime). Decyzja: wymaga
+  refaktoryzacji (proponowane nowe REF: wynieść wspólne typy/stałe do modułu
+  współdzielonego poniżej etapów).
 - `ccpl_table/constants.py` tworzy instancję `TOKEN_ROWS = TokenRows(...)`
   klasy z `pipeline/token_rows`. Decyzja: wymaga refaktoryzacji
   (proponowane nowe REF: przenieść instancję do `registry.py` pakietu

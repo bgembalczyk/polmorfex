@@ -2,6 +2,14 @@
 
 ## Zadania refaktoryzacyjne (2026-12-21)
 
+2026-12-26: `master` kończy się na etapie 00b. Etap 00c jest na gałęzi
+`stage/00c_normalized_sources`; przed `stage/01_words` i wyższymi trzeba ją
+scalić. Do gałęzi należą REF-381 i REF-383 (ich kod, `readers/base/tags.py`,
+`readers/base/inflection_meta.py` i `readers/lexical/`, zniknął z `master`)
+oraz AUD-07 w części o 00c i jego konsumentach. W pozostałych otwartych
+zadaniach punkty o czytnikach, adapterach i ekstraktorach 00c nie dotyczą
+`master`.
+
 2026-12-24: na polecenie użytkownika usunięto klasy `TsvSampling`,
 `PipelineResult`, `ListColumnStats`, `SourceBinding`, `Reader` (razem
 z podklasami), `SourceInput`, `TagIconParser` i `BlockTextExtractor`.
@@ -2156,7 +2164,6 @@ Przydział testów:
 
 `source_modules/test_ccpl_stage00b.py`:
 
-- `test_ccpl_build_token_accepts_unwrapped_lex_cells`
 - `test_stage00b_ccpl_unwraps_and_defers_multi_lex`
 - `test_stage00b_ccpl_defers_merged_tokens`
 
@@ -2257,20 +2264,20 @@ Plik ma 1122 linie, żadnego testu i 64 definicje na poziomie modułu.
   `tests/test_helpers.py`. Ciał funkcji i nazw nie zmieniać.
 
 - `constants.py`: `NKJP_COLUMNS`, `REPO_ROOT`, `SOURCES_DIR`, `DC`,
-  `ENTRY`, `SYNSET`, `FULL_TOKEN`, `SENTENCE`, `TWO`, `NODES`, `ORIGIN`,
+  `ENTRY`, `SYNSET`, `FULL_TOKEN`, `SENTENCE`, `TWO`, `NODES`,
   `EXPECTED_SAMPLE_ROWS`, `USAGE_ERROR`, `PRAET`, `AGLT`, `Token`,
-  `JSON_COLUMNS`, `CASES`, `UNCHANGED`
-- `tables.py`: `read_jsonl`, `read_entries`, `decoded`
+  `JSON_COLUMNS`, `UNCHANGED`
+- `tables.py`: `read_jsonl`
 - `manifests.py`: `write_manifest`, `load_yaml_mapping`,
   `sources_write_manifest`, `singleton_lists_write_manifest`,
   `write_unsupported_source`
-- `fixtures.py`: `create_fixture_sources`, `sources`, `staged`, `read`,
-  `options`, `full_entry`
+- `fixtures.py`: `create_fixture_sources`, `sources`, `staged_cells`,
+  `options`
 - `raw_exports.py`: `write_files`, `write_raw`, `write_raw_jsonl`,
   `export`, `export_files`, `write_reference_source`,
   `export_wordnet_xml`
 - `ccpl.py`: `token`, `ccpl_record`, `sentence`, `error_record`,
-  `extract`, `write_ccpl`, `token_node`, `ccpl_merge_sentence`, `merge`,
+  `write_ccpl`, `token_node`, `ccpl_merge_sentence`, `merge`,
   `ccpl_merge_forms`, `tok`, `ccpl_recovery_forms`
 - `nkjp.py`: `write_nkjp`, `export_nkjp`
 - `cells.py`: `uw_cells`, `unisegments_cells`, `kaikki_cells` oraz
@@ -2600,8 +2607,8 @@ się migracji reprezentacji tych typów w powyższych zadaniach.
 
 Cel: kod jednego źródła leży w `source_modules/<id>/`, a kod dwóch
 źródeł w `source_modules/_families/<rodzina>/`. Stan 2026-12-26: na
-`master` są etapy 00a–00c; czytniki, ekstraktory, adaptery, rejestracje
-i testy 13 źródeł są już w pakietach, a źródła wyłączone na gałęziach
+`master` są etapy 00a–00b; czytniki, rejestracje i testy 13 źródeł są już
+w pakietach, a źródła wyłączone na gałęziach
 `source/*`. W rdzeniu zostały moduły czyszczenia kilku źródeł,
 porównania identyfikatorów źródeł i sześć wpisów `SPECS_BY_ID`.
 
@@ -2613,7 +2620,7 @@ Wspólne reguły otwartych zadań:
 - Bez reeksportów; układ pakietu jak w REF-378 (`constants.py`,
   `functions.py`, moduł na klasę). Kroki na tyle małe, żeby każdy dało
   się wykonać i sprawdzić osobno.
-- Pliki wyjściowe 00a–00c i kolejność kluczy w `SUMMARY.yaml` bez zmian.
+- Pliki wyjściowe 00a–00b i kolejność kluczy w `SUMMARY.yaml` bez zmian.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q` i porównanie plików zapisywanych w testach.

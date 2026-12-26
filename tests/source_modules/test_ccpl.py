@@ -17,14 +17,12 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.readers import Entry
 from polmorfex.source_modules.ccpl.table import (
     COLUMNS,
-    build_token,
     split_record,
     split_token,
 )
-from tests.test_helpers import FULL_TOKEN, staged
+from tests.test_helpers import FULL_TOKEN, staged_cells
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -44,8 +42,11 @@ def test_ccpl_reads_both_releases_but_not_resource_forks(
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr(f"{path.stem}/1.ann.xml", xml)
             archive.writestr(f"__MACOSX/{path.stem}/._1.ann.xml", "junk")
-    leci = Entry("leci", "lecie\u0107", "fin", token=True)
-    assert staged("ccpl", paths, tmp_path) == [leci, leci]
+    rows = staged_cells("ccpl", paths, tmp_path)
+    assert [
+        tuple(json.loads(row[name]) for name in ("orth", "lex.base"))
+        for row in rows
+    ] == [("leci", ["lecie\u0107"])] * len(paths)
 
 
 def test_ccpl_empty_document_gives_no_words(tmp_path: Path) -> None:
@@ -60,9 +61,8 @@ def test_ccpl_empty_document_gives_no_words(tmp_path: Path) -> None:
             '<lex disamb="1"><base>kot</base>'
             "<ctag>subst:sg:nom:m2</ctag></lex></tok></chunkList>",
         )
-    assert staged("ccpl", paths, tmp_path) == [
-        Entry("kot", "kot", "subst:sg:nom:m2", token=True)
-    ]
+    (row,) = staged_cells("ccpl", paths, tmp_path)
+    assert json.loads(row["orth"]) == "kot"
 
 
 def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
@@ -101,7 +101,7 @@ def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:
     assert not {"chunk", "parse_error", "raw_xml"} & row.keys()
 
 
-def test_ccpl_token_content_gets_columns_and_comes_back() -> None:
+def test_ccpl_token_content_gets_columns() -> None:
     """The form, analyses and names of a token are lists and values."""
     columns = split_token(FULL_TOKEN)
     assert columns == {
@@ -113,11 +113,6 @@ def test_ccpl_token_content_gets_columns_and_comes_back() -> None:
         "segments.lex.ctag": [],
         "segments.ns": [],
     }
-    cells = {name: json.dumps(value) for name, value in columns.items()}
-    back = build_token(cells)
-    # The ``ann`` elements and the white space are not kept.
-    assert [c["tag"] for c in back["children"]] == ["orth", "lex", "lex"]
-    assert split_token(back) == columns
 
 
 @pytest.mark.parametrize(

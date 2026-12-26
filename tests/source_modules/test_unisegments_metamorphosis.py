@@ -25,9 +25,6 @@ from polmorfex.pipeline.unisegments_cleanup import (
     restore_row,
     unisegments_deferral_hit,
 )
-from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
-    unisegments,
-)
 from tests.test_helpers import (
     load_yaml_mapping,
     unisegments_cells,
@@ -312,7 +309,7 @@ def test_unisegments_stage00a_to_00b_round_trip(tmp_path: Path) -> None:
 
 
 def test_wrong_annotations_are_deferred(tmp_path: Path) -> None:
-    """A wrong value is left out of the table and of Stage 00c."""
+    """A wrong value is left out of the table and read back empty."""
     source = "unisegments_metamorphosis"
     write_manifest(tmp_path / "sources", source)
     records = [
@@ -359,15 +356,5 @@ def test_wrong_annotations_are_deferred(tmp_path: Path) -> None:
     assert entry["deferred_items"]["reasons"] == {"wrong_annotation": 2}
     back = list(RawSource(out, source, tables).records("records"))
     assert [r.cells["upos"] for r in back] == ["PRON", "PRON", ""]
-    analyses = [
-        analysis
-        for record in back
-        for entry in unisegments(record.cells)
-        for analysis in entry.analyses
-    ]
-    assert [a.pos for a in analyses] == ["PRON", "PRON", ""]
-    assert ["Person" in {f.name for f in a.features} for a in analyses] == [
-        False,
-        True,
-        False,
-    ]
+    feats = [r.cells["annotation_json"] for r in back]
+    assert ["Person" in cell for cell in feats] == [False, True, False]

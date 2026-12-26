@@ -52,7 +52,7 @@ from polmorfex.pipeline.word_extraction.raw_records import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Sequence
+    from collections.abc import Iterator
     from pathlib import Path
 
     from polmorfex.pipeline.lifted_tables.row import Row
@@ -66,10 +66,6 @@ class Record:
     table: str
     number: int
     cells: Row
-
-    def values_for(self, columns: Sequence[str]) -> tuple[str, ...]:
-        """Return the cells of this record for ``columns``."""
-        return tuple(self.cells.get(name, "") for name in columns)
 
     @classmethod
     def read(

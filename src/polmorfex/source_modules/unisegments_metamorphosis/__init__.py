@@ -1,25 +1,16 @@
 """Registrations of ``unisegments_metamorphosis``."""
 
-from functools import partial
-
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     SINGLETON_LISTS,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.unisegments_cleanup import UD_FEATURES
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
-    unisegments,
-)
 from polmorfex.source_modules.unisegments_metamorphosis.broken_items import (
     BROKEN_ITEMS,
 )
@@ -43,11 +34,6 @@ LIFTS.register(
     ),
 )
 
-ADAPTERS.register(
-    "unisegments_metamorphosis",
-    partial(Row.adapt, adapter=unisegments),
-)
-
 HEADERLESS.register(
     "unisegments_metamorphosis",
     UNISEGMENTS_COLUMNS,
@@ -66,11 +52,6 @@ CONSTANT_COLUMNS.register(
 ITEM_DEFERRAL_SPECS.register(
     "unisegments_metamorphosis",
     BROKEN_ITEMS,
-)
-
-SOURCE_READERS.register(
-    "unisegments_metamorphosis",
-    partial(RawSource.native_words, fields=("form",)),
 )
 
 TABULAR_RULES.register(

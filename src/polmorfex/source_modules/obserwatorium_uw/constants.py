@@ -1,8 +1,6 @@
-"""Constants of the Observatory UW reader."""
+"""Constants of the Observatory UW source."""
 
 # Labels of the UW Observatory field columns that name other words.
-# The lexical reader maps them to relations (``UW_LINKS``) and the
-# Stage 00c lift keeps the columns they label.
 OBSERVATORIUM_SEE_ALSO_LABEL = "Odsyłacze"
 OBSERVATORIUM_VARIANT_LABEL = "Warianty"
 
@@ -42,7 +40,7 @@ OBSERVATORIUM_SENSE_LABELS = (
 )
 
 # The columns ``label.value`` of the fields that are accepted but not
-# kept, as Stage 00c reads only the headword.
+# kept: only the headword of an entry is read from them.
 OBSERVATORIUM_DROPPED_LABELS = (
     "Hasło opublikowane",
     "Opracowanie hasła",
@@ -66,21 +64,6 @@ OBSERVATORIUM_SKIP = (
     ),
 )
 
-UW_ORIGINS = {
-    "angielskie": "en",
-    "francuskie": "fr",
-    "japońskie": "ja",
-    "niemieckie": "de",
-    "włoskie": "it",
-    "rosyjskie": "ru",
-    "łacińskie": "la",
-}
-
-
-UW_LINKS = {
-    OBSERVATORIUM_SEE_ALSO_LABEL: "see_also",
-    OBSERVATORIUM_VARIANT_LABEL: "variant",
-}
 
 __all__ = [
     "OBSERVATORIUM_DROPPED_LABELS",
@@ -89,6 +72,4 @@ __all__ = [
     "OBSERVATORIUM_SENSE_LABELS",
     "OBSERVATORIUM_SKIP",
     "OBSERVATORIUM_VARIANT_LABEL",
-    "UW_LINKS",
-    "UW_ORIGINS",
 ]

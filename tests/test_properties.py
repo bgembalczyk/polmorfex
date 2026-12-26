@@ -6,7 +6,6 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from polmorfex.core.io import escape, json_text, unescape
-from polmorfex.core.morphology import canonical_word
 
 # ``st.text()`` excludes surrogate code points, so every sample always
 # survives the JSON round-trips below.
@@ -33,14 +32,6 @@ def json_values() -> st.SearchStrategy[object]:
 def test_escape_unescape_round_trip(value: str) -> None:
     """``unescape`` undoes ``escape`` for every text."""
     assert unescape(escape(value)) == value
-
-
-@settings(derandomize=True)
-@given(value=TEXT)
-def test_canonical_word_is_idempotent(value: str) -> None:
-    """Applying ``canonical_word`` twice changes nothing."""
-    once = canonical_word(value)
-    assert canonical_word(once) == once
 
 
 @settings(derandomize=True)

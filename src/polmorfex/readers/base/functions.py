@@ -1,4 +1,4 @@
-"""Parsing helpers shared by the per-source readers."""
+"""Parsing helpers shared by the sources."""
 
 import json
 from typing import TYPE_CHECKING, Any
@@ -6,17 +6,6 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from collections.abc import Iterator
     from pathlib import Path
-
-
-def single_word(text: str) -> str:
-    """Return ``text`` if it is one word, else nothing."""
-    parts = text.split()
-    return parts[0] if len(parts) == 1 else ""
-
-
-def joined(values: set[str]) -> str:
-    """Join non-empty values sorted and separated by ``|``."""
-    return "|".join(sorted(values - {""}))
 
 
 def json_values(path: Path) -> Iterator[Any]:

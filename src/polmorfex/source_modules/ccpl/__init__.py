@@ -4,7 +4,6 @@ from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_TOKEN_COLUMNS
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.hooks import (
     XML_ARCHIVE_RULES,
     ZIP_EXPORTERS,
@@ -20,11 +19,8 @@ from polmorfex.pipeline.source_words.registry import RESHAPED
 from polmorfex.pipeline.source_words.reshape import Reshape
 from polmorfex.pipeline.word_extraction.registry import (
     FILE_ORDER,
-    SOURCE_READERS,
 )
 from polmorfex.source_modules.ccpl import table as ccpl_table
-from polmorfex.source_modules.ccpl.adapter import ccpl
-from polmorfex.source_modules.ccpl.extractor import ccpl as ccpl_
 from polmorfex.source_modules.ccpl.sample_words import ccpl_words
 from polmorfex.source_modules.ccpl.table.constants import SEGMENT_COLUMNS
 
@@ -38,11 +34,6 @@ SAMPLE_TOKEN_COLUMNS.register(
     "orth",
 )
 
-ADAPTERS.register(
-    "ccpl",
-    ccpl,
-)
-
 SINGLETON_LISTS.register(
     "ccpl",
     ("lex.base", "lex.ctag"),
@@ -51,11 +42,6 @@ SINGLETON_LISTS.register(
 SPARSE_COLUMNS.register(
     "ccpl",
     SEGMENT_COLUMNS,
-)
-
-SOURCE_READERS.register(
-    "ccpl",
-    ccpl_,
 )
 
 RESHAPED.register(

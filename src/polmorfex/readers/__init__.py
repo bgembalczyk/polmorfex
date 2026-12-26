@@ -1,13 +1,5 @@
-"""Entries of the sources and the helpers that build them."""
+"""Helpers for the values of the source files."""
 
-from polmorfex.readers.base import (
-    Entry,
-    InflectionMeta,
-    json_values,
-)
+from polmorfex.readers.base import json_values
 
-__all__ = [
-    "Entry",
-    "InflectionMeta",
-    "json_values",
-]
+__all__ = ["json_values"]

@@ -7,7 +7,7 @@ an empty cell. Some sources are reshaped: ``lifted_tables`` drops
 columns and gives the keys of JSON values columns of their own,
 ``ccpl_table`` spreads the tags of a CCPL sentence over columns, and
 ``token_rows`` replaces the row of a CCPL or NKJP1M sentence by a row
-for each token. The words of the records are found in Stage 00c.
+for each token.
 """
 
 from polmorfex.pipeline.source_words.dataclasses import SourceWordsOptions

@@ -1,4 +1,4 @@
-"""Stream-restore extracted form-table headers for Stage 00c."""
+"""Stream-restore extracted form-table headers of 00b tables."""
 
 import json
 from typing import TYPE_CHECKING, Any
@@ -94,7 +94,7 @@ def _reinsert_headers(
 
 
 class FormHeaderMerger:
-    """Stream-restore extracted form-table headers for Stage 00c."""
+    """Stream-restore extracted form-table headers of 00b tables."""
 
     def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
         """Open the optional exceptions TSV and load default rule."""

@@ -14,8 +14,12 @@ from polmorfex.core.source_flags import (
     SourceFlag,
     select_sources,
 )
-from polmorfex.pipeline.normalized_words import ADAPTERS
-from polmorfex.pipeline.word_extraction import SOURCE_READERS
+from polmorfex.pipeline.constants import (
+    SAMPLE_FIELDS,
+    SAMPLE_TOKEN_COLUMNS,
+)
+from polmorfex.pipeline.lifted_tables import LIFTS, Lift
+from polmorfex.pipeline.source_registry import validate_source_registry
 from polmorfex.sources import (
     SourceError,
     discover_manifests,
@@ -31,13 +35,27 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def test_registry_covers_every_adapter_and_manifest() -> None:
+def test_registry_covers_every_package_and_manifest() -> None:
     """One entry per source, whichever table names the source."""
     ids = {spec.source_id for spec in SPECS_BY_ID.values()}
     assert len(ids) == len(SPECS_BY_ID.values())
-    assert ids == set(ADAPTERS)
-    assert ids == set(SOURCE_READERS)
+    assert ids == set(SAMPLE_FIELDS) | set(SAMPLE_TOKEN_COLUMNS)
     assert ids == {m.source_id for m in discover_manifests(SOURCES_DIR)}
+
+
+def test_a_source_without_a_package_is_reported(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A spec without a package and an unknown entry are errors."""
+    validate_source_registry()
+    with monkeypatch.context() as patch:
+        patch.setitem(LIFTS._items, "nope", Lift())  # noqa: SLF001
+        with pytest.raises(ValueError, match=r"LIFTS.*nope"):
+            validate_source_registry()
+    monkeypatch.delitem(SAMPLE_FIELDS._items, "plwordnet")  # noqa: SLF001
+    monkeypatch.delitem(LIFTS._items, "plwordnet")  # noqa: SLF001
+    with pytest.raises(ValueError, match=r"without_package=.*plwordnet"):
+        validate_source_registry()
 
 
 def test_every_flag_has_an_entry_and_every_entry_with_a_flag_a_mask() -> None:

@@ -86,7 +86,7 @@ from polmorfex.pipeline.source_words import (
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
 from polmorfex.pipeline.word_extraction import Record
-from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
+from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -220,24 +220,6 @@ def test_unwrap_row_preserves_all_original_columns_when_deferred() -> None:
     assert multi == ("b", "c")
 
 
-def test_ccpl_build_token_accepts_unwrapped_lex_cells() -> None:
-    """``build_token`` reads unwrapped scalar ``lex.*`` cells."""
-    token = build_token(
-        {
-            "orth": '"kot"',
-            "lex.base": '"kot"',
-            "lex.ctag": '"subst:sg:nom:m2"',
-            "segments": "[]",
-        }
-    )
-    lexes = [c for c in token["children"] if c["tag"] == "lex"]
-    assert len(lexes) == 1
-    assert lexes[0]["children"] == [
-        {"tag": "base", "text": "kot"},
-        {"tag": "ctag", "text": "subst:sg:nom:m2"},
-    ]
-
-
 def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
     """CCPL unwraps singleton ``lex.*`` and defers multi-lex tokens."""
     sources = tmp_path / "sources"
@@ -352,7 +334,7 @@ def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
     assert deferred[1][DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
     assert deferred[1][DEFER_COLUMNS_COLUMN] == "lex.base,lex.ctag"
 
-    # Stage 00c reader skips deferred and restores JSON lists.
+    # The reader skips deferred and restores JSON lists.
     raw_00b = RawSource(out, "ccpl", summary["tables"]["ccpl"])
     read_back = list(raw_00b.records("records"))
     assert len(read_back) == 1
@@ -418,7 +400,7 @@ def test_stage00b_ccpl_defers_merged_tokens(tmp_path: Path) -> None:
     assert not set(SEGMENT_COLUMNS) & set(table["json_columns"])
     assert not set(SEGMENT_COLUMNS) & set(table["token_rows"]["columns"])
     active = list(RawSource(out, "ccpl", tables).records("records"))
-    assert build_token(active[0].cells)["children"][0]["text"] == "kot"
+    assert json.loads(active[0].cells["orth"]) == "kot"
     deferred = (
         (out / "deferred" / "ccpl" / "records.tsv")
         .read_text("utf-8")
@@ -560,7 +542,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         "inflection_templates.name,inflection_templates.args"
     )
 
-    # Stage 00c reconstructs full template lists.
+    # The reader reconstructs full template lists.
     read_back = list(
         Record.read(
             out / table["path"],
@@ -2138,23 +2120,16 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
     )
     assert inf_row["senses.form_of.word"] == '"kot"'
 
-    # Stage 00c extractor reads both records and inflected_forms.
-    extracted = tmp_path / "extracted"
-    extracted.mkdir()
+    # Both records and inflected_forms are read back.
     raw_src = RawSource(
         out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
     )
-    words_path = raw_src.extract_words(extracted)
-    lines = words_path.read_text("utf-8").splitlines()
-    hdr = lines[0].split("\t")
-    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    assert {r["source_table"] for r in rows} == {"records", "inflected_forms"}
-    inf_words = [
-        (r["word"], r["source_field"])
-        for r in rows
-        if r["source_table"] == "inflected_forms"
+    assert list(raw_src.records("records"))
+    (inflected,) = raw_src.records("inflected_forms")
+    assert json.loads(inflected.cells["word"]) == "kota"
+    assert json.loads(inflected.cells["senses"])[0]["form_of"] == [
+        {"word": "kot"}
     ]
-    assert inf_words == [("kota", "word"), ("kot", "senses.form_of")]
 
 
 def test_collapse_uniform_lists() -> None:
@@ -2453,7 +2428,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     ]
     assert all(r["defer_reason"] == ERROR_FORM_REASON for r in df_rows)
 
-    # Stage 00c reads active rows with synchronized headers and forms.
+    # Reading gives active rows with synchronized headers and forms.
     read_back = list(
         RawSource(
             out,
@@ -2630,7 +2605,7 @@ def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
         NON_CONSTANT_REASON: 1,
     }
 
-    # Stage 00c restores dataset, pos, and full categories losslessly.
+    # The reader restores dataset, pos, and full categories losslessly.
     read_back = list(
         RawSource(
             out,
@@ -3078,7 +3053,7 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
     )
     assert "Zerwane miękkie przekierowania" in d_row["senses.categories.name"]
 
-    # Stage 00c reconstructs categories with matching kind/source.
+    # The reader reconstructs categories with matching kind/source.
     read_back = list(
         RawSource(
             out,
@@ -3380,7 +3355,7 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
         SPARSE_COLUMN_REASON: 1,
     }
 
-    # Stage 00c restores the 1-sense rows losslessly.
+    # The reader restores the 1-sense rows losslessly.
     read_back = list(
         RawSource(
             out,
@@ -3571,7 +3546,7 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
         '3\t"Język potoczny"',
     ]
 
-    # Stage 00c restores sorted label lists.
+    # The reader restores sorted label lists.
     read_back = list(
         RawSource(
             out,
@@ -4377,7 +4352,7 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
     assert "inflection-template" not in tsv_text
     assert '"class"' not in tsv_text
 
-    # Stage 00c reconstructs every row's forms list losslessly.
+    # The reader reconstructs every row's forms list losslessly.
     read_back = list(
         RawSource(
             out,
@@ -4495,7 +4470,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
     assert cat_meta["rows"] == 1
     assert cat_meta["key_column"] == "inflected_row"
 
-    # Stage 00c restores categories for both rows seamlessly.
+    # The reader restores categories for both rows seamlessly.
     read_back = list(
         RawSource(
             out,
@@ -4512,7 +4487,7 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
 def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
     tmp_path: Path,
 ) -> None:
-    """Reduce inflected_forms.tsv to 5 columns with lossless 00c."""
+    """Reduce inflected_forms.tsv to 5 columns losslessly."""
     sources = tmp_path / "sources"
     write_manifest(sources, "kaikki_enwiktionary")
     records: list[dict[str, Any]] = [
@@ -4696,7 +4671,7 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
     assert head_meta["matched_rows"] == expected_matched
     assert head_meta["exceptions_file"]["rows"] == TWO
 
-    # Stage 00c restores head_templates, senses.tags order, dataset.
+    # The reader restores head_templates, senses.tags order, dataset.
     read_back = list(
         RawSource(
             out,

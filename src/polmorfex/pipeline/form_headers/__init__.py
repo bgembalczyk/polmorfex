@@ -7,7 +7,7 @@ template name matching ``inflection_templates.name`` with
 (``table-tags``, ``inflection-template``, ``class``) from active
 ``forms.{form,source,tags}``, records standard headers once in
 ``SUMMARY.yaml`` metadata, writes non-standard headers to
-``form_table_headers.tsv``, and streams them back in Stage 00c.
+``form_table_headers.tsv``, and streams them back when read.
 
 Re-exports the public API of the :mod:`polmorfex.pipeline.form_headers`
 package.

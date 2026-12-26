@@ -1,9 +1,11 @@
 # Etap 00b: co zawiera każda kolumna
 
-Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-24
-(13 źródeł). Etap 00b przepisuje tabele z 00a i usuwa z nich to, co odczyt
-potrafi odtworzyć. Rekordy i elementy zepsute albo niepasujące do układu
-tabeli aktywnej trafiają bez zmian do `deferred/`, z podanym powodem.
+Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-24 (13
+źródeł). Etap 00b przepisuje tabele z 00a i usuwa z nich to, co odczyt
+potrafi odtworzyć. Etap 00c, który z tych tabel buduje `entries.parquet`,
+jest na gałęzi `stage/00c_normalized_sources`. Rekordy i elementy zepsute
+albo niepasujące do układu tabeli aktywnej trafiają bez zmian do
+`deferred/`, z podanym powodem.
 
 - Tylko `morphynet` ma te same kolumny i wiersze co w 00a. W pozostałych
   tabelach część kolumn pominięto, rozbito na osobne kolumny albo
@@ -31,10 +33,10 @@ na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   `nkjp1m` ma na początku kolumnę `sentence_start`: `1` w pierwszym tokenie
   zdania, dalej pusta. Odczyt liczy z niej `sentence` (numer rekordu, czyli
   zdania, w tabeli 00a, od 1 po wszystkich plikach źródła) i `token_index`
-  (numer tokenu w zdaniu od 1). `ccpl` granic zdań nie ma. Etap 00c czyta te
+  (numer tokenu w zdaniu od 1). `ccpl` granic zdań nie ma. Odczyt podaje te
   wiersze wprost, bez składania ich w zdanie (`SUMMARY.yaml` ma klucz
-  `token_rows` z polem `numbered`, a w `nkjp1m` też `starts`); numerem rekordu jest dla
-  niego `sentence`, a bez niego kolejny numer wiersza.
+  `token_rows` z polem `numbered`, a w `nkjp1m` też `starts`); numerem
+  rekordu jest `sentence`, a bez niego kolejny numer wiersza.
 - **Jedna tabela z kilku plików.** Źródło, którego pliki mają te same
   kolumny (CCPL: dwa archiwa), ma jedną tabelę z wierszami plik po pliku.
 - **`dataset`** (identyfikator źródła) jest kolumną tylko w `ccpl`,
@@ -79,7 +81,7 @@ na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   i `non_constant_column` (wartość inna niż stała z `constant_columns`).
   Gdy zepsuty jest tylko element (forma, link, relacja), do osobnej tabeli
   w `deferred/` trafia sam element, a rekord zostaje aktywny.
-- Etap 00c nie czyta `deferred/`.
+- Odczyt tabel nie sięga do `deferred/`.
 
 Źródła wyłączone z linii głównej są na gałęziach `source/<id>` i nie mają tu
 tabel.
@@ -89,8 +91,8 @@ tabel.
 ### sgjp (`sgjp/records.tsv`, 5 708 373 wiersze, i 3 tabele pomocnicze)
 
 Słownik gramatyczny języka polskiego: jedna forma wyrazu na wiersz. Tabela
-nie ma wierszy, które wynikają z innych (niżej). Etap 00c dostaje z niej
-wszystkie 7 458 563 wiersze 00a.
+nie ma wierszy, które wynikają z innych (niżej). Odczyt odtwarza
+z niej wszystkie 7 458 563 wiersze 00a.
 
 `records.tsv`:
 
@@ -573,7 +575,7 @@ Zasady:
 - W tekście przykładu ciągi spacji i twardych spacji to jedna spacja,
   a znaki są w postaci NFC.
 - Forma zachowuje końcowy cudzysłów lub nawias, który zamyka otwarty w niej.
-- Etap 00c dostaje pola `Odsyłacze` i `Warianty` odtworzone w jednym układzie
+- Odczyt oddaje pola `Odsyłacze` i `Warianty` odtworzone w jednym układzie
   (`por. a, b w zn. 2`), a nie z oryginalną interpunkcją. Nazwy to hasła
   docelowe, a nie tekst odnośników (np. `cyberchondryk`, nie literówka
   `cyberhondryk`).
@@ -820,9 +822,8 @@ Pozostałe reguły (kod:
   z form (1 053 formy, `zero_width_stripped`).
 - Linki z kotwicą będącą kodem języka (`#la`, `#pl`, `#en`…) albo nazwą
   języka w nawiasie dostają w `lang` tę nazwę. Pierwotna kotwica nie jest
-  zachowana, więc czytnik i 00c oddają cel w standardowej postaci
-  `strona#strona (język)`. W czterech rekordach powstał przez to
-  zdublowany link.
+  zachowana, więc czytnik oddaje cel w standardowej postaci `strona#strona
+  (język)`. W czterech rekordach powstał przez to zdublowany link.
 - Tekst etymologii złożony z `pol.`, spacji i `display` linków
   połączonych ` + ` (np. `pol. a- + kot`), gdy
   wszystkie linki rekordu są polskie, nie jest zapisany (5 709 rekordów,
@@ -890,9 +891,9 @@ Reguły (odkładany jest sam element, rekord zostaje):
 Nie są zachowane: `lang` (zawsze `język polski`), `lang_code` (zawsze `pl`),
 `proverbs`, `translations`, `holonyms`, `meronyms`, `hyphenations`,
 `sounds`, `antonyms`, `hypernyms`, `hyponyms` i `synonyms`, w `related`
-klucze `translation` i `topics`, a w `senses` klucze `examples`, `notes`
-i `attestations`. Cztery listy relacji znaczeniowych usunięto na wyraźną
-prośbę, więc etap 00c nie dostaje z nich słów ani powiązań.
+klucze `translation` i `topics`, a w `senses` klucze `examples`, `notes` i
+`attestations`. Cztery listy relacji znaczeniowych usunięto na wyraźną
+prośbę, więc odczyt 00b nie oddaje z nich słów ani powiązań.
 
 Pomiar z 2026-12-25, przed i po odłożeniu wierszy z list użytkownika
 (tabele aktywne bez próbek):
@@ -908,8 +909,8 @@ Pomiar z 2026-12-25, przed i po odłożeniu wierszy z list użytkownika
 | Łącznie aktywne (ze słownikami) | 444 946 → 147 134 | | 22 961 376 → 5 575 126 |
 
 Znikły `forms_recipes.tsv`, `gloss_labels.tsv`, `senses_tags_schemas.tsv`,
-`senses_topics_schemas.tsv` i `related_repeats.tsv`. Etap 00c: 1 357 247
-→ 536 793 wierszy.
+`senses_topics_schemas.tsv` i `related_repeats.tsv`. Wiersze słów 00c (etap
+na gałęzi): 1 357 247 → 536 793 wierszy.
 
 ### kaikki_enwiktionary (200 176 wierszy źródłowych)
 
@@ -993,7 +994,7 @@ Reguły odtwarzania (parametry w `SUMMARY.yaml`):
   strona `Reconstruction:<lang>/<display bez *>`.
 
 Pozostałe metadane (`derived_head_templates`, `constant_columns`,
-słowniki) pozwalają etapowi 00c odtworzyć pełne aktywne rekordy.
+słowniki) pozwalają odczytowi odtworzyć pełne aktywne rekordy.
 
 Z aktywnej etymologii usuwane są identyczne szablony oraz pary
 tekst–cel w `etymology_links`, z zachowaniem pierwszego wystąpienia.
@@ -1103,8 +1104,8 @@ Pomiar z 2026-12-25 (odłożenie wierszy z list użytkownika):
 
 Znikły `forms_tags_schemas.tsv`, `form_table_headers.tsv` i wyjątki
 `records_form_exceptions.tsv`, `records_head_args2_exceptions.tsv`,
-`records_inflection_template_exceptions.tsv`. Etap 00c: 97 627 → 83 011
-wierszy.
+`records_inflection_template_exceptions.tsv`. Wiersze słów 00c (etap na
+gałęzi): 97 627 → 83 011 wierszy.
 
 Wiersze w `deferred/kaikki_enwiktionary/records.tsv` zachowują
 oryginalne kolumny przed rozpakowaniem list i obiektów oraz oryginalne
@@ -1116,21 +1117,21 @@ z reguł wyżej, a pozostałe klucze występują wyłącznie w `deferred/`. Tabe
 aktywne nie zawierają kolumn z obiektami JSON.
 
 Nie są zachowane: `lang` (zawsze `Polish`), `lang_code` (zawsze `pl`),
-`wikipedia`, `meronyms`, `coordinate_terms`, `descendants`,
-`hyphenation`, `hyphenations`, `info_templates`, `sounds`,
-`etymology_number`, `etymology_text`, `etymology_templates.args.{text,tree}`,
-`senses.glosses`, `original_title` i `source`, a
-także listy relacji `antonyms`, `hypernyms`, `hyponyms` i `synonyms` i
-ich odpowiedniki w znaczeniach (`senses.synonyms`, `senses.antonyms`,
-`senses.hypernyms`, `senses.hyponyms`). Te osiem kolumn usunięto na
-wyraźną prośbę, choć czytał je etap 00c, który nie dostaje już z nich
-relacji znaczeniowych ani słów. Od 2026-12-20 wracają klucze, które czyta etap 00c: `etymology_links`,
-`derived.sense`, `related.sense` oraz `senses.id`, `senses.senseid`,
-`senses.qualifier` i `senses.topics`. Z `derived` i `related` zostają
-`word`, `tags` i `sense`, z `categories` samo `name`, a z `forms` pola `form`, `source`,
-`tags` i `raw_tags`. Nie ma też `expansion` w `etymology_templates` i
-`head_templates` oraz większości kluczy `senses`. Zapis te klucze
-przyjmuje, ale ich nie zapisuje.
+`wikipedia`, `meronyms`, `coordinate_terms`, `descendants`, `hyphenation`,
+`hyphenations`, `info_templates`, `sounds`, `etymology_number`,
+`etymology_text`, `etymology_templates.args.{text,tree}`, `senses.glosses`,
+`original_title` i `source`, a także listy relacji `antonyms`, `hypernyms`,
+`hyponyms` i `synonyms` i ich odpowiedniki w znaczeniach (`senses.synonyms`,
+`senses.antonyms`, `senses.hypernyms`, `senses.hyponyms`). Te osiem kolumn
+usunięto na wyraźną prośbę, choć czytał je etap 00c (dziś na gałęzi
+`stage/00c_normalized_sources`), który nie dostaje już z nich relacji
+znaczeniowych ani słów. Od 2026-12-20 wracają klucze, które czyta etap 00c:
+`etymology_links`, `derived.sense`, `related.sense` oraz `senses.id`,
+`senses.senseid`, `senses.qualifier` i `senses.topics`. Z `derived` i
+`related` zostają `word`, `tags` i `sense`, z `categories` samo `name`, a z
+`forms` pola `form`, `source`, `tags` i `raw_tags`. Nie ma też `expansion` w
+`etymology_templates` i `head_templates` oraz większości kluczy `senses`.
+Zapis te klucze przyjmuje, ale ich nie zapisuje.
 
 Poniższe kolumny opisują rekord odtworzony przez odczyt; nie wszystkie
 są zapisane w `records.tsv` (zob. reguły wyżej).

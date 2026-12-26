@@ -1,7 +1,5 @@
 """Registrations of ``kaikki_enwiktionary``."""
 
-from functools import partial
-
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
@@ -36,7 +34,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.sense_id import (
     SENSE_ID_CONSTANTS,
 )
@@ -55,12 +52,6 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.readers.lexical.constants import EN_LISTS
-from polmorfex.source_modules._families.kaikki.adapter import kaikki
-from polmorfex.source_modules._families.kaikki.extractor import (
-    kaikki as kaikki_,
-)
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -232,11 +223,6 @@ LIFTS.register(
     ),
 )
 
-ADAPTERS.register(
-    "kaikki_enwiktionary",
-    partial(kaikki, form_source=None, lists=EN_LISTS),
-)
-
 SENSE_ID_CONSTANTS.register(
     "kaikki_enwiktionary",
     {
@@ -361,9 +347,4 @@ TABLE_SPLITS.register(
             ),
         ),
     ),
-)
-
-SOURCE_READERS.register(
-    "kaikki_enwiktionary",
-    kaikki_,
 )

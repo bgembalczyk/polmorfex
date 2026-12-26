@@ -275,7 +275,7 @@ KAIKKI_EN_LISTS = Keys(
 )
 
 
-# The keys of the lists of Kaikki that Stage 00c does not read. Of the
+# The keys of the lists of Kaikki that are not read. Of the
 # lists of related words it reads only the ``word``.
 KAIKKI_EN_SKIP: Mapping[str, tuple[str, ...]] = {
     "categories": (

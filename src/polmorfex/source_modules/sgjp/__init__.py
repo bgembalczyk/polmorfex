@@ -1,7 +1,5 @@
 """Registrations of ``sgjp``."""
 
-from functools import partial
-
 from polmorfex.pipeline.conditional_defaults import (
     CONDITIONAL_DEFAULTS,
 )
@@ -14,8 +12,6 @@ from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
 )
-from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.sense_id import (
@@ -29,9 +25,6 @@ from polmorfex.pipeline.sense_id import (
 )
 from polmorfex.pipeline.shared_cells import SHARED_CELLS, SharedCells
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
-from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
 from polmorfex.source_modules._families.morfeusz.compaction import (
     NAME_CATEGORY,
     NEGATION,
@@ -46,19 +39,9 @@ SAMPLE_FIELDS.register(
     ("form",),
 )
 
-ADAPTERS.register(
-    "sgjp",
-    partial(Row.adapt, adapter=morfeusz, once=False),
-)
-
 HEADERLESS.register(
     "sgjp",
     MORFEUSZ_COLUMNS,
-)
-
-SOURCE_READERS.register(
-    "sgjp",
-    partial(RawSource.native_words, fields=("form",)),
 )
 
 TABULAR_RULES.register("sgjp", TabularRules(morfeusz=True))

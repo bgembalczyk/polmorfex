@@ -12,14 +12,6 @@ MAX_SAMPLE_BYTES = 300_000
 # in ``MAX_SAMPLE_ROWS`` rows without thinning.
 SAMPLE_MODULUS = 16384
 
-# Relation types that read the same from either word. The pipeline
-# stores such a relation once, in sorted word order, and the readers
-# mark it with the direction ``symmetric``. ``see_also`` is also
-# reported by the directed observatory reader, so readers that never
-# emit it exclude that one type from their symmetric set.
-SYMMETRIC_RELATIONS = frozenset(
-    {"family", "synonym", "antonym", "variant", "see_also"}
-)
 
 # Namespace of the XML attribute names and the identifier attribute in
 # it, as ``ElementTree`` spells them in attribute keys.
@@ -32,7 +24,6 @@ __all__ = [
     "MAX_SAMPLE_ROWS",
     "MIN_SAMPLE_ROWS",
     "SAMPLE_MODULUS",
-    "SYMMETRIC_RELATIONS",
     "XML_ID",
     "XML_NS",
 ]

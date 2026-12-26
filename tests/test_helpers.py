@@ -1,15 +1,10 @@
 """Helpers for building and checking test fixtures."""
 
 import shutil
-from typing import TYPE_CHECKING, get_args, get_origin, get_type_hints
-
-import pyarrow.parquet as pq
+from typing import TYPE_CHECKING
 
 from polmorfex.cli import app
 from polmorfex.core.io import load_yaml
-from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.nested_columns import is_record, unwrapped
-from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.raw_sources import (
     RawSources,
     RawSourcesOptions,
@@ -19,7 +14,6 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.readers import Entry
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -40,17 +34,7 @@ from polmorfex.core.io import (
     dump_yaml,
 )
 from polmorfex.pipeline.runner import PipelineOptions
-from polmorfex.readers.base.entry import (
-    Analysis,
-    Context,
-    Feature,
-    Morph,
-    Part,
-    Relation,
-    Sense,
-)
 from polmorfex.source_modules.ccpl.table import TOKEN_ROWS, Found, split_record
-from polmorfex.sources import load_manifest
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -113,18 +97,6 @@ def write_nkjp(root: Path, sentences: list[dict[str, Any]]) -> None:
         dump_yaml({"tables": {"nkjp1m": {"nkjp1m": {"records": table}}}}),
         encoding="utf-8",
     )
-
-
-def extract(directory: Path, tables: dict[str, Any], tmp: Path) -> list[Any]:
-    """Return the rows of the word table of the NKJP1M export."""
-    scratch = tmp / "scratch"
-    scratch.mkdir()
-    table = RawSource(directory, "nkjp1m", tables).extract_words(scratch)
-    header, *lines = table.read_text(encoding="utf-8").splitlines()
-    return [
-        dict(zip(header.split("\t"), line.split("\t"), strict=True))
-        for line in lines
-    ]
 
 
 def write_ccpl(root: Path, records: list[dict[str, Any]]) -> None:
@@ -482,7 +454,7 @@ def options(tmp_path: Path) -> PipelineOptions:
         stages_dir=tmp_path / "stages",
         workers=1,
         source_ids=frozenset({"morphynet", "sgjp"}),
-        to_stage="00c",
+        to_stage="00b",
     )
 
 
@@ -584,30 +556,6 @@ def sources(root: Path) -> None:
     )
     with zipfile.ZipFile(source / "wfn.zip", "w") as archive:
         archive.writestr("polish-wfn-0.5/polish-wfn.tsv", rows)
-
-
-ORIGIN = Row({"source_table": "records", "source_field": "form"})
-
-
-def full_entry() -> Entry:
-    """Return an entry with every kind of nested value."""
-    analysis = Analysis(
-        "kupić",
-        pos="praet",
-        tag="praet:sg:f:perf",
-        features=(Feature("Case", "Nom"),),
-    )
-    return Entry(
-        "kupiłam",
-        "kupić",
-        analyses=(analysis, Analysis("kupić", tag="x")),
-        parts=(Part("kupiła", 0, 6, analyses=(analysis,)), Part("m", 6, 7)),
-        context=Context(sentence=3, no_space_after=True),
-        morphs=(Morph("kup", 0, 3, (0, 1, 2)), Morph("iła", 3, 6, (3, 4, 5))),
-        senses=(Sense(id="1.1", glosses=("to buy",), form_of=("kupić",)),),
-        relations=(Relation("a", "b", "synonym", sense="1.1"),),
-        source_qualifiers="a,b|c",
-    )
 
 
 EXPECTED_LCP = 3
@@ -955,30 +903,6 @@ def write_manifest(directory: Path, names: list[str], storage: str) -> None:
     )
 
 
-CASES = [
-    ("Dom", "dom"),
-    ("  dom  ", "dom"),
-    ("do­mu", "domu"),
-    ("do\u200bmu", "domu"),
-    ("do\tmu", "do mu"),
-    ("do\nmu", "do mu"),
-    ("dom?", "dom"),
-    ("dom{{ref}}", "dom"),
-    ("i/lub", "i/lub"),
-    ("lub/", "lub"),
-    ("c+a", "c+a"),
-    ("a|b", "a|b"),
-    ("", ""),
-    ("   ", ""),
-    ("123", ""),
-    ("-", ""),
-    ("ó", "ó"),
-    ("ó", "ó"),
-    ("Ó", "ó"),
-    ("İ", "i̇"),
-]
-
-
 def export_nkjp(
     tmp_path: Path,
     sentences: list[dict[str, Any]] | None = None,
@@ -1025,14 +949,10 @@ def export_nkjp(
     return directory, summary["tables"]["nkjp1m"]
 
 
-def staged(
+def staged_cells(
     source_id: str, paths: Sequence[Path], tmp_path: Path
-) -> list[Entry]:
-    """Return the flat fields of the entries of ``paths`` after 00c.
-
-    Rows that are neither a word nor a link (an affix, a synset, a
-    sense relation) are left out.
-    """
+) -> list[dict[str, str]]:
+    """Run Stages 00a and 00b over ``paths`` and read the records."""
     sources_dir = tmp_path / "staged_sources"
     directory = sources_dir / "lexical" / source_id
     directory.mkdir(parents=True)
@@ -1059,62 +979,5 @@ def staged(
         )
     )
     summary = load_yaml_mapping((native / "SUMMARY.yaml").read_text("utf-8"))
-    extracted = tmp_path / "extracted"
-    extracted.mkdir()
-    words = RawSource(
-        native, source_id, summary["tables"][source_id]
-    ).extract_words(extracted)
-    actual = list(Normalized.normalize_words(source_id, Row.read(words)))
-    flat = Entry._fields.index("homonym") + 1
-    assert all(meta["source_table"] for _, meta in actual)
-    return [
-        Entry._make((*entry[:flat], *Entry("")[flat:]))
-        for entry, _ in actual
-        if entry.form or entry.links
-    ]
-
-
-def read(source_id: str, tmp_path: Path, *contents: str) -> list[Entry]:
-    """Read the entries of ``source_id`` from the given ``contents``."""
-    (manifest,) = SOURCES_DIR.glob(f"*/{source_id}/SOURCE.yaml")
-    files = load_manifest(manifest).files
-    paths = []
-    for item, content in zip(files, contents, strict=True):
-        paths.append(tmp_path / item.path)
-        paths[-1].write_text(content, encoding="utf-8")
-    return staged(source_id, paths, tmp_path)
-
-
-def decoded(kind: object, value: object) -> object:
-    """Rebuild a value of ``kind`` from what Arrow gives back."""
-    base, optional = unwrapped(kind)
-    if value is None:
-        return None if optional else ()
-    if get_origin(base) is tuple:
-        item = get_args(base)[0]
-        return tuple(decoded(item, v) for v in cast("list[object]", value))
-    if is_record(base):
-        hints = get_type_hints(base)
-        data = cast("dict[str, object]", value)
-        return base(
-            **{
-                name: decoded(hint, data[name])
-                for name, hint in hints.items()
-                if data.get(name) is not None
-            }
-        )
-    return value
-
-
-def read_entries(path: Path) -> list[Entry]:
-    """Return the entries of ``path``, absent columns as defaults."""
-    entries = []
-    for row in pq.read_table(path).to_pylist():
-        # ``links`` is stored as a struct of names; ``inflection`` is a
-        # struct whose names are the fields of ``Inflection``.
-        if "links" in row:
-            row["links"] = tuple(
-                tuple(link.values()) for link in row["links"] or ()
-            )
-        entries.append(cast("Entry", decoded(Entry, row)))
-    return entries
+    raw_source = RawSource(native, source_id, summary["tables"][source_id])
+    return [record.cells for record in raw_source.records("records")]

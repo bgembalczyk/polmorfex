@@ -10,7 +10,6 @@ from polmorfex.pipeline.constants import (
     TOKEN_INDEX_COLUMN,
     TOKEN_RECORD_COLUMN,
 )
-from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.source_words import (
     TOKEN_ROWS as SOURCE_TOKEN_ROWS,
 )
@@ -25,13 +24,11 @@ from polmorfex.source_modules.ccpl.table import (
     TOKEN_ROWS,
     split_record,
 )
-from polmorfex.source_modules.nkjp1m.adapter import nkjp
 from tests.test_helpers import (
     NKJP_COLUMNS,
     ccpl_record,
     error_record,
     export_nkjp,
-    extract,
     load_yaml_mapping,
     sentence,
     token,
@@ -160,19 +157,22 @@ def test_the_reader_gives_a_record_for_each_row_of_tokens(
     assert [r.cells["nps"] for r in records] == ["false", "true", "false"]
 
 
-def test_words_of_nkjp1m_are_found_from_the_rows_of_tokens(
+def test_each_token_of_nkjp1m_is_read_with_its_cells(
     tmp_path: Path,
 ) -> None:
-    """Each token is a word with its own cells and its sentence."""
+    """Each token has its own cells, sentence and place in it."""
     directory, tables = export_nkjp(tmp_path)
-    rows = extract(directory, tables, tmp_path)
-    assert [(r["word"], r["source_row"], r["token_index"]) for r in rows] == [
-        ("Kot", "1", "1"),
-        ("śpi", "1", "2"),
-        ("Pies", "2", "1"),
+    records = list(RawSource(directory, "nkjp1m", tables).records("records"))
+    assert [(r.number, r.cells["token_index"]) for r in records] == [
+        (1, "1"),
+        (1, "2"),
+        (2, "1"),
     ]
-    assert [r["lemmas"] for r in rows] == ['"kot"', '"spać"', '"pies"']
-    assert [r["nps"] for r in rows] == ["false", "true", "false"]
+    assert [r.cells["lemmas"] for r in records] == [
+        '"kot"',
+        '"spać"',
+        '"pies"',
+    ]
 
 
 def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
@@ -189,16 +189,21 @@ def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
             "dataset": "nkjp1m",
         }
     ]
-    directory, table = export_nkjp(tmp_path, sentences)
-    rows = extract(directory, table, tmp_path)
-    assert [r["word"] for r in rows] == ['\\"', "\\\\", 'a\\"b\\\\c']
-    assert [r["lemmas"] for r in rows] == ['"\\""', '"\\\\"', '"a\\"b\\\\c"']
-    assert [r["poses"] for r in rows] == ['"interp"', '"xxx"', '"subst"']
-    assert [r["cposes"] for r in rows] == ['"Punct"', '"X"', '"N"']
-    assert [r["nps"] for r in rows] == ["false", "true", "false"]
+    directory, tables = export_nkjp(tmp_path, sentences)
+    records = list(RawSource(directory, "nkjp1m", tables).records("records"))
+    quoted = ['"\\""', '"\\\\"', '"a\\"b\\\\c"']
+    assert [r.cells["tokens"] for r in records] == quoted
+    assert [r.cells["lemmas"] for r in records] == quoted
+    assert [r.cells["poses"] for r in records] == [
+        '"interp"',
+        '"xxx"',
+        '"subst"',
+    ]
+    assert [r.cells["cposes"] for r in records] == ['"Punct"', '"X"', '"N"']
+    assert [r.cells["nps"] for r in records] == ["false", "true", "false"]
 
 
-def test_ccpl_words_are_found_from_the_rows_of_tokens(
+def test_ccpl_tokens_are_read_back_from_the_rows_of_tokens(
     tmp_path: Path,
 ) -> None:
     """Valid CCPL tokens stay active; broken XML tokens defer."""
@@ -252,16 +257,9 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
         (directory / "SUMMARY.yaml").read_text("utf-8")
     )
     tables = summary["tables"]["ccpl"]
-    scratch = tmp_path / "scratch"
-    scratch.mkdir()
-    table = RawSource(directory, "ccpl", tables).extract_words(scratch)
-    header, *lines = table.read_text(encoding="utf-8").splitlines()
-    found = [
-        dict(zip(header.split("\t"), line.split("\t"), strict=True))
-        for line in lines
-    ]
-    assert [r["word"] for r in found] == ["a", "kot", "i"]
-    assert "parse_error" not in found[-1]
+    back = list(RawSource(directory, "ccpl", tables).records("records"))
+    assert [json.loads(r.cells["orth"]) for r in back] == ["a", "kot", "i"]
+    assert "parse_error" not in back[-1].cells
     expected_deferred = 2
     assert result.deferred == expected_deferred
 
@@ -348,18 +346,3 @@ def test_nkjp1m_lemmas_are_left_out_deferred_and_read_back(
     ]
     assert json.loads(records[len(words) - 1].cells["tokens"]) == "proszył"
     assert json.loads(records[0].cells["tags"]) == "subst:sg:nom:m2"
-
-    entries = [
-        next(
-            nkjp(
-                Row(
-                    r.cells,
-                    word=json.loads(r.cells["tokens"]),
-                    source_row=str(r.number),
-                )
-            )
-        )
-        for r in records[: len(words)]
-    ]
-    assert [(e.lemma, e.homonym) for e in entries] == [(v, "") for v in read]
-    assert [e.inflection is None for e in entries] == [not v for v in read]

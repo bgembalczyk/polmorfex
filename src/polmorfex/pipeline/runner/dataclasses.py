@@ -35,7 +35,7 @@ class PipelineOptions(StageOptions):
     stages_dir: Path = DEFAULT_STAGES_DIR
     source_ids: frozenset[str] | None = None
     from_stage: str = "00"
-    to_stage: str = "00c"
+    to_stage: str = "00b"
 
     def stage_range(self) -> range:
         """Return the inclusive indexes of the selected stages."""

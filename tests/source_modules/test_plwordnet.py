@@ -9,7 +9,6 @@ from tests.test_helpers import export_wordnet_xml, read_jsonl
 if TYPE_CHECKING:
     from pathlib import Path
 
-import gzip
 import json
 from typing import TYPE_CHECKING
 
@@ -18,149 +17,14 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
-from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words import Normalized
-from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.readers import Entry
-from polmorfex.source_modules.plwordnet.constants import PLWN_SKIP
 from tests.test_helpers import (
     DC,
     ENTRY,
     SYNSET,
-    load_yaml_mapping,
-    staged,
 )
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def test_plwordnet_reads_lemmas_qualifiers_and_relations(
-    tmp_path: Path,
-) -> None:
-    """Read lemmas, diminutives and relations from WN-LMF XML."""
-    xml = (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        '<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">'
-        '<Lexicon id="plwn" language="pl" version="5.0">'
-        '<LexicalEntry id="plwn-ent-1">'
-        '<Lemma writtenForm="kot" partOfSpeech="n"/>'
-        '<Sense id="plwn-unt-1" synset="plwn-syn-1">'
-        '<SenseRelation target="plwn-unt-3" relType="has_diminutive"/>'
-        '<SenseRelation target="plwn-unt-4" relType="derivation"/>'
-        '<SenseRelation target="plwn-unt-5" relType="anto_gradable"/>'
-        "</Sense>"
-        "</LexicalEntry>"
-        '<LexicalEntry id="plwn-ent-2">'
-        '<Lemma writtenForm="kocur" partOfSpeech="n"/>'
-        '<Sense id="plwn-unt-2" synset="plwn-syn-1"/>'
-        "</LexicalEntry>"
-        '<LexicalEntry id="plwn-ent-3">'
-        '<Lemma writtenForm="kotek" partOfSpeech="n"/>'
-        '<Sense id="plwn-unt-3" synset="plwn-syn-2">'
-        '<SenseRelation target="plwn-unt-1" relType="diminutive"/>'
-        "</Sense>"
-        "</LexicalEntry>"
-        '<LexicalEntry id="plwn-ent-4">'
-        '<Lemma writtenForm="koci" partOfSpeech="a"/>'
-        '<Sense id="plwn-unt-4" synset="plwn-syn-3">'
-        '<SenseRelation target="plwn-unt-1" relType="derivation"/>'
-        "</Sense>"
-        "</LexicalEntry>"
-        '<LexicalEntry id="plwn-ent-5">'
-        '<Lemma writtenForm="pies" partOfSpeech="n"/>'
-        '<Sense id="plwn-unt-5" synset="plwn-syn-4">'
-        '<SenseRelation target="plwn-unt-1" relType="anto_gradable"/>'
-        "</Sense>"
-        "</LexicalEntry>"
-        '<LexicalEntry id="plwn-ent-6">'
-        '<Lemma writtenForm="ssak" partOfSpeech="n"/>'
-        '<Sense id="plwn-unt-6" synset="plwn-syn-5"/>'
-        "</LexicalEntry>"
-        '<LexicalEntry id="plwn-ent-7">'
-        '<Lemma writtenForm="CZASOWNIK" partOfSpeech="v"/>'
-        '<Sense id="plwn-unt-7" synset="plwn-syn-6"/>'
-        "</LexicalEntry>"
-        '<LexicalEntry id="plwn-ent-8">'
-        '<Lemma writtenForm="kot\u00a0domowy" partOfSpeech="n"/>'
-        '<Sense id="plwn-unt-8" synset="plwn-syn-1"/>'
-        "</LexicalEntry>"
-        '<Synset id="plwn-syn-1" ili="" partOfSpeech="n">'
-        '<SynsetRelation target="plwn-syn-5" relType="hypernym"/>'
-        "</Synset>"
-        '<Synset id="plwn-syn-2" ili="" partOfSpeech="n"/>'
-        '<Synset id="plwn-syn-3" ili="" partOfSpeech="a"/>'
-        '<Synset id="plwn-syn-4" ili="" partOfSpeech="n"/>'
-        '<Synset id="plwn-syn-5" ili="" partOfSpeech="n">'
-        '<SynsetRelation target="plwn-syn-1" relType="hyponym"/>'
-        '<SynsetRelation target="plwn-syn-6" relType="hyponym"/>'
-        "</Synset>"
-        '<Synset id="plwn-syn-6" ili="" partOfSpeech="v">'
-        '<SynsetRelation target="plwn-syn-5" relType="hypernym"/>'
-        "</Synset>"
-        "</Lexicon></LexicalResource>"
-    )
-    path = tmp_path / "plwordnet.xml.gz"
-    with gzip.open(path, "wt", encoding="utf-8") as handle:
-        handle.write(xml)
-    entries = staged("plwordnet", (path,), tmp_path)
-    words = [entry for entry in entries if entry.form]
-    links = [link for entry in entries for link in entry.links]
-    assert words == [
-        Entry("kot", "kot", "N"),
-        Entry("kocur", "kocur", "N"),
-        Entry("kotek", "kotek", "N", qualifiers="zdrobn."),
-        Entry("koci", "koci", "J"),
-        Entry("pies", "pies", "N"),
-        Entry("ssak", "ssak", "N"),
-    ]
-    # The synset of the skipped headword stays, without a word.
-    summary = load_yaml_mapping((tmp_path / "native/SUMMARY.yaml").read_text())
-    scratch = tmp_path / "scratch"
-    scratch.mkdir()
-    raw = RawSource(
-        tmp_path / "native", "plwordnet", summary["tables"]["plwordnet"]
-    )
-    rows = Row.read(raw.extract_words(scratch))
-    assert "plwn-syn-6" in {
-        sense.id
-        for entry, _ in Normalized.normalize_words("plwordnet", rows)
-        for sense in entry.senses
-    }
-    assert links == [
-        ("kot", "koci", "family"),
-        ("kot", "pies", "antonym"),
-        ("kotek", "kot", "derivation"),
-        ("koci", "kot", "family"),
-        ("pies", "kot", "antonym"),
-        ("kocur", "kot", "synonym"),
-        ("kot", "ssak", "hypernym"),
-        ("kocur", "ssak", "hypernym"),
-    ]
-
-
-@pytest.mark.parametrize(
-    ("headword", "skipped"),
-    [
-        ("CZASOWNIK", True),
-        ("GERUNDIUM odczasownikowe", True),
-        ("ZACZĄĆ_NDK", True),
-        ("CZASOWNIK - PROCES NDK oznaczający zmianę", True),
-        ("zrobienie _AKT_ DK", True),
-        ("zmiana STAN-u", True),
-        ("czasownik", False),
-        ("CZASOWNIKOWY", False),
-        ("typ: CZASOWNIK", False),
-        ("AKTA", False),
-        ("STANY Zjednoczone", False),
-        ("stan", False),
-    ],
-)
-def test_plwordnet_skips_only_names_of_classes(
-    headword: str, *, skipped: bool
-) -> None:
-    """Capital class names are not words; other headwords are."""
-    assert bool(PLWN_SKIP.search(headword)) == skipped
 
 
 def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:

@@ -15,25 +15,8 @@ if TYPE_CHECKING:
 
 from typing import TYPE_CHECKING
 
-from polmorfex.readers import Entry
-from tests.test_helpers import staged
-
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def test_wfn_links_a_word_to_its_parent(tmp_path: Path) -> None:
-    """The fifth column names the node a word derives from."""
-    path = tmp_path / "wfn.zip"
-    with zipfile.ZipFile(path, "w") as archive:
-        archive.writestr(
-            "polish-wfn-0.5/polish-wfn.tsv",
-            "1\tsłowo\tsłowo\t\t\n2\tsłownik\tsłownik\t\t1\n",
-        )
-    assert staged("polish_wfn", (path,), tmp_path) == [
-        Entry("słowo"),
-        Entry("słownik", links=(("słownik", "słowo", "derivation"),)),
-    ]
 
 
 def test_polish_wfn_exports_only_the_network(tmp_path: Path) -> None:
