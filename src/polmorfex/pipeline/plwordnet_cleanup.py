@@ -696,6 +696,8 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
     )
     ex_table: ClassVar[str] = "synset_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SYNSET_EX_COLUMNS
+    columns: ClassVar[tuple[str, ...]] = PLWN_SYNSET_COLUMNS
+    summary_key: ClassVar[str] = PLWN_SYNSETS_KEY
 
     def _is_headword(self, synset_id: str, definition: str) -> bool:
         """Return whether a definition only repeats a headword."""
@@ -778,6 +780,8 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
     duplicate_examples: int = 0
     ex_table: ClassVar[str] = "sense_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SENSE_EX_COLUMNS
+    columns: ClassVar[tuple[str, ...]] = PLWN_ENTRY_COLUMNS
+    summary_key: ClassVar[str] = PLWN_ENTRIES_KEY
 
     def _usable_examples(
         self,

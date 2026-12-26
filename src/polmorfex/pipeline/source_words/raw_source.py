@@ -324,7 +324,7 @@ class RawSource:
         split_ids = split_id_columns_for(source, active_columns, mapped=mapped)
         name = Path(first["path"]).with_suffix(TSV_SUFFIX)
         path = root / (Path(source) / name.name if len(files) > 1 else name)
-        plwn_writer = make_plwn_writer(
+        encoder = make_plwn_writer(
             (root, path.parent),
             (source, table),
             active_columns,
@@ -448,7 +448,7 @@ class RawSource:
                 dedup_groups=dedup_groups,
             ),
             uniform_lists=uniform_lists,
-            plwn_writer=plwn_writer,
+            encoder=encoder,
             # A row folder drops the duplicates itself, before folding.
             deduplicate_rows=(
                 source in DEDUPLICATE_ROWS
