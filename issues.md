@@ -2155,7 +2155,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Usunąć `tests/test_word_readers.py` i `tests/test_polish_wfn.py`.
+- [x] Usunąć `tests/test_word_readers.py` i `tests/test_polish_wfn.py`.
   Oba zawierają tylko docstring, bez testu i pomocnika, więc pokrycie
   się nie zmienia. Testy WFN są
   w `tests/source_modules/test_polish_wfn.py` i zostają.
@@ -2164,6 +2164,9 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   wzmianki pominąć.
 - Weryfikacja: `uv run pytest -q` (ta sama liczba testów przed i po);
   `grep -rn "test_word_readers" tests` nic nie zwraca.
+- Wykonane 2026-12-26: oba pliki usunięte; `uv run pytest -q` daje te
+  same 727 testów, `grep -rn "test_word_readers" tests` nic nie zwraca,
+  ruff i mypy --strict bez uwag.
 
 ### REF-395 — rozdzielić `tests/test_singleton_lists.py`
 
