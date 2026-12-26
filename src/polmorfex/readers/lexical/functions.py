@@ -255,16 +255,4 @@ def kaikki_entries(
                 yield Entry(word), name
 
 
-# ------------------------------------------- Loanwords, affixes & slang
-
-
-def wiktionary_affix_entries(
-    name: str, examples: str, kind: str
-) -> Iterator[Entry]:
-    """Normalize the examples attached to one affix."""
-    for word in examples.split(","):
-        if word != "-" and single_word(word):
-            yield Entry(single_word(word), affix=f"{name}:{kind}")
-
-
 # ----------------------------------------------------------------- CCPL

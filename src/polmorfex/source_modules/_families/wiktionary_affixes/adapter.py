@@ -9,7 +9,9 @@ from polmorfex.readers.base.entry import (
     AffixInfo,
     Relation,
 )
-from polmorfex.readers.lexical import wiktionary_affix_entries
+from polmorfex.source_modules._families.wiktionary_affixes.entries import (
+    wiktionary_affix_entries,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator

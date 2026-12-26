@@ -113,16 +113,6 @@ KAIKKI_MIN_ETY_PARTS = 2
 # Etymology templates naming the Polish base and formants of a word.
 KAIKKI_AFFIXED = frozenset({"af", "affix", "surf"})
 KAIKKI_BORROWED = frozenset({"bor", "bor+", "lbor", "ubor", "slbor"})
-# ----------------------------------------------------------- Polish WFN
-# ---------------------------------------- Lemma & parallel core sources
-UPOS = {
-    "NOUN": "N",
-    "PROPN": "N",
-    "ADJ": "J",
-    "ADV": "R",
-    "VERB": "V",
-    "AUX": "V",
-}
 
 __all__ = [
     "EN_LISTS",
@@ -149,5 +139,4 @@ __all__ = [
     "KAIKKI_TEMPLATES",
     "KAIKKI_WORD_LISTS",
     "PL_LISTS",
-    "UPOS",
 ]

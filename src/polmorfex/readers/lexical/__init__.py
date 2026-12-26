@@ -12,7 +12,6 @@ from polmorfex.readers.lexical.constants import (
     KAIKKI_SKIPPED,
     KAIKKI_WORD_LISTS,
     PL_LISTS,
-    UPOS,
 )
 from polmorfex.readers.lexical.functions import (
     affix_kind,
@@ -20,7 +19,6 @@ from polmorfex.readers.lexical.functions import (
     kaikki_entries,
     kaikki_links,
     qualifiers,
-    wiktionary_affix_entries,
 )
 
 __all__ = [
@@ -35,11 +33,9 @@ __all__ = [
     "KAIKKI_SKIPPED",
     "KAIKKI_WORD_LISTS",
     "PL_LISTS",
-    "UPOS",
     "affix_kind",
     "etymology",
     "kaikki_entries",
     "kaikki_links",
     "qualifiers",
-    "wiktionary_affix_entries",
 ]
