@@ -11,12 +11,14 @@ from polmorfex.pipeline.source_words import (
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
+from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_DC_DESC_KEY,
     PLWN_DC_ID_KEY,
     PLWN_DC_REL_KEY,
     PLWN_DC_TYPE_KEY,
     PLWN_ID_SUFFIXES,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
     expand_id,
     inverse_of,
     shorten_id,

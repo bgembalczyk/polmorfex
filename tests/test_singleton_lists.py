@@ -90,7 +90,7 @@ from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
 )
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
+from polmorfex.source_modules.plwordnet.constants import (
     PLWN_DC,
 )
 from tests.test_helpers import TWO, load_yaml_mapping, write_raw_jsonl

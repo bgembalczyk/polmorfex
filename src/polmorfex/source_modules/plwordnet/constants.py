@@ -2,9 +2,8 @@
 
 import re
 
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
-    PLWN_DC,
-)
+PLWN_DC = "{https://globalwordnet.github.io/schemas/dc/}"
+
 
 PLWN_DC_TYPE = f"{PLWN_DC}type"
 
@@ -72,6 +71,7 @@ PLWN_OTHER_FAMILY = frozenset({"plwn:3425", "plwn:3426", "plwn:3587"})
 PLWN_HYPERNYM = frozenset({"hypernym", "instance_hypernym"})
 
 __all__ = [
+    "PLWN_DC",
     "PLWN_DC_DESCRIPTION",
     "PLWN_DC_TYPE",
     "PLWN_HYPERNYM",

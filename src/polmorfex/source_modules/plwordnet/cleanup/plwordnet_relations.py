@@ -4,79 +4,26 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, NamedTuple
 
-if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
-
-PLWN_DC = "{https://globalwordnet.github.io/schemas/dc/}"
-PLWN_DC_TYPE_KEY = f"{PLWN_DC}type"
-PLWN_DC_DESC_KEY = f"{PLWN_DC}description"
-PLWN_DC_ID_KEY = f"{PLWN_DC}identifier"
-PLWN_DC_REL_KEY = f"{PLWN_DC}relation"
-# The attributes of a relation, in the order of ``PlwnRelation``.
-PLWN_RELATION_KEYS: tuple[str, ...] = (
-    "target",
-    "relType",
-    "note",
+from polmorfex.source_modules.plwordnet.cleanup.constants import (
+    ANTONYM_ACROSS_POS_REASON,
+    ANTONYM_IN_SYNSET_REASON,
+    ANY_INVERSE,
+    ID_HEAD,
+    MASCULINE,
+    PLWN_ALSO,
     PLWN_DC_DESC_KEY,
     PLWN_DC_ID_KEY,
-    PLWN_DC_REL_KEY,
     PLWN_DC_TYPE_KEY,
+    PLWN_ID_SUFFIXES,
+    PLWN_INVERSES,
+    PLWN_NOTE_PREFIX,
+    PLWN_ONE_WAY_ALSO,
+    PLWN_SYMMETRIC_RELATIONS,
+    REVERSED_RELATION_REASON,
 )
-PLWN_NOTE_PREFIX = "Export compatibility: "
-# The type "męskość", from a feminine name to a masculine one.
-_MASCULINE = "other:plwn:3587"
-REVERSED_RELATION_REASON = "reversed_relation"
-ANTONYM_IN_SYNSET_REASON = "antonym_in_synset"
-ANTONYM_ACROSS_POS_REASON = "antonym_across_parts_of_speech"
-# Relation types whose every relation has an inverse of the other type,
-# with the same number.
-PLWN_INVERSES: dict[str, str] = {
-    "hyponym": "hypernym",
-    "instance_hyponym": "instance_hypernym",
-    "holonym": "meronym",
-    "holo_member": "mero_member",
-    "holo_part": "mero_part",
-    "holo_substance": "mero_substance",
-    "holo_location": "mero_location",
-    "holo_portion": "mero_portion",
-    "involved": "role",
-    "involved_agent": "agent",
-    "involved_patient": "patient",
-    "involved_instrument": "instrument",
-    "involved_location": "location",
-    "involved_result": "result",
-    "state_of": "be_in_state",
-    "is_caused_by": "causes",
-    "simple_aspect_ip": "simple_aspect_pi",
-    "secondary_aspect_ip": "secondary_aspect_pi",
-    "has_diminutive": "diminutive",
-    "has_augmentative": "augmentative",
-    "has_feminine": "feminine",
-    "has_young": "young",
-}
-_ANY_INVERSE = PLWN_INVERSES | {
-    kept: dropped for dropped, kept in PLWN_INVERSES.items()
-}
-# Thousands of ``also`` relations have no inverse. They are stored under
-# this key, which has the ``relType`` of ``also``.
-PLWN_ALSO = "also"
-PLWN_ONE_WAY_ALSO = "also:one_way"
-PLWN_SYMMETRIC_RELATIONS = frozenset(
-    {
-        PLWN_ALSO,
-        "eq_synonym",
-        "attribute",
-        "derivation",
-        "similar",
-        "anto_gradable",
-        "anto_simple",
-        "anto_converse",
-        "other:plwn:19",
-        "other:plwn:3492",
-        "other:plwn:3493",
-        "other:plwn:3494",
-    }
-)
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Mapping
 
 
 def inverse_of(relation: str) -> str:
@@ -84,7 +31,7 @@ def inverse_of(relation: str) -> str:
     if relation in PLWN_SYMMETRIC_RELATIONS:
         return relation
     rel_type, separator, number = relation.partition(":")
-    inverse = _ANY_INVERSE.get(rel_type)
+    inverse = ANY_INVERSE.get(rel_type)
     return f"{inverse}{separator}{number}" if inverse else ""
 
 
@@ -175,29 +122,20 @@ class PlwnRelation(NamedTuple):
         return key
 
 
-# Almost every identifier is a UUID that ends in one of these. It is
-# stored as its first eight characters and the mark of the ending.
-PLWN_ID_SUFFIXES: dict[str, str] = {
-    "": "-aac4-11ed-aae5-0242ac130002",
-    "+": "-aac5-11ed-aae5-0242ac130002",
-}
-_ID_HEAD = 8
-
-
 def expand_id(cell: str, suffixes: Mapping[str, str]) -> str:
     """Return the identifier that ``shorten_id`` stored as ``cell``."""
-    mark = cell[_ID_HEAD:]
-    if len(cell) < _ID_HEAD or mark not in suffixes:
+    mark = cell[ID_HEAD:]
+    if len(cell) < ID_HEAD or mark not in suffixes:
         return cell
-    return f"{cell[:_ID_HEAD]}{suffixes[mark]}"
+    return f"{cell[:ID_HEAD]}{suffixes[mark]}"
 
 
 def shorten_id(node_id: str) -> str:
     """Return the short form of an identifier without its prefix."""
     cell = node_id
     for mark, suffix in PLWN_ID_SUFFIXES.items():
-        if node_id[_ID_HEAD:] == suffix:
-            cell = f"{node_id[:_ID_HEAD]}{mark}"
+        if node_id[ID_HEAD:] == suffix:
+            cell = f"{node_id[:ID_HEAD]}{mark}"
     if expand_id(cell, PLWN_ID_SUFFIXES) != node_id:
         msg = f"Ambiguous plWordNet identifier {node_id!r}"
         raise ValueError(msg)
@@ -274,7 +212,7 @@ def _wrong_sense_relation(
     """Return why a relation of two senses cannot be true, or ""."""
     entry_row, synset_id = state.links[row - 1]
     target_entry, target_synset = state.links[target_row - 1]
-    if relation == _MASCULINE:
+    if relation == MASCULINE:
         source = state.entry_forms[entry_row - 1]
         target = state.entry_forms[target_entry - 1]
         if source.endswith("a") and not target.endswith("a"):

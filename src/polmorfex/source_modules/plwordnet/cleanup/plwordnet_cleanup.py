@@ -1,7 +1,6 @@
 """Stage 00b normalization and mergers for plWordNet."""
 
 import json
-import re
 import unicodedata
 from collections import Counter, defaultdict
 from contextlib import ExitStack
@@ -23,11 +22,33 @@ from polmorfex.pipeline.singleton_lists.constants import (
     DERIVED_TEMPLATE_COLUMNS_KEY,
 )
 from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
+from polmorfex.source_modules.plwordnet.cleanup.constants import (
+    CODE_LENGTH,
+    DEFERRED_RELATION_COLUMNS,
+    MALFORMED_DEFINITION,
+    MALFORMED_DEFINITION_REASON,
+    PLACEHOLDER_EXAMPLE_REASON,
     PLWN_ALSO,
+    PLWN_ENTRIES_KEY,
+    PLWN_ENTRY_COLUMNS,
     PLWN_ID_SUFFIXES,
     PLWN_ONE_WAY_ALSO,
     PLWN_RELATION_KEYS,
+    PLWN_SENSE_COLUMNS,
+    PLWN_SENSE_EX_COLUMNS,
+    PLWN_SENSE_REL_COLUMNS,
+    PLWN_SOURCE,
+    PLWN_SYNSET_COLUMNS,
+    PLWN_SYNSET_EX_COLUMNS,
+    PLWN_SYNSET_PREFIX,
+    PLWN_SYNSET_REL_COLUMNS,
+    PLWN_SYNSETS_KEY,
+    PLWN_UNIT_PREFIX,
+    SPACE_RUN,
+    SYNONYM_DEFINITION_REASON,
+    TWO_LETTERS,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
     PlwnNodes,
     PlwnRelation,
     PlwnState,
@@ -40,11 +61,6 @@ from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
     without_inverses,
 )
 from polmorfex.source_modules.plwordnet.cleanup.plwordnet_writer_base import (
-    DEFERRED_RELATION_COLUMNS,
-    MALFORMED_DEFINITION_REASON,
-    PLACEHOLDER_EXAMPLE_REASON,
-    PLWN_SOURCE,
-    SYNONYM_DEFINITION_REASON,
     PlWordNetWriterBase,
     file_meta,
     open_sampled_tsv,
@@ -54,74 +70,24 @@ from polmorfex.source_modules.plwordnet.cleanup.plwordnet_writer_base import (
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
-PLWN_SYNSET_PREFIX = "plwn-syn-"
-PLWN_UNIT_PREFIX = "plwn-unt-"
-# A definition cut to "og.", with the rest of a tag, or with a stray
-# mark before its text.
-_MALFORMED_DEFINITION = re.compile(r"^og\.$|<as[0-9A-F]{3}>|^[$.:] ")
-_SPACE_RUN = re.compile("[ \u00a0]+")
-_TWO_LETTERS = re.compile(r"[^\W\d_]{2}")
-# The longest example of small letters which is a code, not a phrase.
-_CODE_LENGTH = 4
-
-PLWN_SYNSETS_KEY = "plwordnet_synsets"
-PLWN_ENTRIES_KEY = "plwordnet_entries"
-PLWN_SYNSET_COLUMNS: tuple[str, ...] = ("id", "ili", "definition")
-# ``position`` of an entry is its row number.
-PLWN_ENTRY_COLUMNS: tuple[str, ...] = ("written_form", "part_of_speech")
-PLWN_ENTRY_SOURCE_COLUMNS: frozenset[str] = frozenset(
-    {
-        "record.children.tag",
-        "record.children.attributes.id",
-        "record.children.attributes.synset",
-        "record.children.children.tag",
-        *(
-            f"record.children.children.attributes.{key}"
-            for key in PLWN_RELATION_KEYS
-        ),
-        "record.children.children.text",
-    }
-)
-PLWN_SENSE_COLUMNS: tuple[str, ...] = ("entry_row", "sense_id", "synset_row")
-PLWN_SENSE_REL_COLUMNS: tuple[str, ...] = (
-    "sense_row",
-    "relation_row",
-    "target_row",
-)
-PLWN_SENSE_EX_COLUMNS: tuple[str, ...] = ("sense_row", "text")
-PLWN_SYNSET_SOURCE_COLUMNS: frozenset[str] = frozenset(
-    {
-        "record.attributes.ili",
-        "record.attributes.partOfSpeech",
-        "record.children.tag",
-        *(f"record.children.attributes.{key}" for key in PLWN_RELATION_KEYS),
-        "record.children.text",
-    }
-)
-PLWN_SYNSET_REL_COLUMNS: tuple[str, ...] = (
-    "synset_row",
-    "relation_row",
-    "target_row",
-)
-PLWN_SYNSET_EX_COLUMNS: tuple[str, ...] = ("synset_row", "text")
 PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("relation", *RelationType._fields)
 
 
 def _is_malformed_definition(definition: str) -> bool:
     """Return whether a definition is cut or has a stray mark."""
-    return _MALFORMED_DEFINITION.search(definition) is not None
+    return MALFORMED_DEFINITION.search(definition) is not None
 
 
 def clean_text(text: str) -> str:
     """Return an example, a definition or a headword in clean form."""
-    text = _SPACE_RUN.sub(" ", ZERO_WIDTH_RE.sub("", text)).strip(" ")
+    text = SPACE_RUN.sub(" ", ZERO_WIDTH_RE.sub("", text)).strip(" ")
     return unicodedata.normalize("NFC", text)
 
 
 def _is_placeholder_example(text: str) -> bool:
     """Return whether an example has no words, only a mark or code."""
-    code = len(text) <= _CODE_LENGTH and text.isalpha() and text.islower()
-    return code or not _TWO_LETTERS.search(text)
+    code = len(text) <= CODE_LENGTH and text.isalpha() and text.islower()
+    return code or not TWO_LETTERS.search(text)
 
 
 def _relation_columns(row: Mapping[str, str], prefix: str) -> list[list[Any]]:

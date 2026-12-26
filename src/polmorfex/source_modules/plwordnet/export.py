@@ -2,18 +2,18 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_cleanup import (
+from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_ENTRY_SOURCE_COLUMNS,
+    PLWN_SOURCE,
     PLWN_SYNSET_SOURCE_COLUMNS,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_cleanup import (
     PlWordNetEntryWriter,
     PlWordNetSynsetWriter,
     write_plwn_links,
 )
 from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
     PlwnState,
-)
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_writer_base import (
-    PLWN_SOURCE,
 )
 
 if TYPE_CHECKING:

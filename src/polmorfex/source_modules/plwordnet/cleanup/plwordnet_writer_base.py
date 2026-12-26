@@ -6,9 +6,11 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from polmorfex.core.io import SampledTsvWriter, escape
 from polmorfex.pipeline.constants import TSV_SUFFIX
-from polmorfex.pipeline.singleton_lists.constants import (
-    DEFER_REASON_COLUMN,
-    DEFERRED_DIRNAME,
+from polmorfex.pipeline.singleton_lists.constants import DEFERRED_DIRNAME
+from polmorfex.source_modules.plwordnet.cleanup.constants import (
+    DEFERRED_TABLES,
+    EXPORT_COMPATIBILITY_REASON,
+    PLWN_SOURCE,
 )
 
 if TYPE_CHECKING:
@@ -16,28 +18,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.source_modules.plwordnet.cleanup import plwordnet_relations
-
-PLWN_SOURCE = "plwordnet"
-EXPORT_COMPATIBILITY_REASON = "export_compatibility"
-MALFORMED_DEFINITION_REASON = "malformed_definition"
-SYNONYM_DEFINITION_REASON = "synonym_as_definition"
-PLACEHOLDER_EXAMPLE_REASON = "placeholder_example"
-DEFERRED_RELATION_COLUMNS = (
-    "source_id",
-    "target_id",
-    "rel_type",
-    "note",
-    "dc_description",
-    "dc_identifier",
-    "dc_relation",
-    "dc_type",
-    DEFER_REASON_COLUMN,
-)
-# The columns of each table of deferred elements.
-_DEFERRED_TABLES = {
-    "synset_definitions": ("synset_id", "definition", DEFER_REASON_COLUMN),
-    "sense_examples": ("sense_id", "text", DEFER_REASON_COLUMN),
-}
 
 
 def strip_prefix(value: str, prefix: str, label: str) -> str:
@@ -103,7 +83,7 @@ class PlWordNetWriterBase:
                 / DEFERRED_DIRNAME
                 / self.directory.relative_to(self.root)
                 / f"{table}{TSV_SUFFIX}",
-                _DEFERRED_TABLES[table],
+                DEFERRED_TABLES[table],
             )
             self._deferred[table] = writer
         self._reasons[table][values[-1]] += 1
@@ -118,7 +98,7 @@ class PlWordNetWriterBase:
         """Build SUMMARY entries for the deferred elements."""
         entries: dict[str, Any] = {}
         for table, writer in self._deferred.items():
-            meta = file_meta(self.root, writer, _DEFERRED_TABLES[table])
+            meta = file_meta(self.root, writer, DEFERRED_TABLES[table])
             meta["reasons"] = dict(self._reasons[table])
             entries[f"deferred_{table}_file"] = meta
         return entries
