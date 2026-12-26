@@ -1473,6 +1473,11 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   w `tests/helpers/__init__.py`): `_URL`, `_link`, `_record`,
   `_export`, `_references`, `_texts`, `_YEARS`, `_listed` i `_reasons`.
   Zaktualizować importy i wywołania w `tests/test_uw_cleanup.py`.
+- [ ] Przenieść `_sentence` (jako publiczną funkcję bez kolizji
+  z `tests.helpers.sentence`, np. w `tests/helpers/nkjp.py`) oraz
+  `WORDS` z `tests/test_token_rows.py` do `tests/helpers/` (z eksportem
+  w `tests/helpers/__init__.py`) i zaktualizować importy oraz użycia
+  w `tests/test_token_rows.py`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza
@@ -1480,7 +1485,8 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/source_modules/test_sgjp.py`,
   `tests/source_modules/test_polimorf.py`,
   `tests/source_modules/test_kaikki_enwiktionary_etymology.py`,
-  `tests/test_uw_cleanup.py` i `tests/test_listed_deferral.py`.
+  `tests/test_uw_cleanup.py`, `tests/test_token_rows.py`
+  i `tests/test_listed_deferral.py`.
 
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
