@@ -1380,14 +1380,17 @@ SRC-07m, krok e na końcu.
 
 ### SRC-10 — `obserwatorium_uw`
 
-- [ ] Przenieść `pipeline/obserwatorium_uw_cleanup.py` (931 linii)
-  i `source_words/table_writers/uw_sidecars.py` do
-  `source_modules/obserwatorium_uw/cleanup/`. Po SRC-09.
+- [ ] Przenieść `pipeline/obserwatorium_uw_cleanup.py` (931 linii) do
+  `source_modules/obserwatorium_uw/cleanup/`, a plik
+  `pipeline/source_words/table_writers/uw_sidecars.py` bezpośrednio do
+  `source_modules/obserwatorium_uw/uw_sidecars.py`. Po SRC-09.
   1. Podzielić moduł na pakiet w miejscu (jak REF-378).
   2. Dodać haki zamiast `source == UW_SOURCE` w `raw_source.py` oraz
      wywołań z `column_layout.py`, `row_checks.py`, `table_writers.py`,
      `word_extraction/raw_records.py` i `record.py`.
-  3. Przenieść pakiet.
+  3. Przenieść pakiet czyszczenia i `uw_sidecars.py`. Uruchamiać
+     `UwSidecars` przez haki źródła i zachować format tabel bocznych
+     oraz wpisów w `SUMMARY.yaml`.
 - Testy: `tests/test_uw_cleanup.py`,
   `tests/source_modules/test_obserwatorium_uw.py`.
 
