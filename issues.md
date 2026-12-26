@@ -1258,6 +1258,36 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
 
+### REF-420 — upublicznić funkcje i uprościć typy wyników w `ccpl/cleanup/functions.py`
+
+- [ ] W `src/polmorfex/source_modules/ccpl/cleanup/functions.py`
+  upublicznić 11 funkcji przez usunięcie wiodącego `_`:
+  `_token_has_blank_ctag`, `_has_bad_unicode`,
+  `_is_missing_pl_diacritics`, `_pair_cols`, `_check_broken`,
+  `_check_script_and_chars`, `_check_filter_predicates`,
+  `_check_tag_pos`, `_check_word_shape`, `_check_lex_noise`
+  i `_check_casing_and_errors`. Zaktualizować ich wywołania w module.
+- [ ] Uprościć typy wyników (lub zastąpić je klasami / nazwanymi typami)
+  dla `check_broken`, `check_script_and_chars`,
+  `check_filter_predicates`, `check_tag_pos`, `check_word_shape`,
+  `check_lex_noise`, `check_casing_and_errors` oraz `ccpl_deferral_hit`:
+  - `check_broken`: zastąpić
+    `tuple[str, str, str, tuple[str, tuple[str, ...]] | None]` nazwanym
+    typem lub klasą z polami na zdekodowane pola tokenu (`orth`, `base`,
+    `ctag`) i ewentualne trafienie odłożenia.
+  - pozostałe funkcje `check_*` oraz `ccpl_deferral_hit`: zastąpić
+    `tuple[str, tuple[str, ...]]` (i wariant `| None`) typem `Hit`
+    (z `pipeline/types.py` po REF-414) albo dedykowaną klasą wynikową;
+    uzgodnić sygnaturę `ccpl_deferral_hit` z kontraktem
+    `DeferralCheck` (`pipeline/source_words/hooks.py`),
+    `table_writers/row_checks.py` (REF-408) oraz `tests/test_ccpl_cleanup.py`.
+- Zachować priorytet reguł odkładania, powody (`defer_reason`)
+  i kolumny (`defer_columns`) oraz zgodność wyjścia 00b dla CCPL.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `tests/test_ccpl_cleanup.py`
+  i `tests/source_modules/test_ccpl_stage00b.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
