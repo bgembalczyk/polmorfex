@@ -584,7 +584,7 @@ Słownik neologizmów polskich Obserwatorium Językowego UW. Z 2 903 rekordów
 w `deferred/obserwatorium_uw/records.tsv`, a 13 to usunięte dokładne
 duplikaty (`deduplicated_rows`). Tabele aktywne nie zawierają HTML: pełny
 HTML pól zostaje w 00a. Reguły są
-w [`obserwatorium_uw_cleanup.py`](../src/polmorfex/pipeline/obserwatorium_uw_cleanup.py).
+w [`obserwatorium_uw_cleanup/`](../src/polmorfex/pipeline/obserwatorium_uw_cleanup/).
 
 `records.tsv` (hasła opracowane):
 

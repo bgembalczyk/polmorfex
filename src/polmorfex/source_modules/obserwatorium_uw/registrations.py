@@ -9,10 +9,9 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.obserwatorium_uw_cleanup import (
-    HOMONYM,
+from polmorfex.pipeline.obserwatorium_uw_cleanup import HOMONYM, UW_SOURCE
+from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     OPTIONAL_COLUMNS,
-    UW_SOURCE,
 )
 from polmorfex.pipeline.sense_id import EXTRA_SPLIT_IDS, SplitIdSpec
 from polmorfex.pipeline.singleton_lists.constants import (
