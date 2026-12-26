@@ -741,22 +741,19 @@ i `polish_wfn`).
 - [ ] Wpis `sample_file` pomijać w `SUMMARY.yaml`, a przez to także
   w `sample_SUMMARY.yaml` (`write_summary_yaml`). Poprawić miejsca,
   które zakładają, że wpis lub plik istnieje: `SampledLineWriter.summary`,
-  `LineSampler.keep_columns`, `ExportedTable`
-  (`pipeline/parsed_sources/exported_table.py`)
-  i `etymology_nodes_summary`
+  `LineSampler.keep_columns` i `etymology_nodes_summary`
   (`pipeline/source_words/table_tsv_writer.py`).
 - [ ] Dodać testy: próbka bez wierszy (TSV i JSONL) nie tworzy pliku
   ani wpisu `sample_file`; próbka z wierszami bez zmian.
 - [ ] Usunąć puste próbki z `data/stages/` (`git rm`) wraz z ich
   wpisami w śledzonych `sample_SUMMARY.yaml`; nie uruchamiać potoku.
-  Poprawić `docs/00b-kolumny.md`, `docs/00c-audyt.md` i wiki, jeśli
-  opisują próbki.
+  Poprawić `docs/00b-kolumny.md` i wiki, jeśli opisują próbki.
 - Pełne pliki (bez przedrostka `sample_`) i próbki z wierszami zostają
   bez zmian.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_core.py`, `test_raw_sources.py`,
-  `test_source_words.py` i `test_parsed_sources.py`.
+  `test_source_words.py`.
 
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
@@ -1054,6 +1051,14 @@ w małych krokach). Najpierw haki w miejscu, potem `git mv`. Rdzeń nie
 może importować `source_modules`; wyniki muszą być bajt w bajt takie
 same, także kolejność kluczy w `SUMMARY.yaml` i kolejność kolumn.
 
+Uwaga 2026-12-26 (po scaleniu `master` `4edb97c1`): etap 00c jest na
+gałęzi `stage/00c_normalized_sources`, ale strona odczytu (`Record.read`,
+mergery i restorery) zostaje na `master`, więc kroki odczytu są aktualne.
+Doszły `pipeline/listed_deferral.py` i `item_deferral.py` z własnymi
+rejestrami (`LISTED_CONDITIONS`, `ITEM_DEFERRAL_SPECS`); nie dublować
+ich. Przed SRC-09a stoi krok SRC-09a0 (rejestr `DROPPED_COLUMNS`),
+a po SRC-10b1 krok SRC-10b3 (zliczanie powtórzeń UW).
+
 Projekt haków (każdy krok dodaje tylko metody, których sam używa):
 
 - Zapis: klasa bazowa `TablePlugin` (wszystkie metody puste) i rejestr
@@ -1067,7 +1072,7 @@ Projekt haków (każdy krok dodaje tylko metody, których sam używa):
   `dropped_columns`, `available_columns`, `derived_columns`,
   `json_dropped`. SUMMARY: `metadata_before_deferred`,
   `metadata_after_deferred`, `metadata_after_derived`.
-- Odczyt (Stage 00c): klasa bazowa `RecordRestorer` i rejestr
+- Odczyt (`Record.read`): klasa bazowa `RecordRestorer` i rejestr
   `RECORD_RESTORERS` w `pipeline/word_extraction/hooks.py`; metody:
   `active`, `decodes`, `restore_ids`, `texts_into`, `decode`, `merge`,
   `merge_last` oraz classmethods `columns_before_forms_source`
@@ -1081,7 +1086,8 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
 
 - [ ] SRC-07a: ogólny pisarz odroczonych elementów (`DeferredItems`)
   wydzielony z `PlCleanup`.
-- [ ] SRC-07b: warunki list Kaikki (`KaikkiListed`) za rejestrem.
+- [ ] SRC-07b: warunki list Kaikki (`KaikkiListed`) za rejestrem
+  `LISTED_CHECKS`.
 - [ ] SRC-07c: `TablePlugin` i nagłówki form, zapis.
 - [ ] SRC-07d: `RecordRestorer` i nagłówki form, odczyt.
 - [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.

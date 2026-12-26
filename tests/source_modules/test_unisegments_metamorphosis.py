@@ -21,9 +21,7 @@ from polmorfex.pipeline.unisegments_cleanup import (
     INCONSISTENT_ANIMACY_REASON,
     SEGMENTATION_MISMATCH_REASON,
     UNRESTORABLE_FEATURES_REASON,
-    compact_row,
-    restore_row,
-    unisegments_deferral_hit,
+    UniSegmentsCompaction,
 )
 from tests.helpers import (
     load_yaml_mapping,
@@ -123,10 +121,10 @@ def _row(
 
 def _round_trip(row: dict[str, str]) -> dict[str, str]:
     """Check that ``row`` comes back and return its table cells."""
-    assert unisegments_deferral_hit(row, tuple(row)) == ("", ())
-    cells = compact_row(row)
+    assert UniSegmentsCompaction.deferral(row, tuple(row)) == ("", ())
+    cells = UniSegmentsCompaction.compact(row)
     assert tuple(cells) == COMPACT_COLUMNS
-    assert restore_row(cells, tuple(row)) == row
+    assert UniSegmentsCompaction.restore(cells, tuple(row)) == row
     return cells
 
 
@@ -237,7 +235,7 @@ def test_unisegments_unrestorable_rows_are_refused(
     row: dict[str, str], reason: str, column: str
 ) -> None:
     """A row which would not come back is deferred with a reason."""
-    hit_reason, columns = unisegments_deferral_hit(row, tuple(row))
+    hit_reason, columns = UniSegmentsCompaction.deferral(row, tuple(row))
     assert hit_reason == reason
     assert column in columns
 

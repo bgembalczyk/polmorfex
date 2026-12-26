@@ -75,7 +75,7 @@ from polmorfex.pipeline.singleton_lists import (
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_FEATURES_KEY,
-    restore_row,
+    UniSegmentsCompaction,
 )
 from polmorfex.pipeline.word_extraction.constants import RESTORE_CELL_KEYS
 from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
@@ -254,7 +254,9 @@ def stored_cells(
     """Return one row, with compacted and mapped columns rebuilt."""
     cells = Row(zip(header, values, strict=True))
     if compacted := summary.get(COMPACT_FEATURES_KEY):
-        cells = Row(restore_row(cells, compacted["restored_columns"]))
+        cells = Row(
+            UniSegmentsCompaction.restore(cells, compacted["restored_columns"])
+        )
     mapped_cols = summary.get(MAPPED_COLUMNS_KEY)
     if mapped_cols and not summary.get(DERIVED_PREFIX_COLUMNS_KEY):
         # A source column may still hold a dictionary id here.
