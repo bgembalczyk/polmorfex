@@ -22,9 +22,13 @@ from polmorfex.pipeline.etymology_cleanup.constants import (
     RECONSTRUCTION_PREFIX,
     UNPARSABLE_ETYMOLOGY_REASON,
 )
-from polmorfex.pipeline.etymology_cleanup.functions import (
+from polmorfex.pipeline.etymology_cleanup.etymology_link_merger import (
     EtymologyLinkMerger,
+)
+from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
     EtymologyLinkRow,
+)
+from polmorfex.pipeline.etymology_cleanup.functions import (
     EtymologyNode,
     EtymologyNodeMerger,
     EtymologyParseError,

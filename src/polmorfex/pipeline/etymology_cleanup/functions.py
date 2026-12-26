@@ -24,11 +24,9 @@ from polmorfex.core.io import (
     json_text,
     read_tsv_batches_arrow,
     read_tsv_header,
-    str_column,
 )
 from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.etymology_cleanup.constants import (
-    _ANCHOR_SEPARATOR,
     _HTML_TAG_RE,
     _KNOWN_MOD_RE,
     _MERGE_ARG2,
@@ -36,16 +34,15 @@ from polmorfex.pipeline.etymology_cleanup.constants import (
     _RAW_OBJ_RE,
     _WHITESPACE_RE,
     ETYMOLOGY_ARG_COLUMNS,
-    ETYMOLOGY_LINK_COLUMNS,
-    ETYMOLOGY_LINK_JSON_COLUMNS,
-    ETYMOLOGY_LINKS_KEY,
     ETYMOLOGY_NODE_DEFAULTS,
     ETYMOLOGY_NODE_JSON_COLUMNS,
     ETYMOLOGY_NODE_MODIFIER_COLUMNS,
     ETYMOLOGY_NODES_KEY,
     ETYMON_TEMPLATES,
     LANG_PREFIX_RE,
-    RECONSTRUCTION_PREFIX,
+)
+from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
+    EtymologyLinkRow,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 
@@ -734,73 +731,6 @@ class EtymologyNodeMerger:
             _set_template_arg(cells, arg_num, tmpl_idx, root)
 
 
-def _default_link_page(display: str, lang: str) -> str:
-    """Return the page which a link with ``display`` usually names."""
-    if display.startswith("*"):
-        return f"{RECONSTRUCTION_PREFIX}{lang}/{display[1:]}"
-    return display
-
-
-def _link_anchor(page: str, lang: str, sense: str) -> str:
-    """Join ``lang`` and ``sense`` back into the anchor of ``page``."""
-    if not sense and page.startswith(RECONSTRUCTION_PREFIX):
-        return ""
-    parts = [lang, sense] if sense else [lang]
-    return _ANCHOR_SEPARATOR.join(part.replace(" ", "_") for part in parts)
-
-
-@dataclass(frozen=True, slots=True)
-class EtymologyLinkRow:
-    """One relational row extracted from ``etymology_links``."""
-
-    link_index: int
-    display: str
-    page: str
-    anchor: str
-
-    @property
-    def without_language(self) -> bool:
-        """Return whether neither anchor nor page name a language."""
-        return not self.anchor and not self.page.startswith(
-            RECONSTRUCTION_PREFIX
-        )
-
-    def split_anchor(self) -> tuple[str, str]:
-        """Return the language and sense which the link names."""
-        if self.anchor:
-            lang, _, sense = self.anchor.partition(_ANCHOR_SEPARATOR)
-            lang, sense = lang.replace("_", " "), sense.replace("_", " ")
-        else:
-            name = self.page.removeprefix(RECONSTRUCTION_PREFIX)
-            lang, sense = name.partition("/")[0], ""
-        if _link_anchor(self.page, lang, sense) != self.anchor:
-            msg = f"Anchor {self.anchor!r} of {self.page!r} is not splittable"
-            raise ValueError(msg)
-        return lang, sense
-
-    def to_cells(self, record_row: int) -> tuple[str, ...]:
-        """Format this link entry as a TSV row tuple."""
-        lang, sense = self.split_anchor()
-        default = _default_link_page(self.display, lang)
-        page = "" if self.display and self.page == default else self.page
-        return (
-            str(record_row),
-            str(self.link_index),
-            json_text(self.display),
-            *(json_text(v) if v else "" for v in (page, lang, sense)),
-        )
-
-    def to_deferred_cells(self, record_row: int) -> tuple[str, ...]:
-        """Format this link entry with its anchor left whole."""
-        page = "" if self.display == self.page else self.page
-        return (
-            str(record_row),
-            str(self.link_index),
-            json_text(self.display),
-            *(json_text(v) if v else "" for v in (page, self.anchor)),
-        )
-
-
 def extract_etymology_links(cell: str) -> tuple[EtymologyLinkRow, ...]:
     """Parse JSON ``etymology_links`` cell into relational rows."""
     if not cell or cell == "[]":
@@ -826,43 +756,3 @@ def extract_etymology_links(cell: str) -> tuple[EtymologyLinkRow, ...]:
             )
         )
     return tuple(rows)
-
-
-class EtymologyLinkMerger:
-    """Restore ``etymology_links`` from ``etymology_links.tsv``."""
-
-    def __init__(self, path: Path, summary: Mapping[str, Any]) -> None:
-        """Load relational etymology links keyed by ``record_row``."""
-        self._rows: dict[int, list[list[str]]] = {}
-        if not (meta := summary.get(ETYMOLOGY_LINKS_KEY)):
-            return
-        links_path = resolve_dictionary_path(
-            path, str(summary["path"]), str(meta["path"])
-        )
-        columns = list(ETYMOLOGY_LINK_COLUMNS)
-        dropped = meta.get(DROPPED_COLUMNS_KEY)
-        for batch in read_tsv_batches_arrow(links_path, columns, dropped):
-            row_nums = cast(
-                "list[str]", batch.column("record_row").to_pylist()
-            )
-            cells = [
-                str_column(batch, name) for name in ETYMOLOGY_LINK_JSON_COLUMNS
-            ]
-            for r_s, *values in zip(row_nums, *cells, strict=True):
-                display, page, lang, sense = (
-                    str(json.loads(v)) if v else "" for v in values
-                )
-                page = page or _default_link_page(display, lang)
-                anchor = _link_anchor(page, lang, sense)
-                target = f"{page}#{anchor}" if anchor else page
-                self._rows.setdefault(int(r_s), []).append([display, target])
-
-    @property
-    def active(self) -> bool:
-        """Return whether relational etymology links are attached."""
-        return bool(self._rows)
-
-    def merge_into(self, position: int, cells: dict[str, str]) -> None:
-        """Restore ``etymology_links`` JSON cell at 1-based row."""
-        links = self._rows.get(position)
-        cells["etymology_links"] = json_text(links) if links else ""
