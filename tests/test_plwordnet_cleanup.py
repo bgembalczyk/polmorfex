@@ -18,7 +18,7 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_DC_TYPE_KEY,
     PLWN_ID_SUFFIXES,
 )
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
+from polmorfex.source_modules.plwordnet.cleanup.functions import (
     expand_id,
     inverse_of,
     shorten_id,

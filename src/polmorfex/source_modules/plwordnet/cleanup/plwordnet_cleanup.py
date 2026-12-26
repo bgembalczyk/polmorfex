@@ -48,27 +48,32 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     SYNONYM_DEFINITION_REASON,
     TWO_LETTERS,
 )
-from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
-    PlwnNodes,
-    PlwnRelation,
-    PlwnState,
-    RelationType,
+from polmorfex.source_modules.plwordnet.cleanup.functions import (
     expand_id,
+    file_meta,
+    open_sampled_tsv,
     shorten_id,
+    strip_prefix,
     synset_parts_of_speech,
     with_inverses,
     without_inverses,
 )
+from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
+    PlwnRelation,
+)
 from polmorfex.source_modules.plwordnet.cleanup.plwordnet_writer_base import (
     PlWordNetWriterBase,
-    file_meta,
-    open_sampled_tsv,
-    strip_prefix,
+)
+from polmorfex.source_modules.plwordnet.cleanup.relation_type import (
+    RelationType,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
+
+    from polmorfex.source_modules.plwordnet.cleanup.plwn_nodes import PlwnNodes
+    from polmorfex.source_modules.plwordnet.cleanup.plwn_state import PlwnState
 PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("relation", *RelationType._fields)
 
 

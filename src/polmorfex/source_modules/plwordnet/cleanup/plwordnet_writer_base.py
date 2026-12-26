@@ -12,41 +12,20 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     EXPORT_COMPATIBILITY_REASON,
     PLWN_SOURCE,
 )
+from polmorfex.source_modules.plwordnet.cleanup.functions import (
+    file_meta,
+    open_sampled_tsv,
+)
 
 if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.source_modules.plwordnet.cleanup import plwordnet_relations
-
-
-def strip_prefix(value: str, prefix: str, label: str) -> str:
-    """Strip expected ``prefix`` from ``value`` or raise."""
-    if not value.startswith(prefix):
-        msg = f"Expected {label} with prefix {prefix!r}, got {value!r}"
-        raise ValueError(msg)
-    return value.removeprefix(prefix)
-
-
-def open_sampled_tsv(
-    stack: ExitStack, target: Path, columns: tuple[str, ...]
-) -> SampledTsvWriter:
-    """Open a ``SampledTsvWriter`` for a plWordNet companion TSV."""
-    return SampledTsvWriter(
-        stack,
-        (target, target.with_name(f"sample_{target.name}")),
-        list(columns),
+    from polmorfex.source_modules.plwordnet.cleanup.plwn_nodes import PlwnNodes
+    from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
+        PlwnRelation,
     )
-
-
-def file_meta(
-    root: Path, writer: SampledTsvWriter, columns: tuple[str, ...]
-) -> dict[str, Any]:
-    """Build SUMMARY metadata for one companion table file."""
-    meta: dict[str, Any] = writer.summary(root)
-    meta["columns"] = list(columns)
-    meta["json_columns"] = []
-    return meta
+    from polmorfex.source_modules.plwordnet.cleanup.plwn_state import PlwnState
 
 
 @dataclass(slots=True)
@@ -55,7 +34,7 @@ class PlWordNetWriterBase:
 
     root: Path
     directory: Path
-    state: plwordnet_relations.PlwnState
+    state: PlwnState
     public: bool = True
     ex_writer: SampledTsvWriter | None = None
     _deferred: dict[str, SampledTsvWriter] = field(default_factory=dict)
@@ -105,9 +84,9 @@ class PlWordNetWriterBase:
 
     def _add_node(
         self,
-        nodes: plwordnet_relations.PlwnNodes,
+        nodes: PlwnNodes,
         node_id: str,
-        relations: list[plwordnet_relations.PlwnRelation],
+        relations: list[PlwnRelation],
         *,
         sampling: tuple[bool, str],
     ) -> int:
