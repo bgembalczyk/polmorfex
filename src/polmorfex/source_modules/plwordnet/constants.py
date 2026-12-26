@@ -2,7 +2,9 @@
 
 import re
 
-from polmorfex.pipeline.plwordnet_relations import PLWN_DC
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
+    PLWN_DC,
+)
 
 PLWN_DC_TYPE = f"{PLWN_DC}type"
 

@@ -7,10 +7,6 @@ from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
-from polmorfex.pipeline.plwordnet_cleanup import (
-    PlWordNetEntryMerger,
-    PlWordNetSynsetMerger,
-)
 from polmorfex.pipeline.raw_sources.hooks import XML_GZ_EXPORTERS
 from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -24,6 +20,10 @@ from polmorfex.pipeline.source_words.hooks import SOURCE_EXPORTS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_cleanup import (
+    PlWordNetEntryMerger,
+    PlWordNetSynsetMerger,
+)
 from polmorfex.source_modules.plwordnet.constants import (
     PLWN_RELATION_ATTRIBUTES,
     PLWN_SENSE_ATTRIBUTES,

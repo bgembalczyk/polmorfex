@@ -17,7 +17,13 @@ from polmorfex.core.io import (
     unescape,
 )
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
-from polmorfex.pipeline.plwordnet_relations import (
+from polmorfex.pipeline.singleton_lists.constants import (
+    CONSTANT_COLUMNS_KEY,
+    DEFERRED_DIRNAME,
+    DERIVED_TEMPLATE_COLUMNS_KEY,
+)
+from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
     PLWN_ALSO,
     PLWN_ID_SUFFIXES,
     PLWN_ONE_WAY_ALSO,
@@ -33,7 +39,7 @@ from polmorfex.pipeline.plwordnet_relations import (
     with_inverses,
     without_inverses,
 )
-from polmorfex.pipeline.plwordnet_writer_base import (
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_writer_base import (
     DEFERRED_RELATION_COLUMNS,
     MALFORMED_DEFINITION_REASON,
     PLACEHOLDER_EXAMPLE_REASON,
@@ -44,12 +50,6 @@ from polmorfex.pipeline.plwordnet_writer_base import (
     open_sampled_tsv,
     strip_prefix,
 )
-from polmorfex.pipeline.singleton_lists.constants import (
-    CONSTANT_COLUMNS_KEY,
-    DEFERRED_DIRNAME,
-    DERIVED_TEMPLATE_COLUMNS_KEY,
-)
-from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping

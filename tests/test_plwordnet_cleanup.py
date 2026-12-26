@@ -6,7 +6,12 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.io import dump_yaml
-from polmorfex.pipeline.plwordnet_relations import (
+from polmorfex.pipeline.source_words import (
+    SourceWords,
+    SourceWordsOptions,
+)
+from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
     PLWN_DC_DESC_KEY,
     PLWN_DC_ID_KEY,
     PLWN_DC_REL_KEY,
@@ -16,11 +21,6 @@ from polmorfex.pipeline.plwordnet_relations import (
     inverse_of,
     shorten_id,
 )
-from polmorfex.pipeline.source_words import (
-    SourceWords,
-    SourceWordsOptions,
-)
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.test_helpers import load_yaml_mapping
 from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 

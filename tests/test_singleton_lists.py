@@ -40,7 +40,6 @@ from polmorfex.pipeline.pl_cleanup import (
     QUAL_PREFIX_RE,
     SAFE_SLASH_RE,
 )
-from polmorfex.pipeline.plwordnet_relations import PLWN_DC
 from polmorfex.pipeline.related_cleanup import (
     RELATED_KEY,
 )
@@ -90,6 +89,9 @@ from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
+    PLWN_DC,
 )
 from tests.test_helpers import TWO, load_yaml_mapping, write_raw_jsonl
 from tests.test_helpers import (

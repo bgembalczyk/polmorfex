@@ -15,11 +15,7 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.pipeline.plwordnet_relations import (
-        PlwnNodes,
-        PlwnRelation,
-        PlwnState,
-    )
+    from polmorfex.source_modules.plwordnet.cleanup import plwordnet_relations
 
 PLWN_SOURCE = "plwordnet"
 EXPORT_COMPATIBILITY_REASON = "export_compatibility"
@@ -79,7 +75,7 @@ class PlWordNetWriterBase:
 
     root: Path
     directory: Path
-    state: PlwnState
+    state: plwordnet_relations.PlwnState
     public: bool = True
     ex_writer: SampledTsvWriter | None = None
     _deferred: dict[str, SampledTsvWriter] = field(default_factory=dict)
@@ -129,9 +125,9 @@ class PlWordNetWriterBase:
 
     def _add_node(
         self,
-        nodes: PlwnNodes,
+        nodes: plwordnet_relations.PlwnNodes,
         node_id: str,
-        relations: list[PlwnRelation],
+        relations: list[plwordnet_relations.PlwnRelation],
         *,
         sampling: tuple[bool, str],
     ) -> int:

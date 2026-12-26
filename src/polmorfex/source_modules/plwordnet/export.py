@@ -2,15 +2,19 @@
 
 from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.plwordnet_cleanup import (
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_cleanup import (
     PLWN_ENTRY_SOURCE_COLUMNS,
     PLWN_SYNSET_SOURCE_COLUMNS,
     PlWordNetEntryWriter,
     PlWordNetSynsetWriter,
     write_plwn_links,
 )
-from polmorfex.pipeline.plwordnet_relations import PlwnState
-from polmorfex.pipeline.plwordnet_writer_base import PLWN_SOURCE
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_relations import (
+    PlwnState,
+)
+from polmorfex.source_modules.plwordnet.cleanup.plwordnet_writer_base import (
+    PLWN_SOURCE,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
