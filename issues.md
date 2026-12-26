@@ -612,6 +612,12 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   oraz zachowanie oryginalnego wiersza, gdy `clean_etymology_row`
   zgłasza kolumny do odłożenia. Uruchomić testy czyszczenia etymologii
   i standardowe bramki projektu.
+- [ ] Upublicznić cztery funkcje w
+  `src/polmorfex/pipeline/form_cleanup/functions.py`. Zmienić nazwy
+  `_flush_section`, `_apply_header_item`, `_starts_new_section`
+  i `_covers_row_sense` na `flush_section`, `apply_header_item`,
+  `starts_new_section` i `covers_row_sense`. Zaktualizować wywołania
+  i zachować sygnatury oraz wyniki czyszczenia form.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
