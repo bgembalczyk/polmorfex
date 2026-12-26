@@ -7,11 +7,7 @@ import pytest
 
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
-    INFLECTION_SOURCES,
-    LEMMA_SOURCES,
     SPECS_BY_ID,
-    Capability,
-    SourceFlag,
     select_sources,
 )
 from polmorfex.pipeline.normalized_words import ADAPTERS
@@ -38,32 +34,6 @@ def test_registry_covers_every_adapter_and_manifest() -> None:
     assert ids == set(ADAPTERS)
     assert ids == set(SOURCE_READERS)
     assert ids == {m.source_id for m in discover_manifests(SOURCES_DIR)}
-
-
-def test_every_flag_has_an_entry_and_every_entry_with_a_flag_a_mask() -> None:
-    """Bits and registry entries name the same sources."""
-    assert {flag.source_id for flag in SourceFlag} <= SPECS_BY_ID.keys()
-    for spec in SPECS_BY_ID.values():
-        by_name = SourceFlag.__members__.get(spec.source_id.upper())
-        assert spec.flag == by_name
-        needs_flag = {
-            Capability.LEMMAS,
-            Capability.INFLECTIONS,
-            Capability.DERIVATIONS,
-        } & spec.capabilities
-        assert spec.flag is not None or not needs_flag
-
-
-def test_flag_tables_follow_the_capabilities() -> None:
-    """The columns of the tables are the ones the registry implies."""
-    assert [flag.name for flag in LEMMA_SOURCES] == [
-        "MORPHYNET",
-        "UNISEGMENTS_METAMORPHOSIS",
-        "SGJP",
-        "POLIMORF",
-        "NKJP1M",
-    ]
-    assert LEMMA_SOURCES[1:] == INFLECTION_SOURCES
 
 
 def test_stage_lists_come_from_the_registry() -> None:

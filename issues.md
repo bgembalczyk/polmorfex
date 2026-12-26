@@ -2396,18 +2396,18 @@ Polecenie użytkownika 2026-12-24.
 czytały maski i kolumny `in_<źródło>`; `LEMMA_SOURCES`,
 `INFLECTION_SOURCES` i `Capability` czytają tylko testy. Po REF-389.
 
-- [ ] Usunąć `SourceFlag`, `Capability`, `ALL_SOURCES`, `LEMMA_SOURCES`,
+- [x] Usunąć `SourceFlag`, `Capability`, `ALL_SOURCES`, `LEMMA_SOURCES`,
   `INFLECTION_SOURCES` i pola `SourceSpec.flag` oraz
   `SourceSpec.capabilities` (z pakietów źródeł usunąć argumenty
   `Capability.*`).
-- [ ] `core/io/source_columns.py`: zostaje tylko sprawdzenie kolumn
+- [x] `core/io/source_columns.py`: zostaje tylko sprawdzenie kolumn
   `sources` i `*_sources` użyte w `SampledTsvWriter`; usunąć
   `SourceFlagColumn`. Zachowanie próbek bez zmian.
-- [ ] Wpisy `SPECS_BY_ID` dla `morphynet`,
+- [x] Wpisy `SPECS_BY_ID` dla `morphynet`,
   `unisegments_metamorphosis`, `sgjp`, `polimorf`, `nkjp1m`
   i `polish_wfn` przenieść do `__init__.py` ich pakietów (jak w `ccpl`);
   uprościć `validate_source_registry`.
-- [ ] Usunąć testy bitów w `tests/test_source_registry.py`; poprawić
+- [x] Usunąć testy bitów w `tests/test_source_registry.py`; poprawić
   `docs/` i wiki.
 - Nie ruszać `DISABLED_BY_DEFAULT` (rejestrują w nim gałęzie
   `source/*`) ani nazwy pakietu `core/source_flags` (importują ją

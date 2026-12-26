@@ -2,6 +2,8 @@
 
 from functools import partial
 
+from polmorfex.core.source_flags.constants import SPECS_BY_ID
+from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
 from polmorfex.pipeline.lifted_tables.lift import Lift
@@ -25,6 +27,11 @@ from polmorfex.source_modules.unisegments_metamorphosis.broken_items import (
 )
 from polmorfex.source_modules.unisegments_metamorphosis.constants import (
     UNISEGMENTS_COLUMNS,
+)
+
+SPECS_BY_ID.register(
+    "unisegments_metamorphosis",
+    SourceSpec.of("unisegments_metamorphosis"),
 )
 
 SAMPLE_FIELDS.register(

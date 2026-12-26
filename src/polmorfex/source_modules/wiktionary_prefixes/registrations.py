@@ -3,7 +3,6 @@
 from functools import partial
 
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
-from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
@@ -27,10 +26,7 @@ from polmorfex.source_modules.wiktionary_prefixes.broken_items import (
 
 SPECS_BY_ID.register(
     "wiktionary_prefixes",
-    SourceSpec.of(
-        "wiktionary_prefixes",
-        Capability.AFFIX_LISTS,
-    ),
+    SourceSpec.of("wiktionary_prefixes"),
 )
 
 SAMPLE_FIELDS.register(

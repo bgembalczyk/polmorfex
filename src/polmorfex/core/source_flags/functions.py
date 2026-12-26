@@ -1,4 +1,4 @@
-"""Functions converting source bit masks to and from text."""
+"""Functions over the source registry and the source selection."""
 
 import warnings
 from typing import TYPE_CHECKING

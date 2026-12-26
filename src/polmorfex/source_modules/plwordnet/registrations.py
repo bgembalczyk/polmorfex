@@ -1,7 +1,6 @@
 """Registrations of the ``plwordnet`` source."""
 
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
-from polmorfex.core.source_flags.enums import Capability
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables.lift import Lift
@@ -41,8 +40,6 @@ SPECS_BY_ID.register(
     "plwordnet",
     SourceSpec.of(
         "plwordnet",
-        Capability.DICTIONARY,
-        Capability.RELATIONS,
         extra_licenses=frozenset({PLWORDNET_LICENSE}),
     ),
 )
