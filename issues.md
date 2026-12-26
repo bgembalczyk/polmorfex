@@ -1264,6 +1264,14 @@ SRC-07m, krok e na końcu.
   `_listed_link_reason`, `_etymology_reason` i `_anchor_language`
   przez usunięcie wiodącego `_`. Zaktualizować wywołania, zachowując
   sygnatury i reguły czyszczenia.
+  Uprościć też typy wyników `_split_form_value`, `clean_pl_forms_row`,
+  `split_malformed_forms`, `split_malformed_gloss`, `split_pl_links`,
+  `split_malformed_etymology`, `encode_pl_etymology_links`,
+  `iter_pl_etymology_texts` i `iter_pl_etymology_links`. Użyć nazwanych
+  typów wynikowych lub metod klas, które zwracają takie obiekty.
+  Rozważyć wspólne typy dla rozdzielania aktywnych i odłożonych danych.
+  Zaktualizować wywołania i zachować liczniki, powody odłożenia,
+  format danych oraz strumieniowy odczyt tabel etymologii.
 
 ### SRC-09 — `nkjp1m`
 
