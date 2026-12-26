@@ -2022,10 +2022,10 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 `unisegments_metamorphosis`, `wiktionary_prefixes`,
 `wiktionary_suffixes`.
 
-- [ ] W każdym z tych pakietów przenieść rejestracje, z ich danymi
+- [x] W każdym z tych pakietów przenieść rejestracje, z ich danymi
   i potrzebnymi importami, do nowego `registrations.py`. Zachować
   kolejność i argumenty.
-- [ ] W `__init__.py` zostawić tylko docstring, import i eksport:
+- [x] W `__init__.py` zostawić tylko docstring, import i eksport:
 
   ```python
   from polmorfex.source_modules.<id> import registrations
@@ -2042,7 +2042,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   rejestrują.
 - Nikt spoza pakietów nie importuje nazw wprost z ich `__init__.py`,
   więc inne importy zostają.
-- [ ] Opisać układ na stronie wiki „Moduły źródeł”.
+- [x] Opisać układ na stronie wiki „Moduły źródeł”.
 - Na gałęziach `source/*` pakiety źródeł wyłączonych mają stary układ;
   po ich ponownym włączeniu przenieść rejestracje tak samo (zapisać to
   na tej samej stronie wiki).
@@ -2051,6 +2051,16 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `uv run pytest -q`, zwłaszcza `test_source_modules.py`,
   `test_source_registry.py` i `tests/source_modules/`; zawartość
   rejestrów przed i po ma być taka sama.
+- Wykonanie (2026-12-26): dla 13 pakietów jednym poleceniem
+  `git mv <pakiet>/__init__.py <pakiet>/registrations.py` (bez ręcznego
+  przepisywania — treść rejestracji przeniesiona 1:1, z poprawioną tylko
+  pierwszą linią docstringu w `registrations.py`: „Registrations of the
+  `<id>` source.”); nowe `__init__.py` ma docstring, import
+  `from polmorfex.source_modules.<id> import registrations` i
+  `__all__ = ["registrations"]`. Układ opisany na stronie wiki „Moduły
+  źródeł”, z notką o starym układzie na gałęziach `source/*`. Bramki
+  zielone: ruff check, ruff format, mypy --strict (390 plików),
+  lint-imports, pytest (727 testów).
 
 ### REF-389 — stałe `WFN_*` do `polish_wfn/constants.py`
 
