@@ -1,6 +1,6 @@
 """Public names of the ``etymology_cleanup`` package."""
 
-from polmorfex.pipeline.etymology_cleanup.functions import (
+from polmorfex.pipeline.etymology_cleanup.constants import (
     DEFERRED_LINK_COLUMNS,
     DEFERRED_LINK_JSON_COLUMNS,
     DEFERRED_LINKS_KEY,
@@ -21,6 +21,8 @@ from polmorfex.pipeline.etymology_cleanup.functions import (
     LINK_WITHOUT_LANGUAGE_REASON,
     RECONSTRUCTION_PREFIX,
     UNPARSABLE_ETYMOLOGY_REASON,
+)
+from polmorfex.pipeline.etymology_cleanup.functions import (
     EtymologyLinkMerger,
     EtymologyLinkRow,
     EtymologyNode,
