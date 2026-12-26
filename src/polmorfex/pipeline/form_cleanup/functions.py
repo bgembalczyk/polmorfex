@@ -9,7 +9,7 @@ lists and preserving inflection-table header context.
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Protocol, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import (
@@ -22,12 +22,17 @@ from polmorfex.pipeline.form_cleanup.constants import (
     DERIVED_FORMS_SOURCE_KEY,
     DICTIONARY_COLUMNS_KEY,
     ERROR_FORM_REASON,
-    FORMS_SENSE_INDEX_EXCEPTION_TABLE,
-    FORMS_SOURCE_EXCEPTION_TABLE,
     FORMS_SOURCE_NULL_TAGS,
     ORPHANED_HEADER_REASON,
     ROW_KEY_COLUMNS,
-    TABLE_HEADER_TAGS,
+)
+from polmorfex.pipeline.form_cleanup.deferred_form_row import DeferredFormRow
+from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
+    FormsSenseIndexRule,
+)
+from polmorfex.pipeline.form_cleanup.forms_source_rule import FormsSourceRule
+from polmorfex.pipeline.form_cleanup.template_filter_rule import (
+    TemplateFilterRule,
 )
 from polmorfex.pipeline.sense_coverage import covers, decode_sense
 from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
@@ -35,51 +40,22 @@ from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
 
-
-@dataclass(frozen=True, slots=True)
-class FormDeferralRule:
-    """Rule extracting malformed elements from lifted ``forms.*``."""
-
-    table_name: str
-    defer_tag: str
-    columns: tuple[str, str, str] = (
-        "forms.form",
-        "forms.source",
-        "forms.tags",
+    from polmorfex.pipeline.form_cleanup.companion_table_spec import (
+        CompanionTableSpec,
     )
-    header_tags: frozenset[str] = TABLE_HEADER_TAGS
+    from polmorfex.pipeline.form_cleanup.dictionary_column_spec import (
+        DictionaryColumnSpec,
+    )
+    from polmorfex.pipeline.form_cleanup.form_deferral_rule import (
+        FormDeferralRule,
+    )
+    from polmorfex.pipeline.form_cleanup.form_item import FormItem
 
 
 FORM_DEFERRAL_RULES: SourceRegistry[FormDeferralRule] = SourceRegistry(
     "FORM_DEFERRAL_RULES",
     {},
 )
-
-
-@dataclass(frozen=True, slots=True)
-class DictionaryColumnSpec:
-    """Rule replacing repeated values with dictionary IDs.
-
-    The values are JSON, or plain text if ``json_encoded`` is false.
-    """
-
-    column: str
-    table_name: str
-    key_column: str = "schema_id"
-    value_column: str = ""
-    element_wise: bool = False
-    sort_element_ids: bool = False
-    share_with_splits: bool = False
-    table_part: str = ""
-    implicit_tag: str = ""
-    sorted_list: bool = False
-    dedup_slot_tags: bool = False
-    json_encoded: bool = True
-
-    @property
-    def dict_value_column(self) -> str:
-        """Return the value column name stored in the dictionary TSV."""
-        return self.value_column or self.column
 
 
 DICTIONARY_COLUMNS: SourceRegistry[tuple[DictionaryColumnSpec, ...]] = (
@@ -97,16 +73,6 @@ DEDUPLICATED_LISTS: SourceRegistry[dict[str, tuple[str, ...]]] = (
         {},
     )
 )
-
-
-@dataclass(frozen=True, slots=True)
-class TemplateFilterRule:
-    """Rule dropping auxiliary templates from synchronized columns."""
-
-    group: str
-    name_column: str
-    columns: tuple[str, ...]
-    excluded_names: frozenset[str]
 
 
 TEMPLATE_FILTERS: SourceRegistry[tuple[TemplateFilterRule, ...]] = (
@@ -173,21 +139,6 @@ def filter_template_group(
         items = json.loads(cell)
         updated[col] = json_text([items[i] for i in kept])
     return updated, removed
-
-
-@dataclass(frozen=True, slots=True)
-class CompanionTableSpec:
-    """Rule splitting selected columns into a companion TSV."""
-
-    table_name: str
-    column_suffix: str = ""
-    columns: tuple[str, ...] = ()
-    table_part: str = ""
-    key_column: str = "record_row"
-    context_columns: tuple[str, ...] = ()
-    default_value: str = ""
-    always_record: bool = False
-    long_format_column: str = ""
 
 
 COMPANION_TABLES: SourceRegistry[tuple[CompanionTableSpec, ...]] = (
@@ -507,47 +458,6 @@ def expand_dictionary_cells(
     return updated
 
 
-@dataclass(frozen=True, slots=True)
-class DeferredFormRow:
-    """One malformed or orphaned form item moved to deferred forms."""
-
-    form_index: int
-    form: object
-    source: object
-    tags: object
-    table_tags: str | None
-    inflection_template: str | None
-    table_class: str | None
-    reason: str
-
-    def to_cells(
-        self, record_row: int, row: Mapping[str, str]
-    ) -> tuple[str, ...]:
-        """Format this deferred item as a TSV row tuple."""
-        return (
-            str(record_row),
-            row.get("word", ""),
-            row.get("pos", ""),
-            row.get("senses.id", ""),
-            str(self.form_index),
-            json_text(self.form),
-            json_text(self.source),
-            json_text(self.tags),
-            json_text(self.table_tags) if self.table_tags is not None else "",
-            (
-                json_text(self.inflection_template)
-                if self.inflection_template is not None
-                else ""
-            ),
-            (
-                json_text(self.table_class)
-                if self.table_class is not None
-                else ""
-            ),
-            self.reason,
-        )
-
-
 @dataclass(slots=True)
 class _SectionState:
     """Header context for one inflection table within ``forms.*``."""
@@ -735,26 +645,6 @@ def write_kept_forms(
         )
 
 
-class FormItem(Protocol):
-    """Form item moved out of ``forms.*`` at ``form_index``."""
-
-    @property
-    def form_index(self) -> int:
-        """Return the original index in ``forms.*``."""
-
-    @property
-    def form(self) -> object:
-        """Return the moved ``forms.form`` value."""
-
-    @property
-    def source(self) -> object:
-        """Return the moved ``forms.source`` value."""
-
-    @property
-    def tags(self) -> object:
-        """Return the moved ``forms.tags`` value."""
-
-
 def merge_deferred_forms(
     active_forms: Sequence[object],
     active_sources: Sequence[object],
@@ -782,21 +672,6 @@ def merge_deferred_forms(
             sources.append(src)
             tags.append(tgs)
     return forms, sources, tags
-
-
-@dataclass(frozen=True, slots=True)
-class FormsSourceRule:
-    """Rule deriving ``forms.source`` from tags, template and pos."""
-
-    exceptions_table: str = FORMS_SOURCE_EXCEPTION_TABLE
-    source_column: str = "forms.source"
-    tags_column: str = "forms.tags"
-    template_column: str = "inflection_templates.name"
-    pos_column: str = "pos"
-    null_if_contains: str = "alternative"
-    null_if_subset: frozenset[str] = FORMS_SOURCE_NULL_TAGS
-    declension_value: str = "declension"
-    conjugation_value: str = "conjugation"
 
 
 DERIVED_FORMS_SOURCE_RULES: SourceRegistry[FormsSourceRule] = SourceRegistry(
@@ -1022,16 +897,6 @@ class FormsSourceRestorer(_ExceptionStreamRestorer):
             rule,
         )
         cells[rule.source_column] = json_text(predicted)
-
-
-@dataclass(frozen=True, slots=True)
-class FormsSenseIndexRule:
-    """Derive ``forms.sense_index`` from ``senses.sense_index``."""
-
-    exceptions_table: str = FORMS_SENSE_INDEX_EXCEPTION_TABLE
-    target_column: str = "forms.sense_index"
-    source_column: str = "senses.sense_index"
-    forms_column: str = "forms.form"
 
 
 DERIVED_FORMS_SENSE_INDEX_RULES: SourceRegistry[FormsSenseIndexRule] = (

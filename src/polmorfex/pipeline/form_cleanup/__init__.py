@@ -1,5 +1,8 @@
 """Public names of the ``form_cleanup`` package."""
 
+from polmorfex.pipeline.form_cleanup.companion_table_spec import (
+    CompanionTableSpec,
+)
 from polmorfex.pipeline.form_cleanup.constants import (
     COMPANION_TABLES_KEY,
     DEDUPLICATED_LISTS_KEY,
@@ -21,6 +24,16 @@ from polmorfex.pipeline.form_cleanup.constants import (
     ROW_KEY_COLUMNS,
     TABLE_HEADER_TAGS,
 )
+from polmorfex.pipeline.form_cleanup.deferred_form_row import DeferredFormRow
+from polmorfex.pipeline.form_cleanup.dictionary_column_spec import (
+    DictionaryColumnSpec,
+)
+from polmorfex.pipeline.form_cleanup.form_deferral_rule import FormDeferralRule
+from polmorfex.pipeline.form_cleanup.form_item import FormItem
+from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
+    FormsSenseIndexRule,
+)
+from polmorfex.pipeline.form_cleanup.forms_source_rule import FormsSourceRule
 from polmorfex.pipeline.form_cleanup.functions import (
     COMPANION_TABLES,
     DEDUPLICATED_LISTS,
@@ -30,17 +43,9 @@ from polmorfex.pipeline.form_cleanup.functions import (
     FORM_DEFERRAL_RULES,
     TEMPLATE_FILTERS,
     CompanionMerger,
-    CompanionTableSpec,
-    DeferredFormRow,
-    DictionaryColumnSpec,
-    FormDeferralRule,
-    FormItem,
     FormsSenseIndexRestorer,
-    FormsSenseIndexRule,
     FormsSourceRestorer,
-    FormsSourceRule,
     LoadedDictionary,
-    TemplateFilterRule,
     companion_tables_for,
     deduplicate_list_group,
     deduplicate_row_lists,
@@ -65,6 +70,9 @@ from polmorfex.pipeline.form_cleanup.functions import (
     strip_implicit_tag,
     template_filters_for,
     write_kept_forms,
+)
+from polmorfex.pipeline.form_cleanup.template_filter_rule import (
+    TemplateFilterRule,
 )
 
 __all__ = [
