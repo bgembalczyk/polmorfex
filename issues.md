@@ -1414,6 +1414,19 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/source_modules/test_wiktionary_prefixes.py`
   i `tests/source_modules/test_wiktionary_affixes_stage00b.py`.
 
+### REF-425 — upublicznić stałe w `wiktionary_suffixes/`
+
+- [ ] W `src/polmorfex/source_modules/wiktionary_suffixes/corrections.py`
+  zmienić 7 stałych na publiczne (usunąć wiodący `_`):
+  `_EN`, `_PL`, `_EMPTY_MEANINGS`, `_CUT_MEANINGS`, `_OSC_START`,
+  `_IN_START` i `_ETYMOLOGIES`. Zaktualizować ich użycia w module
+  i zachować `CORRECTIONS`.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza
+  `tests/source_modules/test_wiktionary_suffixes.py`
+  i `tests/source_modules/test_wiktionary_affixes_stage00b.py`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
