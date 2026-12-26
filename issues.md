@@ -665,6 +665,22 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   modułu do klas wynikowych `UnwrappedRow` i `Row` jako metody klasowe.
   Zaktualizować wywołania, eksporty i testy. Zachować wykrywanie list
   wieloelementowych, odtwarzanie obiektów JSON i brak cykli importów.
+- [ ] W `src/polmorfex/pipeline/text_cleanup/functions.py` upublicznić
+  funkcje `_clean_json_strings`, `_apply_char_cleanup`,
+  `_strip_nested_strings`, `_apply_strip_cleanup`, `_apply_corrections`
+  i `_apply_ellipsis_cleanup` przez usunięcie wiodącego `_`.
+  Zaktualizować ich wywołania w module i zachować sygnatury oraz reguły
+  czyszczenia tekstu.
+- [ ] Uprościć typy wyników `clear_placeholders`
+  (`tuple[dict[str, str], int]`) i `clean_text_row`
+  (`tuple[dict[str, str], TextCleanupStats]`) w
+  `src/polmorfex/pipeline/text_cleanup/functions.py` przez nazwane typy
+  wynikowe (z polami na wiersz i licznik/statystyki) albo przenieść
+  operacje do metod zwracających takie obiekty. Zaktualizować wywołania
+  w `table_writers/row_checks.py`, `table_writers/cell_cleanup.py`,
+  eksporty `text_cleanup/__init__.py` oraz testy
+  (`test_wiktionary_suffixes.py`, `test_wiktionary_prefixes.py`).
+  Zachować liczniki `text_cleanup` w `SUMMARY.yaml` i wyniki czyszczenia.
 
 ### REF-379 — kod plWordNet z `pipeline/` do pakietu źródła
 
