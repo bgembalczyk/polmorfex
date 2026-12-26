@@ -501,14 +501,6 @@ def export_table(
             files=table_files, form_header_rule=form_header_rule
         ),
         active={},
-        related_writers={},
-        related_rows_count={},
-        related_phrases_writers={},
-        related_poorer={},
-        related_tags_writers={},
-        related_tags_ids={},
-        related_collocations={},
-        related_notes={},
         derived_exceptions={},
     )
     with ExitStack() as stack:

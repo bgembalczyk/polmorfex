@@ -71,18 +71,7 @@ from polmorfex.pipeline.plwordnet_cleanup import (
     PlWordNetSynsetWriter,
 )
 from polmorfex.pipeline.related_cleanup import (
-    RELATED_COLUMNS,
-    RELATED_EQUAL_SENSE_MARKER,
-    RELATED_JSON_COLUMNS,
-    RELATED_KEY,
-    RELATED_PHRASES_COLUMNS,
     RELATED_SOURCE_COLUMNS,
-    RELATED_TAGS_SCHEMA_COLUMNS,
-    RELATED_TAGS_SCHEMA_JSON_COLUMNS,
-    RelatedNotes,
-    RelatedPhrase,
-    RelatedRow,
-    extract_related_rows,
 )
 from polmorfex.pipeline.sample_words import (
     in_sample,
@@ -135,6 +124,9 @@ from polmorfex.pipeline.source_words.table_writers.etymology_sidecars import (
 from polmorfex.pipeline.source_words.table_writers.paradigms import Paradigms
 from polmorfex.pipeline.source_words.table_writers.pl_cleanup_writers import (
     PlCleanup,
+)
+from polmorfex.pipeline.source_words.table_writers.related_sidecars import (
+    RelatedSidecars,
 )
 from polmorfex.pipeline.unisegments_cleanup import (
     COMPACT_COLUMNS,
@@ -266,14 +258,6 @@ class TableWriters:
     headers: FormHeaders
     active: dict[str, TableTsvWriter]
     form_exceptions: FormExceptions
-    related_writers: dict[str, TableTsvWriter]
-    related_rows_count: dict[str, int]
-    related_phrases_writers: dict[str, TableTsvWriter]
-    related_poorer: dict[str, int]
-    related_tags_writers: dict[str, TableTsvWriter]
-    related_tags_ids: dict[str, dict[str, str]]
-    related_collocations: dict[str, int]
-    related_notes: dict[str, RelatedNotes]
     derived_exceptions: dict[str, TableTsvWriter]
     uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
         default_factory=dict
@@ -285,6 +269,7 @@ class TableWriters:
     paradigms: Paradigms = field(init=False)
     etymology_sidecars: EtymologySidecars = field(init=False)
     pl_cleanup: PlCleanup = field(init=False)
+    related: RelatedSidecars = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
@@ -303,6 +288,11 @@ class TableWriters:
             files=self.files,
             layout=self.layout,
             clean_pl_forms=self.cells.clean_pl_forms,
+        )
+        self.related = RelatedSidecars(
+            files=self.files,
+            layout=self.layout,
+            pl_cleanup=self.pl_cleanup,
         )
 
     def _plwn_columns(self) -> list[str]:
@@ -575,7 +565,7 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
-        self._write_related(
+        self.related.write_related(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -679,122 +669,6 @@ class TableWriters:
                 )
         return cells
 
-    def _write_related(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Split ``related.*`` into its tables."""
-        if not self.layout.clean_related:
-            return
-        part = location[0]
-        record_row, row = record
-        listed = self.layout.listed
-        split = extract_related_rows(row, listed.phrases if listed else None)
-        if split.deferred:
-            self.pl_cleanup.write_pl_deferred(
-                stack, location, (record_row, split.deferred), sampling
-            )
-        self.related_poorer[part] = (
-            self.related_poorer.get(part, 0) + split.poorer
-        )
-        acc = self.related_notes.setdefault(part, RelatedNotes())
-        acc.self_references += split.notes.self_references
-        self.related_collocations[part] = (
-            self.related_collocations.get(part, 0) + split.collocations
-        )
-        if split.phrases:
-            self._write_related_phrases(
-                stack, location, (record_row, split.phrases), sampling
-            )
-        if split.related:
-            self._write_related_list(
-                stack, location, (record_row, split.related), sampling
-            )
-
-    def _write_related_phrases(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, list[RelatedPhrase]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write the untagged phrases of one record."""
-        record_row, phrases = payload
-        writer = self.files.sidecar_writer(
-            stack,
-            self.related_phrases_writers,
-            location,
-            ("related_phrases", RELATED_PHRASES_COLUMNS),
-        )
-        for phrase in phrases:
-            self.files.write_row(writer, phrase.to_cells(record_row), sampling)
-
-    def _write_related_list(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[int, list[RelatedRow]],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Write the related words of one record."""
-        part, active_target = location
-        record_row, related = payload
-        rel_writer = self.files.sidecar_writer(
-            stack,
-            self.related_writers,
-            location,
-            ("related", RELATED_COLUMNS),
-        )
-        self.related_rows_count[part] = (
-            self.related_rows_count.get(part, 0) + 1
-        )
-        for item in related:
-            tags_id = (
-                self._intern_related_tags(
-                    stack, part, active_target, item.tags_json
-                )
-                if item.tags_json
-                else ""
-            )
-            values = item.to_cells(record_row, tags_id)
-            self.files.write_row(rel_writer, values, sampling)
-
-    def _intern_related_tags(
-        self,
-        stack: ExitStack,
-        part: str,
-        active_target: Path,
-        tags_json: str,
-    ) -> str:
-        """Assign or return a schema ID for ``related.tags`` JSON."""
-        mapping = self.related_tags_ids.setdefault(part, {})
-        item_id = mapping.get(tags_json)
-        if item_id is not None:
-            return item_id
-        item_id = str(len(mapping) + 1)
-        mapping[tags_json] = item_id
-        if part not in self.related_tags_writers:
-            target = active_target.with_name(
-                self.layout.sidecar_name(
-                    part, f"related_tags_schemas{TSV_SUFFIX}"
-                )
-            )
-            self.related_tags_writers[part] = TableTsvWriter.open(
-                stack, target, list(RELATED_TAGS_SCHEMA_COLUMNS)
-            )
-        writer = self.related_tags_writers[part]
-        pair = (item_id, tags_json)
-        writer.write_public(
-            pair,
-            self.files.public_row(writer, pair),
-            sampled=True,
-            key=item_id,
-        )
-        return item_id
-
     def _clean_tokens(
         self,
         stack: ExitStack,
@@ -862,7 +736,7 @@ class TableWriters:
                 constant=self.etymology_sidecars.constant_node_columns(part),
             )
         self.etymology_sidecars.apply_etymology_links_metadata(summary, part)
-        self._apply_related_metadata(summary, part)
+        self.related.apply_related_metadata(summary, part)
         self.pl_cleanup.apply_pl_etymology_metadata(summary, part)
         self.pl_cleanup.apply_pl_deferred_metadata(summary, part)
         if self.checks.form_header_rule and (
@@ -1087,35 +961,6 @@ class TableWriters:
         self.form_exceptions.apply_forms_source_metadata(summary, part)
         self.form_exceptions.apply_forms_sense_index_metadata(summary, part)
         self.derived_heads.apply_head_metadata(summary, part)
-
-    def _apply_related_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach normalized ``related.tsv`` summary metadata."""
-        if not self.layout.clean_related:
-            return
-        entry: dict[str, Any] = {
-            "equal_sense_marker": RELATED_EQUAL_SENSE_MARKER,
-        }
-        if writer := self.related_writers.get(part):
-            entry.update(writer.summary(self.files.root))
-            entry["columns"] = list(RELATED_COLUMNS)
-            entry["json_columns"] = list(RELATED_JSON_COLUMNS)
-            entry["affected_rows"] = self.related_rows_count.get(part, 0)
-        if tags_writer := self.related_tags_writers.get(part):
-            tags_entry = tags_writer.summary(self.files.root)
-            tags_entry["columns"] = list(RELATED_TAGS_SCHEMA_COLUMNS)
-            tags_entry["json_columns"] = list(RELATED_TAGS_SCHEMA_JSON_COLUMNS)
-            entry["tags_schemas_file"] = tags_entry
-        entry["dropped_collocations"] = self.related_collocations.get(part, 0)
-        entry["removed_poorer_duplicates"] = self.related_poorer.get(part, 0)
-        if phrases := self.related_phrases_writers.get(part):
-            entry["phrases_file"] = self.files.related_file(
-                phrases, RELATED_PHRASES_COLUMNS, ("word",)
-            )
-        if notes := self.related_notes.get(part):
-            entry["kept_notes"] = {"self_references": notes.self_references}
-        summary[RELATED_KEY] = entry
 
     def _apply_column_metadata(
         self,
