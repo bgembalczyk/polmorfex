@@ -21,8 +21,8 @@ from polmorfex.pipeline.source_words import (
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction import (
+    Record,
     extract_words,
-    read_raw_records,
 )
 from polmorfex.source_modules.ccpl.table import (
     TOKEN_ROWS,
@@ -152,7 +152,7 @@ def test_the_reader_gives_a_record_for_each_row_of_tokens(
     directory, tables = export_nkjp(tmp_path)
     entry = tables["nkjp1m"]["records"]
     records = list(
-        read_raw_records(directory / entry["path"], "nkjp1m", "records", entry)
+        Record.read(directory / entry["path"], "nkjp1m", "records", entry)
     )
     assert [r.number for r in records] == [1, 1, 2]
     assert [r.cells["tokens"] for r in records] == [
@@ -339,7 +339,7 @@ def test_nkjp1m_lemmas_are_left_out_deferred_and_read_back(
         "wrong_agglutinate_lemma": 2,
     }
     records = list(
-        read_raw_records(directory / entry["path"], "nkjp1m", "records", entry)
+        Record.read(directory / entry["path"], "nkjp1m", "records", entry)
     )
     assert [r.number for r in records] == [1] * len(words) + [2] * len(words)
     assert [r.cells["token_index"] for r in records[: len(words)]] == [

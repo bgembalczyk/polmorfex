@@ -11,7 +11,7 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
-from polmorfex.pipeline.word_extraction import read_raw_records
+from polmorfex.pipeline.word_extraction import Record
 from tests.test_helpers import kaikki_cells
 
 if TYPE_CHECKING:
@@ -30,7 +30,7 @@ def test_jsonl_records_preserve_null_and_missing_cells(tmp_path: Path) -> None:
         '{"word":null,"dataset":"kaikki_enwiktionary"}\n', encoding="utf-8"
     )
     row = next(
-        read_raw_records(
+        Record.read(
             path,
             "dump.jsonl",
             "records",

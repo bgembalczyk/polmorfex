@@ -86,8 +86,8 @@ from polmorfex.pipeline.source_words import (
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
 from polmorfex.pipeline.word_extraction import (
+    Record,
     extract_words,
-    read_raw_records,
 )
 from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS, build_token
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
@@ -565,7 +565,7 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
 
     # Stage 00c reconstructs full template lists.
     read_back = list(
-        read_raw_records(
+        Record.read(
             out / table["path"],
             "enwiktionary-pl.jsonl.gz",
             "records",
@@ -686,7 +686,7 @@ def test_stage00b_nested_objects_roundtrip_all_sources(tmp_path: Path) -> None:
         )
         table = summary["tables"][src][fname]["records"]
         read_back = list(
-            read_raw_records(out_dir / table["path"], fname, "records", table)
+            Record.read(out_dir / table["path"], fname, "records", table)
         )
         assert len(read_back) == 1
         for col in jcols:

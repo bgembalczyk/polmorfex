@@ -1652,7 +1652,7 @@ i plWordNet z tego pliku przenoszą REF-380 i REF-379.
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] Przenieść wszystko, co tworzy `Record`, do
+- [x] Przenieść wszystko, co tworzy `Record`, do
   `word_extraction/record.py` jako metody klasowe:
 
   | Funkcja | Metoda |
@@ -1663,16 +1663,16 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   | `_restore_defaults` | `Record._restore_defaults` |
   | `_restore_derived_rows` | `Record._restore_derived_rows` |
 
-- [ ] Usunąć z `Record.read` import lokalny i `# noqa: PLC0415`: gdy
+- [x] Usunąć z `Record.read` import lokalny i `# noqa: PLC0415`: gdy
   `raw_records.py` nie importuje `Record`, cykl znika.
-- [ ] Usunąć eksporty trzech funkcji z `word_extraction/__init__.py`,
+- [x] Usunąć eksporty trzech funkcji z `word_extraction/__init__.py`,
   bez aliasów. Testy i docstringi w `token_rows/__init__.py`
   i `source_words/__init__.py` przestawić na `Record.read`.
-- [ ] Funkcje, które woła teraz `record.py`, upublicznić (bez
+- [x] Funkcje, które woła teraz `record.py`, upublicznić (bez
   podkreślenia): w `raw_records.py` `_parse_jsonl_rows`,
   `_restore_cells`, `_needs_restore_cells`, `_restore_ids`,
   `_merge_side_tables` i `_stored_cells`.
-- [ ] `_RESTORE_CELL_KEYS` → `RESTORE_CELL_KEYS` w
+- [x] `_RESTORE_CELL_KEYS` → `RESTORE_CELL_KEYS` w
   `word_extraction/constants.py`.
 - W `read_tsv` zmienną lokalną `needs_restore_cells` nazwać
   `restoring`. Pod nazwą funkcji dałaby `UnboundLocalError`.
@@ -1683,6 +1683,13 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `uv run pytest -q`, zwłaszcza `test_source_words.py`,
   `test_singleton_lists.py`, `test_token_rows.py`,
   `source_modules/test_sgjp.py` i `source_modules/test_polimorf.py`.
+- Wykonanie (2026-12-25): kroki a i b — funkcje pomocnicze
+  upublicznione w `raw_records.py`, `RESTORE_CELL_KEYS` w
+  `constants.py`, a `read_raw_records`, `read_jsonl_records`,
+  `read_tsv_records`, `_restore_defaults` i `_restore_derived_rows`
+  jako metody `Record` w `record.py`; cykl importów zniknął,
+  `raw_records.py` nie importuje `Record`; testy i docstringi
+  przepisane na `Record.read`. Bramki zielone (727 testów).
 
 ### REF-374 — ekstraktory 00b: metody `RawSource`, kod w pakietach
 

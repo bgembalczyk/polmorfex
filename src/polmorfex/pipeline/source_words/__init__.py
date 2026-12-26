@@ -1,7 +1,7 @@
 """Stage 00b: the Stage 00a tables, copied as tab-separated tables.
 
 Every record of every table of a source becomes one row, with the cells
-in the form that ``read_raw_records`` gives them: structured values as
+in the form that ``Record.read`` gives them: structured values as
 compact JSON text, other values as escaped text, and a missing key as
 an empty cell. Some sources are reshaped: ``lifted_tables`` drops
 columns and gives the keys of JSON values columns of their own,
