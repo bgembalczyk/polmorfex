@@ -82,9 +82,6 @@ w `pipeline/`. Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `constants` — runtime: 1; TC/local: 0
   - `etymology_cleanup` — runtime: 1; TC/local: 2
   - `form_cleanup` — runtime: 1; TC/local: 1
-- `nkjp_cleanup` importuje:
-  - `item_deferral` — runtime: 1; TC/local: 0
-  - `text_cleanup` — runtime: 1; TC/local: 0
 - `obserwatorium_uw_cleanup` importuje:
   - `form_cleanup` — runtime: 1; TC/local: 0
   - `item_deferral` — runtime: 1; TC/local: 0
@@ -148,7 +145,7 @@ w `pipeline/`. Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `kaikki_deferral` — runtime: 19; TC/local: 2
   - `kaikki_en_cleanup` — runtime: 46; TC/local: 0
   - `lifted_tables` — runtime: 11; TC/local: 4
-  - `nkjp_cleanup` — runtime: 4; TC/local: 0
+
   - `obserwatorium_uw_cleanup` — runtime: 12; TC/local: 1
   - `pl_cleanup` — runtime: 22; TC/local: 0
   - `pl_compaction` — runtime: 2; TC/local: 0
@@ -178,7 +175,6 @@ w `pipeline/`. Krawędzie liczone są bez importów wewnątrz jednego węzła.
   - `inflected_cleanup` — runtime: 3; TC/local: 0
   - `kaikki_en_cleanup` — runtime: 7; TC/local: 0
   - `lifted_tables` — runtime: 5; TC/local: 1
-  - `nkjp_cleanup` — runtime: 2; TC/local: 0
   - `obserwatorium_uw_cleanup` — runtime: 3; TC/local: 0
   - `pl_cleanup` — runtime: 2; TC/local: 0
   - `pl_compaction` — runtime: 2; TC/local: 0

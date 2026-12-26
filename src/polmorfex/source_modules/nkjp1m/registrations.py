@@ -9,7 +9,6 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.nkjp_cleanup import NkjpLemmas
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
 from polmorfex.pipeline.sample_words import RECORD_WORDS
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -24,6 +23,7 @@ from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.pipeline.source_words.registry import TOKEN_ROWS
 from polmorfex.pipeline.token_cells import TOKEN_CELLS
 from polmorfex.pipeline.token_rows import TokenRows
+from polmorfex.source_modules.nkjp1m.lemmas import NkjpLemmas
 from polmorfex.source_modules.nkjp1m.sample_words import nkjp_words
 
 SPECS_BY_ID.register(

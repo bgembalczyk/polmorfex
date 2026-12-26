@@ -1983,9 +1983,13 @@ SRC-07m, krok e na końcu.
 
 ### SRC-09 — `nkjp1m`
 
-- [ ] Przenieść `pipeline/nkjp_cleanup.py` (`broken_lemma`,
+- [x] Przenieść `pipeline/nkjp_cleanup.py` (`broken_lemma`,
   `clean_token_cells`, `lemmas_metadata`, `restore_lemma`, stałe) do
   `source_modules/nkjp1m/`. Po SRC-02.
+- Wykonanie (2026-12-26): `pipeline/nkjp_cleanup.py` przeniesiony do
+  `source_modules/nkjp1m/lemmas.py` (SRC-09b); import poprawiony w
+  `registrations.py`; rdzeń (`SPECS_BY_ID`, hak `token_rows`) bez zmian
+  w tym kroku — reszta punktów sekcji do wykonania przez orkiestratora.
 - Rdzeń: `source_words/table_writers/table_writers.py` (dwa porównania
   z `NKJP_SOURCE`) i `word_extraction/raw_records.py`
   (`restore_lemma`); zastąpić hakami. `token_rows` jest wspólne z CCPL
