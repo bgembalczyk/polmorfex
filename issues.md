@@ -1053,7 +1053,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `test_source_words.py`
   i `test_singleton_lists.py`.
 
-### REF-411 — przenieść `merge_companions` do `word_extraction/functions.py`
+### REF-411 — porządki w pakiecie `word_extraction`
 
 - [ ] Przenieść funkcję `merge_companions` z
   `src/polmorfex/pipeline/word_extraction/record.py` do nowego modułu
@@ -1063,6 +1063,19 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   importy używane tylko przez `merge_companions`, m.in. `RowMerger`
   i `Sequence`, do `functions.py`). Zachować sygnaturę i kolejność
   wywołań `merge_into` zarejestrowanych klas scalających.
+- [ ] W `src/polmorfex/pipeline/word_extraction/raw_records.py`
+  upublicznić funkcje `_restore_derived_prefixes`
+  i `_restore_scalar_cells` przez usunięcie wiodącego `_`
+  (`restore_derived_prefixes`, `restore_scalar_cells`) oraz
+  zaktualizować ich wywołania w `restore_scalar_cells`
+  i `restore_cells`.
+- [ ] Uprościć typ zwracany przez `read_scattered_rows`
+  (`dict[str, list[Row]]`) w
+  `src/polmorfex/pipeline/word_extraction/raw_records.py` albo zastąpić
+  go nazwanym typem lub klasą. Zaktualizować wywołania w
+  `RawSource.scattered_rows` (`source_words/raw_source.py`) oraz
+  w odbiorcach (`RowFolder`), zachowując grupowanie rozproszonych
+  wierszy według `key_column`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `test_source_words.py`
