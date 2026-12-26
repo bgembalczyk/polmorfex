@@ -1263,6 +1263,12 @@ SRC-07m, krok e na końcu.
 - [ ] SRC-08a: czyszczenie PL (`pl_cleanup`, `pl_compaction`), zapis.
 - [ ] SRC-08b: czyszczenie PL, odczyt.
 - [ ] SRC-08c: hasła powiązane (`related_cleanup`), zapis i odczyt.
+  Uprościć typ wyniku `RelatedMerger._related_items` z
+  `src/polmorfex/pipeline/related_cleanup/related_merger.py`.
+  Zamiast anonimowej krotki `tuple[object, object, object]` użyć
+  nazwanego typu z polami na słowo, indeks znaczenia i tagi.
+  Dostosować `merge_into` i zachować kolejność fraz oraz haseł,
+  obsługę znacznika równego znaczenia i format kolumn `related.*`.
 - [ ] SRC-08d: `git mv` `kaikki_deferral.py` do
   `source_modules/_families/kaikki/`.
 - [ ] SRC-08e: `git mv` `pl_cleanup`, `pl_compaction` i `related_cleanup`
