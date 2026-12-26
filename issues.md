@@ -1742,17 +1742,17 @@ etapu 02) usunięto z `master`.
 Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 2026-12-24.
 
-- [ ] `src/polmorfex/pipeline/types.py` nie może importować niczego
+- [x] `src/polmorfex/pipeline/types.py` nie może importować niczego
   z `polmorfex.pipeline`, także pod `TYPE_CHECKING`. Dziś importuje
   `RawSource` i `WordTable`. Importy z `core` i `readers` zostają.
-- [ ] Alias `Extractor`, który z nich korzysta, przenieść do nowego
+- [x] Alias `Extractor`, który z nich korzysta, przenieść do nowego
   `word_extraction/types.py` i poprawić import w
   `word_extraction/registry.py`, bez reeksportu w `types.py`. Import
   `RawSource` ma iść z miejsca, w którym klasa jest po REF-372.
-- [ ] Sprawdzić, że po REF-342 i REF-352 w `types.py` nie zostały
+- [x] Sprawdzić, że po REF-342 i REF-352 w `types.py` nie zostały
   `Adapter`, `RowAdapter`, `Splitter` ani `SenseRelation`; jeśli
   zostały, przenieść je według tych zadań.
-- [ ] Dodać do `.importlinter` kontrakt, który pilnuje tej reguły:
+- [x] Dodać do `.importlinter` kontrakt, który pilnuje tej reguły:
 
   ```ini
   [importlinter:contract:types-bez-pipeline]
@@ -1768,6 +1768,13 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+- Wykonanie (2026-12-26): alias `Extractor` przeniesiony do
+  `word_extraction/types.py` z importem `RawSource` z
+  `source_words/raw_source.py`; `pipeline/types.py` bez importów z
+  `pipeline`; kontrakt `types-bez-pipeline` w `.importlinter`. Brak
+  `Adapter`, `RowAdapter`, `Splitter`, `SenseRelation`. Bramki (ruff,
+  ruff format, mypy --strict, lint-imports) zielone, 727 testów
+  przeszło.
 
 ### REF-378 — podzielić 10 modułów `pipeline/` na pakiety
 
