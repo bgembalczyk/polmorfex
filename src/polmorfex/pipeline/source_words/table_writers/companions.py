@@ -14,10 +14,12 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.kaikki_deferral import (
     CATEGORY_TABLE,
+    INFLECTED_CATEGORY_TABLE,
     KAIKKI_PL_SOURCE,
     MULTIPLE_CATEGORIES_REASON,
     DeferredCells,
 )
+from polmorfex.pipeline.kaikki_en_cleanup import KAIKKI_EN_SOURCE
 from polmorfex.pipeline.sense_id import (
     expand_column_names,
     expand_row_values,
@@ -37,6 +39,17 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.table_writers.table_files import (
         TableFiles,
     )
+
+
+# Category tables where a row with many categories moves aside: the
+# source and table, then the deferred table and its row column.
+_SINGLE_CATEGORY = {
+    (KAIKKI_PL_SOURCE, CATEGORY_TABLE): (CATEGORY_TABLE, "record_row"),
+    (KAIKKI_EN_SOURCE, "inflected_forms_categories"): (
+        INFLECTED_CATEGORY_TABLE,
+        "inflected_row",
+    ),
+}
 
 
 @dataclass(slots=True)
@@ -108,18 +121,21 @@ class Companions:
                 items = json.loads(raw_items) if raw_items else []
                 if not items:
                     continue
+                single = _SINGLE_CATEGORY.get(
+                    (self.files.source, spec.table_name)
+                )
                 if (
-                    len(items) > 1
+                    single
+                    and len(items) > 1
                     and self.layout.listed is not None
-                    and self.files.source == KAIKKI_PL_SOURCE
-                    and spec.table_name == CATEGORY_TABLE
                 ):
+                    table, column = single
                     deferred.extend(
                         DeferredCells(
-                            CATEGORY_TABLE,
+                            table,
                             (json_text(item),),
                             MULTIPLE_CATEGORIES_REASON,
-                            "record_row",
+                            column,
                         )
                         for item in items
                     )

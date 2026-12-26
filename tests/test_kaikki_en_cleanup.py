@@ -657,6 +657,9 @@ def test_template_reason(language: str, third: str, reason: str) -> None:
         (_node(term="*lato"), 1, "repeated_term"),
         (_node(template_name="etymon"), 1, "template_not_ety"),
         (_node(parent_node_id=1), 1, "nested_node"),
+        (_node(lang=""), 1, "node_without_language"),
+        # The older reasons come first.
+        (_node(lang=""), 2, "multiple_nodes"),
     ],
 )
 def test_node_reason(node: EtymologyNode, count: int, reason: str) -> None:
@@ -835,7 +838,6 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
                 tree,
                 {"name": "cog", "args": {"1": "ru", "2": "вол"}},
                 {"name": "af", "args": {"1": "pl", "2": "a", "3": "b"}},
-                {"name": "dbt", "args": {"1": "pl", "2": "wol"}},
             ],
             etymology_links=[
                 ["volley", "volley#English"],
@@ -902,6 +904,37 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
             ("kret", "Hash0016", (), ("dd",)),
         )
     ]
+    lemmas += [
+        _listed(
+            "dzik",
+            "Hash0017",
+            etymology_templates=[
+                {"name": "dbt", "args": {"1": "pl", "2": "dz"}}
+            ],
+        ),
+        # A node without a language.
+        _listed(
+            "lis",
+            "Hash0018",
+            etymology_templates=[
+                {"name": "ety", "args": {"1": "pl", "2": ":inh", "3": "*f"}}
+            ],
+        ),
+    ]
+    for word, sense, names in (
+        ("domu", "Hash0019", ("A", "B")),
+        ("sadu", "Hash0020", ("C",)),
+    ):
+        record = _form_record(word, sense, word[:-1])
+        record["senses"][0]["categories"] = [{"name": name} for name in names]
+        variants.append(record)
+    lemmas.append(
+        _listed(
+            "bóbr",
+            "Hash0021",
+            etymology_templates=[{"name": "dbt", "args": {"1": "pl"}}],
+        )
+    )
     out, tables = _export_listed(tmp_path, [*variants, *lemmas])
     deferred = out / "deferred" / _SOURCE
     assert [
@@ -935,6 +968,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         ("2", "template_with_third_arg"),
         ("0", "multiple_templates"),
         ("1", "multiple_templates"),
+        ("0", "template_with_second_arg"),
     ]
     assert [
         (row["record_row"], row["defer_reason"])
@@ -945,6 +979,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         ("3", "multiple_nodes"),
         ("4", "repeated_term"),
         ("5", "repeated_term"),
+        ("12", "node_without_language"),
     ]
     assert [
         (row["defer_reason"], row["defer_columns"])
@@ -965,20 +1000,33 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     assert [
         row["record_row"]
         for row in _rows(out / _SOURCE / "etymology_templates.tsv")
-    ] == ["1"]
+    ] == ["13"]
     raw = RawSource(out, _SOURCE, tables)
     cells = {
         json.loads(r.cells["word"]): r.cells for r in raw.records("records")
     }
-    # The gap in the template indices adds and loses nothing.
-    assert json.loads(cells["wół"]["etymology_templates"]) == [
-        tree,
-        {"name": "dbt", "args": {"1": "pl", "2": "wol"}},
+    # Deferred templates add and lose nothing.
+    assert json.loads(cells["wół"]["etymology_templates"]) == [tree]
+    assert json.loads(cells["bóbr"]["etymology_templates"]) == [
+        {"name": "dbt", "args": {"1": "pl"}}
     ]
     assert not cells["byk"].get("etymology_templates")
     assert not cells["osa"].get("etymology_templates")
+    # No template is made of a node which is gone.
+    assert not cells["lis"].get("etymology_templates")
+    assert [
+        (row["inflected_row"], row["category"], row["defer_reason"])
+        for row in _rows(deferred / "inflected_forms_categories.tsv")
+    ] == [
+        ("4", '"A"', "multiple_categories"),
+        ("4", '"B"', "multiple_categories"),
+    ]
+    assert [
+        row["inflected_row"]
+        for row in _rows(out / _SOURCE / "inflected_forms_categories.tsv")
+    ] == ["1", "2", "3", "5"]
     forms = [r.cells.get("forms", "") for r in raw.records("inflected_forms")]
-    assert [bool(cell) for cell in forms] == [True, False, False]
+    assert [bool(cell) for cell in forms] == [True, False, False, False, False]
 
 
 def test_dropped_columns_are_restored(
@@ -995,7 +1043,6 @@ def test_dropped_columns_are_restored(
                     "name": "ety",
                     "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*a"},
                 },
-                {"name": "dbt", "args": {"1": "pl", "2": "wol"}},
                 # Deferred; its third argument makes the column.
                 {"name": "af", "args": {"1": "pl", "2": "a", "3": "b"}},
             ],
@@ -1003,6 +1050,13 @@ def test_dropped_columns_are_restored(
             etymology_text="From English volley.",
         ),
     ]
+    records.append(
+        _listed(
+            "bóbr",
+            "Hash0005",
+            etymology_templates=[{"name": "dbt", "args": {"1": "pl"}}],
+        )
+    )
     adjective = _adjective_record("bity", "Hash0002")
     adjective["forms"].append({"form": "bit", "tags": ["alternative"]})
     records.append(adjective)
@@ -1019,6 +1073,11 @@ def test_dropped_columns_are_restored(
     out, shortened = read(tmp_path / "listed")
     header = (out / _SOURCE / "records.tsv").read_text("utf-8")
     assert "forms.form" not in header.splitlines()[0].split("\t")
+    templates = out / _SOURCE / "etymology_templates.tsv"
+    assert templates.read_text("utf-8").splitlines()[0].split("\t") == [
+        "record_row",
+        "name",
+    ]
     variants = out / _SOURCE / "declinable_forms_alternatives.tsv"
     assert "tags" not in variants.read_text("utf-8").splitlines()[0]
     request.getfixturevalue("unlisted")

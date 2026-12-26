@@ -3,6 +3,7 @@ record_row	template_index	name	args.1	args.2	args.3	defer_reason	defer_columns	s
 33	0	"der"	"pl"	"grc"	"νευρο-"	template_with_third_arg	args.3	kaikki_enwiktionary
 36	0	"clipping"	"pl"	"Alicja"	null	multiple_templates	record_row	kaikki_enwiktionary
 36	1	"af"	"pl"	"-a"	null	multiple_templates	record_row	kaikki_enwiktionary
+37	0	"bor+"	"pl"	"fr"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 38	0	"bor+"	"pl"	"en"	"hello"	template_with_third_arg	args.3	kaikki_enwiktionary
 51	1	"cog"	"csb"	"fana"		template_of_other_language	args.1	kaikki_enwiktionary
 51	2	"cog"	"szl"	"fana"		template_of_other_language	args.1	kaikki_enwiktionary
@@ -16,8 +17,10 @@ record_row	template_index	name	args.1	args.2	args.3	defer_reason	defer_columns	s
 104	0	"cog"	"ru"	"по́просту"	null	template_of_other_language	args.1	kaikki_enwiktionary
 108	0	"der"	"pl"	"fro"	"camphore"	template_with_third_arg	args.3	kaikki_enwiktionary
 108	1	"der"	"pl"	"la-med"	"camphora"	template_with_third_arg	args.3	kaikki_enwiktionary
+108	2	"der"	"pl"	"map"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 108	3	"cog"	"ms"	"kapur"	null	template_of_other_language	args.1	kaikki_enwiktionary
 109	0	"bf"	"pl"	"ścieżka"	"stedzka"	template_with_third_arg	args.3	kaikki_enwiktionary
+109	1	"af"	"pl"	"-no"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 114	1	"bor"	"pl"	"de"	"jappen"	template_with_third_arg	args.3	kaikki_enwiktionary
 114	2	"der"	"pl"	"nds-de"	"gapen"	template_with_third_arg	args.3	kaikki_enwiktionary
 114	3	"der"	"pl"	"gml"	"gāpen"	template_with_third_arg	args.3	kaikki_enwiktionary
@@ -46,8 +49,10 @@ record_row	template_index	name	args.1	args.2	args.3	defer_reason	defer_columns	s
 271	1	"der"	"pl"	"grc"	"ὀξύς"	template_with_third_arg	args.3	kaikki_enwiktionary
 273	0	"bor+"	"pl"	"fr"	"légitimer"	template_with_third_arg	args.3	kaikki_enwiktionary
 273	1	"bor"	"pl"	"de"	"legitimieren"	template_with_third_arg	args.3	kaikki_enwiktionary
+273	2	"af"	"pl"	"-ować"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 273	3	"der"	"pl"	"la-med"	"legitimare"	template_with_third_arg	args.3	kaikki_enwiktionary
 273	4	"der"	"pl"	"la"	"lēgitimus"	template_with_third_arg	args.3	kaikki_enwiktionary
+305	0	"univ"	"pl"	"*o ścież"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 305	1	"der"	"pl"	"sla-pro"	"*stežь"	template_with_third_arg	args.3	kaikki_enwiktionary
 311	0	"bf"	"pl"	"Genowefa"	null	multiple_templates	record_row	kaikki_enwiktionary
 311	1	"af"	"pl"	"-ia"	null	multiple_templates	record_row	kaikki_enwiktionary
@@ -63,11 +68,15 @@ record_row	template_index	name	args.1	args.2	args.3	defer_reason	defer_columns	s
 391	0	"cog"	"en"	"wassup"	null	template_of_other_language	args.1	kaikki_enwiktionary
 397	0	"clipping"	"pl"	"Teodora"	null	multiple_templates	record_row	kaikki_enwiktionary
 397	1	"af"	"pl"	"-cha"	null	multiple_templates	record_row	kaikki_enwiktionary
+398	0	"clipping"	"pl"	"Julianna"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 398	1	"af"	"pl"	"-sia"	"-ka"	template_with_third_arg	args.3	kaikki_enwiktionary
+401	0	"af"	"pl"	"-ądź"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 402	0	"af"	"pl"	"ob-"	"świadczyć"	template_with_third_arg	args.3	kaikki_enwiktionary
 403	0	"clipping"	"pl"	"Ruzyna"	null	multiple_templates	record_row	kaikki_enwiktionary
 403	1	"af"	"pl"	"-ia"	null	multiple_templates	record_row	kaikki_enwiktionary
+405	0	"clipping"	"pl"	"Witek"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 405	1	"af"	"pl"	"-ch-"	"-owa"	template_with_third_arg	args.3	kaikki_enwiktionary
+415	0	"der"	"pl"	"de"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 416	0	"af"	"pl"	"kucać"	"-yć"	template_with_third_arg	args.3	kaikki_enwiktionary
 419	1	"cog"	"en"	"socio-"		template_of_other_language	args.1	kaikki_enwiktionary
 419	2	"cog"	"fr"	"socio-"		template_of_other_language	args.1	kaikki_enwiktionary
@@ -75,13 +84,17 @@ record_row	template_index	name	args.1	args.2	args.3	defer_reason	defer_columns	s
 420	0	"bor+"	"pl"	"de"	"Memel"	template_with_third_arg	args.3	kaikki_enwiktionary
 425	0	"onom"	"pl"	null	null	multiple_templates	record_row	kaikki_enwiktionary
 425	1	"af"	"pl"	"-ać"	null	multiple_templates	record_row	kaikki_enwiktionary
+431	0	"bor+"	"pl"	"yi"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 438	1	"cog"	"szl"	"postrzodek"		template_of_other_language	args.1	kaikki_enwiktionary
+440	0	"af"	"pl"	"-ować"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 447	0	"clipping"	"pl"	"Jędrzej"	null	multiple_templates	record_row	kaikki_enwiktionary
 447	1	"af"	"pl"	"-ś"	null	multiple_templates	record_row	kaikki_enwiktionary
 448	1	"der"	"pl"	"zlw-opl"	"pobłożyć"	template_with_third_arg	args.3	kaikki_enwiktionary
 465	0	"af"	"pl"	"od-"	"chrypnąć"	template_with_third_arg	args.3	kaikki_enwiktionary
 480	0	"cog"	"fr"	"quantité négligeable"	"tenir en quantité négligeable"	template_of_other_language	args.1	kaikki_enwiktionary
 482	0	"bor+"	"pl"	"zle-ort"	"голова"	template_with_third_arg	args.3	kaikki_enwiktionary
+482	1	"dbt"	"pl"	"głowa"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 484	0	"bf"	"pl"	"Agnieszka"	null	multiple_templates	record_row	kaikki_enwiktionary
 484	1	"af"	"pl"	"-uś"	null	multiple_templates	record_row	kaikki_enwiktionary
+512	0	"af"	"pl"	"-ać"	null	template_with_second_arg	args.2	kaikki_enwiktionary
 520	0	"orthography"	"w"	null	null	template_of_other_language	args.1	kaikki_enwiktionary

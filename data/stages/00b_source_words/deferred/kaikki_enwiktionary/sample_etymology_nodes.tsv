@@ -2,8 +2,63 @@ record_row	template_index	template_name	arg_index	node_id	parent_node_id	relatio
 2	0	"ety"	3	1		"inh"	"zlw-opl"	"zima"	false	multiple_nodes	record_row	kaikki_enwiktionary
 2	0	"ety"	3	2	1	"inh"	"sla-pro"	"*zima"	false	multiple_nodes	record_row	kaikki_enwiktionary
 23	0	"etymon"	3	1		"lbor"	"la"	"prae-"	false	template_not_ety	template_name	kaikki_enwiktionary
+46	0	"ety"	3	1		"clipping"		"bardzo"	false	node_without_language	lang	kaikki_enwiktionary
+47	0	"ety"	3	1		"clipping"		"na razie"	false	node_without_language	lang	kaikki_enwiktionary
+48	0	"ety"	3	1		"clipping"		"maksimum"	false	node_without_language	lang	kaikki_enwiktionary
+50	0	"ety"	3	1		"bf"		"liszka"	false	node_without_language	lang	kaikki_enwiktionary
+53	0	"ety"	3	1		"deverbal"		"ratować"	false	node_without_language	lang	kaikki_enwiktionary
+64	0	"ety"	3	1		"bf"		"spokojnie"	false	node_without_language	lang	kaikki_enwiktionary
+70	0	"ety"	3	1		"clipping"		"Klemens"	false	node_without_language	lang	kaikki_enwiktionary
+73	0	"ety"	3	1		"deverbal"		"dbać"	false	node_without_language	lang	kaikki_enwiktionary
 84	0	"ety"	3	1		"bor"	"de"	"Samum"	false	multiple_nodes	record_row	kaikki_enwiktionary
 84	0	"ety"	3	2	1	"uder"	"ar"	"سَمُوم"	false	multiple_nodes	record_row	kaikki_enwiktionary
+85	0	"ety"	3	1		"deverbal"		"zaradzić"	false	node_without_language	lang	kaikki_enwiktionary
+103	0	"ety"	3	1		"deverbal"		"fukać"	false	node_without_language	lang	kaikki_enwiktionary
+118	0	"ety"	3	1		"deverbal"		"rypać"	false	node_without_language	lang	kaikki_enwiktionary
+147	0	"ety"	3	1		"deverbal"		"jadać"	false	node_without_language	lang	kaikki_enwiktionary
+158	0	"ety"	3	1		"deverbal"		"użalić"	false	node_without_language	lang	kaikki_enwiktionary
+162	0	"ety"	3	1		"deverbal"		"zbijać"	false	node_without_language	lang	kaikki_enwiktionary
+168	0	"ety"	3	1		"clipping"		"kedyz"	false	node_without_language	lang	kaikki_enwiktionary
 316	0	"etymon"	3	1		"inh"	"zlw-opl"	"aboć"	false	template_not_ety	template_name	kaikki_enwiktionary
 317	0	"etymon"	3	1		"inh"	"zlw-opl"	"aliż"	false	template_not_ety	template_name	kaikki_enwiktionary
+339	0	"ety"	3	1		"deverbal"		"wynosić"	false	node_without_language	lang	kaikki_enwiktionary
+393	0	"ety"	3	1		"clipping"		"Franciszek"	false	node_without_language	lang	kaikki_enwiktionary
+394	0	"ety"	3	1		"clipping"		"Łukasz"	false	node_without_language	lang	kaikki_enwiktionary
+395	0	"ety"	3	1		"ellipsis"		"w obrosę"	false	node_without_language	lang	kaikki_enwiktionary
+399	0	"ety"	3	1		"clipping"		"Wichtora"	false	node_without_language	lang	kaikki_enwiktionary
+412	0	"ety"	3	1		"deverbal"		"omanić"	false	node_without_language	lang	kaikki_enwiktionary
+413	0	"ety"	3	1		"deverbal"		"przepuścić"	false	node_without_language	lang	kaikki_enwiktionary
+418	0	"ety"	3	1		"deverbal"		"chachmęcić"	false	node_without_language	lang	kaikki_enwiktionary
+422	0	"ety"	3	1		"deverbal"		"pokraczać"	false	node_without_language	lang	kaikki_enwiktionary
+427	0	"ety"	3	1		"clipping"		"jakkolwiek"	false	node_without_language	lang	kaikki_enwiktionary
+428	0	"ety"	3	1		"deverbal"		"naprószyć"	false	node_without_language	lang	kaikki_enwiktionary
+430	0	"ety"	3	1		"clipping"		"jednoraz"	false	node_without_language	lang	kaikki_enwiktionary
+433	0	"ety"	3	1		"deverbal"		"zważyć"	false	node_without_language	lang	kaikki_enwiktionary
+434	0	"ety"	3	1		"bf"		"kołowrotek"	false	node_without_language	lang	kaikki_enwiktionary
+435	0	"ety"	3	1		"deverbal"		"jęknąć"	false	node_without_language	lang	kaikki_enwiktionary
+439	0	"ety"	3	1		"deverbal"		"dziakać"	false	node_without_language	lang	kaikki_enwiktionary
+445	0	"ety"	3	1		"deverbal"		"zgłębić"	false	node_without_language	lang	kaikki_enwiktionary
+450	0	"ety"	3	1		"deverbal"		"przerąbać"	false	node_without_language	lang	kaikki_enwiktionary
+453	0	"ety"	3	1		"deverbal"		"ględać"	false	node_without_language	lang	kaikki_enwiktionary
+455	0	"ety"	3	1		"deverbal"		"nasadzić"	false	node_without_language	lang	kaikki_enwiktionary
+457	0	"ety"	3	1		"deverbal"		"poskutać"	false	node_without_language	lang	kaikki_enwiktionary
+458	0	"ety"	3	1		"deverbal"		"spławić"	false	node_without_language	lang	kaikki_enwiktionary
+462	0	"ety"	3	1		"deverbal"		"przekomarzać"	false	node_without_language	lang	kaikki_enwiktionary
+463	0	"ety"	3	1		"deverbal"		"wyćwiczyć"	false	node_without_language	lang	kaikki_enwiktionary
+466	0	"ety"	3	1		"clipping"		"powiadać"	false	node_without_language	lang	kaikki_enwiktionary
+468	0	"ety"	3	1		"deverbal"		"namleć"	false	node_without_language	lang	kaikki_enwiktionary
+470	0	"ety"	3	1		"deverbal"		"odmachnąć"	false	node_without_language	lang	kaikki_enwiktionary
+472	0	"ety"	3	1		"deverbal"		"zachcieć"	false	node_without_language	lang	kaikki_enwiktionary
+475	0	"ety"	3	1		"deverbal"		"palić"	false	node_without_language	lang	kaikki_enwiktionary
+476	0	"ety"	3	1		"clipping"		"wszędzie"	false	node_without_language	lang	kaikki_enwiktionary
+478	0	"ety"	3	1		"deverbal"		"przełazić"	false	node_without_language	lang	kaikki_enwiktionary
+479	0	"ety"	3	1		"deverbal"		"upodobać"	false	node_without_language	lang	kaikki_enwiktionary
+489	0	"ety"	3	1		"deverbal"		"odrzynać"	false	node_without_language	lang	kaikki_enwiktionary
 498	0	"etymon"	3	1		"bor"	"fr"	"gavroche"	false	template_not_ety	template_name	kaikki_enwiktionary
+499	0	"ety"	3	1		"deverbal"		"obstać"	false	node_without_language	lang	kaikki_enwiktionary
+510	0	"ety"	3	1		"deverbal"		"upędzić"	false	node_without_language	lang	kaikki_enwiktionary
+511	0	"ety"	3	1		"deverbal"		"zdzierać"	false	node_without_language	lang	kaikki_enwiktionary
+524	0	"ety"	3	1		"clipping"		"kędy"	false	node_without_language	lang	kaikki_enwiktionary
+525	0	"ety"	3	1		"deverbal"		"skręcić"	false	node_without_language	lang	kaikki_enwiktionary
+526	0	"ety"	3	1		"deverbal"		"sporządzić"	false	node_without_language	lang	kaikki_enwiktionary
+527	0	"ety"	3	1		"deverbal"		"wydzierżawić"	false	node_without_language	lang	kaikki_enwiktionary

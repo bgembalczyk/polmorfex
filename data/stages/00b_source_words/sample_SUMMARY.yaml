@@ -105,8 +105,8 @@ tables:
   deferred/kaikki_enwiktionary/sample_etymology_nodes.tsv:
     path: deferred/kaikki_enwiktionary/sample_etymology_nodes.tsv
     storage: git
-    rows: 8
-    bytes: 899
+    rows: 63
+    bytes: 6024
     columns:
     - record_row
     - template_index
@@ -124,8 +124,8 @@ tables:
   deferred/kaikki_enwiktionary/sample_etymology_templates.tsv:
     path: deferred/kaikki_enwiktionary/sample_etymology_templates.tsv
     storage: git
-    rows: 86
-    bytes: 7527
+    rows: 99
+    bytes: 8598
     columns:
     - record_row
     - template_index
@@ -145,6 +145,17 @@ tables:
     - inflected_row
     - form
     - tags
+    - defer_reason
+    - defer_columns
+    - sources
+  deferred/kaikki_enwiktionary/sample_inflected_forms_categories.tsv:
+    path: deferred/kaikki_enwiktionary/sample_inflected_forms_categories.tsv
+    storage: git
+    rows: 21
+    bytes: 1794
+    columns:
+    - inflected_row
+    - category
     - defer_reason
     - defer_columns
     - sources
@@ -774,8 +785,8 @@ tables:
   kaikki_enwiktionary/sample_etymology_nodes.tsv:
     path: kaikki_enwiktionary/sample_etymology_nodes.tsv
     storage: git
-    rows: 156
-    bytes: 7483
+    rows: 101
+    bytes: 4888
     columns:
     - record_row
     - relation
@@ -785,13 +796,11 @@ tables:
   kaikki_enwiktionary/sample_etymology_templates.tsv:
     path: kaikki_enwiktionary/sample_etymology_templates.tsv
     storage: git
-    rows: 29
-    bytes: 1194
+    rows: 16
+    bytes: 535
     columns:
     - record_row
-    - template_index
     - name
-    - args.2
     - sources
   kaikki_enwiktionary/sample_inflected_forms.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
@@ -817,8 +826,8 @@ tables:
   kaikki_enwiktionary/sample_inflected_forms_categories.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms_categories.tsv
     storage: git
-    rows: 82
-    bytes: 3817
+    rows: 61
+    bytes: 2795
     columns:
     - inflected_row
     - category

@@ -1080,9 +1080,9 @@ Wiersze tabel pomocniczych są związane z tabelą główną numerem wiersza
   `head_templates.args.2`.
 - `records_head_name_exceptions.tsv` (14 wierszy): `record_row`,
   `head_templates.name` spoza reguły.
-- `etymology_templates.tsv` (29 wierszy): `record_row`, `template_index`,
-  `name`, `args.2` szablonów, których nie wyznacza tabela węzłów.
-- `etymology_nodes.tsv` (156 węzłów): `record_row`, `relation`, `lang`,
+- `etymology_templates.tsv` (16 wierszy): `record_row` i `name` szablonów,
+  których nie wyznacza tabela węzłów.
+- `etymology_nodes.tsv` (101 węzłów): `record_row`, `relation`, `lang`,
   `term`. Stałe `template_index`, `arg_index` i `uncertain` są
   w `SUMMARY.yaml`.
 - `etymology_links.tsv` (174 wiersze): `record_row`, `link_index`,
@@ -1096,7 +1096,9 @@ nie są zapisywane (`dropped_columns`):
 | `records.tsv` | `forms.form`, `forms.tags`, `senses.form_of.word` | pusta |
 | `inflected_forms_alternatives.tsv` | `tags` | `["alternative"]` |
 | `declinable_forms_alternatives.tsv` | `tags` | `["alternative"]` |
-| `etymology_templates.tsv` | `args.1` | `"pl"` |
+| `etymology_templates.tsv` | `template_index` | `0` |
+| | `args.1` | `"pl"` |
+| | `args.2` | `null` |
 | | `args.3` | `null` |
 | `etymology_nodes.tsv` | `template_name` | `"ety"` |
 | | `node_id` | `1` |
@@ -1120,7 +1122,9 @@ Reguły odtwarzania (parametry w `SUMMARY.yaml`):
   `pl-noun`, `adv` → `pl-adv`, `verb` → `pl-verb` (klucz
   `derived_head_name`).
 - Szablon `ety`/`etymon` o indeksie 0 i `args.1` = `pl` odtwarzany jest
-  z `etymology_nodes.tsv` (klucz `etymology_templates_file`).
+  z `etymology_nodes.tsv` (klucz `etymology_templates_file`). Rekord,
+  którego węzeł jest w `deferred/`, nie dostaje tego szablonu (55 rekordów
+  z `node_without_language`).
 - `lang` i `sense` linku to części kotwicy rozdzielone pierwszym `:_`,
   ze spacjami zamiast `_`. Bez kotwicy `lang` pochodzi ze strony
   `Reconstruction:<język>/…`; taka strona z pustym `sense` nie miała
@@ -1187,8 +1191,11 @@ Odłożone elementy, których rekord zostaje aktywny:
 | `etymology_templates.tsv` | `template_of_other_language` | 34 | `args.1` inne niż `"pl"` |
 | | `template_with_third_arg` | 36 | niepuste `args.3` |
 | | `multiple_templates` | 16 | więcej niż jeden pozostały szablon rekordu |
+| | `template_with_second_arg` | 13 | `args.2` inne niż `null` |
 | `etymology_nodes.tsv` | `multiple_nodes` | 4 | więcej niż jeden węzeł rekordu |
 | | `template_not_ety` | 4 | `template_name` inne niż `"ety"` |
+| | `node_without_language` | 55 | puste `lang` |
+| `inflected_forms_categories.tsv` | `multiple_categories` | 21 | powtórzone `inflected_row` (8 form) |
 | `inflected_forms_alternatives.tsv` | `multiple_alternatives` | 8 | więcej niż jeden wariant formy |
 | | `alternative_with_other_tags` | 4 | `tags` inne niż `["alternative"]` |
 | `declinable_forms_alternatives.tsv` | `multiple_alternatives` | 10 | więcej niż jeden wariant formy |
@@ -1200,7 +1207,9 @@ Nowe warunki (od `lemma_with_forms`, `link_with_target_page` i elementów
 niżej) to decyzja użytkownika z 2026-12-25: odkładają także poprawne dane.
 Z 2026-12-26 pochodzą: powtórzony `senses.id.hash` w `records.tsv`,
 `multiple_templates`, `multiple_links`, `repeated_display` i warianty
-w `declinable_forms_alternatives.tsv`. Powtórzenia są liczone po wszystkich
+w `declinable_forms_alternatives.tsv`, a także (piąta porcja)
+`template_with_second_arg`, `node_without_language` i `multiple_categories`,
+sprawdzane po pozostałych powodach. Powtórzenia są liczone po wszystkich
 wcześniejszych odłożeniach, a przed tymi warunkami. Elementy rekordu
 odłożonego w całości zostają tylko w `records.tsv`.
 
@@ -1263,12 +1272,22 @@ Pomiar z 2026-12-26 (druga porcja warunków użytkownika):
 | `etymology_links.tsv` | 308 → 174 | 4 | 8 240 → 4 894 |
 | Łącznie aktywne (z pomocniczymi) | 50 638 → 50 233 | | 2 242 392 → 2 230 156 |
 
+Pomiar z 2026-12-26 (piąta porcja warunków użytkownika):
+
+| Tabela | Wiersze | Kolumny | Bajty |
+| --- | --- | --- | --- |
+| `inflected_forms_categories.tsv` | 82 → 61 | 2 | 2 169 → 1 567 |
+| `etymology_templates.tsv` | 29 → 16 | 4 → 2 | 606 → 207 |
+| `etymology_nodes.tsv` | 156 → 101 | 4 | 4 355 → 2 860 |
+| Łącznie aktywne (z pomocniczymi) | 50 233 → 50 144 | | 2 230 156 → 2 227 660 |
+
 Wiersze w `deferred/kaikki_enwiktionary/records.tsv` zachowują
 oryginalne kolumny przed rozpakowaniem list i obiektów oraz oryginalne
 nazwy kategorii (w tym `categories.name`, `derived.*`, `related.*`,
 `head_templates.args`, `inflection_templates.args`, wszystkie klucze
 `etymology_templates.args.*` i odkładane kolumny `senses.*`). Z argumentów szablonów aktywne są tylko `etymology_templates.args.1`–`3`
-(w `etymology_templates.tsv`) i `head_templates.args.1`; `args.2` wynika
+(w aktywnych tabelach jako węzły i `dropped_columns`)
+i `head_templates.args.1`; `head_templates.args.2` wynika
 z reguł wyżej, a pozostałe klucze występują wyłącznie w `deferred/`. Tabele
 aktywne nie zawierają kolumn z obiektami JSON.
 

@@ -4,10 +4,9 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.kaikki_deferral import (
-    MULTIPLE_TEMPLATES_REASON,
     DeferredCells,
     alternative_reason,
-    template_reason,
+    template_reasons,
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ALTERNATIVE_COLUMNS,
@@ -132,24 +131,13 @@ class Paradigms:
         etymon = next(
             (n.template_name for n in nodes if n.template_index == 0), ""
         )
-        templates = [
-            (
-                cells,
-                template_reason(cells)
-                if self.layout.listed is not None
-                else ("", ""),
-            )
-            for cells in long_etymology_cells(row, etymon)
-        ]
-        if (
-            self.layout.listed is not None
-            and sum(not reason for _, (reason, _) in templates) > 1
-        ):
-            many = (MULTIPLE_TEMPLATES_REASON, "record_row")
-            templates = [
-                (cells, hit if hit[0] else many) for cells, hit in templates
-            ]
-        for cells, (reason, column) in templates:
+        templates = long_etymology_cells(row, etymon)
+        reasons = (
+            template_reasons(templates)
+            if self.layout.listed is not None
+            else [("", "")] * len(templates)
+        )
+        for cells, (reason, column) in zip(templates, reasons, strict=True):
             if reason:
                 # The reader would rebuild the omitted template.
                 if etymon and cells[0] == "0":

@@ -46,7 +46,12 @@ DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
         },
         "inflected_forms_alternatives": {"tags": '["alternative"]'},
         "declinable_forms_alternatives": {"tags": '["alternative"]'},
-        "etymology_templates": {"args.1": '"pl"', "args.3": "null"},
+        "etymology_templates": {
+            "template_index": "0",
+            "args.1": '"pl"',
+            "args.2": "null",
+            "args.3": "null",
+        },
         "etymology_nodes": {
             "node_id": "1",
             "parent_node_id": "",

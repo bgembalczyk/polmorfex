@@ -1,30 +1,17 @@
-record_row	template_index	name	args.2	sources
-37	0	"bor+"	"fr"	kaikki_enwiktionary
-55	0	"onom"	null	kaikki_enwiktionary
-57	0	"intnat"	null	kaikki_enwiktionary
-108	2	"der"	"map"	kaikki_enwiktionary
-109	1	"af"	"-no"	kaikki_enwiktionary
-114	0	"unc"	null	kaikki_enwiktionary
-116	0	"intnat"	null	kaikki_enwiktionary
-129	0	"onom"	null	kaikki_enwiktionary
-139	0	"onom"	null	kaikki_enwiktionary
-159	0	"intnat"	null	kaikki_enwiktionary
-177	0	"onom"	null	kaikki_enwiktionary
-188	0	"onom"	null	kaikki_enwiktionary
-217	0	"onom"	null	kaikki_enwiktionary
-240	0	"univerbation"	null	kaikki_enwiktionary
-269	0	"onom"	null	kaikki_enwiktionary
-273	2	"af"	"-ować"	kaikki_enwiktionary
-305	0	"univ"	"*o ścież"	kaikki_enwiktionary
-320	0	"onom"	null	kaikki_enwiktionary
-398	0	"clipping"	"Julianna"	kaikki_enwiktionary
-401	0	"af"	"-ądź"	kaikki_enwiktionary
-405	0	"clipping"	"Witek"	kaikki_enwiktionary
-415	0	"der"	"de"	kaikki_enwiktionary
-417	0	"onom"	null	kaikki_enwiktionary
-431	0	"bor+"	"yi"	kaikki_enwiktionary
-440	0	"af"	"-ować"	kaikki_enwiktionary
-448	0	"deverbal"	null	kaikki_enwiktionary
-464	0	"onom"	null	kaikki_enwiktionary
-482	1	"dbt"	"głowa"	kaikki_enwiktionary
-512	0	"af"	"-ać"	kaikki_enwiktionary
+record_row	name	sources
+55	"onom"	kaikki_enwiktionary
+57	"intnat"	kaikki_enwiktionary
+114	"unc"	kaikki_enwiktionary
+116	"intnat"	kaikki_enwiktionary
+129	"onom"	kaikki_enwiktionary
+139	"onom"	kaikki_enwiktionary
+159	"intnat"	kaikki_enwiktionary
+177	"onom"	kaikki_enwiktionary
+188	"onom"	kaikki_enwiktionary
+217	"onom"	kaikki_enwiktionary
+240	"univerbation"	kaikki_enwiktionary
+269	"onom"	kaikki_enwiktionary
+320	"onom"	kaikki_enwiktionary
+417	"onom"	kaikki_enwiktionary
+448	"deverbal"	kaikki_enwiktionary
+464	"onom"	kaikki_enwiktionary

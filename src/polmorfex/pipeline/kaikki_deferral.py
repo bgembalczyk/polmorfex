@@ -94,11 +94,15 @@ MULTIPLE_TEMPLATES_REASON = "multiple_templates"
 MULTIPLE_LINKS_REASON = "multiple_links"
 REPEATED_DISPLAY_REASON = "repeated_display"
 REPEATED_TEXT_REASON = "repeated_text"
+TEMPLATE_SECOND_ARG_REASON = "template_with_second_arg"
+NODE_WITHOUT_LANGUAGE_REASON = "node_without_language"
 
 _PLAIN_ALTERNATIVE = json_text(["alternative"])
 _POLISH_ARG = json_text("pl")
 _ETY_NAME = "ety"
 CATEGORY_TABLE = "records_categories"
+# The categories of inflected forms; the split adds the part name.
+INFLECTED_CATEGORY_TABLE = "categories"
 NODE_TABLE = "etymology_nodes"
 
 _DEFER = ("defer_reason", "defer_columns")
@@ -108,12 +112,14 @@ DEFERRED_ELEMENT_COLUMNS: dict[str, tuple[str, ...]] = {
     ETYMOLOGY_TEMPLATES_TABLE: (*ETYMOLOGY_LONG_COLUMNS, *_DEFER),
     NODE_TABLE: (*ETYMOLOGY_NODE_COLUMNS, *_DEFER),
     CATEGORY_TABLE: ("record_row", "category", *_DEFER),
+    INFLECTED_CATEGORY_TABLE: ("inflected_row", "category", *_DEFER),
 }
 DEFERRED_ELEMENT_JSON_COLUMNS: dict[str, tuple[str, ...]] = {
     ALTERNATIVES_TABLE: ALTERNATIVE_COLUMNS,
     ETYMOLOGY_TEMPLATES_TABLE: ETYMOLOGY_LONG_COLUMNS[2:],
     NODE_TABLE: ETYMOLOGY_NODE_JSON_COLUMNS,
     CATEGORY_TABLE: ("category",),
+    INFLECTED_CATEGORY_TABLE: ("category",),
 }
 
 
@@ -160,6 +166,29 @@ def template_reason(cells: tuple[str, ...]) -> tuple[str, str]:
     return "", ""
 
 
+def template_reasons(
+    templates: Sequence[tuple[str, ...]],
+) -> list[tuple[str, str]]:
+    """Return ``(reason, column)`` of each long row of one record.
+
+    Only the rows without a reason of their own are counted, and the
+    second argument is checked last.
+    """
+    found = [template_reason(cells) for cells in templates]
+    many = sum(not reason for reason, _ in found) > 1
+    out: list[tuple[str, str]] = []
+    for cells, hit in zip(templates, found, strict=True):
+        if hit[0]:
+            out.append(hit)
+        elif many:
+            out.append((MULTIPLE_TEMPLATES_REASON, "record_row"))
+        elif cells[3] not in {"", "null"}:
+            out.append((TEMPLATE_SECOND_ARG_REASON, "args.2"))
+        else:
+            out.append(hit)
+    return out
+
+
 def node_reason(
     node: EtymologyNode, count: int, repeated_terms: set[str]
 ) -> tuple[str, str]:
@@ -177,6 +206,7 @@ def node_reason(
             "parent_node_id",
             node.parent_node_id is not None,
         ),
+        (NODE_WITHOUT_LANGUAGE_REASON, "lang", not node.lang),
     ):
         if hit:
             return reason, column
