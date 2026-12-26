@@ -18,6 +18,7 @@ from polmorfex.pipeline.singleton_lists.dataclasses import DerivedTemplateSpec
 from polmorfex.pipeline.singleton_lists.registry import (
     DERIVED_TEMPLATE_COLUMNS,
 )
+from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.pipeline.source_words.hooks import SOURCE_EXPORTS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
@@ -154,3 +155,5 @@ ROW_RESTORES.register(
 SOURCE_EXPORTS.register("plwordnet", PlWordNetExport)
 
 XML_GZ_EXPORTERS.register("plwordnet", Tables.export_wordnet)
+
+DROPPED_COLUMNS.register("plwordnet", {"synsets": {"ili": ""}})

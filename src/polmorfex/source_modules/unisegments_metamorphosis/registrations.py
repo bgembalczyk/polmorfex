@@ -17,6 +17,7 @@ from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
     SINGLETON_LISTS,
 )
+from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.source_modules.unisegments_metamorphosis.broken_items import (
     BROKEN_ITEMS,
 )
@@ -87,3 +88,10 @@ LISTED_CONDITIONS.register(
 )
 
 ROW_COMPACTIONS.register("unisegments_metamorphosis", UniSegmentsCompaction())
+
+DROPPED_COLUMNS.register(
+    "unisegments_metamorphosis",
+    {
+        "records": {"person": "", "pron_type": "", "other_feats": ""},
+    },
+)

@@ -30,6 +30,7 @@ from polmorfex.pipeline.inflected_cleanup import (
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ETYMOLOGY_TEXT_COLUMN,
+    KAIKKI_EN_SOURCE,
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
@@ -51,6 +52,7 @@ from polmorfex.pipeline.singleton_lists.constants import (
 )
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
+from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -342,4 +344,29 @@ TABLE_SPLITS.register(
             ),
         ),
     ),
+)
+
+DROPPED_COLUMNS.register(
+    KAIKKI_EN_SOURCE,
+    {
+        "records": {
+            "forms.form": "",
+            "forms.tags": "",
+            "senses.form_of.word": "",
+        },
+        "inflected_forms_alternatives": {"tags": '["alternative"]'},
+        "declinable_forms_alternatives": {"tags": '["alternative"]'},
+        "etymology_templates": {
+            "template_index": "0",
+            "args.1": '"pl"',
+            "args.2": "null",
+            "args.3": "null",
+        },
+        "etymology_nodes": {
+            "node_id": "1",
+            "parent_node_id": "",
+            "template_name": '"ety"',
+        },
+        "etymology_links": {"target_page": "", "sense": ""},
+    },
 )

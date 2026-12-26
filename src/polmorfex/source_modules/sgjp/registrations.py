@@ -31,6 +31,7 @@ from polmorfex.pipeline.sense_id import (
 )
 from polmorfex.pipeline.shared_cells import SHARED_CELLS, SharedCells
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
+from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.source_modules._families.morfeusz.compaction import (
     NAME_CATEGORY,
     NEGATION,
@@ -118,4 +119,11 @@ LISTED_CONDITIONS.register(
         Condition("lexeme_with_name_category", "name_category"),
         Condition("lexeme_with_qualifier", "qualifier"),
     ),
+)
+
+DROPPED_COLUMNS.register(
+    "sgjp",
+    {
+        "lexemes": {"homonym": "", "name_category": "", "qualifier": ""},
+    },
 )
