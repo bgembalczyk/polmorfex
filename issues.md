@@ -1367,14 +1367,29 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `tests/test_plwordnet_cleanup.py`
   i `tests/source_modules/test_plwordnet.py`.
 
-### REF-423 — upublicznić stałe w `unisegments_metamorphosis/cleanup/constants.py`
+### REF-423 — porządki w pakiecie `unisegments_metamorphosis/cleanup/`
 
 - [ ] W `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/constants.py`
   zmienić `_KEPT_COLUMNS`, `_OWN_COLUMNS` i `_STORED_FEATURES` na
   publiczne `KEPT_COLUMNS`, `OWN_COLUMNS` i `STORED_FEATURES` (oraz
   dodać `__all__` obejmujące stałe modułu).
+- [ ] Przenieść `_FEATURE_PREFIX`, `_SPAN_COLUMN` i `_MORPH_SEPARATOR`
+  z `unisegments_metamorphosis/cleanup/compaction.py` do
+  `unisegments_metamorphosis/cleanup/constants.py` jako publiczne
+  `FEATURE_PREFIX`, `SPAN_COLUMN` i `MORPH_SEPARATOR` (dodać do
+  `__all__`).
 - [ ] Zaktualizować użycia w `COMPACT_COLUMNS` oraz importy i odwołania
   w `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/compaction.py`.
+- [ ] Uprościć typy wyników metod `UniSegmentsCompaction.deferral`
+  (`tuple[str, tuple[str, ...]]`) i `UniSegmentsCompaction._spans`
+  (`list[list[int]]`) w `compaction.py`:
+  - dla `deferral` użyć `Hit` (z `pipeline/types.py` po REF-414) albo
+    dedykowanej klasy wynikowej, uzgadniając kontrakt z protokołem
+    `RowCompaction` (`pipeline/row_compaction.py`), `row_checks.py`
+    (REF-408) i `tests/source_modules/test_unisegments_metamorphosis.py`,
+  - dla `_spans` użyć uproszczonego nazwanego typu lub klasy przy
+    zachowaniu identycznej serializacji JSON przez `json_text`
+    w `restore`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza
