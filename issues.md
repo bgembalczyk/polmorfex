@@ -939,6 +939,12 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   obie nazwy do `__all__` i zaktualizować `TableFiles.dropped`.
   Zachować mapowania i wartości domyślne. Uzgodnić lokalizację
   `DROPPED_COLUMNS` z rejestrem planowanym w SRC-09a0.
+- [ ] Przenieść `_SINGLE_CATEGORY` z `companions.py` do
+  `table_writers/constants.py` jako publiczne `SINGLE_CATEGORY` i dodać
+  do `__all__`. Zaktualizować `Companions.write_companions` oraz importy
+  w `companions.py`. Zachować mapowanie tabel kategorii i odkładanie
+  wierszy z wieloma kategoriami; docelowe zastąpienie hakami uzgodnić
+  z SRC-07 i SRC-08.
 - [ ] Podzielić `TableWriters` według odpowiedzialności. Wydzielić
   przygotowanie i zapis wierszy oraz budowę podsumowań do spójnych
   części. Wykorzystać istniejące klasy od układu kolumn, zapisu plików
