@@ -926,6 +926,27 @@ commit po spójnym etapie, bez `git push`).
   etapów i raportowanie czasu w CLI. Uruchomić `tests/test_run_pipeline.py`
   i standardowe bramki projektu.
 
+### REF-408 — dalszy podział `TableWriters` w etapie 00b
+
+Kontynuacja REF-371. Zmiany dotyczą
+`src/polmorfex/pipeline/source_words/table_writers/table_writers.py`.
+
+- [ ] Przenieść `prune_lifted_mappings` i `filter_sparse_metadata` do
+  `src/polmorfex/pipeline/source_words/table_writers/functions.py`.
+  Przepiąć importy i zachować dotychczasowe eksporty pakietu.
+- [ ] Podzielić `TableWriters` według odpowiedzialności. Wydzielić
+  przygotowanie i zapis wierszy oraz budowę podsumowań do spójnych
+  części. Wykorzystać istniejące klasy od układu kolumn, zapisu plików
+  i czyszczenia wierszy. Uzgodnić obsługę źródeł z hakami z SRC-07–10.
+- [ ] Podzielić `write`, `_transform_active_row` i `active_summary`
+  na prostsze operacje. Zachować kolejność przekształceń, decyzji
+  o odłożeniu rekordu, zapisu tabel bocznych i składania metadanych.
+- [ ] Uprościć `dict[str, dict[str, Any]]` zwracany przez
+  `collect_summaries` albo zastąpić go klasą wynikową. Dostosować
+  `RawSource.export_table` i zachować format podsumowań dla wywołujących.
+- Weryfikacja obejmuje zgodność bajtową TSV, próbek oraz `SUMMARY.yaml`,
+  w tym kolejność kluczy, i standardowe bramki projektu.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
