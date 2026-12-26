@@ -2346,6 +2346,39 @@ czytały maski i kolumny `in_<źródło>`; `LEMMA_SOURCES`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
 
+### REF-402 — nie tworzyć pustych plików próbek
+
+Polecenie użytkownika 2026-12-26: próbka, która poza nagłówkiem nie ma
+żadnego wiersza, nie ma powstawać. Dotyczy próbek TSV i JSONL (pusty
+plik). W repozytorium jest dziś 15 takich plików w `data/stages/`
+(źródła bez publicznych wierszy, m.in. `obserwatorium_uw`
+i `polish_wfn`).
+
+- [ ] Załatwić to w jednym miejscu, w `LineSampler`
+  (`core/io/sampled_line_writer.py`), przez który przechodzą wszystkie
+  próbki. Gdy po zamknięciu nie zostaje żaden wiersz, pliku próbki nie
+  ma (usunąć także plik z poprzedniego przebiegu), a `sample_summary`
+  nie daje wpisu.
+- [ ] Wpis `sample_file` pomijać w `SUMMARY.yaml`, a przez to także
+  w `sample_SUMMARY.yaml` (`write_summary_yaml`). Poprawić miejsca,
+  które zakładają, że wpis lub plik istnieje: `SampledLineWriter.summary`,
+  `LineSampler.keep_columns`, `ExportedTable`
+  (`pipeline/parsed_sources/exported_table.py`)
+  i `etymology_nodes_summary`
+  (`pipeline/source_words/table_tsv_writer.py`).
+- [ ] Dodać testy: próbka bez wierszy (TSV i JSONL) nie tworzy pliku
+  ani wpisu `sample_file`; próbka z wierszami bez zmian.
+- [ ] Usunąć puste próbki z `data/stages/` (`git rm`) wraz z ich
+  wpisami w śledzonych `sample_SUMMARY.yaml`; nie uruchamiać potoku.
+  Poprawić `docs/00b-kolumny.md`, `docs/00c-audyt.md` i wiki, jeśli
+  opisują próbki.
+- Pełne pliki (bez przedrostka `sample_`) i próbki z wierszami zostają
+  bez zmian.
+- Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`, zwłaszcza `test_core.py`, `test_raw_sources.py`,
+  `test_source_words.py` i `test_parsed_sources.py`.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
