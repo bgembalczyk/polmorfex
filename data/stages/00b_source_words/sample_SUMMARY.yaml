@@ -7,22 +7,23 @@ stats:
     morphynet: 58711
     nkjp1m: 418427
     obserwatorium_uw: 1054
-    plwordnet: 427977
+    plwordnet: 316101
     polimorf: 6472014
     polish_wfn: 262887
     sgjp: 5708373
     unisegments_metamorphosis: 198
     wiktionary_prefixes: 317
     wiktionary_suffixes: 3461
-  total_records: 13974828
+  total_records: 13862952
   deferred_per_source:
     ccpl: 249641
     kaikki_enwiktionary: 151603
     kaikki_plwiktionary: 96315
     nkjp1m: 797448
     obserwatorium_uw: 1836
+    plwordnet: 111876
     unisegments_metamorphosis: 2
-  total_deferred: 1296845
+  total_deferred: 1408721
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -510,11 +511,36 @@ tables:
     - defer_reason
     - defer_columns
     - sources
+  deferred/plwordnet/sample_lexical_entries.tsv:
+    path: deferred/plwordnet/sample_lexical_entries.tsv
+    storage: git
+    rows: 100
+    bytes: 116916
+    columns:
+    - position
+    - id
+    - written_form
+    - part_of_speech
+    - record.children.tag
+    - record.children.attributes.id
+    - record.children.attributes.synset
+    - record.children.children.tag
+    - record.children.children.attributes.target
+    - record.children.children.attributes.relType
+    - record.children.children.attributes.note
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation
+    - record.children.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
+    - record.children.children.text
+    - dataset
+    - defer_reason
+    - defer_columns
   deferred/plwordnet/sample_sense_examples.tsv:
     path: deferred/plwordnet/sample_sense_examples.tsv
     storage: git
-    rows: 82
-    bytes: 6436
+    rows: 100
+    bytes: 24779
     columns:
     - sense_id
     - text
@@ -523,8 +549,8 @@ tables:
   deferred/plwordnet/sample_sense_relations.tsv:
     path: deferred/plwordnet/sample_sense_relations.tsv
     storage: git
-    rows: 353
-    bytes: 82040
+    rows: 100
+    bytes: 14806
     columns:
     - source_id
     - target_id
@@ -536,21 +562,21 @@ tables:
     - dc_type
     - defer_reason
     - sources
-  deferred/plwordnet/sample_synset_definitions.tsv:
-    path: deferred/plwordnet/sample_synset_definitions.tsv
+  deferred/plwordnet/sample_senses.tsv:
+    path: deferred/plwordnet/sample_senses.tsv
     storage: git
-    rows: 87
-    bytes: 8739
+    rows: 100
+    bytes: 11840
     columns:
+    - sense_id
     - synset_id
-    - definition
     - defer_reason
     - sources
   deferred/plwordnet/sample_synset_relations.tsv:
     path: deferred/plwordnet/sample_synset_relations.tsv
     storage: git
-    rows: 413
-    bytes: 100601
+    rows: 100
+    bytes: 13592
     columns:
     - source_id
     - target_id
@@ -562,6 +588,28 @@ tables:
     - dc_type
     - defer_reason
     - sources
+  deferred/plwordnet/sample_synsets.tsv:
+    path: deferred/plwordnet/sample_synsets.tsv
+    storage: git
+    rows: 100
+    bytes: 59303
+    columns:
+    - position
+    - id
+    - record.attributes.ili
+    - record.attributes.partOfSpeech
+    - record.children.tag
+    - record.children.attributes.target
+    - record.children.attributes.relType
+    - record.children.attributes.note
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}description
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}identifier
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}relation
+    - record.children.attributes.{https://globalwordnet.github.io/schemas/dc/}type
+    - record.children.text
+    - dataset
+    - defer_reason
+    - defer_columns
   deferred/unisegments_metamorphosis/sample_records.tsv:
     path: deferred/unisegments_metamorphosis/sample_records.tsv
     storage: git
@@ -1029,13 +1077,12 @@ tables:
   plwordnet/sample_relation_types.tsv:
     path: plwordnet/sample_relation_types.tsv
     storage: git
-    rows: 113
-    bytes: 7112
+    rows: 101
+    bytes: 6241
     columns:
     - relation
     - rel_type
     - dc_type
-    - dc_identifier
     - dc_description
     - inverse
     - sources
@@ -1043,7 +1090,7 @@ tables:
     path: plwordnet/sample_sense_examples.tsv
     storage: git
     rows: 100
-    bytes: 12058
+    bytes: 11973
     columns:
     - sense_row
     - text
@@ -1052,7 +1099,7 @@ tables:
     path: plwordnet/sample_sense_relations.tsv
     storage: git
     rows: 100
-    bytes: 2661
+    bytes: 2650
     columns:
     - sense_row
     - relation_row
@@ -1062,7 +1109,7 @@ tables:
     path: plwordnet/sample_senses.tsv
     storage: git
     rows: 100
-    bytes: 3236
+    bytes: 2933
     columns:
     - entry_row
     - sense_id
@@ -1071,17 +1118,26 @@ tables:
   plwordnet/sample_synset_examples.tsv:
     path: plwordnet/sample_synset_examples.tsv
     storage: git
-    rows: 28
-    bytes: 3498
+    rows: 13
+    bytes: 1587
     columns:
     - synset_row
     - text
+    - sources
+  plwordnet/sample_synset_pos_exceptions.tsv:
+    path: plwordnet/sample_synset_pos_exceptions.tsv
+    storage: git
+    rows: 100
+    bytes: 1841
+    columns:
+    - synset_row
+    - part_of_speech
     - sources
   plwordnet/sample_synset_relations.tsv:
     path: plwordnet/sample_synset_relations.tsv
     storage: git
     rows: 100
-    bytes: 2593
+    bytes: 2531
     columns:
     - synset_row
     - relation_row
@@ -1091,10 +1147,9 @@ tables:
     path: plwordnet/sample_synsets.tsv
     storage: git
     rows: 100
-    bytes: 7968
+    bytes: 9767
     columns:
     - id
-    - ili
     - definition
     - sources
   polimorf/sample_derived_rows_exceptions.tsv:

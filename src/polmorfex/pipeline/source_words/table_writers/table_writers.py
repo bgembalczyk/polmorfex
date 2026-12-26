@@ -81,7 +81,6 @@ from polmorfex.pipeline.singleton_lists import (
     CONSTANT_COLUMNS_KEY,
     DEDUPLICATED_ROWS_KEY,
     DERIVED_PREFIX_COLUMNS_KEY,
-    DERIVED_TEMPLATE_COLUMNS_KEY,
     FILTERED_VALUE_PATTERNS_KEY,
     FILTERED_VALUES_KEY,
     MAPPED_COLUMNS_KEY,
@@ -353,11 +352,7 @@ class TableWriters:
             if defer_cols:
                 processed = row
         if defer_cols:
-            self._open_active(stack, part, target)
-            if self.files.source == NKJP_SOURCE:
-                number = self._written_rows(part) + 1
-                processed = {**processed, TOKEN_ROW_COLUMN: str(number)}
-            self.deferred_rows.write(
+            self._write_aside(
                 stack,
                 (part, target),
                 (processed, reason, defer_cols),
@@ -420,19 +415,33 @@ class TableWriters:
             )
         )
         if self.layout.compacts():
-            compact = self.pl_cleanup.defer_listed_items(
-                stack,
-                (active_part, active_target),
-                (writer.rows + 1, compact_row(processed)),
-                (sampled, word),
-            )
-            values = tuple(compact.values())
+            values = tuple(compact_row(processed).values())
         writer.write_public(
             values,
             self.files.public_row(writer, values),
             sampled=sampled,
             key=word,
         )
+
+    def _write_aside(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[dict[str, str], str, tuple[str, ...]],
+        sampling: tuple[bool, str],
+    ) -> None:
+        """Write one record to the deferred table."""
+        part, target = location
+        row, reason, defer_cols = payload
+        self._open_active(stack, part, target)
+        if self.files.source == NKJP_SOURCE:
+            number = self._written_rows(part) + 1
+            row = {**row, TOKEN_ROW_COLUMN: str(number)}
+        self.deferred_rows.write(
+            stack, location, (row, reason, defer_cols), sampling
+        )
+        if self.plwn_writer is not None:
+            self.plwn_writer.set_aside(self.checks.cleaned(row))
 
     def _written_rows(self, part: str) -> int:
         """Count the active and deferred rows written for ``part``."""
@@ -633,12 +642,6 @@ class TableWriters:
             active_part, processed, part_cols_set
         )
         processed = self.uw_sidecars.clean_uw(
-            stack,
-            (active_part, active_target),
-            (record_row, processed),
-            sampling,
-        )
-        processed = self.pl_cleanup.defer_listed_items(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -985,11 +988,6 @@ class TableWriters:
             summary[DERIVED_PREFIX_COLUMNS_KEY] = {
                 target: {"source": spec.source, "separator": spec.separator}
                 for target, spec in self.checks.derived_prefixes.items()
-            }
-        if self.checks.derived_templates:
-            summary[DERIVED_TEMPLATE_COLUMNS_KEY] = {
-                target: {"source": spec.source, "prefix": spec.prefix}
-                for target, spec in self.checks.derived_templates.items()
             }
         part_compact_bools = [
             c for c in self.cells.compact_bools if c in part_cols_set

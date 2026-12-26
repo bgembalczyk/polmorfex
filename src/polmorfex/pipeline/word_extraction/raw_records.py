@@ -61,7 +61,6 @@ from polmorfex.pipeline.singleton_lists import (
     COMPACT_SENSE_INDEX_KEY,
     CONSTANT_COLUMNS_KEY,
     DERIVED_PREFIX_COLUMNS_KEY,
-    DERIVED_TEMPLATE_COLUMNS_KEY,
     MAPPED_COLUMNS_KEY,
     SHAPE_CONSTANT_COLUMNS_KEY,
     UNIFORM_LISTS_KEY,
@@ -131,11 +130,7 @@ def read_scattered_rows(
 def _restore_derived_prefixes(
     cells: dict[str, str], summary: dict[str, Any]
 ) -> dict[str, str]:
-    """Restore prefix-derived, template-derived, and mapped columns."""
-    if derived_templates := summary.get(DERIVED_TEMPLATE_COLUMNS_KEY):
-        for target, spec in derived_templates.items():
-            src_val = cells.get(str(spec["source"]), "")
-            cells[target] = f"{spec['prefix']}{src_val}" if src_val else ""
+    """Restore prefix-derived and mapped columns."""
     derived_prefixes = summary.get(DERIVED_PREFIX_COLUMNS_KEY)
     if not derived_prefixes:
         return cells
@@ -302,17 +297,14 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
     has_related = RELATED_KEY in summary
     if PLWN_SYNSETS_KEY in summary:
         return [
-            "position",
             "id",
             "record",
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]
     if PLWN_ENTRIES_KEY in summary:
         return [
-            "position",
             "written_form",
             "part_of_speech",
-            *summary.get(DERIVED_TEMPLATE_COLUMNS_KEY, ()),
             "record",
             *summary.get(CONSTANT_COLUMNS_KEY, ()),
         ]
@@ -329,7 +321,6 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *summary.get(CONSTANT_COLUMNS_KEY, ()),
         *summary.get(MAPPED_COLUMNS_KEY, ()),
         *summary.get(DERIVED_PREFIX_COLUMNS_KEY, ()),
-        *summary.get(DERIVED_TEMPLATE_COLUMNS_KEY, ()),
         *summary.get(SHAPE_CONSTANT_COLUMNS_KEY, ()),
         *companion_cols,
         *derived_head_cols,

@@ -7,11 +7,9 @@ from typing import TYPE_CHECKING, Any
 from polmorfex.pipeline.constants import TSV_SUFFIX
 from polmorfex.pipeline.item_deferral import (
     DEFERRED_ITEMS_KEY,
-    ITEM_DEFERRAL_SPECS,
     ITEMS_COLUMNS,
     ITEMS_TABLE,
     DeferredItem,
-    split_broken_items,
 )
 from polmorfex.pipeline.kaikki_deferral import (
     DEFERRED_ELEMENT_COLUMNS,
@@ -52,7 +50,6 @@ from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 from polmorfex.pipeline.source_words.table_writers.paradigms import (
     Paradigms,
 )
-from polmorfex.pipeline.unisegments_cleanup import COMPACT_COLUMNS
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -139,27 +136,6 @@ class PlCleanup:
             row = {**row, "etymology_links": cell, "etymology_texts": text}
             links += texts
         if items := [*forms, *glosses, *links]:
-            self.write_pl_deferred(
-                stack, location, (record_row, items), sampling
-            )
-        return row
-
-    def defer_listed_items(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        record: tuple[int, dict[str, str]],
-        sampling: tuple[bool, str],
-    ) -> dict[str, str]:
-        """Move the broken values listed for the source aside."""
-        record_row, row = record
-        if (spec := ITEM_DEFERRAL_SPECS.get(self.files.source)) is None:
-            return row
-        # Compacted rows have the listed columns only once compact.
-        if self.layout.compacts() and tuple(row) != COMPACT_COLUMNS:
-            return row
-        row, items = split_broken_items(row, spec)
-        if items:
             self.write_pl_deferred(
                 stack, location, (record_row, items), sampling
             )

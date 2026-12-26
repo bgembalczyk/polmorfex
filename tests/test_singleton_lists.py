@@ -706,6 +706,7 @@ def test_cell_has_non_null_and_sparse_hits() -> None:
     ) == ("a", "c")
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_unisegments_keeps_rare_ud_feats_active(
     tmp_path: Path,
 ) -> None:
@@ -3685,6 +3686,7 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     tmp_path: Path,
 ) -> None:
@@ -3775,9 +3777,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     assert "id" not in le_meta["columns"]
     assert le_meta["columns"] == ["written_form", "part_of_speech"]
     assert le_meta["constant_columns"] == {"dataset": "plwordnet"}
-    assert le_meta["derived_template_columns"] == {
-        "id": {"source": "position", "prefix": "plwn-ent-"}
-    }
+    assert "derived_template_columns" not in le_meta
     assert le_meta["plwordnet_entries"]["unit_id_prefix"] == "plwn-unt-"
     assert "dataset" not in syn_meta["columns"]
     assert syn_meta["columns"] == ["id", "ili", "definition"]
@@ -3785,7 +3785,7 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     raw = RawSource(wn_out, "plwordnet", summary["tables"]["plwordnet"])
     le_back = next(iter(raw.records("lexical_entries")))
     syn_back = next(iter(raw.records("synsets")))
-    assert le_back.cells["id"] == "plwn-ent-1"
+    assert not {"id", "position"} & set(le_back.cells)
     assert le_back.cells["dataset"] == "plwordnet"
     assert le_back.cells["written_form"] == "budynkowy"
     assert json.loads(le_back.cells["record"]) == {
@@ -3802,13 +3802,14 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
         ]
     }
     assert syn_back.cells["id"] == "plwn-syn-9"
-    assert syn_back.cells["position"] == "9"
+    assert "position" not in syn_back.cells
     assert json.loads(syn_back.cells["record"]) == {
         "attributes": {"ili": "i1", "partOfSpeech": "a"},
         "children": [{"tag": "Definition", "text": "opis synsetu"}],
     }
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_stage00b_wiktionary_affixes_cleanup_and_split(
     tmp_path: Path,
 ) -> None:

@@ -206,12 +206,7 @@ class RowChecks:
     ) -> tuple[bool, dict[str, str], dict[str, list[tuple[str, ...]]]]:
         """Return a UW row as it would be written, with long tables."""
         redirect = self._is_redirect(processed)
-        row, _ = clean_text_row(
-            processed,
-            self.text_cleanup,
-            set(processed),
-            json_cols=set(self.json_columns),
-        )
+        row = self.cleaned(processed)
         index = self.layout.uw_index
         if index is None:
             return redirect, row, {}
@@ -352,10 +347,23 @@ class RowChecks:
         reason, hits = self.listed_deferral(processed)
         return (() if hits else ety_nodes), reason, hits
 
+    def cleaned(self, processed: dict[str, str]) -> dict[str, str]:
+        """Return a row with the text cleanup, which is not counted."""
+        row, _ = clean_text_row(
+            processed,
+            self.text_cleanup,
+            set(processed),
+            json_cols=set(self.json_columns),
+        )
+        return row
+
     def listed_deferral(
         self, processed: dict[str, str]
     ) -> tuple[str, tuple[str, ...]]:
-        """Apply the listed conditions of the Kaikki sources."""
+        """Apply the listed conditions of the source."""
+        lists = self.layout.record_lists
+        if lists is not None and not self.layout.matching_split(processed):
+            return lists.hit(processed)
         if self.layout.listed is None:
             return "", ()
         split = self.layout.matching_split(processed)

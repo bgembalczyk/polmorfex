@@ -7,7 +7,7 @@ the written table, after a column was split or its values replaced.
 """
 
 from dataclasses import dataclass
-from itertools import chain
+from itertools import chain, repeat
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.core.io import (
@@ -100,13 +100,20 @@ class SharedCellsReader:
             table_path, str(summary["path"]), str(meta["path"])
         )
         self._lookup = [{} for _ in names]
+        constants = meta.get(DROPPED_COLUMNS_KEY, {})
+        stored = [name for name in names if name not in constants]
         rows = 0
-        for batch in read_tsv_batches_arrow(path, names):
+        for batch in read_tsv_batches_arrow(path, stored):
             numbers = range(rows + 1, rows + batch.num_rows + 1)
             keys = [str(number) for number in numbers]
             rows += batch.num_rows
             for name, lookup in zip(names, self._lookup, strict=True):
-                lookup.update(zip(keys, str_column(batch, name), strict=True))
+                cells = (
+                    repeat(constants[name], batch.num_rows)
+                    if name in constants
+                    else str_column(batch, name)
+                )
+                lookup.update(zip(keys, cells, strict=True))
 
     def rows(self) -> Iterator[tuple[str, ...]]:
         """Yield the cells of each row, in the order of ``header``."""

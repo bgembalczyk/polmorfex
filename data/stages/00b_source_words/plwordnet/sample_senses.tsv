@@ -1,101 +1,101 @@
 entry_row	sense_id	synset_row	sources
-1735	d587adcd	169569	plwordnet
-3752	ddd2c0a3	119275	plwordnet
-7090	ef0b8633	98101	plwordnet
-9251	ed5d051f	55150	plwordnet
-12291	d89cd63a	50526	plwordnet
-12622	dd9c9015	150507	plwordnet
-13090	d92c579b	176755	plwordnet
-14212	d712bd26	146355	plwordnet
-16048	dd4edd50	160717	plwordnet
-16048	dd4edcac	130033	plwordnet
-16639	dc8291c1	202078	plwordnet
-16989	ec954750	73368	plwordnet
-19438	dd4cc90b	211891	plwordnet
-21065	d96ecc03	25463	plwordnet
-21204	f00f1035	121627	plwordnet
-22250	f2c0a72f	17296	plwordnet
-26891	f29cd106	143878	plwordnet
-26891	f29cd08a	101939	plwordnet
-37179	ed596f14	213512	plwordnet
-40021	eea86071	11081	plwordnet
-42846	d722bd42	109777	plwordnet
-44986	d70fd534	96821	plwordnet
-49741	dc82f399	106181	plwordnet
-49916	ef320a90	163120	plwordnet
-52093	f2e2c04b	77804	plwordnet
-52093	f2e2c5f7	63980	plwordnet
-52881	defe8052	47268	plwordnet
-55397	d5d78a3b	105339	plwordnet
-58199	d49efbfd	218765	plwordnet
-61056	d766d298	135603	plwordnet
-62579	dd9226cf	62562	plwordnet
-62898	d9774d19	156001	plwordnet
-65350	ee74e769	209538	plwordnet
-66714	f34f8ef3	122875	plwordnet
-69178	d5b3937f	69951	plwordnet
-70945	d975db38	230447	plwordnet
-75343	db8f9fee	170308	plwordnet
-75898	d71ab51a	104824	plwordnet
-77254	dd489946	78327	plwordnet
-77254	dd489849	57954	plwordnet
-81184	efb24a77	116757	plwordnet
-85072	dd470dc4	113848	plwordnet
-85072	f1ea6928	82482	plwordnet
-85072	dd470c10	186869	plwordnet
-85072	f1ea69c1	80713	plwordnet
-88703	dc2934c8	157592	plwordnet
-91812	ed7cf6ad	166963	plwordnet
-92298	ddaabf3f	114695	plwordnet
-94854	ecaac4b0	99689	plwordnet
-94856	ef358c5e	54011	plwordnet
-96236	eeb084b1	80936	plwordnet
-96436	f14c0f70	59296	plwordnet
-96436	f1d132c9	229127	plwordnet
-96436	f14e9770	37843	plwordnet
-96436	f1469a22	140120	plwordnet
-105736	d5d4845f	57347	plwordnet
-105824	d895e0c3	163625	plwordnet
-106699	ddab1304	197009	plwordnet
-110229	eea7a6bb	212343	plwordnet
-111155	effa8fd4	115977	plwordnet
-114261	efa0a996	89257	plwordnet
-117570	f34893d8	182888	plwordnet
-117570	d73d2213	168072	plwordnet
-117570	f348947d	81492	plwordnet
-119291	d70cc5d3	53365	plwordnet
-119291	d70ccaf0	61817	plwordnet
-119291	d70ca978	208435	plwordnet
-119291	ecb76500	19056	plwordnet
-119291	ecb757bc	38616	plwordnet
-121883	ecfa62d5	33562	plwordnet
-123922	ddc1b3c0	183034	plwordnet
-126663	d7577d72	90010	plwordnet
-129387	d90f0953	152796	plwordnet
-129387	d48f8051	52269	plwordnet
-129387	d90f0eda	110610	plwordnet
-144005	d92f68d6	22913	plwordnet
-144005	d760928a	17800	plwordnet
-152380	dd7bce85	48213	plwordnet
-156680	d571e57b	167516	plwordnet
-160512	d768f7e4	162365	plwordnet
-160512	d7696681	128544	plwordnet
-163774	d582136a	221717	plwordnet
-169251	ed4d6fdf	73369	plwordnet
-174276	dc32a125	169342	plwordnet
-181244	dc0eeba9	21527	plwordnet
-181244	dc0eeb08	225406	plwordnet
-181244	dc0eec45	127194	plwordnet
-181244	d4935642	132161	plwordnet
-188957	f2a8225f	149039	plwordnet
-190892	da2294ba	31113	plwordnet
-190892	da267996	129679	plwordnet
-190892	db8afa8f	168055	plwordnet
-190892	dbcfef9a	211486	plwordnet
-190892	dbe57d0a	54723	plwordnet
-190892	da219866	20928	plwordnet
-190892	da210e29	96984	plwordnet
-190892	da21cc67	18397	plwordnet
-194820	eec1e73c	77410	plwordnet
-194820	eec1e7de	102310	plwordnet
-194820	eeffc280	210806	plwordnet
+1729	d587adcd		plwordnet
+3728	ddd2c0a3	62493	plwordnet
+7043	ef0b8633		plwordnet
+9184	ed5d051f		plwordnet
+12194	d89cd63a	26451	plwordnet
+12519	dd9c9015	79002	plwordnet
+12983	d92c579b	92837	plwordnet
+14089	d712bd26	76776	plwordnet
+15908	dd4edd50		plwordnet
+15908	dd4edcac		plwordnet
+16497	dc8291c1		plwordnet
+16845	ec954750		plwordnet
+19278	dd4cc90b	111048	plwordnet
+20885	d96ecc03	13293	plwordnet
+21024	f00f1035	63744	plwordnet
+22062	f2c0a72f	9072	plwordnet
+26661	f29cd106	75483	plwordnet
+26661	f29cd08a	53492	plwordnet
+36871	ed596f14	111856	plwordnet
+39693	eea86071	5778	plwordnet
+42489	d722bd42	57508	plwordnet
+44619	d70fd534		plwordnet
+49319	dc82f399		plwordnet
+49494	ef320a90		plwordnet
+51650	f2e2c04b	40809	plwordnet
+51650	f2e2c5f7	33521	plwordnet
+52432	defe8052		plwordnet
+54924	d5d78a3b		plwordnet
+57694	d49efbfd		plwordnet
+60527	d766d298		plwordnet
+62040	dd9226cf	32782	plwordnet
+62357	d9774d19		plwordnet
+64787	ee74e769		plwordnet
+66136	f34f8ef3	64423	plwordnet
+68574	d5b3937f		plwordnet
+70335	d975db38		plwordnet
+74708	db8f9fee		plwordnet
+75255	d71ab51a		plwordnet
+76605	dd489946	41097	plwordnet
+76605	dd489849		plwordnet
+80495	efb24a77		plwordnet
+84335	dd470dc4	59634	plwordnet
+84335	f1ea6928	43272	plwordnet
+84335	dd470c10	98063	plwordnet
+84335	f1ea69c1	42343	plwordnet
+87931	dc2934c8		plwordnet
+91002	ed7cf6ad	87717	plwordnet
+91484	ddaabf3f		plwordnet
+94016	ecaac4b0		plwordnet
+94018	ef358c5e	28356	plwordnet
+95390	eeb084b1	42466	plwordnet
+95590	f14c0f70	31075	plwordnet
+95590	f1d132c9		plwordnet
+95590	f14e9770	19747	plwordnet
+95590	f1469a22	73517	plwordnet
+104818	d5d4845f		plwordnet
+104906	d895e0c3		plwordnet
+105773	ddab1304		plwordnet
+109265	eea7a6bb	111267	plwordnet
+110181	effa8fd4	60762	plwordnet
+113253	efa0a996	46830	plwordnet
+116520	f34893d8	96035	plwordnet
+116520	d73d2213	88283	plwordnet
+116520	f348947d		plwordnet
+118229	d70cc5d3		plwordnet
+118229	d70ccaf0	32381	plwordnet
+118229	d70ca978	109238	plwordnet
+118229	ecb76500		plwordnet
+118229	ecb757bc	20171	plwordnet
+120797	ecfa62d5		plwordnet
+122816	ddc1b3c0	96113	plwordnet
+125532	d7577d72		plwordnet
+128234	d90f0953	80237	plwordnet
+128234	d48f8051	27407	plwordnet
+128234	d90f0eda	57952	plwordnet
+142723	d92f68d6		plwordnet
+142723	d760928a		plwordnet
+151026	dd7bce85	25214	plwordnet
+155274	d571e57b		plwordnet
+159078	d768f7e4		plwordnet
+159078	d7696681		plwordnet
+162306	d582136a		plwordnet
+167733	ed4d6fdf		plwordnet
+172714	dc32a125	88959	plwordnet
+179628	dc0eeba9	11277	plwordnet
+179628	dc0eeb08	118100	plwordnet
+179628	dc0eec45		plwordnet
+179628	d4935642	69304	plwordnet
+187279	f2a8225f	78192	plwordnet
+189196	da2294ba		plwordnet
+189196	da267996		plwordnet
+189196	db8afa8f		plwordnet
+189196	dbcfef9a		plwordnet
+189196	dbe57d0a		plwordnet
+189196	da219866		plwordnet
+189196	da210e29		plwordnet
+189196	da21cc67		plwordnet
+193075	eec1e73c	40615	plwordnet
+193075	eec1e7de	53693	plwordnet
+193075	eeffc280	110473	plwordnet

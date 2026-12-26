@@ -154,6 +154,8 @@ class RowFolder:
     columns: Sequence[str]
     scattered: dict[str, list[Row]]
     deduplicate: bool = False
+    # Rows which leave the table whole: they are not paired.
+    aside: Callable[[Row], bool] | None = None
     duplicates: int = 0
     stats: dict[str, FamilyStats] = field(default_factory=dict)
     _tags: TagRules = field(init=False)
@@ -180,7 +182,9 @@ class RowFolder:
         """Yield the rows to write, in the order of the source."""
         key_column = self.spec.key_column
         plans = {
-            key: iter(self._plan(self._first_of_each(members, set())))
+            key: iter(
+                self._plan(self._staying(self._first_of_each(members, set())))
+            )
             for key, members in self.scattered.items()
         }
         # Equal rows have one key, so only the rows of a key that stands
@@ -195,15 +199,34 @@ class RowFolder:
                 self.duplicates += len(members) - len(new)
                 kept = {id(row) for row in new}
                 members = [item for item in members if id(item.row) in kept]
+            aside = [
+                self.aside is not None and self.aside(item.row)
+                for item in members
+            ]
             plan = plans.get(key)
             if plan is None:
-                plan = iter(self._plan([item.row for item in members]))
-            for item, missing in zip(members, plan, strict=False):
+                staying = zip(members, aside, strict=True)
+                plan = iter(
+                    self._plan([item.row for item, out in staying if not out])
+                )
+            for item, out in zip(members, aside, strict=True):
+                if out:
+                    yield KeptRow(
+                        item.key, item.row, is_base=False, missing=()
+                    )
+                    continue
+                missing = next(plan)
                 if missing is not None:
                     is_base = bool(
                         self._tags.rows_of(item.row[self.spec.tag_column])
                     )
                     yield KeptRow(item.key, item.row, is_base, missing)
+
+    def _staying(self, rows: list[Row]) -> list[Row]:
+        """Return the rows which are not set aside."""
+        if self.aside is None:
+            return rows
+        return [row for row in rows if not self.aside(row)]
 
     def _first_of_each(
         self, rows: list[Row], seen: set[tuple[str, ...]]

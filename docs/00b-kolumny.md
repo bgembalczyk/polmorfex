@@ -1,6 +1,6 @@
 # Etap 00b: co zawiera każda kolumna
 
-Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-24 (13
+Opis tabel w `data/stages/00b_source_words/` według stanu z 2026-12-26 (13
 źródeł). Etap 00b przepisuje tabele z 00a i usuwa z nich to, co odczyt
 potrafi odtworzyć. Etap 00c, który z tych tabel buduje `entries.parquet`,
 jest na gałęzi `stage/00c_normalized_sources`. Rekordy i elementy zepsute
@@ -23,7 +23,7 @@ na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
 - **Numer rekordu.** Tabele nie mają kolumny z numerem rekordu 00a. Wiersze
   zachowują kolejność z 00a, ale numer wiersza jest numerem rekordu tylko
   tam, gdzie żaden rekord nie został odłożony, usunięty ani przeniesiony do
-  innej tabeli (`morphynet`, `polish_wfn`, `wiktionary_prefixes`).
+  innej tabeli (`morphynet`, `polish_wfn`).
 - **Odwołania do wierszy.** Kolumny `record_row`, `inflected_row` i inne
   `*_row` w tabelach pomocniczych to numery wierszy tabeli głównej, liczone
   od 1 bez nagłówka. W publicznych próbkach taki numer wskazuje wiersz
@@ -60,8 +60,8 @@ na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   `sources` z identyfikatorem źródła. Dla źródeł bez publicznej licencji
   pliki próbek są puste.
 - **Układ plików.** Źródło z jednym plikiem ma `<źródło>/<tabela>.tsv`
-  (np. `sgjp/records.tsv`). `plwordnet` ma osiem tabel, a `ccpl` jedną
-  wspólną dla obu archiwów.
+  (np. `sgjp/records.tsv`). `plwordnet` ma osiem tabel i tabelę wyjątków,
+  a `ccpl` jedną wspólną dla obu archiwów.
 - **Listy jednoelementowe.** Kolumny, w których listy wieloelementowe są
   bardzo rzadkie, a w Kaikki także kolumny znaczeń, mają w tabeli aktywnej
   usuniętą zewnętrzną listę (`unwrapped_lists`, dla dwóch poziomów
@@ -77,6 +77,16 @@ na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   i `non_constant_column` (wartość inna niż stała z `constant_columns`).
   Gdy zepsuty jest tylko element (forma, link, relacja), do osobnej tabeli
   w `deferred/` trafia sam element, a rekord zostaje aktywny.
+- **Listy warunków użytkownika** (`listed_deferral.py`, `LISTED_CONDITIONS`
+  w modułach źródeł `plwordnet`, `sgjp`, `polimorf`,
+  `unisegments_metamorphosis` i obu `wiktionary_*`). Cały rekord spełniający
+  choć jeden warunek trafia do `deferred/`, także gdy jego dane są poprawne.
+  Warunki dotyczą wartości, które zapisałaby tabela aktywna. Powtórzenie
+  liczy się w jednej kolumnie jednej tabeli, puste komórki go nie tworzą,
+  a odkładane są wszystkie wystąpienia. Powodem jest dotychczasowy powód,
+  a gdy go nie ma, pierwszy spełniony warunek. Kolumny, w których po
+  odłożeniu zostaje jedna wartość, są pominięte (`dropped_columns`
+  w `SUMMARY.yaml`); inna wartość przerywa zapis.
 - Odczyt tabel nie sięga do `deferred/`.
 
 Źródła wyłączone z linii głównej są na gałęziach `source/<id>` i nie mają tu
@@ -696,37 +706,40 @@ i U+00AD, ciągi spacji i U+00A0 zamienia na jedną spację, obcina spacje na
 brzegach i normalizuje do NFC. Nowe wiersze, tabulatory, wąskie spacje
 i znaki kierunku tekstu zostają.
 
-`lexical_entries.tsv` (196 528 wierszy), jeden wiersz na hasło. Numer
-wiersza to `position` (numer porządkowy hasła w pliku XML), a `id` to
-`plwn-ent-` i `position`; obu nie ma w tabeli, nadaje je odczyt:
+Lista warunków użytkownika odkłada całe hasła i synsety, więc numer wiersza
+nie jest numerem hasła ani synsetu w pliku XML. Odczyt nie podaje
+`position` ani `id` hasła. Identyfikatory synsetów i znaczeń zostają.
+
+`lexical_entries.tsv` (194 771 wierszy), jeden wiersz na hasło:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `written_form` | tekst | Zapis lematu, np. `dedlajn`, `zdolność aportowa`. |
 | `part_of_speech` | tekst | `n` (ok. 70%), `a`, `v`, `r`. |
 
-`senses.tsv` (297 734 wiersze), jeden wiersz na znaczenie (jednostkę
+`senses.tsv` (293 907 wierszy), jeden wiersz na znaczenie (jednostkę
 leksykalną), w kolejności haseł:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `entry_row` | liczba całkowita | Wiersz hasła w `lexical_entries.tsv`. |
 | `sense_id` | tekst | Skrócony identyfikator znaczenia (zob. niżej). |
-| `synset_row` | liczba całkowita | Wiersz synsetu w `synsets.tsv`. |
+| `synset_row` | liczba całkowita | Wiersz synsetu w `synsets.tsv`; pusty w 148 874 znaczeniach, których synset odłożono. Odczyt nie daje im atrybutu `synset`. |
 
-`synsets.tsv` (231 449 wierszy), jeden wiersz na synset:
+`synsets.tsv` (121 330 wierszy), jeden wiersz na synset:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `id` | tekst | Skrócony identyfikator synsetu (zob. niżej). |
-| `ili` | tekst | Identyfikator międzyjęzykowy (ILI), np. `i40881`; pusty w 81% wierszy. Nie jest kluczem: numery się powtarzają. |
-| `definition` | tekst | Definicja; pusta w 78 526 synsetach bez definicji i w 87 z definicją w `deferred/`. |
+| `definition` | tekst | Definicja, zawsze niepusta i niepowtarzalna. |
 
-Pozycja synsetu w pliku XML to numer wiersza plus `position_offset`
-(196 528, liczba haseł). Część mowy synsetu to część mowy haseł jego
-znaczeń.
+Kolumna `ili` jest pominięta, bo po odłożeniu zawsze byłaby pusta. Część
+mowy synsetu to część mowy haseł jego znaczeń. Dla 2 113 synsetów, które
+nie mają już żadnego znaczenia w tabelach, podaje ją
+`synset_pos_exceptions.tsv` (`synset_row`, `part_of_speech`;
+`pos_exceptions_file` w `SUMMARY.yaml`).
 
-`sense_relations.tsv` (118 221 wierszy) i `synset_relations.tsv` (400 213
+`sense_relations.tsv` (113 136 wierszy) i `synset_relations.tsv` (93 787
 wierszy), jeden wiersz na relację:
 
 | Kolumna | Typ | Zawartość |
@@ -742,52 +755,68 @@ Drugą stronę dodaje odczyt. `also` jest symetryczne tylko wtedy, gdy źródło
 ma relację odwrotną; bez niej wiersz wskazuje rodzaj `also:one_way`, który
 odczyt zwraca jako zwykłe `also`.
 
-`relation_types.tsv` (113 wierszy), jeden wiersz na rodzaj relacji, także
-na te, które odtwarza dopiero odczyt:
+`relation_types.tsv` (101 wierszy), jeden wiersz na rodzaj relacji używany
+w tabelach, także na te, które odtwarza dopiero odczyt:
 
 | Kolumna | Typ | Zawartość |
 | --- | --- | --- |
 | `relation` | tekst | `rel_type` i, jeśli relacja ma numer, dwukropek i numer. |
 | `rel_type` | tekst | Atrybut `relType`, np. `hypernym`, `causes`, `other`. |
 | `dc_type` | tekst | Atrybut `dc:type`: numer typu w Słowosieci (`plwn:19`) albo `derivation`. |
-| `dc_identifier` | tekst | Atrybut `dc:identifier`: numer typu, gdy `dc_type` to `derivation`. |
 | `dc_description` | tekst | Nazwa typu w Słowosieci, np. `mieszkaniec`. |
 | `inverse` | tekst | Klucz relacji odwrotnej; ten sam klucz przy relacji symetrycznej, pusty przy jednokierunkowej (np. `also:one_way`). |
 
-`sense_examples.tsv` (229 467 wierszy) i `synset_examples.tsv` (28
+Kolumna `dc_identifier` jest pominięta, bo relacje z numerem odłożono.
+
+`sense_examples.tsv` (221 613 wierszy) i `synset_examples.tsv` (13
 wierszy) mają numer wiersza znaczenia albo synsetu (`sense_row`,
 `synset_row`) i przykład użycia (`text`). Powtórzenie przykładu w tym samym
-znaczeniu zapis usuwa (619, `removed_duplicate_examples`
-w `SUMMARY.yaml`); powtórzenia między znaczeniami zostają.
+znaczeniu zapis usuwa (612, `removed_duplicate_examples`
+w `SUMMARY.yaml`).
 
 **Skrócone identyfikatory.** Pełny identyfikator to przedrostek
 (`plwn-unt-` albo `plwn-syn-`) i UUID. Dla dwóch typowych końcówek UUID
 (`id_suffixes` w `SUMMARY.yaml`) komórka zawiera tylko 8 pierwszych
 znaków: samych przy `-aac4-…`, a z `+` na końcu przy `-aac5-…`. Pozostałe
-1819 znaczeń i 1881 synsetów mają cały UUID.
+1800 znaczeń i 1703 synsety mają cały UUID.
 
-**`deferred/plwordnet/`** zawiera pojedyncze elementy z pełnymi
-identyfikatorami i powodem w `defer_reason`; hasła i synsety, z których
-pochodzą, są w tabelach aktywnych:
+**`deferred/plwordnet/`** — całe rekordy (kolumny sprzed rozpakowania,
+`defer_reason`, `defer_columns`):
 
-- `sense_relations.tsv` (353) i `synset_relations.tsv` (413). Kolumny:
-  `source_id`, `target_id`, `rel_type`, `note`, `dc_description`,
+| Tabela | `defer_reason` | Rekordów |
+| --- | --- | ---: |
+| `synsets.tsv` | `synset_with_ili` (niepuste `ili`) | 42 715 |
+| `synsets.tsv` | `missing_definition` (puste `definition`) | 64 812 |
+| `synsets.tsv` | `repeated_definition` (powtórzone `definition`) | 2 505 |
+| `synsets.tsv` | `malformed_definition` (definicja ucięta, z resztką znacznika lub zbędnym znakiem na początku) | 7 |
+| `synsets.tsv` | `synonym_as_definition` (definicja jest jednym z haseł synsetu) | 80 |
+| `lexical_entries.tsv` | `repeated_written_form` (powtórzone `written_form`, całe hasło ze znaczeniami) | 1 757 |
+
+Synsety z dwoma ostatnimi powodami definicji odchodzą w całości, bo po
+odjęciu definicji spełniałyby warunek `missing_definition`.
+
+Elementy rekordów, które zostają, z pełnymi identyfikatorami:
+
+- `senses.tsv` (148 874): `sense_id`, `synset_id` — znaczenia, które
+  zostały bez synsetu (`deferred_synset`);
+- `sense_relations.tsv` (4 614) i `synset_relations.tsv` (157 136).
+  Kolumny: `source_id`, `target_id`, `rel_type`, `note`, `dc_description`,
   `dc_identifier`, `dc_relation`, `dc_type`. Powody:
 
   | Powód | Relacje | Reguła |
   | --- | ---: | --- |
-  | `export_compatibility` | 308 i 413 | nota „Export compatibility: …” |
+  | `export_compatibility` | 308 i 19 | nota „Export compatibility: …” |
   | `reversed_relation` | 11 | męskość (`other:plwn:3587`) od nazwy na `-a` do nazwy bez `-a` |
-  | `antonym_in_synset` | 14 | `anto_*` między znaczeniami jednego synsetu (7 par) |
-  | `antonym_across_parts_of_speech` | 20 | `anto_*` między różnymi częściami mowy (10 par) |
+  | `antonym_in_synset` | 14 | `anto_*` między znaczeniami jednego synsetu |
+  | `antonym_across_parts_of_speech` | 17 | `anto_*` między różnymi częściami mowy |
+  | `relation_with_identifier` | 0 i 1 161 | relacja z niepustym `dc_identifier` |
+  | `deferred_endpoint` | 4 264 i 155 956 | cel relacji jest w odłożonym rekordzie |
 
-- `synset_definitions.tsv` (87). Kolumny: `synset_id`, `definition`.
-  Definicje ucięte, z resztką znacznika albo ze zbędnym znakiem na początku
-  (`malformed_definition`, 7) i takie, które bez końcowej kropki i wielkości
-  liter są jednym z haseł synsetu (`synonym_as_definition`, 80);
-- `sense_examples.tsv` (82). Kolumny: `sense_id`, `text`. Przykłady bez
-  dwóch kolejnych liter albo złożone z 1–4 małych liter
-  (`placeholder_example`).
+  Zapisany jest kierunek od węzła, który zostaje; relacje z odłożonego
+  węzła są w jego rekordzie.
+- `sense_examples.tsv` (2 629): `sense_id`, `text`. Przykłady bez dwóch
+  kolejnych liter albo z 1–4 małych liter (`placeholder_example`, 82)
+  i teksty powtórzone między znaczeniami (`repeated_text`, 2 547).
 
 ## Słowniki Wikisłownika (Kaikki)
 

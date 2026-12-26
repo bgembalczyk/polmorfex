@@ -15,7 +15,6 @@ REQUIRED_COLUMNS_KEY = "required_columns"
 CONSTANT_COLUMNS_KEY = "constant_columns"
 MAPPED_COLUMNS_KEY = "mapped_columns"
 DERIVED_PREFIX_COLUMNS_KEY = "derived_prefix_columns"
-DERIVED_TEMPLATE_COLUMNS_KEY = "derived_template_columns"
 COMPACT_BOOL_COLUMNS_KEY = "compact_bool_columns"
 UNQUOTED_JSON_COLUMNS_KEY = "unquoted_json_columns"
 SHAPE_CONSTANT_COLUMNS_KEY = "shape_constant_columns"
@@ -174,7 +173,6 @@ __all__ = [
     "DEFER_METADATA_COLUMNS",
     "DEFER_REASON_COLUMN",
     "DERIVED_PREFIX_COLUMNS_KEY",
-    "DERIVED_TEMPLATE_COLUMNS_KEY",
     "EMPTY_LIST_COLUMNS",
     "EMPTY_LIST_COLUMNS_KEY",
     "EMPTY_NULL_COLUMNS",

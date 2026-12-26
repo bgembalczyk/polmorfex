@@ -79,8 +79,8 @@ from polmorfex.pipeline.source_words.exported_source import ExportedSource
 from polmorfex.pipeline.source_words.functions import (
     attach_plwn_links,
     count_listed,
-    count_uw,
     input_columns,
+    list_records,
     make_plwn_writer,
     row_folder,
     with_synthetic_columns,
@@ -379,7 +379,12 @@ class RawSource:
             text_cleanup=TEXT_CLEANUP_SPECS.get(source),
             json_columns=frozenset(json_list),
         )
-        count_uw(checks, self.table_rows(table, files, reshaped))
+        list_records(
+            checks,
+            split_ids,
+            plwn_writer,
+            lambda: self.table_rows(table, files, reshaped),
+        )
         count_listed(
             KaikkiListed(source, split_ids, dedup_groups, compact_index),
             checks,
@@ -440,7 +445,9 @@ class RawSource:
                 source in DEDUPLICATE_ROWS
                 and derived_rows_for(source, columns) is None
             ),
-            row_folder=row_folder(self, table, files, columns),
+            row_folder=row_folder(
+                self, table, files, columns, layout.record_lists
+            ),
             shared=shared,
             companions=Companions(
                 files=table_files, layout=layout, shared=shared

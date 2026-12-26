@@ -161,7 +161,6 @@ class Record:
             raw_cells = stored_cells(header, values, summary, dictionaries)
             restore_ids(raw_cells, position, kaikki_forms, id_restorer)
             merge_side_tables(position, raw_cells, companions, uw)
-            plwn_entries.number_into(position, raw_cells)
             pl_etymology.merge_texts_into(position, raw_cells)
             cells = (
                 restore_cells(

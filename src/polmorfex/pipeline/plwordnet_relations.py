@@ -28,6 +28,8 @@ _MASCULINE = "other:plwn:3587"
 REVERSED_RELATION_REASON = "reversed_relation"
 ANTONYM_IN_SYNSET_REASON = "antonym_in_synset"
 ANTONYM_ACROSS_POS_REASON = "antonym_across_parts_of_speech"
+RELATION_WITH_IDENTIFIER_REASON = "relation_with_identifier"
+DEFERRED_ENDPOINT_REASON = "deferred_endpoint"
 # Relation types whose every relation has an inverse of the other type,
 # with the same number.
 PLWN_INVERSES: dict[str, str] = {
@@ -216,15 +218,26 @@ class PlwnNodes:
     relations: list[tuple[int, str, str]] = field(default_factory=list)
     # The source row and the deferred cells of each other relation.
     deferred: list[tuple[int, tuple[str, ...]]] = field(default_factory=list)
+    # The full identifiers of the nodes which left with their record.
+    aside: set[str] = field(default_factory=set)
 
     def add(self, node_id: str, sampling: tuple[bool, str]) -> int:
         """Give the next row to a node and return the row."""
         row = len(self.rows) + 1
-        if self.rows.setdefault(node_id, row) != row:
-            msg = f"Repeated plWordNet identifier {node_id!r}"
-            raise ValueError(msg)
+        self._check_new(node_id)
+        self.rows[node_id] = row
         self.sampling.append(sampling)
         return row
+
+    def add_aside(self, node_id: str) -> None:
+        """Remember a node which has no row."""
+        self._check_new(node_id)
+        self.aside.add(node_id)
+
+    def _check_new(self, node_id: str) -> None:
+        if node_id in self.rows or node_id in self.aside:
+            msg = f"Repeated plWordNet identifier {node_id!r}"
+            raise ValueError(msg)
 
 
 @dataclass(slots=True)
@@ -234,24 +247,33 @@ class PlwnState:
     types: dict[str, RelationType] = field(default_factory=dict)
     senses: PlwnNodes = field(default_factory=PlwnNodes)
     synsets: PlwnNodes = field(default_factory=PlwnNodes)
-    # The entry row and the full synset identifier of each sense.
+    # The entry row and the full synset identifier of each sense row.
     links: list[tuple[int, str]] = field(default_factory=list)
-    # The headword of each entry.
-    entry_forms: list[str] = field(default_factory=list)
-    # The part of speech of each entry and of each synset.
-    entry_pos: list[str] = field(default_factory=list)
-    synset_pos: list[str] = field(default_factory=list)
+    # The headword, part of speech and synset of each sense, also of
+    # the entries which left.
+    all_senses: dict[str, tuple[str, str, str]] = field(default_factory=dict)
+    entries_seen: int = 0
+    # The part of speech of each synset, also of those which left.
+    synset_pos: dict[str, str] = field(default_factory=dict)
+    # Whether the listed conditions apply.
+    listed: bool = False
 
 
 def synset_parts_of_speech(
-    links: Iterable[tuple[int, int]], entry_pos: list[str], ids: list[str]
+    links: Iterable[tuple[int, int]],
+    entry_pos: list[str],
+    ids: list[str],
+    known: Mapping[int, str],
 ) -> list[str]:
     """Return the part of speech of the entries of each synset.
 
-    ``links`` has the entry row and the synset row of each sense, and
-    ``ids`` the identifier of each synset.
+    ``links`` has the entry row and the synset row of each sense with a
+    synset, ``ids`` the identifier of each synset and ``known`` the
+    part of speech of the rows which have no sense.
     """
-    found: list[str | None] = [None] * len(ids)
+    found: list[str | None] = [
+        known.get(row) for row in range(1, len(ids) + 1)
+    ]
     for entry_row, synset_row in links:
         pos = entry_pos[entry_row - 1]
         if found[synset_row - 1] not in {None, pos}:
@@ -269,22 +291,39 @@ def synset_parts_of_speech(
 
 
 def _wrong_sense_relation(
-    state: PlwnState, row: int, relation: str, target_row: int
+    state: PlwnState, source_id: str, relation: str, target_id: str
 ) -> str:
     """Return why a relation of two senses cannot be true, or ""."""
-    entry_row, synset_id = state.links[row - 1]
-    target_entry, target_synset = state.links[target_row - 1]
-    if relation == _MASCULINE:
-        source = state.entry_forms[entry_row - 1]
-        target = state.entry_forms[target_entry - 1]
-        if source.endswith("a") and not target.endswith("a"):
-            return REVERSED_RELATION_REASON
+    source, source_pos, source_synset = state.all_senses[source_id]
+    target, target_pos, target_synset = state.all_senses[target_id]
+    if (
+        relation == _MASCULINE
+        and source.endswith("a")
+        and not target.endswith("a")
+    ):
+        return REVERSED_RELATION_REASON
     if relation.startswith("anto_"):
-        if synset_id == target_synset:
+        if source_synset == target_synset:
             return ANTONYM_IN_SYNSET_REASON
-        if state.entry_pos[entry_row - 1] != state.entry_pos[target_entry - 1]:
+        if source_pos != target_pos:
             return ANTONYM_ACROSS_POS_REASON
     return ""
+
+
+def _deferred_cells(
+    kind: RelationType, source_id: str, target_id: str, reason: str
+) -> tuple[str, ...]:
+    """Return the deferred cells of a relation without a note."""
+    relation = PlwnRelation(
+        target_id,
+        kind.rel_type,
+        "",
+        kind.dc_description,
+        kind.dc_identifier,
+        "",
+        kind.dc_type,
+    )
+    return (source_id, *relation, reason)
 
 
 def defer_wrong_sense_relations(state: PlwnState) -> None:
@@ -296,26 +335,45 @@ def defer_wrong_sense_relations(state: PlwnState) -> None:
     names = list(nodes.rows)
     kept: list[tuple[int, str, str]] = []
     for row, relation, target in nodes.relations:
+        source_id = names[row - 1]
         # ``without_inverses`` refuses an unknown target.
-        target_row = nodes.rows.get(target)
-        reason = target_row and _wrong_sense_relation(
-            state, row, relation, target_row
+        reason = (
+            _wrong_sense_relation(state, source_id, relation, target)
+            if target in state.all_senses
+            else ""
         )
         if not reason:
             kept.append((row, relation, target))
             continue
-        kind = state.types[relation]
-        cells = PlwnRelation(
-            target,
-            kind.rel_type,
-            "",
-            kind.dc_description,
-            kind.dc_identifier,
-            "",
-            kind.dc_type,
+        cells = _deferred_cells(
+            state.types[relation], source_id, target, reason
         )
-        nodes.deferred.append((row, (names[row - 1], *cells, reason)))
+        nodes.deferred.append((row, cells))
     nodes.relations = kept
+
+
+def defer_listed_relations(state: PlwnState) -> None:
+    """Move aside the relations which the lists take or leave open.
+
+    Relations of a listed type go, and those whose target left with its
+    record. Both directions of a pair go at once, so the relations which
+    stay keep their inverses.
+    """
+    for nodes in (state.senses, state.synsets):
+        names = list(nodes.rows)
+        kept: list[tuple[int, str, str]] = []
+        for row, relation, target in nodes.relations:
+            kind = state.types[relation]
+            if state.listed and kind.dc_identifier:
+                reason = RELATION_WITH_IDENTIFIER_REASON
+            elif target in nodes.aside:
+                reason = DEFERRED_ENDPOINT_REASON
+            else:
+                kept.append((row, relation, target))
+                continue
+            cells = _deferred_cells(kind, names[row - 1], target, reason)
+            nodes.deferred.append((row, cells))
+        nodes.relations = kept
 
 
 def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:

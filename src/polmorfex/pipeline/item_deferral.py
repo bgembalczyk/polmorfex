@@ -1,4 +1,4 @@
-"""Move listed broken values of single cells to ``deferred``.
+"""Find listed broken values of single cells.
 
 For frozen source files: every value is named exactly, so no pattern
 can catch a correct one.

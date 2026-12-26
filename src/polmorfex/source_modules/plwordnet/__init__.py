@@ -6,6 +6,10 @@ from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
+from polmorfex.pipeline.listed_deferral import (
+    LISTED_CONDITIONS,
+    Condition,
+)
 from polmorfex.pipeline.raw_sources.hooks import XML_GZ_EXPORTERS
 from polmorfex.pipeline.raw_sources.tables import Tables
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -126,3 +130,13 @@ TEXT_CLEANUP_SPECS.register(
 )
 
 XML_GZ_EXPORTERS.register("plwordnet", Tables.export_wordnet)
+
+LISTED_CONDITIONS.register(
+    "plwordnet",
+    (
+        Condition("synset_with_ili", "ili"),
+        Condition("missing_definition", "definition", "empty"),
+        Condition("repeated_definition", "definition", "repeated"),
+        Condition("repeated_written_form", "written_form", "repeated"),
+    ),
+)

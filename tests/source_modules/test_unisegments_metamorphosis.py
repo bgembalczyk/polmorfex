@@ -308,8 +308,9 @@ def test_unisegments_stage00a_to_00b_round_trip(tmp_path: Path) -> None:
     assert record.cells["dataset"] == source
 
 
+@pytest.mark.usefixtures("unlisted")
 def test_wrong_annotations_are_deferred(tmp_path: Path) -> None:
-    """A wrong value is left out of the table and read back empty."""
+    """A record with a wrong value leaves the table whole."""
     source = "unisegments_metamorphosis"
     write_manifest(tmp_path / "sources", source)
     records = [
@@ -348,13 +349,13 @@ def test_wrong_annotations_are_deferred(tmp_path: Path) -> None:
             sources=(source,),
         )
     )
-    assert (result.records, result.deferred) == (len(records), 0)
+    assert (result.records, result.deferred) == (1, len(records) - 1)
     tables = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))[
         "tables"
     ][source]
     entry = tables["pol-Metamorphosis.useg"]["records"]
-    assert entry["deferred_items"]["reasons"] == {"wrong_annotation": 2}
-    back = list(RawSource(out, source, tables).records("records"))
-    assert [r.cells["upos"] for r in back] == ["PRON", "PRON", ""]
-    feats = [r.cells["annotation_json"] for r in back]
-    assert ["Person" in cell for cell in feats] == [False, True, False]
+    assert "deferred_items" not in entry
+    assert entry["deferred_file"]["reasons"] == {"wrong_annotation": 2}
+    assert entry["deferred_file"]["by_columns"] == {"person": 1, "upos": 1}
+    (back,) = RawSource(out, source, tables).records("records")
+    assert back.cells["form"] == "nami"

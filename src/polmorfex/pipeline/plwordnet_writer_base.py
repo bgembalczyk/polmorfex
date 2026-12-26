@@ -26,6 +26,9 @@ EXPORT_COMPATIBILITY_REASON = "export_compatibility"
 MALFORMED_DEFINITION_REASON = "malformed_definition"
 SYNONYM_DEFINITION_REASON = "synonym_as_definition"
 PLACEHOLDER_EXAMPLE_REASON = "placeholder_example"
+REPEATED_EXAMPLE_REASON = "repeated_text"
+DEFERRED_SYNSET_REASON = "deferred_synset"
+DEFERRED_SENSE_COLUMNS = ("sense_id", "synset_id", DEFER_REASON_COLUMN)
 DEFERRED_RELATION_COLUMNS = (
     "source_id",
     "target_id",
@@ -39,7 +42,6 @@ DEFERRED_RELATION_COLUMNS = (
 )
 # The columns of each table of deferred elements.
 _DEFERRED_TABLES = {
-    "synset_definitions": ("synset_id", "definition", DEFER_REASON_COLUMN),
     "sense_examples": ("sense_id", "text", DEFER_REASON_COLUMN),
 }
 

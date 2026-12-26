@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     )
     from polmorfex.pipeline.inflected_cleanup import DerivedHeadRule
     from polmorfex.pipeline.kaikki_deferral import KaikkiListed
+    from polmorfex.pipeline.listed_deferral import RecordLists
     from polmorfex.pipeline.obserwatorium_uw_cleanup import (
         UwIndex,
         UwListed,
@@ -53,6 +54,8 @@ class ColumnLayout:
     uw_index: UwIndex | None = None
     # Set for UW once the repeats are counted.
     uw_listed: UwListed | None = None
+    # Set for the sources whose records leave on the user's lists.
+    record_lists: RecordLists | None = None
     # Set for the Kaikki sources once their repeats are counted.
     listed: KaikkiListed | None = None
 

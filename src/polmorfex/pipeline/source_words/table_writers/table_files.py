@@ -9,6 +9,7 @@ from polmorfex.pipeline.kaikki_deferral import (
     KAIKKI_PL_SOURCE,
 )
 from polmorfex.pipeline.kaikki_en_cleanup import KAIKKI_EN_SOURCE
+from polmorfex.pipeline.listed_deferral import LISTED_CONDITIONS
 from polmorfex.pipeline.nkjp_cleanup import NKJP_SOURCE
 from polmorfex.pipeline.obserwatorium_uw_cleanup import (
     OPTIONAL_COLUMNS,
@@ -67,6 +68,7 @@ DROPPED_COLUMNS: dict[str, dict[str, dict[str, str]]] = {
         "redirects": {"homonym": "", "target_homonym": ""},
         "references": {"target_homonym": "", "target_sense": ""},
     },
+    "plwordnet": {"synsets": {"ili": ""}},
 }
 
 
@@ -91,9 +93,19 @@ class TableFiles:
 
     def dropped(self, target: Path) -> dict[str, str]:
         """Return the columns left out of the table at ``target``."""
+        lists = self.layout.record_lists
         uncounted = (
-            self.layout.listed is None and self.source in KAIKKI_LISTED_SOURCES
-        ) or (self.layout.uw_listed is None and self.source == UW_SOURCE)
+            (
+                self.layout.listed is None
+                and self.source in KAIKKI_LISTED_SOURCES
+            )
+            or (self.layout.uw_listed is None and self.source == UW_SOURCE)
+            # Without its conditions a column keeps all of its values.
+            or (
+                self.source in LISTED_CONDITIONS
+                and not (lists and lists.conditions)
+            )
+        )
         if (
             uncounted
             or DEFERRED_DIRNAME in target.relative_to(self.root).parts

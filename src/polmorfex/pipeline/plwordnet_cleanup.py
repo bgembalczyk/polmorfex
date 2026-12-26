@@ -16,7 +16,9 @@ from polmorfex.core.io import (
     str_column,
     unescape,
 )
+from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.listed_deferral import NO_HIT
 from polmorfex.pipeline.plwordnet_relations import (
     PLWN_ALSO,
     PLWN_ID_SUFFIXES,
@@ -26,6 +28,7 @@ from polmorfex.pipeline.plwordnet_relations import (
     PlwnRelation,
     PlwnState,
     RelationType,
+    defer_listed_relations,
     defer_wrong_sense_relations,
     expand_id,
     shorten_id,
@@ -35,9 +38,12 @@ from polmorfex.pipeline.plwordnet_relations import (
 )
 from polmorfex.pipeline.plwordnet_writer_base import (
     DEFERRED_RELATION_COLUMNS,
+    DEFERRED_SENSE_COLUMNS,
+    DEFERRED_SYNSET_REASON,
     MALFORMED_DEFINITION_REASON,
     PLACEHOLDER_EXAMPLE_REASON,
     PLWN_SOURCE,
+    REPEATED_EXAMPLE_REASON,
     SYNONYM_DEFINITION_REASON,
     PlWordNetWriterBase,
     file_meta,
@@ -48,8 +54,11 @@ from polmorfex.pipeline.singleton_lists.constants import DEFERRED_DIRNAME
 from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Mapping
+    from collections.abc import Iterable, Iterator, Mapping
     from pathlib import Path
+
+    from polmorfex.pipeline.listed_deferral import Hit
+
 PLWN_SYNSET_PREFIX = "plwn-syn-"
 PLWN_UNIT_PREFIX = "plwn-unt-"
 # A definition cut to "og.", with the rest of a tag, or with a stray
@@ -101,6 +110,7 @@ PLWN_SYNSET_REL_COLUMNS: tuple[str, ...] = (
 )
 PLWN_SYNSET_EX_COLUMNS: tuple[str, ...] = ("synset_row", "text")
 PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("relation", *RelationType._fields)
+PLWN_POS_COLUMNS: tuple[str, ...] = ("synset_row", "part_of_speech")
 
 
 def _is_malformed_definition(definition: str) -> bool:
@@ -172,13 +182,22 @@ def extract_plwn_synset(
     )
 
 
-def load_relation_types(path: Path) -> dict[str, RelationType]:
-    """Load the attributes of each relation key."""
+def load_relation_types(
+    path: Path, dropped: Mapping[str, str]
+) -> dict[str, RelationType]:
+    """Load the attributes of each relation key.
+
+    ``dropped`` gives the cells of the columns which the file lacks.
+    """
+    stored = [name for name in PLWN_REL_TYPE_COLUMNS if name not in dropped]
     lookup: dict[str, RelationType] = {}
-    for batch in read_tsv_batches_arrow(path, list(PLWN_REL_TYPE_COLUMNS)):
-        columns = [str_column(batch, col) for col in PLWN_REL_TYPE_COLUMNS]
-        for key, *cells in zip(*columns, strict=True):
-            lookup[unescape(key)] = RelationType(*(unescape(c) for c in cells))
+    for batch in read_tsv_batches_arrow(path, stored):
+        columns = [str_column(batch, col) for col in stored]
+        for values in zip(*columns, strict=True):
+            cells = dict(zip(stored, values, strict=True)) | dict(dropped)
+            lookup[unescape(cells["relation"])] = RelationType(
+                *(unescape(cells[name]) for name in RelationType._fields)
+            )
     return lookup
 
 
@@ -227,6 +246,7 @@ class _NodeChildren:
     def __init__(
         self,
         paths: Mapping[str, Path],
+        meta: Mapping[str, Any],
         tables: tuple[str, tuple[str, ...], tuple[str, ...]],
         ids: list[str],
     ) -> None:
@@ -236,7 +256,10 @@ class _NodeChildren:
         self._relations: dict[int, list[tuple[str, str, str]]] = {}
         self._examples: Iterator[tuple[int, list[str]]] = iter(())
         if path := paths.get("relation_types_file"):
-            self._types = load_relation_types(path)
+            self._types = load_relation_types(
+                path,
+                meta["relation_types_file"].get(DROPPED_COLUMNS_KEY, {}),
+            )
         if path := paths.get("relations_file"):
             # ``relation_row`` is the row of the type of the relation.
             keys = list(self._types)
@@ -283,15 +306,16 @@ class PlWordNetSynsetMerger:
         self._active = meta is not None
         if meta is None:
             return
-        self._offset = int(meta["position_offset"])
         self._ids = _read_ids(table_path, "id", meta, "synset")
         paths = _companion_paths(table_path, summary, meta)
+        exceptions = paths.get("pos_exceptions_file")
         self._pos = synset_parts_of_speech(
             (
                 (int(entry_row), int(synset_row))
                 for entry_row, synset_row in _read_columns(
                     paths["senses_file"], ("entry_row", "synset_row")
                 )
+                if synset_row
             ),
             [
                 pos
@@ -300,9 +324,18 @@ class PlWordNetSynsetMerger:
                 )
             ],
             self._ids,
+            {
+                int(row): pos
+                for row, pos in (
+                    _read_columns(exceptions, PLWN_POS_COLUMNS)
+                    if exceptions
+                    else ()
+                )
+            },
         )
         self._children = _NodeChildren(
             paths,
+            meta,
             (
                 "SynsetRelation",
                 PLWN_SYNSET_REL_COLUMNS,
@@ -322,7 +355,6 @@ class PlWordNetSynsetMerger:
             return
         ili = unescape(cells.pop("ili", ""))
         definition = unescape(cells.pop("definition", ""))
-        cells["position"] = str(row_num + self._offset)
         cells["id"] = self._ids[row_num - 1]
 
         children = self._children.take(row_num)
@@ -435,13 +467,14 @@ class PlWordNetEntryMerger:
             synsets = _read_ids(paths["synsets_file"], "id", meta, "synset")
             links = _read_columns(path, ("entry_row", "synset_row"))
             for row, (entry_row, synset_row) in enumerate(links, start=1):
-                attributes = {
-                    "id": ids[row - 1],
-                    "synset": synsets[int(synset_row) - 1],
-                }
+                attributes = {"id": ids[row - 1]}
+                # A sense of a synset which left has no synset.
+                if synset_row:
+                    attributes["synset"] = synsets[int(synset_row) - 1]
                 self._senses[int(entry_row)].append((row, attributes))
         self._children = _NodeChildren(
             paths,
+            meta,
             ("SenseRelation", PLWN_SENSE_REL_COLUMNS, PLWN_SENSE_EX_COLUMNS),
             ids,
         )
@@ -450,11 +483,6 @@ class PlWordNetEntryMerger:
     def active(self) -> bool:
         """Return whether entry reconstruction is active."""
         return self._active
-
-    def number_into(self, row_num: int, cells: dict[str, str]) -> None:
-        """Set ``position``, from which the ``id`` of an entry comes."""
-        if self._active:
-            cells["position"] = str(row_num)
 
     def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Rebuild ``record`` JSON for 1-based entry ``row_num``."""
@@ -477,23 +505,36 @@ def write_plwn_relation_types(
     directory: Path,
     rel_types: Mapping[str, RelationType],
     *,
+    listed: bool,
     public: bool = True,
 ) -> dict[str, Any] | None:
     """Write shared ``relation_types.tsv`` and return its summary."""
     if not rel_types:
         return None
     target = directory / "relation_types.tsv"
+    # The relations of the types with an identifier are all deferred.
+    dropped = {"dc_identifier": ""} if listed else {}
+    stored = tuple(
+        name for name in PLWN_REL_TYPE_COLUMNS if name not in dropped
+    )
     with ExitStack() as stack:
-        writer = open_sampled_tsv(stack, target, PLWN_REL_TYPE_COLUMNS)
+        writer = open_sampled_tsv(stack, target, stored)
         for key, found in sorted(rel_types.items()):
-            cells = (escape(key), *(escape(cell) for cell in found))
+            row = dict(zip(PLWN_REL_TYPE_COLUMNS, (key, *found), strict=True))
+            if any(row[name] != cell for name, cell in dropped.items()):
+                msg = f"Relation type {key!r} has a left out value: {row}"
+                raise ValueError(msg)
+            cells = tuple(escape(row[name]) for name in stored)
             writer.write_public(
                 cells,
                 [*cells, PLWN_SOURCE] if public else None,
                 sampled=True,
                 key=key,
             )
-    return file_meta(root, writer, PLWN_REL_TYPE_COLUMNS)
+    meta = file_meta(root, writer, PLWN_REL_TYPE_COLUMNS)
+    if dropped:
+        meta[DROPPED_COLUMNS_KEY] = dropped
+    return meta
 
 
 def _write_relations(
@@ -531,24 +572,34 @@ def _write_relations(
 
 def _write_senses(
     root: Path, target: Path, state: PlwnState, *, public: bool
-) -> dict[str, Any]:
-    """Write ``senses.tsv`` with the rows of the entries and synsets."""
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Write ``senses.tsv`` with the rows of the entries and synsets.
+
+    A sense of a synset which left has no synset row, and its link is
+    listed in the deferred table. Return the entries of both tables.
+    """
     if not state.links:
-        return {}
+        return {}, {}
+    lost: list[tuple[tuple[str, ...], tuple[bool, str]]] = []
     with ExitStack() as stack:
         writer = open_sampled_tsv(stack, target, PLWN_SENSE_COLUMNS)
-        for sense_id, (entry_row, synset_id), (sampled, key) in zip(
+        for sense_id, (entry_row, synset_id), sampling in zip(
             state.senses.rows, state.links, state.senses.sampling, strict=True
         ):
-            if synset_id not in state.synsets.rows:
-                msg = f"Sense {sense_id!r} of unknown {synset_id!r}"
-                raise ValueError(msg)
+            synset_row = state.synsets.rows.get(synset_id)
+            if synset_row is None:
+                if synset_id not in state.synsets.aside:
+                    msg = f"Sense {sense_id!r} of unknown {synset_id!r}"
+                    raise ValueError(msg)
+                link = (sense_id, synset_id, DEFERRED_SYNSET_REASON)
+                lost.append((tuple(escape(c) for c in link), sampling))
             short_id = shorten_id(sense_id.removeprefix(PLWN_UNIT_PREFIX))
             cells = (
                 str(entry_row),
                 escape(short_id),
-                str(state.synsets.rows[synset_id]),
+                "" if synset_row is None else str(synset_row),
             )
+            sampled, key = sampling
             writer.write_public(
                 cells,
                 [*cells, PLWN_SOURCE] if public else None,
@@ -557,23 +608,81 @@ def _write_senses(
             )
     meta = file_meta(root, writer, PLWN_SENSE_COLUMNS)
     meta["affected_rows"] = len({entry_row for entry_row, _ in state.links})
-    return {"senses_file": meta}
+    if not lost:
+        return {"senses_file": meta}, {}
+    path = root / DEFERRED_DIRNAME / target.relative_to(root)
+    with ExitStack() as stack:
+        writer = open_sampled_tsv(stack, path, DEFERRED_SENSE_COLUMNS)
+        for values, (sampled, key) in lost:
+            writer.write_public(
+                values,
+                [*values, PLWN_SOURCE] if public else None,
+                sampled=sampled,
+                key=key,
+            )
+    deferred = file_meta(root, writer, DEFERRED_SENSE_COLUMNS)
+    deferred["reasons"] = {DEFERRED_SYNSET_REASON: len(lost)}
+    return {"senses_file": meta}, {"deferred_senses_file": deferred}
 
 
 def _check_parts_of_speech(state: PlwnState) -> None:
-    """Refuse a synset whose part of speech is not of its entries."""
-    rows = state.synsets.rows
-    derived = synset_parts_of_speech(
-        ((entry_row, rows[synset_id]) for entry_row, synset_id in state.links),
-        state.entry_pos,
-        list(rows),
-    )
-    for synset_id, pos, found in zip(
-        rows, state.synset_pos, derived, strict=True
-    ):
-        if pos != found:
-            msg = f"Synset {synset_id!r} is {pos!r}, but its entries {found!r}"
+    """Refuse a synset whose part of speech is not of its entries.
+
+    All synsets and senses are checked, also those which left.
+    """
+    found: dict[str, str] = {}
+    for _, pos, synset_id in state.all_senses.values():
+        if found.setdefault(synset_id, pos) != pos:
+            msg = (
+                f"Synset {synset_id!r} has senses of the parts of speech"
+                f" {found[synset_id]!r} and {pos!r}"
+            )
             raise ValueError(msg)
+    if unknown := found.keys() - state.synset_pos.keys():
+        msg = f"Senses of unknown synsets {sorted(unknown)[:3]}"
+        raise ValueError(msg)
+    for synset_id, pos in state.synset_pos.items():
+        if synset_id not in found:
+            msg = f"Synset {synset_id!r} has no sense"
+            raise ValueError(msg)
+        if pos != found[synset_id]:
+            msg = (
+                f"Synset {synset_id!r} is {pos!r}, but its entries"
+                f" {found[synset_id]!r}"
+            )
+            raise ValueError(msg)
+
+
+def _write_pos_exceptions(
+    root: Path, directory: Path, state: PlwnState, *, public: bool
+) -> dict[str, Any]:
+    """Write the part of speech of the synsets without a sense row.
+
+    Reading takes it from the entries of the senses, which these synsets
+    lost.
+    """
+    covered = {synset_id for _, synset_id in state.links}
+    lost = [
+        (row, synset_id)
+        for synset_id, row in state.synsets.rows.items()
+        if synset_id not in covered
+    ]
+    if not lost:
+        return {}
+    target = directory / "synset_pos_exceptions.tsv"
+    with ExitStack() as stack:
+        writer = open_sampled_tsv(stack, target, PLWN_POS_COLUMNS)
+        for row, synset_id in lost:
+            cells = (str(row), escape(state.synset_pos[synset_id]))
+            sampled, key = state.synsets.sampling[row - 1]
+            writer.write_public(
+                cells,
+                [*cells, PLWN_SOURCE] if public else None,
+                sampled=sampled,
+                key=key,
+            )
+    meta = file_meta(root, writer, PLWN_POS_COLUMNS)
+    return {"pos_exceptions_file": meta}
 
 
 def _write_deferred_relations(
@@ -608,20 +717,26 @@ def write_plwn_links(
     below the key and the ones of its deferred relations.
     """
     defer_wrong_sense_relations(state)
+    defer_listed_relations(state)
     senses = without_inverses(state.senses)
     synsets = without_inverses(state.synsets)
     if any(key == PLWN_ONE_WAY_ALSO for _, key, _ in senses + synsets):
         state.types[PLWN_ONE_WAY_ALSO] = state.types[PLWN_ALSO]._replace(
             inverse=""
         )
-    keys = sorted(state.types)
+    # Only the types of the stored relations and of their inverses.
+    used = {key for _, key, _ in senses + synsets}
+    used |= {state.types[key].inverse for key in used} - {""}
+    written = {key: state.types[key] for key in used}
+    keys = sorted(written)
     types = write_plwn_relation_types(
-        root, directory, state.types, public=public
+        root, directory, written, listed=state.listed, public=public
     )
-    shared = _write_senses(
+    shared, lost_senses = _write_senses(
         root, directory / "senses.tsv", state, public=public
     )
     _check_parts_of_speech(state)
+    exceptions = _write_pos_exceptions(root, directory, state, public=public)
     if types is not None:
         shared["relation_types_file"] = types
     found = {}
@@ -645,10 +760,13 @@ def write_plwn_links(
         relations = _write_relations(
             root, target, columns, (nodes, kept, keys), public=public
         )
-        found[key] = (
-            relations | shared,
-            _write_deferred_relations(root, target, nodes, public=public),
+        deferred = _write_deferred_relations(
+            root, target, nodes, public=public
         )
+        if key == PLWN_SYNSETS_KEY:
+            found[key] = (relations | shared | exceptions, deferred)
+        else:
+            found[key] = (relations | shared, deferred | lost_senses)
     return found
 
 
@@ -657,6 +775,7 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
     """Write normalized plWordNet synset companion tables."""
 
     ex_rows: int = 0
+    seen: int = 0
     position_offset: int | None = None
     _headwords: defaultdict[str, set[str]] = field(
         default_factory=lambda: defaultdict(set)
@@ -667,14 +786,45 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
     def _is_headword(self, synset_id: str, definition: str) -> bool:
         """Return whether a definition only repeats a headword."""
         if not self._headwords:
-            forms = self.state.entry_forms
-            if not forms:
+            if not self.state.entries_seen:
                 msg = "plWordNet synsets come before the lexical entries"
                 raise ValueError(msg)
-            for entry_row, linked in self.state.links:
-                self._headwords[linked].add(forms[entry_row - 1].casefold())
+            for form, _, linked in self.state.all_senses.values():
+                self._headwords[linked].add(form.casefold())
         found = definition.removesuffix(".").casefold()
         return found in self._headwords.get(synset_id, ())
+
+    def written(self, row: Mapping[str, str]) -> tuple[dict[str, str], Hit]:
+        """Return the listed cells and why the definition is wrong."""
+        flat, _, _ = extract_plwn_synset(row)
+        _, _, ili, _, raw_definition = flat
+        definition = clean_text(raw_definition)
+        reason = ""
+        if _is_malformed_definition(definition):
+            reason = MALFORMED_DEFINITION_REASON
+        elif definition and self._is_headword(row["id"], definition):
+            reason = SYNONYM_DEFINITION_REASON
+        if reason:
+            return {"ili": ili, "definition": ""}, (reason, ("definition",))
+        return {"ili": ili, "definition": definition}, NO_HIT
+
+    def _learn(self, synset_id: str, position: str, pos: str) -> None:
+        """Check the numbering and keep what the other tables need."""
+        self.seen += 1
+        offset = int(position) - self.seen
+        if self.position_offset is None:
+            self.position_offset = offset
+        if offset != self.position_offset:
+            msg = f"Gap in the synset numbers before {synset_id!r}"
+            raise ValueError(msg)
+        self.state.synset_pos[synset_id] = pos
+
+    def set_aside(self, row: Mapping[str, str]) -> None:
+        """Take note of a synset which leaves the table."""
+        flat, _, _ = extract_plwn_synset(row)
+        position, _, _, pos, _ = flat
+        self._learn(row["id"], position, pos)
+        self.state.synsets.add_aside(row["id"])
 
     def write_row(
         self,
@@ -688,34 +838,13 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
         """Extract one synset row and stream relations/examples."""
         flat, relations, examples = extract_plwn_synset(row)
         position, short_id, ili, pos, raw_definition = flat
-        definition = clean_text(raw_definition)
-        reason = ""
-        if _is_malformed_definition(definition):
-            reason = MALFORMED_DEFINITION_REASON
-        elif definition and self._is_headword(row["id"], definition):
-            reason = SYNONYM_DEFINITION_REASON
-        if reason:
-            self._defer(
-                stack,
-                "synset_definitions",
-                (row["id"], escape(raw_definition), reason),
-                sampled=sampled,
-                key=key,
-            )
-            definition = ""
-        found_row = self._add_node(
+        self._learn(row["id"], position, pos)
+        self._add_node(
             self.state.synsets,
             row["id"],
             relations,
             sampling=(sampled, key),
         )
-        offset = int(position) - row_num
-        if self.position_offset is None:
-            self.position_offset = offset
-        if found_row != row_num or offset != self.position_offset:
-            msg = f"Gap in the synset numbers before {row['id']!r}"
-            raise ValueError(msg)
-        self.state.synset_pos.append(pos)
         if examples:
             self.ex_rows += 1
             self._stream_examples(
@@ -725,14 +854,17 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
                 sampled=sampled,
                 key=key,
             )
-        return (escape(shorten_id(short_id)), escape(ili), escape(definition))
+        return (
+            escape(shorten_id(short_id)),
+            escape(ili),
+            escape(clean_text(raw_definition)),
+        )
 
     def summary(self) -> dict[str, Any]:
         """Build ``plwordnet_synsets`` SUMMARY metadata."""
         return {
             "synset_id_prefix": PLWN_SYNSET_PREFIX,
             "id_suffixes": dict(PLWN_ID_SUFFIXES),
-            "position_offset": self.position_offset,
             **self._examples_entry(self.ex_rows),
         }
 
@@ -743,8 +875,30 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
 
     ex_affected: int = 0
     duplicate_examples: int = 0
+    repeated_examples: frozenset[str] = frozenset()
     ex_table: ClassVar[str] = "sense_examples.tsv"
     ex_columns: ClassVar[tuple[str, ...]] = PLWN_SENSE_EX_COLUMNS
+
+    def written(self, row: Mapping[str, str]) -> tuple[dict[str, str], Hit]:
+        """Return the listed cells of an entry."""
+        (_, written_form, _), _ = extract_plwn_entry(row)
+        return {"written_form": clean_text(unescape(written_form))}, NO_HIT
+
+    def count_examples(self, rows: Iterable[Mapping[str, str]]) -> None:
+        """Find the examples which more than one sense would have."""
+        found: Counter[str] = Counter()
+        for row in rows:
+            for _, _, _, examples in extract_plwn_entry(row)[1]:
+                found.update(
+                    {
+                        text
+                        for text in map(clean_text, examples)
+                        if not _is_placeholder_example(text)
+                    }
+                )
+        self.repeated_examples = frozenset(
+            text for text, number in found.items() if number > 1
+        )
 
     def _usable_examples(
         self,
@@ -756,22 +910,55 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         key: str,
     ) -> list[str]:
         """Return the clean examples of one sense, each one once."""
-        kept: dict[str, None] = {}
+        seen: set[str] = set()
+        kept: list[str] = []
         for text in texts:
             cleaned = clean_text(text)
+            reason = ""
             if _is_placeholder_example(cleaned):
+                reason = PLACEHOLDER_EXAMPLE_REASON
+            elif cleaned in seen:
+                self.duplicate_examples += 1
+                continue
+            else:
+                seen.add(cleaned)
+                if cleaned in self.repeated_examples:
+                    reason = REPEATED_EXAMPLE_REASON
+            if reason:
                 self._defer(
                     stack,
                     "sense_examples",
-                    (sense_id, escape(text), PLACEHOLDER_EXAMPLE_REASON),
+                    (sense_id, escape(text), reason),
                     sampled=sampled,
                     key=key,
                 )
-            elif cleaned in kept:
-                self.duplicate_examples += 1
             else:
-                kept[cleaned] = None
-        return list(kept)
+                kept.append(cleaned)
+        return kept
+
+    def _learn(
+        self, row: Mapping[str, str]
+    ) -> tuple[str, str, list[tuple[str, str, list[PlwnRelation], list[str]]]]:
+        """Check the numbering and keep what the other tables need."""
+        (position, written_form, pos), senses = extract_plwn_entry(row)
+        headword = clean_text(unescape(written_form))
+        self.state.entries_seen += 1
+        if int(position) != self.state.entries_seen:
+            msg = f"Entry {position} is not in row {self.state.entries_seen}"
+            raise ValueError(msg)
+        for sense_id, synset_id, _, _ in senses:
+            self.state.all_senses[f"{PLWN_UNIT_PREFIX}{sense_id}"] = (
+                headword,
+                unescape(pos),
+                f"{PLWN_SYNSET_PREFIX}{synset_id}",
+            )
+        return headword, pos, senses
+
+    def set_aside(self, row: Mapping[str, str]) -> None:
+        """Take note of an entry which leaves the table."""
+        _, _, senses = self._learn(row)
+        for sense_id, *_ in senses:
+            self.state.senses.add_aside(f"{PLWN_UNIT_PREFIX}{sense_id}")
 
     def write_row(
         self,
@@ -783,13 +970,7 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         key: str,
     ) -> tuple[str, str]:
         """Extract one entry and stream senses, relations, examples."""
-        (position, written_form, pos), senses = extract_plwn_entry(row)
-        headword = clean_text(unescape(written_form))
-        self.state.entry_forms.append(headword)
-        self.state.entry_pos.append(unescape(pos))
-        if {int(position), len(self.state.entry_pos)} != {row_num}:
-            msg = f"Entry {position} is not in row {len(self.state.entry_pos)}"
-            raise ValueError(msg)
+        headword, pos, senses = self._learn(row)
         for sense_id, synset_id, relations, examples in senses:
             unit_id = f"{PLWN_UNIT_PREFIX}{sense_id}"
             sense_row = self._add_node(

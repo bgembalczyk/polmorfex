@@ -27,6 +27,9 @@ from tests.test_helpers import singleton_lists_write_manifest as write_manifest
 if TYPE_CHECKING:
     from pathlib import Path
 
+# The tests of the writing mechanisms use rows which the lists take.
+pytestmark = pytest.mark.usefixtures("unlisted")
+
 type Child = dict[str, Any]
 type Summary = dict[str, Any]
 
@@ -158,6 +161,14 @@ def table_lines(path: Path) -> list[list[str]]:
     return [line.split("\t") for line in lines]
 
 
+def deferred_synsets(out: Path) -> list[tuple[str, str, str]]:
+    """Return the id, reason and columns of each deferred synset."""
+    path = out / "deferred/plwordnet/synsets.tsv"
+    header = path.read_text(encoding="utf-8").splitlines()[0].split("\t")
+    at = header.index("id")
+    return [(row[at], row[-2], row[-1]) for row in table_lines(path)]
+
+
 def test_relation_with_a_note_is_deferred_alone(tmp_path: Path) -> None:
     """The entry and the synset of a relation with a note stay."""
     out, tables = export(
@@ -244,14 +255,13 @@ def test_only_malformed_definitions_are_deferred(tmp_path: Path) -> None:
             )
         ],
     )
-    path = out / "deferred/plwordnet/synset_definitions.tsv"
-    assert table_lines(path) == [
-        [f"plwn-syn-{name}", text, "malformed_definition"]
-        for name, text in zip(names, bad, strict=False)
+    assert deferred_synsets(out) == [
+        (f"plwn-syn-{name}", "malformed_definition", "definition")
+        for name in names[: len(bad)]
     ]
     children = read_children(out, tables)
-    assert [children[f"plwn-syn-{name}"] for name in names] == [
-        *([] for _ in bad),
+    assert [children.get(f"plwn-syn-{name}") for name in names] == [
+        *(None for _ in bad),
         *([{"tag": "Definition", "text": text}] for text in good),
     ]
 
@@ -435,7 +445,7 @@ def test_senses_of_two_parts_of_speech_are_refused(tmp_path: Path) -> None:
 
 
 def test_derived_synset_columns_come_back(tmp_path: Path) -> None:
-    """``position`` and ``part_of_speech`` are not stored."""
+    """``part_of_speech`` is not stored; ``position`` is not read."""
     out, tables = export(
         tmp_path,
         [
@@ -452,12 +462,12 @@ def test_derived_synset_columns_come_back(tmp_path: Path) -> None:
     rows = RawSource(out, "plwordnet", tables).records("synsets")
     assert [
         (
-            row.cells["position"],
+            "position" in row.cells,
             row.cells["id"],
             json.loads(row.cells["record"])["attributes"]["partOfSpeech"],
         )
         for row in rows
-    ] == [("3", "plwn-syn-x", "a"), ("4", "plwn-syn-y", "v")]
+    ] == [(False, "plwn-syn-x", "a"), (False, "plwn-syn-y", "v")]
 
 
 def test_texts_are_cleaned(tmp_path: Path) -> None:
@@ -531,12 +541,12 @@ def test_definition_that_is_a_headword_is_deferred(tmp_path: Path) -> None:
             )
         ],
     )
-    path = out / "deferred/plwordnet/synset_definitions.tsv"
-    assert table_lines(path) == [
-        ["plwn-syn-x", "Słowo1.", "synonym_as_definition"]
+    assert deferred_synsets(out) == [
+        ("plwn-syn-x", "synonym_as_definition", "definition")
     ]
     children = read_children(out, tables)
-    assert [len(children[f"plwn-syn-{name}"]) for name in names] == [0, 1, 1]
+    assert "plwn-syn-x" not in children
+    assert [len(children[f"plwn-syn-{name}"]) for name in names[1:]] == [1, 1]
 
 
 def test_relations_that_cannot_be_true_are_deferred(tmp_path: Path) -> None:
@@ -615,8 +625,8 @@ def test_relations_that_cannot_be_true_are_deferred(tmp_path: Path) -> None:
     }
 
 
-def test_entry_position_and_id_come_back(tmp_path: Path) -> None:
-    """``position`` is the row of an entry and is not stored."""
+def test_entries_have_no_position_or_id(tmp_path: Path) -> None:
+    """A row number is not the number of an entry, so none is given."""
     out, tables = export(
         tmp_path,
         [entry(1, {"a": ("x", [])}), entry(2, {"b": ("x", [])})],
@@ -625,9 +635,9 @@ def test_entry_position_and_id_come_back(tmp_path: Path) -> None:
     meta = tables["wn.xml.gz"]["lexical_entries"]
     assert meta["columns"] == ["written_form", "part_of_speech"]
     rows = RawSource(out, "plwordnet", tables).records("lexical_entries")
-    assert [(row.cells["position"], row.cells["id"]) for row in rows] == [
-        ("1", "plwn-ent-1"),
-        ("2", "plwn-ent-2"),
+    assert [set(row.cells) & {"position", "id"} for row in rows] == [
+        set(),
+        set(),
     ]
 
 

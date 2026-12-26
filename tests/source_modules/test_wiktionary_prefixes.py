@@ -18,7 +18,6 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
 )
 from tests.test_helpers import (
-    load_yaml_mapping,
     write_manifest,
     write_raw_jsonl,
 )
@@ -81,16 +80,15 @@ def test_split_broken_items_requires_the_value(
         split_broken_items({"prefix": prefix, column: "inne"}, _SPEC)
 
 
-def test_stage00b_defers_broken_items_and_keeps_them_restorable(
+def test_stage00b_defers_the_record_of_a_broken_value(
     tmp_path: Path,
 ) -> None:
-    """The deferred table holds what rebuilds the original cells."""
-    meaning = "fiz przedrostek układu SI oznaczający 106"
-    other = "pot przedrostek wzmacniający znaczenie wyrazu"
+    """The record leaves with its original cells."""
     original = {
         "prefix": "mega",
         "meaning_pl": (
-            f"{meaning}; inform przedrostek oznaczający 220; {other}"
+            "fiz przedrostek układu SI oznaczający 106;"
+            " inform przedrostek oznaczający 220; pot"
         ),
         "examples": "megabajt",
     }
@@ -105,7 +103,7 @@ def test_stage00b_defers_broken_items_and_keeps_them_restorable(
     )
     out = tmp_path / "00b"
 
-    SourceWords.export(
+    result = SourceWords.export(
         SourceWordsOptions(
             raw_dir=tmp_path / "raw",
             sources_dir=sources,
@@ -114,24 +112,15 @@ def test_stage00b_defers_broken_items_and_keeps_them_restorable(
         )
     )
 
-    active = out / "wiktionary_prefixes" / "records.tsv"
-    header, row = active.read_text("utf-8").splitlines()
+    assert (result.records, result.deferred) == (0, 1)
+    table = out / "deferred" / "wiktionary_prefixes" / "records.tsv"
+    header, row = table.read_text("utf-8").splitlines()
     cells = dict(zip(header.split("\t"), row.split("\t"), strict=True))
-    assert cells["meaning_pl"] == other
-    table = out / "deferred" / "wiktionary_prefixes" / "records_items.tsv"
-    items = [
-        line.split("\t") for line in table.read_text("utf-8").splitlines()[1:]
-    ]
-    parts = cells["meaning_pl"].split("; ")
-    for _, position, value, _, _ in items:
-        parts.insert(int(position) - 1, value)
-    assert "; ".join(parts) == original["meaning_pl"]
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    entry = summary["tables"]["wiktionary_prefixes"]["prefixes.tsv"][
-        "records"
-    ]["deferred_items"]
-    assert entry["rows"] == len(items)
-    assert entry["reasons"] == {"lost_exponent": len(items)}
+    assert cells == {
+        **original,
+        "defer_reason": "lost_exponent",
+        "defer_columns": "meaning_pl",
+    }
 
 
 def test_the_indent_goes_and_the_number_of_a_meaning_stays() -> None:

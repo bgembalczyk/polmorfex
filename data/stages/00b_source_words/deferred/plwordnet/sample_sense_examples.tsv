@@ -1,83 +1,101 @@
 sense_id	text	defer_reason	sources
-plwn-unt-d701848a-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d7018f8f-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eca4351b-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-ed523ac9-aac4-11ed-aae5-0242ac130002	xcs	placeholder_example	plwordnet
-plwn-unt-d71bc33b-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d7275202-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d72755fb-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eddef75c-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d727541d-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
+plwn-unt-d927445f-aac4-11ed-aae5-0242ac130002	Jest aktywną popularyzatorką matematyki w mediach popularnonaukowych: występowała w licznych programach i filmach dokumentalnych BBC, jest regularnie powracającą gościnią kanału Numberphile na YouTube, występowała na konferencjach TED, oraz wydała trzy książki o związku problemów matematycznych z codziennym życiem.	repeated_text	plwordnet
+plwn-unt-d59ee161-aac4-11ed-aae5-0242ac130002	Zarodek początkowo wykształca stopę wrastającą w przedrośle z którego czerpie pokarm.	repeated_text	plwordnet
+plwn-unt-dcb07a56-aac4-11ed-aae5-0242ac130002	Nadmierne spożycie kofeiny może przez krótki czas wywoływać hiperestezję u ludzi, ze względu na nadmierną stymulację rdzenia kręgowego, jak również kory mózgu i rdzenia przedłużonego.	repeated_text	plwordnet
+plwn-unt-d53b2a4d-aac4-11ed-aae5-0242ac130002	Redakcja sięgnęła po gruby tom nowelizacji z zeszłego roku.	repeated_text	plwordnet
+plwn-unt-d712a67d-aac4-11ed-aae5-0242ac130002	Według Paracelsusa gnomy były żywiołakami, najważniejszymi z duchów żywiołu ziemi i potrafiły poruszać się w ziemi z taką samą łatwością, jak ludzie po ziemi.	repeated_text	plwordnet
+plwn-unt-d5c294c7-aac4-11ed-aae5-0242ac130002	Nie ma już altanki tam, z dala, na skraju\nPrzed posążkiem, gdzie wzgórek w cichym Buddy gaju,\nDokąd szept dolatywał dalekiej Nirwany;\nLecz altanka spalona, posążek strzaskany…	repeated_text	plwordnet
 plwn-unt-d5c7e0bb-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-ed5de8c2-aac4-11ed-aae5-0242ac130002	-	placeholder_example	plwordnet
-plwn-unt-ed5de8c2-aac4-11ed-aae5-0242ac130002	-	placeholder_example	plwordnet
-plwn-unt-eec759a0-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-edc511f0-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d4ec0f8c-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d5425cf8-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eea72b64-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d53f24ca-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-f344c1f0-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d70b0ae1-aac4-11ed-aae5-0242ac130002	posp	placeholder_example	plwordnet
-plwn-unt-dd2ed978-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-ee6e9b9d-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d72869cc-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d718cf85-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d778a8df-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-ef2ef6eb-aac4-11ed-aae5-0242ac130002	-	placeholder_example	plwordnet
-plwn-unt-ef2ef6eb-aac4-11ed-aae5-0242ac130002	-	placeholder_example	plwordnet
-plwn-unt-edca9996-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d71765de-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d5439d87-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-f332ee13-aac4-11ed-aae5-0242ac130002	0	placeholder_example	plwordnet
-plwn-unt-f332ee13-aac4-11ed-aae5-0242ac130002	0	placeholder_example	plwordnet
-plwn-unt-ede26ed2-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d542f2a3-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-dd7b1d39-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-dd5efc99-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d76a15ad-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d53094c0-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eeb6a757-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eeb6a88c-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d5435dd2-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d5c5f6dc-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-dd74a54f-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d5437d14-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-ede27aab-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d5097f24-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d76a1ac3-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d914533f-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eeba4e5a-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-ed86458f-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-edc512f7-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d54b8887-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d54c3400-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d71b4139-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-ef17e0cf-aac4-11ed-aae5-0242ac130002	0	placeholder_example	plwordnet
-plwn-unt-ef17e0cf-aac4-11ed-aae5-0242ac130002	0	placeholder_example	plwordnet
-plwn-unt-eddabbc4-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-f345b757-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d542612c-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eddabcba-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d5426d01-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eddfa379-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eddfaa42-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d743c1e0-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d4a4ba97-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d9286528-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d5428a7a-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-f25d86db-aac4-11ed-aae5-0242ac130002	O	placeholder_example	plwordnet
-plwn-unt-d71acdca-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d72747b4-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d543b677-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d71b20e2-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eebdaef5-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d778a987-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d59c61f7-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-dc8bea8a-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d728ed2f-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d761db26-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d708d685-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-eddabc41-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d53e8e31-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
-plwn-unt-d715915f-aac4-11ed-aae5-0242ac130002	.	placeholder_example	plwordnet
+plwn-unt-d70ab82a-aac4-11ed-aae5-0242ac130002	Wpływ krzemionki na powstanie pylicy płuc u górników kopalń węgla wykazał jako pierwszy dr Edward Headlam Greenhow, inspektor medyczny zakładów przemysłowych w Anglii.	repeated_text	plwordnet
+plwn-unt-d7151810-aac4-11ed-aae5-0242ac130002	Właśnie wsadziłem grzeszne pióro moje we wnętrzności kałamarza, napełnione nie żółcią – jak utrzymują moi wrogowie i wroginie moje – ale najczystszym alizarynem, i myślą począłem krążyć po brudnych ulicach Krakowa, szukając żeru dla kroniczki mojej, gdy wszedł listonosz i wręczył mi list zaadresowany pleno titulo „Do szanownego Tygodnikopisa krakowskiego”.	repeated_text	plwordnet
+plwn-unt-d8a2584f-aac4-11ed-aae5-0242ac130002	Jedna połowa wapiennej skały rozsypała się w drobne szczątki, druga pękła na kilkanaście większych i mniejszych kawałów, które siła eksplozji porozrzucała na dość znacznej przestrzeni.	repeated_text	plwordnet
+plwn-unt-efb801c9-aac4-11ed-aae5-0242ac130002	W jednorodnym izotropowym dielektryku w stałym polu elektrycznym podatność elektryczna to bezwymiarowy współczynnik proporcjonalności pomiędzy wektorem polaryzacji i natężeniem pola elektrycznego, które tę polaryzację wywołało.	repeated_text	plwordnet
+plwn-unt-d51788e1-aac4-11ed-aae5-0242ac130002	Jedzenie było trochę zbyt wykwintne jak na imieniny u cioci.	repeated_text	plwordnet
+plwn-unt-ef18536d-aac4-11ed-aae5-0242ac130002	Te praliny powinny zadowolić nawet najbardziej wykwintne podniebienia.	repeated_text	plwordnet
+plwn-unt-ef18536d-aac4-11ed-aae5-0242ac130002	Twoje wykwintne maniery w Rosji będą uznane za pretensjonalne.	repeated_text	plwordnet
+plwn-unt-ef18536d-aac4-11ed-aae5-0242ac130002	Wiem, że masz wykwintny gust w kwestii malarstwa.	repeated_text	plwordnet
+plwn-unt-d5d54715-aac4-11ed-aae5-0242ac130002	Po wykształceniu liści asymilacyjnych i umocowaniu się korzenia w glebie siewka staje się samożywna.	repeated_text	plwordnet
+plwn-unt-f303c159-aac4-11ed-aae5-0242ac130002	Szlachcic może uwieść, rzucić,\nSzlachcic może list sfałszować,\nMoże nawet gilem zostać,\nŻeby posag upolować,\nAle kiedy z krwi szlacheckiej\nNowy szlachcic ma się zrodzić,\nNowy szlachcic, który dalej\nNową szlachtę będzie płodzić —\nSzlachcic zaraz szlachetnieje\nI szlachetnie, po szlachecku\nWraca, aby hołd szlachcica\nSzlacheckiemu złożyć dziecku.	repeated_text	plwordnet
+plwn-unt-d4688aa6-aac4-11ed-aae5-0242ac130002	Pod jedyną, gazową latarnią, otwierała się czeluść podrzędnego składu mebli, gdzie w ciasnocie natłoczonej gęstwiny szat, podszytej niby zaroślami plątaniną nóg stołowych, połyskiwało stojące zwierciadło, jak tafla wody wśród lasu.	repeated_text	plwordnet
+plwn-unt-dcb02d7c-aac4-11ed-aae5-0242ac130002	Wymienione wyżej cechy czynią z szydełkarek płaskich maszyny dziewiarskie o najwyższych możliwościach wzorniczych we współczesnym dziewiarstwie, chociaż stosunkowo mało wydajnych.	repeated_text	plwordnet
+plwn-unt-d776f349-aac4-11ed-aae5-0242ac130002	A wszędy wody gniły pod chałupami, błoto po kolana i nieporządki pod ścianami, że przejść było niełacno, a na każdym kroku taka marnacyja, że aż za serce ściskało; toć często krowy porykiwały z głodu i konie prosto w gnój obrastały, bo nie było komu oczyścić.	repeated_text	plwordnet
+plwn-unt-f25944ea-aac4-11ed-aae5-0242ac130002	To straszny foliarz, wierzy w spisek reptylian przeciwko ludzkości.	repeated_text	plwordnet
+plwn-unt-d8996d8d-aac4-11ed-aae5-0242ac130002	Opuszczę dziś wykład, żeby pójść coś zjeść.	repeated_text	plwordnet
+plwn-unt-d72afdbf-aac4-11ed-aae5-0242ac130002	Dokoła tych wonnych wysepek świtezianki, odziane w turkusowe i szmaragdowe pancerzyki, przecinały powietrze płomienistymi skrzydełkami i urywały lot raptownie, usypiając na liściach i kwiatach.	repeated_text	plwordnet
+plwn-unt-dc353a7c-aac4-11ed-aae5-0242ac130002	Żagle rejowe mają lik górny, dolny oraz dwa boczne.	repeated_text	plwordnet
+plwn-unt-dc93f305-aac4-11ed-aae5-0242ac130002	Słowo, w przypadku maszyn operujących na arytmetyce binarnej, jest liczbą złożoną z odgórnie określonej liczby bitów.	repeated_text	plwordnet
+plwn-unt-d9b08d83-aac4-11ed-aae5-0242ac130002	Remesy na rachunek własny wywołują, o ile weksel jest w porządku, wymianę listów tylko pomiędzy dwiema osobami: ustępującą weksel, zwaną żyrantem lub indosantem, a osobą nabywającą weksel, zwaną żyratem lub indosatem; remesy zaś, wystawione na rachunek cudzy, obejmują nadto osobę, na której dobro suma wekslowa ma być zapisana.	repeated_text	plwordnet
+plwn-unt-f339f882-aac4-11ed-aae5-0242ac130002	Badania wskazują na zdecydowanie wyższy poziom homocysteiny u wegan niesuplementujących witaminy B12 w porównaniu do laktoowowegetarian i niewegetarian.	repeated_text	plwordnet
+plwn-unt-ed596f14-aac4-11ed-aae5-0242ac130002	Wiarygodne badania medyczne nie potwierdzają skuteczności konchowania uszu w leczeniu przypadłości laryngologicznych, ani jakichkolwiek innych.	repeated_text	plwordnet
+plwn-unt-d507bc24-aac4-11ed-aae5-0242ac130002	Ze względu na jego tragiczne skutki, w szczególności olbrzymie straty ludzkie i materialne, kwestia zasadności decyzji o rozpoczęciu zrywu pozostaje nadal przedmiotem debat i gorących polemik.	repeated_text	plwordnet
+plwn-unt-ed5da885-aac4-11ed-aae5-0242ac130002	Gdy w wieku XVI znacznie u nas wzrosła potrzeba zapoznawania się z językami obcymi, a sztuka drukarska pozwalała wydawać książki odpowiednie dla użytku młodzieży szkolnej i całego czytającego ogółu, rozpoczyna się od r. 1526 szereg dość licznych wydawnictw tego rodzaju pod postacią bądź to wokabularzy, w których wyrazy układano alfabetycznie lub według ich treści, bądź to rozmówek, bądź połączenia obu tych sposobów, bądź gramatyk.	repeated_text	plwordnet
+plwn-unt-f34daba0-aac4-11ed-aae5-0242ac130002	Ściany są zbudowane z pełnych cegieł, a nie z pustaków.	repeated_text	plwordnet
+plwn-unt-f34d2fe5-aac4-11ed-aae5-0242ac130002	Miały one zainicjować krótkotrwałe reakcje łańcuchowe o mocy wybuchu według równoważnika trotylowego szacowanego na ok. 100 ton.	repeated_text	plwordnet
+plwn-unt-d54a61f1-aac4-11ed-aae5-0242ac130002	Borowik ponury występuje w Ameryce Północnej i Środkowej, Europie, Japonii oraz Australii.	repeated_text	plwordnet
+plwn-unt-ef15bcfd-aac4-11ed-aae5-0242ac130002	Najbardziej ścisłe wyniki otrzymać można za pomocą tych metod, które określają zjawiska cielesne, towarzyszące różnorodnym wzruszeniom, jednocześnie też zasługują na uwagę te metody, za pomocą których badamy wyraz mimiczny uczuć na twarzy dziecka, gdyż poznanie ruchów mimicznych ma znaczenie przy określaniu uczuć drogą bezpośredniej obserwacji.	repeated_text	plwordnet
+plwn-unt-de0c71c1-aac4-11ed-aae5-0242ac130002	Przywilejem augurów było noszenie togi bramowanej purpurą i zakrzywionej u góry laski lituus.	repeated_text	plwordnet
+plwn-unt-f3217551-aac4-11ed-aae5-0242ac130002	Potém włożyć ryż w garnuszek półkwartowy lub rondelek, nalać ciepłą wodą, niech się gotuje, często mieszając, żeby się nie przypalił: gdy się już zaczyna rozgotowywać, wsypać soli i pół łyżki masła dobrego, skoro ryż miękki odstawić od ognia, a wydając zupę, włożyć w wazę lub osobno podać na talerzu.	repeated_text	plwordnet
+plwn-unt-d49ceb60-aac4-11ed-aae5-0242ac130002	Ze względu na jego tragiczne skutki, w szczególności olbrzymie straty ludzkie i materialne, kwestia zasadności decyzji o rozpoczęciu zrywu pozostaje nadal przedmiotem debat i gorących polemik.	repeated_text	plwordnet
+plwn-unt-d507c77f-aac4-11ed-aae5-0242ac130002	Radował się król i oczekiwał spełnienia przepowiedni, a gdy urodziła się śliczna jak jutrzenka dziecina, wydał ucztę dla wszystkich i między innymi zaprosił też dobre wróżki, aby dziecku przyniosły szczęście.	repeated_text	plwordnet
+plwn-unt-d95768ac-aac4-11ed-aae5-0242ac130002	W Lesie Bemowskim żyje bardzo wiele motyli dziennych, ale poza okresem wczesnej wiosny dominują gatunki suchych polan leśnych, jak dostojki (głównie perłowce) czy kraśnik sześcioplamek.	repeated_text	plwordnet
+plwn-unt-d944b59d-aac4-11ed-aae5-0242ac130002	Obecnie według B. Goffineta, W.R. Bucka i A.J. Shawa klasa płonników jest taksonem monotypowym obejmującym jeden rząd płonnikowców, z jedyną rodziną płonnikowatych.	repeated_text	plwordnet
+plwn-unt-f19747f7-aac4-11ed-aae5-0242ac130002	USI-Tech wykorzystywał agresywne promocje w mediach społecznościowych i powszechne zainteresowanie Bitcoinem i kryptowalutami, aby, twierdzi się, oszukać tysiące ludzi.	repeated_text	plwordnet
+plwn-unt-d5306945-aac4-11ed-aae5-0242ac130002	Po tańcach nastąpiła uczta, składająca się z mocno pieprznych marynat korejskich, rzodkwi, rzepy i ryżu, suto polewanych „suli“.	repeated_text	plwordnet
+plwn-unt-dc7c63e1-aac4-11ed-aae5-0242ac130002	Ja nazbieram oliwek, ty je włożysz na osiołka, a Menciguela będzie je na placu sprzedawała. Tylko pamiętaj, mała, nie oddawać taniej, jak dwa reale za miarkę...	repeated_text	plwordnet
+plwn-unt-eddfe2a9-aac4-11ed-aae5-0242ac130002	Program TBB tworzy, synchronizuje i usuwa struktury zależnych zadań (tasków) w zależności od samych algorytmów.	repeated_text	plwordnet
+plwn-unt-d5447949-aac4-11ed-aae5-0242ac130002	Wszystkie dalsze przesądy i zabobony, dotyczące wielkiego wpływu komet w życiu człowieka i narodów, kiełkują w tych dwóch odmiennych poglądach, chociaż naturalnie pierwotne ich źródło w zupełności się zaciera.	repeated_text	plwordnet
+plwn-unt-d5bddedd-aac4-11ed-aae5-0242ac130002	Misiu, a kupisz mi te kolczyki z diamencikami?	repeated_text	plwordnet
+plwn-unt-d487f31f-aac4-11ed-aae5-0242ac130002	Trzeba cię gryźć, kąsać i ranić, abyś przestał mylić pojęcia: mieszać sen z jawą, złudzenie z rzeczywistością, prawdę z kłamstwem...	repeated_text	plwordnet
+plwn-unt-efb1d385-aac4-11ed-aae5-0242ac130002	Na przykład, w azotku glinu, każdy atom glinu posiada cztery otaczające go atomy azotu na narożach tetraedru i podobnie każdy atom azotu posiada cztery sąsiadujące z nim atomy glinu, znajdujące się w narożach tetraedru.	repeated_text	plwordnet
+plwn-unt-d515c256-aac4-11ed-aae5-0242ac130002	Idę cienistą stroną ulicy, a ty słoneczną.	repeated_text	plwordnet
+plwn-unt-d4826164-aac4-11ed-aae5-0242ac130002	Formacja kuszników była tak samo zwrotna i mobilna jak łuczników, cała różnica polegała na szybkostrzelności i sile ognia.	repeated_text	plwordnet
+plwn-unt-ef45323c-aac4-11ed-aae5-0242ac130002	Do formalnego wydzielenia formacji konieczne jest podanie jej stratotypu i hipostratotypów, zdefiniowanie granicy dolnej i górnej oraz opublikowanie w prasie naukowej.	repeated_text	plwordnet
+plwn-unt-dd43d8dc-aac4-11ed-aae5-0242ac130002	Doświadczenie to uczy, że w zespole smyczkowym, grającym unisono, wszyscy powinni jednakowo smyczkować, gdyż w przeciwnym razie, na skutek interferencji, brzmienie zespołu będzie słabsze, a to z tego powodu, że jednoczesne pociągnięcia smyczkiem jednych do góry, drugich zaś na dół, wytworzą fale o różnych fazach.	repeated_text	plwordnet
+plwn-unt-f34dda4e-aac4-11ed-aae5-0242ac130002	Nie potrafi nawet porozmawiać z kuzynką, jest skończonym piwniczakiem.	repeated_text	plwordnet
+plwn-unt-f34dda4e-aac4-11ed-aae5-0242ac130002	Wczoraj spędziłem cały dzień grając w tę samą, możecie nazywać mnie piwniczakiem.	repeated_text	plwordnet
+plwn-unt-dd31c49c-aac4-11ed-aae5-0242ac130002	Najczęściej stosowanymi miarami rozrzutu są wariancja, odchylenie standardowe, rozstęp i odchylenie ćwiartkowe.	repeated_text	plwordnet
+plwn-unt-d52e71ce-aac4-11ed-aae5-0242ac130002	Odbito wreszcie ów czwarty atak z tak straszną dla Turków szkodą, iż zdawało się, że musi nadejść chwila wytchnienia.	repeated_text	plwordnet
+plwn-unt-dd7be3a4-aac4-11ed-aae5-0242ac130002	Występują tu rzadkie w skali kraju gatunki: czartawa drobna, gruszyczka mniejsza, gwiazdnica bagienna, nerecznica grzebieniasta, rdestnica pływająca, wiąz szypułkowy, zachyłka oszczepowata, cienistka trójkątna oraz pływacz – roślina mięsożerna.	repeated_text	plwordnet
+plwn-unt-dd9093e4-aac4-11ed-aae5-0242ac130002	Ursonowate są przede wszystkim zwierzętami nadrzewnymi i nocnymi, dnie spędzają śpiąc w kryjówkach, w dziuplach drzew i wśród korzeni.	repeated_text	plwordnet
+plwn-unt-f2e77afd-aac4-11ed-aae5-0242ac130002	Do naczyń na nóżce, ze stopką należą pokale (stosunkowo smukłe, wąskie), sniftery (pękate, przypominające kieliszki do koniaku), tulipy (pokaźny snifter z wywiniętą krawędzią) i goblety (kielichy).	repeated_text	plwordnet
+plwn-unt-d48d78a7-aac4-11ed-aae5-0242ac130002	Mięśnie, które ją otaczają, wykształcają się coraz więcej, jędrnieją, działają z większą siłą, przez to żebra należycie się rozszerzają.	repeated_text	plwordnet
+plwn-unt-db9227f9-aac4-11ed-aae5-0242ac130002	Galonów używano od XVI wieku do zdobienia ubiorów poprzez naszywanie ich na strojach.	repeated_text	plwordnet
+plwn-unt-d501ca2b-aac4-11ed-aae5-0242ac130002	Konceptualizacja polega na spojrzeniu na sytuację problemową od strony racjonalnego działania, stworzeniu koncepcji działania w oparciu o diagnozę problemu społecznego oraz poszerzeniu wiedzy na jego temat, wyznaczeniu celów do realizacji, zaplanowaniu metod i środków niezbędnych do ich realizacji.	repeated_text	plwordnet
+plwn-unt-d76792da-aac4-11ed-aae5-0242ac130002	Jako liczbę analfabetów, zwykle przyjmuje się liczbę osób bez określonego w danym kraju, minimalnego poziomu szkolnej edukacji, np. bez szkoły podstawowej, lub np. bez ukończonych jej czterech pierwszych klas.	repeated_text	plwordnet
+plwn-unt-ef40b53b-aac4-11ed-aae5-0242ac130002	Spotniały też okna i oleodruk przybity pod lustrem: olbrzym w żółtym kaftanie i w czerwonych safianowych butach, z rosyjską chorągwią w rękach, zza której widać było wieże i kopuły moskiewskiego Kremla.	repeated_text	plwordnet
+plwn-unt-d51f0b2c-aac4-11ed-aae5-0242ac130002	Dzięki zastosowaniu przepuszczalnych siatek dyfrakcyjnych, specjalnie przystosowanych do badania widma w paśmie rentgenowskim, misja dostarczy wysokiej rozdzielczości obserwacji gorącego gazu zgromadzonego w galaktykach, gromadach galaktyk oraz w bliskim otoczeniu czarnych dziur.	repeated_text	plwordnet
+plwn-unt-ec9c8740-aac4-11ed-aae5-0242ac130002	Pierwsi przedstawiciele sagowcowych wyewoluowali prawdopodobnie z paproci nasiennych 290–265 milionów lat temu.	repeated_text	plwordnet
+plwn-unt-d9a7de02-aac4-11ed-aae5-0242ac130002	Zdolność elektrorecepcji posiadają stekowce i niektóre gatunki ryb, m.in. rekiny, płaszczki, piła zwyczajna, drętwa, jesiotry, prapłetwiec i chimera pospolita.	repeated_text	plwordnet
+plwn-unt-d538368c-aac4-11ed-aae5-0242ac130002	Brat Burnsa, Gilbert, człowiek godny i odznaczający się zdrowym rozsądkiem, mówił mi, że w dniach swej młodości Robert, pomimo biedy, okazywał zawsze wesołość wielką w rozmowie; był to towarzysz pełny niezmiernej werwy, humoru, zdrowego rozsądku oraz serca, i daleko przyjemniej go było słuchać tam rozebranego przy kopaniu torfu na błotach lub przy innych robotach podobnych, niż kiedybądźkolwiek potem.	repeated_text	plwordnet
+plwn-unt-f26fea80-aac4-11ed-aae5-0242ac130002	Karkasem nazywano także w kornetach białogłowskich druciany szkielet, niby żebra, na których kornet był obszyty.	repeated_text	plwordnet
+plwn-unt-d982dbc3-aac4-11ed-aae5-0242ac130002	Do pałacu wchodzi się po czarnym dywanie. A dekoracyjnym jego motywem jest utkany ze złota emblemat.	repeated_text	plwordnet
+plwn-unt-ddb9491b-aac4-11ed-aae5-0242ac130002	Tradycyjnie do krokodylowatych zaliczano gatunki należące do rodzajów Crocodylus, Osteolaemus i Tomistoma, dlatego według definicji filogenetycznej przedstawionej w 2003 roku przez Christophera Brochu klad Crocodylidae obejmuje ostatniego wspólnego przodka krokodyla nilowego, krokodyla krótkopyskiego i krokodyla gawialowego.	repeated_text	plwordnet
+plwn-unt-d90d1ce6-aac4-11ed-aae5-0242ac130002	Otóż ja miałem tych małych Polaków oswoić trochę z językiem polskim, przyzwyczaić ich do dźwięków, które dotychczas prawie obce były dla ich ucha.	repeated_text	plwordnet
+plwn-unt-efb3614e-aac4-11ed-aae5-0242ac130002	Jeśli nie wiesz, na którą opcję się zdecydować, zrób sobie dwie tabele dla każdej - plusową i minusową, i wpisz do nich wady i zalety, a później sprawdź, co wypada korzystniej.	repeated_text	plwordnet
+plwn-unt-efb3614e-aac4-11ed-aae5-0242ac130002	Słowom przypisano wartości plusowe lub minusowe w oparciu o wyniki ankiet, których uczestniczy określali, czy ich skojarzenia z danym słowem są pozytywne czy negatywne.	repeated_text	plwordnet
+plwn-unt-d5a2dc09-aac4-11ed-aae5-0242ac130002	Człek dumny chętnie się korzy,\nGdy duszę mu rozrzewniło\nSzczebiotem swym pierwsze dziecko,\nGotowe, za głos pieszczoty,\nOddając śmiech szczerozłoty,\nI brodę szarpać zdradziecko!	repeated_text	plwordnet
+plwn-unt-f2feb004-aac4-11ed-aae5-0242ac130002	A śpiesz z udojem, na wsi już wyganiają krowy! Witek! bierz śniadanie i wypędzaj, a pogub mi owce, jak wczoraj, to się z tobą rozprawię! - rozrządzała zwijając się sama jak fryga; kurom podrzuciła przygarście ziarna, świniom kwiczącym pod chałupą wyniesła cebratkę z żarciem, cielęciu odsadzonemu od matki sporządziła picie, sypnęła kaszy gotowanej kaczętom i wygnała je na staw.	repeated_text	plwordnet
+plwn-unt-d47db67e-aac4-11ed-aae5-0242ac130002	Taką świetną mam znajomość\nSprytnych sztuk, gdy chcę coś zdobyć\nŻe powinien Król Jegomość\nDyplomatę ze mnie zrobić.	repeated_text	plwordnet
+plwn-unt-efb09110-aac4-11ed-aae5-0242ac130002	Odpowiada za procesywną syntezę nici wiodącej, wspólnie z polimerazą α odgrywa główną rolę w replikacji.	repeated_text	plwordnet
+plwn-unt-dc210ff9-aac4-11ed-aae5-0242ac130002	zalać kobietę	repeated_text	plwordnet
+plwn-unt-d5168a2e-aac4-11ed-aae5-0242ac130002	Popularyzacji wiedzy służą też specjalne obiekty czy placówki, takie jak: centra nauki, planetaria, parki nauki.	repeated_text	plwordnet
+plwn-unt-d5168a2e-aac4-11ed-aae5-0242ac130002	Paranauka istotnie różni się od pseudonauki, obejmującej wiedzę irracjonalną i pozorującą wiedzę naukową, np. poprzez używanie języka naukowego.	repeated_text	plwordnet
+plwn-unt-d951ca0c-aac4-11ed-aae5-0242ac130002	W tej chwili kwestor Lang (Czech) wprowadza do sali dwójkami policjantów z rewolwerami, przy szablach, w pikielhaubach na głowach.	repeated_text	plwordnet
+plwn-unt-d51f3c21-aac4-11ed-aae5-0242ac130002	Wprawdzie wydanym tam groźnym ukazem ostentacyjnie warował pierworodztwo cerkwi panującej i jej prawa konwersyjne przeciw katolicyzmowi, a zwłaszcza przeciw unii.	repeated_text	plwordnet
+plwn-unt-efbcab3f-aac4-11ed-aae5-0242ac130002	Oprócz żużla produktem ubocznym jest gaz wielkopiecowy, będący mieszaniną tlenku węgla, azotu i dwutlenku węgla.	repeated_text	plwordnet
+plwn-unt-d71d1925-aac4-11ed-aae5-0242ac130002	Ten i ów pociągał nosem z lubością, a konia batem okładał i pośpieszał, gdyż słońce prażyło coraz ogniściej, jaże śpik morzył, że już niejeden srodze łbem kiwał.	repeated_text	plwordnet
+plwn-unt-d7553b29-aac4-11ed-aae5-0242ac130002	W niedojrzałej purchawce wnętrze ciała składa się ze strzepek grzybni tworzących białą, soczystą, niezróżnicowaną tkankę.	repeated_text	plwordnet
+plwn-unt-d89f3bbe-aac4-11ed-aae5-0242ac130002	Robiąc dekorację, obrazki poprzetykał kwiatami i dało to spektakularny efekt.	repeated_text	plwordnet
+plwn-unt-eec22a02-aac4-11ed-aae5-0242ac130002	Badania laboratoryjne sugerują, że kwas ferulowy może działać także jako substancja przeciwdziałająca rozwojowi raka spowodowanego substancjami karcynogennymi, takimi jak benzopiren lub 1-tlenek 4-nitrochinoliny.	repeated_text	plwordnet
+plwn-unt-f1f56670-aac4-11ed-aae5-0242ac130002	Dach dwuspadowy jest prosty w wykonaniu i umożliwia łatwe doświetlenie poddasza oknami wykonanymi w szczytach.	repeated_text	plwordnet
+plwn-unt-d5b2fa18-aac4-11ed-aae5-0242ac130002	Różnica między monarchią absolutną a despotyczną polega według Monteskiusza na tym, że w monarchii absolutnej istnieje skodyfikowane prawo, podczas gdy władza monarchy despotycznego nie jest niczym ograniczona.	repeated_text	plwordnet
+plwn-unt-d6ec4d07-aac4-11ed-aae5-0242ac130002	Słowotwórstwo dzieli się na słowotwórstwo synchroniczne (funkcjonalne), zajmujące się strukturą słownictwa i badaniem, w jaki sposób użytkownicy języka powiększają jego zasób, także derywacją oraz na słowotwórstwo diachroniczne (genetyczne, historyczne), zajmujące się procesem historycznym w powstawaniu słów.	repeated_text	plwordnet
+plwn-unt-d6ec4d07-aac4-11ed-aae5-0242ac130002	Za życia autora pojawiły się trzy pierwsze części, z których pierwsza poświęcona jest głosowni, druga semantyce, zaś trzecia w swym pierwszym zeszycie daje podstawy morfologii i pierwszą część słowotwórstwa.	repeated_text	plwordnet
+plwn-unt-dca3a692-aac4-11ed-aae5-0242ac130002	Wiarygodne badania medyczne nie potwierdzają skuteczności konchowania uszu w leczeniu przypadłości laryngologicznych, ani jakichkolwiek innych.	repeated_text	plwordnet
+plwn-unt-d9b0946c-aac4-11ed-aae5-0242ac130002	A śpiesz z udojem, na wsi już wyganiają krowy! Witek! bierz śniadanie i wypędzaj, a pogub mi owce, jak wczoraj, to się z tobą rozprawię! - rozrządzała zwijając się sama jak fryga; kurom podrzuciła przygarście ziarna, świniom kwiczącym pod chałupą wyniesła cebratkę z żarciem, cielęciu odsadzonemu od matki sporządziła picie, sypnęła kaszy gotowanej kaczętom i wygnała je na staw.	repeated_text	plwordnet
+plwn-unt-dddc80d8-aac4-11ed-aae5-0242ac130002	Roztwór sulfonamidów zawiera 50 mg sulfadymidyny sodowej, 40 mg sulfacetamidu sodowego i 30 mg sulfatiazolu sodowego.	repeated_text	plwordnet
+plwn-unt-d5732f30-aac4-11ed-aae5-0242ac130002	Roślinność szuwarów, delikatna i zielona na wiosnę, jędrnieje i sztywnieje przez lato, a żółknie, schnie i ginie w jesieni.	repeated_text	plwordnet
+plwn-unt-d4e016f8-aac4-11ed-aae5-0242ac130002	Dał się poznać nie tylko jako poeta, ale również jako polityk i wpływowy przywódca islandzki.	repeated_text	plwordnet
+plwn-unt-f30951b4-aac4-11ed-aae5-0242ac130002	Dał się poznać nie tylko jako poeta, ale również jako polityk i wpływowy przywódca islandzki.	repeated_text	plwordnet
+plwn-unt-d71086ef-aac4-11ed-aae5-0242ac130002	Jedno tylko słowo carskie i po czterdziestu latach wiernej służby – „szeregowiec”, a tymczasem słowo to może być okupione dwoma, albo trzema życiami – mojem, staruchy żony i córki, którą z takim trudem utrzymujemy na Krymie, ratując od śmiertelnej choroby piersiowej…	repeated_text	plwordnet
+plwn-unt-d8b7f732-aac4-11ed-aae5-0242ac130002	Wierzcie mi, nie godzi się ujmować nam sławy.	repeated_text	plwordnet
