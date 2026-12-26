@@ -1202,6 +1202,11 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
   Zmienić też `_matches_default_headers` na publiczną funkcję
   `matches_default_headers` w tym samym module, aktualizując jej
   wywołanie w `extract_form_headers` i zachowując reguły dopasowania.
+  Przenieść `form_header_rule_for` z `form_headers/functions.py` do
+  klasy `FormHeaderRule` jako metodę klasową. Zaktualizować wywołanie
+  w `source_words/raw_source.py` i eksporty pakietu `form_headers`.
+  Zachować wybór reguły z `FORM_HEADER_RULES` oraz zwracanie `None`,
+  gdy źródło nie ma reguły lub brakuje wymaganych kolumn.
 - [ ] SRC-07d: `RecordRestorer` i nagłówki form, odczyt.
 - [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.
 - [ ] SRC-07f: szablony `head`, odczyt.
