@@ -11,7 +11,6 @@ from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.pipeline.source_words.dataclasses import SourceWordsOptions
-from polmorfex.pipeline.source_words.functions import export_source
 from polmorfex.pipeline.source_words.raw_source import RawSource
 
 if TYPE_CHECKING:
@@ -77,7 +76,11 @@ class SourceWords(SourceTableResult):
             for source in selected
         ]
         for source, tables, count, deferred_count in parallel_map(
-            partial(export_source, opts.output_dir, public),
+            partial(
+                RawSource.export_source,
+                root=opts.output_dir,
+                public=public,
+            ),
             inputs,
             min(len(inputs), worker_count(opts.workers)),
         ):

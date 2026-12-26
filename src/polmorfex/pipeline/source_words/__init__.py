@@ -11,11 +11,6 @@ for each token. The words of the records are found in Stage 00c.
 """
 
 from polmorfex.pipeline.source_words.dataclasses import SourceWordsOptions
-from polmorfex.pipeline.source_words.functions import (
-    export_source,
-    export_table,
-    table_rows,
-)
 from polmorfex.pipeline.source_words.registry import (
     RESHAPED,
     TOKEN_ROWS,
@@ -32,8 +27,5 @@ __all__ = [
     "SourceWords",
     "SourceWordsOptions",
     "TableWriters",
-    "export_source",
-    "export_table",
     "reshape_of",
-    "table_rows",
 ]
