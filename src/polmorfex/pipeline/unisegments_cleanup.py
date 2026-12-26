@@ -14,9 +14,6 @@ from polmorfex.core.io import escape, json_text, unescape
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
-UNISEGMENTS_SOURCE = "unisegments_metamorphosis"
-COMPACT_FEATURES_KEY = "compacted_features"
-
 INCONSISTENT_ANIMACY_REASON = "inconsistent_animacy"
 SEGMENTATION_MISMATCH_REASON = "segmentation_span_mismatch"
 UNRESTORABLE_FEATURES_REASON = "unrestorable_features"

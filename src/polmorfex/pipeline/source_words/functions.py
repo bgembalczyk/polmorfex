@@ -34,7 +34,6 @@ from polmorfex.pipeline.sense_id import (
 from polmorfex.pipeline.singleton_lists import (
     DEDUPLICATE_ROWS,
 )
-from polmorfex.pipeline.unisegments_cleanup import UniSegmentsCompaction
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Mapping
@@ -134,8 +133,8 @@ def _written_cells(
         cells = checks.cleaned(processed)
         if encoder is not None:
             return encoder.written(cells)
-        if checks.layout.compacts():
-            cells = UniSegmentsCompaction.compact(cells)
+        if compaction := checks.layout.compaction():
+            cells = compaction.compact(cells)
         if defaults:
             cells = dict(cells)
             encode_defaults(defaults, cells)

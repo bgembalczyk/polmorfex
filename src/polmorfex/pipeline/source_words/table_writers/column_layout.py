@@ -14,8 +14,8 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
 )
 from polmorfex.pipeline.obserwatorium_uw_cleanup import uw_columns
 from polmorfex.pipeline.related_cleanup import RELATED_SOURCE_COLUMNS
+from polmorfex.pipeline.row_compaction import ROW_COMPACTIONS
 from polmorfex.pipeline.singleton_lists import drop_columns
-from polmorfex.pipeline.unisegments_cleanup import UNISEGMENTS_SOURCE
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.form_cleanup import (
@@ -31,6 +31,7 @@ if TYPE_CHECKING:
         UwIndex,
         UwListed,
     )
+    from polmorfex.pipeline.row_compaction import RowCompaction
     from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 
 
@@ -59,9 +60,9 @@ class ColumnLayout:
     # Set for the Kaikki sources once their repeats are counted.
     listed: KaikkiListed | None = None
 
-    def compacts(self) -> bool:
-        """Return whether rows of this table are compacted."""
-        return self.source == UNISEGMENTS_SOURCE
+    def compaction(self) -> RowCompaction | None:
+        """Return the compaction hook of this table's source."""
+        return ROW_COMPACTIONS.get(self.source)
 
     def matching_split(self, row: dict[str, str]) -> TableSplit | None:
         """Return the first matching split rule for ``row``, if any."""
