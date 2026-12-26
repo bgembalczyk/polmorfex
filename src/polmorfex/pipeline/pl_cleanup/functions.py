@@ -1,9 +1,8 @@
-"""Stage 00b cleanup for Kaikki PL forms and etymology."""
+"""Functions of the Kaikki PL cleanup package."""
 
 import json
 import re
-from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 from polmorfex.core.io import (
     escape,
@@ -12,12 +11,40 @@ from polmorfex.core.io import (
     str_column,
     unescape,
 )
-from polmorfex.core.source_registry import (
-    SourceSet,
-)
-from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.etymology_cleanup import LINK_WITHOUT_LANGUAGE_REASON
-from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
+from polmorfex.pipeline.pl_cleanup.constants import (
+    ABBREVIATION_ONLY_REASON,
+    AMBIGUOUS_LANGUAGE_REASON,
+    ANCHOR_LANGUAGES,
+    ANCHOR_NAME_RE,
+    BAD_GLOSS_END,
+    BAD_GLOSS_START_RE,
+    CITATION_SUFFIX,
+    DERIVED_TEXT,
+    ETYMOLOGY_REFERENCE_REASON,
+    FORM_NOTE_RES,
+    FORM_QUALIFIER_RE,
+    GREEK_RE,
+    LANGUAGE_MISMATCH_REASON,
+    LINK_WITH_OTHER_LANGUAGE_REASON,
+    LINK_WITH_TARGET_PAGE_REASON,
+    MALFORMED_ETYMOLOGY_REASON,
+    MALFORMED_FORM_REASON,
+    MALFORMED_GLOSS_REASON,
+    MIN_SPLIT_PARTS,
+    OTHER_SENSE_REASON,
+    PL_ETYMOLOGY_COLUMNS,
+    PL_ETYMOLOGY_LINK_COLUMNS,
+    PL_ETYMOLOGY_LINK_DEFAULT_LANG,
+    QUAL_PREFIX_RE,
+    QUALIFIER_TAGS,
+    SAFE_SLASH_RE,
+    SELF_REFERENCE_REASON,
+)
+from polmorfex.pipeline.pl_cleanup.pl_deferred import PlDeferred
+from polmorfex.pipeline.pl_cleanup.pl_form_cleanup_stats import (
+    PlFormCleanupStats,
+)
 from polmorfex.pipeline.pl_compaction import split_gloss_label
 from polmorfex.pipeline.sense_coverage import covers, decode_sense
 from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
@@ -26,132 +53,10 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
 
-PL_CLEANUP_SOURCES: SourceSet = SourceSet("PL_CLEANUP_SOURCES", set())
-PL_FORMS_CLEANUP_KEY = "cleaned_forms"
-PL_ETYMOLOGY_KEY = "etymology_tables"
-PL_ETYMOLOGY_COLUMNS: tuple[str, str] = ("record_row", "text")
-PL_ETYMOLOGY_JSON_COLUMNS: tuple[str, ...] = ("text",)
-PL_ETYMOLOGY_LINK_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "display",
-    "page",
-    "lang",
-)
-PL_ETYMOLOGY_LINK_JSON_COLUMNS: tuple[str, ...] = ("display",)
-PL_ETYMOLOGY_LINK_DEFAULT_LANG = "język polski"
-# A text made of the displays of Polish links is not stored.
-PL_DERIVED_TEXT_KEY = "derived_text"
-_DERIVED_TEXT = {"prefix": "pol. ", "separator": " + "}
-# Language codes which some anchors hold instead of a name. ``gr`` and
-# ``hbs`` name more than one language, so they are not here.
-_ANCHOR_LANGUAGES = {
-    "ang": "język staroangielski",
-    "de": "język niemiecki",
-    "en": "język angielski",
-    "enm": "język średnioangielski",
-    "es": "język hiszpański",
-    "fr": "język francuski",
-    "fro": "język starofrancuski",
-    "gmh": "język średnio-wysoko-niemiecki",
-    "hu": "język węgierski",
-    "it": "język włoski",
-    "ja": "język japoński",
-    "la": "język łaciński",
-    "lt": "język litewski",
-    "pl": PL_ETYMOLOGY_LINK_DEFAULT_LANG,
-    "pt": "język portugalski",
-    "ru": "język rosyjski",
-}
-# A language name in brackets which ends an anchor.
-_ANCHOR_NAME_RE = re.compile(r"\(([^()]+)\)\s*\Z")
-_GREEK_RE = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
-
-PL_DEFERRED_KEY = "pl_deferred"
-MALFORMED_FORM_REASON = "malformed_form"
-OTHER_SENSE_REASON = "form_of_other_sense"
-MALFORMED_GLOSS_REASON = "malformed_gloss"
-AMBIGUOUS_LANGUAGE_REASON = "ambiguous_language"
-LANGUAGE_MISMATCH_REASON = "language_mismatch"
-SELF_REFERENCE_REASON = "self_reference"
-LINK_WITH_TARGET_PAGE_REASON = "link_with_target_page"
-LINK_WITH_OTHER_LANGUAGE_REASON = "link_with_other_language"
-ABBREVIATION_ONLY_REASON = "abbreviation_only"
-ETYMOLOGY_REFERENCE_REASON = "cross_reference"
-MALFORMED_ETYMOLOGY_REASON = "malformed_etymology"
-_DEFER_COLUMNS = ("defer_reason", "defer_columns")
-PL_DEFERRED_COLUMNS: dict[str, tuple[str, ...]] = {
-    "forms": ("record_row", "form", "tags", "sense_index", *_DEFER_COLUMNS),
-    "glosses": ("record_row", "gloss", "sense_index", *_DEFER_COLUMNS),
-    "related": (
-        "record_row",
-        "word",
-        "sense_index",
-        "tags",
-        *_DEFER_COLUMNS,
-    ),
-    "etymology_links": ("record_row", "display", "target", *_DEFER_COLUMNS),
-    "etymology": ("record_row", "text", *_DEFER_COLUMNS),
-}
-_FORM_QUALIFIER_RE = re.compile(
-    r"(?<!\w)(przest|char|daw|rzad)\.|(?<!\w)mzw(?!\w)"
-)
-_BAD_GLOSS_END = (";", ",", ":")
-# Empty brackets, a comma, a dash or ``lp ,`` where a meaning starts.
-_BAD_GLOSS_START_RE = re.compile(r"\( ?\)|,|[-\u2013\u2014] |lp ,")
-# Words and signs of a note, which a form may hold only if its
-# headword holds them.
-_FORM_NOTE_RES = tuple(
-    map(re.compile, (r"\A(?i:tylko po)\b", r"\b(?:lub|albo)\b", "!", "[<>]"))
-)
-
-CITATION_SUFFIX = "^([potrzebne źródło])"
-QUALIFIER_TAGS: dict[str, str] = {
-    "przest.": "dated",
-    "rzad.": "rare",
-    "daw.": "archaic",
-}
-_QUAL_PREFIX_RE = re.compile(r"^(?P<qual>przest|rzad|daw)\.\s+(?P<rest>.+)$")
-_SAFE_SLASH_RE = re.compile(
-    r"^(?:\S+)(?:\s+/\s+(?:(?:przest|rzad|daw)\.\s+)?\S+)+$"
-)
-_MIN_SPLIT_PARTS = 2
-
-
-@dataclass(slots=True)
-class PlFormCleanupStats:
-    """Counters for ``forms.form`` artifact cleanup in Kaikki PL."""
-
-    citation_stripped: int = 0
-    zero_width_stripped: int = 0
-    newline_split: int = 0
-    slash_split: int = 0
-    qualifier_tagged: int = 0
-    added_entries: int = 0
-
-    def merge(self, other: PlFormCleanupStats) -> None:
-        """Accumulate counters from ``other``."""
-        self.citation_stripped += other.citation_stripped
-        self.zero_width_stripped += other.zero_width_stripped
-        self.newline_split += other.newline_split
-        self.slash_split += other.slash_split
-        self.qualifier_tagged += other.qualifier_tagged
-        self.added_entries += other.added_entries
-
-    def to_summary(self) -> dict[str, Any]:
-        """Serialize counters for ``SUMMARY.yaml``."""
-        return {
-            "citation_stripped": self.citation_stripped,
-            "zero_width_stripped": self.zero_width_stripped,
-            "newline_split": self.newline_split,
-            "slash_split": self.slash_split,
-            "qualifier_tagged": self.qualifier_tagged,
-            "added_entries": self.added_entries,
-        }
-
 
 def _strip_qualifier(text: str) -> tuple[str, str]:
     """Extract an unambiguous qualifier tag from a variant string."""
-    match = _QUAL_PREFIX_RE.match(text)
+    match = QUAL_PREFIX_RE.match(text)
     if match is None:
         return text, ""
     qual = f"{match.group('qual')}."
@@ -170,12 +75,12 @@ def _split_form_value(
     if "\n" in form:
         raw_parts = [seg.strip().rstrip(",") for seg in form.split("\n")]
         parts = [seg for seg in raw_parts if seg]
-        if len(parts) >= _MIN_SPLIT_PARTS:
+        if len(parts) >= MIN_SPLIT_PARTS:
             stats.newline_split += 1
             return [_strip_qualifier(seg) for seg in parts]
-    if " / " in form and _SAFE_SLASH_RE.match(form.strip()):
+    if " / " in form and SAFE_SLASH_RE.match(form.strip()):
         parts = [seg.strip() for seg in form.split(" / ") if seg.strip()]
-        if len(parts) >= _MIN_SPLIT_PARTS:
+        if len(parts) >= MIN_SPLIT_PARTS:
             stats.slash_split += 1
             return [_strip_qualifier(seg) for seg in parts]
     return [(form, "")]
@@ -250,25 +155,6 @@ def clean_pl_forms_row(
     return updated, stats
 
 
-@dataclass(frozen=True, slots=True)
-class PlDeferred:
-    """One broken item moved from a Kaikki PL record to ``deferred``."""
-
-    table: str
-    values: tuple[object, ...]
-    reason: str
-    column: str
-
-    def to_cells(self, record_row: int) -> tuple[str, ...]:
-        """Format this item as a TSV row of its deferred table."""
-        return (
-            str(record_row),
-            *(json_text(value) for value in self.values),
-            self.reason,
-            self.column,
-        )
-
-
 def _is_malformed_form(form: str, headword: str) -> bool:
     """Tell whether a form is visibly broken for ``headword``."""
     return (
@@ -279,12 +165,12 @@ def _is_malformed_form(form: str, headword: str) -> bool:
         or ("," in form and "," not in headword)
         or form == "nie"
         or (
-            _FORM_QUALIFIER_RE.search(form) is not None
-            and _FORM_QUALIFIER_RE.search(headword) is None
+            FORM_QUALIFIER_RE.search(form) is not None
+            and FORM_QUALIFIER_RE.search(headword) is None
         )
         or any(
             note.search(form) and not note.search(headword)
-            for note in _FORM_NOTE_RES
+            for note in FORM_NOTE_RES
         )
     )
 
@@ -340,9 +226,9 @@ def split_malformed_gloss(
     cell = row.get("senses.glosses", "")
     gloss = json.loads(cell) if cell else None
     if not isinstance(gloss, str) or not (
-        gloss.endswith(_BAD_GLOSS_END)
+        gloss.endswith(BAD_GLOSS_END)
         or "^(" in gloss
-        or _BAD_GLOSS_START_RE.match(split_gloss_label(gloss)[1])
+        or BAD_GLOSS_START_RE.match(split_gloss_label(gloss)[1])
     ):
         return dict(row), []
     item = PlDeferred(
@@ -368,7 +254,7 @@ def _link_reason(
     if lang is None:
         return AMBIGUOUS_LANGUAGE_REASON
     if not lang:
-        if _GREEK_RE.search(page):
+        if GREEK_RE.search(page):
             return LANGUAGE_MISMATCH_REASON
         if page == headword:
             return SELF_REFERENCE_REASON
@@ -437,7 +323,7 @@ def split_malformed_etymology(
 
 def derived_text_summary() -> dict[str, str]:
     """Return the rule restoring the left out etymology texts."""
-    return dict(_DERIVED_TEXT)
+    return dict(DERIVED_TEXT)
 
 
 def derive_etymology_text(displays: list[str], rule: Mapping[str, str]) -> str:
@@ -452,16 +338,16 @@ def is_derived_text(cell: str, links: list[tuple[str, str, str]]) -> bool:
         and not any(lang for _, _, lang in links)
         and json.loads(cell)
         == derive_etymology_text(
-            [json.loads(display) for display, _, _ in links], _DERIVED_TEXT
+            [json.loads(display) for display, _, _ in links], DERIVED_TEXT
         )
     )
 
 
 def _anchor_language(anchor: str) -> str | None:
     """Return the language of an unusual anchor, if it names one."""
-    if anchor in _ANCHOR_LANGUAGES:
-        lang = _ANCHOR_LANGUAGES[anchor]
-    elif found := _ANCHOR_NAME_RE.search(anchor.replace("_", " ")):
+    if anchor in ANCHOR_LANGUAGES:
+        lang = ANCHOR_LANGUAGES[anchor]
+    elif found := ANCHOR_NAME_RE.search(anchor.replace("_", " ")):
         lang = found[1]
     else:
         return None
@@ -502,7 +388,7 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str, str]]:
     for item in items:
         if (
             not isinstance(item, list)
-            or len(item) != _MIN_SPLIT_PARTS
+            or len(item) != MIN_SPLIT_PARTS
             or not all(isinstance(x, str) for x in item)
         ):
             msg = f"Unexpected etymology_links item: {item!r}"
@@ -522,7 +408,7 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str, str]]:
     return rows
 
 
-def _iter_pl_etymology_texts(path: Path) -> Iterator[tuple[int, str]]:
+def iter_pl_etymology_texts(path: Path) -> Iterator[tuple[int, str]]:
     """Stream ``(record_row, text_json)`` from ``etymology.tsv``."""
     for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_COLUMNS)):
         rows = str_column(batch, "record_row")
@@ -531,7 +417,7 @@ def _iter_pl_etymology_texts(path: Path) -> Iterator[tuple[int, str]]:
             yield int(r_s), t_s
 
 
-def _iter_pl_etymology_links(
+def iter_pl_etymology_links(
     path: Path, dropped: Mapping[str, str] | None
 ) -> Iterator[tuple[int, list[list[str]]]]:
     """Stream ``(record_row, [[display, target], ...])`` entries."""
@@ -554,68 +440,3 @@ def _iter_pl_etymology_links(
             items.append([display, join_link_target(page, unescape(l_s))])
     if current_row is not None:
         yield current_row, items
-
-
-class PlEtymologyMerger:
-    """Stream Kaikki PL etymology TSVs back into row cells."""
-
-    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Open streaming iterators for Kaikki PL etymology tables."""
-        meta: Mapping[str, Any] | None = summary.get(PL_ETYMOLOGY_KEY)
-        self.active = meta is not None
-        self._text_stream: Iterator[tuple[int, str]] = iter(())
-        self._text_head: tuple[int, str] | None = None
-        self._link_stream: Iterator[tuple[int, list[list[str]]]] = iter(())
-        self._link_head: tuple[int, list[list[str]]] | None = None
-        self._derived_text: Mapping[str, str] | None = None
-        if meta is None:
-            return
-        self._derived_text = meta.get(PL_DERIVED_TEXT_KEY)
-        table_rel = str(summary["path"])
-        text_meta: Mapping[str, Any] | None = meta.get("texts_file")
-        if text_meta and text_meta.get("path"):
-            text_path = resolve_dictionary_path(
-                table_path, table_rel, str(text_meta["path"])
-            )
-            self._text_stream = _iter_pl_etymology_texts(text_path)
-            self._text_head = next(self._text_stream, None)
-        link_meta: Mapping[str, Any] | None = meta.get("links_file")
-        if link_meta and link_meta.get("path"):
-            link_path = resolve_dictionary_path(
-                table_path, table_rel, str(link_meta["path"])
-            )
-            self._link_stream = _iter_pl_etymology_links(
-                link_path, link_meta.get(DROPPED_COLUMNS_KEY)
-            )
-            self._link_head = next(self._link_stream, None)
-
-    def merge_texts_into(self, row_num: int, cells: dict[str, str]) -> None:
-        """Restore ``etymology_texts`` cell at 1-based ``row_num``."""
-        if not self.active:
-            return
-        if self._text_head is not None and self._text_head[0] == row_num:
-            _, text_val = self._text_head
-            cells["etymology_texts"] = text_val
-            self._text_head = next(self._text_stream, None)
-        elif (
-            self._derived_text
-            and self._link_head is not None
-            and self._link_head[0] == row_num
-        ):
-            displays = [display for display, _ in self._link_head[1]]
-            cells["etymology_texts"] = json_text(
-                derive_etymology_text(displays, self._derived_text)
-            )
-        else:
-            cells["etymology_texts"] = ""
-
-    def merge_links_into(self, row_num: int, cells: dict[str, str]) -> None:
-        """Restore ``etymology_links`` cell at 1-based ``row_num``."""
-        if not self.active:
-            return
-        if self._link_head is not None and self._link_head[0] == row_num:
-            _, links = self._link_head
-            cells["etymology_links"] = json_text(links)
-            self._link_head = next(self._link_stream, None)
-        else:
-            cells["etymology_links"] = ""

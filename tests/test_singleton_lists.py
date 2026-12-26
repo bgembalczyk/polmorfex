@@ -34,11 +34,11 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     paradigm_summary,
 )
 from polmorfex.pipeline.pl_cleanup import (
-    _QUAL_PREFIX_RE,
-    _SAFE_SLASH_RE,
     PL_DEFERRED_KEY,
     PL_ETYMOLOGY_KEY,
     PL_FORMS_CLEANUP_KEY,
+    QUAL_PREFIX_RE,
+    SAFE_SLASH_RE,
 )
 from polmorfex.pipeline.plwordnet_relations import PLWN_DC
 from polmorfex.pipeline.related_cleanup import (
@@ -6240,9 +6240,9 @@ def test_prefix_regex_groups_keep_results() -> None:
     assert lang is not None
     assert (lang.group(1), lang.group(2)) == ("fr", " bouche")
     assert _LANG_PREFIX_RE.match("fr") is None
-    qual = _QUAL_PREFIX_RE.match("przest. dawny")
+    qual = QUAL_PREFIX_RE.match("przest. dawny")
     assert qual is not None
     assert (qual.group(1), qual.group(2)) == ("przest", "dawny")
-    assert _QUAL_PREFIX_RE.match("now. modny") is None
-    assert _SAFE_SLASH_RE.match("kot / przest. bywać") is not None
-    assert _SAFE_SLASH_RE.match("kot / kot, kota") is None
+    assert QUAL_PREFIX_RE.match("now. modny") is None
+    assert SAFE_SLASH_RE.match("kot / przest. bywać") is not None
+    assert SAFE_SLASH_RE.match("kot / kot, kota") is None
