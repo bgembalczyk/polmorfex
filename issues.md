@@ -1216,6 +1216,27 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza `tests/source_modules/test_sgjp.py`
   i `tests/source_modules/test_polimorf.py`.
 
+### REF-418 — przenieść `json_values` i `COMMON_NAME` na poziom pakietu i usunąć `readers/`
+
+- [ ] Przenieść `json_values` z
+  `src/polmorfex/readers/base/functions.py` do nowego modułu
+  `src/polmorfex/functions.py` i zaktualizować import w
+  `src/polmorfex/pipeline/raw_sources/json_export.py`.
+- [ ] Przenieść `COMMON_NAME` z
+  `src/polmorfex/readers/base/constants.py` do
+  `src/polmorfex/constants.py`, dodać nazwę do `__all__`
+  i zaktualizować import w
+  `src/polmorfex/source_modules/_families/morfeusz/compaction.py`.
+- [ ] Usunąć pakiet `src/polmorfex/readers/` (na `master` zawiera już
+  wyłącznie te dwa symbole).
+- [ ] Zaktualizować `.importlinter` (usunąć warstwę `polmorfex.readers`
+  z kontraktu `warstwy-pakietow`) oraz odnośniki do `readers/`
+  w `docs/` i wiki (w tym `Podstawa` w `agents/wiki/otwarte-sprawy.md`).
+- Weryfikacja: brak odwołań do `polmorfex.readers` w `src` i `tests`,
+  `uv run ruff check src tests`, `uv run ruff format`,
+  `uv run mypy --strict src tests`, `uv run lint-imports`,
+  `uv run pytest -q`.
+
 ### Globalny audyt klas danych — rozszerzenie REF-30 i REF-31 (2026-12-20)
 
 Zakres audytu: wszystkie 190 plików Pythona w `src/` na commicie
