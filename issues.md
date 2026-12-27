@@ -1143,7 +1143,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-415 — podzielić `pipeline/item_deferral.py` na pakiet i uprościć wynik `split_broken_items`
 
-- [ ] Zamienić `src/polmorfex/pipeline/item_deferral.py` na pakiet
+- [x] Zamienić `src/polmorfex/pipeline/item_deferral.py` na pakiet
   `src/polmorfex/pipeline/item_deferral/` zgodny z układem REF-378:
   - `constants.py`: `DEFERRED_ITEMS_KEY`, `ITEMS_TABLE`,
     `ITEMS_COLUMNS` (z `__all__`),
@@ -1153,7 +1153,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   - `functions.py`: `split_broken_items`,
   - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
     dotychczasowych importów `from polmorfex.pipeline.item_deferral import …`).
-- [ ] Uprościć typ zwracany przez `split_broken_items`
+- [x] Uprościć typ zwracany przez `split_broken_items`
   (`tuple[dict[str, str], list[DeferredItem]]`) przez nazwany typ
   wynikowy lub klasę z polami na zaktualizowany wiersz i listę
   odłożonych elementów. Zaktualizować wywołania w

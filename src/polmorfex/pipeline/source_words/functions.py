@@ -148,13 +148,16 @@ def _written_cells(
             )
         if broken is None:
             return cells, NO_HIT
-        cells, items = split_broken_items(cells, broken)
-        if not items:
-            return cells, NO_HIT
+        split = split_broken_items(cells, broken)
+        if not split.deferred:
+            return split.row, NO_HIT
         # The reason of the first listed value of this record.
-        key = cells[broken.key_column]
+        key = split.row[broken.key_column]
         reason = next(item.reason for item in broken.items if item.key == key)
-        return cells, (reason, tuple(dict.fromkeys(i.column for i in items)))
+        return split.row, (
+            reason,
+            tuple(dict.fromkeys(i.column for i in split.deferred)),
+        )
 
     return written
 
