@@ -8,8 +8,11 @@ imports every installed source package, so a source whose package is
 absent (a disabled one kept on its own branch) is simply not there.
 """
 
-from polmorfex.core.source_registry.constants import SOURCE_MODULES_PACKAGE
-from polmorfex.core.source_registry.functions import STATE, ensure_loaded
+from polmorfex.core.source_registry.constants import (
+    SOURCE_MODULES_PACKAGE,
+    STATE,
+)
+from polmorfex.core.source_registry.functions import ensure_loaded
 from polmorfex.core.source_registry.source_registry import SourceRegistry
 from polmorfex.core.source_registry.source_set import SourceSet
 

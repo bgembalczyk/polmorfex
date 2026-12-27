@@ -1,13 +1,11 @@
-"""Lazy loading of the installed source packages.
-
-The state is one shared dict, changed only by ``ensure_loaded``.
-"""
+"""Lazy loading of the installed source packages."""
 
 from importlib import import_module
 
-from polmorfex.core.source_registry.constants import SOURCE_MODULES_PACKAGE
-
-STATE = {"loading": False, "loaded": False}
+from polmorfex.core.source_registry.constants import (
+    SOURCE_MODULES_PACKAGE,
+    STATE,
+)
 
 
 def ensure_loaded() -> None:
@@ -26,4 +24,4 @@ def ensure_loaded() -> None:
     STATE["loaded"] = True
 
 
-__all__ = ["STATE", "ensure_loaded"]
+__all__ = ["ensure_loaded"]

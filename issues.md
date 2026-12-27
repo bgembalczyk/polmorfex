@@ -902,7 +902,7 @@ commit po spójnym etapie, bez `git push`).
 
 ### REF-405 — przenieść `STATE` do `core/source_registry/constants.py`
 
-- [ ] Przenieść jeden współdzielony słownik `STATE` z
+- [x] Przenieść jeden współdzielony słownik `STATE` z
   `src/polmorfex/core/source_registry/functions.py` do
   `src/polmorfex/core/source_registry/constants.py` i dodać go do
   `__all__` modułu docelowego. Zaktualizować import w `functions.py`
