@@ -34,6 +34,8 @@ from polmorfex.pipeline.form_cleanup.result_types import (
     DeduplicatedListGroup,
     DeduplicatedRowLists,
     FilteredTemplateGroup,
+    FormLists,
+    SplitDeferredForms,
 )
 from polmorfex.pipeline.form_cleanup.section_state import SectionState
 from polmorfex.pipeline.form_cleanup.template_filter_rule import (
@@ -348,7 +350,7 @@ def form_deferral_rule_for(
 
 def flush_section(
     section: SectionState,
-    lists: tuple[list[object], list[object], list[object]],
+    lists: FormLists,
     kept_set: set[int],
     deferred: list[DeferredFormRow],
 ) -> None:
@@ -405,7 +407,7 @@ def starts_new_section(section: SectionState, item_tags: set[str]) -> bool:
 
 def load_form_lists(
     row: Mapping[str, str], columns: tuple[str, str, str]
-) -> tuple[list[object], list[object], list[object]] | None:
+) -> FormLists | None:
     """Decode synchronized ``forms.{form,source,tags}`` lists."""
     form_col, source_col, tags_col = columns
     tags_cell = row.get(tags_col, "")
@@ -424,12 +426,12 @@ def load_form_lists(
     if not (len(forms) == len(sources) == len(tags_list)):
         msg = "Unsynchronized lengths across forms.{form,source,tags}"
         raise ValueError(msg)
-    return forms, sources, tags_list
+    return FormLists(forms, sources, tags_list)
 
 
 def split_deferred_forms(
     row: Mapping[str, str], rule: FormDeferralRule
-) -> tuple[dict[str, str], tuple[DeferredFormRow, ...]]:
+) -> SplitDeferredForms:
     """Split malformed form items out of ``row`` keeping table headers.
 
     Active ``forms.{form,source,tags}`` remain synchronized and keep
@@ -439,12 +441,12 @@ def split_deferred_forms(
     """
     loaded = load_form_lists(row, rule.columns)
     if loaded is None:
-        return dict(row), ()
+        return SplitDeferredForms(dict(row), ())
     forms, sources, tags_list = loaded
     if not any(
         isinstance(tags, list) and rule.defer_tag in tags for tags in tags_list
     ):
-        return dict(row), ()
+        return SplitDeferredForms(dict(row), ())
 
     kept_set: set[int] = set()
     deferred: list[DeferredFormRow] = []
@@ -490,13 +492,13 @@ def split_deferred_forms(
 
     updated = dict(row)
     write_kept_forms(updated, rule.columns, loaded, kept_indices)
-    return updated, tuple(deferred)
+    return SplitDeferredForms(updated, tuple(deferred))
 
 
 def write_kept_forms(
     cells: dict[str, str],
     columns: tuple[str, str, str],
-    loaded: tuple[list[object], list[object], list[object]],
+    loaded: FormLists,
     kept_indices: Sequence[int],
 ) -> None:
     """Write the ``kept_indices`` items of ``loaded`` into ``cells``."""
@@ -513,7 +515,7 @@ def merge_deferred_forms(
     active_sources: Sequence[object],
     active_tags: Sequence[object],
     deferred_rows: Sequence[FormItem],
-) -> tuple[list[object], list[object], list[object]]:
+) -> FormLists:
     """Rebuild original ``forms.*`` lists from active and moved."""
     total = len(active_forms) + len(deferred_rows)
     by_index = {item.form_index: item for item in deferred_rows}
@@ -534,7 +536,7 @@ def merge_deferred_forms(
             forms.append(fm)
             sources.append(src)
             tags.append(tgs)
-    return forms, sources, tags
+    return FormLists(forms, sources, tags)
 
 
 def forms_source_rule_for(

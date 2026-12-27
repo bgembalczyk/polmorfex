@@ -610,7 +610,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   i `_covers_row_sense` na `flush_section`, `apply_header_item`,
   `starts_new_section` i `covers_row_sense`. Zaktualizować wywołania
   i zachować sygnatury oraz wyniki czyszczenia form.
-- [ ] Uprościć typy wyników ośmiu funkcji z
+- [x] Uprościć typy wyników ośmiu funkcji z
   `src/polmorfex/pipeline/form_cleanup/functions.py`
   (`filter_template_group`, `companion_tables_for`,
   `deduplicated_lists_for`, `deduplicate_list_group`,

@@ -6,6 +6,9 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.form_cleanup.companion_table_spec import (
         CompanionTableSpec,
     )
+    from polmorfex.pipeline.form_cleanup.deferred_form_row import (
+        DeferredFormRow,
+    )
 
 
 class FilteredTemplateGroup(NamedTuple):
@@ -34,3 +37,18 @@ class DeduplicatedRowLists(NamedTuple):
 
     row: dict[str, str]
     removed_by_group: dict[str, int]
+
+
+class FormLists(NamedTuple):
+    """Synchronized ``forms.{form,source,tags}`` lists."""
+
+    forms: list[object]
+    sources: list[object]
+    tags: list[object]
+
+
+class SplitDeferredForms(NamedTuple):
+    """Row with deferred forms moved out and the deferred rows."""
+
+    row: dict[str, str]
+    deferred: tuple[DeferredFormRow, ...]
