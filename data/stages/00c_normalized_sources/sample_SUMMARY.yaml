@@ -20,22 +20,24 @@ tables:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 5380
+    bytes: 8488
     columns:
     - orth
     - lex.base
     - lex.ctag
+    - DIVIDER
     - ns
     - dataset
   kaikki_enwiktionary/sample_declinable_forms.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
     rows: 100
-    bytes: 5976
+    bytes: 9084
     columns:
     - word
     - senses.form_of.word
     - senses.tags
+    - DIVIDER
     - senses.id.hash
     - sources
   kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv:
@@ -69,12 +71,13 @@ tables:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 6569
+    bytes: 9677
     columns:
     - word
-    - pos
     - senses.form_of.word
+    - pos
     - senses.tags
+    - DIVIDER
     - senses.id.hash
     - sources
   kaikki_enwiktionary/sample_inflected_forms_alternatives.tsv:
@@ -108,13 +111,14 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 536
-    bytes: 31356
+    bytes: 47980
     columns:
-    - head_templates.args.1
+    - word
     - pos
+    - head_templates.args.1
+    - DIVIDER
     - senses.tags
     - senses.id.hash
-    - word
     - sources
   kaikki_enwiktionary/sample_records_head_name_exceptions.tsv:
     path: kaikki_enwiktionary/sample_records_head_name_exceptions.tsv
@@ -166,24 +170,26 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 5534
+    bytes: 8642
     columns:
     - forms.form
-    - forms.tags
-    - pos_title
-    - senses.id.hash
-    - tags
     - word
+    - pos_title
+    - tags
+    - forms.tags
+    - DIVIDER
+    - senses.id.hash
     - sources
   kaikki_plwiktionary/sample_related.tsv:
     path: kaikki_plwiktionary/sample_related.tsv
     storage: git
     rows: 100
-    bytes: 3997
+    bytes: 7105
     columns:
-    - record_row
     - word
     - tags_id
+    - DIVIDER
+    - record_row
     - sources
   kaikki_plwiktionary/sample_related_phrases.tsv:
     path: kaikki_plwiktionary/sample_related_phrases.tsv
@@ -216,12 +222,13 @@ tables:
     path: morphynet/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 4630
+    bytes: 7738
     columns:
     - source_word
     - target_word
     - source_pos
     - target_pos
+    - DIVIDER
     - morpheme
     - affix_type
     - dataset
@@ -229,10 +236,11 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 1705
+    bytes: 4813
     columns:
-    - tags
     - tokens
+    - tags
+    - DIVIDER
     - sources
   nkjp1m/sample_tags_schemas.tsv:
     path: nkjp1m/sample_tags_schemas.tsv
@@ -247,19 +255,21 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 2573
+    bytes: 5681
     columns:
     - written_form
     - part_of_speech
+    - DIVIDER
     - sources
   plwordnet/sample_synset_pos_exceptions.tsv:
     path: plwordnet/sample_synset_pos_exceptions.tsv
     storage: git
     rows: 100
-    bytes: 1841
+    bytes: 4949
     columns:
-    - synset_row
     - part_of_speech
+    - DIVIDER
+    - synset_row
     - sources
   polimorf/sample_derived_rows_exceptions.tsv:
     path: polimorf/sample_derived_rows_exceptions.tsv
@@ -282,11 +292,12 @@ tables:
     path: polimorf/sample_records.tsv
     storage: git
     rows: 281
-    bytes: 9206
+    bytes: 17925
     columns:
     - form
     - lexeme_row
     - tag
+    - DIVIDER
     - sources
   polimorf/sample_tags_schemas.tsv:
     path: polimorf/sample_tags_schemas.tsv
@@ -318,11 +329,12 @@ tables:
     path: sgjp/sample_records.tsv
     storage: git
     rows: 251
-    bytes: 7233
+    bytes: 15022
     columns:
     - form
     - lexeme_row
     - tag
+    - DIVIDER
     - sources
   sgjp/sample_tags_schemas.tsv:
     path: sgjp/sample_tags_schemas.tsv
@@ -337,17 +349,18 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 125
-    bytes: 9560
+    bytes: 13443
     columns:
     - form
     - lemma
     - upos
-    - segmentation
     - gender
     - aspect
     - case
     - degree
     - number
+    - DIVIDER
+    - segmentation
     - sources
   wiktionary_prefixes/sample_records.tsv:
     path: wiktionary_prefixes/sample_records.tsv
@@ -362,9 +375,10 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 213
-    bytes: 9789
+    bytes: 16400
     columns:
     - suffix
+    - DIVIDER
     - kind
     - examples
     - sources
@@ -372,8 +386,9 @@ tables:
     path: wiktionary_suffixes/sample_suffix_forms.tsv
     storage: git
     rows: 100
-    bytes: 4869
+    bytes: 7977
     columns:
     - suffix
     - meaning_en
+    - DIVIDER
     - sources

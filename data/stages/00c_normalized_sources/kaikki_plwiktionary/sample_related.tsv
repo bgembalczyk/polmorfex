@@ -1,101 +1,101 @@
-record_row	word	tags_id	sources
-268	"Albania"	12	kaikki_plwiktionary
-268	"Albańczyk"	15	kaikki_plwiktionary
-268	"Albanka"	5	kaikki_plwiktionary
-268	"albańskość"	5	kaikki_plwiktionary
-268	"po albańsku"	11	kaikki_plwiktionary
-391	"-fil"	35	kaikki_plwiktionary
-900	"Numea"	12	kaikki_plwiktionary
-900	"numeański"	3	kaikki_plwiktionary
-1077	"Egipt"	1	kaikki_plwiktionary
-1077	"egipski"	3	kaikki_plwiktionary
-1251	"Nowa Zelandia"	12	kaikki_plwiktionary
-1251	"nowozelandzki"	3	kaikki_plwiktionary
-1649	"zygmuntówka"	12	kaikki_plwiktionary
-1649	"Zygmuś"	2	kaikki_plwiktionary
-1649	"zygmuntowski"	3	kaikki_plwiktionary
-2282	"Dębica"	12	kaikki_plwiktionary
-2282	"dębicki"	3	kaikki_plwiktionary
-4273	"E-mail"	4	kaikki_plwiktionary
-4273	"mailowanie"	8	kaikki_plwiktionary
-4273	"mailingowanie"	8	kaikki_plwiktionary
-4273	"mail"	20	kaikki_plwiktionary
-4273	"mailować"	16	kaikki_plwiktionary
-4273	"mailowy"	3	kaikki_plwiktionary
-4326	"Adamowice"	22	kaikki_plwiktionary
-4326	"Adamowiczanin"	15	kaikki_plwiktionary
-4326	"Adamowiczanka"	5	kaikki_plwiktionary
-5018	"babcia"	26	kaikki_plwiktionary
-5018	"prababcia"	17	kaikki_plwiktionary
-5200	"duch"	4	kaikki_plwiktionary
-5200	"duszek"	15	kaikki_plwiktionary
-5200	"dusza"	5	kaikki_plwiktionary
-5200	"duchowny"	15	kaikki_plwiktionary
-5200	"duchowieństwo"	8	kaikki_plwiktionary
-5200	"uduchowienie"	8	kaikki_plwiktionary
-5200	"duchowy"	3	kaikki_plwiktionary
-5200	"duchowo"	11	kaikki_plwiktionary
-5503	"marzenie"	7	kaikki_plwiktionary
-5503	"marzycielstwo"	8	kaikki_plwiktionary
-5503	"marzycielskość"	5	kaikki_plwiktionary
-5503	"marzydło"	8	kaikki_plwiktionary
-5503	"marzyć"	16	kaikki_plwiktionary
-5503	"marzycielski"	3	kaikki_plwiktionary
-5503	"marzycielsko"	11	kaikki_plwiktionary
-5555	"wyrzec"	16	kaikki_plwiktionary
-5555	"wyrzec się"	10	kaikki_plwiktionary
-5555	"wyrzekać się"	13	kaikki_plwiktionary
-5555	"wyrzekanie"	7	kaikki_plwiktionary
-5876	"anonimizacja"	12	kaikki_plwiktionary
-5876	"anonim"	15	kaikki_plwiktionary
-5876	"anonimizować"	9	kaikki_plwiktionary
-5876	"anonimowy"	3	kaikki_plwiktionary
-5884	"niekartkowanie"	7	kaikki_plwiktionary
-5884	"kartka"	5	kaikki_plwiktionary
-5884	"karty"	21	kaikki_plwiktionary
-5884	"kartkować"	9	kaikki_plwiktionary
-5884	"kartonowy"	3	kaikki_plwiktionary
-5950	"pies"	27	kaikki_plwiktionary
-5950	"piesek"	36	kaikki_plwiktionary
-5950	"psowate"	21	kaikki_plwiktionary
-5950	"psiarnia"	5	kaikki_plwiktionary
-5950	"psiarz"	15	kaikki_plwiktionary
-5950	"psica"	5	kaikki_plwiktionary
-5950	"psiątko"	8	kaikki_plwiktionary
-5950	"psina"	5	kaikki_plwiktionary
-5950	"psiaczek"	36	kaikki_plwiktionary
-5950	"psinka"	5	kaikki_plwiktionary
-5950	"pieseczek"	36	kaikki_plwiktionary
-5950	"psiak"	36	kaikki_plwiktionary
-5950	"psisko"	8	kaikki_plwiktionary
-5950	"piechol"	36	kaikki_plwiktionary
-5950	"napsioczenie"	8	kaikki_plwiktionary
-5950	"popsioczenie"	8	kaikki_plwiktionary
-5950	"Piesiewicz"	5	kaikki_plwiktionary
-5950	"psioczyć"	9	kaikki_plwiktionary
-5950	"napsioczyć"	10	kaikki_plwiktionary
-5950	"popsioczyć"	10	kaikki_plwiktionary
-5950	"psi"	3	kaikki_plwiktionary
-5950	"psio"	11	kaikki_plwiktionary
-6477	"fatum"	7	kaikki_plwiktionary
-6477	"fatalny"	3	kaikki_plwiktionary
-6477	"fatalnie"	11	kaikki_plwiktionary
-6723	"półprzeźroczysty"	3	kaikki_plwiktionary
-6723	"półprzezroczystość"	12	kaikki_plwiktionary
-7481	"hipster"	4	kaikki_plwiktionary
-7481	"hipsterka"	5	kaikki_plwiktionary
-8678	"Holsztyn"	4	kaikki_plwiktionary
-8678	"Holsztynianka"	5	kaikki_plwiktionary
-9441	"Gobi"	26	kaikki_plwiktionary
-10959	"europoseł"	4	kaikki_plwiktionary
-10959	"europosłanka"	5	kaikki_plwiktionary
-11198	"Pruszcz"	1	kaikki_plwiktionary
-11465	"Salerno"	7	kaikki_plwiktionary
-11465	"salerneński"	3	kaikki_plwiktionary
-11697	"Szymanów"	1	kaikki_plwiktionary
-11697	"szymanowianin"	15	kaikki_plwiktionary
-11697	"szymanowianka"	5	kaikki_plwiktionary
-11977	"Władysław"	1	kaikki_plwiktionary
-11977	"władysławski"	3	kaikki_plwiktionary
-13656	"racjonalizacja"	12	kaikki_plwiktionary
-13656	"racjonalizatorski"	3	kaikki_plwiktionary
+word	tags_id	DIVIDER	record_row	sources
+"Albania"	12	<-- TO BE NORMALIZED | RAW -->	268	kaikki_plwiktionary
+"Albańczyk"	15	<-- TO BE NORMALIZED | RAW -->	268	kaikki_plwiktionary
+"Albanka"	5	<-- TO BE NORMALIZED | RAW -->	268	kaikki_plwiktionary
+"albańskość"	5	<-- TO BE NORMALIZED | RAW -->	268	kaikki_plwiktionary
+"po albańsku"	11	<-- TO BE NORMALIZED | RAW -->	268	kaikki_plwiktionary
+"-fil"	35	<-- TO BE NORMALIZED | RAW -->	391	kaikki_plwiktionary
+"Numea"	12	<-- TO BE NORMALIZED | RAW -->	900	kaikki_plwiktionary
+"numeański"	3	<-- TO BE NORMALIZED | RAW -->	900	kaikki_plwiktionary
+"Egipt"	1	<-- TO BE NORMALIZED | RAW -->	1077	kaikki_plwiktionary
+"egipski"	3	<-- TO BE NORMALIZED | RAW -->	1077	kaikki_plwiktionary
+"Nowa Zelandia"	12	<-- TO BE NORMALIZED | RAW -->	1251	kaikki_plwiktionary
+"nowozelandzki"	3	<-- TO BE NORMALIZED | RAW -->	1251	kaikki_plwiktionary
+"zygmuntówka"	12	<-- TO BE NORMALIZED | RAW -->	1649	kaikki_plwiktionary
+"Zygmuś"	2	<-- TO BE NORMALIZED | RAW -->	1649	kaikki_plwiktionary
+"zygmuntowski"	3	<-- TO BE NORMALIZED | RAW -->	1649	kaikki_plwiktionary
+"Dębica"	12	<-- TO BE NORMALIZED | RAW -->	2282	kaikki_plwiktionary
+"dębicki"	3	<-- TO BE NORMALIZED | RAW -->	2282	kaikki_plwiktionary
+"E-mail"	4	<-- TO BE NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+"mailowanie"	8	<-- TO BE NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+"mailingowanie"	8	<-- TO BE NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+"mail"	20	<-- TO BE NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+"mailować"	16	<-- TO BE NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+"mailowy"	3	<-- TO BE NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+"Adamowice"	22	<-- TO BE NORMALIZED | RAW -->	4326	kaikki_plwiktionary
+"Adamowiczanin"	15	<-- TO BE NORMALIZED | RAW -->	4326	kaikki_plwiktionary
+"Adamowiczanka"	5	<-- TO BE NORMALIZED | RAW -->	4326	kaikki_plwiktionary
+"babcia"	26	<-- TO BE NORMALIZED | RAW -->	5018	kaikki_plwiktionary
+"prababcia"	17	<-- TO BE NORMALIZED | RAW -->	5018	kaikki_plwiktionary
+"duch"	4	<-- TO BE NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+"duszek"	15	<-- TO BE NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+"dusza"	5	<-- TO BE NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+"duchowny"	15	<-- TO BE NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+"duchowieństwo"	8	<-- TO BE NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+"uduchowienie"	8	<-- TO BE NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+"duchowy"	3	<-- TO BE NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+"duchowo"	11	<-- TO BE NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+"marzenie"	7	<-- TO BE NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+"marzycielstwo"	8	<-- TO BE NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+"marzycielskość"	5	<-- TO BE NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+"marzydło"	8	<-- TO BE NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+"marzyć"	16	<-- TO BE NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+"marzycielski"	3	<-- TO BE NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+"marzycielsko"	11	<-- TO BE NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+"wyrzec"	16	<-- TO BE NORMALIZED | RAW -->	5555	kaikki_plwiktionary
+"wyrzec się"	10	<-- TO BE NORMALIZED | RAW -->	5555	kaikki_plwiktionary
+"wyrzekać się"	13	<-- TO BE NORMALIZED | RAW -->	5555	kaikki_plwiktionary
+"wyrzekanie"	7	<-- TO BE NORMALIZED | RAW -->	5555	kaikki_plwiktionary
+"anonimizacja"	12	<-- TO BE NORMALIZED | RAW -->	5876	kaikki_plwiktionary
+"anonim"	15	<-- TO BE NORMALIZED | RAW -->	5876	kaikki_plwiktionary
+"anonimizować"	9	<-- TO BE NORMALIZED | RAW -->	5876	kaikki_plwiktionary
+"anonimowy"	3	<-- TO BE NORMALIZED | RAW -->	5876	kaikki_plwiktionary
+"niekartkowanie"	7	<-- TO BE NORMALIZED | RAW -->	5884	kaikki_plwiktionary
+"kartka"	5	<-- TO BE NORMALIZED | RAW -->	5884	kaikki_plwiktionary
+"karty"	21	<-- TO BE NORMALIZED | RAW -->	5884	kaikki_plwiktionary
+"kartkować"	9	<-- TO BE NORMALIZED | RAW -->	5884	kaikki_plwiktionary
+"kartonowy"	3	<-- TO BE NORMALIZED | RAW -->	5884	kaikki_plwiktionary
+"pies"	27	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"piesek"	36	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psowate"	21	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psiarnia"	5	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psiarz"	15	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psica"	5	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psiątko"	8	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psina"	5	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psiaczek"	36	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psinka"	5	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"pieseczek"	36	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psiak"	36	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psisko"	8	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"piechol"	36	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"napsioczenie"	8	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"popsioczenie"	8	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"Piesiewicz"	5	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psioczyć"	9	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"napsioczyć"	10	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"popsioczyć"	10	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psi"	3	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"psio"	11	<-- TO BE NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+"fatum"	7	<-- TO BE NORMALIZED | RAW -->	6477	kaikki_plwiktionary
+"fatalny"	3	<-- TO BE NORMALIZED | RAW -->	6477	kaikki_plwiktionary
+"fatalnie"	11	<-- TO BE NORMALIZED | RAW -->	6477	kaikki_plwiktionary
+"półprzeźroczysty"	3	<-- TO BE NORMALIZED | RAW -->	6723	kaikki_plwiktionary
+"półprzezroczystość"	12	<-- TO BE NORMALIZED | RAW -->	6723	kaikki_plwiktionary
+"hipster"	4	<-- TO BE NORMALIZED | RAW -->	7481	kaikki_plwiktionary
+"hipsterka"	5	<-- TO BE NORMALIZED | RAW -->	7481	kaikki_plwiktionary
+"Holsztyn"	4	<-- TO BE NORMALIZED | RAW -->	8678	kaikki_plwiktionary
+"Holsztynianka"	5	<-- TO BE NORMALIZED | RAW -->	8678	kaikki_plwiktionary
+"Gobi"	26	<-- TO BE NORMALIZED | RAW -->	9441	kaikki_plwiktionary
+"europoseł"	4	<-- TO BE NORMALIZED | RAW -->	10959	kaikki_plwiktionary
+"europosłanka"	5	<-- TO BE NORMALIZED | RAW -->	10959	kaikki_plwiktionary
+"Pruszcz"	1	<-- TO BE NORMALIZED | RAW -->	11198	kaikki_plwiktionary
+"Salerno"	7	<-- TO BE NORMALIZED | RAW -->	11465	kaikki_plwiktionary
+"salerneński"	3	<-- TO BE NORMALIZED | RAW -->	11465	kaikki_plwiktionary
+"Szymanów"	1	<-- TO BE NORMALIZED | RAW -->	11697	kaikki_plwiktionary
+"szymanowianin"	15	<-- TO BE NORMALIZED | RAW -->	11697	kaikki_plwiktionary
+"szymanowianka"	5	<-- TO BE NORMALIZED | RAW -->	11697	kaikki_plwiktionary
+"Władysław"	1	<-- TO BE NORMALIZED | RAW -->	11977	kaikki_plwiktionary
+"władysławski"	3	<-- TO BE NORMALIZED | RAW -->	11977	kaikki_plwiktionary
+"racjonalizacja"	12	<-- TO BE NORMALIZED | RAW -->	13656	kaikki_plwiktionary
+"racjonalizatorski"	3	<-- TO BE NORMALIZED | RAW -->	13656	kaikki_plwiktionary

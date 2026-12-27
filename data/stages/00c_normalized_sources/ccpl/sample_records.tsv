@@ -1,101 +1,101 @@
-orth	lex.base	lex.ctag	ns	dataset
-"powolny"	"powolny"	"adj:sg:nom:m3:pos"	false	ccpl
-"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	false	ccpl
-"znajdującego"	"znajdować"	"pact:sg:gen:m3:imperf:aff"	false	ccpl
-"Rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"wyglądali"	"wyglądać"	"praet:pl:m1:imperf"	true	ccpl
-"wartą"	"warta"	"subst:sg:inst:f"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"zgadzało"	"zgadzać"	"praet:sg:n:imperf"	false	ccpl
-"okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	true	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:acc:m3:pos"	false	ccpl
-"bylo"	"bylo"	"praet"	false	ccpl
-"calowy"	"calowy"	"adj:sg:acc:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
-"dotychczasowa"	"dotychczasowy"	"adj:sg:nom:f:pos"	true	ccpl
-"wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
-"Dziadek"	"dziadek"	"subst:sg:nom:m1"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"wypisany"	"wypisać"	"ppas:sg:acc:m3:perf:aff"	false	ccpl
-"wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
-"wciska"	"wciskać"	"fin:sg:ter:imperf"	true	ccpl
-"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	false	ccpl
-"Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
-"unikam"	"unikać"	"fin:sg:pri:imperf"	false	ccpl
-"dziadek"	"dziadek"	"subst:sg:nom:m1"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"OBCYMI"	"obcy"	"adj:pl:inst:m3:pos"	true	ccpl
-"wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	true	ccpl
-"Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
-"wartą"	"wart"	"adj:sg:inst:f:pos"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m2"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	false	ccpl
-"zgadzało"	"zgadzać"	"praet:sg:n:imperf"	false	ccpl
-"wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
-"calowy"	"calowy"	"adj:sg:acc:m3:pos"	false	ccpl
-"spisała"	"spisać"	"praet:sg:f:perf"	false	ccpl
-"Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
-"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	false	ccpl
-"starterem"	"starter"	"subst:sg:inst:m3"	false	ccpl
-"okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	true	ccpl
-"Rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	false	ccpl
-"wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	false	ccpl
-"powolny"	"powolny"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"OBCYMI"	"obcy"	"adj:pl:inst:m3:pos"	true	ccpl
-"Dziadek"	"dziadek"	"subst:sg:nom:m1"	false	ccpl
-"dotychczasowa"	"dotychczasowy"	"adj:sg:nom:f:pos"	true	ccpl
-"wypisany"	"wypisać"	"ppas:sg:acc:m3:perf:aff"	false	ccpl
-"znajdującego"	"znajdować"	"pact:sg:gen:m3:imperf:aff"	false	ccpl
-"wciska"	"wciskać"	"fin:sg:ter:imperf"	true	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:acc:m3:pos"	false	ccpl
-"Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
-"Rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"zgadzało"	"zgadzać"	"praet:sg:n:imperf"	false	ccpl
-"Rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	true	ccpl
-"wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	true	ccpl
-"wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"wartą"	"warta"	"subst:sg:inst:f"	false	ccpl
-"Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
-"ochów"	"ochy"	"subst:pl:gen:n"	false	ccpl
-"wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
-"calowy"	"calowy"	"adj:sg:nom:m3:pos"	false	ccpl
-"spisała"	"spisać"	"praet:sg:f:perf"	false	ccpl
-"wyglądali"	"wyglądać"	"praet:pl:m1:imperf"	true	ccpl
-"zgadzało"	"zgadzać"	"praet:sg:n:imperf"	false	ccpl
-"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	false	ccpl
-"dziadek"	"dziadek"	"subst:sg:nom:m1"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m2"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	false	ccpl
-"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	false	ccpl
-"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	false	ccpl
-"starterem"	"starter"	"subst:sg:inst:m3"	false	ccpl
-"podlegają"	"podlegać"	"fin:pl:ter:imperf"	false	ccpl
-"znajdującego"	"znajdować"	"pact:sg:gen:m3:imperf:aff"	false	ccpl
-"okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	true	ccpl
-"Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
-"wartą"	"wart"	"adj:sg:inst:f:pos"	false	ccpl
-"Rysuj"	"rysować"	"impt:sg:sec:imperf"	false	ccpl
-"wciska"	"wciskać"	"fin:sg:ter:imperf"	false	ccpl
-"calowy"	"calowy"	"adj:sg:acc:m3:pos"	false	ccpl
+orth	lex.base	lex.ctag	DIVIDER	ns	dataset
+"powolny"	"powolny"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"znajdującego"	"znajdować"	"pact:sg:gen:m3:imperf:aff"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wyglądali"	"wyglądać"	"praet:pl:m1:imperf"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"wartą"	"warta"	"subst:sg:inst:f"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"zgadzało"	"zgadzać"	"praet:sg:n:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:acc:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"bylo"	"bylo"	"praet"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:acc:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rysuj"	"rysować"	"impt:sg:sec:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"dotychczasowa"	"dotychczasowy"	"adj:sg:nom:f:pos"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"wciska"	"wciskać"	"fin:sg:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Dziadek"	"dziadek"	"subst:sg:nom:m1"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wypisany"	"wypisać"	"ppas:sg:acc:m3:perf:aff"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wciska"	"wciskać"	"fin:sg:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wciska"	"wciskać"	"fin:sg:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rysuj"	"rysować"	"impt:sg:sec:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"unikam"	"unikać"	"fin:sg:pri:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"dziadek"	"dziadek"	"subst:sg:nom:m1"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"OBCYMI"	"obcy"	"adj:pl:inst:m3:pos"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"Rysuj"	"rysować"	"impt:sg:sec:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wartą"	"wart"	"adj:sg:inst:f:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m2"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"zgadzało"	"zgadzać"	"praet:sg:n:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wciska"	"wciskać"	"fin:sg:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:acc:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"spisała"	"spisać"	"praet:sg:f:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rysuj"	"rysować"	"impt:sg:sec:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"starterem"	"starter"	"subst:sg:inst:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"Rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"powolny"	"powolny"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"OBCYMI"	"obcy"	"adj:pl:inst:m3:pos"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"Dziadek"	"dziadek"	"subst:sg:nom:m1"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"dotychczasowa"	"dotychczasowy"	"adj:sg:nom:f:pos"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"wypisany"	"wypisać"	"ppas:sg:acc:m3:perf:aff"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"znajdującego"	"znajdować"	"pact:sg:gen:m3:imperf:aff"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wciska"	"wciskać"	"fin:sg:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:acc:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rysuj"	"rysować"	"impt:sg:sec:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"zgadzało"	"zgadzać"	"praet:sg:n:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"wycisnę"	"wycisnąć"	"fin:sg:pri:perf"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"wciska"	"wciskać"	"fin:sg:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wartą"	"warta"	"subst:sg:inst:f"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rysuj"	"rysować"	"impt:sg:sec:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"ochów"	"ochy"	"subst:pl:gen:n"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wciska"	"wciskać"	"fin:sg:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:nom:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"spisała"	"spisać"	"praet:sg:f:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wyglądali"	"wyglądać"	"praet:pl:m1:imperf"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"zgadzało"	"zgadzać"	"praet:sg:n:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"dziadek"	"dziadek"	"subst:sg:nom:m1"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m2"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:nom:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"zniszczy"	"zniszczyć"	"fin:sg:ter:perf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"rozświetlacz"	"rozświetlacz"	"subst:sg:acc:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"starterem"	"starter"	"subst:sg:inst:m3"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"podlegają"	"podlegać"	"fin:pl:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"znajdującego"	"znajdować"	"pact:sg:gen:m3:imperf:aff"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"okradane"	"okradać"	"ppas:sg:nom:n:imperf:aff"	<-- TO BE NORMALIZED | RAW -->	true	ccpl
+"Rysuj"	"rysować"	"impt:sg:sec:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wartą"	"wart"	"adj:sg:inst:f:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"Rysuj"	"rysować"	"impt:sg:sec:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"wciska"	"wciskać"	"fin:sg:ter:imperf"	<-- TO BE NORMALIZED | RAW -->	false	ccpl
+"calowy"	"calowy"	"adj:sg:acc:m3:pos"	<-- TO BE NORMALIZED | RAW -->	false	ccpl

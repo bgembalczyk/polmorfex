@@ -1,101 +1,101 @@
-synset_row	part_of_speech	sources
-2348	n	plwordnet
-2505	a	plwordnet
-5261	a	plwordnet
-6397	n	plwordnet
-6770	a	plwordnet
-7490	n	plwordnet
-9241	a	plwordnet
-10885	a	plwordnet
-11033	a	plwordnet
-11691	a	plwordnet
-12526	a	plwordnet
-13039	r	plwordnet
-14590	a	plwordnet
-14862	a	plwordnet
-15433	n	plwordnet
-17828	a	plwordnet
-18188	r	plwordnet
-19946	n	plwordnet
-21199	v	plwordnet
-21763	a	plwordnet
-21972	a	plwordnet
-22640	a	plwordnet
-22948	a	plwordnet
-24219	n	plwordnet
-27512	a	plwordnet
-27556	a	plwordnet
-27919	a	plwordnet
-28383	a	plwordnet
-29848	a	plwordnet
-31534	a	plwordnet
-34017	a	plwordnet
-35224	a	plwordnet
-36493	a	plwordnet
-36622	r	plwordnet
-37701	a	plwordnet
-39660	a	plwordnet
-39892	a	plwordnet
-44068	a	plwordnet
-44800	n	plwordnet
-45537	a	plwordnet
-45846	a	plwordnet
-48823	a	plwordnet
-49599	n	plwordnet
-50464	a	plwordnet
-51970	a	plwordnet
-54383	v	plwordnet
-55020	a	plwordnet
-56721	a	plwordnet
-57096	a	plwordnet
-59458	a	plwordnet
-61395	a	plwordnet
-61660	a	plwordnet
-62325	a	plwordnet
-62746	a	plwordnet
-70556	n	plwordnet
-71632	a	plwordnet
-72192	a	plwordnet
-72452	a	plwordnet
-72729	a	plwordnet
-73837	a	plwordnet
-73930	a	plwordnet
-74914	a	plwordnet
-75449	a	plwordnet
-75520	a	plwordnet
-76519	a	plwordnet
-78046	a	plwordnet
-79171	a	plwordnet
-79972	a	plwordnet
-80228	a	plwordnet
-80863	a	plwordnet
-81763	n	plwordnet
-82422	a	plwordnet
-82782	a	plwordnet
-83039	a	plwordnet
-84390	a	plwordnet
-84409	n	plwordnet
-85426	a	plwordnet
-85850	a	plwordnet
-86071	a	plwordnet
-86181	n	plwordnet
-86358	a	plwordnet
-88776	n	plwordnet
-97960	a	plwordnet
-97967	a	plwordnet
-98360	a	plwordnet
-98929	a	plwordnet
-104961	a	plwordnet
-106115	a	plwordnet
-106354	a	plwordnet
-108666	r	plwordnet
-110866	a	plwordnet
-112433	r	plwordnet
-112632	a	plwordnet
-112969	a	plwordnet
-113271	a	plwordnet
-115622	a	plwordnet
-115708	a	plwordnet
-117014	a	plwordnet
-117838	a	plwordnet
-120431	a	plwordnet
+part_of_speech	DIVIDER	synset_row	sources
+n	<-- TO BE NORMALIZED | RAW -->	2348	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	2505	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	5261	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	6397	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	6770	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	7490	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	9241	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	10885	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	11033	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	11691	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	12526	plwordnet
+r	<-- TO BE NORMALIZED | RAW -->	13039	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	14590	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	14862	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	15433	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	17828	plwordnet
+r	<-- TO BE NORMALIZED | RAW -->	18188	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	19946	plwordnet
+v	<-- TO BE NORMALIZED | RAW -->	21199	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	21763	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	21972	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	22640	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	22948	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	24219	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	27512	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	27556	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	27919	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	28383	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	29848	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	31534	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	34017	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	35224	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	36493	plwordnet
+r	<-- TO BE NORMALIZED | RAW -->	36622	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	37701	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	39660	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	39892	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	44068	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	44800	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	45537	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	45846	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	48823	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	49599	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	50464	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	51970	plwordnet
+v	<-- TO BE NORMALIZED | RAW -->	54383	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	55020	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	56721	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	57096	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	59458	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	61395	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	61660	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	62325	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	62746	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	70556	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	71632	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	72192	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	72452	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	72729	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	73837	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	73930	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	74914	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	75449	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	75520	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	76519	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	78046	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	79171	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	79972	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	80228	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	80863	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	81763	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	82422	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	82782	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	83039	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	84390	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	84409	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	85426	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	85850	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	86071	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	86181	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	86358	plwordnet
+n	<-- TO BE NORMALIZED | RAW -->	88776	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	97960	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	97967	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	98360	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	98929	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	104961	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	106115	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	106354	plwordnet
+r	<-- TO BE NORMALIZED | RAW -->	108666	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	110866	plwordnet
+r	<-- TO BE NORMALIZED | RAW -->	112433	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	112632	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	112969	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	113271	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	115622	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	115708	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	117014	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	117838	plwordnet
+a	<-- TO BE NORMALIZED | RAW -->	120431	plwordnet

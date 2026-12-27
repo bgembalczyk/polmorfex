@@ -1,101 +1,101 @@
-tags	tokens	sources
-30	Maréchal	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-23	na	nkjp1m
-9	na	nkjp1m
-23	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-23	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-23	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-23	na	nkjp1m
-9	na	nkjp1m
-9	na	nkjp1m
-23	na	nkjp1m
-21	łono	nkjp1m
-25	powątpiewać	nkjp1m
-37	powolny	nkjp1m
-25	przyznawać	nkjp1m
-19	dziadek	nkjp1m
-15	mięsień	nkjp1m
-30	MIME	nkjp1m
-14	NTS	nkjp1m
-17	Szymańska	nkjp1m
-19	dziadek	nkjp1m
-24	powolny	nkjp1m
-25	utrwalać	nkjp1m
-24	powolny	nkjp1m
-19	Ferenz	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-4	letarg	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-4	falset	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-19	Derel	nkjp1m
-19	Jendruszko	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-30	galicienne	nkjp1m
-41	1709	nkjp1m
-18	powolny	nkjp1m
-41	1709	nkjp1m
-30	Scribla	nkjp1m
-19	dziadek	nkjp1m
-24	uważny	nkjp1m
-17	Szymańska	nkjp1m
-17	Szymańska	nkjp1m
-19	Ahlmann	nkjp1m
-41	8,3	nkjp1m
-17	korelacja	nkjp1m
-17	korelacja	nkjp1m
-17	korelacja	nkjp1m
-41	1465	nkjp1m
-32	nota	nkjp1m
-19	dziadek	nkjp1m
-129	psr	nkjp1m
-8	smakowicie	nkjp1m
-17	asymetria	nkjp1m
-19	dziadek	nkjp1m
-4	mięsień	nkjp1m
-19	dziadek	nkjp1m
-25	utrwalać	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-61	dziadek	nkjp1m
-25	przyznawać	nkjp1m
-4	Maruszew	nkjp1m
-4	Maruszew	nkjp1m
-19	dziadek	nkjp1m
-6	przekreślić	nkjp1m
-25	przyznawać	nkjp1m
-19	dziadek	nkjp1m
-19	dziadek	nkjp1m
-17	Szymańska	nkjp1m
-24	calowy	nkjp1m
-19	dziadek	nkjp1m
-24	powolny	nkjp1m
-25	powątpiewać	nkjp1m
-15	FAMEG	nkjp1m
-30	Merimbula	nkjp1m
-21	łono	nkjp1m
-14	łono	nkjp1m
-32	nota	nkjp1m
+tokens	tags	DIVIDER	sources
+Maréchal	30	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	23	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	23	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	23	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	23	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	23	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	9	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+na	23	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+łono	21	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+powątpiewać	25	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+powolny	37	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+przyznawać	25	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+mięsień	15	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+MIME	30	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+NTS	14	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Szymańska	17	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+powolny	24	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+utrwalać	25	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+powolny	24	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Ferenz	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+letarg	4	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+falset	4	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Derel	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Jendruszko	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+galicienne	30	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+1709	41	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+powolny	18	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+1709	41	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Scribla	30	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+uważny	24	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Szymańska	17	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Szymańska	17	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Ahlmann	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+8,3	41	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+korelacja	17	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+korelacja	17	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+korelacja	17	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+1465	41	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+nota	32	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+psr	129	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+smakowicie	8	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+asymetria	17	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+mięsień	4	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+utrwalać	25	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	61	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+przyznawać	25	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Maruszew	4	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Maruszew	4	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+przekreślić	6	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+przyznawać	25	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Szymańska	17	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+calowy	24	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+dziadek	19	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+powolny	24	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+powątpiewać	25	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+FAMEG	15	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+Merimbula	30	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+łono	21	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+łono	14	<-- TO BE NORMALIZED | RAW -->	nkjp1m
+nota	32	<-- TO BE NORMALIZED | RAW -->	nkjp1m

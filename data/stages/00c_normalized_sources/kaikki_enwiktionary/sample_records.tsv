@@ -1,537 +1,537 @@
-head_templates.args.1	pos	senses.tags	senses.id.hash	word	sources
-"pl"	"prefix"	1	"5y4YF13S"	"pseudo-"	kaikki_enwiktionary
-"-"	"adv"	2	"arGbfeR4"	"zima"	kaikki_enwiktionary
-"pl"	"intj"	3	"ttyTMxG8"	"wow"	kaikki_enwiktionary
-"pl"	"intj"	4	"Gak4djE4"	"sorry"	kaikki_enwiktionary
-"pl"	"intj"	5	"itb6ehlk"	"dzień dobry"	kaikki_enwiktionary
-"m-in"	"noun"	2	"TngFc-0C"	"cop"	kaikki_enwiktionary
-"pl"	"prefix"	1	"67no6PxT"	"psycho-"	kaikki_enwiktionary
-"-"	"adv"	2	"6SE3VqLm"	"minimum"	kaikki_enwiktionary
-"pl"	"prefix"	1	"gIaP~GAr"	"nano-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"1cHFN6Tn"	"im-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"ZknPMYVh"	"zoo-"	kaikki_enwiktionary
-"n"	"name"	2	"qzSt23~S"	"AFC"	kaikki_enwiktionary
-"pl"	"prefix"	1	"BKLoIrU9"	"kilo-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"WQ~VZXjM"	"mega-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"g0AwJRDt"	"hemi-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"i3YIyLny"	"tetra-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"iMB3Ivcx"	"hepta-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"~vn6z~FR"	"hetero-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"Bd10H5by"	"geo-"	kaikki_enwiktionary
-"pl"	"conj"	6	"vTwl0~HV"	"ergo"	kaikki_enwiktionary
-"pl"	"intj"	3	"t6p4ZHcO"	"pardon"	kaikki_enwiktionary
-"pl"	"intj"	7	"tooU07Yx"	"ave"	kaikki_enwiktionary
-"pl"	"prefix"	1	"-vPJRdyO"	"pre-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"P2ZGFNOp"	"inter-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"bsO8PC9Y"	"mini-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"Ll3Z38oQ"	"syn-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"zyAP0qRz"	"lipo-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"m7A6da4B"	"histo-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"4bKbCuQk"	"helio-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"aUVvNR0-"	"quasi-"	kaikki_enwiktionary
-"m-in"	"noun"	2	"V~ImXUCo"	"knag"	kaikki_enwiktionary
-"pl"	"prefix"	1	"QIw8dMvY"	"meta-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"JF-CULYo"	"neuro-"	kaikki_enwiktionary
-"-"	"adv"	7	"o7sUNkxs"	"tête-à-tête"	kaikki_enwiktionary
-"pl"	"prefix"	1	"AV~aCPaK"	"para-"	kaikki_enwiktionary
-"f"	"name"	2	"QqFAc-Iv"	"Ala"	kaikki_enwiktionary
-"-"	"adv"	2	"RMqWmNiO"	"prese"	kaikki_enwiktionary
-"pl"	"intj"	8	"j0NDRmSP"	"elo"	kaikki_enwiktionary
-"pl"	"intj"	8	"~tnRYlJ4"	"props"	kaikki_enwiktionary
-"-"	"adv"	2	"7cuIFQLW"	"dnia"	kaikki_enwiktionary
-"n"	"noun"	2	"7xO3TldD"	"suahili"	kaikki_enwiktionary
-"pl"	"prefix"	1	"auf4TMcZ"	"pro-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"HOBDHqBf"	"hydro-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"z6sasQTW"	"post-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"sfALFs~-"	"magneto-"	kaikki_enwiktionary
-"-"	"adv"	2	"RChE57X9"	"bars"	kaikki_enwiktionary
-"pl"	"intj"	8	"YI-OJ21J"	"nara"	kaikki_enwiktionary
-"pl"	"particle"	3	"~gEf2a~s"	"maks"	kaikki_enwiktionary
-"pl"	"prefix"	1	"m53XsjpT"	"pan-"	kaikki_enwiktionary
-"f"	"noun"	9	"1vR44xAs"	"lisa"	kaikki_enwiktionary
-"f"	"noun"	10	"IYsDJNrN"	"fana"	kaikki_enwiktionary
-"pl"	"prefix"	1	"jS~tl8Fu"	"hiero-"	kaikki_enwiktionary
-"f"	"noun"	2	"Bpo4fzDG"	"reta"	kaikki_enwiktionary
-"f"	"noun"	2	"QdA7rIhu"	"demagogia"	kaikki_enwiktionary
-"pl"	"intj"	11	"subUuvsN"	"chlup"	kaikki_enwiktionary
-"pl"	"prefix"	1	"eloj52tt"	"holo-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"-tR8-Bc9"	"indo-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"Z9tbjdez"	"onto-"	kaikki_enwiktionary
-"-"	"adv"	3	"emphFAkA"	"tip-top"	kaikki_enwiktionary
-"pl"	"prefix"	1	"FRuQTBNp"	"haplo-"	kaikki_enwiktionary
-"pl"	"intj"	3	"oYRrwpXH"	"pierdut"	kaikki_enwiktionary
-"m-in"	"noun"	2	"ePnM-jqO"	"podatek dochodowy"	kaikki_enwiktionary
-"-"	"adv"	2	"V~XA-5Uv"	"w dół"	kaikki_enwiktionary
-"pl"	"intj"	3	"u9NLqUS4"	"spoko"	kaikki_enwiktionary
-"f"	"noun"	2	"uQTkBnbz"	"pantomima"	kaikki_enwiktionary
-"-"	"adv"	2	"Km~7bN5k"	"stricte"	kaikki_enwiktionary
-"pl"	"pron"	3	"3HN-9xre"	"czego"	kaikki_enwiktionary
-"n"	"noun"	2	"zX3qhCVN"	"tankini"	kaikki_enwiktionary
-"pl"	"phrase"	12	"jxTvzUUC"	"gdzie Rzym, gdzie Krym"	kaikki_enwiktionary
-"m-pr"	"name"	2	"V1OZ3IqU"	"Klima"	kaikki_enwiktionary
-"impf"	"verb"	13	"Gq1PvyM1"	"mieć nadzieję"	kaikki_enwiktionary
-"m-pr"	"name"	2	"bYMI6FDM"	"Heraklit"	kaikki_enwiktionary
-"f"	"noun"	2	"XBBqFuWd"	"dba"	kaikki_enwiktionary
-"f"	"noun"	2	"zb0kH-PH"	"glacjologia"	kaikki_enwiktionary
-"f"	"noun"	5	"Yueuyplo"	"zła passa"	kaikki_enwiktionary
-"impf"	"verb"	13	"PKccgHej"	"budować zamki na lodzie"	kaikki_enwiktionary
-"-"	"adv"	2	"~mTk9Xjl"	"trochę"	kaikki_enwiktionary
-"m-in"	"noun"	2	"Qae~5Os2"	"kermas"	kaikki_enwiktionary
-"pl"	"particle"	7	"D~ECf8ZC"	"notabene"	kaikki_enwiktionary
-"pl"	"intj"	14	"MKmJr8gs"	"gówno prawda"	kaikki_enwiktionary
-"pl"	"prefix"	1	"V-2OOCR1"	"logo-"	kaikki_enwiktionary
-"-"	"adv"	2	"ijRHtkzI"	"mimochodem"	kaikki_enwiktionary
-"-"	"adv"	15	"xaD1XRCm"	"opak"	kaikki_enwiktionary
-"m-in"	"noun"	2	"dBzGBmm0"	"samum"	kaikki_enwiktionary
-"f"	"noun"	2	"ufiFFhmE"	"zarada"	kaikki_enwiktionary
-"-"	"adv"	5	"xRg1XFv3"	"rychło w czas"	kaikki_enwiktionary
-"-"	"adv"	5	"yPWDZwN0"	"prędzej czy później"	kaikki_enwiktionary
-"pl"	"prefix"	1	"5N614SNj"	"glotto-"	kaikki_enwiktionary
-"pl"	"particle"	5	"hpitjQfu"	"na pewno"	kaikki_enwiktionary
-"pl"	"prefix"	1	"Fvwylu73"	"moto-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"ssMZbkJg"	"ornito-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"rC-2KG3l"	"oro-"	kaikki_enwiktionary
-"pl"	"phrase"	5	"oiCrA4E8"	"miłego dnia"	kaikki_enwiktionary
-"pl"	"prefix"	1	"j2twQN8s"	"steno-"	kaikki_enwiktionary
-"m-anml"	"noun"	2	"FLyxl5iO"	"jelonek rogacz"	kaikki_enwiktionary
-"pl"	"prefix"	1	"wb2GGpbb"	"kardio-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"E-KMv6uP"	"homeo-"	kaikki_enwiktionary
-"-"	"adv"	5	"ext2Puj2"	"gdzie indziej"	kaikki_enwiktionary
-"-"	"adv"	5	"cfE3NrX3"	"na pamięć"	kaikki_enwiktionary
-"-"	"adv"	2	"SU-lqNJk"	"wzdłuż"	kaikki_enwiktionary
-"m-in"	"noun"	9	"0GL4FKig"	"preces"	kaikki_enwiktionary
-"-"	"adv"	2	"m~xjvaOf"	"na zewnątrz"	kaikki_enwiktionary
-"m-in"	"noun"	2	"z89yG6Zh"	"fuk"	kaikki_enwiktionary
-"pl"	"particle"	16	"m5UiZ731"	"po prostu"	kaikki_enwiktionary
-"-"	"adv"	2	"HZeDejWH"	"drugie"	kaikki_enwiktionary
-"m-in"	"noun"	4	"1B9bSXfu"	"fejs"	kaikki_enwiktionary
-"pl"	"conj"	5	"a1o97QFq"	"od czasu kiedy"	kaikki_enwiktionary
-"f"	"noun"	2	"0Xksq2Pb"	"kamfora"	kaikki_enwiktionary
-"n"	"noun"	2	"WId0sjvv"	"stegno"	kaikki_enwiktionary
-"m-in"	"noun"	2	"1xXBOajT"	"duń."	kaikki_enwiktionary
-"pl"	"prefix"	1	"nNaO26dU"	"staro-"	kaikki_enwiktionary
-"m-in"	"noun"	2	"0JVLhmb0"	"dystans do siebie"	kaikki_enwiktionary
-"m-in"	"noun"	2	"TMIZweDL"	"fakt dokonany"	kaikki_enwiktionary
-"pl"	"intj"	17	"qA68S0V3"	"japa"	kaikki_enwiktionary
-"m-in"	"noun"	2	"qgVmQemG"	"tokoferol"	kaikki_enwiktionary
-"m-in"	"noun"	18	"OqewdCe4"	"mimeograf"	kaikki_enwiktionary
-"m-in"	"noun"	5	"LGuSs81K"	"obóz koncentracyjny"	kaikki_enwiktionary
-"f"	"noun"	2	"jghc5DrH"	"rypa"	kaikki_enwiktionary
-"m-in"	"noun"	19	"QhCarr3l"	"spiseg"	kaikki_enwiktionary
-"f"	"noun"	20	"oCzTK7mE"	"sobota pracująca"	kaikki_enwiktionary
-"pl"	"phrase"	5	"kY265LgB"	"tu jest pies pogrzebany"	kaikki_enwiktionary
-"-"	"adv"	21	"JlUExqPK"	"pod rząd"	kaikki_enwiktionary
-"m-in"	"noun"	2	"I1wyDXPN"	"most wiszący"	kaikki_enwiktionary
-"-"	"adv"	2	"f~ednDTZ"	"dołu"	kaikki_enwiktionary
-"pl"	"prefix"	1	"oviqcDbl"	"ko-"	kaikki_enwiktionary
-"-"	"adv"	5	"7l9j~xZU"	"po grób"	kaikki_enwiktionary
-"-"	"adv"	22	"hA8CY0hs"	"raz na ruski rok"	kaikki_enwiktionary
-"pl"	"intj"	8	"pqJynL9r"	"dzięks"	kaikki_enwiktionary
-"pl"	"intj"	23	"uoCqKc2S"	"baś"	kaikki_enwiktionary
-"pl"	"suffix"	24	"Hc6GZUnE"	"-c"	kaikki_enwiktionary
-"pl"	"prefix"	1	"V8YK7hMK"	"melo-"	kaikki_enwiktionary
-"m-in"	"noun"	2	"4E9vhZf8"	"mikrofilm"	kaikki_enwiktionary
-"pl"	"proverb"	5	"wBJzbQuJ"	"chcieć to móc"	kaikki_enwiktionary
-"m-in"	"name"	2	"fRCz6m2S"	"Eurodeterrent"	kaikki_enwiktionary
-"-"	"adv"	5	"XiVcFNwv"	"w zamian"	kaikki_enwiktionary
-"f"	"name"	2	"mkHcm3Uq"	"Anglja"	kaikki_enwiktionary
-"pl"	"proverb"	5	"9Go7teg-"	"oko za oko, ząb za ząb"	kaikki_enwiktionary
-"f"	"name"	2	"MvIuPk7H"	"Pietrucha"	kaikki_enwiktionary
-"m-in"	"noun"	2	"q7Xm0nHA"	"pyk"	kaikki_enwiktionary
-"pl"	"proverb"	5	"AvFarLmP"	"jaki ojciec, taki syn"	kaikki_enwiktionary
-"-"	"adv"	2	"aVdXoybZ"	"na dół"	kaikki_enwiktionary
-"-"	"adv"	2	"ADspKzuw"	"odrobinę"	kaikki_enwiktionary
-"pl"	"pron"	3	"nkyYvSfc"	"kupę"	kaikki_enwiktionary
-"-"	"adv"	2	"wHsvzvBH"	"biegiem"	kaikki_enwiktionary
-"pl"	"phrase"	5	"euCk-e2A"	"Polak nie wielbłąd, pić musi"	kaikki_enwiktionary
-"pl"	"intj"	25	"4OG8baoi"	"jasne, jasne"	kaikki_enwiktionary
-"f"	"noun"	2	"bEPRBlxr"	"jada"	kaikki_enwiktionary
-"pl"	"phrase"	5	"M6qmtOIa"	"gdzie dwóch Polaków, tam trzy opinie"	kaikki_enwiktionary
-"pl"	"phrase"	5	"Vd3SyrPJ"	"gdzie dwóch Polaków, tam trzy partie"	kaikki_enwiktionary
-"pl"	"phrase"	5	"dElhYR9o"	"gdzie dwóch Polaków, tam trzy poglądy"	kaikki_enwiktionary
-"pl"	"phrase"	5	"Q3vIzk--"	"gdzie dwóch Polaków, tam trzy punkty widzenia"	kaikki_enwiktionary
-"m-in"	"noun"	2	"mn0AmbgY"	"silnik turbośmigłowy"	kaikki_enwiktionary
-"m-in"	"noun"	2	"qkfPvoyR"	"kąt natarcia"	kaikki_enwiktionary
-"n"	"noun"	2	"1KgR7pnm"	"nieznane"	kaikki_enwiktionary
-"-"	"adv"	2	"sVOfR4Qt"	"skosem"	kaikki_enwiktionary
-"m-pr"	"name"	2	"JBWN6yHe"	"Ihnatowicz"	kaikki_enwiktionary
-"pl"	"intj"	26	"g68SC2DT"	"jebudu"	kaikki_enwiktionary
-"m-in"	"noun"	2	"AsMmfJC4"	"uzal"	kaikki_enwiktionary
-"pl"	"prefix"	1	"KIOmB7Bk"	"giganto-"	kaikki_enwiktionary
-"m-anml-p"	"noun"	27	"m4tkrxVx"	"ziarnojady"	kaikki_enwiktionary
-"pl"	"intj"	28	"zgYJL7lI"	"serwus"	kaikki_enwiktionary
-"m-anml"	"noun"	2	"R314NPFU"	"zbij"	kaikki_enwiktionary
-"-"	"adv"	2	"dV4q~zq9"	"pędem"	kaikki_enwiktionary
-"pl"	"prefix"	1	"4zJDMaGo"	"krio-"	kaikki_enwiktionary
-"pl"	"proverb"	5	"GL01A0MG"	"czas to pieniądz"	kaikki_enwiktionary
-"-"	"adv"	2	"FMjWxZku"	"górką"	kaikki_enwiktionary
-"pl"	"intj"	3	"dbNtRsO4"	"ujdzie"	kaikki_enwiktionary
-"-"	"adv"	2	"bOU8lBap"	"kez"	kaikki_enwiktionary
-"pl"	"pron"	14	"2HkcVGzC"	"na chuj"	kaikki_enwiktionary
-"pl"	"prefix"	1	"b5Htxfvz"	"mano-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"g2ZhjCD4"	"sfigmo-"	kaikki_enwiktionary
-"-"	"adv"	2	"0BXfG9N7"	"głosem"	kaikki_enwiktionary
-"m-in"	"noun"	2	"bdh3HYpE"	"orwellizm"	kaikki_enwiktionary
-"pl"	"prefix"	1	"PZINL7Jd"	"krypto-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"q~-FT3Sa"	"amfi-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"cLi2chRq"	"mielo-"	kaikki_enwiktionary
-"f"	"noun"	2	"KHMLTBJN"	"klipa"	kaikki_enwiktionary
-"-"	"adv"	2	"hQNISlrl"	"pokrótce"	kaikki_enwiktionary
-"pl"	"prefix"	1	"uamS3cSH"	"wice-"	kaikki_enwiktionary
-"pl"	"intj"	14	"HCGqm8vR"	"kurwa mać"	kaikki_enwiktionary
-"-"	"adv"	3	"gD-H0xiN"	"ukradkiem"	kaikki_enwiktionary
-"-"	"adv"	2	"5jxEX1BM"	"chyłkiem"	kaikki_enwiktionary
-"-"	"adv"	5	"SKZfm9pl"	"dopiero co"	kaikki_enwiktionary
-"pl"	"particle"	16	"5hRjoFdN"	"na bank"	kaikki_enwiktionary
-"pl"	"particle"	5	"8sSWJkKN"	"na ogół"	kaikki_enwiktionary
-"-"	"adv"	16	"PgrFupNV"	"nie tak"	kaikki_enwiktionary
-"-"	"adv"	5	"xqgbqPKR"	"wzdłuż i wszerz"	kaikki_enwiktionary
-"pl"	"intj"	29	"5LV~Wdto"	"ęsi"	kaikki_enwiktionary
-"-"	"adv"	5	"i-wfpBXp"	"za darmo"	kaikki_enwiktionary
-"pl"	"particle"	5	"0NesWDUo"	"na dodatek"	kaikki_enwiktionary
-"pl"	"prep"	5	"6xvD0iN-"	"w sprawie"	kaikki_enwiktionary
-"pl"	"prep"	5	"2rSiW9A3"	"z powodu"	kaikki_enwiktionary
-"pl"	"prep"	30	"zqp1IJJa"	"odnośnie do"	kaikki_enwiktionary
-"pl"	"prep"	5	"ATIknYTb"	"na podobieństwo"	kaikki_enwiktionary
-"pl"	"conj"	5	"CtQv5CyF"	"mimo to"	kaikki_enwiktionary
-"-"	"adv"	5	"r1vO3Z5O"	"o włos"	kaikki_enwiktionary
-"-"	"adv"	5	"bIyQnf-g"	"o mały włos"	kaikki_enwiktionary
-"-"	"adv"	5	"6QBn9aIl"	"tył na przód"	kaikki_enwiktionary
-"pl"	"prep"	5	"-l5wHoga"	"na mocy"	kaikki_enwiktionary
-"-"	"adv"	5	"1gZ0KOfI"	"na wszelki wypadek"	kaikki_enwiktionary
-"-"	"adv"	5	"fvuDqbOz"	"słowo w słowo"	kaikki_enwiktionary
-"-"	"adv"	5	"XERel1uo"	"na ukos"	kaikki_enwiktionary
-"-"	"adv"	5	"nKRtaBmU"	"na skos"	kaikki_enwiktionary
-"-"	"adv"	5	"td2~SrKE"	"na bok"	kaikki_enwiktionary
-"pl"	"prep"	16	"auqG4rPZ"	"o włos od"	kaikki_enwiktionary
-"pl"	"prep"	5	"-Jb~pHvg"	"ze strony"	kaikki_enwiktionary
-"pl"	"prep"	5	"CULLYIj7"	"za sprawą"	kaikki_enwiktionary
-"-"	"adv"	5	"UL~Hn2b9"	"na niby"	kaikki_enwiktionary
-"impf"	"verb"	31	"7ld7eSFK"	"chytać"	kaikki_enwiktionary
-"-"	"adv"	5	"tgUE2~W4"	"na szczęście"	kaikki_enwiktionary
-"-"	"adv"	2	"FKcPT9Rv"	"półgębkiem"	kaikki_enwiktionary
-"-"	"adv"	16	"EVY2sN0A"	"na fest"	kaikki_enwiktionary
-"pl"	"particle"	5	"hOs2qG1X"	"co prawda"	kaikki_enwiktionary
-"impf"	"verb"	13	"ulBZesfW"	"mieć na myśli"	kaikki_enwiktionary
-"-"	"adv"	32	"sYc9f1NS"	"póki co"	kaikki_enwiktionary
-"-"	"adv"	2	"eh50LtzS"	"naprędce"	kaikki_enwiktionary
-"-"	"adv"	2	"MDMwy8pP"	"cacy"	kaikki_enwiktionary
-"pl"	"particle"	5	"UNwsNjLX"	"tak naprawdę"	kaikki_enwiktionary
-"pl"	"particle"	5	"lp58IAE8"	"równie dobrze"	kaikki_enwiktionary
-"pl"	"particle"	5	"ZiUmxRfc"	"i tak"	kaikki_enwiktionary
-"pl"	"particle"	5	"GvT-STfC"	"mimo wszystko"	kaikki_enwiktionary
-"pl"	"particle"	5	"VP4ijZVW"	"co więcej"	kaikki_enwiktionary
-"pl"	"phrase"	5	"a4FVjjp9"	"jakim cudem"	kaikki_enwiktionary
-"-"	"adv"	5	"AjzUED6b"	"kiedy indziej"	kaikki_enwiktionary
-"-"	"adv"	5	"6bcMMMDR"	"do woli"	kaikki_enwiktionary
-"-"	"adv"	5	"5SqttgG3"	"w lot"	kaikki_enwiktionary
-"-"	"adv"	5	"S8xONqe2"	"na opak"	kaikki_enwiktionary
-"pl"	"particle"	5	"0tQr2pJ9"	"nie żeby"	kaikki_enwiktionary
-"pl"	"particle"	5	"SMTZ-5K7"	"z całym szacunkiem"	kaikki_enwiktionary
-"-"	"adv"	5	"I~64~y43"	"wręcz przeciwnie"	kaikki_enwiktionary
-"-"	"adv"	5	"1DR8Ur2m"	"po dziś dzień"	kaikki_enwiktionary
-"-"	"adv"	33	"nkIyLjT5"	"w sobie"	kaikki_enwiktionary
-"-"	"adv"	5	"3a6J-aZ0"	"od teraz"	kaikki_enwiktionary
-"-"	"adv"	5	"MrC2rSxH"	"na odwrót"	kaikki_enwiktionary
-"-"	"adv"	5	"tCGqTngV"	"na pusty żołądek"	kaikki_enwiktionary
-"-"	"adv"	5	"ssxATHBd"	"tu i tam"	kaikki_enwiktionary
-"-"	"adv"	16	"cpWUTIN2"	"na golasa"	kaikki_enwiktionary
-"impf"	"verb"	13	"F40jgEnq"	"mieć znaczenie"	kaikki_enwiktionary
-"-"	"adv"	5	"C9~yRDGd"	"o wiele"	kaikki_enwiktionary
-"pl"	"particle"	34	"DU~JtzHE"	"poniekąd"	kaikki_enwiktionary
-"pl"	"prep"	5	"Liejr6J6"	"na widok"	kaikki_enwiktionary
-"-"	"adv"	16	"75lbFUp0"	"mieć w plecy"	kaikki_enwiktionary
-"impf"	"verb"	13	"VM8wzT8m"	"mieć miejsce"	kaikki_enwiktionary
-"pl"	"conj"	33	"EazoSTFi"	"jako że"	kaikki_enwiktionary
-"-"	"adv"	5	"Y-aTwBXN"	"od zawsze"	kaikki_enwiktionary
-"-"	"adv"	5	"pAMywKSu"	"w żaden sposób"	kaikki_enwiktionary
-"-"	"adv"	5	"7LsNL-NI"	"na raz"	kaikki_enwiktionary
-"-"	"adv"	5	"ZtKx0tXX"	"łeb w łeb"	kaikki_enwiktionary
-"-"	"adv"	5	"f7cxiseu"	"w przeddzień"	kaikki_enwiktionary
-"pl"	"prefix"	1	"DN4uwot5"	"wś-"	kaikki_enwiktionary
-"-"	"adv"	16	"GJu-Ngoy"	"na cacy"	kaikki_enwiktionary
-"pl"	"conj"	5	"pRGu7rih"	"dlatego że"	kaikki_enwiktionary
-"pl"	"prep"	5	"Gxk84FbS"	"w głąb"	kaikki_enwiktionary
-"-"	"adv"	7	"PtJgk6DP"	"ówdzie"	kaikki_enwiktionary
-"impf"	"verb"	13	"AVdU5Ftd"	"dzielić włos na czworo"	kaikki_enwiktionary
-"-"	"adv"	5	"RVFGS6qH"	"nad wyraz"	kaikki_enwiktionary
-"-"	"adv"	5	"0g9YdRdB"	"dzień w dzień"	kaikki_enwiktionary
-"-"	"adv"	5	"xnZqfQiL"	"w biały dzień"	kaikki_enwiktionary
-"pl"	"intj"	35	"szeUiZeO"	"na pohybel"	kaikki_enwiktionary
-"pl"	"particle"	16	"hoMkXBIw"	"chcąc nie chcąc"	kaikki_enwiktionary
-"pl"	"intj"	36	"bKtKsxHN"	"morda w kubeł"	kaikki_enwiktionary
-"pl"	"intj"	5	"8kVqJZYQ"	"a nuż"	kaikki_enwiktionary
-"-"	"adv"	5	"m9VPrjBd"	"co prędzej"	kaikki_enwiktionary
-"impf"	"verb"	37	"NHwykpYC"	"mudzić"	kaikki_enwiktionary
-"impf"	"verb"	38	"yGMllMiS"	"mieć potąd"	kaikki_enwiktionary
-"pl"	"particle"	5	"m50D8h27"	"dość powiedzieć"	kaikki_enwiktionary
-"f"	"noun"	2	"F7TSnMXC"	"ziem"	kaikki_enwiktionary
-"impf"	"verb"	13	"xeXk9h4g"	"bić na alarm"	kaikki_enwiktionary
-"pl"	"intj"	3	"00b0xCox"	"mniam"	kaikki_enwiktionary
-"pl"	"prefix"	1	"7Wdhz9h9"	"kseno-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"nvPvC82K"	"oksy-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"lpMc~rBU"	"kortyko-"	kaikki_enwiktionary
-"impf"	"verb"	31	"6kfL66Wg"	"legitymować"	kaikki_enwiktionary
-"pl"	"prefix"	1	"HBwU2ESf"	"izo-"	kaikki_enwiktionary
-"-"	"adv"	5	"IBiiAULo"	"na wspak"	kaikki_enwiktionary
-"pl"	"prefix"	1	"pbcn6r2g"	"galakto-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"SE8Q6m0n"	"gineko-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"domv-Afl"	"gliko-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"rQKa-GLL"	"gloso-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"BwLIPz3x"	"granulo-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"nrDOmk-f"	"higro-"	kaikki_enwiktionary
-"pl"	"prefix"	1	"wg-BkhnE"	"hipso-"	kaikki_enwiktionary
-"impf"	"verb"	13	"H9L95yxt"	"ostrzyć sobie apetyt"	kaikki_enwiktionary
-"-"	"adv"	39	"BOPVpGxW"	"apiać"	kaikki_enwiktionary
-"-"	"adv"	5	"5xSg1DOT"	"o mało"	kaikki_enwiktionary
-"pl"	"prefix"	1	"3J8wdeWA"	"sklero-"	kaikki_enwiktionary
-"-"	"adv"	16	"z2h7d5rP"	"lada dzień"	kaikki_enwiktionary
-"pl"	"intj"	40	"enfexszq"	"iksde"	kaikki_enwiktionary
-"-"	"adv"	16	"kMMy9N8c"	"na abarot"	kaikki_enwiktionary
-"-"	"adv"	5	"nZjC28on"	"dzień i noc"	kaikki_enwiktionary
-"-"	"adv"	5	"KzGLhRkU"	"na baczność"	kaikki_enwiktionary
-"impf"	"verb"	13	"n6a-kUtr"	"trzymać straż"	kaikki_enwiktionary
-"pl"	"intj"	5	"KWnuU6Ix"	"strach się bać"	kaikki_enwiktionary
-"m-in"	"noun"	5	"-aJzZmNy"	"ubogi krewny"	kaikki_enwiktionary
-"pl"	"intj"	16	"bZdmHn-7"	"nie czyjś interes"	kaikki_enwiktionary
-"impf"	"verb"	13	"hvjEM8Pl"	"szukać igły w stogu siana"	kaikki_enwiktionary
-"-"	"adv"	16	"0w16lMlC"	"na zeszyt"	kaikki_enwiktionary
-"-"	"adv"	5	"1CqR5cyq"	"na kredyt"	kaikki_enwiktionary
-"-"	"adv"	41	"BYUiq7x0"	"nawet, nawet"	kaikki_enwiktionary
-"impf"	"verb"	42	"CIps8ReK"	"mieć zryty beret"	kaikki_enwiktionary
-"pl"	"prep"	5	"2WolpXY-"	"niezależnie od"	kaikki_enwiktionary
-"pl"	"prep"	5	"IL8YfpQ7"	"zależnie od"	kaikki_enwiktionary
-"pl"	"conj"	43	"LMPiikls"	"póty"	kaikki_enwiktionary
-"impf"	"verb"	13	"8CQwDtXo"	"bić brawo"	kaikki_enwiktionary
-"-"	"adv"	44	"6d~krarA"	"oścież"	kaikki_enwiktionary
-"m-in"	"noun"	2	"T4eWvvTe"	"samolot turbośmigłowy"	kaikki_enwiktionary
-"pl"	"proverb"	5	"81ZxQdgV"	"Pan Bóg nierychliwy, ale sprawiedliwy"	kaikki_enwiktionary
-"pl"	"proverb"	5	"HkHMYENu"	"gość w dom, Bóg w dom"	kaikki_enwiktionary
-"-"	"adv"	5	"d5DNVnBf"	"raz na jakiś czas"	kaikki_enwiktionary
-"-"	"adv"	5	"7kk~oQ55"	"na całość"	kaikki_enwiktionary
-"f"	"name"	2	"-xXq7ngY"	"Genia"	kaikki_enwiktionary
-"pl"	"phrase"	26	"3uHyYEVP"	"jak nie urok, to sraczka"	kaikki_enwiktionary
-"-"	"adv"	5	"0nElmWy6"	"w przód"	kaikki_enwiktionary
-"pl"	"conj"	5	"Y5nmjQzw"	"na tyle"	kaikki_enwiktionary
-"pl"	"intj"	5	"GnGJWzJ1"	"a sio"	kaikki_enwiktionary
-"pl"	"conj"	45	"APJ6Akkf"	"aboć"	kaikki_enwiktionary
-"pl"	"particle"	15	"m0bPx4-j"	"aliż"	kaikki_enwiktionary
-"-"	"adv"	46	"NEfORNsK"	"alternatą"	kaikki_enwiktionary
-"pl"	"prep"	33	"o8fBoyFF"	"na poczet"	kaikki_enwiktionary
-"-"	"adv"	3	"tRLqacoB"	"szast-prast"	kaikki_enwiktionary
-"-"	"adv"	47	"C85dTPKe"	"byle zbyć"	kaikki_enwiktionary
-"impf"	"verb"	42	"o-iy5n~5"	"drzeć koty"	kaikki_enwiktionary
-"impf"	"verb"	38	"wrqAV6rh"	"trzymać za słowo"	kaikki_enwiktionary
-"-"	"adv"	2	"svSsV8pc"	"adjabatycznie"	kaikki_enwiktionary
-"impf"	"verb"	13	"AsoM4P6M"	"lać miód na serce"	kaikki_enwiktionary
-"pl"	"particle"	5	"sKrbWD9W"	"a więc"	kaikki_enwiktionary
-"pl"	"intj"	3	"w9Y2Bcwj"	"jeny"	kaikki_enwiktionary
-"-"	"adv"	2	"niiA3-lR"	"pod koniec"	kaikki_enwiktionary
-"-"	"adv"	5	"P3B9pYxA"	"nad życie"	kaikki_enwiktionary
-"pl"	"phrase"	5	"D77qnYC-"	"lepiej nie mówić"	kaikki_enwiktionary
-"impf"	"verb"	13	"G9spXPDz"	"mówić sam za siebie"	kaikki_enwiktionary
-"impf"	"verb"	38	"ClNaSawy"	"chcieć przez to powiedzieć"	kaikki_enwiktionary
-"impf"	"verb"	38	"mOm8sSgX"	"nie chcieć znać"	kaikki_enwiktionary
-"pl"	"intj"	48	"3uz-ydHM"	"cześć pracy"	kaikki_enwiktionary
-"-"	"adv"	5	"fl-sxWBY"	"co jakiś czas"	kaikki_enwiktionary
-"-"	"adv"	5	"kfBKatdn"	"jak na zamówienie"	kaikki_enwiktionary
-"-"	"adv"	2	"evj9koN6"	"na pół"	kaikki_enwiktionary
-"-"	"adv"	5	"uZ2FREJE"	"na cały regulator"	kaikki_enwiktionary
-"m-in"	"noun"	2	"Vna6wSMf"	"wynos"	kaikki_enwiktionary
-"-"	"adv"	16	"dYbvysun"	"na ful"	kaikki_enwiktionary
-"-"	"adv"	5	"W-uoQgPk"	"na całej linii"	kaikki_enwiktionary
-"pl"	"intj"	5	"8carM7GF"	"nie można powiedzieć"	kaikki_enwiktionary
-"pl"	"particle"	5	"d7goAKWe"	"mało powiedzieć"	kaikki_enwiktionary
-"-"	"adv"	5	"Kx0XAVop"	"tuż, tuż"	kaikki_enwiktionary
-"impf"	"verb"	13	"IFTBJaeo"	"śmiać się w kułak"	kaikki_enwiktionary
-"pf"	"verb"	38	"eRSjBagH"	"policzyć na palcach jednej ręki"	kaikki_enwiktionary
-"impf"	"verb"	13	"hlPSKpRu"	"prowadzić życie"	kaikki_enwiktionary
-"-"	"adv"	5	"wgwiBVqw"	"co chwila"	kaikki_enwiktionary
-"pl"	"particle"	16	"-RLLPXUG"	"bo nie"	kaikki_enwiktionary
-"impf"	"verb"	38	"OxS4R1rF"	"brać na dywanik"	kaikki_enwiktionary
-"-"	"adv"	33	"yqTUkjdR"	"po raz wtóry"	kaikki_enwiktionary
-"-"	"adv"	5	"TDsLkVqM"	"raz i drugi"	kaikki_enwiktionary
-"impf"	"verb"	13	"FVAYymaY"	"mierzyć wysoko"	kaikki_enwiktionary
-"impf"	"verb"	13	"UBe~jwLy"	"chodzić od drzwi do drzwi"	kaikki_enwiktionary
-"pl"	"particle"	49	"qCQL4ENP"	"wżdy"	kaikki_enwiktionary
-"m-in"	"noun"	5	"E7yo3uvt"	"okrągły stół"	kaikki_enwiktionary
-"pl"	"particle"	3	"Ud9xWb31"	"no chyba"	kaikki_enwiktionary
-"f"	"noun"	2	"IciPYfiP"	"toćka"	kaikki_enwiktionary
-"pl"	"intj"	5	"poX~Lfg5"	"żyć nie umierać"	kaikki_enwiktionary
-"pl"	"prep"	5	"FRILsbEM"	"pod dyktando"	kaikki_enwiktionary
-"pl"	"particle"	8	"2MMjaEL7"	"kapiszi"	kaikki_enwiktionary
-"-"	"adv"	5	"z1fwla8r"	"jak na lekarstwo"	kaikki_enwiktionary
-"-"	"adv"	5	"jMthHfnt"	"na zdrowy rozum"	kaikki_enwiktionary
-"pl"	"prep"	5	"JrOjNWJ2"	"na korzyść"	kaikki_enwiktionary
-"-"	"adv"	33	"Ei7RQm0J"	"wet za wet"	kaikki_enwiktionary
-"pl"	"particle"	16	"H-95Sncm"	"ot co"	kaikki_enwiktionary
-"-"	"adv"	2	"fWfNIjcW"	"pod słońce"	kaikki_enwiktionary
-"pl"	"particle"	16	"Rm3dd4ky"	"ale ale"	kaikki_enwiktionary
-"pl"	"particle"	5	"E6uY8rcb"	"nie i nie"	kaikki_enwiktionary
-"pl"	"particle"	5	"4gnFXltW"	"nie to nie"	kaikki_enwiktionary
-"pl"	"particle"	5	"waBr3ZnM"	"może by"	kaikki_enwiktionary
-"pl"	"particle"	5	"ylnZavZ0"	"nie wiedzieć czemu"	kaikki_enwiktionary
-"impf"	"verb"	42	"mXlHYa20"	"prać brudy"	kaikki_enwiktionary
-"m-in,n"	"noun"	50	"5F-LHByV"	"brud, smród i ubóstwo"	kaikki_enwiktionary
-"-"	"adv"	5	"vtUUc8QF"	"na własność"	kaikki_enwiktionary
-"impf"	"verb"	51	"lm1lSZxN"	"pierdzieć w stołek"	kaikki_enwiktionary
-"pl"	"particle"	52	"u6v9cDiX"	"tylko i wyłącznie"	kaikki_enwiktionary
-"-"	"adv"	5	"U2~-tXhl"	"na przyboś"	kaikki_enwiktionary
-"-"	"adv"	16	"-rlRVz8H"	"omackiem"	kaikki_enwiktionary
-"pl"	"intj"	5	"6kNeM8xc"	"nic dodać, nic ująć"	kaikki_enwiktionary
-"pl"	"pron"	3	"QZOQYfXS"	"na co"	kaikki_enwiktionary
-"impf"	"verb"	42	"fuPR38Jl"	"wisieć i powiewać"	kaikki_enwiktionary
-"n"	"noun"	53	"0ZeU5Bgl"	"coś tam"	kaikki_enwiktionary
-"pl"	"intj"	54	"65uS5pky"	"jprdl"	kaikki_enwiktionary
-"-"	"adv"	2	"x9IB9l8T"	"dęba"	kaikki_enwiktionary
-"f"	"noun"	2	"FvAgsOZA"	"gloka"	kaikki_enwiktionary
-"-"	"adv"	16	"m2VjAu5b"	"teraz zaraz"	kaikki_enwiktionary
-"-"	"adv"	55	"La948Ueu"	"bezlisz"	kaikki_enwiktionary
-"-"	"adv"	5	"UVpSRpfn"	"na pierwszy ogień"	kaikki_enwiktionary
-"-"	"adv"	50	"ny59QhgV"	"na hura"	kaikki_enwiktionary
-"pl"	"intj"	8	"tiGpp~bb"	"siemasz"	kaikki_enwiktionary
-"impf"	"verb"	13	"OE8OJ2q9"	"trzymać się za kieszeń"	kaikki_enwiktionary
-"m-pr"	"name"	2	"FWqDQeKD"	"Froncek"	kaikki_enwiktionary
-"m-pr"	"name"	2	"eZdoVOeG"	"Łuka"	kaikki_enwiktionary
-"-"	"adv"	2	"PwaiseHy"	"obrosę"	kaikki_enwiktionary
-"-"	"adv"	2	"4y8qD1-x"	"na ogólak"	kaikki_enwiktionary
-"f"	"name"	2	"lPv2sz8e"	"Teocha"	kaikki_enwiktionary
-"f"	"name"	2	"pVU1sogl"	"Uliśka"	kaikki_enwiktionary
-"f"	"name"	2	"JmWMFBsj"	"Wichta"	kaikki_enwiktionary
-"m-in"	"noun"	2	"ZGCjEmUU"	"bałąk"	kaikki_enwiktionary
-"-"	"adv"	2	"xTjhpd1C"	"chylądzią"	kaikki_enwiktionary
-"pf"	"verb"	31	"ZRJPvuwV"	"obświarczyć"	kaikki_enwiktionary
-"f"	"name"	2	"emGchXBf"	"Ruzia"	kaikki_enwiktionary
-"-"	"adv"	2	"tgF-TDd~"	"tu nie bądź"	kaikki_enwiktionary
-"f"	"name"	2	"LtoRAoe4"	"Wychowa"	kaikki_enwiktionary
-"m-in"	"noun"	2	"cX1UYAbV"	"anksel"	kaikki_enwiktionary
-"f"	"noun"	2	"C0qEJHAX"	"bólca"	kaikki_enwiktionary
-"pl"	"prep"	5	"JEV538Rz"	"na wypadek"	kaikki_enwiktionary
-"-"	"adv"	56	"VEejpJrh"	"cetno"	kaikki_enwiktionary
-"-"	"adv"	2	"-c084mzL"	"durchem"	kaikki_enwiktionary
-"impf"	"verb"	31	"sRY7rcbm"	"chwiérutać"	kaikki_enwiktionary
-"f"	"noun"	2	"XMjyOtKT"	"omóna"	kaikki_enwiktionary
-"f"	"noun"	2	"7uYL7fIt"	"przepusta"	kaikki_enwiktionary
-"f"	"noun"	2	"b546QXCP"	"supernacja"	kaikki_enwiktionary
-"impf"	"verb"	57	"E7jYiQHO"	"sprachać"	kaikki_enwiktionary
-"pf"	"verb"	57	"TQxA58-F"	"kucyć"	kaikki_enwiktionary
-"impf"	"verb"	31	"HNCbmyao"	"bultać"	kaikki_enwiktionary
-"m-in"	"noun"	2	"BpX-BlPS"	"chachmęt"	kaikki_enwiktionary
-"pl"	"prefix"	1	"VUy1BCLk"	"socjo-"	kaikki_enwiktionary
-"m-in"	"noun"	2	"MKgaLMQv"	"memel"	kaikki_enwiktionary
-"impf"	"verb"	31	"UfvufM~j"	"mytłać"	kaikki_enwiktionary
-"f"	"noun"	2	"Ggt~rNCJ"	"pokracz"	kaikki_enwiktionary
-"impf"	"verb"	13	"0q9BSHlP"	"biec jak rajtar"	kaikki_enwiktionary
-"m-in"	"noun"	2	"YCm~uNeB"	"szpel"	kaikki_enwiktionary
-"impf"	"verb"	57	"M~~IyxXN"	"chrochać"	kaikki_enwiktionary
-"m-in"	"noun"	2	"KHmOcH5r"	"cytak"	kaikki_enwiktionary
-"-"	"adv"	2	"MCNPwasL"	"jakkléj"	kaikki_enwiktionary
-"nv-p"	"noun"	58	"OjmZIU9n"	"naprochy"	kaikki_enwiktionary
-"-"	"adv"	2	"mezeWlz-"	"na za rok"	kaikki_enwiktionary
-"-"	"adv"	2	"cil~UAaQ"	"onoraz"	kaikki_enwiktionary
-"-"	"adv"	2	"WdoeJD0t"	"sygit"	kaikki_enwiktionary
-"-"	"adv"	9	"84byHa6X"	"zawdy"	kaikki_enwiktionary
-"f"	"noun"	2	"e-Orly3s"	"zwága"	kaikki_enwiktionary
-"m-in"	"noun"	2	"YSvFQaYT"	"kołowrot"	kaikki_enwiktionary
-"f"	"noun"	59	"ooelfgZI"	"jęka"	kaikki_enwiktionary
-"m-in"	"noun"	10	"3Jzt7Oi3"	"ordnung"	kaikki_enwiktionary
-"m-in"	"noun"	2	"0pRIvZEn"	"orzołek"	kaikki_enwiktionary
-"m-in"	"noun"	10	"~ayWkX3I"	"pośrodek"	kaikki_enwiktionary
-"f"	"noun"	2	"gCt~GGtb"	"dziaka"	kaikki_enwiktionary
-"impf"	"verb"	57	"FI~tzEVo"	"taraszkować"	kaikki_enwiktionary
-"-"	"adv"	2	"caaXK5Fn"	"dzień dnia"	kaikki_enwiktionary
-"f"	"noun"	2	"YDLqpDSm"	"kucbaja"	kaikki_enwiktionary
-"m-pr"	"noun"	2	"Uqwkv3cn"	"gách"	kaikki_enwiktionary
-"-"	"adv"	2	"LMq1a5WX"	"przodziéj"	kaikki_enwiktionary
-"f"	"noun"	2	"WC4dfmfp"	"zgłęba"	kaikki_enwiktionary
-"-"	"adv"	2	"zKMkzPWu"	"hónem"	kaikki_enwiktionary
-"m-in"	"name"	2	"6UVrWIhP"	"Jędryś"	kaikki_enwiktionary
-"f"	"noun"	2	"ztOM7xUI"	"pobłoga"	kaikki_enwiktionary
-"m-in"	"noun"	2	"J8c0PN~A"	"boszcz"	kaikki_enwiktionary
-"m-in"	"noun"	2	"hw118n12"	"przerąb"	kaikki_enwiktionary
-"m-in"	"noun"	2	"Xop6APhx"	"stoják"	kaikki_enwiktionary
-"m-in"	"noun"	2	"6mRO-N~d"	"dziád"	kaikki_enwiktionary
-"m-in"	"noun"	2	"vB3~S34p"	"gląd"	kaikki_enwiktionary
-"-"	"adv"	2	"yp~Ik6Ar"	"o male"	kaikki_enwiktionary
-"m-in"	"noun"	2	"iYA3KlMl"	"nasád"	kaikki_enwiktionary
-"-"	"adv"	60	"8rItOi-u"	"w cały świat"	kaikki_enwiktionary
-"f"	"noun"	2	"XF-de7NC"	"poskuta"	kaikki_enwiktionary
-"f"	"noun"	2	"SHHuOqFE"	"spława"	kaikki_enwiktionary
-"pf"	"verb"	57	"BvVEK25B"	"pomrzyć"	kaikki_enwiktionary
-"impf"	"verb"	61	"ncLHDqqP"	"mieć romans"	kaikki_enwiktionary
-"-"	"adv"	2	"MePFb3J6"	"czajkiem"	kaikki_enwiktionary
-"nv-p"	"noun"	58	"WAMMOid3"	"przekomary"	kaikki_enwiktionary
-"f"	"noun"	2	"~yHYsn6l"	"wyćwika"	kaikki_enwiktionary
-"impf"	"verb"	57	"-qUPkvY6"	"bułasyć"	kaikki_enwiktionary
-"pf"	"verb"	31	"mVyA-McV"	"odchrzypnąć"	kaikki_enwiktionary
-"impf"	"verb"	31	"1tLxvKS9"	"pedać"	kaikki_enwiktionary
-"-"	"adv"	2	"EPn~9Tng"	"w opak"	kaikki_enwiktionary
-"m-in"	"noun"	2	"J8Iwi21u"	"námioł"	kaikki_enwiktionary
-"-"	"adv"	5	"zFlmI7rF"	"na młóto"	kaikki_enwiktionary
-"m-in"	"noun"	2	"CKOMMLhf"	"ôdmach"	kaikki_enwiktionary
-"f"	"noun"	2	"2StIfcZp"	"prácka"	kaikki_enwiktionary
-"m-in"	"noun"	2	"7vkpbE1j"	"záchciáł"	kaikki_enwiktionary
-"m-anml"	"noun"	2	"nTZ45qsr"	"bącek"	kaikki_enwiktionary
-"f"	"noun"	62	"TItXOeQl"	"psia bryć"	kaikki_enwiktionary
-"m-in"	"noun"	2	"dbXZf-Jn"	"pál"	kaikki_enwiktionary
-"-"	"adv"	2	"-D7Q~0MY"	"wszeń"	kaikki_enwiktionary
-"-"	"adv"	2	"OH8JSEcJ"	"na uwziątek"	kaikki_enwiktionary
-"m-in"	"noun"	2	"TgWj1hwB"	"przełaz"	kaikki_enwiktionary
-"f"	"noun"	2	"L1bH-CjI"	"upodoba"	kaikki_enwiktionary
-"impf"	"verb"	31	"9areLv-A"	"mieć za nic"	kaikki_enwiktionary
-"-"	"adv"	2	"r0WuTkLY"	"wsegdy"	kaikki_enwiktionary
-"f"	"noun"	55	"mJAZiotL"	"hołowa"	kaikki_enwiktionary
-"impf"	"verb"	63	"yYVhHFk3"	"trzymać krótko"	kaikki_enwiktionary
-"f-pr"	"name"	64	"pe64auuv"	"Aguś"	kaikki_enwiktionary
-"impf"	"verb"	31	"rAN3Kw1j"	"szczupać"	kaikki_enwiktionary
-"nv-p"	"noun"	58	"VQAELFx7"	"brzustynki"	kaikki_enwiktionary
-"f"	"noun"	2	"n4E992Wx"	"ćklánka"	kaikki_enwiktionary
-"-"	"adv"	2	"esUVHHYk"	"konnami"	kaikki_enwiktionary
-"nv-p"	"noun"	58	"7Xc9h125"	"odrzyny"	kaikki_enwiktionary
-"pl"	"prep"	9	"4hk4NCVH"	"na podób"	kaikki_enwiktionary
-"f"	"noun"	2	"31VtHLNr"	"precesyjá"	kaikki_enwiktionary
-"impf"	"verb"	57	"72oinJHz"	"przyznawać się do siebie"	kaikki_enwiktionary
-"pl"	"intj"	55	"dwt~Jbzr"	"nę"	kaikki_enwiktionary
-"-"	"adv"	5	"gDnjjR9o"	"na sprzedaż"	kaikki_enwiktionary
-"pf"	"verb"	57	"CEi3FPn~"	"wziąć się w półki"	kaikki_enwiktionary
-"pf"	"verb"	57	"eMVaMhmS"	"scesnóć"	kaikki_enwiktionary
-"pl"	"intj"	5	"mxVf1-Wi"	"tak trzymać"	kaikki_enwiktionary
-"m-pr"	"noun"	7	"l33NZsul"	"gawrosz"	kaikki_enwiktionary
-"nv-p"	"noun"	58	"GCYyRm~m"	"ôbstoje"	kaikki_enwiktionary
-"pf"	"verb"	31	"RQ9oqDqF"	"unistorzyć"	kaikki_enwiktionary
-"-"	"adv"	9	"6vI0Pg9W"	"za kawałek"	kaikki_enwiktionary
-"impf"	"verb"	65	"HJVKiPET"	"krosić"	kaikki_enwiktionary
-"impf"	"verb"	37	"mo6d9UOr"	"być za pumietło"	kaikki_enwiktionary
-"impf"	"verb"	37	"X8CZQxTP"	"porgać"	kaikki_enwiktionary
-"impf"	"verb"	9	"AvqNmLPu"	"prukać kwiaty wodą"	kaikki_enwiktionary
-"pass"	"verb"	66	"dB8e3~2R"	"przyłozóny"	kaikki_enwiktionary
-"impf"	"verb"	9	"H7ipK-8A"	"serzyć"	kaikki_enwiktionary
-"f"	"noun"	9	"r66rlQUB"	"swędra"	kaikki_enwiktionary
-"pf"	"verb"	9	"cCRswbge"	"ûgodać"	kaikki_enwiktionary
-"m-in"	"noun"	9	"VHvvPIUx"	"ûpęd"	kaikki_enwiktionary
-"nv-p"	"noun"	67	"xIgBeNi3"	"zdziery"	kaikki_enwiktionary
-"impf"	"verb"	65	"KGCVbu1x"	"znowiać"	kaikki_enwiktionary
-"-"	"adv"	2	"L2-sdFO9"	"koleją"	kaikki_enwiktionary
-"f"	"name"	2	"Fm3iK~JF"	"Biała Noga"	kaikki_enwiktionary
-"f"	"name"	2	"TCSHS4uK"	"Cárna"	kaikki_enwiktionary
-"-"	"adv"	2	"M4InQaRN"	"raz w kilka czas"	kaikki_enwiktionary
-"-"	"adv"	2	"pLCjJTHI"	"dziś na jutro"	kaikki_enwiktionary
-"-"	"adv"	5	"pO1~6Ato"	"po równo"	kaikki_enwiktionary
-"pf"	"verb"	57	"8rZPR~25"	"przyjść na koniec"	kaikki_enwiktionary
-"pl"	"intj"	68	"UB1XBfij"	"kurła"	kaikki_enwiktionary
-"f"	"name"	2	"QYvRLY4T"	"Młódka"	kaikki_enwiktionary
-"m-in"	"noun"	2	"e4bpnQ6X"	"oddany chleb"	kaikki_enwiktionary
-"impf"	"verb"	31	"7wy1dfAU"	"Bogu oddawać"	kaikki_enwiktionary
-"-"	"adv"	9	"tyMduSVC"	"kę"	kaikki_enwiktionary
-"f"	"noun"	9	"2IXW2zlE"	"skręta"	kaikki_enwiktionary
-"f"	"noun"	9	"C5A6LHAu"	"sporząda"	kaikki_enwiktionary
-"m-in"	"noun"	9	"6OejbImi"	"wydzierz"	kaikki_enwiktionary
-"m-in"	"noun"	2	"LrQPvhy3"	"ausius"	kaikki_enwiktionary
-"m-pr"	"noun"	2	"UpepIpkp"	"copnik"	kaikki_enwiktionary
-"impf"	"verb"	57	"t6ke8liD"	"mieć na piwo"	kaikki_enwiktionary
-"m-in"	"noun"	2	"1ASe1TKt"	"dopust boski"	kaikki_enwiktionary
-"impf"	"verb"	13	"ySbfQTDg"	"godać na jedno"	kaikki_enwiktionary
-"-"	"adv"	2	"QazRlUgY"	"a tu"	kaikki_enwiktionary
-"-"	"adv"	2	"iOF-bcny"	"a tymczasem"	kaikki_enwiktionary
-"-"	"adv"	5	"px9HcnGu"	"tak i owak"	kaikki_enwiktionary
-"-"	"adv"	2	"dS5qfyvn"	"tak jakoś"	kaikki_enwiktionary
+word	pos	head_templates.args.1	DIVIDER	senses.tags	senses.id.hash	sources
+"pseudo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"5y4YF13S"	kaikki_enwiktionary
+"zima"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"arGbfeR4"	kaikki_enwiktionary
+"wow"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"ttyTMxG8"	kaikki_enwiktionary
+"sorry"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	4	"Gak4djE4"	kaikki_enwiktionary
+"dzień dobry"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"itb6ehlk"	kaikki_enwiktionary
+"cop"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"TngFc-0C"	kaikki_enwiktionary
+"psycho-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"67no6PxT"	kaikki_enwiktionary
+"minimum"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"6SE3VqLm"	kaikki_enwiktionary
+"nano-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"gIaP~GAr"	kaikki_enwiktionary
+"im-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"1cHFN6Tn"	kaikki_enwiktionary
+"zoo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"ZknPMYVh"	kaikki_enwiktionary
+"AFC"	"name"	"n"	<-- TO BE NORMALIZED | RAW -->	2	"qzSt23~S"	kaikki_enwiktionary
+"kilo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"BKLoIrU9"	kaikki_enwiktionary
+"mega-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"WQ~VZXjM"	kaikki_enwiktionary
+"hemi-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"g0AwJRDt"	kaikki_enwiktionary
+"tetra-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"i3YIyLny"	kaikki_enwiktionary
+"hepta-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"iMB3Ivcx"	kaikki_enwiktionary
+"hetero-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"~vn6z~FR"	kaikki_enwiktionary
+"geo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"Bd10H5by"	kaikki_enwiktionary
+"ergo"	"conj"	"pl"	<-- TO BE NORMALIZED | RAW -->	6	"vTwl0~HV"	kaikki_enwiktionary
+"pardon"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"t6p4ZHcO"	kaikki_enwiktionary
+"ave"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	7	"tooU07Yx"	kaikki_enwiktionary
+"pre-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"-vPJRdyO"	kaikki_enwiktionary
+"inter-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"P2ZGFNOp"	kaikki_enwiktionary
+"mini-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"bsO8PC9Y"	kaikki_enwiktionary
+"syn-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"Ll3Z38oQ"	kaikki_enwiktionary
+"lipo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"zyAP0qRz"	kaikki_enwiktionary
+"histo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"m7A6da4B"	kaikki_enwiktionary
+"helio-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"4bKbCuQk"	kaikki_enwiktionary
+"quasi-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"aUVvNR0-"	kaikki_enwiktionary
+"knag"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"V~ImXUCo"	kaikki_enwiktionary
+"meta-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"QIw8dMvY"	kaikki_enwiktionary
+"neuro-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"JF-CULYo"	kaikki_enwiktionary
+"tête-à-tête"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	7	"o7sUNkxs"	kaikki_enwiktionary
+"para-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"AV~aCPaK"	kaikki_enwiktionary
+"Ala"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"QqFAc-Iv"	kaikki_enwiktionary
+"prese"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"RMqWmNiO"	kaikki_enwiktionary
+"elo"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	8	"j0NDRmSP"	kaikki_enwiktionary
+"props"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	8	"~tnRYlJ4"	kaikki_enwiktionary
+"dnia"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"7cuIFQLW"	kaikki_enwiktionary
+"suahili"	"noun"	"n"	<-- TO BE NORMALIZED | RAW -->	2	"7xO3TldD"	kaikki_enwiktionary
+"pro-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"auf4TMcZ"	kaikki_enwiktionary
+"hydro-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"HOBDHqBf"	kaikki_enwiktionary
+"post-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"z6sasQTW"	kaikki_enwiktionary
+"magneto-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"sfALFs~-"	kaikki_enwiktionary
+"bars"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"RChE57X9"	kaikki_enwiktionary
+"nara"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	8	"YI-OJ21J"	kaikki_enwiktionary
+"maks"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"~gEf2a~s"	kaikki_enwiktionary
+"pan-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"m53XsjpT"	kaikki_enwiktionary
+"lisa"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	9	"1vR44xAs"	kaikki_enwiktionary
+"fana"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	10	"IYsDJNrN"	kaikki_enwiktionary
+"hiero-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"jS~tl8Fu"	kaikki_enwiktionary
+"reta"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"Bpo4fzDG"	kaikki_enwiktionary
+"demagogia"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"QdA7rIhu"	kaikki_enwiktionary
+"chlup"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	11	"subUuvsN"	kaikki_enwiktionary
+"holo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"eloj52tt"	kaikki_enwiktionary
+"indo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"-tR8-Bc9"	kaikki_enwiktionary
+"onto-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"Z9tbjdez"	kaikki_enwiktionary
+"tip-top"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	3	"emphFAkA"	kaikki_enwiktionary
+"haplo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"FRuQTBNp"	kaikki_enwiktionary
+"pierdut"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"oYRrwpXH"	kaikki_enwiktionary
+"podatek dochodowy"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"ePnM-jqO"	kaikki_enwiktionary
+"w dół"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"V~XA-5Uv"	kaikki_enwiktionary
+"spoko"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"u9NLqUS4"	kaikki_enwiktionary
+"pantomima"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"uQTkBnbz"	kaikki_enwiktionary
+"stricte"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"Km~7bN5k"	kaikki_enwiktionary
+"czego"	"pron"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"3HN-9xre"	kaikki_enwiktionary
+"tankini"	"noun"	"n"	<-- TO BE NORMALIZED | RAW -->	2	"zX3qhCVN"	kaikki_enwiktionary
+"gdzie Rzym, gdzie Krym"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	12	"jxTvzUUC"	kaikki_enwiktionary
+"Klima"	"name"	"m-pr"	<-- TO BE NORMALIZED | RAW -->	2	"V1OZ3IqU"	kaikki_enwiktionary
+"mieć nadzieję"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"Gq1PvyM1"	kaikki_enwiktionary
+"Heraklit"	"name"	"m-pr"	<-- TO BE NORMALIZED | RAW -->	2	"bYMI6FDM"	kaikki_enwiktionary
+"dba"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"XBBqFuWd"	kaikki_enwiktionary
+"glacjologia"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"zb0kH-PH"	kaikki_enwiktionary
+"zła passa"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	5	"Yueuyplo"	kaikki_enwiktionary
+"budować zamki na lodzie"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"PKccgHej"	kaikki_enwiktionary
+"trochę"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"~mTk9Xjl"	kaikki_enwiktionary
+"kermas"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"Qae~5Os2"	kaikki_enwiktionary
+"notabene"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	7	"D~ECf8ZC"	kaikki_enwiktionary
+"gówno prawda"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	14	"MKmJr8gs"	kaikki_enwiktionary
+"logo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"V-2OOCR1"	kaikki_enwiktionary
+"mimochodem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"ijRHtkzI"	kaikki_enwiktionary
+"opak"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	15	"xaD1XRCm"	kaikki_enwiktionary
+"samum"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"dBzGBmm0"	kaikki_enwiktionary
+"zarada"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"ufiFFhmE"	kaikki_enwiktionary
+"rychło w czas"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"xRg1XFv3"	kaikki_enwiktionary
+"prędzej czy później"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"yPWDZwN0"	kaikki_enwiktionary
+"glotto-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"5N614SNj"	kaikki_enwiktionary
+"na pewno"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"hpitjQfu"	kaikki_enwiktionary
+"moto-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"Fvwylu73"	kaikki_enwiktionary
+"ornito-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"ssMZbkJg"	kaikki_enwiktionary
+"oro-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"rC-2KG3l"	kaikki_enwiktionary
+"miłego dnia"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"oiCrA4E8"	kaikki_enwiktionary
+"steno-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"j2twQN8s"	kaikki_enwiktionary
+"jelonek rogacz"	"noun"	"m-anml"	<-- TO BE NORMALIZED | RAW -->	2	"FLyxl5iO"	kaikki_enwiktionary
+"kardio-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"wb2GGpbb"	kaikki_enwiktionary
+"homeo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"E-KMv6uP"	kaikki_enwiktionary
+"gdzie indziej"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"ext2Puj2"	kaikki_enwiktionary
+"na pamięć"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"cfE3NrX3"	kaikki_enwiktionary
+"wzdłuż"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"SU-lqNJk"	kaikki_enwiktionary
+"preces"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	9	"0GL4FKig"	kaikki_enwiktionary
+"na zewnątrz"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"m~xjvaOf"	kaikki_enwiktionary
+"fuk"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"z89yG6Zh"	kaikki_enwiktionary
+"po prostu"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	16	"m5UiZ731"	kaikki_enwiktionary
+"drugie"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"HZeDejWH"	kaikki_enwiktionary
+"fejs"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	4	"1B9bSXfu"	kaikki_enwiktionary
+"od czasu kiedy"	"conj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"a1o97QFq"	kaikki_enwiktionary
+"kamfora"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"0Xksq2Pb"	kaikki_enwiktionary
+"stegno"	"noun"	"n"	<-- TO BE NORMALIZED | RAW -->	2	"WId0sjvv"	kaikki_enwiktionary
+"duń."	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"1xXBOajT"	kaikki_enwiktionary
+"staro-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"nNaO26dU"	kaikki_enwiktionary
+"dystans do siebie"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"0JVLhmb0"	kaikki_enwiktionary
+"fakt dokonany"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"TMIZweDL"	kaikki_enwiktionary
+"japa"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	17	"qA68S0V3"	kaikki_enwiktionary
+"tokoferol"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"qgVmQemG"	kaikki_enwiktionary
+"mimeograf"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	18	"OqewdCe4"	kaikki_enwiktionary
+"obóz koncentracyjny"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	5	"LGuSs81K"	kaikki_enwiktionary
+"rypa"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"jghc5DrH"	kaikki_enwiktionary
+"spiseg"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	19	"QhCarr3l"	kaikki_enwiktionary
+"sobota pracująca"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	20	"oCzTK7mE"	kaikki_enwiktionary
+"tu jest pies pogrzebany"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"kY265LgB"	kaikki_enwiktionary
+"pod rząd"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	21	"JlUExqPK"	kaikki_enwiktionary
+"most wiszący"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"I1wyDXPN"	kaikki_enwiktionary
+"dołu"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"f~ednDTZ"	kaikki_enwiktionary
+"ko-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"oviqcDbl"	kaikki_enwiktionary
+"po grób"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"7l9j~xZU"	kaikki_enwiktionary
+"raz na ruski rok"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	22	"hA8CY0hs"	kaikki_enwiktionary
+"dzięks"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	8	"pqJynL9r"	kaikki_enwiktionary
+"baś"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	23	"uoCqKc2S"	kaikki_enwiktionary
+"-c"	"suffix"	"pl"	<-- TO BE NORMALIZED | RAW -->	24	"Hc6GZUnE"	kaikki_enwiktionary
+"melo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"V8YK7hMK"	kaikki_enwiktionary
+"mikrofilm"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"4E9vhZf8"	kaikki_enwiktionary
+"chcieć to móc"	"proverb"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"wBJzbQuJ"	kaikki_enwiktionary
+"Eurodeterrent"	"name"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"fRCz6m2S"	kaikki_enwiktionary
+"w zamian"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"XiVcFNwv"	kaikki_enwiktionary
+"Anglja"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"mkHcm3Uq"	kaikki_enwiktionary
+"oko za oko, ząb za ząb"	"proverb"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"9Go7teg-"	kaikki_enwiktionary
+"Pietrucha"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"MvIuPk7H"	kaikki_enwiktionary
+"pyk"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"q7Xm0nHA"	kaikki_enwiktionary
+"jaki ojciec, taki syn"	"proverb"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"AvFarLmP"	kaikki_enwiktionary
+"na dół"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"aVdXoybZ"	kaikki_enwiktionary
+"odrobinę"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"ADspKzuw"	kaikki_enwiktionary
+"kupę"	"pron"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"nkyYvSfc"	kaikki_enwiktionary
+"biegiem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"wHsvzvBH"	kaikki_enwiktionary
+"Polak nie wielbłąd, pić musi"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"euCk-e2A"	kaikki_enwiktionary
+"jasne, jasne"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	25	"4OG8baoi"	kaikki_enwiktionary
+"jada"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"bEPRBlxr"	kaikki_enwiktionary
+"gdzie dwóch Polaków, tam trzy opinie"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"M6qmtOIa"	kaikki_enwiktionary
+"gdzie dwóch Polaków, tam trzy partie"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"Vd3SyrPJ"	kaikki_enwiktionary
+"gdzie dwóch Polaków, tam trzy poglądy"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"dElhYR9o"	kaikki_enwiktionary
+"gdzie dwóch Polaków, tam trzy punkty widzenia"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"Q3vIzk--"	kaikki_enwiktionary
+"silnik turbośmigłowy"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"mn0AmbgY"	kaikki_enwiktionary
+"kąt natarcia"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"qkfPvoyR"	kaikki_enwiktionary
+"nieznane"	"noun"	"n"	<-- TO BE NORMALIZED | RAW -->	2	"1KgR7pnm"	kaikki_enwiktionary
+"skosem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"sVOfR4Qt"	kaikki_enwiktionary
+"Ihnatowicz"	"name"	"m-pr"	<-- TO BE NORMALIZED | RAW -->	2	"JBWN6yHe"	kaikki_enwiktionary
+"jebudu"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	26	"g68SC2DT"	kaikki_enwiktionary
+"uzal"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"AsMmfJC4"	kaikki_enwiktionary
+"giganto-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"KIOmB7Bk"	kaikki_enwiktionary
+"ziarnojady"	"noun"	"m-anml-p"	<-- TO BE NORMALIZED | RAW -->	27	"m4tkrxVx"	kaikki_enwiktionary
+"serwus"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	28	"zgYJL7lI"	kaikki_enwiktionary
+"zbij"	"noun"	"m-anml"	<-- TO BE NORMALIZED | RAW -->	2	"R314NPFU"	kaikki_enwiktionary
+"pędem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"dV4q~zq9"	kaikki_enwiktionary
+"krio-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"4zJDMaGo"	kaikki_enwiktionary
+"czas to pieniądz"	"proverb"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"GL01A0MG"	kaikki_enwiktionary
+"górką"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"FMjWxZku"	kaikki_enwiktionary
+"ujdzie"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"dbNtRsO4"	kaikki_enwiktionary
+"kez"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"bOU8lBap"	kaikki_enwiktionary
+"na chuj"	"pron"	"pl"	<-- TO BE NORMALIZED | RAW -->	14	"2HkcVGzC"	kaikki_enwiktionary
+"mano-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"b5Htxfvz"	kaikki_enwiktionary
+"sfigmo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"g2ZhjCD4"	kaikki_enwiktionary
+"głosem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"0BXfG9N7"	kaikki_enwiktionary
+"orwellizm"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"bdh3HYpE"	kaikki_enwiktionary
+"krypto-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"PZINL7Jd"	kaikki_enwiktionary
+"amfi-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"q~-FT3Sa"	kaikki_enwiktionary
+"mielo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"cLi2chRq"	kaikki_enwiktionary
+"klipa"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"KHMLTBJN"	kaikki_enwiktionary
+"pokrótce"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"hQNISlrl"	kaikki_enwiktionary
+"wice-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"uamS3cSH"	kaikki_enwiktionary
+"kurwa mać"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	14	"HCGqm8vR"	kaikki_enwiktionary
+"ukradkiem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	3	"gD-H0xiN"	kaikki_enwiktionary
+"chyłkiem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"5jxEX1BM"	kaikki_enwiktionary
+"dopiero co"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"SKZfm9pl"	kaikki_enwiktionary
+"na bank"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	16	"5hRjoFdN"	kaikki_enwiktionary
+"na ogół"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"8sSWJkKN"	kaikki_enwiktionary
+"nie tak"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"PgrFupNV"	kaikki_enwiktionary
+"wzdłuż i wszerz"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"xqgbqPKR"	kaikki_enwiktionary
+"ęsi"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	29	"5LV~Wdto"	kaikki_enwiktionary
+"za darmo"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"i-wfpBXp"	kaikki_enwiktionary
+"na dodatek"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"0NesWDUo"	kaikki_enwiktionary
+"w sprawie"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"6xvD0iN-"	kaikki_enwiktionary
+"z powodu"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"2rSiW9A3"	kaikki_enwiktionary
+"odnośnie do"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	30	"zqp1IJJa"	kaikki_enwiktionary
+"na podobieństwo"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"ATIknYTb"	kaikki_enwiktionary
+"mimo to"	"conj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"CtQv5CyF"	kaikki_enwiktionary
+"o włos"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"r1vO3Z5O"	kaikki_enwiktionary
+"o mały włos"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"bIyQnf-g"	kaikki_enwiktionary
+"tył na przód"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"6QBn9aIl"	kaikki_enwiktionary
+"na mocy"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"-l5wHoga"	kaikki_enwiktionary
+"na wszelki wypadek"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"1gZ0KOfI"	kaikki_enwiktionary
+"słowo w słowo"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"fvuDqbOz"	kaikki_enwiktionary
+"na ukos"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"XERel1uo"	kaikki_enwiktionary
+"na skos"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"nKRtaBmU"	kaikki_enwiktionary
+"na bok"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"td2~SrKE"	kaikki_enwiktionary
+"o włos od"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	16	"auqG4rPZ"	kaikki_enwiktionary
+"ze strony"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"-Jb~pHvg"	kaikki_enwiktionary
+"za sprawą"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"CULLYIj7"	kaikki_enwiktionary
+"na niby"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"UL~Hn2b9"	kaikki_enwiktionary
+"chytać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"7ld7eSFK"	kaikki_enwiktionary
+"na szczęście"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"tgUE2~W4"	kaikki_enwiktionary
+"półgębkiem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"FKcPT9Rv"	kaikki_enwiktionary
+"na fest"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"EVY2sN0A"	kaikki_enwiktionary
+"co prawda"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"hOs2qG1X"	kaikki_enwiktionary
+"mieć na myśli"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"ulBZesfW"	kaikki_enwiktionary
+"póki co"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	32	"sYc9f1NS"	kaikki_enwiktionary
+"naprędce"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"eh50LtzS"	kaikki_enwiktionary
+"cacy"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"MDMwy8pP"	kaikki_enwiktionary
+"tak naprawdę"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"UNwsNjLX"	kaikki_enwiktionary
+"równie dobrze"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"lp58IAE8"	kaikki_enwiktionary
+"i tak"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"ZiUmxRfc"	kaikki_enwiktionary
+"mimo wszystko"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"GvT-STfC"	kaikki_enwiktionary
+"co więcej"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"VP4ijZVW"	kaikki_enwiktionary
+"jakim cudem"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"a4FVjjp9"	kaikki_enwiktionary
+"kiedy indziej"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"AjzUED6b"	kaikki_enwiktionary
+"do woli"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"6bcMMMDR"	kaikki_enwiktionary
+"w lot"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"5SqttgG3"	kaikki_enwiktionary
+"na opak"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"S8xONqe2"	kaikki_enwiktionary
+"nie żeby"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"0tQr2pJ9"	kaikki_enwiktionary
+"z całym szacunkiem"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"SMTZ-5K7"	kaikki_enwiktionary
+"wręcz przeciwnie"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"I~64~y43"	kaikki_enwiktionary
+"po dziś dzień"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"1DR8Ur2m"	kaikki_enwiktionary
+"w sobie"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	33	"nkIyLjT5"	kaikki_enwiktionary
+"od teraz"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"3a6J-aZ0"	kaikki_enwiktionary
+"na odwrót"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"MrC2rSxH"	kaikki_enwiktionary
+"na pusty żołądek"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"tCGqTngV"	kaikki_enwiktionary
+"tu i tam"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"ssxATHBd"	kaikki_enwiktionary
+"na golasa"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"cpWUTIN2"	kaikki_enwiktionary
+"mieć znaczenie"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"F40jgEnq"	kaikki_enwiktionary
+"o wiele"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"C9~yRDGd"	kaikki_enwiktionary
+"poniekąd"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	34	"DU~JtzHE"	kaikki_enwiktionary
+"na widok"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"Liejr6J6"	kaikki_enwiktionary
+"mieć w plecy"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"75lbFUp0"	kaikki_enwiktionary
+"mieć miejsce"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"VM8wzT8m"	kaikki_enwiktionary
+"jako że"	"conj"	"pl"	<-- TO BE NORMALIZED | RAW -->	33	"EazoSTFi"	kaikki_enwiktionary
+"od zawsze"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"Y-aTwBXN"	kaikki_enwiktionary
+"w żaden sposób"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"pAMywKSu"	kaikki_enwiktionary
+"na raz"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"7LsNL-NI"	kaikki_enwiktionary
+"łeb w łeb"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"ZtKx0tXX"	kaikki_enwiktionary
+"w przeddzień"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"f7cxiseu"	kaikki_enwiktionary
+"wś-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"DN4uwot5"	kaikki_enwiktionary
+"na cacy"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"GJu-Ngoy"	kaikki_enwiktionary
+"dlatego że"	"conj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"pRGu7rih"	kaikki_enwiktionary
+"w głąb"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"Gxk84FbS"	kaikki_enwiktionary
+"ówdzie"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	7	"PtJgk6DP"	kaikki_enwiktionary
+"dzielić włos na czworo"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"AVdU5Ftd"	kaikki_enwiktionary
+"nad wyraz"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"RVFGS6qH"	kaikki_enwiktionary
+"dzień w dzień"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"0g9YdRdB"	kaikki_enwiktionary
+"w biały dzień"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"xnZqfQiL"	kaikki_enwiktionary
+"na pohybel"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	35	"szeUiZeO"	kaikki_enwiktionary
+"chcąc nie chcąc"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	16	"hoMkXBIw"	kaikki_enwiktionary
+"morda w kubeł"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	36	"bKtKsxHN"	kaikki_enwiktionary
+"a nuż"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"8kVqJZYQ"	kaikki_enwiktionary
+"co prędzej"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"m9VPrjBd"	kaikki_enwiktionary
+"mudzić"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	37	"NHwykpYC"	kaikki_enwiktionary
+"mieć potąd"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	38	"yGMllMiS"	kaikki_enwiktionary
+"dość powiedzieć"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"m50D8h27"	kaikki_enwiktionary
+"ziem"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"F7TSnMXC"	kaikki_enwiktionary
+"bić na alarm"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"xeXk9h4g"	kaikki_enwiktionary
+"mniam"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"00b0xCox"	kaikki_enwiktionary
+"kseno-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"7Wdhz9h9"	kaikki_enwiktionary
+"oksy-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"nvPvC82K"	kaikki_enwiktionary
+"kortyko-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"lpMc~rBU"	kaikki_enwiktionary
+"legitymować"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"6kfL66Wg"	kaikki_enwiktionary
+"izo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"HBwU2ESf"	kaikki_enwiktionary
+"na wspak"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"IBiiAULo"	kaikki_enwiktionary
+"galakto-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"pbcn6r2g"	kaikki_enwiktionary
+"gineko-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"SE8Q6m0n"	kaikki_enwiktionary
+"gliko-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"domv-Afl"	kaikki_enwiktionary
+"gloso-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"rQKa-GLL"	kaikki_enwiktionary
+"granulo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"BwLIPz3x"	kaikki_enwiktionary
+"higro-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"nrDOmk-f"	kaikki_enwiktionary
+"hipso-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"wg-BkhnE"	kaikki_enwiktionary
+"ostrzyć sobie apetyt"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"H9L95yxt"	kaikki_enwiktionary
+"apiać"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	39	"BOPVpGxW"	kaikki_enwiktionary
+"o mało"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"5xSg1DOT"	kaikki_enwiktionary
+"sklero-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"3J8wdeWA"	kaikki_enwiktionary
+"lada dzień"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"z2h7d5rP"	kaikki_enwiktionary
+"iksde"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	40	"enfexszq"	kaikki_enwiktionary
+"na abarot"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"kMMy9N8c"	kaikki_enwiktionary
+"dzień i noc"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"nZjC28on"	kaikki_enwiktionary
+"na baczność"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"KzGLhRkU"	kaikki_enwiktionary
+"trzymać straż"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"n6a-kUtr"	kaikki_enwiktionary
+"strach się bać"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"KWnuU6Ix"	kaikki_enwiktionary
+"ubogi krewny"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	5	"-aJzZmNy"	kaikki_enwiktionary
+"nie czyjś interes"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	16	"bZdmHn-7"	kaikki_enwiktionary
+"szukać igły w stogu siana"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"hvjEM8Pl"	kaikki_enwiktionary
+"na zeszyt"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"0w16lMlC"	kaikki_enwiktionary
+"na kredyt"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"1CqR5cyq"	kaikki_enwiktionary
+"nawet, nawet"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	41	"BYUiq7x0"	kaikki_enwiktionary
+"mieć zryty beret"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	42	"CIps8ReK"	kaikki_enwiktionary
+"niezależnie od"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"2WolpXY-"	kaikki_enwiktionary
+"zależnie od"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"IL8YfpQ7"	kaikki_enwiktionary
+"póty"	"conj"	"pl"	<-- TO BE NORMALIZED | RAW -->	43	"LMPiikls"	kaikki_enwiktionary
+"bić brawo"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"8CQwDtXo"	kaikki_enwiktionary
+"oścież"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	44	"6d~krarA"	kaikki_enwiktionary
+"samolot turbośmigłowy"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"T4eWvvTe"	kaikki_enwiktionary
+"Pan Bóg nierychliwy, ale sprawiedliwy"	"proverb"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"81ZxQdgV"	kaikki_enwiktionary
+"gość w dom, Bóg w dom"	"proverb"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"HkHMYENu"	kaikki_enwiktionary
+"raz na jakiś czas"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"d5DNVnBf"	kaikki_enwiktionary
+"na całość"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"7kk~oQ55"	kaikki_enwiktionary
+"Genia"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"-xXq7ngY"	kaikki_enwiktionary
+"jak nie urok, to sraczka"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	26	"3uHyYEVP"	kaikki_enwiktionary
+"w przód"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"0nElmWy6"	kaikki_enwiktionary
+"na tyle"	"conj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"Y5nmjQzw"	kaikki_enwiktionary
+"a sio"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"GnGJWzJ1"	kaikki_enwiktionary
+"aboć"	"conj"	"pl"	<-- TO BE NORMALIZED | RAW -->	45	"APJ6Akkf"	kaikki_enwiktionary
+"aliż"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	15	"m0bPx4-j"	kaikki_enwiktionary
+"alternatą"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	46	"NEfORNsK"	kaikki_enwiktionary
+"na poczet"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	33	"o8fBoyFF"	kaikki_enwiktionary
+"szast-prast"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	3	"tRLqacoB"	kaikki_enwiktionary
+"byle zbyć"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	47	"C85dTPKe"	kaikki_enwiktionary
+"drzeć koty"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	42	"o-iy5n~5"	kaikki_enwiktionary
+"trzymać za słowo"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	38	"wrqAV6rh"	kaikki_enwiktionary
+"adjabatycznie"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"svSsV8pc"	kaikki_enwiktionary
+"lać miód na serce"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"AsoM4P6M"	kaikki_enwiktionary
+"a więc"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"sKrbWD9W"	kaikki_enwiktionary
+"jeny"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"w9Y2Bcwj"	kaikki_enwiktionary
+"pod koniec"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"niiA3-lR"	kaikki_enwiktionary
+"nad życie"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"P3B9pYxA"	kaikki_enwiktionary
+"lepiej nie mówić"	"phrase"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"D77qnYC-"	kaikki_enwiktionary
+"mówić sam za siebie"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"G9spXPDz"	kaikki_enwiktionary
+"chcieć przez to powiedzieć"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	38	"ClNaSawy"	kaikki_enwiktionary
+"nie chcieć znać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	38	"mOm8sSgX"	kaikki_enwiktionary
+"cześć pracy"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	48	"3uz-ydHM"	kaikki_enwiktionary
+"co jakiś czas"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"fl-sxWBY"	kaikki_enwiktionary
+"jak na zamówienie"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"kfBKatdn"	kaikki_enwiktionary
+"na pół"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"evj9koN6"	kaikki_enwiktionary
+"na cały regulator"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"uZ2FREJE"	kaikki_enwiktionary
+"wynos"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"Vna6wSMf"	kaikki_enwiktionary
+"na ful"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"dYbvysun"	kaikki_enwiktionary
+"na całej linii"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"W-uoQgPk"	kaikki_enwiktionary
+"nie można powiedzieć"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"8carM7GF"	kaikki_enwiktionary
+"mało powiedzieć"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"d7goAKWe"	kaikki_enwiktionary
+"tuż, tuż"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"Kx0XAVop"	kaikki_enwiktionary
+"śmiać się w kułak"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"IFTBJaeo"	kaikki_enwiktionary
+"policzyć na palcach jednej ręki"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	38	"eRSjBagH"	kaikki_enwiktionary
+"prowadzić życie"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"hlPSKpRu"	kaikki_enwiktionary
+"co chwila"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"wgwiBVqw"	kaikki_enwiktionary
+"bo nie"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	16	"-RLLPXUG"	kaikki_enwiktionary
+"brać na dywanik"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	38	"OxS4R1rF"	kaikki_enwiktionary
+"po raz wtóry"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	33	"yqTUkjdR"	kaikki_enwiktionary
+"raz i drugi"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"TDsLkVqM"	kaikki_enwiktionary
+"mierzyć wysoko"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"FVAYymaY"	kaikki_enwiktionary
+"chodzić od drzwi do drzwi"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"UBe~jwLy"	kaikki_enwiktionary
+"wżdy"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	49	"qCQL4ENP"	kaikki_enwiktionary
+"okrągły stół"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	5	"E7yo3uvt"	kaikki_enwiktionary
+"no chyba"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"Ud9xWb31"	kaikki_enwiktionary
+"toćka"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"IciPYfiP"	kaikki_enwiktionary
+"żyć nie umierać"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"poX~Lfg5"	kaikki_enwiktionary
+"pod dyktando"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"FRILsbEM"	kaikki_enwiktionary
+"kapiszi"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	8	"2MMjaEL7"	kaikki_enwiktionary
+"jak na lekarstwo"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"z1fwla8r"	kaikki_enwiktionary
+"na zdrowy rozum"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"jMthHfnt"	kaikki_enwiktionary
+"na korzyść"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"JrOjNWJ2"	kaikki_enwiktionary
+"wet za wet"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	33	"Ei7RQm0J"	kaikki_enwiktionary
+"ot co"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	16	"H-95Sncm"	kaikki_enwiktionary
+"pod słońce"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"fWfNIjcW"	kaikki_enwiktionary
+"ale ale"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	16	"Rm3dd4ky"	kaikki_enwiktionary
+"nie i nie"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"E6uY8rcb"	kaikki_enwiktionary
+"nie to nie"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"4gnFXltW"	kaikki_enwiktionary
+"może by"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"waBr3ZnM"	kaikki_enwiktionary
+"nie wiedzieć czemu"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"ylnZavZ0"	kaikki_enwiktionary
+"prać brudy"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	42	"mXlHYa20"	kaikki_enwiktionary
+"brud, smród i ubóstwo"	"noun"	"m-in,n"	<-- TO BE NORMALIZED | RAW -->	50	"5F-LHByV"	kaikki_enwiktionary
+"na własność"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"vtUUc8QF"	kaikki_enwiktionary
+"pierdzieć w stołek"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	51	"lm1lSZxN"	kaikki_enwiktionary
+"tylko i wyłącznie"	"particle"	"pl"	<-- TO BE NORMALIZED | RAW -->	52	"u6v9cDiX"	kaikki_enwiktionary
+"na przyboś"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"U2~-tXhl"	kaikki_enwiktionary
+"omackiem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"-rlRVz8H"	kaikki_enwiktionary
+"nic dodać, nic ująć"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"6kNeM8xc"	kaikki_enwiktionary
+"na co"	"pron"	"pl"	<-- TO BE NORMALIZED | RAW -->	3	"QZOQYfXS"	kaikki_enwiktionary
+"wisieć i powiewać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	42	"fuPR38Jl"	kaikki_enwiktionary
+"coś tam"	"noun"	"n"	<-- TO BE NORMALIZED | RAW -->	53	"0ZeU5Bgl"	kaikki_enwiktionary
+"jprdl"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	54	"65uS5pky"	kaikki_enwiktionary
+"dęba"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"x9IB9l8T"	kaikki_enwiktionary
+"gloka"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"FvAgsOZA"	kaikki_enwiktionary
+"teraz zaraz"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	16	"m2VjAu5b"	kaikki_enwiktionary
+"bezlisz"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	55	"La948Ueu"	kaikki_enwiktionary
+"na pierwszy ogień"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"UVpSRpfn"	kaikki_enwiktionary
+"na hura"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	50	"ny59QhgV"	kaikki_enwiktionary
+"siemasz"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	8	"tiGpp~bb"	kaikki_enwiktionary
+"trzymać się za kieszeń"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"OE8OJ2q9"	kaikki_enwiktionary
+"Froncek"	"name"	"m-pr"	<-- TO BE NORMALIZED | RAW -->	2	"FWqDQeKD"	kaikki_enwiktionary
+"Łuka"	"name"	"m-pr"	<-- TO BE NORMALIZED | RAW -->	2	"eZdoVOeG"	kaikki_enwiktionary
+"obrosę"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"PwaiseHy"	kaikki_enwiktionary
+"na ogólak"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"4y8qD1-x"	kaikki_enwiktionary
+"Teocha"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"lPv2sz8e"	kaikki_enwiktionary
+"Uliśka"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"pVU1sogl"	kaikki_enwiktionary
+"Wichta"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"JmWMFBsj"	kaikki_enwiktionary
+"bałąk"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"ZGCjEmUU"	kaikki_enwiktionary
+"chylądzią"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"xTjhpd1C"	kaikki_enwiktionary
+"obświarczyć"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	31	"ZRJPvuwV"	kaikki_enwiktionary
+"Ruzia"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"emGchXBf"	kaikki_enwiktionary
+"tu nie bądź"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"tgF-TDd~"	kaikki_enwiktionary
+"Wychowa"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"LtoRAoe4"	kaikki_enwiktionary
+"anksel"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"cX1UYAbV"	kaikki_enwiktionary
+"bólca"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"C0qEJHAX"	kaikki_enwiktionary
+"na wypadek"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"JEV538Rz"	kaikki_enwiktionary
+"cetno"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	56	"VEejpJrh"	kaikki_enwiktionary
+"durchem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"-c084mzL"	kaikki_enwiktionary
+"chwiérutać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"sRY7rcbm"	kaikki_enwiktionary
+"omóna"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"XMjyOtKT"	kaikki_enwiktionary
+"przepusta"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"7uYL7fIt"	kaikki_enwiktionary
+"supernacja"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"b546QXCP"	kaikki_enwiktionary
+"sprachać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	57	"E7jYiQHO"	kaikki_enwiktionary
+"kucyć"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	57	"TQxA58-F"	kaikki_enwiktionary
+"bultać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"HNCbmyao"	kaikki_enwiktionary
+"chachmęt"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"BpX-BlPS"	kaikki_enwiktionary
+"socjo-"	"prefix"	"pl"	<-- TO BE NORMALIZED | RAW -->	1	"VUy1BCLk"	kaikki_enwiktionary
+"memel"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"MKgaLMQv"	kaikki_enwiktionary
+"mytłać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"UfvufM~j"	kaikki_enwiktionary
+"pokracz"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"Ggt~rNCJ"	kaikki_enwiktionary
+"biec jak rajtar"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"0q9BSHlP"	kaikki_enwiktionary
+"szpel"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"YCm~uNeB"	kaikki_enwiktionary
+"chrochać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	57	"M~~IyxXN"	kaikki_enwiktionary
+"cytak"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"KHmOcH5r"	kaikki_enwiktionary
+"jakkléj"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"MCNPwasL"	kaikki_enwiktionary
+"naprochy"	"noun"	"nv-p"	<-- TO BE NORMALIZED | RAW -->	58	"OjmZIU9n"	kaikki_enwiktionary
+"na za rok"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"mezeWlz-"	kaikki_enwiktionary
+"onoraz"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"cil~UAaQ"	kaikki_enwiktionary
+"sygit"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"WdoeJD0t"	kaikki_enwiktionary
+"zawdy"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	9	"84byHa6X"	kaikki_enwiktionary
+"zwága"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"e-Orly3s"	kaikki_enwiktionary
+"kołowrot"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"YSvFQaYT"	kaikki_enwiktionary
+"jęka"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	59	"ooelfgZI"	kaikki_enwiktionary
+"ordnung"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	10	"3Jzt7Oi3"	kaikki_enwiktionary
+"orzołek"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"0pRIvZEn"	kaikki_enwiktionary
+"pośrodek"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	10	"~ayWkX3I"	kaikki_enwiktionary
+"dziaka"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"gCt~GGtb"	kaikki_enwiktionary
+"taraszkować"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	57	"FI~tzEVo"	kaikki_enwiktionary
+"dzień dnia"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"caaXK5Fn"	kaikki_enwiktionary
+"kucbaja"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"YDLqpDSm"	kaikki_enwiktionary
+"gách"	"noun"	"m-pr"	<-- TO BE NORMALIZED | RAW -->	2	"Uqwkv3cn"	kaikki_enwiktionary
+"przodziéj"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"LMq1a5WX"	kaikki_enwiktionary
+"zgłęba"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"WC4dfmfp"	kaikki_enwiktionary
+"hónem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"zKMkzPWu"	kaikki_enwiktionary
+"Jędryś"	"name"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"6UVrWIhP"	kaikki_enwiktionary
+"pobłoga"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"ztOM7xUI"	kaikki_enwiktionary
+"boszcz"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"J8c0PN~A"	kaikki_enwiktionary
+"przerąb"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"hw118n12"	kaikki_enwiktionary
+"stoják"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"Xop6APhx"	kaikki_enwiktionary
+"dziád"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"6mRO-N~d"	kaikki_enwiktionary
+"gląd"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"vB3~S34p"	kaikki_enwiktionary
+"o male"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"yp~Ik6Ar"	kaikki_enwiktionary
+"nasád"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"iYA3KlMl"	kaikki_enwiktionary
+"w cały świat"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	60	"8rItOi-u"	kaikki_enwiktionary
+"poskuta"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"XF-de7NC"	kaikki_enwiktionary
+"spława"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"SHHuOqFE"	kaikki_enwiktionary
+"pomrzyć"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	57	"BvVEK25B"	kaikki_enwiktionary
+"mieć romans"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	61	"ncLHDqqP"	kaikki_enwiktionary
+"czajkiem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"MePFb3J6"	kaikki_enwiktionary
+"przekomary"	"noun"	"nv-p"	<-- TO BE NORMALIZED | RAW -->	58	"WAMMOid3"	kaikki_enwiktionary
+"wyćwika"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"~yHYsn6l"	kaikki_enwiktionary
+"bułasyć"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	57	"-qUPkvY6"	kaikki_enwiktionary
+"odchrzypnąć"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	31	"mVyA-McV"	kaikki_enwiktionary
+"pedać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"1tLxvKS9"	kaikki_enwiktionary
+"w opak"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"EPn~9Tng"	kaikki_enwiktionary
+"námioł"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"J8Iwi21u"	kaikki_enwiktionary
+"na młóto"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"zFlmI7rF"	kaikki_enwiktionary
+"ôdmach"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"CKOMMLhf"	kaikki_enwiktionary
+"prácka"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"2StIfcZp"	kaikki_enwiktionary
+"záchciáł"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"7vkpbE1j"	kaikki_enwiktionary
+"bącek"	"noun"	"m-anml"	<-- TO BE NORMALIZED | RAW -->	2	"nTZ45qsr"	kaikki_enwiktionary
+"psia bryć"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	62	"TItXOeQl"	kaikki_enwiktionary
+"pál"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"dbXZf-Jn"	kaikki_enwiktionary
+"wszeń"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"-D7Q~0MY"	kaikki_enwiktionary
+"na uwziątek"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"OH8JSEcJ"	kaikki_enwiktionary
+"przełaz"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"TgWj1hwB"	kaikki_enwiktionary
+"upodoba"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"L1bH-CjI"	kaikki_enwiktionary
+"mieć za nic"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"9areLv-A"	kaikki_enwiktionary
+"wsegdy"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"r0WuTkLY"	kaikki_enwiktionary
+"hołowa"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	55	"mJAZiotL"	kaikki_enwiktionary
+"trzymać krótko"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	63	"yYVhHFk3"	kaikki_enwiktionary
+"Aguś"	"name"	"f-pr"	<-- TO BE NORMALIZED | RAW -->	64	"pe64auuv"	kaikki_enwiktionary
+"szczupać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"rAN3Kw1j"	kaikki_enwiktionary
+"brzustynki"	"noun"	"nv-p"	<-- TO BE NORMALIZED | RAW -->	58	"VQAELFx7"	kaikki_enwiktionary
+"ćklánka"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"n4E992Wx"	kaikki_enwiktionary
+"konnami"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"esUVHHYk"	kaikki_enwiktionary
+"odrzyny"	"noun"	"nv-p"	<-- TO BE NORMALIZED | RAW -->	58	"7Xc9h125"	kaikki_enwiktionary
+"na podób"	"prep"	"pl"	<-- TO BE NORMALIZED | RAW -->	9	"4hk4NCVH"	kaikki_enwiktionary
+"precesyjá"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"31VtHLNr"	kaikki_enwiktionary
+"przyznawać się do siebie"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	57	"72oinJHz"	kaikki_enwiktionary
+"nę"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	55	"dwt~Jbzr"	kaikki_enwiktionary
+"na sprzedaż"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"gDnjjR9o"	kaikki_enwiktionary
+"wziąć się w półki"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	57	"CEi3FPn~"	kaikki_enwiktionary
+"scesnóć"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	57	"eMVaMhmS"	kaikki_enwiktionary
+"tak trzymać"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	5	"mxVf1-Wi"	kaikki_enwiktionary
+"gawrosz"	"noun"	"m-pr"	<-- TO BE NORMALIZED | RAW -->	7	"l33NZsul"	kaikki_enwiktionary
+"ôbstoje"	"noun"	"nv-p"	<-- TO BE NORMALIZED | RAW -->	58	"GCYyRm~m"	kaikki_enwiktionary
+"unistorzyć"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	31	"RQ9oqDqF"	kaikki_enwiktionary
+"za kawałek"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	9	"6vI0Pg9W"	kaikki_enwiktionary
+"krosić"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	65	"HJVKiPET"	kaikki_enwiktionary
+"być za pumietło"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	37	"mo6d9UOr"	kaikki_enwiktionary
+"porgać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	37	"X8CZQxTP"	kaikki_enwiktionary
+"prukać kwiaty wodą"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	9	"AvqNmLPu"	kaikki_enwiktionary
+"przyłozóny"	"verb"	"pass"	<-- TO BE NORMALIZED | RAW -->	66	"dB8e3~2R"	kaikki_enwiktionary
+"serzyć"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	9	"H7ipK-8A"	kaikki_enwiktionary
+"swędra"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	9	"r66rlQUB"	kaikki_enwiktionary
+"ûgodać"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	9	"cCRswbge"	kaikki_enwiktionary
+"ûpęd"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	9	"VHvvPIUx"	kaikki_enwiktionary
+"zdziery"	"noun"	"nv-p"	<-- TO BE NORMALIZED | RAW -->	67	"xIgBeNi3"	kaikki_enwiktionary
+"znowiać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	65	"KGCVbu1x"	kaikki_enwiktionary
+"koleją"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"L2-sdFO9"	kaikki_enwiktionary
+"Biała Noga"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"Fm3iK~JF"	kaikki_enwiktionary
+"Cárna"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"TCSHS4uK"	kaikki_enwiktionary
+"raz w kilka czas"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"M4InQaRN"	kaikki_enwiktionary
+"dziś na jutro"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"pLCjJTHI"	kaikki_enwiktionary
+"po równo"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"pO1~6Ato"	kaikki_enwiktionary
+"przyjść na koniec"	"verb"	"pf"	<-- TO BE NORMALIZED | RAW -->	57	"8rZPR~25"	kaikki_enwiktionary
+"kurła"	"intj"	"pl"	<-- TO BE NORMALIZED | RAW -->	68	"UB1XBfij"	kaikki_enwiktionary
+"Młódka"	"name"	"f"	<-- TO BE NORMALIZED | RAW -->	2	"QYvRLY4T"	kaikki_enwiktionary
+"oddany chleb"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"e4bpnQ6X"	kaikki_enwiktionary
+"Bogu oddawać"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	31	"7wy1dfAU"	kaikki_enwiktionary
+"kę"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	9	"tyMduSVC"	kaikki_enwiktionary
+"skręta"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	9	"2IXW2zlE"	kaikki_enwiktionary
+"sporząda"	"noun"	"f"	<-- TO BE NORMALIZED | RAW -->	9	"C5A6LHAu"	kaikki_enwiktionary
+"wydzierz"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	9	"6OejbImi"	kaikki_enwiktionary
+"ausius"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"LrQPvhy3"	kaikki_enwiktionary
+"copnik"	"noun"	"m-pr"	<-- TO BE NORMALIZED | RAW -->	2	"UpepIpkp"	kaikki_enwiktionary
+"mieć na piwo"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	57	"t6ke8liD"	kaikki_enwiktionary
+"dopust boski"	"noun"	"m-in"	<-- TO BE NORMALIZED | RAW -->	2	"1ASe1TKt"	kaikki_enwiktionary
+"godać na jedno"	"verb"	"impf"	<-- TO BE NORMALIZED | RAW -->	13	"ySbfQTDg"	kaikki_enwiktionary
+"a tu"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"QazRlUgY"	kaikki_enwiktionary
+"a tymczasem"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"iOF-bcny"	kaikki_enwiktionary
+"tak i owak"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	5	"px9HcnGu"	kaikki_enwiktionary
+"tak jakoś"	"adv"	"-"	<-- TO BE NORMALIZED | RAW -->	2	"dS5qfyvn"	kaikki_enwiktionary

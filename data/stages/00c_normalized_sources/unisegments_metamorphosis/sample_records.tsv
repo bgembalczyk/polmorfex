@@ -1,126 +1,126 @@
-form	lemma	upos	segmentation	gender	aspect	case	degree	number	sources
-angela	Angela	PROPN	angel + a	Fem		Nom		Sing	unisegments_metamorphosis
-christian	Christian	PROPN	christian	Masc.Hum		Nom		Sing	unisegments_metamorphosis
-gerwazyna	Gerwazyna	PROPN	gerwazyn + a	Fem		Nom		Sing	unisegments_metamorphosis
-hynek	Hynek	PROPN	hynek	Masc.Hum		Nom		Sing	unisegments_metamorphosis
-oliveira	Oliveira	PROPN	oliveir + a	Masc.Hum		Nom		Sing	unisegments_metamorphosis
-salander	Salander	PROPN	salander	Masc.Hum		Nom		Sing	unisegments_metamorphosis
-swann	Swann	PROPN	swann	Masc.Hum		Nom		Sing	unisegments_metamorphosis
-sylas	Sylas	PROPN	sylas	Masc.Hum		Nom		Sing	unisegments_metamorphosis
-aby	aby	SCONJ	a + by						unisegments_metamorphosis
-ależ	ależ	PART	ale + ż						unisegments_metamorphosis
-babcia	babcia	NOUN	babci + a	Fem		Nom		Sing	unisegments_metamorphosis
-beztrosko	beztrosko	ADV	bez + trosk + o				Pos		unisegments_metamorphosis
-bowiem	bowiem	SCONJ	bo + wie + m						unisegments_metamorphosis
-broń	broń	NOUN	broń	Fem		Nom		Sing	unisegments_metamorphosis
-chyba	chyba	PART	chyb + a						unisegments_metamorphosis
-cierpienie	cierpienie	NOUN	cierpi + e + ni + e	Neut		Acc		Sing	unisegments_metamorphosis
-ciszę	cisza	NOUN	cisz + ę	Fem		Acc		Sing	unisegments_metamorphosis
-ciągle	ciągle	ADV	ciąg + l + e				Pos		unisegments_metamorphosis
-cmentarzu	cmentarz	NOUN	cmentarz + u	Masc.Inan		Loc		Sing	unisegments_metamorphosis
-ludzie	człowiek	NOUN	ludz + ie	Masc.Hum		Nom		Plur	unisegments_metamorphosis
-dalej	daleko	ADV	dal + ej				Cmp		unisegments_metamorphosis
-daszkiem	daszek	NOUN	dasz + ki + em	Masc.Inan		Ins		Sing	unisegments_metamorphosis
-datę	data	NOUN	dat + ę	Fem		Acc		Sing	unisegments_metamorphosis
-dawać	dawać	VERB	d + a + w + a + ć		Imp				unisegments_metamorphosis
-dobrego	dobry	ADJ	dobr + ego	Neut		Gen	Pos	Sing	unisegments_metamorphosis
-drugiej	drugi	ADJ	drugi + ej	Fem		Gen	Pos	Sing	unisegments_metamorphosis
-dużo	dużo	ADV	duż + o				Pos		unisegments_metamorphosis
-dwudziesty	dwudziesty	ADJ	dw + u + dzies + t + y	Masc.Inan		Nom	Pos	Sing	unisegments_metamorphosis
-epoki	epoka	NOUN	epok + i	Fem		Gen		Sing	unisegments_metamorphosis
-formy	forma	NOUN	form + y	Fem		Gen		Sing	unisegments_metamorphosis
-grubsza	gruby	ADJ	grub + sz + a	Fem		Nom	Cmp	Sing	unisegments_metamorphosis
-głos	głos	NOUN	głos	Masc.Inan		Acc		Sing	unisegments_metamorphosis
-głowy	głowa	NOUN	głow + y	Fem		Gen		Sing	unisegments_metamorphosis
-historię	historia	NOUN	histori + ę	Fem		Acc		Sing	unisegments_metamorphosis
-szło	iść	VERB	sz + ł + o	Neut	Imp			Sing	unisegments_metamorphosis
-jazdy	jazda	NOUN	jazd + y	Fem		Gen		Sing	unisegments_metamorphosis
-jednak	jednak	PART	jedn + ak						unisegments_metamorphosis
-karmić	karmić	VERB	karm + i + ć		Imp				unisegments_metamorphosis
-kieszeni	kieszeń	NOUN	kieszen + i	Fem		Loc		Sing	unisegments_metamorphosis
-kobieta	kobieta	NOUN	kobiet + a	Fem		Nom		Sing	unisegments_metamorphosis
-kolejna	kolejny	ADJ	kolej + n + a	Fem		Nom	Pos	Sing	unisegments_metamorphosis
-końcu	koniec	NOUN	końc + u	Masc.Inan		Loc		Sing	unisegments_metamorphosis
-krótko	krótko	ADV	krót + k + o				Pos		unisegments_metamorphosis
-lekką	lekki	ADJ	lek + k + ą	Fem		Ins	Pos	Sing	unisegments_metamorphosis
-miejsce	miejsce	NOUN	miejsc + e	Neut		Acc		Sing	unisegments_metamorphosis
-mocno	mocno	ADV	moc + n + o				Pos		unisegments_metamorphosis
-myślał	myśleć	VERB	myśl + a + ł	Masc.Hum	Imp			Sing	unisegments_metamorphosis
-najwyraźniej	najwyraźniej	PART	naj + wy + raź + n + iej						unisegments_metamorphosis
-naprawdę	naprawdę	PART	na + praw + d + ę						unisegments_metamorphosis
-nie	nie	CCONJ	nie						unisegments_metamorphosis
-niechętnie	niechętnie	ADV	nie + chęt + n + ie				Pos		unisegments_metamorphosis
-niemiecki	niemiecki	ADJ	niemiec + k + i	Masc.Hum		Nom	Pos	Sing	unisegments_metamorphosis
-niewielkiego	niewielki	ADJ	nie + wiel + ki + ego	Masc.Inan		Gen	Pos	Sing	unisegments_metamorphosis
-nocy	noc	NOUN	noc + y	Fem		Loc		Sing	unisegments_metamorphosis
-obecnością	obecność	NOUN	obec + n + ości + ą	Fem		Ins		Sing	unisegments_metamorphosis
-oczywiście	oczywiście	ADV	ocz + y + w + iśc + ie				Pos		unisegments_metamorphosis
-oczyścić	oczyścić	VERB	o + czyśc + i + ć		Perf				unisegments_metamorphosis
-oddech	oddech	NOUN	od + dech	Masc.Inan		Acc		Sing	unisegments_metamorphosis
-otarła	otrzeć	VERB	o + tar + ł + a	Fem	Perf			Sing	unisegments_metamorphosis
-panu	pan	NOUN	pan + u	Masc.Hum		Dat		Sing	unisegments_metamorphosis
-par	para	NOUN	par	Fem		Gen		Plur	unisegments_metamorphosis
-patrzyli	patrzyć	VERB	patrz + y + l + i	Masc.Hum	Imp			Plur	unisegments_metamorphosis
-paznokcie	paznokieć	NOUN	paz + nokc + ie	Masc.Inan		Acc		Plur	unisegments_metamorphosis
-padło	paść	VERB	pad + ł + o	Neut	Perf			Sing	unisegments_metamorphosis
-pewnością	pewność	NOUN	pewn + ości + ą	Fem		Ins		Sing	unisegments_metamorphosis
-pierwsze	pierwszy	ADJ	pierw + sz + e	Neut		Acc	Pos	Sing	unisegments_metamorphosis
-pięknie	pięknie	ADV	piękn + ie				Pos		unisegments_metamorphosis
-początku	początek	NOUN	po + cząt + k + u	Masc.Inan		Gen		Sing	unisegments_metamorphosis
-podobno	podobno	PART	po + dob + n + o						unisegments_metamorphosis
-podobny	podobny	ADJ	po + dob + n + y	Masc.Inan		Nom	Pos	Sing	unisegments_metamorphosis
-prezes	prezes	NOUN	prezes	Masc.Hum		Nom		Sing	unisegments_metamorphosis
-przekonała	przekonać	VERB	prze + kon + a + ł + a	Fem	Perf			Sing	unisegments_metamorphosis
-przewagę	przewaga	NOUN	prze + wag + ę	Fem		Acc		Sing	unisegments_metamorphosis
-przeżyć	przeżyć	VERB	prze + ży + ć		Perf				unisegments_metamorphosis
-przyniosła	przynieść	VERB	przy + nios + ł + a	Fem	Perf			Sing	unisegments_metamorphosis
-przynosił	przynosić	VERB	przy + nos + i + ł	Masc.Hum	Imp			Sing	unisegments_metamorphosis
-przyszłości	przyszłość	NOUN	przy + sz + ł + ośc + i	Fem		Loc		Sing	unisegments_metamorphosis
-pytał	pytać	VERB	pyt + a + ł	Masc.Hum	Imp			Sing	unisegments_metamorphosis
-później	późno	ADV	późn + iej				Cmp		unisegments_metamorphosis
-rodzinna	rodzinny	ADJ	rodz + in + n + a	Fem		Nom	Pos	Sing	unisegments_metamorphosis
-lat	rok	NOUN	lat	Masc.Inan		Gen		Plur	unisegments_metamorphosis
-rynku	rynek	NOUN	rynk + u	Masc.Inan		Loc		Sing	unisegments_metamorphosis
-rzeczy	rzecz	NOUN	rzecz + y	Fem		Gen		Plur	unisegments_metamorphosis
-rzeki	rzeka	NOUN	rzek + i	Fem		Gen		Sing	unisegments_metamorphosis
-sensem	sens	NOUN	sens + em	Masc.Inan		Ins		Sing	unisegments_metamorphosis
-sir	sir	NOUN	sir	Masc.Hum		Nom		Sing	unisegments_metamorphosis
-skłonność	skłonność	NOUN	s + kłon + n + ość	Fem		Acc		Sing	unisegments_metamorphosis
-spojrzenia	spojrzenie	NOUN	s + po + jrze + ni + a	Neut		Nom		Plur	unisegments_metamorphosis
-sposób	sposób	NOUN	s + po + sób	Masc.Inan		Acc		Sing	unisegments_metamorphosis
-sprawach	sprawa	NOUN	s + praw + ach	Fem		Loc		Plur	unisegments_metamorphosis
-stron	strona	NOUN	stron	Fem		Gen		Plur	unisegments_metamorphosis
-szarym	szary	ADJ	szar + ym	Masc.Inan		Loc	Pos	Sing	unisegments_metamorphosis
-szkole	szkoła	NOUN	szkol + e	Fem		Loc		Sing	unisegments_metamorphosis
-trudem	trud	NOUN	trud + em	Masc.Inan		Ins		Sing	unisegments_metamorphosis
-typu	typ	NOUN	typ + u	Masc.Inan		Gen		Sing	unisegments_metamorphosis
-ukłucie	ukłucie	NOUN	u + kłuci + e	Neut		Acc		Sing	unisegments_metamorphosis
-uliczce	uliczka	NOUN	ulicz + c + e	Fem		Loc		Sing	unisegments_metamorphosis
-umowy	umowa	NOUN	u + mow + y	Fem		Gen		Sing	unisegments_metamorphosis
-ułożył	ułożyć	VERB	u + łoż + y + ł	Masc.Hum	Perf			Sing	unisegments_metamorphosis
-uśmiechnął	uśmiechnąć	VERB	u + śmiech + ną + ł	Masc.Hum	Perf			Sing	unisegments_metamorphosis
-ważniejsze	ważny	ADJ	waż + ni + ej + sz + e	Neut		Nom	Cmp	Sing	unisegments_metamorphosis
-wcześniej	wcześnie	ADV	w + cześ + n + iej				Cmp		unisegments_metamorphosis
-wesoło	wesoło	ADV	wesoł + o				Pos		unisegments_metamorphosis
-wizyt	wizyta	NOUN	wizyt	Fem		Gen		Plur	unisegments_metamorphosis
-wodą	woda	NOUN	wod + ą	Fem		Ins		Sing	unisegments_metamorphosis
-wracali	wracać	VERB	wrac + a + l + i	Masc.Hum	Imp			Plur	unisegments_metamorphosis
-wspólnego	wspólny	ADJ	w + spól + n + ego	Neut		Gen	Pos	Sing	unisegments_metamorphosis
-wydając	wydawać	VERB	wy + d + a + jąc		Imp				unisegments_metamorphosis
-własne	własny	ADJ	włas + n + e	Neut		Acc	Pos	Plur	unisegments_metamorphosis
-właśnie	właśnie	PART	właś + n + ie						unisegments_metamorphosis
-zadanie	zadanie	NOUN	za + d + a + ni + e	Neut		Nom		Sing	unisegments_metamorphosis
-zapytał	zapytać	VERB	za + pyt + a + ł	Masc.Hum	Perf			Sing	unisegments_metamorphosis
-zniknęła	zniknąć	VERB	z + nik + nę + ł + a	Fem	Perf			Sing	unisegments_metamorphosis
-znosić	znosić	VERB	z + nos + i + ć		Imp				unisegments_metamorphosis
-znów	znów	PART	z + nów						unisegments_metamorphosis
-zrobić	zrobić	VERB	z + rob + i + ć		Perf				unisegments_metamorphosis
-zwrócił	zwrócić	VERB	z + wróc + i + ł	Masc.Hum	Perf			Sing	unisegments_metamorphosis
-złota	złoto	NOUN	złot + a	Neut		Gen		Sing	unisegments_metamorphosis
-łóżku	łóżko	NOUN	łóż + k + u	Neut		Loc		Sing	unisegments_metamorphosis
-ścianie	ściana	NOUN	ścian + ie	Fem		Loc		Sing	unisegments_metamorphosis
-śmiercią	śmierć	NOUN	śmierci + ą	Fem		Ins		Sing	unisegments_metamorphosis
-śnieg	śnieg	NOUN	śnieg	Masc.Inan		Nom		Sing	unisegments_metamorphosis
-śniło	śnić	VERB	śn + i + ł + o	Neut	Imp			Sing	unisegments_metamorphosis
-śpiew	śpiew	NOUN	śpiew	Masc.Inan		Acc		Sing	unisegments_metamorphosis
-żona	żona	NOUN	żon + a	Fem		Nom		Sing	unisegments_metamorphosis
+form	lemma	upos	gender	aspect	case	degree	number	DIVIDER	segmentation	sources
+angela	Angela	PROPN	Fem		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	angel + a	unisegments_metamorphosis
+christian	Christian	PROPN	Masc.Hum		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	christian	unisegments_metamorphosis
+gerwazyna	Gerwazyna	PROPN	Fem		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	gerwazyn + a	unisegments_metamorphosis
+hynek	Hynek	PROPN	Masc.Hum		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	hynek	unisegments_metamorphosis
+oliveira	Oliveira	PROPN	Masc.Hum		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	oliveir + a	unisegments_metamorphosis
+salander	Salander	PROPN	Masc.Hum		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	salander	unisegments_metamorphosis
+swann	Swann	PROPN	Masc.Hum		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	swann	unisegments_metamorphosis
+sylas	Sylas	PROPN	Masc.Hum		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	sylas	unisegments_metamorphosis
+aby	aby	SCONJ						<-- TO BE NORMALIZED | RAW -->	a + by	unisegments_metamorphosis
+ależ	ależ	PART						<-- TO BE NORMALIZED | RAW -->	ale + ż	unisegments_metamorphosis
+babcia	babcia	NOUN	Fem		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	babci + a	unisegments_metamorphosis
+beztrosko	beztrosko	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	bez + trosk + o	unisegments_metamorphosis
+bowiem	bowiem	SCONJ						<-- TO BE NORMALIZED | RAW -->	bo + wie + m	unisegments_metamorphosis
+broń	broń	NOUN	Fem		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	broń	unisegments_metamorphosis
+chyba	chyba	PART						<-- TO BE NORMALIZED | RAW -->	chyb + a	unisegments_metamorphosis
+cierpienie	cierpienie	NOUN	Neut		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	cierpi + e + ni + e	unisegments_metamorphosis
+ciszę	cisza	NOUN	Fem		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	cisz + ę	unisegments_metamorphosis
+ciągle	ciągle	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	ciąg + l + e	unisegments_metamorphosis
+cmentarzu	cmentarz	NOUN	Masc.Inan		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	cmentarz + u	unisegments_metamorphosis
+ludzie	człowiek	NOUN	Masc.Hum		Nom		Plur	<-- TO BE NORMALIZED | RAW -->	ludz + ie	unisegments_metamorphosis
+dalej	daleko	ADV				Cmp		<-- TO BE NORMALIZED | RAW -->	dal + ej	unisegments_metamorphosis
+daszkiem	daszek	NOUN	Masc.Inan		Ins		Sing	<-- TO BE NORMALIZED | RAW -->	dasz + ki + em	unisegments_metamorphosis
+datę	data	NOUN	Fem		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	dat + ę	unisegments_metamorphosis
+dawać	dawać	VERB		Imp				<-- TO BE NORMALIZED | RAW -->	d + a + w + a + ć	unisegments_metamorphosis
+dobrego	dobry	ADJ	Neut		Gen	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	dobr + ego	unisegments_metamorphosis
+drugiej	drugi	ADJ	Fem		Gen	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	drugi + ej	unisegments_metamorphosis
+dużo	dużo	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	duż + o	unisegments_metamorphosis
+dwudziesty	dwudziesty	ADJ	Masc.Inan		Nom	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	dw + u + dzies + t + y	unisegments_metamorphosis
+epoki	epoka	NOUN	Fem		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	epok + i	unisegments_metamorphosis
+formy	forma	NOUN	Fem		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	form + y	unisegments_metamorphosis
+grubsza	gruby	ADJ	Fem		Nom	Cmp	Sing	<-- TO BE NORMALIZED | RAW -->	grub + sz + a	unisegments_metamorphosis
+głos	głos	NOUN	Masc.Inan		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	głos	unisegments_metamorphosis
+głowy	głowa	NOUN	Fem		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	głow + y	unisegments_metamorphosis
+historię	historia	NOUN	Fem		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	histori + ę	unisegments_metamorphosis
+szło	iść	VERB	Neut	Imp			Sing	<-- TO BE NORMALIZED | RAW -->	sz + ł + o	unisegments_metamorphosis
+jazdy	jazda	NOUN	Fem		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	jazd + y	unisegments_metamorphosis
+jednak	jednak	PART						<-- TO BE NORMALIZED | RAW -->	jedn + ak	unisegments_metamorphosis
+karmić	karmić	VERB		Imp				<-- TO BE NORMALIZED | RAW -->	karm + i + ć	unisegments_metamorphosis
+kieszeni	kieszeń	NOUN	Fem		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	kieszen + i	unisegments_metamorphosis
+kobieta	kobieta	NOUN	Fem		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	kobiet + a	unisegments_metamorphosis
+kolejna	kolejny	ADJ	Fem		Nom	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	kolej + n + a	unisegments_metamorphosis
+końcu	koniec	NOUN	Masc.Inan		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	końc + u	unisegments_metamorphosis
+krótko	krótko	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	krót + k + o	unisegments_metamorphosis
+lekką	lekki	ADJ	Fem		Ins	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	lek + k + ą	unisegments_metamorphosis
+miejsce	miejsce	NOUN	Neut		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	miejsc + e	unisegments_metamorphosis
+mocno	mocno	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	moc + n + o	unisegments_metamorphosis
+myślał	myśleć	VERB	Masc.Hum	Imp			Sing	<-- TO BE NORMALIZED | RAW -->	myśl + a + ł	unisegments_metamorphosis
+najwyraźniej	najwyraźniej	PART						<-- TO BE NORMALIZED | RAW -->	naj + wy + raź + n + iej	unisegments_metamorphosis
+naprawdę	naprawdę	PART						<-- TO BE NORMALIZED | RAW -->	na + praw + d + ę	unisegments_metamorphosis
+nie	nie	CCONJ						<-- TO BE NORMALIZED | RAW -->	nie	unisegments_metamorphosis
+niechętnie	niechętnie	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	nie + chęt + n + ie	unisegments_metamorphosis
+niemiecki	niemiecki	ADJ	Masc.Hum		Nom	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	niemiec + k + i	unisegments_metamorphosis
+niewielkiego	niewielki	ADJ	Masc.Inan		Gen	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	nie + wiel + ki + ego	unisegments_metamorphosis
+nocy	noc	NOUN	Fem		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	noc + y	unisegments_metamorphosis
+obecnością	obecność	NOUN	Fem		Ins		Sing	<-- TO BE NORMALIZED | RAW -->	obec + n + ości + ą	unisegments_metamorphosis
+oczywiście	oczywiście	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	ocz + y + w + iśc + ie	unisegments_metamorphosis
+oczyścić	oczyścić	VERB		Perf				<-- TO BE NORMALIZED | RAW -->	o + czyśc + i + ć	unisegments_metamorphosis
+oddech	oddech	NOUN	Masc.Inan		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	od + dech	unisegments_metamorphosis
+otarła	otrzeć	VERB	Fem	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	o + tar + ł + a	unisegments_metamorphosis
+panu	pan	NOUN	Masc.Hum		Dat		Sing	<-- TO BE NORMALIZED | RAW -->	pan + u	unisegments_metamorphosis
+par	para	NOUN	Fem		Gen		Plur	<-- TO BE NORMALIZED | RAW -->	par	unisegments_metamorphosis
+patrzyli	patrzyć	VERB	Masc.Hum	Imp			Plur	<-- TO BE NORMALIZED | RAW -->	patrz + y + l + i	unisegments_metamorphosis
+paznokcie	paznokieć	NOUN	Masc.Inan		Acc		Plur	<-- TO BE NORMALIZED | RAW -->	paz + nokc + ie	unisegments_metamorphosis
+padło	paść	VERB	Neut	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	pad + ł + o	unisegments_metamorphosis
+pewnością	pewność	NOUN	Fem		Ins		Sing	<-- TO BE NORMALIZED | RAW -->	pewn + ości + ą	unisegments_metamorphosis
+pierwsze	pierwszy	ADJ	Neut		Acc	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	pierw + sz + e	unisegments_metamorphosis
+pięknie	pięknie	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	piękn + ie	unisegments_metamorphosis
+początku	początek	NOUN	Masc.Inan		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	po + cząt + k + u	unisegments_metamorphosis
+podobno	podobno	PART						<-- TO BE NORMALIZED | RAW -->	po + dob + n + o	unisegments_metamorphosis
+podobny	podobny	ADJ	Masc.Inan		Nom	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	po + dob + n + y	unisegments_metamorphosis
+prezes	prezes	NOUN	Masc.Hum		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	prezes	unisegments_metamorphosis
+przekonała	przekonać	VERB	Fem	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	prze + kon + a + ł + a	unisegments_metamorphosis
+przewagę	przewaga	NOUN	Fem		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	prze + wag + ę	unisegments_metamorphosis
+przeżyć	przeżyć	VERB		Perf				<-- TO BE NORMALIZED | RAW -->	prze + ży + ć	unisegments_metamorphosis
+przyniosła	przynieść	VERB	Fem	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	przy + nios + ł + a	unisegments_metamorphosis
+przynosił	przynosić	VERB	Masc.Hum	Imp			Sing	<-- TO BE NORMALIZED | RAW -->	przy + nos + i + ł	unisegments_metamorphosis
+przyszłości	przyszłość	NOUN	Fem		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	przy + sz + ł + ośc + i	unisegments_metamorphosis
+pytał	pytać	VERB	Masc.Hum	Imp			Sing	<-- TO BE NORMALIZED | RAW -->	pyt + a + ł	unisegments_metamorphosis
+później	późno	ADV				Cmp		<-- TO BE NORMALIZED | RAW -->	późn + iej	unisegments_metamorphosis
+rodzinna	rodzinny	ADJ	Fem		Nom	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	rodz + in + n + a	unisegments_metamorphosis
+lat	rok	NOUN	Masc.Inan		Gen		Plur	<-- TO BE NORMALIZED | RAW -->	lat	unisegments_metamorphosis
+rynku	rynek	NOUN	Masc.Inan		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	rynk + u	unisegments_metamorphosis
+rzeczy	rzecz	NOUN	Fem		Gen		Plur	<-- TO BE NORMALIZED | RAW -->	rzecz + y	unisegments_metamorphosis
+rzeki	rzeka	NOUN	Fem		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	rzek + i	unisegments_metamorphosis
+sensem	sens	NOUN	Masc.Inan		Ins		Sing	<-- TO BE NORMALIZED | RAW -->	sens + em	unisegments_metamorphosis
+sir	sir	NOUN	Masc.Hum		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	sir	unisegments_metamorphosis
+skłonność	skłonność	NOUN	Fem		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	s + kłon + n + ość	unisegments_metamorphosis
+spojrzenia	spojrzenie	NOUN	Neut		Nom		Plur	<-- TO BE NORMALIZED | RAW -->	s + po + jrze + ni + a	unisegments_metamorphosis
+sposób	sposób	NOUN	Masc.Inan		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	s + po + sób	unisegments_metamorphosis
+sprawach	sprawa	NOUN	Fem		Loc		Plur	<-- TO BE NORMALIZED | RAW -->	s + praw + ach	unisegments_metamorphosis
+stron	strona	NOUN	Fem		Gen		Plur	<-- TO BE NORMALIZED | RAW -->	stron	unisegments_metamorphosis
+szarym	szary	ADJ	Masc.Inan		Loc	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	szar + ym	unisegments_metamorphosis
+szkole	szkoła	NOUN	Fem		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	szkol + e	unisegments_metamorphosis
+trudem	trud	NOUN	Masc.Inan		Ins		Sing	<-- TO BE NORMALIZED | RAW -->	trud + em	unisegments_metamorphosis
+typu	typ	NOUN	Masc.Inan		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	typ + u	unisegments_metamorphosis
+ukłucie	ukłucie	NOUN	Neut		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	u + kłuci + e	unisegments_metamorphosis
+uliczce	uliczka	NOUN	Fem		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	ulicz + c + e	unisegments_metamorphosis
+umowy	umowa	NOUN	Fem		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	u + mow + y	unisegments_metamorphosis
+ułożył	ułożyć	VERB	Masc.Hum	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	u + łoż + y + ł	unisegments_metamorphosis
+uśmiechnął	uśmiechnąć	VERB	Masc.Hum	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	u + śmiech + ną + ł	unisegments_metamorphosis
+ważniejsze	ważny	ADJ	Neut		Nom	Cmp	Sing	<-- TO BE NORMALIZED | RAW -->	waż + ni + ej + sz + e	unisegments_metamorphosis
+wcześniej	wcześnie	ADV				Cmp		<-- TO BE NORMALIZED | RAW -->	w + cześ + n + iej	unisegments_metamorphosis
+wesoło	wesoło	ADV				Pos		<-- TO BE NORMALIZED | RAW -->	wesoł + o	unisegments_metamorphosis
+wizyt	wizyta	NOUN	Fem		Gen		Plur	<-- TO BE NORMALIZED | RAW -->	wizyt	unisegments_metamorphosis
+wodą	woda	NOUN	Fem		Ins		Sing	<-- TO BE NORMALIZED | RAW -->	wod + ą	unisegments_metamorphosis
+wracali	wracać	VERB	Masc.Hum	Imp			Plur	<-- TO BE NORMALIZED | RAW -->	wrac + a + l + i	unisegments_metamorphosis
+wspólnego	wspólny	ADJ	Neut		Gen	Pos	Sing	<-- TO BE NORMALIZED | RAW -->	w + spól + n + ego	unisegments_metamorphosis
+wydając	wydawać	VERB		Imp				<-- TO BE NORMALIZED | RAW -->	wy + d + a + jąc	unisegments_metamorphosis
+własne	własny	ADJ	Neut		Acc	Pos	Plur	<-- TO BE NORMALIZED | RAW -->	włas + n + e	unisegments_metamorphosis
+właśnie	właśnie	PART						<-- TO BE NORMALIZED | RAW -->	właś + n + ie	unisegments_metamorphosis
+zadanie	zadanie	NOUN	Neut		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	za + d + a + ni + e	unisegments_metamorphosis
+zapytał	zapytać	VERB	Masc.Hum	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	za + pyt + a + ł	unisegments_metamorphosis
+zniknęła	zniknąć	VERB	Fem	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	z + nik + nę + ł + a	unisegments_metamorphosis
+znosić	znosić	VERB		Imp				<-- TO BE NORMALIZED | RAW -->	z + nos + i + ć	unisegments_metamorphosis
+znów	znów	PART						<-- TO BE NORMALIZED | RAW -->	z + nów	unisegments_metamorphosis
+zrobić	zrobić	VERB		Perf				<-- TO BE NORMALIZED | RAW -->	z + rob + i + ć	unisegments_metamorphosis
+zwrócił	zwrócić	VERB	Masc.Hum	Perf			Sing	<-- TO BE NORMALIZED | RAW -->	z + wróc + i + ł	unisegments_metamorphosis
+złota	złoto	NOUN	Neut		Gen		Sing	<-- TO BE NORMALIZED | RAW -->	złot + a	unisegments_metamorphosis
+łóżku	łóżko	NOUN	Neut		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	łóż + k + u	unisegments_metamorphosis
+ścianie	ściana	NOUN	Fem		Loc		Sing	<-- TO BE NORMALIZED | RAW -->	ścian + ie	unisegments_metamorphosis
+śmiercią	śmierć	NOUN	Fem		Ins		Sing	<-- TO BE NORMALIZED | RAW -->	śmierci + ą	unisegments_metamorphosis
+śnieg	śnieg	NOUN	Masc.Inan		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	śnieg	unisegments_metamorphosis
+śniło	śnić	VERB	Neut	Imp			Sing	<-- TO BE NORMALIZED | RAW -->	śn + i + ł + o	unisegments_metamorphosis
+śpiew	śpiew	NOUN	Masc.Inan		Acc		Sing	<-- TO BE NORMALIZED | RAW -->	śpiew	unisegments_metamorphosis
+żona	żona	NOUN	Fem		Nom		Sing	<-- TO BE NORMALIZED | RAW -->	żon + a	unisegments_metamorphosis

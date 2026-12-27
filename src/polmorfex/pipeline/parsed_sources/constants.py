@@ -86,8 +86,73 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
     ),
 }
 
+# Marker column inserted in Stage 00c TSV tables.
+DIVIDER_COLUMN = "DIVIDER"
+DIVIDER_VALUE = "<-- TO BE NORMALIZED | RAW -->"
+# (source, filename) -> columns placed before DIVIDER in order.
+# Remaining columns keep their original order after DIVIDER.
+TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
+    ("ccpl", "records.tsv"): ("orth", "lex.base", "lex.ctag"),
+    ("kaikki_enwiktionary", "declinable_forms.tsv"): (
+        "word",
+        "senses.form_of.word",
+        "senses.tags",
+    ),
+    ("kaikki_enwiktionary", "inflected_forms.tsv"): (
+        "word",
+        "senses.form_of.word",
+        "pos",
+        "senses.tags",
+    ),
+    ("kaikki_enwiktionary", "records.tsv"): (
+        "word",
+        "pos",
+        "head_templates.args.1",
+    ),
+    ("kaikki_plwiktionary", "records.tsv"): (
+        "forms.form",
+        "word",
+        "pos_title",
+        "tags",
+        "forms.tags",
+    ),
+    ("kaikki_plwiktionary", "related.tsv"): ("word", "tags_id"),
+    ("morphynet", "records.tsv"): (
+        "source_word",
+        "target_word",
+        "source_pos",
+        "target_pos",
+    ),
+    ("nkjp1m", "records.tsv"): ("tokens", "tags"),
+    ("obserwatorium_uw", "attested_forms.tsv"): ("form",),
+    ("obserwatorium_uw", "records.tsv"): ("headword",),
+    ("obserwatorium_uw", "redirects.tsv"): ("headword",),
+    ("obserwatorium_uw", "references.tsv"): ("target",),
+    ("obserwatorium_uw", "variants.tsv"): ("variant",),
+    ("plwordnet", "lexical_entries.tsv"): ("written_form", "part_of_speech"),
+    ("plwordnet", "synset_pos_exceptions.tsv"): ("part_of_speech",),
+    ("polimorf", "records.tsv"): ("form", "lexeme_row", "tag"),
+    ("polish_wfn", "records.tsv"): ("word",),
+    ("sgjp", "records.tsv"): ("form", "lexeme_row", "tag"),
+    ("unisegments_metamorphosis", "records.tsv"): (
+        "form",
+        "lemma",
+        "upos",
+        "gender",
+        "aspect",
+        "case",
+        "degree",
+        "number",
+    ),
+    ("wiktionary_suffixes", "records.tsv"): ("suffix",),
+    ("wiktionary_suffixes", "suffix_forms.tsv"): ("suffix", "meaning_en"),
+}
+
 __all__ = [
     "COPIED_SOURCES",
     "COPIED_SOURCE_TABLES",
+    "DIVIDER_COLUMN",
+    "DIVIDER_VALUE",
     "DROPPED_TABLE_COLUMNS",
+    "TABLE_DIVIDERS",
 ]
