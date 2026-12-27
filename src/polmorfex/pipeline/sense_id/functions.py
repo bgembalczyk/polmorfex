@@ -59,7 +59,7 @@ def split_id_columns_for(
     return specs
 
 
-def _split_id_parts(
+def split_id_parts(
     cell: str, column: str, pattern: re.Pattern[str]
 ) -> tuple[str, ...] | None:
     """Decode a JSON string cell via ``pattern`` into raw parts."""
@@ -78,7 +78,7 @@ def _split_id_parts(
     return tuple("" if part is None else str(part) for part in match.groups())
 
 
-def _split_plain_parts(
+def split_plain_parts(
     cell: str, spec: SplitIdSpec, column: str
 ) -> tuple[str, ...] | None:
     """Split a non-JSON cell using fast partition when applicable."""
@@ -111,7 +111,7 @@ def _split_plain_parts(
     return tuple("" if part is None else str(part) for part in match.groups())
 
 
-def _validate_id_invariants(
+def validate_id_invariants(
     by_name: Mapping[str, str],
     cell: str,
     row: Mapping[str, str],
@@ -138,14 +138,14 @@ def _validate_id_invariants(
             raise ValueError(msg)
 
 
-def _extract_stored_id_parts(
+def extract_stored_id_parts(
     cell: str, row: Mapping[str, str], spec: SplitIdSpec, column: str
 ) -> tuple[str, ...]:
     """Validate invariants and return stored cells for ``spec``."""
     parts = (
-        _split_plain_parts(cell, spec, column)
+        split_plain_parts(cell, spec, column)
         if not spec.json_encoded
-        else _split_id_parts(cell, column, spec.pattern)
+        else split_id_parts(cell, column, spec.pattern)
     )
     if parts is None:
         return ("",) * len(spec.stored_parts)
@@ -155,7 +155,7 @@ def _extract_stored_id_parts(
         by_plain = dict(zip(spec.all_parts, parts, strict=True))
         return tuple(by_plain[col] for col in spec.stored_parts)
     by_name = dict(zip(spec.all_parts, parts, strict=True))
-    _validate_id_invariants(by_name, cell, row, spec)
+    validate_id_invariants(by_name, cell, row, spec)
     if not spec.json_encoded:
         return tuple(by_name[col] for col in spec.stored_parts)
     optional = frozenset(spec.optional_parts)
@@ -194,7 +194,7 @@ def expand_row_values(
         spec = splits.get(col)
         if spec is not None:
             values.extend(
-                _extract_stored_id_parts(row.get(col, ""), row, spec, col)
+                extract_stored_id_parts(row.get(col, ""), row, spec, col)
             )
         else:
             values.append(row[col])
@@ -211,7 +211,7 @@ def split_id_metadata(
     }
 
 
-def _derive_part_value(
+def derive_part_value(
     cells: Mapping[str, str], rule: Mapping[str, Any]
 ) -> str:
     """Derive one decoded ID part string from ``cells`` metadata."""
@@ -264,7 +264,7 @@ def _restore_one_split_id(
         elif part_col in constants:
             decoded.append(str(constants[part_col]))
         elif part_col in derived:
-            decoded.append(_derive_part_value(cells, derived[part_col]))
+            decoded.append(derive_part_value(cells, derived[part_col]))
         else:
             msg = f"Missing reconstruction rule for {part_col!r} in {target!r}"
             raise KeyError(msg)
