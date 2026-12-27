@@ -875,7 +875,7 @@ stałe, importy). Nazwa nadal używana w `src/` zostaje.
   `expand_sense_index_cell`, `expand_shape_constants`,
   `join_unwrapped_labelled`, `rewrap_cells`;
   `pipeline/shared_cells/functions.py`: `unfold_names`.
-- [ ] `pipeline/sense_id/functions.py`: `collapse_column_names`,
+- [x] `pipeline/sense_id/functions.py`: `collapse_column_names`,
   `compile_split_id_restorer`, `key_read_columns`,
   `key_values_from_batch`.
 - [ ] `pipeline/form_cleanup/functions.py`: `expand_dictionary_cells`,
