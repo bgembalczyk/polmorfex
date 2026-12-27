@@ -12,9 +12,9 @@ stats:
     polish_wfn: 262887
     sgjp: 5228113
     unisegments_metamorphosis: 125
-    wiktionary_prefixes: 139
-    wiktionary_suffixes: 3583
-  total_records: 12238308
+    wiktionary_prefixes: 265
+    wiktionary_suffixes: 3818
+  total_records: 12238669
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -213,24 +213,39 @@ tables:
     - sources
   wiktionary_prefixes/sample_records.tsv:
     path: wiktionary_prefixes/sample_records.tsv
-    storage: git
     rows: 139
-    bytes: 9401
+    bytes: 5146
     columns:
     - lemma
     - pos
     - DIVIDER
-    - examples
-    - sources
+    storage: git
+  wiktionary_prefixes/sample_relations.tsv:
+    path: wiktionary_prefixes/sample_relations.tsv
+    rows: 126
+    bytes: 3187
+    columns:
+    - source_lemma
+    - target
+    - relation_type
+    storage: git
   wiktionary_suffixes/sample_records.tsv:
     path: wiktionary_suffixes/sample_records.tsv
     rows: 324
-    bytes: 19049
+    bytes: 16600
     columns:
     - form
     - lemma
     - pos
     - DIVIDER
     - kind
-    - examples
+    storage: git
+  wiktionary_suffixes/sample_relations.tsv:
+    path: wiktionary_suffixes/sample_relations.tsv
+    rows: 235
+    bytes: 5293
+    columns:
+    - source_lemma
+    - target
+    - relation_type
     storage: git

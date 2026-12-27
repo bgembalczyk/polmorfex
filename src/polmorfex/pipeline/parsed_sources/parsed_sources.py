@@ -1326,6 +1326,140 @@ def _merge_plwordnet_container(
     return {"records": entry}, outcome.rows
 
 
+def _read_affix_example_triples(
+    src_path: Path, lemma_col: str
+) -> list[tuple[str, str, str]]:
+    """Read ``(affix, example, 'example')`` triples."""
+    rel = str(src_path)
+    triples: list[tuple[str, str, str]] = []
+    with src_path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        li, ei = _uw_col_idx(header, (lemma_col, "examples"), rel)
+        for line in fh:
+            cells = split_tsv_line(line)
+            lemma = cells[li]
+            raw_ex = cells[ei]
+            if not raw_ex:
+                continue
+            for item in raw_ex.split(","):
+                target = item.strip()
+                if target:
+                    triples.append((lemma, target, "example"))
+    return triples
+
+
+def _build_affix_relations_entry(
+    dst_root: Path,
+    rec_rel: str,
+    rec_src_path: Path,
+    lemma_col: str,
+    sample_info: tuple[Path, str | None] | None = None,
+) -> tuple[dict[str, Any], int]:
+    rel_out = str(PurePosixPath(rec_rel).with_name("relations.tsv"))
+    rel_cols = ["source_lemma", "target", "relation_type"]
+    triples = _read_affix_example_triples(rec_src_path, lemma_col)
+    rsize, rrows = _write_uw_relations_file(dst_root / rel_out, triples)
+    entry: dict[str, Any] = {
+        "path": rel_out,
+        "rows": rrows,
+        "bytes": rsize,
+        "columns": rel_cols,
+    }
+    if sample_info is not None:
+        sample_src_path, sample_storage = sample_info
+        srel_out = str(
+            PurePosixPath(rec_rel).with_name("sample_relations.tsv")
+        )
+        striples = _read_affix_example_triples(sample_src_path, lemma_col)
+        ssize, srows = _write_uw_relations_file(dst_root / srel_out, striples)
+        s_entry: dict[str, Any] = {
+            "path": srel_out,
+            "rows": srows,
+            "bytes": ssize,
+            "columns": rel_cols,
+        }
+        if sample_storage is not None:
+            s_entry["storage"] = sample_storage
+        entry["sample_file"] = s_entry
+    return entry, rrows
+
+
+def _build_prefixes_records_file(
+    target: Path, src_path: Path
+) -> tuple[int, int]:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    affix = POS_LABELS["affix"]
+    seen: set[str] = set()
+    rows = 0
+    with (
+        src_path.open(encoding="utf-8") as fh,
+        target.open("w", encoding="utf-8", newline="\n") as writer,
+    ):
+        header = split_tsv_line(fh.readline())
+        (pi,) = _uw_col_idx(header, ("prefix",), str(src_path))
+        writer.write(f"lemma\tpos\t{DIVIDER_COLUMN}\n")
+        for line in fh:
+            prefix = split_tsv_line(line)[pi]
+            out = f"{prefix}\t{affix}\t{DIVIDER_VALUE}\n"
+            if out in seen:
+                continue
+            seen.add(out)
+            writer.write(out)
+            rows += 1
+    return target.stat().st_size, rows
+
+
+def _merge_wiktionary_prefixes_container(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+) -> tuple[dict[str, Any], int]:
+    """Normalize ``wiktionary_prefixes`` and split ``examples`` out."""
+    rec_node = node["records"]
+    rec_rel = cast("str", rec_node["path"])
+    rec_src = src_root / rec_rel
+    size, rows = _build_prefixes_records_file(dst_root / rec_rel, rec_src)
+    cols = ["lemma", "pos", DIVIDER_COLUMN]
+    rec_entry: dict[str, Any] = {
+        "path": rec_rel,
+        "rows": rows,
+        "bytes": size,
+        "columns": cols,
+    }
+    if "storage" in rec_node:
+        rec_entry["storage"] = rec_node["storage"]
+    rsample = rec_node.get("sample_file")
+    sample_src: Path | None = None
+    sample_storage: str | None = None
+    if isinstance(rsample, dict) and isinstance(
+        srel := rsample.get("path"), str
+    ):
+        sample_src = src_root / srel
+        sample_storage = (
+            cast("str", rsample["storage"]) if "storage" in rsample else None
+        )
+        ssize, srows = _build_prefixes_records_file(
+            dst_root / srel, sample_src
+        )
+        s_entry: dict[str, Any] = {
+            "path": srel,
+            "rows": srows,
+            "bytes": ssize,
+            "columns": cols,
+        }
+        if sample_storage is not None:
+            s_entry["storage"] = sample_storage
+        rec_entry["sample_file"] = s_entry
+    rel_entry, rel_rows = _build_affix_relations_entry(
+        dst_root,
+        rec_rel,
+        rec_src,
+        "prefix",
+        (sample_src, sample_storage) if sample_src is not None else None,
+    )
+    return {"records": rec_entry, "relations": rel_entry}, rows + rel_rows
+
+
 def _write_suffixes_records_part(
     writer: IO[str], src_path: Path, seen: set[str]
 ) -> int:
@@ -1334,13 +1468,10 @@ def _write_suffixes_records_part(
     written = 0
     with src_path.open(encoding="utf-8") as fh:
         header = split_tsv_line(fh.readline())
-        si, ki, ei = _uw_col_idx(header, ("suffix", "kind", "examples"), rel)
+        si, ki = _uw_col_idx(header, ("suffix", "kind"), rel)
         for line in fh:
             cells = split_tsv_line(line)
-            out = (
-                f"\t{cells[si]}\t{affix}\t{DIVIDER_VALUE}"
-                f"\t{cells[ki]}\t{cells[ei]}\n"
-            )
+            out = f"\t{cells[si]}\t{affix}\t{DIVIDER_VALUE}\t{cells[ki]}\n"
             if out in seen:
                 continue
             seen.add(out)
@@ -1362,8 +1493,7 @@ def _write_suffix_forms_part(
             suffix = cells[si]
             for lemma, pos in expand_suffix_forms_meaning(cells[mi]):
                 out = (
-                    f"{suffix}\t{lemma}\t{pos}\t{DIVIDER_VALUE}"
-                    "\tsuffix_form\t\n"
+                    f"{suffix}\t{lemma}\t{pos}\t{DIVIDER_VALUE}\tsuffix_form\n"
                 )
                 if out in seen:
                     continue
@@ -1382,7 +1512,7 @@ def _build_suffixes_merged_file(
     seen: set[str] = set()
     rows = 0
     with target.open("w", encoding="utf-8", newline="\n") as writer:
-        writer.write(f"form\tlemma\tpos\t{DIVIDER_COLUMN}\tkind\texamples\n")
+        writer.write(f"form\tlemma\tpos\t{DIVIDER_COLUMN}\tkind\n")
         rows += _write_suffixes_records_part(writer, records_path, seen)
         if forms_path is not None:
             rows += _write_suffix_forms_part(writer, forms_path, seen)
@@ -1394,9 +1524,10 @@ def _merge_wiktionary_suffixes_container(
     dst_root: Path,
     node: dict[str, Any],
 ) -> tuple[dict[str, Any], int]:
-    """Merge ``records.tsv`` and ``suffix_forms.tsv`` into records."""
+    """Merge suffixes and suffix_forms; split examples to relations."""
     rec_node = node["records"]
     rec_rel = cast("str", rec_node["path"])
+    rec_src = src_root / rec_rel
     forms_node = _pl_edge_node(node, ("suffix_forms",))
     forms_path = (
         src_root / cast("str", forms_node["path"])
@@ -1404,9 +1535,9 @@ def _merge_wiktionary_suffixes_container(
         else None
     )
     size, rows = _build_suffixes_merged_file(
-        dst_root / rec_rel, src_root / rec_rel, forms_path
+        dst_root / rec_rel, rec_src, forms_path
     )
-    cols = ["form", "lemma", "pos", DIVIDER_COLUMN, "kind", "examples"]
+    cols = ["form", "lemma", "pos", DIVIDER_COLUMN, "kind"]
     entry: dict[str, Any] = {
         "path": rec_rel,
         "rows": rows,
@@ -1416,9 +1547,15 @@ def _merge_wiktionary_suffixes_container(
     if "storage" in rec_node:
         entry["storage"] = rec_node["storage"]
     rsample = rec_node.get("sample_file")
+    sample_src: Path | None = None
+    sample_storage: str | None = None
     if isinstance(rsample, dict) and isinstance(
         srel := rsample.get("path"), str
     ):
+        sample_src = src_root / srel
+        sample_storage = (
+            cast("str", rsample["storage"]) if "storage" in rsample else None
+        )
         fsample = forms_node.get("sample_file") if forms_node else None
         sforms_path = (
             src_root / cast("str", fsample["path"])
@@ -1427,7 +1564,7 @@ def _merge_wiktionary_suffixes_container(
             else None
         )
         ssize, srows = _build_suffixes_merged_file(
-            dst_root / srel, src_root / srel, sforms_path
+            dst_root / srel, sample_src, sforms_path
         )
         s_entry: dict[str, Any] = {
             "path": srel,
@@ -1435,10 +1572,29 @@ def _merge_wiktionary_suffixes_container(
             "bytes": ssize,
             "columns": cols,
         }
-        if "storage" in rsample:
-            s_entry["storage"] = rsample["storage"]
+        if sample_storage is not None:
+            s_entry["storage"] = sample_storage
         entry["sample_file"] = s_entry
-    return {"records": entry}, rows
+    rel_entry, rel_rows = _build_affix_relations_entry(
+        dst_root,
+        rec_rel,
+        rec_src,
+        "suffix",
+        (sample_src, sample_storage) if sample_src is not None else None,
+    )
+    return {"records": entry, "relations": rel_entry}, rows + rel_rows
+
+
+def _should_merge_wiktionary_prefixes(
+    source: str, node: dict[str, Any], *, has_path: bool
+) -> bool:
+    return (
+        source == "wiktionary_prefixes"
+        and not has_path
+        and ("wiktionary_prefixes", "records.tsv") in TABLE_DIVIDERS
+        and isinstance(node.get("records"), dict)
+        and isinstance(node["records"].get("path"), str)
+    )
 
 
 def _should_merge_wiktionary_suffixes(
@@ -1523,16 +1679,23 @@ def _maybe_merge_container(
     *,
     has_path: bool,
 ) -> tuple[dict[str, Any], int] | None:
-    if _should_merge_kaikki_en(source, node, has_path=has_path):
-        return _merge_kaikki_en_container(src_root, dst_root, node)
-    if _should_merge_kaikki_pl(source, node, has_path=has_path):
-        return _merge_kaikki_pl_container(src_root, dst_root, node)
-    if _should_merge_obserwatorium_uw(source, node, has_path=has_path):
-        return _merge_obserwatorium_uw_container(src_root, dst_root, node)
-    if _should_merge_plwordnet(source, node, has_path=has_path):
-        return _merge_plwordnet_container(src_root, dst_root, node)
-    if _should_merge_wiktionary_suffixes(source, node, has_path=has_path):
-        return _merge_wiktionary_suffixes_container(src_root, dst_root, node)
+    handlers = (
+        (_should_merge_kaikki_en, _merge_kaikki_en_container),
+        (_should_merge_kaikki_pl, _merge_kaikki_pl_container),
+        (_should_merge_obserwatorium_uw, _merge_obserwatorium_uw_container),
+        (_should_merge_plwordnet, _merge_plwordnet_container),
+        (
+            _should_merge_wiktionary_prefixes,
+            _merge_wiktionary_prefixes_container,
+        ),
+        (
+            _should_merge_wiktionary_suffixes,
+            _merge_wiktionary_suffixes_container,
+        ),
+    )
+    for pred, handler in handlers:
+        if pred(source, node, has_path=has_path):
+            return handler(src_root, dst_root, node)
     return None
 
 

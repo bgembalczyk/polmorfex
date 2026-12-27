@@ -1,140 +1,140 @@
-lemma	pos	DIVIDER	examples	sources
-aktyno	afiks	<-- NORMALIZED | RAW -->	aktynomikoza	wiktionary_prefixes
-akusto	afiks	<-- NORMALIZED | RAW -->	akustooptyka	wiktionary_prefixes
-akwa	afiks	<-- NORMALIZED | RAW -->	akwakultura	wiktionary_prefixes
-ambi	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-ana	afiks	<-- NORMALIZED | RAW -->	anafaza	wiktionary_prefixes
-ante	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-apo	afiks	<-- NORMALIZED | RAW -->	apograf	wiktionary_prefixes
-arachno	afiks	<-- NORMALIZED | RAW -->	arachnofobia	wiktionary_prefixes
-archeo	afiks	<-- NORMALIZED | RAW -->	archeologia	wiktionary_prefixes
-areo	afiks	<-- NORMALIZED | RAW -->	areografia	wiktionary_prefixes
-artro	afiks	<-- NORMALIZED | RAW -->	artrologia	wiktionary_prefixes
-arytmo	afiks	<-- NORMALIZED | RAW -->	arytmograf	wiktionary_prefixes
-asteno	afiks	<-- NORMALIZED | RAW -->	astenosfera	wiktionary_prefixes
-atmo	afiks	<-- NORMALIZED | RAW -->	atmometr	wiktionary_prefixes
-audio	afiks	<-- NORMALIZED | RAW -->	audiograf	wiktionary_prefixes
-awio	afiks	<-- NORMALIZED | RAW -->	awiofon	wiktionary_prefixes
-balneo	afiks	<-- NORMALIZED | RAW -->	balneoterapia	wiktionary_prefixes
-baro	afiks	<-- NORMALIZED | RAW -->	barograf	wiktionary_prefixes
-bary	afiks	<-- NORMALIZED | RAW -->	barymetria	wiktionary_prefixes
-biblio	afiks	<-- NORMALIZED | RAW -->	bibliomania	wiktionary_prefixes
-blasto	afiks	<-- NORMALIZED | RAW -->	blastocysta	wiktionary_prefixes
-brachy	afiks	<-- NORMALIZED | RAW -->	brachylogia	wiktionary_prefixes
-brio	afiks	<-- NORMALIZED | RAW -->	briofag	wiktionary_prefixes
-broncho	afiks	<-- NORMALIZED | RAW -->	bronchografia	wiktionary_prefixes
-ceno	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-centro	afiks	<-- NORMALIZED | RAW -->	centrolewica	wiktionary_prefixes
-centy	afiks	<-- NORMALIZED | RAW -->	centymetr	wiktionary_prefixes
-chalko	afiks	<-- NORMALIZED | RAW -->	chalkografia	wiktionary_prefixes
-chemo	afiks	<-- NORMALIZED | RAW -->	chemoautotrofia	wiktionary_prefixes
-chiro	afiks	<-- NORMALIZED | RAW -->	chirograf	wiktionary_prefixes
-chole	afiks	<-- NORMALIZED | RAW -->	cholecystografia	wiktionary_prefixes
-chondro	afiks	<-- NORMALIZED | RAW -->	chondroblast	wiktionary_prefixes
-chrono	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-chrysto	afiks	<-- NORMALIZED | RAW -->	chrystologia	wiktionary_prefixes
-cyklo	afiks	<-- NORMALIZED | RAW -->	cyklogram	wiktionary_prefixes
-cysto	afiks	<-- NORMALIZED | RAW -->	cystografia	wiktionary_prefixes
-cyto	afiks	<-- NORMALIZED | RAW -->	cytoblast	wiktionary_prefixes
-daktylo	afiks	<-- NORMALIZED | RAW -->	daktylografia	wiktionary_prefixes
-decy	afiks	<-- NORMALIZED | RAW -->	decygram	wiktionary_prefixes
-deka	afiks	<-- NORMALIZED | RAW -->	dekagram	wiktionary_prefixes
-desmo	afiks	<-- NORMALIZED | RAW -->	desmologia	wiktionary_prefixes
-dia	afiks	<-- NORMALIZED | RAW -->	diachroniczny	wiktionary_prefixes
-diafano	afiks	<-- NORMALIZED | RAW -->	diafanometr	wiktionary_prefixes
-dynamo	afiks	<-- NORMALIZED | RAW -->	dynamograf	wiktionary_prefixes
-dys	afiks	<-- NORMALIZED | RAW -->	dysharmonia	wiktionary_prefixes
-egzo	afiks	<-- NORMALIZED | RAW -->	egzobiologia	wiktionary_prefixes
-eks	afiks	<-- NORMALIZED | RAW -->	eksmąż	wiktionary_prefixes
-eksa	afiks	<-- NORMALIZED | RAW -->	eksametr	wiktionary_prefixes
-ekstra	afiks	<-- NORMALIZED | RAW -->	ekstranowoczesny	wiktionary_prefixes
-ekto	afiks	<-- NORMALIZED | RAW -->	ektogeneza	wiktionary_prefixes
-elasto	afiks	<-- NORMALIZED | RAW -->	elastometr	wiktionary_prefixes
-elektro	afiks	<-- NORMALIZED | RAW -->	elektronarzędzie	wiktionary_prefixes
-encefalo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-endo	afiks	<-- NORMALIZED | RAW -->	endogamia	wiktionary_prefixes
-entero	afiks	<-- NORMALIZED | RAW -->	enterobakteria	wiktionary_prefixes
-entomo	afiks	<-- NORMALIZED | RAW -->	entomofag	wiktionary_prefixes
-eo	afiks	<-- NORMALIZED | RAW -->	eocen	wiktionary_prefixes
-ergo	afiks	<-- NORMALIZED | RAW -->	ergonomia	wiktionary_prefixes
-erytro	afiks	<-- NORMALIZED | RAW -->	erytrocyt	wiktionary_prefixes
-eto	afiks	<-- NORMALIZED | RAW -->	etologia	wiktionary_prefixes
-eu	afiks	<-- NORMALIZED | RAW -->	eufonia	wiktionary_prefixes
-farmako	afiks	<-- NORMALIZED | RAW -->	farmakodynamika	wiktionary_prefixes
-femto	afiks	<-- NORMALIZED | RAW -->	femtometr	wiktionary_prefixes
-feno	afiks	<-- NORMALIZED | RAW -->	fenografia	wiktionary_prefixes
-ferro	afiks	<-- NORMALIZED | RAW -->	ferromagnetyzm	wiktionary_prefixes
-filo	afiks	<-- NORMALIZED | RAW -->	filogenia	wiktionary_prefixes
-fizjo	afiks	<-- NORMALIZED | RAW -->	fizjogeografia,fizjoterapia	wiktionary_prefixes
-flebo	afiks	<-- NORMALIZED | RAW -->	flebografia	wiktionary_prefixes
-fono	afiks	<-- NORMALIZED | RAW -->	fonologia	wiktionary_prefixes
-ftyzjo	afiks	<-- NORMALIZED | RAW -->	ftyzjologia	wiktionary_prefixes
-galakto	afiks	<-- NORMALIZED | RAW -->	galaktografia	wiktionary_prefixes
-gallo	afiks	<-- NORMALIZED | RAW -->	gallofil	wiktionary_prefixes
-gastro	afiks	<-- NORMALIZED | RAW -->	gastroskop,gastronomia	wiktionary_prefixes
-germano	afiks	<-- NORMALIZED | RAW -->	germanofobia	wiktionary_prefixes
-giga	afiks	<-- NORMALIZED | RAW -->	gigametr	wiktionary_prefixes
-gineko	afiks	<-- NORMALIZED | RAW -->	ginekologia	wiktionary_prefixes
-gliko	afiks	<-- NORMALIZED | RAW -->	glikogen	wiktionary_prefixes
-gloso	afiks	<-- NORMALIZED | RAW -->	glosografia	wiktionary_prefixes
-glotto	afiks	<-- NORMALIZED | RAW -->	glottologia	wiktionary_prefixes
-gono	afiks	<-- NORMALIZED | RAW -->	gonocyt	wiktionary_prefixes
-grafo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-granulo	afiks	<-- NORMALIZED | RAW -->	granulocyt	wiktionary_prefixes
-grawi	afiks	<-- NORMALIZED | RAW -->	grawimetr	wiktionary_prefixes
-haplo	afiks	<-- NORMALIZED | RAW -->	haplofaza	wiktionary_prefixes
-hepta	afiks	<-- NORMALIZED | RAW -->	heptametr	wiktionary_prefixes
-hetero	afiks	<-- NORMALIZED | RAW -->	heterogamia	wiktionary_prefixes
-hiero	afiks	<-- NORMALIZED | RAW -->	hieroglif	wiktionary_prefixes
-higro	afiks	<-- NORMALIZED | RAW -->	higrofobia	wiktionary_prefixes
-hipno	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-hipo	afiks	<-- NORMALIZED | RAW -->	hipoalergiczny	wiktionary_prefixes
-hipso	afiks	<-- NORMALIZED | RAW -->	hipsometria	wiktionary_prefixes
-histo	afiks	<-- NORMALIZED | RAW -->	histogen	wiktionary_prefixes
-homeo	afiks	<-- NORMALIZED | RAW -->	homeopatia	wiktionary_prefixes
-hydro	afiks	<-- NORMALIZED | RAW -->	hydrologia	wiktionary_prefixes
-im	afiks	<-- NORMALIZED | RAW -->	immoralizm	wiktionary_prefixes
-izo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-judeo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-kardio	afiks	<-- NORMALIZED | RAW -->	kardiografia	wiktionary_prefixes
-kortyko	afiks	<-- NORMALIZED | RAW -->	kortykotropina	wiktionary_prefixes
-kseno	afiks	<-- NORMALIZED | RAW -->	ksenofilia	wiktionary_prefixes
-logo	afiks	<-- NORMALIZED | RAW -->	logoterapia	wiktionary_prefixes
-magneto	afiks	<-- NORMALIZED | RAW -->	magnetowid	wiktionary_prefixes
-makro	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-mano	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-melo	afiks	<-- NORMALIZED | RAW -->	melodeklamacja	wiktionary_prefixes
-mielo	afiks	<-- NORMALIZED | RAW -->	mielografia	wiktionary_prefixes
-mikro	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-mili	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-mimo	afiks	<-- NORMALIZED | RAW -->	mimojazdowy	wiktionary_prefixes
-mini	afiks	<-- NORMALIZED | RAW -->	minispódniczka	wiktionary_prefixes
-mizo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-między	afiks	<-- NORMALIZED | RAW -->	międzynarodowy	wiktionary_prefixes
-nekro	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-neuro	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-ni	afiks	<-- NORMALIZED | RAW -->	nigdy	wiktionary_prefixes
-onto	afiks	<-- NORMALIZED | RAW -->	ontologia	wiktionary_prefixes
-ornito	afiks	<-- NORMALIZED | RAW -->	ornitologia	wiktionary_prefixes
-oro	afiks	<-- NORMALIZED | RAW -->	orografia	wiktionary_prefixes
-pa	afiks	<-- NORMALIZED | RAW -->	pałąk	wiktionary_prefixes
-pan	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-para	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-pato	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-pneumo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-po	afiks	<-- NORMALIZED | RAW -->	ponarzekać,ponalepiać,pogrzebać,poświata,pomorze,podole,pogranicze,pojezierze	wiktionary_prefixes
-pra	afiks	<-- NORMALIZED | RAW -->	praporządek,prajęzyk,prastary,pradziadek,prababcia,prawnuk,prawnuczka	wiktionary_prefixes
-przed	afiks	<-- NORMALIZED | RAW -->	przedgórze	wiktionary_prefixes
-pół	afiks	<-- NORMALIZED | RAW -->	półwysep	wiktionary_prefixes
-quasi	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-sklero	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-socjo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-spektro	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-stereo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-super	afiks	<-- NORMALIZED | RAW -->	supermocarstwo	wiktionary_prefixes
-syn	afiks	<-- NORMALIZED | RAW -->	synonim	wiktionary_prefixes
-są	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-trój	afiks	<-- NORMALIZED | RAW -->	trójgłowy	wiktionary_prefixes
-turbo	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-wice	afiks	<-- NORMALIZED | RAW -->		wiktionary_prefixes
-wszech	afiks	<-- NORMALIZED | RAW -->	wszechświat	wiktionary_prefixes
+lemma	pos	DIVIDER
+aktyno	afiks	<-- NORMALIZED | RAW -->
+akusto	afiks	<-- NORMALIZED | RAW -->
+akwa	afiks	<-- NORMALIZED | RAW -->
+ambi	afiks	<-- NORMALIZED | RAW -->
+ana	afiks	<-- NORMALIZED | RAW -->
+ante	afiks	<-- NORMALIZED | RAW -->
+apo	afiks	<-- NORMALIZED | RAW -->
+arachno	afiks	<-- NORMALIZED | RAW -->
+archeo	afiks	<-- NORMALIZED | RAW -->
+areo	afiks	<-- NORMALIZED | RAW -->
+artro	afiks	<-- NORMALIZED | RAW -->
+arytmo	afiks	<-- NORMALIZED | RAW -->
+asteno	afiks	<-- NORMALIZED | RAW -->
+atmo	afiks	<-- NORMALIZED | RAW -->
+audio	afiks	<-- NORMALIZED | RAW -->
+awio	afiks	<-- NORMALIZED | RAW -->
+balneo	afiks	<-- NORMALIZED | RAW -->
+baro	afiks	<-- NORMALIZED | RAW -->
+bary	afiks	<-- NORMALIZED | RAW -->
+biblio	afiks	<-- NORMALIZED | RAW -->
+blasto	afiks	<-- NORMALIZED | RAW -->
+brachy	afiks	<-- NORMALIZED | RAW -->
+brio	afiks	<-- NORMALIZED | RAW -->
+broncho	afiks	<-- NORMALIZED | RAW -->
+ceno	afiks	<-- NORMALIZED | RAW -->
+centro	afiks	<-- NORMALIZED | RAW -->
+centy	afiks	<-- NORMALIZED | RAW -->
+chalko	afiks	<-- NORMALIZED | RAW -->
+chemo	afiks	<-- NORMALIZED | RAW -->
+chiro	afiks	<-- NORMALIZED | RAW -->
+chole	afiks	<-- NORMALIZED | RAW -->
+chondro	afiks	<-- NORMALIZED | RAW -->
+chrono	afiks	<-- NORMALIZED | RAW -->
+chrysto	afiks	<-- NORMALIZED | RAW -->
+cyklo	afiks	<-- NORMALIZED | RAW -->
+cysto	afiks	<-- NORMALIZED | RAW -->
+cyto	afiks	<-- NORMALIZED | RAW -->
+daktylo	afiks	<-- NORMALIZED | RAW -->
+decy	afiks	<-- NORMALIZED | RAW -->
+deka	afiks	<-- NORMALIZED | RAW -->
+desmo	afiks	<-- NORMALIZED | RAW -->
+dia	afiks	<-- NORMALIZED | RAW -->
+diafano	afiks	<-- NORMALIZED | RAW -->
+dynamo	afiks	<-- NORMALIZED | RAW -->
+dys	afiks	<-- NORMALIZED | RAW -->
+egzo	afiks	<-- NORMALIZED | RAW -->
+eks	afiks	<-- NORMALIZED | RAW -->
+eksa	afiks	<-- NORMALIZED | RAW -->
+ekstra	afiks	<-- NORMALIZED | RAW -->
+ekto	afiks	<-- NORMALIZED | RAW -->
+elasto	afiks	<-- NORMALIZED | RAW -->
+elektro	afiks	<-- NORMALIZED | RAW -->
+encefalo	afiks	<-- NORMALIZED | RAW -->
+endo	afiks	<-- NORMALIZED | RAW -->
+entero	afiks	<-- NORMALIZED | RAW -->
+entomo	afiks	<-- NORMALIZED | RAW -->
+eo	afiks	<-- NORMALIZED | RAW -->
+ergo	afiks	<-- NORMALIZED | RAW -->
+erytro	afiks	<-- NORMALIZED | RAW -->
+eto	afiks	<-- NORMALIZED | RAW -->
+eu	afiks	<-- NORMALIZED | RAW -->
+farmako	afiks	<-- NORMALIZED | RAW -->
+femto	afiks	<-- NORMALIZED | RAW -->
+feno	afiks	<-- NORMALIZED | RAW -->
+ferro	afiks	<-- NORMALIZED | RAW -->
+filo	afiks	<-- NORMALIZED | RAW -->
+fizjo	afiks	<-- NORMALIZED | RAW -->
+flebo	afiks	<-- NORMALIZED | RAW -->
+fono	afiks	<-- NORMALIZED | RAW -->
+ftyzjo	afiks	<-- NORMALIZED | RAW -->
+galakto	afiks	<-- NORMALIZED | RAW -->
+gallo	afiks	<-- NORMALIZED | RAW -->
+gastro	afiks	<-- NORMALIZED | RAW -->
+germano	afiks	<-- NORMALIZED | RAW -->
+giga	afiks	<-- NORMALIZED | RAW -->
+gineko	afiks	<-- NORMALIZED | RAW -->
+gliko	afiks	<-- NORMALIZED | RAW -->
+gloso	afiks	<-- NORMALIZED | RAW -->
+glotto	afiks	<-- NORMALIZED | RAW -->
+gono	afiks	<-- NORMALIZED | RAW -->
+grafo	afiks	<-- NORMALIZED | RAW -->
+granulo	afiks	<-- NORMALIZED | RAW -->
+grawi	afiks	<-- NORMALIZED | RAW -->
+haplo	afiks	<-- NORMALIZED | RAW -->
+hepta	afiks	<-- NORMALIZED | RAW -->
+hetero	afiks	<-- NORMALIZED | RAW -->
+hiero	afiks	<-- NORMALIZED | RAW -->
+higro	afiks	<-- NORMALIZED | RAW -->
+hipno	afiks	<-- NORMALIZED | RAW -->
+hipo	afiks	<-- NORMALIZED | RAW -->
+hipso	afiks	<-- NORMALIZED | RAW -->
+histo	afiks	<-- NORMALIZED | RAW -->
+homeo	afiks	<-- NORMALIZED | RAW -->
+hydro	afiks	<-- NORMALIZED | RAW -->
+im	afiks	<-- NORMALIZED | RAW -->
+izo	afiks	<-- NORMALIZED | RAW -->
+judeo	afiks	<-- NORMALIZED | RAW -->
+kardio	afiks	<-- NORMALIZED | RAW -->
+kortyko	afiks	<-- NORMALIZED | RAW -->
+kseno	afiks	<-- NORMALIZED | RAW -->
+logo	afiks	<-- NORMALIZED | RAW -->
+magneto	afiks	<-- NORMALIZED | RAW -->
+makro	afiks	<-- NORMALIZED | RAW -->
+mano	afiks	<-- NORMALIZED | RAW -->
+melo	afiks	<-- NORMALIZED | RAW -->
+mielo	afiks	<-- NORMALIZED | RAW -->
+mikro	afiks	<-- NORMALIZED | RAW -->
+mili	afiks	<-- NORMALIZED | RAW -->
+mimo	afiks	<-- NORMALIZED | RAW -->
+mini	afiks	<-- NORMALIZED | RAW -->
+mizo	afiks	<-- NORMALIZED | RAW -->
+między	afiks	<-- NORMALIZED | RAW -->
+nekro	afiks	<-- NORMALIZED | RAW -->
+neuro	afiks	<-- NORMALIZED | RAW -->
+ni	afiks	<-- NORMALIZED | RAW -->
+onto	afiks	<-- NORMALIZED | RAW -->
+ornito	afiks	<-- NORMALIZED | RAW -->
+oro	afiks	<-- NORMALIZED | RAW -->
+pa	afiks	<-- NORMALIZED | RAW -->
+pan	afiks	<-- NORMALIZED | RAW -->
+para	afiks	<-- NORMALIZED | RAW -->
+pato	afiks	<-- NORMALIZED | RAW -->
+pneumo	afiks	<-- NORMALIZED | RAW -->
+po	afiks	<-- NORMALIZED | RAW -->
+pra	afiks	<-- NORMALIZED | RAW -->
+przed	afiks	<-- NORMALIZED | RAW -->
+pół	afiks	<-- NORMALIZED | RAW -->
+quasi	afiks	<-- NORMALIZED | RAW -->
+sklero	afiks	<-- NORMALIZED | RAW -->
+socjo	afiks	<-- NORMALIZED | RAW -->
+spektro	afiks	<-- NORMALIZED | RAW -->
+stereo	afiks	<-- NORMALIZED | RAW -->
+super	afiks	<-- NORMALIZED | RAW -->
+syn	afiks	<-- NORMALIZED | RAW -->
+są	afiks	<-- NORMALIZED | RAW -->
+trój	afiks	<-- NORMALIZED | RAW -->
+turbo	afiks	<-- NORMALIZED | RAW -->
+wice	afiks	<-- NORMALIZED | RAW -->
+wszech	afiks	<-- NORMALIZED | RAW -->

@@ -30,12 +30,14 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
     ("kaikki_plwiktionary", "records.tsv"): frozenset({"senses.glosses"}),
     ("wiktionary_prefixes", "records.tsv"): frozenset(
         {
+            "examples",
             "meaning_en",
             "source_languages",
         }
     ),
     ("wiktionary_suffixes", "records.tsv"): frozenset(
         {
+            "examples",
             "meaning_en",
             "source_languages",
         }

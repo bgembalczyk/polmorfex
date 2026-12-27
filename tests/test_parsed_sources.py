@@ -1086,17 +1086,23 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
         (native / dname).mkdir(parents=True)
     (native / "wiktionary_prefixes" / "records.tsv").write_text(
         "prefix\tmeaning_en\tsource_languages\texamples\n"
-        "aktyno\tactino-\tgrc\taktynomikoza\n",
+        "aktyno\tactino-\tgrc\taktynomikoza, aktynometria\n",
+        encoding="utf-8",
+    )
+    (native / "wiktionary_prefixes" / "sample_records.tsv").write_text(
+        "prefix\tmeaning_en\tsource_languages\texamples\tsources\n"
+        "aktyno\tactino-\tgrc\taktynomikoza, aktynometria\t"
+        "wiktionary_prefixes\n",
         encoding="utf-8",
     )
     (native / "wiktionary_suffixes" / "records.tsv").write_text(
         "suffix\tkind\tmeaning_en\tsource_languages\texamples\n"
-        "aczka\tsuffix\tdesc\t\tx\n",
+        "aczka\tsuffix\tdesc\t\tpływaczka,obieraczka\n",
         encoding="utf-8",
     )
     (native / "wiktionary_suffixes" / "sample_records.tsv").write_text(
         "suffix\tkind\tmeaning_en\tsource_languages\texamples\tsources\n"
-        "aczka\tsuffix\tdesc\t\tx\twiktionary_suffixes\n",
+        "aczka\tsuffix\tdesc\t\tpływaczka,obieraczka\twiktionary_suffixes\n",
         encoding="utf-8",
     )
     (native / "wiktionary_suffixes" / "suffix_forms.tsv").write_text(
@@ -1126,6 +1132,11 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
                     "records": {
                         "path": "wiktionary_prefixes/records.tsv",
                         "rows": 1,
+                        "sample_file": {
+                            "path": "wiktionary_prefixes/sample_records.tsv",
+                            "storage": "git",
+                            "rows": 1,
+                        },
                     }
                 }
             },
@@ -1155,18 +1166,41 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
             },
         },
     )
+    assert sorted(
+        p.name for p in (output / "wiktionary_prefixes").iterdir()
+    ) == [
+        "records.tsv",
+        "relations.tsv",
+        "sample_records.tsv",
+        "sample_relations.tsv",
+    ]
     pref = (
         (output / "wiktionary_prefixes" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
     assert pref == [
-        f"lemma\tpos\t{DIVIDER_COLUMN}\texamples",
-        f"aktyno\tafiks\t{DIVIDER_VALUE}\taktynomikoza",
+        f"lemma\tpos\t{DIVIDER_COLUMN}",
+        f"aktyno\tafiks\t{DIVIDER_VALUE}",
+    ]
+    pref_rel = (
+        (output / "wiktionary_prefixes" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert pref_rel == [
+        "source_lemma\ttarget\trelation_type",
+        "aktyno\taktynomikoza\texample",
+        "aktyno\taktynometria\texample",
     ]
     assert sorted(
         p.name for p in (output / "wiktionary_suffixes").iterdir()
-    ) == ["records.tsv", "sample_records.tsv"]
+    ) == [
+        "records.tsv",
+        "relations.tsv",
+        "sample_records.tsv",
+        "sample_relations.tsv",
+    ]
     suf = (
         (output / "wiktionary_suffixes" / "records.tsv")
         .read_text(encoding="utf-8")
@@ -1175,15 +1209,25 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
     # Header + 1 base + 12 unique forms (dup "li" dropped).
     expected_suf_lines = 14
     assert len(suf) == expected_suf_lines
-    assert suf[0] == f"form\tlemma\tpos\t{DIVIDER_COLUMN}\tkind\texamples"
-    assert suf[1] == f"\taczka\tafiks\t{DIVIDER_VALUE}\tsuffix\tx"
-    assert suf[2] == f"ach\tum\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form\t"
-    assert suf[3] == f"ach\ta\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form\t"
-    assert suf[4] == f"ego\t\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form\t"
-    assert suf[5] == f"elu\tel\t\t{DIVIDER_VALUE}\tsuffix_form\t"
-    assert suf[9] == f"grafij\tgrafia\t\t{DIVIDER_VALUE}\tsuffix_form\t"
-    assert suf[11] == f"li\tły\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form\t"
-    assert suf[13] == f"owu\towo\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form\t"
+    assert suf[0] == f"form\tlemma\tpos\t{DIVIDER_COLUMN}\tkind"
+    assert suf[1] == f"\taczka\tafiks\t{DIVIDER_VALUE}\tsuffix"
+    assert suf[2] == f"ach\tum\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[3] == f"ach\ta\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[4] == f"ego\t\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[5] == f"elu\tel\t\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[9] == f"grafij\tgrafia\t\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[11] == f"li\tły\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[13] == f"owu\towo\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
+    suf_rel = (
+        (output / "wiktionary_suffixes" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert suf_rel == [
+        "source_lemma\ttarget\trelation_type",
+        "aczka\tpływaczka\texample",
+        "aczka\tobieraczka\texample",
+    ]
     ssuf = (
         (output / "wiktionary_suffixes" / "sample_records.tsv")
         .read_text(encoding="utf-8")
@@ -1192,11 +1236,20 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
     assert ssuf == [suf[0], suf[1], suf[2], suf[3]]
     tables = summary["tables"]
     assert isinstance(tables, dict)
-    assert list(tables["wiktionary_suffixes"]["suffixes.tsv"]) == ["records"]
+    assert list(tables["wiktionary_prefixes"]["prefixes.tsv"]) == [
+        "records",
+        "relations",
+    ]
+    assert list(tables["wiktionary_suffixes"]["suffixes.tsv"]) == [
+        "records",
+        "relations",
+    ]
     stats = summary["stats"]
     assert isinstance(stats, dict)
-    assert stats["per_source"]["wiktionary_suffixes"] == expected_suf_lines - 1
-    assert stats["per_source"]["wiktionary_prefixes"] == 1
+    expected_suf_total = expected_suf_lines - 1 + 2
+    assert stats["per_source"]["wiktionary_suffixes"] == expected_suf_total
+    expected_pref_total = 3
+    assert stats["per_source"]["wiktionary_prefixes"] == expected_pref_total
 
 
 def test_parse_divider_rejects_missing_column(tmp_path: Path) -> None:
