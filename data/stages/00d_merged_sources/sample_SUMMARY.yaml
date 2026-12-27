@@ -1,30 +1,41 @@
 stage: 00d_merged_sources
 stats:
-  per_table:
-    records: 28184824
-    affixes: 5903
+  input_per_table:
+    records: 17436828
+    affixes: 5558
     relations: 335506
+  per_table:
+    records: 5494305
+    affixes: 4243
+    relations: 292236
   per_dataset:
-    ccpl: 44911
-    kaikki_enwiktionary: 119094
-    kaikki_plwiktionary: 496169
-    morphynet: 133738
-    nkjp1m: 33632
-    obserwatorium_uw: 5012
-    plwordnet: 171926
-    polimorf: 14376154
-    polish_wfn: 451835
-    sgjp: 12689428
+    ccpl: 40788
+    kaikki_enwiktionary: 68037
+    kaikki_plwiktionary: 222157
+    morphynet: 133734
+    nkjp1m: 29907
+    obserwatorium_uw: 5044
+    plwordnet: 172077
+    polimorf: 5079631
+    polish_wfn: 454051
+    sgjp: 4519143
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
-    wiktionary_suffixes: 3944
-  total_records: 28526233
+    wiktionary_suffixes: 3976
+  total_input_records: 17777892
+  total_records: 5790784
+  dedup:
+    exact: 7917110
+    subsumed: 235965
+    complementary: 97159
+    folded: 3736874
+    total_removed: 11987108
 tables:
   sample_affixes.tsv:
     path: sample_affixes.tsv
     storage: git
     rows: 100
-    bytes: 5301
+    bytes: 5496
     columns:
     - dataset
     - form
@@ -35,12 +46,13 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
     - slowotw.typ
   sample_records.tsv:
     path: sample_records.tsv
     storage: git
-    rows: 821
-    bytes: 93497
+    rows: 485
+    bytes: 63989
     columns:
     - dataset
     - form
@@ -50,6 +62,8 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
+    - odm.osobowość
     - czas.tryb
     - czas.aspekt
     - czas.zaprzeczenie
@@ -57,8 +71,7 @@ tables:
     - czas.przechodniość
     - czas_zaim.osoba
     - przym_przysl.stopień
-    - rzecz.plurale_tantum
-    - rzecz.singulare_tantum
+    - rzecz.tantum
     - rzecz_licz.zbiorowość
     - licz.składnia
     - zaim.akcent
@@ -71,7 +84,7 @@ tables:
     path: sample_relations.tsv
     storage: git
     rows: 100
-    bytes: 7012
+    bytes: 7088
     columns:
     - dataset
     - source
@@ -79,4 +92,5 @@ tables:
     - relation_type
     - source_pos
     - target_pos
+    - affix_type
     - affix

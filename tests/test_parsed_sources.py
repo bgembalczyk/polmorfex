@@ -466,7 +466,7 @@ def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
         "liczebnik",
         "mnoga",
         "biernik",
-        "męski osobowy",
+        "męskoosobowy",
         "zbiorowy",
         "rządzący",
     ]
@@ -538,7 +538,8 @@ def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
             .splitlines()[1]
         )
         assert line == (
-            "kot\tkot\trzeczownik\tpojedyncza\tmianownik\tmęski żywotny"
+            "kot\tkot\trzeczownik\tpojedyncza\tmianownik\tmęski\t"
+            "żywotny\tnieosobowy"
         )
     nline = (
         (output / "nkjp1m" / "records.tsv")
@@ -582,23 +583,24 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
     )
     assert lines[0] == (
         "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\t"
-        "odm.rodzaj\tczas.tryb\tczas.aspekt\tsegmentation"
+        "odm.rodzaj\todm.żywotność\todm.osobowość\tczas.tryb\t"
+        "czas.aspekt\tsegmentation"
     )
     assert lines[1] == (
-        "kota\tkot\trzeczownik\t\tpojedyncza\tdopełniacz\tmęski żywotny\t\t\t"
-        "kot-a"
+        "kota\tkot\trzeczownik\t\tpojedyncza\tdopełniacz\tmęski\t"
+        "żywotny\tnieosobowy\t\t\tkot-a"
     )
     assert lines[2] == (
-        "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\tniedokonany\t"
-        "d-a-w-a-ć"
+        "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\t\t\t"
+        "niedokonany\td-a-w-a-ć"
     )
     assert lines[3] == (
         "wydając\twydawać\tczasownik\timiesłów przysłówkowy współczesny\t"
-        "\t\t\t\tniedokonany\twy-d-a-jąc"
+        "\t\t\t\t\t\tniedokonany\twy-d-a-jąc"
     )
     assert lines[4] == (
         "szło\tiść\tczasownik\tczas przeszły\tpojedyncza\t\t"
-        "nijaki\toznajmujący\tniedokonany\tsz-ł-o"
+        "nijaki\t\t\toznajmujący\tniedokonany\tsz-ł-o"
     )
     _assert_canonical_headers(output)
 
@@ -722,14 +724,14 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
     expected_hdr = (
         "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\todm.rodzaj\t"
-        "czas.aspekt\tczas.przechodniość\tprzym_przysl.stopień\tzaim.akcent\t"
-        f"{DIVIDER_COLUMN}\tsenses.tags"
+        "odm.żywotność\tczas.aspekt\tczas.przechodniość\tprzym_przysl.stopień\t"
+        f"zaim.akcent\t{DIVIDER_COLUMN}\tsenses.tags"
     )
     assert lines[0] == expected_hdr
     # ``lepszy_alt`` is routed to deferred/ as multiword (underscore).
-    expected_rec_lines = 37
+    expected_rec_lines = 29
     assert len(lines) == expected_rec_lines
-    assert lines[4].startswith("\tpisać\tczasownik\t\t\t\t\tniedokonany\t")
+    assert lines[4].startswith("\tpisać\tczasownik\t\t\t\t\t\tniedokonany\t")
     assert lines[4].endswith(f"{DIVIDER_VALUE}\tliterary")
     assert lines[5].startswith("cię\tty\tzaimek\t\tpojedyncza\tbiernik\t")
     assert lines[5].endswith(f"{DIVIDER_VALUE}\t")
@@ -746,15 +748,7 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         expected_aff_hdr,
         f"\tpseudo\tprefiks\t\t\t\t{DIVIDER_VALUE}\tcolloquial",
         (
-            "nego\tny\tsufiks\tpojedyncza\tdopełniacz\tmęski osobowy\t"
-            f"{DIVIDER_VALUE}\t"
-        ),
-        (
-            "nego\tny\tsufiks\tpojedyncza\tdopełniacz\tmęski żywotny\t"
-            f"{DIVIDER_VALUE}\t"
-        ),
-        (
-            "nego\tny\tsufiks\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
+            "nego\tny\tsufiks\tpojedyncza\tdopełniacz\tmęski\t"
             f"{DIVIDER_VALUE}\t"
         ),
     ]
@@ -762,16 +756,16 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         (dst / "sample_records.tsv").read_text(encoding="utf-8").splitlines()
     )
     assert sample_lines[0] == expected_hdr
-    # 1 record + 2 inflected + 30 declinable + header.
-    expected_sample_lines = 34
+    # 1 record + 2 inflected + 22 declinable + header.
+    expected_sample_lines = 26
     assert len(sample_lines) == expected_sample_lines
     saff_lines = (
         (dst / "sample_affixes.tsv").read_text(encoding="utf-8").splitlines()
     )
     assert saff_lines == aff_lines
     assert summary["stats"] == {
-        "per_source": {"kaikki_enwiktionary": 40},
-        "total_records": 40,
+        "per_source": {"kaikki_enwiktionary": 30},
+        "total_records": 30,
         "total_deferred": 1,
         "total_removed": 0,
         "total_raw_deferred": 0,
@@ -972,19 +966,22 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     expected_pl_lines = 6
     assert len(rec_lines) == expected_pl_lines
     assert rec_lines[0] == (
-        "form\tlemma\tpos\todm.liczba\todm.przypadek\todm.rodzaj\tczas.aspekt"
+        "form\tlemma\tpos\todm.liczba\todm.przypadek\t"
+        "odm.rodzaj\todm.żywotność\tczas.aspekt"
     )
     assert rec_lines[1].startswith(
-        "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
+        "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski\tnieżywotny\t"
     )
     assert rec_lines[2].startswith(
-        "kota\tkot\trzeczownik\tmnoga\tmianownik\tmęski nieżywotny\t"
+        "kota\tkot\trzeczownik\tmnoga\tmianownik\tmęski\tnieżywotny\t"
     )
     assert rec_lines[3].startswith(
-        "kot\tkot\trzeczownik\t\t\tmęski nieżywotny\t"
+        "kot\tkot\trzeczownik\t\t\tmęski\tnieżywotny\t"
     )
-    assert rec_lines[4].startswith("\tkocur\trzeczownik\t\t\tmęski nieżywotny")
-    assert rec_lines[5].startswith("\tkocić\tczasownik\t\t\t\tniedokonany")
+    assert rec_lines[4].startswith(
+        "\tkocur\trzeczownik\t\t\tmęski\tnieżywotny\t"
+    )
+    assert rec_lines[5].startswith("\tkocić\tczasownik\t\t\t\t\tniedokonany")
     aff_lines = (dst / "affixes.tsv").read_text(encoding="utf-8").splitlines()
     assert aff_lines == [
         "form\taffix\taffix_type\todm.liczba\todm.przypadek\todm.rodzaj",
@@ -1504,19 +1501,20 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
     assert len(suf) == expected_suf_lines
     assert suf[0] == (
         "form\taffix\taffix_type\ttarget_pos\todm.liczba\todm.przypadek\t"
-        "odm.rodzaj"
+        "odm.rodzaj\todm.żywotność\todm.osobowość"
     )
-    assert suf[1] == "\taczka\tsufiks\t\t\t\t"
-    assert suf[2] == "ach\tum\tsufiks\trzeczownik\t\t\t"
-    assert suf[3] == "ach\ta\tsufiks\trzeczownik\t\t\t"
+    assert suf[1] == "\taczka\tsufiks\t\t\t\t\t\t"
+    assert suf[2] == "ach\tum\tsufiks\trzeczownik\t\t\t\t\t"
+    assert suf[3] == "ach\ta\tsufiks\trzeczownik\t\t\t\t\t"
     assert suf[4] == (
-        "\tego\tsufiks\tprzymiotnik\tpojedyncza\tdopełniacz\tmęski osobowy"
+        "\tego\tsufiks\tprzymiotnik\tpojedyncza\tdopełniacz\t"
+        "męski\tżywotny\tosobowy"
     )
-    assert suf[5] == "elu\tel\tsufiks\t\tpojedyncza\tmiejscownik\t"
-    assert suf[6] == "elu\tel\tsufiks\t\tpojedyncza\twołacz\t"
-    assert suf[13] == "grafij\tgrafia\tsufiks\t\tmnoga\tdopełniacz\t"
-    assert suf[15] == "li\tły\tsufiks\tprzymiotnik\t\t\t"
-    assert suf[17] == "owu\towo\tsufiks\trzeczownik\t\t\t"
+    assert suf[5] == "elu\tel\tsufiks\t\tpojedyncza\tmiejscownik\t\t\t"
+    assert suf[6] == "elu\tel\tsufiks\t\tpojedyncza\twołacz\t\t\t"
+    assert suf[13] == "grafij\tgrafia\tsufiks\t\tmnoga\tdopełniacz\t\t\t"
+    assert suf[15] == "li\tły\tsufiks\tprzymiotnik\t\t\t\t\t"
+    assert suf[17] == "owu\towo\tsufiks\trzeczownik\t\t\t\t\t"
     assert all(", " not in ln for ln in suf)
     suf_rel = (
         (output / "wiktionary_suffixes" / "relations.tsv")
@@ -1598,11 +1596,17 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [
         ("el", "")
     ]
-    assert split_ctag_columns("") == ("\t" * 19,)
-    assert split_ctag_columns("f")[0].split("\t")[3] == "żeński"
-    assert split_ctag_columns("perf")[0].split("\t")[5] == "dokonany"
-    assert split_ctag_columns("impt:sg:sec")[0].split("\t")[1:5] == [
+    assert split_ctag_columns("") == ("\t" * 21,)
+    assert split_ctag_columns("f")[0].split("\t")[3:6] == [
+        "żeński",
+        "",
+        "",
+    ]
+    assert split_ctag_columns("perf")[0].split("\t")[7] == "dokonany"
+    assert split_ctag_columns("impt:sg:sec")[0].split("\t")[1:7] == [
         "pojedyncza",
+        "",
+        "",
         "",
         "",
         "rozkazujący",
@@ -1610,13 +1614,13 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     assert split_ctag_columns("praet:sg:m1:cond")[0].split("\t")[0] == (
         "czas przeszły"
     )
-    assert split_ctag_columns("praet:sg:m1:cond")[0].split("\t")[4] == (
+    assert split_ctag_columns("praet:sg:m1:cond")[0].split("\t")[6] == (
         "przypuszczający"
     )
     assert split_ctag_columns("fin:sg:ter:imperf")[0].split("\t")[0] == (
         "czas nieprzeszły"
     )
-    assert split_ctag_columns("fin:sg:ter:imperf")[0].split("\t")[4] == (
+    assert split_ctag_columns("fin:sg:ter:imperf")[0].split("\t")[6] == (
         "oznajmujący"
     )
     assert normalize_nkjp_ctag("cond:sg:m1.m2.m3:pri:imperf") == (
@@ -1624,32 +1628,111 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
         "cond:sg:m1.m2.m3:pri:imperf",
     )
     cond_rows = split_ctag_columns("cond:sg:m1.m2.m3:pri:imperf")
-    expected_cond_rows = 3
-    assert len(cond_rows) == expected_cond_rows
+    assert len(cond_rows) == 1
     cond_cols = cond_rows[0].split("\t")
-    assert cond_cols[4] == "przypuszczający"
-    assert cond_cols[9] == "pierwsza"
+    assert cond_cols[3:7] == ["męski", "", "", "przypuszczający"]
+    assert cond_cols[11] == "pierwsza"
     praet_rows = split_ctag_columns("praet:sg:m1.m2.m3:pri:imperf")
-    assert len(praet_rows) == expected_cond_rows
+    assert len(praet_rows) == 1
     praet_cols = praet_rows[0].split("\t")
-    assert praet_cols[4] == "oznajmujący"
-    assert praet_cols[9] == "pierwsza"
-    # Cartesian 1NF expansion across multiple slots.
+    assert praet_cols[3:7] == ["męski", "", "", "oznajmujący"]
+    assert praet_cols[11] == "pierwsza"
+    # Cartesian 1NF expansion with masculine gender tree reduction.
     subst_rows = split_ctag_columns("subst:sg:nom.acc:m2.m3")
-    expected_subst_rows = 4
+    expected_subst_rows = 2
     assert len(subst_rows) == expected_subst_rows
-    assert {(r.split("\t")[2], r.split("\t")[3]) for r in subst_rows} == {
-        ("mianownik", "męski żywotny"),
-        ("mianownik", "męski nieżywotny"),
-        ("biernik", "męski żywotny"),
-        ("biernik", "męski nieżywotny"),
+    assert {tuple(r.split("\t")[2:6]) for r in subst_rows} == {
+        ("mianownik", "męski", "", "nieosobowy"),
+        ("biernik", "męski", "", "nieosobowy"),
     }
     adj_rows = split_ctag_columns("adj:sg:nom.voc:m1.m2.m3:pos")
-    expected_adj_rows = 6
+    expected_adj_rows = 2
     assert len(adj_rows) == expected_adj_rows
     assert all(", " not in r for r in adj_rows)
     with pytest.raises(ValueError, match="Unknown NKJP/SGJP feature token"):
         split_ctag_columns("subst:bogus")
+
+
+def test_gender_reduction_and_extract_genders() -> None:
+    """Verify hierarchical gender reduction and Wiktionary decoding."""
+    from polmorfex.pipeline.parsed_sources.normalization import (  # noqa: PLC0415
+        _extract_genders,
+    )
+
+    def _triples(ctag: str) -> set[tuple[str, str, str]]:
+        return {tuple(r.split("\t")[3:6]) for r in split_ctag_columns(ctag)}  # type: ignore[misc]
+
+    def _num_triples(ctag: str) -> set[tuple[str, str, str, str]]:
+        return {
+            (c[1], c[3], c[4], c[5])
+            for c in (r.split("\t") for r in split_ctag_columns(ctag))
+        }
+
+    assert _triples("adj:sg:dat:m1.m2.m3.n:pos") == {
+        ("męski", "", ""),
+        ("nijaki", "", ""),
+    }
+    assert _triples("adj:sg:acc:m1.m2:pos") == {("męski", "żywotny", "")}
+    assert _triples("adj:pl:dat:m1.m2.m3.f.n:pos") == {
+        ("męskoosobowy", "", ""),
+        ("niemęskoosobowy", "", ""),
+    }
+    assert _triples("praet:pl:m2.m3.f.n:imperf") == {
+        ("niemęskoosobowy", "", "")
+    }
+    assert _triples("subst:pl:nom:m3") == {("męski", "nieżywotny", "")}
+    assert _triples("subst:pl:nom:m1") == {("męski", "żywotny", "osobowy")}
+    assert _triples("ger:pl:gen:n:perf") == {("nijaki", "", "")}
+    assert _triples("num:pl:nom:f:congr") == {("żeński", "", "")}
+    assert _triples("num:pl:nom:m2.m3.n:congr") == {
+        ("męski", "", "nieosobowy"),
+        ("nijaki", "", ""),
+    }
+    assert _num_triples("adj:sg.pl:nom:m1.m2.m3.f.n:pos") == {
+        ("pojedyncza", "męski", "", ""),
+        ("pojedyncza", "żeński", "", ""),
+        ("pojedyncza", "nijaki", "", ""),
+        ("mnoga", "męskoosobowy", "", ""),
+        ("mnoga", "niemęskoosobowy", "", ""),
+    }
+    assert _triples("subst:pl:nvir") == {("niemęskoosobowy", "", "")}
+
+    assert _extract_genders({"masculine"}) == "m"
+    assert (
+        _extract_genders(
+            {"dative", "plural", "masculine", "nonvirile"},
+            plwikt_form_table=True,
+        )
+        == "vir.nvir"
+    )
+    assert (
+        _extract_genders(
+            {"nominative", "plural", "masculine"},
+            plwikt_form_table=True,
+        )
+        == "vir"
+    )
+    assert (
+        _extract_genders(
+            {"genitive", "singular", "masculine", "animate", "inanimate"},
+            plwikt_form_table=True,
+        )
+        == "m"
+    )
+    assert (
+        _extract_genders(
+            {"accusative", "singular", "masculine", "animate"},
+            plwikt_form_table=True,
+        )
+        == "ma"
+    )
+    assert _extract_genders({"masculine", "animal-not-person"}) == "m2"
+    assert _extract_genders({"masculine", "personal"}) == "m1"
+    assert _extract_genders({"nonvirile"}) == "nvir"
+    assert normalize_enwikt_record_ctag("noun", "nv-p") == (
+        "rzeczownik",
+        "subst:pl:nvir",
+    )
 
 
 def test_parse_deduplicates_identical_output_rows(tmp_path: Path) -> None:
@@ -1947,15 +2030,15 @@ def test_sgjp_polimorf_derived_row_families(tmp_path: Path) -> None:
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
     assert all(", " not in ln for ln in lines)
-    expected_total_rows = 25
+    expected_total_rows = 9
     assert len(rows) == expected_total_rows
     by_form = {
         f: [r for r in rows if r["form"] == f]
         for f in {r["form"] for r in rows}
     }
-    expected_genders = 3
-    assert len(by_form["ładny"]) == expected_genders
-    assert len(by_form["nieładny"]) == expected_genders
+    assert len(by_form["ładny"]) == 1
+    assert by_form["ładny"][0]["odm.rodzaj"] == "męski"
+    assert len(by_form["nieładny"]) == 1
     assert all(
         r["czas.zaprzeczenie"] == "przecząca" for r in by_form["nieładny"]
     )
@@ -2358,8 +2441,8 @@ def test_kaikki_en_recovery_aspect_depr_pt_and_relations(
     assert recs[0].endswith(f"{DIVIDER_COLUMN}\tsenses.tags")
     assert all(", " not in ln.split(f"\t{DIVIDER_VALUE}")[0] for ln in recs)
     odbierki = [ln for ln in recs if "\todbierki\trzeczownik\t" in ln]
-    expected_odb = 4
-    assert len(odbierki) == expected_odb
+    assert len(odbierki) == 1
+    assert "niemęskoosobowy" in odbierki[0]
     assert all(
         "plurale tantum" in ln and "derywat odczasownikowy" in ln
         for ln in odbierki

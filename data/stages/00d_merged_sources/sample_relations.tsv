@@ -1,101 +1,101 @@
-dataset	source	target	relation_type	source_pos	target_pos	affix
-kaikki_plwiktionary	dębiczanka	Dębica	pokrewne			
-kaikki_plwiktionary	dębiczanka	dębicki	pokrewne			
-kaikki_plwiktionary	adamowicki	Adamowice	pokrewne			
-kaikki_plwiktionary	adamowicki	Adamowiczanin	pokrewne			
-kaikki_plwiktionary	adamowicki	Adamowiczanka	pokrewne			
-kaikki_plwiktionary	prababka	babcia	pokrewne			
-kaikki_plwiktionary	prababka	prababcia	zdrobnienie			
-kaikki_plwiktionary	kartkowanie	niekartkowanie	pokrewne			
-kaikki_plwiktionary	kartkowanie	kartka	pokrewne			
-kaikki_plwiktionary	kartkowanie	karty	pokrewne			
-kaikki_plwiktionary	kartkowanie	kartkować	pokrewne			
-kaikki_plwiktionary	kartkowanie	kartonowy	pokrewne			
-kaikki_plwiktionary	holsztyński	Holsztyn	pokrewne			
-kaikki_plwiktionary	holsztyński	Holsztynianka	pokrewne			
-kaikki_plwiktionary	gobijski	Gobi	pokrewne			
-kaikki_plwiktionary	salernitański	Salerno	pokrewne			
-kaikki_plwiktionary	salernitański	salerneński	pokrewne			
-kaikki_plwiktionary	szymanowski	Szymanów	pokrewne			
-kaikki_plwiktionary	szymanowski	szymanowianin	pokrewne			
-kaikki_plwiktionary	szymanowski	szymanowianka	pokrewne			
-kaikki_plwiktionary	władysławianin	Władysław	pokrewne			
-kaikki_plwiktionary	władysławianin	władysławski	pokrewne			
-kaikki_plwiktionary	szymanowski	Szymanów	etymologia			
-kaikki_plwiktionary	władysławianin	Władysław	etymologia			
-morphynet	uważny	nieuważny	derywacja prefiksalna	przymiotnik	przymiotnik	nie
-morphynet	dziadek	pradziadek	derywacja prefiksalna	rzeczownik	rzeczownik	pra
-morphynet	mięsień	mięśniowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy
-morphynet	dziadek	Dziadkowiec	derywacja sufiksalna	rzeczownik	rzeczownik	owiec
-morphynet	ćpać	ćpun	derywacja sufiksalna	czasownik	rzeczownik	un
-morphynet	mięsień	mięśniak	derywacja sufiksalna	rzeczownik	rzeczownik	ak
-morphynet	ćpać	ćpanie	derywacja sufiksalna	czasownik	rzeczownik	anie
-morphynet	jankes	jankeski	derywacja sufiksalna	rzeczownik	przymiotnik	ski
-morphynet	sowietologia	sowietologiczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny
-morphynet	jankes	jankeska	derywacja sufiksalna	rzeczownik	rzeczownik	ka
-morphynet	Jankes	Jankeska	derywacja sufiksalna	rzeczownik	rzeczownik	ka
-morphynet	powolny	powolność	derywacja sufiksalna	przymiotnik	rzeczownik	ość
-morphynet	powolny	powolnie	derywacja sufiksalna	przymiotnik	przysłówek	ie
-morphynet	uważny	uważność	derywacja sufiksalna	przymiotnik	rzeczownik	ość
-morphynet	uważny	uważnie	derywacja sufiksalna	przymiotnik	przysłówek	ie
-morphynet	korelacja	korelować	derywacja sufiksalna	rzeczownik	czasownik	ować
-morphynet	bezstronny	bezstronność	derywacja sufiksalna	przymiotnik	rzeczownik	ość
-morphynet	mililitr	mililitrowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy
-morphynet	nota	notka	derywacja sufiksalna	rzeczownik	rzeczownik	ka
-morphynet	androginia	androginiczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny
-morphynet	asymetria	asymetryczny	derywacja sufiksalna	rzeczownik	przymiotnik	ny
-morphynet	asymetria	asymetryczny	derywacja sufiksalna	rzeczownik	przymiotnik	yczny
-morphynet	bezstronny	bezstronnie	derywacja sufiksalna	przymiotnik	przysłówek	ie
-morphynet	dziadek	dziadeczek	derywacja sufiksalna	rzeczownik	rzeczownik	ek
-morphynet	dziadek	dziadkowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy
-morphynet	nota	notować	derywacja sufiksalna	rzeczownik	czasownik	ować
-morphynet	Saudyjczyk	Saudyjka	derywacja sufiksalna	rzeczownik	rzeczownik	ka
-morphynet	echolalia	echolaliczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny
-morphynet	powolny	powolniak	derywacja sufiksalna	przymiotnik	rzeczownik	ak
-morphynet	korelacja	autokorelacja	derywacja prefiksalna	rzeczownik	rzeczownik	auto
-morphynet	korelacja	korelacyjny	derywacja sufiksalna	rzeczownik	przymiotnik	ny
-morphynet	ćpać	ćpacz	derywacja sufiksalna	czasownik	rzeczownik	acz
-morphynet	ćpać	ćpnąć	derywacja sufiksalna	czasownik	czasownik	nąć
-morphynet	ćpać	zaćpać	derywacja prefiksalna	czasownik	czasownik	za
-morphynet	ceklarz	ceklarstwo	derywacja sufiksalna	rzeczownik	rzeczownik	stwo
-morphynet	ceklarz	ceklarka	derywacja sufiksalna	rzeczownik	rzeczownik	ka
-morphynet	ceklarz	ceklarski	derywacja sufiksalna	rzeczownik	przymiotnik	ski
-morphynet	powątpiewać	powątpiewanie	derywacja sufiksalna	czasownik	rzeczownik	anie
-morphynet	przyznawać	przyznawanie	derywacja sufiksalna	czasownik	rzeczownik	anie
-morphynet	proklamować	proklamacja	derywacja sufiksalna	czasownik	rzeczownik	cja
-morphynet	proklamować	proklamowanie	derywacja sufiksalna	czasownik	rzeczownik	anie
-morphynet	makulatura	makulaturowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy
-morphynet	utrwalać	utrwalacz	derywacja sufiksalna	czasownik	rzeczownik	acz
-morphynet	utrwalać	utrwalanie	derywacja sufiksalna	czasownik	rzeczownik	anie
-morphynet	władysławianin	władysławianka	derywacja sufiksalna	rzeczownik	rzeczownik	ka
-morphynet	poganizowanie	spoganizowanie	derywacja prefiksalna	rzeczownik	rzeczownik	s
-plwordnet	przedsprzedaż	przedsprzedażowy	derywacja	rzeczownik	przymiotnik	
-plwordnet	elektroradiologia	radiologia	derywacja	rzeczownik	rzeczownik	
-plwordnet	korelacja	korelacyjny	derywacja	rzeczownik	przymiotnik	
-plwordnet	przekreślić	przekreślać	para aspektowa prosta	czasownik	czasownik	
-plwordnet	pomaluśku	pomalutku	derywacja	przysłówek	przysłówek	
-plwordnet	mililitr	mililitrowy	derywacja	rzeczownik	przymiotnik	
-plwordnet	antyhipisowski	hipis	derywacja	przymiotnik	rzeczownik	
-plwordnet	symultanizm	symultaniczny	derywacja	rzeczownik	przymiotnik	
-plwordnet	powątpiewać	powątpiewanie	derywacja	czasownik	rzeczownik	
-plwordnet	jankes	jankeska	forma żeńska	rzeczownik	rzeczownik	
-plwordnet	klubowiec	klub	derywacja	rzeczownik	rzeczownik	
-plwordnet	dziadek	dziadziuś	zdrobnienie	rzeczownik	rzeczownik	
-plwordnet	asymetria	asymetryczny	derywacja	rzeczownik	przymiotnik	
-plwordnet	mięsień	umięśniony	derywacja	rzeczownik	przymiotnik	
-plwordnet	mięsień	śródmięśniowy	derywacja	rzeczownik	przymiotnik	
-plwordnet	prababka	praprababka	derywacja	rzeczownik	rzeczownik	
-plwordnet	nadszarpać	nadszarpywać	para aspektowa prosta	czasownik	czasownik	
-plwordnet	prababka	prababcia	zdrobnienie	rzeczownik	rzeczownik	
-plwordnet	Saudyjczyk	Saudyjka	forma żeńska	rzeczownik	rzeczownik	
-plwordnet	makulatura	makulaturowy	derywacja	rzeczownik	przymiotnik	
-plwordnet	androginia	androginiczny	derywacja	rzeczownik	przymiotnik	
-plwordnet	mruknąć	mruczeć	para aspektowa wtórna	czasownik	czasownik	
-plwordnet	tabelaryczny	tabela	derywacja	przymiotnik	rzeczownik	
-plwordnet	dziadek	dziaduś	zdrobnienie	rzeczownik	rzeczownik	
-plwordnet	Jankes	Jankeska	forma żeńska	rzeczownik	rzeczownik	
-plwordnet	dwuboista	dwuboistka	forma żeńska	rzeczownik	rzeczownik	
-plwordnet	bizancki	Bizancjum	derywacja	przymiotnik	rzeczownik	
-plwordnet	kartkowanie	kartka	derywacja	rzeczownik	rzeczownik	
-plwordnet	dziadek	dziadunio	zdrobnienie	rzeczownik	rzeczownik	
-plwordnet	dziadek	dziadulek	zdrobnienie	rzeczownik	rzeczownik	
+dataset	source	target	relation_type	source_pos	target_pos	affix_type	affix
+morphynet|plwordnet	Jankes	Jankeska	forma żeńska	rzeczownik	rzeczownik	sufiks	ka
+kaikki_plwiktionary	Jankes	jankeski	pokrewne				
+kaikki_plwiktionary	Lubelskie	lubelski	pokrewne				
+morphynet|plwordnet	Saudyjczyk	Saudyjka	forma żeńska	rzeczownik	rzeczownik	sufiks	ka
+kaikki_plwiktionary	Stefa	Stefania	pokrewne				
+morphynet|plwordnet	androginia	androginiczny	derywacja	rzeczownik	przymiotnik	sufiks	iczny
+plwordnet	antyhipisowski	hipis	derywacja	przymiotnik	rzeczownik		
+morphynet|plwordnet	asymetria	asymetryczny	derywacja	rzeczownik	przymiotnik	sufiks	ny
+morphynet|plwordnet	asymetria	asymetryczny	derywacja	rzeczownik	przymiotnik	sufiks	yczny
+morphynet	bezstronny	bezstronnie	derywacja	przymiotnik	przysłówek	sufiks	ie
+morphynet	bezstronny	bezstronność	derywacja	przymiotnik	rzeczownik	sufiks	ość
+plwordnet	bizancki	Bizancjum	derywacja	przymiotnik	rzeczownik		
+morphynet	ceklarz	ceklarka	derywacja	rzeczownik	rzeczownik	sufiks	ka
+morphynet	ceklarz	ceklarski	derywacja	rzeczownik	przymiotnik	sufiks	ski
+morphynet	ceklarz	ceklarstwo	derywacja	rzeczownik	rzeczownik	sufiks	stwo
+kaikki_plwiktionary	cheronejczyk	cheronejski	pokrewne				
+plwordnet	dwuboista	dwuboistka	forma żeńska	rzeczownik	rzeczownik		
+morphynet	dziadek	Dziadkowiec	derywacja	rzeczownik	rzeczownik	sufiks	owiec
+morphynet	dziadek	dziadeczek	derywacja	rzeczownik	rzeczownik	sufiks	ek
+morphynet	dziadek	dziadkowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
+plwordnet	dziadek	dziadulek	zdrobnienie	rzeczownik	rzeczownik		
+plwordnet	dziadek	dziadunio	zdrobnienie	rzeczownik	rzeczownik		
+plwordnet	dziadek	dziaduś	zdrobnienie	rzeczownik	rzeczownik		
+plwordnet	dziadek	dziadziuś	zdrobnienie	rzeczownik	rzeczownik		
+morphynet	dziadek	pradziadek	derywacja	rzeczownik	rzeczownik	prefiks	pra
+morphynet	echolalia	echolaliczny	derywacja	rzeczownik	przymiotnik	sufiks	iczny
+plwordnet	elektroradiologia	radiologia	derywacja	rzeczownik	rzeczownik		
+kaikki_plwiktionary	europoselski	europoseł	pokrewne				
+kaikki_plwiktionary	europoselski	europosłanka	pokrewne				
+morphynet|plwordnet	falset	falsecik	zdrobnienie	rzeczownik	rzeczownik	sufiks	ik
+morphynet	falset	falsecista	derywacja	rzeczownik	rzeczownik	sufiks	ista
+plwordnet	falset	falsetowanie	derywacja	rzeczownik	rzeczownik		
+morphynet	falset	falsetowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
+morphynet	falset	falsetysta	derywacja	rzeczownik	rzeczownik	sufiks	ysta
+morphynet|plwordnet	jankes	jankeska	forma żeńska	rzeczownik	rzeczownik	sufiks	ka
+morphynet	jankes	jankeski	derywacja	rzeczownik	przymiotnik	sufiks	ski
+kaikki_plwiktionary	jankes	jankeski	pokrewne				
+plwordnet	jedenastostopniowy	stopień	derywacja	przymiotnik	rzeczownik		
+plwordnet	kartkowanie	kartka	derywacja	rzeczownik	rzeczownik		
+kaikki_plwiktionary	kartkowanie	kartkować	pokrewne				
+kaikki_plwiktionary	kartkowanie	kartonowy	pokrewne				
+kaikki_plwiktionary	kartkowanie	karty	pokrewne				
+kaikki_plwiktionary	kartkowanie	niekartkowanie	pokrewne				
+plwordnet	klubowiec	klub	derywacja	rzeczownik	rzeczownik		
+morphynet	korelacja	autokorelacja	derywacja	rzeczownik	rzeczownik	prefiks	auto
+morphynet|plwordnet	korelacja	korelacyjny	derywacja	rzeczownik	przymiotnik	sufiks	ny
+morphynet	korelacja	korelować	derywacja	rzeczownik	czasownik	sufiks	ować
+kaikki_plwiktionary	korelacja	skorelowanie	pokrewne				
+morphynet|plwordnet	makulatura	makulaturowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
+morphynet|plwordnet	mililitr	mililitrowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
+morphynet	mięsień	mięśniak	derywacja	rzeczownik	rzeczownik	sufiks	ak
+morphynet	mięsień	mięśniowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
+plwordnet	mięsień	umięśniony	derywacja	rzeczownik	przymiotnik		
+plwordnet	mięsień	śródmięśniowy	derywacja	rzeczownik	przymiotnik		
+plwordnet	mruknąć	mruczeć	para aspektowa wtórna	czasownik	czasownik		
+plwordnet	nadszarpać	nadszarpywać	para aspektowa prosta	czasownik	czasownik		
+kaikki_plwiktionary	nota	notatnik	pokrewne				
+morphynet	nota	notka	derywacja	rzeczownik	rzeczownik	sufiks	ka
+morphynet	nota	notować	derywacja	rzeczownik	czasownik	sufiks	ować
+kaikki_plwiktionary	podchmielać	podchmielenie	pokrewne				
+morphynet	poganizowanie	spoganizowanie	derywacja	rzeczownik	rzeczownik	prefiks	s
+plwordnet	pomaluśku	pomalutku	derywacja	przysłówek	przysłówek		
+morphynet	powolny	powolniak	derywacja	przymiotnik	rzeczownik	sufiks	ak
+morphynet	powolny	powolnie	derywacja	przymiotnik	przysłówek	sufiks	ie
+morphynet	powolny	powolność	derywacja	przymiotnik	rzeczownik	sufiks	ość
+morphynet|plwordnet	powątpiewać	powątpiewanie	derywacja	czasownik	rzeczownik	sufiks	anie
+kaikki_plwiktionary	powątpiewać	wątpliwość	pokrewne				
+kaikki_plwiktionary|plwordnet	prababka	prababcia	zdrobnienie	rzeczownik	rzeczownik		
+plwordnet	prababka	praprababka	derywacja	rzeczownik	rzeczownik		
+morphynet	proklamować	proklamacja	derywacja	czasownik	rzeczownik	sufiks	cja
+morphynet	proklamować	proklamowanie	derywacja	czasownik	rzeczownik	sufiks	anie
+plwordnet	przedsprzedaż	przedsprzedażowy	derywacja	rzeczownik	przymiotnik		
+plwordnet	przekreślić	przekreślać	para aspektowa prosta	czasownik	czasownik		
+morphynet	przyznawać	przyznawanie	derywacja	czasownik	rzeczownik	sufiks	anie
+kaikki_plwiktionary	przyznawać	znawstwo	pokrewne				
+morphynet	sowietologia	sowietologiczny	derywacja	rzeczownik	przymiotnik	sufiks	iczny
+plwordnet	symultanizm	symultaniczny	derywacja	rzeczownik	przymiotnik		
+plwordnet	szarawy	szarawobiały	derywacja	przymiotnik	przymiotnik		
+plwordnet	szarawy	szarawozielony	derywacja	przymiotnik	przymiotnik		
+plwordnet	szarawy	szary	derywacja	przymiotnik	przymiotnik		
+kaikki_plwiktionary	szymanowski	Szymanów	etymologia				
+plwordnet	tabelaryczny	tabela	derywacja	przymiotnik	rzeczownik		
+morphynet	timokracja	timokratyczny	derywacja	rzeczownik	przymiotnik	sufiks	yczny
+kaikki_plwiktionary	uparciuszek	upór	pokrewne				
+morphynet	utrwalać	utrwalacz	derywacja	czasownik	rzeczownik	sufiks	acz
+morphynet	utrwalać	utrwalanie	derywacja	czasownik	rzeczownik	sufiks	anie
+morphynet	uważny	nieuważny	derywacja	przymiotnik	przymiotnik	prefiks	nie
+morphynet	uważny	uważnie	derywacja	przymiotnik	przysłówek	sufiks	ie
+morphynet	uważny	uważność	derywacja	przymiotnik	rzeczownik	sufiks	ość
+kaikki_plwiktionary	władysławianin	Władysław	etymologia				
+morphynet	władysławianin	władysławianka	derywacja	rzeczownik	rzeczownik	sufiks	ka
+kaikki_plwiktionary	władysławianin	władysławski	pokrewne				
+morphynet	ćpać	zaćpać	derywacja	czasownik	czasownik	prefiks	za
+morphynet	ćpać	ćpacz	derywacja	czasownik	rzeczownik	sufiks	acz
+morphynet	ćpać	ćpanie	derywacja	czasownik	rzeczownik	sufiks	anie
+morphynet	ćpać	ćpnąć	derywacja	czasownik	czasownik	sufiks	nąć
+morphynet	ćpać	ćpun	derywacja	czasownik	rzeczownik	sufiks	un
+plwordnet	łono	nadłonowy	derywacja	rzeczownik	przymiotnik		
+morphynet|plwordnet	łono	łoniak	derywacja	rzeczownik	rzeczownik	sufiks	ak
+morphynet	łono	łonowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
