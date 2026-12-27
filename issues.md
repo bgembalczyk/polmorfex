@@ -1429,7 +1429,7 @@ tylko `json_values` i `COMMON_NAME`
 
 ### REF-423 — porządki w pakiecie `unisegments_metamorphosis/`
 
-- [ ] W `src/polmorfex/source_modules/unisegments_metamorphosis/broken_items.py`
+- [x] W `src/polmorfex/source_modules/unisegments_metamorphosis/broken_items.py`
   zmienić `_WRONG_ANNOTATION` na publiczne `WRONG_ANNOTATION`
   i zaktualizować użycie w `BROKEN_ITEMS`.
 - [ ] W `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/constants.py`
