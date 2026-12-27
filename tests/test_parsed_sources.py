@@ -708,16 +708,15 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     aff_lines = (dst / "affixes.tsv").read_text(encoding="utf-8").splitlines()
     expected_aff_hdr = (
         "form\taffix\taffix_type\todm.liczba\todm.przypadek\todm.rodzaj\t"
-        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash\t"
-        "morph_categories\tetymology_template"
+        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash\tetymology_template"
     )
     assert aff_lines == [
         expected_aff_hdr,
-        f'\tpseudo\tprefiks\t\t\t\t{DIVIDER_VALUE}\tcolloquial\t"r1"\t\t',
+        f'\tpseudo\tprefiks\t\t\t\t{DIVIDER_VALUE}\tcolloquial\t"r1"\t',
         (
             "nego\tny\tsufiks\tpojedyncza\tdopełniacz\t"
             "męski osobowy, męski żywotny, męski nieżywotny\t"
-            f'{DIVIDER_VALUE}\t\t"h2"\t\t'
+            f'{DIVIDER_VALUE}\t\t"h2"\t'
         ),
     ]
     sample_lines = (
@@ -932,8 +931,7 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     assert len(rec_lines) == expected_pl_lines
     assert rec_lines[0] == (
         "form\tlemma\tpos\todm.liczba\todm.przypadek\todm.rodzaj\t"
-        f"czas.aspekt\t{DIVIDER_COLUMN}\tsenses.id.hash\t"
-        "lexical_tags\tetymology_text"
+        f"czas.aspekt\t{DIVIDER_COLUMN}\tsenses.id.hash\tlexical_tags"
     )
     assert rec_lines[1].startswith(
         "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t\t"
@@ -950,15 +948,15 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     assert aff_lines == [
         (
             "form\taffix\taffix_type\todm.liczba\todm.przypadek\todm.rodzaj\t"
-            f"{DIVIDER_COLUMN}\tsenses.id.hash\tlexical_tags\tetymology_text"
+            f"{DIVIDER_COLUMN}\tsenses.id.hash\tlexical_tags"
         ),
         (
             f"ata\taty\tsufiks\tpojedyncza\tmianownik\tżeński\t{DIVIDER_VALUE}"
-            '\t"h2"\t\t'
+            '\t"h2"\t'
         ),
-        f'aty\taty\tsufiks\t\t\t\t{DIVIDER_VALUE}\t"h2"\t\t',
-        f"\tletni\tsufiks\t\t\t\t{DIVIDER_VALUE}\t\t\t",
-        f"\tprawo\tprefiks\t\t\t\t{DIVIDER_VALUE}\t\t\t",
+        f'aty\taty\tsufiks\t\t\t\t{DIVIDER_VALUE}\t"h2"\t',
+        f"\tletni\tsufiks\t\t\t\t{DIVIDER_VALUE}\t\t",
+        f"\tprawo\tprefiks\t\t\t\t{DIVIDER_VALUE}\t\t",
     ]
     saff_lines = (
         (dst / "sample_affixes.tsv").read_text(encoding="utf-8").splitlines()
@@ -1443,8 +1441,8 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
         .splitlines()
     )
     assert pref == [
-        f"affix\taffix_type\t{DIVIDER_COLUMN}\tmeaning_en\tsource_languages",
-        f"aktyno\tprefiks\t{DIVIDER_VALUE}\tactino-\tgrc",
+        f"affix\taffix_type\t{DIVIDER_COLUMN}",
+        f"aktyno\tprefiks\t{DIVIDER_VALUE}",
     ]
     spref = (
         (output / "wiktionary_prefixes" / "sample_affixes.tsv")
@@ -1480,39 +1478,32 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
     assert len(suf) == expected_suf_lines
     assert suf[0] == (
         "form\taffix\taffix_type\ttarget_pos\todm.liczba\todm.przypadek\t"
-        f"odm.rodzaj\t{DIVIDER_COLUMN}\tkind\tmeaning_en\tsource_languages"
+        f"odm.rodzaj\t{DIVIDER_COLUMN}\tkind"
     )
-    assert (
-        suf[1] == f"\taczka\tsufiks\t\t\t\t\t{DIVIDER_VALUE}\tsuffix\tdesc\t"
-    )
+    assert suf[1] == f"\taczka\tsufiks\t\t\t\t\t{DIVIDER_VALUE}\tsuffix"
     assert suf[2] == (
-        f"ach\tum\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form\t"
-        "noun form of -um; noun form of -a\t"
+        f"ach\tum\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form"
     )
     assert suf[3] == (
-        f"ach\ta\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form\t"
-        "noun form of -um; noun form of -a\t"
+        f"ach\ta\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form"
     )
     assert suf[4] == (
         "\tego\tsufiks\tprzymiotnik\tpojedyncza\tdopełniacz\tmęski osobowy\t"
-        f"{DIVIDER_VALUE}\tsuffix_form\t"
-        "forms personal masculine genitive singular adjectives\t"
+        f"{DIVIDER_VALUE}\tsuffix_form"
     )
     assert suf[5] == (
-        f"elu\tel\tsufiks\t\tpojedyncza\tmiejscownik, wołacz\t\t"
-        f"{DIVIDER_VALUE}\tsuffix_form\tinfl of -el loc//voc s\t"
+        "elu\tel\tsufiks\t\tpojedyncza\tmiejscownik, wołacz\t\t"
+        f"{DIVIDER_VALUE}\tsuffix_form"
     )
     assert suf[9] == (
-        f"grafij\tgrafia\tsufiks\t\tmnoga\tdopełniacz\t\t"
-        f"{DIVIDER_VALUE}\tsuffix_form\t(archaic) infl of -grafia gen p\t"
+        "grafij\tgrafia\tsufiks\t\tmnoga\tdopełniacz\t\t"
+        f"{DIVIDER_VALUE}\tsuffix_form"
     )
     assert suf[11] == (
-        f"li\tły\tsufiks\tprzymiotnik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form\t"
-        "interrogative particle; emphatic particle; adjective form of -ły\t"
+        f"li\tły\tsufiks\tprzymiotnik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form"
     )
     assert suf[13] == (
-        f"owu\towo\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form\t"
-        "(archaic, only after ku) infl of -ów dat s; noun form of -owo\t"
+        f"owu\towo\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form"
     )
     suf_rel = (
         (output / "wiktionary_suffixes" / "relations.tsv")
@@ -1750,19 +1741,16 @@ def test_obserwatorium_uw_restructure(tmp_path: Path) -> None:
     ]
     rec_lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
     assert rec_lines == [
-        f"form\tlemma\tpos\t{DIVIDER_COLUMN}\ttags.label",
-        (
-            f"\tsmartfonistka\t\t{DIVIDER_VALUE}\t"
-            "Jednostka ciągła, Derywat prosty"
-        ),
-        f"\tdać radę\tfraza\t{DIVIDER_VALUE}\tJednostka ciągła, Fraza",
-        f"\tprepers\t\t{DIVIDER_VALUE}\tJednostka ciągła",
-        f"\tpusty\t\t{DIVIDER_VALUE}\tJednostka ciągła",
-        f"smartfonistki\tsmartfonistka\t\t{DIVIDER_VALUE}\t",
-        f"smartfonistek\tsmartfonistka\t\t{DIVIDER_VALUE}\t",
-        f"\tpreppers\t\t{DIVIDER_VALUE}\t",
-        f"\tsmartfonista\t\t{DIVIDER_VALUE}\t",
-        f"\tsmarfonistka\t\t{DIVIDER_VALUE}\t",
+        f"form\tlemma\tpos\tsłowotwórstwo\t{DIVIDER_COLUMN}",
+        f"\tsmartfonistka\t\tderywat prosty\t{DIVIDER_VALUE}",
+        f"\tdać radę\tfraza\t\t{DIVIDER_VALUE}",
+        f"smartfonistki\tsmartfonistka\t\t\t{DIVIDER_VALUE}",
+        f"smartfonistek\tsmartfonistka\t\t\t{DIVIDER_VALUE}",
+        f"\tprepers\t\t\t{DIVIDER_VALUE}",
+        f"\tpusty\t\t\t{DIVIDER_VALUE}",
+        f"\tpreppers\t\t\t{DIVIDER_VALUE}",
+        f"\tsmartfonista\t\t\t{DIVIDER_VALUE}",
+        f"\tsmarfonistka\t\t\t{DIVIDER_VALUE}",
     ]
     rel_lines = (
         (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
@@ -2132,11 +2120,9 @@ def test_kaikki_pl_recovery_tags_gerund_etym_and_reltypes(
         .splitlines()
     )
     assert any(
-        "forma deprecjatywna" in ln
-        and "relational" in ln
-        and "od rzeczownika kot" in ln
-        for ln in recs
+        "forma deprecjatywna" in ln and "relational" in ln for ln in recs
     )
+    assert all("od rzeczownika kot" not in ln for ln in recs)
     assert any(
         "\tskinienie\tczasownik\trzeczownik odsłowny\t" in ln for ln in recs
     )
@@ -2285,11 +2271,11 @@ def test_kaikki_en_recovery_aspect_depr_pt_and_relations(
     assert rels == [
         (
             f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}\t"
-            "target_lang\tetymology_relation"
+            "etymology_relation"
         ),
-        f"odbierki\tbrać\tetymologia\t{DIVIDER_VALUE}\tPolish\t",
-        f"odbierki\t*bьrati\tetymologia\t{DIVIDER_VALUE}\tsla-pro\tder",
-        f"od\todbierki\tprzykład afiksu\t{DIVIDER_VALUE}\tPolish\t",
+        f"odbierki\tbrać\tetymologia\t{DIVIDER_VALUE}\t",
+        f"odbierki\t*bьrati\tetymologia\t{DIVIDER_VALUE}\tder",
+        f"od\todbierki\tprzykład afiksu\t{DIVIDER_VALUE}\t",
     ]
 
 
@@ -2336,9 +2322,8 @@ def test_wiktionary_suffixes_dual_infl_and_variants(tmp_path: Path) -> None:
         for ln in aff
     )
     assert any("en\tny\tsufiks\t\tforma orzecznikowa\t" in ln for ln in aff)
-    assert any(
-        "\tewicz\tsufiks\trzeczownik\t" in ln and "sla-pro" in ln for ln in aff
-    )
+    assert any("\tewicz\tsufiks\trzeczownik\t" in ln for ln in aff)
+    assert all("sla-pro" not in ln for ln in aff)
     rels = (
         (output / "wiktionary_suffixes" / "relations.tsv")
         .read_text(encoding="utf-8")

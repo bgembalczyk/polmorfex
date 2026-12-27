@@ -1470,6 +1470,12 @@ _UW_PHRASE_LABELS: frozenset[str] = frozenset(
         "Fraza",
     }
 )
+_UW_WORD_FORMATION_LABELS: dict[str, str] = {
+    "Derywat prosty": "derywat prosty",
+    "Derywat złożony": "derywat złożony",
+    "Derywat od wyrażenia przyimkowego": ("derywat od wyrażenia przyimkowego"),
+    "Wyraz niemotywowany": "wyraz niemotywowany",
+}
 
 
 def normalize_affix_text(text: str) -> str:
@@ -1486,6 +1492,20 @@ def infer_uw_pos(tags_label: str) -> str:
     ):
         return _pos_label("phrase")
     return ""
+
+
+def infer_uw_word_formation(tags_label: str) -> str:
+    """Extract normalized word-formation label(s) from UW tags."""
+    if not tags_label:
+        return ""
+    found = sorted(
+        {
+            _UW_WORD_FORMATION_LABELS[key]
+            for part in tags_label.split(",")
+            if (key := part.strip()) in _UW_WORD_FORMATION_LABELS
+        }
+    )
+    return ", ".join(found)
 
 
 def normalize_polish_wfn_pos(word: str) -> str:
