@@ -4,11 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.pipeline.item_deferral import (
-    BrokenItem,
-    ItemDeferralSpec,
-    split_broken_items,
-)
+from polmorfex.pipeline.item_deferral import split_broken_items
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
@@ -18,23 +14,13 @@ from polmorfex.pipeline.text_cleanup import (
     clean_text_row,
 )
 from tests.helpers import (
+    WIKTIONARY_PREFIX_ITEM_SPEC,
     write_manifest,
     write_raw_jsonl,
 )
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-_SPEC = ItemDeferralSpec(
-    key_column="prefix",
-    items=(
-        BrokenItem("mega", "meaning_pl", "106", "lost_exponent"),
-        BrokenItem("heksa", "examples", "heksamtr", "misspelled_example"),
-        BrokenItem("homo", "etymology_pl", "a; b", "merged_etymologies"),
-    ),
-    separators={"meaning_pl": "; ", "examples": ","},
-)
 
 
 @pytest.mark.parametrize(
@@ -63,7 +49,7 @@ def test_split_broken_items(
     deferred: tuple[str, str, str, str],
 ) -> None:
     """One element or a whole cell leaves; the rest stays."""
-    updated, items = split_broken_items(row, _SPEC)
+    updated, items = split_broken_items(row, WIKTIONARY_PREFIX_ITEM_SPEC)
 
     assert updated == kept
     assert [item.to_cells(7) for item in items] == [("7", *deferred)]
@@ -77,7 +63,9 @@ def test_split_broken_items_requires_the_value(
 ) -> None:
     """A listed prefix without its value stops the export."""
     with pytest.raises(ValueError, match=f"'{prefix}'.*'{column}'"):
-        split_broken_items({"prefix": prefix, column: "inne"}, _SPEC)
+        split_broken_items(
+            {"prefix": prefix, column: "inne"}, WIKTIONARY_PREFIX_ITEM_SPEC
+        )
 
 
 def test_stage00b_defers_the_record_of_a_broken_value(

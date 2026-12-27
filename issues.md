@@ -1520,7 +1520,7 @@ tylko `json_values` i `COMMON_NAME`
 
 ### REF-426 — przenieść pomocniki i stałe z testów do `tests/helpers/`
 
-- [ ] Przenieść `_SPEC` z
+- [x] Przenieść `_SPEC` z
   `tests/source_modules/test_wiktionary_prefixes.py` do
   `tests/helpers/constants.py` jako publiczną, opisową stałą (np.
   `WIKTIONARY_PREFIX_ITEM_SPEC`), dodać ją do `__all__`
