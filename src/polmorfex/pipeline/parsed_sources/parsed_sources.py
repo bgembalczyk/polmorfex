@@ -4,7 +4,7 @@ import shutil
 import time
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-from typing import Any, cast
+from typing import IO, Any, cast
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
@@ -25,8 +25,11 @@ from polmorfex.pipeline.parsed_sources.constants import (
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.parsed_sources.normalization import (
+    DeferRowError,
     TableContext,
+    build_raw_rewriter,
     build_table_normalizer,
+    split_ctag_columns,
 )
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.sources import SourceManifest
@@ -66,13 +69,127 @@ def _column_plan(
     return out_header, rest_idx
 
 
+class _DeferredWriter:
+    """Lazily write corrupted raw rows to ``deferred/<rel>``."""
+
+    def __init__(
+        self, dst_root: Path, rel: str, raw_header: list[str]
+    ) -> None:
+        self._path = dst_root / "deferred" / rel
+        self.header = raw_header
+        self._handle: IO[str] | None = None
+        self.count = 0
+
+    def write(self, cells: list[str], exc: DeferRowError) -> None:
+        if self._handle is None:
+            self._path.parent.mkdir(parents=True, exist_ok=True)
+            self._handle = self._path.open("w", encoding="utf-8", newline="\n")
+            self._handle.write(
+                "\t".join([*self.header, "defer_reason", "defer_columns"])
+                + "\n"
+            )
+        self._handle.write("\t".join([*cells, exc.reason, exc.columns]) + "\n")
+        self.count += 1
+
+    def close(self) -> None:
+        if self._handle is not None:
+            self._handle.close()
+            self._handle = None
+
+
+@dataclass(frozen=True, slots=True)
+class _FileOutcome:
+    size: int
+    rows: int
+    deferred: int
+    norm_idx: list[int] | None
+
+
+def _prune_empty_norm_cols(
+    tmp_path: Path,
+    target: Path,
+    raw_header: list[str],
+    kept_norm_idx: list[int],
+    raw_tail_idx: list[int],
+) -> None:
+    """Rewrite ``tmp_path`` into ``target`` without empty norm cols."""
+    kept_cols = [NORMALIZED_COLUMNS[i] for i in kept_norm_idx]
+    out_header = [
+        *kept_cols,
+        DIVIDER_COLUMN,
+        *(raw_header[i] for i in raw_tail_idx),
+    ]
+    div_idx = len(NORMALIZED_COLUMNS)
+    with (
+        tmp_path.open(encoding="utf-8") as reader,
+        target.open("w", encoding="utf-8", newline="\n") as writer,
+    ):
+        reader.readline()
+        writer.write("\t".join(out_header) + "\n")
+        for line in reader:
+            cells = split_tsv_line(line)
+            out_cells = [
+                *(cells[i] for i in kept_norm_idx),
+                *cells[div_idx:],
+            ]
+            writer.write("\t".join(out_cells) + "\n")
+    tmp_path.unlink()
+
+
+def _normalize_stream(
+    reader: IO[str],
+    writer: IO[str],
+    ctx: TableContext,
+    raw_idx: list[int],
+    deferred: _DeferredWriter,
+) -> tuple[int, list[bool]]:
+    """Stream unique rows; track active norm cols and defer bad ones."""
+    norm = build_table_normalizer(ctx, deferred.header)
+    rewrite_raw = build_raw_rewriter(ctx, deferred.header)
+    seen: set[str] = set()
+    active = [False] * len(NORMALIZED_COLUMNS)
+    row_count = 0
+    for line in reader:
+        cells = split_tsv_line(line)
+        try:
+            expanded = norm(cells)
+        except DeferRowError as exc:
+            deferred.write(cells, exc)
+            continue
+        raw_cells = rewrite_raw(cells) if rewrite_raw is not None else cells
+        raw_part = (
+            "\t" + "\t".join(raw_cells[i] for i in raw_idx) if raw_idx else ""
+        )
+        tail = f"\t{DIVIDER_VALUE}{raw_part}\n"
+        for form, lemma, pos, ctag in expanded:
+            feat_cols = split_ctag_columns(ctag)
+            out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}{tail}"
+            if out_line in seen:
+                continue
+            seen.add(out_line)
+            if form:
+                active[0] = True
+            if lemma:
+                active[1] = True
+            if pos:
+                active[2] = True
+            for offset, val in enumerate(feat_cols.split("\t"), 3):
+                if val:
+                    active[offset] = True
+            writer.write(out_line)
+            row_count += 1
+    return row_count, active
+
+
 def _copy_file(
     ctx: TableContext,
     dst_root: Path,
     dropped: frozenset[str] = frozenset(),
     front: tuple[str, ...] | None = None,
-) -> tuple[int, int]:
-    """Copy or normalize one TSV file; return ``(bytes, rows)``."""
+    *,
+    forced_norm_idx: list[int] | None = None,
+) -> _FileOutcome:
+    """Copy or normalize TSV and drop empty normalized columns."""
     src = ctx.src_root / ctx.rel
     target = dst_root / ctx.rel
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -80,62 +197,79 @@ def _copy_file(
         shutil.copy2(src, target)
         with src.open(encoding="utf-8") as fh:
             rows = max(0, sum(1 for _ in fh) - 1)
-        return target.stat().st_size, rows
+        return _FileOutcome(target.stat().st_size, rows, 0, None)
+    write_path = (
+        target.with_suffix(f"{target.suffix}.tmp")
+        if front is not None
+        else target
+    )
+    kept_norm_idx: list[int] | None = None
     with (
         src.open(encoding="utf-8") as reader,
-        target.open("w", encoding="utf-8", newline="\n") as writer,
+        write_path.open("w", encoding="utf-8", newline="\n") as writer,
     ):
         first = reader.readline()
         if not first:
-            return 0, 0
+            if write_path != target:
+                write_path.replace(target)
+            return _FileOutcome(0, 0, 0, None)
         raw_header = split_tsv_line(first)
         out_header, raw_idx = _column_plan(raw_header, dropped, front, ctx.rel)
         writer.write("\t".join(out_header) + "\n")
-        row_count = 0
         if front is None:
-            for line in reader:
-                cells = split_tsv_line(line)
-                writer.write("\t".join(cells[i] for i in raw_idx) + "\n")
-                row_count += 1
-        else:
-            norm = build_table_normalizer(ctx, raw_header)
-            seen: set[str] = set()
-            for line in reader:
-                cells = split_tsv_line(line)
-                raw_part = (
-                    "\t" + "\t".join(cells[i] for i in raw_idx)
-                    if raw_idx
-                    else ""
+            row_count = sum(
+                writer.write(
+                    "\t".join(split_tsv_line(line)[i] for i in raw_idx) + "\n"
                 )
-                tail = f"\t{DIVIDER_VALUE}{raw_part}\n"
-                for form, lemma, pos, ctag in norm(cells):
-                    out_line = f"{form}\t{lemma}\t{pos}\t{ctag}{tail}"
-                    if out_line in seen:
-                        continue
-                    seen.add(out_line)
-                    writer.write(out_line)
-                    row_count += 1
-    return target.stat().st_size, row_count
+                > 0
+                for line in reader
+            )
+            deferred_count = 0
+        else:
+            deferred = _DeferredWriter(dst_root, ctx.rel, raw_header)
+            try:
+                row_count, active = _normalize_stream(
+                    reader, writer, ctx, raw_idx, deferred
+                )
+            finally:
+                deferred.close()
+            deferred_count = deferred.count
+            kept_norm_idx = (
+                forced_norm_idx
+                if forced_norm_idx is not None
+                else [i for i, is_on in enumerate(active) if is_on]
+            )
+    if front is not None and kept_norm_idx is not None:
+        if len(kept_norm_idx) == len(NORMALIZED_COLUMNS):
+            write_path.replace(target)
+        else:
+            _prune_empty_norm_cols(
+                write_path, target, raw_header, kept_norm_idx, raw_idx
+            )
+    return _FileOutcome(
+        target.stat().st_size, row_count, deferred_count, kept_norm_idx
+    )
 
 
 def _update_columns(
     entry: dict[str, Any],
     dropped: frozenset[str],
     front: tuple[str, ...] | None,
-    size: int,
-    rows: int,
+    outcome: _FileOutcome,
 ) -> dict[str, Any]:
     """Update ``bytes``, ``rows``, and columns in a summary entry."""
+    size, rows = outcome.size, outcome.rows
     updated = {**entry, "bytes": size, "rows": rows}
     excluded = dropped | set(front) if front is not None and size else dropped
     if isinstance(cols := entry.get("columns"), list):
         filtered = [col for col in cols if col not in excluded]
         if front is not None and size:
-            updated["columns"] = [
-                *NORMALIZED_COLUMNS,
-                DIVIDER_COLUMN,
-                *filtered,
-            ]
+            norm_cols = (
+                [NORMALIZED_COLUMNS[i] for i in outcome.norm_idx]
+                if outcome.norm_idx is not None
+                else list(NORMALIZED_COLUMNS)
+            )
+            updated["columns"] = [*norm_cols, DIVIDER_COLUMN, *filtered]
         else:
             updated["columns"] = filtered
     if isinstance(jcols := entry.get("json_columns"), list):
@@ -156,10 +290,10 @@ def _copy_sample(
     ctx: TableContext | None,
     dst_root: Path,
     sample: dict[str, Any],
-    dropped: frozenset[str],
-    front: tuple[str, ...] | None,
+    spec: tuple[frozenset[str], tuple[str, ...] | None, list[int] | None],
 ) -> dict[str, Any]:
     """Copy or normalize a ``sample_file`` entry when present."""
+    dropped, front, kept_norm_idx = spec
     if ctx is not None and isinstance(sample_path := sample.get("path"), str):
         sample_ctx = TableContext(
             src_root=ctx.src_root,
@@ -168,9 +302,15 @@ def _copy_sample(
             rel=sample_path,
             full_path=ctx.full_path,
         )
-        size, rows = _copy_file(sample_ctx, dst_root, dropped, front)
+        outcome = _copy_file(
+            sample_ctx,
+            dst_root,
+            dropped,
+            front,
+            forced_norm_idx=kept_norm_idx,
+        )
         if dropped or front is not None:
-            return _update_columns(sample, dropped, front, size, rows)
+            return _update_columns(sample, dropped, front, outcome)
     return sample
 
 
@@ -179,7 +319,7 @@ def _copy_own_file(
     dst_root: Path,
     node: dict[str, Any],
     source: str,
-) -> tuple[frozenset[str], tuple[str, ...] | None, TableContext, int, int]:
+) -> tuple[frozenset[str], tuple[str, ...] | None, TableContext, _FileOutcome]:
     """Copy or normalize a node's own file and return metadata."""
     raw_path = node["path"]
     filename = PurePosixPath(raw_path).name
@@ -193,8 +333,23 @@ def _copy_own_file(
         rel=raw_path,
         full_path=src_root / raw_path,
     )
-    size, rows = _copy_file(ctx, dst_root, dropped, front)
-    return dropped, front, ctx, size, rows
+    outcome = _copy_file(ctx, dst_root, dropped, front)
+    return dropped, front, ctx, outcome
+
+
+def _attach_deferred(
+    copied: dict[str, Any],
+    dst_root: Path,
+    ctx: TableContext | None,
+    deferred_rows: int,
+) -> None:
+    if deferred_rows and ctx is not None:
+        deferred_path = dst_root / "deferred" / ctx.rel
+        copied["deferred_file"] = {
+            "path": f"deferred/{ctx.rel}",
+            "rows": deferred_rows,
+            "bytes": deferred_path.stat().st_size,
+        }
 
 
 def _copy_node(
@@ -215,11 +370,13 @@ def _copy_node(
     front: tuple[str, ...] | None
     ctx: TableContext | None
     if has_path and keep_own:
-        dropped, front, ctx, own_size, rows = _copy_own_file(
+        dropped, front, ctx, outcome = _copy_own_file(
             src_root, dst_root, node, source
         )
     else:
-        dropped, front, ctx, own_size, rows = frozenset(), None, None, 0, 0
+        dropped, front, ctx = frozenset(), None, None
+        outcome = _FileOutcome(0, 0, 0, None)
+    rows = outcome.rows
     copied: dict[str, Any] = {}
     for key, value in node.items():
         if key.startswith("deferred_"):
@@ -227,7 +384,7 @@ def _copy_node(
         if key == "sample_file" and isinstance(value, dict):
             if keep_own:
                 copied[key] = _copy_sample(
-                    ctx, dst_root, value, dropped, front
+                    ctx, dst_root, value, (dropped, front, outcome.norm_idx)
                 )
         elif isinstance(value, dict):
             child, child_rows = _copy_node(
@@ -244,8 +401,12 @@ def _copy_node(
             copied[key] = value
     if not copied:
         return None, 0
+    _attach_deferred(copied, dst_root, ctx, outcome.deferred)
+    final_outcome = _FileOutcome(
+        outcome.size, rows, outcome.deferred, outcome.norm_idx
+    )
     return (
-        (_update_columns(copied, dropped, front, own_size, rows), rows)
+        (_update_columns(copied, dropped, front, final_outcome), rows)
         if dropped or front is not None
         else (copied, rows)
     )
@@ -303,7 +464,8 @@ class ParsedSources(SourceTableResult):
                 "stage": PARSED_SOURCES_DIRNAME,
                 "description": (
                     "Stage 00c normalized TSV tables with form, lemma, pos,"
-                    " ctag, DIVIDER, and remaining RAW columns."
+                    " 9 Polish morphological columns, DIVIDER, and remaining"
+                    " RAW columns."
                 ),
                 "tables": tables,
                 "stats": {

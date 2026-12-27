@@ -1,101 +1,101 @@
-form	lemma	pos	ctag	DIVIDER	synset_row	sources
-		rzeczownik		<-- NORMALIZED | RAW -->	2348	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	2505	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	5261	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	6397	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	6770	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	7490	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	9241	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	10885	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	11033	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	11691	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	12526	plwordnet
-		przysłówek		<-- NORMALIZED | RAW -->	13039	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	14590	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	14862	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	15433	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	17828	plwordnet
-		przysłówek		<-- NORMALIZED | RAW -->	18188	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	19946	plwordnet
-		czasownik		<-- NORMALIZED | RAW -->	21199	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	21763	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	21972	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	22640	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	22948	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	24219	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	27512	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	27556	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	27919	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	28383	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	29848	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	31534	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	34017	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	35224	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	36493	plwordnet
-		przysłówek		<-- NORMALIZED | RAW -->	36622	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	37701	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	39660	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	39892	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	44068	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	44800	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	45537	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	45846	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	48823	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	49599	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	50464	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	51970	plwordnet
-		czasownik		<-- NORMALIZED | RAW -->	54383	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	55020	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	56721	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	57096	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	59458	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	61395	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	61660	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	62325	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	62746	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	70556	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	71632	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	72192	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	72452	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	72729	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	73837	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	73930	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	74914	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	75449	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	75520	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	76519	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	78046	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	79171	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	79972	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	80228	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	80863	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	81763	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	82422	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	82782	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	83039	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	84390	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	84409	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	85426	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	85850	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	86071	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	86181	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	86358	plwordnet
-		rzeczownik		<-- NORMALIZED | RAW -->	88776	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	97960	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	97967	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	98360	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	98929	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	104961	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	106115	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	106354	plwordnet
-		przysłówek		<-- NORMALIZED | RAW -->	108666	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	110866	plwordnet
-		przysłówek		<-- NORMALIZED | RAW -->	112433	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	112632	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	112969	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	113271	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	115622	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	115708	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	117014	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	117838	plwordnet
-		przymiotnik		<-- NORMALIZED | RAW -->	120431	plwordnet
+pos	DIVIDER	synset_row	sources
+rzeczownik	<-- NORMALIZED | RAW -->	2348	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	2505	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	5261	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	6397	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	6770	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	7490	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	9241	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	10885	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	11033	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	11691	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	12526	plwordnet
+przysłówek	<-- NORMALIZED | RAW -->	13039	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	14590	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	14862	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	15433	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	17828	plwordnet
+przysłówek	<-- NORMALIZED | RAW -->	18188	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	19946	plwordnet
+czasownik	<-- NORMALIZED | RAW -->	21199	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	21763	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	21972	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	22640	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	22948	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	24219	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	27512	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	27556	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	27919	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	28383	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	29848	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	31534	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	34017	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	35224	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	36493	plwordnet
+przysłówek	<-- NORMALIZED | RAW -->	36622	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	37701	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	39660	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	39892	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	44068	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	44800	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	45537	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	45846	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	48823	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	49599	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	50464	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	51970	plwordnet
+czasownik	<-- NORMALIZED | RAW -->	54383	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	55020	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	56721	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	57096	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	59458	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	61395	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	61660	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	62325	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	62746	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	70556	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	71632	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	72192	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	72452	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	72729	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	73837	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	73930	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	74914	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	75449	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	75520	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	76519	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	78046	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	79171	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	79972	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	80228	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	80863	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	81763	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	82422	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	82782	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	83039	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	84390	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	84409	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	85426	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	85850	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	86071	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	86181	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	86358	plwordnet
+rzeczownik	<-- NORMALIZED | RAW -->	88776	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	97960	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	97967	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	98360	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	98929	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	104961	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	106115	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	106354	plwordnet
+przysłówek	<-- NORMALIZED | RAW -->	108666	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	110866	plwordnet
+przysłówek	<-- NORMALIZED | RAW -->	112433	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	112632	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	112969	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	113271	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	115622	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	115708	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	117014	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	117838	plwordnet
+przymiotnik	<-- NORMALIZED | RAW -->	120431	plwordnet

@@ -4,10 +4,16 @@ import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.pipeline.parsed_sources.constants import POS_LABELS
+from polmorfex.pipeline.parsed_sources.constants import (
+    CLASS_MOOD_LABELS,
+    CTAG_FEATURE_SLOTS,
+    POS_LABELS,
+    SUBTYPE_LABELS,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -89,13 +95,26 @@ NKJP_POS_MAP: dict[str, str] = {
 }
 
 # Known corrupted tags in CCPL (6 rows total across 4 unique strings).
-# Unrecoverable tags become empty ctag while preserving coarse pos.
-CCPL_TAG_FIXES: dict[str, tuple[str, str]] = {
-    "subst:sg:nom:N": ("subst", "subst:sg:nom:n"),
-    "ger:sg:nom:n:per:aff": ("verb", "ger:sg:nom:n:perf:aff"),
-    "prep:co": ("prep", ""),
-    "pact:sg:nom:impe": ("verb", ""),
-}
+# Routed to deferred/ccpl/records.tsv instead of guessing fixes.
+CCPL_CORRUPTED_TAGS: frozenset[str] = frozenset(
+    {
+        "subst:sg:nom:N",
+        "ger:sg:nom:n:per:aff",
+        "prep:co",
+        "pact:sg:nom:impe",
+    }
+)
+
+
+class DeferRowError(Exception):
+    """Signal that a raw row is corrupted and belongs in deferred."""
+
+    def __init__(self, reason: str, columns: str) -> None:
+        """Store deferred reason and offending raw column name(s)."""
+        super().__init__(reason)
+        self.reason = reason
+        self.columns = columns
+
 
 UD_POS_MAP: dict[str, str] = {
     "NOUN": "subst",
@@ -291,6 +310,43 @@ def unquote_json_str(value: str) -> str:
     return value
 
 
+_FEATURE_SLOT_COUNT = 16
+_EMPTY_FEATURES: tuple[str, ...] = ("",) * (_FEATURE_SLOT_COUNT + 1)
+
+
+@lru_cache(maxsize=4096)
+def split_ctag_columns(ctag: str) -> str:
+    """Split an NKJP/SGJP ``ctag`` into 17 tab-joined Polish columns."""
+    if not ctag:
+        return "\t".join(_EMPTY_FEATURES)
+    parts = ctag.split(":")
+    head = parts[0]
+    head_tokens = head.split(".")
+    if all(tok in CTAG_FEATURE_SLOTS for tok in head_tokens):
+        subtype = ""
+        class_mood = ""
+        feat_parts = parts
+    else:
+        subtype = SUBTYPE_LABELS.get(head, "")
+        class_mood = CLASS_MOOD_LABELS.get(head, "")
+        feat_parts = parts[1:]
+    slots: list[list[str]] = [[] for _ in range(_FEATURE_SLOT_COUNT)]
+    for part in feat_parts:
+        for tok in part.split("."):
+            if not tok:
+                continue
+            mapping = CTAG_FEATURE_SLOTS.get(tok)
+            if mapping is None:
+                msg = f"Unknown NKJP/SGJP feature token: {tok!r} in {ctag!r}"
+                raise ValueError(msg)
+            slot_idx, label = mapping
+            if label not in slots[slot_idx]:
+                slots[slot_idx].append(label)
+    if class_mood and not slots[0]:
+        slots[0].append(class_mood)
+    return "\t".join((subtype, *(", ".join(s) for s in slots)))
+
+
 def _pos_label(code: str) -> str:
     """Map internal coarse POS code to Polish full label or ``''``."""
     return POS_LABELS.get(code, "")
@@ -318,10 +374,10 @@ def normalize_nkjp_ctag(raw: str) -> tuple[str, str]:
 
 
 def normalize_ccpl_ctag(raw: str) -> tuple[str, str]:
-    """Normalize a CCPL tag, handling the 4 known corrupted tags."""
-    if raw in CCPL_TAG_FIXES:
-        code, ctag = CCPL_TAG_FIXES[raw]
-        return _pos_label(code), ctag
+    """Normalize a CCPL tag; defer the 4 known corrupted tags."""
+    if raw in CCPL_CORRUPTED_TAGS:
+        reason = "corrupted_ctag"
+        raise DeferRowError(reason, "lex.ctag")
     return normalize_nkjp_ctag(raw)
 
 
@@ -451,6 +507,9 @@ def normalize_enwikt_tags(
         msg = f"Unknown enWiktionary pos: {pos_raw!r}"
         raise ValueError(msg)
     tset = set(tags)
+    if "error-lua-exec" in tset:
+        reason = "error_lua_exec"
+        raise DeferRowError(reason, "senses.tags")
     num = _extract_ordered(tset, TAG_NUMBER_MAP, NUMBER_ORDER)
     cas = _extract_ordered(tset, TAG_CASE_MAP, CASE_ORDER)
     gen = _extract_genders(tset)
@@ -1114,6 +1173,32 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
         lambda ctx, h: _build_suffix_forms(h, ctx.rel)
     ),
 }
+
+
+def build_raw_rewriter(
+    ctx: TableContext,
+    header: list[str],
+) -> Callable[[list[str]], list[str]] | None:
+    """Return optional RAW cell rewriter (e.g. flatten schema IDs)."""
+    if (ctx.source, ctx.filename) != ("kaikki_enwiktionary", "records.tsv"):
+        return None
+    schemas_path = ctx.src_root / ctx.source / "records_tags_schemas.tsv"
+    if not schemas_path.exists() or "senses.tags" not in header:
+        return None
+    ti = header.index("senses.tags")
+    schemas: dict[str, list[str]] = _read_json_id_map(
+        schemas_path, "schema_id", "senses.tags"
+    )
+    flat = {k: ", ".join(v) for k, v in schemas.items()}
+
+    def _rewrite(cells: list[str]) -> list[str]:
+        if not cells[ti]:
+            return cells
+        out = list(cells)
+        out[ti] = flat[cells[ti]]
+        return out
+
+    return _rewrite
 
 
 def build_table_normalizer(

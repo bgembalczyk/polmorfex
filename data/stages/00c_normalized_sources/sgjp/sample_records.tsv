@@ -1,252 +1,252 @@
-form	lemma	pos	ctag	DIVIDER	sources
-OPZZ-owsku	OPZZ-owski	przymiotnik	adjp:dat	<-- NORMALIZED | RAW -->	sgjp
-najagresywniejszemu	agresywny	przymiotnik	adj:sg:dat:m1.m2.m3.n:sup	<-- NORMALIZED | RAW -->	sgjp
-apetyczniejszy	apetyczny	przymiotnik	adj:sg:acc:m3:com	<-- NORMALIZED | RAW -->	sgjp
-apetyczniejszy	apetyczny	przymiotnik	adj:sg:nom.voc:m1.m2.m3:com	<-- NORMALIZED | RAW -->	sgjp
-arietcie	arietta	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-arystotelesowskościami	arystotelesowskość	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-benefisy	benefis	rzeczownik	subst:pl:nom.acc.voc:m3	<-- NORMALIZED | RAW -->	sgjp
-bezpostaciowcowi	bezpostaciowiec	rzeczownik	subst:sg:dat:m2	<-- NORMALIZED | RAW -->	sgjp
-brankardierzy	brankardier	rzeczownik	subst:pl:nom.voc:m1	<-- NORMALIZED | RAW -->	sgjp
-bukowościom	bukowość	rzeczownik	subst:pl:dat:f	<-- NORMALIZED | RAW -->	sgjp
-chandrowatości	chandrowatość	rzeczownik	subst:pl:gen:f	<-- NORMALIZED | RAW -->	sgjp
-chandrowatości	chandrowatość	rzeczownik	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	sgjp
-chandrowatości	chandrowatość	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-chandrowatości	chandrowatość	rzeczownik	subst:sg:gen:f	<-- NORMALIZED | RAW -->	sgjp
-chandrowatości	chandrowatość	rzeczownik	subst:sg:voc:f	<-- NORMALIZED | RAW -->	sgjp
-ciotowatością	ciotowatość	rzeczownik	subst:sg:inst:f	<-- NORMALIZED | RAW -->	sgjp
-ciupnięci	ciupnąć	czasownik	ppas:pl:nom.voc:m1:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-czerwonomorska	czerwonomorski	przymiotnik	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-czworoboczni	czworoboczny	przymiotnik	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-dachówkowościom	dachówkowość	rzeczownik	subst:pl:dat:f	<-- NORMALIZED | RAW -->	sgjp
-delegacyjnościami	delegacyjność	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-dermografizmami	dermografizm	rzeczownik	subst:pl:inst:m3	<-- NORMALIZED | RAW -->	sgjp
-domaniowskiej	domaniowski	przymiotnik	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	sgjp
-domaniowskiej	domaniowski	przymiotnik	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	sgjp
-domaniowskiej	domaniowski	przymiotnik	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-domarzną	domarznąć	czasownik	fin:pl:ter:perf	<-- NORMALIZED | RAW -->	sgjp
-drwiącemu	drwiący	przymiotnik	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-drwiącemu	drwić	czasownik	pact:sg:dat:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-drżeniu	drżenie	rzeczownik	subst:sg:dat:n:ncol	<-- NORMALIZED | RAW -->	sgjp
-drżeniu	drżenie	rzeczownik	subst:sg:loc:n:ncol	<-- NORMALIZED | RAW -->	sgjp
-drżeniu	drżeć	czasownik	ger:sg:dat.loc:n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-durowych	durowy	przymiotnik	adj:pl:acc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-durowych	durowy	przymiotnik	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-durowych	durowy	przymiotnik	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-dygitalizuję	dygitalizować	czasownik	fin:sg:pri:imperf	<-- NORMALIZED | RAW -->	sgjp
-dyżurna	dyżurna	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-dyżurna	dyżurna	rzeczownik	subst:sg:voc:f	<-- NORMALIZED | RAW -->	sgjp
-dębiczanka	dębiczanka	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-esmańskościami	esmańskość	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-garbarskościami	garbarskość	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-gderaczek	gderaczka	rzeczownik	subst:pl:gen:f	<-- NORMALIZED | RAW -->	sgjp
-geostacjonarno	geostacjonarny	przymiotnik	adja	<-- NORMALIZED | RAW -->	sgjp
-grobowczyku	grobowczyk	rzeczownik	subst:sg:loc:m3	<-- NORMALIZED | RAW -->	sgjp
-grobowczyku	grobowczyk	rzeczownik	subst:sg:voc:m3	<-- NORMALIZED | RAW -->	sgjp
-gwiezdnookości	gwiezdnookość	rzeczownik	subst:pl:gen:f	<-- NORMALIZED | RAW -->	sgjp
-gwiezdnookości	gwiezdnookość	rzeczownik	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	sgjp
-gwiezdnookości	gwiezdnookość	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-gwiezdnookości	gwiezdnookość	rzeczownik	subst:sg:gen:f	<-- NORMALIZED | RAW -->	sgjp
-gwiezdnookości	gwiezdnookość	rzeczownik	subst:sg:voc:f	<-- NORMALIZED | RAW -->	sgjp
-handikapowało	handikapować	czasownik	praet:sg:n:imperf	<-- NORMALIZED | RAW -->	sgjp
-humanoidalnościach	humanoidalność	rzeczownik	subst:pl:loc:f	<-- NORMALIZED | RAW -->	sgjp
-hungarologom	hungarolog	rzeczownik	subst:pl:dat:m1	<-- NORMALIZED | RAW -->	sgjp
-instrumentalizacji	instrumentalizacja	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-instrumentalizacji	instrumentalizacja	rzeczownik	subst:sg:gen:f	<-- NORMALIZED | RAW -->	sgjp
-judaszowych	judaszowy	przymiotnik	adj:pl:acc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-judaszowych	judaszowy	przymiotnik	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-judaszowych	judaszowy	przymiotnik	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-kapslowy	kapslowy	przymiotnik	adj:sg:acc:m3:pos	<-- NORMALIZED | RAW -->	sgjp
-kapslowy	kapslowy	przymiotnik	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | RAW -->	sgjp
-klubowiczkę	klubowiczka	rzeczownik	subst:sg:acc:f	<-- NORMALIZED | RAW -->	sgjp
-koedukacyjne	koedukacyjny	przymiotnik	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-koedukacyjne	koedukacyjny	przymiotnik	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-koedukacyjne	koedukacyjny	przymiotnik	adj:sg:acc:n:pos	<-- NORMALIZED | RAW -->	sgjp
-koedukacyjne	koedukacyjny	przymiotnik	adj:sg:nom.voc:n:pos	<-- NORMALIZED | RAW -->	sgjp
-koksotwórczością	koksotwórczość	rzeczownik	subst:sg:inst:f	<-- NORMALIZED | RAW -->	sgjp
-kooperacyjnej	kooperacyjny	przymiotnik	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	sgjp
-kooperacyjnej	kooperacyjny	przymiotnik	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	sgjp
-kooperacyjnej	kooperacyjny	przymiotnik	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-metodyce	metodyka	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-miksistów	miksista	rzeczownik	subst:pl:gen.acc:m1	<-- NORMALIZED | RAW -->	sgjp
-ministranturę	ministrantura	rzeczownik	subst:sg:acc:f	<-- NORMALIZED | RAW -->	sgjp
-mozambijsku	mozambijski	przymiotnik	adjp:dat	<-- NORMALIZED | RAW -->	sgjp
-myjki	myjka	rzeczownik	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	sgjp
-myjki	myjka	rzeczownik	subst:sg:gen:f	<-- NORMALIZED | RAW -->	sgjp
-nagliło	naglić	czasownik	praet:sg:n:imperf	<-- NORMALIZED | RAW -->	sgjp
-nahukawszy	nahukać	czasownik	pant:perf	<-- NORMALIZED | RAW -->	sgjp
-naparciom	naprzeć	czasownik	ger:pl:dat:n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-nasiarczanie	nasiarczanie	rzeczownik	subst:sg:nom.acc.voc:n:ncol	<-- NORMALIZED | RAW -->	sgjp
-nasiarczanie	nasiarczać	czasownik	ger:sg:nom.acc:n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-naszczypuj	naszczypywać	czasownik	impt:sg:sec:imperf	<-- NORMALIZED | RAW -->	sgjp
-nasłupność	nasłupność	rzeczownik	subst:sg:acc:f	<-- NORMALIZED | RAW -->	sgjp
-nasłupność	nasłupność	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-nażerając	nażerać	czasownik	pcon:imperf	<-- NORMALIZED | RAW -->	sgjp
-nieargonowemu	nieargonowy	przymiotnik	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niebimetalowymi	niebimetalowy	przymiotnik	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niebistrowościami	niebistrowość	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-niechwytalnymi	niechwytalny	przymiotnik	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niefałdowi	niefałdowy	przymiotnik	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-niegodnych	niegodny	przymiotnik	adj:pl:acc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-niegodnych	niegodny	przymiotnik	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niegodnych	niegodny	przymiotnik	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niegłodniuteńka	niegłodniuteńki	przymiotnik	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-niegłoskowi	niegłoskowy	przymiotnik	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-niejarzmowość	niejarzmowość	rzeczownik	subst:sg:acc:f	<-- NORMALIZED | RAW -->	sgjp
-niejarzmowość	niejarzmowość	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-niejukagirski	niejukagirski	przymiotnik	adj:sg:acc:m3:pos	<-- NORMALIZED | RAW -->	sgjp
-niejukagirski	niejukagirski	przymiotnik	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | RAW -->	sgjp
-niekadrowymi	niekadrowy	przymiotnik	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niekalamburowościami	niekalamburowość	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-niekatastroficznym	niekatastroficzny	przymiotnik	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niekatastroficznym	niekatastroficzny	przymiotnik	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niekatastroficznym	niekatastroficzny	przymiotnik	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niekępowościach	niekępowość	rzeczownik	subst:pl:loc:f	<-- NORMALIZED | RAW -->	sgjp
-nielokowskiej	nielokowski	przymiotnik	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	sgjp
-nielokowskiej	nielokowski	przymiotnik	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	sgjp
-nielokowskiej	nielokowski	przymiotnik	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-niemalenieczcy	niemalenieczki	przymiotnik	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-niemorałowość	niemorałowość	rzeczownik	subst:sg:acc:f	<-- NORMALIZED | RAW -->	sgjp
-niemorałowość	niemorałowość	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-nienearktycznościami	nienearktyczność	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-nieniżniościom	nieniżniość	rzeczownik	subst:pl:dat:f	<-- NORMALIZED | RAW -->	sgjp
-nieokruchowe	nieokruchowy	przymiotnik	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-nieokruchowe	nieokruchowy	przymiotnik	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-nieokruchowe	nieokruchowy	przymiotnik	adj:sg:acc:n:pos	<-- NORMALIZED | RAW -->	sgjp
-nieokruchowe	nieokruchowy	przymiotnik	adj:sg:nom.voc:n:pos	<-- NORMALIZED | RAW -->	sgjp
-nieozimiości	nieozimiość	rzeczownik	subst:pl:gen:f	<-- NORMALIZED | RAW -->	sgjp
-nieozimiości	nieozimiość	rzeczownik	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	sgjp
-nieozimiości	nieozimiość	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-nieozimiości	nieozimiość	rzeczownik	subst:sg:gen:f	<-- NORMALIZED | RAW -->	sgjp
-nieozimiości	nieozimiość	rzeczownik	subst:sg:voc:f	<-- NORMALIZED | RAW -->	sgjp
-niepensylwańskościach	niepensylwańskość	rzeczownik	subst:pl:loc:f	<-- NORMALIZED | RAW -->	sgjp
-nieprzykoszarowej	nieprzykoszarowy	przymiotnik	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	sgjp
-nieprzykoszarowej	nieprzykoszarowy	przymiotnik	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	sgjp
-nieprzykoszarowej	nieprzykoszarowy	przymiotnik	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-nieprzysłabła	nieprzysłabły	przymiotnik	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-nieprzywiędłościami	nieprzywiędłość	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-niesiedmiowodność	niesiedmiowodność	rzeczownik	subst:sg:acc:f	<-- NORMALIZED | RAW -->	sgjp
-niesiedmiowodność	niesiedmiowodność	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-niesolutreńskiego	niesolutreński	przymiotnik	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | RAW -->	sgjp
-niesolutreńskiego	niesolutreński	przymiotnik	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niesośnieńsku	niesośnieński	przymiotnik	adjp:dat	<-- NORMALIZED | RAW -->	sgjp
-niesumnego	niesumny	przymiotnik	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | RAW -->	sgjp
-niesumnego	niesumny	przymiotnik	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-nietoczniowi	nietoczniowy	przymiotnik	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-niezakładowym	niezakładowy	przymiotnik	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niezakładowym	niezakładowy	przymiotnik	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niezakładowym	niezakładowy	przymiotnik	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niezawrotnymi	niezawrotny	przymiotnik	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-niełuseczkowej	niełuseczkowy	przymiotnik	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	sgjp
-niełuseczkowej	niełuseczkowy	przymiotnik	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	sgjp
-niełuseczkowej	niełuseczkowy	przymiotnik	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-niełącki	niełącki	przymiotnik	adj:sg:acc:m3:pos	<-- NORMALIZED | RAW -->	sgjp
-niełącki	niełącki	przymiotnik	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | RAW -->	sgjp
-niełęgowatość	niełęgowatość	rzeczownik	subst:sg:acc:f	<-- NORMALIZED | RAW -->	sgjp
-niełęgowatość	niełęgowatość	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-nota	nota	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-obchodowość	obchodowość	rzeczownik	subst:sg:acc:f	<-- NORMALIZED | RAW -->	sgjp
-obchodowość	obchodowość	rzeczownik	subst:sg:nom:f	<-- NORMALIZED | RAW -->	sgjp
-obcięciami	obciąć	czasownik	ger:pl:inst:n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-obojętnieniom	obojętnieć	czasownik	ger:pl:dat:n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-okandyzujecie	okandyzować	czasownik	fin:pl:sec:perf	<-- NORMALIZED | RAW -->	sgjp
-oktostychom	oktostych	rzeczownik	subst:pl:dat:m3	<-- NORMALIZED | RAW -->	sgjp
-omsku	omski	przymiotnik	adjp:dat	<-- NORMALIZED | RAW -->	sgjp
-omurowującą	omurowywać	czasownik	pact:sg:acc.inst:f:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-opalikowało	opalikować	czasownik	praet:sg:n:perf	<-- NORMALIZED | RAW -->	sgjp
-opędzona	opędzić	czasownik	ppas:sg:nom.voc:f:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-orienburska	orienburski	przymiotnik	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-paryżanek	paryżanka	rzeczownik	subst:pl:gen:f	<-- NORMALIZED | RAW -->	sgjp
-pawiacką	pawiacki	przymiotnik	adj:sg:acc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-pawiacką	pawiacki	przymiotnik	adj:sg:inst:f:pos	<-- NORMALIZED | RAW -->	sgjp
-pochopni	pochopny	przymiotnik	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	sgjp
-podstawowym	podstawowy	przymiotnik	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-podstawowym	podstawowy	przymiotnik	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-podstawowym	podstawowy	przymiotnik	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-pokolorowanych	pokolorować	czasownik	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-pokolorowanych	pokolorować	czasownik	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-poporodowa	poporodowy	przymiotnik	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-potrajali	potrajać	czasownik	praet:pl:m1:imperf	<-- NORMALIZED | RAW -->	sgjp
-powyzwalanej	powyzwalać	czasownik	ppas:sg:gen.dat.loc:f:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-pozabiblijno	pozabiblijny	przymiotnik	adja	<-- NORMALIZED | RAW -->	sgjp
-przedzielanymi	przedzielać	czasownik	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-przesiękową	przesiękowy	przymiotnik	adj:sg:acc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-przesiękową	przesiękowy	przymiotnik	adj:sg:inst:f:pos	<-- NORMALIZED | RAW -->	sgjp
-przesmródź	przesmrodzić	czasownik	impt:sg:sec:perf	<-- NORMALIZED | RAW -->	sgjp
-przesublimowań	przesublimować	czasownik	ger:pl:gen:n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-półfiretu	półfiret	rzeczownik	subst:sg:gen:m3	<-- NORMALIZED | RAW -->	sgjp
-radioźródle	radioźródło	rzeczownik	subst:sg:loc:n:ncol	<-- NORMALIZED | RAW -->	sgjp
-radłowianką	radłowianka	rzeczownik	subst:sg:inst:f	<-- NORMALIZED | RAW -->	sgjp
-rekomendatorowi	rekomendator	rzeczownik	subst:sg:dat:m1	<-- NORMALIZED | RAW -->	sgjp
-roisz	roić	czasownik	fin:sg:sec:imperf	<-- NORMALIZED | RAW -->	sgjp
-rozmierzę	rozmierzyć	czasownik	fin:sg:pri:perf	<-- NORMALIZED | RAW -->	sgjp
-rozpulchniamy	rozpulchniać	czasownik	fin:pl:pri:imperf	<-- NORMALIZED | RAW -->	sgjp
-roztłamszonych	roztłamsić	czasownik	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-roztłamszonych	roztłamsić	czasownik	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-rozżerać	rozżerać	czasownik	inf:imperf	<-- NORMALIZED | RAW -->	sgjp
-samiutkością	samiutkość	rzeczownik	subst:sg:inst:f	<-- NORMALIZED | RAW -->	sgjp
-samokształceń	samokształcenie	rzeczownik	subst:pl:gen:n:ncol	<-- NORMALIZED | RAW -->	sgjp
-scenografom	scenograf	rzeczownik	subst:pl:dat:m1	<-- NORMALIZED | RAW -->	sgjp
-sestynie	sestyna	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-sieczonej	siec	czasownik	ppas:sg:gen.dat.loc:f:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-spadochroniarzu	spadochroniarz	rzeczownik	subst:sg:loc:m1	<-- NORMALIZED | RAW -->	sgjp
-spadochroniarzu	spadochroniarz	rzeczownik	subst:sg:voc:m1	<-- NORMALIZED | RAW -->	sgjp
-spóźnialskościom	spóźnialskość	rzeczownik	subst:pl:dat:f	<-- NORMALIZED | RAW -->	sgjp
-najstraszliwszemu	straszliwy	przymiotnik	adj:sg:dat:m1.m2.m3.n:sup	<-- NORMALIZED | RAW -->	sgjp
-strycharskiemu	strycharski	przymiotnik	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-sztywniąco	sztywnić	czasownik	pacta	<-- NORMALIZED | RAW -->	sgjp
-transsudacjami	transsudacja	rzeczownik	subst:pl:inst:f	<-- NORMALIZED | RAW -->	sgjp
-tryumfującego	tryumfować	czasownik	pact:sg:acc:m1.m2:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-tryumfującego	tryumfować	czasownik	pact:sg:gen:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-tryumfującego	tryumfujący	przymiotnik	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | RAW -->	sgjp
-tryumfującego	tryumfujący	przymiotnik	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-trzynastogodzinności	trzynastogodzinność	rzeczownik	subst:pl:gen:f	<-- NORMALIZED | RAW -->	sgjp
-trzynastogodzinności	trzynastogodzinność	rzeczownik	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	sgjp
-trzynastogodzinności	trzynastogodzinność	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-trzynastogodzinności	trzynastogodzinność	rzeczownik	subst:sg:gen:f	<-- NORMALIZED | RAW -->	sgjp
-trzynastogodzinności	trzynastogodzinność	rzeczownik	subst:sg:voc:f	<-- NORMALIZED | RAW -->	sgjp
-udogodniano	udogodniać	czasownik	imps:imperf	<-- NORMALIZED | RAW -->	sgjp
-ukujmy	ukuć	czasownik	impt:pl:pri:perf	<-- NORMALIZED | RAW -->	sgjp
-uprzykrzać	uprzykrzać	czasownik	inf:imperf	<-- NORMALIZED | RAW -->	sgjp
-uskładanemu	uskładać	czasownik	ppas:sg:dat:m1.m2.m3.n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-wmyślono	wmyślić	czasownik	imps:perf	<-- NORMALIZED | RAW -->	sgjp
-wpraszamy	wpraszać	czasownik	fin:pl:pri:imperf	<-- NORMALIZED | RAW -->	sgjp
-wrycia	wryć	czasownik	ger:pl:nom.acc:n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-wrycia	wryć	czasownik	ger:sg:gen:n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-wrzęchowatej	wrzęchowaty	przymiotnik	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	sgjp
-wrzęchowatej	wrzęchowaty	przymiotnik	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	sgjp
-wrzęchowatej	wrzęchowaty	przymiotnik	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	sgjp
-wyfarbujcie	wyfarbować	czasownik	impt:pl:sec:perf	<-- NORMALIZED | RAW -->	sgjp
-wykrzyknikowości	wykrzyknikowość	rzeczownik	subst:pl:gen:f	<-- NORMALIZED | RAW -->	sgjp
-wykrzyknikowości	wykrzyknikowość	rzeczownik	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	sgjp
-wykrzyknikowości	wykrzyknikowość	rzeczownik	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	sgjp
-wykrzyknikowości	wykrzyknikowość	rzeczownik	subst:sg:gen:f	<-- NORMALIZED | RAW -->	sgjp
-wykrzyknikowości	wykrzyknikowość	rzeczownik	subst:sg:voc:f	<-- NORMALIZED | RAW -->	sgjp
-najwykwintniejszych	wykwintny	przymiotnik	adj:pl:acc:m1:sup	<-- NORMALIZED | RAW -->	sgjp
-najwykwintniejszych	wykwintny	przymiotnik	adj:pl:gen:m1.m2.m3.f.n:sup	<-- NORMALIZED | RAW -->	sgjp
-najwykwintniejszych	wykwintny	przymiotnik	adj:pl:loc:m1.m2.m3.f.n:sup	<-- NORMALIZED | RAW -->	sgjp
-wymarzaniu	wymarzać	czasownik	ger:sg:dat.loc:n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-wyskarżeniem	wyskarżyć	czasownik	ger:sg:inst:n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-wysoczan	wysoczanin	rzeczownik	subst:pl:gen.acc:m1	<-- NORMALIZED | RAW -->	sgjp
-wyszemrywali	wyszemrywać	czasownik	praet:pl:m1:imperf	<-- NORMALIZED | RAW -->	sgjp
-węglowymi	węglowy	przymiotnik	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-zabsolutyzowanych	zabsolutyzować	czasownik	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-zabsolutyzowanych	zabsolutyzować	czasownik	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-zagajona	zagaić	czasownik	ppas:sg:nom.voc:f:perf:aff	<-- NORMALIZED | RAW -->	sgjp
-zgrzewane	zgrzewać	czasownik	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-zgrzewane	zgrzewać	czasownik	ppas:sg:nom.acc.voc:n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-zmyłkowym	zmyłkowy	przymiotnik	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-zmyłkowym	zmyłkowy	przymiotnik	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-zmyłkowym	zmyłkowy	przymiotnik	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	sgjp
-znajdującego	znajdować	czasownik	pact:sg:acc:m1.m2:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-znajdującego	znajdować	czasownik	pact:sg:gen:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | RAW -->	sgjp
-zniszczy	zniszczyć	czasownik	fin:sg:ter:perf	<-- NORMALIZED | RAW -->	sgjp
-zwierzchnictwami	zwierzchnictwo	rzeczownik	subst:pl:inst:n:ncol	<-- NORMALIZED | RAW -->	sgjp
-zwilżmy	zwilżyć	czasownik	impt:pl:pri:perf	<-- NORMALIZED | RAW -->	sgjp
-ćpać	ćpać	czasownik	inf:imperf	<-- NORMALIZED | RAW -->	sgjp
-świetlikowe	świetlikowy	przymiotnik	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-świetlikowe	świetlikowy	przymiotnik	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	sgjp
-świetlikowe	świetlikowy	przymiotnik	adj:sg:acc:n:pos	<-- NORMALIZED | RAW -->	sgjp
-świetlikowe	świetlikowy	przymiotnik	adj:sg:nom.voc:n:pos	<-- NORMALIZED | RAW -->	sgjp
-żgaj	żgać	czasownik	impt:sg:sec:imperf	<-- NORMALIZED | RAW -->	sgjp
-żonobójco	żonobójca	rzeczownik	subst:sg:voc:m1	<-- NORMALIZED | RAW -->	sgjp
+form	lemma	pos	podklasa	czas.tryb	odm.liczba	odm.przypadek	odm.rodzaj	czas_zaim.osoba	przym_przysl.stopień	czas.aspekt	czas.zaprzeczenie	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	fon.wokaliczność	czas.aglutynacyjność	skrot.kropka	rzecz.plurale_tantum	DIVIDER	sources
+OPZZ-owsku	OPZZ-owski	przymiotnik	forma poprzyimkowa			celownik													<-- NORMALIZED | RAW -->	sgjp
+najagresywniejszemu	agresywny	przymiotnik			pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		najwyższy										<-- NORMALIZED | RAW -->	sgjp
+apetyczniejszy	apetyczny	przymiotnik			pojedyncza	biernik	męski nieżywotny		wyższy										<-- NORMALIZED | RAW -->	sgjp
+apetyczniejszy	apetyczny	przymiotnik			pojedyncza	mianownik, wołacz	męski osobowy, męski żywotny, męski nieżywotny		wyższy										<-- NORMALIZED | RAW -->	sgjp
+arietcie	arietta	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+arystotelesowskościami	arystotelesowskość	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+benefisy	benefis	rzeczownik			mnoga	mianownik, biernik, wołacz	męski nieżywotny												<-- NORMALIZED | RAW -->	sgjp
+bezpostaciowcowi	bezpostaciowiec	rzeczownik			pojedyncza	celownik	męski żywotny												<-- NORMALIZED | RAW -->	sgjp
+brankardierzy	brankardier	rzeczownik			mnoga	mianownik, wołacz	męski osobowy												<-- NORMALIZED | RAW -->	sgjp
+bukowościom	bukowość	rzeczownik			mnoga	celownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+chandrowatości	chandrowatość	rzeczownik			mnoga	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+chandrowatości	chandrowatość	rzeczownik			mnoga	mianownik, biernik, wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+chandrowatości	chandrowatość	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+chandrowatości	chandrowatość	rzeczownik			pojedyncza	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+chandrowatości	chandrowatość	rzeczownik			pojedyncza	wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+ciotowatością	ciotowatość	rzeczownik			pojedyncza	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+ciupnięci	ciupnąć	czasownik	imiesłów przymiotnikowy bierny		mnoga	mianownik, wołacz	męski osobowy			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+czerwonomorska	czerwonomorski	przymiotnik			pojedyncza	mianownik, wołacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+czworoboczni	czworoboczny	przymiotnik			mnoga	mianownik, wołacz	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+dachówkowościom	dachówkowość	rzeczownik			mnoga	celownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+delegacyjnościami	delegacyjność	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+dermografizmami	dermografizm	rzeczownik			mnoga	narzędnik	męski nieżywotny												<-- NORMALIZED | RAW -->	sgjp
+domaniowskiej	domaniowski	przymiotnik			pojedyncza	celownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+domaniowskiej	domaniowski	przymiotnik			pojedyncza	dopełniacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+domaniowskiej	domaniowski	przymiotnik			pojedyncza	miejscownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+domarzną	domarznąć	czasownik	czas nieprzeszły	oznajmujący	mnoga			trzecia		dokonany									<-- NORMALIZED | RAW -->	sgjp
+drwiącemu	drwiący	przymiotnik			pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+drwiącemu	drwić	czasownik	imiesłów przymiotnikowy czynny		pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+drżeniu	drżenie	rzeczownik			pojedyncza	celownik	nijaki					niezbiorowy							<-- NORMALIZED | RAW -->	sgjp
+drżeniu	drżenie	rzeczownik			pojedyncza	miejscownik	nijaki					niezbiorowy							<-- NORMALIZED | RAW -->	sgjp
+drżeniu	drżeć	czasownik	rzeczownik odsłowny		pojedyncza	celownik, miejscownik	nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+durowych	durowy	przymiotnik			mnoga	biernik	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+durowych	durowy	przymiotnik			mnoga	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+durowych	durowy	przymiotnik			mnoga	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+dygitalizuję	dygitalizować	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			pierwsza		niedokonany									<-- NORMALIZED | RAW -->	sgjp
+dyżurna	dyżurna	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+dyżurna	dyżurna	rzeczownik			pojedyncza	wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+dębiczanka	dębiczanka	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+esmańskościami	esmańskość	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+garbarskościami	garbarskość	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+gderaczek	gderaczka	rzeczownik			mnoga	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+geostacjonarno	geostacjonarny	przymiotnik	forma złożeniowa																<-- NORMALIZED | RAW -->	sgjp
+grobowczyku	grobowczyk	rzeczownik			pojedyncza	miejscownik	męski nieżywotny												<-- NORMALIZED | RAW -->	sgjp
+grobowczyku	grobowczyk	rzeczownik			pojedyncza	wołacz	męski nieżywotny												<-- NORMALIZED | RAW -->	sgjp
+gwiezdnookości	gwiezdnookość	rzeczownik			mnoga	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+gwiezdnookości	gwiezdnookość	rzeczownik			mnoga	mianownik, biernik, wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+gwiezdnookości	gwiezdnookość	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+gwiezdnookości	gwiezdnookość	rzeczownik			pojedyncza	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+gwiezdnookości	gwiezdnookość	rzeczownik			pojedyncza	wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+handikapowało	handikapować	czasownik	czas przeszły	oznajmujący	pojedyncza		nijaki			niedokonany									<-- NORMALIZED | RAW -->	sgjp
+humanoidalnościach	humanoidalność	rzeczownik			mnoga	miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+hungarologom	hungarolog	rzeczownik			mnoga	celownik	męski osobowy												<-- NORMALIZED | RAW -->	sgjp
+instrumentalizacji	instrumentalizacja	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+instrumentalizacji	instrumentalizacja	rzeczownik			pojedyncza	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+judaszowych	judaszowy	przymiotnik			mnoga	biernik	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+judaszowych	judaszowy	przymiotnik			mnoga	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+judaszowych	judaszowy	przymiotnik			mnoga	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+kapslowy	kapslowy	przymiotnik			pojedyncza	biernik	męski nieżywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+kapslowy	kapslowy	przymiotnik			pojedyncza	mianownik, wołacz	męski osobowy, męski żywotny, męski nieżywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+klubowiczkę	klubowiczka	rzeczownik			pojedyncza	biernik	żeński												<-- NORMALIZED | RAW -->	sgjp
+koedukacyjne	koedukacyjny	przymiotnik			mnoga	biernik	męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+koedukacyjne	koedukacyjny	przymiotnik			mnoga	mianownik, wołacz	męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+koedukacyjne	koedukacyjny	przymiotnik			pojedyncza	biernik	nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+koedukacyjne	koedukacyjny	przymiotnik			pojedyncza	mianownik, wołacz	nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+koksotwórczością	koksotwórczość	rzeczownik			pojedyncza	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+kooperacyjnej	kooperacyjny	przymiotnik			pojedyncza	celownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+kooperacyjnej	kooperacyjny	przymiotnik			pojedyncza	dopełniacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+kooperacyjnej	kooperacyjny	przymiotnik			pojedyncza	miejscownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+metodyce	metodyka	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+miksistów	miksista	rzeczownik			mnoga	dopełniacz, biernik	męski osobowy												<-- NORMALIZED | RAW -->	sgjp
+ministranturę	ministrantura	rzeczownik			pojedyncza	biernik	żeński												<-- NORMALIZED | RAW -->	sgjp
+mozambijsku	mozambijski	przymiotnik	forma poprzyimkowa			celownik													<-- NORMALIZED | RAW -->	sgjp
+myjki	myjka	rzeczownik			mnoga	mianownik, biernik, wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+myjki	myjka	rzeczownik			pojedyncza	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+nagliło	naglić	czasownik	czas przeszły	oznajmujący	pojedyncza		nijaki			niedokonany									<-- NORMALIZED | RAW -->	sgjp
+nahukawszy	nahukać	czasownik	imiesłów przysłówkowy uprzedni							dokonany									<-- NORMALIZED | RAW -->	sgjp
+naparciom	naprzeć	czasownik	rzeczownik odsłowny		mnoga	celownik	nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+nasiarczanie	nasiarczanie	rzeczownik			pojedyncza	mianownik, biernik, wołacz	nijaki					niezbiorowy							<-- NORMALIZED | RAW -->	sgjp
+nasiarczanie	nasiarczać	czasownik	rzeczownik odsłowny		pojedyncza	mianownik, biernik	nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+naszczypuj	naszczypywać	czasownik		rozkazujący	pojedyncza			druga		niedokonany									<-- NORMALIZED | RAW -->	sgjp
+nasłupność	nasłupność	rzeczownik			pojedyncza	biernik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nasłupność	nasłupność	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nażerając	nażerać	czasownik	imiesłów przysłówkowy współczesny							niedokonany									<-- NORMALIZED | RAW -->	sgjp
+nieargonowemu	nieargonowy	przymiotnik			pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niebimetalowymi	niebimetalowy	przymiotnik			mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niebistrowościami	niebistrowość	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niechwytalnymi	niechwytalny	przymiotnik			mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niefałdowi	niefałdowy	przymiotnik			mnoga	mianownik, wołacz	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+niegodnych	niegodny	przymiotnik			mnoga	biernik	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+niegodnych	niegodny	przymiotnik			mnoga	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niegodnych	niegodny	przymiotnik			mnoga	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niegłodniuteńka	niegłodniuteńki	przymiotnik			pojedyncza	mianownik, wołacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+niegłoskowi	niegłoskowy	przymiotnik			mnoga	mianownik, wołacz	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+niejarzmowość	niejarzmowość	rzeczownik			pojedyncza	biernik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niejarzmowość	niejarzmowość	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niejukagirski	niejukagirski	przymiotnik			pojedyncza	biernik	męski nieżywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+niejukagirski	niejukagirski	przymiotnik			pojedyncza	mianownik, wołacz	męski osobowy, męski żywotny, męski nieżywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+niekadrowymi	niekadrowy	przymiotnik			mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niekalamburowościami	niekalamburowość	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niekatastroficznym	niekatastroficzny	przymiotnik			mnoga	celownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niekatastroficznym	niekatastroficzny	przymiotnik			pojedyncza	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niekatastroficznym	niekatastroficzny	przymiotnik			pojedyncza	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niekępowościach	niekępowość	rzeczownik			mnoga	miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nielokowskiej	nielokowski	przymiotnik			pojedyncza	celownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+nielokowskiej	nielokowski	przymiotnik			pojedyncza	dopełniacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+nielokowskiej	nielokowski	przymiotnik			pojedyncza	miejscownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+niemalenieczcy	niemalenieczki	przymiotnik			mnoga	mianownik, wołacz	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+niemorałowość	niemorałowość	rzeczownik			pojedyncza	biernik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niemorałowość	niemorałowość	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nienearktycznościami	nienearktyczność	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nieniżniościom	nieniżniość	rzeczownik			mnoga	celownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nieokruchowe	nieokruchowy	przymiotnik			mnoga	biernik	męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+nieokruchowe	nieokruchowy	przymiotnik			mnoga	mianownik, wołacz	męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+nieokruchowe	nieokruchowy	przymiotnik			pojedyncza	biernik	nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+nieokruchowe	nieokruchowy	przymiotnik			pojedyncza	mianownik, wołacz	nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+nieozimiości	nieozimiość	rzeczownik			mnoga	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+nieozimiości	nieozimiość	rzeczownik			mnoga	mianownik, biernik, wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+nieozimiości	nieozimiość	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nieozimiości	nieozimiość	rzeczownik			pojedyncza	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+nieozimiości	nieozimiość	rzeczownik			pojedyncza	wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+niepensylwańskościach	niepensylwańskość	rzeczownik			mnoga	miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nieprzykoszarowej	nieprzykoszarowy	przymiotnik			pojedyncza	celownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+nieprzykoszarowej	nieprzykoszarowy	przymiotnik			pojedyncza	dopełniacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+nieprzykoszarowej	nieprzykoszarowy	przymiotnik			pojedyncza	miejscownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+nieprzysłabła	nieprzysłabły	przymiotnik			pojedyncza	mianownik, wołacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+nieprzywiędłościami	nieprzywiędłość	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niesiedmiowodność	niesiedmiowodność	rzeczownik			pojedyncza	biernik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niesiedmiowodność	niesiedmiowodność	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niesolutreńskiego	niesolutreński	przymiotnik			pojedyncza	biernik	męski osobowy, męski żywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+niesolutreńskiego	niesolutreński	przymiotnik			pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niesośnieńsku	niesośnieński	przymiotnik	forma poprzyimkowa			celownik													<-- NORMALIZED | RAW -->	sgjp
+niesumnego	niesumny	przymiotnik			pojedyncza	biernik	męski osobowy, męski żywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+niesumnego	niesumny	przymiotnik			pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+nietoczniowi	nietoczniowy	przymiotnik			mnoga	mianownik, wołacz	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+niezakładowym	niezakładowy	przymiotnik			mnoga	celownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niezakładowym	niezakładowy	przymiotnik			pojedyncza	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niezakładowym	niezakładowy	przymiotnik			pojedyncza	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niezawrotnymi	niezawrotny	przymiotnik			mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+niełuseczkowej	niełuseczkowy	przymiotnik			pojedyncza	celownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+niełuseczkowej	niełuseczkowy	przymiotnik			pojedyncza	dopełniacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+niełuseczkowej	niełuseczkowy	przymiotnik			pojedyncza	miejscownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+niełącki	niełącki	przymiotnik			pojedyncza	biernik	męski nieżywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+niełącki	niełącki	przymiotnik			pojedyncza	mianownik, wołacz	męski osobowy, męski żywotny, męski nieżywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+niełęgowatość	niełęgowatość	rzeczownik			pojedyncza	biernik	żeński												<-- NORMALIZED | RAW -->	sgjp
+niełęgowatość	niełęgowatość	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+nota	nota	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+obchodowość	obchodowość	rzeczownik			pojedyncza	biernik	żeński												<-- NORMALIZED | RAW -->	sgjp
+obchodowość	obchodowość	rzeczownik			pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+obcięciami	obciąć	czasownik	rzeczownik odsłowny		mnoga	narzędnik	nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+obojętnieniom	obojętnieć	czasownik	rzeczownik odsłowny		mnoga	celownik	nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+okandyzujecie	okandyzować	czasownik	czas nieprzeszły	oznajmujący	mnoga			druga		dokonany									<-- NORMALIZED | RAW -->	sgjp
+oktostychom	oktostych	rzeczownik			mnoga	celownik	męski nieżywotny												<-- NORMALIZED | RAW -->	sgjp
+omsku	omski	przymiotnik	forma poprzyimkowa			celownik													<-- NORMALIZED | RAW -->	sgjp
+omurowującą	omurowywać	czasownik	imiesłów przymiotnikowy czynny		pojedyncza	biernik, narzędnik	żeński			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+opalikowało	opalikować	czasownik	czas przeszły	oznajmujący	pojedyncza		nijaki			dokonany									<-- NORMALIZED | RAW -->	sgjp
+opędzona	opędzić	czasownik	imiesłów przymiotnikowy bierny		pojedyncza	mianownik, wołacz	żeński			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+orienburska	orienburski	przymiotnik			pojedyncza	mianownik, wołacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+paryżanek	paryżanka	rzeczownik			mnoga	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+pawiacką	pawiacki	przymiotnik			pojedyncza	biernik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+pawiacką	pawiacki	przymiotnik			pojedyncza	narzędnik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+pochopni	pochopny	przymiotnik			mnoga	mianownik, wołacz	męski osobowy		równy										<-- NORMALIZED | RAW -->	sgjp
+podstawowym	podstawowy	przymiotnik			mnoga	celownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+podstawowym	podstawowy	przymiotnik			pojedyncza	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+podstawowym	podstawowy	przymiotnik			pojedyncza	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+pokolorowanych	pokolorować	czasownik	imiesłów przymiotnikowy bierny		mnoga	biernik	męski osobowy			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+pokolorowanych	pokolorować	czasownik	imiesłów przymiotnikowy bierny		mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+poporodowa	poporodowy	przymiotnik			pojedyncza	mianownik, wołacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+potrajali	potrajać	czasownik	czas przeszły	oznajmujący	mnoga		męski osobowy			niedokonany									<-- NORMALIZED | RAW -->	sgjp
+powyzwalanej	powyzwalać	czasownik	imiesłów przymiotnikowy bierny		pojedyncza	dopełniacz, celownik, miejscownik	żeński			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+pozabiblijno	pozabiblijny	przymiotnik	forma złożeniowa																<-- NORMALIZED | RAW -->	sgjp
+przedzielanymi	przedzielać	czasownik	imiesłów przymiotnikowy bierny		mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+przesiękową	przesiękowy	przymiotnik			pojedyncza	biernik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+przesiękową	przesiękowy	przymiotnik			pojedyncza	narzędnik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+przesmródź	przesmrodzić	czasownik		rozkazujący	pojedyncza			druga		dokonany									<-- NORMALIZED | RAW -->	sgjp
+przesublimowań	przesublimować	czasownik	rzeczownik odsłowny		mnoga	dopełniacz	nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+półfiretu	półfiret	rzeczownik			pojedyncza	dopełniacz	męski nieżywotny												<-- NORMALIZED | RAW -->	sgjp
+radioźródle	radioźródło	rzeczownik			pojedyncza	miejscownik	nijaki					niezbiorowy							<-- NORMALIZED | RAW -->	sgjp
+radłowianką	radłowianka	rzeczownik			pojedyncza	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+rekomendatorowi	rekomendator	rzeczownik			pojedyncza	celownik	męski osobowy												<-- NORMALIZED | RAW -->	sgjp
+roisz	roić	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			druga		niedokonany									<-- NORMALIZED | RAW -->	sgjp
+rozmierzę	rozmierzyć	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			pierwsza		dokonany									<-- NORMALIZED | RAW -->	sgjp
+rozpulchniamy	rozpulchniać	czasownik	czas nieprzeszły	oznajmujący	mnoga			pierwsza		niedokonany									<-- NORMALIZED | RAW -->	sgjp
+roztłamszonych	roztłamsić	czasownik	imiesłów przymiotnikowy bierny		mnoga	biernik	męski osobowy			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+roztłamszonych	roztłamsić	czasownik	imiesłów przymiotnikowy bierny		mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+rozżerać	rozżerać	czasownik	bezokolicznik							niedokonany									<-- NORMALIZED | RAW -->	sgjp
+samiutkością	samiutkość	rzeczownik			pojedyncza	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+samokształceń	samokształcenie	rzeczownik			mnoga	dopełniacz	nijaki					niezbiorowy							<-- NORMALIZED | RAW -->	sgjp
+scenografom	scenograf	rzeczownik			mnoga	celownik	męski osobowy												<-- NORMALIZED | RAW -->	sgjp
+sestynie	sestyna	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+sieczonej	siec	czasownik	imiesłów przymiotnikowy bierny		pojedyncza	dopełniacz, celownik, miejscownik	żeński			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+spadochroniarzu	spadochroniarz	rzeczownik			pojedyncza	miejscownik	męski osobowy												<-- NORMALIZED | RAW -->	sgjp
+spadochroniarzu	spadochroniarz	rzeczownik			pojedyncza	wołacz	męski osobowy												<-- NORMALIZED | RAW -->	sgjp
+spóźnialskościom	spóźnialskość	rzeczownik			mnoga	celownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+najstraszliwszemu	straszliwy	przymiotnik			pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		najwyższy										<-- NORMALIZED | RAW -->	sgjp
+strycharskiemu	strycharski	przymiotnik			pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+sztywniąco	sztywnić	czasownik	przysłówek odimiesłowowy																<-- NORMALIZED | RAW -->	sgjp
+transsudacjami	transsudacja	rzeczownik			mnoga	narzędnik	żeński												<-- NORMALIZED | RAW -->	sgjp
+tryumfującego	tryumfować	czasownik	imiesłów przymiotnikowy czynny		pojedyncza	biernik	męski osobowy, męski żywotny			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+tryumfującego	tryumfować	czasownik	imiesłów przymiotnikowy czynny		pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+tryumfującego	tryumfujący	przymiotnik			pojedyncza	biernik	męski osobowy, męski żywotny		równy										<-- NORMALIZED | RAW -->	sgjp
+tryumfującego	tryumfujący	przymiotnik			pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+trzynastogodzinności	trzynastogodzinność	rzeczownik			mnoga	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+trzynastogodzinności	trzynastogodzinność	rzeczownik			mnoga	mianownik, biernik, wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+trzynastogodzinności	trzynastogodzinność	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+trzynastogodzinności	trzynastogodzinność	rzeczownik			pojedyncza	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+trzynastogodzinności	trzynastogodzinność	rzeczownik			pojedyncza	wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+udogodniano	udogodniać	czasownik	forma bezosobowa	oznajmujący						niedokonany									<-- NORMALIZED | RAW -->	sgjp
+ukujmy	ukuć	czasownik		rozkazujący	mnoga			pierwsza		dokonany									<-- NORMALIZED | RAW -->	sgjp
+uprzykrzać	uprzykrzać	czasownik	bezokolicznik							niedokonany									<-- NORMALIZED | RAW -->	sgjp
+uskładanemu	uskładać	czasownik	imiesłów przymiotnikowy bierny		pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+wmyślono	wmyślić	czasownik	forma bezosobowa	oznajmujący						dokonany									<-- NORMALIZED | RAW -->	sgjp
+wpraszamy	wpraszać	czasownik	czas nieprzeszły	oznajmujący	mnoga			pierwsza		niedokonany									<-- NORMALIZED | RAW -->	sgjp
+wrycia	wryć	czasownik	rzeczownik odsłowny		mnoga	mianownik, biernik	nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+wrycia	wryć	czasownik	rzeczownik odsłowny		pojedyncza	dopełniacz	nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+wrzęchowatej	wrzęchowaty	przymiotnik			pojedyncza	celownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+wrzęchowatej	wrzęchowaty	przymiotnik			pojedyncza	dopełniacz	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+wrzęchowatej	wrzęchowaty	przymiotnik			pojedyncza	miejscownik	żeński		równy										<-- NORMALIZED | RAW -->	sgjp
+wyfarbujcie	wyfarbować	czasownik		rozkazujący	mnoga			druga		dokonany									<-- NORMALIZED | RAW -->	sgjp
+wykrzyknikowości	wykrzyknikowość	rzeczownik			mnoga	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+wykrzyknikowości	wykrzyknikowość	rzeczownik			mnoga	mianownik, biernik, wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+wykrzyknikowości	wykrzyknikowość	rzeczownik			pojedyncza	celownik, miejscownik	żeński												<-- NORMALIZED | RAW -->	sgjp
+wykrzyknikowości	wykrzyknikowość	rzeczownik			pojedyncza	dopełniacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+wykrzyknikowości	wykrzyknikowość	rzeczownik			pojedyncza	wołacz	żeński												<-- NORMALIZED | RAW -->	sgjp
+najwykwintniejszych	wykwintny	przymiotnik			mnoga	biernik	męski osobowy		najwyższy										<-- NORMALIZED | RAW -->	sgjp
+najwykwintniejszych	wykwintny	przymiotnik			mnoga	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		najwyższy										<-- NORMALIZED | RAW -->	sgjp
+najwykwintniejszych	wykwintny	przymiotnik			mnoga	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		najwyższy										<-- NORMALIZED | RAW -->	sgjp
+wymarzaniu	wymarzać	czasownik	rzeczownik odsłowny		pojedyncza	celownik, miejscownik	nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+wyskarżeniem	wyskarżyć	czasownik	rzeczownik odsłowny		pojedyncza	narzędnik	nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+wysoczan	wysoczanin	rzeczownik			mnoga	dopełniacz, biernik	męski osobowy												<-- NORMALIZED | RAW -->	sgjp
+wyszemrywali	wyszemrywać	czasownik	czas przeszły	oznajmujący	mnoga		męski osobowy			niedokonany									<-- NORMALIZED | RAW -->	sgjp
+węglowymi	węglowy	przymiotnik			mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+zabsolutyzowanych	zabsolutyzować	czasownik	imiesłów przymiotnikowy bierny		mnoga	biernik	męski osobowy			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+zabsolutyzowanych	zabsolutyzować	czasownik	imiesłów przymiotnikowy bierny		mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+zagajona	zagaić	czasownik	imiesłów przymiotnikowy bierny		pojedyncza	mianownik, wołacz	żeński			dokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+zgrzewane	zgrzewać	czasownik	imiesłów przymiotnikowy bierny		mnoga	mianownik, biernik, wołacz	męski żywotny, męski nieżywotny, żeński, nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+zgrzewane	zgrzewać	czasownik	imiesłów przymiotnikowy bierny		pojedyncza	mianownik, biernik, wołacz	nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+zmyłkowym	zmyłkowy	przymiotnik			mnoga	celownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+zmyłkowym	zmyłkowy	przymiotnik			pojedyncza	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+zmyłkowym	zmyłkowy	przymiotnik			pojedyncza	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny		pojedyncza	biernik	męski osobowy, męski żywotny			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny		pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	sgjp
+zniszczy	zniszczyć	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			trzecia		dokonany									<-- NORMALIZED | RAW -->	sgjp
+zwierzchnictwami	zwierzchnictwo	rzeczownik			mnoga	narzędnik	nijaki					niezbiorowy							<-- NORMALIZED | RAW -->	sgjp
+zwilżmy	zwilżyć	czasownik		rozkazujący	mnoga			pierwsza		dokonany									<-- NORMALIZED | RAW -->	sgjp
+ćpać	ćpać	czasownik	bezokolicznik							niedokonany									<-- NORMALIZED | RAW -->	sgjp
+świetlikowe	świetlikowy	przymiotnik			mnoga	biernik	męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+świetlikowe	świetlikowy	przymiotnik			mnoga	mianownik, wołacz	męski żywotny, męski nieżywotny, żeński, nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+świetlikowe	świetlikowy	przymiotnik			pojedyncza	biernik	nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+świetlikowe	świetlikowy	przymiotnik			pojedyncza	mianownik, wołacz	nijaki		równy										<-- NORMALIZED | RAW -->	sgjp
+żgaj	żgać	czasownik		rozkazujący	pojedyncza			druga		niedokonany									<-- NORMALIZED | RAW -->	sgjp
+żonobójco	żonobójca	rzeczownik			pojedyncza	wołacz	męski osobowy												<-- NORMALIZED | RAW -->	sgjp

@@ -1,32 +1,32 @@
-form	lemma	pos	ctag	DIVIDER	ns	dataset
-powolny	powolny	przymiotnik	adj:sg:nom:m3:pos	<-- NORMALIZED | RAW -->	false	ccpl
-zniszczy	zniszczyć	czasownik	fin:sg:ter:perf	<-- NORMALIZED | RAW -->	false	ccpl
-znajdującego	znajdować	czasownik	pact:sg:gen:m3:imperf:aff	<-- NORMALIZED | RAW -->	false	ccpl
-Rozświetlacz	rozświetlacz	rzeczownik	subst:sg:acc:m3	<-- NORMALIZED | RAW -->	false	ccpl
-wyglądali	wyglądać	czasownik	praet:pl:m1:imperf	<-- NORMALIZED | RAW -->	true	ccpl
-wartą	warta	rzeczownik	subst:sg:inst:f	<-- NORMALIZED | RAW -->	false	ccpl
-rozświetlacz	rozświetlacz	rzeczownik	subst:sg:acc:m3	<-- NORMALIZED | RAW -->	false	ccpl
-wycisnę	wycisnąć	czasownik	fin:sg:pri:perf	<-- NORMALIZED | RAW -->	false	ccpl
-calowy	calowy	przymiotnik	adj:sg:nom:m3:pos	<-- NORMALIZED | RAW -->	false	ccpl
-zgadzało	zgadzać	czasownik	praet:sg:n:imperf	<-- NORMALIZED | RAW -->	false	ccpl
-okradane	okradać	czasownik	ppas:sg:nom:n:imperf:aff	<-- NORMALIZED | RAW -->	true	ccpl
-calowy	calowy	przymiotnik	adj:sg:acc:m3:pos	<-- NORMALIZED | RAW -->	false	ccpl
-bylo	bylo	czasownik	praet	<-- NORMALIZED | RAW -->	false	ccpl
-Rysuj	rysować	czasownik	impt:sg:sec:imperf	<-- NORMALIZED | RAW -->	false	ccpl
-dotychczasowa	dotychczasowy	przymiotnik	adj:sg:nom:f:pos	<-- NORMALIZED | RAW -->	true	ccpl
-wciska	wciskać	czasownik	fin:sg:ter:imperf	<-- NORMALIZED | RAW -->	false	ccpl
-Dziadek	dziadek	rzeczownik	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	false	ccpl
-wypisany	wypisać	czasownik	ppas:sg:acc:m3:perf:aff	<-- NORMALIZED | RAW -->	false	ccpl
-wciska	wciskać	czasownik	fin:sg:ter:imperf	<-- NORMALIZED | RAW -->	true	ccpl
-unikam	unikać	czasownik	fin:sg:pri:imperf	<-- NORMALIZED | RAW -->	false	ccpl
-dziadek	dziadek	rzeczownik	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	false	ccpl
-rozświetlacz	rozświetlacz	rzeczownik	subst:sg:nom:m3	<-- NORMALIZED | RAW -->	false	ccpl
-OBCYMI	obcy	przymiotnik	adj:pl:inst:m3:pos	<-- NORMALIZED | RAW -->	true	ccpl
-wycisnę	wycisnąć	czasownik	fin:sg:pri:perf	<-- NORMALIZED | RAW -->	true	ccpl
-wartą	wart	przymiotnik	adj:sg:inst:f:pos	<-- NORMALIZED | RAW -->	false	ccpl
-rozświetlacz	rozświetlacz	rzeczownik	subst:sg:acc:m2	<-- NORMALIZED | RAW -->	false	ccpl
-spisała	spisać	czasownik	praet:sg:f:perf	<-- NORMALIZED | RAW -->	false	ccpl
-starterem	starter	rzeczownik	subst:sg:inst:m3	<-- NORMALIZED | RAW -->	false	ccpl
-Rozświetlacz	rozświetlacz	rzeczownik	subst:sg:nom:m3	<-- NORMALIZED | RAW -->	false	ccpl
-ochów	ochy	rzeczownik	subst:pl:gen:n	<-- NORMALIZED | RAW -->	false	ccpl
-podlegają	podlegać	czasownik	fin:pl:ter:imperf	<-- NORMALIZED | RAW -->	false	ccpl
+form	lemma	pos	podklasa	czas.tryb	odm.liczba	odm.przypadek	odm.rodzaj	czas_zaim.osoba	przym_przysl.stopień	czas.aspekt	czas.zaprzeczenie	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	zaim.poprzyimkowość	fon.wokaliczność	czas.aglutynacyjność	rzecz.plurale_tantum	DIVIDER	ns	dataset
+powolny	powolny	przymiotnik			pojedyncza	mianownik	męski nieżywotny		równy										<-- NORMALIZED | RAW -->	false	ccpl
+zniszczy	zniszczyć	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			trzecia		dokonany									<-- NORMALIZED | RAW -->	false	ccpl
+znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny		pojedyncza	dopełniacz	męski nieżywotny			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	false	ccpl
+Rozświetlacz	rozświetlacz	rzeczownik			pojedyncza	biernik	męski nieżywotny												<-- NORMALIZED | RAW -->	false	ccpl
+wyglądali	wyglądać	czasownik	czas przeszły	oznajmujący	mnoga		męski osobowy			niedokonany									<-- NORMALIZED | RAW -->	true	ccpl
+wartą	warta	rzeczownik			pojedyncza	narzędnik	żeński												<-- NORMALIZED | RAW -->	false	ccpl
+rozświetlacz	rozświetlacz	rzeczownik			pojedyncza	biernik	męski nieżywotny												<-- NORMALIZED | RAW -->	false	ccpl
+wycisnę	wycisnąć	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			pierwsza		dokonany									<-- NORMALIZED | RAW -->	false	ccpl
+calowy	calowy	przymiotnik			pojedyncza	mianownik	męski nieżywotny		równy										<-- NORMALIZED | RAW -->	false	ccpl
+zgadzało	zgadzać	czasownik	czas przeszły	oznajmujący	pojedyncza		nijaki			niedokonany									<-- NORMALIZED | RAW -->	false	ccpl
+okradane	okradać	czasownik	imiesłów przymiotnikowy bierny		pojedyncza	mianownik	nijaki			niedokonany	twierdząca								<-- NORMALIZED | RAW -->	true	ccpl
+calowy	calowy	przymiotnik			pojedyncza	biernik	męski nieżywotny		równy										<-- NORMALIZED | RAW -->	false	ccpl
+bylo	bylo	czasownik	czas przeszły	oznajmujący															<-- NORMALIZED | RAW -->	false	ccpl
+Rysuj	rysować	czasownik		rozkazujący	pojedyncza			druga		niedokonany									<-- NORMALIZED | RAW -->	false	ccpl
+dotychczasowa	dotychczasowy	przymiotnik			pojedyncza	mianownik	żeński		równy										<-- NORMALIZED | RAW -->	true	ccpl
+wciska	wciskać	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			trzecia		niedokonany									<-- NORMALIZED | RAW -->	false	ccpl
+Dziadek	dziadek	rzeczownik			pojedyncza	mianownik	męski osobowy												<-- NORMALIZED | RAW -->	false	ccpl
+wypisany	wypisać	czasownik	imiesłów przymiotnikowy bierny		pojedyncza	biernik	męski nieżywotny			dokonany	twierdząca								<-- NORMALIZED | RAW -->	false	ccpl
+wciska	wciskać	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			trzecia		niedokonany									<-- NORMALIZED | RAW -->	true	ccpl
+unikam	unikać	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			pierwsza		niedokonany									<-- NORMALIZED | RAW -->	false	ccpl
+dziadek	dziadek	rzeczownik			pojedyncza	mianownik	męski osobowy												<-- NORMALIZED | RAW -->	false	ccpl
+rozświetlacz	rozświetlacz	rzeczownik			pojedyncza	mianownik	męski nieżywotny												<-- NORMALIZED | RAW -->	false	ccpl
+OBCYMI	obcy	przymiotnik			mnoga	narzędnik	męski nieżywotny		równy										<-- NORMALIZED | RAW -->	true	ccpl
+wycisnę	wycisnąć	czasownik	czas nieprzeszły	oznajmujący	pojedyncza			pierwsza		dokonany									<-- NORMALIZED | RAW -->	true	ccpl
+wartą	wart	przymiotnik			pojedyncza	narzędnik	żeński		równy										<-- NORMALIZED | RAW -->	false	ccpl
+rozświetlacz	rozświetlacz	rzeczownik			pojedyncza	biernik	męski żywotny												<-- NORMALIZED | RAW -->	false	ccpl
+spisała	spisać	czasownik	czas przeszły	oznajmujący	pojedyncza		żeński			dokonany									<-- NORMALIZED | RAW -->	false	ccpl
+starterem	starter	rzeczownik			pojedyncza	narzędnik	męski nieżywotny												<-- NORMALIZED | RAW -->	false	ccpl
+Rozświetlacz	rozświetlacz	rzeczownik			pojedyncza	mianownik	męski nieżywotny												<-- NORMALIZED | RAW -->	false	ccpl
+ochów	ochy	rzeczownik			mnoga	dopełniacz	nijaki												<-- NORMALIZED | RAW -->	false	ccpl
+podlegają	podlegać	czasownik	czas nieprzeszły	oznajmujący	mnoga			trzecia		niedokonany									<-- NORMALIZED | RAW -->	false	ccpl

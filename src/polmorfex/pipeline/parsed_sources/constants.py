@@ -1,49 +1,37 @@
 """Constants of the ``parsed_sources`` stage."""
 
-# Sources copied from Stage 00b into Stage 00c.
+# Sources copied verbatim (all non-deferred tables) into Stage 00c.
 COPIED_SOURCES: frozenset[str] = frozenset(
     {
         "ccpl",
         "morphynet",
-        "nkjp1m",
-        "polimorf",
         "polish_wfn",
-        "sgjp",
         "unisegments_metamorphosis",
         "wiktionary_prefixes",
         "wiktionary_suffixes",
     }
 )
 
-# Sources with selected Stage 00b tables copied into Stage 00c.
+# Sources with selected Stage 00b tables kept in Stage 00c.
+# Consumed lookup/schema/exception/alternative tables are excluded
+# because their values are already merged into the normalized outputs.
 COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
     "kaikki_enwiktionary": frozenset(
         {
             "declinable_forms.tsv",
-            "declinable_forms_alternatives.tsv",
-            "declinable_forms_head_args2_exceptions.tsv",
-            "declinable_forms_tags_schemas.tsv",
             "inflected_forms.tsv",
-            "inflected_forms_alternatives.tsv",
-            "inflected_forms_head_args2_exceptions.tsv",
-            "inflected_forms_tags_schemas.tsv",
             "records.tsv",
-            "records_head_name_exceptions.tsv",
         }
     ),
     "kaikki_plwiktionary": frozenset(
         {
             "etymology_links.tsv",
-            "forms_endings.tsv",
-            "forms_tags_schemas.tsv",
-            "pos_titles.tsv",
             "records.tsv",
             "related.tsv",
             "related_phrases.tsv",
-            "related_tags_schemas.tsv",
-            "tags_schemas.tsv",
         }
     ),
+    "nkjp1m": frozenset({"records.tsv"}),
     "obserwatorium_uw": frozenset(
         {
             "attested_forms.tsv",
@@ -59,6 +47,8 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
             "synset_pos_exceptions.tsv",
         }
     ),
+    "polimorf": frozenset({"derived_rows_exceptions.tsv", "records.tsv"}),
+    "sgjp": frozenset({"derived_rows_exceptions.tsv", "records.tsv"}),
 }
 
 # Columns excluded when copying selected Stage 00b TSV tables to 00c.
@@ -87,9 +77,119 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
 }
 
 # Normalized prefix columns and single divider marker for Stage 00c.
-NORMALIZED_COLUMNS: tuple[str, ...] = ("form", "lemma", "pos", "ctag")
+# Prefixes indicate which POS group each feature applies to.
+# Columns between ``lemma`` and ``DIVIDER`` that are empty across an
+# entire table are omitted from that table's output TSV and sample.
+NORMALIZED_COLUMNS: tuple[str, ...] = (
+    "form",
+    "lemma",
+    "pos",
+    "podklasa",
+    "czas.tryb",
+    "odm.liczba",
+    "odm.przypadek",
+    "odm.rodzaj",
+    "czas_zaim.osoba",
+    "przym_przysl.stopień",
+    "czas.aspekt",
+    "czas.zaprzeczenie",
+    "rzecz_licz.zbiorowość",
+    "licz.składnia",
+    "zaim.akcent",
+    "zaim.poprzyimkowość",
+    "fon.wokaliczność",
+    "czas.aglutynacyjność",
+    "skrot.kropka",
+    "rzecz.plurale_tantum",
+)
 DIVIDER_COLUMN = "DIVIDER"
 DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
+
+# NKJP/SGJP tag class -> Polish subtype label (only non-redundant info
+# beyond coarse ``pos``, ``czas.tryb``, and ``czas_zaim.osoba``).
+SUBTYPE_LABELS: dict[str, str] = {
+    "depr": "forma deprecjatywna",
+    "fin": "czas nieprzeszły",
+    "praet": "czas przeszły",
+    "imps": "forma bezosobowa",
+    "inf": "bezokolicznik",
+    "ger": "rzeczownik odsłowny",
+    "pact": "imiesłów przymiotnikowy czynny",
+    "pacta": "przysłówek odimiesłowowy",
+    "ppas": "imiesłów przymiotnikowy bierny",
+    "pcon": "imiesłów przysłówkowy współczesny",
+    "pant": "imiesłów przysłówkowy uprzedni",
+    "bedzie": "czas przyszły być",
+    "aglt": "aglutynant",
+    "winien": "winien",
+    "pred": "predykatyw",
+    "adja": "forma złożeniowa",
+    "adjp": "forma poprzyimkowa",
+    "adjc": "forma orzecznikowa",
+    "ppron12": "osobowy",
+    "ppron3": "osobowy",
+    "siebie": "zwrotny",
+    "numcomp": "człon",
+    "romandig": "rzymska",
+    "xxs": "obcy odmienny",
+    "xxx": "obcy nieodmienny",
+}
+
+# NKJP/SGJP finite verb classes that carry indicative mood unless cond.
+CLASS_MOOD_LABELS: dict[str, str] = {
+    "impt": "rozkazujący",
+    "fin": "oznajmujący",
+    "praet": "oznajmujący",
+    "imps": "oznajmujący",
+    "bedzie": "oznajmujący",
+    "winien": "oznajmujący",
+}
+
+# Atomic NKJP/SGJP feature token -> (slot index in 0..15, Polish label).
+# Slots match NORMALIZED_COLUMNS[4:]: tryb, liczba, przypadek, rodzaj,
+# osoba, stopień, aspekt, zaprzeczenie, 7 2-bit pairs, and inne (pt).
+CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
+    "cond": (0, "przypuszczający"),
+    "sg": (1, "pojedyncza"),
+    "pl": (1, "mnoga"),
+    "nom": (2, "mianownik"),
+    "gen": (2, "dopełniacz"),
+    "dat": (2, "celownik"),
+    "acc": (2, "biernik"),
+    "inst": (2, "narzędnik"),
+    "loc": (2, "miejscownik"),
+    "voc": (2, "wołacz"),
+    "m1": (3, "męski osobowy"),
+    "m2": (3, "męski żywotny"),
+    "m3": (3, "męski nieżywotny"),
+    "f": (3, "żeński"),
+    "n": (3, "nijaki"),
+    "pri": (4, "pierwsza"),
+    "sec": (4, "druga"),
+    "ter": (4, "trzecia"),
+    "pos": (5, "równy"),
+    "com": (5, "wyższy"),
+    "sup": (5, "najwyższy"),
+    "imperf": (6, "niedokonany"),
+    "perf": (6, "dokonany"),
+    "aff": (7, "twierdząca"),
+    "neg": (7, "przecząca"),
+    "col": (8, "zbiorowy"),
+    "ncol": (8, "niezbiorowy"),
+    "rec": (9, "rządzący"),
+    "congr": (9, "uzgadniający"),
+    "akc": (10, "akcentowana"),
+    "nakc": (10, "nieakcentowana"),
+    "praep": (11, "poprzyimkowa"),
+    "npraep": (11, "niepoprzyimkowa"),
+    "wok": (12, "wokaliczna"),
+    "nwok": (12, "niewokaliczna"),
+    "agl": (13, "z końcówką ruchomą"),
+    "nagl": (13, "bez końcówki ruchomej"),
+    "pun": (14, "z kropką"),
+    "npun": (14, "bez kropki"),
+    "pt": (15, "plurale tantum"),
+}
 
 # Internal coarse POS code -> Polish full label for Stage 00c ``pos``.
 # Unknown/unrecognized class ("x": xxx, xxs, ign) maps to empty string.
