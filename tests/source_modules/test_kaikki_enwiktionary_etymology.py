@@ -575,10 +575,9 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
     nodes_meta = rec_tbl[ETYMOLOGY_NODES_KEY]
     nodes_path = out / nodes_meta["path"]
     assert nodes_meta["bytes"] == nodes_path.stat().st_size
-    sample_meta = nodes_meta["sample_file"]
-    sample_path = out / sample_meta["path"]
-    assert "template_index" not in sample_meta["columns"]
-    assert sample_meta["bytes"] == sample_path.stat().st_size
+    assert "sample_file" not in nodes_meta
+    sample_path = nodes_path.with_name(f"sample_{nodes_path.name}")
+    assert not sample_path.exists()
     assert rec_tbl["deferred_file"]["reasons"] == {
         ETYMOLOGY_NODE_MODIFIER_REASON: 1
     }

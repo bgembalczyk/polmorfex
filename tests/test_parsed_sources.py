@@ -117,6 +117,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     sample = path.with_name("sample_entries.tsv")
     header = sample.read_text(encoding="utf-8").split("\n", 1)[0]
     assert header.split("\t") == kept
+    assert exported.sample_file is not None
     assert exported.sample_file["columns"] == kept
 
 

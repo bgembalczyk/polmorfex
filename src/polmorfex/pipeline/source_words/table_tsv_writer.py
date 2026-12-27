@@ -232,7 +232,7 @@ class TableTsvWriter(SampledTsvWriter):
             )
         if constant:
             entry["bytes"] = self.path.stat().st_size
-            sample_entry = entry["sample_file"]
+            sample_entry = entry.get("sample_file")
             if isinstance(sample_entry, dict):
                 sample_entry["columns"] = [
                     col

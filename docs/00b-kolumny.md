@@ -58,7 +58,7 @@ na danych (dla dużych tabel z próbki co n-tego wiersza, oznaczone „ok.”).
   takimi liczbami (sprawdzone na danych).
 - **Próbki** `sample_<tabela>.tsv` mają dodatkową ostatnią kolumnę
   `sources` z identyfikatorem źródła. Dla źródeł bez publicznej licencji
-  pliki próbek są puste.
+  plików próbek nie tworzy się.
 - **Układ plików.** Źródło z jednym plikiem ma `<źródło>/<tabela>.tsv`
   (np. `sgjp/records.tsv`). `plwordnet` ma osiem tabel i tabelę wyjątków,
   a `ccpl` jedną wspólną dla obu archiwów.

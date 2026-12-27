@@ -121,8 +121,11 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
     )
     assert (
         "deferred/kaikki_enwiktionary/sample_records.tsv"
-        in sample_summary["tables"]
+        not in (sample_summary["tables"])
     )
+    assert not (
+        out / "deferred" / "kaikki_enwiktionary" / "sample_records.tsv"
+    ).exists()
 
     # Check active rows: scalars, spread object keys and missing cells.
     assert UNWRAPPED_OBJECTS_KEY in table

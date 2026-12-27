@@ -294,8 +294,11 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
     )
     assert (
         "deferred/kaikki_enwiktionary/sample_forms.tsv"
-        in sample_summary["tables"]
+        not in (sample_summary["tables"])
     )
+    assert not (
+        out / "deferred" / "kaikki_enwiktionary" / "sample_forms.tsv"
+    ).exists()
 
     df_lines = (
         (out / "deferred" / "kaikki_enwiktionary" / "forms.tsv")

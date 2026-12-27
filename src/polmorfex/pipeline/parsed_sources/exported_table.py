@@ -28,7 +28,7 @@ class ExportedTable(NamedTuple):
     rows: int
     size: int
     columns: list[str]
-    sample_file: dict[str, object]
+    sample_file: dict[str, object] | None
 
     @classmethod
     def export(
@@ -74,11 +74,13 @@ class ExportedTable(NamedTuple):
 
     def summary(self) -> dict[str, object]:
         """Return this table's entry in the stage summary."""
-        return {
+        entry: dict[str, object] = {
             "path": self.path.as_posix(),
             "storage": "local",
             "rows": self.rows,
             "bytes": self.size,
             "columns": self.columns,
-            "sample_file": self.sample_file,
         }
+        if self.sample_file is not None:
+            entry["sample_file"] = self.sample_file
+        return entry

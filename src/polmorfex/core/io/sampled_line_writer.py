@@ -45,6 +45,7 @@ class LineSampler:
         self._hash = line_hash
         self.rows = 0
         self.sample_rows = 0
+        self._has_sample = False
         self._buffer: list[tuple[str, bool, int]] = []
         self.sample_path.parent.mkdir(parents=True, exist_ok=True)
         self._sample = stack.enter_context(self.sample_path.open("wb"))
@@ -134,9 +135,15 @@ class LineSampler:
         self._flush_buffer()
         self._top_up()
         self._kept.sort(key=lambda item: item[1])
+        self.sample_rows = len(self._kept)
+        self._has_sample = bool(self._kept)
+        if not self._has_sample:
+            self._kept.clear()
+            self._reserve.clear()
+            self.sample_path.unlink(missing_ok=True)
+            return
         for _, _, line in self._kept:
             self._write_sample_line(line)
-        self.sample_rows = len(self._kept)
         self._kept.clear()
         self._reserve.clear()
 
@@ -190,6 +197,8 @@ class LineSampler:
 
     def keep_columns(self, kept: Sequence[str]) -> None:
         """Drop from the closed sample the columns the table dropped."""
+        if not self._has_sample:
+            return
         positions = [
             number
             for number, name in enumerate(self.sample_columns)
@@ -206,8 +215,14 @@ class LineSampler:
         )
         self.sample_columns = list(kept)
 
-    def sample_summary(self, root: Path) -> dict[str, object]:
-        """Describe the closed sample for the stage summary."""
+    def sample_summary(self, root: Path) -> dict[str, object] | None:
+        """Describe the closed sample, or ``None`` when it kept no row.
+
+        A sample without rows has no file; the summary then gets no
+        ``sample_file`` entry.
+        """
+        if not self._has_sample:
+            return None
         return {
             "path": self.sample_path.relative_to(root).as_posix(),
             "storage": "git",
@@ -258,11 +273,14 @@ class SampledLineWriter(LineSampler):
 
     def summary(self, root: Path) -> dict[str, object]:
         """Describe the closed files for the stage summary."""
-        return {
+        entry: dict[str, object] = {
             "path": self.path.relative_to(root).as_posix(),
             "storage": "local",
             "rows": self.rows,
             "bytes": self._full_written_bytes,
             "columns": self.columns,
-            "sample_file": self.sample_summary(root),
         }
+        sample = self.sample_summary(root)
+        if sample is not None:
+            entry["sample_file"] = sample
+        return entry

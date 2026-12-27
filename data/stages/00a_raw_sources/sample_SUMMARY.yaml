@@ -145,22 +145,6 @@ tables:
     - tokens
     - dataset
     - sources
-  obserwatorium_uw/sample_records.jsonl:
-    path: obserwatorium_uw/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    columns:
-    - fields
-    - headword
-    - headword_source
-    - id
-    - lookup_url
-    - senses
-    - tags
-    - url
-    - dataset
-    - sources
   plwordnet/sample_lexical_entries.jsonl:
     path: plwordnet/sample_lexical_entries.jsonl
     storage: git
@@ -198,19 +182,6 @@ tables:
     - tag
     - name_category
     - qualifier
-    - dataset
-    - sources
-  polish_wfn/sample_records.jsonl:
-    path: polish_wfn/sample_records.jsonl
-    storage: git
-    rows: 0
-    bytes: 0
-    columns:
-    - node_id
-    - word
-    - field_3
-    - field_4
-    - parent_id
     - dataset
     - sources
   sgjp/sample_records.jsonl:

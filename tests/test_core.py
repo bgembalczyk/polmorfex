@@ -171,6 +171,42 @@ def test_sample_of_a_few_frequent_keys_keeps_a_hundred_rows(
     assert MIN_SAMPLE_ROWS <= writer.sample_rows <= MAX_SAMPLE_ROWS
 
 
+def test_sample_without_rows_keeps_no_sample_file(tmp_path: Path) -> None:
+    """A source with no public rows leaves no sample file or entry."""
+    sample = tmp_path / "sample_t.tsv"
+    sample.write_text("stara zawartość\n", encoding="utf-8")
+    with ExitStack() as stack:
+        writer = SampledTsvWriter(
+            stack,
+            (tmp_path / "t.tsv", sample),
+            ["word", "morphs"],
+        )
+        writer.write_public(("kot", "kot"), None, sampled=False)
+    assert not sample.exists()
+    assert writer.sample_rows == 0
+    assert writer.sample_summary(tmp_path) is None
+    writer.keep_columns(["word"])
+    assert "sample_file" not in writer.summary(tmp_path)
+
+
+def test_jsonl_sample_without_rows_keeps_no_sample_file(
+    tmp_path: Path,
+) -> None:
+    """An empty JSONL source also leaves no sample file or entry."""
+    with ExitStack() as stack:
+        writer = SampledJsonlWriter(
+            stack,
+            (tmp_path / "t.jsonl", tmp_path / "sample_t.jsonl"),
+            ["word", "dataset"],
+        )
+        writer.write(
+            {"word": "kot", "dataset": "d"}, public=False, sampled=False
+        )
+    assert not (tmp_path / "sample_t.jsonl").exists()
+    assert writer.sample_summary(tmp_path) is None
+    assert "sample_file" not in writer.summary(tmp_path)
+
+
 def test_summary_bytes_match_disk(tmp_path: Path) -> None:
     """Summary sizes match the files on disk."""
     full = tmp_path / "words.tsv"

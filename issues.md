@@ -839,21 +839,21 @@ plik). W repozytorium jest dziś 15 takich plików w `data/stages/`
 (źródła bez publicznych wierszy, m.in. `obserwatorium_uw`
 i `polish_wfn`).
 
-- [ ] Załatwić to w jednym miejscu, w `LineSampler`
+- [x] Załatwić to w jednym miejscu, w `LineSampler`
   (`core/io/sampled_line_writer.py`), przez który przechodzą wszystkie
   próbki. Gdy po zamknięciu nie zostaje żaden wiersz, pliku próbki nie
   ma (usunąć także plik z poprzedniego przebiegu), a `sample_summary`
   nie daje wpisu.
-- [ ] Wpis `sample_file` pomijać w `SUMMARY.yaml`, a przez to także
+- [x] Wpis `sample_file` pomijać w `SUMMARY.yaml`, a przez to także
   w `sample_SUMMARY.yaml` (`write_summary_yaml`). Poprawić miejsca,
   które zakładają, że wpis lub plik istnieje: `SampledLineWriter.summary`,
   `LineSampler.keep_columns`, `ExportedTable`
   (`pipeline/parsed_sources/exported_table.py`)
   i `etymology_nodes_summary`
   (`pipeline/source_words/table_tsv_writer.py`).
-- [ ] Dodać testy: próbka bez wierszy (TSV i JSONL) nie tworzy pliku
+- [x] Dodać testy: próbka bez wierszy (TSV i JSONL) nie tworzy pliku
   ani wpisu `sample_file`; próbka z wierszami bez zmian.
-- [ ] Usunąć puste próbki z `data/stages/` (`git rm`) wraz z ich
+- [x] Usunąć puste próbki z `data/stages/` (`git rm`) wraz z ich
   wpisami w śledzonych `sample_SUMMARY.yaml`; nie uruchamiać potoku.
   Poprawić `docs/00b-kolumny.md`, `docs/00c-audyt.md` i wiki, jeśli
   opisują próbki.
