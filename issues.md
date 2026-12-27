@@ -657,7 +657,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   modułu do klas wynikowych `UnwrappedRow` i `Row` jako metody klasowe.
   Zaktualizować wywołania, eksporty i testy. Zachować wykrywanie list
   wieloelementowych, odtwarzanie obiektów JSON i brak cykli importów.
-- [ ] W `src/polmorfex/pipeline/text_cleanup/functions.py` upublicznić
+- [x] W `src/polmorfex/pipeline/text_cleanup/functions.py` upublicznić
   funkcje `_clean_json_strings`, `_apply_char_cleanup`,
   `_strip_nested_strings`, `_apply_strip_cleanup`, `_apply_corrections`
   i `_apply_ellipsis_cleanup` przez usunięcie wiodącego `_`.

@@ -36,7 +36,7 @@ def clear_placeholders(
     return updated, cleared
 
 
-def _clean_json_strings(
+def clean_json_strings(
     value: object, *, strip_zw: bool, norm_nl: bool
 ) -> tuple[object, bool, bool]:
     """Recursively clean strings inside a decoded JSON value."""
@@ -58,7 +58,7 @@ def _clean_json_strings(
         any_zw = False
         any_nl = False
         for item in value:
-            c_item, zw_c, nl_c = _clean_json_strings(
+            c_item, zw_c, nl_c = clean_json_strings(
                 item, strip_zw=strip_zw, norm_nl=norm_nl
             )
             items.append(c_item)
@@ -70,7 +70,7 @@ def _clean_json_strings(
         any_zw = False
         any_nl = False
         for key, item in value.items():
-            c_item, zw_c, nl_c = _clean_json_strings(
+            c_item, zw_c, nl_c = clean_json_strings(
                 item, strip_zw=strip_zw, norm_nl=norm_nl
             )
             out[key] = c_item
@@ -80,7 +80,7 @@ def _clean_json_strings(
     return value, False, False
 
 
-def _apply_char_cleanup(
+def apply_char_cleanup(
     updated: dict[str, str],
     spec: TextCleanupSpec,
     part_cols: set[str],
@@ -94,7 +94,7 @@ def _apply_char_cleanup(
             continue
         is_json = col in jcols or val.startswith(('"', "[", "{"))
         target: object = json.loads(val) if is_json else val
-        cleaned, zw_c, nl_c = _clean_json_strings(
+        cleaned, zw_c, nl_c = clean_json_strings(
             target,
             strip_zw=spec.strip_zero_width,
             norm_nl=spec.normalize_newlines,
@@ -106,7 +106,7 @@ def _apply_char_cleanup(
             stats.newlines_normalized_cells += int(nl_c)
 
 
-def _strip_nested_strings(value: object) -> tuple[object, int]:
+def strip_nested_strings(value: object) -> tuple[object, int]:
     """Recursively ``.strip()`` strings inside nested JSON lists."""
     if isinstance(value, str):
         cleaned = value.strip()
@@ -115,14 +115,14 @@ def _strip_nested_strings(value: object) -> tuple[object, int]:
         out: list[object] = []
         total = 0
         for item in value:
-            c_item, count = _strip_nested_strings(item)
+            c_item, count = strip_nested_strings(item)
             out.append(c_item)
             total += count
         return out, total
     return value, 0
 
 
-def _apply_strip_cleanup(
+def apply_strip_cleanup(
     updated: dict[str, str],
     spec: TextCleanupSpec,
     part_cols: set[str],
@@ -143,7 +143,7 @@ def _apply_strip_cleanup(
         val = updated.get(col, "")
         if not val:
             continue
-        cleaned_obj, count = _strip_nested_strings(json.loads(val))
+        cleaned_obj, count = strip_nested_strings(json.loads(val))
         if count:
             updated[col] = json_text(cleaned_obj)
             stats.stripped_values[col] = (
@@ -151,7 +151,7 @@ def _apply_strip_cleanup(
             )
 
 
-def _apply_corrections(
+def apply_corrections(
     updated: dict[str, str],
     spec: TextCleanupSpec,
     part_cols: set[str],
@@ -173,7 +173,7 @@ def _apply_corrections(
         stats.corrections_applied += 1
 
 
-def _apply_ellipsis_cleanup(
+def apply_ellipsis_cleanup(
     updated: dict[str, str],
     spec: TextCleanupSpec,
     part_cols: set[str],
@@ -205,14 +205,12 @@ def clean_text_row(
     if spec is None:
         return dict(row), stats
     updated = dict(row)
-    _apply_corrections(updated, spec, part_cols, stats)
-    _apply_ellipsis_cleanup(updated, spec, part_cols, stats)
+    apply_corrections(updated, spec, part_cols, stats)
+    apply_ellipsis_cleanup(updated, spec, part_cols, stats)
     if spec.strip_zero_width or spec.normalize_newlines:
-        _apply_char_cleanup(
-            updated, spec, part_cols, json_cols or set(), stats
-        )
+        apply_char_cleanup(updated, spec, part_cols, json_cols or set(), stats)
     if spec.strip_plain_columns or spec.strip_nested_json_columns:
-        _apply_strip_cleanup(updated, spec, part_cols, stats)
+        apply_strip_cleanup(updated, spec, part_cols, stats)
     for col in spec.indent_columns:
         if col in part_cols and col in updated:
             updated[col], count = INDENT_RE.subn("", updated[col])
