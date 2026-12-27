@@ -87,9 +87,99 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
 }
 
 # Normalized prefix columns and single divider marker for Stage 00c.
-NORMALIZED_COLUMNS: tuple[str, ...] = ("form", "lemma", "pos", "ctag")
+NORMALIZED_COLUMNS: tuple[str, ...] = (
+    "form",
+    "lemma",
+    "pos",
+    "podklasa",
+    "liczba",
+    "przypadek",
+    "rodzaj",
+    "osoba",
+    "stopień",
+    "aspekt",
+    "zaprzeczenie",
+    "inne",
+)
 DIVIDER_COLUMN = "DIVIDER"
 DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
+
+# NKJP/SGJP tag class -> Polish subtype label (only when adding info
+# beyond coarse ``pos``).
+SUBTYPE_LABELS: dict[str, str] = {
+    "depr": "forma deprecjatywna",
+    "fin": "czas nieprzeszły",
+    "praet": "czas przeszły",
+    "impt": "tryb rozkazujący",
+    "imps": "forma bezosobowa",
+    "inf": "bezokolicznik",
+    "ger": "rzeczownik odsłowny",
+    "pact": "imiesłów przymiotnikowy czynny",
+    "pacta": "przysłówek odimiesłowowy",
+    "ppas": "imiesłów przymiotnikowy bierny",
+    "pcon": "imiesłów przysłówkowy współczesny",
+    "pant": "imiesłów przysłówkowy uprzedni",
+    "bedzie": "czas przyszły być",
+    "aglt": "aglutynant",
+    "winien": "czasownik winien",
+    "pred": "predykatyw",
+    "adja": "forma złożeniowa",
+    "adjp": "forma poprzyimkowa",
+    "adjc": "forma orzecznikowa",
+    "ppron12": "osobowy 1./2. osoby",
+    "ppron3": "osobowy 3. osoby",
+    "siebie": "zwrotny",
+    "numcomp": "człon liczebnika",
+    "romandig": "liczba rzymska",
+    "xxs": "obcy odmienny",
+    "xxx": "obcy nieodmienny",
+}
+
+# Atomic NKJP/SGJP feature token -> (slot index in 0..7, Polish label).
+# Slots match NORMALIZED_COLUMNS[4:]: liczba, przypadek, rodzaj, osoba,
+# stopień, aspekt, zaprzeczenie, inne.
+CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
+    "sg": (0, "pojedyncza"),
+    "pl": (0, "mnoga"),
+    "nom": (1, "mianownik"),
+    "gen": (1, "dopełniacz"),
+    "dat": (1, "celownik"),
+    "acc": (1, "biernik"),
+    "inst": (1, "narzędnik"),
+    "loc": (1, "miejscownik"),
+    "voc": (1, "wołacz"),
+    "m1": (2, "męski osobowy"),
+    "m2": (2, "męski żywotny"),
+    "m3": (2, "męski nieżywotny"),
+    "f": (2, "żeński"),
+    "n": (2, "nijaki"),
+    "pri": (3, "pierwsza"),
+    "sec": (3, "druga"),
+    "ter": (3, "trzecia"),
+    "pos": (4, "równy"),
+    "com": (4, "wyższy"),
+    "sup": (4, "najwyższy"),
+    "imperf": (5, "niedokonany"),
+    "perf": (5, "dokonany"),
+    "aff": (6, "twierdząca"),
+    "neg": (6, "przecząca"),
+    "cond": (7, "tryb przypuszczający"),
+    "col": (7, "zbiorowy"),
+    "ncol": (7, "niezbiorowy"),
+    "pt": (7, "plurale tantum"),
+    "rec": (7, "rządzący"),
+    "congr": (7, "uzgadniający"),
+    "akc": (7, "akcentowana"),
+    "nakc": (7, "nieakcentowana"),
+    "praep": (7, "poprzyimkowa"),
+    "npraep": (7, "niepoprzyimkowa"),
+    "wok": (7, "wokaliczna"),
+    "nwok": (7, "niewokaliczna"),
+    "agl": (7, "z końcówką ruchomą"),
+    "nagl": (7, "bez końcówki ruchomej"),
+    "pun": (7, "z kropką"),
+    "npun": (7, "bez kropki"),
+}
 
 # Internal coarse POS code -> Polish full label for Stage 00c ``pos``.
 # Unknown/unrecognized class ("x": xxx, xxs, ign) maps to empty string.

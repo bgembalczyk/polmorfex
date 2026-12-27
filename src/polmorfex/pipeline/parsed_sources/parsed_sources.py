@@ -27,6 +27,7 @@ from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.parsed_sources.normalization import (
     TableContext,
     build_table_normalizer,
+    split_ctag_columns,
 )
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.sources import SourceManifest
@@ -109,7 +110,8 @@ def _copy_file(
                 )
                 tail = f"\t{DIVIDER_VALUE}{raw_part}\n"
                 for form, lemma, pos, ctag in norm(cells):
-                    out_line = f"{form}\t{lemma}\t{pos}\t{ctag}{tail}"
+                    feat_cols = split_ctag_columns(ctag)
+                    out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}{tail}"
                     if out_line in seen:
                         continue
                     seen.add(out_line)
@@ -303,7 +305,8 @@ class ParsedSources(SourceTableResult):
                 "stage": PARSED_SOURCES_DIRNAME,
                 "description": (
                     "Stage 00c normalized TSV tables with form, lemma, pos,"
-                    " ctag, DIVIDER, and remaining RAW columns."
+                    " 9 Polish morphological columns, DIVIDER, and remaining"
+                    " RAW columns."
                 ),
                 "tables": tables,
                 "stats": {

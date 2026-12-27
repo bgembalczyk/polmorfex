@@ -1,537 +1,537 @@
-form	lemma	pos	ctag	DIVIDER	senses.tags	senses.id.hash	sources
-	pseudo-	afiks		<-- NORMALIZED | RAW -->	1	"5y4YF13S"	kaikki_enwiktionary
-	zima	przysłówek		<-- NORMALIZED | RAW -->	2	"arGbfeR4"	kaikki_enwiktionary
-	wow	wykrzyknik		<-- NORMALIZED | RAW -->	3	"ttyTMxG8"	kaikki_enwiktionary
-	sorry	wykrzyknik		<-- NORMALIZED | RAW -->	4	"Gak4djE4"	kaikki_enwiktionary
-	dzień dobry	wykrzyknik		<-- NORMALIZED | RAW -->	5	"itb6ehlk"	kaikki_enwiktionary
-	cop	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"TngFc-0C"	kaikki_enwiktionary
-	psycho-	afiks		<-- NORMALIZED | RAW -->	1	"67no6PxT"	kaikki_enwiktionary
-	minimum	przysłówek		<-- NORMALIZED | RAW -->	2	"6SE3VqLm"	kaikki_enwiktionary
-	nano-	afiks		<-- NORMALIZED | RAW -->	1	"gIaP~GAr"	kaikki_enwiktionary
-	im-	afiks		<-- NORMALIZED | RAW -->	1	"1cHFN6Tn"	kaikki_enwiktionary
-	zoo-	afiks		<-- NORMALIZED | RAW -->	1	"ZknPMYVh"	kaikki_enwiktionary
-	AFC	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	2	"qzSt23~S"	kaikki_enwiktionary
-	kilo-	afiks		<-- NORMALIZED | RAW -->	1	"BKLoIrU9"	kaikki_enwiktionary
-	mega-	afiks		<-- NORMALIZED | RAW -->	1	"WQ~VZXjM"	kaikki_enwiktionary
-	hemi-	afiks		<-- NORMALIZED | RAW -->	1	"g0AwJRDt"	kaikki_enwiktionary
-	tetra-	afiks		<-- NORMALIZED | RAW -->	1	"i3YIyLny"	kaikki_enwiktionary
-	hepta-	afiks		<-- NORMALIZED | RAW -->	1	"iMB3Ivcx"	kaikki_enwiktionary
-	hetero-	afiks		<-- NORMALIZED | RAW -->	1	"~vn6z~FR"	kaikki_enwiktionary
-	geo-	afiks		<-- NORMALIZED | RAW -->	1	"Bd10H5by"	kaikki_enwiktionary
-	ergo	spójnik współrzędny		<-- NORMALIZED | RAW -->	6	"vTwl0~HV"	kaikki_enwiktionary
-	pardon	wykrzyknik		<-- NORMALIZED | RAW -->	3	"t6p4ZHcO"	kaikki_enwiktionary
-	ave	wykrzyknik		<-- NORMALIZED | RAW -->	7	"tooU07Yx"	kaikki_enwiktionary
-	pre-	afiks		<-- NORMALIZED | RAW -->	1	"-vPJRdyO"	kaikki_enwiktionary
-	inter-	afiks		<-- NORMALIZED | RAW -->	1	"P2ZGFNOp"	kaikki_enwiktionary
-	mini-	afiks		<-- NORMALIZED | RAW -->	1	"bsO8PC9Y"	kaikki_enwiktionary
-	syn-	afiks		<-- NORMALIZED | RAW -->	1	"Ll3Z38oQ"	kaikki_enwiktionary
-	lipo-	afiks		<-- NORMALIZED | RAW -->	1	"zyAP0qRz"	kaikki_enwiktionary
-	histo-	afiks		<-- NORMALIZED | RAW -->	1	"m7A6da4B"	kaikki_enwiktionary
-	helio-	afiks		<-- NORMALIZED | RAW -->	1	"4bKbCuQk"	kaikki_enwiktionary
-	quasi-	afiks		<-- NORMALIZED | RAW -->	1	"aUVvNR0-"	kaikki_enwiktionary
-	knag	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"V~ImXUCo"	kaikki_enwiktionary
-	meta-	afiks		<-- NORMALIZED | RAW -->	1	"QIw8dMvY"	kaikki_enwiktionary
-	neuro-	afiks		<-- NORMALIZED | RAW -->	1	"JF-CULYo"	kaikki_enwiktionary
-	tête-à-tête	przysłówek		<-- NORMALIZED | RAW -->	7	"o7sUNkxs"	kaikki_enwiktionary
-	para-	afiks		<-- NORMALIZED | RAW -->	1	"AV~aCPaK"	kaikki_enwiktionary
-	Ala	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"QqFAc-Iv"	kaikki_enwiktionary
-	prese	przysłówek		<-- NORMALIZED | RAW -->	2	"RMqWmNiO"	kaikki_enwiktionary
-	elo	wykrzyknik		<-- NORMALIZED | RAW -->	8	"j0NDRmSP"	kaikki_enwiktionary
-	props	wykrzyknik		<-- NORMALIZED | RAW -->	8	"~tnRYlJ4"	kaikki_enwiktionary
-	dnia	przysłówek		<-- NORMALIZED | RAW -->	2	"7cuIFQLW"	kaikki_enwiktionary
-	suahili	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	2	"7xO3TldD"	kaikki_enwiktionary
-	pro-	afiks		<-- NORMALIZED | RAW -->	1	"auf4TMcZ"	kaikki_enwiktionary
-	hydro-	afiks		<-- NORMALIZED | RAW -->	1	"HOBDHqBf"	kaikki_enwiktionary
-	post-	afiks		<-- NORMALIZED | RAW -->	1	"z6sasQTW"	kaikki_enwiktionary
-	magneto-	afiks		<-- NORMALIZED | RAW -->	1	"sfALFs~-"	kaikki_enwiktionary
-	bars	przysłówek		<-- NORMALIZED | RAW -->	2	"RChE57X9"	kaikki_enwiktionary
-	nara	wykrzyknik		<-- NORMALIZED | RAW -->	8	"YI-OJ21J"	kaikki_enwiktionary
-	maks	partykuła		<-- NORMALIZED | RAW -->	3	"~gEf2a~s"	kaikki_enwiktionary
-	pan-	afiks		<-- NORMALIZED | RAW -->	1	"m53XsjpT"	kaikki_enwiktionary
-	lisa	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	9	"1vR44xAs"	kaikki_enwiktionary
-	fana	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	10	"IYsDJNrN"	kaikki_enwiktionary
-	hiero-	afiks		<-- NORMALIZED | RAW -->	1	"jS~tl8Fu"	kaikki_enwiktionary
-	reta	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"Bpo4fzDG"	kaikki_enwiktionary
-	demagogia	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"QdA7rIhu"	kaikki_enwiktionary
-	chlup	wykrzyknik		<-- NORMALIZED | RAW -->	11	"subUuvsN"	kaikki_enwiktionary
-	holo-	afiks		<-- NORMALIZED | RAW -->	1	"eloj52tt"	kaikki_enwiktionary
-	indo-	afiks		<-- NORMALIZED | RAW -->	1	"-tR8-Bc9"	kaikki_enwiktionary
-	onto-	afiks		<-- NORMALIZED | RAW -->	1	"Z9tbjdez"	kaikki_enwiktionary
-	tip-top	przysłówek		<-- NORMALIZED | RAW -->	3	"emphFAkA"	kaikki_enwiktionary
-	haplo-	afiks		<-- NORMALIZED | RAW -->	1	"FRuQTBNp"	kaikki_enwiktionary
-	pierdut	wykrzyknik		<-- NORMALIZED | RAW -->	3	"oYRrwpXH"	kaikki_enwiktionary
-	podatek dochodowy	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"ePnM-jqO"	kaikki_enwiktionary
-	w dół	przysłówek		<-- NORMALIZED | RAW -->	2	"V~XA-5Uv"	kaikki_enwiktionary
-	spoko	wykrzyknik		<-- NORMALIZED | RAW -->	3	"u9NLqUS4"	kaikki_enwiktionary
-	pantomima	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"uQTkBnbz"	kaikki_enwiktionary
-	stricte	przysłówek		<-- NORMALIZED | RAW -->	2	"Km~7bN5k"	kaikki_enwiktionary
-	czego	zaimek		<-- NORMALIZED | RAW -->	3	"3HN-9xre"	kaikki_enwiktionary
-	tankini	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	2	"zX3qhCVN"	kaikki_enwiktionary
-	gdzie Rzym, gdzie Krym	fraza		<-- NORMALIZED | RAW -->	12	"jxTvzUUC"	kaikki_enwiktionary
-	Klima	rzeczownik	subst:m1	<-- NORMALIZED | RAW -->	2	"V1OZ3IqU"	kaikki_enwiktionary
-	mieć nadzieję	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"Gq1PvyM1"	kaikki_enwiktionary
-	Heraklit	rzeczownik	subst:m1	<-- NORMALIZED | RAW -->	2	"bYMI6FDM"	kaikki_enwiktionary
-	dba	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"XBBqFuWd"	kaikki_enwiktionary
-	glacjologia	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"zb0kH-PH"	kaikki_enwiktionary
-	zła passa	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	5	"Yueuyplo"	kaikki_enwiktionary
-	budować zamki na lodzie	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"PKccgHej"	kaikki_enwiktionary
-	trochę	przysłówek		<-- NORMALIZED | RAW -->	2	"~mTk9Xjl"	kaikki_enwiktionary
-	kermas	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"Qae~5Os2"	kaikki_enwiktionary
-	notabene	partykuła		<-- NORMALIZED | RAW -->	7	"D~ECf8ZC"	kaikki_enwiktionary
-	gówno prawda	wykrzyknik		<-- NORMALIZED | RAW -->	14	"MKmJr8gs"	kaikki_enwiktionary
-	logo-	afiks		<-- NORMALIZED | RAW -->	1	"V-2OOCR1"	kaikki_enwiktionary
-	mimochodem	przysłówek		<-- NORMALIZED | RAW -->	2	"ijRHtkzI"	kaikki_enwiktionary
-	opak	przysłówek		<-- NORMALIZED | RAW -->	15	"xaD1XRCm"	kaikki_enwiktionary
-	samum	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"dBzGBmm0"	kaikki_enwiktionary
-	zarada	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"ufiFFhmE"	kaikki_enwiktionary
-	rychło w czas	przysłówek		<-- NORMALIZED | RAW -->	5	"xRg1XFv3"	kaikki_enwiktionary
-	prędzej czy później	przysłówek		<-- NORMALIZED | RAW -->	5	"yPWDZwN0"	kaikki_enwiktionary
-	glotto-	afiks		<-- NORMALIZED | RAW -->	1	"5N614SNj"	kaikki_enwiktionary
-	na pewno	partykuła		<-- NORMALIZED | RAW -->	5	"hpitjQfu"	kaikki_enwiktionary
-	moto-	afiks		<-- NORMALIZED | RAW -->	1	"Fvwylu73"	kaikki_enwiktionary
-	ornito-	afiks		<-- NORMALIZED | RAW -->	1	"ssMZbkJg"	kaikki_enwiktionary
-	oro-	afiks		<-- NORMALIZED | RAW -->	1	"rC-2KG3l"	kaikki_enwiktionary
-	miłego dnia	fraza		<-- NORMALIZED | RAW -->	5	"oiCrA4E8"	kaikki_enwiktionary
-	steno-	afiks		<-- NORMALIZED | RAW -->	1	"j2twQN8s"	kaikki_enwiktionary
-	jelonek rogacz	rzeczownik	subst:m2	<-- NORMALIZED | RAW -->	2	"FLyxl5iO"	kaikki_enwiktionary
-	kardio-	afiks		<-- NORMALIZED | RAW -->	1	"wb2GGpbb"	kaikki_enwiktionary
-	homeo-	afiks		<-- NORMALIZED | RAW -->	1	"E-KMv6uP"	kaikki_enwiktionary
-	gdzie indziej	przysłówek		<-- NORMALIZED | RAW -->	5	"ext2Puj2"	kaikki_enwiktionary
-	na pamięć	przysłówek		<-- NORMALIZED | RAW -->	5	"cfE3NrX3"	kaikki_enwiktionary
-	wzdłuż	przysłówek		<-- NORMALIZED | RAW -->	2	"SU-lqNJk"	kaikki_enwiktionary
-	preces	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	9	"0GL4FKig"	kaikki_enwiktionary
-	na zewnątrz	przysłówek		<-- NORMALIZED | RAW -->	2	"m~xjvaOf"	kaikki_enwiktionary
-	fuk	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"z89yG6Zh"	kaikki_enwiktionary
-	po prostu	partykuła		<-- NORMALIZED | RAW -->	16	"m5UiZ731"	kaikki_enwiktionary
-	drugie	przysłówek		<-- NORMALIZED | RAW -->	2	"HZeDejWH"	kaikki_enwiktionary
-	fejs	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	4	"1B9bSXfu"	kaikki_enwiktionary
-	od czasu kiedy	spójnik współrzędny		<-- NORMALIZED | RAW -->	5	"a1o97QFq"	kaikki_enwiktionary
-	kamfora	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"0Xksq2Pb"	kaikki_enwiktionary
-	stegno	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	2	"WId0sjvv"	kaikki_enwiktionary
-	duń.	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"1xXBOajT"	kaikki_enwiktionary
-	staro-	afiks		<-- NORMALIZED | RAW -->	1	"nNaO26dU"	kaikki_enwiktionary
-	dystans do siebie	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"0JVLhmb0"	kaikki_enwiktionary
-	fakt dokonany	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"TMIZweDL"	kaikki_enwiktionary
-	japa	wykrzyknik		<-- NORMALIZED | RAW -->	17	"qA68S0V3"	kaikki_enwiktionary
-	tokoferol	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"qgVmQemG"	kaikki_enwiktionary
-	mimeograf	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	18	"OqewdCe4"	kaikki_enwiktionary
-	obóz koncentracyjny	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	5	"LGuSs81K"	kaikki_enwiktionary
-	rypa	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"jghc5DrH"	kaikki_enwiktionary
-	spiseg	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	19	"QhCarr3l"	kaikki_enwiktionary
-	sobota pracująca	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	20	"oCzTK7mE"	kaikki_enwiktionary
-	tu jest pies pogrzebany	fraza		<-- NORMALIZED | RAW -->	5	"kY265LgB"	kaikki_enwiktionary
-	pod rząd	przysłówek		<-- NORMALIZED | RAW -->	21	"JlUExqPK"	kaikki_enwiktionary
-	most wiszący	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"I1wyDXPN"	kaikki_enwiktionary
-	dołu	przysłówek		<-- NORMALIZED | RAW -->	2	"f~ednDTZ"	kaikki_enwiktionary
-	ko-	afiks		<-- NORMALIZED | RAW -->	1	"oviqcDbl"	kaikki_enwiktionary
-	po grób	przysłówek		<-- NORMALIZED | RAW -->	5	"7l9j~xZU"	kaikki_enwiktionary
-	raz na ruski rok	przysłówek		<-- NORMALIZED | RAW -->	22	"hA8CY0hs"	kaikki_enwiktionary
-	dzięks	wykrzyknik		<-- NORMALIZED | RAW -->	8	"pqJynL9r"	kaikki_enwiktionary
-	baś	wykrzyknik		<-- NORMALIZED | RAW -->	23	"uoCqKc2S"	kaikki_enwiktionary
-	-c	afiks		<-- NORMALIZED | RAW -->	24	"Hc6GZUnE"	kaikki_enwiktionary
-	melo-	afiks		<-- NORMALIZED | RAW -->	1	"V8YK7hMK"	kaikki_enwiktionary
-	mikrofilm	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"4E9vhZf8"	kaikki_enwiktionary
-	chcieć to móc	fraza		<-- NORMALIZED | RAW -->	5	"wBJzbQuJ"	kaikki_enwiktionary
-	Eurodeterrent	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"fRCz6m2S"	kaikki_enwiktionary
-	w zamian	przysłówek		<-- NORMALIZED | RAW -->	5	"XiVcFNwv"	kaikki_enwiktionary
-	Anglja	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"mkHcm3Uq"	kaikki_enwiktionary
-	oko za oko, ząb za ząb	fraza		<-- NORMALIZED | RAW -->	5	"9Go7teg-"	kaikki_enwiktionary
-	Pietrucha	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"MvIuPk7H"	kaikki_enwiktionary
-	pyk	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"q7Xm0nHA"	kaikki_enwiktionary
-	jaki ojciec, taki syn	fraza		<-- NORMALIZED | RAW -->	5	"AvFarLmP"	kaikki_enwiktionary
-	na dół	przysłówek		<-- NORMALIZED | RAW -->	2	"aVdXoybZ"	kaikki_enwiktionary
-	odrobinę	przysłówek		<-- NORMALIZED | RAW -->	2	"ADspKzuw"	kaikki_enwiktionary
-	kupę	zaimek		<-- NORMALIZED | RAW -->	3	"nkyYvSfc"	kaikki_enwiktionary
-	biegiem	przysłówek		<-- NORMALIZED | RAW -->	2	"wHsvzvBH"	kaikki_enwiktionary
-	Polak nie wielbłąd, pić musi	fraza		<-- NORMALIZED | RAW -->	5	"euCk-e2A"	kaikki_enwiktionary
-	jasne, jasne	wykrzyknik		<-- NORMALIZED | RAW -->	25	"4OG8baoi"	kaikki_enwiktionary
-	jada	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"bEPRBlxr"	kaikki_enwiktionary
-	gdzie dwóch Polaków, tam trzy opinie	fraza		<-- NORMALIZED | RAW -->	5	"M6qmtOIa"	kaikki_enwiktionary
-	gdzie dwóch Polaków, tam trzy partie	fraza		<-- NORMALIZED | RAW -->	5	"Vd3SyrPJ"	kaikki_enwiktionary
-	gdzie dwóch Polaków, tam trzy poglądy	fraza		<-- NORMALIZED | RAW -->	5	"dElhYR9o"	kaikki_enwiktionary
-	gdzie dwóch Polaków, tam trzy punkty widzenia	fraza		<-- NORMALIZED | RAW -->	5	"Q3vIzk--"	kaikki_enwiktionary
-	silnik turbośmigłowy	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"mn0AmbgY"	kaikki_enwiktionary
-	kąt natarcia	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"qkfPvoyR"	kaikki_enwiktionary
-	nieznane	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	2	"1KgR7pnm"	kaikki_enwiktionary
-	skosem	przysłówek		<-- NORMALIZED | RAW -->	2	"sVOfR4Qt"	kaikki_enwiktionary
-	Ihnatowicz	rzeczownik	subst:m1	<-- NORMALIZED | RAW -->	2	"JBWN6yHe"	kaikki_enwiktionary
-	jebudu	wykrzyknik		<-- NORMALIZED | RAW -->	26	"g68SC2DT"	kaikki_enwiktionary
-	uzal	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"AsMmfJC4"	kaikki_enwiktionary
-	giganto-	afiks		<-- NORMALIZED | RAW -->	1	"KIOmB7Bk"	kaikki_enwiktionary
-	ziarnojady	rzeczownik	subst:pl:m2	<-- NORMALIZED | RAW -->	27	"m4tkrxVx"	kaikki_enwiktionary
-	serwus	wykrzyknik		<-- NORMALIZED | RAW -->	28	"zgYJL7lI"	kaikki_enwiktionary
-	zbij	rzeczownik	subst:m2	<-- NORMALIZED | RAW -->	2	"R314NPFU"	kaikki_enwiktionary
-	pędem	przysłówek		<-- NORMALIZED | RAW -->	2	"dV4q~zq9"	kaikki_enwiktionary
-	krio-	afiks		<-- NORMALIZED | RAW -->	1	"4zJDMaGo"	kaikki_enwiktionary
-	czas to pieniądz	fraza		<-- NORMALIZED | RAW -->	5	"GL01A0MG"	kaikki_enwiktionary
-	górką	przysłówek		<-- NORMALIZED | RAW -->	2	"FMjWxZku"	kaikki_enwiktionary
-	ujdzie	wykrzyknik		<-- NORMALIZED | RAW -->	3	"dbNtRsO4"	kaikki_enwiktionary
-	kez	przysłówek		<-- NORMALIZED | RAW -->	2	"bOU8lBap"	kaikki_enwiktionary
-	na chuj	zaimek		<-- NORMALIZED | RAW -->	14	"2HkcVGzC"	kaikki_enwiktionary
-	mano-	afiks		<-- NORMALIZED | RAW -->	1	"b5Htxfvz"	kaikki_enwiktionary
-	sfigmo-	afiks		<-- NORMALIZED | RAW -->	1	"g2ZhjCD4"	kaikki_enwiktionary
-	głosem	przysłówek		<-- NORMALIZED | RAW -->	2	"0BXfG9N7"	kaikki_enwiktionary
-	orwellizm	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"bdh3HYpE"	kaikki_enwiktionary
-	krypto-	afiks		<-- NORMALIZED | RAW -->	1	"PZINL7Jd"	kaikki_enwiktionary
-	amfi-	afiks		<-- NORMALIZED | RAW -->	1	"q~-FT3Sa"	kaikki_enwiktionary
-	mielo-	afiks		<-- NORMALIZED | RAW -->	1	"cLi2chRq"	kaikki_enwiktionary
-	klipa	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"KHMLTBJN"	kaikki_enwiktionary
-	pokrótce	przysłówek		<-- NORMALIZED | RAW -->	2	"hQNISlrl"	kaikki_enwiktionary
-	wice-	afiks		<-- NORMALIZED | RAW -->	1	"uamS3cSH"	kaikki_enwiktionary
-	kurwa mać	wykrzyknik		<-- NORMALIZED | RAW -->	14	"HCGqm8vR"	kaikki_enwiktionary
-	ukradkiem	przysłówek		<-- NORMALIZED | RAW -->	3	"gD-H0xiN"	kaikki_enwiktionary
-	chyłkiem	przysłówek		<-- NORMALIZED | RAW -->	2	"5jxEX1BM"	kaikki_enwiktionary
-	dopiero co	przysłówek		<-- NORMALIZED | RAW -->	5	"SKZfm9pl"	kaikki_enwiktionary
-	na bank	partykuła		<-- NORMALIZED | RAW -->	16	"5hRjoFdN"	kaikki_enwiktionary
-	na ogół	partykuła		<-- NORMALIZED | RAW -->	5	"8sSWJkKN"	kaikki_enwiktionary
-	nie tak	przysłówek		<-- NORMALIZED | RAW -->	16	"PgrFupNV"	kaikki_enwiktionary
-	wzdłuż i wszerz	przysłówek		<-- NORMALIZED | RAW -->	5	"xqgbqPKR"	kaikki_enwiktionary
-	ęsi	wykrzyknik		<-- NORMALIZED | RAW -->	29	"5LV~Wdto"	kaikki_enwiktionary
-	za darmo	przysłówek		<-- NORMALIZED | RAW -->	5	"i-wfpBXp"	kaikki_enwiktionary
-	na dodatek	partykuła		<-- NORMALIZED | RAW -->	5	"0NesWDUo"	kaikki_enwiktionary
-	w sprawie	przyimek		<-- NORMALIZED | RAW -->	5	"6xvD0iN-"	kaikki_enwiktionary
-	z powodu	przyimek		<-- NORMALIZED | RAW -->	5	"2rSiW9A3"	kaikki_enwiktionary
-	odnośnie do	przyimek		<-- NORMALIZED | RAW -->	30	"zqp1IJJa"	kaikki_enwiktionary
-	na podobieństwo	przyimek		<-- NORMALIZED | RAW -->	5	"ATIknYTb"	kaikki_enwiktionary
-	mimo to	spójnik współrzędny		<-- NORMALIZED | RAW -->	5	"CtQv5CyF"	kaikki_enwiktionary
-	o włos	przysłówek		<-- NORMALIZED | RAW -->	5	"r1vO3Z5O"	kaikki_enwiktionary
-	o mały włos	przysłówek		<-- NORMALIZED | RAW -->	5	"bIyQnf-g"	kaikki_enwiktionary
-	tył na przód	przysłówek		<-- NORMALIZED | RAW -->	5	"6QBn9aIl"	kaikki_enwiktionary
-	na mocy	przyimek		<-- NORMALIZED | RAW -->	5	"-l5wHoga"	kaikki_enwiktionary
-	na wszelki wypadek	przysłówek		<-- NORMALIZED | RAW -->	5	"1gZ0KOfI"	kaikki_enwiktionary
-	słowo w słowo	przysłówek		<-- NORMALIZED | RAW -->	5	"fvuDqbOz"	kaikki_enwiktionary
-	na ukos	przysłówek		<-- NORMALIZED | RAW -->	5	"XERel1uo"	kaikki_enwiktionary
-	na skos	przysłówek		<-- NORMALIZED | RAW -->	5	"nKRtaBmU"	kaikki_enwiktionary
-	na bok	przysłówek		<-- NORMALIZED | RAW -->	5	"td2~SrKE"	kaikki_enwiktionary
-	o włos od	przyimek		<-- NORMALIZED | RAW -->	16	"auqG4rPZ"	kaikki_enwiktionary
-	ze strony	przyimek		<-- NORMALIZED | RAW -->	5	"-Jb~pHvg"	kaikki_enwiktionary
-	za sprawą	przyimek		<-- NORMALIZED | RAW -->	5	"CULLYIj7"	kaikki_enwiktionary
-	na niby	przysłówek		<-- NORMALIZED | RAW -->	5	"UL~Hn2b9"	kaikki_enwiktionary
-	chytać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"7ld7eSFK"	kaikki_enwiktionary
-	na szczęście	przysłówek		<-- NORMALIZED | RAW -->	5	"tgUE2~W4"	kaikki_enwiktionary
-	półgębkiem	przysłówek		<-- NORMALIZED | RAW -->	2	"FKcPT9Rv"	kaikki_enwiktionary
-	na fest	przysłówek		<-- NORMALIZED | RAW -->	16	"EVY2sN0A"	kaikki_enwiktionary
-	co prawda	partykuła		<-- NORMALIZED | RAW -->	5	"hOs2qG1X"	kaikki_enwiktionary
-	mieć na myśli	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"ulBZesfW"	kaikki_enwiktionary
-	póki co	przysłówek		<-- NORMALIZED | RAW -->	32	"sYc9f1NS"	kaikki_enwiktionary
-	naprędce	przysłówek		<-- NORMALIZED | RAW -->	2	"eh50LtzS"	kaikki_enwiktionary
-	cacy	przysłówek		<-- NORMALIZED | RAW -->	2	"MDMwy8pP"	kaikki_enwiktionary
-	tak naprawdę	partykuła		<-- NORMALIZED | RAW -->	5	"UNwsNjLX"	kaikki_enwiktionary
-	równie dobrze	partykuła		<-- NORMALIZED | RAW -->	5	"lp58IAE8"	kaikki_enwiktionary
-	i tak	partykuła		<-- NORMALIZED | RAW -->	5	"ZiUmxRfc"	kaikki_enwiktionary
-	mimo wszystko	partykuła		<-- NORMALIZED | RAW -->	5	"GvT-STfC"	kaikki_enwiktionary
-	co więcej	partykuła		<-- NORMALIZED | RAW -->	5	"VP4ijZVW"	kaikki_enwiktionary
-	jakim cudem	fraza		<-- NORMALIZED | RAW -->	5	"a4FVjjp9"	kaikki_enwiktionary
-	kiedy indziej	przysłówek		<-- NORMALIZED | RAW -->	5	"AjzUED6b"	kaikki_enwiktionary
-	do woli	przysłówek		<-- NORMALIZED | RAW -->	5	"6bcMMMDR"	kaikki_enwiktionary
-	w lot	przysłówek		<-- NORMALIZED | RAW -->	5	"5SqttgG3"	kaikki_enwiktionary
-	na opak	przysłówek		<-- NORMALIZED | RAW -->	5	"S8xONqe2"	kaikki_enwiktionary
-	nie żeby	partykuła		<-- NORMALIZED | RAW -->	5	"0tQr2pJ9"	kaikki_enwiktionary
-	z całym szacunkiem	partykuła		<-- NORMALIZED | RAW -->	5	"SMTZ-5K7"	kaikki_enwiktionary
-	wręcz przeciwnie	przysłówek		<-- NORMALIZED | RAW -->	5	"I~64~y43"	kaikki_enwiktionary
-	po dziś dzień	przysłówek		<-- NORMALIZED | RAW -->	5	"1DR8Ur2m"	kaikki_enwiktionary
-	w sobie	przysłówek		<-- NORMALIZED | RAW -->	33	"nkIyLjT5"	kaikki_enwiktionary
-	od teraz	przysłówek		<-- NORMALIZED | RAW -->	5	"3a6J-aZ0"	kaikki_enwiktionary
-	na odwrót	przysłówek		<-- NORMALIZED | RAW -->	5	"MrC2rSxH"	kaikki_enwiktionary
-	na pusty żołądek	przysłówek		<-- NORMALIZED | RAW -->	5	"tCGqTngV"	kaikki_enwiktionary
-	tu i tam	przysłówek		<-- NORMALIZED | RAW -->	5	"ssxATHBd"	kaikki_enwiktionary
-	na golasa	przysłówek		<-- NORMALIZED | RAW -->	16	"cpWUTIN2"	kaikki_enwiktionary
-	mieć znaczenie	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"F40jgEnq"	kaikki_enwiktionary
-	o wiele	przysłówek		<-- NORMALIZED | RAW -->	5	"C9~yRDGd"	kaikki_enwiktionary
-	poniekąd	partykuła		<-- NORMALIZED | RAW -->	34	"DU~JtzHE"	kaikki_enwiktionary
-	na widok	przyimek		<-- NORMALIZED | RAW -->	5	"Liejr6J6"	kaikki_enwiktionary
-	mieć w plecy	przysłówek		<-- NORMALIZED | RAW -->	16	"75lbFUp0"	kaikki_enwiktionary
-	mieć miejsce	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"VM8wzT8m"	kaikki_enwiktionary
-	jako że	spójnik współrzędny		<-- NORMALIZED | RAW -->	33	"EazoSTFi"	kaikki_enwiktionary
-	od zawsze	przysłówek		<-- NORMALIZED | RAW -->	5	"Y-aTwBXN"	kaikki_enwiktionary
-	w żaden sposób	przysłówek		<-- NORMALIZED | RAW -->	5	"pAMywKSu"	kaikki_enwiktionary
-	na raz	przysłówek		<-- NORMALIZED | RAW -->	5	"7LsNL-NI"	kaikki_enwiktionary
-	łeb w łeb	przysłówek		<-- NORMALIZED | RAW -->	5	"ZtKx0tXX"	kaikki_enwiktionary
-	w przeddzień	przysłówek		<-- NORMALIZED | RAW -->	5	"f7cxiseu"	kaikki_enwiktionary
-	wś-	afiks		<-- NORMALIZED | RAW -->	1	"DN4uwot5"	kaikki_enwiktionary
-	na cacy	przysłówek		<-- NORMALIZED | RAW -->	16	"GJu-Ngoy"	kaikki_enwiktionary
-	dlatego że	spójnik współrzędny		<-- NORMALIZED | RAW -->	5	"pRGu7rih"	kaikki_enwiktionary
-	w głąb	przyimek		<-- NORMALIZED | RAW -->	5	"Gxk84FbS"	kaikki_enwiktionary
-	ówdzie	przysłówek		<-- NORMALIZED | RAW -->	7	"PtJgk6DP"	kaikki_enwiktionary
-	dzielić włos na czworo	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"AVdU5Ftd"	kaikki_enwiktionary
-	nad wyraz	przysłówek		<-- NORMALIZED | RAW -->	5	"RVFGS6qH"	kaikki_enwiktionary
-	dzień w dzień	przysłówek		<-- NORMALIZED | RAW -->	5	"0g9YdRdB"	kaikki_enwiktionary
-	w biały dzień	przysłówek		<-- NORMALIZED | RAW -->	5	"xnZqfQiL"	kaikki_enwiktionary
-	na pohybel	wykrzyknik		<-- NORMALIZED | RAW -->	35	"szeUiZeO"	kaikki_enwiktionary
-	chcąc nie chcąc	partykuła		<-- NORMALIZED | RAW -->	16	"hoMkXBIw"	kaikki_enwiktionary
-	morda w kubeł	wykrzyknik		<-- NORMALIZED | RAW -->	36	"bKtKsxHN"	kaikki_enwiktionary
-	a nuż	wykrzyknik		<-- NORMALIZED | RAW -->	5	"8kVqJZYQ"	kaikki_enwiktionary
-	co prędzej	przysłówek		<-- NORMALIZED | RAW -->	5	"m9VPrjBd"	kaikki_enwiktionary
-	mudzić	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	37	"NHwykpYC"	kaikki_enwiktionary
-	mieć potąd	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	38	"yGMllMiS"	kaikki_enwiktionary
-	dość powiedzieć	partykuła		<-- NORMALIZED | RAW -->	5	"m50D8h27"	kaikki_enwiktionary
-	ziem	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"F7TSnMXC"	kaikki_enwiktionary
-	bić na alarm	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"xeXk9h4g"	kaikki_enwiktionary
-	mniam	wykrzyknik		<-- NORMALIZED | RAW -->	3	"00b0xCox"	kaikki_enwiktionary
-	kseno-	afiks		<-- NORMALIZED | RAW -->	1	"7Wdhz9h9"	kaikki_enwiktionary
-	oksy-	afiks		<-- NORMALIZED | RAW -->	1	"nvPvC82K"	kaikki_enwiktionary
-	kortyko-	afiks		<-- NORMALIZED | RAW -->	1	"lpMc~rBU"	kaikki_enwiktionary
-	legitymować	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"6kfL66Wg"	kaikki_enwiktionary
-	izo-	afiks		<-- NORMALIZED | RAW -->	1	"HBwU2ESf"	kaikki_enwiktionary
-	na wspak	przysłówek		<-- NORMALIZED | RAW -->	5	"IBiiAULo"	kaikki_enwiktionary
-	galakto-	afiks		<-- NORMALIZED | RAW -->	1	"pbcn6r2g"	kaikki_enwiktionary
-	gineko-	afiks		<-- NORMALIZED | RAW -->	1	"SE8Q6m0n"	kaikki_enwiktionary
-	gliko-	afiks		<-- NORMALIZED | RAW -->	1	"domv-Afl"	kaikki_enwiktionary
-	gloso-	afiks		<-- NORMALIZED | RAW -->	1	"rQKa-GLL"	kaikki_enwiktionary
-	granulo-	afiks		<-- NORMALIZED | RAW -->	1	"BwLIPz3x"	kaikki_enwiktionary
-	higro-	afiks		<-- NORMALIZED | RAW -->	1	"nrDOmk-f"	kaikki_enwiktionary
-	hipso-	afiks		<-- NORMALIZED | RAW -->	1	"wg-BkhnE"	kaikki_enwiktionary
-	ostrzyć sobie apetyt	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"H9L95yxt"	kaikki_enwiktionary
-	apiać	przysłówek		<-- NORMALIZED | RAW -->	39	"BOPVpGxW"	kaikki_enwiktionary
-	o mało	przysłówek		<-- NORMALIZED | RAW -->	5	"5xSg1DOT"	kaikki_enwiktionary
-	sklero-	afiks		<-- NORMALIZED | RAW -->	1	"3J8wdeWA"	kaikki_enwiktionary
-	lada dzień	przysłówek		<-- NORMALIZED | RAW -->	16	"z2h7d5rP"	kaikki_enwiktionary
-	iksde	wykrzyknik		<-- NORMALIZED | RAW -->	40	"enfexszq"	kaikki_enwiktionary
-	na abarot	przysłówek		<-- NORMALIZED | RAW -->	16	"kMMy9N8c"	kaikki_enwiktionary
-	dzień i noc	przysłówek		<-- NORMALIZED | RAW -->	5	"nZjC28on"	kaikki_enwiktionary
-	na baczność	przysłówek		<-- NORMALIZED | RAW -->	5	"KzGLhRkU"	kaikki_enwiktionary
-	trzymać straż	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"n6a-kUtr"	kaikki_enwiktionary
-	strach się bać	wykrzyknik		<-- NORMALIZED | RAW -->	5	"KWnuU6Ix"	kaikki_enwiktionary
-	ubogi krewny	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	5	"-aJzZmNy"	kaikki_enwiktionary
-	nie czyjś interes	wykrzyknik		<-- NORMALIZED | RAW -->	16	"bZdmHn-7"	kaikki_enwiktionary
-	szukać igły w stogu siana	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"hvjEM8Pl"	kaikki_enwiktionary
-	na zeszyt	przysłówek		<-- NORMALIZED | RAW -->	16	"0w16lMlC"	kaikki_enwiktionary
-	na kredyt	przysłówek		<-- NORMALIZED | RAW -->	5	"1CqR5cyq"	kaikki_enwiktionary
-	nawet, nawet	przysłówek		<-- NORMALIZED | RAW -->	41	"BYUiq7x0"	kaikki_enwiktionary
-	mieć zryty beret	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	42	"CIps8ReK"	kaikki_enwiktionary
-	niezależnie od	przyimek		<-- NORMALIZED | RAW -->	5	"2WolpXY-"	kaikki_enwiktionary
-	zależnie od	przyimek		<-- NORMALIZED | RAW -->	5	"IL8YfpQ7"	kaikki_enwiktionary
-	póty	spójnik współrzędny		<-- NORMALIZED | RAW -->	43	"LMPiikls"	kaikki_enwiktionary
-	bić brawo	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"8CQwDtXo"	kaikki_enwiktionary
-	oścież	przysłówek		<-- NORMALIZED | RAW -->	44	"6d~krarA"	kaikki_enwiktionary
-	samolot turbośmigłowy	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"T4eWvvTe"	kaikki_enwiktionary
-	Pan Bóg nierychliwy, ale sprawiedliwy	fraza		<-- NORMALIZED | RAW -->	5	"81ZxQdgV"	kaikki_enwiktionary
-	gość w dom, Bóg w dom	fraza		<-- NORMALIZED | RAW -->	5	"HkHMYENu"	kaikki_enwiktionary
-	raz na jakiś czas	przysłówek		<-- NORMALIZED | RAW -->	5	"d5DNVnBf"	kaikki_enwiktionary
-	na całość	przysłówek		<-- NORMALIZED | RAW -->	5	"7kk~oQ55"	kaikki_enwiktionary
-	Genia	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"-xXq7ngY"	kaikki_enwiktionary
-	jak nie urok, to sraczka	fraza		<-- NORMALIZED | RAW -->	26	"3uHyYEVP"	kaikki_enwiktionary
-	w przód	przysłówek		<-- NORMALIZED | RAW -->	5	"0nElmWy6"	kaikki_enwiktionary
-	na tyle	spójnik współrzędny		<-- NORMALIZED | RAW -->	5	"Y5nmjQzw"	kaikki_enwiktionary
-	a sio	wykrzyknik		<-- NORMALIZED | RAW -->	5	"GnGJWzJ1"	kaikki_enwiktionary
-	aboć	spójnik współrzędny		<-- NORMALIZED | RAW -->	45	"APJ6Akkf"	kaikki_enwiktionary
-	aliż	partykuła		<-- NORMALIZED | RAW -->	15	"m0bPx4-j"	kaikki_enwiktionary
-	alternatą	przysłówek		<-- NORMALIZED | RAW -->	46	"NEfORNsK"	kaikki_enwiktionary
-	na poczet	przyimek		<-- NORMALIZED | RAW -->	33	"o8fBoyFF"	kaikki_enwiktionary
-	szast-prast	przysłówek		<-- NORMALIZED | RAW -->	3	"tRLqacoB"	kaikki_enwiktionary
-	byle zbyć	przysłówek		<-- NORMALIZED | RAW -->	47	"C85dTPKe"	kaikki_enwiktionary
-	drzeć koty	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	42	"o-iy5n~5"	kaikki_enwiktionary
-	trzymać za słowo	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	38	"wrqAV6rh"	kaikki_enwiktionary
-	adjabatycznie	przysłówek		<-- NORMALIZED | RAW -->	2	"svSsV8pc"	kaikki_enwiktionary
-	lać miód na serce	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"AsoM4P6M"	kaikki_enwiktionary
-	a więc	partykuła		<-- NORMALIZED | RAW -->	5	"sKrbWD9W"	kaikki_enwiktionary
-	jeny	wykrzyknik		<-- NORMALIZED | RAW -->	3	"w9Y2Bcwj"	kaikki_enwiktionary
-	pod koniec	przysłówek		<-- NORMALIZED | RAW -->	2	"niiA3-lR"	kaikki_enwiktionary
-	nad życie	przysłówek		<-- NORMALIZED | RAW -->	5	"P3B9pYxA"	kaikki_enwiktionary
-	lepiej nie mówić	fraza		<-- NORMALIZED | RAW -->	5	"D77qnYC-"	kaikki_enwiktionary
-	mówić sam za siebie	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"G9spXPDz"	kaikki_enwiktionary
-	chcieć przez to powiedzieć	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	38	"ClNaSawy"	kaikki_enwiktionary
-	nie chcieć znać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	38	"mOm8sSgX"	kaikki_enwiktionary
-	cześć pracy	wykrzyknik		<-- NORMALIZED | RAW -->	48	"3uz-ydHM"	kaikki_enwiktionary
-	co jakiś czas	przysłówek		<-- NORMALIZED | RAW -->	5	"fl-sxWBY"	kaikki_enwiktionary
-	jak na zamówienie	przysłówek		<-- NORMALIZED | RAW -->	5	"kfBKatdn"	kaikki_enwiktionary
-	na pół	przysłówek		<-- NORMALIZED | RAW -->	2	"evj9koN6"	kaikki_enwiktionary
-	na cały regulator	przysłówek		<-- NORMALIZED | RAW -->	5	"uZ2FREJE"	kaikki_enwiktionary
-	wynos	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"Vna6wSMf"	kaikki_enwiktionary
-	na ful	przysłówek		<-- NORMALIZED | RAW -->	16	"dYbvysun"	kaikki_enwiktionary
-	na całej linii	przysłówek		<-- NORMALIZED | RAW -->	5	"W-uoQgPk"	kaikki_enwiktionary
-	nie można powiedzieć	wykrzyknik		<-- NORMALIZED | RAW -->	5	"8carM7GF"	kaikki_enwiktionary
-	mało powiedzieć	partykuła		<-- NORMALIZED | RAW -->	5	"d7goAKWe"	kaikki_enwiktionary
-	tuż, tuż	przysłówek		<-- NORMALIZED | RAW -->	5	"Kx0XAVop"	kaikki_enwiktionary
-	śmiać się w kułak	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"IFTBJaeo"	kaikki_enwiktionary
-	policzyć na palcach jednej ręki	czasownik	verb:perf	<-- NORMALIZED | RAW -->	38	"eRSjBagH"	kaikki_enwiktionary
-	prowadzić życie	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"hlPSKpRu"	kaikki_enwiktionary
-	co chwila	przysłówek		<-- NORMALIZED | RAW -->	5	"wgwiBVqw"	kaikki_enwiktionary
-	bo nie	partykuła		<-- NORMALIZED | RAW -->	16	"-RLLPXUG"	kaikki_enwiktionary
-	brać na dywanik	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	38	"OxS4R1rF"	kaikki_enwiktionary
-	po raz wtóry	przysłówek		<-- NORMALIZED | RAW -->	33	"yqTUkjdR"	kaikki_enwiktionary
-	raz i drugi	przysłówek		<-- NORMALIZED | RAW -->	5	"TDsLkVqM"	kaikki_enwiktionary
-	mierzyć wysoko	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"FVAYymaY"	kaikki_enwiktionary
-	chodzić od drzwi do drzwi	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"UBe~jwLy"	kaikki_enwiktionary
-	wżdy	partykuła		<-- NORMALIZED | RAW -->	49	"qCQL4ENP"	kaikki_enwiktionary
-	okrągły stół	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	5	"E7yo3uvt"	kaikki_enwiktionary
-	no chyba	partykuła		<-- NORMALIZED | RAW -->	3	"Ud9xWb31"	kaikki_enwiktionary
-	toćka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"IciPYfiP"	kaikki_enwiktionary
-	żyć nie umierać	wykrzyknik		<-- NORMALIZED | RAW -->	5	"poX~Lfg5"	kaikki_enwiktionary
-	pod dyktando	przyimek		<-- NORMALIZED | RAW -->	5	"FRILsbEM"	kaikki_enwiktionary
-	kapiszi	partykuła		<-- NORMALIZED | RAW -->	8	"2MMjaEL7"	kaikki_enwiktionary
-	jak na lekarstwo	przysłówek		<-- NORMALIZED | RAW -->	5	"z1fwla8r"	kaikki_enwiktionary
-	na zdrowy rozum	przysłówek		<-- NORMALIZED | RAW -->	5	"jMthHfnt"	kaikki_enwiktionary
-	na korzyść	przyimek		<-- NORMALIZED | RAW -->	5	"JrOjNWJ2"	kaikki_enwiktionary
-	wet za wet	przysłówek		<-- NORMALIZED | RAW -->	33	"Ei7RQm0J"	kaikki_enwiktionary
-	ot co	partykuła		<-- NORMALIZED | RAW -->	16	"H-95Sncm"	kaikki_enwiktionary
-	pod słońce	przysłówek		<-- NORMALIZED | RAW -->	2	"fWfNIjcW"	kaikki_enwiktionary
-	ale ale	partykuła		<-- NORMALIZED | RAW -->	16	"Rm3dd4ky"	kaikki_enwiktionary
-	nie i nie	partykuła		<-- NORMALIZED | RAW -->	5	"E6uY8rcb"	kaikki_enwiktionary
-	nie to nie	partykuła		<-- NORMALIZED | RAW -->	5	"4gnFXltW"	kaikki_enwiktionary
-	może by	partykuła		<-- NORMALIZED | RAW -->	5	"waBr3ZnM"	kaikki_enwiktionary
-	nie wiedzieć czemu	partykuła		<-- NORMALIZED | RAW -->	5	"ylnZavZ0"	kaikki_enwiktionary
-	prać brudy	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	42	"mXlHYa20"	kaikki_enwiktionary
-	brud, smród i ubóstwo	rzeczownik	subst:m3.n	<-- NORMALIZED | RAW -->	50	"5F-LHByV"	kaikki_enwiktionary
-	na własność	przysłówek		<-- NORMALIZED | RAW -->	5	"vtUUc8QF"	kaikki_enwiktionary
-	pierdzieć w stołek	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	51	"lm1lSZxN"	kaikki_enwiktionary
-	tylko i wyłącznie	partykuła		<-- NORMALIZED | RAW -->	52	"u6v9cDiX"	kaikki_enwiktionary
-	na przyboś	przysłówek		<-- NORMALIZED | RAW -->	5	"U2~-tXhl"	kaikki_enwiktionary
-	omackiem	przysłówek		<-- NORMALIZED | RAW -->	16	"-rlRVz8H"	kaikki_enwiktionary
-	nic dodać, nic ująć	wykrzyknik		<-- NORMALIZED | RAW -->	5	"6kNeM8xc"	kaikki_enwiktionary
-	na co	zaimek		<-- NORMALIZED | RAW -->	3	"QZOQYfXS"	kaikki_enwiktionary
-	wisieć i powiewać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	42	"fuPR38Jl"	kaikki_enwiktionary
-	coś tam	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	53	"0ZeU5Bgl"	kaikki_enwiktionary
-	jprdl	wykrzyknik		<-- NORMALIZED | RAW -->	54	"65uS5pky"	kaikki_enwiktionary
-	dęba	przysłówek		<-- NORMALIZED | RAW -->	2	"x9IB9l8T"	kaikki_enwiktionary
-	gloka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"FvAgsOZA"	kaikki_enwiktionary
-	teraz zaraz	przysłówek		<-- NORMALIZED | RAW -->	16	"m2VjAu5b"	kaikki_enwiktionary
-	bezlisz	przysłówek		<-- NORMALIZED | RAW -->	55	"La948Ueu"	kaikki_enwiktionary
-	na pierwszy ogień	przysłówek		<-- NORMALIZED | RAW -->	5	"UVpSRpfn"	kaikki_enwiktionary
-	na hura	przysłówek		<-- NORMALIZED | RAW -->	50	"ny59QhgV"	kaikki_enwiktionary
-	siemasz	wykrzyknik		<-- NORMALIZED | RAW -->	8	"tiGpp~bb"	kaikki_enwiktionary
-	trzymać się za kieszeń	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"OE8OJ2q9"	kaikki_enwiktionary
-	Froncek	rzeczownik	subst:m1	<-- NORMALIZED | RAW -->	2	"FWqDQeKD"	kaikki_enwiktionary
-	Łuka	rzeczownik	subst:m1	<-- NORMALIZED | RAW -->	2	"eZdoVOeG"	kaikki_enwiktionary
-	obrosę	przysłówek		<-- NORMALIZED | RAW -->	2	"PwaiseHy"	kaikki_enwiktionary
-	na ogólak	przysłówek		<-- NORMALIZED | RAW -->	2	"4y8qD1-x"	kaikki_enwiktionary
-	Teocha	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"lPv2sz8e"	kaikki_enwiktionary
-	Uliśka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"pVU1sogl"	kaikki_enwiktionary
-	Wichta	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"JmWMFBsj"	kaikki_enwiktionary
-	bałąk	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"ZGCjEmUU"	kaikki_enwiktionary
-	chylądzią	przysłówek		<-- NORMALIZED | RAW -->	2	"xTjhpd1C"	kaikki_enwiktionary
-	obświarczyć	czasownik	verb:perf	<-- NORMALIZED | RAW -->	31	"ZRJPvuwV"	kaikki_enwiktionary
-	Ruzia	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"emGchXBf"	kaikki_enwiktionary
-	tu nie bądź	przysłówek		<-- NORMALIZED | RAW -->	2	"tgF-TDd~"	kaikki_enwiktionary
-	Wychowa	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"LtoRAoe4"	kaikki_enwiktionary
-	anksel	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"cX1UYAbV"	kaikki_enwiktionary
-	bólca	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"C0qEJHAX"	kaikki_enwiktionary
-	na wypadek	przyimek		<-- NORMALIZED | RAW -->	5	"JEV538Rz"	kaikki_enwiktionary
-	cetno	przysłówek		<-- NORMALIZED | RAW -->	56	"VEejpJrh"	kaikki_enwiktionary
-	durchem	przysłówek		<-- NORMALIZED | RAW -->	2	"-c084mzL"	kaikki_enwiktionary
-	chwiérutać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"sRY7rcbm"	kaikki_enwiktionary
-	omóna	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"XMjyOtKT"	kaikki_enwiktionary
-	przepusta	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"7uYL7fIt"	kaikki_enwiktionary
-	supernacja	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"b546QXCP"	kaikki_enwiktionary
-	sprachać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	57	"E7jYiQHO"	kaikki_enwiktionary
-	kucyć	czasownik	verb:perf	<-- NORMALIZED | RAW -->	57	"TQxA58-F"	kaikki_enwiktionary
-	bultać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"HNCbmyao"	kaikki_enwiktionary
-	chachmęt	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"BpX-BlPS"	kaikki_enwiktionary
-	socjo-	afiks		<-- NORMALIZED | RAW -->	1	"VUy1BCLk"	kaikki_enwiktionary
-	memel	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"MKgaLMQv"	kaikki_enwiktionary
-	mytłać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"UfvufM~j"	kaikki_enwiktionary
-	pokracz	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"Ggt~rNCJ"	kaikki_enwiktionary
-	biec jak rajtar	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"0q9BSHlP"	kaikki_enwiktionary
-	szpel	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"YCm~uNeB"	kaikki_enwiktionary
-	chrochać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	57	"M~~IyxXN"	kaikki_enwiktionary
-	cytak	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"KHmOcH5r"	kaikki_enwiktionary
-	jakkléj	przysłówek		<-- NORMALIZED | RAW -->	2	"MCNPwasL"	kaikki_enwiktionary
-	naprochy	rzeczownik	subst:pl:m2.m3.f.n	<-- NORMALIZED | RAW -->	58	"OjmZIU9n"	kaikki_enwiktionary
-	na za rok	przysłówek		<-- NORMALIZED | RAW -->	2	"mezeWlz-"	kaikki_enwiktionary
-	onoraz	przysłówek		<-- NORMALIZED | RAW -->	2	"cil~UAaQ"	kaikki_enwiktionary
-	sygit	przysłówek		<-- NORMALIZED | RAW -->	2	"WdoeJD0t"	kaikki_enwiktionary
-	zawdy	przysłówek		<-- NORMALIZED | RAW -->	9	"84byHa6X"	kaikki_enwiktionary
-	zwága	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"e-Orly3s"	kaikki_enwiktionary
-	kołowrot	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"YSvFQaYT"	kaikki_enwiktionary
-	jęka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	59	"ooelfgZI"	kaikki_enwiktionary
-	ordnung	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	10	"3Jzt7Oi3"	kaikki_enwiktionary
-	orzołek	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"0pRIvZEn"	kaikki_enwiktionary
-	pośrodek	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	10	"~ayWkX3I"	kaikki_enwiktionary
-	dziaka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"gCt~GGtb"	kaikki_enwiktionary
-	taraszkować	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	57	"FI~tzEVo"	kaikki_enwiktionary
-	dzień dnia	przysłówek		<-- NORMALIZED | RAW -->	2	"caaXK5Fn"	kaikki_enwiktionary
-	kucbaja	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"YDLqpDSm"	kaikki_enwiktionary
-	gách	rzeczownik	subst:m1	<-- NORMALIZED | RAW -->	2	"Uqwkv3cn"	kaikki_enwiktionary
-	przodziéj	przysłówek		<-- NORMALIZED | RAW -->	2	"LMq1a5WX"	kaikki_enwiktionary
-	zgłęba	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"WC4dfmfp"	kaikki_enwiktionary
-	hónem	przysłówek		<-- NORMALIZED | RAW -->	2	"zKMkzPWu"	kaikki_enwiktionary
-	Jędryś	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"6UVrWIhP"	kaikki_enwiktionary
-	pobłoga	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"ztOM7xUI"	kaikki_enwiktionary
-	boszcz	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"J8c0PN~A"	kaikki_enwiktionary
-	przerąb	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"hw118n12"	kaikki_enwiktionary
-	stoják	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"Xop6APhx"	kaikki_enwiktionary
-	dziád	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"6mRO-N~d"	kaikki_enwiktionary
-	gląd	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"vB3~S34p"	kaikki_enwiktionary
-	o male	przysłówek		<-- NORMALIZED | RAW -->	2	"yp~Ik6Ar"	kaikki_enwiktionary
-	nasád	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"iYA3KlMl"	kaikki_enwiktionary
-	w cały świat	przysłówek		<-- NORMALIZED | RAW -->	60	"8rItOi-u"	kaikki_enwiktionary
-	poskuta	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"XF-de7NC"	kaikki_enwiktionary
-	spława	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"SHHuOqFE"	kaikki_enwiktionary
-	pomrzyć	czasownik	verb:perf	<-- NORMALIZED | RAW -->	57	"BvVEK25B"	kaikki_enwiktionary
-	mieć romans	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	61	"ncLHDqqP"	kaikki_enwiktionary
-	czajkiem	przysłówek		<-- NORMALIZED | RAW -->	2	"MePFb3J6"	kaikki_enwiktionary
-	przekomary	rzeczownik	subst:pl:m2.m3.f.n	<-- NORMALIZED | RAW -->	58	"WAMMOid3"	kaikki_enwiktionary
-	wyćwika	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"~yHYsn6l"	kaikki_enwiktionary
-	bułasyć	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	57	"-qUPkvY6"	kaikki_enwiktionary
-	odchrzypnąć	czasownik	verb:perf	<-- NORMALIZED | RAW -->	31	"mVyA-McV"	kaikki_enwiktionary
-	pedać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"1tLxvKS9"	kaikki_enwiktionary
-	w opak	przysłówek		<-- NORMALIZED | RAW -->	2	"EPn~9Tng"	kaikki_enwiktionary
-	námioł	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"J8Iwi21u"	kaikki_enwiktionary
-	na młóto	przysłówek		<-- NORMALIZED | RAW -->	5	"zFlmI7rF"	kaikki_enwiktionary
-	ôdmach	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"CKOMMLhf"	kaikki_enwiktionary
-	prácka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"2StIfcZp"	kaikki_enwiktionary
-	záchciáł	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"7vkpbE1j"	kaikki_enwiktionary
-	bącek	rzeczownik	subst:m2	<-- NORMALIZED | RAW -->	2	"nTZ45qsr"	kaikki_enwiktionary
-	psia bryć	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	62	"TItXOeQl"	kaikki_enwiktionary
-	pál	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"dbXZf-Jn"	kaikki_enwiktionary
-	wszeń	przysłówek		<-- NORMALIZED | RAW -->	2	"-D7Q~0MY"	kaikki_enwiktionary
-	na uwziątek	przysłówek		<-- NORMALIZED | RAW -->	2	"OH8JSEcJ"	kaikki_enwiktionary
-	przełaz	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"TgWj1hwB"	kaikki_enwiktionary
-	upodoba	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"L1bH-CjI"	kaikki_enwiktionary
-	mieć za nic	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"9areLv-A"	kaikki_enwiktionary
-	wsegdy	przysłówek		<-- NORMALIZED | RAW -->	2	"r0WuTkLY"	kaikki_enwiktionary
-	hołowa	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	55	"mJAZiotL"	kaikki_enwiktionary
-	trzymać krótko	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	63	"yYVhHFk3"	kaikki_enwiktionary
-	Aguś	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	64	"pe64auuv"	kaikki_enwiktionary
-	szczupać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"rAN3Kw1j"	kaikki_enwiktionary
-	brzustynki	rzeczownik	subst:pl:m2.m3.f.n	<-- NORMALIZED | RAW -->	58	"VQAELFx7"	kaikki_enwiktionary
-	ćklánka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"n4E992Wx"	kaikki_enwiktionary
-	konnami	przysłówek		<-- NORMALIZED | RAW -->	2	"esUVHHYk"	kaikki_enwiktionary
-	odrzyny	rzeczownik	subst:pl:m2.m3.f.n	<-- NORMALIZED | RAW -->	58	"7Xc9h125"	kaikki_enwiktionary
-	na podób	przyimek		<-- NORMALIZED | RAW -->	9	"4hk4NCVH"	kaikki_enwiktionary
-	precesyjá	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"31VtHLNr"	kaikki_enwiktionary
-	przyznawać się do siebie	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	57	"72oinJHz"	kaikki_enwiktionary
-	nę	wykrzyknik		<-- NORMALIZED | RAW -->	55	"dwt~Jbzr"	kaikki_enwiktionary
-	na sprzedaż	przysłówek		<-- NORMALIZED | RAW -->	5	"gDnjjR9o"	kaikki_enwiktionary
-	wziąć się w półki	czasownik	verb:perf	<-- NORMALIZED | RAW -->	57	"CEi3FPn~"	kaikki_enwiktionary
-	scesnóć	czasownik	verb:perf	<-- NORMALIZED | RAW -->	57	"eMVaMhmS"	kaikki_enwiktionary
-	tak trzymać	wykrzyknik		<-- NORMALIZED | RAW -->	5	"mxVf1-Wi"	kaikki_enwiktionary
-	gawrosz	rzeczownik	subst:m1	<-- NORMALIZED | RAW -->	7	"l33NZsul"	kaikki_enwiktionary
-	ôbstoje	rzeczownik	subst:pl:m2.m3.f.n	<-- NORMALIZED | RAW -->	58	"GCYyRm~m"	kaikki_enwiktionary
-	unistorzyć	czasownik	verb:perf	<-- NORMALIZED | RAW -->	31	"RQ9oqDqF"	kaikki_enwiktionary
-	za kawałek	przysłówek		<-- NORMALIZED | RAW -->	9	"6vI0Pg9W"	kaikki_enwiktionary
-	krosić	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	65	"HJVKiPET"	kaikki_enwiktionary
-	być za pumietło	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	37	"mo6d9UOr"	kaikki_enwiktionary
-	porgać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	37	"X8CZQxTP"	kaikki_enwiktionary
-	prukać kwiaty wodą	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	9	"AvqNmLPu"	kaikki_enwiktionary
-	przyłozóny	czasownik	ppas	<-- NORMALIZED | RAW -->	66	"dB8e3~2R"	kaikki_enwiktionary
-	serzyć	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	9	"H7ipK-8A"	kaikki_enwiktionary
-	swędra	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	9	"r66rlQUB"	kaikki_enwiktionary
-	ûgodać	czasownik	verb:perf	<-- NORMALIZED | RAW -->	9	"cCRswbge"	kaikki_enwiktionary
-	ûpęd	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	9	"VHvvPIUx"	kaikki_enwiktionary
-	zdziery	rzeczownik	subst:pl:m2.m3.f.n	<-- NORMALIZED | RAW -->	67	"xIgBeNi3"	kaikki_enwiktionary
-	znowiać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	65	"KGCVbu1x"	kaikki_enwiktionary
-	koleją	przysłówek		<-- NORMALIZED | RAW -->	2	"L2-sdFO9"	kaikki_enwiktionary
-	Biała Noga	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"Fm3iK~JF"	kaikki_enwiktionary
-	Cárna	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"TCSHS4uK"	kaikki_enwiktionary
-	raz w kilka czas	przysłówek		<-- NORMALIZED | RAW -->	2	"M4InQaRN"	kaikki_enwiktionary
-	dziś na jutro	przysłówek		<-- NORMALIZED | RAW -->	2	"pLCjJTHI"	kaikki_enwiktionary
-	po równo	przysłówek		<-- NORMALIZED | RAW -->	5	"pO1~6Ato"	kaikki_enwiktionary
-	przyjść na koniec	czasownik	verb:perf	<-- NORMALIZED | RAW -->	57	"8rZPR~25"	kaikki_enwiktionary
-	kurła	wykrzyknik		<-- NORMALIZED | RAW -->	68	"UB1XBfij"	kaikki_enwiktionary
-	Młódka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2	"QYvRLY4T"	kaikki_enwiktionary
-	oddany chleb	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"e4bpnQ6X"	kaikki_enwiktionary
-	Bogu oddawać	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	31	"7wy1dfAU"	kaikki_enwiktionary
-	kę	przysłówek		<-- NORMALIZED | RAW -->	9	"tyMduSVC"	kaikki_enwiktionary
-	skręta	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	9	"2IXW2zlE"	kaikki_enwiktionary
-	sporząda	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	9	"C5A6LHAu"	kaikki_enwiktionary
-	wydzierz	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	9	"6OejbImi"	kaikki_enwiktionary
-	ausius	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"LrQPvhy3"	kaikki_enwiktionary
-	copnik	rzeczownik	subst:m1	<-- NORMALIZED | RAW -->	2	"UpepIpkp"	kaikki_enwiktionary
-	mieć na piwo	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	57	"t6ke8liD"	kaikki_enwiktionary
-	dopust boski	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	2	"1ASe1TKt"	kaikki_enwiktionary
-	godać na jedno	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	13	"ySbfQTDg"	kaikki_enwiktionary
-	a tu	przysłówek		<-- NORMALIZED | RAW -->	2	"QazRlUgY"	kaikki_enwiktionary
-	a tymczasem	przysłówek		<-- NORMALIZED | RAW -->	2	"iOF-bcny"	kaikki_enwiktionary
-	tak i owak	przysłówek		<-- NORMALIZED | RAW -->	5	"px9HcnGu"	kaikki_enwiktionary
-	tak jakoś	przysłówek		<-- NORMALIZED | RAW -->	2	"dS5qfyvn"	kaikki_enwiktionary
+form	lemma	pos	podklasa	liczba	przypadek	rodzaj	osoba	stopień	aspekt	zaprzeczenie	inne	DIVIDER	senses.tags	senses.id.hash	sources
+	pseudo-	afiks										<-- NORMALIZED | RAW -->	1	"5y4YF13S"	kaikki_enwiktionary
+	zima	przysłówek										<-- NORMALIZED | RAW -->	2	"arGbfeR4"	kaikki_enwiktionary
+	wow	wykrzyknik										<-- NORMALIZED | RAW -->	3	"ttyTMxG8"	kaikki_enwiktionary
+	sorry	wykrzyknik										<-- NORMALIZED | RAW -->	4	"Gak4djE4"	kaikki_enwiktionary
+	dzień dobry	wykrzyknik										<-- NORMALIZED | RAW -->	5	"itb6ehlk"	kaikki_enwiktionary
+	cop	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"TngFc-0C"	kaikki_enwiktionary
+	psycho-	afiks										<-- NORMALIZED | RAW -->	1	"67no6PxT"	kaikki_enwiktionary
+	minimum	przysłówek										<-- NORMALIZED | RAW -->	2	"6SE3VqLm"	kaikki_enwiktionary
+	nano-	afiks										<-- NORMALIZED | RAW -->	1	"gIaP~GAr"	kaikki_enwiktionary
+	im-	afiks										<-- NORMALIZED | RAW -->	1	"1cHFN6Tn"	kaikki_enwiktionary
+	zoo-	afiks										<-- NORMALIZED | RAW -->	1	"ZknPMYVh"	kaikki_enwiktionary
+	AFC	rzeczownik				nijaki						<-- NORMALIZED | RAW -->	2	"qzSt23~S"	kaikki_enwiktionary
+	kilo-	afiks										<-- NORMALIZED | RAW -->	1	"BKLoIrU9"	kaikki_enwiktionary
+	mega-	afiks										<-- NORMALIZED | RAW -->	1	"WQ~VZXjM"	kaikki_enwiktionary
+	hemi-	afiks										<-- NORMALIZED | RAW -->	1	"g0AwJRDt"	kaikki_enwiktionary
+	tetra-	afiks										<-- NORMALIZED | RAW -->	1	"i3YIyLny"	kaikki_enwiktionary
+	hepta-	afiks										<-- NORMALIZED | RAW -->	1	"iMB3Ivcx"	kaikki_enwiktionary
+	hetero-	afiks										<-- NORMALIZED | RAW -->	1	"~vn6z~FR"	kaikki_enwiktionary
+	geo-	afiks										<-- NORMALIZED | RAW -->	1	"Bd10H5by"	kaikki_enwiktionary
+	ergo	spójnik współrzędny										<-- NORMALIZED | RAW -->	6	"vTwl0~HV"	kaikki_enwiktionary
+	pardon	wykrzyknik										<-- NORMALIZED | RAW -->	3	"t6p4ZHcO"	kaikki_enwiktionary
+	ave	wykrzyknik										<-- NORMALIZED | RAW -->	7	"tooU07Yx"	kaikki_enwiktionary
+	pre-	afiks										<-- NORMALIZED | RAW -->	1	"-vPJRdyO"	kaikki_enwiktionary
+	inter-	afiks										<-- NORMALIZED | RAW -->	1	"P2ZGFNOp"	kaikki_enwiktionary
+	mini-	afiks										<-- NORMALIZED | RAW -->	1	"bsO8PC9Y"	kaikki_enwiktionary
+	syn-	afiks										<-- NORMALIZED | RAW -->	1	"Ll3Z38oQ"	kaikki_enwiktionary
+	lipo-	afiks										<-- NORMALIZED | RAW -->	1	"zyAP0qRz"	kaikki_enwiktionary
+	histo-	afiks										<-- NORMALIZED | RAW -->	1	"m7A6da4B"	kaikki_enwiktionary
+	helio-	afiks										<-- NORMALIZED | RAW -->	1	"4bKbCuQk"	kaikki_enwiktionary
+	quasi-	afiks										<-- NORMALIZED | RAW -->	1	"aUVvNR0-"	kaikki_enwiktionary
+	knag	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"V~ImXUCo"	kaikki_enwiktionary
+	meta-	afiks										<-- NORMALIZED | RAW -->	1	"QIw8dMvY"	kaikki_enwiktionary
+	neuro-	afiks										<-- NORMALIZED | RAW -->	1	"JF-CULYo"	kaikki_enwiktionary
+	tête-à-tête	przysłówek										<-- NORMALIZED | RAW -->	7	"o7sUNkxs"	kaikki_enwiktionary
+	para-	afiks										<-- NORMALIZED | RAW -->	1	"AV~aCPaK"	kaikki_enwiktionary
+	Ala	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"QqFAc-Iv"	kaikki_enwiktionary
+	prese	przysłówek										<-- NORMALIZED | RAW -->	2	"RMqWmNiO"	kaikki_enwiktionary
+	elo	wykrzyknik										<-- NORMALIZED | RAW -->	8	"j0NDRmSP"	kaikki_enwiktionary
+	props	wykrzyknik										<-- NORMALIZED | RAW -->	8	"~tnRYlJ4"	kaikki_enwiktionary
+	dnia	przysłówek										<-- NORMALIZED | RAW -->	2	"7cuIFQLW"	kaikki_enwiktionary
+	suahili	rzeczownik				nijaki						<-- NORMALIZED | RAW -->	2	"7xO3TldD"	kaikki_enwiktionary
+	pro-	afiks										<-- NORMALIZED | RAW -->	1	"auf4TMcZ"	kaikki_enwiktionary
+	hydro-	afiks										<-- NORMALIZED | RAW -->	1	"HOBDHqBf"	kaikki_enwiktionary
+	post-	afiks										<-- NORMALIZED | RAW -->	1	"z6sasQTW"	kaikki_enwiktionary
+	magneto-	afiks										<-- NORMALIZED | RAW -->	1	"sfALFs~-"	kaikki_enwiktionary
+	bars	przysłówek										<-- NORMALIZED | RAW -->	2	"RChE57X9"	kaikki_enwiktionary
+	nara	wykrzyknik										<-- NORMALIZED | RAW -->	8	"YI-OJ21J"	kaikki_enwiktionary
+	maks	partykuła										<-- NORMALIZED | RAW -->	3	"~gEf2a~s"	kaikki_enwiktionary
+	pan-	afiks										<-- NORMALIZED | RAW -->	1	"m53XsjpT"	kaikki_enwiktionary
+	lisa	rzeczownik				żeński						<-- NORMALIZED | RAW -->	9	"1vR44xAs"	kaikki_enwiktionary
+	fana	rzeczownik				żeński						<-- NORMALIZED | RAW -->	10	"IYsDJNrN"	kaikki_enwiktionary
+	hiero-	afiks										<-- NORMALIZED | RAW -->	1	"jS~tl8Fu"	kaikki_enwiktionary
+	reta	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"Bpo4fzDG"	kaikki_enwiktionary
+	demagogia	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"QdA7rIhu"	kaikki_enwiktionary
+	chlup	wykrzyknik										<-- NORMALIZED | RAW -->	11	"subUuvsN"	kaikki_enwiktionary
+	holo-	afiks										<-- NORMALIZED | RAW -->	1	"eloj52tt"	kaikki_enwiktionary
+	indo-	afiks										<-- NORMALIZED | RAW -->	1	"-tR8-Bc9"	kaikki_enwiktionary
+	onto-	afiks										<-- NORMALIZED | RAW -->	1	"Z9tbjdez"	kaikki_enwiktionary
+	tip-top	przysłówek										<-- NORMALIZED | RAW -->	3	"emphFAkA"	kaikki_enwiktionary
+	haplo-	afiks										<-- NORMALIZED | RAW -->	1	"FRuQTBNp"	kaikki_enwiktionary
+	pierdut	wykrzyknik										<-- NORMALIZED | RAW -->	3	"oYRrwpXH"	kaikki_enwiktionary
+	podatek dochodowy	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"ePnM-jqO"	kaikki_enwiktionary
+	w dół	przysłówek										<-- NORMALIZED | RAW -->	2	"V~XA-5Uv"	kaikki_enwiktionary
+	spoko	wykrzyknik										<-- NORMALIZED | RAW -->	3	"u9NLqUS4"	kaikki_enwiktionary
+	pantomima	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"uQTkBnbz"	kaikki_enwiktionary
+	stricte	przysłówek										<-- NORMALIZED | RAW -->	2	"Km~7bN5k"	kaikki_enwiktionary
+	czego	zaimek										<-- NORMALIZED | RAW -->	3	"3HN-9xre"	kaikki_enwiktionary
+	tankini	rzeczownik				nijaki						<-- NORMALIZED | RAW -->	2	"zX3qhCVN"	kaikki_enwiktionary
+	gdzie Rzym, gdzie Krym	fraza										<-- NORMALIZED | RAW -->	12	"jxTvzUUC"	kaikki_enwiktionary
+	Klima	rzeczownik				męski osobowy						<-- NORMALIZED | RAW -->	2	"V1OZ3IqU"	kaikki_enwiktionary
+	mieć nadzieję	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"Gq1PvyM1"	kaikki_enwiktionary
+	Heraklit	rzeczownik				męski osobowy						<-- NORMALIZED | RAW -->	2	"bYMI6FDM"	kaikki_enwiktionary
+	dba	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"XBBqFuWd"	kaikki_enwiktionary
+	glacjologia	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"zb0kH-PH"	kaikki_enwiktionary
+	zła passa	rzeczownik				żeński						<-- NORMALIZED | RAW -->	5	"Yueuyplo"	kaikki_enwiktionary
+	budować zamki na lodzie	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"PKccgHej"	kaikki_enwiktionary
+	trochę	przysłówek										<-- NORMALIZED | RAW -->	2	"~mTk9Xjl"	kaikki_enwiktionary
+	kermas	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"Qae~5Os2"	kaikki_enwiktionary
+	notabene	partykuła										<-- NORMALIZED | RAW -->	7	"D~ECf8ZC"	kaikki_enwiktionary
+	gówno prawda	wykrzyknik										<-- NORMALIZED | RAW -->	14	"MKmJr8gs"	kaikki_enwiktionary
+	logo-	afiks										<-- NORMALIZED | RAW -->	1	"V-2OOCR1"	kaikki_enwiktionary
+	mimochodem	przysłówek										<-- NORMALIZED | RAW -->	2	"ijRHtkzI"	kaikki_enwiktionary
+	opak	przysłówek										<-- NORMALIZED | RAW -->	15	"xaD1XRCm"	kaikki_enwiktionary
+	samum	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"dBzGBmm0"	kaikki_enwiktionary
+	zarada	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"ufiFFhmE"	kaikki_enwiktionary
+	rychło w czas	przysłówek										<-- NORMALIZED | RAW -->	5	"xRg1XFv3"	kaikki_enwiktionary
+	prędzej czy później	przysłówek										<-- NORMALIZED | RAW -->	5	"yPWDZwN0"	kaikki_enwiktionary
+	glotto-	afiks										<-- NORMALIZED | RAW -->	1	"5N614SNj"	kaikki_enwiktionary
+	na pewno	partykuła										<-- NORMALIZED | RAW -->	5	"hpitjQfu"	kaikki_enwiktionary
+	moto-	afiks										<-- NORMALIZED | RAW -->	1	"Fvwylu73"	kaikki_enwiktionary
+	ornito-	afiks										<-- NORMALIZED | RAW -->	1	"ssMZbkJg"	kaikki_enwiktionary
+	oro-	afiks										<-- NORMALIZED | RAW -->	1	"rC-2KG3l"	kaikki_enwiktionary
+	miłego dnia	fraza										<-- NORMALIZED | RAW -->	5	"oiCrA4E8"	kaikki_enwiktionary
+	steno-	afiks										<-- NORMALIZED | RAW -->	1	"j2twQN8s"	kaikki_enwiktionary
+	jelonek rogacz	rzeczownik				męski żywotny						<-- NORMALIZED | RAW -->	2	"FLyxl5iO"	kaikki_enwiktionary
+	kardio-	afiks										<-- NORMALIZED | RAW -->	1	"wb2GGpbb"	kaikki_enwiktionary
+	homeo-	afiks										<-- NORMALIZED | RAW -->	1	"E-KMv6uP"	kaikki_enwiktionary
+	gdzie indziej	przysłówek										<-- NORMALIZED | RAW -->	5	"ext2Puj2"	kaikki_enwiktionary
+	na pamięć	przysłówek										<-- NORMALIZED | RAW -->	5	"cfE3NrX3"	kaikki_enwiktionary
+	wzdłuż	przysłówek										<-- NORMALIZED | RAW -->	2	"SU-lqNJk"	kaikki_enwiktionary
+	preces	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	9	"0GL4FKig"	kaikki_enwiktionary
+	na zewnątrz	przysłówek										<-- NORMALIZED | RAW -->	2	"m~xjvaOf"	kaikki_enwiktionary
+	fuk	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"z89yG6Zh"	kaikki_enwiktionary
+	po prostu	partykuła										<-- NORMALIZED | RAW -->	16	"m5UiZ731"	kaikki_enwiktionary
+	drugie	przysłówek										<-- NORMALIZED | RAW -->	2	"HZeDejWH"	kaikki_enwiktionary
+	fejs	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	4	"1B9bSXfu"	kaikki_enwiktionary
+	od czasu kiedy	spójnik współrzędny										<-- NORMALIZED | RAW -->	5	"a1o97QFq"	kaikki_enwiktionary
+	kamfora	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"0Xksq2Pb"	kaikki_enwiktionary
+	stegno	rzeczownik				nijaki						<-- NORMALIZED | RAW -->	2	"WId0sjvv"	kaikki_enwiktionary
+	duń.	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"1xXBOajT"	kaikki_enwiktionary
+	staro-	afiks										<-- NORMALIZED | RAW -->	1	"nNaO26dU"	kaikki_enwiktionary
+	dystans do siebie	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"0JVLhmb0"	kaikki_enwiktionary
+	fakt dokonany	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"TMIZweDL"	kaikki_enwiktionary
+	japa	wykrzyknik										<-- NORMALIZED | RAW -->	17	"qA68S0V3"	kaikki_enwiktionary
+	tokoferol	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"qgVmQemG"	kaikki_enwiktionary
+	mimeograf	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	18	"OqewdCe4"	kaikki_enwiktionary
+	obóz koncentracyjny	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	5	"LGuSs81K"	kaikki_enwiktionary
+	rypa	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"jghc5DrH"	kaikki_enwiktionary
+	spiseg	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	19	"QhCarr3l"	kaikki_enwiktionary
+	sobota pracująca	rzeczownik				żeński						<-- NORMALIZED | RAW -->	20	"oCzTK7mE"	kaikki_enwiktionary
+	tu jest pies pogrzebany	fraza										<-- NORMALIZED | RAW -->	5	"kY265LgB"	kaikki_enwiktionary
+	pod rząd	przysłówek										<-- NORMALIZED | RAW -->	21	"JlUExqPK"	kaikki_enwiktionary
+	most wiszący	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"I1wyDXPN"	kaikki_enwiktionary
+	dołu	przysłówek										<-- NORMALIZED | RAW -->	2	"f~ednDTZ"	kaikki_enwiktionary
+	ko-	afiks										<-- NORMALIZED | RAW -->	1	"oviqcDbl"	kaikki_enwiktionary
+	po grób	przysłówek										<-- NORMALIZED | RAW -->	5	"7l9j~xZU"	kaikki_enwiktionary
+	raz na ruski rok	przysłówek										<-- NORMALIZED | RAW -->	22	"hA8CY0hs"	kaikki_enwiktionary
+	dzięks	wykrzyknik										<-- NORMALIZED | RAW -->	8	"pqJynL9r"	kaikki_enwiktionary
+	baś	wykrzyknik										<-- NORMALIZED | RAW -->	23	"uoCqKc2S"	kaikki_enwiktionary
+	-c	afiks										<-- NORMALIZED | RAW -->	24	"Hc6GZUnE"	kaikki_enwiktionary
+	melo-	afiks										<-- NORMALIZED | RAW -->	1	"V8YK7hMK"	kaikki_enwiktionary
+	mikrofilm	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"4E9vhZf8"	kaikki_enwiktionary
+	chcieć to móc	fraza										<-- NORMALIZED | RAW -->	5	"wBJzbQuJ"	kaikki_enwiktionary
+	Eurodeterrent	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"fRCz6m2S"	kaikki_enwiktionary
+	w zamian	przysłówek										<-- NORMALIZED | RAW -->	5	"XiVcFNwv"	kaikki_enwiktionary
+	Anglja	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"mkHcm3Uq"	kaikki_enwiktionary
+	oko za oko, ząb za ząb	fraza										<-- NORMALIZED | RAW -->	5	"9Go7teg-"	kaikki_enwiktionary
+	Pietrucha	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"MvIuPk7H"	kaikki_enwiktionary
+	pyk	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"q7Xm0nHA"	kaikki_enwiktionary
+	jaki ojciec, taki syn	fraza										<-- NORMALIZED | RAW -->	5	"AvFarLmP"	kaikki_enwiktionary
+	na dół	przysłówek										<-- NORMALIZED | RAW -->	2	"aVdXoybZ"	kaikki_enwiktionary
+	odrobinę	przysłówek										<-- NORMALIZED | RAW -->	2	"ADspKzuw"	kaikki_enwiktionary
+	kupę	zaimek										<-- NORMALIZED | RAW -->	3	"nkyYvSfc"	kaikki_enwiktionary
+	biegiem	przysłówek										<-- NORMALIZED | RAW -->	2	"wHsvzvBH"	kaikki_enwiktionary
+	Polak nie wielbłąd, pić musi	fraza										<-- NORMALIZED | RAW -->	5	"euCk-e2A"	kaikki_enwiktionary
+	jasne, jasne	wykrzyknik										<-- NORMALIZED | RAW -->	25	"4OG8baoi"	kaikki_enwiktionary
+	jada	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"bEPRBlxr"	kaikki_enwiktionary
+	gdzie dwóch Polaków, tam trzy opinie	fraza										<-- NORMALIZED | RAW -->	5	"M6qmtOIa"	kaikki_enwiktionary
+	gdzie dwóch Polaków, tam trzy partie	fraza										<-- NORMALIZED | RAW -->	5	"Vd3SyrPJ"	kaikki_enwiktionary
+	gdzie dwóch Polaków, tam trzy poglądy	fraza										<-- NORMALIZED | RAW -->	5	"dElhYR9o"	kaikki_enwiktionary
+	gdzie dwóch Polaków, tam trzy punkty widzenia	fraza										<-- NORMALIZED | RAW -->	5	"Q3vIzk--"	kaikki_enwiktionary
+	silnik turbośmigłowy	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"mn0AmbgY"	kaikki_enwiktionary
+	kąt natarcia	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"qkfPvoyR"	kaikki_enwiktionary
+	nieznane	rzeczownik				nijaki						<-- NORMALIZED | RAW -->	2	"1KgR7pnm"	kaikki_enwiktionary
+	skosem	przysłówek										<-- NORMALIZED | RAW -->	2	"sVOfR4Qt"	kaikki_enwiktionary
+	Ihnatowicz	rzeczownik				męski osobowy						<-- NORMALIZED | RAW -->	2	"JBWN6yHe"	kaikki_enwiktionary
+	jebudu	wykrzyknik										<-- NORMALIZED | RAW -->	26	"g68SC2DT"	kaikki_enwiktionary
+	uzal	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"AsMmfJC4"	kaikki_enwiktionary
+	giganto-	afiks										<-- NORMALIZED | RAW -->	1	"KIOmB7Bk"	kaikki_enwiktionary
+	ziarnojady	rzeczownik		mnoga		męski żywotny						<-- NORMALIZED | RAW -->	27	"m4tkrxVx"	kaikki_enwiktionary
+	serwus	wykrzyknik										<-- NORMALIZED | RAW -->	28	"zgYJL7lI"	kaikki_enwiktionary
+	zbij	rzeczownik				męski żywotny						<-- NORMALIZED | RAW -->	2	"R314NPFU"	kaikki_enwiktionary
+	pędem	przysłówek										<-- NORMALIZED | RAW -->	2	"dV4q~zq9"	kaikki_enwiktionary
+	krio-	afiks										<-- NORMALIZED | RAW -->	1	"4zJDMaGo"	kaikki_enwiktionary
+	czas to pieniądz	fraza										<-- NORMALIZED | RAW -->	5	"GL01A0MG"	kaikki_enwiktionary
+	górką	przysłówek										<-- NORMALIZED | RAW -->	2	"FMjWxZku"	kaikki_enwiktionary
+	ujdzie	wykrzyknik										<-- NORMALIZED | RAW -->	3	"dbNtRsO4"	kaikki_enwiktionary
+	kez	przysłówek										<-- NORMALIZED | RAW -->	2	"bOU8lBap"	kaikki_enwiktionary
+	na chuj	zaimek										<-- NORMALIZED | RAW -->	14	"2HkcVGzC"	kaikki_enwiktionary
+	mano-	afiks										<-- NORMALIZED | RAW -->	1	"b5Htxfvz"	kaikki_enwiktionary
+	sfigmo-	afiks										<-- NORMALIZED | RAW -->	1	"g2ZhjCD4"	kaikki_enwiktionary
+	głosem	przysłówek										<-- NORMALIZED | RAW -->	2	"0BXfG9N7"	kaikki_enwiktionary
+	orwellizm	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"bdh3HYpE"	kaikki_enwiktionary
+	krypto-	afiks										<-- NORMALIZED | RAW -->	1	"PZINL7Jd"	kaikki_enwiktionary
+	amfi-	afiks										<-- NORMALIZED | RAW -->	1	"q~-FT3Sa"	kaikki_enwiktionary
+	mielo-	afiks										<-- NORMALIZED | RAW -->	1	"cLi2chRq"	kaikki_enwiktionary
+	klipa	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"KHMLTBJN"	kaikki_enwiktionary
+	pokrótce	przysłówek										<-- NORMALIZED | RAW -->	2	"hQNISlrl"	kaikki_enwiktionary
+	wice-	afiks										<-- NORMALIZED | RAW -->	1	"uamS3cSH"	kaikki_enwiktionary
+	kurwa mać	wykrzyknik										<-- NORMALIZED | RAW -->	14	"HCGqm8vR"	kaikki_enwiktionary
+	ukradkiem	przysłówek										<-- NORMALIZED | RAW -->	3	"gD-H0xiN"	kaikki_enwiktionary
+	chyłkiem	przysłówek										<-- NORMALIZED | RAW -->	2	"5jxEX1BM"	kaikki_enwiktionary
+	dopiero co	przysłówek										<-- NORMALIZED | RAW -->	5	"SKZfm9pl"	kaikki_enwiktionary
+	na bank	partykuła										<-- NORMALIZED | RAW -->	16	"5hRjoFdN"	kaikki_enwiktionary
+	na ogół	partykuła										<-- NORMALIZED | RAW -->	5	"8sSWJkKN"	kaikki_enwiktionary
+	nie tak	przysłówek										<-- NORMALIZED | RAW -->	16	"PgrFupNV"	kaikki_enwiktionary
+	wzdłuż i wszerz	przysłówek										<-- NORMALIZED | RAW -->	5	"xqgbqPKR"	kaikki_enwiktionary
+	ęsi	wykrzyknik										<-- NORMALIZED | RAW -->	29	"5LV~Wdto"	kaikki_enwiktionary
+	za darmo	przysłówek										<-- NORMALIZED | RAW -->	5	"i-wfpBXp"	kaikki_enwiktionary
+	na dodatek	partykuła										<-- NORMALIZED | RAW -->	5	"0NesWDUo"	kaikki_enwiktionary
+	w sprawie	przyimek										<-- NORMALIZED | RAW -->	5	"6xvD0iN-"	kaikki_enwiktionary
+	z powodu	przyimek										<-- NORMALIZED | RAW -->	5	"2rSiW9A3"	kaikki_enwiktionary
+	odnośnie do	przyimek										<-- NORMALIZED | RAW -->	30	"zqp1IJJa"	kaikki_enwiktionary
+	na podobieństwo	przyimek										<-- NORMALIZED | RAW -->	5	"ATIknYTb"	kaikki_enwiktionary
+	mimo to	spójnik współrzędny										<-- NORMALIZED | RAW -->	5	"CtQv5CyF"	kaikki_enwiktionary
+	o włos	przysłówek										<-- NORMALIZED | RAW -->	5	"r1vO3Z5O"	kaikki_enwiktionary
+	o mały włos	przysłówek										<-- NORMALIZED | RAW -->	5	"bIyQnf-g"	kaikki_enwiktionary
+	tył na przód	przysłówek										<-- NORMALIZED | RAW -->	5	"6QBn9aIl"	kaikki_enwiktionary
+	na mocy	przyimek										<-- NORMALIZED | RAW -->	5	"-l5wHoga"	kaikki_enwiktionary
+	na wszelki wypadek	przysłówek										<-- NORMALIZED | RAW -->	5	"1gZ0KOfI"	kaikki_enwiktionary
+	słowo w słowo	przysłówek										<-- NORMALIZED | RAW -->	5	"fvuDqbOz"	kaikki_enwiktionary
+	na ukos	przysłówek										<-- NORMALIZED | RAW -->	5	"XERel1uo"	kaikki_enwiktionary
+	na skos	przysłówek										<-- NORMALIZED | RAW -->	5	"nKRtaBmU"	kaikki_enwiktionary
+	na bok	przysłówek										<-- NORMALIZED | RAW -->	5	"td2~SrKE"	kaikki_enwiktionary
+	o włos od	przyimek										<-- NORMALIZED | RAW -->	16	"auqG4rPZ"	kaikki_enwiktionary
+	ze strony	przyimek										<-- NORMALIZED | RAW -->	5	"-Jb~pHvg"	kaikki_enwiktionary
+	za sprawą	przyimek										<-- NORMALIZED | RAW -->	5	"CULLYIj7"	kaikki_enwiktionary
+	na niby	przysłówek										<-- NORMALIZED | RAW -->	5	"UL~Hn2b9"	kaikki_enwiktionary
+	chytać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"7ld7eSFK"	kaikki_enwiktionary
+	na szczęście	przysłówek										<-- NORMALIZED | RAW -->	5	"tgUE2~W4"	kaikki_enwiktionary
+	półgębkiem	przysłówek										<-- NORMALIZED | RAW -->	2	"FKcPT9Rv"	kaikki_enwiktionary
+	na fest	przysłówek										<-- NORMALIZED | RAW -->	16	"EVY2sN0A"	kaikki_enwiktionary
+	co prawda	partykuła										<-- NORMALIZED | RAW -->	5	"hOs2qG1X"	kaikki_enwiktionary
+	mieć na myśli	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"ulBZesfW"	kaikki_enwiktionary
+	póki co	przysłówek										<-- NORMALIZED | RAW -->	32	"sYc9f1NS"	kaikki_enwiktionary
+	naprędce	przysłówek										<-- NORMALIZED | RAW -->	2	"eh50LtzS"	kaikki_enwiktionary
+	cacy	przysłówek										<-- NORMALIZED | RAW -->	2	"MDMwy8pP"	kaikki_enwiktionary
+	tak naprawdę	partykuła										<-- NORMALIZED | RAW -->	5	"UNwsNjLX"	kaikki_enwiktionary
+	równie dobrze	partykuła										<-- NORMALIZED | RAW -->	5	"lp58IAE8"	kaikki_enwiktionary
+	i tak	partykuła										<-- NORMALIZED | RAW -->	5	"ZiUmxRfc"	kaikki_enwiktionary
+	mimo wszystko	partykuła										<-- NORMALIZED | RAW -->	5	"GvT-STfC"	kaikki_enwiktionary
+	co więcej	partykuła										<-- NORMALIZED | RAW -->	5	"VP4ijZVW"	kaikki_enwiktionary
+	jakim cudem	fraza										<-- NORMALIZED | RAW -->	5	"a4FVjjp9"	kaikki_enwiktionary
+	kiedy indziej	przysłówek										<-- NORMALIZED | RAW -->	5	"AjzUED6b"	kaikki_enwiktionary
+	do woli	przysłówek										<-- NORMALIZED | RAW -->	5	"6bcMMMDR"	kaikki_enwiktionary
+	w lot	przysłówek										<-- NORMALIZED | RAW -->	5	"5SqttgG3"	kaikki_enwiktionary
+	na opak	przysłówek										<-- NORMALIZED | RAW -->	5	"S8xONqe2"	kaikki_enwiktionary
+	nie żeby	partykuła										<-- NORMALIZED | RAW -->	5	"0tQr2pJ9"	kaikki_enwiktionary
+	z całym szacunkiem	partykuła										<-- NORMALIZED | RAW -->	5	"SMTZ-5K7"	kaikki_enwiktionary
+	wręcz przeciwnie	przysłówek										<-- NORMALIZED | RAW -->	5	"I~64~y43"	kaikki_enwiktionary
+	po dziś dzień	przysłówek										<-- NORMALIZED | RAW -->	5	"1DR8Ur2m"	kaikki_enwiktionary
+	w sobie	przysłówek										<-- NORMALIZED | RAW -->	33	"nkIyLjT5"	kaikki_enwiktionary
+	od teraz	przysłówek										<-- NORMALIZED | RAW -->	5	"3a6J-aZ0"	kaikki_enwiktionary
+	na odwrót	przysłówek										<-- NORMALIZED | RAW -->	5	"MrC2rSxH"	kaikki_enwiktionary
+	na pusty żołądek	przysłówek										<-- NORMALIZED | RAW -->	5	"tCGqTngV"	kaikki_enwiktionary
+	tu i tam	przysłówek										<-- NORMALIZED | RAW -->	5	"ssxATHBd"	kaikki_enwiktionary
+	na golasa	przysłówek										<-- NORMALIZED | RAW -->	16	"cpWUTIN2"	kaikki_enwiktionary
+	mieć znaczenie	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"F40jgEnq"	kaikki_enwiktionary
+	o wiele	przysłówek										<-- NORMALIZED | RAW -->	5	"C9~yRDGd"	kaikki_enwiktionary
+	poniekąd	partykuła										<-- NORMALIZED | RAW -->	34	"DU~JtzHE"	kaikki_enwiktionary
+	na widok	przyimek										<-- NORMALIZED | RAW -->	5	"Liejr6J6"	kaikki_enwiktionary
+	mieć w plecy	przysłówek										<-- NORMALIZED | RAW -->	16	"75lbFUp0"	kaikki_enwiktionary
+	mieć miejsce	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"VM8wzT8m"	kaikki_enwiktionary
+	jako że	spójnik współrzędny										<-- NORMALIZED | RAW -->	33	"EazoSTFi"	kaikki_enwiktionary
+	od zawsze	przysłówek										<-- NORMALIZED | RAW -->	5	"Y-aTwBXN"	kaikki_enwiktionary
+	w żaden sposób	przysłówek										<-- NORMALIZED | RAW -->	5	"pAMywKSu"	kaikki_enwiktionary
+	na raz	przysłówek										<-- NORMALIZED | RAW -->	5	"7LsNL-NI"	kaikki_enwiktionary
+	łeb w łeb	przysłówek										<-- NORMALIZED | RAW -->	5	"ZtKx0tXX"	kaikki_enwiktionary
+	w przeddzień	przysłówek										<-- NORMALIZED | RAW -->	5	"f7cxiseu"	kaikki_enwiktionary
+	wś-	afiks										<-- NORMALIZED | RAW -->	1	"DN4uwot5"	kaikki_enwiktionary
+	na cacy	przysłówek										<-- NORMALIZED | RAW -->	16	"GJu-Ngoy"	kaikki_enwiktionary
+	dlatego że	spójnik współrzędny										<-- NORMALIZED | RAW -->	5	"pRGu7rih"	kaikki_enwiktionary
+	w głąb	przyimek										<-- NORMALIZED | RAW -->	5	"Gxk84FbS"	kaikki_enwiktionary
+	ówdzie	przysłówek										<-- NORMALIZED | RAW -->	7	"PtJgk6DP"	kaikki_enwiktionary
+	dzielić włos na czworo	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"AVdU5Ftd"	kaikki_enwiktionary
+	nad wyraz	przysłówek										<-- NORMALIZED | RAW -->	5	"RVFGS6qH"	kaikki_enwiktionary
+	dzień w dzień	przysłówek										<-- NORMALIZED | RAW -->	5	"0g9YdRdB"	kaikki_enwiktionary
+	w biały dzień	przysłówek										<-- NORMALIZED | RAW -->	5	"xnZqfQiL"	kaikki_enwiktionary
+	na pohybel	wykrzyknik										<-- NORMALIZED | RAW -->	35	"szeUiZeO"	kaikki_enwiktionary
+	chcąc nie chcąc	partykuła										<-- NORMALIZED | RAW -->	16	"hoMkXBIw"	kaikki_enwiktionary
+	morda w kubeł	wykrzyknik										<-- NORMALIZED | RAW -->	36	"bKtKsxHN"	kaikki_enwiktionary
+	a nuż	wykrzyknik										<-- NORMALIZED | RAW -->	5	"8kVqJZYQ"	kaikki_enwiktionary
+	co prędzej	przysłówek										<-- NORMALIZED | RAW -->	5	"m9VPrjBd"	kaikki_enwiktionary
+	mudzić	czasownik							niedokonany			<-- NORMALIZED | RAW -->	37	"NHwykpYC"	kaikki_enwiktionary
+	mieć potąd	czasownik							niedokonany			<-- NORMALIZED | RAW -->	38	"yGMllMiS"	kaikki_enwiktionary
+	dość powiedzieć	partykuła										<-- NORMALIZED | RAW -->	5	"m50D8h27"	kaikki_enwiktionary
+	ziem	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"F7TSnMXC"	kaikki_enwiktionary
+	bić na alarm	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"xeXk9h4g"	kaikki_enwiktionary
+	mniam	wykrzyknik										<-- NORMALIZED | RAW -->	3	"00b0xCox"	kaikki_enwiktionary
+	kseno-	afiks										<-- NORMALIZED | RAW -->	1	"7Wdhz9h9"	kaikki_enwiktionary
+	oksy-	afiks										<-- NORMALIZED | RAW -->	1	"nvPvC82K"	kaikki_enwiktionary
+	kortyko-	afiks										<-- NORMALIZED | RAW -->	1	"lpMc~rBU"	kaikki_enwiktionary
+	legitymować	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"6kfL66Wg"	kaikki_enwiktionary
+	izo-	afiks										<-- NORMALIZED | RAW -->	1	"HBwU2ESf"	kaikki_enwiktionary
+	na wspak	przysłówek										<-- NORMALIZED | RAW -->	5	"IBiiAULo"	kaikki_enwiktionary
+	galakto-	afiks										<-- NORMALIZED | RAW -->	1	"pbcn6r2g"	kaikki_enwiktionary
+	gineko-	afiks										<-- NORMALIZED | RAW -->	1	"SE8Q6m0n"	kaikki_enwiktionary
+	gliko-	afiks										<-- NORMALIZED | RAW -->	1	"domv-Afl"	kaikki_enwiktionary
+	gloso-	afiks										<-- NORMALIZED | RAW -->	1	"rQKa-GLL"	kaikki_enwiktionary
+	granulo-	afiks										<-- NORMALIZED | RAW -->	1	"BwLIPz3x"	kaikki_enwiktionary
+	higro-	afiks										<-- NORMALIZED | RAW -->	1	"nrDOmk-f"	kaikki_enwiktionary
+	hipso-	afiks										<-- NORMALIZED | RAW -->	1	"wg-BkhnE"	kaikki_enwiktionary
+	ostrzyć sobie apetyt	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"H9L95yxt"	kaikki_enwiktionary
+	apiać	przysłówek										<-- NORMALIZED | RAW -->	39	"BOPVpGxW"	kaikki_enwiktionary
+	o mało	przysłówek										<-- NORMALIZED | RAW -->	5	"5xSg1DOT"	kaikki_enwiktionary
+	sklero-	afiks										<-- NORMALIZED | RAW -->	1	"3J8wdeWA"	kaikki_enwiktionary
+	lada dzień	przysłówek										<-- NORMALIZED | RAW -->	16	"z2h7d5rP"	kaikki_enwiktionary
+	iksde	wykrzyknik										<-- NORMALIZED | RAW -->	40	"enfexszq"	kaikki_enwiktionary
+	na abarot	przysłówek										<-- NORMALIZED | RAW -->	16	"kMMy9N8c"	kaikki_enwiktionary
+	dzień i noc	przysłówek										<-- NORMALIZED | RAW -->	5	"nZjC28on"	kaikki_enwiktionary
+	na baczność	przysłówek										<-- NORMALIZED | RAW -->	5	"KzGLhRkU"	kaikki_enwiktionary
+	trzymać straż	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"n6a-kUtr"	kaikki_enwiktionary
+	strach się bać	wykrzyknik										<-- NORMALIZED | RAW -->	5	"KWnuU6Ix"	kaikki_enwiktionary
+	ubogi krewny	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	5	"-aJzZmNy"	kaikki_enwiktionary
+	nie czyjś interes	wykrzyknik										<-- NORMALIZED | RAW -->	16	"bZdmHn-7"	kaikki_enwiktionary
+	szukać igły w stogu siana	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"hvjEM8Pl"	kaikki_enwiktionary
+	na zeszyt	przysłówek										<-- NORMALIZED | RAW -->	16	"0w16lMlC"	kaikki_enwiktionary
+	na kredyt	przysłówek										<-- NORMALIZED | RAW -->	5	"1CqR5cyq"	kaikki_enwiktionary
+	nawet, nawet	przysłówek										<-- NORMALIZED | RAW -->	41	"BYUiq7x0"	kaikki_enwiktionary
+	mieć zryty beret	czasownik							niedokonany			<-- NORMALIZED | RAW -->	42	"CIps8ReK"	kaikki_enwiktionary
+	niezależnie od	przyimek										<-- NORMALIZED | RAW -->	5	"2WolpXY-"	kaikki_enwiktionary
+	zależnie od	przyimek										<-- NORMALIZED | RAW -->	5	"IL8YfpQ7"	kaikki_enwiktionary
+	póty	spójnik współrzędny										<-- NORMALIZED | RAW -->	43	"LMPiikls"	kaikki_enwiktionary
+	bić brawo	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"8CQwDtXo"	kaikki_enwiktionary
+	oścież	przysłówek										<-- NORMALIZED | RAW -->	44	"6d~krarA"	kaikki_enwiktionary
+	samolot turbośmigłowy	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"T4eWvvTe"	kaikki_enwiktionary
+	Pan Bóg nierychliwy, ale sprawiedliwy	fraza										<-- NORMALIZED | RAW -->	5	"81ZxQdgV"	kaikki_enwiktionary
+	gość w dom, Bóg w dom	fraza										<-- NORMALIZED | RAW -->	5	"HkHMYENu"	kaikki_enwiktionary
+	raz na jakiś czas	przysłówek										<-- NORMALIZED | RAW -->	5	"d5DNVnBf"	kaikki_enwiktionary
+	na całość	przysłówek										<-- NORMALIZED | RAW -->	5	"7kk~oQ55"	kaikki_enwiktionary
+	Genia	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"-xXq7ngY"	kaikki_enwiktionary
+	jak nie urok, to sraczka	fraza										<-- NORMALIZED | RAW -->	26	"3uHyYEVP"	kaikki_enwiktionary
+	w przód	przysłówek										<-- NORMALIZED | RAW -->	5	"0nElmWy6"	kaikki_enwiktionary
+	na tyle	spójnik współrzędny										<-- NORMALIZED | RAW -->	5	"Y5nmjQzw"	kaikki_enwiktionary
+	a sio	wykrzyknik										<-- NORMALIZED | RAW -->	5	"GnGJWzJ1"	kaikki_enwiktionary
+	aboć	spójnik współrzędny										<-- NORMALIZED | RAW -->	45	"APJ6Akkf"	kaikki_enwiktionary
+	aliż	partykuła										<-- NORMALIZED | RAW -->	15	"m0bPx4-j"	kaikki_enwiktionary
+	alternatą	przysłówek										<-- NORMALIZED | RAW -->	46	"NEfORNsK"	kaikki_enwiktionary
+	na poczet	przyimek										<-- NORMALIZED | RAW -->	33	"o8fBoyFF"	kaikki_enwiktionary
+	szast-prast	przysłówek										<-- NORMALIZED | RAW -->	3	"tRLqacoB"	kaikki_enwiktionary
+	byle zbyć	przysłówek										<-- NORMALIZED | RAW -->	47	"C85dTPKe"	kaikki_enwiktionary
+	drzeć koty	czasownik							niedokonany			<-- NORMALIZED | RAW -->	42	"o-iy5n~5"	kaikki_enwiktionary
+	trzymać za słowo	czasownik							niedokonany			<-- NORMALIZED | RAW -->	38	"wrqAV6rh"	kaikki_enwiktionary
+	adjabatycznie	przysłówek										<-- NORMALIZED | RAW -->	2	"svSsV8pc"	kaikki_enwiktionary
+	lać miód na serce	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"AsoM4P6M"	kaikki_enwiktionary
+	a więc	partykuła										<-- NORMALIZED | RAW -->	5	"sKrbWD9W"	kaikki_enwiktionary
+	jeny	wykrzyknik										<-- NORMALIZED | RAW -->	3	"w9Y2Bcwj"	kaikki_enwiktionary
+	pod koniec	przysłówek										<-- NORMALIZED | RAW -->	2	"niiA3-lR"	kaikki_enwiktionary
+	nad życie	przysłówek										<-- NORMALIZED | RAW -->	5	"P3B9pYxA"	kaikki_enwiktionary
+	lepiej nie mówić	fraza										<-- NORMALIZED | RAW -->	5	"D77qnYC-"	kaikki_enwiktionary
+	mówić sam za siebie	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"G9spXPDz"	kaikki_enwiktionary
+	chcieć przez to powiedzieć	czasownik							niedokonany			<-- NORMALIZED | RAW -->	38	"ClNaSawy"	kaikki_enwiktionary
+	nie chcieć znać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	38	"mOm8sSgX"	kaikki_enwiktionary
+	cześć pracy	wykrzyknik										<-- NORMALIZED | RAW -->	48	"3uz-ydHM"	kaikki_enwiktionary
+	co jakiś czas	przysłówek										<-- NORMALIZED | RAW -->	5	"fl-sxWBY"	kaikki_enwiktionary
+	jak na zamówienie	przysłówek										<-- NORMALIZED | RAW -->	5	"kfBKatdn"	kaikki_enwiktionary
+	na pół	przysłówek										<-- NORMALIZED | RAW -->	2	"evj9koN6"	kaikki_enwiktionary
+	na cały regulator	przysłówek										<-- NORMALIZED | RAW -->	5	"uZ2FREJE"	kaikki_enwiktionary
+	wynos	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"Vna6wSMf"	kaikki_enwiktionary
+	na ful	przysłówek										<-- NORMALIZED | RAW -->	16	"dYbvysun"	kaikki_enwiktionary
+	na całej linii	przysłówek										<-- NORMALIZED | RAW -->	5	"W-uoQgPk"	kaikki_enwiktionary
+	nie można powiedzieć	wykrzyknik										<-- NORMALIZED | RAW -->	5	"8carM7GF"	kaikki_enwiktionary
+	mało powiedzieć	partykuła										<-- NORMALIZED | RAW -->	5	"d7goAKWe"	kaikki_enwiktionary
+	tuż, tuż	przysłówek										<-- NORMALIZED | RAW -->	5	"Kx0XAVop"	kaikki_enwiktionary
+	śmiać się w kułak	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"IFTBJaeo"	kaikki_enwiktionary
+	policzyć na palcach jednej ręki	czasownik							dokonany			<-- NORMALIZED | RAW -->	38	"eRSjBagH"	kaikki_enwiktionary
+	prowadzić życie	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"hlPSKpRu"	kaikki_enwiktionary
+	co chwila	przysłówek										<-- NORMALIZED | RAW -->	5	"wgwiBVqw"	kaikki_enwiktionary
+	bo nie	partykuła										<-- NORMALIZED | RAW -->	16	"-RLLPXUG"	kaikki_enwiktionary
+	brać na dywanik	czasownik							niedokonany			<-- NORMALIZED | RAW -->	38	"OxS4R1rF"	kaikki_enwiktionary
+	po raz wtóry	przysłówek										<-- NORMALIZED | RAW -->	33	"yqTUkjdR"	kaikki_enwiktionary
+	raz i drugi	przysłówek										<-- NORMALIZED | RAW -->	5	"TDsLkVqM"	kaikki_enwiktionary
+	mierzyć wysoko	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"FVAYymaY"	kaikki_enwiktionary
+	chodzić od drzwi do drzwi	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"UBe~jwLy"	kaikki_enwiktionary
+	wżdy	partykuła										<-- NORMALIZED | RAW -->	49	"qCQL4ENP"	kaikki_enwiktionary
+	okrągły stół	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	5	"E7yo3uvt"	kaikki_enwiktionary
+	no chyba	partykuła										<-- NORMALIZED | RAW -->	3	"Ud9xWb31"	kaikki_enwiktionary
+	toćka	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"IciPYfiP"	kaikki_enwiktionary
+	żyć nie umierać	wykrzyknik										<-- NORMALIZED | RAW -->	5	"poX~Lfg5"	kaikki_enwiktionary
+	pod dyktando	przyimek										<-- NORMALIZED | RAW -->	5	"FRILsbEM"	kaikki_enwiktionary
+	kapiszi	partykuła										<-- NORMALIZED | RAW -->	8	"2MMjaEL7"	kaikki_enwiktionary
+	jak na lekarstwo	przysłówek										<-- NORMALIZED | RAW -->	5	"z1fwla8r"	kaikki_enwiktionary
+	na zdrowy rozum	przysłówek										<-- NORMALIZED | RAW -->	5	"jMthHfnt"	kaikki_enwiktionary
+	na korzyść	przyimek										<-- NORMALIZED | RAW -->	5	"JrOjNWJ2"	kaikki_enwiktionary
+	wet za wet	przysłówek										<-- NORMALIZED | RAW -->	33	"Ei7RQm0J"	kaikki_enwiktionary
+	ot co	partykuła										<-- NORMALIZED | RAW -->	16	"H-95Sncm"	kaikki_enwiktionary
+	pod słońce	przysłówek										<-- NORMALIZED | RAW -->	2	"fWfNIjcW"	kaikki_enwiktionary
+	ale ale	partykuła										<-- NORMALIZED | RAW -->	16	"Rm3dd4ky"	kaikki_enwiktionary
+	nie i nie	partykuła										<-- NORMALIZED | RAW -->	5	"E6uY8rcb"	kaikki_enwiktionary
+	nie to nie	partykuła										<-- NORMALIZED | RAW -->	5	"4gnFXltW"	kaikki_enwiktionary
+	może by	partykuła										<-- NORMALIZED | RAW -->	5	"waBr3ZnM"	kaikki_enwiktionary
+	nie wiedzieć czemu	partykuła										<-- NORMALIZED | RAW -->	5	"ylnZavZ0"	kaikki_enwiktionary
+	prać brudy	czasownik							niedokonany			<-- NORMALIZED | RAW -->	42	"mXlHYa20"	kaikki_enwiktionary
+	brud, smród i ubóstwo	rzeczownik				męski nieżywotny, nijaki						<-- NORMALIZED | RAW -->	50	"5F-LHByV"	kaikki_enwiktionary
+	na własność	przysłówek										<-- NORMALIZED | RAW -->	5	"vtUUc8QF"	kaikki_enwiktionary
+	pierdzieć w stołek	czasownik							niedokonany			<-- NORMALIZED | RAW -->	51	"lm1lSZxN"	kaikki_enwiktionary
+	tylko i wyłącznie	partykuła										<-- NORMALIZED | RAW -->	52	"u6v9cDiX"	kaikki_enwiktionary
+	na przyboś	przysłówek										<-- NORMALIZED | RAW -->	5	"U2~-tXhl"	kaikki_enwiktionary
+	omackiem	przysłówek										<-- NORMALIZED | RAW -->	16	"-rlRVz8H"	kaikki_enwiktionary
+	nic dodać, nic ująć	wykrzyknik										<-- NORMALIZED | RAW -->	5	"6kNeM8xc"	kaikki_enwiktionary
+	na co	zaimek										<-- NORMALIZED | RAW -->	3	"QZOQYfXS"	kaikki_enwiktionary
+	wisieć i powiewać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	42	"fuPR38Jl"	kaikki_enwiktionary
+	coś tam	rzeczownik				nijaki						<-- NORMALIZED | RAW -->	53	"0ZeU5Bgl"	kaikki_enwiktionary
+	jprdl	wykrzyknik										<-- NORMALIZED | RAW -->	54	"65uS5pky"	kaikki_enwiktionary
+	dęba	przysłówek										<-- NORMALIZED | RAW -->	2	"x9IB9l8T"	kaikki_enwiktionary
+	gloka	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"FvAgsOZA"	kaikki_enwiktionary
+	teraz zaraz	przysłówek										<-- NORMALIZED | RAW -->	16	"m2VjAu5b"	kaikki_enwiktionary
+	bezlisz	przysłówek										<-- NORMALIZED | RAW -->	55	"La948Ueu"	kaikki_enwiktionary
+	na pierwszy ogień	przysłówek										<-- NORMALIZED | RAW -->	5	"UVpSRpfn"	kaikki_enwiktionary
+	na hura	przysłówek										<-- NORMALIZED | RAW -->	50	"ny59QhgV"	kaikki_enwiktionary
+	siemasz	wykrzyknik										<-- NORMALIZED | RAW -->	8	"tiGpp~bb"	kaikki_enwiktionary
+	trzymać się za kieszeń	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"OE8OJ2q9"	kaikki_enwiktionary
+	Froncek	rzeczownik				męski osobowy						<-- NORMALIZED | RAW -->	2	"FWqDQeKD"	kaikki_enwiktionary
+	Łuka	rzeczownik				męski osobowy						<-- NORMALIZED | RAW -->	2	"eZdoVOeG"	kaikki_enwiktionary
+	obrosę	przysłówek										<-- NORMALIZED | RAW -->	2	"PwaiseHy"	kaikki_enwiktionary
+	na ogólak	przysłówek										<-- NORMALIZED | RAW -->	2	"4y8qD1-x"	kaikki_enwiktionary
+	Teocha	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"lPv2sz8e"	kaikki_enwiktionary
+	Uliśka	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"pVU1sogl"	kaikki_enwiktionary
+	Wichta	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"JmWMFBsj"	kaikki_enwiktionary
+	bałąk	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"ZGCjEmUU"	kaikki_enwiktionary
+	chylądzią	przysłówek										<-- NORMALIZED | RAW -->	2	"xTjhpd1C"	kaikki_enwiktionary
+	obświarczyć	czasownik							dokonany			<-- NORMALIZED | RAW -->	31	"ZRJPvuwV"	kaikki_enwiktionary
+	Ruzia	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"emGchXBf"	kaikki_enwiktionary
+	tu nie bądź	przysłówek										<-- NORMALIZED | RAW -->	2	"tgF-TDd~"	kaikki_enwiktionary
+	Wychowa	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"LtoRAoe4"	kaikki_enwiktionary
+	anksel	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"cX1UYAbV"	kaikki_enwiktionary
+	bólca	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"C0qEJHAX"	kaikki_enwiktionary
+	na wypadek	przyimek										<-- NORMALIZED | RAW -->	5	"JEV538Rz"	kaikki_enwiktionary
+	cetno	przysłówek										<-- NORMALIZED | RAW -->	56	"VEejpJrh"	kaikki_enwiktionary
+	durchem	przysłówek										<-- NORMALIZED | RAW -->	2	"-c084mzL"	kaikki_enwiktionary
+	chwiérutać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"sRY7rcbm"	kaikki_enwiktionary
+	omóna	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"XMjyOtKT"	kaikki_enwiktionary
+	przepusta	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"7uYL7fIt"	kaikki_enwiktionary
+	supernacja	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"b546QXCP"	kaikki_enwiktionary
+	sprachać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	57	"E7jYiQHO"	kaikki_enwiktionary
+	kucyć	czasownik							dokonany			<-- NORMALIZED | RAW -->	57	"TQxA58-F"	kaikki_enwiktionary
+	bultać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"HNCbmyao"	kaikki_enwiktionary
+	chachmęt	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"BpX-BlPS"	kaikki_enwiktionary
+	socjo-	afiks										<-- NORMALIZED | RAW -->	1	"VUy1BCLk"	kaikki_enwiktionary
+	memel	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"MKgaLMQv"	kaikki_enwiktionary
+	mytłać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"UfvufM~j"	kaikki_enwiktionary
+	pokracz	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"Ggt~rNCJ"	kaikki_enwiktionary
+	biec jak rajtar	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"0q9BSHlP"	kaikki_enwiktionary
+	szpel	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"YCm~uNeB"	kaikki_enwiktionary
+	chrochać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	57	"M~~IyxXN"	kaikki_enwiktionary
+	cytak	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"KHmOcH5r"	kaikki_enwiktionary
+	jakkléj	przysłówek										<-- NORMALIZED | RAW -->	2	"MCNPwasL"	kaikki_enwiktionary
+	naprochy	rzeczownik		mnoga		męski żywotny, męski nieżywotny, żeński, nijaki						<-- NORMALIZED | RAW -->	58	"OjmZIU9n"	kaikki_enwiktionary
+	na za rok	przysłówek										<-- NORMALIZED | RAW -->	2	"mezeWlz-"	kaikki_enwiktionary
+	onoraz	przysłówek										<-- NORMALIZED | RAW -->	2	"cil~UAaQ"	kaikki_enwiktionary
+	sygit	przysłówek										<-- NORMALIZED | RAW -->	2	"WdoeJD0t"	kaikki_enwiktionary
+	zawdy	przysłówek										<-- NORMALIZED | RAW -->	9	"84byHa6X"	kaikki_enwiktionary
+	zwága	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"e-Orly3s"	kaikki_enwiktionary
+	kołowrot	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"YSvFQaYT"	kaikki_enwiktionary
+	jęka	rzeczownik				żeński						<-- NORMALIZED | RAW -->	59	"ooelfgZI"	kaikki_enwiktionary
+	ordnung	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	10	"3Jzt7Oi3"	kaikki_enwiktionary
+	orzołek	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"0pRIvZEn"	kaikki_enwiktionary
+	pośrodek	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	10	"~ayWkX3I"	kaikki_enwiktionary
+	dziaka	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"gCt~GGtb"	kaikki_enwiktionary
+	taraszkować	czasownik							niedokonany			<-- NORMALIZED | RAW -->	57	"FI~tzEVo"	kaikki_enwiktionary
+	dzień dnia	przysłówek										<-- NORMALIZED | RAW -->	2	"caaXK5Fn"	kaikki_enwiktionary
+	kucbaja	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"YDLqpDSm"	kaikki_enwiktionary
+	gách	rzeczownik				męski osobowy						<-- NORMALIZED | RAW -->	2	"Uqwkv3cn"	kaikki_enwiktionary
+	przodziéj	przysłówek										<-- NORMALIZED | RAW -->	2	"LMq1a5WX"	kaikki_enwiktionary
+	zgłęba	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"WC4dfmfp"	kaikki_enwiktionary
+	hónem	przysłówek										<-- NORMALIZED | RAW -->	2	"zKMkzPWu"	kaikki_enwiktionary
+	Jędryś	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"6UVrWIhP"	kaikki_enwiktionary
+	pobłoga	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"ztOM7xUI"	kaikki_enwiktionary
+	boszcz	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"J8c0PN~A"	kaikki_enwiktionary
+	przerąb	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"hw118n12"	kaikki_enwiktionary
+	stoják	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"Xop6APhx"	kaikki_enwiktionary
+	dziád	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"6mRO-N~d"	kaikki_enwiktionary
+	gląd	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"vB3~S34p"	kaikki_enwiktionary
+	o male	przysłówek										<-- NORMALIZED | RAW -->	2	"yp~Ik6Ar"	kaikki_enwiktionary
+	nasád	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"iYA3KlMl"	kaikki_enwiktionary
+	w cały świat	przysłówek										<-- NORMALIZED | RAW -->	60	"8rItOi-u"	kaikki_enwiktionary
+	poskuta	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"XF-de7NC"	kaikki_enwiktionary
+	spława	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"SHHuOqFE"	kaikki_enwiktionary
+	pomrzyć	czasownik							dokonany			<-- NORMALIZED | RAW -->	57	"BvVEK25B"	kaikki_enwiktionary
+	mieć romans	czasownik							niedokonany			<-- NORMALIZED | RAW -->	61	"ncLHDqqP"	kaikki_enwiktionary
+	czajkiem	przysłówek										<-- NORMALIZED | RAW -->	2	"MePFb3J6"	kaikki_enwiktionary
+	przekomary	rzeczownik		mnoga		męski żywotny, męski nieżywotny, żeński, nijaki						<-- NORMALIZED | RAW -->	58	"WAMMOid3"	kaikki_enwiktionary
+	wyćwika	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"~yHYsn6l"	kaikki_enwiktionary
+	bułasyć	czasownik							niedokonany			<-- NORMALIZED | RAW -->	57	"-qUPkvY6"	kaikki_enwiktionary
+	odchrzypnąć	czasownik							dokonany			<-- NORMALIZED | RAW -->	31	"mVyA-McV"	kaikki_enwiktionary
+	pedać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"1tLxvKS9"	kaikki_enwiktionary
+	w opak	przysłówek										<-- NORMALIZED | RAW -->	2	"EPn~9Tng"	kaikki_enwiktionary
+	námioł	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"J8Iwi21u"	kaikki_enwiktionary
+	na młóto	przysłówek										<-- NORMALIZED | RAW -->	5	"zFlmI7rF"	kaikki_enwiktionary
+	ôdmach	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"CKOMMLhf"	kaikki_enwiktionary
+	prácka	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"2StIfcZp"	kaikki_enwiktionary
+	záchciáł	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"7vkpbE1j"	kaikki_enwiktionary
+	bącek	rzeczownik				męski żywotny						<-- NORMALIZED | RAW -->	2	"nTZ45qsr"	kaikki_enwiktionary
+	psia bryć	rzeczownik				żeński						<-- NORMALIZED | RAW -->	62	"TItXOeQl"	kaikki_enwiktionary
+	pál	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"dbXZf-Jn"	kaikki_enwiktionary
+	wszeń	przysłówek										<-- NORMALIZED | RAW -->	2	"-D7Q~0MY"	kaikki_enwiktionary
+	na uwziątek	przysłówek										<-- NORMALIZED | RAW -->	2	"OH8JSEcJ"	kaikki_enwiktionary
+	przełaz	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"TgWj1hwB"	kaikki_enwiktionary
+	upodoba	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"L1bH-CjI"	kaikki_enwiktionary
+	mieć za nic	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"9areLv-A"	kaikki_enwiktionary
+	wsegdy	przysłówek										<-- NORMALIZED | RAW -->	2	"r0WuTkLY"	kaikki_enwiktionary
+	hołowa	rzeczownik				żeński						<-- NORMALIZED | RAW -->	55	"mJAZiotL"	kaikki_enwiktionary
+	trzymać krótko	czasownik							niedokonany			<-- NORMALIZED | RAW -->	63	"yYVhHFk3"	kaikki_enwiktionary
+	Aguś	rzeczownik				żeński						<-- NORMALIZED | RAW -->	64	"pe64auuv"	kaikki_enwiktionary
+	szczupać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"rAN3Kw1j"	kaikki_enwiktionary
+	brzustynki	rzeczownik		mnoga		męski żywotny, męski nieżywotny, żeński, nijaki						<-- NORMALIZED | RAW -->	58	"VQAELFx7"	kaikki_enwiktionary
+	ćklánka	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"n4E992Wx"	kaikki_enwiktionary
+	konnami	przysłówek										<-- NORMALIZED | RAW -->	2	"esUVHHYk"	kaikki_enwiktionary
+	odrzyny	rzeczownik		mnoga		męski żywotny, męski nieżywotny, żeński, nijaki						<-- NORMALIZED | RAW -->	58	"7Xc9h125"	kaikki_enwiktionary
+	na podób	przyimek										<-- NORMALIZED | RAW -->	9	"4hk4NCVH"	kaikki_enwiktionary
+	precesyjá	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"31VtHLNr"	kaikki_enwiktionary
+	przyznawać się do siebie	czasownik							niedokonany			<-- NORMALIZED | RAW -->	57	"72oinJHz"	kaikki_enwiktionary
+	nę	wykrzyknik										<-- NORMALIZED | RAW -->	55	"dwt~Jbzr"	kaikki_enwiktionary
+	na sprzedaż	przysłówek										<-- NORMALIZED | RAW -->	5	"gDnjjR9o"	kaikki_enwiktionary
+	wziąć się w półki	czasownik							dokonany			<-- NORMALIZED | RAW -->	57	"CEi3FPn~"	kaikki_enwiktionary
+	scesnóć	czasownik							dokonany			<-- NORMALIZED | RAW -->	57	"eMVaMhmS"	kaikki_enwiktionary
+	tak trzymać	wykrzyknik										<-- NORMALIZED | RAW -->	5	"mxVf1-Wi"	kaikki_enwiktionary
+	gawrosz	rzeczownik				męski osobowy						<-- NORMALIZED | RAW -->	7	"l33NZsul"	kaikki_enwiktionary
+	ôbstoje	rzeczownik		mnoga		męski żywotny, męski nieżywotny, żeński, nijaki						<-- NORMALIZED | RAW -->	58	"GCYyRm~m"	kaikki_enwiktionary
+	unistorzyć	czasownik							dokonany			<-- NORMALIZED | RAW -->	31	"RQ9oqDqF"	kaikki_enwiktionary
+	za kawałek	przysłówek										<-- NORMALIZED | RAW -->	9	"6vI0Pg9W"	kaikki_enwiktionary
+	krosić	czasownik							niedokonany			<-- NORMALIZED | RAW -->	65	"HJVKiPET"	kaikki_enwiktionary
+	być za pumietło	czasownik							niedokonany			<-- NORMALIZED | RAW -->	37	"mo6d9UOr"	kaikki_enwiktionary
+	porgać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	37	"X8CZQxTP"	kaikki_enwiktionary
+	prukać kwiaty wodą	czasownik							niedokonany			<-- NORMALIZED | RAW -->	9	"AvqNmLPu"	kaikki_enwiktionary
+	przyłozóny	czasownik	imiesłów przymiotnikowy bierny									<-- NORMALIZED | RAW -->	66	"dB8e3~2R"	kaikki_enwiktionary
+	serzyć	czasownik							niedokonany			<-- NORMALIZED | RAW -->	9	"H7ipK-8A"	kaikki_enwiktionary
+	swędra	rzeczownik				żeński						<-- NORMALIZED | RAW -->	9	"r66rlQUB"	kaikki_enwiktionary
+	ûgodać	czasownik							dokonany			<-- NORMALIZED | RAW -->	9	"cCRswbge"	kaikki_enwiktionary
+	ûpęd	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	9	"VHvvPIUx"	kaikki_enwiktionary
+	zdziery	rzeczownik		mnoga		męski żywotny, męski nieżywotny, żeński, nijaki						<-- NORMALIZED | RAW -->	67	"xIgBeNi3"	kaikki_enwiktionary
+	znowiać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	65	"KGCVbu1x"	kaikki_enwiktionary
+	koleją	przysłówek										<-- NORMALIZED | RAW -->	2	"L2-sdFO9"	kaikki_enwiktionary
+	Biała Noga	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"Fm3iK~JF"	kaikki_enwiktionary
+	Cárna	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"TCSHS4uK"	kaikki_enwiktionary
+	raz w kilka czas	przysłówek										<-- NORMALIZED | RAW -->	2	"M4InQaRN"	kaikki_enwiktionary
+	dziś na jutro	przysłówek										<-- NORMALIZED | RAW -->	2	"pLCjJTHI"	kaikki_enwiktionary
+	po równo	przysłówek										<-- NORMALIZED | RAW -->	5	"pO1~6Ato"	kaikki_enwiktionary
+	przyjść na koniec	czasownik							dokonany			<-- NORMALIZED | RAW -->	57	"8rZPR~25"	kaikki_enwiktionary
+	kurła	wykrzyknik										<-- NORMALIZED | RAW -->	68	"UB1XBfij"	kaikki_enwiktionary
+	Młódka	rzeczownik				żeński						<-- NORMALIZED | RAW -->	2	"QYvRLY4T"	kaikki_enwiktionary
+	oddany chleb	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"e4bpnQ6X"	kaikki_enwiktionary
+	Bogu oddawać	czasownik							niedokonany			<-- NORMALIZED | RAW -->	31	"7wy1dfAU"	kaikki_enwiktionary
+	kę	przysłówek										<-- NORMALIZED | RAW -->	9	"tyMduSVC"	kaikki_enwiktionary
+	skręta	rzeczownik				żeński						<-- NORMALIZED | RAW -->	9	"2IXW2zlE"	kaikki_enwiktionary
+	sporząda	rzeczownik				żeński						<-- NORMALIZED | RAW -->	9	"C5A6LHAu"	kaikki_enwiktionary
+	wydzierz	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	9	"6OejbImi"	kaikki_enwiktionary
+	ausius	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"LrQPvhy3"	kaikki_enwiktionary
+	copnik	rzeczownik				męski osobowy						<-- NORMALIZED | RAW -->	2	"UpepIpkp"	kaikki_enwiktionary
+	mieć na piwo	czasownik							niedokonany			<-- NORMALIZED | RAW -->	57	"t6ke8liD"	kaikki_enwiktionary
+	dopust boski	rzeczownik				męski nieżywotny						<-- NORMALIZED | RAW -->	2	"1ASe1TKt"	kaikki_enwiktionary
+	godać na jedno	czasownik							niedokonany			<-- NORMALIZED | RAW -->	13	"ySbfQTDg"	kaikki_enwiktionary
+	a tu	przysłówek										<-- NORMALIZED | RAW -->	2	"QazRlUgY"	kaikki_enwiktionary
+	a tymczasem	przysłówek										<-- NORMALIZED | RAW -->	2	"iOF-bcny"	kaikki_enwiktionary
+	tak i owak	przysłówek										<-- NORMALIZED | RAW -->	5	"px9HcnGu"	kaikki_enwiktionary
+	tak jakoś	przysłówek										<-- NORMALIZED | RAW -->	2	"dS5qfyvn"	kaikki_enwiktionary

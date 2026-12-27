@@ -4,10 +4,15 @@ import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.pipeline.parsed_sources.constants import POS_LABELS
+from polmorfex.pipeline.parsed_sources.constants import (
+    CTAG_FEATURE_SLOTS,
+    POS_LABELS,
+    SUBTYPE_LABELS,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -289,6 +294,39 @@ def unquote_json_str(value: str) -> str:
     if value.startswith('"'):
         return str(json.loads(value))
     return value
+
+
+_EMPTY_FEATURES: tuple[str, ...] = ("", "", "", "", "", "", "", "", "")
+_FEATURE_SLOT_COUNT = 8
+
+
+@lru_cache(maxsize=4096)
+def split_ctag_columns(ctag: str) -> str:
+    """Split an NKJP/SGJP ``ctag`` into 9 tab-joined Polish columns."""
+    if not ctag:
+        return "\t".join(_EMPTY_FEATURES)
+    parts = ctag.split(":")
+    head = parts[0]
+    head_tokens = head.split(".")
+    if all(tok in CTAG_FEATURE_SLOTS for tok in head_tokens):
+        subtype = ""
+        feat_parts = parts
+    else:
+        subtype = SUBTYPE_LABELS.get(head, "")
+        feat_parts = parts[1:]
+    slots: list[list[str]] = [[] for _ in range(_FEATURE_SLOT_COUNT)]
+    for part in feat_parts:
+        for tok in part.split("."):
+            if not tok:
+                continue
+            mapping = CTAG_FEATURE_SLOTS.get(tok)
+            if mapping is None:
+                msg = f"Unknown NKJP/SGJP feature token: {tok!r} in {ctag!r}"
+                raise ValueError(msg)
+            slot_idx, label = mapping
+            if label not in slots[slot_idx]:
+                slots[slot_idx].append(label)
+    return "\t".join((subtype, *(", ".join(s) for s in slots)))
 
 
 def _pos_label(code: str) -> str:

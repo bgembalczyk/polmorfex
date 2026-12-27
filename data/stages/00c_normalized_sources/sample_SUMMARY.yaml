@@ -20,12 +20,20 @@ tables:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 31
-    bytes: 2605
+    bytes: 3718
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - ns
     - dataset
@@ -33,12 +41,20 @@ tables:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
     rows: 2203
-    bytes: 237688
+    bytes: 349105
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - senses.id.hash
     - sources
@@ -73,12 +89,20 @@ tables:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 10220
+    bytes: 13262
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - senses.id.hash
     - sources
@@ -113,12 +137,20 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 536
-    bytes: 45642
+    bytes: 50937
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - senses.tags
     - senses.id.hash
@@ -173,12 +205,20 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 1729
-    bytes: 186199
+    bytes: 238826
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - senses.id.hash
     - sources
@@ -186,12 +226,20 @@ tables:
     path: kaikki_plwiktionary/sample_related.tsv
     storage: git
     rows: 100
-    bytes: 7307
+    bytes: 9133
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - record_row
     - sources
@@ -226,12 +274,20 @@ tables:
     path: morphynet/sample_records.tsv
     storage: git
     rows: 200
-    bytes: 13941
+    bytes: 15609
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - morpheme
     - affix_type
@@ -240,12 +296,20 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 40
-    bytes: 2834
+    bytes: 3796
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - sources
   nkjp1m/sample_tags_schemas.tsv:
@@ -261,24 +325,40 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 6188
+    bytes: 7056
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - sources
   plwordnet/sample_synset_pos_exceptions.tsv:
     path: plwordnet/sample_synset_pos_exceptions.tsv
     storage: git
     rows: 100
-    bytes: 5642
+    bytes: 6510
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - synset_row
     - sources
@@ -303,12 +383,20 @@ tables:
     path: polimorf/sample_records.tsv
     storage: git
     rows: 281
-    bytes: 25905
+    bytes: 36838
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - sources
   polimorf/sample_tags_schemas.tsv:
@@ -341,12 +429,20 @@ tables:
     path: sgjp/sample_records.tsv
     storage: git
     rows: 251
-    bytes: 22143
+    bytes: 31976
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - sources
   sgjp/sample_tags_schemas.tsv:
@@ -362,12 +458,20 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 125
-    bytes: 13314
+    bytes: 16155
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - segmentation
     - sources
@@ -384,12 +488,20 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 213
-    bytes: 16839
+    bytes: 18611
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - kind
     - examples
@@ -398,11 +510,19 @@ tables:
     path: wiktionary_suffixes/sample_suffix_forms.tsv
     storage: git
     rows: 111
-    bytes: 7620
+    bytes: 8576
     columns:
     - form
     - lemma
     - pos
-    - ctag
+    - podklasa
+    - liczba
+    - przypadek
+    - rodzaj
+    - osoba
+    - stopień
+    - aspekt
+    - zaprzeczenie
+    - inne
     - DIVIDER
     - sources
