@@ -61,33 +61,6 @@ tables:
     - DIVIDER
     - senses.id.hash
     - sources
-  kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv
-    storage: git
-    rows: 18
-    bytes: 702
-    columns:
-    - record_row
-    - form
-    - sources
-  kaikki_enwiktionary/sample_declinable_forms_head_args2_exceptions.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms_head_args2_exceptions.tsv
-    storage: git
-    rows: 4
-    bytes: 217
-    columns:
-    - record_row
-    - head_templates.args.2
-    - sources
-  kaikki_enwiktionary/sample_declinable_forms_tags_schemas.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms_tags_schemas.tsv
-    storage: git
-    rows: 8
-    bytes: 518
-    columns:
-    - schema_id
-    - senses.tags
-    - sources
   kaikki_enwiktionary/sample_inflected_forms.tsv:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
@@ -109,33 +82,6 @@ tables:
     - DIVIDER
     - senses.id.hash
     - sources
-  kaikki_enwiktionary/sample_inflected_forms_alternatives.tsv:
-    path: kaikki_enwiktionary/sample_inflected_forms_alternatives.tsv
-    storage: git
-    rows: 157
-    bytes: 5871
-    columns:
-    - inflected_row
-    - form
-    - sources
-  kaikki_enwiktionary/sample_inflected_forms_head_args2_exceptions.tsv:
-    path: kaikki_enwiktionary/sample_inflected_forms_head_args2_exceptions.tsv
-    storage: git
-    rows: 251
-    bytes: 11737
-    columns:
-    - inflected_row
-    - head_templates.args.2
-    - sources
-  kaikki_enwiktionary/sample_inflected_forms_tags_schemas.tsv:
-    path: kaikki_enwiktionary/sample_inflected_forms_tags_schemas.tsv
-    storage: git
-    rows: 272
-    bytes: 18627
-    columns:
-    - schema_id
-    - senses.tags
-    - sources
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
@@ -152,15 +98,6 @@ tables:
     - senses.tags
     - senses.id.hash
     - sources
-  kaikki_enwiktionary/sample_records_head_name_exceptions.tsv:
-    path: kaikki_enwiktionary/sample_records_head_name_exceptions.tsv
-    storage: git
-    rows: 14
-    bytes: 518
-    columns:
-    - record_row
-    - head_templates.name
-    - sources
   kaikki_plwiktionary/sample_etymology_links.tsv:
     path: kaikki_plwiktionary/sample_etymology_links.tsv
     storage: git
@@ -169,34 +106,6 @@ tables:
     columns:
     - record_row
     - display
-    - sources
-  kaikki_plwiktionary/sample_forms_endings.tsv:
-    path: kaikki_plwiktionary/sample_forms_endings.tsv
-    storage: git
-    rows: 741
-    bytes: 151431
-    columns:
-    - pattern_id
-    - cut
-    - endings
-    - sources
-  kaikki_plwiktionary/sample_forms_tags_schemas.tsv:
-    path: kaikki_plwiktionary/sample_forms_tags_schemas.tsv
-    storage: git
-    rows: 173
-    bytes: 74346
-    columns:
-    - schema_id
-    - forms.tags
-    - sources
-  kaikki_plwiktionary/sample_pos_titles.tsv:
-    path: kaikki_plwiktionary/sample_pos_titles.tsv
-    storage: git
-    rows: 13
-    bytes: 534
-    columns:
-    - pos_title_id
-    - pos_title
     - sources
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
@@ -238,24 +147,6 @@ tables:
     - record_row
     - word
     - sources
-  kaikki_plwiktionary/sample_related_tags_schemas.tsv:
-    path: kaikki_plwiktionary/sample_related_tags_schemas.tsv
-    storage: git
-    rows: 88
-    bytes: 3971
-    columns:
-    - schema_id
-    - tags
-    - sources
-  kaikki_plwiktionary/sample_tags_schemas.tsv:
-    path: kaikki_plwiktionary/sample_tags_schemas.tsv
-    storage: git
-    rows: 34
-    bytes: 1650
-    columns:
-    - schema_id
-    - tags
-    - sources
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     storage: git
@@ -294,15 +185,6 @@ tables:
     - rzecz.plurale_tantum
     - DIVIDER
     - sources
-  nkjp1m/sample_tags_schemas.tsv:
-    path: nkjp1m/sample_tags_schemas.tsv
-    storage: git
-    rows: 233
-    bytes: 6481
-    columns:
-    - tag_id
-    - tags
-    - sources
   plwordnet/sample_lexical_entries.tsv:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
@@ -332,14 +214,6 @@ tables:
     - record_row
     - tag
     - sources
-  polimorf/sample_lexemes.tsv:
-    path: polimorf/sample_lexemes.tsv
-    storage: git
-    rows: 100
-    bytes: 2261
-    columns:
-    - lemma
-    - sources
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
@@ -368,15 +242,6 @@ tables:
     - rzecz.plurale_tantum
     - DIVIDER
     - sources
-  polimorf/sample_tags_schemas.tsv:
-    path: polimorf/sample_tags_schemas.tsv
-    storage: git
-    rows: 505
-    bytes: 19707
-    columns:
-    - tag_id
-    - tag
-    - sources
   sgjp/sample_derived_rows_exceptions.tsv:
     path: sgjp/sample_derived_rows_exceptions.tsv
     storage: git
@@ -385,14 +250,6 @@ tables:
     columns:
     - record_row
     - tag
-    - sources
-  sgjp/sample_lexemes.tsv:
-    path: sgjp/sample_lexemes.tsv
-    storage: git
-    rows: 100
-    bytes: 1905
-    columns:
-    - lemma
     - sources
   sgjp/sample_records.tsv:
     path: sgjp/sample_records.tsv
@@ -420,15 +277,6 @@ tables:
     - skrot.kropka
     - rzecz.plurale_tantum
     - DIVIDER
-    - sources
-  sgjp/sample_tags_schemas.tsv:
-    path: sgjp/sample_tags_schemas.tsv
-    storage: git
-    rows: 437
-    bytes: 14467
-    columns:
-    - tag_id
-    - tag
     - sources
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv

@@ -83,10 +83,7 @@ def test_parse_copies_only_configured_00b_sources(
             {
                 "ccpl",
                 "morphynet",
-                "nkjp1m",
-                "polimorf",
                 "polish_wfn",
-                "sgjp",
                 "unisegments_metamorphosis",
                 "wiktionary_prefixes",
                 "wiktionary_suffixes",
@@ -223,9 +220,7 @@ def test_parse_copies_only_selected_tables_for_kaikki(
     dst = output / "kaikki_enwiktionary"
     assert sorted(p.name for p in dst.iterdir()) == [
         "records.tsv",
-        "records_head_name_exceptions.tsv",
         "sample_records.tsv",
-        "sample_records_head_name_exceptions.tsv",
     ]
     assert not (output / "deferred").exists()
     assert summary["stats"] == {

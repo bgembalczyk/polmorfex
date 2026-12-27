@@ -1,49 +1,37 @@
 """Constants of the ``parsed_sources`` stage."""
 
-# Sources copied from Stage 00b into Stage 00c.
+# Sources copied verbatim (all non-deferred tables) into Stage 00c.
 COPIED_SOURCES: frozenset[str] = frozenset(
     {
         "ccpl",
         "morphynet",
-        "nkjp1m",
-        "polimorf",
         "polish_wfn",
-        "sgjp",
         "unisegments_metamorphosis",
         "wiktionary_prefixes",
         "wiktionary_suffixes",
     }
 )
 
-# Sources with selected Stage 00b tables copied into Stage 00c.
+# Sources with selected Stage 00b tables kept in Stage 00c.
+# Consumed lookup/schema/exception/alternative tables are excluded
+# because their values are already merged into the normalized outputs.
 COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
     "kaikki_enwiktionary": frozenset(
         {
             "declinable_forms.tsv",
-            "declinable_forms_alternatives.tsv",
-            "declinable_forms_head_args2_exceptions.tsv",
-            "declinable_forms_tags_schemas.tsv",
             "inflected_forms.tsv",
-            "inflected_forms_alternatives.tsv",
-            "inflected_forms_head_args2_exceptions.tsv",
-            "inflected_forms_tags_schemas.tsv",
             "records.tsv",
-            "records_head_name_exceptions.tsv",
         }
     ),
     "kaikki_plwiktionary": frozenset(
         {
             "etymology_links.tsv",
-            "forms_endings.tsv",
-            "forms_tags_schemas.tsv",
-            "pos_titles.tsv",
             "records.tsv",
             "related.tsv",
             "related_phrases.tsv",
-            "related_tags_schemas.tsv",
-            "tags_schemas.tsv",
         }
     ),
+    "nkjp1m": frozenset({"records.tsv"}),
     "obserwatorium_uw": frozenset(
         {
             "attested_forms.tsv",
@@ -59,6 +47,8 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
             "synset_pos_exceptions.tsv",
         }
     ),
+    "polimorf": frozenset({"derived_rows_exceptions.tsv", "records.tsv"}),
+    "sgjp": frozenset({"derived_rows_exceptions.tsv", "records.tsv"}),
 }
 
 # Columns excluded when copying selected Stage 00b TSV tables to 00c.
