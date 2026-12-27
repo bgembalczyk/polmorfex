@@ -1227,15 +1227,9 @@ def _build_plwordnet_entries(header: list[str], rel: str) -> RowNormalizer:
     ]
 
 
-def _build_morphynet(header: list[str], rel: str) -> RowNormalizer:
-    sw = _col_index(header, "source_word", rel)
-    tw = _col_index(header, "target_word", rel)
-    sp = _col_index(header, "source_pos", rel)
-    tp = _col_index(header, "target_pos", rel)
-    return lambda cells: [
-        ("", cells[sw], _pos_label(MORPHYNET_POS_MAP[cells[sp]]), ""),
-        ("", cells[tw], _pos_label(MORPHYNET_POS_MAP[cells[tp]]), ""),
-    ]
+def normalize_morphynet_pos(raw: str) -> str:
+    """Map a MorphyNet POS code to a Polish full label or ``''``."""
+    return _pos_label(MORPHYNET_POS_MAP[raw])
 
 
 def _build_polish_wfn(header: list[str], rel: str) -> RowNormalizer:
@@ -1316,7 +1310,6 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
     ("plwordnet", "lexical_entries.tsv"): (
         lambda ctx, h: _build_plwordnet_entries(h, ctx.rel)
     ),
-    ("morphynet", "records.tsv"): lambda ctx, h: _build_morphynet(h, ctx.rel),
     ("polish_wfn", "records.tsv"): lambda ctx, h: _build_polish_wfn(
         h, ctx.rel
     ),

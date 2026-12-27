@@ -1,201 +1,146 @@
-lemma	pos	DIVIDER	morpheme	affix_type	dataset
-różowy	przymiotnik	<-- NORMALIZED | RAW -->	awy	suffix	morphynet
-różowawy	przymiotnik	<-- NORMALIZED | RAW -->	awy	suffix	morphynet
-uważny	przymiotnik	<-- NORMALIZED | RAW -->	nie	prefix	morphynet
-nieuważny	przymiotnik	<-- NORMALIZED | RAW -->	nie	prefix	morphynet
-dziadek	rzeczownik	<-- NORMALIZED | RAW -->	pra	prefix	morphynet
-pradziadek	rzeczownik	<-- NORMALIZED | RAW -->	pra	prefix	morphynet
-mięsień	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-mięśniowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-dziadek	rzeczownik	<-- NORMALIZED | RAW -->	owiec	suffix	morphynet
-Dziadkowiec	rzeczownik	<-- NORMALIZED | RAW -->	owiec	suffix	morphynet
-ćpać	czasownik	<-- NORMALIZED | RAW -->	un	suffix	morphynet
-ćpun	rzeczownik	<-- NORMALIZED | RAW -->	un	suffix	morphynet
-różowy	przymiotnik	<-- NORMALIZED | RAW -->	jasno	prefix	morphynet
-jasnoróżowy	przymiotnik	<-- NORMALIZED | RAW -->	jasno	prefix	morphynet
-mięsień	rzeczownik	<-- NORMALIZED | RAW -->	ak	suffix	morphynet
-mięśniak	rzeczownik	<-- NORMALIZED | RAW -->	ak	suffix	morphynet
-ćpać	czasownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-ćpanie	rzeczownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-jankes	rzeczownik	<-- NORMALIZED | RAW -->	ski	suffix	morphynet
-jankeski	przymiotnik	<-- NORMALIZED | RAW -->	ski	suffix	morphynet
-sowietologia	rzeczownik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-sowietologiczny	przymiotnik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-dotyk	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-dotykowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-jankes	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-jankeska	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-Jankes	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-Jankeska	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-łono	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-łonowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-powolny	przymiotnik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-powolność	rzeczownik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-prawica	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-prawicowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-różowy	przymiotnik	<-- NORMALIZED | RAW -->	o	suffix	morphynet
-różowo	przysłówek	<-- NORMALIZED | RAW -->	o	suffix	morphynet
-powolny	przymiotnik	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-powolnie	przysłówek	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-dewastować	czasownik	<-- NORMALIZED | RAW -->	z	prefix	morphynet
-zdewastować	czasownik	<-- NORMALIZED | RAW -->	z	prefix	morphynet
-marzyciel	rzeczownik	<-- NORMALIZED | RAW -->	ski	suffix	morphynet
-marzycielski	przymiotnik	<-- NORMALIZED | RAW -->	ski	suffix	morphynet
-marzyciel	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-marzycielka	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-uważny	przymiotnik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-uważność	rzeczownik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-uważny	przymiotnik	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-uważnie	przysłówek	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-korelacja	rzeczownik	<-- NORMALIZED | RAW -->	ować	suffix	morphynet
-korelować	czasownik	<-- NORMALIZED | RAW -->	ować	suffix	morphynet
-bezstronny	przymiotnik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-bezstronność	rzeczownik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-osnowa	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-marzyciel	rzeczownik	<-- NORMALIZED | RAW -->	stwo	suffix	morphynet
-marzycielstwo	rzeczownik	<-- NORMALIZED | RAW -->	stwo	suffix	morphynet
-mililitr	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-mililitrowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	na	prefix	morphynet
-nasnuć	czasownik	<-- NORMALIZED | RAW -->	na	prefix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	o	prefix	morphynet
-osnuć	czasownik	<-- NORMALIZED | RAW -->	o	prefix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	po	prefix	morphynet
-posnuć	czasownik	<-- NORMALIZED | RAW -->	po	prefix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	roz	prefix	morphynet
-rozsnuć	czasownik	<-- NORMALIZED | RAW -->	roz	prefix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	u	prefix	morphynet
-usnuć	czasownik	<-- NORMALIZED | RAW -->	u	prefix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	w	prefix	morphynet
-wsnuć	czasownik	<-- NORMALIZED | RAW -->	w	prefix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	wy	prefix	morphynet
-wysnuć	czasownik	<-- NORMALIZED | RAW -->	wy	prefix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	za	prefix	morphynet
-zasnuć	czasownik	<-- NORMALIZED | RAW -->	za	prefix	morphynet
-różowy	przymiotnik	<-- NORMALIZED | RAW -->	utki	suffix	morphynet
-różowiutki	przymiotnik	<-- NORMALIZED | RAW -->	utki	suffix	morphynet
-nota	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-notka	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-androginia	rzeczownik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-androginiczny	przymiotnik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-asymetria	rzeczownik	<-- NORMALIZED | RAW -->	ny	suffix	morphynet
-asymetryczny	przymiotnik	<-- NORMALIZED | RAW -->	ny	suffix	morphynet
-asymetria	rzeczownik	<-- NORMALIZED | RAW -->	yczny	suffix	morphynet
-asymetryczny	przymiotnik	<-- NORMALIZED | RAW -->	yczny	suffix	morphynet
-bezstronny	przymiotnik	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-bezstronnie	przysłówek	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-dziadek	rzeczownik	<-- NORMALIZED | RAW -->	ek	suffix	morphynet
-dziadeczek	rzeczownik	<-- NORMALIZED | RAW -->	ek	suffix	morphynet
-dziadek	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-dziadkowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-nota	rzeczownik	<-- NORMALIZED | RAW -->	ować	suffix	morphynet
-notować	czasownik	<-- NORMALIZED | RAW -->	ować	suffix	morphynet
-różowy	przymiotnik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-różowość	rzeczownik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-różowy	przymiotnik	<-- NORMALIZED | RAW -->	ić	suffix	morphynet
-różowić	czasownik	<-- NORMALIZED | RAW -->	ić	suffix	morphynet
-różowy	przymiotnik	<-- NORMALIZED | RAW -->	uchny	suffix	morphynet
-różowiuchny	przymiotnik	<-- NORMALIZED | RAW -->	uchny	suffix	morphynet
-dotyk	rzeczownik	<-- NORMALIZED | RAW -->	ać	suffix	morphynet
-dotykać	czasownik	<-- NORMALIZED | RAW -->	ać	suffix	morphynet
-dotyk	rzeczownik	<-- NORMALIZED | RAW -->	alny	suffix	morphynet
-dotykalny	przymiotnik	<-- NORMALIZED | RAW -->	alny	suffix	morphynet
-Saudyjczyk	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-Saudyjka	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-wyczesywać	czasownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-wyczesywanie	rzeczownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-podciśnienie	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-podciśnieniowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-echolalia	rzeczownik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-echolaliczny	przymiotnik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-niekonsekwentny	przymiotnik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-niekonsekwentność	rzeczownik	<-- NORMALIZED | RAW -->	ość	suffix	morphynet
-niekonsekwentny	przymiotnik	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-niekonsekwentnie	przysłówek	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-powolny	przymiotnik	<-- NORMALIZED | RAW -->	ak	suffix	morphynet
-powolniak	rzeczownik	<-- NORMALIZED | RAW -->	ak	suffix	morphynet
-korelacja	rzeczownik	<-- NORMALIZED | RAW -->	auto	prefix	morphynet
-autokorelacja	rzeczownik	<-- NORMALIZED | RAW -->	auto	prefix	morphynet
-korelacja	rzeczownik	<-- NORMALIZED | RAW -->	ny	suffix	morphynet
-korelacyjny	przymiotnik	<-- NORMALIZED | RAW -->	ny	suffix	morphynet
-dębiczanin	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-dębiczanka	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-ćpać	czasownik	<-- NORMALIZED | RAW -->	acz	suffix	morphynet
-ćpacz	rzeczownik	<-- NORMALIZED | RAW -->	acz	suffix	morphynet
-ćpać	czasownik	<-- NORMALIZED | RAW -->	nąć	suffix	morphynet
-ćpnąć	czasownik	<-- NORMALIZED | RAW -->	nąć	suffix	morphynet
-ćpać	czasownik	<-- NORMALIZED | RAW -->	za	prefix	morphynet
-zaćpać	czasownik	<-- NORMALIZED | RAW -->	za	prefix	morphynet
-ceklarz	rzeczownik	<-- NORMALIZED | RAW -->	stwo	suffix	morphynet
-ceklarstwo	rzeczownik	<-- NORMALIZED | RAW -->	stwo	suffix	morphynet
-ceklarz	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-ceklarka	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-ceklarz	rzeczownik	<-- NORMALIZED | RAW -->	ski	suffix	morphynet
-ceklarski	przymiotnik	<-- NORMALIZED | RAW -->	ski	suffix	morphynet
-kapsel	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-kapslowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-powątpiewać	czasownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-powątpiewanie	rzeczownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-przyznawać	czasownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-przyznawanie	rzeczownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-szarawy	przymiotnik	<-- NORMALIZED | RAW -->	o	suffix	morphynet
-szarawo	przysłówek	<-- NORMALIZED | RAW -->	o	suffix	morphynet
-prawica	rzeczownik	<-- NORMALIZED | RAW -->	owiec	suffix	morphynet
-prawicowiec	rzeczownik	<-- NORMALIZED | RAW -->	owiec	suffix	morphynet
-prawica	rzeczownik	<-- NORMALIZED | RAW -->	ek	suffix	morphynet
-prawiczek	rzeczownik	<-- NORMALIZED | RAW -->	ek	suffix	morphynet
-prawica	rzeczownik	<-- NORMALIZED | RAW -->	ówka	suffix	morphynet
-prawicówka	rzeczownik	<-- NORMALIZED | RAW -->	ówka	suffix	morphynet
-dyżurny	przymiotnik	<-- NORMALIZED | RAW -->	a	suffix	morphynet
-dyżurna	rzeczownik	<-- NORMALIZED | RAW -->	a	suffix	morphynet
-timokracja	rzeczownik	<-- NORMALIZED | RAW -->	yczny	suffix	morphynet
-timokratyczny	przymiotnik	<-- NORMALIZED | RAW -->	yczny	suffix	morphynet
-łono	rzeczownik	<-- NORMALIZED | RAW -->	ak	suffix	morphynet
-łoniak	rzeczownik	<-- NORMALIZED | RAW -->	ak	suffix	morphynet
-proklamować	czasownik	<-- NORMALIZED | RAW -->	cja	suffix	morphynet
-proklamacja	rzeczownik	<-- NORMALIZED | RAW -->	cja	suffix	morphynet
-proklamować	czasownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-proklamowanie	rzeczownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-dewastować	czasownik	<-- NORMALIZED | RAW -->	cja	suffix	morphynet
-dewastacja	rzeczownik	<-- NORMALIZED | RAW -->	cja	suffix	morphynet
-dewastować	czasownik	<-- NORMALIZED | RAW -->	ator	suffix	morphynet
-dewastator	rzeczownik	<-- NORMALIZED | RAW -->	ator	suffix	morphynet
-dewastować	czasownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-dewastowanie	rzeczownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-makulatura	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-makulaturowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-gastroenterolog	rzeczownik	<-- NORMALIZED | RAW -->	ia	suffix	morphynet
-gastroenterologia	rzeczownik	<-- NORMALIZED | RAW -->	ia	suffix	morphynet
-gastroenterolog	rzeczownik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-gastroenterologiczny	przymiotnik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-falset	rzeczownik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-falsetowy	przymiotnik	<-- NORMALIZED | RAW -->	owy	suffix	morphynet
-falset	rzeczownik	<-- NORMALIZED | RAW -->	ista	suffix	morphynet
-falsecista	rzeczownik	<-- NORMALIZED | RAW -->	ista	suffix	morphynet
-falset	rzeczownik	<-- NORMALIZED | RAW -->	ysta	suffix	morphynet
-falsetysta	rzeczownik	<-- NORMALIZED | RAW -->	ysta	suffix	morphynet
-falset	rzeczownik	<-- NORMALIZED | RAW -->	ik	suffix	morphynet
-falsecik	rzeczownik	<-- NORMALIZED | RAW -->	ik	suffix	morphynet
-kontrastowanie	rzeczownik	<-- NORMALIZED | RAW -->	s	prefix	morphynet
-skontrastowanie	rzeczownik	<-- NORMALIZED | RAW -->	s	prefix	morphynet
-snuć	czasownik	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-snucie	rzeczownik	<-- NORMALIZED | RAW -->	ie	suffix	morphynet
-utrwalać	czasownik	<-- NORMALIZED | RAW -->	acz	suffix	morphynet
-utrwalacz	rzeczownik	<-- NORMALIZED | RAW -->	acz	suffix	morphynet
-utrwalać	czasownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-utrwalanie	rzeczownik	<-- NORMALIZED | RAW -->	anie	suffix	morphynet
-regulaminowy	przymiotnik	<-- NORMALIZED | RAW -->	o	suffix	morphynet
-regulaminowo	przysłówek	<-- NORMALIZED | RAW -->	o	suffix	morphynet
-hetytologia	rzeczownik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-hetytologiczny	przymiotnik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-tczewianin	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-tczewianka	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-władysławianin	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-władysławianka	rzeczownik	<-- NORMALIZED | RAW -->	ka	suffix	morphynet
-poganizowanie	rzeczownik	<-- NORMALIZED | RAW -->	s	prefix	morphynet
-spoganizowanie	rzeczownik	<-- NORMALIZED | RAW -->	s	prefix	morphynet
-letarg	rzeczownik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-letargiczny	przymiotnik	<-- NORMALIZED | RAW -->	iczny	suffix	morphynet
-dotyk	rzeczownik	<-- NORMALIZED | RAW -->	yć	suffix	morphynet
-dotyczyć	czasownik	<-- NORMALIZED | RAW -->	yć	suffix	morphynet
+lemma	pos	DIVIDER
+różowy	przymiotnik	<-- NORMALIZED | RAW -->
+różowawy	przymiotnik	<-- NORMALIZED | RAW -->
+uważny	przymiotnik	<-- NORMALIZED | RAW -->
+nieuważny	przymiotnik	<-- NORMALIZED | RAW -->
+dziadek	rzeczownik	<-- NORMALIZED | RAW -->
+pradziadek	rzeczownik	<-- NORMALIZED | RAW -->
+mięsień	rzeczownik	<-- NORMALIZED | RAW -->
+mięśniowy	przymiotnik	<-- NORMALIZED | RAW -->
+Dziadkowiec	rzeczownik	<-- NORMALIZED | RAW -->
+ćpać	czasownik	<-- NORMALIZED | RAW -->
+ćpun	rzeczownik	<-- NORMALIZED | RAW -->
+jasnoróżowy	przymiotnik	<-- NORMALIZED | RAW -->
+mięśniak	rzeczownik	<-- NORMALIZED | RAW -->
+ćpanie	rzeczownik	<-- NORMALIZED | RAW -->
+jankes	rzeczownik	<-- NORMALIZED | RAW -->
+jankeski	przymiotnik	<-- NORMALIZED | RAW -->
+sowietologia	rzeczownik	<-- NORMALIZED | RAW -->
+sowietologiczny	przymiotnik	<-- NORMALIZED | RAW -->
+dotyk	rzeczownik	<-- NORMALIZED | RAW -->
+dotykowy	przymiotnik	<-- NORMALIZED | RAW -->
+jankeska	rzeczownik	<-- NORMALIZED | RAW -->
+Jankes	rzeczownik	<-- NORMALIZED | RAW -->
+Jankeska	rzeczownik	<-- NORMALIZED | RAW -->
+łono	rzeczownik	<-- NORMALIZED | RAW -->
+łonowy	przymiotnik	<-- NORMALIZED | RAW -->
+powolny	przymiotnik	<-- NORMALIZED | RAW -->
+powolność	rzeczownik	<-- NORMALIZED | RAW -->
+prawica	rzeczownik	<-- NORMALIZED | RAW -->
+prawicowy	przymiotnik	<-- NORMALIZED | RAW -->
+różowo	przysłówek	<-- NORMALIZED | RAW -->
+powolnie	przysłówek	<-- NORMALIZED | RAW -->
+dewastować	czasownik	<-- NORMALIZED | RAW -->
+zdewastować	czasownik	<-- NORMALIZED | RAW -->
+marzyciel	rzeczownik	<-- NORMALIZED | RAW -->
+marzycielski	przymiotnik	<-- NORMALIZED | RAW -->
+marzycielka	rzeczownik	<-- NORMALIZED | RAW -->
+uważność	rzeczownik	<-- NORMALIZED | RAW -->
+uważnie	przysłówek	<-- NORMALIZED | RAW -->
+korelacja	rzeczownik	<-- NORMALIZED | RAW -->
+korelować	czasownik	<-- NORMALIZED | RAW -->
+bezstronny	przymiotnik	<-- NORMALIZED | RAW -->
+bezstronność	rzeczownik	<-- NORMALIZED | RAW -->
+snuć	czasownik	<-- NORMALIZED | RAW -->
+osnowa	rzeczownik	<-- NORMALIZED | RAW -->
+marzycielstwo	rzeczownik	<-- NORMALIZED | RAW -->
+mililitr	rzeczownik	<-- NORMALIZED | RAW -->
+mililitrowy	przymiotnik	<-- NORMALIZED | RAW -->
+nasnuć	czasownik	<-- NORMALIZED | RAW -->
+osnuć	czasownik	<-- NORMALIZED | RAW -->
+posnuć	czasownik	<-- NORMALIZED | RAW -->
+rozsnuć	czasownik	<-- NORMALIZED | RAW -->
+usnuć	czasownik	<-- NORMALIZED | RAW -->
+wsnuć	czasownik	<-- NORMALIZED | RAW -->
+wysnuć	czasownik	<-- NORMALIZED | RAW -->
+zasnuć	czasownik	<-- NORMALIZED | RAW -->
+różowiutki	przymiotnik	<-- NORMALIZED | RAW -->
+nota	rzeczownik	<-- NORMALIZED | RAW -->
+notka	rzeczownik	<-- NORMALIZED | RAW -->
+androginia	rzeczownik	<-- NORMALIZED | RAW -->
+androginiczny	przymiotnik	<-- NORMALIZED | RAW -->
+asymetria	rzeczownik	<-- NORMALIZED | RAW -->
+asymetryczny	przymiotnik	<-- NORMALIZED | RAW -->
+bezstronnie	przysłówek	<-- NORMALIZED | RAW -->
+dziadeczek	rzeczownik	<-- NORMALIZED | RAW -->
+dziadkowy	przymiotnik	<-- NORMALIZED | RAW -->
+notować	czasownik	<-- NORMALIZED | RAW -->
+różowość	rzeczownik	<-- NORMALIZED | RAW -->
+różowić	czasownik	<-- NORMALIZED | RAW -->
+różowiuchny	przymiotnik	<-- NORMALIZED | RAW -->
+dotykać	czasownik	<-- NORMALIZED | RAW -->
+dotykalny	przymiotnik	<-- NORMALIZED | RAW -->
+Saudyjczyk	rzeczownik	<-- NORMALIZED | RAW -->
+Saudyjka	rzeczownik	<-- NORMALIZED | RAW -->
+wyczesywać	czasownik	<-- NORMALIZED | RAW -->
+wyczesywanie	rzeczownik	<-- NORMALIZED | RAW -->
+podciśnienie	rzeczownik	<-- NORMALIZED | RAW -->
+podciśnieniowy	przymiotnik	<-- NORMALIZED | RAW -->
+echolalia	rzeczownik	<-- NORMALIZED | RAW -->
+echolaliczny	przymiotnik	<-- NORMALIZED | RAW -->
+niekonsekwentny	przymiotnik	<-- NORMALIZED | RAW -->
+niekonsekwentność	rzeczownik	<-- NORMALIZED | RAW -->
+niekonsekwentnie	przysłówek	<-- NORMALIZED | RAW -->
+powolniak	rzeczownik	<-- NORMALIZED | RAW -->
+autokorelacja	rzeczownik	<-- NORMALIZED | RAW -->
+korelacyjny	przymiotnik	<-- NORMALIZED | RAW -->
+dębiczanin	rzeczownik	<-- NORMALIZED | RAW -->
+dębiczanka	rzeczownik	<-- NORMALIZED | RAW -->
+ćpacz	rzeczownik	<-- NORMALIZED | RAW -->
+ćpnąć	czasownik	<-- NORMALIZED | RAW -->
+zaćpać	czasownik	<-- NORMALIZED | RAW -->
+ceklarz	rzeczownik	<-- NORMALIZED | RAW -->
+ceklarstwo	rzeczownik	<-- NORMALIZED | RAW -->
+ceklarka	rzeczownik	<-- NORMALIZED | RAW -->
+ceklarski	przymiotnik	<-- NORMALIZED | RAW -->
+kapsel	rzeczownik	<-- NORMALIZED | RAW -->
+kapslowy	przymiotnik	<-- NORMALIZED | RAW -->
+powątpiewać	czasownik	<-- NORMALIZED | RAW -->
+powątpiewanie	rzeczownik	<-- NORMALIZED | RAW -->
+przyznawać	czasownik	<-- NORMALIZED | RAW -->
+przyznawanie	rzeczownik	<-- NORMALIZED | RAW -->
+szarawy	przymiotnik	<-- NORMALIZED | RAW -->
+szarawo	przysłówek	<-- NORMALIZED | RAW -->
+prawicowiec	rzeczownik	<-- NORMALIZED | RAW -->
+prawiczek	rzeczownik	<-- NORMALIZED | RAW -->
+prawicówka	rzeczownik	<-- NORMALIZED | RAW -->
+dyżurny	przymiotnik	<-- NORMALIZED | RAW -->
+dyżurna	rzeczownik	<-- NORMALIZED | RAW -->
+timokracja	rzeczownik	<-- NORMALIZED | RAW -->
+timokratyczny	przymiotnik	<-- NORMALIZED | RAW -->
+łoniak	rzeczownik	<-- NORMALIZED | RAW -->
+proklamować	czasownik	<-- NORMALIZED | RAW -->
+proklamacja	rzeczownik	<-- NORMALIZED | RAW -->
+proklamowanie	rzeczownik	<-- NORMALIZED | RAW -->
+dewastacja	rzeczownik	<-- NORMALIZED | RAW -->
+dewastator	rzeczownik	<-- NORMALIZED | RAW -->
+dewastowanie	rzeczownik	<-- NORMALIZED | RAW -->
+makulatura	rzeczownik	<-- NORMALIZED | RAW -->
+makulaturowy	przymiotnik	<-- NORMALIZED | RAW -->
+gastroenterolog	rzeczownik	<-- NORMALIZED | RAW -->
+gastroenterologia	rzeczownik	<-- NORMALIZED | RAW -->
+gastroenterologiczny	przymiotnik	<-- NORMALIZED | RAW -->
+falset	rzeczownik	<-- NORMALIZED | RAW -->
+falsetowy	przymiotnik	<-- NORMALIZED | RAW -->
+falsecista	rzeczownik	<-- NORMALIZED | RAW -->
+falsetysta	rzeczownik	<-- NORMALIZED | RAW -->
+falsecik	rzeczownik	<-- NORMALIZED | RAW -->
+kontrastowanie	rzeczownik	<-- NORMALIZED | RAW -->
+skontrastowanie	rzeczownik	<-- NORMALIZED | RAW -->
+snucie	rzeczownik	<-- NORMALIZED | RAW -->
+utrwalać	czasownik	<-- NORMALIZED | RAW -->
+utrwalacz	rzeczownik	<-- NORMALIZED | RAW -->
+utrwalanie	rzeczownik	<-- NORMALIZED | RAW -->
+regulaminowy	przymiotnik	<-- NORMALIZED | RAW -->
+regulaminowo	przysłówek	<-- NORMALIZED | RAW -->
+hetytologia	rzeczownik	<-- NORMALIZED | RAW -->
+hetytologiczny	przymiotnik	<-- NORMALIZED | RAW -->
+tczewianin	rzeczownik	<-- NORMALIZED | RAW -->
+tczewianka	rzeczownik	<-- NORMALIZED | RAW -->
+władysławianin	rzeczownik	<-- NORMALIZED | RAW -->
+władysławianka	rzeczownik	<-- NORMALIZED | RAW -->
+poganizowanie	rzeczownik	<-- NORMALIZED | RAW -->
+spoganizowanie	rzeczownik	<-- NORMALIZED | RAW -->
+letarg	rzeczownik	<-- NORMALIZED | RAW -->
+letargiczny	przymiotnik	<-- NORMALIZED | RAW -->
+dotyczyć	czasownik	<-- NORMALIZED | RAW -->

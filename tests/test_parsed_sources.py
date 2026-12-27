@@ -989,8 +989,9 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         "synset_row\tpart_of_speech\n33\ta\n", encoding="utf-8"
     )
     (native / "morphynet" / "records.tsv").write_text(
-        "source_word\ttarget_word\tsource_pos\ttarget_pos\tmorpheme\n"
-        "słowo\tsłownik\tN\tU\tnik\n",
+        "source_word\ttarget_word\tsource_pos\ttarget_pos\t"
+        "morpheme\taffix_type\tdataset\n"
+        "słowo\tsłownik\tN\tU\tnik\tsuffix\tmorphynet\n",
         encoding="utf-8",
     )
     (native / "polish_wfn" / "records.tsv").write_text(
@@ -1066,10 +1067,20 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    expected_mn_lines = 3
-    assert len(mn) == expected_mn_lines
-    assert mn[1].startswith(f"słowo\trzeczownik\t{DIVIDER_VALUE}\t")
-    assert mn[2].startswith(f"słownik\t\t{DIVIDER_VALUE}\t")
+    assert mn == [
+        f"lemma\tpos\t{DIVIDER_COLUMN}",
+        f"słowo\trzeczownik\t{DIVIDER_VALUE}",
+        f"słownik\t\t{DIVIDER_VALUE}",
+    ]
+    mn_rel = (
+        (output / "morphynet" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert mn_rel == [
+        "source_lemma\ttarget\trelation_type\tsource_pos\ttarget_pos\tmorpheme",
+        "słowo\tsłownik\tderivation_suffix\trzeczownik\t\tnik",
+    ]
     wfn = (
         (output / "polish_wfn" / "records.tsv")
         .read_text(encoding="utf-8")
@@ -1077,6 +1088,94 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     )
     assert wfn[1].startswith(f"+kroć\tafiks\t{DIVIDER_VALUE}\t")
     assert wfn[2].startswith(f"kot\t\t{DIVIDER_VALUE}\t")
+
+
+def test_morphynet_restructure(tmp_path: Path) -> None:
+    """Split MorphyNet into deduplicated records and relations TSVs."""
+    native = tmp_path / "words"
+    src = native / "morphynet"
+    src.mkdir(parents=True)
+    header = (
+        "source_word\ttarget_word\tsource_pos\ttarget_pos\t"
+        "morpheme\taffix_type\tdataset\n"
+    )
+    (src / "records.tsv").write_text(
+        header
+        + "wieść\tpowieść\tV\tV\tpo\tprefix\tmorphynet\n"
+        + "wieść\tpowieść\tV\tN\tpo\tprefix\tmorphynet\n"
+        + "wieść\tpowieść\tV\tN\tpo\tprefix\tmorphynet\n"
+        + "słowo\tsłownik\tN\tN\tnik\tsuffix\tmorphynet\n",
+        encoding="utf-8",
+    )
+    (src / "sample_records.tsv").write_text(
+        header + "wieść\tpowieść\tV\tN\tpo\tprefix\tmorphynet\n",
+        encoding="utf-8",
+    )
+    tree: dict[str, object] = {
+        "morphynet": {
+            "pol.derivational.v1.tsv": {
+                "records": {
+                    "path": "morphynet/records.tsv",
+                    "storage": "local",
+                    "rows": 4,
+                    "sample_file": {
+                        "path": "morphynet/sample_records.tsv",
+                        "storage": "git",
+                        "rows": 1,
+                    },
+                }
+            }
+        }
+    }
+    output, summary = _run_parse(tmp_path, native, tree)
+    dst = output / "morphynet"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "relations.tsv",
+        "sample_records.tsv",
+        "sample_relations.tsv",
+    ]
+    rec = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    assert rec == [
+        f"lemma\tpos\t{DIVIDER_COLUMN}",
+        f"wieść\tczasownik\t{DIVIDER_VALUE}",
+        f"powieść\tczasownik\t{DIVIDER_VALUE}",
+        f"powieść\trzeczownik\t{DIVIDER_VALUE}",
+        f"słowo\trzeczownik\t{DIVIDER_VALUE}",
+        f"słownik\trzeczownik\t{DIVIDER_VALUE}",
+    ]
+    rel = (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
+    assert rel == [
+        "source_lemma\ttarget\trelation_type\tsource_pos\ttarget_pos\tmorpheme",
+        "wieść\tpowieść\tderivation_prefix\tczasownik\tczasownik\tpo",
+        "wieść\tpowieść\tderivation_prefix\tczasownik\trzeczownik\tpo",
+        "słowo\tsłownik\tderivation_suffix\trzeczownik\trzeczownik\tnik",
+    ]
+    srec = (
+        (dst / "sample_records.tsv").read_text(encoding="utf-8").splitlines()
+    )
+    assert srec == [rec[0], rec[1], rec[3]]
+    srel = (
+        (dst / "sample_relations.tsv").read_text(encoding="utf-8").splitlines()
+    )
+    assert srel == [rel[0], rel[2]]
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    meta = tables["morphynet"]["pol.derivational.v1.tsv"]
+    assert list(meta) == ["records", "relations"]
+    assert meta["records"]["storage"] == "local"
+    assert meta["relations"]["storage"] == "local"
+    assert meta["records"]["sample_file"]["storage"] == "git"
+    assert meta["relations"]["sample_file"]["storage"] == "git"
+    assert summary["stats"] == {
+        "per_source": {"morphynet": 8},
+        "total_records": 8,
+    }
+    (src / "records.tsv").write_text(
+        header + "a\tb\tN\tN\tx\tinfix\tmorphynet\n", encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Unknown MorphyNet affix_type"):
+        _run_parse(tmp_path / "bad", native, tree)
 
 
 def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:

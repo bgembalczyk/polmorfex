@@ -37,6 +37,7 @@ from polmorfex.pipeline.parsed_sources.normalization import (
     build_raw_rewriter,
     build_table_normalizer,
     expand_suffix_forms_meaning,
+    normalize_morphynet_pos,
     split_ctag_columns,
     unquote_json_str,
 )
@@ -1585,6 +1586,154 @@ def _merge_wiktionary_suffixes_container(
     return {"records": entry, "relations": rel_entry}, rows + rel_rows
 
 
+_MORPHYNET_AFFIX_RELATIONS: dict[str, str] = {
+    "suffix": "derivation_suffix",
+    "prefix": "derivation_prefix",
+}
+
+
+def _build_morphynet_files(
+    src_path: Path,
+    rec_target: Path,
+    rel_target: Path,
+) -> tuple[tuple[int, int], tuple[int, int]]:
+    """Split MorphyNet derivational rows into records and relations."""
+    rel = str(src_path)
+    rec_target.parent.mkdir(parents=True, exist_ok=True)
+    seen_rec: set[str] = set()
+    seen_rel: set[str] = set()
+    rec_rows = 0
+    rel_rows = 0
+    req = (
+        "source_word",
+        "target_word",
+        "source_pos",
+        "target_pos",
+        "morpheme",
+        "affix_type",
+    )
+    with (
+        src_path.open(encoding="utf-8") as fh,
+        rec_target.open("w", encoding="utf-8", newline="\n") as rec_out,
+        rel_target.open("w", encoding="utf-8", newline="\n") as rel_out,
+    ):
+        header = split_tsv_line(fh.readline())
+        sw, tw, sp, tp, mi, ai = _uw_col_idx(header, req, rel)
+        rec_out.write(f"lemma\tpos\t{DIVIDER_COLUMN}\n")
+        rel_out.write(
+            "source_lemma\ttarget\trelation_type\t"
+            "source_pos\ttarget_pos\tmorpheme\n"
+        )
+        for line in fh:
+            cells = split_tsv_line(line)
+            affix = cells[ai]
+            rel_type = _MORPHYNET_AFFIX_RELATIONS.get(affix)
+            if rel_type is None:
+                msg = f"Unknown MorphyNet affix_type {affix!r} in {rel}"
+                raise ValueError(msg)
+            src_word, tgt_word = cells[sw], cells[tw]
+            src_pos = normalize_morphynet_pos(cells[sp])
+            tgt_pos = normalize_morphynet_pos(cells[tp])
+            for lemma, pos in ((src_word, src_pos), (tgt_word, tgt_pos)):
+                rec_line = f"{lemma}\t{pos}\t{DIVIDER_VALUE}\n"
+                if rec_line not in seen_rec:
+                    seen_rec.add(rec_line)
+                    rec_out.write(rec_line)
+                    rec_rows += 1
+            rel_line = (
+                f"{src_word}\t{tgt_word}\t{rel_type}\t"
+                f"{src_pos}\t{tgt_pos}\t{cells[mi]}\n"
+            )
+            if rel_line not in seen_rel:
+                seen_rel.add(rel_line)
+                rel_out.write(rel_line)
+                rel_rows += 1
+    return (
+        (rec_target.stat().st_size, rec_rows),
+        (rel_target.stat().st_size, rel_rows),
+    )
+
+
+def _merge_morphynet_container(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+) -> tuple[dict[str, Any], int]:
+    """Restructure ``morphynet`` into records and relations TSVs."""
+    rec_node = node["records"]
+    rec_rel = cast("str", rec_node["path"])
+    rel_out = str(PurePosixPath(rec_rel).with_name("relations.tsv"))
+    (rec_size, rec_rows), (rel_size, rel_rows) = _build_morphynet_files(
+        src_root / rec_rel, dst_root / rec_rel, dst_root / rel_out
+    )
+    rec_cols = ["lemma", "pos", DIVIDER_COLUMN]
+    rel_cols = [
+        "source_lemma",
+        "target",
+        "relation_type",
+        "source_pos",
+        "target_pos",
+        "morpheme",
+    ]
+    rec_entry: dict[str, Any] = {
+        "path": rec_rel,
+        "rows": rec_rows,
+        "bytes": rec_size,
+        "columns": rec_cols,
+    }
+    rel_entry: dict[str, Any] = {
+        "path": rel_out,
+        "rows": rel_rows,
+        "bytes": rel_size,
+        "columns": rel_cols,
+    }
+    if "storage" in rec_node:
+        rec_entry["storage"] = rec_node["storage"]
+        rel_entry["storage"] = rec_node["storage"]
+    rsample = rec_node.get("sample_file")
+    if isinstance(rsample, dict) and isinstance(
+        srec_rel := rsample.get("path"), str
+    ):
+        srel_out = str(
+            PurePosixPath(srec_rel).with_name("sample_relations.tsv")
+        )
+        (srec_size, srec_rows), (srel_size, srel_rows) = (
+            _build_morphynet_files(
+                src_root / srec_rel, dst_root / srec_rel, dst_root / srel_out
+            )
+        )
+        srec_entry: dict[str, Any] = {
+            "path": srec_rel,
+            "rows": srec_rows,
+            "bytes": srec_size,
+            "columns": rec_cols,
+        }
+        srel_entry: dict[str, Any] = {
+            "path": srel_out,
+            "rows": srel_rows,
+            "bytes": srel_size,
+            "columns": rel_cols,
+        }
+        if "storage" in rsample:
+            srec_entry["storage"] = rsample["storage"]
+            srel_entry["storage"] = rsample["storage"]
+        rec_entry["sample_file"] = srec_entry
+        rel_entry["sample_file"] = srel_entry
+    return {"records": rec_entry, "relations": rel_entry}, rec_rows + rel_rows
+
+
+def _should_merge_morphynet(
+    source: str, node: dict[str, Any], *, has_path: bool
+) -> bool:
+    return (
+        source == "morphynet"
+        and not has_path
+        and ("morphynet", "records.tsv") in TABLE_DIVIDERS
+        and isinstance(node.get("records"), dict)
+        and isinstance(node["records"].get("path"), str)
+    )
+
+
 def _should_merge_wiktionary_prefixes(
     source: str, node: dict[str, Any], *, has_path: bool
 ) -> bool:
@@ -1692,6 +1841,7 @@ def _maybe_merge_container(
             _should_merge_wiktionary_suffixes,
             _merge_wiktionary_suffixes_container,
         ),
+        (_should_merge_morphynet, _merge_morphynet_container),
     )
     for pred, handler in handlers:
         if pred(source, node, has_path=has_path):

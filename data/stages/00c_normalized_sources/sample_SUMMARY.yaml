@@ -4,7 +4,7 @@ stats:
     ccpl: 56380
     kaikki_enwiktionary: 82872
     kaikki_plwiktionary: 329599
-    morphynet: 116221
+    morphynet: 133873
     nkjp1m: 35642
     obserwatorium_uw: 6421
     plwordnet: 194771
@@ -14,7 +14,7 @@ stats:
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3818
-  total_records: 12238669
+  total_records: 12256321
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -92,16 +92,25 @@ tables:
     - relation_type
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
-    storage: git
-    rows: 200
-    bytes: 13531
+    rows: 145
+    bytes: 6848
     columns:
     - lemma
     - pos
     - DIVIDER
+    storage: git
+  morphynet/sample_relations.tsv:
+    path: morphynet/sample_relations.tsv
+    rows: 100
+    bytes: 6542
+    columns:
+    - source_lemma
+    - target
+    - relation_type
+    - source_pos
+    - target_pos
     - morpheme
-    - affix_type
-    - dataset
+    storage: git
   nkjp1m/sample_records.tsv:
     path: nkjp1m/sample_records.tsv
     storage: git
