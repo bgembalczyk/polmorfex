@@ -17,50 +17,139 @@ from polmorfex.core.paths import PARSED_SOURCES_DIRNAME, SUMMARY_FILENAME
 from polmorfex.pipeline.parsed_sources.constants import (
     COPIED_SOURCE_TABLES,
     COPIED_SOURCES,
+    DIVIDER_NORM_COLUMN,
+    DIVIDER_NORM_VALUE,
+    DIVIDER_RAW_COLUMN,
+    DIVIDER_RAW_VALUE,
     DROPPED_TABLE_COLUMNS,
+    NORMALIZED_COLUMNS,
+    TABLE_DIVIDERS,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
+from polmorfex.pipeline.parsed_sources.normalization import (
+    TableContext,
+    build_table_normalizer,
+)
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.sources import SourceManifest
 
 
-def _copy_file(
-    src_root: Path,
-    dst_root: Path,
+def _column_plan(
+    header: list[str],
+    dropped: frozenset[str],
+    front: tuple[str, ...] | None,
     rel: str,
+) -> tuple[list[str], list[int], list[int]]:
+    """Return output header, SRC indices, and RAW indices."""
+    index_by_name = {
+        name: i for i, name in enumerate(header) if name not in dropped
+    }
+    if front is None:
+        return (
+            [header[i] for i in index_by_name.values()],
+            list(index_by_name.values()),
+            [],
+        )
+    if missing := [name for name in front if name not in index_by_name]:
+        names = ", ".join(missing)
+        msg = (
+            f"Missing column(s) between {DIVIDER_NORM_COLUMN} and "
+            f"{DIVIDER_RAW_COLUMN} in {rel}: {names}"
+        )
+        raise ValueError(msg)
+    front_set = set(front)
+    front_idx = [index_by_name[name] for name in front]
+    rest_idx = [
+        i for name, i in index_by_name.items() if name not in front_set
+    ]
+    out_header = [
+        *NORMALIZED_COLUMNS,
+        DIVIDER_NORM_COLUMN,
+        *(header[i] for i in front_idx),
+        DIVIDER_RAW_COLUMN,
+        *(header[i] for i in rest_idx),
+    ]
+    return out_header, front_idx, rest_idx
+
+
+def _copy_file(
+    ctx: TableContext,
+    dst_root: Path,
     dropped: frozenset[str] = frozenset(),
-) -> int:
-    """Copy one relative file, optionally dropping TSV columns."""
-    src = src_root / rel
-    target = dst_root / rel
+    front: tuple[str, ...] | None = None,
+) -> tuple[int, int]:
+    """Copy or normalize one TSV file; return ``(bytes, rows)``."""
+    src = ctx.src_root / ctx.rel
+    target = dst_root / ctx.rel
     target.parent.mkdir(parents=True, exist_ok=True)
-    if not dropped:
+    if not dropped and front is None:
         shutil.copy2(src, target)
-        return target.stat().st_size
+        with src.open(encoding="utf-8") as fh:
+            rows = max(0, sum(1 for _ in fh) - 1)
+        return target.stat().st_size, rows
     with (
         src.open(encoding="utf-8") as reader,
         target.open("w", encoding="utf-8", newline="\n") as writer,
     ):
         first = reader.readline()
         if not first:
-            return 0
-        header = split_tsv_line(first)
-        keep = [i for i, name in enumerate(header) if name not in dropped]
-        writer.write("\t".join(header[i] for i in keep) + "\n")
-        for line in reader:
-            cells = split_tsv_line(line)
-            writer.write("\t".join(cells[i] for i in keep) + "\n")
-    return target.stat().st_size
+            return 0, 0
+        raw_header = split_tsv_line(first)
+        out_header, front_idx, rest_idx = _column_plan(
+            raw_header, dropped, front, ctx.rel
+        )
+        writer.write("\t".join(out_header) + "\n")
+        row_count = 0
+        if front is None:
+            for line in reader:
+                cells = split_tsv_line(line)
+                writer.write("\t".join(cells[i] for i in front_idx) + "\n")
+                row_count += 1
+        else:
+            norm = build_table_normalizer(ctx, raw_header)
+            prefix = f"\t{DIVIDER_NORM_VALUE}\t"
+            raw_sep = f"\t{DIVIDER_RAW_VALUE}"
+            for line in reader:
+                cells = split_tsv_line(line)
+                src_part = "\t".join(cells[i] for i in front_idx)
+                raw_part = (
+                    "\t" + "\t".join(cells[i] for i in rest_idx)
+                    if rest_idx
+                    else ""
+                )
+                tail = f"{prefix}{src_part}{raw_sep}{raw_part}\n"
+                for form, lemma, pos, ctag in norm(cells):
+                    writer.write(f"{form}\t{lemma}\t{pos}\t{ctag}{tail}")
+                    row_count += 1
+    return target.stat().st_size, row_count
 
 
-def _filter_columns(
-    entry: dict[str, Any], dropped: frozenset[str], size: int
+def _update_columns(
+    entry: dict[str, Any],
+    dropped: frozenset[str],
+    front: tuple[str, ...] | None,
+    size: int,
+    rows: int,
 ) -> dict[str, Any]:
-    """Update ``bytes`` and column lists in a copied summary entry."""
-    updated = {**entry, "bytes": size}
-    for key in ("columns", "json_columns"):
-        if isinstance(cols := entry.get(key), list):
-            updated[key] = [col for col in cols if col not in dropped]
+    """Update ``bytes``, ``rows``, and columns in a summary entry."""
+    updated = {**entry, "bytes": size, "rows": rows}
+    if isinstance(cols := entry.get("columns"), list):
+        filtered = [col for col in cols if col not in dropped]
+        if front is not None and size:
+            front_set = set(front)
+            present = [col for col in front if col in filtered]
+            rest = [col for col in filtered if col not in front_set]
+            updated["columns"] = [
+                *NORMALIZED_COLUMNS,
+                DIVIDER_NORM_COLUMN,
+                *present,
+                DIVIDER_RAW_COLUMN,
+                *rest,
+            ]
+        else:
+            updated["columns"] = filtered
+    if isinstance(jcols := entry.get("json_columns"), list):
+        updated["json_columns"] = [col for col in jcols if col not in dropped]
     return updated
 
 
@@ -74,16 +163,24 @@ def _is_kept_path(path: str, allowed_files: frozenset[str] | None) -> bool:
 
 
 def _copy_sample(
-    src_root: Path,
+    ctx: TableContext | None,
     dst_root: Path,
     sample: dict[str, Any],
     dropped: frozenset[str],
+    front: tuple[str, ...] | None,
 ) -> dict[str, Any]:
-    """Copy a ``sample_file`` entry when its path is present."""
-    if isinstance(sample_path := sample.get("path"), str):
-        size = _copy_file(src_root, dst_root, sample_path, dropped)
-        if dropped:
-            return _filter_columns(sample, dropped, size)
+    """Copy or normalize a ``sample_file`` entry when present."""
+    if ctx is not None and isinstance(sample_path := sample.get("path"), str):
+        sample_ctx = TableContext(
+            src_root=ctx.src_root,
+            source=ctx.source,
+            filename=ctx.filename,
+            rel=sample_path,
+            full_path=ctx.full_path,
+        )
+        size, rows = _copy_file(sample_ctx, dst_root, dropped, front)
+        if dropped or front is not None:
+            return _update_columns(sample, dropped, front, size, rows)
     return sample
 
 
@@ -92,14 +189,22 @@ def _copy_own_file(
     dst_root: Path,
     node: dict[str, Any],
     source: str,
-) -> tuple[frozenset[str], int, int]:
-    """Copy a node's own file and return ``(dropped, size, rows)``."""
+) -> tuple[frozenset[str], tuple[str, ...] | None, TableContext, int, int]:
+    """Copy or normalize a node's own file and return metadata."""
     raw_path = node["path"]
-    dropped = DROPPED_TABLE_COLUMNS.get(
-        (source, PurePosixPath(raw_path).name), frozenset()
+    filename = PurePosixPath(raw_path).name
+    key = (source, filename)
+    dropped = DROPPED_TABLE_COLUMNS.get(key, frozenset())
+    front = TABLE_DIVIDERS.get(key)
+    ctx = TableContext(
+        src_root=src_root,
+        source=source,
+        filename=filename,
+        rel=raw_path,
+        full_path=src_root / raw_path,
     )
-    size = _copy_file(src_root, dst_root, raw_path, dropped)
-    return dropped, size, int(node.get("rows") or 0)
+    size, rows = _copy_file(ctx, dst_root, dropped, front)
+    return dropped, front, ctx, size, rows
 
 
 def _copy_node(
@@ -110,24 +215,30 @@ def _copy_node(
     source: str,
     allowed_files: frozenset[str] | None = None,
 ) -> tuple[dict[str, Any] | None, int]:
-    """Copy selected non-deferred Stage 00b files under ``node``."""
+    """Copy or normalize non-deferred Stage 00b files under ``node``."""
     raw_path = node.get("path")
     has_path = isinstance(raw_path, str)
     keep_own = not isinstance(raw_path, str) or _is_kept_path(
         raw_path, allowed_files
     )
-    dropped, own_size, rows = (
-        _copy_own_file(src_root, dst_root, node, source)
-        if has_path and keep_own
-        else (frozenset(), 0, 0)
-    )
+    dropped: frozenset[str]
+    front: tuple[str, ...] | None
+    ctx: TableContext | None
+    if has_path and keep_own:
+        dropped, front, ctx, own_size, rows = _copy_own_file(
+            src_root, dst_root, node, source
+        )
+    else:
+        dropped, front, ctx, own_size, rows = frozenset(), None, None, 0, 0
     copied: dict[str, Any] = {}
     for key, value in node.items():
         if key.startswith("deferred_"):
             continue
         if key == "sample_file" and isinstance(value, dict):
             if keep_own:
-                copied[key] = _copy_sample(src_root, dst_root, value, dropped)
+                copied[key] = _copy_sample(
+                    ctx, dst_root, value, dropped, front
+                )
         elif isinstance(value, dict):
             child, child_rows = _copy_node(
                 src_root,
@@ -144,12 +255,9 @@ def _copy_node(
     if not copied:
         return None, 0
     return (
-        (_filter_columns(copied, dropped, own_size), rows)
-        if dropped
-        else (
-            copied,
-            rows,
-        )
+        (_update_columns(copied, dropped, front, own_size, rows), rows)
+        if dropped or front is not None
+        else (copied, rows)
     )
 
 
@@ -162,7 +270,7 @@ class ParsedSources(SourceTableResult):
     def parse(
         options: ParsedSourcesOptions | None = None,
     ) -> ParsedSources:
-        """Copy selected Stage 00b tables verbatim into Stage 00c."""
+        """Normalize Stage 00b tables into Stage 00c TSV outputs."""
         t0 = time.perf_counter()
         opts = options if options is not None else ParsedSourcesOptions()
         summary_path = prepare_output_dir(opts.output_dir)
@@ -204,8 +312,9 @@ class ParsedSources(SourceTableResult):
             {
                 "stage": PARSED_SOURCES_DIRNAME,
                 "description": (
-                    "Exact copy of Stage 00b tables for sources awaiting"
-                    " normalization."
+                    "Stage 00c normalized TSV tables with form, lemma, pos,"
+                    " ctag, DIVIDER_NORM, SRC columns, DIVIDER_RAW, and RAW"
+                    " columns."
                 ),
                 "tables": tables,
                 "stats": {

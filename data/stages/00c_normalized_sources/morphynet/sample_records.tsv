@@ -1,101 +1,201 @@
-source_word	target_word	source_pos	target_pos	morpheme	affix_type	dataset
-różowy	różowawy	J	J	awy	suffix	morphynet
-uważny	nieuważny	J	J	nie	prefix	morphynet
-dziadek	pradziadek	N	N	pra	prefix	morphynet
-mięsień	mięśniowy	N	J	owy	suffix	morphynet
-dziadek	Dziadkowiec	N	N	owiec	suffix	morphynet
-ćpać	ćpun	V	N	un	suffix	morphynet
-różowy	jasnoróżowy	J	J	jasno	prefix	morphynet
-mięsień	mięśniak	N	N	ak	suffix	morphynet
-ćpać	ćpanie	V	N	anie	suffix	morphynet
-jankes	jankeski	N	J	ski	suffix	morphynet
-sowietologia	sowietologiczny	N	J	iczny	suffix	morphynet
-dotyk	dotykowy	N	J	owy	suffix	morphynet
-jankes	jankeska	N	N	ka	suffix	morphynet
-Jankes	Jankeska	N	N	ka	suffix	morphynet
-łono	łonowy	N	J	owy	suffix	morphynet
-powolny	powolność	J	N	ość	suffix	morphynet
-prawica	prawicowy	N	J	owy	suffix	morphynet
-różowy	różowo	J	R	o	suffix	morphynet
-powolny	powolnie	J	R	ie	suffix	morphynet
-dewastować	zdewastować	V	V	z	prefix	morphynet
-marzyciel	marzycielski	N	J	ski	suffix	morphynet
-marzyciel	marzycielka	N	N	ka	suffix	morphynet
-uważny	uważność	J	N	ość	suffix	morphynet
-uważny	uważnie	J	R	ie	suffix	morphynet
-korelacja	korelować	N	V	ować	suffix	morphynet
-bezstronny	bezstronność	J	N	ość	suffix	morphynet
-snuć	osnowa	V	N	owy	suffix	morphynet
-marzyciel	marzycielstwo	N	N	stwo	suffix	morphynet
-mililitr	mililitrowy	N	J	owy	suffix	morphynet
-snuć	nasnuć	V	V	na	prefix	morphynet
-snuć	osnuć	V	V	o	prefix	morphynet
-snuć	posnuć	V	V	po	prefix	morphynet
-snuć	rozsnuć	V	V	roz	prefix	morphynet
-snuć	usnuć	V	V	u	prefix	morphynet
-snuć	wsnuć	V	V	w	prefix	morphynet
-snuć	wysnuć	V	V	wy	prefix	morphynet
-snuć	zasnuć	V	V	za	prefix	morphynet
-różowy	różowiutki	J	J	utki	suffix	morphynet
-nota	notka	N	N	ka	suffix	morphynet
-androginia	androginiczny	N	J	iczny	suffix	morphynet
-asymetria	asymetryczny	N	J	ny	suffix	morphynet
-asymetria	asymetryczny	N	J	yczny	suffix	morphynet
-bezstronny	bezstronnie	J	R	ie	suffix	morphynet
-dziadek	dziadeczek	N	N	ek	suffix	morphynet
-dziadek	dziadkowy	N	J	owy	suffix	morphynet
-nota	notować	N	V	ować	suffix	morphynet
-różowy	różowość	J	N	ość	suffix	morphynet
-różowy	różowić	J	V	ić	suffix	morphynet
-różowy	różowiuchny	J	J	uchny	suffix	morphynet
-dotyk	dotykać	N	V	ać	suffix	morphynet
-dotyk	dotykalny	N	J	alny	suffix	morphynet
-Saudyjczyk	Saudyjka	N	N	ka	suffix	morphynet
-wyczesywać	wyczesywanie	V	N	anie	suffix	morphynet
-podciśnienie	podciśnieniowy	N	J	owy	suffix	morphynet
-echolalia	echolaliczny	N	J	iczny	suffix	morphynet
-niekonsekwentny	niekonsekwentność	J	N	ość	suffix	morphynet
-niekonsekwentny	niekonsekwentnie	J	R	ie	suffix	morphynet
-powolny	powolniak	J	N	ak	suffix	morphynet
-korelacja	autokorelacja	N	N	auto	prefix	morphynet
-korelacja	korelacyjny	N	J	ny	suffix	morphynet
-dębiczanin	dębiczanka	N	N	ka	suffix	morphynet
-ćpać	ćpacz	V	N	acz	suffix	morphynet
-ćpać	ćpnąć	V	V	nąć	suffix	morphynet
-ćpać	zaćpać	V	V	za	prefix	morphynet
-ceklarz	ceklarstwo	N	N	stwo	suffix	morphynet
-ceklarz	ceklarka	N	N	ka	suffix	morphynet
-ceklarz	ceklarski	N	J	ski	suffix	morphynet
-kapsel	kapslowy	N	J	owy	suffix	morphynet
-powątpiewać	powątpiewanie	V	N	anie	suffix	morphynet
-przyznawać	przyznawanie	V	N	anie	suffix	morphynet
-szarawy	szarawo	J	R	o	suffix	morphynet
-prawica	prawicowiec	N	N	owiec	suffix	morphynet
-prawica	prawiczek	N	N	ek	suffix	morphynet
-prawica	prawicówka	N	N	ówka	suffix	morphynet
-dyżurny	dyżurna	J	N	a	suffix	morphynet
-timokracja	timokratyczny	N	J	yczny	suffix	morphynet
-łono	łoniak	N	N	ak	suffix	morphynet
-proklamować	proklamacja	V	N	cja	suffix	morphynet
-proklamować	proklamowanie	V	N	anie	suffix	morphynet
-dewastować	dewastacja	V	N	cja	suffix	morphynet
-dewastować	dewastator	V	N	ator	suffix	morphynet
-dewastować	dewastowanie	V	N	anie	suffix	morphynet
-makulatura	makulaturowy	N	J	owy	suffix	morphynet
-gastroenterolog	gastroenterologia	N	N	ia	suffix	morphynet
-gastroenterolog	gastroenterologiczny	N	J	iczny	suffix	morphynet
-falset	falsetowy	N	J	owy	suffix	morphynet
-falset	falsecista	N	N	ista	suffix	morphynet
-falset	falsetysta	N	N	ysta	suffix	morphynet
-falset	falsecik	N	N	ik	suffix	morphynet
-kontrastowanie	skontrastowanie	N	N	s	prefix	morphynet
-snuć	snucie	V	N	ie	suffix	morphynet
-utrwalać	utrwalacz	V	N	acz	suffix	morphynet
-utrwalać	utrwalanie	V	N	anie	suffix	morphynet
-regulaminowy	regulaminowo	J	R	o	suffix	morphynet
-hetytologia	hetytologiczny	N	J	iczny	suffix	morphynet
-tczewianin	tczewianka	N	N	ka	suffix	morphynet
-władysławianin	władysławianka	N	N	ka	suffix	morphynet
-poganizowanie	spoganizowanie	N	N	s	prefix	morphynet
-letarg	letargiczny	N	J	iczny	suffix	morphynet
-dotyk	dotyczyć	N	V	yć	suffix	morphynet
+form	lemma	pos	ctag	DIVIDER_NORM	source_word	target_word	source_pos	target_pos	DIVIDER_RAW	morpheme	affix_type	dataset
+	różowy	adj		<-- NORMALIZED | SRC -->	różowy	różowawy	J	J	<-- SRC | RAW -->	awy	suffix	morphynet
+	różowawy	adj		<-- NORMALIZED | SRC -->	różowy	różowawy	J	J	<-- SRC | RAW -->	awy	suffix	morphynet
+	uważny	adj		<-- NORMALIZED | SRC -->	uważny	nieuważny	J	J	<-- SRC | RAW -->	nie	prefix	morphynet
+	nieuważny	adj		<-- NORMALIZED | SRC -->	uważny	nieuważny	J	J	<-- SRC | RAW -->	nie	prefix	morphynet
+	dziadek	subst		<-- NORMALIZED | SRC -->	dziadek	pradziadek	N	N	<-- SRC | RAW -->	pra	prefix	morphynet
+	pradziadek	subst		<-- NORMALIZED | SRC -->	dziadek	pradziadek	N	N	<-- SRC | RAW -->	pra	prefix	morphynet
+	mięsień	subst		<-- NORMALIZED | SRC -->	mięsień	mięśniowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	mięśniowy	adj		<-- NORMALIZED | SRC -->	mięsień	mięśniowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	dziadek	subst		<-- NORMALIZED | SRC -->	dziadek	Dziadkowiec	N	N	<-- SRC | RAW -->	owiec	suffix	morphynet
+	Dziadkowiec	subst		<-- NORMALIZED | SRC -->	dziadek	Dziadkowiec	N	N	<-- SRC | RAW -->	owiec	suffix	morphynet
+	ćpać	verb		<-- NORMALIZED | SRC -->	ćpać	ćpun	V	N	<-- SRC | RAW -->	un	suffix	morphynet
+	ćpun	subst		<-- NORMALIZED | SRC -->	ćpać	ćpun	V	N	<-- SRC | RAW -->	un	suffix	morphynet
+	różowy	adj		<-- NORMALIZED | SRC -->	różowy	jasnoróżowy	J	J	<-- SRC | RAW -->	jasno	prefix	morphynet
+	jasnoróżowy	adj		<-- NORMALIZED | SRC -->	różowy	jasnoróżowy	J	J	<-- SRC | RAW -->	jasno	prefix	morphynet
+	mięsień	subst		<-- NORMALIZED | SRC -->	mięsień	mięśniak	N	N	<-- SRC | RAW -->	ak	suffix	morphynet
+	mięśniak	subst		<-- NORMALIZED | SRC -->	mięsień	mięśniak	N	N	<-- SRC | RAW -->	ak	suffix	morphynet
+	ćpać	verb		<-- NORMALIZED | SRC -->	ćpać	ćpanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	ćpanie	subst		<-- NORMALIZED | SRC -->	ćpać	ćpanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	jankes	subst		<-- NORMALIZED | SRC -->	jankes	jankeski	N	J	<-- SRC | RAW -->	ski	suffix	morphynet
+	jankeski	adj		<-- NORMALIZED | SRC -->	jankes	jankeski	N	J	<-- SRC | RAW -->	ski	suffix	morphynet
+	sowietologia	subst		<-- NORMALIZED | SRC -->	sowietologia	sowietologiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	sowietologiczny	adj		<-- NORMALIZED | SRC -->	sowietologia	sowietologiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	dotyk	subst		<-- NORMALIZED | SRC -->	dotyk	dotykowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	dotykowy	adj		<-- NORMALIZED | SRC -->	dotyk	dotykowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	jankes	subst		<-- NORMALIZED | SRC -->	jankes	jankeska	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	jankeska	subst		<-- NORMALIZED | SRC -->	jankes	jankeska	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	Jankes	subst		<-- NORMALIZED | SRC -->	Jankes	Jankeska	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	Jankeska	subst		<-- NORMALIZED | SRC -->	Jankes	Jankeska	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	łono	subst		<-- NORMALIZED | SRC -->	łono	łonowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	łonowy	adj		<-- NORMALIZED | SRC -->	łono	łonowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	powolny	adj		<-- NORMALIZED | SRC -->	powolny	powolność	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	powolność	subst		<-- NORMALIZED | SRC -->	powolny	powolność	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	prawica	subst		<-- NORMALIZED | SRC -->	prawica	prawicowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	prawicowy	adj		<-- NORMALIZED | SRC -->	prawica	prawicowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	różowy	adj		<-- NORMALIZED | SRC -->	różowy	różowo	J	R	<-- SRC | RAW -->	o	suffix	morphynet
+	różowo	adv		<-- NORMALIZED | SRC -->	różowy	różowo	J	R	<-- SRC | RAW -->	o	suffix	morphynet
+	powolny	adj		<-- NORMALIZED | SRC -->	powolny	powolnie	J	R	<-- SRC | RAW -->	ie	suffix	morphynet
+	powolnie	adv		<-- NORMALIZED | SRC -->	powolny	powolnie	J	R	<-- SRC | RAW -->	ie	suffix	morphynet
+	dewastować	verb		<-- NORMALIZED | SRC -->	dewastować	zdewastować	V	V	<-- SRC | RAW -->	z	prefix	morphynet
+	zdewastować	verb		<-- NORMALIZED | SRC -->	dewastować	zdewastować	V	V	<-- SRC | RAW -->	z	prefix	morphynet
+	marzyciel	subst		<-- NORMALIZED | SRC -->	marzyciel	marzycielski	N	J	<-- SRC | RAW -->	ski	suffix	morphynet
+	marzycielski	adj		<-- NORMALIZED | SRC -->	marzyciel	marzycielski	N	J	<-- SRC | RAW -->	ski	suffix	morphynet
+	marzyciel	subst		<-- NORMALIZED | SRC -->	marzyciel	marzycielka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	marzycielka	subst		<-- NORMALIZED | SRC -->	marzyciel	marzycielka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	uważny	adj		<-- NORMALIZED | SRC -->	uważny	uważność	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	uważność	subst		<-- NORMALIZED | SRC -->	uważny	uważność	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	uważny	adj		<-- NORMALIZED | SRC -->	uważny	uważnie	J	R	<-- SRC | RAW -->	ie	suffix	morphynet
+	uważnie	adv		<-- NORMALIZED | SRC -->	uważny	uważnie	J	R	<-- SRC | RAW -->	ie	suffix	morphynet
+	korelacja	subst		<-- NORMALIZED | SRC -->	korelacja	korelować	N	V	<-- SRC | RAW -->	ować	suffix	morphynet
+	korelować	verb		<-- NORMALIZED | SRC -->	korelacja	korelować	N	V	<-- SRC | RAW -->	ować	suffix	morphynet
+	bezstronny	adj		<-- NORMALIZED | SRC -->	bezstronny	bezstronność	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	bezstronność	subst		<-- NORMALIZED | SRC -->	bezstronny	bezstronność	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	osnowa	V	N	<-- SRC | RAW -->	owy	suffix	morphynet
+	osnowa	subst		<-- NORMALIZED | SRC -->	snuć	osnowa	V	N	<-- SRC | RAW -->	owy	suffix	morphynet
+	marzyciel	subst		<-- NORMALIZED | SRC -->	marzyciel	marzycielstwo	N	N	<-- SRC | RAW -->	stwo	suffix	morphynet
+	marzycielstwo	subst		<-- NORMALIZED | SRC -->	marzyciel	marzycielstwo	N	N	<-- SRC | RAW -->	stwo	suffix	morphynet
+	mililitr	subst		<-- NORMALIZED | SRC -->	mililitr	mililitrowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	mililitrowy	adj		<-- NORMALIZED | SRC -->	mililitr	mililitrowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	nasnuć	V	V	<-- SRC | RAW -->	na	prefix	morphynet
+	nasnuć	verb		<-- NORMALIZED | SRC -->	snuć	nasnuć	V	V	<-- SRC | RAW -->	na	prefix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	osnuć	V	V	<-- SRC | RAW -->	o	prefix	morphynet
+	osnuć	verb		<-- NORMALIZED | SRC -->	snuć	osnuć	V	V	<-- SRC | RAW -->	o	prefix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	posnuć	V	V	<-- SRC | RAW -->	po	prefix	morphynet
+	posnuć	verb		<-- NORMALIZED | SRC -->	snuć	posnuć	V	V	<-- SRC | RAW -->	po	prefix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	rozsnuć	V	V	<-- SRC | RAW -->	roz	prefix	morphynet
+	rozsnuć	verb		<-- NORMALIZED | SRC -->	snuć	rozsnuć	V	V	<-- SRC | RAW -->	roz	prefix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	usnuć	V	V	<-- SRC | RAW -->	u	prefix	morphynet
+	usnuć	verb		<-- NORMALIZED | SRC -->	snuć	usnuć	V	V	<-- SRC | RAW -->	u	prefix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	wsnuć	V	V	<-- SRC | RAW -->	w	prefix	morphynet
+	wsnuć	verb		<-- NORMALIZED | SRC -->	snuć	wsnuć	V	V	<-- SRC | RAW -->	w	prefix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	wysnuć	V	V	<-- SRC | RAW -->	wy	prefix	morphynet
+	wysnuć	verb		<-- NORMALIZED | SRC -->	snuć	wysnuć	V	V	<-- SRC | RAW -->	wy	prefix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	zasnuć	V	V	<-- SRC | RAW -->	za	prefix	morphynet
+	zasnuć	verb		<-- NORMALIZED | SRC -->	snuć	zasnuć	V	V	<-- SRC | RAW -->	za	prefix	morphynet
+	różowy	adj		<-- NORMALIZED | SRC -->	różowy	różowiutki	J	J	<-- SRC | RAW -->	utki	suffix	morphynet
+	różowiutki	adj		<-- NORMALIZED | SRC -->	różowy	różowiutki	J	J	<-- SRC | RAW -->	utki	suffix	morphynet
+	nota	subst		<-- NORMALIZED | SRC -->	nota	notka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	notka	subst		<-- NORMALIZED | SRC -->	nota	notka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	androginia	subst		<-- NORMALIZED | SRC -->	androginia	androginiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	androginiczny	adj		<-- NORMALIZED | SRC -->	androginia	androginiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	asymetria	subst		<-- NORMALIZED | SRC -->	asymetria	asymetryczny	N	J	<-- SRC | RAW -->	ny	suffix	morphynet
+	asymetryczny	adj		<-- NORMALIZED | SRC -->	asymetria	asymetryczny	N	J	<-- SRC | RAW -->	ny	suffix	morphynet
+	asymetria	subst		<-- NORMALIZED | SRC -->	asymetria	asymetryczny	N	J	<-- SRC | RAW -->	yczny	suffix	morphynet
+	asymetryczny	adj		<-- NORMALIZED | SRC -->	asymetria	asymetryczny	N	J	<-- SRC | RAW -->	yczny	suffix	morphynet
+	bezstronny	adj		<-- NORMALIZED | SRC -->	bezstronny	bezstronnie	J	R	<-- SRC | RAW -->	ie	suffix	morphynet
+	bezstronnie	adv		<-- NORMALIZED | SRC -->	bezstronny	bezstronnie	J	R	<-- SRC | RAW -->	ie	suffix	morphynet
+	dziadek	subst		<-- NORMALIZED | SRC -->	dziadek	dziadeczek	N	N	<-- SRC | RAW -->	ek	suffix	morphynet
+	dziadeczek	subst		<-- NORMALIZED | SRC -->	dziadek	dziadeczek	N	N	<-- SRC | RAW -->	ek	suffix	morphynet
+	dziadek	subst		<-- NORMALIZED | SRC -->	dziadek	dziadkowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	dziadkowy	adj		<-- NORMALIZED | SRC -->	dziadek	dziadkowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	nota	subst		<-- NORMALIZED | SRC -->	nota	notować	N	V	<-- SRC | RAW -->	ować	suffix	morphynet
+	notować	verb		<-- NORMALIZED | SRC -->	nota	notować	N	V	<-- SRC | RAW -->	ować	suffix	morphynet
+	różowy	adj		<-- NORMALIZED | SRC -->	różowy	różowość	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	różowość	subst		<-- NORMALIZED | SRC -->	różowy	różowość	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	różowy	adj		<-- NORMALIZED | SRC -->	różowy	różowić	J	V	<-- SRC | RAW -->	ić	suffix	morphynet
+	różowić	verb		<-- NORMALIZED | SRC -->	różowy	różowić	J	V	<-- SRC | RAW -->	ić	suffix	morphynet
+	różowy	adj		<-- NORMALIZED | SRC -->	różowy	różowiuchny	J	J	<-- SRC | RAW -->	uchny	suffix	morphynet
+	różowiuchny	adj		<-- NORMALIZED | SRC -->	różowy	różowiuchny	J	J	<-- SRC | RAW -->	uchny	suffix	morphynet
+	dotyk	subst		<-- NORMALIZED | SRC -->	dotyk	dotykać	N	V	<-- SRC | RAW -->	ać	suffix	morphynet
+	dotykać	verb		<-- NORMALIZED | SRC -->	dotyk	dotykać	N	V	<-- SRC | RAW -->	ać	suffix	morphynet
+	dotyk	subst		<-- NORMALIZED | SRC -->	dotyk	dotykalny	N	J	<-- SRC | RAW -->	alny	suffix	morphynet
+	dotykalny	adj		<-- NORMALIZED | SRC -->	dotyk	dotykalny	N	J	<-- SRC | RAW -->	alny	suffix	morphynet
+	Saudyjczyk	subst		<-- NORMALIZED | SRC -->	Saudyjczyk	Saudyjka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	Saudyjka	subst		<-- NORMALIZED | SRC -->	Saudyjczyk	Saudyjka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	wyczesywać	verb		<-- NORMALIZED | SRC -->	wyczesywać	wyczesywanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	wyczesywanie	subst		<-- NORMALIZED | SRC -->	wyczesywać	wyczesywanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	podciśnienie	subst		<-- NORMALIZED | SRC -->	podciśnienie	podciśnieniowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	podciśnieniowy	adj		<-- NORMALIZED | SRC -->	podciśnienie	podciśnieniowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	echolalia	subst		<-- NORMALIZED | SRC -->	echolalia	echolaliczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	echolaliczny	adj		<-- NORMALIZED | SRC -->	echolalia	echolaliczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	niekonsekwentny	adj		<-- NORMALIZED | SRC -->	niekonsekwentny	niekonsekwentność	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	niekonsekwentność	subst		<-- NORMALIZED | SRC -->	niekonsekwentny	niekonsekwentność	J	N	<-- SRC | RAW -->	ość	suffix	morphynet
+	niekonsekwentny	adj		<-- NORMALIZED | SRC -->	niekonsekwentny	niekonsekwentnie	J	R	<-- SRC | RAW -->	ie	suffix	morphynet
+	niekonsekwentnie	adv		<-- NORMALIZED | SRC -->	niekonsekwentny	niekonsekwentnie	J	R	<-- SRC | RAW -->	ie	suffix	morphynet
+	powolny	adj		<-- NORMALIZED | SRC -->	powolny	powolniak	J	N	<-- SRC | RAW -->	ak	suffix	morphynet
+	powolniak	subst		<-- NORMALIZED | SRC -->	powolny	powolniak	J	N	<-- SRC | RAW -->	ak	suffix	morphynet
+	korelacja	subst		<-- NORMALIZED | SRC -->	korelacja	autokorelacja	N	N	<-- SRC | RAW -->	auto	prefix	morphynet
+	autokorelacja	subst		<-- NORMALIZED | SRC -->	korelacja	autokorelacja	N	N	<-- SRC | RAW -->	auto	prefix	morphynet
+	korelacja	subst		<-- NORMALIZED | SRC -->	korelacja	korelacyjny	N	J	<-- SRC | RAW -->	ny	suffix	morphynet
+	korelacyjny	adj		<-- NORMALIZED | SRC -->	korelacja	korelacyjny	N	J	<-- SRC | RAW -->	ny	suffix	morphynet
+	dębiczanin	subst		<-- NORMALIZED | SRC -->	dębiczanin	dębiczanka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	dębiczanka	subst		<-- NORMALIZED | SRC -->	dębiczanin	dębiczanka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	ćpać	verb		<-- NORMALIZED | SRC -->	ćpać	ćpacz	V	N	<-- SRC | RAW -->	acz	suffix	morphynet
+	ćpacz	subst		<-- NORMALIZED | SRC -->	ćpać	ćpacz	V	N	<-- SRC | RAW -->	acz	suffix	morphynet
+	ćpać	verb		<-- NORMALIZED | SRC -->	ćpać	ćpnąć	V	V	<-- SRC | RAW -->	nąć	suffix	morphynet
+	ćpnąć	verb		<-- NORMALIZED | SRC -->	ćpać	ćpnąć	V	V	<-- SRC | RAW -->	nąć	suffix	morphynet
+	ćpać	verb		<-- NORMALIZED | SRC -->	ćpać	zaćpać	V	V	<-- SRC | RAW -->	za	prefix	morphynet
+	zaćpać	verb		<-- NORMALIZED | SRC -->	ćpać	zaćpać	V	V	<-- SRC | RAW -->	za	prefix	morphynet
+	ceklarz	subst		<-- NORMALIZED | SRC -->	ceklarz	ceklarstwo	N	N	<-- SRC | RAW -->	stwo	suffix	morphynet
+	ceklarstwo	subst		<-- NORMALIZED | SRC -->	ceklarz	ceklarstwo	N	N	<-- SRC | RAW -->	stwo	suffix	morphynet
+	ceklarz	subst		<-- NORMALIZED | SRC -->	ceklarz	ceklarka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	ceklarka	subst		<-- NORMALIZED | SRC -->	ceklarz	ceklarka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	ceklarz	subst		<-- NORMALIZED | SRC -->	ceklarz	ceklarski	N	J	<-- SRC | RAW -->	ski	suffix	morphynet
+	ceklarski	adj		<-- NORMALIZED | SRC -->	ceklarz	ceklarski	N	J	<-- SRC | RAW -->	ski	suffix	morphynet
+	kapsel	subst		<-- NORMALIZED | SRC -->	kapsel	kapslowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	kapslowy	adj		<-- NORMALIZED | SRC -->	kapsel	kapslowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	powątpiewać	verb		<-- NORMALIZED | SRC -->	powątpiewać	powątpiewanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	powątpiewanie	subst		<-- NORMALIZED | SRC -->	powątpiewać	powątpiewanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	przyznawać	verb		<-- NORMALIZED | SRC -->	przyznawać	przyznawanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	przyznawanie	subst		<-- NORMALIZED | SRC -->	przyznawać	przyznawanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	szarawy	adj		<-- NORMALIZED | SRC -->	szarawy	szarawo	J	R	<-- SRC | RAW -->	o	suffix	morphynet
+	szarawo	adv		<-- NORMALIZED | SRC -->	szarawy	szarawo	J	R	<-- SRC | RAW -->	o	suffix	morphynet
+	prawica	subst		<-- NORMALIZED | SRC -->	prawica	prawicowiec	N	N	<-- SRC | RAW -->	owiec	suffix	morphynet
+	prawicowiec	subst		<-- NORMALIZED | SRC -->	prawica	prawicowiec	N	N	<-- SRC | RAW -->	owiec	suffix	morphynet
+	prawica	subst		<-- NORMALIZED | SRC -->	prawica	prawiczek	N	N	<-- SRC | RAW -->	ek	suffix	morphynet
+	prawiczek	subst		<-- NORMALIZED | SRC -->	prawica	prawiczek	N	N	<-- SRC | RAW -->	ek	suffix	morphynet
+	prawica	subst		<-- NORMALIZED | SRC -->	prawica	prawicówka	N	N	<-- SRC | RAW -->	ówka	suffix	morphynet
+	prawicówka	subst		<-- NORMALIZED | SRC -->	prawica	prawicówka	N	N	<-- SRC | RAW -->	ówka	suffix	morphynet
+	dyżurny	adj		<-- NORMALIZED | SRC -->	dyżurny	dyżurna	J	N	<-- SRC | RAW -->	a	suffix	morphynet
+	dyżurna	subst		<-- NORMALIZED | SRC -->	dyżurny	dyżurna	J	N	<-- SRC | RAW -->	a	suffix	morphynet
+	timokracja	subst		<-- NORMALIZED | SRC -->	timokracja	timokratyczny	N	J	<-- SRC | RAW -->	yczny	suffix	morphynet
+	timokratyczny	adj		<-- NORMALIZED | SRC -->	timokracja	timokratyczny	N	J	<-- SRC | RAW -->	yczny	suffix	morphynet
+	łono	subst		<-- NORMALIZED | SRC -->	łono	łoniak	N	N	<-- SRC | RAW -->	ak	suffix	morphynet
+	łoniak	subst		<-- NORMALIZED | SRC -->	łono	łoniak	N	N	<-- SRC | RAW -->	ak	suffix	morphynet
+	proklamować	verb		<-- NORMALIZED | SRC -->	proklamować	proklamacja	V	N	<-- SRC | RAW -->	cja	suffix	morphynet
+	proklamacja	subst		<-- NORMALIZED | SRC -->	proklamować	proklamacja	V	N	<-- SRC | RAW -->	cja	suffix	morphynet
+	proklamować	verb		<-- NORMALIZED | SRC -->	proklamować	proklamowanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	proklamowanie	subst		<-- NORMALIZED | SRC -->	proklamować	proklamowanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	dewastować	verb		<-- NORMALIZED | SRC -->	dewastować	dewastacja	V	N	<-- SRC | RAW -->	cja	suffix	morphynet
+	dewastacja	subst		<-- NORMALIZED | SRC -->	dewastować	dewastacja	V	N	<-- SRC | RAW -->	cja	suffix	morphynet
+	dewastować	verb		<-- NORMALIZED | SRC -->	dewastować	dewastator	V	N	<-- SRC | RAW -->	ator	suffix	morphynet
+	dewastator	subst		<-- NORMALIZED | SRC -->	dewastować	dewastator	V	N	<-- SRC | RAW -->	ator	suffix	morphynet
+	dewastować	verb		<-- NORMALIZED | SRC -->	dewastować	dewastowanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	dewastowanie	subst		<-- NORMALIZED | SRC -->	dewastować	dewastowanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	makulatura	subst		<-- NORMALIZED | SRC -->	makulatura	makulaturowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	makulaturowy	adj		<-- NORMALIZED | SRC -->	makulatura	makulaturowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	gastroenterolog	subst		<-- NORMALIZED | SRC -->	gastroenterolog	gastroenterologia	N	N	<-- SRC | RAW -->	ia	suffix	morphynet
+	gastroenterologia	subst		<-- NORMALIZED | SRC -->	gastroenterolog	gastroenterologia	N	N	<-- SRC | RAW -->	ia	suffix	morphynet
+	gastroenterolog	subst		<-- NORMALIZED | SRC -->	gastroenterolog	gastroenterologiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	gastroenterologiczny	adj		<-- NORMALIZED | SRC -->	gastroenterolog	gastroenterologiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	falset	subst		<-- NORMALIZED | SRC -->	falset	falsetowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	falsetowy	adj		<-- NORMALIZED | SRC -->	falset	falsetowy	N	J	<-- SRC | RAW -->	owy	suffix	morphynet
+	falset	subst		<-- NORMALIZED | SRC -->	falset	falsecista	N	N	<-- SRC | RAW -->	ista	suffix	morphynet
+	falsecista	subst		<-- NORMALIZED | SRC -->	falset	falsecista	N	N	<-- SRC | RAW -->	ista	suffix	morphynet
+	falset	subst		<-- NORMALIZED | SRC -->	falset	falsetysta	N	N	<-- SRC | RAW -->	ysta	suffix	morphynet
+	falsetysta	subst		<-- NORMALIZED | SRC -->	falset	falsetysta	N	N	<-- SRC | RAW -->	ysta	suffix	morphynet
+	falset	subst		<-- NORMALIZED | SRC -->	falset	falsecik	N	N	<-- SRC | RAW -->	ik	suffix	morphynet
+	falsecik	subst		<-- NORMALIZED | SRC -->	falset	falsecik	N	N	<-- SRC | RAW -->	ik	suffix	morphynet
+	kontrastowanie	subst		<-- NORMALIZED | SRC -->	kontrastowanie	skontrastowanie	N	N	<-- SRC | RAW -->	s	prefix	morphynet
+	skontrastowanie	subst		<-- NORMALIZED | SRC -->	kontrastowanie	skontrastowanie	N	N	<-- SRC | RAW -->	s	prefix	morphynet
+	snuć	verb		<-- NORMALIZED | SRC -->	snuć	snucie	V	N	<-- SRC | RAW -->	ie	suffix	morphynet
+	snucie	subst		<-- NORMALIZED | SRC -->	snuć	snucie	V	N	<-- SRC | RAW -->	ie	suffix	morphynet
+	utrwalać	verb		<-- NORMALIZED | SRC -->	utrwalać	utrwalacz	V	N	<-- SRC | RAW -->	acz	suffix	morphynet
+	utrwalacz	subst		<-- NORMALIZED | SRC -->	utrwalać	utrwalacz	V	N	<-- SRC | RAW -->	acz	suffix	morphynet
+	utrwalać	verb		<-- NORMALIZED | SRC -->	utrwalać	utrwalanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	utrwalanie	subst		<-- NORMALIZED | SRC -->	utrwalać	utrwalanie	V	N	<-- SRC | RAW -->	anie	suffix	morphynet
+	regulaminowy	adj		<-- NORMALIZED | SRC -->	regulaminowy	regulaminowo	J	R	<-- SRC | RAW -->	o	suffix	morphynet
+	regulaminowo	adv		<-- NORMALIZED | SRC -->	regulaminowy	regulaminowo	J	R	<-- SRC | RAW -->	o	suffix	morphynet
+	hetytologia	subst		<-- NORMALIZED | SRC -->	hetytologia	hetytologiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	hetytologiczny	adj		<-- NORMALIZED | SRC -->	hetytologia	hetytologiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	tczewianin	subst		<-- NORMALIZED | SRC -->	tczewianin	tczewianka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	tczewianka	subst		<-- NORMALIZED | SRC -->	tczewianin	tczewianka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	władysławianin	subst		<-- NORMALIZED | SRC -->	władysławianin	władysławianka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	władysławianka	subst		<-- NORMALIZED | SRC -->	władysławianin	władysławianka	N	N	<-- SRC | RAW -->	ka	suffix	morphynet
+	poganizowanie	subst		<-- NORMALIZED | SRC -->	poganizowanie	spoganizowanie	N	N	<-- SRC | RAW -->	s	prefix	morphynet
+	spoganizowanie	subst		<-- NORMALIZED | SRC -->	poganizowanie	spoganizowanie	N	N	<-- SRC | RAW -->	s	prefix	morphynet
+	letarg	subst		<-- NORMALIZED | SRC -->	letarg	letargiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	letargiczny	adj		<-- NORMALIZED | SRC -->	letarg	letargiczny	N	J	<-- SRC | RAW -->	iczny	suffix	morphynet
+	dotyk	subst		<-- NORMALIZED | SRC -->	dotyk	dotyczyć	N	V	<-- SRC | RAW -->	yć	suffix	morphynet
+	dotyczyć	verb		<-- NORMALIZED | SRC -->	dotyk	dotyczyć	N	V	<-- SRC | RAW -->	yć	suffix	morphynet

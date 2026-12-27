@@ -1,101 +1,101 @@
-synset_row	part_of_speech	sources
-2348	n	plwordnet
-2505	a	plwordnet
-5261	a	plwordnet
-6397	n	plwordnet
-6770	a	plwordnet
-7490	n	plwordnet
-9241	a	plwordnet
-10885	a	plwordnet
-11033	a	plwordnet
-11691	a	plwordnet
-12526	a	plwordnet
-13039	r	plwordnet
-14590	a	plwordnet
-14862	a	plwordnet
-15433	n	plwordnet
-17828	a	plwordnet
-18188	r	plwordnet
-19946	n	plwordnet
-21199	v	plwordnet
-21763	a	plwordnet
-21972	a	plwordnet
-22640	a	plwordnet
-22948	a	plwordnet
-24219	n	plwordnet
-27512	a	plwordnet
-27556	a	plwordnet
-27919	a	plwordnet
-28383	a	plwordnet
-29848	a	plwordnet
-31534	a	plwordnet
-34017	a	plwordnet
-35224	a	plwordnet
-36493	a	plwordnet
-36622	r	plwordnet
-37701	a	plwordnet
-39660	a	plwordnet
-39892	a	plwordnet
-44068	a	plwordnet
-44800	n	plwordnet
-45537	a	plwordnet
-45846	a	plwordnet
-48823	a	plwordnet
-49599	n	plwordnet
-50464	a	plwordnet
-51970	a	plwordnet
-54383	v	plwordnet
-55020	a	plwordnet
-56721	a	plwordnet
-57096	a	plwordnet
-59458	a	plwordnet
-61395	a	plwordnet
-61660	a	plwordnet
-62325	a	plwordnet
-62746	a	plwordnet
-70556	n	plwordnet
-71632	a	plwordnet
-72192	a	plwordnet
-72452	a	plwordnet
-72729	a	plwordnet
-73837	a	plwordnet
-73930	a	plwordnet
-74914	a	plwordnet
-75449	a	plwordnet
-75520	a	plwordnet
-76519	a	plwordnet
-78046	a	plwordnet
-79171	a	plwordnet
-79972	a	plwordnet
-80228	a	plwordnet
-80863	a	plwordnet
-81763	n	plwordnet
-82422	a	plwordnet
-82782	a	plwordnet
-83039	a	plwordnet
-84390	a	plwordnet
-84409	n	plwordnet
-85426	a	plwordnet
-85850	a	plwordnet
-86071	a	plwordnet
-86181	n	plwordnet
-86358	a	plwordnet
-88776	n	plwordnet
-97960	a	plwordnet
-97967	a	plwordnet
-98360	a	plwordnet
-98929	a	plwordnet
-104961	a	plwordnet
-106115	a	plwordnet
-106354	a	plwordnet
-108666	r	plwordnet
-110866	a	plwordnet
-112433	r	plwordnet
-112632	a	plwordnet
-112969	a	plwordnet
-113271	a	plwordnet
-115622	a	plwordnet
-115708	a	plwordnet
-117014	a	plwordnet
-117838	a	plwordnet
-120431	a	plwordnet
+form	lemma	pos	ctag	DIVIDER_NORM	part_of_speech	DIVIDER_RAW	synset_row	sources
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	2348	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	2505	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	5261	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	6397	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	6770	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	7490	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	9241	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	10885	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	11033	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	11691	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	12526	plwordnet
+		adv		<-- NORMALIZED | SRC -->	r	<-- SRC | RAW -->	13039	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	14590	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	14862	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	15433	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	17828	plwordnet
+		adv		<-- NORMALIZED | SRC -->	r	<-- SRC | RAW -->	18188	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	19946	plwordnet
+		verb		<-- NORMALIZED | SRC -->	v	<-- SRC | RAW -->	21199	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	21763	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	21972	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	22640	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	22948	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	24219	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	27512	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	27556	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	27919	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	28383	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	29848	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	31534	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	34017	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	35224	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	36493	plwordnet
+		adv		<-- NORMALIZED | SRC -->	r	<-- SRC | RAW -->	36622	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	37701	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	39660	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	39892	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	44068	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	44800	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	45537	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	45846	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	48823	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	49599	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	50464	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	51970	plwordnet
+		verb		<-- NORMALIZED | SRC -->	v	<-- SRC | RAW -->	54383	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	55020	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	56721	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	57096	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	59458	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	61395	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	61660	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	62325	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	62746	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	70556	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	71632	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	72192	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	72452	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	72729	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	73837	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	73930	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	74914	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	75449	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	75520	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	76519	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	78046	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	79171	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	79972	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	80228	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	80863	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	81763	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	82422	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	82782	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	83039	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	84390	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	84409	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	85426	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	85850	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	86071	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	86181	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	86358	plwordnet
+		subst		<-- NORMALIZED | SRC -->	n	<-- SRC | RAW -->	88776	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	97960	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	97967	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	98360	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	98929	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	104961	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	106115	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	106354	plwordnet
+		adv		<-- NORMALIZED | SRC -->	r	<-- SRC | RAW -->	108666	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	110866	plwordnet
+		adv		<-- NORMALIZED | SRC -->	r	<-- SRC | RAW -->	112433	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	112632	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	112969	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	113271	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	115622	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	115708	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	117014	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	117838	plwordnet
+		adj		<-- NORMALIZED | SRC -->	a	<-- SRC | RAW -->	120431	plwordnet
