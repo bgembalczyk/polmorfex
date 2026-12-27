@@ -26,12 +26,12 @@ from polmorfex.pipeline.singleton_lists.constants import (
     DEDUPLICATE_ROWS,
 )
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
-from polmorfex.source_modules._families.morfeusz.compaction import (
+from polmorfex.source_modules.families.morfeusz.compaction import (
     NAME_CATEGORY,
     NEGATION,
     PERSONAL_PAST,
 )
-from polmorfex.source_modules._families.morfeusz.constants import (
+from polmorfex.source_modules.families.morfeusz.constants import (
     MORFEUSZ_COLUMNS,
 )
 

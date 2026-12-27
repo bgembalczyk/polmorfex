@@ -1307,27 +1307,34 @@ tylko `json_values` i `COMMON_NAME`
 
 ### REF-419 — zmienić nazwę `source_modules/_families` na `source_modules/families`
 
-- [ ] Usunąć puste pakiety rodzin `_families/kaikki/`
+- [x] Usunąć puste pakiety rodzin `_families/kaikki/`
   i `_families/wiktionary_affixes/` (po `2bfac9cc` mają tylko
   `__init__.py`); `families/kaikki/` utworzy dopiero SRC-08d.
-- [ ] Przenieść `src/polmorfex/source_modules/_families/` do
+- [x] Przenieść `src/polmorfex/source_modules/_families/` do
   `src/polmorfex/source_modules/families/` (`git mv`).
-- [ ] W `src/polmorfex/source_modules/__init__.py` zaktualizować pętlę
+- [x] W `src/polmorfex/source_modules/__init__.py` zaktualizować pętlę
   automatycznego ładowania pakietów źródeł (`pkgutil.iter_modules`),
   aby jawnie pomijała pakiet `families` (dotychczas pomijany tylko
   przez warunek `not _info.name.startswith("_")`).
-- [ ] Zaktualizować importy z `polmorfex.source_modules._families`
+- [x] Zaktualizować importy z `polmorfex.source_modules._families`
   na `polmorfex.source_modules.families` w
   `source_modules/sgjp/registrations.py`
   i `source_modules/polimorf/registrations.py` (oraz sprawdzić
   pozostałe wystąpienia w `src/` i `tests/`).
-- [ ] Zaktualizować odnośniki w wiki (`agents/wiki/moduly-zrodel.md`,
+- [x] Zaktualizować odnośniki w wiki (`agents/wiki/moduly-zrodel.md`,
   `agents/wiki/architektura.md`) oraz uzgodnić ścieżkę z otwartymi
   zadaniami SRC-08 / SRC-08d (`families/kaikki/`) i REF-418.
 - Weryfikacja: brak odwołań do `source_modules._families` w `src`
   i `tests`, `uv run ruff check src tests`, `uv run ruff format`,
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`.
+- Wykonano 2026-12-27: usunięto puste pakiety `kaikki/` i
+  `wiktionary_affixes/`, `_families/` przeniesiono do `families/`
+  (`git mv`), pętla ładowania pakietów w `source_modules/__init__.py`
+  pomija teraz `families` jawnie (`_SKIP_PACKAGES`), importy w
+  `sgjp/registrations.py` i `polimorf/registrations.py` zaktualizowane.
+  Brak odwołań do `_families` w `src` i `tests`; ruff, mypy --strict,
+  lint-imports (3 kontrakty) i pytest (660 testów) przeszły.
 
 ### REF-420 — upublicznić funkcje i uprościć typy wyników w `ccpl/cleanup/functions.py`
 

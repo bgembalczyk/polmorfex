@@ -11,9 +11,11 @@ import pkgutil
 from importlib import import_module
 from pathlib import Path
 
+_SKIP_PACKAGES = frozenset({"families"})
+
 for _info in sorted(
     pkgutil.iter_modules([str(Path(__file__).parent)]),
     key=lambda info: info.name,
 ):
-    if _info.ispkg and not _info.name.startswith("_"):
+    if _info.ispkg and _info.name not in _SKIP_PACKAGES:
         import_module(f"{__name__}.{_info.name}")
