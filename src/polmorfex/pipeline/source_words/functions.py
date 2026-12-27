@@ -22,7 +22,6 @@ from polmorfex.pipeline.listed_deferral import (
     NO_HIT,
     RecordLists,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup import uw_listed
 from polmorfex.pipeline.pl_cleanup import (
     PL_CLEANUP_SOURCES,
 )
@@ -115,7 +114,7 @@ def count_uw(checks: RowChecks, rows: Iterator[SourceRow]) -> None:
             )
         if not hits:
             kept.append(unlisted.uw_cleaned(processed))
-    checks.layout.uw_listed = uw_listed(kept)
+    checks.layout.cleaner.count(kept)
 
 
 def _written_cells(

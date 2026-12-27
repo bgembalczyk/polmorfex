@@ -2,6 +2,7 @@
 
 import pytest
 
+from polmorfex.pipeline.obserwatorium_uw_cleanup import cleaner as uw_cleaner
 from polmorfex.pipeline.source_words import functions
 
 
@@ -13,5 +14,5 @@ def unlisted(monkeypatch: pytest.MonkeyPatch) -> None:
     would move aside.
     """
     monkeypatch.setattr(functions, "KAIKKI_LISTED_SOURCES", ())
-    monkeypatch.setattr(functions, "uw_listed", lambda _rows: None)
+    monkeypatch.setattr(uw_cleaner, "uw_listed", lambda _rows: None)
     monkeypatch.setattr(functions, "LISTED_CONDITIONS", {})

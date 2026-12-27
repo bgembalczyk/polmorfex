@@ -11,6 +11,10 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup.index import (
     UwIndex,
     uw_index,
 )
+from polmorfex.pipeline.obserwatorium_uw_cleanup.listed import (
+    UwListed,
+    uw_listed,
+)
 from polmorfex.pipeline.obserwatorium_uw_cleanup.merger import uw_metadata
 from polmorfex.pipeline.obserwatorium_uw_cleanup.records import (
     uw_columns,
@@ -24,7 +28,7 @@ if TYPE_CHECKING:
     from typing import Any
 
     from polmorfex.pipeline.item_deferral import DeferredItem
-    from polmorfex.pipeline.table_cleanup import Tables
+    from polmorfex.pipeline.table_cleanup import CleanedRow, Tables
 
 
 class UwCleaner:
@@ -33,6 +37,7 @@ class UwCleaner:
     def __init__(self, index: UwIndex) -> None:
         """Store the index of the headwords of the source."""
         self.index = index
+        self.listed: UwListed | None = None
 
     @classmethod
     def from_records(cls, records: Iterable[Mapping[str, str]]) -> Self:
@@ -57,6 +62,31 @@ class UwCleaner:
             cells, items = uw_redirect_row(row, self.index)
             return cells, {}, items
         return uw_record_row(row, self.index)
+
+    @property
+    def counted(self) -> bool:
+        """Tell whether the repeats of the source are counted."""
+        return self.listed is not None
+
+    def count(self, rows: Iterable[CleanedRow]) -> None:
+        """Count the repeats among the rows written for the source."""
+        self.listed = uw_listed(rows)
+
+    def record_hit(
+        self, cells: Mapping[str, str], *, redirect: bool
+    ) -> tuple[str, tuple[str, ...]]:
+        """Return why a cleaned row is deferred, and the columns."""
+        if self.listed is None:
+            return "", ()
+        return self.listed.record_hit(cells, redirect=redirect)
+
+    def narrow(
+        self, tables: Mapping[str, Sequence[tuple[str, ...]]]
+    ) -> tuple[Tables, list[DeferredItem]]:
+        """Split the long rows of a record into kept and deferred."""
+        if self.listed is None:
+            return {name: list(values) for name, values in tables.items()}, []
+        return self.listed.narrow(tables)
 
     def table_columns(self, name: str) -> tuple[str, ...]:
         """Return the columns of the sidecar table ``name``."""

@@ -29,6 +29,9 @@ if TYPE_CHECKING:
 # The long tables of one record, as rows of TSV values.
 type Tables = dict[str, list[tuple[str, ...]]]
 
+# A cleaned row with its long tables, before the repeats are counted.
+type CleanedRow = tuple[bool, dict[str, str], Tables]
+
 
 class TableCleaner(Protocol):
     """Clean, defer and describe the tables of one source."""
@@ -45,6 +48,23 @@ class TableCleaner(Protocol):
         self, row: Mapping[str, str], *, redirect: bool
     ) -> tuple[dict[str, str], Tables, list[DeferredItem]]:
         """Return a cleaned row, its long tables and deferred values."""
+
+    @property
+    def counted(self) -> bool:
+        """Tell whether the repeats of the source are counted."""
+
+    def count(self, rows: Iterable[CleanedRow]) -> None:
+        """Count the repeats among the rows written for the source."""
+
+    def record_hit(
+        self, cells: Mapping[str, str], *, redirect: bool
+    ) -> tuple[str, tuple[str, ...]]:
+        """Return why a cleaned row is deferred, and the columns."""
+
+    def narrow(
+        self, tables: Mapping[str, Sequence[tuple[str, ...]]]
+    ) -> tuple[Tables, list[DeferredItem]]:
+        """Split the long rows of a record into kept and deferred."""
 
     def table_columns(self, name: str) -> tuple[str, ...]:
         """Return the columns of the sidecar table ``name``."""

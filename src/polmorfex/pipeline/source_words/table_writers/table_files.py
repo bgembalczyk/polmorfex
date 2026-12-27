@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any
 from polmorfex.pipeline.constants import TSV_SUFFIX
 from polmorfex.pipeline.kaikki_deferral import KAIKKI_LISTED_SOURCES
 from polmorfex.pipeline.listed_deferral import LISTED_CONDITIONS
-from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_SOURCE
 from polmorfex.pipeline.singleton_lists import DEFERRED_DIRNAME
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
@@ -48,7 +47,10 @@ class TableFiles:
                 self.layout.listed is None
                 and self.source in KAIKKI_LISTED_SOURCES
             )
-            or (self.layout.uw_listed is None and self.source == UW_SOURCE)
+            or (
+                self.layout.cleaner is not None
+                and not self.layout.cleaner.counted
+            )
             # Without its conditions a column keeps all of its values.
             or (
                 self.source in LISTED_CONDITIONS

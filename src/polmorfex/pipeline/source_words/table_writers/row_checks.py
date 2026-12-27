@@ -184,10 +184,10 @@ class RowChecks:
             return "", ()
         redirect = self._is_redirect(processed)
         reason, hits = cleaner.deferral(processed, redirect=redirect)
-        if hits or self.layout.uw_listed is None:
+        if hits or not cleaner.counted:
             return reason, hits
         _, cells, _ = self.uw_cleaned(processed)
-        return self.layout.uw_listed.record_hit(cells, redirect=redirect)
+        return cleaner.record_hit(cells, redirect=redirect)
 
     def uw_cleaned(
         self, processed: dict[str, str]

@@ -45,8 +45,8 @@ class UwSidecars:
             return row
         redirect = location[0] == UW_REDIRECTS_PART
         cells, tables, items = cleaner.clean(row, redirect=redirect)
-        if not redirect and self.layout.uw_listed is not None:
-            tables, listed = self.layout.uw_listed.narrow(tables)
+        if not redirect and cleaner.counted:
+            tables, listed = cleaner.narrow(tables)
             items = [*items, *listed]
         if items:
             self.pl_cleanup.write_pl_deferred(
