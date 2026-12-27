@@ -18,6 +18,7 @@ from polmorfex.pipeline.parsed_sources import (
     parsed_sources as parsed_sources_module,
 )
 from polmorfex.pipeline.parsed_sources.normalization import (
+    DeferRowError,
     UdFeatures,
     expand_suffix_forms_meaning,
     normalize_ccpl_ctag,
@@ -358,7 +359,7 @@ def test_parse_drops_configured_columns_when_copying(
 
 
 def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
-    """Normalize CCPL, drop consumed source cols, fix 4 bad tags."""
+    """Normalize CCPL and defer the 4 corrupted tags."""
     native = tmp_path / "words"
     src = native / "ccpl"
     src.mkdir(parents=True)
@@ -415,26 +416,32 @@ def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
         f"no\tno\tpartykuła\t\t\t\t\t\t\t\t\t\t{DIVIDER_VALUE}\tfalse\tccpl"
     )
     assert lines[2].startswith(
-        "Co\tco\trzeczownik\t\tpojedyncza\tmianownik\tnijaki\t"
-    )
-    assert lines[3].startswith(
-        "zmniejszenie\tzmniejszyć\tczasownik\trzeczownik odsłowny\t"
-        "pojedyncza\tmianownik\tnijaki\t\t\tdokonany\ttwierdząca\t"
-    )
-    assert lines[4].startswith("co\tco\tprzyimek\t\t\t\t\t\t\t\t\t\t")
-    assert lines[5].startswith("pokazujący\tpokazywać\tczasownik\t\t")
-    assert lines[6].startswith(
         "dwoje\tdwa\tliczebnik\t\tmnoga\tbiernik\tmęski osobowy\t\t\t\t\t"
         "rządzący, zbiorowy\t"
     )
+    expected_kept_lines = 3
+    assert len(lines) == expected_kept_lines
     assert (output / "ccpl" / "sample_records.tsv").read_text(
         encoding="utf-8"
     ) == (output / "ccpl" / "records.tsv").read_text(encoding="utf-8")
+    deferred = (
+        (output / "deferred" / "ccpl" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    expected_deferred_lines = 5
+    assert len(deferred) == expected_deferred_lines
+    assert deferred[0] == (
+        "orth\tlex.base\tlex.ctag\tns\tdataset\tdefer_reason\tdefer_columns"
+    )
+    assert deferred[1].endswith("\tcorrupted_ctag\tlex.ctag")
     tables = summary["tables"]
     assert isinstance(tables, dict)
     rec = tables["ccpl"]["records"]
-    expected_rows = 6
+    expected_rows = 2
     assert rec["rows"] == expected_rows
+    assert rec["deferred_file"]["path"] == "deferred/ccpl/records.tsv"
+    assert rec["deferred_file"]["rows"] == expected_deferred_lines - 1
     assert rec["json_columns"] == []
     assert rec["columns"] == [
         *NORMALIZED_COLUMNS,
@@ -929,7 +936,6 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
         normalize_nkjp_ctag("qub"),
         normalize_nkjp_ctag("burk"),
         normalize_nkjp_ctag("numcol:pl:acc:m1:rec"),
-        normalize_ccpl_ctag("prep:co"),
         normalize_ud_row(
             "kota",
             "NOUN",
@@ -944,6 +950,10 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     ]
     for pos, _ctag in results:
         assert pos in CANONICAL_POS
+    with pytest.raises(DeferRowError, match="corrupted_ctag"):
+        normalize_ccpl_ctag("prep:co")
+    with pytest.raises(DeferRowError, match="error_lua_exec"):
+        normalize_enwikt_tags("verb", ["error-lua-exec", "future"])
     assert normalize_nkjp_ctag("xxx") == ("", "xxx")
     assert normalize_nkjp_ctag("xxs:nom") == ("", "xxs:nom")
     assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [

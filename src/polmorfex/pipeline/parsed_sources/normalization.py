@@ -94,13 +94,26 @@ NKJP_POS_MAP: dict[str, str] = {
 }
 
 # Known corrupted tags in CCPL (6 rows total across 4 unique strings).
-# Unrecoverable tags become empty ctag while preserving coarse pos.
-CCPL_TAG_FIXES: dict[str, tuple[str, str]] = {
-    "subst:sg:nom:N": ("subst", "subst:sg:nom:n"),
-    "ger:sg:nom:n:per:aff": ("verb", "ger:sg:nom:n:perf:aff"),
-    "prep:co": ("prep", ""),
-    "pact:sg:nom:impe": ("verb", ""),
-}
+# Routed to deferred/ccpl/records.tsv instead of guessing fixes.
+CCPL_CORRUPTED_TAGS: frozenset[str] = frozenset(
+    {
+        "subst:sg:nom:N",
+        "ger:sg:nom:n:per:aff",
+        "prep:co",
+        "pact:sg:nom:impe",
+    }
+)
+
+
+class DeferRowError(Exception):
+    """Signal that a raw row is corrupted and belongs in deferred."""
+
+    def __init__(self, reason: str, columns: str) -> None:
+        """Store deferred reason and offending raw column name(s)."""
+        super().__init__(reason)
+        self.reason = reason
+        self.columns = columns
+
 
 UD_POS_MAP: dict[str, str] = {
     "NOUN": "subst",
@@ -356,10 +369,10 @@ def normalize_nkjp_ctag(raw: str) -> tuple[str, str]:
 
 
 def normalize_ccpl_ctag(raw: str) -> tuple[str, str]:
-    """Normalize a CCPL tag, handling the 4 known corrupted tags."""
-    if raw in CCPL_TAG_FIXES:
-        code, ctag = CCPL_TAG_FIXES[raw]
-        return _pos_label(code), ctag
+    """Normalize a CCPL tag; defer the 4 known corrupted tags."""
+    if raw in CCPL_CORRUPTED_TAGS:
+        reason = "corrupted_ctag"
+        raise DeferRowError(reason, "lex.ctag")
     return normalize_nkjp_ctag(raw)
 
 
@@ -489,6 +502,9 @@ def normalize_enwikt_tags(
         msg = f"Unknown enWiktionary pos: {pos_raw!r}"
         raise ValueError(msg)
     tset = set(tags)
+    if "error-lua-exec" in tset:
+        reason = "error_lua_exec"
+        raise DeferRowError(reason, "senses.tags")
     num = _extract_ordered(tset, TAG_NUMBER_MAP, NUMBER_ORDER)
     cas = _extract_ordered(tset, TAG_CASE_MAP, CASE_ORDER)
     gen = _extract_genders(tset)

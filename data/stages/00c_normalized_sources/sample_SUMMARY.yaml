@@ -1,8 +1,8 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    ccpl: 56382
-    kaikki_enwiktionary: 82873
+    ccpl: 56380
+    kaikki_enwiktionary: 82872
     kaikki_plwiktionary: 242390
     morphynet: 116221
     nkjp1m: 35642
@@ -14,7 +14,7 @@ stats:
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 139
     wiktionary_suffixes: 3583
-  total_records: 9441091
+  total_records: 9441088
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
