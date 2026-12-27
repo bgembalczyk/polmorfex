@@ -39,6 +39,11 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     SPACE_RUN,
     TWO_LETTERS,
 )
+from polmorfex.source_modules.plwordnet.cleanup.named_tuples import (
+    ExtractedEntry,
+    PlwnEntryHead,
+    PlwnSense,
+)
 from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
     PlwnRelation,
     inverse_of,
@@ -221,12 +226,7 @@ def extract_plwn_synset(
     )
 
 
-def extract_plwn_entry(
-    row: Mapping[str, str],
-) -> tuple[
-    tuple[str, str, str],
-    list[tuple[str, str, list[PlwnRelation], list[str]]],
-]:
+def extract_plwn_entry(row: Mapping[str, str]) -> ExtractedEntry:
     """Flatten one plWordNet lexical entry to normalized rows."""
     pos_num = row["position"]
     tags = cast("list[str]", json.loads(row["record.children.tag"]))
@@ -252,7 +252,7 @@ def extract_plwn_entry(
         "list[list[str | None] | None]",
         json.loads(row["record.children.children.text"]),
     )
-    senses: list[tuple[str, str, list[PlwnRelation], list[str]]] = []
+    senses: list[PlwnSense] = []
     for k in range(1, len(tags)):
         raw_id = str(sids[k])
         sense_id = strip_prefix(raw_id, PLWN_UNIT_PREFIX, "sense id")
@@ -275,8 +275,9 @@ def extract_plwn_entry(
             else:
                 msg = f"Unexpected sense child tag {kt!r} in {raw_id!r}"
                 raise ValueError(msg)
-        senses.append((sense_id, synset_id, rels, exs))
-    return (pos_num, row["written_form"], row["part_of_speech"]), senses
+        senses.append(PlwnSense(sense_id, synset_id, rels, exs))
+    head = PlwnEntryHead(pos_num, row["written_form"], row["part_of_speech"])
+    return ExtractedEntry(head, senses)
 
 
 def write_plwn_relation_types(
