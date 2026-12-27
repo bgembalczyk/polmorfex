@@ -2,7 +2,6 @@
 
 import time
 from graphlib import CycleError, TopologicalSorter
-from typing import TYPE_CHECKING
 
 from polmorfex.core.io import locked_roots
 from polmorfex.pipeline.constants import STAGES
@@ -10,14 +9,16 @@ from polmorfex.pipeline.runner.dataclasses import (
     PipelineOptions,
     StageDefinition,
 )
+from polmorfex.pipeline.runner.protocols import StageResult
 from polmorfex.pipeline.runner.registry import (
     STAGE_DIRS,
     STAGE_SPECS,
 )
 from polmorfex.sources import SourceManifest
 
-if TYPE_CHECKING:
-    from polmorfex.pipeline.runner.protocols import StageResult
+# Pair returned by execute() and run_pipeline(): stage results keyed
+# by stage name, plus the elapsed run time in seconds.
+type PipelineRun = tuple[dict[str, StageResult], float]
 
 
 def validate_stage_specs(
@@ -49,7 +50,7 @@ def validate_stage_specs(
 def execute(
     opts: PipelineOptions,
     indices: range,
-) -> tuple[dict[str, StageResult], float]:
+) -> PipelineRun:
     """Run the stages; return their results and the elapsed seconds."""
     t0 = time.perf_counter()
     tasks = opts.stage_tasks()
@@ -61,7 +62,7 @@ def execute(
 
 def run_pipeline(
     options: PipelineOptions | None = None,
-) -> tuple[dict[str, StageResult], float]:
+) -> PipelineRun:
     """Run the inclusive stage range under a pipeline directory lock."""
     validate_stage_specs()
     opts = options if options is not None else PipelineOptions()

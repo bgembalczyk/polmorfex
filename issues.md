@@ -931,11 +931,16 @@ commit po spójnym etapie, bez `git push`).
 
 ### REF-407 — uprościć typ wyniku `execute` i `run_pipeline`
 
-- [ ] Uprościć wspólny typ zwracany przez `execute` i `run_pipeline`
+- [x] Uprościć wspólny typ zwracany przez `execute` i `run_pipeline`
   w `src/polmorfex/pipeline/runner/functions.py`. Zastąpić powtórzoną
   adnotację `tuple[dict[str, StageResult], float]` jednym nazwanym
   aliasem typu. Zachować parę `(wyniki etapów, sekundy)` zgodnie
   z decyzją o usunięciu klasy `PipelineResult` z 2026-12-24.
+- Wykonanie (2026-12-27): alias `type PipelineRun =
+  tuple[dict[str, StageResult], float]` w `runner/functions.py`;
+  `execute` i `run_pipeline` wracają `PipelineRun`, rozpakowanie i
+  raportowanie czasu bez zmian; `StageResult` importowany bezpośrednio;
+  bramki (ruff, mypy --strict, pytest 739) zielone.
 - Weryfikacja obejmuje dotychczasowe rozpakowanie wyniku, kolejność
   etapów i raportowanie czasu w CLI. Uruchomić `tests/test_run_pipeline.py`
   i standardowe bramki projektu.
