@@ -53,6 +53,7 @@ if TYPE_CHECKING:
         ShapeConstantSpec,
     )
     from polmorfex.pipeline.singleton_lists.table_split import TableSplit
+    from polmorfex.pipeline.singleton_lists.types import ColumnItems
 
 
 def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
@@ -261,9 +262,7 @@ def expand_shape_constants(
     return updated
 
 
-def filtered_values_for(
-    source: str, columns: Sequence[str]
-) -> dict[str, tuple[str, ...]]:
+def filtered_values_for(source: str, columns: Sequence[str]) -> ColumnItems:
     """Return configured stripped values for present ``columns``."""
     configured = FILTERED_VALUES.get(source, {})
     if not configured:
@@ -276,7 +275,7 @@ def filtered_values_for(
 
 def filtered_value_patterns_for(
     source: str, columns: Sequence[str]
-) -> dict[str, tuple[str, ...]]:
+) -> ColumnItems:
     """Return configured stripped regex patterns for ``columns``."""
     configured = FILTERED_VALUE_PATTERNS.get(source, {})
     if not configured:
@@ -366,7 +365,7 @@ def table_splits_for(
     return tuple(result)
 
 
-def _is_excluded(
+def is_excluded(
     item: object,
     excluded: frozenset[str],
     patterns: tuple[re.Pattern[str], ...],
@@ -389,7 +388,7 @@ def strip_values(
         return [
             strip_values(item, excluded, patterns)
             for item in value
-            if not _is_excluded(item, excluded, patterns)
+            if not is_excluded(item, excluded, patterns)
         ]
     return value
 
@@ -510,7 +509,7 @@ def drop_columns(columns: Sequence[str], dropped: Sequence[str]) -> list[str]:
 
 def filter_unwrapped_objects(
     objects: Mapping[str, Sequence[str]], dropped: Sequence[str]
-) -> dict[str, tuple[str, ...]]:
+) -> ColumnItems:
     """Remove dropped sparse keys from unwrapped single-object maps."""
     if not objects or not dropped:
         return {name: tuple(keys) for name, keys in objects.items()}
@@ -523,7 +522,7 @@ def filter_unwrapped_objects(
 
 def unwrapped_labelled_for(
     source: str, unwrapped: Sequence[str]
-) -> dict[str, tuple[str, ...]]:
+) -> ColumnItems:
     """Return configured labeled-group lifts among ``unwrapped``."""
     configured = UNWRAPPED_LABELLED.get(source, {})
     if not configured or not unwrapped:
@@ -564,7 +563,7 @@ def expand_labelled_columns(
 
 def filter_unwrapped_labelled(
     labelled: Mapping[str, Sequence[str]], dropped: Sequence[str]
-) -> dict[str, tuple[str, ...]]:
+) -> ColumnItems:
     """Keep labels that retain at least one non-dropped value column."""
     if not labelled or not dropped:
         return {name: tuple(labels) for name, labels in labelled.items()}
@@ -778,7 +777,7 @@ def rewrap_cells(
 
 def unwrapped_objects_for(
     source: str, unwrapped: Sequence[str]
-) -> dict[str, tuple[str, ...]]:
+) -> ColumnItems:
     """Return configured single-object lifts among ``unwrapped``."""
     configured = UNWRAPPED_OBJECTS.get(source, {})
     if not configured or not unwrapped:

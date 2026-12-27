@@ -646,7 +646,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   zależności `form_cleanup` i `singleton_lists`, żeby potrzebne importy
   działały na poziomie modułu. Zachować filtrowanie ignorowanych
   szablonów i warunki kierowania wierszy do podtabel.
-- [ ] W `src/polmorfex/pipeline/singleton_lists/functions.py` zmienić
+- [x] W `src/polmorfex/pipeline/singleton_lists/functions.py` zmienić
   `_is_excluded` na publiczne `is_excluded`. Uprościć typy wyników
   `filtered_values_for`, `filtered_value_patterns_for`,
   `filter_unwrapped_objects`, `unwrapped_labelled_for`,
