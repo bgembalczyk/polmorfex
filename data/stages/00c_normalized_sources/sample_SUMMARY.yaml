@@ -257,13 +257,10 @@ tables:
     path: obserwatorium_uw/sample_records.tsv
     storage: git
     rows: 0
-    bytes: 88
+    bytes: 28
     columns:
     - headword
-    - senses.fields.Definicja.text
     - tags.label
-    - registered_year
-    - developed_year
     - sources
   obserwatorium_uw/sample_redirects.tsv:
     path: obserwatorium_uw/sample_redirects.tsv
@@ -279,10 +276,9 @@ tables:
     path: obserwatorium_uw/sample_references.tsv
     storage: git
     rows: 0
-    bytes: 32
+    bytes: 26
     columns:
     - record_row
-    - level
     - target
     - sources
   obserwatorium_uw/sample_variants.tsv:
@@ -414,10 +410,9 @@ tables:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 139
-    bytes: 7954
+    bytes: 5654
     columns:
     - prefix
-    - meaning_en
     - source_languages
     - examples
     - sources
@@ -425,12 +420,10 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 213
-    bytes: 20149
+    bytes: 9789
     columns:
     - suffix
     - kind
-    - meaning_en
-    - source_languages
     - examples
     - sources
   wiktionary_suffixes/sample_suffix_forms.tsv:
