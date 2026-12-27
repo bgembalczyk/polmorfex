@@ -1,6 +1,5 @@
 """Stage 00b deferral tests of the kaikki_enwiktionary source."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -29,8 +28,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.word_extraction import Record
 from tests.helpers import (
     TWO,
     adecl_paradigm,
@@ -172,24 +169,6 @@ def test_stage00b_kaikki_en_unwraps_and_deduplicates_deferred(
         "head_templates.name,head_templates.args,"
         "inflection_templates.name,inflection_templates.args"
     )
-
-    # The reader reconstructs full template lists.
-    read_back = list(
-        Record.read(
-            out / table["path"],
-            "enwiktionary-pl.jsonl.gz",
-            "records",
-            table,
-        )
-    )
-    assert len(read_back) == TWO
-    assert json.loads(read_back[0].cells["head_templates"]) == [
-        {"name": "pl-noun", "args": {"1": "anim"}}
-    ]
-    assert json.loads(read_back[0].cells["inflection_templates"]) == [
-        {"name": "pl-decl-noun-m-anml", "args": {}}
-    ]
-    assert read_back[1].cells["inflection_templates"] == ""
 
 
 def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
@@ -341,21 +320,6 @@ def test_stage00b_sparse_deferral_for_kaikki(tmp_path: Path) -> None:
     )
     assert en_tbl[UNWRAPPED_OBJECTS_KEY]["head_templates.args"] == ["1", "2"]
     assert en_tbl[UNWRAPPED_OBJECTS_KEY]["inflection_templates.args"] == []
-    en_back = list(
-        RawSource(
-            en_out,
-            "kaikki_enwiktionary",
-            en_sum["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert len(en_back) == 1
-    assert json.loads(en_back[0].cells["word"]) == "kot"
-    assert json.loads(en_back[0].cells["head_templates"]) == [
-        {"name": "pl-noun", "args": {"1": "m-anml", "2": "kota"}}
-    ]
-    assert json.loads(en_back[0].cells["inflection_templates"]) == [
-        {"name": "pl-decl-noun-m-anml", "args": {}}
-    ]
     en_def = (
         (en_out / "deferred" / "kaikki_enwiktionary" / "records.tsv")
         .read_text("utf-8")
@@ -483,15 +447,6 @@ def test_stage00b_kaikki_en_defers_missing_required_columns(
         "senses.categories.name"
     )
 
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert [json.loads(r.cells["word"]) for r in read_back] == ["kot"]
-
 
 @pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
@@ -591,20 +546,6 @@ def test_stage00b_kaikki_en_unwraps_singleton_senses(tmp_path: Path) -> None:
     assert d_row["word"] == '"zamek"'
     assert d_row[DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
     assert d_row["senses.id"] == '["en-zamek-1","en-zamek-2"]'
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["senses"]) == [
-        {
-            "tags": ["masculine", "animal-not-person"],
-            "id": "en-kot-pl-noun-AbCdEf12",
-            "categories": [],
-        }
-    ]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -738,17 +679,6 @@ def test_stage00b_kaikki_en_splits_inflected_forms(tmp_path: Path) -> None:
         zip(inf_lines[0].split("\t"), inf_lines[1].split("\t"), strict=True)
     )
     assert inf_row["senses.form_of.word"] == '"kot"'
-
-    # Both records and inflected_forms are read back.
-    raw_src = RawSource(
-        out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
-    )
-    assert list(raw_src.records("records"))
-    (inflected,) = raw_src.records("inflected_forms")
-    assert json.loads(inflected.cells["word"]) == "kota"
-    assert json.loads(inflected.cells["senses"])[0]["form_of"] == [
-        {"word": "kot"}
-    ]
 
 
 def test_stage00b_kaikki_en_declinable_forms_deferral(
@@ -915,12 +845,3 @@ def test_stage00b_kaikki_en_declinable_forms_deferral(
     assert not (
         out / "kaikki_enwiktionary" / "declinable_forms_etymology_links.tsv"
     ).exists()
-    raw = RawSource(
-        out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
-    )
-    assert [
-        json.loads(r.cells["word"]) for r in raw.records("declinable_forms")
-    ] == ["pisany"]
-    assert [json.loads(r.cells["word"]) for r in raw.records("records")] == [
-        "wolej"
-    ]

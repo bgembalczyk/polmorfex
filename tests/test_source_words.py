@@ -1,7 +1,6 @@
 """Tests for the tabular copy of Stage 00a in Stage 00b."""
 
 import json
-from functools import partial
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -14,11 +13,6 @@ from polmorfex.pipeline.lifted_tables import (
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
-)
-from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.word_extraction import (
-    SOURCE_READERS,
-    Record,
 )
 from tests.helpers import (
     SENTENCE,
@@ -39,11 +33,6 @@ def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
         SPECS_BY_ID._items,  # noqa: SLF001
         "demo",
         SourceSpec.of("demo"),
-    )
-    monkeypatch.setitem(
-        SOURCE_READERS._items,  # noqa: SLF001
-        "demo",
-        partial(RawSource.native_words, fields=("sentence",)),
     )
 
 
@@ -66,22 +55,6 @@ def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:
     assert entry["rows"] == len(rows)
     assert entry["columns"] == ["label", "sentence", "dataset"]
     assert entry["json_columns"] == ["label", "sentence"]
-    # The same records come back from the table as from Stage 00a.
-    raw_entry = {
-        "columns": ["label", "sentence", "dataset"],
-        "json_columns": ["label", "sentence"],
-    }
-    original = list(
-        Record.read(
-            tmp_path / "raw" / "demo" / "records.jsonl",
-            "train.jsonl",
-            "records",
-            raw_entry,
-        )
-    )
-    copied = list(Record.read(table, "train.jsonl", "records", entry))
-    assert copied == original
-    assert [row.cells["label"] for row in copied] == ["4", "null", ""]
     assert (directory / "demo" / "sample_records.tsv").is_file()
 
 
@@ -108,13 +81,6 @@ def test_files_with_the_same_columns_share_one_table(tmp_path: Path) -> None:
     table = summary["tables"]["demo"]["demo"]["records"]
     assert table["rows"] == len(lines)
     assert table["columns"] == columns
-    records = list(
-        Record.read(directory / table["path"], "demo", "records", table)
-    )
-    assert [(row.file, row.number) for row in records] == [
-        ("demo", 1),
-        ("demo", 2),
-    ]
 
 
 def test_files_with_different_columns_keep_their_own_tables(

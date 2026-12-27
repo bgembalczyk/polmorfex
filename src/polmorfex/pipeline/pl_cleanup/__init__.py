@@ -57,9 +57,6 @@ from polmorfex.pipeline.pl_cleanup.functions import (
     split_pl_links,
 )
 from polmorfex.pipeline.pl_cleanup.pl_deferred import PlDeferred
-from polmorfex.pipeline.pl_cleanup.pl_etymology_merger import (
-    PlEtymologyMerger,
-)
 from polmorfex.pipeline.pl_cleanup.pl_form_cleanup_stats import (
     PlFormCleanupStats,
 )
@@ -101,7 +98,6 @@ __all__ = [
     "SAFE_SLASH_RE",
     "SELF_REFERENCE_REASON",
     "PlDeferred",
-    "PlEtymologyMerger",
     "PlFormCleanupStats",
     "clean_pl_forms_row",
     "derive_etymology_text",

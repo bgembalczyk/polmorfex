@@ -38,9 +38,6 @@ from polmorfex.pipeline.inflected_cleanup.functions import (
     predict_head_args2,
     predict_lemma_head_args2,
 )
-from polmorfex.pipeline.inflected_cleanup.head_template_restorer import (
-    HeadTemplateRestorer,
-)
 
 __all__ = [
     "DERIVED_HEAD_COLUMNS",
@@ -54,7 +51,6 @@ __all__ = [
     "PARTICIPLE_ARG1_MAP",
     "POS_HEAD_ARGS2_DEFAULTS",
     "DerivedHeadRule",
-    "HeadTemplateRestorer",
     "derive_head_name_and_arg1",
     "derived_head_rules_for",
     "derived_head_summary",

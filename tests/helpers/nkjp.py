@@ -6,7 +6,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -39,18 +38,6 @@ def write_nkjp(root: Path, sentences: list[dict[str, Any]]) -> None:
         dump_yaml({"tables": {"nkjp1m": {"nkjp1m": {"records": table}}}}),
         encoding="utf-8",
     )
-
-
-def extract(directory: Path, tables: dict[str, Any], tmp: Path) -> list[Any]:
-    """Return the rows of the word table of the NKJP1M export."""
-    scratch = tmp / "scratch"
-    scratch.mkdir()
-    table = RawSource(directory, "nkjp1m", tables).extract_words(scratch)
-    header, *lines = table.read_text(encoding="utf-8").splitlines()
-    return [
-        dict(zip(header.split("\t"), line.split("\t"), strict=True))
-        for line in lines
-    ]
 
 
 def export_nkjp(

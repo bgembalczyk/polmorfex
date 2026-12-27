@@ -53,14 +53,6 @@ class ConditionalDefault:
             )
             raise ValueError(msg)
 
-    def restore_into(self, row: dict[str, str]) -> None:
-        """Replace the stored value of ``row`` with the source one."""
-        value = row[self.column]
-        if value == self.missing:
-            row[self.column] = ""
-        elif not value and self._applies(row):
-            row[self.column] = self.default
-
     def metadata(self) -> dict[str, Any]:
         """Describe the rule for ``SUMMARY.yaml``."""
         return {

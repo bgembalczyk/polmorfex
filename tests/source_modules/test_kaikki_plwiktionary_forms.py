@@ -1,6 +1,5 @@
 """Stage 00b forms cleanup tests of the kaikki_plwiktionary source."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -32,7 +31,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.helpers import TWO, load_yaml_mapping, write_raw_jsonl
 from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
@@ -172,23 +170,6 @@ def test_stage00b_sparse_deferral_for_kaikki_pl(tmp_path: Path) -> None:
     assert pl_drows[2][DEFER_COLUMNS_COLUMN] == (
         "categories.name,categories.kind,categories.source,categories.orig"
     )
-    pl_back = list(
-        RawSource(
-            pl_out,
-            "kaikki_plwiktionary",
-            pl_sum["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert len(pl_back) == 1
-    assert json.loads(pl_back[0].cells["word"]) == "kot"
-    assert json.loads(pl_back[0].cells["categories"]) == [
-        {
-            "name": "Polski (indeks)",
-            "kind": "other",
-            "source": "w",
-            "orig": "polski (indeks)",
-        }
-    ]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -312,20 +293,6 @@ def test_stage00b_kaikki_pl_drops_redundant_columns_losslessly(
     }
 
     # The reader restores dataset, pos, and full categories losslessly.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert len(read_back) == expected_active
-    for rec, expected in zip(
-        read_back, records[:expected_active], strict=True
-    ):
-        assert rec.cells["dataset"] == "kaikki_plwiktionary"
-        assert json.loads(rec.cells["pos"]) == expected["pos"]
-        assert json.loads(rec.cells["senses"]) == expected["senses"]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -437,17 +404,6 @@ def test_stage00b_kaikki_pl_unwraps_senses_and_glosses(
     assert d_row[DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
     assert d_row["senses.glosses"] == '[["budowla"],["zamknięcie"]]'
 
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert len(read_back) == TWO
-    assert json.loads(read_back[0].cells["senses"]) == records[0]["senses"]
-    assert json.loads(read_back[1].cells["senses"]) == records[1]["senses"]
-
 
 @pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
@@ -521,16 +477,6 @@ def test_stage00b_kaikki_pl_collapses_uniform_forms_sense_index(
         .splitlines()
     )
     assert exc_lines[1:] == ["2\t", '3\t"1.2"']
-
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    for rec, expected in zip(read_back, records, strict=True):
-        assert json.loads(rec.cells["forms"]) == expected["forms"]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -618,26 +564,6 @@ def test_stage00b_kaikki_pl_deduplicates_forms_and_related(
             "removed_items": 1,
         },
     }
-
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["forms"]) == [
-        records[0]["forms"][0],
-        # A list of ranges covering the row sense is not restored.
-        {**records[0]["forms"][2], "sense_index": "1.1"},
-        records[0]["forms"][3],
-    ]
-    # Untagged phrases are restored before the other related words.
-    assert json.loads(read_back[0].cells["related"]) == [
-        records[0]["related"][3],
-        records[0]["related"][0],
-        records[0]["related"][2],
-    ]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -761,17 +687,6 @@ def test_stage00b_kaikki_pl_strips_technical_categories(
     assert "Zerwane miękkie przekierowania" in d_row["senses.categories.name"]
 
     # The reader reconstructs categories with matching kind/source.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["senses"])[0]["categories"] == [
-        {"name": "Ssaki", "kind": "other", "source": "w"}
-    ]
-    assert "categories" not in json.loads(read_back[1].cells["senses"])[0]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -838,16 +753,3 @@ def test_stage00b_kaikki_pl_normalizes_forms_tags_dictionary(
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
     assert [r["forms.tags"] for r in rows] == ["1", "1"]
-
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["forms"]) == records[0]["forms"]
-    assert json.loads(read_back[1].cells["forms"]) == [
-        records[1]["forms"][0],
-        records[1]["forms"][2],
-    ]

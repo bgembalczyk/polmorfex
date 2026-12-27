@@ -8,7 +8,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_DC_DESC_KEY,
     PLWN_DC_ID_KEY,
@@ -106,7 +105,6 @@ def test_sgjp_lexemes_leave_with_all_their_rows(tmp_path: Path) -> None:
         "name_category": "",
         "qualifier": "",
     }
-    test_sgjp.assert_round_trip(out, kept)
 
 
 def test_sgjp_scattered_rows_are_paired_without_deferred_ones(
@@ -127,7 +125,6 @@ def test_sgjp_scattered_rows_are_paired_without_deferred_ones(
         "ale",
     ]
     assert len(rows_of(out / "deferred/sgjp/records.tsv")) == len(listed)
-    test_sgjp.assert_round_trip(out, [*plain, other])
 
 
 def test_polimorf_lexemes_with_category_or_qualifier(tmp_path: Path) -> None:
@@ -141,7 +138,7 @@ def test_polimorf_lexemes_with_category_or_qualifier(tmp_path: Path) -> None:
         test_polimorf.AFF,
         test_polimorf.NEG,
     ]
-    out, tables = test_polimorf.export(tmp_path, rows)
+    out, _tables = test_polimorf.export(tmp_path, rows)
     assert reasons_of(out / "deferred/polimorf/records.tsv", "form") == [
         ("Żabka", "lexeme_with_name_category"),
         ("po", "lexeme_with_qualifier"),
@@ -150,7 +147,6 @@ def test_polimorf_lexemes_with_category_or_qualifier(tmp_path: Path) -> None:
         ("nieczytany", "lexeme_with_qualifier"),
     ]
     assert test_polimorf.stored(out, "lexemes") == ["kot", "ale"]
-    assert test_polimorf.restored(out, tables) == kept
 
 
 def export_source(
@@ -228,9 +224,6 @@ def test_unisegments_listed_records(tmp_path: Path) -> None:
         "pron_type": "",
         "other_feats": "",
     }
-    raw = RawSource(out, "unisegments_metamorphosis", tables)
-    (record,) = raw.records("records")
-    assert record.cells["form"] == "dom"
     assert not (deferred.parent / "records_items.tsv").exists()
 
 
@@ -273,10 +266,6 @@ def test_prefix_conditions_and_dropped_columns(tmp_path: Path) -> None:
     assert rows_of(deferred)[0]["meaning_en"] == "-"
     table = tables["data.tsv"]["records"]
     assert table["dropped_columns"]["sources"] == "en"
-    raw = RawSource(out, "wiktionary_prefixes", tables)
-    (back,) = raw.records("records")
-    assert back.cells["sources"] == "en"
-    assert back.cells["meaning_pl"] == ""
 
 
 def test_suffix_repeats_are_counted_in_records_only(tmp_path: Path) -> None:
@@ -301,7 +290,7 @@ def test_suffix_repeats_are_counted_in_records_only(tmp_path: Path) -> None:
     for record in records:
         record["dataset"] = "wiktionary_suffixes"
         record.setdefault("kind", "suffix")
-    out, tables = export_source(tmp_path, "wiktionary_suffixes", records)
+    out, _tables = export_source(tmp_path, "wiktionary_suffixes", records)
     deferred = out / "deferred/wiktionary_suffixes/records.tsv"
     assert reasons_of(deferred, "suffix") == [
         ("b", "repeated_meaning_en"),
@@ -309,9 +298,6 @@ def test_suffix_repeats_are_counted_in_records_only(tmp_path: Path) -> None:
         ("d", "affix_with_variants"),
         ("e", "repeated_meaning_en"),
     ]
-    raw = RawSource(out, "wiktionary_suffixes", tables)
-    assert [r.cells["suffix"] for r in raw.records("records")] == ["a"]
-    assert [r.cells["suffix"] for r in raw.records("suffix_forms")] == ["f"]
 
 
 IDENTIFIED = {
@@ -434,20 +420,3 @@ def test_plwordnet_records_and_what_points_at_them(tmp_path: Path) -> None:
     ]
     meta = tables["wn.xml.gz"]["synsets"]
     assert meta["dropped_columns"] == {"ili": ""}
-
-    raw = RawSource(out, "plwordnet", tables)
-    (one, four) = raw.records("lexical_entries")
-    assert four.cells["written_form"] == "cztery"
-    a, b = json.loads(one.cells["record"])["children"][1:]
-    assert a["attributes"] == {"id": "plwn-unt-a", "synset": "plwn-syn-x"}
-    assert b["attributes"] == {"id": "plwn-unt-b"}
-    assert a["children"] == [relation("unt", "b", "has_feminine"), own]
-    x, s = raw.records("synsets")
-    assert json.loads(x.cells["record"]) == {
-        "attributes": {"ili": "", "partOfSpeech": "n"},
-        "children": [
-            {"tag": "Definition", "text": "Pierwsza."},
-            relation("syn", "s", "similar"),
-        ],
-    }
-    assert json.loads(s.cells["record"])["attributes"]["partOfSpeech"] == "n"

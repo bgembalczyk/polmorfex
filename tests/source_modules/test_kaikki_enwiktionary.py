@@ -1,50 +1,14 @@
 """Tests of the kaikki_enwiktionary source package."""
 
 import json
-from typing import TYPE_CHECKING
 
 import pytest
 
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
     Lift,
-    lifted_columns,
-    original_columns,
 )
-from polmorfex.pipeline.word_extraction import Record
 from tests.helpers import kaikki_cells
-
-if TYPE_CHECKING:
-    from pathlib import Path
-
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from pathlib import Path
-
-
-def test_jsonl_records_preserve_null_and_missing_cells(tmp_path: Path) -> None:
-    """Restore empty cells for missing keys and retain JSON nulls."""
-    path = tmp_path / "records.jsonl"
-    path.write_text(
-        '{"word":null,"dataset":"kaikki_enwiktionary"}\n', encoding="utf-8"
-    )
-    row = next(
-        Record.read(
-            path,
-            "dump.jsonl",
-            "records",
-            {
-                "columns": ["word", "pos", "dataset"],
-                "json_columns": ["word", "pos"],
-            },
-        )
-    )
-    assert row.cells == {
-        "word": "null",
-        "pos": "",
-        "dataset": "kaikki_enwiktionary",
-    }
 
 
 def test_kaikki_keys_become_columns_of_values() -> None:
@@ -63,20 +27,6 @@ def test_kaikki_keys_become_columns_of_values() -> None:
     assert row["senses.tags"] == ""
     assert "sounds.ipa" not in row
     assert row["word"] == '"kot"'
-
-
-def test_kaikki_columns_join_back_to_the_lists_of_objects() -> None:
-    """The records come back, except for the order of their keys."""
-    lift = LIFTS["kaikki_enwiktionary"]
-    cells = kaikki_cells()
-    row = lift.split_cells(cells)
-    summary = lift.describe(list(cells))
-    names = original_columns(list(row), lifted_columns(summary))
-    assert names == ["forms", "senses", "word", "dataset"]
-    back = row.join_cells(names, summary)
-    assert json.loads(back["forms"]) == json.loads(cells["forms"])
-    assert back["senses"] == ""
-    assert back["word"] == cells["word"]
 
 
 def test_object_with_an_unknown_key_or_null_is_refused() -> None:

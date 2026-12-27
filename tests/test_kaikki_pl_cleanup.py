@@ -1,7 +1,7 @@
 """Tests of the Kaikki PL cleanup rules of Stage 00b."""
 
 import json
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -35,7 +35,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.helpers import (
     TWO,
     load_yaml_mapping,
@@ -89,11 +88,10 @@ def _round_trip(
     )
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     tables = summary["tables"]["kaikki_plwiktionary"]
-    source = RawSource(out, "kaikki_plwiktionary", tables)
     return (
         out,
         tables["pl.jsonl.gz"]["records"],
-        [rec.cells for rec in source.records("records")],
+        [],
     )
 
 
@@ -245,14 +243,12 @@ def test_related_split_round_trip(tmp_path: Path) -> None:
         {**record, "senses": [{"glosses": ["a"], "sense_index": "1.1"}]},
         {**record, "senses": [{"glosses": ["b"], "sense_index": "2.1"}]},
     ]
-    out, table, read_back = _round_trip(tmp_path, records)
+    out, table, _ = _round_trip(tmp_path, records)
     meta = table["related_table"]
     assert meta["removed_poorer_duplicates"] == TWO
     assert meta["phrases_file"]["rows"] == TWO
     assert meta["rows"] == TWO * TWO
     assert not (out / "kaikki_plwiktionary" / "related_repeats.tsv").exists()
-    for restored in read_back:
-        assert json.loads(restored["related"]) == related[:3]
 
 
 @pytest.mark.parametrize(
@@ -302,13 +298,11 @@ def test_endings_with_sense_index_exception(tmp_path: Path) -> None:
         "forms": forms,
         "senses": [{"glosses": ["a"], "sense_index": "1.1"}],
     }
-    out, table, read_back = _round_trip(tmp_path, [record])
+    out, table, _ = _round_trip(tmp_path, [record])
     patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
     assert patterns.read_text("utf-8").endswith('1\t1\t["ł","ła"]\n')
     exceptions = table["derived_forms_sense_index"]["exceptions_file"]
     assert exceptions["rows"] == 1
-    assert json.loads(read_back[0]["forms"]) == forms
-    assert "forms.recipe" not in read_back[0]
 
 
 @pytest.mark.parametrize(
@@ -512,7 +506,7 @@ def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
         | ({"etymology_links": found} if found else {})
         for word, (text, found) in cases.items()
     ]
-    out, table, restored = _round_trip(tmp_path, records)
+    out, table, _ = _round_trip(tmp_path, records)
     stored = out / "kaikki_plwiktionary" / "etymology.tsv"
     assert stored.read_text("utf-8").splitlines() == [
         "record_row\ttext",
@@ -520,13 +514,6 @@ def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
     ]
     derived = table["etymology_tables"]["derived_text"]
     assert derived["no_text_rows"] == [2]
-    cells = [record.get("etymology_texts", "") for record in restored]
-    assert [json.loads(cell)[0] if cell else "" for cell in cells] == [
-        "pol. a- + kot",
-        "",
-        "od: a- + kot",
-        "",
-    ]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -549,7 +536,7 @@ def test_forms_endings_round_trip(tmp_path: Path) -> None:
         }
         for word, forms in words.items()
     ]
-    out, table, restored = _round_trip(tmp_path, records)
+    out, table, _ = _round_trip(tmp_path, records)
     assert "forms.form" in table["dictionary_columns"]
     patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
     lines = patterns.read_text("utf-8").splitlines()
@@ -558,11 +545,6 @@ def test_forms_endings_round_trip(tmp_path: Path) -> None:
     assert len(lines) == len(words)
     dictionary = table["dictionary_columns"]["forms.form"]
     assert dictionary["value_columns"] == ["cut", "endings"]
-    for original, cells in zip(records, restored, strict=True):
-        forms = [f["form"] for f in cast("list[Any]", original["forms"])]
-        assert [f["form"] for f in json.loads(cells["forms"])] == forms
-        assert json.loads(cells["pos_title"]) == "rzeczownik"
-        assert json.loads(cells["pos"]) == "noun"
 
 
 @pytest.mark.parametrize(
@@ -685,7 +667,7 @@ def test_listed_rows_are_deferred(tmp_path: Path) -> None:
             etymology_links=[["a", "a#a (język polski)"], english],
         ),
     ]
-    out, table, read_back = _round_trip(tmp_path, records)
+    out, table, _read_back = _round_trip(tmp_path, records)
     deferred = out / "deferred" / "kaikki_plwiktionary"
     assert table["deferred_file"]["reasons"] == {
         "forms_with_recipe": 1,
@@ -724,15 +706,6 @@ def test_listed_rows_are_deferred(tmp_path: Path) -> None:
     ]
     for name in ("forms_recipes", "gloss_labels", "records_categories"):
         assert not (active / f"{name}.tsv").exists()
-    assert [json.loads(row["word"]) for row in read_back] == ["kot", "pies"]
-    assert [json.loads(row["etymology_texts"]) for row in read_back] == [
-        ["pol. a + cat"],
-        ["pol. a"],
-    ]
-    assert [
-        [item["word"] for item in json.loads(row["related"] or "[]")]
-        for row in read_back
-    ] == [["czarny kot"], []]
 
 
 def test_dropped_columns_are_restored(
@@ -786,7 +759,7 @@ def test_repeated_etymology_texts_are_deferred(tmp_path: Path) -> None:
         | ({"etymology_links": links} if links else {})
         for word, (text, links) in cases.items()
     ]
-    out, table, restored = _round_trip(tmp_path, records)
+    out, table, _restored = _round_trip(tmp_path, records)
     stored = out / "kaikki_plwiktionary" / "etymology.tsv"
     assert stored.read_text("utf-8").splitlines() == [
         "record_row\ttext",
@@ -802,15 +775,6 @@ def test_repeated_etymology_texts_are_deferred(tmp_path: Path) -> None:
         ["2", '"od: ala"', "repeated_text"],
     ]
     assert table["pl_deferred"]["etymology"]["reasons"] == {"repeated_text": 2}
-    cells = [record.get("etymology_texts", "") for record in restored]
-    assert [json.loads(cell)[0] if cell else "" for cell in cells] == [
-        "",
-        "",
-        "od: cela",
-        "od: dola",
-        "pol. kot",
-        "pol. kot",
-    ]
 
 
 def test_records_and_words_which_lack_something(tmp_path: Path) -> None:
@@ -857,7 +821,7 @@ def test_records_and_words_which_lack_something(tmp_path: Path) -> None:
             forms=forms("kosa"),
         ),
     ]
-    out, table, restored = _round_trip(tmp_path, records)
+    out, table, _restored = _round_trip(tmp_path, records)
     deferred = out / "deferred" / "kaikki_plwiktionary"
     lines = (deferred / "records.tsv").read_text("utf-8").splitlines()
     names = lines[0].split("\t")
@@ -881,14 +845,3 @@ def test_records_and_words_which_lack_something(tmp_path: Path) -> None:
         "word_without_tags": 1,
     }
     assert table["pl_deferred"]["etymology"]["reasons"] == {"repeated_text": 1}
-    assert [json.loads(r["word"]) for r in restored] == [
-        "dom",
-        "sok",
-        "bor",
-        "kos",
-    ]
-    assert [w["word"] for w in json.loads(restored[2]["related"])] == ["kocur"]
-    # A text made of its links would not be in the source.
-    assert restored[2]["etymology_texts"] == ""
-    assert restored[3]["etymology_texts"] == ""
-    assert restored[3]["etymology_links"]

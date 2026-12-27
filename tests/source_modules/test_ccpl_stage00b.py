@@ -1,6 +1,5 @@
 """Stage 00b cleanup tests of the ccpl source."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.singleton_lists import (
@@ -15,7 +14,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.source_modules.ccpl.table import SEGMENT_COLUMNS
 from tests.helpers import TWO, load_yaml_mapping, write_raw_jsonl
 from tests.helpers import (
@@ -140,13 +138,6 @@ def test_stage00b_ccpl_unwraps_and_defers_multi_lex(tmp_path: Path) -> None:
     assert deferred[1][DEFER_REASON_COLUMN] == MULTI_ELEMENT_REASON
     assert deferred[1][DEFER_COLUMNS_COLUMN] == "lex.base,lex.ctag"
 
-    # The reader skips deferred and restores JSON lists.
-    raw_00b = RawSource(out, "ccpl", summary["tables"]["ccpl"])
-    read_back = list(raw_00b.records("records"))
-    assert len(read_back) == 1
-    assert [r.cells["lex.base"] for r in read_back] == ['["kot"]']
-    assert [r.cells["lex.ctag"] for r in read_back] == ['["subst:sg:nom:m2"]']
-
 
 def test_stage00b_ccpl_defers_merged_tokens(tmp_path: Path) -> None:
     """Merged tokens keep their segments only in the deferred table."""
@@ -205,8 +196,6 @@ def test_stage00b_ccpl_defers_merged_tokens(tmp_path: Path) -> None:
     assert not set(SEGMENT_COLUMNS) & set(table["columns"])
     assert not set(SEGMENT_COLUMNS) & set(table["json_columns"])
     assert not set(SEGMENT_COLUMNS) & set(table["token_rows"]["columns"])
-    active = list(RawSource(out, "ccpl", tables).records("records"))
-    assert json.loads(active[0].cells["orth"]) == "kot"
     deferred = (
         (out / "deferred" / "ccpl" / "records.tsv")
         .read_text("utf-8")

@@ -10,7 +10,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.helpers import load_yaml_mapping
 from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
@@ -116,28 +115,3 @@ def test_stage00b_plwordnet_stage4_constants_id_and_strip(
     assert "dataset" not in syn_meta["columns"]
     assert syn_meta["columns"] == ["id", "ili", "definition"]
     assert syn_meta["plwordnet_synsets"]["synset_id_prefix"] == "plwn-syn-"
-    raw = RawSource(wn_out, "plwordnet", summary["tables"]["plwordnet"])
-    le_back = next(iter(raw.records("lexical_entries")))
-    syn_back = next(iter(raw.records("synsets")))
-    assert not {"id", "position"} & set(le_back.cells)
-    assert le_back.cells["dataset"] == "plwordnet"
-    assert le_back.cells["written_form"] == "budynkowy"
-    assert json.loads(le_back.cells["record"]) == {
-        "children": [
-            {"tag": "Lemma"},
-            {
-                "tag": "Sense",
-                "attributes": {
-                    "id": "plwn-unt-7",
-                    "synset": "plwn-syn-9",
-                },
-                "children": [{"tag": "Example", "text": "przykład"}],
-            },
-        ]
-    }
-    assert syn_back.cells["id"] == "plwn-syn-9"
-    assert "position" not in syn_back.cells
-    assert json.loads(syn_back.cells["record"]) == {
-        "attributes": {"ili": "i1", "partOfSpeech": "a"},
-        "children": [{"tag": "Definition", "text": "opis synsetu"}],
-    }

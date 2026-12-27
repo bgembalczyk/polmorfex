@@ -7,7 +7,6 @@ and one which the user listed, goes to ``deferred`` with all its cells.
 import json
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import json_text
 from polmorfex.pipeline.constants import SENTENCE_START_COLUMN
 from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 
@@ -67,10 +66,3 @@ class NkjpLemmas:
     def metadata() -> dict[str, Any]:
         """Describe the stored lemmas for ``SUMMARY.yaml``."""
         return {"column": "lemmas", "empty_means": "tokens"}
-
-    @staticmethod
-    def restore(cells: dict[str, str], meta: Mapping[str, str]) -> None:
-        """Put the lemma back into the JSON cells of one token."""
-        column = meta["column"]
-        if cells[column] in {"", json_text("")}:
-            cells[column] = cells[meta["empty_means"]]

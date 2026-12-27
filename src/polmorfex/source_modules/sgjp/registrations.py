@@ -1,7 +1,5 @@
 """Registrations of the ``sgjp`` source."""
 
-from functools import partial
-
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.conditional_defaults import (
@@ -16,12 +14,10 @@ from polmorfex.pipeline.form_cleanup import (
     DICTIONARY_COLUMNS,
     DictionaryColumnSpec,
 )
-from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.listed_deferral import (
     LISTED_CONDITIONS,
     Condition,
 )
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.sense_id import (
@@ -36,9 +32,6 @@ from polmorfex.pipeline.sense_id import (
 from polmorfex.pipeline.shared_cells import SHARED_CELLS, SharedCells
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
-from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules._families.morfeusz.adapter import morfeusz
 from polmorfex.source_modules._families.morfeusz.compaction import (
     NAME_CATEGORY,
     NEGATION,
@@ -133,14 +126,4 @@ DROPPED_COLUMNS.register(
     {
         "lexemes": {"homonym": "", "name_category": "", "qualifier": ""},
     },
-)
-
-ADAPTERS.register(
-    "sgjp",
-    partial(Row.adapt, adapter=morfeusz, once=False),
-)
-
-SOURCE_READERS.register(
-    "sgjp",
-    partial(RawSource.native_words, fields=("form",)),
 )

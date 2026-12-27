@@ -21,17 +21,10 @@ class PlwnNodes:
     def add(self, node_id: str, sampling: tuple[bool, str]) -> int:
         """Give the next row to a node and return the row."""
         row = len(self.rows) + 1
-        self._check_new(node_id)
         self.rows[node_id] = row
         self.sampling.append(sampling)
         return row
 
     def add_aside(self, node_id: str) -> None:
         """Remember a node which has no row."""
-        self._check_new(node_id)
         self.aside.add(node_id)
-
-    def _check_new(self, node_id: str) -> None:
-        if node_id in self.rows or node_id in self.aside:
-            msg = f"Repeated plWordNet identifier {node_id!r}"
-            raise ValueError(msg)

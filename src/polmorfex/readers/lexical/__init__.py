@@ -1,4 +1,4 @@
-"""Parsing of the ``data/sources/lexical/`` sources."""
+"""Constants of the ``data/sources/lexical/`` sources."""
 
 from polmorfex.readers.lexical.constants import (
     EN_LISTS,
@@ -14,14 +14,6 @@ from polmorfex.readers.lexical.constants import (
     PL_LISTS,
     UPOS,
 )
-from polmorfex.readers.lexical.functions import (
-    affix_kind,
-    etymology,
-    kaikki_entries,
-    kaikki_links,
-    qualifiers,
-    wiktionary_affix_entries,
-)
 
 __all__ = [
     "EN_LISTS",
@@ -36,10 +28,4 @@ __all__ = [
     "KAIKKI_WORD_LISTS",
     "PL_LISTS",
     "UPOS",
-    "affix_kind",
-    "etymology",
-    "kaikki_entries",
-    "kaikki_links",
-    "qualifiers",
-    "wiktionary_affix_entries",
 ]

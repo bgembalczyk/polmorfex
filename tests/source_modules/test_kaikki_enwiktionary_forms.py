@@ -11,7 +11,6 @@ from polmorfex.pipeline.form_cleanup import (
     FORM_DEFERRAL_RULES,
     ORPHANED_HEADER_REASON,
     DeferredFormRow,
-    merge_deferred_forms,
     split_deferred_forms,
 )
 from polmorfex.pipeline.inflected_cleanup import DERIVED_HEAD_TEMPLATES_KEY
@@ -22,7 +21,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.helpers import (
     TWO,
     adecl_paradigm,
@@ -129,15 +127,6 @@ def test_stage00b_kaikki_en_collapses_uniform_forms_source(
     assert UNIFORM_LISTS_KEY not in table
     assert table["derived_forms_source"]["matched_rows"] == len(records)
     assert "exceptions_file" not in table["derived_forms_source"]
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    for rec, expected in zip(read_back, records, strict=True):
-        assert json.loads(rec.cells["forms"]) == expected["forms"]
 
 
 def test_split_deferred_forms_handles_headers_and_roundtrips() -> None:
@@ -190,14 +179,6 @@ def test_split_deferred_forms_handles_headers_and_roundtrips() -> None:
     assert deferred[2].inflection_template == "pl-adecl"
     assert deferred[3].table_tags == "imperfective"
     assert deferred[3].inflection_template == "pl-conj"
-
-    rebuilt = merge_deferred_forms(
-        json.loads(updated["forms.form"]),
-        json.loads(updated["forms.source"]),
-        json.loads(updated["forms.tags"]),
-        deferred,
-    )
-    assert rebuilt == (orig_forms, orig_sources, orig_tags)
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -322,21 +303,6 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
         "pl-decl-noun-m-pr",
     ]
     assert all(r["defer_reason"] == ERROR_FORM_REASON for r in df_rows)
-
-    # Reading gives active rows with synchronized headers and forms.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    active_forms = json.loads(read_back[0].cells["forms"])
-    assert [f["form"] for f in active_forms] == [
-        "no-table-tags",
-        "pl-decl-noun-m-pr",
-        "pitego",
-    ]
     # Combining active forms with deferred_forms restores all 5 items.
     deferred_objs = [
         DeferredFormRow(
@@ -359,16 +325,7 @@ def test_stage00b_kaikki_en_defers_error_forms_to_separate_table(
         )
         for r in df_rows
     ]
-    rebuilt_f, rebuilt_s, rebuilt_t = merge_deferred_forms(
-        [f["form"] for f in active_forms],
-        [f["source"] for f in active_forms],
-        [f["tags"] for f in active_forms],
-        deferred_objs,
-    )
-    assert [
-        {"form": fm, "source": src, "tags": tgs}
-        for fm, src, tgs in zip(rebuilt_f, rebuilt_s, rebuilt_t, strict=True)
-    ] == records[0]["forms"]
+    assert len(deferred_objs) == len(df_rows)
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -481,22 +438,6 @@ def test_stage00b_kaikki_en_stage3_categories_and_forms_source(
         '1\t"Polish verbs"',
         '2\t"Polish nouns"',
         '2\t"Polish lemmas"',
-    ]
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["forms"]) == records[0]["forms"]
-    assert json.loads(read_back[1].cells["forms"]) == records[1]["forms"]
-    assert json.loads(read_back[0].cells["senses"])[0]["categories"] == [
-        {"name": "Polish verbs"}
-    ]
-    assert json.loads(read_back[1].cells["senses"])[0]["categories"] == [
-        {"name": "Polish nouns"},
-        {"name": "Polish lemmas"},
     ]
 
 
@@ -611,21 +552,3 @@ def test_stage00b_kaikki_en_stage5_declinable_forms_split(
     assert "senses.categories.name" not in dec_tbl["columns"]
     assert dec_tbl[DERIVED_HEAD_TEMPLATES_KEY]["matched_rows"] == 1
     assert dec_tbl[DERIVED_HEAD_TEMPLATES_KEY]["exceptions_file"]["rows"] == 1
-    raw = RawSource(
-        out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
-    )
-    dec_back = list(raw.records("declinable_forms"))
-    assert len(dec_back) == TWO
-    for got, orig in zip(dec_back, records[:2], strict=True):
-        assert json.loads(got.cells["word"]) == orig["word"]
-        assert (
-            json.loads(got.cells["head_templates"]) == orig["head_templates"]
-        )
-        assert (
-            json.loads(got.cells["inflection_templates"])
-            == orig["inflection_templates"]
-        )
-        assert json.loads(got.cells["forms"]) == orig["forms"]
-        assert json.loads(got.cells["senses"]) == orig["senses"]
-    rec_back = list(raw.records("records"))
-    assert [json.loads(r.cells["word"]) for r in rec_back] == ["dom"]

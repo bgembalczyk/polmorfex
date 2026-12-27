@@ -61,18 +61,6 @@ class TokenRows:
         }
         return {TOKEN_ROWS_SUMMARY_KEY: described}
 
-    @classmethod
-    def from_summary(cls, summary: Mapping[str, Any]) -> TokenRows | None:
-        """Return the rows described by a table summary, if any."""
-        described = summary.get(TOKEN_ROWS_SUMMARY_KEY)
-        if described is None:
-            return None
-        return cls(
-            tuple(described["columns"]),
-            tuple(described["positions"]),
-            numbered=described.get("numbered", True),
-        )
-
     def explode(self, cells: Mapping[str, str], number: int) -> list[Row]:
         """Return the rows of the sentence ``number`` in ``cells``."""
         lists = {

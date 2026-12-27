@@ -1,6 +1,5 @@
 """Stage 00b etymology tests of the kaikki_enwiktionary source."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -9,7 +8,6 @@ from polmorfex.pipeline.etymology_cleanup import (
     ETYMOLOGY_NODE_MODIFIER_REASON,
     ETYMOLOGY_NODES_KEY,
     UNPARSABLE_ETYMOLOGY_REASON,
-    EtymologyNodeMerger,
 )
 from polmorfex.pipeline.form_cleanup import (
     DEDUPLICATED_LISTS_KEY,
@@ -23,7 +21,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
@@ -187,19 +184,6 @@ def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:
         zip(d_lines[0].split("\t"), d_lines[1].split("\t"), strict=True)
     )
     assert "Pages with 1 entry" in d_row["senses.categories.name"]
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["senses"])[0]["categories"] == []
-    senses_kot = json.loads(read_back[1].cells["senses"])
-    assert senses_kot[0]["categories"] == [
-        {"name": "Polish nouns"},
-        {"name": "Greater Poland Polish"},
-    ]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -283,23 +267,6 @@ def test_stage00b_kaikki_en_filters_and_deduplicates_etymology(
     assert (
         table[DEDUPLICATED_LISTS_KEY]["etymology_links"]["removed_items"] == 1
     )
-
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["etymology_templates"]) == [
-        {"name": "ety", "args": {"1": "pl", "2": ":bor", "3": "fr:r"}},
-        {"name": "bor", "args": {"1": "pl", "2": "fr", "3": "r"}},
-    ]
-    assert json.loads(read_back[0].cells["etymology_links"]) == [
-        ["remonter", "remonter#French"],
-        ["French", "French#English"],
-    ]
-    assert read_back[1].cells["etymology_templates"] == ""
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -431,29 +398,6 @@ def test_stage00b_kaikki_en_cleans_etymology_args_and_extracts_nodes(
     nodes_meta = table[ETYMOLOGY_NODES_KEY]
     assert nodes_meta["path"] == "kaikki_enwiktionary/etymology_nodes.tsv"
     assert nodes_meta["affected_rows"] == 1
-
-    # Check cleaned args in records.tsv.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    # Duplicate wolej template collapsed after stripping ref markup.
-    assert json.loads(read_back[0].cells["etymology_templates"]) == [
-        {
-            "name": "ety",
-            "args": {
-                "1": "pl",
-                "2": ":bor",
-                "3": "en:volley<ety:uder<frm:volée>>",
-            },
-        }
-    ]
-    assert json.loads(read_back[1].cells["etymology_templates"]) == [
-        {"name": "af", "args": {"1": "pl", "2": "na", "3": "English full"}}
-    ]
 
     # Check extracted structured nodes in etymology_nodes.tsv.
     n_lines = (
@@ -635,23 +579,6 @@ def test_stage00b_kaikki_en_stage4_etymology_nodes_and_links(
         '1\t1\t"English"\t"en"\t"Language"\t',
     ]
 
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert len(read_back) == 1
-    assert (
-        json.loads(read_back[0].cells["etymology_templates"])
-        == records[0]["etymology_templates"]
-    )
-    assert (
-        json.loads(read_back[0].cells["etymology_links"])
-        == records[0]["etymology_links"]
-    )
-
 
 def test_stage00b_kaikki_en_defers_etymology_node_modifiers(
     tmp_path: Path,
@@ -766,31 +693,3 @@ def test_stage00b_kaikki_en_defers_etymology_node_modifiers(
         .splitlines()
     )
     assert len(node_lines) == TWO
-
-    # Legacy 12-column TSV with sense_id/alt/gloss still merges cleanly.
-    legacy_dir = tmp_path / "legacy" / "kaikki_enwiktionary"
-    legacy_dir.mkdir(parents=True)
-    legacy_nodes = legacy_dir / "etymology_nodes.tsv"
-    legacy_nodes.write_text(
-        "record_row\ttemplate_name\targ_index\tnode_id\tparent_node_id\t"
-        "relation\tlang\tterm\tsense_id\talt\tgloss\tuncertain\n"
-        '1\t"ety"\t3\t1\t\t"bor"\t"la"\t"flos"\t"blossom"\t"flōs"\t'
-        '"flower"\tfalse\n',
-        encoding="utf-8",
-    )
-    merger = EtymologyNodeMerger(
-        tmp_path / "legacy" / "kaikki_enwiktionary" / "records.tsv",
-        {
-            "path": "kaikki_enwiktionary/records.tsv",
-            ETYMOLOGY_NODES_KEY: {
-                "path": "kaikki_enwiktionary/etymology_nodes.tsv",
-                "default_template_index": 0,
-            },
-        },
-    )
-    cells = {"etymology_templates.name": '["ety"]'}
-    merger.merge_into(1, cells)
-    assert cells["etymology_templates.args.2"] == '[":bor"]'
-    assert cells["etymology_templates.args.3"] == (
-        '["la:flos<id:blossom><alt:flōs><t:flower>"]'
-    )

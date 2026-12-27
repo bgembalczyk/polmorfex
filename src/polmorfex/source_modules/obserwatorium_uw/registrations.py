@@ -1,7 +1,5 @@
 """Registrations of the ``obserwatorium_uw`` source."""
 
-from functools import partial
-
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
@@ -11,8 +9,6 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.sense_id import EXTRA_SPLIT_IDS, SplitIdSpec
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
@@ -25,22 +21,17 @@ from polmorfex.pipeline.singleton_lists.constants import (
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     COLUMN_LAYOUTS,
 )
 from polmorfex.pipeline.table_cleanup import (
     RECORD_SIDECARS,
-    SIDE_TABLE_MERGERS,
     TABLE_CLEANERS,
 )
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules.obserwatorium_uw.adapter import uw
 from polmorfex.source_modules.obserwatorium_uw.cleanup import (
     HOMONYM,
     UW_SOURCE,
-    UwMerger,
 )
 from polmorfex.source_modules.obserwatorium_uw.cleanup.cleaner import UwCleaner
 from polmorfex.source_modules.obserwatorium_uw.cleanup.column_layout import (
@@ -156,7 +147,6 @@ COLUMN_LAYOUTS.register("obserwatorium_uw", UwColumnLayout)
 
 RECORD_SIDECARS.register("obserwatorium_uw", UwSidecars)
 
-SIDE_TABLE_MERGERS.register("obserwatorium_uw", UwMerger)
 
 UNWRAPPED_LABELLED.register(
     "obserwatorium_uw",
@@ -226,18 +216,4 @@ DROPPED_COLUMNS.register(
         "redirects": {"homonym": "", "target_homonym": ""},
         "references": {"target_homonym": "", "target_sense": ""},
     },
-)
-
-ADAPTERS.register(
-    "obserwatorium_uw",
-    partial(Row.adapt, adapter=uw),
-)
-
-SOURCE_READERS.register(
-    "obserwatorium_uw",
-    partial(
-        RawSource.native_words,
-        fields=("headword",),
-        tables=("records", "redirects"),
-    ),
 )

@@ -1,6 +1,5 @@
 """Public names of the ``form_cleanup`` package."""
 
-from polmorfex.pipeline.form_cleanup.companion_merger import CompanionMerger
 from polmorfex.pipeline.form_cleanup.companion_table_spec import (
     CompanionTableSpec,
 )
@@ -29,19 +28,9 @@ from polmorfex.pipeline.form_cleanup.deferred_form_row import DeferredFormRow
 from polmorfex.pipeline.form_cleanup.dictionary_column_spec import (
     DictionaryColumnSpec,
 )
-from polmorfex.pipeline.form_cleanup.exception_stream_restorer import (
-    ExceptionStreamRestorer,
-)
 from polmorfex.pipeline.form_cleanup.form_deferral_rule import FormDeferralRule
-from polmorfex.pipeline.form_cleanup.form_item import FormItem
-from polmorfex.pipeline.form_cleanup.forms_sense_index_restorer import (
-    FormsSenseIndexRestorer,
-)
 from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
     FormsSenseIndexRule,
-)
-from polmorfex.pipeline.form_cleanup.forms_source_restorer import (
-    FormsSourceRestorer,
 )
 from polmorfex.pipeline.form_cleanup.forms_source_rule import FormsSourceRule
 from polmorfex.pipeline.form_cleanup.functions import (
@@ -62,7 +51,6 @@ from polmorfex.pipeline.form_cleanup.functions import (
     forms_source_rule_for,
     load_column_dictionaries,
     load_form_lists,
-    merge_deferred_forms,
     predict_forms_source,
     resolve_dictionary_path,
     split_deferred_forms,
@@ -112,16 +100,11 @@ __all__ = [
     "ROW_KEY_COLUMNS",
     "TABLE_HEADER_TAGS",
     "TEMPLATE_FILTERS",
-    "CompanionMerger",
     "CompanionTableSpec",
     "DeferredFormRow",
     "DictionaryColumnSpec",
-    "ExceptionStreamRestorer",
     "FormDeferralRule",
-    "FormItem",
-    "FormsSenseIndexRestorer",
     "FormsSenseIndexRule",
-    "FormsSourceRestorer",
     "FormsSourceRule",
     "LoadedDictionary",
     "SectionState",
@@ -143,7 +126,6 @@ __all__ = [
     "forms_source_rule_for",
     "load_column_dictionaries",
     "load_form_lists",
-    "merge_deferred_forms",
     "predict_forms_source",
     "resolve_dictionary_path",
     "split_deferred_forms",

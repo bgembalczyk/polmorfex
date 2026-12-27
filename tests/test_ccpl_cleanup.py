@@ -14,7 +14,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.source_modules.ccpl.cleanup.constants import (
     CTAG_RE,
     REPEATED_RE,
@@ -26,7 +25,7 @@ from polmorfex.source_modules.ccpl.cleanup.functions import (
 from polmorfex.source_modules.ccpl.cleanup.token_context import (
     CcplTokenContext,
 )
-from tests.helpers import ccpl_token_row, load_yaml_mapping, write_raw_jsonl
+from tests.helpers import ccpl_token_row, write_raw_jsonl
 from tests.helpers import singleton_lists_write_manifest as write_manifest
 
 if TYPE_CHECKING:
@@ -416,7 +415,6 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
     expected_deferred = 5
     assert res.records == expected_active
     assert res.deferred == expected_deferred
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     d_lines = (
         (out / "deferred" / "ccpl" / "records.tsv")
         .read_text("utf-8")
@@ -436,18 +434,6 @@ def test_ccpl_export_preserves_all_rows_and_stage00c(
     ]
     assert all(r[DEFER_COLUMNS_COLUMN] for r in deferred)
     assert SPARSE_COLUMN_REASON not in reasons
-
-    scratch = tmp_path / "scratch"
-    scratch.mkdir()
-    words_path = RawSource(
-        out, "ccpl", summary["tables"]["ccpl"]
-    ).extract_words(scratch)
-    w_hdr, *w_lines = words_path.read_text("utf-8").splitlines()
-    w_rows = [
-        dict(zip(w_hdr.split("\t"), ln.split("\t"), strict=True))
-        for ln in w_lines
-    ]
-    assert [r["word"] for r in w_rows] == ["m", "mi", "byłem"]
 
 
 def test_cleanup_regex_groups_keep_results() -> None:

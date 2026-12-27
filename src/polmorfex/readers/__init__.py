@@ -1,13 +1,9 @@
-"""Entries of the sources and the helpers that build them."""
+"""Helpers shared by the raw source readers."""
 
 from polmorfex.readers.base import (
-    Entry,
-    InflectionMeta,
     json_values,
 )
 
 __all__ = [
-    "Entry",
-    "InflectionMeta",
     "json_values",
 ]

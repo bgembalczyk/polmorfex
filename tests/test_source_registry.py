@@ -12,8 +12,6 @@ from polmorfex.core.source_flags import (
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.functions import validate_source_registry
 from polmorfex.pipeline.lifted_tables import LIFTS, Lift
-from polmorfex.pipeline.normalized_words import ADAPTERS
-from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.sources import (
     SourceError,
     SourceManifest,
@@ -33,8 +31,6 @@ def test_registry_covers_every_adapter_and_manifest() -> None:
     """One entry per source, whichever table names the source."""
     ids = {spec.source_id for spec in SPECS_BY_ID.values()}
     assert len(ids) == len(SPECS_BY_ID.values())
-    assert ids == set(ADAPTERS)
-    assert ids == set(SOURCE_READERS)
     assert ids == {m.source_id for m in SourceManifest.discover(SOURCES_DIR)}
 
 

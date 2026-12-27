@@ -22,17 +22,11 @@ from polmorfex.pipeline.etymology_cleanup.constants import (
     RECONSTRUCTION_PREFIX,
     UNPARSABLE_ETYMOLOGY_REASON,
 )
-from polmorfex.pipeline.etymology_cleanup.etymology_link_merger import (
-    EtymologyLinkMerger,
-)
 from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
     EtymologyLinkRow,
     extract_etymology_links,
 )
 from polmorfex.pipeline.etymology_cleanup.etymology_node import EtymologyNode
-from polmorfex.pipeline.etymology_cleanup.etymology_node_merger import (
-    EtymologyNodeMerger,
-)
 from polmorfex.pipeline.etymology_cleanup.etymology_parse_error import (
     EtymologyParseError,
 )
@@ -65,10 +59,8 @@ __all__ = [
     "LINK_WITHOUT_LANGUAGE_REASON",
     "RECONSTRUCTION_PREFIX",
     "UNPARSABLE_ETYMOLOGY_REASON",
-    "EtymologyLinkMerger",
     "EtymologyLinkRow",
     "EtymologyNode",
-    "EtymologyNodeMerger",
     "EtymologyParseError",
     "clean_etymology_arg",
     "clean_etymology_row",
