@@ -85,6 +85,7 @@ from polmorfex.pipeline.source_words.table_writers.cell_cleanup import (
     CellCleanup,
 )
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
+    COLUMN_LAYOUTS,
     ColumnLayout,
 )
 from polmorfex.pipeline.source_words.table_writers.companions import (
@@ -328,7 +329,7 @@ class RawSource:
             else None
         )
         compact_index = COMPACT_SENSE_INDEX.get(source)
-        layout = ColumnLayout(
+        layout = COLUMN_LAYOUTS.get(source, ColumnLayout)(
             active_columns=active_columns,
             sparse=sparse,
             constants=constants,

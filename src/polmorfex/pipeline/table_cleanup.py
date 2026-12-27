@@ -36,9 +36,6 @@ type CleanedRow = tuple[bool, dict[str, str], Tables]
 class TableCleaner(Protocol):
     """Clean, defer and describe the tables of one source."""
 
-    def columns(self, part: str, columns: Sequence[str]) -> list[str]:
-        """Return the columns of a table after the cleanup."""
-
     def is_redirect(self, table_name: str) -> bool:
         """Tell whether the table ``table_name`` holds redirects."""
 

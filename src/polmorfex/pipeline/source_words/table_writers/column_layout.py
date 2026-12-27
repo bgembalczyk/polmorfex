@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from polmorfex.core.source_registry import SourceRegistry
 from polmorfex.pipeline.kaikki_en_cleanup import (
     ETYMOLOGY_TEMPLATE_COLUMNS,
     HEAD_NAME_COLUMN,
@@ -190,13 +191,15 @@ class ColumnLayout:
 
     def columns_for(self, part: str) -> list[str]:
         """Return active TSV columns for ``part``."""
-        columns = self.kept_columns_for(part)
-        if self.cleaner is not None:
-            return self.cleaner.columns(part, columns)
+        return self.cleaned_columns(part, self.kept_columns_for(part))
+
+    def cleaned_columns(self, part: str, columns: list[str]) -> list[str]:
+        """Return ``columns`` unchanged for sources without rules."""
+        del part
         return columns
 
     def kept_columns_for(self, part: str) -> list[str]:
-        """Return the columns of ``part`` before the UW cleanup."""
+        """Return the columns of ``part`` before the table cleanup."""
         dropped = self.derived_elsewhere(part)
         if self.forms_source_rule and self.part_has_col(
             part, self.forms_source_rule.source_column
@@ -265,3 +268,8 @@ class ColumnLayout:
         if self.clean_pl_etymology:
             available.add("etymology_links")
         return available
+
+
+COLUMN_LAYOUTS: SourceRegistry[type[ColumnLayout]] = SourceRegistry(
+    "COLUMN_LAYOUTS"
+)

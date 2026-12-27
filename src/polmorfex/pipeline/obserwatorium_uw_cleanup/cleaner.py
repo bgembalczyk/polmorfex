@@ -18,7 +18,6 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup.listed import (
 )
 from polmorfex.pipeline.obserwatorium_uw_cleanup.merger import uw_metadata
 from polmorfex.pipeline.obserwatorium_uw_cleanup.records import (
-    uw_columns,
     uw_deferral,
     uw_record_row,
     uw_redirect_row,
@@ -44,10 +43,6 @@ class UwCleaner:
     def from_records(cls, records: Iterable[Mapping[str, str]]) -> Self:
         """Build the cleaner from the raw records of the source."""
         return cls(uw_index(records))
-
-    def columns(self, part: str, columns: Sequence[str]) -> list[str]:
-        """Return the columns of a table after the cleanup."""
-        return uw_columns(part, columns)
 
     def is_redirect(self, table_name: str) -> bool:
         """Tell whether ``table_name`` names the redirects table."""

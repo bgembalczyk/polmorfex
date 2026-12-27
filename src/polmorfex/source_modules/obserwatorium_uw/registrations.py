@@ -15,6 +15,9 @@ from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.obserwatorium_uw_cleanup import HOMONYM, UW_SOURCE
 from polmorfex.pipeline.obserwatorium_uw_cleanup.cleaner import UwCleaner
+from polmorfex.pipeline.obserwatorium_uw_cleanup.column_layout import (
+    UwColumnLayout,
+)
 from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     OPTIONAL_COLUMNS,
 )
@@ -31,6 +34,9 @@ from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.pipeline.source_words.table_writers.column_layout import (
+    COLUMN_LAYOUTS,
+)
 from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
     UwSidecars,
 )
@@ -137,6 +143,8 @@ CONSTANT_COLUMNS.register(
 DEDUPLICATE_ROWS.register("obserwatorium_uw")
 
 TABLE_CLEANERS.register("obserwatorium_uw", UwCleaner.from_records)
+
+COLUMN_LAYOUTS.register("obserwatorium_uw", UwColumnLayout)
 
 RECORD_SIDECARS.register("obserwatorium_uw", UwSidecars)
 
