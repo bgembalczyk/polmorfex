@@ -24,6 +24,7 @@ AFFIX_TYPE_COLUMN = "affix_type"
 SUFFIX_DERIVATION_TYPE = "derywacja sufiksalna"
 PREFIX_DERIVATION_TYPE = "derywacja prefiksalna"
 DERIVATION_TYPE = "derywacja"
+UNDIRECTED_DERIVATION_TYPE = "derywacja nieskierowana"
 RELATED_TYPE = "pokrewne"
 PREFIX_LABEL = AFFIX_TYPE_LABELS["prefix"]
 SUFFIX_LABEL = AFFIX_TYPE_LABELS["suffix"]
@@ -80,7 +81,6 @@ TABLE_FOLD_COLUMNS: dict[str, tuple[str, ...]] = {
         "odm.rodzaj",
         "odm.przypadek",
         "odm.liczba",
-        "czas_zaim.osoba",
     ),
     "affixes": ("odm.rodzaj", "odm.przypadek", "odm.liczba"),
     "relations": (),
@@ -231,5 +231,6 @@ __all__ = [
     "TABLE_SCHEMAS",
     "TABLE_TYPES",
     "TANTUM_COLUMN",
+    "UNDIRECTED_DERIVATION_TYPE",
     "UNSUBSUMABLE_RELATION_TYPES",
 ]

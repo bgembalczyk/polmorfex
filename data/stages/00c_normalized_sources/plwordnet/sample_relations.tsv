@@ -1,34 +1,34 @@
 source	target	relation_type	source_pos	target_pos
-jedenastostopniowy	stopień	derywacja	przymiotnik	rzeczownik
-łono	łoniak	derywacja	rzeczownik	rzeczownik
-łono	nadłonowy	derywacja	rzeczownik	przymiotnik
-przedsprzedaż	przedsprzedażowy	derywacja	rzeczownik	przymiotnik
+jedenastostopniowy	stopień	derywacja nieskierowana	przymiotnik	rzeczownik
+łoniak	łono	derywacja nieskierowana	rzeczownik	rzeczownik
+nadłonowy	łono	derywacja nieskierowana	przymiotnik	rzeczownik
+przedsprzedaż	przedsprzedażowy	derywacja nieskierowana	rzeczownik	przymiotnik
 dębiczanin	dębiczanka	forma żeńska	rzeczownik	rzeczownik
-elektroradiologia	radiologia	derywacja	rzeczownik	rzeczownik
-korelacja	korelacyjny	derywacja	rzeczownik	przymiotnik
+elektroradiologia	radiologia	derywacja nieskierowana	rzeczownik	rzeczownik
+korelacja	korelacyjny	derywacja nieskierowana	rzeczownik	przymiotnik
 przekreślić	przekreślać	para aspektowa prosta	czasownik	czasownik
-pomaluśku	pomalutku	derywacja	przysłówek	przysłówek
-mililitr	mililitrowy	derywacja	rzeczownik	przymiotnik
-szarawy	szarawozielony	derywacja	przymiotnik	przymiotnik
-szarawy	szarawobiały	derywacja	przymiotnik	przymiotnik
+pomalutku	pomaluśku	derywacja nieskierowana	przysłówek	przysłówek
+mililitr	mililitrowy	derywacja nieskierowana	rzeczownik	przymiotnik
+szarawozielony	szarawy	derywacja nieskierowana	przymiotnik	przymiotnik
+szarawobiały	szarawy	derywacja nieskierowana	przymiotnik	przymiotnik
 wągrowiczanin	wągrowiczanka	forma żeńska	rzeczownik	rzeczownik
-antyhipisowski	hipis	derywacja	przymiotnik	rzeczownik
-falset	falsetowanie	derywacja	rzeczownik	rzeczownik
-symultanizm	symultaniczny	derywacja	rzeczownik	przymiotnik
-powątpiewać	powątpiewanie	derywacja	czasownik	rzeczownik
-klubowiec	klub	derywacja	rzeczownik	rzeczownik
-asymetria	asymetryczny	derywacja	rzeczownik	przymiotnik
+antyhipisowski	hipis	derywacja nieskierowana	przymiotnik	rzeczownik
+falset	falsetowanie	derywacja nieskierowana	rzeczownik	rzeczownik
+symultaniczny	symultanizm	derywacja nieskierowana	przymiotnik	rzeczownik
+powątpiewanie	powątpiewać	derywacja nieskierowana	rzeczownik	czasownik
+klub	klubowiec	derywacja nieskierowana	rzeczownik	rzeczownik
+asymetria	asymetryczny	derywacja nieskierowana	rzeczownik	przymiotnik
 euroentuzjasta	euroentuzjastka	forma żeńska	rzeczownik	rzeczownik
-mięsień	umięśniony	derywacja	rzeczownik	przymiotnik
-mięsień	śródmięśniowy	derywacja	rzeczownik	przymiotnik
-prababka	praprababka	derywacja	rzeczownik	rzeczownik
+mięsień	umięśniony	derywacja nieskierowana	rzeczownik	przymiotnik
+mięsień	śródmięśniowy	derywacja nieskierowana	rzeczownik	przymiotnik
+prababka	praprababka	derywacja nieskierowana	rzeczownik	rzeczownik
 nadszarpać	nadszarpywać	para aspektowa prosta	czasownik	czasownik
-makulatura	makulaturowy	derywacja	rzeczownik	przymiotnik
-androginia	androginiczny	derywacja	rzeczownik	przymiotnik
+makulatura	makulaturowy	derywacja nieskierowana	rzeczownik	przymiotnik
+androginia	androginiczny	derywacja nieskierowana	rzeczownik	przymiotnik
 mama	mamcia	zgrubienie	rzeczownik	rzeczownik
 mruknąć	mruczeć	para aspektowa wtórna	czasownik	czasownik
-tabelaryczny	tabela	derywacja	przymiotnik	rzeczownik
+tabela	tabelaryczny	derywacja nieskierowana	rzeczownik	przymiotnik
 dziad	dziadek	zdrobnienie	rzeczownik	rzeczownik
 uparciuch	uparciuszek	zdrobnienie	rzeczownik	rzeczownik
-bizancki	Bizancjum	derywacja	przymiotnik	rzeczownik
-kartkowanie	kartka	derywacja	rzeczownik	rzeczownik
+Bizancjum	bizancki	derywacja nieskierowana	rzeczownik	przymiotnik
+kartka	kartkowanie	derywacja nieskierowana	rzeczownik	rzeczownik

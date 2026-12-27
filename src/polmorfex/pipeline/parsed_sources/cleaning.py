@@ -20,8 +20,11 @@ from polmorfex.pipeline.parsed_sources.constants import (
     AFFIX_NORMALIZED_COLUMNS,
     DIVIDER_COLUMN,
     NORMALIZED_COLUMNS,
+    POS_FEATURE_ALLOWED,
+    POS_FEATURE_FORBIDDEN,
     POS_LABELS,
     RELATION_NORMALIZED_COLUMNS,
+    RELATION_TYPE_LABELS,
 )
 
 if TYPE_CHECKING:
@@ -38,6 +41,25 @@ _PLACEHOLDER_RE = re.compile(r"_[A-ZĄĆĘŁŃÓŚŹŻ]{2,}")
 _BAD_UNICODE_CATS: frozenset[str] = frozenset({"Mn", "Mc", "Me", "Cf", "Cc"})
 _ASCII_DEL = 127
 _ASCII_SPACE = 32
+_DEFERRED_RELATION_TYPES: dict[str, str] = {
+    **dict.fromkeys(
+        (
+            RELATION_TYPE_LABELS["etymology_bor"],
+            RELATION_TYPE_LABELS["etymology_lbor"],
+            RELATION_TYPE_LABELS["etymology_ubor"],
+            RELATION_TYPE_LABELS["etymology_calque"],
+        ),
+        "foreign_etymon",
+    ),
+    RELATION_TYPE_LABELS["phrase"]: "phrase_residue",
+}
+_LEXICAL_PUNCT: frozenset[str] = frozenset("-'.")
+_DASH_TABLE = str.maketrans(
+    dict.fromkeys(
+        ("\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u2212"),
+        "-",
+    )
+)
 
 NON_WORD_POS: frozenset[str] = frozenset(
     {
@@ -113,11 +135,12 @@ class RowDeduper:
 
 
 def normalize_lexical_text(text: str) -> str:
-    """Replace typographic apostrophe and apply NFC for non-ASCII."""
+    """Unify apostrophe and dashes; apply NFC for non-ASCII."""
     if text.isascii():
         return text
     if "\u2019" in text:
         text = text.replace("\u2019", "'")
+    text = text.translate(_DASH_TABLE)
     return unicodedata.normalize("NFC", text)
 
 
@@ -163,6 +186,25 @@ def _is_code_or_unit(val: str) -> bool:
     return is_code_or_id(low) or is_number_with_unit(low)
 
 
+def _is_disallowed_char(ch: str) -> bool:
+    """Return True for a symbol that no lexical value may contain."""
+    return not (
+        ch.isalnum() or ch.isspace() or ch == "_" or ch in _LEXICAL_PUNCT
+    )
+
+
+_EARLY_DEFERRED: tuple[tuple[str, Any], ...] = (
+    ("chemical_or_parenthesized", lambda v: "(" in v or ")" in v),
+    (
+        "comma_compound",
+        lambda v: "," in v and any(ch.isalpha() for ch in v),
+    ),
+)
+_DISALLOWED: tuple[tuple[str, Any], ...] = (
+    ("disallowed_char", lambda v: any(map(_is_disallowed_char, v))),
+)
+
+
 def _first_matching_rule(
     values: list[tuple[str, str]],
     rules: tuple[tuple[str, Any], ...],
@@ -174,21 +216,37 @@ def _first_matching_rule(
     return None
 
 
+def _prefilter(
+    kind: TableKind,
+    named_values: list[tuple[str, str]],
+    pos: str,
+    rel_type: str,
+) -> tuple[str, str, str] | None:
+    """Return a verdict decided by POS or relation type alone."""
+    if kind == "relations":
+        pair_len = 2
+        if len(named_values) == pair_len:
+            src_val = named_values[0][1]
+            if src_val and src_val == named_values[1][1]:
+                return "removed", "self_loop", "source,target"
+        if rel_type in _DEFERRED_RELATION_TYPES:
+            reason = _DEFERRED_RELATION_TYPES[rel_type]
+            return "deferred", reason, "relation_type"
+    if pos in NON_WORD_POS:
+        return "removed", "non_word_pos", "pos"
+    return None
+
+
 def classify_row(
     kind: TableKind,
     named_values: list[tuple[str, str]],
     pos: str,
+    rel_type: str = "",
 ) -> tuple[str, str, str] | None:
     """Classify a row into ``removed``, ``deferred``, or active."""
+    if (early := _prefilter(kind, named_values, pos, rel_type)) is not None:
+        return early
     is_rel = kind == "relations"
-    pair_len = 2
-    if is_rel and len(named_values) == pair_len:
-        src_val = named_values[0][1]
-        tgt_val = named_values[1][1]
-        if src_val and src_val == tgt_val:
-            return "removed", "self_loop", "source,target"
-    if pos in NON_WORD_POS:
-        return "removed", "non_word_pos", "pos"
     non_empty = [(name, val) for name, val in named_values if val]
     if not non_empty or all(
         _CLEAN_WORD_RE.fullmatch(val) is not None for _, val in non_empty
@@ -207,6 +265,10 @@ def classify_row(
         ("code_or_id", _is_code_or_unit),
     )
     if (hit := _first_matching_rule(non_empty, removed_rules)) is not None:
+        return "removed", hit[0], hit[1]
+    if (hit := _first_matching_rule(non_empty, _EARLY_DEFERRED)) is not None:
+        return "deferred", hit[0], hit[1]
+    if (hit := _first_matching_rule(non_empty, _DISALLOWED)) is not None:
         return "removed", hit[0], hit[1]
 
     deferred_rules: list[tuple[str, Any]] = [
@@ -352,6 +414,9 @@ class _CleanPlan:
     form_idx: int | None
     lemma_idx: int | None
     pos_idx: int | None
+    rel_type_idx: int | None
+    feature_idx: tuple[tuple[str, int], ...]
+    affix_type_idx: int | None
     dedup_idx: int
 
 
@@ -382,6 +447,15 @@ def _make_clean_plan(
         form_idx=idx_by_name.get("form"),
         lemma_idx=idx_by_name.get("lemma"),
         pos_idx=idx_by_name.get("pos"),
+        rel_type_idx=idx_by_name.get("relation_type"),
+        affix_type_idx=(
+            idx_by_name.get("affix_type") if kind == "affixes" else None
+        ),
+        feature_idx=tuple(
+            (name, idx_by_name[name])
+            for name in (*POS_FEATURE_ALLOWED, *POS_FEATURE_FORBIDDEN)
+            if name in idx_by_name and kind == "records"
+        ),
         dedup_idx=dedup_idx,
     )
 
@@ -401,6 +475,23 @@ def _normalize_row_cells(cells: list[str], plan: _CleanPlan) -> None:
         )
 
 
+def _pos_feature_conflict(cells: list[str], pos: str, plan: _CleanPlan) -> str:
+    """Return comma-joined feature columns incompatible with ``pos``."""
+    if not pos:
+        return ""
+    cols = [
+        name
+        for name, idx in plan.feature_idx
+        if cells[idx]
+        and (
+            pos not in POS_FEATURE_ALLOWED[name]
+            if name in POS_FEATURE_ALLOWED
+            else pos in POS_FEATURE_FORBIDDEN[name]
+        )
+    ]
+    return ",".join(cols)
+
+
 def _stream_clean(
     reader: IO[str],
     writer: IO[str],
@@ -416,7 +507,20 @@ def _stream_clean(
         _normalize_row_cells(cells, plan)
         named_vals = [(name, cells[idx]) for name, idx in plan.classify_spec]
         pos_val = cells[plan.pos_idx] if plan.pos_idx is not None else ""
-        verdict = classify_row(plan.kind, named_vals, pos_val)
+        rel_val = (
+            cells[plan.rel_type_idx] if plan.rel_type_idx is not None else ""
+        )
+        verdict = classify_row(plan.kind, named_vals, pos_val, rel_val)
+        if verdict is None and (
+            bad_cols := _pos_feature_conflict(cells, pos_val, plan)
+        ):
+            verdict = ("deferred", "pos_feature_conflict", bad_cols)
+        if (
+            verdict is None
+            and plan.affix_type_idx is not None
+            and not cells[plan.affix_type_idx]
+        ):
+            verdict = ("deferred", "unknown_affix_type", "affix_type")
         if verdict is not None:
             bucket, reason, cols = verdict
             if bucket == "removed":

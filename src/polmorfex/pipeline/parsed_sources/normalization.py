@@ -798,6 +798,13 @@ def _append_morph_tokens(ctag: str, extra: tuple[str, ...]) -> str:
     return _join_ctag(ctag, *extra) if ctag else ":".join(extra)
 
 
+def _enwikt_pos_tokens(pos: str, tokens: tuple[str, ...]) -> tuple[str, ...]:
+    """Drop page-level tantum tokens from non-noun entries."""
+    if pos == "subst":
+        return tokens
+    return tuple(tok for tok in tokens if tok not in {"pt", "st"})
+
+
 def _extract_enwikt_morph_tokens(
     categories: list[str],
     templates: tuple[str, ...] | list[str] = (),
@@ -866,7 +873,9 @@ def normalize_enwikt_tags(
         if pos == "verb"
         else by_pos.get(pos, _join_ctag(pos, num, cas, gen))
     )
-    return _pos_label(pos), _append_morph_tokens(ctag, extra_tokens)
+    return _pos_label(pos), _append_morph_tokens(
+        ctag, _enwikt_pos_tokens(pos, extra_tokens)
+    )
 
 
 def normalize_enwikt_record_ctag(
@@ -900,7 +909,9 @@ def normalize_enwikt_record_ctag(
             base_ctag = mapped[1]
     if trans:
         base_ctag = _join_ctag(base_ctag or pos, *trans)
-    return _pos_label(pos), _append_morph_tokens(base_ctag, extra_tokens)
+    return _pos_label(pos), _append_morph_tokens(
+        base_ctag, _enwikt_pos_tokens(pos, extra_tokens)
+    )
 
 
 _PLWIKT_ADJ_SUBTYPES: tuple[tuple[str, str], ...] = (
@@ -963,16 +974,23 @@ def normalize_plwikt_ctag(
     )
 
 
+def _plwikt_related_pos(tags: list[str]) -> str:
+    """Return the coarse POS code of a ``related.tsv`` tag list."""
+    for tag in tags:
+        if tag in PLWIKT_RELATED_POS_MAP:
+            return PLWIKT_RELATED_POS_MAP[tag]
+    if "word-forming" in tags:
+        return "affix"
+    # Numeral tags carry no POS tag; ordinals are adjectives (SGJP).
+    if "cardinal" in tags:
+        return "num"
+    return "adj" if "ordinal" in tags else ""
+
+
 def normalize_plwikt_related(tags: list[str]) -> tuple[str, str]:
     """Map plWiktionary ``related.tsv`` tags to ``(pos, ctag)``."""
     tset = set(tags)
-    pos = ""
-    for tag in tags:
-        if tag in PLWIKT_RELATED_POS_MAP:
-            pos = PLWIKT_RELATED_POS_MAP[tag]
-            break
-    if not pos and "word-forming" in tset:
-        pos = "affix"
+    pos = _plwikt_related_pos(tags)
     gen = _extract_genders(tset)
     num = _extract_ordered(tset, TAG_NUMBER_MAP, NUMBER_ORDER)
     asp = ""

@@ -2,15 +2,18 @@ dataset	source	target	relation_type	source_pos	target_pos	affix_type	affix
 morphynet|plwordnet	Jankes	Jankeska	forma żeńska	rzeczownik	rzeczownik	sufiks	ka
 kaikki_plwiktionary	Jankes	jankeski	pokrewne				
 kaikki_plwiktionary	Lubelskie	lubelski	pokrewne				
+kaikki_plwiktionary	Manipur	manipurski	pokrewne				
 morphynet|plwordnet	Saudyjczyk	Saudyjka	forma żeńska	rzeczownik	rzeczownik	sufiks	ka
+plwordnet	Saudyjczyk	saudyjski	derywacja	rzeczownik	przymiotnik		
 kaikki_plwiktionary	Stefa	Stefania	pokrewne				
+kaikki_plwiktionary	Ustka	ustecki	pokrewne				
 morphynet|plwordnet	androginia	androginiczny	derywacja	rzeczownik	przymiotnik	sufiks	iczny
-plwordnet	antyhipisowski	hipis	derywacja	przymiotnik	rzeczownik		
+plwordnet	antyhipisowski	hipis	derywacja nieskierowana	przymiotnik	rzeczownik		
+plwordnet	apetyczniejszy	apetyczny	derywacja nieskierowana	przymiotnik	przymiotnik		
 morphynet|plwordnet	asymetria	asymetryczny	derywacja	rzeczownik	przymiotnik	sufiks	ny
 morphynet|plwordnet	asymetria	asymetryczny	derywacja	rzeczownik	przymiotnik	sufiks	yczny
 morphynet	bezstronny	bezstronnie	derywacja	przymiotnik	przysłówek	sufiks	ie
 morphynet	bezstronny	bezstronność	derywacja	przymiotnik	rzeczownik	sufiks	ość
-plwordnet	bizancki	Bizancjum	derywacja	przymiotnik	rzeczownik		
 morphynet	ceklarz	ceklarka	derywacja	rzeczownik	rzeczownik	sufiks	ka
 morphynet	ceklarz	ceklarski	derywacja	rzeczownik	przymiotnik	sufiks	ski
 morphynet	ceklarz	ceklarstwo	derywacja	rzeczownik	rzeczownik	sufiks	stwo
@@ -18,41 +21,41 @@ kaikki_plwiktionary	cheronejczyk	cheronejski	pokrewne
 plwordnet	dwuboista	dwuboistka	forma żeńska	rzeczownik	rzeczownik		
 morphynet	dziadek	Dziadkowiec	derywacja	rzeczownik	rzeczownik	sufiks	owiec
 morphynet	dziadek	dziadeczek	derywacja	rzeczownik	rzeczownik	sufiks	ek
-morphynet	dziadek	dziadkowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
+morphynet|plwordnet	dziadek	dziadkowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
 plwordnet	dziadek	dziadulek	zdrobnienie	rzeczownik	rzeczownik		
 plwordnet	dziadek	dziadunio	zdrobnienie	rzeczownik	rzeczownik		
 plwordnet	dziadek	dziaduś	zdrobnienie	rzeczownik	rzeczownik		
 plwordnet	dziadek	dziadziuś	zdrobnienie	rzeczownik	rzeczownik		
 morphynet	dziadek	pradziadek	derywacja	rzeczownik	rzeczownik	prefiks	pra
 morphynet	echolalia	echolaliczny	derywacja	rzeczownik	przymiotnik	sufiks	iczny
-plwordnet	elektroradiologia	radiologia	derywacja	rzeczownik	rzeczownik		
+plwordnet	elektroradiologia	radiologia	derywacja nieskierowana	rzeczownik	rzeczownik		
+plwordnet	endomorficzny	endomorfik	derywacja nieskierowana	przymiotnik	rzeczownik		
 kaikki_plwiktionary	europoselski	europoseł	pokrewne				
 kaikki_plwiktionary	europoselski	europosłanka	pokrewne				
 morphynet|plwordnet	falset	falsecik	zdrobnienie	rzeczownik	rzeczownik	sufiks	ik
 morphynet	falset	falsecista	derywacja	rzeczownik	rzeczownik	sufiks	ista
-plwordnet	falset	falsetowanie	derywacja	rzeczownik	rzeczownik		
+plwordnet	falset	falsetowanie	derywacja nieskierowana	rzeczownik	rzeczownik		
 morphynet	falset	falsetowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
 morphynet	falset	falsetysta	derywacja	rzeczownik	rzeczownik	sufiks	ysta
 morphynet|plwordnet	jankes	jankeska	forma żeńska	rzeczownik	rzeczownik	sufiks	ka
 morphynet	jankes	jankeski	derywacja	rzeczownik	przymiotnik	sufiks	ski
 kaikki_plwiktionary	jankes	jankeski	pokrewne				
-plwordnet	jedenastostopniowy	stopień	derywacja	przymiotnik	rzeczownik		
-plwordnet	kartkowanie	kartka	derywacja	rzeczownik	rzeczownik		
+plwordnet	jedenastostopniowy	stopień	derywacja nieskierowana	przymiotnik	rzeczownik		
 kaikki_plwiktionary	kartkowanie	kartkować	pokrewne				
 kaikki_plwiktionary	kartkowanie	kartonowy	pokrewne				
 kaikki_plwiktionary	kartkowanie	karty	pokrewne				
 kaikki_plwiktionary	kartkowanie	niekartkowanie	pokrewne				
-plwordnet	klubowiec	klub	derywacja	rzeczownik	rzeczownik		
 morphynet	korelacja	autokorelacja	derywacja	rzeczownik	rzeczownik	prefiks	auto
 morphynet|plwordnet	korelacja	korelacyjny	derywacja	rzeczownik	przymiotnik	sufiks	ny
 morphynet	korelacja	korelować	derywacja	rzeczownik	czasownik	sufiks	ować
 kaikki_plwiktionary	korelacja	skorelowanie	pokrewne				
 morphynet|plwordnet	makulatura	makulaturowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
 morphynet|plwordnet	mililitr	mililitrowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
+plwordnet	mięsień	międzymięśniowy	derywacja	rzeczownik	przymiotnik		
 morphynet	mięsień	mięśniak	derywacja	rzeczownik	rzeczownik	sufiks	ak
 morphynet	mięsień	mięśniowy	derywacja	rzeczownik	przymiotnik	sufiks	owy
-plwordnet	mięsień	umięśniony	derywacja	rzeczownik	przymiotnik		
-plwordnet	mięsień	śródmięśniowy	derywacja	rzeczownik	przymiotnik		
+plwordnet	mięsień	umięśniony	derywacja nieskierowana	rzeczownik	przymiotnik		
+plwordnet	mięsień	śródmięśniowy	derywacja nieskierowana	rzeczownik	przymiotnik		
 plwordnet	mruknąć	mruczeć	para aspektowa wtórna	czasownik	czasownik		
 plwordnet	nadszarpać	nadszarpywać	para aspektowa prosta	czasownik	czasownik		
 kaikki_plwiktionary	nota	notatnik	pokrewne				
@@ -60,7 +63,6 @@ morphynet	nota	notka	derywacja	rzeczownik	rzeczownik	sufiks	ka
 morphynet	nota	notować	derywacja	rzeczownik	czasownik	sufiks	ować
 kaikki_plwiktionary	podchmielać	podchmielenie	pokrewne				
 morphynet	poganizowanie	spoganizowanie	derywacja	rzeczownik	rzeczownik	prefiks	s
-plwordnet	pomaluśku	pomalutku	derywacja	przysłówek	przysłówek		
 morphynet	powolny	powolniak	derywacja	przymiotnik	rzeczownik	sufiks	ak
 morphynet	powolny	powolnie	derywacja	przymiotnik	przysłówek	sufiks	ie
 morphynet	powolny	powolność	derywacja	przymiotnik	rzeczownik	sufiks	ość
@@ -70,17 +72,15 @@ kaikki_plwiktionary|plwordnet	prababka	prababcia	zdrobnienie	rzeczownik	rzeczown
 plwordnet	prababka	praprababka	derywacja	rzeczownik	rzeczownik		
 morphynet	proklamować	proklamacja	derywacja	czasownik	rzeczownik	sufiks	cja
 morphynet	proklamować	proklamowanie	derywacja	czasownik	rzeczownik	sufiks	anie
-plwordnet	przedsprzedaż	przedsprzedażowy	derywacja	rzeczownik	przymiotnik		
+plwordnet	przedsprzedaż	przedsprzedażowy	derywacja nieskierowana	rzeczownik	przymiotnik		
 plwordnet	przekreślić	przekreślać	para aspektowa prosta	czasownik	czasownik		
 morphynet	przyznawać	przyznawanie	derywacja	czasownik	rzeczownik	sufiks	anie
 kaikki_plwiktionary	przyznawać	znawstwo	pokrewne				
 morphynet	sowietologia	sowietologiczny	derywacja	rzeczownik	przymiotnik	sufiks	iczny
-plwordnet	symultanizm	symultaniczny	derywacja	rzeczownik	przymiotnik		
-plwordnet	szarawy	szarawobiały	derywacja	przymiotnik	przymiotnik		
+morphynet	szarawy	szarawo	derywacja	przymiotnik	przysłówek	sufiks	o
 plwordnet	szarawy	szarawozielony	derywacja	przymiotnik	przymiotnik		
-plwordnet	szarawy	szary	derywacja	przymiotnik	przymiotnik		
 kaikki_plwiktionary	szymanowski	Szymanów	etymologia				
-plwordnet	tabelaryczny	tabela	derywacja	przymiotnik	rzeczownik		
+kaikki_plwiktionary	tczewianin	tczewski	pokrewne				
 morphynet	timokracja	timokratyczny	derywacja	rzeczownik	przymiotnik	sufiks	yczny
 kaikki_plwiktionary	uparciuszek	upór	pokrewne				
 morphynet	utrwalać	utrwalacz	derywacja	czasownik	rzeczownik	sufiks	acz
@@ -88,6 +88,7 @@ morphynet	utrwalać	utrwalanie	derywacja	czasownik	rzeczownik	sufiks	anie
 morphynet	uważny	nieuważny	derywacja	przymiotnik	przymiotnik	prefiks	nie
 morphynet	uważny	uważnie	derywacja	przymiotnik	przysłówek	sufiks	ie
 morphynet	uważny	uważność	derywacja	przymiotnik	rzeczownik	sufiks	ość
+morphynet	wyczesywać	wyczesywanie	derywacja	czasownik	rzeczownik	sufiks	anie
 kaikki_plwiktionary	władysławianin	Władysław	etymologia				
 morphynet	władysławianin	władysławianka	derywacja	rzeczownik	rzeczownik	sufiks	ka
 kaikki_plwiktionary	władysławianin	władysławski	pokrewne				
@@ -96,6 +97,5 @@ morphynet	ćpać	ćpacz	derywacja	czasownik	rzeczownik	sufiks	acz
 morphynet	ćpać	ćpanie	derywacja	czasownik	rzeczownik	sufiks	anie
 morphynet	ćpać	ćpnąć	derywacja	czasownik	czasownik	sufiks	nąć
 morphynet	ćpać	ćpun	derywacja	czasownik	rzeczownik	sufiks	un
-plwordnet	łono	nadłonowy	derywacja	rzeczownik	przymiotnik		
 morphynet|plwordnet	łono	łoniak	derywacja	rzeczownik	rzeczownik	sufiks	ak
 morphynet	łono	łonowy	derywacja	rzeczownik	przymiotnik	sufiks	owy

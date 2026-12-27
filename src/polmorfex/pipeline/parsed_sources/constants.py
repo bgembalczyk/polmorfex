@@ -109,10 +109,13 @@ RELATION_NORMALIZED_COLUMNS: tuple[str, ...] = (
 # - diminutive/augmentative/feminine/masculine/young: base -> derivative
 #   (plwordnet reversed from 00b; kaikki_plwiktionary base -> deriv)
 # - simple_aspect_pi/secondary_aspect_pi: perf -> imperf (plwordnet)
+# - derivation_undirected: symmetric pair, canonical order
+#   source <= target (plwordnet; direction unknown in the source)
 # - pertainym: source -> target (plwordnet)
 # - word_forming: base -> derivative (kaikki_plwiktionary)
 RELATION_TYPE_LABELS: dict[str, str] = {
     "derivation": "derywacja",
+    "derivation_undirected": "derywacja nieskierowana",
     "derivation_prefix": "derywacja prefiksalna",
     "derivation_suffix": "derywacja sufiksalna",
     "etymology": "etymologia",
@@ -268,6 +271,28 @@ POS_LABELS: dict[str, str] = {
 }
 CANONICAL_POS: frozenset[str] = frozenset(POS_LABELS.values())
 
+# Feature column -> POS labels allowed to carry it (``records`` only).
+# Verbal nouns (``rzeczownik odsłowny``) keep aspect and negation.
+_VERB = POS_LABELS["verb"]
+_VERBAL_NOUN = POS_LABELS["subst"]
+POS_FEATURE_ALLOWED: dict[str, frozenset[str]] = {
+    "czas.aspekt": frozenset({_VERB, _VERBAL_NOUN}),
+    # Negated participles/adjectives (``nieładny``) are legitimate.
+    "czas.zaprzeczenie": frozenset({_VERB, _VERBAL_NOUN, POS_LABELS["adj"]}),
+    "czas.tryb": frozenset({_VERB}),
+    "czas.aglutynacyjność": frozenset({_VERB}),
+    "czas.przechodniość": frozenset({_VERB}),
+}
+# Feature column -> POS labels that must not carry it.
+_NO_NOMINAL_POS: frozenset[str] = frozenset(
+    POS_LABELS[key]
+    for key in ("adv", "conj", "comp", "part", "interj", "prep")
+)
+POS_FEATURE_FORBIDDEN: dict[str, frozenset[str]] = {
+    "odm.rodzaj": _NO_NOMINAL_POS,
+    "odm.liczba": _NO_NOMINAL_POS,
+}
+
 # (source, filename) -> source cols consumed into NORMALIZED columns.
 # Remaining columns keep their original order after DIVIDER.
 TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
@@ -334,6 +359,8 @@ __all__ = [
     "DIVIDER_VALUE",
     "DROPPED_TABLE_COLUMNS",
     "NORMALIZED_COLUMNS",
+    "POS_FEATURE_ALLOWED",
+    "POS_FEATURE_FORBIDDEN",
     "POS_LABELS",
     "RELATION_NORMALIZED_COLUMNS",
     "RELATION_TYPE_LABELS",

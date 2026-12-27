@@ -33,6 +33,7 @@ from polmorfex.pipeline.parsed_sources.constants import (
     POS_LABELS,
     RELATION_NORMALIZED_COLUMNS,
     RELATION_TYPE_LABELS,
+    SUBTYPE_LABELS,
     TABLE_DIVIDERS,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
@@ -1595,7 +1596,7 @@ def _merge_obserwatorium_uw_container(
 
 
 _PLWN_REL_SPECS: dict[str, tuple[str, bool]] = {
-    "derivation": ("derivation", False),
+    "derivation": ("derivation_undirected", False),
     "diminutive:plwn:56": ("diminutive", True),
     "augmentative:plwn:57": ("augmentative", True),
     "feminine": ("feminine", True),
@@ -1605,6 +1606,7 @@ _PLWN_REL_SPECS: dict[str, tuple[str, bool]] = {
     "secondary_aspect_pi": ("secondary_aspect_pi", False),
     "other:plwn:195": ("pertainym", False),
 }
+_ADJ_LABEL = POS_LABELS["adj"]
 _PLWN_REL_COLS: list[str] = [
     "source",
     "target",
@@ -1678,7 +1680,13 @@ def _write_plwn_relations_file(
             if reverse:
                 src_w, tgt_w = tgt_w, src_w
                 src_p, tgt_p = tgt_p, src_p
-            if rel_code == "derivation" and src_w == tgt_w:
+            if rel_code == "derivation_undirected":
+                if src_w == tgt_w:
+                    continue
+                if src_w > tgt_w:
+                    src_w, tgt_w = tgt_w, src_w
+                    src_p, tgt_p = tgt_p, src_p
+            elif rel_code == "pertainym" and _ADJ_LABEL not in (src_p, tgt_p):
                 continue
             rlbl = RELATION_TYPE_LABELS[rel_code]
             out = f"{src_w}\t{tgt_w}\t{rlbl}\t{src_p}\t{tgt_p}\n"
@@ -1934,6 +1942,8 @@ def _merge_wiktionary_prefixes_container(
 
 
 _SUF_TAIL_COLS: list[str] = []
+_DEPR_SUBTYPE = SUBTYPE_LABELS["depr"]
+_SUBST_POS = POS_LABELS["subst"]
 
 
 def _emit_suffix_row(
@@ -1947,11 +1957,15 @@ def _emit_suffix_row(
     form_v, aff_v, atype, target_pos = lead
     written = 0
     for feat_cols in split_ctag_columns(ctag):
-        out = f"{form_v}\t{aff_v}\t{atype}\t{target_pos}\t{feat_cols}{tail}"
+        pos_v = target_pos
+        if not pos_v and feat_cols.split("\t", 1)[0] == _DEPR_SUBTYPE:
+            pos_v = _SUBST_POS  # depreciative forms exist only for nouns
+        row_lead = (form_v, aff_v, atype, pos_v)
+        out = f"{form_v}\t{aff_v}\t{atype}\t{pos_v}\t{feat_cols}{tail}"
         if out in seen:
             continue
         seen.add(out)
-        _mark_active(active, lead, feat_cols)
+        _mark_active(active, row_lead, feat_cols)
         writer.write(out)
         written += 1
     return written

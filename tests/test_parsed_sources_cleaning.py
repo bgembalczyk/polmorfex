@@ -175,9 +175,15 @@ def test_maybe_lower_form_selective_by_source() -> None:
         ),
         (
             "relations",
-            [("source", "kot"), ("target", "podawać / podać")],
+            [("source", "kot"), ("target", "podawać albo podać")],
             "",
             ("deferred", "multiword", "target"),
+        ),
+        (
+            "relations",
+            [("source", "kot"), ("target", "podawać / podać")],
+            "",
+            ("removed", "disallowed_char", "target"),
         ),
         (
             "records",

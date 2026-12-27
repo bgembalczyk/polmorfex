@@ -2190,7 +2190,7 @@ def test_plwordnet_morphological_relations_recovery(tmp_path: Path) -> None:
     )
     assert rel_lines == [
         "source\ttarget\trelation_type\tsource_pos\ttarget_pos",
-        "dom\tdomek\tderywacja\trzeczownik\trzeczownik",
+        "dom\tdomek\tderywacja nieskierowana\trzeczownik\trzeczownik",
         "dom\tdomek\tzdrobnienie\trzeczownik\trzeczownik",
         "pomocnik\tpomocniczka\tforma żeńska\trzeczownik\trzeczownik",
         "kura\tkurczę\tnazwa istoty młodej\trzeczownik\trzeczownik",
@@ -2321,10 +2321,18 @@ def test_kaikki_pl_recovery_tags_gerund_etym_and_reltypes(
         .splitlines()
     )
     assert affs == [
-        "form\taffix\taffix_type\tpodklasa",
-        "ksen\tksen\t\ttemat",
-        "\tfil\tsufiks\t",
+        "affix\taffix_type",
+        "fil\tsufiks",
     ]
+    def_aff = (
+        (output / "deferred" / "kaikki_plwiktionary" / "affixes.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert any(
+        "ksen\tksen\t\ttemat" in ln and "unknown_affix_type" in ln
+        for ln in def_aff
+    )
     rels = (
         (output / "kaikki_plwiktionary" / "relations.tsv")
         .read_text(encoding="utf-8")
@@ -2476,7 +2484,7 @@ def test_kaikki_en_recovery_aspect_depr_pt_and_relations(
     assert any(
         "robi\trobić\tczasownik\tczas nieprzeszły\t" in ln
         and "niedokonany" in ln
-        and "singulare tantum" in ln
+        and "singulare tantum" not in ln
         for ln in recs
     )
     affs = (
@@ -2495,11 +2503,7 @@ def test_kaikki_en_recovery_aspect_depr_pt_and_relations(
     )
     assert rels == [
         "source\ttarget\trelation_type",
-        "odbierki\tA\tetymologia: zapożyczenie",
         "odbierki\tB\tetymologia: wyraz rodzimy",
-        "odbierki\tC\tetymologia: zapożyczenie książkowe",
-        "odbierki\tD\tetymologia: zapożyczenie niezaadaptowane",
-        "odbierki\tE\tetymologia: kalka",
         "odbierki\tbrać\tetymologia",
         "od\todbierki\tprzykład afiksu",
     ]
@@ -2567,7 +2571,8 @@ def test_wiktionary_suffixes_dual_infl_and_variants(tmp_path: Path) -> None:
         .splitlines()
     )
     assert any(
-        "ce\tca\tsufiks\t\tforma deprecjatywna\tmnoga\tmianownik" in ln
+        "ce\tca\tsufiks\trzeczownik\tforma deprecjatywna\tmnoga\tmianownik"
+        in ln
         for ln in aff
     )
     assert any("ce\tka\tsufiks\t\t\tpojedyncza\tcelownik" in ln for ln in aff)

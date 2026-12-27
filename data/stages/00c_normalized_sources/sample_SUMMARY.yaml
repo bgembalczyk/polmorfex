@@ -2,21 +2,21 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 44911
-    kaikki_enwiktionary: 90420
-    kaikki_plwiktionary: 326316
+    kaikki_enwiktionary: 90406
+    kaikki_plwiktionary: 326148
     morphynet: 133738
-    nkjp1m: 33632
-    obserwatorium_uw: 5012
-    plwordnet: 171926
-    polimorf: 8769676
+    nkjp1m: 33622
+    obserwatorium_uw: 5011
+    plwordnet: 171884
+    polimorf: 8769675
     polish_wfn: 451835
-    sgjp: 7746095
+    sgjp: 7746094
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3941
-  total_records: 17777892
-  total_deferred: 92120
-  total_removed: 2169
+  total_records: 17777655
+  total_deferred: 92313
+  total_removed: 2212
   total_raw_deferred: 7
 tables:
   ccpl/sample_records.tsv:
@@ -63,7 +63,7 @@ tables:
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     rows: 2518
-    bytes: 297059
+    bytes: 294518
     columns:
     - form
     - lemma
@@ -80,15 +80,14 @@ tables:
     - czas_zaim.osoba
     - przym_przysl.stopień
     - rzecz.plurale_tantum
-    - rzecz.singulare_tantum
     - zaim.akcent
     - slowotw.typ
     - DIVIDER
     - senses.tags
   kaikki_enwiktionary/sample_relations.tsv:
     path: kaikki_enwiktionary/sample_relations.tsv
-    rows: 100
-    bytes: 3003
+    rows: 88
+    bytes: 2518
     columns:
     - source
     - target
@@ -125,8 +124,8 @@ tables:
     - slowotw.typ
   kaikki_plwiktionary/sample_relations.tsv:
     path: kaikki_plwiktionary/sample_relations.tsv
-    rows: 151
-    bytes: 4774
+    rows: 150
+    bytes: 4741
     columns:
     - source
     - target
@@ -190,7 +189,7 @@ tables:
   plwordnet/sample_relations.tsv:
     path: plwordnet/sample_relations.tsv
     rows: 33
-    bytes: 1927
+    bytes: 2263
     columns:
     - source
     - target
@@ -298,7 +297,7 @@ tables:
   wiktionary_suffixes/sample_affixes.tsv:
     path: wiktionary_suffixes/sample_affixes.tsv
     rows: 423
-    bytes: 11989
+    bytes: 11999
     columns:
     - form
     - affix

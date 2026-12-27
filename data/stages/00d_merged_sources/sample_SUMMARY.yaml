@@ -1,35 +1,35 @@
 stage: 00d_merged_sources
 stats:
   input_per_table:
-    records: 17436828
-    affixes: 5558
-    relations: 335506
+    records: 17436772
+    affixes: 5557
+    relations: 335326
   per_table:
-    records: 5494305
-    affixes: 4243
-    relations: 292236
+    records: 5494252
+    affixes: 4242
+    relations: 285936
   per_dataset:
-    ccpl: 40788
-    kaikki_enwiktionary: 68037
-    kaikki_plwiktionary: 222157
+    ccpl: 40789
+    kaikki_enwiktionary: 68024
+    kaikki_plwiktionary: 221990
     morphynet: 133734
-    nkjp1m: 29907
-    obserwatorium_uw: 5044
-    plwordnet: 172077
-    polimorf: 5079631
-    polish_wfn: 454051
-    sgjp: 4519143
+    nkjp1m: 29897
+    obserwatorium_uw: 5043
+    plwordnet: 172103
+    polimorf: 5079630
+    polish_wfn: 454056
+    sgjp: 4519142
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3976
-  total_input_records: 17777892
-  total_records: 5790784
+  total_input_records: 17777655
+  total_records: 5784430
   dedup:
-    exact: 7917110
-    subsumed: 235965
-    complementary: 97159
-    folded: 3736874
-    total_removed: 11987108
+    exact: 7923042
+    subsumed: 252903
+    complementary: 97158
+    folded: 3736872
+    total_removed: 12009975
 tables:
   sample_affixes.tsv:
     path: sample_affixes.tsv
@@ -84,7 +84,7 @@ tables:
     path: sample_relations.tsv
     storage: git
     rows: 100
-    bytes: 7088
+    bytes: 7224
     columns:
     - dataset
     - source

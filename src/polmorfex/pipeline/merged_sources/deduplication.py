@@ -23,6 +23,7 @@ from polmorfex.pipeline.merged_sources.constants import (
     RELATION_TYPE_HIERARCHY,
     TABLE_FOLD_COLUMNS,
     TANTUM_COLUMN,
+    UNDIRECTED_DERIVATION_TYPE,
     UNSUBSUMABLE_RELATION_TYPES,
 )
 
@@ -94,6 +95,8 @@ class DedupSpec:
     person_idx: int
     tantum_idx: int
     rel_type_idx: int
+    source_idx: int
+    target_idx: int
     src_pos_idx: int
     tgt_pos_idx: int
     affix_type_idx: int
@@ -186,6 +189,8 @@ def build_dedup_spec(
         person_idx=col_idx.get("czas_zaim.osoba", -1),
         tantum_idx=tantum_idx,
         rel_type_idx=col_idx.get("relation_type", -1),
+        source_idx=col_idx.get("source", -1),
+        target_idx=col_idx.get("target", -1),
         src_pos_idx=col_idx.get("source_pos", -1),
         tgt_pos_idx=col_idx.get("target_pos", -1),
         affix_type_idx=col_idx.get(AFFIX_TYPE_COLUMN, -1),
@@ -982,6 +987,67 @@ def _apply_syncretism_folding(
     return out
 
 
+def _directed_copies(
+    src_dataset: str,
+    undirected: tuple[str, ...],
+    groups: dict[tuple[str, str], list[tuple[str, tuple[str, ...]]]],
+    spec: DedupSpec,
+) -> list[tuple[tuple[str, str], tuple[str, tuple[str, ...]]]]:
+    """Return copies of directed ``derywacja`` rows matching a pair."""
+    a_word, b_word = undirected[spec.source_idx], undirected[spec.target_idx]
+    a_pos = undirected[spec.src_pos_idx] if spec.src_pos_idx >= 0 else ""
+    b_pos = undirected[spec.tgt_pos_idx] if spec.tgt_pos_idx >= 0 else ""
+    copies = []
+    for key, pos_pair in (
+        ((a_word, b_word), (a_pos, b_pos)),
+        ((b_word, a_word), (b_pos, a_pos)),
+    ):
+        for dataset, payload in groups.get(key, ()):
+            if (
+                dataset == src_dataset
+                or payload[spec.rel_type_idx] != DERIVATION_TYPE
+            ):
+                continue
+            cells = list(payload)
+            for idx, value in zip(
+                (spec.src_pos_idx, spec.tgt_pos_idx), pos_pair, strict=True
+            ):
+                if idx >= 0 and not cells[idx] and value:
+                    cells[idx] = value
+            copies.append((key, (src_dataset, tuple(cells))))
+    return copies
+
+
+def subsume_undirected_relations(
+    groups: dict[tuple[str, str], list[tuple[str, tuple[str, ...]]]],
+    spec: DedupSpec,
+    stats: DedupStats,
+) -> None:
+    """Level 2b: drop undirected derivations covered by directed ones.
+
+    The undirected row's dataset moves to every matching directed row
+    (as an extra copy that Level 1 merges into it).
+    """
+    if min(spec.rel_type_idx, spec.source_idx, spec.target_idx) < 0:
+        return
+    removals: list[tuple[tuple[str, str], tuple[str, tuple[str, ...]]]] = []
+    additions = []
+    for key, rows in groups.items():
+        for row in rows:
+            dataset, payload = row
+            if payload[spec.rel_type_idx] != UNDIRECTED_DERIVATION_TYPE:
+                continue
+            copies = _directed_copies(dataset, payload, groups, spec)
+            if copies:
+                removals.append((key, row))
+                additions.extend(copies)
+                stats.subsumed += 1
+    for key, row in removals:
+        groups[key].remove(row)
+    for key, row in additions:
+        groups[key].append(row)
+
+
 def deduplicate_group(
     group_key: tuple[str, str],
     raw_rows: list[tuple[str, tuple[str, ...]]],
@@ -1018,4 +1084,5 @@ __all__ = [
     "build_dedup_spec",
     "deduplicate_group",
     "make_candidate",
+    "subsume_undirected_relations",
 ]

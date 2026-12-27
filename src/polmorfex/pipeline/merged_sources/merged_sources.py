@@ -49,6 +49,7 @@ from polmorfex.pipeline.merged_sources.deduplication import (
     bucket_index,
     build_dedup_spec,
     deduplicate_group,
+    subsume_undirected_relations,
 )
 from polmorfex.pipeline.parsed_sources.constants import DIVIDER_COLUMN
 from polmorfex.pipeline.stage_result import StageResult
@@ -366,8 +367,12 @@ def _emit_groups(
 ) -> None:
     """Deduplicate and emit grouped rows in sorted key order."""
     spec = state.plan.dedup_spec
+    if spec.table_type == "relations":
+        subsume_undirected_relations(groups, spec, state.stats)
     for group_key in sorted(groups):
         raw_rows = groups[group_key]
+        if not raw_rows:
+            continue
         if len(raw_rows) == 1:
             source, payload = raw_rows[0]
             _write_singleton(state, source, payload)
