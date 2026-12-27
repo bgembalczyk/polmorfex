@@ -28,6 +28,7 @@ from tests.helpers import (
 if TYPE_CHECKING:
     from pathlib import Path
 
+    from polmorfex.pipeline.merged_sources import MergedSources
     from polmorfex.pipeline.parsed_sources import ParsedSources
     from polmorfex.pipeline.source_words.exported_source import (
         ExportedSource,
@@ -52,10 +53,12 @@ def test_run_pipeline_executes_all_steps_end_to_end(tmp_path: Path) -> None:
         "00a",
         "00b",
         "00c",
+        "00d",
     )
     assert all(stage.summary_path.is_file() for stage in stages.values())
 
     assert cast("ParsedSources", stages["00c"]).records > 0
+    assert cast("MergedSources", stages["00d"]).records > 0
 
 
 def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
@@ -89,7 +92,7 @@ def test_pipeline_selected_sources_and_resume(tmp_path: Path) -> None:
             from_stage="00c",
         )
     )
-    assert tuple(resumed) == ("00c",)
+    assert tuple(resumed) == ("00c", "00d")
     with pytest.raises(ValueError, match="Missing Stage 00b sources: sgjp"):
         run_pipeline(
             PipelineOptions(
