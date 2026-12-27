@@ -11,6 +11,7 @@ from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.parsed_sources.constants import (
     CLASS_MOOD_LABELS,
     CTAG_FEATURE_SLOTS,
+    NORMALIZED_COLUMNS,
     POS_LABELS,
     SUBTYPE_LABELS,
 )
@@ -311,6 +312,7 @@ def unquote_json_str(value: str) -> str:
 
 
 _FEATURE_SLOT_COUNT = 16
+_MOOD_SLOT = NORMALIZED_COLUMNS.index("czas.tryb") - 4
 _EMPTY_FEATURES: tuple[str, ...] = ("",) * (_FEATURE_SLOT_COUNT + 1)
 
 
@@ -342,8 +344,8 @@ def split_ctag_columns(ctag: str) -> str:
             slot_idx, label = mapping
             if label not in slots[slot_idx]:
                 slots[slot_idx].append(label)
-    if class_mood and not slots[0]:
-        slots[0].append(class_mood)
+    if class_mood and not slots[_MOOD_SLOT]:
+        slots[_MOOD_SLOT].append(class_mood)
     return "\t".join((subtype, *(", ".join(s) for s in slots)))
 
 

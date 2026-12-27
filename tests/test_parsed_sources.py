@@ -541,11 +541,11 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
         .splitlines()
     )
     assert lines[0] == (
-        "form\tlemma\tpos\tpodklasa\tczas.tryb\todm.liczba\todm.przypadek\t"
-        f"odm.rodzaj\tczas.aspekt\t{DIVIDER_COLUMN}\tsegmentation"
+        "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\t"
+        f"odm.rodzaj\tczas.tryb\tczas.aspekt\t{DIVIDER_COLUMN}\tsegmentation"
     )
     assert lines[1].startswith(
-        "kota\tkot\trzeczownik\t\t\tpojedyncza\tdopełniacz\tmęski żywotny\t\t"
+        "kota\tkot\trzeczownik\t\tpojedyncza\tdopełniacz\tmęski żywotny\t\t\t"
     )
     assert lines[2].startswith(
         "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\tniedokonany\t"
@@ -555,8 +555,8 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
         "\t\t\t\tniedokonany\t"
     )
     assert lines[4].startswith(
-        "szło\tiść\tczasownik\tczas przeszły\toznajmujący\tpojedyncza\t\t"
-        "nijaki\tniedokonany\t"
+        "szło\tiść\tczasownik\tczas przeszły\tpojedyncza\t\t"
+        "nijaki\toznajmujący\tniedokonany\t"
     )
 
 
@@ -971,21 +971,26 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [
         ("el", "")
     ]
-    assert split_ctag_columns("f").split("\t")[4] == "żeński"
-    assert split_ctag_columns("perf").split("\t")[7] == "dokonany"
-    assert split_ctag_columns("impt:sg:sec").split("\t")[:3] == [
+    assert split_ctag_columns("f").split("\t")[3] == "żeński"
+    assert split_ctag_columns("perf").split("\t")[5] == "dokonany"
+    assert split_ctag_columns("impt:sg:sec").split("\t")[1:5] == [
+        "pojedyncza",
+        "",
         "",
         "rozkazujący",
-        "pojedyncza",
     ]
-    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[:2] == [
-        "czas przeszły",
-        "przypuszczający",
-    ]
-    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[:2] == [
-        "czas nieprzeszły",
-        "oznajmujący",
-    ]
+    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[0] == (
+        "czas przeszły"
+    )
+    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[4] == (
+        "przypuszczający"
+    )
+    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[0] == (
+        "czas nieprzeszły"
+    )
+    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[4] == (
+        "oznajmujący"
+    )
     with pytest.raises(ValueError, match="Unknown NKJP/SGJP feature token"):
         split_ctag_columns("subst:bogus")
 

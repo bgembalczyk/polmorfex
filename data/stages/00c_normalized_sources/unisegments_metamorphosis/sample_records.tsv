@@ -1,126 +1,126 @@
-form	lemma	pos	podklasa	czas.tryb	odm.liczba	odm.przypadek	odm.rodzaj	przym_przysl.stopień	czas.aspekt	DIVIDER	segmentation	sources
-angela	Angela	rzeczownik			pojedyncza	mianownik	żeński			<-- NORMALIZED | RAW -->	angel + a	unisegments_metamorphosis
-christian	Christian	rzeczownik			pojedyncza	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	christian	unisegments_metamorphosis
-gerwazyna	Gerwazyna	rzeczownik			pojedyncza	mianownik	żeński			<-- NORMALIZED | RAW -->	gerwazyn + a	unisegments_metamorphosis
-hynek	Hynek	rzeczownik			pojedyncza	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	hynek	unisegments_metamorphosis
-oliveira	Oliveira	rzeczownik			pojedyncza	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	oliveir + a	unisegments_metamorphosis
-salander	Salander	rzeczownik			pojedyncza	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	salander	unisegments_metamorphosis
-swann	Swann	rzeczownik			pojedyncza	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	swann	unisegments_metamorphosis
-sylas	Sylas	rzeczownik			pojedyncza	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	sylas	unisegments_metamorphosis
+form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspekt	przym_przysl.stopień	DIVIDER	segmentation	sources
+angela	Angela	rzeczownik		pojedyncza	mianownik	żeński				<-- NORMALIZED | RAW -->	angel + a	unisegments_metamorphosis
+christian	Christian	rzeczownik		pojedyncza	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	christian	unisegments_metamorphosis
+gerwazyna	Gerwazyna	rzeczownik		pojedyncza	mianownik	żeński				<-- NORMALIZED | RAW -->	gerwazyn + a	unisegments_metamorphosis
+hynek	Hynek	rzeczownik		pojedyncza	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	hynek	unisegments_metamorphosis
+oliveira	Oliveira	rzeczownik		pojedyncza	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	oliveir + a	unisegments_metamorphosis
+salander	Salander	rzeczownik		pojedyncza	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	salander	unisegments_metamorphosis
+swann	Swann	rzeczownik		pojedyncza	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	swann	unisegments_metamorphosis
+sylas	Sylas	rzeczownik		pojedyncza	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	sylas	unisegments_metamorphosis
 aby	aby	spójnik podrzędny								<-- NORMALIZED | RAW -->	a + by	unisegments_metamorphosis
 ależ	ależ	partykuła								<-- NORMALIZED | RAW -->	ale + ż	unisegments_metamorphosis
-babcia	babcia	rzeczownik			pojedyncza	mianownik	żeński			<-- NORMALIZED | RAW -->	babci + a	unisegments_metamorphosis
-beztrosko	beztrosko	przysłówek						równy		<-- NORMALIZED | RAW -->	bez + trosk + o	unisegments_metamorphosis
+babcia	babcia	rzeczownik		pojedyncza	mianownik	żeński				<-- NORMALIZED | RAW -->	babci + a	unisegments_metamorphosis
+beztrosko	beztrosko	przysłówek							równy	<-- NORMALIZED | RAW -->	bez + trosk + o	unisegments_metamorphosis
 bowiem	bowiem	spójnik podrzędny								<-- NORMALIZED | RAW -->	bo + wie + m	unisegments_metamorphosis
-broń	broń	rzeczownik			pojedyncza	mianownik	żeński			<-- NORMALIZED | RAW -->	broń	unisegments_metamorphosis
+broń	broń	rzeczownik		pojedyncza	mianownik	żeński				<-- NORMALIZED | RAW -->	broń	unisegments_metamorphosis
 chyba	chyba	partykuła								<-- NORMALIZED | RAW -->	chyb + a	unisegments_metamorphosis
-cierpienie	cierpienie	rzeczownik			pojedyncza	biernik	nijaki			<-- NORMALIZED | RAW -->	cierpi + e + ni + e	unisegments_metamorphosis
-ciszę	cisza	rzeczownik			pojedyncza	biernik	żeński			<-- NORMALIZED | RAW -->	cisz + ę	unisegments_metamorphosis
-ciągle	ciągle	przysłówek						równy		<-- NORMALIZED | RAW -->	ciąg + l + e	unisegments_metamorphosis
-cmentarzu	cmentarz	rzeczownik			pojedyncza	miejscownik	męski nieżywotny			<-- NORMALIZED | RAW -->	cmentarz + u	unisegments_metamorphosis
-ludzie	człowiek	rzeczownik			mnoga	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	ludz + ie	unisegments_metamorphosis
-dalej	daleko	przysłówek						wyższy		<-- NORMALIZED | RAW -->	dal + ej	unisegments_metamorphosis
-daszkiem	daszek	rzeczownik			pojedyncza	narzędnik	męski nieżywotny			<-- NORMALIZED | RAW -->	dasz + ki + em	unisegments_metamorphosis
-datę	data	rzeczownik			pojedyncza	biernik	żeński			<-- NORMALIZED | RAW -->	dat + ę	unisegments_metamorphosis
-dawać	dawać	czasownik	bezokolicznik						niedokonany	<-- NORMALIZED | RAW -->	d + a + w + a + ć	unisegments_metamorphosis
-dobrego	dobry	przymiotnik			pojedyncza	dopełniacz	nijaki	równy		<-- NORMALIZED | RAW -->	dobr + ego	unisegments_metamorphosis
-drugiej	drugi	przymiotnik			pojedyncza	dopełniacz	żeński	równy		<-- NORMALIZED | RAW -->	drugi + ej	unisegments_metamorphosis
-dużo	dużo	przysłówek						równy		<-- NORMALIZED | RAW -->	duż + o	unisegments_metamorphosis
-dwudziesty	dwudziesty	przymiotnik			pojedyncza	mianownik	męski nieżywotny	równy		<-- NORMALIZED | RAW -->	dw + u + dzies + t + y	unisegments_metamorphosis
-epoki	epoka	rzeczownik			pojedyncza	dopełniacz	żeński			<-- NORMALIZED | RAW -->	epok + i	unisegments_metamorphosis
-formy	forma	rzeczownik			pojedyncza	dopełniacz	żeński			<-- NORMALIZED | RAW -->	form + y	unisegments_metamorphosis
-grubsza	gruby	przymiotnik			pojedyncza	mianownik	żeński	wyższy		<-- NORMALIZED | RAW -->	grub + sz + a	unisegments_metamorphosis
-głos	głos	rzeczownik			pojedyncza	biernik	męski nieżywotny			<-- NORMALIZED | RAW -->	głos	unisegments_metamorphosis
-głowy	głowa	rzeczownik			pojedyncza	dopełniacz	żeński			<-- NORMALIZED | RAW -->	głow + y	unisegments_metamorphosis
-historię	historia	rzeczownik			pojedyncza	biernik	żeński			<-- NORMALIZED | RAW -->	histori + ę	unisegments_metamorphosis
-szło	iść	czasownik	czas przeszły	oznajmujący	pojedyncza		nijaki		niedokonany	<-- NORMALIZED | RAW -->	sz + ł + o	unisegments_metamorphosis
-jazdy	jazda	rzeczownik			pojedyncza	dopełniacz	żeński			<-- NORMALIZED | RAW -->	jazd + y	unisegments_metamorphosis
+cierpienie	cierpienie	rzeczownik		pojedyncza	biernik	nijaki				<-- NORMALIZED | RAW -->	cierpi + e + ni + e	unisegments_metamorphosis
+ciszę	cisza	rzeczownik		pojedyncza	biernik	żeński				<-- NORMALIZED | RAW -->	cisz + ę	unisegments_metamorphosis
+ciągle	ciągle	przysłówek							równy	<-- NORMALIZED | RAW -->	ciąg + l + e	unisegments_metamorphosis
+cmentarzu	cmentarz	rzeczownik		pojedyncza	miejscownik	męski nieżywotny				<-- NORMALIZED | RAW -->	cmentarz + u	unisegments_metamorphosis
+ludzie	człowiek	rzeczownik		mnoga	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	ludz + ie	unisegments_metamorphosis
+dalej	daleko	przysłówek							wyższy	<-- NORMALIZED | RAW -->	dal + ej	unisegments_metamorphosis
+daszkiem	daszek	rzeczownik		pojedyncza	narzędnik	męski nieżywotny				<-- NORMALIZED | RAW -->	dasz + ki + em	unisegments_metamorphosis
+datę	data	rzeczownik		pojedyncza	biernik	żeński				<-- NORMALIZED | RAW -->	dat + ę	unisegments_metamorphosis
+dawać	dawać	czasownik	bezokolicznik					niedokonany		<-- NORMALIZED | RAW -->	d + a + w + a + ć	unisegments_metamorphosis
+dobrego	dobry	przymiotnik		pojedyncza	dopełniacz	nijaki			równy	<-- NORMALIZED | RAW -->	dobr + ego	unisegments_metamorphosis
+drugiej	drugi	przymiotnik		pojedyncza	dopełniacz	żeński			równy	<-- NORMALIZED | RAW -->	drugi + ej	unisegments_metamorphosis
+dużo	dużo	przysłówek							równy	<-- NORMALIZED | RAW -->	duż + o	unisegments_metamorphosis
+dwudziesty	dwudziesty	przymiotnik		pojedyncza	mianownik	męski nieżywotny			równy	<-- NORMALIZED | RAW -->	dw + u + dzies + t + y	unisegments_metamorphosis
+epoki	epoka	rzeczownik		pojedyncza	dopełniacz	żeński				<-- NORMALIZED | RAW -->	epok + i	unisegments_metamorphosis
+formy	forma	rzeczownik		pojedyncza	dopełniacz	żeński				<-- NORMALIZED | RAW -->	form + y	unisegments_metamorphosis
+grubsza	gruby	przymiotnik		pojedyncza	mianownik	żeński			wyższy	<-- NORMALIZED | RAW -->	grub + sz + a	unisegments_metamorphosis
+głos	głos	rzeczownik		pojedyncza	biernik	męski nieżywotny				<-- NORMALIZED | RAW -->	głos	unisegments_metamorphosis
+głowy	głowa	rzeczownik		pojedyncza	dopełniacz	żeński				<-- NORMALIZED | RAW -->	głow + y	unisegments_metamorphosis
+historię	historia	rzeczownik		pojedyncza	biernik	żeński				<-- NORMALIZED | RAW -->	histori + ę	unisegments_metamorphosis
+szło	iść	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany		<-- NORMALIZED | RAW -->	sz + ł + o	unisegments_metamorphosis
+jazdy	jazda	rzeczownik		pojedyncza	dopełniacz	żeński				<-- NORMALIZED | RAW -->	jazd + y	unisegments_metamorphosis
 jednak	jednak	partykuła								<-- NORMALIZED | RAW -->	jedn + ak	unisegments_metamorphosis
-karmić	karmić	czasownik	bezokolicznik						niedokonany	<-- NORMALIZED | RAW -->	karm + i + ć	unisegments_metamorphosis
-kieszeni	kieszeń	rzeczownik			pojedyncza	miejscownik	żeński			<-- NORMALIZED | RAW -->	kieszen + i	unisegments_metamorphosis
-kobieta	kobieta	rzeczownik			pojedyncza	mianownik	żeński			<-- NORMALIZED | RAW -->	kobiet + a	unisegments_metamorphosis
-kolejna	kolejny	przymiotnik			pojedyncza	mianownik	żeński	równy		<-- NORMALIZED | RAW -->	kolej + n + a	unisegments_metamorphosis
-końcu	koniec	rzeczownik			pojedyncza	miejscownik	męski nieżywotny			<-- NORMALIZED | RAW -->	końc + u	unisegments_metamorphosis
-krótko	krótko	przysłówek						równy		<-- NORMALIZED | RAW -->	krót + k + o	unisegments_metamorphosis
-lekką	lekki	przymiotnik			pojedyncza	narzędnik	żeński	równy		<-- NORMALIZED | RAW -->	lek + k + ą	unisegments_metamorphosis
-miejsce	miejsce	rzeczownik			pojedyncza	biernik	nijaki			<-- NORMALIZED | RAW -->	miejsc + e	unisegments_metamorphosis
-mocno	mocno	przysłówek						równy		<-- NORMALIZED | RAW -->	moc + n + o	unisegments_metamorphosis
-myślał	myśleć	czasownik	czas przeszły	oznajmujący	pojedyncza		męski osobowy		niedokonany	<-- NORMALIZED | RAW -->	myśl + a + ł	unisegments_metamorphosis
+karmić	karmić	czasownik	bezokolicznik					niedokonany		<-- NORMALIZED | RAW -->	karm + i + ć	unisegments_metamorphosis
+kieszeni	kieszeń	rzeczownik		pojedyncza	miejscownik	żeński				<-- NORMALIZED | RAW -->	kieszen + i	unisegments_metamorphosis
+kobieta	kobieta	rzeczownik		pojedyncza	mianownik	żeński				<-- NORMALIZED | RAW -->	kobiet + a	unisegments_metamorphosis
+kolejna	kolejny	przymiotnik		pojedyncza	mianownik	żeński			równy	<-- NORMALIZED | RAW -->	kolej + n + a	unisegments_metamorphosis
+końcu	koniec	rzeczownik		pojedyncza	miejscownik	męski nieżywotny				<-- NORMALIZED | RAW -->	końc + u	unisegments_metamorphosis
+krótko	krótko	przysłówek							równy	<-- NORMALIZED | RAW -->	krót + k + o	unisegments_metamorphosis
+lekką	lekki	przymiotnik		pojedyncza	narzędnik	żeński			równy	<-- NORMALIZED | RAW -->	lek + k + ą	unisegments_metamorphosis
+miejsce	miejsce	rzeczownik		pojedyncza	biernik	nijaki				<-- NORMALIZED | RAW -->	miejsc + e	unisegments_metamorphosis
+mocno	mocno	przysłówek							równy	<-- NORMALIZED | RAW -->	moc + n + o	unisegments_metamorphosis
+myślał	myśleć	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany		<-- NORMALIZED | RAW -->	myśl + a + ł	unisegments_metamorphosis
 najwyraźniej	najwyraźniej	partykuła								<-- NORMALIZED | RAW -->	naj + wy + raź + n + iej	unisegments_metamorphosis
 naprawdę	naprawdę	partykuła								<-- NORMALIZED | RAW -->	na + praw + d + ę	unisegments_metamorphosis
 nie	nie	spójnik współrzędny								<-- NORMALIZED | RAW -->	nie	unisegments_metamorphosis
-niechętnie	niechętnie	przysłówek						równy		<-- NORMALIZED | RAW -->	nie + chęt + n + ie	unisegments_metamorphosis
-niemiecki	niemiecki	przymiotnik			pojedyncza	mianownik	męski osobowy	równy		<-- NORMALIZED | RAW -->	niemiec + k + i	unisegments_metamorphosis
-niewielkiego	niewielki	przymiotnik			pojedyncza	dopełniacz	męski nieżywotny	równy		<-- NORMALIZED | RAW -->	nie + wiel + ki + ego	unisegments_metamorphosis
-nocy	noc	rzeczownik			pojedyncza	miejscownik	żeński			<-- NORMALIZED | RAW -->	noc + y	unisegments_metamorphosis
-obecnością	obecność	rzeczownik			pojedyncza	narzędnik	żeński			<-- NORMALIZED | RAW -->	obec + n + ości + ą	unisegments_metamorphosis
-oczywiście	oczywiście	przysłówek						równy		<-- NORMALIZED | RAW -->	ocz + y + w + iśc + ie	unisegments_metamorphosis
-oczyścić	oczyścić	czasownik	bezokolicznik						dokonany	<-- NORMALIZED | RAW -->	o + czyśc + i + ć	unisegments_metamorphosis
-oddech	oddech	rzeczownik			pojedyncza	biernik	męski nieżywotny			<-- NORMALIZED | RAW -->	od + dech	unisegments_metamorphosis
-otarła	otrzeć	czasownik	czas przeszły	oznajmujący	pojedyncza		żeński		dokonany	<-- NORMALIZED | RAW -->	o + tar + ł + a	unisegments_metamorphosis
-panu	pan	rzeczownik			pojedyncza	celownik	męski osobowy			<-- NORMALIZED | RAW -->	pan + u	unisegments_metamorphosis
-par	para	rzeczownik			mnoga	dopełniacz	żeński			<-- NORMALIZED | RAW -->	par	unisegments_metamorphosis
-patrzyli	patrzyć	czasownik	czas przeszły	oznajmujący	mnoga		męski osobowy		niedokonany	<-- NORMALIZED | RAW -->	patrz + y + l + i	unisegments_metamorphosis
-paznokcie	paznokieć	rzeczownik			mnoga	biernik	męski nieżywotny			<-- NORMALIZED | RAW -->	paz + nokc + ie	unisegments_metamorphosis
-padło	paść	czasownik	czas przeszły	oznajmujący	pojedyncza		nijaki		dokonany	<-- NORMALIZED | RAW -->	pad + ł + o	unisegments_metamorphosis
-pewnością	pewność	rzeczownik			pojedyncza	narzędnik	żeński			<-- NORMALIZED | RAW -->	pewn + ości + ą	unisegments_metamorphosis
-pierwsze	pierwszy	przymiotnik			pojedyncza	biernik	nijaki	równy		<-- NORMALIZED | RAW -->	pierw + sz + e	unisegments_metamorphosis
-pięknie	pięknie	przysłówek						równy		<-- NORMALIZED | RAW -->	piękn + ie	unisegments_metamorphosis
-początku	początek	rzeczownik			pojedyncza	dopełniacz	męski nieżywotny			<-- NORMALIZED | RAW -->	po + cząt + k + u	unisegments_metamorphosis
+niechętnie	niechętnie	przysłówek							równy	<-- NORMALIZED | RAW -->	nie + chęt + n + ie	unisegments_metamorphosis
+niemiecki	niemiecki	przymiotnik		pojedyncza	mianownik	męski osobowy			równy	<-- NORMALIZED | RAW -->	niemiec + k + i	unisegments_metamorphosis
+niewielkiego	niewielki	przymiotnik		pojedyncza	dopełniacz	męski nieżywotny			równy	<-- NORMALIZED | RAW -->	nie + wiel + ki + ego	unisegments_metamorphosis
+nocy	noc	rzeczownik		pojedyncza	miejscownik	żeński				<-- NORMALIZED | RAW -->	noc + y	unisegments_metamorphosis
+obecnością	obecność	rzeczownik		pojedyncza	narzędnik	żeński				<-- NORMALIZED | RAW -->	obec + n + ości + ą	unisegments_metamorphosis
+oczywiście	oczywiście	przysłówek							równy	<-- NORMALIZED | RAW -->	ocz + y + w + iśc + ie	unisegments_metamorphosis
+oczyścić	oczyścić	czasownik	bezokolicznik					dokonany		<-- NORMALIZED | RAW -->	o + czyśc + i + ć	unisegments_metamorphosis
+oddech	oddech	rzeczownik		pojedyncza	biernik	męski nieżywotny				<-- NORMALIZED | RAW -->	od + dech	unisegments_metamorphosis
+otarła	otrzeć	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	o + tar + ł + a	unisegments_metamorphosis
+panu	pan	rzeczownik		pojedyncza	celownik	męski osobowy				<-- NORMALIZED | RAW -->	pan + u	unisegments_metamorphosis
+par	para	rzeczownik		mnoga	dopełniacz	żeński				<-- NORMALIZED | RAW -->	par	unisegments_metamorphosis
+patrzyli	patrzyć	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany		<-- NORMALIZED | RAW -->	patrz + y + l + i	unisegments_metamorphosis
+paznokcie	paznokieć	rzeczownik		mnoga	biernik	męski nieżywotny				<-- NORMALIZED | RAW -->	paz + nokc + ie	unisegments_metamorphosis
+padło	paść	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	pad + ł + o	unisegments_metamorphosis
+pewnością	pewność	rzeczownik		pojedyncza	narzędnik	żeński				<-- NORMALIZED | RAW -->	pewn + ości + ą	unisegments_metamorphosis
+pierwsze	pierwszy	przymiotnik		pojedyncza	biernik	nijaki			równy	<-- NORMALIZED | RAW -->	pierw + sz + e	unisegments_metamorphosis
+pięknie	pięknie	przysłówek							równy	<-- NORMALIZED | RAW -->	piękn + ie	unisegments_metamorphosis
+początku	początek	rzeczownik		pojedyncza	dopełniacz	męski nieżywotny				<-- NORMALIZED | RAW -->	po + cząt + k + u	unisegments_metamorphosis
 podobno	podobno	partykuła								<-- NORMALIZED | RAW -->	po + dob + n + o	unisegments_metamorphosis
-podobny	podobny	przymiotnik			pojedyncza	mianownik	męski nieżywotny	równy		<-- NORMALIZED | RAW -->	po + dob + n + y	unisegments_metamorphosis
-prezes	prezes	rzeczownik			pojedyncza	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	prezes	unisegments_metamorphosis
-przekonała	przekonać	czasownik	czas przeszły	oznajmujący	pojedyncza		żeński		dokonany	<-- NORMALIZED | RAW -->	prze + kon + a + ł + a	unisegments_metamorphosis
-przewagę	przewaga	rzeczownik			pojedyncza	biernik	żeński			<-- NORMALIZED | RAW -->	prze + wag + ę	unisegments_metamorphosis
-przeżyć	przeżyć	czasownik	bezokolicznik						dokonany	<-- NORMALIZED | RAW -->	prze + ży + ć	unisegments_metamorphosis
-przyniosła	przynieść	czasownik	czas przeszły	oznajmujący	pojedyncza		żeński		dokonany	<-- NORMALIZED | RAW -->	przy + nios + ł + a	unisegments_metamorphosis
-przynosił	przynosić	czasownik	czas przeszły	oznajmujący	pojedyncza		męski osobowy		niedokonany	<-- NORMALIZED | RAW -->	przy + nos + i + ł	unisegments_metamorphosis
-przyszłości	przyszłość	rzeczownik			pojedyncza	miejscownik	żeński			<-- NORMALIZED | RAW -->	przy + sz + ł + ośc + i	unisegments_metamorphosis
-pytał	pytać	czasownik	czas przeszły	oznajmujący	pojedyncza		męski osobowy		niedokonany	<-- NORMALIZED | RAW -->	pyt + a + ł	unisegments_metamorphosis
-później	późno	przysłówek						wyższy		<-- NORMALIZED | RAW -->	późn + iej	unisegments_metamorphosis
-rodzinna	rodzinny	przymiotnik			pojedyncza	mianownik	żeński	równy		<-- NORMALIZED | RAW -->	rodz + in + n + a	unisegments_metamorphosis
-lat	rok	rzeczownik			mnoga	dopełniacz	męski nieżywotny			<-- NORMALIZED | RAW -->	lat	unisegments_metamorphosis
-rynku	rynek	rzeczownik			pojedyncza	miejscownik	męski nieżywotny			<-- NORMALIZED | RAW -->	rynk + u	unisegments_metamorphosis
-rzeczy	rzecz	rzeczownik			mnoga	dopełniacz	żeński			<-- NORMALIZED | RAW -->	rzecz + y	unisegments_metamorphosis
-rzeki	rzeka	rzeczownik			pojedyncza	dopełniacz	żeński			<-- NORMALIZED | RAW -->	rzek + i	unisegments_metamorphosis
-sensem	sens	rzeczownik			pojedyncza	narzędnik	męski nieżywotny			<-- NORMALIZED | RAW -->	sens + em	unisegments_metamorphosis
-sir	sir	rzeczownik			pojedyncza	mianownik	męski osobowy			<-- NORMALIZED | RAW -->	sir	unisegments_metamorphosis
-skłonność	skłonność	rzeczownik			pojedyncza	biernik	żeński			<-- NORMALIZED | RAW -->	s + kłon + n + ość	unisegments_metamorphosis
-spojrzenia	spojrzenie	rzeczownik			mnoga	mianownik	nijaki			<-- NORMALIZED | RAW -->	s + po + jrze + ni + a	unisegments_metamorphosis
-sposób	sposób	rzeczownik			pojedyncza	biernik	męski nieżywotny			<-- NORMALIZED | RAW -->	s + po + sób	unisegments_metamorphosis
-sprawach	sprawa	rzeczownik			mnoga	miejscownik	żeński			<-- NORMALIZED | RAW -->	s + praw + ach	unisegments_metamorphosis
-stron	strona	rzeczownik			mnoga	dopełniacz	żeński			<-- NORMALIZED | RAW -->	stron	unisegments_metamorphosis
-szarym	szary	przymiotnik			pojedyncza	miejscownik	męski nieżywotny	równy		<-- NORMALIZED | RAW -->	szar + ym	unisegments_metamorphosis
-szkole	szkoła	rzeczownik			pojedyncza	miejscownik	żeński			<-- NORMALIZED | RAW -->	szkol + e	unisegments_metamorphosis
-trudem	trud	rzeczownik			pojedyncza	narzędnik	męski nieżywotny			<-- NORMALIZED | RAW -->	trud + em	unisegments_metamorphosis
-typu	typ	rzeczownik			pojedyncza	dopełniacz	męski nieżywotny			<-- NORMALIZED | RAW -->	typ + u	unisegments_metamorphosis
-ukłucie	ukłucie	rzeczownik			pojedyncza	biernik	nijaki			<-- NORMALIZED | RAW -->	u + kłuci + e	unisegments_metamorphosis
-uliczce	uliczka	rzeczownik			pojedyncza	miejscownik	żeński			<-- NORMALIZED | RAW -->	ulicz + c + e	unisegments_metamorphosis
-umowy	umowa	rzeczownik			pojedyncza	dopełniacz	żeński			<-- NORMALIZED | RAW -->	u + mow + y	unisegments_metamorphosis
-ułożył	ułożyć	czasownik	czas przeszły	oznajmujący	pojedyncza		męski osobowy		dokonany	<-- NORMALIZED | RAW -->	u + łoż + y + ł	unisegments_metamorphosis
-uśmiechnął	uśmiechnąć	czasownik	czas przeszły	oznajmujący	pojedyncza		męski osobowy		dokonany	<-- NORMALIZED | RAW -->	u + śmiech + ną + ł	unisegments_metamorphosis
-ważniejsze	ważny	przymiotnik			pojedyncza	mianownik	nijaki	wyższy		<-- NORMALIZED | RAW -->	waż + ni + ej + sz + e	unisegments_metamorphosis
-wcześniej	wcześnie	przysłówek						wyższy		<-- NORMALIZED | RAW -->	w + cześ + n + iej	unisegments_metamorphosis
-wesoło	wesoło	przysłówek						równy		<-- NORMALIZED | RAW -->	wesoł + o	unisegments_metamorphosis
-wizyt	wizyta	rzeczownik			mnoga	dopełniacz	żeński			<-- NORMALIZED | RAW -->	wizyt	unisegments_metamorphosis
-wodą	woda	rzeczownik			pojedyncza	narzędnik	żeński			<-- NORMALIZED | RAW -->	wod + ą	unisegments_metamorphosis
-wracali	wracać	czasownik	czas przeszły	oznajmujący	mnoga		męski osobowy		niedokonany	<-- NORMALIZED | RAW -->	wrac + a + l + i	unisegments_metamorphosis
-wspólnego	wspólny	przymiotnik			pojedyncza	dopełniacz	nijaki	równy		<-- NORMALIZED | RAW -->	w + spól + n + ego	unisegments_metamorphosis
-wydając	wydawać	czasownik	imiesłów przysłówkowy współczesny						niedokonany	<-- NORMALIZED | RAW -->	wy + d + a + jąc	unisegments_metamorphosis
-własne	własny	przymiotnik			mnoga	biernik	nijaki	równy		<-- NORMALIZED | RAW -->	włas + n + e	unisegments_metamorphosis
+podobny	podobny	przymiotnik		pojedyncza	mianownik	męski nieżywotny			równy	<-- NORMALIZED | RAW -->	po + dob + n + y	unisegments_metamorphosis
+prezes	prezes	rzeczownik		pojedyncza	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	prezes	unisegments_metamorphosis
+przekonała	przekonać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	prze + kon + a + ł + a	unisegments_metamorphosis
+przewagę	przewaga	rzeczownik		pojedyncza	biernik	żeński				<-- NORMALIZED | RAW -->	prze + wag + ę	unisegments_metamorphosis
+przeżyć	przeżyć	czasownik	bezokolicznik					dokonany		<-- NORMALIZED | RAW -->	prze + ży + ć	unisegments_metamorphosis
+przyniosła	przynieść	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	przy + nios + ł + a	unisegments_metamorphosis
+przynosił	przynosić	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany		<-- NORMALIZED | RAW -->	przy + nos + i + ł	unisegments_metamorphosis
+przyszłości	przyszłość	rzeczownik		pojedyncza	miejscownik	żeński				<-- NORMALIZED | RAW -->	przy + sz + ł + ośc + i	unisegments_metamorphosis
+pytał	pytać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany		<-- NORMALIZED | RAW -->	pyt + a + ł	unisegments_metamorphosis
+później	późno	przysłówek							wyższy	<-- NORMALIZED | RAW -->	późn + iej	unisegments_metamorphosis
+rodzinna	rodzinny	przymiotnik		pojedyncza	mianownik	żeński			równy	<-- NORMALIZED | RAW -->	rodz + in + n + a	unisegments_metamorphosis
+lat	rok	rzeczownik		mnoga	dopełniacz	męski nieżywotny				<-- NORMALIZED | RAW -->	lat	unisegments_metamorphosis
+rynku	rynek	rzeczownik		pojedyncza	miejscownik	męski nieżywotny				<-- NORMALIZED | RAW -->	rynk + u	unisegments_metamorphosis
+rzeczy	rzecz	rzeczownik		mnoga	dopełniacz	żeński				<-- NORMALIZED | RAW -->	rzecz + y	unisegments_metamorphosis
+rzeki	rzeka	rzeczownik		pojedyncza	dopełniacz	żeński				<-- NORMALIZED | RAW -->	rzek + i	unisegments_metamorphosis
+sensem	sens	rzeczownik		pojedyncza	narzędnik	męski nieżywotny				<-- NORMALIZED | RAW -->	sens + em	unisegments_metamorphosis
+sir	sir	rzeczownik		pojedyncza	mianownik	męski osobowy				<-- NORMALIZED | RAW -->	sir	unisegments_metamorphosis
+skłonność	skłonność	rzeczownik		pojedyncza	biernik	żeński				<-- NORMALIZED | RAW -->	s + kłon + n + ość	unisegments_metamorphosis
+spojrzenia	spojrzenie	rzeczownik		mnoga	mianownik	nijaki				<-- NORMALIZED | RAW -->	s + po + jrze + ni + a	unisegments_metamorphosis
+sposób	sposób	rzeczownik		pojedyncza	biernik	męski nieżywotny				<-- NORMALIZED | RAW -->	s + po + sób	unisegments_metamorphosis
+sprawach	sprawa	rzeczownik		mnoga	miejscownik	żeński				<-- NORMALIZED | RAW -->	s + praw + ach	unisegments_metamorphosis
+stron	strona	rzeczownik		mnoga	dopełniacz	żeński				<-- NORMALIZED | RAW -->	stron	unisegments_metamorphosis
+szarym	szary	przymiotnik		pojedyncza	miejscownik	męski nieżywotny			równy	<-- NORMALIZED | RAW -->	szar + ym	unisegments_metamorphosis
+szkole	szkoła	rzeczownik		pojedyncza	miejscownik	żeński				<-- NORMALIZED | RAW -->	szkol + e	unisegments_metamorphosis
+trudem	trud	rzeczownik		pojedyncza	narzędnik	męski nieżywotny				<-- NORMALIZED | RAW -->	trud + em	unisegments_metamorphosis
+typu	typ	rzeczownik		pojedyncza	dopełniacz	męski nieżywotny				<-- NORMALIZED | RAW -->	typ + u	unisegments_metamorphosis
+ukłucie	ukłucie	rzeczownik		pojedyncza	biernik	nijaki				<-- NORMALIZED | RAW -->	u + kłuci + e	unisegments_metamorphosis
+uliczce	uliczka	rzeczownik		pojedyncza	miejscownik	żeński				<-- NORMALIZED | RAW -->	ulicz + c + e	unisegments_metamorphosis
+umowy	umowa	rzeczownik		pojedyncza	dopełniacz	żeński				<-- NORMALIZED | RAW -->	u + mow + y	unisegments_metamorphosis
+ułożył	ułożyć	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	u + łoż + y + ł	unisegments_metamorphosis
+uśmiechnął	uśmiechnąć	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	u + śmiech + ną + ł	unisegments_metamorphosis
+ważniejsze	ważny	przymiotnik		pojedyncza	mianownik	nijaki			wyższy	<-- NORMALIZED | RAW -->	waż + ni + ej + sz + e	unisegments_metamorphosis
+wcześniej	wcześnie	przysłówek							wyższy	<-- NORMALIZED | RAW -->	w + cześ + n + iej	unisegments_metamorphosis
+wesoło	wesoło	przysłówek							równy	<-- NORMALIZED | RAW -->	wesoł + o	unisegments_metamorphosis
+wizyt	wizyta	rzeczownik		mnoga	dopełniacz	żeński				<-- NORMALIZED | RAW -->	wizyt	unisegments_metamorphosis
+wodą	woda	rzeczownik		pojedyncza	narzędnik	żeński				<-- NORMALIZED | RAW -->	wod + ą	unisegments_metamorphosis
+wracali	wracać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany		<-- NORMALIZED | RAW -->	wrac + a + l + i	unisegments_metamorphosis
+wspólnego	wspólny	przymiotnik		pojedyncza	dopełniacz	nijaki			równy	<-- NORMALIZED | RAW -->	w + spól + n + ego	unisegments_metamorphosis
+wydając	wydawać	czasownik	imiesłów przysłówkowy współczesny					niedokonany		<-- NORMALIZED | RAW -->	wy + d + a + jąc	unisegments_metamorphosis
+własne	własny	przymiotnik		mnoga	biernik	nijaki			równy	<-- NORMALIZED | RAW -->	włas + n + e	unisegments_metamorphosis
 właśnie	właśnie	partykuła								<-- NORMALIZED | RAW -->	właś + n + ie	unisegments_metamorphosis
-zadanie	zadanie	rzeczownik			pojedyncza	mianownik	nijaki			<-- NORMALIZED | RAW -->	za + d + a + ni + e	unisegments_metamorphosis
-zapytał	zapytać	czasownik	czas przeszły	oznajmujący	pojedyncza		męski osobowy		dokonany	<-- NORMALIZED | RAW -->	za + pyt + a + ł	unisegments_metamorphosis
-zniknęła	zniknąć	czasownik	czas przeszły	oznajmujący	pojedyncza		żeński		dokonany	<-- NORMALIZED | RAW -->	z + nik + nę + ł + a	unisegments_metamorphosis
-znosić	znosić	czasownik	bezokolicznik						niedokonany	<-- NORMALIZED | RAW -->	z + nos + i + ć	unisegments_metamorphosis
+zadanie	zadanie	rzeczownik		pojedyncza	mianownik	nijaki				<-- NORMALIZED | RAW -->	za + d + a + ni + e	unisegments_metamorphosis
+zapytał	zapytać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	za + pyt + a + ł	unisegments_metamorphosis
+zniknęła	zniknąć	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	z + nik + nę + ł + a	unisegments_metamorphosis
+znosić	znosić	czasownik	bezokolicznik					niedokonany		<-- NORMALIZED | RAW -->	z + nos + i + ć	unisegments_metamorphosis
 znów	znów	partykuła								<-- NORMALIZED | RAW -->	z + nów	unisegments_metamorphosis
-zrobić	zrobić	czasownik	bezokolicznik						dokonany	<-- NORMALIZED | RAW -->	z + rob + i + ć	unisegments_metamorphosis
-zwrócił	zwrócić	czasownik	czas przeszły	oznajmujący	pojedyncza		męski osobowy		dokonany	<-- NORMALIZED | RAW -->	z + wróc + i + ł	unisegments_metamorphosis
-złota	złoto	rzeczownik			pojedyncza	dopełniacz	nijaki			<-- NORMALIZED | RAW -->	złot + a	unisegments_metamorphosis
-łóżku	łóżko	rzeczownik			pojedyncza	miejscownik	nijaki			<-- NORMALIZED | RAW -->	łóż + k + u	unisegments_metamorphosis
-ścianie	ściana	rzeczownik			pojedyncza	miejscownik	żeński			<-- NORMALIZED | RAW -->	ścian + ie	unisegments_metamorphosis
-śmiercią	śmierć	rzeczownik			pojedyncza	narzędnik	żeński			<-- NORMALIZED | RAW -->	śmierci + ą	unisegments_metamorphosis
-śnieg	śnieg	rzeczownik			pojedyncza	mianownik	męski nieżywotny			<-- NORMALIZED | RAW -->	śnieg	unisegments_metamorphosis
-śniło	śnić	czasownik	czas przeszły	oznajmujący	pojedyncza		nijaki		niedokonany	<-- NORMALIZED | RAW -->	śn + i + ł + o	unisegments_metamorphosis
-śpiew	śpiew	rzeczownik			pojedyncza	biernik	męski nieżywotny			<-- NORMALIZED | RAW -->	śpiew	unisegments_metamorphosis
-żona	żona	rzeczownik			pojedyncza	mianownik	żeński			<-- NORMALIZED | RAW -->	żon + a	unisegments_metamorphosis
+zrobić	zrobić	czasownik	bezokolicznik					dokonany		<-- NORMALIZED | RAW -->	z + rob + i + ć	unisegments_metamorphosis
+zwrócił	zwrócić	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	dokonany		<-- NORMALIZED | RAW -->	z + wróc + i + ł	unisegments_metamorphosis
+złota	złoto	rzeczownik		pojedyncza	dopełniacz	nijaki				<-- NORMALIZED | RAW -->	złot + a	unisegments_metamorphosis
+łóżku	łóżko	rzeczownik		pojedyncza	miejscownik	nijaki				<-- NORMALIZED | RAW -->	łóż + k + u	unisegments_metamorphosis
+ścianie	ściana	rzeczownik		pojedyncza	miejscownik	żeński				<-- NORMALIZED | RAW -->	ścian + ie	unisegments_metamorphosis
+śmiercią	śmierć	rzeczownik		pojedyncza	narzędnik	żeński				<-- NORMALIZED | RAW -->	śmierci + ą	unisegments_metamorphosis
+śnieg	śnieg	rzeczownik		pojedyncza	mianownik	męski nieżywotny				<-- NORMALIZED | RAW -->	śnieg	unisegments_metamorphosis
+śniło	śnić	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany		<-- NORMALIZED | RAW -->	śn + i + ł + o	unisegments_metamorphosis
+śpiew	śpiew	rzeczownik		pojedyncza	biernik	męski nieżywotny				<-- NORMALIZED | RAW -->	śpiew	unisegments_metamorphosis
+żona	żona	rzeczownik		pojedyncza	mianownik	żeński				<-- NORMALIZED | RAW -->	żon + a	unisegments_metamorphosis
