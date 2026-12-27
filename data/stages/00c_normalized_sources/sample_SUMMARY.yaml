@@ -2,9 +2,9 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 542336
-    kaikki_enwiktionary: 48573
-    kaikki_plwiktionary: 13774
-    morphynet: 58711
+    kaikki_enwiktionary: 82873
+    kaikki_plwiktionary: 242390
+    morphynet: 117422
     nkjp1m: 418427
     obserwatorium_uw: 1054
     plwordnet: 194771
@@ -13,31 +13,41 @@ stats:
     sgjp: 3901929
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 139
-    wiktionary_suffixes: 3229
-  total_records: 9989050
+    wiktionary_suffixes: 3586
+  total_records: 10311034
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 8488
+    bytes: 13885
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - orth
     - lex.base
     - lex.ctag
-    - DIVIDER
+    - DIVIDER_RAW
     - ns
     - dataset
   kaikki_enwiktionary/sample_declinable_forms.tsv:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
-    rows: 100
-    bytes: 9084
+    rows: 2203
+    bytes: 325227
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - word
     - senses.form_of.word
     - senses.tags
-    - DIVIDER
+    - DIVIDER_RAW
     - senses.id.hash
     - sources
   kaikki_enwiktionary/sample_declinable_forms_alternatives.tsv:
@@ -71,13 +81,18 @@ tables:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 9677
+    bytes: 14962
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - word
     - senses.form_of.word
     - pos
     - senses.tags
-    - DIVIDER
+    - DIVIDER_RAW
     - senses.id.hash
     - sources
   kaikki_enwiktionary/sample_inflected_forms_alternatives.tsv:
@@ -111,12 +126,17 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 536
-    bytes: 47980
+    bytes: 65856
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - word
     - pos
     - head_templates.args.1
-    - DIVIDER
+    - DIVIDER_RAW
     - senses.tags
     - senses.id.hash
     - sources
@@ -169,26 +189,36 @@ tables:
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
-    rows: 100
-    bytes: 8642
+    rows: 1729
+    bytes: 247158
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - forms.form
     - word
     - pos_title
     - tags
     - forms.tags
-    - DIVIDER
+    - DIVIDER_RAW
     - senses.id.hash
     - sources
   kaikki_plwiktionary/sample_related.tsv:
     path: kaikki_plwiktionary/sample_related.tsv
     storage: git
     rows: 100
-    bytes: 7105
+    bytes: 10265
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - word
     - tags_id
-    - DIVIDER
+    - DIVIDER_RAW
     - record_row
     - sources
   kaikki_plwiktionary/sample_related_phrases.tsv:
@@ -221,14 +251,19 @@ tables:
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     storage: git
-    rows: 100
-    bytes: 7738
+    rows: 200
+    bytes: 21325
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - source_word
     - target_word
     - source_pos
     - target_pos
-    - DIVIDER
+    - DIVIDER_RAW
     - morpheme
     - affix_type
     - dataset
@@ -236,11 +271,16 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 100
-    bytes: 4813
+    bytes: 9269
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - tokens
     - tags
-    - DIVIDER
+    - DIVIDER_RAW
     - sources
   nkjp1m/sample_tags_schemas.tsv:
     path: nkjp1m/sample_tags_schemas.tsv
@@ -255,20 +295,30 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 5681
+    bytes: 8998
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - written_form
     - part_of_speech
-    - DIVIDER
+    - DIVIDER_RAW
     - sources
   plwordnet/sample_synset_pos_exceptions.tsv:
     path: plwordnet/sample_synset_pos_exceptions.tsv
     storage: git
     rows: 100
-    bytes: 4949
+    bytes: 6914
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - part_of_speech
-    - DIVIDER
+    - DIVIDER_RAW
     - synset_row
     - sources
   polimorf/sample_derived_rows_exceptions.tsv:
@@ -292,12 +342,17 @@ tables:
     path: polimorf/sample_records.tsv
     storage: git
     rows: 281
-    bytes: 17925
+    bytes: 35899
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - form
     - lexeme_row
     - tag
-    - DIVIDER
+    - DIVIDER_RAW
     - sources
   polimorf/sample_tags_schemas.tsv:
     path: polimorf/sample_tags_schemas.tsv
@@ -329,12 +384,17 @@ tables:
     path: sgjp/sample_records.tsv
     storage: git
     rows: 251
-    bytes: 15022
+    bytes: 31096
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - form
     - lexeme_row
     - tag
-    - DIVIDER
+    - DIVIDER_RAW
     - sources
   sgjp/sample_tags_schemas.tsv:
     path: sgjp/sample_tags_schemas.tsv
@@ -349,8 +409,13 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 125
-    bytes: 13443
+    bytes: 19421
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - form
     - lemma
     - upos
@@ -359,7 +424,7 @@ tables:
     - case
     - degree
     - number
-    - DIVIDER
+    - DIVIDER_RAW
     - segmentation
     - sources
   wiktionary_prefixes/sample_records.tsv:
@@ -375,20 +440,30 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 213
-    bytes: 16400
+    bytes: 21741
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - suffix
-    - DIVIDER
+    - DIVIDER_RAW
     - kind
     - examples
     - sources
   wiktionary_suffixes/sample_suffix_forms.tsv:
     path: wiktionary_suffixes/sample_suffix_forms.tsv
     storage: git
-    rows: 100
-    bytes: 7977
+    rows: 111
+    bytes: 12613
     columns:
+    - form
+    - lemma
+    - pos
+    - ctag
+    - DIVIDER_NORM
     - suffix
     - meaning_en
-    - DIVIDER
+    - DIVIDER_RAW
     - sources

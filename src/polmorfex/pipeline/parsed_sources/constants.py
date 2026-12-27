@@ -1,6 +1,6 @@
 """Constants of the ``parsed_sources`` stage."""
 
-# Sources temporarily copied verbatim from Stage 00b into Stage 00c.
+# Sources copied from Stage 00b into Stage 00c.
 COPIED_SOURCES: frozenset[str] = frozenset(
     {
         "ccpl",
@@ -86,11 +86,41 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
     ),
 }
 
-# Marker column inserted in Stage 00c TSV tables.
-DIVIDER_COLUMN = "DIVIDER"
-DIVIDER_VALUE = "<-- TO BE NORMALIZED | RAW -->"
-# (source, filename) -> columns placed before DIVIDER in order.
-# Remaining columns keep their original order after DIVIDER.
+# Normalized prefix columns and two divider markers for Stage 00c.
+NORMALIZED_COLUMNS: tuple[str, ...] = ("form", "lemma", "pos", "ctag")
+DIVIDER_NORM_COLUMN = "DIVIDER_NORM"
+DIVIDER_NORM_VALUE = "<-- NORMALIZED | SRC -->"
+DIVIDER_RAW_COLUMN = "DIVIDER_RAW"
+DIVIDER_RAW_VALUE = "<-- SRC | RAW -->"
+
+# Closed canonical coarse POS inventory shared across all 21 tables.
+# Matches SGJP/Morfeusz 2 base classes plus affix/phrase/dig/sym/interp.
+CANONICAL_POS: frozenset[str] = frozenset(
+    {
+        "subst",
+        "adj",
+        "verb",
+        "adv",
+        "pron",
+        "num",
+        "prep",
+        "conj",
+        "comp",
+        "part",
+        "interj",
+        "brev",
+        "frag",
+        "affix",
+        "phrase",
+        "dig",
+        "sym",
+        "interp",
+        "x",
+    }
+)
+
+# (source, filename) -> SRC cols between DIVIDER_NORM and DIVIDER_RAW.
+# Remaining columns keep their original order after DIVIDER_RAW.
 TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
     ("ccpl", "records.tsv"): ("orth", "lex.base", "lex.ctag"),
     ("kaikki_enwiktionary", "declinable_forms.tsv"): (
@@ -149,10 +179,14 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
 }
 
 __all__ = [
+    "CANONICAL_POS",
     "COPIED_SOURCES",
     "COPIED_SOURCE_TABLES",
-    "DIVIDER_COLUMN",
-    "DIVIDER_VALUE",
+    "DIVIDER_NORM_COLUMN",
+    "DIVIDER_NORM_VALUE",
+    "DIVIDER_RAW_COLUMN",
+    "DIVIDER_RAW_VALUE",
     "DROPPED_TABLE_COLUMNS",
+    "NORMALIZED_COLUMNS",
     "TABLE_DIVIDERS",
 ]

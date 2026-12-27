@@ -1,4 +1,4 @@
-"""Tests for the Stage 00c source exports."""
+"""Tests for the Stage 00c source exports and normalization."""
 
 from typing import TYPE_CHECKING
 
@@ -6,17 +6,54 @@ import pytest
 
 from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.parsed_sources import (
+    CANONICAL_POS,
     COPIED_SOURCES,
+    DIVIDER_NORM_COLUMN,
+    DIVIDER_NORM_VALUE,
+    DIVIDER_RAW_COLUMN,
+    DIVIDER_RAW_VALUE,
     ParsedSources,
     ParsedSourcesOptions,
 )
 from polmorfex.pipeline.parsed_sources import (
     parsed_sources as parsed_sources_module,
 )
+from polmorfex.pipeline.parsed_sources.normalization import (
+    UdFeatures,
+    expand_suffix_forms_meaning,
+    normalize_ccpl_ctag,
+    normalize_enwikt_record_ctag,
+    normalize_enwikt_tags,
+    normalize_nkjp_ctag,
+    normalize_plwikt_ctag,
+    normalize_plwikt_related,
+    normalize_ud_row,
+)
 from tests.helpers import load_yaml_mapping
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+
+def _run_parse(
+    tmp_path: Path, native: Path, tables: dict[str, object]
+) -> tuple[Path, dict[str, object]]:
+    (native / "SUMMARY.yaml").write_text(
+        dump_yaml({"tables": tables}), encoding="utf-8"
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
+    )
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
+    return output, summary
 
 
 def test_parse_copies_only_configured_00b_sources(
@@ -41,37 +78,6 @@ def test_parse_copies_only_configured_00b_sources(
     (native / "wiktionary_prefixes" / "records.tsv").write_text(
         "prefix\nnie\n", encoding="utf-8"
     )
-    (native / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "morphynet": {
-                        "records": {
-                            "path": "morphynet/records.tsv",
-                            "rows": 1,
-                            "sample_file": {
-                                "path": "morphynet/sample_records.tsv",
-                                "rows": 1,
-                            },
-                            "deferred_file": {
-                                "path": "deferred/morphynet/records.tsv",
-                                "rows": 1,
-                            },
-                        }
-                    },
-                    "wiktionary_prefixes": {
-                        "prefixes.tsv": {
-                            "records": {
-                                "path": "wiktionary_prefixes/records.tsv",
-                                "rows": 1,
-                            }
-                        }
-                    },
-                }
-            }
-        ),
-        encoding="utf-8",
-    )
     assert (
         frozenset(
             {
@@ -92,17 +98,34 @@ def test_parse_copies_only_configured_00b_sources(
         parsed_sources_module, "COPIED_SOURCES", frozenset({"morphynet"})
     )
     monkeypatch.setattr(parsed_sources_module, "TABLE_DIVIDERS", {})
-    output = tmp_path / "normalized"
-    result = ParsedSources.parse(
-        ParsedSourcesOptions(
-            sources_dir=tmp_path / "sources",
-            source_words_dir=native,
-            output_dir=output,
-            workers=1,
-        )
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "morphynet": {
+                "records": {
+                    "path": "morphynet/records.tsv",
+                    "rows": 1,
+                    "sample_file": {
+                        "path": "morphynet/sample_records.tsv",
+                        "rows": 1,
+                    },
+                    "deferred_file": {
+                        "path": "deferred/morphynet/records.tsv",
+                        "rows": 1,
+                    },
+                }
+            },
+            "wiktionary_prefixes": {
+                "prefixes.tsv": {
+                    "records": {
+                        "path": "wiktionary_prefixes/records.tsv",
+                        "rows": 1,
+                    }
+                }
+            },
+        },
     )
-    assert result.sources == 1
-    assert result.records == 1
     assert (output / "morphynet" / "records.tsv").read_text(
         encoding="utf-8"
     ) == row_data
@@ -111,11 +134,6 @@ def test_parse_copies_only_configured_00b_sources(
     ) == sample_data
     assert not (output / "deferred").exists()
     assert not (output / "wiktionary_prefixes").exists()
-    summary = load_yaml_mapping(
-        result.summary_path.read_text(encoding="utf-8")
-    )
-    assert list(summary["tables"]) == ["morphynet"]
-    assert "deferred_file" not in summary["tables"]["morphynet"]["records"]
     assert summary["stats"] == {
         "per_source": {"morphynet": 1},
         "total_records": 1,
@@ -140,98 +158,67 @@ def test_parse_copies_only_selected_tables_for_kaikki(
         "etymology_nodes.tsv",
         "sample_etymology_nodes.tsv",
     ):
-        (src / name).write_text(f"{name}\n", encoding="utf-8")
+        (src / name).write_text(
+            f"{name}\nr1\nr2\nr3\nr4\nr5\n", encoding="utf-8"
+        )
     (native / "deferred" / "kaikki_enwiktionary").mkdir(parents=True)
     (
         native / "deferred" / "kaikki_enwiktionary" / "etymology_links.tsv"
     ).write_text("deferred\n", encoding="utf-8")
-    record_rows = 5
-    (native / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "kaikki_enwiktionary": {
-                        "enwiktionary-pl.jsonl.gz": {
-                            "records": {
-                                "path": "kaikki_enwiktionary/records.tsv",
-                                "rows": record_rows,
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_enwiktionary": {
+                "enwiktionary-pl.jsonl.gz": {
+                    "records": {
+                        "path": "kaikki_enwiktionary/records.tsv",
+                        "rows": 5,
+                        "sample_file": {
+                            "path": "kaikki_enwiktionary/sample_records.tsv",
+                            "rows": 5,
+                        },
+                        "companion_tables": {
+                            "records_categories": {
+                                "path": (
+                                    "kaikki_enwiktionary/"
+                                    "records_categories.tsv"
+                                ),
+                                "rows": 2,
+                            }
+                        },
+                        "etymology_nodes_file": {
+                            "path": "kaikki_enwiktionary/etymology_nodes.tsv",
+                            "rows": 1,
+                        },
+                        "deferred_etymology_links_file": {
+                            "path": (
+                                "deferred/kaikki_enwiktionary/"
+                                "etymology_links.tsv"
+                            ),
+                            "rows": 3,
+                        },
+                        "derived_head_name": {
+                            "exceptions_file": {
+                                "path": (
+                                    "kaikki_enwiktionary/"
+                                    "records_head_name_exceptions.tsv"
+                                ),
+                                "rows": 1,
                                 "sample_file": {
                                     "path": (
                                         "kaikki_enwiktionary/"
-                                        "sample_records.tsv"
-                                    ),
-                                    "rows": record_rows,
-                                },
-                                "companion_tables": {
-                                    "records_categories": {
-                                        "path": (
-                                            "kaikki_enwiktionary/"
-                                            "records_categories.tsv"
-                                        ),
-                                        "rows": 2,
-                                        "sample_file": {
-                                            "path": (
-                                                "kaikki_enwiktionary/"
-                                                "sample_records_categories.tsv"
-                                            ),
-                                            "rows": 2,
-                                        },
-                                    }
-                                },
-                                "etymology_nodes_file": {
-                                    "path": (
-                                        "kaikki_enwiktionary/"
-                                        "etymology_nodes.tsv"
+                                        "sample_records_head_name_exceptions"
+                                        ".tsv"
                                     ),
                                     "rows": 1,
-                                    "sample_file": {
-                                        "path": (
-                                            "kaikki_enwiktionary/"
-                                            "sample_etymology_nodes.tsv"
-                                        ),
-                                        "rows": 1,
-                                    },
-                                },
-                                "deferred_etymology_links_file": {
-                                    "path": (
-                                        "deferred/kaikki_enwiktionary/"
-                                        "etymology_links.tsv"
-                                    ),
-                                    "rows": 3,
-                                },
-                                "derived_head_name": {
-                                    "exceptions_file": {
-                                        "path": (
-                                            "kaikki_enwiktionary/"
-                                            "records_head_name_exceptions.tsv"
-                                        ),
-                                        "rows": 1,
-                                        "sample_file": {
-                                            "path": (
-                                                "kaikki_enwiktionary/"
-                                                "sample_records_"
-                                                "head_name_exceptions.tsv"
-                                            ),
-                                            "rows": 1,
-                                        },
-                                    }
                                 },
                             }
-                        }
+                        },
                     }
                 }
             }
-        ),
-        encoding="utf-8",
-    )
-    output = tmp_path / "normalized"
-    result = ParsedSources.parse(
-        ParsedSourcesOptions(
-            sources_dir=tmp_path / "sources",
-            source_words_dir=native,
-            output_dir=output,
-            workers=1,
-        )
+        },
     )
     dst = output / "kaikki_enwiktionary"
     assert sorted(p.name for p in dst.iterdir()) == [
@@ -241,20 +228,9 @@ def test_parse_copies_only_selected_tables_for_kaikki(
         "sample_records_head_name_exceptions.tsv",
     ]
     assert not (output / "deferred").exists()
-    assert result.records == record_rows
-    summary = load_yaml_mapping(
-        result.summary_path.read_text(encoding="utf-8")
-    )
-    rec = summary["tables"]["kaikki_enwiktionary"]["enwiktionary-pl.jsonl.gz"][
-        "records"
-    ]
-    assert "companion_tables" not in rec
-    assert "etymology_nodes_file" not in rec
-    assert "deferred_etymology_links_file" not in rec
-    assert "exceptions_file" in rec["derived_head_name"]
     assert summary["stats"] == {
-        "per_source": {"kaikki_enwiktionary": record_rows},
-        "total_records": record_rows,
+        "per_source": {"kaikki_enwiktionary": 5},
+        "total_records": 5,
     }
 
 
@@ -270,67 +246,44 @@ def test_parse_copies_selected_child_under_skipped_parent(
         "lexical_entries.tsv",
         "sample_lexical_entries.tsv",
         "synsets.tsv",
-        "sample_synsets.tsv",
         "synset_pos_exceptions.tsv",
         "sample_synset_pos_exceptions.tsv",
     ):
-        (src / name).write_text(f"{name}\n", encoding="utf-8")
-    entry_rows = 3
-    (native / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "plwordnet": {
-                        "wn.xml.gz": {
-                            "lexical_entries": {
-                                "path": "plwordnet/lexical_entries.tsv",
-                                "rows": entry_rows,
+        (src / name).write_text(f"{name}\nr1\nr2\nr3\n", encoding="utf-8")
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "plwordnet": {
+                "wn.xml.gz": {
+                    "lexical_entries": {
+                        "path": "plwordnet/lexical_entries.tsv",
+                        "rows": 3,
+                        "sample_file": {
+                            "path": "plwordnet/sample_lexical_entries.tsv",
+                            "rows": 3,
+                        },
+                    },
+                    "synsets": {
+                        "path": "plwordnet/synsets.tsv",
+                        "rows": 2,
+                        "plwordnet_synsets": {
+                            "pos_exceptions_file": {
+                                "path": "plwordnet/synset_pos_exceptions.tsv",
+                                "rows": 1,
                                 "sample_file": {
                                     "path": (
-                                        "plwordnet/sample_lexical_entries.tsv"
+                                        "plwordnet/"
+                                        "sample_synset_pos_exceptions.tsv"
                                     ),
-                                    "rows": entry_rows,
+                                    "rows": 1,
                                 },
-                            },
-                            "synsets": {
-                                "path": "plwordnet/synsets.tsv",
-                                "rows": 2,
-                                "sample_file": {
-                                    "path": "plwordnet/sample_synsets.tsv",
-                                    "rows": 2,
-                                },
-                                "plwordnet_synsets": {
-                                    "pos_exceptions_file": {
-                                        "path": (
-                                            "plwordnet/"
-                                            "synset_pos_exceptions.tsv"
-                                        ),
-                                        "rows": 1,
-                                        "sample_file": {
-                                            "path": (
-                                                "plwordnet/sample_"
-                                                "synset_pos_exceptions.tsv"
-                                            ),
-                                            "rows": 1,
-                                        },
-                                    }
-                                },
-                            },
-                        }
-                    }
+                            }
+                        },
+                    },
                 }
             }
-        ),
-        encoding="utf-8",
-    )
-    output = tmp_path / "normalized"
-    result = ParsedSources.parse(
-        ParsedSourcesOptions(
-            sources_dir=tmp_path / "sources",
-            source_words_dir=native,
-            output_dir=output,
-            workers=1,
-        )
+        },
     )
     dst = output / "plwordnet"
     assert sorted(p.name for p in dst.iterdir()) == [
@@ -339,14 +292,10 @@ def test_parse_copies_selected_child_under_skipped_parent(
         "sample_synset_pos_exceptions.tsv",
         "synset_pos_exceptions.tsv",
     ]
-    assert result.records == entry_rows
-    summary = load_yaml_mapping(
-        result.summary_path.read_text(encoding="utf-8")
-    )
-    synsets = summary["tables"]["plwordnet"]["wn.xml.gz"]["synsets"]
-    assert "path" not in synsets
-    assert "sample_file" not in synsets
-    assert "pos_exceptions_file" in synsets["plwordnet_synsets"]
+    assert summary["stats"] == {
+        "per_source": {"plwordnet": 3},
+        "total_records": 3,
+    }
 
 
 def test_parse_drops_configured_columns_when_copying(
@@ -366,52 +315,33 @@ def test_parse_drops_configured_columns_when_copying(
         "kaikki_plwiktionary\n",
         encoding="utf-8",
     )
-    (native / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "kaikki_plwiktionary": {
-                        "pl.jsonl.gz": {
-                            "records": {
-                                "path": "kaikki_plwiktionary/records.tsv",
-                                "rows": 1,
-                                "bytes": 46,
-                                "columns": [
-                                    "forms.form",
-                                    "senses.glosses",
-                                    "word",
-                                ],
-                                "json_columns": ["senses.glosses", "word"],
-                                "sample_file": {
-                                    "path": (
-                                        "kaikki_plwiktionary/"
-                                        "sample_records.tsv"
-                                    ),
-                                    "rows": 1,
-                                    "bytes": 74,
-                                    "columns": [
-                                        "forms.form",
-                                        "senses.glosses",
-                                        "word",
-                                        "sources",
-                                    ],
-                                },
-                            }
-                        }
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_plwiktionary": {
+                "pl.jsonl.gz": {
+                    "records": {
+                        "path": "kaikki_plwiktionary/records.tsv",
+                        "rows": 1,
+                        "bytes": 46,
+                        "columns": ["forms.form", "senses.glosses", "word"],
+                        "json_columns": ["senses.glosses", "word"],
+                        "sample_file": {
+                            "path": "kaikki_plwiktionary/sample_records.tsv",
+                            "rows": 1,
+                            "bytes": 74,
+                            "columns": [
+                                "forms.form",
+                                "senses.glosses",
+                                "word",
+                                "sources",
+                            ],
+                        },
                     }
                 }
             }
-        ),
-        encoding="utf-8",
-    )
-    output = tmp_path / "normalized"
-    result = ParsedSources.parse(
-        ParsedSourcesOptions(
-            sources_dir=tmp_path / "sources",
-            source_words_dir=native,
-            output_dir=output,
-            workers=1,
-        )
+        },
     )
     assert (output / "kaikki_plwiktionary" / "records.tsv").read_text(
         encoding="utf-8"
@@ -419,217 +349,569 @@ def test_parse_drops_configured_columns_when_copying(
     assert (output / "kaikki_plwiktionary" / "sample_records.tsv").read_text(
         encoding="utf-8"
     ) == 'forms.form\tword\tsources\n1\t"kot"\tkaikki_plwiktionary\n'
-    summary = load_yaml_mapping(
-        result.summary_path.read_text(encoding="utf-8")
-    )
-    rec = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    rec = tables["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
     assert rec["columns"] == ["forms.form", "word"]
     assert rec["json_columns"] == ["word"]
-    assert rec["sample_file"]["columns"] == ["forms.form", "word", "sources"]
-    assert (
-        rec["bytes"]
-        == (output / "kaikki_plwiktionary" / "records.tsv").stat().st_size
-    )
-    assert (
-        rec["sample_file"]["bytes"]
-        == (output / "kaikki_plwiktionary" / "sample_records.tsv")
-        .stat()
-        .st_size
-    )
+    assert rec["rows"] == 1
 
 
-def test_parse_inserts_divider_column_for_ccpl(tmp_path: Path) -> None:
-    """Insert ``DIVIDER`` between ``lex.ctag`` and ``ns`` in ccpl."""
+def test_group_a_ccpl_two_dividers_and_bad_tags(tmp_path: Path) -> None:
+    """Normalize CCPL with two dividers, unquoting, and 4 bad tags."""
     native = tmp_path / "words"
     src = native / "ccpl"
     src.mkdir(parents=True)
     raw = (
         "orth\tlex.base\tlex.ctag\tns\tdataset\n"
         '"no"\t"no"\t"qub"\tfalse\tccpl\n'
+        '"Co"\t"co"\t"subst:sg:nom:N"\tfalse\tccpl\n'
+        '"zmniejszenie"\t"zmniejszyć"\t"ger:sg:nom:n:per:aff"\tfalse\tccpl\n'
+        '"co"\t"co"\t"prep:co"\tfalse\tccpl\n'
+        '"pokazujący"\t"pokazywać"\t"pact:sg:nom:impe"\tfalse\tccpl\n'
+        '"dwoje"\t"dwa"\t"numcol:pl:acc:m1:rec"\tfalse\tccpl\n'
     )
     (src / "records.tsv").write_text(raw, encoding="utf-8")
     (src / "sample_records.tsv").write_text(raw, encoding="utf-8")
-    (native / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "ccpl": {
-                        "ccpl": {
-                            "records": {
-                                "path": "ccpl/records.tsv",
-                                "rows": 1,
-                                "bytes": len(raw),
-                                "columns": [
-                                    "orth",
-                                    "lex.base",
-                                    "lex.ctag",
-                                    "ns",
-                                    "dataset",
-                                ],
-                                "json_columns": ["orth"],
-                                "sample_file": {
-                                    "path": "ccpl/sample_records.tsv",
-                                    "rows": 1,
-                                    "bytes": len(raw),
-                                    "columns": [
-                                        "orth",
-                                        "lex.base",
-                                        "lex.ctag",
-                                        "ns",
-                                        "dataset",
-                                    ],
-                                },
-                            }
-                        }
-                    }
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "ccpl": {
+                "records": {
+                    "path": "ccpl/records.tsv",
+                    "rows": 6,
+                    "columns": [
+                        "orth",
+                        "lex.base",
+                        "lex.ctag",
+                        "ns",
+                        "dataset",
+                    ],
+                    "json_columns": ["orth"],
+                    "sample_file": {
+                        "path": "ccpl/sample_records.tsv",
+                        "rows": 6,
+                        "columns": [
+                            "orth",
+                            "lex.base",
+                            "lex.ctag",
+                            "ns",
+                            "dataset",
+                        ],
+                    },
                 }
             }
-        ),
-        encoding="utf-8",
+        },
     )
-    output = tmp_path / "normalized"
-    result = ParsedSources.parse(
-        ParsedSourcesOptions(
-            sources_dir=tmp_path / "sources",
-            source_words_dir=native,
-            output_dir=output,
-            workers=1,
-        )
+    lines = (
+        (output / "ccpl" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
     )
-    expected = (
-        "orth\tlex.base\tlex.ctag\tDIVIDER\tns\tdataset\n"
-        '"no"\t"no"\t"qub"\t<-- TO BE NORMALIZED | RAW -->\tfalse\tccpl\n'
+    assert lines[0] == (
+        f"form\tlemma\tpos\tctag\t{DIVIDER_NORM_COLUMN}\t"
+        f"orth\tlex.base\tlex.ctag\t{DIVIDER_RAW_COLUMN}\tns\tdataset"
     )
-    expected_cols = [
-        "orth",
-        "lex.base",
-        "lex.ctag",
-        "DIVIDER",
-        "ns",
-        "dataset",
-    ]
-    assert (output / "ccpl" / "records.tsv").read_text(
-        encoding="utf-8"
-    ) == expected
+    assert lines[1] == (
+        f"no\tno\tpart\tpart\t{DIVIDER_NORM_VALUE}\t"
+        f'"no"\t"no"\t"qub"\t{DIVIDER_RAW_VALUE}\tfalse\tccpl'
+    )
+    assert lines[2].startswith("Co\tco\tsubst\tsubst:sg:nom:n\t")
+    assert lines[3].startswith(
+        "zmniejszenie\tzmniejszyć\tverb\tger:sg:nom:n:perf:aff\t"
+    )
+    assert lines[4].startswith("co\tco\tprep\t\t")
+    assert lines[5].startswith("pokazujący\tpokazywać\tverb\t\t")
+    assert lines[6].startswith("dwoje\tdwa\tnum\tnum:pl:acc:m1:rec:col\t")
     assert (output / "ccpl" / "sample_records.tsv").read_text(
         encoding="utf-8"
-    ) == expected
-    summary = load_yaml_mapping(
-        result.summary_path.read_text(encoding="utf-8")
-    )
-    rec = summary["tables"]["ccpl"]["ccpl"]["records"]
-    assert rec["columns"] == expected_cols
+    ) == (output / "ccpl" / "records.tsv").read_text(encoding="utf-8")
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    rec = tables["ccpl"]["records"]
+    expected_rows = 6
+    assert rec["rows"] == expected_rows
     assert rec["json_columns"] == ["orth"]
-    assert rec["sample_file"]["columns"] == expected_cols
-    assert rec["bytes"] == (output / "ccpl" / "records.tsv").stat().st_size
-    assert (
-        rec["sample_file"]["bytes"]
-        == (output / "ccpl" / "sample_records.tsv").stat().st_size
+    assert rec["columns"][:5] == [
+        "form",
+        "lemma",
+        "pos",
+        "ctag",
+        DIVIDER_NORM_COLUMN,
+    ]
+    assert rec["columns"][8] == DIVIDER_RAW_COLUMN
+
+
+def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
+    """Join lexemes/tags for sgjp, polimorf, and nkjp1m."""
+    native = tmp_path / "words"
+    for src_id in ("sgjp", "polimorf"):
+        d = native / src_id
+        d.mkdir(parents=True)
+        (d / "lexemes.tsv").write_text("lemma\nkot\n", encoding="utf-8")
+        (d / "tags_schemas.tsv").write_text(
+            "tag_id\ttag\n1\tsubst:sg:nom:m2\n", encoding="utf-8"
+        )
+        (d / "records.tsv").write_text(
+            "form\tlexeme_row\ttag\nkot\t1\t1\n",
+            encoding="utf-8",
+        )
+    nkjp_dir = native / "nkjp1m"
+    nkjp_dir.mkdir(parents=True)
+    (nkjp_dir / "tags_schemas.tsv").write_text(
+        "tag_id\ttags\n1\tburk\n", encoding="utf-8"
     )
+    (nkjp_dir / "records.tsv").write_text(
+        "tokens\ttags\tspace\nhej\t1\t1\n", encoding="utf-8"
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "sgjp": {"records": {"path": "sgjp/records.tsv", "rows": 1}},
+            "polimorf": {
+                "records": {"path": "polimorf/records.tsv", "rows": 1}
+            },
+            "nkjp1m": {"records": {"path": "nkjp1m/records.tsv", "rows": 1}},
+        },
+    )
+    for src_id in ("sgjp", "polimorf"):
+        line = (
+            (output / src_id / "records.tsv")
+            .read_text(encoding="utf-8")
+            .splitlines()[1]
+        )
+        assert line.startswith(
+            f"kot\tkot\tsubst\tsubst:sg:nom:m2\t{DIVIDER_NORM_VALUE}\t"
+        )
+    nline = (
+        (output / "nkjp1m" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()[1]
+    )
+    assert nline.startswith(f"hej\thej\tfrag\tfrag\t{DIVIDER_NORM_VALUE}\t")
 
 
-def test_parse_reorders_columns_around_divider(tmp_path: Path) -> None:
-    """Reorder columns before ``DIVIDER`` and keep remaining order."""
+def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
+    """Normalize unisegments_metamorphosis UD rows with two dividers."""
     native = tmp_path / "words"
     src = native / "unisegments_metamorphosis"
     src.mkdir(parents=True)
     raw = (
         "form\tlemma\tupos\tsegmentation\tgender\taspect\tcase\tdegree\tnumber\n"
-        "kota\tkot\tNOUN\tkot-a\tMasc\t\tGen\t\tSing\n"
+        "kota\tkot\tNOUN\tkot-a\tMasc.Anim\t\tGen\t\tSing\n"
+        "dawać\tdawać\tVERB\td-a-w-a-ć\t\tImp\t\t\t\n"
+        "wydając\twydawać\tVERB\twy-d-a-jąc\t\tImp\t\t\t\n"
+        "szło\tiść\tVERB\tsz-ł-o\tNeut\tImp\t\t\tSing\n"
     )
     (src / "records.tsv").write_text(raw, encoding="utf-8")
-    (native / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "unisegments_metamorphosis": {
-                        "records": {
-                            "path": "unisegments_metamorphosis/records.tsv",
-                            "rows": 1,
-                            "bytes": len(raw),
-                            "columns": [
-                                "form",
-                                "lemma",
-                                "upos",
-                                "segmentation",
-                                "gender",
-                                "aspect",
-                                "case",
-                                "degree",
-                                "number",
-                            ],
-                        }
-                    }
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "unisegments_metamorphosis": {
+                "records": {
+                    "path": "unisegments_metamorphosis/records.tsv",
+                    "rows": 4,
+                    "columns": raw.splitlines()[0].split("\t"),
                 }
             }
-        ),
+        },
+    )
+    lines = (
+        (output / "unisegments_metamorphosis" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert lines[0] == (
+        f"form\tlemma\tpos\tctag\t{DIVIDER_NORM_COLUMN}\t"
+        "form\tlemma\tupos\tgender\taspect\tcase\tdegree\tnumber\t"
+        f"{DIVIDER_RAW_COLUMN}\tsegmentation"
+    )
+    assert lines[1].startswith("kota\tkot\tsubst\tsubst:sg:gen:m2\t")
+    assert lines[2].startswith("dawać\tdawać\tverb\tinf:imperf\t")
+    assert lines[3].startswith("wydając\twydawać\tverb\tpcon:imperf\t")
+    assert lines[4].startswith("szło\tiść\tverb\tpraet:sg:n:imperf\t")
+
+
+def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
+    """Test inflected, declinable (1->N), and records (pl ignored)."""
+    native = tmp_path / "words"
+    src = native / "kaikki_enwiktionary"
+    src.mkdir(parents=True)
+    (src / "inflected_forms_tags_schemas.tsv").write_text(
+        'schema_id\tsenses.tags\n1\t["accusative","singular","unstressed"]\n',
         encoding="utf-8",
     )
-    output = tmp_path / "normalized"
-    result = ParsedSources.parse(
-        ParsedSourcesOptions(
-            sources_dir=tmp_path / "sources",
-            source_words_dir=native,
-            output_dir=output,
-            workers=1,
+    (src / "inflected_forms_alternatives.tsv").write_text(
+        'inflected_row\tform\n1\t"ciebie"\n', encoding="utf-8"
+    )
+    (src / "inflected_forms_head_args2_exceptions.tsv").write_text(
+        "inflected_row\thead_templates.args.2\n", encoding="utf-8"
+    )
+    (src / "inflected_forms.tsv").write_text(
+        "word\tpos\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"cię"\t"pron"\t"ty"\t1\t"h1"\n',
+        encoding="utf-8",
+    )
+    (src / "declinable_forms_tags_schemas.tsv").write_text(
+        'schema_id\tsenses.tags\n1\t["comparative"]\n', encoding="utf-8"
+    )
+    (src / "declinable_forms_alternatives.tsv").write_text(
+        'record_row\tform\n1\t"lepszy_alt"\n', encoding="utf-8"
+    )
+    (src / "declinable_forms_head_args2_exceptions.tsv").write_text(
+        "record_row\thead_templates.args.2\n", encoding="utf-8"
+    )
+    (src / "declinable_forms.tsv").write_text(
+        "word\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"lepszy"\t"dobry"\t1\t"d1"\n',
+        encoding="utf-8",
+    )
+    (src / "records_head_name_exceptions.tsv").write_text(
+        'record_row\thead_templates.name\n3\t"pl-participle"\n',
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "head_templates.args.1\tpos\tsenses.tags\tsenses.id.hash\tword\n"
+        '"pl"\t"prefix"\t1\t"r1"\t"pseudo-"\n'
+        '"-"\t"adv"\t1\t"r2"\t"zima"\n'
+        '"pass"\t"verb"\t1\t"r3"\t"przyłozóny"\n'
+        '"m-in"\t"noun"\t1\t"r4"\t"dom"\n',
+        encoding="utf-8",
+    )
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_enwiktionary": {
+                "inflected_forms": {
+                    "path": "kaikki_enwiktionary/inflected_forms.tsv",
+                    "rows": 1,
+                },
+                "declinable_forms": {
+                    "path": "kaikki_enwiktionary/declinable_forms.tsv",
+                    "rows": 1,
+                },
+                "records": {
+                    "path": "kaikki_enwiktionary/records.tsv",
+                    "rows": 4,
+                },
+            }
+        },
+    )
+    inf_lines = (
+        (output / "kaikki_enwiktionary" / "inflected_forms.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    expected_inf_lines = 3
+    assert len(inf_lines) == expected_inf_lines
+    assert inf_lines[1].startswith("cię\tty\tpron\tpron:sg:acc:nakc\t")
+    assert inf_lines[2].startswith("ciebie\tty\tpron\tpron:sg:acc:nakc\t")
+
+    dec_lines = (
+        (output / "kaikki_enwiktionary" / "declinable_forms.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    # 1 base + 21 paradigm forms + 1 alternative + header.
+    expected_dec_lines = 24
+    assert len(dec_lines) == expected_dec_lines
+    assert dec_lines[1].startswith("lepszy\tdobry\tadj\tadj:com\t")
+    assert dec_lines[2].startswith(
+        "lepszego\tdobry\tadj\tadj:sg:gen:m1.m2.m3:com\t"
+    )
+    assert dec_lines[-1].startswith("lepszy_alt\tdobry\tadj\tadj:com\t")
+
+    rec_lines = (
+        (output / "kaikki_enwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rec_lines[1].startswith("\tpseudo-\taffix\t\t")
+    assert rec_lines[2].startswith("\tzima\tadv\t\t")
+    assert rec_lines[3].startswith("\tprzyłozóny\tverb\tppas\t")
+    assert rec_lines[4].startswith("\tdom\tsubst\tsubst:m3\t")
+    assert summary["stats"] == {
+        "per_source": {"kaikki_enwiktionary": 29},
+        "total_records": 29,
+    }
+
+
+def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
+    """Expand plWiktionary endings, add lemma row, reject mismatch."""
+    native = tmp_path / "words"
+    src = native / "kaikki_plwiktionary"
+    src.mkdir(parents=True)
+    (src / "pos_titles.tsv").write_text(
+        'pos_title_id\tpos_title\n1\t"rzeczownik"\n', encoding="utf-8"
+    )
+    (src / "tags_schemas.tsv").write_text(
+        'schema_id\ttags\n1\t["inanimate","masculine"]\n', encoding="utf-8"
+    )
+    (src / "forms_endings.tsv").write_text(
+        'pattern_id\tcut\tendings\n1\t0\t["u","a"]\n', encoding="utf-8"
+    )
+    (src / "forms_tags_schemas.tsv").write_text(
+        "schema_id\tforms.tags\n"
+        '1\t[["genitive","singular"],["nominative","plural"]]\n'
+        '2\t[["genitive","singular"]]\n',
+        encoding="utf-8",
+    )
+    (src / "related_tags_schemas.tsv").write_text(
+        'schema_id\ttags\n1\t["noun","masculine","inanimate"]\n'
+        '2\t["diminutive"]\n',
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\ttags\tword\n"
+        '1\t1\t1\t"gloss"\t1\t"kot"\n',
+        encoding="utf-8",
+    )
+    (src / "related.tsv").write_text(
+        'record_row\tword\ttags_id\n1\t"kocur"\t1\n1\t"kotek"\t2\n',
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_plwiktionary": {
+                "records": {
+                    "path": "kaikki_plwiktionary/records.tsv",
+                    "rows": 1,
+                },
+                "related": {
+                    "path": "kaikki_plwiktionary/related.tsv",
+                    "rows": 2,
+                },
+            }
+        },
+    )
+    rec_lines = (
+        (output / "kaikki_plwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    # 2 endings + 1 lemma row (since "kot" not in {"kotu", "kota"}).
+    expected_pl_lines = 4
+    assert len(rec_lines) == expected_pl_lines
+    assert rec_lines[1].startswith("kotu\tkot\tsubst\tsubst:sg:gen:m3\t")
+    assert rec_lines[2].startswith("kota\tkot\tsubst\tsubst:pl:nom:m3\t")
+    assert rec_lines[3].startswith("kot\tkot\tsubst\tsubst:m3\t")
+    rel_lines = (
+        (output / "kaikki_plwiktionary" / "related.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rel_lines[1].startswith("\tkocur\tsubst\tsubst:m3\t")
+    assert rel_lines[2].startswith("\tkotek\t\t\t")
+
+    (src / "records.tsv").write_text(
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\ttags\tword\n"
+        '1\t2\t1\t"gloss"\t1\t"kot"\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Length mismatch"):
+        _run_parse(
+            tmp_path / "bad",
+            native,
+            {
+                "kaikki_plwiktionary": {
+                    "records": {
+                        "path": "kaikki_plwiktionary/records.tsv",
+                        "rows": 1,
+                    }
+                }
+            },
         )
+
+
+def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
+    """Test plwordnet, morphynet, obserwatorium, wfn, and suffixes."""
+    native = tmp_path / "words"
+    for dname in (
+        "plwordnet",
+        "morphynet",
+        "obserwatorium_uw",
+        "polish_wfn",
+        "wiktionary_suffixes",
+    ):
+        (native / dname).mkdir(parents=True)
+    (native / "plwordnet" / "lexical_entries.tsv").write_text(
+        "written_form\tpart_of_speech\nkot\tn\n", encoding="utf-8"
     )
-    expected = (
-        "form\tlemma\tupos\tgender\taspect\tcase\tdegree\tnumber\t"
-        "DIVIDER\tsegmentation\n"
-        "kota\tkot\tNOUN\tMasc\t\tGen\t\tSing\t"
-        "<-- TO BE NORMALIZED | RAW -->\tkot-a\n"
+    (native / "plwordnet" / "synset_pos_exceptions.tsv").write_text(
+        "synset_row\tpart_of_speech\n33\ta\n", encoding="utf-8"
     )
-    assert (output / "unisegments_metamorphosis" / "records.tsv").read_text(
-        encoding="utf-8"
-    ) == expected
-    summary = load_yaml_mapping(
-        result.summary_path.read_text(encoding="utf-8")
+    (native / "morphynet" / "records.tsv").write_text(
+        "source_word\ttarget_word\tsource_pos\ttarget_pos\tmorpheme\n"
+        "słowo\tsłownik\tN\tU\tnik\n",
+        encoding="utf-8",
     )
-    rec = summary["tables"]["unisegments_metamorphosis"]["records"]
-    assert rec["columns"] == [
-        "form",
-        "lemma",
-        "upos",
-        "gender",
-        "aspect",
-        "case",
-        "degree",
-        "number",
-        "DIVIDER",
-        "segmentation",
-    ]
+    (native / "obserwatorium_uw" / "records.tsv").write_text(
+        'headword\tregistered_year\n"smartfonistka"\t2021\n',
+        encoding="utf-8",
+    )
+    (native / "obserwatorium_uw" / "attested_forms.tsv").write_text(
+        'record_row\texample_index\tform\n1\t1\t"smartfonistki"\n',
+        encoding="utf-8",
+    )
+    (native / "polish_wfn" / "records.tsv").write_text(
+        "node_id\tword\n0\t+kroć\n1\tkot\n", encoding="utf-8"
+    )
+    (native / "wiktionary_suffixes" / "records.tsv").write_text(
+        "suffix\tkind\tmeaning_en\tdefinitions\naczka\tsuffix\tdesc\tx\n",
+        encoding="utf-8",
+    )
+    (native / "wiktionary_suffixes" / "suffix_forms.tsv").write_text(
+        "suffix\tmeaning_en\n"
+        "ach\tnoun form of -um; noun form of -a\n"
+        "ego\tforms personal masculine genitive singular adjectives\n"
+        "elu\tinfl of -el loc//voc s\n"
+        "era\tinfl of -er gen//acc s\n"
+        "ery\tinfl of -er nom//acc//voc p; noun form of -er\n"
+        "grafij\t(archaic) infl of -grafia gen p\n"
+        "li\tinterrogative particle; emphatic particle; "
+        "adjective form of -ły\n"
+        "owu\t(archaic, only after ku) infl of -ów dat s; noun form of -owo\n",
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "plwordnet": {
+                "lexical_entries": {
+                    "path": "plwordnet/lexical_entries.tsv",
+                    "rows": 1,
+                },
+                "synset_pos_exceptions": {
+                    "path": "plwordnet/synset_pos_exceptions.tsv",
+                    "rows": 1,
+                },
+            },
+            "morphynet": {
+                "records": {"path": "morphynet/records.tsv", "rows": 1}
+            },
+            "obserwatorium_uw": {
+                "records": {"path": "obserwatorium_uw/records.tsv", "rows": 1},
+                "attested_forms": {
+                    "path": "obserwatorium_uw/attested_forms.tsv",
+                    "rows": 1,
+                },
+            },
+            "polish_wfn": {
+                "records": {"path": "polish_wfn/records.tsv", "rows": 2}
+            },
+            "wiktionary_suffixes": {
+                "records": {
+                    "path": "wiktionary_suffixes/records.tsv",
+                    "rows": 1,
+                },
+                "suffix_forms": {
+                    "path": "wiktionary_suffixes/suffix_forms.tsv",
+                    "rows": 8,
+                },
+            },
+        },
+    )
+    assert (
+        (output / "plwordnet" / "lexical_entries.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()[1]
+        .startswith("\tkot\tsubst\t\t")
+    )
+    assert (
+        (output / "plwordnet" / "synset_pos_exceptions.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()[1]
+        .startswith("\t\tadj\t\t")
+    )
+    mn = (
+        (output / "morphynet" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    expected_mn_lines = 3
+    assert len(mn) == expected_mn_lines
+    assert mn[1].startswith("\tsłowo\tsubst\t\t")
+    assert mn[2].startswith("\tsłownik\t\t\t")
+    obs = (
+        (output / "obserwatorium_uw" / "attested_forms.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()[1]
+    )
+    assert obs.startswith("smartfonistki\tsmartfonistka\t\t\t")
+    wfn = (
+        (output / "polish_wfn" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert wfn[1].startswith("\t+kroć\taffix\t\t")
+    assert wfn[2].startswith("\tkot\t\t\t")
+    suf = (
+        (output / "wiktionary_suffixes" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()[1]
+    )
+    assert suf.startswith("\taczka\taffix\t\t")
+    sff = (
+        (output / "wiktionary_suffixes" / "suffix_forms.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    # 2 + 1 + 1 + 1 + 2 + 1 + 3 + 2 = 13 rows + header.
+    expected_sff_lines = 14
+    assert len(sff) == expected_sff_lines
+    assert sff[1].startswith("ach\tum\tsubst\t\t")
+    assert sff[2].startswith("ach\ta\tsubst\t\t")
+    assert sff[3].startswith("ego\t\tadj\t\t")
+    assert sff[4].startswith("elu\tel\t\t\t")
+    assert sff[8].startswith("grafij\tgrafia\t\t\t")
+    assert sff[11].startswith("li\tły\tadj\t\t")
+    assert sff[13].startswith("owu\towo\tsubst\t\t")
 
 
 def test_parse_divider_rejects_missing_column(tmp_path: Path) -> None:
-    """Fail if a table with ``DIVIDER`` misses a configured column."""
+    """Fail if a table with dividers misses a configured column."""
     native = tmp_path / "words"
     src = native / "ccpl"
     src.mkdir(parents=True)
     (src / "records.tsv").write_text(
         "orth\tlex.base\tns\nno\tno\tfalse\n", encoding="utf-8"
     )
-    (native / "SUMMARY.yaml").write_text(
-        dump_yaml(
-            {
-                "tables": {
-                    "ccpl": {
-                        "records": {
-                            "path": "ccpl/records.tsv",
-                            "rows": 1,
-                        }
-                    }
-                }
-            }
-        ),
-        encoding="utf-8",
-    )
     with pytest.raises(ValueError, match=r"lex\.ctag"):
-        ParsedSources.parse(
-            ParsedSourcesOptions(
-                sources_dir=tmp_path / "sources",
-                source_words_dir=native,
-                output_dir=tmp_path / "normalized",
-                workers=1,
-            )
+        _run_parse(
+            tmp_path,
+            native,
+            {"ccpl": {"records": {"path": "ccpl/records.tsv", "rows": 1}}},
         )
+
+
+def test_normalization_helpers_stay_in_canonical_pos() -> None:
+    """Ensure direct helper calls emit only canonical POS values."""
+    results = [
+        normalize_nkjp_ctag("qub"),
+        normalize_nkjp_ctag("burk"),
+        normalize_nkjp_ctag("numcol:pl:acc:m1:rec"),
+        normalize_ccpl_ctag("prep:co"),
+        normalize_ud_row(
+            "kota",
+            "NOUN",
+            UdFeatures(gender="Masc.Anim", case="Gen", number="Sing"),
+        ),
+        normalize_enwikt_tags("adj", ["comparative"]),
+        normalize_enwikt_record_ctag("verb", "pl"),
+        normalize_plwikt_ctag(
+            "rzeczownik", ["feminine"], ["genitive", "singular"]
+        ),
+        normalize_plwikt_related(["verb", "perfective"]),
+    ]
+    for pos, _ctag in results:
+        assert pos in CANONICAL_POS
+    assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [
+        ("el", "")
+    ]

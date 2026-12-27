@@ -141,19 +141,34 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
         )
 
     (downloads_dir / "lexical" / "nkjp1m").mkdir(parents=True)
-    for split, tokens, lemmas in (
+    for split, tokens, lemmas, tags in (
         (
             "train",
             ["Dom", ",", "123", "słowa", "10-tą", "μm", "(c)maćka"],
             ["dom", ",", "123", "słowo", "10", "dom", "(c)maciek"],
+            [
+                "subst:sg:nom:m3",
+                "interp",
+                "dig",
+                "subst:pl:nom:n:ncol",
+                "adj:sg:acc:f:pos",
+                "sym",
+                "subst:sg:gen:m1",
+            ],
         ),
-        ("dev", ["chciałabym", "że", "że"], ["chcieć", "+ż", "że"]),
-        ("test", ["tylkoforma"], ["tylkolemat"]),
+        (
+            "dev",
+            ["chciałabym", "że", "że"],
+            ["chcieć", "+ż", "że"],
+            ["praet:sg:f:imperf", "part", "comp"],
+        ),
+        ("test", ["tylkoforma"], ["tylkolemat"], ["subst:sg:nom:f"]),
     ):
         (
             downloads_dir / "lexical" / "nkjp1m" / f"nkjp1m_{split}.jsonl"
         ).write_text(
-            json.dumps({"tokens": tokens, "lemmas": lemmas}) + "\n",
+            json.dumps({"tokens": tokens, "lemmas": lemmas, "tags": tags})
+            + "\n",
             encoding="utf-8",
         )
 

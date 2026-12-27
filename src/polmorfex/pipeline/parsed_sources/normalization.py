@@ -1,0 +1,1117 @@
+"""Normalization maps and row expanders for Stage 00c TSV tables."""
+
+import json
+import re
+from collections import defaultdict
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+from polmorfex.core.functions import split_tsv_line
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from pathlib import Path
+
+type NormalizedRow = tuple[str, str, str, str]
+type RowNormalizer = Callable[[list[str]], list[NormalizedRow]]
+
+
+@dataclass(frozen=True, slots=True)
+class TableContext:
+    """Source metadata passed when building a table normalizer."""
+
+    src_root: Path
+    source: str
+    filename: str
+    rel: str
+    full_path: Path | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class UdFeatures:
+    """UD morphological columns extracted from a metamorphosis row."""
+
+    gender: str = ""
+    aspect: str = ""
+    case: str = ""
+    degree: str = ""
+    number: str = ""
+
+
+# NKJP / SGJP / Polimorf / CCPL tag prefix -> canonical coarse POS.
+NKJP_POS_MAP: dict[str, str] = {
+    "subst": "subst",
+    "depr": "subst",
+    "adj": "adj",
+    "adja": "adj",
+    "adjp": "adj",
+    "adjc": "adj",
+    "verb": "verb",
+    "fin": "verb",
+    "bedzie": "verb",
+    "aglt": "verb",
+    "praet": "verb",
+    "impt": "verb",
+    "imps": "verb",
+    "inf": "verb",
+    "pcon": "verb",
+    "pant": "verb",
+    "ger": "verb",
+    "pact": "verb",
+    "pacta": "verb",
+    "ppas": "verb",
+    "winien": "verb",
+    "pred": "verb",
+    "adv": "adv",
+    "ppron12": "pron",
+    "ppron3": "pron",
+    "siebie": "pron",
+    "num": "num",
+    "numcol": "num",
+    "numcomp": "num",
+    "prep": "prep",
+    "conj": "conj",
+    "comp": "comp",
+    "part": "part",
+    "qub": "part",
+    "interj": "interj",
+    "brev": "brev",
+    "frag": "frag",
+    "burk": "frag",
+    "dig": "dig",
+    "romandig": "dig",
+    "sym": "sym",
+    "interp": "interp",
+    "xxx": "x",
+    "xxs": "x",
+    "ign": "x",
+}
+
+# Known corrupted tags in CCPL (6 rows total across 4 unique strings).
+# Unrecoverable tags become empty ctag while preserving coarse pos.
+CCPL_TAG_FIXES: dict[str, tuple[str, str]] = {
+    "subst:sg:nom:N": ("subst", "subst:sg:nom:n"),
+    "ger:sg:nom:n:per:aff": ("verb", "ger:sg:nom:n:perf:aff"),
+    "prep:co": ("prep", ""),
+    "pact:sg:nom:impe": ("verb", ""),
+}
+
+UD_POS_MAP: dict[str, str] = {
+    "NOUN": "subst",
+    "PROPN": "subst",
+    "ADJ": "adj",
+    "VERB": "verb",
+    "ADV": "adv",
+    "PRON": "pron",
+    "NUM": "num",
+    "ADP": "prep",
+    "CCONJ": "conj",
+    "SCONJ": "comp",
+    "PART": "part",
+    "INTJ": "interj",
+    "PUNCT": "interp",
+    "SYM": "sym",
+    "X": "x",
+}
+
+UD_NUMBER_MAP: dict[str, str] = {"Sing": "sg", "Plur": "pl"}
+UD_CASE_MAP: dict[str, str] = {
+    "Nom": "nom",
+    "Gen": "gen",
+    "Dat": "dat",
+    "Acc": "acc",
+    "Ins": "inst",
+    "Loc": "loc",
+    "Voc": "voc",
+}
+UD_GENDER_MAP: dict[str, str] = {
+    "Masc.Hum": "m1",
+    "Masc.Anim": "m2",
+    "Masc.Inan": "m3",
+    "Fem": "f",
+    "Neut": "n",
+}
+UD_DEGREE_MAP: dict[str, str] = {"Pos": "pos", "Cmp": "com", "Sup": "sup"}
+UD_ASPECT_MAP: dict[str, str] = {"Imp": "imperf", "Perf": "perf"}
+
+PLWORDNET_POS_MAP: dict[str, str] = {
+    "n": "subst",
+    "a": "adj",
+    "v": "verb",
+    "r": "adv",
+}
+
+MORPHYNET_POS_MAP: dict[str, str] = {
+    "N": "subst",
+    "J": "adj",
+    "V": "verb",
+    "R": "adv",
+    "U": "",
+}
+
+ENWIKT_POS_MAP: dict[str, str] = {
+    "noun": "subst",
+    "name": "subst",
+    "adj": "adj",
+    "verb": "verb",
+    "adv": "adv",
+    "pron": "pron",
+    "det": "pron",
+    "num": "num",
+    "prep": "prep",
+    "conj": "conj",
+    "particle": "part",
+    "intj": "interj",
+    "prefix": "affix",
+    "suffix": "affix",
+    "phrase": "phrase",
+    "proverb": "phrase",
+}
+
+# head_templates.args.1 in kaikki_enwiktionary/records.tsv.
+# "pl" is language code and "-" means not-comparable; both ignored.
+ENWIKT_HEAD_ARG_MAP: dict[str, tuple[str, str]] = {
+    "m-in": ("subst", "subst:m3"),
+    "m-anml": ("subst", "subst:m2"),
+    "m-pr": ("subst", "subst:m1"),
+    "f": ("subst", "subst:f"),
+    "f-pr": ("subst", "subst:f"),
+    "n": ("subst", "subst:n"),
+    "nv-p": ("subst", "subst:pl:m2.m3.f.n"),
+    "m-anml-p": ("subst", "subst:pl:m2"),
+    "m-in,n": ("subst", "subst:m3.n"),
+    "impf": ("verb", "verb:imperf"),
+    "pf": ("verb", "verb:perf"),
+    "pass": ("verb", "ppas"),
+}
+
+PLWIKT_POS_TITLE_MAP: dict[str, tuple[str, str]] = {
+    "rzeczownik": ("subst", "subst"),
+    "nazwa własna": ("subst", "subst"),
+    "rzeczownikowa": ("subst", "subst"),
+    "rzeczownik odczasownikowy": ("verb", "ger"),
+    "przymiotnik": ("adj", "adj"),
+    "przymiotnikowa": ("adj", "adj"),
+    "imiesłów": ("verb", "verb"),
+    "zaimek pytajny": ("pron", "pron"),
+    "skrótowiec": ("brev", "brev"),
+    "skrót": ("brev", "brev"),
+    "przyrostek": ("affix", "affix"),
+    "słowotwórczy": ("affix", "affix"),
+    "związek frazeologiczny": ("phrase", "phrase"),
+}
+
+PLWIKT_RELATED_POS_MAP: dict[str, str] = {
+    "noun": "subst",
+    "adjective": "adj",
+    "verb": "verb",
+    "adverb": "adv",
+    "interjection": "interj",
+    "numeral": "num",
+    "particle": "part",
+    "pronoun": "pron",
+    "prefix": "affix",
+    "suffix": "affix",
+    "prepositional": "prep",
+    "abbreviation": "brev",
+    "participle": "verb",
+}
+
+CASE_ORDER: tuple[str, ...] = (
+    "nom",
+    "gen",
+    "dat",
+    "acc",
+    "inst",
+    "loc",
+    "voc",
+)
+NUMBER_ORDER: tuple[str, ...] = ("sg", "pl")
+GENDER_ORDER: tuple[str, ...] = ("m1", "m2", "m3", "f", "n")
+PERSON_ORDER: tuple[str, ...] = ("pri", "sec", "ter")
+
+TAG_CASE_MAP: dict[str, str] = {
+    "nominative": "nom",
+    "genitive": "gen",
+    "dative": "dat",
+    "accusative": "acc",
+    "instrumental": "inst",
+    "locative": "loc",
+    "vocative": "voc",
+}
+TAG_NUMBER_MAP: dict[str, str] = {"singular": "sg", "plural": "pl"}
+TAG_PERSON_MAP: dict[str, str] = {
+    "first-person": "pri",
+    "second-person": "sec",
+    "third-person": "ter",
+}
+TAG_DEGREE_MAP: dict[str, str] = {"comparative": "com", "superlative": "sup"}
+
+# Adjectival paradigm matching 00b SUMMARY.yaml paradigm_forms.
+PARADIGM_FORMS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("ego", ("genitive", "masculine", "singular")),
+    ("ej", ("feminine", "genitive", "singular")),
+    ("ego", ("genitive", "neuter", "singular")),
+    ("ych", ("genitive", "plural", "virile")),
+    ("emu", ("dative", "masculine", "singular")),
+    ("ej", ("dative", "feminine", "singular")),
+    ("emu", ("dative", "neuter", "singular")),
+    ("ym", ("dative", "plural", "virile")),
+    ("ego", ("accusative", "animate", "masculine", "singular")),
+    ("y", ("accusative", "inanimate", "masculine", "singular")),
+    ("ą", ("accusative", "feminine", "singular")),
+    ("e", ("accusative", "neuter", "singular")),
+    ("ych", ("accusative", "plural", "virile")),
+    ("ym", ("instrumental", "masculine", "singular")),
+    ("ą", ("feminine", "instrumental", "singular")),
+    ("ym", ("instrumental", "neuter", "singular")),
+    ("ymi", ("instrumental", "plural", "virile")),
+    ("ym", ("locative", "masculine", "singular")),
+    ("ej", ("feminine", "locative", "singular")),
+    ("ym", ("locative", "neuter", "singular")),
+    ("ych", ("locative", "plural", "virile")),
+)
+
+# Standard suffix_forms meaning_en pattern and POS mapping.
+# Maps suffix form POS to canonical word class (subst/adj/verb).
+SUFFIX_FORM_RE = re.compile(r"^(noun|adjective|verb) form of -(\S+)$")
+SUFFIX_INFL_RE = re.compile(r"(?:\([^)]*\)\s*)?infl of -(\S+)\s+")
+SUFFIX_FORMS_POS_MAP: dict[str, str] = {
+    "noun": "subst",
+    "adjective": "adj",
+    "verb": "verb",
+}
+
+
+def unquote_json_str(value: str) -> str:
+    """Decode a JSON-quoted string cell; pass plain cells unchanged."""
+    if value.startswith('"'):
+        return str(json.loads(value))
+    return value
+
+
+def normalize_nkjp_ctag(raw: str) -> tuple[str, str]:
+    """Normalize an NKJP/SGJP tag into ``(pos, ctag)``."""
+    if not raw:
+        return "", ""
+    parts = raw.split(":")
+    head = parts[0]
+    if head not in NKJP_POS_MAP:
+        msg = f"Unknown NKJP/SGJP tag class: {head!r} in {raw!r}"
+        raise ValueError(msg)
+    pos = NKJP_POS_MAP[head]
+    if head == "qub":
+        parts[0] = "part"
+    elif head == "burk":
+        parts[0] = "frag"
+    elif head == "numcol":
+        parts[0] = "num"
+        if "col" not in parts[1:]:
+            parts.append("col")
+    return pos, ":".join(parts)
+
+
+def normalize_ccpl_ctag(raw: str) -> tuple[str, str]:
+    """Normalize a CCPL tag, handling the 4 known corrupted tags."""
+    if raw in CCPL_TAG_FIXES:
+        return CCPL_TAG_FIXES[raw]
+    return normalize_nkjp_ctag(raw)
+
+
+def _extract_ordered(
+    tags: set[str], mapping: dict[str, str], order: tuple[str, ...]
+) -> str:
+    found = {mapping[t] for t in tags if t in mapping}
+    return ".".join(tok for tok in order if tok in found)
+
+
+def _extract_genders(tags: set[str]) -> str:
+    genders: set[str] = set()
+    has_masc = "masculine" in tags
+    if has_masc and ("personal" in tags or "virile" in tags):
+        genders.add("m1")
+    if has_masc and "animate" in tags:
+        genders.add("m2")
+    if has_masc and "inanimate" in tags:
+        genders.add("m3")
+    if "virile" in tags and not has_masc:
+        genders.add("m1")
+    if has_masc and not (
+        {"personal", "virile", "animate", "inanimate"} & tags
+    ):
+        if "nonvirile" in tags:
+            genders.update(("m2", "m3"))
+        else:
+            genders.update(("m1", "m2", "m3"))
+    if "nonvirile" in tags and not (
+        {"masculine", "feminine", "neuter"} & tags
+    ):
+        genders.update(("m2", "m3", "f", "n"))
+    if "feminine" in tags:
+        genders.add("f")
+    if "neuter" in tags:
+        genders.add("n")
+    return ".".join(g for g in GENDER_ORDER if g in genders)
+
+
+def _join_ctag(cls: str, *slots: str) -> str:
+    items = [cls, *(s for s in slots if s)]
+    return ":".join(items)
+
+
+def _ud_verb_ctag(form: str, gen: str, num: str, asp: str) -> str:
+    if not gen and not num:
+        if form.endswith("jąc"):
+            return _join_ctag("pcon", asp)
+        if form.endswith("ć"):
+            return _join_ctag("inf", asp)
+    if gen and num:
+        return _join_ctag("praet", num, gen, asp)
+    return _join_ctag("verb", num, gen, asp)
+
+
+def normalize_ud_row(
+    form: str,
+    upos: str,
+    feats: UdFeatures,
+) -> tuple[str, str]:
+    """Map a ``unisegments_metamorphosis`` UD row to ``(pos, ctag)``."""
+    pos = UD_POS_MAP.get(upos, "")
+    if not pos:
+        msg = f"Unknown UD upos: {upos!r}"
+        raise ValueError(msg)
+    num = UD_NUMBER_MAP.get(feats.number, "")
+    cas = UD_CASE_MAP.get(feats.case, "")
+    gen = UD_GENDER_MAP.get(feats.gender, "")
+    deg = UD_DEGREE_MAP.get(feats.degree, "")
+    asp = UD_ASPECT_MAP.get(feats.aspect, "")
+    by_upos = {
+        "NOUN": _join_ctag("subst", num, cas, gen),
+        "PROPN": _join_ctag("subst", num, cas, gen),
+        "ADJ": _join_ctag("adj", num, cas, gen, deg),
+        "ADV": _join_ctag("adv", deg),
+    }
+    if upos in by_upos:
+        return pos, by_upos[upos]
+    if upos == "VERB":
+        return pos, _ud_verb_ctag(form, gen, num, asp)
+    return pos, pos
+
+
+def _enwikt_participle_ctag(
+    tags: set[str], num: str, cas: str, gen: str
+) -> str:
+    if "adverbial" in tags:
+        return "pant" if "anterior" in tags else "pcon"
+    if "passive" in tags:
+        return _join_ctag("ppas", num, cas, gen)
+    if "active" in tags:
+        return _join_ctag("pact", num, cas, gen)
+    return _join_ctag("verb", num, cas, gen)
+
+
+def _enwikt_verb_ctag(
+    tags: set[str], num: str, cas: str, gen: str, per: str
+) -> str:
+    if "participle" in tags:
+        return _enwikt_participle_ctag(tags, num, cas, gen)
+    asp = "imperf" if "imperfect" in tags else ""
+    if "conditional" in tags:
+        return (
+            _join_ctag("imps", "cond")
+            if "impersonal" in tags
+            else _join_ctag("praet", num, gen, per, asp, "cond")
+        )
+    if "imperative" in tags:
+        return _join_ctag("impt", num, per)
+    if "impersonal" in tags:
+        return "imps"
+    if "past" in tags:
+        return _join_ctag("praet", num, gen, per, asp)
+    return (
+        _join_ctag("fin", num, per)
+        if ("future" in tags or "present" in tags)
+        else _join_ctag("verb", num, gen, per)
+    )
+
+
+def normalize_enwikt_tags(
+    pos_raw: str, tags: list[str], *, head_args2_exc: str = ""
+) -> tuple[str, str]:
+    """Map an enWiktionary ``(pos, tags)`` entry to ``(pos, ctag)``."""
+    pos = ENWIKT_POS_MAP.get(pos_raw, "")
+    if not pos:
+        msg = f"Unknown enWiktionary pos: {pos_raw!r}"
+        raise ValueError(msg)
+    tset = set(tags)
+    num = _extract_ordered(tset, TAG_NUMBER_MAP, NUMBER_ORDER)
+    cas = _extract_ordered(tset, TAG_CASE_MAP, CASE_ORDER)
+    gen = _extract_genders(tset)
+    per = _extract_ordered(tset, TAG_PERSON_MAP, PERSON_ORDER)
+    deg = ""
+    if "comparative" in tset or "comparative" in head_args2_exc:
+        deg = "com"
+    elif "superlative" in tset or "superlative" in head_args2_exc:
+        deg = "sup"
+    akc = "nakc" if "unstressed" in tset else ""
+    by_pos = {
+        "subst": _join_ctag("subst", num, cas, gen),
+        "adj": _join_ctag("adj", num, cas, gen, deg),
+        "adv": _join_ctag("adv", deg),
+        "pron": _join_ctag("pron", num, cas, gen, per, akc),
+        "num": _join_ctag("num", num, cas, gen),
+    }
+    if pos == "verb":
+        return pos, _enwikt_verb_ctag(tset, num, cas, gen, per)
+    return pos, by_pos.get(pos, _join_ctag(pos, num, cas, gen))
+
+
+def normalize_enwikt_record_ctag(
+    pos_raw: str, arg1: str, head_name_exc: str = ""
+) -> tuple[str, str]:
+    """Map ``kaikki_enwiktionary/records.tsv`` to ``(pos, ctag)``."""
+    pos = ENWIKT_POS_MAP.get(pos_raw, "")
+    if not pos:
+        msg = f"Unknown enWiktionary pos: {pos_raw!r}"
+        raise ValueError(msg)
+    if arg1 in {"", "pl", "-"}:
+        return pos, ""
+    if arg1 == "pass" and head_name_exc == "pl-participle":
+        return "verb", "ppas"
+    mapped = ENWIKT_HEAD_ARG_MAP.get(arg1)
+    if mapped is not None:
+        return pos, mapped[1]
+    return pos, ""
+
+
+def normalize_plwikt_ctag(
+    pos_title: str,
+    lemma_tags: list[str],
+    form_tags: list[str] | None = None,
+) -> tuple[str, str]:
+    """Map a plWiktionary entry/form to ``(pos, ctag)``."""
+    base = PLWIKT_POS_TITLE_MAP.get(pos_title)
+    if base is None:
+        msg = f"Unknown plWiktionary pos_title: {pos_title!r}"
+        raise ValueError(msg)
+    pos, cls = base
+    lset = set(lemma_tags)
+    fset = set(form_tags) if form_tags is not None else set()
+    combined = lset | fset
+    num = _extract_ordered(fset or lset, TAG_NUMBER_MAP, NUMBER_ORDER)
+    cas = _extract_ordered(fset, TAG_CASE_MAP, CASE_ORDER)
+    form_gen = _extract_genders(fset)
+    lemma_gen = _extract_genders(lset)
+    gen = form_gen or lemma_gen
+    deg = ""
+    if "comparative" in combined:
+        deg = "com"
+    elif "superlative" in combined:
+        deg = "sup"
+    if cls == "subst":
+        return pos, _join_ctag("subst", num, cas, gen)
+    if cls == "adj":
+        return pos, _join_ctag("adj", num, cas, gen, deg)
+    if cls in {"ger", "verb"}:
+        if "gerund" in lset:
+            return "verb", _join_ctag("ger", num, cas, gen)
+        return pos, _join_ctag(cls, num, cas, gen)
+    return pos, _join_ctag(cls, num, cas, gen) if (num or cas or gen) else ""
+
+
+def normalize_plwikt_related(tags: list[str]) -> tuple[str, str]:
+    """Map plWiktionary ``related.tsv`` tags to ``(pos, ctag)``."""
+    tset = set(tags)
+    pos = ""
+    for tag in tags:
+        if tag in PLWIKT_RELATED_POS_MAP:
+            pos = PLWIKT_RELATED_POS_MAP[tag]
+            break
+    gen = _extract_genders(tset)
+    num = _extract_ordered(tset, TAG_NUMBER_MAP, NUMBER_ORDER)
+    asp = ""
+    if "imperfective" in tset:
+        asp = "imperf"
+    elif "perfective" in tset:
+        asp = "perf"
+    ctag = (
+        _join_ctag(pos, num, gen, asp) if pos and (num or gen or asp) else ""
+    )
+    if not pos and (num or gen or asp):
+        ctag = ":".join(s for s in (num, gen, asp) if s)
+    return pos, ctag
+
+
+def expand_suffix_forms_meaning(meaning: str) -> list[tuple[str, str]]:
+    """Expand ``meaning_en`` into ``(lemma, pos)`` pairs."""
+    out: list[tuple[str, str]] = []
+    for raw_part in meaning.split(";"):
+        part = raw_part.strip()
+        if not part:
+            continue
+        if match := SUFFIX_FORM_RE.match(part):
+            pos = SUFFIX_FORMS_POS_MAP[match.group(1)]
+            out.append((match.group(2), pos))
+        elif match := SUFFIX_INFL_RE.search(part):
+            out.append((match.group(1), ""))
+        elif "adjectives" in part:
+            out.append(("", "adj"))
+        elif "particle" in part:
+            out.append(("", "part"))
+        else:
+            out.append(("", ""))
+    return out or [("", "")]
+
+
+def _col_index(header: list[str], name: str, rel: str) -> int:
+    try:
+        return header.index(name)
+    except ValueError as exc:
+        msg = f"Missing required column {name!r} in {rel}"
+        raise ValueError(msg) from exc
+
+
+def _read_single_col(path: Path, col: str) -> list[str]:
+    with path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        idx = _col_index(header, col, str(path))
+        return [split_tsv_line(line)[idx] for line in fh if line.strip()]
+
+
+def _read_id_map(
+    path: Path, id_col: str, val_col: str, *, unquote: bool = False
+) -> dict[str, str]:
+    with path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        ki = _col_index(header, id_col, str(path))
+        vi = _col_index(header, val_col, str(path))
+        out: dict[str, str] = {}
+        for line in fh:
+            if not line.strip():
+                continue
+            cells = split_tsv_line(line)
+            val = unquote_json_str(cells[vi]) if unquote else cells[vi]
+            out[cells[ki]] = val
+        return out
+
+
+def _read_json_id_map[T](
+    path: Path, id_col: str, val_col: str
+) -> dict[str, T]:
+    with path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        ki = _col_index(header, id_col, str(path))
+        vi = _col_index(header, val_col, str(path))
+        out: dict[str, T] = {}
+        for line in fh:
+            if not line.strip():
+                continue
+            cells = split_tsv_line(line)
+            out[cells[ki]] = json.loads(cells[vi])
+        return out
+
+
+def _read_row_list_map(
+    path: Path, row_col: str, val_col: str
+) -> dict[int, list[str]]:
+    if not path.exists():
+        return {}
+    out: dict[int, list[str]] = defaultdict(list)
+    with path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        ri = _col_index(header, row_col, str(path))
+        vi = _col_index(header, val_col, str(path))
+        for line in fh:
+            if not line.strip():
+                continue
+            cells = split_tsv_line(line)
+            out[int(cells[ri])].append(unquote_json_str(cells[vi]))
+    return out
+
+
+def _read_row_str_map(
+    path: Path, row_col: str, val_col: str
+) -> dict[int, str]:
+    if not path.exists():
+        return {}
+    out: dict[int, str] = {}
+    with path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        ri = _col_index(header, row_col, str(path))
+        vi = _col_index(header, val_col, str(path))
+        for line in fh:
+            if not line.strip():
+                continue
+            cells = split_tsv_line(line)
+            out[int(cells[ri])] = unquote_json_str(cells[vi])
+    return out
+
+
+def _build_orig_row_resolver(
+    full_path: Path | None, sample_header: list[str]
+) -> Callable[[list[str]], int]:
+    """Map a sample row to its 1-based index in ``full_path``."""
+    if full_path is None or not full_path.exists():
+        counter = 0
+
+        def _seq(_cells: list[str]) -> int:
+            nonlocal counter
+            counter += 1
+            return counter
+
+        return _seq
+    with full_path.open(encoding="utf-8") as fh:
+        full_header = split_tsv_line(fh.readline())
+        idxs = [sample_header.index(col) for col in full_header]
+        row_to_idx: dict[tuple[str, ...], int] = {}
+        for i, line in enumerate(fh, 1):
+            row_to_idx[tuple(split_tsv_line(line))] = i
+
+    def _lookup(cells: list[str]) -> int:
+        return row_to_idx[tuple(cells[j] for j in idxs)]
+
+    return _lookup
+
+
+def _build_sgjp_like(
+    src_dir: Path, header: list[str], rel: str
+) -> RowNormalizer:
+    fi = _col_index(header, "form", rel)
+    li = _col_index(header, "lexeme_row", rel)
+    ti = _col_index(header, "tag", rel)
+    lexemes = _read_single_col(src_dir / "lexemes.tsv", "lemma")
+    raw_tags = _read_id_map(src_dir / "tags_schemas.tsv", "tag_id", "tag")
+    tag_map = {k: normalize_nkjp_ctag(v) for k, v in raw_tags.items()}
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        pos, ctag = tag_map[cells[ti]]
+        return [(cells[fi], lexemes[int(cells[li]) - 1], pos, ctag)]
+
+    return _norm
+
+
+def _build_kaikki_en_inflected(
+    src_dir: Path,
+    header: list[str],
+    rel: str,
+    full_path: Path | None,
+) -> RowNormalizer:
+    wi = _col_index(header, "word", rel)
+    pi = _col_index(header, "pos", rel)
+    li = _col_index(header, "senses.form_of.word", rel)
+    ti = _col_index(header, "senses.tags", rel)
+    schemas: dict[str, list[str]] = _read_json_id_map(
+        src_dir / "inflected_forms_tags_schemas.tsv",
+        "schema_id",
+        "senses.tags",
+    )
+    alts = _read_row_list_map(
+        src_dir / "inflected_forms_alternatives.tsv",
+        "inflected_row",
+        "form",
+    )
+    excs = _read_row_str_map(
+        src_dir / "inflected_forms_head_args2_exceptions.tsv",
+        "inflected_row",
+        "head_templates.args.2",
+    )
+    orig_row = _build_orig_row_resolver(full_path, header)
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        row_id = orig_row(cells)
+        word = unquote_json_str(cells[wi])
+        lemma = unquote_json_str(cells[li])
+        pos_raw = unquote_json_str(cells[pi])
+        pos, ctag = normalize_enwikt_tags(
+            pos_raw,
+            schemas[cells[ti]],
+            head_args2_exc=excs.get(row_id, ""),
+        )
+        rows: list[NormalizedRow] = [(word, lemma, pos, ctag)]
+        rows.extend((alt, lemma, pos, ctag) for alt in alts.get(row_id, ()))
+        return rows
+
+    return _norm
+
+
+def _build_kaikki_en_declinable(
+    src_dir: Path,
+    header: list[str],
+    rel: str,
+    full_path: Path | None,
+) -> RowNormalizer:
+    wi = _col_index(header, "word", rel)
+    li = _col_index(header, "senses.form_of.word", rel)
+    ti = _col_index(header, "senses.tags", rel)
+    schemas: dict[str, list[str]] = _read_json_id_map(
+        src_dir / "declinable_forms_tags_schemas.tsv",
+        "schema_id",
+        "senses.tags",
+    )
+    alts = _read_row_list_map(
+        src_dir / "declinable_forms_alternatives.tsv",
+        "record_row",
+        "form",
+    )
+    excs = _read_row_str_map(
+        src_dir / "declinable_forms_head_args2_exceptions.tsv",
+        "record_row",
+        "head_templates.args.2",
+    )
+    orig_row = _build_orig_row_resolver(full_path, header)
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        row_id = orig_row(cells)
+        word = unquote_json_str(cells[wi])
+        lemma = unquote_json_str(cells[li])
+        base_tags = schemas[cells[ti]]
+        exc = excs.get(row_id, "")
+        pos_raw = (
+            "adj"
+            if ("comparative" in base_tags or "superlative" in base_tags)
+            else "verb"
+        )
+        pos, base_ctag = normalize_enwikt_tags(
+            pos_raw, base_tags, head_args2_exc=exc
+        )
+        rows: list[NormalizedRow] = [(word, lemma, pos, base_ctag)]
+        if word.endswith("y"):
+            stem = word[:-1]
+            for ending, ptags in PARADIGM_FORMS:
+                ppos, pctag = normalize_enwikt_tags(
+                    pos_raw, [*base_tags, *ptags], head_args2_exc=exc
+                )
+                rows.append((stem + ending, lemma, ppos, pctag))
+        rows.extend(
+            (alt, lemma, pos, base_ctag) for alt in alts.get(row_id, ())
+        )
+        return rows
+
+    return _norm
+
+
+def _build_kaikki_en_records(
+    src_dir: Path,
+    header: list[str],
+    rel: str,
+    full_path: Path | None,
+) -> RowNormalizer:
+    wi = _col_index(header, "word", rel)
+    pi = _col_index(header, "pos", rel)
+    ai = _col_index(header, "head_templates.args.1", rel)
+    excs = _read_row_str_map(
+        src_dir / "records_head_name_exceptions.tsv",
+        "record_row",
+        "head_templates.name",
+    )
+    orig_row = _build_orig_row_resolver(full_path, header)
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        row_id = orig_row(cells)
+        lemma = unquote_json_str(cells[wi])
+        pos_raw = unquote_json_str(cells[pi])
+        arg1 = unquote_json_str(cells[ai])
+        pos, ctag = normalize_enwikt_record_ctag(
+            pos_raw, arg1, excs.get(row_id, "")
+        )
+        return [("", lemma, pos, ctag)]
+
+    return _norm
+
+
+def _build_kaikki_pl_records(
+    src_dir: Path, header: list[str], rel: str
+) -> RowNormalizer:
+    wi = _col_index(header, "word", rel)
+    pi = _col_index(header, "pos_title", rel)
+    ti = _col_index(header, "tags", rel)
+    ffi = _col_index(header, "forms.form", rel)
+    fti = _col_index(header, "forms.tags", rel)
+    pos_titles = _read_id_map(
+        src_dir / "pos_titles.tsv", "pos_title_id", "pos_title", unquote=True
+    )
+    lemma_tags_map: dict[str, list[str]] = _read_json_id_map(
+        src_dir / "tags_schemas.tsv", "schema_id", "tags"
+    )
+    form_tags_map: dict[str, list[list[str]]] = _read_json_id_map(
+        src_dir / "forms_tags_schemas.tsv", "schema_id", "forms.tags"
+    )
+    endings_map: dict[str, tuple[int, list[str]]] = {}
+    with (src_dir / "forms_endings.tsv").open(encoding="utf-8") as fh:
+        eh = split_tsv_line(fh.readline())
+        eki = _col_index(eh, "pattern_id", "forms_endings.tsv")
+        eci = _col_index(eh, "cut", "forms_endings.tsv")
+        eei = _col_index(eh, "endings", "forms_endings.tsv")
+        for line in fh:
+            if not line.strip():
+                continue
+            ec = split_tsv_line(line)
+            endings_map[ec[eki]] = (int(ec[eci]), json.loads(ec[eei]))
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        word = unquote_json_str(cells[wi])
+        pos_title = pos_titles[cells[pi]]
+        ltags = lemma_tags_map[cells[ti]] if cells[ti] else []
+        ff_id = cells[ffi]
+        ft_id = cells[fti]
+        rows: list[NormalizedRow] = []
+        generated: set[str] = set()
+        if ff_id or ft_id:
+            cut, endings = endings_map[ff_id]
+            ftags_list = form_tags_map[ft_id]
+            if len(endings) != len(ftags_list):
+                msg = (
+                    f"Length mismatch in {rel}: pattern {ff_id} has "
+                    f"{len(endings)} endings, schema {ft_id} has "
+                    f"{len(ftags_list)} tag lists"
+                )
+                raise ValueError(msg)
+            stem = word[:-cut] if cut else word
+            for ending, ftags in zip(endings, ftags_list, strict=True):
+                form = stem + ending
+                generated.add(form)
+                pos, ctag = normalize_plwikt_ctag(pos_title, ltags, ftags)
+                rows.append((form, word, pos, ctag))
+        if word not in generated:
+            lpos, lctag = normalize_plwikt_ctag(pos_title, ltags)
+            rows.append((word, word, lpos, lctag))
+        return rows
+
+    return _norm
+
+
+def _build_kaikki_pl_related(
+    src_dir: Path, header: list[str], rel: str
+) -> RowNormalizer:
+    wi = _col_index(header, "word", rel)
+    ti = _col_index(header, "tags_id", rel)
+    schemas: dict[str, list[str]] = _read_json_id_map(
+        src_dir / "related_tags_schemas.tsv", "schema_id", "tags"
+    )
+    cache = {k: normalize_plwikt_related(v) for k, v in schemas.items()}
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        word = unquote_json_str(cells[wi])
+        pos, ctag = cache[cells[ti]] if cells[ti] else ("", "")
+        return [("", word, pos, ctag)]
+
+    return _norm
+
+
+def _build_obserwatorium_attested(
+    src_dir: Path, header: list[str], rel: str
+) -> RowNormalizer:
+    fi = _col_index(header, "form", rel)
+    ri = _col_index(header, "record_row", rel)
+    headwords = [
+        unquote_json_str(hw)
+        for hw in _read_single_col(src_dir / "records.tsv", "headword")
+    ]
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        form = unquote_json_str(cells[fi])
+        lemma = headwords[int(cells[ri]) - 1]
+        return [(form, lemma, "", "")]
+
+    return _norm
+
+
+def _build_simple_lemma(
+    header: list[str], rel: str, col: str, *, unquote: bool, pos: str = ""
+) -> RowNormalizer:
+    idx = _col_index(header, col, rel)
+    if unquote:
+        return lambda cells: [("", unquote_json_str(cells[idx]), pos, "")]
+    return lambda cells: [("", cells[idx], pos, "")]
+
+
+def _build_ccpl(header: list[str], rel: str) -> RowNormalizer:
+    oi = _col_index(header, "orth", rel)
+    bi = _col_index(header, "lex.base", rel)
+    ci = _col_index(header, "lex.ctag", rel)
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        form = unquote_json_str(cells[oi])
+        lemma = unquote_json_str(cells[bi])
+        pos, ctag = normalize_ccpl_ctag(unquote_json_str(cells[ci]))
+        return [(form, lemma, pos, ctag)]
+
+    return _norm
+
+
+def _build_nkjp1m(src_dir: Path, header: list[str], rel: str) -> RowNormalizer:
+    tok_i = _col_index(header, "tokens", rel)
+    tag_i = _col_index(header, "tags", rel)
+    raw_tags = _read_id_map(src_dir / "tags_schemas.tsv", "tag_id", "tags")
+    tag_map = {k: normalize_nkjp_ctag(v) for k, v in raw_tags.items()}
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        tok = cells[tok_i]
+        pos, ctag = tag_map[cells[tag_i]]
+        return [(tok, tok, pos, ctag)]
+
+    return _norm
+
+
+def _build_ud(header: list[str], rel: str) -> RowNormalizer:
+    fi = _col_index(header, "form", rel)
+    li = _col_index(header, "lemma", rel)
+    ui = _col_index(header, "upos", rel)
+    gi = _col_index(header, "gender", rel)
+    ai = _col_index(header, "aspect", rel)
+    ci = _col_index(header, "case", rel)
+    di = _col_index(header, "degree", rel)
+    ni = _col_index(header, "number", rel)
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        form = cells[fi]
+        pos, ctag = normalize_ud_row(
+            form,
+            cells[ui],
+            UdFeatures(
+                gender=cells[gi],
+                aspect=cells[ai],
+                case=cells[ci],
+                degree=cells[di],
+                number=cells[ni],
+            ),
+        )
+        return [(form, cells[li], pos, ctag)]
+
+    return _norm
+
+
+def _build_plwordnet_entries(header: list[str], rel: str) -> RowNormalizer:
+    wi = _col_index(header, "written_form", rel)
+    pi = _col_index(header, "part_of_speech", rel)
+    return lambda cells: [("", cells[wi], PLWORDNET_POS_MAP[cells[pi]], "")]
+
+
+def _build_plwordnet_exceptions(header: list[str], rel: str) -> RowNormalizer:
+    pi = _col_index(header, "part_of_speech", rel)
+    return lambda cells: [("", "", PLWORDNET_POS_MAP[cells[pi]], "")]
+
+
+def _build_morphynet(header: list[str], rel: str) -> RowNormalizer:
+    sw = _col_index(header, "source_word", rel)
+    tw = _col_index(header, "target_word", rel)
+    sp = _col_index(header, "source_pos", rel)
+    tp = _col_index(header, "target_pos", rel)
+    return lambda cells: [
+        ("", cells[sw], MORPHYNET_POS_MAP[cells[sp]], ""),
+        ("", cells[tw], MORPHYNET_POS_MAP[cells[tp]], ""),
+    ]
+
+
+def _build_polish_wfn(header: list[str], rel: str) -> RowNormalizer:
+    wi = _col_index(header, "word", rel)
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        word = cells[wi]
+        pos = "affix" if word[:1] in {"+", "-"} else ""
+        return [("", word, pos, "")]
+
+    return _norm
+
+
+def _build_suffix_forms(header: list[str], rel: str) -> RowNormalizer:
+    si = _col_index(header, "suffix", rel)
+    mi = _col_index(header, "meaning_en", rel)
+
+    def _norm(cells: list[str]) -> list[NormalizedRow]:
+        suffix = cells[si]
+        return [
+            (suffix, lemma, pos, "")
+            for lemma, pos in expand_suffix_forms_meaning(cells[mi])
+        ]
+
+    return _norm
+
+
+type _Builder = Callable[[TableContext, list[str]], RowNormalizer]
+
+_SIMPLE_LEMMA_SPECS: dict[tuple[str, str], tuple[str, bool, str]] = {
+    ("obserwatorium_uw", "records.tsv"): ("headword", True, ""),
+    ("obserwatorium_uw", "redirects.tsv"): ("headword", True, ""),
+    ("obserwatorium_uw", "references.tsv"): ("target", True, ""),
+    ("obserwatorium_uw", "variants.tsv"): ("variant", True, ""),
+    ("wiktionary_suffixes", "records.tsv"): ("suffix", False, "affix"),
+}
+
+_NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
+    ("ccpl", "records.tsv"): lambda _ctx, h: _build_ccpl(h, _ctx.rel),
+    ("sgjp", "records.tsv"): lambda ctx, h: _build_sgjp_like(
+        ctx.src_root / ctx.source, h, ctx.rel
+    ),
+    ("polimorf", "records.tsv"): lambda ctx, h: _build_sgjp_like(
+        ctx.src_root / ctx.source, h, ctx.rel
+    ),
+    ("nkjp1m", "records.tsv"): lambda ctx, h: _build_nkjp1m(
+        ctx.src_root / ctx.source, h, ctx.rel
+    ),
+    ("unisegments_metamorphosis", "records.tsv"): lambda ctx, h: _build_ud(
+        h, ctx.rel
+    ),
+    ("kaikki_enwiktionary", "inflected_forms.tsv"): (
+        lambda ctx, h: _build_kaikki_en_inflected(
+            ctx.src_root / ctx.source, h, ctx.rel, ctx.full_path
+        )
+    ),
+    ("kaikki_enwiktionary", "declinable_forms.tsv"): (
+        lambda ctx, h: _build_kaikki_en_declinable(
+            ctx.src_root / ctx.source, h, ctx.rel, ctx.full_path
+        )
+    ),
+    ("kaikki_enwiktionary", "records.tsv"): (
+        lambda ctx, h: _build_kaikki_en_records(
+            ctx.src_root / ctx.source, h, ctx.rel, ctx.full_path
+        )
+    ),
+    ("kaikki_plwiktionary", "records.tsv"): (
+        lambda ctx, h: _build_kaikki_pl_records(
+            ctx.src_root / ctx.source, h, ctx.rel
+        )
+    ),
+    ("kaikki_plwiktionary", "related.tsv"): (
+        lambda ctx, h: _build_kaikki_pl_related(
+            ctx.src_root / ctx.source, h, ctx.rel
+        )
+    ),
+    ("plwordnet", "lexical_entries.tsv"): (
+        lambda ctx, h: _build_plwordnet_entries(h, ctx.rel)
+    ),
+    ("plwordnet", "synset_pos_exceptions.tsv"): (
+        lambda ctx, h: _build_plwordnet_exceptions(h, ctx.rel)
+    ),
+    ("morphynet", "records.tsv"): lambda ctx, h: _build_morphynet(h, ctx.rel),
+    ("obserwatorium_uw", "attested_forms.tsv"): (
+        lambda ctx, h: _build_obserwatorium_attested(
+            ctx.src_root / ctx.source, h, ctx.rel
+        )
+    ),
+    ("polish_wfn", "records.tsv"): lambda ctx, h: _build_polish_wfn(
+        h, ctx.rel
+    ),
+    ("wiktionary_suffixes", "suffix_forms.tsv"): (
+        lambda ctx, h: _build_suffix_forms(h, ctx.rel)
+    ),
+}
+
+
+def build_table_normalizer(
+    ctx: TableContext,
+    header: list[str],
+) -> RowNormalizer:
+    """Create a streaming row normalizer for one Stage 00c table."""
+    key = (ctx.source, ctx.filename)
+    if key in _SIMPLE_LEMMA_SPECS:
+        col, unq, pos = _SIMPLE_LEMMA_SPECS[key]
+        return _build_simple_lemma(header, ctx.rel, col, unquote=unq, pos=pos)
+    builder = _NORMALIZER_BUILDERS.get(key)
+    if builder is None:
+        msg = (
+            f"No Stage 00c normalizer registered for "
+            f"{ctx.source}/{ctx.filename}"
+        )
+        raise ValueError(msg)
+    return builder(ctx, header)
