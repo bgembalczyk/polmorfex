@@ -12,6 +12,10 @@ if TYPE_CHECKING:
 type ParquetRow = tuple[object, ...]
 type ParquetBatch = Sequence[ParquetRow]
 
+# Why a record of Stage 00b goes aside: the reason and the columns
+# which caused it.
+type Hit = tuple[str, tuple[str, ...]]
+
 
 # Arrow types of the scalar Python types, keyed by the Python type.
 SCALARS: dict[type, pa.DataType] = {

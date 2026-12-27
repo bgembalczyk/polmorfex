@@ -1,44 +1,16 @@
-"""Defer whole records of a main table on the user's lists.
-
-A condition reads a cell as Stage 00b would write it. A record with a
-value known to be wrong goes aside for that reason, before any of the
-conditions, which also take correct data.
-"""
+"""The conditions of one table, with its repeated values."""
 
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 
-from polmorfex.core.source_registry import SourceRegistry
+from polmorfex.pipeline.constants import NO_HIT
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Mapping
 
-type Hit = tuple[str, tuple[str, ...]]
-
-NO_HIT: Hit = ("", ())
-
-
-@dataclass(frozen=True, slots=True)
-class Condition:
-    """Defer a record whose ``column`` passes ``test``."""
-
-    reason: str
-    column: str
-    test: Literal["filled", "empty", "repeated"] = "filled"
-
-    def holds(self, cell: str, repeated: frozenset[str]) -> bool:
-        """Tell whether ``cell`` meets the condition."""
-        if self.test == "empty":
-            return not cell
-        return bool(cell) and (self.test == "filled" or cell in repeated)
-
-
-# The conditions of a source, in the order which gives the reason. A
-# table is only tested on the columns it has.
-LISTED_CONDITIONS: SourceRegistry[tuple[Condition, ...]] = SourceRegistry(
-    "LISTED_CONDITIONS"
-)
+    from polmorfex.pipeline.listed_deferral.condition import Condition
+    from polmorfex.pipeline.types import Hit
 
 
 @dataclass(slots=True)

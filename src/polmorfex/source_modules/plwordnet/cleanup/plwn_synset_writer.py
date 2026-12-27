@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, ClassVar
 
 from polmorfex.core.io import escape
-from polmorfex.pipeline.listed_deferral import NO_HIT, Hit
+from polmorfex.pipeline.constants import NO_HIT
 from polmorfex.source_modules.plwordnet.cleanup.constants import (
     MALFORMED_DEFINITION_REASON,
     PLWN_ID_SUFFIXES,
@@ -30,6 +30,8 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from contextlib import ExitStack
     from typing import Any
+
+    from polmorfex.pipeline.types import Hit
 
 
 @dataclass(slots=True)

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, ClassVar
 
 from polmorfex.core.io import escape, unescape
-from polmorfex.pipeline.listed_deferral import NO_HIT, Hit
+from polmorfex.pipeline.constants import NO_HIT
 from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLACEHOLDER_EXAMPLE_REASON,
     PLWN_ENTRIES_KEY,
@@ -30,6 +30,7 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from typing import Any
 
+    from polmorfex.pipeline.types import Hit
     from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
         PlwnRelation,
     )

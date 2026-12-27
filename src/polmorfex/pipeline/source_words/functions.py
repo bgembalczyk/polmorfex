@@ -7,6 +7,7 @@ from polmorfex.pipeline.conditional_defaults import (
     conditional_defaults_for,
     encode_defaults,
 )
+from polmorfex.pipeline.constants import NO_HIT
 from polmorfex.pipeline.derived_rows import RowFolder, derived_rows_for
 from polmorfex.pipeline.item_deferral import (
     ITEM_DEFERRAL_SPECS,
@@ -19,7 +20,6 @@ from polmorfex.pipeline.kaikki_deferral import (
 from polmorfex.pipeline.kaikki_en_cleanup import RECORDS_PART
 from polmorfex.pipeline.listed_deferral import (
     LISTED_CONDITIONS,
-    NO_HIT,
     RecordLists,
 )
 from polmorfex.pipeline.pl_cleanup import (
@@ -37,7 +37,6 @@ from polmorfex.pipeline.singleton_lists import (
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Mapping
 
-    from polmorfex.pipeline.listed_deferral import Hit
     from polmorfex.pipeline.sense_id import SplitIdSpec
     from polmorfex.pipeline.source_words.hooks import TableEncoder
     from polmorfex.pipeline.source_words.raw_source import RawSource
@@ -46,6 +45,7 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.table_writers.row_checks import (
         RowChecks,
     )
+    from polmorfex.pipeline.types import Hit
 
 
 def with_synthetic_columns(source: str, columns: list[str]) -> list[str]:

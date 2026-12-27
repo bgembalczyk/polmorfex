@@ -14,10 +14,10 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import Any, ClassVar
 
-    from polmorfex.pipeline.listed_deferral import Hit
     from polmorfex.pipeline.source_words.raw_source import RawSource
     from polmorfex.pipeline.source_words.reshape import Reshape
     from polmorfex.pipeline.source_words.source_row import SourceRow
+    from polmorfex.pipeline.types import Hit
 
 
 class TableEncoder(Protocol):

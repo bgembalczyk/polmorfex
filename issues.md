@@ -1115,18 +1115,18 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-414 — rozdzielić `pipeline/listed_deferral.py` na moduły, `types.py` i `constants.py`
 
-- [ ] Przenieść alias typu `Hit` z
+- [x] Przenieść alias typu `Hit` z
   `src/polmorfex/pipeline/listed_deferral.py` do nowego modułu
   `src/polmorfex/pipeline/types.py`.
-- [ ] Przenieść stałą `NO_HIT` z `pipeline/listed_deferral.py` do
+- [x] Przenieść stałą `NO_HIT` z `pipeline/listed_deferral.py` do
   `src/polmorfex/pipeline/constants.py` (z importem `Hit` z
   `pipeline/types.py`) i dodać `NO_HIT` do `__all__`.
-- [ ] Przenieść klasy `Condition` i `RecordLists` do osobnych plików
+- [x] Przenieść klasy `Condition` i `RecordLists` do osobnych plików
   (np. zamieniając `pipeline/listed_deferral.py` w pakiet
   `src/polmorfex/pipeline/listed_deferral/` z modułami `condition.py`,
   `record_lists.py`, `registry.py` dla `LISTED_CONDITIONS`
   i `__init__.py` z eksportami).
-- [ ] Zaktualizować importy `Hit` i `NO_HIT` w całym kodzie (m.in.
+- [x] Zaktualizować importy `Hit` i `NO_HIT` w całym kodzie (m.in.
   `source_modules/plwordnet/cleanup/plwn_synset_writer.py`,
   `plwn_entry_writer.py`, `pipeline/source_words/functions.py`,
   `pipeline/source_words/hooks.py`, `pipeline/listed_deferral/`)
@@ -1140,6 +1140,12 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `tests/test_listed_deferral.py`
   i `tests/test_source_words.py`.
+- Wykonano 2026-12-27: `listed_deferral.py` zastąpiony pakietem
+  (`condition.py`, `record_lists.py`, `registry.py`, `__init__.py`);
+  `Hit` w `pipeline/types.py`, `NO_HIT` w `pipeline/constants.py`
+  (w `__all__`); importy zaktualizowane w `source_words/functions.py`,
+  `source_words/hooks.py` i writerach plWordNet. Bramki: ruff, mypy
+  --strict, lint-imports (3 kontrakty) i pytest (741) przechodzą.
 
 ### REF-415 — podzielić `pipeline/item_deferral.py` na pakiet i uprościć wynik `split_broken_items`
 
