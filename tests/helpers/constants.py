@@ -5,6 +5,7 @@ from typing import Any
 
 from hypothesis import strategies as st
 
+from polmorfex.pipeline.item_deferral import BrokenItem, ItemDeferralSpec
 from polmorfex.source_modules.ccpl.table import TOKEN_ROWS
 
 # ``st.text()`` excludes surrogate code points, so every sample always
@@ -243,3 +244,16 @@ CASES = [
     ("O\u0301", "ó"),
     ("İ", "i\u0307"),
 ]
+
+
+# Item-deferral spec for the ``wiktionary_prefixes`` source: broken
+# values listed here leave their cells and are deferred as records.
+WIKTIONARY_PREFIX_ITEM_SPEC = ItemDeferralSpec(
+    key_column="prefix",
+    items=(
+        BrokenItem("mega", "meaning_pl", "106", "lost_exponent"),
+        BrokenItem("heksa", "examples", "heksamtr", "misspelled_example"),
+        BrokenItem("homo", "etymology_pl", "a; b", "merged_etymologies"),
+    ),
+    separators={"meaning_pl": "; ", "examples": ","},
+)

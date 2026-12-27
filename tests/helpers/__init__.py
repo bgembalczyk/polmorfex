@@ -46,6 +46,7 @@ from tests.helpers.constants import (
     TWO,
     UNCHANGED,
     USAGE_ERROR,
+    WIKTIONARY_PREFIX_ITEM_SPEC,
     Token,
 )
 from tests.helpers.fixtures import (
@@ -106,6 +107,7 @@ __all__ = [
     "TWO",
     "UNCHANGED",
     "USAGE_ERROR",
+    "WIKTIONARY_PREFIX_ITEM_SPEC",
     "Token",
     "adecl_paradigm",
     "ccpl_merge_forms",

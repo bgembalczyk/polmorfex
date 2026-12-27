@@ -1433,7 +1433,7 @@ tylko `json_values` i `COMMON_NAME`
   `_write_deferred_relations` i `_write_pos_exceptions`. Zaktualizować
   importy i wywołania w `functions.py`, `plwn_synset_writer.py`
   i `plwn_entry_writer.py`.
-- [ ] Uprościć typy wyników (lub zastąpić je nazwanymi typami/klasami)
+- [x] Uprościć typy wyników (lub zastąpić je nazwanymi typami/klasami)
   funkcji z `plwordnet/cleanup/functions.py`: `without_inverses`,
   `relation_columns` (`_relation_columns`), `extract_plwn_synset`,
   `extract_plwn_entry`,
@@ -1520,7 +1520,7 @@ tylko `json_values` i `COMMON_NAME`
 
 ### REF-426 — przenieść pomocniki i stałe z testów do `tests/helpers/`
 
-- [ ] Przenieść `_SPEC` z
+- [x] Przenieść `_SPEC` z
   `tests/source_modules/test_wiktionary_prefixes.py` do
   `tests/helpers/constants.py` jako publiczną, opisową stałą (np.
   `WIKTIONARY_PREFIX_ITEM_SPEC`), dodać ją do `__all__`
