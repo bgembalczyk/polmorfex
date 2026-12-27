@@ -27,7 +27,6 @@ from polmorfex.pipeline.form_headers import FormHeaderMerger
 from polmorfex.pipeline.inflected_cleanup import HeadTemplateRestorer
 from polmorfex.pipeline.kaikki_en_cleanup import KaikkiEnFormRestorer
 from polmorfex.pipeline.lifted_tables import lifted_columns
-from polmorfex.pipeline.obserwatorium_uw_cleanup import UwMerger
 from polmorfex.pipeline.pl_cleanup import PlEtymologyMerger
 from polmorfex.pipeline.related_cleanup import RelatedMerger
 from polmorfex.pipeline.sense_id import (
@@ -36,6 +35,7 @@ from polmorfex.pipeline.sense_id import (
 )
 from polmorfex.pipeline.shared_cells import SharedCellsReader
 from polmorfex.pipeline.singleton_lists import MAPPED_COLUMNS_KEY
+from polmorfex.pipeline.table_cleanup import SIDE_TABLE_MERGERS
 from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES, RowMerger
 from polmorfex.pipeline.word_extraction.raw_records import (
@@ -132,7 +132,9 @@ class Record:
         names = native_columns(summary)
         dictionaries = load_column_dictionaries(path, summary)
         companions = CompanionMerger(path, summary)
-        uw = UwMerger(path, summary)
+        side_mergers = [
+            merger(path, summary) for merger in SIDE_TABLE_MERGERS.values()
+        ]
         forms_source = FormsSourceRestorer(path, summary)
         forms_sense_index = FormsSenseIndexRestorer(path, summary)
         form_headers = FormHeaderMerger(path, summary)
@@ -164,7 +166,7 @@ class Record:
             or etymology_links.active
             or pl_etymology.active
             or related.active
-            or uw.active
+            or any(merger.active for merger in side_mergers)
             or kaikki_forms.active
             or bool(split_ids)
             or names != header
@@ -174,7 +176,7 @@ class Record:
         for position, values in enumerate(shared.rows(), start=1):
             raw_cells = stored_cells(header, values, summary, dictionaries)
             restore_ids(raw_cells, position, kaikki_forms, id_restorer)
-            merge_side_tables(position, raw_cells, companions, uw)
+            merge_side_tables(position, raw_cells, companions, side_mergers)
             pl_etymology.merge_texts_into(position, raw_cells)
             cells = (
                 restore_cells(

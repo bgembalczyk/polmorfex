@@ -36,7 +36,6 @@ from polmorfex.pipeline.lifted_tables import (
 )
 from polmorfex.pipeline.lifted_tables.constants import LISTS_KEY
 from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_KEY, UwMerger
 from polmorfex.pipeline.pl_cleanup import PL_ETYMOLOGY_KEY
 from polmorfex.pipeline.pl_compaction import (
     PL_SYNTHETIC_COLUMNS,
@@ -74,6 +73,10 @@ from polmorfex.pipeline.singleton_lists import (
     join_unwrapped_labelled,
     join_unwrapped_objects,
     rewrap_cells,
+)
+from polmorfex.pipeline.table_cleanup import (
+    SIDE_TABLE_MERGERS,
+    SideTableMerger,
 )
 from polmorfex.pipeline.token_cells import RESTATED_LEMMAS_KEY, TOKEN_CELLS
 from polmorfex.pipeline.token_rows import TokenRows
@@ -238,12 +241,13 @@ def merge_side_tables(
     position: int,
     cells: dict[str, str],
     companions: CompanionMerger,
-    uw: UwMerger,
+    side_mergers: Sequence[SideTableMerger],
 ) -> None:
     """Join the companion and long tables onto one row."""
     if companions.active:
         companions.merge_into(position, cells)
-    uw.merge_into(position, cells)
+    for merger in side_mergers:
+        merger.merge_into(position, cells)
 
 
 def stored_cells(
@@ -301,8 +305,12 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
             restored = cls.native_columns(summary)
             if restored is not None:
                 return restored
-    uw_meta = summary.get(UW_KEY, {})
-    replaced = set(uw_meta.get("replaced_columns", ()))
+    side_columns: list[str] = []
+    replaced: set[str] = set()
+    for merger in SIDE_TABLE_MERGERS.values():
+        restored_cols, replaced_cols = merger.column_changes(summary)
+        side_columns.extend(restored_cols)
+        replaced.update(replaced_cols)
     stored = summary.get(COMPACT_FEATURES_KEY, {}).get(
         "restored_columns", summary["columns"]
     )
@@ -336,7 +344,7 @@ def native_columns(summary: dict[str, Any]) -> list[str]:
         *(["etymology_links"] if has_ety_links else []),
         *(("etymology_texts", "etymology_links") if has_pl_ety else ()),
         *(RELATED_SOURCE_COLUMNS if has_related else ()),
-        *uw_meta.get("restored_columns", ()),
+        *side_columns,
     ]
     columns = [name for name in columns if name not in replaced]
     if TokenRows.from_summary(summary):

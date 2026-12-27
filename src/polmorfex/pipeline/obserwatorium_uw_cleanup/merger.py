@@ -98,6 +98,17 @@ class UwMerger:
             for name, entry in (meta or {}).get("tables", {}).items()
         }
 
+    @classmethod
+    def column_changes(
+        cls, summary: Mapping[str, Any]
+    ) -> tuple[Sequence[str], Sequence[str]]:
+        """Return the restored and replaced columns of the table."""
+        meta = summary.get(UW_KEY) or {}
+        return (
+            tuple(meta.get("restored_columns", ())),
+            tuple(meta.get("replaced_columns", ())),
+        )
+
     def merge_into(self, row_num: int, cells: dict[str, str]) -> None:
         """Restore the cells of the 1-based ``row_num``."""
         if not self.active:

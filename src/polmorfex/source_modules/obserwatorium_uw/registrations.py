@@ -13,7 +13,11 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
-from polmorfex.pipeline.obserwatorium_uw_cleanup import HOMONYM, UW_SOURCE
+from polmorfex.pipeline.obserwatorium_uw_cleanup import (
+    HOMONYM,
+    UW_SOURCE,
+    UwMerger,
+)
 from polmorfex.pipeline.obserwatorium_uw_cleanup.cleaner import UwCleaner
 from polmorfex.pipeline.obserwatorium_uw_cleanup.column_layout import (
     UwColumnLayout,
@@ -40,7 +44,11 @@ from polmorfex.pipeline.source_words.table_writers.column_layout import (
 from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
     UwSidecars,
 )
-from polmorfex.pipeline.table_cleanup import RECORD_SIDECARS, TABLE_CLEANERS
+from polmorfex.pipeline.table_cleanup import (
+    RECORD_SIDECARS,
+    SIDE_TABLE_MERGERS,
+    TABLE_CLEANERS,
+)
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
@@ -147,6 +155,8 @@ TABLE_CLEANERS.register("obserwatorium_uw", UwCleaner.from_records)
 COLUMN_LAYOUTS.register("obserwatorium_uw", UwColumnLayout)
 
 RECORD_SIDECARS.register("obserwatorium_uw", UwSidecars)
+
+SIDE_TABLE_MERGERS.register("obserwatorium_uw", UwMerger)
 
 UNWRAPPED_LABELLED.register(
     "obserwatorium_uw",
