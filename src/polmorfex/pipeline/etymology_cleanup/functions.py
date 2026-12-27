@@ -23,6 +23,7 @@ from polmorfex.core.io import (
     json_text,
 )
 from polmorfex.pipeline.etymology_cleanup.constants import (
+    _ANCHOR_SEPARATOR,
     _HTML_TAG_RE,
     _KNOWN_MOD_RE,
     _MERGE_ARG2,
@@ -33,9 +34,7 @@ from polmorfex.pipeline.etymology_cleanup.constants import (
     ETYMOLOGY_NODE_MODIFIER_COLUMNS,
     ETYMON_TEMPLATES,
     LANG_PREFIX_RE,
-)
-from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
-    EtymologyLinkRow,
+    RECONSTRUCTION_PREFIX,
 )
 from polmorfex.pipeline.etymology_cleanup.etymology_node import EtymologyNode
 from polmorfex.pipeline.etymology_cleanup.etymology_parse_error import (
@@ -539,31 +538,19 @@ def clean_etymology_row(
     return updated, reindexed, ()
 
 
-def extract_etymology_links(cell: str) -> tuple[EtymologyLinkRow, ...]:
-    """Parse JSON ``etymology_links`` cell into relational rows."""
-    if not cell or cell == "[]":
-        return ()
-    items = json.loads(cell)
-    if not isinstance(items, list):
-        msg = f"Expected JSON list for etymology_links, got {cell!r}"
-        raise TypeError(msg)
-    rows: list[EtymologyLinkRow] = []
-    for idx, item in enumerate(items):
-        if (
-            not isinstance(item, list)
-            or len(item) != _MERGE_ARG2
-            or not all(isinstance(x, str) for x in item)
-        ):
-            msg = f"Unexpected etymology_links item: {item!r}"
-            raise ValueError(msg)
-        display, target = item
-        page, _, anchor = target.partition("#")
-        rows.append(
-            EtymologyLinkRow(
-                link_index=idx, display=display, page=page, anchor=anchor
-            )
-        )
-    return tuple(rows)
+def default_link_page(display: str, lang: str) -> str:
+    """Return the page which a link with ``display`` usually names."""
+    if display.startswith("*"):
+        return f"{RECONSTRUCTION_PREFIX}{lang}/{display[1:]}"
+    return display
+
+
+def link_anchor(page: str, lang: str, sense: str) -> str:
+    """Join ``lang`` and ``sense`` back into the anchor of ``page``."""
+    if not sense and page.startswith(RECONSTRUCTION_PREFIX):
+        return ""
+    parts = [lang, sense] if sense else [lang]
+    return _ANCHOR_SEPARATOR.join(part.replace(" ", "_") for part in parts)
 
 
 def render_etymology_node(

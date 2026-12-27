@@ -14,7 +14,7 @@ from polmorfex.pipeline.etymology_cleanup.constants import (
     ETYMOLOGY_LINK_JSON_COLUMNS,
     ETYMOLOGY_LINKS_KEY,
 )
-from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
+from polmorfex.pipeline.etymology_cleanup.functions import (
     default_link_page,
     link_anchor,
 )

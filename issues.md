@@ -582,7 +582,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `render_etymology_node` i `set_template_arg`. Zaktualizować importy
   i wywołania w `EtymologyNodeMerger`. Zachować format renderowanych
   węzłów i sposób zapisu argumentów szablonu w komórkach wiersza.
-- [ ] Przenieść `default_link_page` i `link_anchor` z
+- [x] Przenieść `default_link_page` i `link_anchor` z
   `pipeline/etymology_cleanup/etymology_link_row.py` do
   `pipeline/etymology_cleanup/functions.py`. Zaktualizować użycia
   w `EtymologyLinkRow` i `EtymologyLinkMerger`. Uwzględnić, że

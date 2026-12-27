@@ -1,5 +1,6 @@
 """Row type and helpers for relational etymology links."""
 
+import json
 from dataclasses import dataclass
 
 from polmorfex.core.io import (
@@ -7,23 +8,13 @@ from polmorfex.core.io import (
 )
 from polmorfex.pipeline.etymology_cleanup.constants import (
     _ANCHOR_SEPARATOR,
+    _MERGE_ARG2,
     RECONSTRUCTION_PREFIX,
 )
-
-
-def default_link_page(display: str, lang: str) -> str:
-    """Return the page which a link with ``display`` usually names."""
-    if display.startswith("*"):
-        return f"{RECONSTRUCTION_PREFIX}{lang}/{display[1:]}"
-    return display
-
-
-def link_anchor(page: str, lang: str, sense: str) -> str:
-    """Join ``lang`` and ``sense`` back into the anchor of ``page``."""
-    if not sense and page.startswith(RECONSTRUCTION_PREFIX):
-        return ""
-    parts = [lang, sense] if sense else [lang]
-    return _ANCHOR_SEPARATOR.join(part.replace(" ", "_") for part in parts)
+from polmorfex.pipeline.etymology_cleanup.functions import (
+    default_link_page,
+    link_anchor,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,3 +67,30 @@ class EtymologyLinkRow:
             json_text(self.display),
             *(json_text(v) if v else "" for v in (page, self.anchor)),
         )
+
+
+def extract_etymology_links(cell: str) -> tuple[EtymologyLinkRow, ...]:
+    """Parse JSON ``etymology_links`` cell into relational rows."""
+    if not cell or cell == "[]":
+        return ()
+    items = json.loads(cell)
+    if not isinstance(items, list):
+        msg = f"Expected JSON list for etymology_links, got {cell!r}"
+        raise TypeError(msg)
+    rows: list[EtymologyLinkRow] = []
+    for idx, item in enumerate(items):
+        if (
+            not isinstance(item, list)
+            or len(item) != _MERGE_ARG2
+            or not all(isinstance(x, str) for x in item)
+        ):
+            msg = f"Unexpected etymology_links item: {item!r}"
+            raise ValueError(msg)
+        display, target = item
+        page, _, anchor = target.partition("#")
+        rows.append(
+            EtymologyLinkRow(
+                link_index=idx, display=display, page=page, anchor=anchor
+            )
+        )
+    return tuple(rows)

@@ -27,6 +27,7 @@ from polmorfex.pipeline.etymology_cleanup.etymology_link_merger import (
 )
 from polmorfex.pipeline.etymology_cleanup.etymology_link_row import (
     EtymologyLinkRow,
+    extract_etymology_links,
 )
 from polmorfex.pipeline.etymology_cleanup.etymology_node import EtymologyNode
 from polmorfex.pipeline.etymology_cleanup.etymology_node_merger import (
@@ -39,7 +40,6 @@ from polmorfex.pipeline.etymology_cleanup.functions import (
     clean_etymology_arg,
     clean_etymology_row,
     deferred_etymology_modifier_columns,
-    extract_etymology_links,
     strip_ety_template_args,
     strip_tsv_column,
 )
