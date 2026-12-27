@@ -873,16 +873,9 @@ commit po spójnym etapie, bez `git push`).
 
 ### REF-403 — przenieść stałe z `core/morphology` do `core/constants.py`
 
-- [ ] Przenieść `MORPH_SEPARATOR` i `RESERVED` z
-  `src/polmorfex/core/morphology/constants.py` do
-  `src/polmorfex/core/constants.py`. Zachować wartości i dodać obie
-  nazwy do `__all__` modułu docelowego.
-- [ ] Przepiąć import `RESERVED` w `core/filters/functions.py`,
-  sprawdzić pozostałe odwołania i usunąć pakiet
-  `src/polmorfex/core/morphology/`.
-- Weryfikacja obejmuje brak odwołań do usuniętego pakietu w kodzie
-  i testach oraz zachowanie reguł filtrowania słów. Uruchomić `ruff`,
-  `mypy --strict`, `lint-imports` i `pytest`.
+- [x] Zamknięte 2026-12-27 jako nieaktualne: po przywróceniu etapu 00c
+  (`8c6b1c13`) pakiet `core/morphology` ma też funkcje, których używa 00c
+  (np. `canonical_word`), więc nie jest do usunięcia.
 
 ### REF-404 — `select_sources` jako metoda klasowa `SourceManifest`
 
@@ -1225,24 +1218,10 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-418 — przenieść `json_values` i `COMMON_NAME` na poziom pakietu i usunąć `readers/`
 
-- [ ] Przenieść `json_values` z
-  `src/polmorfex/readers/base/functions.py` do nowego modułu
-  `src/polmorfex/functions.py` i zaktualizować import w
-  `src/polmorfex/pipeline/raw_sources/json_export.py`.
-- [ ] Przenieść `COMMON_NAME` z
-  `src/polmorfex/readers/base/constants.py` do
-  `src/polmorfex/constants.py`, dodać nazwę do `__all__`
-  i zaktualizować import w
-  `src/polmorfex/source_modules/_families/morfeusz/compaction.py`.
-- [ ] Usunąć pakiet `src/polmorfex/readers/` (na `master` zawiera już
-  wyłącznie te dwa symbole).
-- [ ] Zaktualizować `.importlinter` (usunąć warstwę `polmorfex.readers`
-  z kontraktu `warstwy-pakietow`) oraz odnośniki do `readers/`
-  w `docs/` i wiki (w tym `Podstawa` w `agents/wiki/otwarte-sprawy.md`).
-- Weryfikacja: brak odwołań do `polmorfex.readers` w `src` i `tests`,
-  `uv run ruff check src tests`, `uv run ruff format`,
-  `uv run mypy --strict src tests`, `uv run lint-imports`,
-  `uv run pytest -q`.
+- [x] Zamknięte 2026-12-27 jako nieaktualne: po przywróceniu etapu 00c
+  (`8c6b1c13`) pakiet `readers/` to znów pełne czytniki 00c, a nie tylko
+  `json_values` i `COMMON_NAME`. Jeśli kopia 00b do 00c zastąpi czytniki
+  na stałe, usunięcie martwego kodu wymaga nowego zadania.
 
 ### REF-419 — zmienić nazwę `source_modules/_families` na `source_modules/families`
 

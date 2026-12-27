@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, cast
 
+from polmorfex.core.functions import split_tsv_line
 from polmorfex.core.io import (
     atomic_stage,
     load_yaml,
@@ -16,17 +17,51 @@ from polmorfex.core.paths import PARSED_SOURCES_DIRNAME, SUMMARY_FILENAME
 from polmorfex.pipeline.parsed_sources.constants import (
     COPIED_SOURCE_TABLES,
     COPIED_SOURCES,
+    DROPPED_TABLE_COLUMNS,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.sources import SourceManifest
 
 
-def _copy_file(src_root: Path, dst_root: Path, rel: str) -> None:
-    """Copy one relative file while preserving metadata."""
+def _copy_file(
+    src_root: Path,
+    dst_root: Path,
+    rel: str,
+    dropped: frozenset[str] = frozenset(),
+) -> int:
+    """Copy one relative file, optionally dropping TSV columns."""
+    src = src_root / rel
     target = dst_root / rel
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src_root / rel, target)
+    if not dropped:
+        shutil.copy2(src, target)
+        return target.stat().st_size
+    with (
+        src.open(encoding="utf-8") as reader,
+        target.open("w", encoding="utf-8", newline="\n") as writer,
+    ):
+        first = reader.readline()
+        if not first:
+            return 0
+        header = split_tsv_line(first)
+        keep = [i for i, name in enumerate(header) if name not in dropped]
+        writer.write("\t".join(header[i] for i in keep) + "\n")
+        for line in reader:
+            cells = split_tsv_line(line)
+            writer.write("\t".join(cells[i] for i in keep) + "\n")
+    return target.stat().st_size
+
+
+def _filter_columns(
+    entry: dict[str, Any], dropped: frozenset[str], size: int
+) -> dict[str, Any]:
+    """Update ``bytes`` and column lists in a copied summary entry."""
+    updated = {**entry, "bytes": size}
+    for key in ("columns", "json_columns"):
+        if isinstance(cols := entry.get(key), list):
+            updated[key] = [col for col in cols if col not in dropped]
+    return updated
 
 
 def _is_kept_path(path: str, allowed_files: frozenset[str] | None) -> bool:
@@ -39,11 +74,32 @@ def _is_kept_path(path: str, allowed_files: frozenset[str] | None) -> bool:
 
 
 def _copy_sample(
-    src_root: Path, dst_root: Path, sample: dict[str, Any]
-) -> None:
+    src_root: Path,
+    dst_root: Path,
+    sample: dict[str, Any],
+    dropped: frozenset[str],
+) -> dict[str, Any]:
     """Copy a ``sample_file`` entry when its path is present."""
     if isinstance(sample_path := sample.get("path"), str):
-        _copy_file(src_root, dst_root, sample_path)
+        size = _copy_file(src_root, dst_root, sample_path, dropped)
+        if dropped:
+            return _filter_columns(sample, dropped, size)
+    return sample
+
+
+def _copy_own_file(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+    source: str,
+) -> tuple[frozenset[str], int, int]:
+    """Copy a node's own file and return ``(dropped, size, rows)``."""
+    raw_path = node["path"]
+    dropped = DROPPED_TABLE_COLUMNS.get(
+        (source, PurePosixPath(raw_path).name), frozenset()
+    )
+    size = _copy_file(src_root, dst_root, raw_path, dropped)
+    return dropped, size, int(node.get("rows") or 0)
 
 
 def _copy_node(
@@ -51,33 +107,50 @@ def _copy_node(
     dst_root: Path,
     node: dict[str, Any],
     *,
+    source: str,
     allowed_files: frozenset[str] | None = None,
 ) -> tuple[dict[str, Any] | None, int]:
     """Copy selected non-deferred Stage 00b files under ``node``."""
     raw_path = node.get("path")
-    has_file = isinstance(raw_path, str)
-    if isinstance(raw_path, str):
-        if not _is_kept_path(raw_path, allowed_files):
-            return None, 0
-        _copy_file(src_root, dst_root, raw_path)
+    has_path = isinstance(raw_path, str)
+    keep_own = not isinstance(raw_path, str) or _is_kept_path(
+        raw_path, allowed_files
+    )
+    dropped, own_size, rows = (
+        _copy_own_file(src_root, dst_root, node, source)
+        if has_path and keep_own
+        else (frozenset(), 0, 0)
+    )
     copied: dict[str, Any] = {}
-    rows = int(node.get("rows", 0)) if has_file else 0
     for key, value in node.items():
         if key.startswith("deferred_"):
             continue
         if key == "sample_file" and isinstance(value, dict):
-            _copy_sample(src_root, dst_root, value)
-            copied[key] = value
+            if keep_own:
+                copied[key] = _copy_sample(src_root, dst_root, value, dropped)
         elif isinstance(value, dict):
             child, child_rows = _copy_node(
-                src_root, dst_root, value, allowed_files=allowed_files
+                src_root,
+                dst_root,
+                value,
+                source=source,
+                allowed_files=allowed_files,
             )
             if child is not None:
                 copied[key] = child
-                rows += 0 if has_file else child_rows
-        else:
+                rows += 0 if has_path else child_rows
+        elif keep_own:
             copied[key] = value
-    return (copied, rows) if copied else (None, 0)
+    if not copied:
+        return None, 0
+    return (
+        (_filter_columns(copied, dropped, own_size), rows)
+        if dropped
+        else (
+            copied,
+            rows,
+        )
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -120,6 +193,7 @@ class ParsedSources(SourceTableResult):
                 opts.source_words_dir,
                 opts.output_dir,
                 available[source],
+                source=source,
                 allowed_files=allowed,
             )
             if copied is not None:

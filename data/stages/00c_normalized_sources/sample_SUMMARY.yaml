@@ -3,10 +3,18 @@ stats:
   per_source:
     ccpl: 542336
     kaikki_enwiktionary: 48573
+    kaikki_plwiktionary: 13774
     morphynet: 58711
+    nkjp1m: 418427
+    obserwatorium_uw: 1054
+    plwordnet: 194771
+    polimorf: 4543095
     polish_wfn: 262887
+    sgjp: 3901929
     unisegments_metamorphosis: 125
-  total_records: 912632
+    wiktionary_prefixes: 139
+    wiktionary_suffixes: 3229
+  total_records: 9989050
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -117,6 +125,93 @@ tables:
     - record_row
     - head_templates.name
     - sources
+  kaikki_plwiktionary/sample_etymology_links.tsv:
+    path: kaikki_plwiktionary/sample_etymology_links.tsv
+    storage: git
+    rows: 100
+    bytes: 3499
+    columns:
+    - record_row
+    - display
+    - sources
+  kaikki_plwiktionary/sample_forms_endings.tsv:
+    path: kaikki_plwiktionary/sample_forms_endings.tsv
+    storage: git
+    rows: 741
+    bytes: 151431
+    columns:
+    - pattern_id
+    - cut
+    - endings
+    - sources
+  kaikki_plwiktionary/sample_forms_tags_schemas.tsv:
+    path: kaikki_plwiktionary/sample_forms_tags_schemas.tsv
+    storage: git
+    rows: 173
+    bytes: 74346
+    columns:
+    - schema_id
+    - forms.tags
+    - sources
+  kaikki_plwiktionary/sample_pos_titles.tsv:
+    path: kaikki_plwiktionary/sample_pos_titles.tsv
+    storage: git
+    rows: 13
+    bytes: 534
+    columns:
+    - pos_title_id
+    - pos_title
+    - sources
+  kaikki_plwiktionary/sample_records.tsv:
+    path: kaikki_plwiktionary/sample_records.tsv
+    storage: git
+    rows: 100
+    bytes: 5534
+    columns:
+    - forms.form
+    - forms.tags
+    - pos_title
+    - senses.id.hash
+    - tags
+    - word
+    - sources
+  kaikki_plwiktionary/sample_related.tsv:
+    path: kaikki_plwiktionary/sample_related.tsv
+    storage: git
+    rows: 100
+    bytes: 3997
+    columns:
+    - record_row
+    - word
+    - tags_id
+    - sources
+  kaikki_plwiktionary/sample_related_phrases.tsv:
+    path: kaikki_plwiktionary/sample_related_phrases.tsv
+    storage: git
+    rows: 100
+    bytes: 4787
+    columns:
+    - record_row
+    - word
+    - sources
+  kaikki_plwiktionary/sample_related_tags_schemas.tsv:
+    path: kaikki_plwiktionary/sample_related_tags_schemas.tsv
+    storage: git
+    rows: 88
+    bytes: 3971
+    columns:
+    - schema_id
+    - tags
+    - sources
+  kaikki_plwiktionary/sample_tags_schemas.tsv:
+    path: kaikki_plwiktionary/sample_tags_schemas.tsv
+    storage: git
+    rows: 34
+    bytes: 1650
+    columns:
+    - schema_id
+    - tags
+    - sources
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     storage: git
@@ -130,6 +225,114 @@ tables:
     - morpheme
     - affix_type
     - dataset
+  nkjp1m/sample_records.tsv:
+    path: nkjp1m/sample_records.tsv
+    storage: git
+    rows: 100
+    bytes: 1705
+    columns:
+    - tags
+    - tokens
+    - sources
+  nkjp1m/sample_tags_schemas.tsv:
+    path: nkjp1m/sample_tags_schemas.tsv
+    storage: git
+    rows: 233
+    bytes: 6481
+    columns:
+    - tag_id
+    - tags
+    - sources
+  plwordnet/sample_lexical_entries.tsv:
+    path: plwordnet/sample_lexical_entries.tsv
+    storage: git
+    rows: 100
+    bytes: 2573
+    columns:
+    - written_form
+    - part_of_speech
+    - sources
+  plwordnet/sample_synset_pos_exceptions.tsv:
+    path: plwordnet/sample_synset_pos_exceptions.tsv
+    storage: git
+    rows: 100
+    bytes: 1841
+    columns:
+    - synset_row
+    - part_of_speech
+    - sources
+  polimorf/sample_derived_rows_exceptions.tsv:
+    path: polimorf/sample_derived_rows_exceptions.tsv
+    storage: git
+    rows: 68
+    bytes: 2561
+    columns:
+    - record_row
+    - tag
+    - sources
+  polimorf/sample_lexemes.tsv:
+    path: polimorf/sample_lexemes.tsv
+    storage: git
+    rows: 100
+    bytes: 2261
+    columns:
+    - lemma
+    - sources
+  polimorf/sample_records.tsv:
+    path: polimorf/sample_records.tsv
+    storage: git
+    rows: 281
+    bytes: 9206
+    columns:
+    - form
+    - lexeme_row
+    - tag
+    - sources
+  polimorf/sample_tags_schemas.tsv:
+    path: polimorf/sample_tags_schemas.tsv
+    storage: git
+    rows: 505
+    bytes: 19707
+    columns:
+    - tag_id
+    - tag
+    - sources
+  sgjp/sample_derived_rows_exceptions.tsv:
+    path: sgjp/sample_derived_rows_exceptions.tsv
+    storage: git
+    rows: 68
+    bytes: 2285
+    columns:
+    - record_row
+    - tag
+    - sources
+  sgjp/sample_lexemes.tsv:
+    path: sgjp/sample_lexemes.tsv
+    storage: git
+    rows: 100
+    bytes: 1905
+    columns:
+    - lemma
+    - sources
+  sgjp/sample_records.tsv:
+    path: sgjp/sample_records.tsv
+    storage: git
+    rows: 251
+    bytes: 7233
+    columns:
+    - form
+    - lexeme_row
+    - tag
+    - sources
+  sgjp/sample_tags_schemas.tsv:
+    path: sgjp/sample_tags_schemas.tsv
+    storage: git
+    rows: 437
+    bytes: 14467
+    columns:
+    - tag_id
+    - tag
+    - sources
   unisegments_metamorphosis/sample_records.tsv:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
@@ -145,4 +348,32 @@ tables:
     - case
     - degree
     - number
+    - sources
+  wiktionary_prefixes/sample_records.tsv:
+    path: wiktionary_prefixes/sample_records.tsv
+    storage: git
+    rows: 139
+    bytes: 5081
+    columns:
+    - prefix
+    - examples
+    - sources
+  wiktionary_suffixes/sample_records.tsv:
+    path: wiktionary_suffixes/sample_records.tsv
+    storage: git
+    rows: 213
+    bytes: 9789
+    columns:
+    - suffix
+    - kind
+    - examples
+    - sources
+  wiktionary_suffixes/sample_suffix_forms.tsv:
+    path: wiktionary_suffixes/sample_suffix_forms.tsv
+    storage: git
+    rows: 100
+    bytes: 4869
+    columns:
+    - suffix
+    - meaning_en
     - sources

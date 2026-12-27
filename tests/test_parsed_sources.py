@@ -18,6 +18,9 @@ from polmorfex.pipeline.parsed_sources import (
     ParsedSources,
     ParsedSourcesOptions,
 )
+from polmorfex.pipeline.parsed_sources import (
+    parsed_sources as parsed_sources_module,
+)
 from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
@@ -121,11 +124,13 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert exported.sample_file["columns"] == kept
 
 
-def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
+def test_parse_copies_only_configured_00b_sources(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Copy only ``COPIED_SOURCES`` verbatim, without ``deferred``."""
     native = tmp_path / "words"
     (native / "ccpl").mkdir(parents=True)
-    (native / "sgjp").mkdir(parents=True)
+    (native / "wiktionary_prefixes").mkdir(parents=True)
     (native / "deferred" / "ccpl").mkdir(parents=True)
     ccpl_data = "orth\tlex.base\nno\tno\n"
     sample_data = "orth\tlex.base\nno\tno\n"
@@ -136,8 +141,8 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
     (native / "deferred" / "ccpl" / "records.tsv").write_text(
         "orth\nignored\n", encoding="utf-8"
     )
-    (native / "sgjp" / "records.tsv").write_text(
-        "form\nkot\n", encoding="utf-8"
+    (native / "wiktionary_prefixes" / "records.tsv").write_text(
+        "prefix\nnie\n", encoding="utf-8"
     )
     (native / "SUMMARY.yaml").write_text(
         dump_yaml(
@@ -157,10 +162,10 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
                             },
                         }
                     },
-                    "sgjp": {
-                        "s.tab": {
+                    "wiktionary_prefixes": {
+                        "prefixes.tsv": {
                             "records": {
-                                "path": "sgjp/records.tsv",
+                                "path": "wiktionary_prefixes/records.tsv",
                                 "rows": 1,
                             }
                         }
@@ -169,6 +174,25 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
             }
         ),
         encoding="utf-8",
+    )
+    assert (
+        frozenset(
+            {
+                "ccpl",
+                "morphynet",
+                "nkjp1m",
+                "polimorf",
+                "polish_wfn",
+                "sgjp",
+                "unisegments_metamorphosis",
+                "wiktionary_prefixes",
+                "wiktionary_suffixes",
+            }
+        )
+        == COPIED_SOURCES
+    )
+    monkeypatch.setattr(
+        parsed_sources_module, "COPIED_SOURCES", frozenset({"ccpl"})
     )
     output = tmp_path / "normalized"
     result = ParsedSources.parse(
@@ -179,12 +203,6 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
             workers=1,
         )
     )
-    assert (
-        frozenset(
-            {"ccpl", "morphynet", "polish_wfn", "unisegments_metamorphosis"}
-        )
-        == COPIED_SOURCES
-    )
     assert result.sources == 1
     assert result.records == 1
     assert (output / "ccpl" / "records.tsv").read_text(
@@ -194,7 +212,7 @@ def test_parse_copies_only_configured_00b_sources(tmp_path: Path) -> None:
         encoding="utf-8"
     ) == sample_data
     assert not (output / "deferred").exists()
-    assert not (output / "sgjp").exists()
+    assert not (output / "wiktionary_prefixes").exists()
     summary = load_yaml_mapping(
         result.summary_path.read_text(encoding="utf-8")
     )
@@ -337,6 +355,182 @@ def test_parse_copies_only_selected_tables_for_kaikki(tmp_path: Path) -> None:
         "per_source": {"kaikki_enwiktionary": record_rows},
         "total_records": record_rows,
     }
+
+
+def test_parse_copies_selected_child_under_skipped_parent(
+    tmp_path: Path,
+) -> None:
+    """Keep allowed nested files when their parent file is omitted."""
+    native = tmp_path / "words"
+    src = native / "plwordnet"
+    src.mkdir(parents=True)
+    for name in (
+        "lexical_entries.tsv",
+        "sample_lexical_entries.tsv",
+        "synsets.tsv",
+        "sample_synsets.tsv",
+        "synset_pos_exceptions.tsv",
+        "sample_synset_pos_exceptions.tsv",
+    ):
+        (src / name).write_text(f"{name}\n", encoding="utf-8")
+    entry_rows = 3
+    (native / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "plwordnet": {
+                        "wn.xml.gz": {
+                            "lexical_entries": {
+                                "path": "plwordnet/lexical_entries.tsv",
+                                "rows": entry_rows,
+                                "sample_file": {
+                                    "path": (
+                                        "plwordnet/sample_lexical_entries.tsv"
+                                    ),
+                                    "rows": entry_rows,
+                                },
+                            },
+                            "synsets": {
+                                "path": "plwordnet/synsets.tsv",
+                                "rows": 2,
+                                "sample_file": {
+                                    "path": "plwordnet/sample_synsets.tsv",
+                                    "rows": 2,
+                                },
+                                "plwordnet_synsets": {
+                                    "pos_exceptions_file": {
+                                        "path": (
+                                            "plwordnet/"
+                                            "synset_pos_exceptions.tsv"
+                                        ),
+                                        "rows": 1,
+                                        "sample_file": {
+                                            "path": (
+                                                "plwordnet/sample_"
+                                                "synset_pos_exceptions.tsv"
+                                            ),
+                                            "rows": 1,
+                                        },
+                                    }
+                                },
+                            },
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
+    )
+    dst = output / "plwordnet"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "lexical_entries.tsv",
+        "sample_lexical_entries.tsv",
+        "sample_synset_pos_exceptions.tsv",
+        "synset_pos_exceptions.tsv",
+    ]
+    assert result.records == entry_rows
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
+    synsets = summary["tables"]["plwordnet"]["wn.xml.gz"]["synsets"]
+    assert "path" not in synsets
+    assert "sample_file" not in synsets
+    assert "pos_exceptions_file" in synsets["plwordnet_synsets"]
+
+
+def test_parse_drops_configured_columns_when_copying(tmp_path: Path) -> None:
+    """Drop configured columns from copied TSV tables and samples."""
+    native = tmp_path / "words"
+    src = native / "kaikki_plwiktionary"
+    src.mkdir(parents=True)
+    (src / "records.tsv").write_text(
+        'forms.form\tsenses.glosses\tword\n1\t"definicja"\t"kot"\n',
+        encoding="utf-8",
+    )
+    (src / "sample_records.tsv").write_text(
+        'forms.form\tsenses.glosses\tword\tsources\n1\t"definicja"\t"kot"\t'
+        "kaikki_plwiktionary\n",
+        encoding="utf-8",
+    )
+    (native / "SUMMARY.yaml").write_text(
+        dump_yaml(
+            {
+                "tables": {
+                    "kaikki_plwiktionary": {
+                        "pl.jsonl.gz": {
+                            "records": {
+                                "path": "kaikki_plwiktionary/records.tsv",
+                                "rows": 1,
+                                "bytes": 46,
+                                "columns": [
+                                    "forms.form",
+                                    "senses.glosses",
+                                    "word",
+                                ],
+                                "json_columns": ["senses.glosses", "word"],
+                                "sample_file": {
+                                    "path": (
+                                        "kaikki_plwiktionary/"
+                                        "sample_records.tsv"
+                                    ),
+                                    "rows": 1,
+                                    "bytes": 74,
+                                    "columns": [
+                                        "forms.form",
+                                        "senses.glosses",
+                                        "word",
+                                        "sources",
+                                    ],
+                                },
+                            }
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    output = tmp_path / "normalized"
+    result = ParsedSources.parse(
+        ParsedSourcesOptions(
+            sources_dir=tmp_path / "sources",
+            source_words_dir=native,
+            output_dir=output,
+            workers=1,
+        )
+    )
+    assert (output / "kaikki_plwiktionary" / "records.tsv").read_text(
+        encoding="utf-8"
+    ) == 'forms.form\tword\n1\t"kot"\n'
+    assert (output / "kaikki_plwiktionary" / "sample_records.tsv").read_text(
+        encoding="utf-8"
+    ) == 'forms.form\tword\tsources\n1\t"kot"\tkaikki_plwiktionary\n'
+    summary = load_yaml_mapping(
+        result.summary_path.read_text(encoding="utf-8")
+    )
+    rec = summary["tables"]["kaikki_plwiktionary"]["pl.jsonl.gz"]["records"]
+    assert rec["columns"] == ["forms.form", "word"]
+    assert rec["json_columns"] == ["word"]
+    assert rec["sample_file"]["columns"] == ["forms.form", "word", "sources"]
+    assert (
+        rec["bytes"]
+        == (output / "kaikki_plwiktionary" / "records.tsv").stat().st_size
+    )
+    assert (
+        rec["sample_file"]["bytes"]
+        == (output / "kaikki_plwiktionary" / "sample_records.tsv")
+        .stat()
+        .st_size
+    )
 
 
 def test_every_extractor_has_a_native_normalization_adapter() -> None:

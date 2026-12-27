@@ -9,8 +9,13 @@ COPIED_SOURCES: frozenset[str] = frozenset(
     {
         "ccpl",
         "morphynet",
+        "nkjp1m",
+        "polimorf",
         "polish_wfn",
+        "sgjp",
         "unisegments_metamorphosis",
+        "wiktionary_prefixes",
+        "wiktionary_suffixes",
     }
 )
 
@@ -30,6 +35,64 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
             "records_head_name_exceptions.tsv",
         }
     ),
+    "kaikki_plwiktionary": frozenset(
+        {
+            "etymology_links.tsv",
+            "forms_endings.tsv",
+            "forms_tags_schemas.tsv",
+            "pos_titles.tsv",
+            "records.tsv",
+            "related.tsv",
+            "related_phrases.tsv",
+            "related_tags_schemas.tsv",
+            "tags_schemas.tsv",
+        }
+    ),
+    "obserwatorium_uw": frozenset(
+        {
+            "attested_forms.tsv",
+            "records.tsv",
+            "redirects.tsv",
+            "references.tsv",
+            "variants.tsv",
+        }
+    ),
+    "plwordnet": frozenset(
+        {
+            "lexical_entries.tsv",
+            "synset_pos_exceptions.tsv",
+        }
+    ),
 }
 
-__all__ = ["COLUMNS", "COPIED_SOURCES", "COPIED_SOURCE_TABLES"]
+# Columns excluded when copying selected Stage 00b TSV tables to 00c.
+DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
+    ("kaikki_plwiktionary", "records.tsv"): frozenset({"senses.glosses"}),
+    ("obserwatorium_uw", "records.tsv"): frozenset(
+        {
+            "developed_year",
+            "registered_year",
+            "senses.fields.Definicja.text",
+        }
+    ),
+    ("obserwatorium_uw", "references.tsv"): frozenset({"level"}),
+    ("wiktionary_prefixes", "records.tsv"): frozenset(
+        {
+            "meaning_en",
+            "source_languages",
+        }
+    ),
+    ("wiktionary_suffixes", "records.tsv"): frozenset(
+        {
+            "meaning_en",
+            "source_languages",
+        }
+    ),
+}
+
+__all__ = [
+    "COLUMNS",
+    "COPIED_SOURCES",
+    "COPIED_SOURCE_TABLES",
+    "DROPPED_TABLE_COLUMNS",
+]
