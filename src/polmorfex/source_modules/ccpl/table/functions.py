@@ -9,6 +9,7 @@ from defusedxml import ElementTree as DefusedET
 
 from polmorfex.core.io import json_text
 from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.source_modules.ccpl.table.checks import check
 from polmorfex.source_modules.ccpl.table.constants import (
     AGLT_FIELDS,
     AGLUTINANTS,
@@ -35,19 +36,16 @@ from polmorfex.source_modules.ccpl.table.constants import (
 from polmorfex.source_modules.ccpl.table.named_tuples import (
     Analysis,
     Found,
+    Merged,
+    MergedVerbs,
     Past,
+    Recovered,
 )
 from polmorfex.source_modules.ccpl.table.scan import Scan
+from polmorfex.source_modules.ccpl.table.tokens import blank, split_token
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
-
-
-def check(*, valid: bool, record: dict[str, Any]) -> None:
-    """Refuse a record whose content the columns would not keep."""
-    if not valid:
-        msg = f"CCPL record has content outside the columns: {record}"
-        raise ValueError(msg)
 
 
 def analysis_of(token: dict[str, Any]) -> Analysis | None:
@@ -149,7 +147,7 @@ def merged_token(
 
 def merge_at(
     tokens: list[dict[str, Any]], follows: set[int], start: int
-) -> tuple[int, dict[str, Any]] | None:
+) -> Merged | None:
     """Merge the verb form that starts at ``start``, if there is one.
 
     Return the number of tokens in it and the merged token. The
@@ -177,14 +175,19 @@ def merge_at(
     if person_found is None:
         return None
     attached = [start + offset in follows for offset in range(len(group))]
-    return len(group), merged_token(
-        group, past, person_found, conditional=conditional, attached=attached
+    token = merged_token(
+        group,
+        past,
+        person_found,
+        conditional=conditional,
+        attached=attached,
     )
+    return Merged(len(group), token)
 
 
 def merge_verbs(
     tokens: list[dict[str, Any]], follows: list[int]
-) -> tuple[list[dict[str, Any]], list[int]]:
+) -> MergedVerbs:
     """Merge the tokens of past and conditional forms of verbs.
 
     ``follows`` has the numbers of the tokens that are followed by an
@@ -198,15 +201,16 @@ def merge_verbs(
     start = 0
     while start < len(tokens):
         found = merge_at(tokens, after, start)
-        size, token = found or (1, tokens[start])
+        size, token = found or Merged(1, tokens[start])
         for old in range(start, start + size):
             renumbered[old] = len(merged)
         inside.update(range(start, start + size - 1))
         merged.append(token)
         start += size
-    return merged, [
-        renumbered[number] for number in follows if number not in inside
-    ]
+    return MergedVerbs(
+        merged,
+        [renumbered[number] for number in follows if number not in inside],
+    )
 
 
 def tree_of(element: Element) -> dict[str, Any]:
@@ -223,26 +227,20 @@ def tree_of(element: Element) -> dict[str, Any]:
     return node
 
 
-def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
+def recover_token(body: str) -> Recovered | None:
     """Return the token in ``body`` and whether it has its analyses.
 
     A ``tok`` that lacks only its ``</tok>`` is closed. One that is
     still not well-formed, or says what the columns would not keep, is
     only known by its ``orth``, if it has one.
     """
-    # Local import breaks the cycle: tokens imports check
-    # from this module at module level.
-    from polmorfex.source_modules.ccpl.table.tokens import (  # noqa: PLC0415
-        split_token,
-    )
-
     attempts = [body]
     if "</tok>" not in body:
         attempts.append(NS_MARK.sub("", body).rstrip() + "</tok>")
     for attempt in attempts:
         try:
             tree = DefusedET.fromstring(attempt)
-            return split_token(tree_of(tree)), True
+            return Recovered(split_token(tree_of(tree)), analysed=True)
         except ParseError, ValueError:
             continue
     found = ORTH.search(body)
@@ -254,7 +252,7 @@ def recover_token(body: str) -> tuple[dict[str, Any], bool] | None:
         "lex.ctag": [],
         **{name: [] for name in SEGMENT_COLUMNS},
     }
-    return columns, False
+    return Recovered(columns, analysed=False)
 
 
 def recover_tokens(raw_xml: str) -> list[Found]:
@@ -316,13 +314,6 @@ def split_record(cells: Mapping[str, str]) -> Row:
     ``ns`` lists, for each ``ns`` element, the number (from 0) of the
     token it follows, or -1 if it comes first.
     """
-    # Local import breaks the cycle: tokens imports check
-    # from this module at module level.
-    from polmorfex.source_modules.ccpl.table.tokens import (  # noqa: PLC0415
-        blank,
-        split_token,
-    )
-
     record = json.loads(cells["record"])
     row = Row(dict.fromkeys(SENTENCE_COLUMNS, ""))
     row["dataset"] = cells["dataset"]

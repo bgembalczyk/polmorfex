@@ -35,6 +35,7 @@ Stage 00b moves all merged tokens with their segments to ``deferred/``.
 The active table omits the four ``segments.*`` columns.
 """
 
+from polmorfex.source_modules.ccpl.table.checks import check
 from polmorfex.source_modules.ccpl.table.constants import (
     CHILD_KEYS,
     COLUMNS,
@@ -51,7 +52,6 @@ from polmorfex.source_modules.ccpl.table.constants import (
     TOKEN_ROWS,
 )
 from polmorfex.source_modules.ccpl.table.functions import (
-    check,
     merge_verbs,
     recover_tokens,
     split_record,

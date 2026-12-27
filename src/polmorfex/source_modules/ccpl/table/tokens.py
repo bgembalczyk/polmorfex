@@ -2,12 +2,12 @@
 
 from typing import Any
 
+from polmorfex.source_modules.ccpl.table.checks import check
 from polmorfex.source_modules.ccpl.table.constants import (
     DISAMBIGUATED,
     SEGMENT_COLUMNS,
     TOKEN_KEYS,
 )
-from polmorfex.source_modules.ccpl.table.functions import check
 
 
 def blank(value: object) -> bool:

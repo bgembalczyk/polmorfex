@@ -1355,14 +1355,14 @@ tylko `json_values` i `COMMON_NAME`
 
 ### REF-421 — usunąć lokalne importy i uprościć typy wyników w `ccpl/table/functions.py`
 
-- [ ] Usunąć lokalne importy (`# noqa: PLC0415`) z funkcji
+- [x] Usunąć lokalne importy (`# noqa: PLC0415`) z funkcji
   `recover_token` i `split_record` w
   `src/polmorfex/source_modules/ccpl/table/functions.py`. Przerwać cykl
   między `functions.py` i `tokens.py` (obecnie `tokens.py` importuje
   `check` z `functions.py`), np. przenosząc `check` do osobnego modułu
   pomocniczego lub porządkując zależności wewnątrz `ccpl/table/`,
   i przenieść importy `blank` oraz `split_token` na poziom modułu.
-- [ ] Uprościć typy wyników `merge_at`
+- [x] Uprościć typy wyników `merge_at`
   (`tuple[int, dict[str, Any]] | None`), `merge_verbs`
   (`tuple[list[dict[str, Any]], list[int]]`) i `recover_token`
   (`tuple[dict[str, Any], bool] | None`) przez nazwane typy wynikowe
@@ -1376,6 +1376,12 @@ tylko `json_values` i `COMMON_NAME`
   `uv run pytest -q`, zwłaszcza `tests/test_ccpl_merge.py`,
   `tests/test_ccpl_recovery.py`, `tests/source_modules/test_ccpl.py`
   i `tests/source_modules/test_ccpl_stage00b.py`.
+- Wykonano 2026-12-27: `check` przeniesiony do nowego modułu
+  `ccpl/table/checks.py` (cykl `functions` ↔ `tokens` przerwany;
+  importy `blank` i `split_token` na poziomie modułu); typy wyników
+  `merge_at`, `merge_verbs` i `recover_token` zastąpione nazwanymi
+  typami `Merged`, `MergedVerbs` i `Recovered` w `named_tuples.py`.
+  ruff, mypy --strict, lint-imports i pytest (651 testów) przeszły.
 
 ### REF-422 — porządki w pakiecie `plwordnet/cleanup/`
 
