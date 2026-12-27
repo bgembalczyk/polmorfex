@@ -588,7 +588,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   w `EtymologyLinkRow` i `EtymologyLinkMerger`. Uwzględnić, że
   `functions.py` importuje `EtymologyLinkRow`, aby uniknąć cyklu
   importów. Zachować format stron rekonstrukcji i kotwic.
-- [ ] Upublicznić wszystkie prywatne stałe w
+- [x] Upublicznić wszystkie prywatne stałe w
   `pipeline/etymology_cleanup/constants.py` (obecnie siedem). Usunąć
   wiodący `_` z nazw, dodać nowe nazwy do `__all__` i zaktualizować
   importy oraz użycia. Zachować dotychczasowe wartości i wzorce.

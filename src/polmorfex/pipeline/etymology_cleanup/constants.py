@@ -77,23 +77,24 @@ DEFERRED_LINK_JSON_COLUMNS: tuple[str, ...] = (
     "target_page",
     "anchor",
 )
-_ANCHOR_SEPARATOR = ":_"
+ANCHOR_SEPARATOR = ":_"
 # Node columns left out of the table while they hold these cells.
 ETYMOLOGY_NODE_DEFAULTS: dict[str, str] = {
     "template_index": "0",
     "arg_index": "3",
     "uncertain": "false",
 }
-_MERGE_ARG2 = 2
-_MERGE_ARG3 = 3
+MERGE_ARG2 = 2
+MERGE_ARG3 = 3
 
 LANG_PREFIX_RE = re.compile(r"^(?P<lang>[A-Za-z][A-Za-z0-9-]*):(?P<rest>.+)$")
-_HTML_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s+[^>]*)?>")
-_KNOWN_MOD_RE = re.compile(r"<(?:id|alt|t|ety):|<unc>")
-_RAW_OBJ_RE = re.compile(r"<(?:TEMPLATE|LINK|URL)\(")
-_WHITESPACE_RE = re.compile(r"\s+")
+HTML_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s+[^>]*)?>")
+KNOWN_MOD_RE = re.compile(r"<(?:id|alt|t|ety):|<unc>")
+RAW_OBJ_RE = re.compile(r"<(?:TEMPLATE|LINK|URL)\(")
+WHITESPACE_RE = re.compile(r"\s+")
 
 __all__ = [
+    "ANCHOR_SEPARATOR",
     "DEFERRED_LINKS_KEY",
     "DEFERRED_LINK_COLUMNS",
     "DEFERRED_LINK_JSON_COLUMNS",
@@ -110,8 +111,14 @@ __all__ = [
     "ETYMOLOGY_NODE_MODIFIER_REASON",
     "ETYMON_TEMPLATES",
     "GLOSSARY_LINKS",
+    "HTML_TAG_RE",
+    "KNOWN_MOD_RE",
     "LANG_PREFIX_RE",
     "LINK_WITHOUT_LANGUAGE_REASON",
+    "MERGE_ARG2",
+    "MERGE_ARG3",
+    "RAW_OBJ_RE",
     "RECONSTRUCTION_PREFIX",
     "UNPARSABLE_ETYMOLOGY_REASON",
+    "WHITESPACE_RE",
 ]

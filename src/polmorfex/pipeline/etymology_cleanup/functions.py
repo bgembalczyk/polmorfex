@@ -23,18 +23,18 @@ from polmorfex.core.io import (
     json_text,
 )
 from polmorfex.pipeline.etymology_cleanup.constants import (
-    _ANCHOR_SEPARATOR,
-    _HTML_TAG_RE,
-    _KNOWN_MOD_RE,
-    _MERGE_ARG2,
-    _MERGE_ARG3,
-    _RAW_OBJ_RE,
-    _WHITESPACE_RE,
+    ANCHOR_SEPARATOR,
     ETYMOLOGY_ARG_COLUMNS,
     ETYMOLOGY_NODE_MODIFIER_COLUMNS,
     ETYMON_TEMPLATES,
+    HTML_TAG_RE,
+    KNOWN_MOD_RE,
     LANG_PREFIX_RE,
+    MERGE_ARG2,
+    MERGE_ARG3,
+    RAW_OBJ_RE,
     RECONSTRUCTION_PREFIX,
+    WHITESPACE_RE,
 )
 from polmorfex.pipeline.etymology_cleanup.etymology_node import EtymologyNode
 from polmorfex.pipeline.etymology_cleanup.etymology_parse_error import (
@@ -126,7 +126,7 @@ def decode_wiktextract_list(raw: str) -> str:
     """Decode wiktextract list repr containing TEMPLATE/LINK/URL."""
     if not (raw.startswith("[") and raw.endswith("]")):
         return raw
-    if not _RAW_OBJ_RE.search(raw):
+    if not RAW_OBJ_RE.search(raw):
         return raw
     inner = raw[1:-1]
     parts: list[str] = []
@@ -280,10 +280,10 @@ def clean_etymology_arg(
     arg_index: int,
 ) -> tuple[str, list[EtymologyNode]]:
     """Clean one etymology template argument and extract tree nodes."""
-    had_raw_obj = bool(_RAW_OBJ_RE.search(raw))
+    had_raw_obj = bool(RAW_OBJ_RE.search(raw))
     text = decode_wiktextract_list(raw)
     text = strip_ref_modifiers(text)
-    if _RAW_OBJ_RE.search(text):
+    if RAW_OBJ_RE.search(text):
         msg = f"Unresolved template/link object outside <ref>: {raw!r}"
         raise EtymologyParseError(msg)
     if had_raw_obj and "<ref:" not in raw and "<LINK(" not in raw:
@@ -293,8 +293,8 @@ def clean_etymology_arg(
     # Plain HTML fragments (e.g. ``English <i ...>full</i>`` in ``af``).
     if (
         template_name not in ETYMON_TEMPLATES
-        and _HTML_TAG_RE.search(text)
-        and not _KNOWN_MOD_RE.search(text)
+        and HTML_TAG_RE.search(text)
+        and not KNOWN_MOD_RE.search(text)
     ):
         cleaned = strip_html(text)
         if "<" in cleaned or ">" in cleaned:
@@ -302,10 +302,10 @@ def clean_etymology_arg(
             raise EtymologyParseError(msg)
         return cleaned, []
 
-    text = _WHITESPACE_RE.sub(" ", text).strip()
+    text = WHITESPACE_RE.sub(" ", text).strip()
     is_structured = (
         template_name in ETYMON_TEMPLATES and arg_index > 1
-    ) or bool(_KNOWN_MOD_RE.search(text))
+    ) or bool(KNOWN_MOD_RE.search(text))
     if not is_structured:
         if "<" in text or ">" in text:
             msg = f"Unexpected markup in etymology arg: {raw!r}"
@@ -372,18 +372,18 @@ def merge_arg2_relation_into_arg3(
     arg2_roots = [
         n
         for n in nodes
-        if n.arg_index == _MERGE_ARG2 and n.parent_node_id is None
+        if n.arg_index == MERGE_ARG2 and n.parent_node_id is None
     ]
     arg3_roots = [
         n
         for n in nodes
-        if n.arg_index == _MERGE_ARG3 and n.parent_node_id is None
+        if n.arg_index == MERGE_ARG3 and n.parent_node_id is None
     ]
     if len(arg2_roots) != 1 or len(arg3_roots) != 1:
         return nodes
     rel_node = arg2_roots[0]
     has_arg2_child = any(
-        n.arg_index == _MERGE_ARG2 and n.parent_node_id == rel_node.node_id
+        n.arg_index == MERGE_ARG2 and n.parent_node_id == rel_node.node_id
         for n in nodes
     )
     if (
@@ -550,7 +550,7 @@ def link_anchor(page: str, lang: str, sense: str) -> str:
     if not sense and page.startswith(RECONSTRUCTION_PREFIX):
         return ""
     parts = [lang, sense] if sense else [lang]
-    return _ANCHOR_SEPARATOR.join(part.replace(" ", "_") for part in parts)
+    return ANCHOR_SEPARATOR.join(part.replace(" ", "_") for part in parts)
 
 
 def render_etymology_node(

@@ -10,13 +10,13 @@ from polmorfex.core.io import (
 )
 from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
 from polmorfex.pipeline.etymology_cleanup.constants import (
-    _MERGE_ARG2,
-    _MERGE_ARG3,
     ETYMOLOGY_NODE_DEFAULTS,
     ETYMOLOGY_NODE_JSON_COLUMNS,
     ETYMOLOGY_NODE_MODIFIER_COLUMNS,
     ETYMOLOGY_NODES_KEY,
     ETYMON_TEMPLATES,
+    MERGE_ARG2,
+    MERGE_ARG3,
 )
 from polmorfex.pipeline.etymology_cleanup.functions import (
     render_etymology_node,
@@ -101,12 +101,12 @@ class EtymologyNodeMerger:
             tmpl_idx = int(template)
             arg_num = int(arg)
             if (
-                arg_num == _MERGE_ARG3
+                arg_num == MERGE_ARG3
                 and root_node is not None
                 and root_node["relation"]
                 and (root_node["lang"] or root_node["term"])
             ):
                 set_template_arg(
-                    cells, _MERGE_ARG2, tmpl_idx, f":{root_node['relation']}"
+                    cells, MERGE_ARG2, tmpl_idx, f":{root_node['relation']}"
                 )
             set_template_arg(cells, arg_num, tmpl_idx, root)

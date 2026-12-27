@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from typing import override
 
 from polmorfex.pipeline.etymology_cleanup.constants import (
-    _WHITESPACE_RE,
+    WHITESPACE_RE,
 )
 
 
@@ -30,4 +30,4 @@ def strip_html(text: str) -> str:
     stripper = HtmlTextStripper()
     stripper.feed(text)
     stripper.close()
-    return _WHITESPACE_RE.sub(" ", stripper.text()).strip()
+    return WHITESPACE_RE.sub(" ", stripper.text()).strip()

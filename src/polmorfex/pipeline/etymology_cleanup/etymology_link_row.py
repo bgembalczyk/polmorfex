@@ -7,8 +7,8 @@ from polmorfex.core.io import (
     json_text,
 )
 from polmorfex.pipeline.etymology_cleanup.constants import (
-    _ANCHOR_SEPARATOR,
-    _MERGE_ARG2,
+    ANCHOR_SEPARATOR,
+    MERGE_ARG2,
     RECONSTRUCTION_PREFIX,
 )
 from polmorfex.pipeline.etymology_cleanup.functions import (
@@ -36,7 +36,7 @@ class EtymologyLinkRow:
     def split_anchor(self) -> tuple[str, str]:
         """Return the language and sense which the link names."""
         if self.anchor:
-            lang, _, sense = self.anchor.partition(_ANCHOR_SEPARATOR)
+            lang, _, sense = self.anchor.partition(ANCHOR_SEPARATOR)
             lang, sense = lang.replace("_", " "), sense.replace("_", " ")
         else:
             name = self.page.removeprefix(RECONSTRUCTION_PREFIX)
@@ -81,7 +81,7 @@ def extract_etymology_links(cell: str) -> tuple[EtymologyLinkRow, ...]:
     for idx, item in enumerate(items):
         if (
             not isinstance(item, list)
-            or len(item) != _MERGE_ARG2
+            or len(item) != MERGE_ARG2
             or not all(isinstance(x, str) for x in item)
         ):
             msg = f"Unexpected etymology_links item: {item!r}"
