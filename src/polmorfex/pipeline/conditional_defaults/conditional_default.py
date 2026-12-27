@@ -1,19 +1,10 @@
-"""Leave out the usual value of a column where another column allows it.
-
-For the rows of some classes (the leading part of ``from_column``) an
-empty cell means the default value, and a marker means that the source
-has no value. In the other rows an empty cell is just an empty cell.
-"""
+"""Conditional-default rule of a source-table column."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.source_registry import SourceRegistry
-
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
-
-CONDITIONAL_DEFAULTS_KEY = "conditional_defaults"
+    from collections.abc import Mapping
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,25 +55,4 @@ class ConditionalDefault:
         }
 
 
-CONDITIONAL_DEFAULTS: SourceRegistry[tuple[ConditionalDefault, ...]] = (
-    SourceRegistry("CONDITIONAL_DEFAULTS")
-)
-
-
-def conditional_defaults_for(
-    source: str, columns: Sequence[str]
-) -> tuple[ConditionalDefault, ...]:
-    """Return the rules of ``source`` whose columns are present."""
-    return tuple(
-        rule
-        for rule in CONDITIONAL_DEFAULTS.get(source, ())
-        if {rule.column, rule.from_column} <= set(columns)
-    )
-
-
-def encode_defaults(
-    rules: Sequence[ConditionalDefault], row: dict[str, str]
-) -> None:
-    """Leave out the default values of ``row``."""
-    for rule in rules:
-        rule.encode_into(row)
+__all__ = ["ConditionalDefault"]
