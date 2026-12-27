@@ -25,10 +25,7 @@ from polmorfex.pipeline.merged_sources.constants import (
     TABLE_TYPES,
 )
 from polmorfex.pipeline.merged_sources.dataclasses import MergedSourcesOptions
-from polmorfex.pipeline.parsed_sources.constants import (
-    DIVIDER_COLUMN,
-    DIVIDER_VALUE,
-)
+from polmorfex.pipeline.parsed_sources.constants import DIVIDER_COLUMN
 from polmorfex.pipeline.stage_result import StageResult
 from polmorfex.sources import SourceManifest
 
@@ -88,14 +85,12 @@ class _InputHeader:
     path: Path
     columns: list[str]
     norm_cols: list[str]
-    raw_cols: list[str]
 
 
 @dataclass(frozen=True, slots=True)
 class _TablePlan:
     table_type: str
     out_columns: list[str]
-    divider_idx: int
     key_indices: tuple[int, int]
     inputs: list[_InputHeader]
 
@@ -139,10 +134,8 @@ def _read_header(
     if DIVIDER_COLUMN in header:
         div_idx = header.index(DIVIDER_COLUMN)
         norm_cols = header[:div_idx]
-        raw_cols = header[div_idx + 1 :]
     else:
         norm_cols = header
-        raw_cols = []
     for col in norm_cols:
         if col not in canonical_set:
             msg = (
@@ -155,7 +148,6 @@ def _read_header(
         path=path,
         columns=header,
         norm_cols=norm_cols,
-        raw_cols=raw_cols,
     )
 
 
@@ -168,20 +160,12 @@ def _plan_table(
     canonical_set = frozenset(canonical)
     parsed_inputs: list[_InputHeader] = []
     seen_norm: set[str] = set()
-    seen_raw: set[str] = set()
-    raw_order: list[str] = []
     for source, path in raw_inputs:
         info = _read_header(table_type, source, path, canonical_set)
         parsed_inputs.append(info)
         seen_norm.update(info.norm_cols)
-        for col in info.raw_cols:
-            if col not in seen_raw:
-                seen_raw.add(col)
-                raw_order.append(col)
     out_norm = [col for col in canonical if col in seen_norm]
-    raw_tail = [DIVIDER_COLUMN, *raw_order] if raw_order else []
-    out_columns = [DATASET_COLUMN, *out_norm, *raw_tail]
-    divider_idx = out_columns.index(DIVIDER_COLUMN) if raw_order else -1
+    out_columns = [DATASET_COLUMN, *out_norm]
     col_index = {name: idx for idx, name in enumerate(out_columns)}
     primary_name, fallback_name = TABLE_KEY_COLUMNS[table_type]
     key_indices = (
@@ -191,7 +175,6 @@ def _plan_table(
     return _TablePlan(
         table_type=table_type,
         out_columns=out_columns,
-        divider_idx=divider_idx,
         key_indices=key_indices,
         inputs=parsed_inputs,
     )
@@ -201,14 +184,11 @@ def _column_copy_pairs(
     out_columns: list[str],
     info: _InputHeader,
 ) -> tuple[tuple[int, int], ...]:
-    """Map input cell indices to output column indices."""
+    """Map normalized input cell indices to output column indices."""
     out_index = {name: idx for idx, name in enumerate(out_columns)}
-    pairs: list[tuple[int, int]] = []
-    for in_idx, name in enumerate(info.columns):
-        if name == DIVIDER_COLUMN:
-            continue
-        pairs.append((out_index[name], in_idx))
-    return tuple(pairs)
+    return tuple(
+        (out_index[name], in_idx) for in_idx, name in enumerate(info.norm_cols)
+    )
 
 
 def _merge_one_table(
@@ -234,8 +214,6 @@ def _merge_one_table(
             is_public = info.source in public_ids
             row = [""] * out_width
             row[0] = info.source
-            if plan.divider_idx >= 0:
-                row[plan.divider_idx] = DIVIDER_VALUE
             count = 0
             with info.path.open(encoding="utf-8") as reader:
                 reader.readline()
@@ -347,7 +325,7 @@ class MergedSources(StageResult):
                     "Stage 00d merged flat TSV tables (records.tsv,"
                     " affixes.tsv, relations.tsv) across Stage 00c"
                     " sources with a dataset provenance column and"
-                    " DIVIDER only before remaining RAW columns."
+                    " normalized columns only."
                 ),
                 "tables": tables_summary,
                 "stats": {

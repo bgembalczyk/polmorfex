@@ -24,7 +24,7 @@ tables:
     path: sample_affixes.tsv
     storage: git
     rows: 100
-    bytes: 7921
+    bytes: 5301
     columns:
     - dataset
     - form
@@ -36,13 +36,11 @@ tables:
     - odm.przypadek
     - odm.rodzaj
     - slowotw.typ
-    - DIVIDER
-    - senses.tags
   sample_records.tsv:
     path: sample_records.tsv
     storage: git
     rows: 821
-    bytes: 114863
+    bytes: 93497
     columns:
     - dataset
     - form
@@ -69,8 +67,6 @@ tables:
     - skrot.kropka
     - slowotw.typ
     - segmentation
-    - DIVIDER
-    - senses.tags
   sample_relations.tsv:
     path: sample_relations.tsv
     storage: git

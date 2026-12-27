@@ -147,10 +147,10 @@ def _build_00c_fixture(
     return sources_dir, in_dir, out_dir
 
 
-def test_merge_combines_types_divider_and_license_isolation(
+def test_merge_combines_types_drops_raw_and_isolates_samples(
     tmp_path: Path,
 ) -> None:
-    """Merge 3 types, emit DIVIDER only with RAW, isolate samples."""
+    """Merge 3 types, drop RAW columns, and isolate samples."""
     sources_dir, in_dir, out_dir = _build_00c_fixture(tmp_path)
 
     result = MergedSources.merge(
@@ -164,47 +164,23 @@ def test_merge_combines_types_divider_and_license_isolation(
     assert (result.tables, result.sources, result.records) == (3, 3, 8)
 
     rec_hdr, rec_rows = _read_tsv(out_dir / "records.tsv")
-    assert rec_hdr == [
-        "dataset",
-        "form",
-        "lemma",
-        "pos",
-        DIVIDER_COLUMN,
-        "senses.tags",
-    ]
+    assert rec_hdr == ["dataset", "form", "lemma", "pos"]
+    assert DIVIDER_COLUMN not in rec_hdr
+    assert "senses.tags" not in rec_hdr
     assert rec_rows == [
-        [
-            "kaikki_enwiktionary",
-            "domu",
-            "dom",
-            "rzeczownik",
-            DIVIDER_VALUE,
-            "rare",
-        ],
-        ["kaikki_enwiktionary", "", "kot", "rzeczownik", DIVIDER_VALUE, ""],
-        ["morphynet", "", "pisać", "czasownik", DIVIDER_VALUE, ""],
-        ["polish_wfn", "", "tajnesłowo", "", DIVIDER_VALUE, ""],
+        ["kaikki_enwiktionary", "domu", "dom", "rzeczownik"],
+        ["kaikki_enwiktionary", "", "kot", "rzeczownik"],
+        ["morphynet", "", "pisać", "czasownik"],
+        ["polish_wfn", "", "tajnesłowo", ""],
     ]
 
     aff_hdr, aff_rows = _read_tsv(out_dir / "affixes.tsv")
-    assert aff_hdr == [
-        "dataset",
-        "form",
-        "affix",
-        "affix_type",
-        DIVIDER_COLUMN,
-        "senses.tags",
-    ]
+    assert aff_hdr == ["dataset", "form", "affix", "affix_type"]
+    assert DIVIDER_COLUMN not in aff_hdr
+    assert "senses.tags" not in aff_hdr
     assert aff_rows == [
-        [
-            "kaikki_enwiktionary",
-            "",
-            "nie",
-            "prefiks",
-            DIVIDER_VALUE,
-            "colloquial",
-        ],
-        ["polish_wfn", "", "krotny", "sufiks", DIVIDER_VALUE, ""],
+        ["kaikki_enwiktionary", "", "nie", "prefiks"],
+        ["polish_wfn", "", "krotny", "sufiks"],
     ]
 
     rel_hdr, rel_rows = _read_tsv(out_dir / "relations.tsv")
