@@ -19,7 +19,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
     link_reasons,
     paradigm_mismatch,
-    paradigm_summary,
 )
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.source_words import (
@@ -33,11 +32,17 @@ from polmorfex.pipeline.source_words.table_writers.table_files import (
 from tests.helpers import (
     KAikki_EN_SOURCE,
     KAikki_EN_TREE,
+    kaikki_en_adjective_record,
+    kaikki_en_declined,
+    kaikki_en_export_listed,
+    kaikki_en_form_record,
+    kaikki_en_listed,
     kaikki_en_node,
     kaikki_en_paradigm_row,
     kaikki_en_record,
     kaikki_en_row,
-    load_yaml_mapping,
+    kaikki_en_rows,
+    kaikki_en_words,
     write_raw_jsonl,
 )
 from tests.helpers import singleton_lists_write_manifest as write_manifest
@@ -412,48 +417,16 @@ def test_etymology_text_is_not_stored(tmp_path: Path) -> None:
         assert "etymology_text" not in path.read_text("utf-8"), path
 
 
-def _declined(arg1: str, gender: list[str], word: str = "") -> dict[str, Any]:
-    """Return a noun whose repeated forms follow ``arg1``."""
-    forms = [
-        ("nominative singular", "kra"),
-        ("genitive singular", "kry"),
-        ("dative singular", "krze"),
-        ("accusative singular", "kra"),
-        ("locative singular", "krze"),
-        ("nominative plural", "kry"),
-        ("genitive plural", "kier"),
-        ("accusative plural", "kier" if arg1 == "m-pr" else "kry"),
-        ("vocative plural", "kry"),
-    ]
-    word = word or f"kra {arg1}"
-    repeated = {"nominative singular"}
-    if arg1 in {"m-in", "n"}:
-        repeated.add("accusative singular")
-    return kaikki_en_record(
-        word,
-        tags=gender,
-        head_templates=[{"name": "pl-noun", "args": {"1": arg1}}],
-        forms=[
-            {
-                "form": word if tags in repeated else f,
-                "source": "declension",
-                "tags": sorted(tags.split()),
-            }
-            for tags, f in forms
-        ],
-    )
-
-
 @pytest.mark.usefixtures("unlisted")
 def test_derived_values_round_trip(tmp_path: Path) -> None:
     """Template names are left out and restored."""
     records = [
-        _declined("f", ["feminine"]),
-        _declined("m-in", ["inanimate", "masculine"]),
-        _declined("m-pr", ["masculine", "person"]),
-        _declined("n", ["neuter"]),
+        kaikki_en_declined("f", ["feminine"]),
+        kaikki_en_declined("m-in", ["inanimate", "masculine"]),
+        kaikki_en_declined("m-pr", ["masculine", "person"]),
+        kaikki_en_declined("n", ["neuter"]),
         # Its accusative breaks the rule, its template the ``pos`` one.
-        _declined("m-in", ["inanimate", "masculine"], "kra x")
+        kaikki_en_declined("m-in", ["inanimate", "masculine"], "kra x")
         | {"head_templates": [{"name": "pl-prop", "args": {"1": "m-in"}}]},
     ]
     records[-1]["forms"][3]["form"] = "kre"
@@ -586,125 +559,48 @@ def test_node_reason(node: EtymologyNode, count: int, reason: str) -> None:
     assert node_reason(node, count, {"*lato"})[0] == reason
 
 
-def _listed(word: str, sense: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
-    """Return a record with its own sense hash ``sense``."""
-    record = kaikki_en_record(
-        word, tags=fields.pop("tags", ["rare"]), **fields
-    )
-    pos = record["pos"]
-    record["senses"][0]["id"] = f"en-{word}-pl-{pos}-{sense}"
-    return record
-
-
-def _form_record(
-    word: str, sense: str, form_of: str, *alternatives: list[str]
-) -> dict[str, Any]:
-    """Return a record of an inflected form with its variants."""
-    fields: dict[str, Any] = {"tags": ["form-of"], "form_of": form_of}
-    if alternatives:
-        fields["forms"] = [
-            {"form": f"{word}{index}", "tags": tags}
-            for index, tags in enumerate(alternatives)
-        ]
-    return _listed(word, sense, **fields)
-
-
-def _adjective_record(word: str, sense: str) -> dict[str, Any]:
-    """Return a participle which declines itself."""
-    rule = paradigm_summary()
-    return _listed(
-        word,
-        sense,
-        pos="verb",
-        form_of="pić",
-        tags=["form-of"],
-        inflection_templates=[{"name": "pl-adecl", "args": {}}],
-        forms=[
-            {"form": word.removesuffix("y") + ending, "tags": tags}
-            for ending, tags in zip(rule["endings"], rule["tags"], strict=True)
-        ],
-    )
-
-
-def _export_listed(
-    tmp_path: Path, records: list[dict[str, Any]]
-) -> tuple[Path, dict[str, Any]]:
-    """Run Stage 00b on ``records``; return its directory and tables."""
-    write_manifest(tmp_path / "sources", KAikki_EN_SOURCE)
-    keys = {key: None for record in records for key in record}
-    keys.pop("dataset")
-    write_raw_jsonl(
-        tmp_path / "raw",
-        KAikki_EN_SOURCE,
-        "en.jsonl.gz",
-        records,
-        json_columns=list(keys),
-    )
-    out = tmp_path / "00b"
-    SourceWords.export(
-        SourceWordsOptions(
-            raw_dir=tmp_path / "raw",
-            sources_dir=tmp_path / "sources",
-            output_dir=out,
-            sources=(KAikki_EN_SOURCE,),
-        )
-    )
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    return out, summary["tables"][KAikki_EN_SOURCE]
-
-
-def _rows(path: Path) -> list[dict[str, str]]:
-    """Return the rows of a TSV table."""
-    header, *lines = path.read_text("utf-8").splitlines()
-    names = header.split("\t")
-    return [dict(zip(names, line.split("\t"), strict=True)) for line in lines]
-
-
-def _words(path: Path) -> list[tuple[str, str]]:
-    """Return ``(word, reason)`` of the deferred records."""
-    return [
-        (json.loads(row["word"]), row["defer_reason"]) for row in _rows(path)
-    ]
-
-
 def test_listed_records_are_deferred(tmp_path: Path) -> None:
     """Lemmas with forms and repeated words or senses move aside."""
     adjectives = [
-        _adjective_record("bity", "Hash0001"),
-        _adjective_record("myty", "Hash0001"),
-        _adjective_record("szyty", "Hash0002"),
+        kaikki_en_adjective_record("bity", "Hash0001"),
+        kaikki_en_adjective_record("myty", "Hash0001"),
+        kaikki_en_adjective_record("szyty", "Hash0002"),
     ]
     records = [
-        _listed("dom", "Hash0003", forms=[{"form": "domu", "tags": ["x"]}]),
-        _listed(
+        kaikki_en_listed(
+            "dom", "Hash0003", forms=[{"form": "domu", "tags": ["x"]}]
+        ),
+        kaikki_en_listed(
             "ów",
             "Hash0004",
             form_of="on",
             etymology_templates=[{"name": "dbt", "args": {"1": "pl"}}],
         ),
-        _listed("rok", "Hash0005"),
-        _listed("rok", "Hash0006", pos="verb"),
+        kaikki_en_listed("rok", "Hash0005"),
+        kaikki_en_listed("rok", "Hash0006", pos="verb"),
         # Already deferred rows do not count: this word stays.
-        _listed("las", "Hash0007"),
-        _listed("las", "Hash0008", tags=["no-gloss"]),
+        kaikki_en_listed("las", "Hash0007"),
+        kaikki_en_listed("las", "Hash0008", tags=["no-gloss"]),
         # A form of the same word is another table.
-        _listed("kot", "Hash0009"),
-        _form_record("kot", "Hash0010", "kota"),
-        _form_record("psa", "Hash0011", "pies"),
-        _form_record("psa", "Hash0012", "pies"),
-        _form_record("kosa", "Hash0013", "kos"),
-        _form_record("kosu", "Hash0013", "kos"),
+        kaikki_en_listed("kot", "Hash0009"),
+        kaikki_en_form_record("kot", "Hash0010", "kota"),
+        kaikki_en_form_record("psa", "Hash0011", "pies"),
+        kaikki_en_form_record("psa", "Hash0012", "pies"),
+        kaikki_en_form_record("kosa", "Hash0013", "kos"),
+        kaikki_en_form_record("kosu", "Hash0013", "kos"),
         *adjectives,
-        _listed("rak", "Hash0014"),
-        _listed("lin", "Hash0014"),
+        kaikki_en_listed("rak", "Hash0014"),
+        kaikki_en_listed("lin", "Hash0014"),
         # The hash repeats only in a deferred record: these stay.
-        _listed("sum", "Hash0003"),
-        _listed("wrona", "Hash0004"),
-        _listed("lis", "Hash0005"),
+        kaikki_en_listed("sum", "Hash0003"),
+        kaikki_en_listed("wrona", "Hash0004"),
+        kaikki_en_listed("lis", "Hash0005"),
     ]
-    out, _ = _export_listed(tmp_path, records)
+    out, _ = kaikki_en_export_listed(tmp_path, records)
     active = out / KAikki_EN_SOURCE
-    assert _words(out / "deferred" / KAikki_EN_SOURCE / "records.tsv") == [
+    assert kaikki_en_words(
+        out / "deferred" / KAikki_EN_SOURCE / "records.tsv"
+    ) == [
         ("dom", "lemma_with_forms"),
         ("ów", "lemma_with_form_of"),
         ("rok", "repeated_word"),
@@ -724,7 +620,7 @@ def test_listed_records_are_deferred(tmp_path: Path) -> None:
         ("inflected_forms", ["kot"]),
         ("declinable_forms", ["szyty"]),
     ):
-        rows = _rows(active / f"{name}.tsv")
+        rows = kaikki_en_rows(active / f"{name}.tsv")
         assert [json.loads(row["word"]) for row in rows] == words
     # No table is left of the forms of the deferred lemmas.
     assert not (active / "forms_tags_schemas.tsv").exists()
@@ -733,18 +629,20 @@ def test_listed_records_are_deferred(tmp_path: Path) -> None:
 def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     """Variants, templates, nodes and links leave their records."""
     variants = [
-        _form_record("kota", "Hash0001", "kot", ["alternative"]),
-        _form_record(
+        kaikki_en_form_record("kota", "Hash0001", "kot", ["alternative"]),
+        kaikki_en_form_record(
             "psa", "Hash0002", "pies", ["alternative"], ["alternative"]
         ),
-        _form_record("kosa", "Hash0003", "kos", ["alternative", "rare"]),
+        kaikki_en_form_record(
+            "kosa", "Hash0003", "kos", ["alternative", "rare"]
+        ),
     ]
     for word, sense, extra in (
         ("bity", "Hash0011", [["alternative"]]),
         ("myty", "Hash0012", [["alternative"], ["alternative"]]),
         ("szyty", "Hash0013", [["alternative", "rare"]]),
     ):
-        record = _adjective_record(word, sense)
+        record = kaikki_en_adjective_record(word, sense)
         record["forms"] += [
             {"form": f"{word}{index}", "tags": tags}
             for index, tags in enumerate(extra)
@@ -752,7 +650,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         variants.append(record)
     tree = {"name": "ety", "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*a"}}
     lemmas = [
-        _listed(
+        kaikki_en_listed(
             "wół",
             "Hash0004",
             etymology_templates=[
@@ -767,7 +665,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
             ],
             etymology_text="From English volley, gol and mecz.",
         ),
-        _listed(
+        kaikki_en_listed(
             "byk",
             "Hash0005",
             etymology_templates=[
@@ -777,7 +675,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
                 }
             ],
         ),
-        _listed(
+        kaikki_en_listed(
             "osa",
             "Hash0006",
             etymology_templates=[
@@ -794,7 +692,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     ]
     # Two records with the same term.
     lemmas += [
-        _listed(
+        kaikki_en_listed(
             word,
             sense,
             etymology_templates=[
@@ -807,7 +705,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         for word, sense in (("jak", "Hash0007"), ("tur", "Hash0008"))
     ]
     lemmas += [
-        _listed(
+        kaikki_en_listed(
             word,
             sense,
             etymology_templates=[
@@ -826,7 +724,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         )
     ]
     lemmas += [
-        _listed(
+        kaikki_en_listed(
             "dzik",
             "Hash0017",
             etymology_templates=[
@@ -834,7 +732,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
             ],
         ),
         # A node without a language.
-        _listed(
+        kaikki_en_listed(
             "lis",
             "Hash0018",
             etymology_templates=[
@@ -846,21 +744,23 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         ("domu", "Hash0019", ("A", "B")),
         ("sadu", "Hash0020", ("C",)),
     ):
-        record = _form_record(word, sense, word[:-1])
+        record = kaikki_en_form_record(word, sense, word[:-1])
         record["senses"][0]["categories"] = [{"name": name} for name in names]
         variants.append(record)
     lemmas.append(
-        _listed(
+        kaikki_en_listed(
             "bóbr",
             "Hash0021",
             etymology_templates=[{"name": "dbt", "args": {"1": "pl"}}],
         )
     )
-    out, tables = _export_listed(tmp_path, [*variants, *lemmas])
+    out, tables = kaikki_en_export_listed(tmp_path, [*variants, *lemmas])
     deferred = out / "deferred" / KAikki_EN_SOURCE
     assert [
         (row["inflected_row"], row["defer_reason"])
-        for row in _rows(deferred / "inflected_forms_alternatives.tsv")
+        for row in kaikki_en_rows(
+            deferred / "inflected_forms_alternatives.tsv"
+        )
     ] == [
         ("2", "multiple_alternatives"),
         ("2", "multiple_alternatives"),
@@ -868,7 +768,9 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     ]
     assert [
         (row["record_row"], row["defer_reason"], row["defer_columns"])
-        for row in _rows(deferred / "declinable_forms_alternatives.tsv")
+        for row in kaikki_en_rows(
+            deferred / "declinable_forms_alternatives.tsv"
+        )
     ] == [
         ("2", "multiple_alternatives", "record_row"),
         ("2", "multiple_alternatives", "record_row"),
@@ -877,13 +779,15 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     split = tables["en.jsonl.gz"]["declinable_forms"]
     summary = split["deferred_elements"]["alternatives"]
     assert summary["columns"][0] == "record_row"
-    kept = _rows(out / KAikki_EN_SOURCE / "declinable_forms_alternatives.tsv")
+    kept = kaikki_en_rows(
+        out / KAikki_EN_SOURCE / "declinable_forms_alternatives.tsv"
+    )
     assert [(row["record_row"], list(row)) for row in kept] == [
         ("1", ["record_row", "form"])
     ]
     assert [
         (row["template_index"], row["defer_reason"])
-        for row in _rows(deferred / "etymology_templates.tsv")
+        for row in kaikki_en_rows(deferred / "etymology_templates.tsv")
     ] == [
         ("1", "template_of_other_language"),
         ("2", "template_with_third_arg"),
@@ -893,7 +797,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     ]
     assert [
         (row["record_row"], row["defer_reason"])
-        for row in _rows(deferred / "etymology_nodes.tsv")
+        for row in kaikki_en_rows(deferred / "etymology_nodes.tsv")
     ] == [
         ("2", "template_not_ety"),
         ("3", "multiple_nodes"),
@@ -904,7 +808,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     ]
     assert [
         (row["defer_reason"], row["defer_columns"])
-        for row in _rows(deferred / "etymology_links.tsv")
+        for row in kaikki_en_rows(deferred / "etymology_links.tsv")
     ] == [
         ("link_with_target_page", "target_page"),
         ("link_with_sense", "anchor"),
@@ -916,23 +820,27 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     ]
     assert [
         row["display"]
-        for row in _rows(out / KAikki_EN_SOURCE / "etymology_links.tsv")
+        for row in kaikki_en_rows(
+            out / KAikki_EN_SOURCE / "etymology_links.tsv"
+        )
     ] == ['"volley"', '"dd"']
     # The template of a deferred node is not written either.
     assert [
         row["record_row"]
-        for row in _rows(out / KAikki_EN_SOURCE / "etymology_templates.tsv")
+        for row in kaikki_en_rows(
+            out / KAikki_EN_SOURCE / "etymology_templates.tsv"
+        )
     ] == ["13"]
     assert [
         (row["inflected_row"], row["category"], row["defer_reason"])
-        for row in _rows(deferred / "inflected_forms_categories.tsv")
+        for row in kaikki_en_rows(deferred / "inflected_forms_categories.tsv")
     ] == [
         ("4", '"A"', "multiple_categories"),
         ("4", '"B"', "multiple_categories"),
     ]
     assert [
         row["inflected_row"]
-        for row in _rows(
+        for row in kaikki_en_rows(
             out / KAikki_EN_SOURCE / "inflected_forms_categories.tsv"
         )
     ] == ["1", "2", "3", "5"]
@@ -943,8 +851,8 @@ def test_dropped_columns_are_restored(
 ) -> None:
     """The left out columns come back; another cell stops the writer."""
     records = [
-        _form_record("kota", "Hash0001", "kot", ["alternative"]),
-        _listed(
+        kaikki_en_form_record("kota", "Hash0001", "kot", ["alternative"]),
+        kaikki_en_listed(
             "wół",
             "Hash0004",
             etymology_templates=[
@@ -960,17 +868,17 @@ def test_dropped_columns_are_restored(
         ),
     ]
     records.append(
-        _listed(
+        kaikki_en_listed(
             "bóbr",
             "Hash0005",
             etymology_templates=[{"name": "dbt", "args": {"1": "pl"}}],
         )
     )
-    adjective = _adjective_record("bity", "Hash0002")
+    adjective = kaikki_en_adjective_record("bity", "Hash0002")
     adjective["forms"].append({"form": "bit", "tags": ["alternative"]})
     records.append(adjective)
 
-    out, _ = _export_listed(tmp_path / "listed", records)
+    out, _ = kaikki_en_export_listed(tmp_path / "listed", records)
     header = (out / KAikki_EN_SOURCE / "records.tsv").read_text("utf-8")
     assert "forms.form" not in header.splitlines()[0].split("\t")
     templates = out / KAikki_EN_SOURCE / "etymology_templates.tsv"

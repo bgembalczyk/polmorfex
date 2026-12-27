@@ -1583,7 +1583,7 @@ tylko `json_values` i `COMMON_NAME`
   (np. `tests/helpers/kaikki_pl.py`, jako nazwy publiczne bez wiodącego
   `_`): `_cell`, `_forms_row`, `_round_trip`, `_listed_record`,
   `_phrases`.
-- [ ] Przenieść z `tests/test_kaikki_en_cleanup.py` do `tests/helpers/`
+- [x] Przenieść z `tests/test_kaikki_en_cleanup.py` do `tests/helpers/`
   (np. `tests/helpers/kaikki_en.py`, jako nazwy publiczne bez wiodącego
   `_` i bez kolizji nazw z innymi pomocnikami): `_SOURCE`, `_row`,
   `_node`, `_paradigm_row`, `_record`, `_TREE`, `_declined`, `_listed`,
