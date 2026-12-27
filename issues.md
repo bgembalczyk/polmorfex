@@ -1234,7 +1234,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-416 — podzielić `pipeline/derived_rows.py` na pakiet
 
-- [ ] Zamienić `src/polmorfex/pipeline/derived_rows.py` na pakiet
+- [x] Zamienić `src/polmorfex/pipeline/derived_rows.py` na pakiet
   `src/polmorfex/pipeline/derived_rows/` zgodny z układem REF-378:
   - `constants.py`: `DERIVED_ROWS_KEY`, `EXCEPTIONS_TABLE`,
     `EXCEPTIONS_COLUMNS`, `EXCEPTIONS_FILE_KEY` (z `__all__`),
@@ -1245,7 +1245,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   - `tag_rules.py`: klasa `TagRules`,
   - `row_folder.py`: klasa `RowFolder`,
 
-- [ ] Zachować brak cykli importów (`constants` → rekordy danych →
+- [x] Zachować brak cykli importów (`constants` → rekordy danych →
   `TagRules` → `RowFolder` → `registry` /
   `functions` → `__init__`), działanie składania wierszy
   pochodnych oraz format `derived_rows_exceptions.tsv`
