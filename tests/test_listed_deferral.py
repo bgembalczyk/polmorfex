@@ -20,20 +20,20 @@ from tests.helpers import (
     KTO,
     NEG,
     PO,
+    entry,
     export_polimorf,
     export_sgjp,
     load_yaml_mapping,
+    relation,
     stored,
     stored_rows,
+    synset,
     table_summary,
     write_manifest,
     write_raw_jsonl,
 )
 from tests.test_plwordnet_cleanup import (
-    entry,
     export,
-    relation,
-    synset,
     table_lines,
 )
 

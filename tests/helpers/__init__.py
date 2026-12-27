@@ -71,6 +71,12 @@ from tests.helpers.nkjp import (
     nkjp_sentence,
     write_nkjp,
 )
+from tests.helpers.plwordnet import (
+    NOTED,
+    entry,
+    relation,
+    synset,
+)
 from tests.helpers.polimorf import (
     AFF,
     COLUMNS,
@@ -144,6 +150,7 @@ __all__ = [
     "NEG",
     "NKJP_COLUMNS",
     "NODES",
+    "NOTED",
     "PO",
     "PRAET",
     "REPO_ROOT",
@@ -172,6 +179,7 @@ __all__ = [
     "cells_of",
     "create_fixture_sources",
     "demo_source",
+    "entry",
     "error_record",
     "export",
     "export_files",
@@ -189,6 +197,7 @@ __all__ = [
     "options",
     "parse_cli",
     "read_jsonl",
+    "relation",
     "sample_after",
     "sample_words",
     "sample_words_sentence",
@@ -198,6 +207,7 @@ __all__ = [
     "sources_write_manifest",
     "stored",
     "stored_rows",
+    "synset",
     "table_summary",
     "tok",
     "token",
