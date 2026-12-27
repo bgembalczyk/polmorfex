@@ -4,7 +4,7 @@ albański	Albańczyk	pokrewne	<-- NORMALIZED | RAW -->
 albański	Albanka	pokrewne	<-- NORMALIZED | RAW -->
 albański	albańskość	pokrewne	<-- NORMALIZED | RAW -->
 albański	po albańsku	pokrewne	<-- NORMALIZED | RAW -->
--filia	-fil	pokrewne	<-- NORMALIZED | RAW -->
+-filia	-fil	słowotwórcze	<-- NORMALIZED | RAW -->
 numeanka	Numea	pokrewne	<-- NORMALIZED | RAW -->
 numeanka	numeański	pokrewne	<-- NORMALIZED | RAW -->
 Egipcjanin	Egipt	pokrewne	<-- NORMALIZED | RAW -->
@@ -12,7 +12,7 @@ Egipcjanin	egipski	pokrewne	<-- NORMALIZED | RAW -->
 Nowozelandka	Nowa Zelandia	pokrewne	<-- NORMALIZED | RAW -->
 Nowozelandka	nowozelandzki	pokrewne	<-- NORMALIZED | RAW -->
 Zygmunt	zygmuntówka	pokrewne	<-- NORMALIZED | RAW -->
-Zygmunt	Zygmuś	pokrewne	<-- NORMALIZED | RAW -->
+Zygmunt	Zygmuś	zdrobnienie	<-- NORMALIZED | RAW -->
 Zygmunt	zygmuntowski	pokrewne	<-- NORMALIZED | RAW -->
 dębiczanka	Dębica	pokrewne	<-- NORMALIZED | RAW -->
 dębiczanka	dębicki	pokrewne	<-- NORMALIZED | RAW -->
@@ -26,7 +26,7 @@ adamowicki	Adamowice	pokrewne	<-- NORMALIZED | RAW -->
 adamowicki	Adamowiczanin	pokrewne	<-- NORMALIZED | RAW -->
 adamowicki	Adamowiczanka	pokrewne	<-- NORMALIZED | RAW -->
 prababka	babcia	pokrewne	<-- NORMALIZED | RAW -->
-prababka	prababcia	pokrewne	<-- NORMALIZED | RAW -->
+prababka	prababcia	zdrobnienie	<-- NORMALIZED | RAW -->
 duchowość	duch	pokrewne	<-- NORMALIZED | RAW -->
 duchowość	duszek	pokrewne	<-- NORMALIZED | RAW -->
 duchowość	dusza	pokrewne	<-- NORMALIZED | RAW -->

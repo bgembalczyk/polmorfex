@@ -692,46 +692,55 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     expected_hdr = (
         "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\todm.rodzaj\t"
         "czas.aspekt\tczas.przechodniość\tprzym_przysl.stopień\tzaim.akcent\t"
-        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash"
+        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash\t"
+        "morph_categories\tetymology_template"
     )
     assert lines[0] == expected_hdr
-    expected_rec_lines = 30
+    expected_rec_lines = 38
     assert len(lines) == expected_rec_lines
     assert lines[4].startswith("\tpisać\tczasownik\t\t\t\t\tniedokonany\t")
-    assert lines[4].endswith(f'{DIVIDER_VALUE}\tliterary\t"r5"')
+    assert lines[4].endswith(f'{DIVIDER_VALUE}\tliterary\t"r5"\t\t')
     assert lines[5].startswith("cię\tty\tzaimek\t\tpojedyncza\tbiernik\t")
-    assert lines[5].endswith(f'{DIVIDER_VALUE}\t\t"h1"')
+    assert lines[5].endswith(f'{DIVIDER_VALUE}\t\t"h1"\t\t')
     assert lines[6].startswith("ciebie\tty\tzaimek\t")
     assert lines[7].startswith("lepszy\tdobry\tprzymiotnik\t")
     assert lines[-1].startswith("lepszy_alt\tdobry\tprzymiotnik\t")
+    assert all(", " not in ln.split(f"\t{DIVIDER_VALUE}")[0] for ln in lines)
     aff_lines = (dst / "affixes.tsv").read_text(encoding="utf-8").splitlines()
     expected_aff_hdr = (
         "form\taffix\taffix_type\todm.liczba\todm.przypadek\todm.rodzaj\t"
-        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash"
+        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash\tetymology_template"
     )
     assert aff_lines == [
         expected_aff_hdr,
-        (f'\tpseudo\tprefiks\t\t\t\t{DIVIDER_VALUE}\tcolloquial\t"r1"'),
+        f'\tpseudo\tprefiks\t\t\t\t{DIVIDER_VALUE}\tcolloquial\t"r1"\t',
         (
-            "nego\tny\tsufiks\tpojedyncza\tdopełniacz\t"
-            "męski osobowy, męski żywotny, męski nieżywotny\t"
-            f'{DIVIDER_VALUE}\t\t"h2"'
+            "nego\tny\tsufiks\tpojedyncza\tdopełniacz\tmęski osobowy\t"
+            f'{DIVIDER_VALUE}\t\t"h2"\t'
+        ),
+        (
+            "nego\tny\tsufiks\tpojedyncza\tdopełniacz\tmęski żywotny\t"
+            f'{DIVIDER_VALUE}\t\t"h2"\t'
+        ),
+        (
+            "nego\tny\tsufiks\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
+            f'{DIVIDER_VALUE}\t\t"h2"\t'
         ),
     ]
     sample_lines = (
         (dst / "sample_records.tsv").read_text(encoding="utf-8").splitlines()
     )
     assert sample_lines[0] == expected_hdr
-    # 1 record + 2 inflected + 23 declinable + header.
-    expected_sample_lines = 27
+    # 1 record + 2 inflected + 31 declinable + header.
+    expected_sample_lines = 35
     assert len(sample_lines) == expected_sample_lines
     saff_lines = (
         (dst / "sample_affixes.tsv").read_text(encoding="utf-8").splitlines()
     )
     assert saff_lines == aff_lines
     assert summary["stats"] == {
-        "per_source": {"kaikki_enwiktionary": 31},
-        "total_records": 31,
+        "per_source": {"kaikki_enwiktionary": 41},
+        "total_records": 41,
     }
     tables = summary["tables"]
     assert isinstance(tables, dict)
@@ -930,7 +939,7 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     assert len(rec_lines) == expected_pl_lines
     assert rec_lines[0] == (
         "form\tlemma\tpos\todm.liczba\todm.przypadek\todm.rodzaj\t"
-        f"czas.aspekt\t{DIVIDER_COLUMN}\tsenses.id.hash"
+        f"czas.aspekt\t{DIVIDER_COLUMN}\tsenses.id.hash\tlexical_tags"
     )
     assert rec_lines[1].startswith(
         "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t\t"
@@ -947,15 +956,15 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     assert aff_lines == [
         (
             "form\taffix\taffix_type\todm.liczba\todm.przypadek\todm.rodzaj\t"
-            f"{DIVIDER_COLUMN}\tsenses.id.hash"
+            f"{DIVIDER_COLUMN}\tsenses.id.hash\tlexical_tags"
         ),
         (
             f"ata\taty\tsufiks\tpojedyncza\tmianownik\tżeński\t{DIVIDER_VALUE}"
-            '\t"h2"'
+            '\t"h2"\t'
         ),
-        f'aty\taty\tsufiks\t\t\t\t{DIVIDER_VALUE}\t"h2"',
-        f"\tletni\tsufiks\t\t\t\t{DIVIDER_VALUE}\t",
-        f"\tprawo\tprefiks\t\t\t\t{DIVIDER_VALUE}\t",
+        f'aty\taty\tsufiks\t\t\t\t{DIVIDER_VALUE}\t"h2"\t',
+        f"\tletni\tsufiks\t\t\t\t{DIVIDER_VALUE}\t\t",
+        f"\tprawo\tprefiks\t\t\t\t{DIVIDER_VALUE}\t\t",
     ]
     saff_lines = (
         (dst / "sample_affixes.tsv").read_text(encoding="utf-8").splitlines()
@@ -1472,30 +1481,43 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    # Header + 1 base + 12 unique forms (dup "li" dropped).
-    expected_suf_lines = 14
+    # Header + 1 base + 16 unique atomic 1NF forms (dup "li" dropped).
+    expected_suf_lines = 18
     assert len(suf) == expected_suf_lines
     assert suf[0] == (
-        f"form\taffix\taffix_type\ttarget_pos\t{DIVIDER_COLUMN}\tkind"
+        "form\taffix\taffix_type\ttarget_pos\todm.liczba\todm.przypadek\t"
+        f"odm.rodzaj\t{DIVIDER_COLUMN}\tkind"
     )
-    assert suf[1] == f"\taczka\tsufiks\t\t{DIVIDER_VALUE}\tsuffix"
+    assert suf[1] == f"\taczka\tsufiks\t\t\t\t\t{DIVIDER_VALUE}\tsuffix"
     assert suf[2] == (
-        f"ach\tum\tsufiks\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
+        f"ach\tum\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form"
     )
     assert suf[3] == (
-        f"ach\ta\tsufiks\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
+        f"ach\ta\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form"
     )
-    assert (
-        suf[4] == f"\tego\tsufiks\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[4] == (
+        "\tego\tsufiks\tprzymiotnik\tpojedyncza\tdopełniacz\tmęski osobowy\t"
+        f"{DIVIDER_VALUE}\tsuffix_form"
     )
-    assert suf[5] == f"elu\tel\tsufiks\t\t{DIVIDER_VALUE}\tsuffix_form"
-    assert suf[9] == f"grafij\tgrafia\tsufiks\t\t{DIVIDER_VALUE}\tsuffix_form"
-    assert suf[11] == (
-        f"li\tły\tsufiks\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[5] == (
+        "elu\tel\tsufiks\t\tpojedyncza\tmiejscownik\t\t"
+        f"{DIVIDER_VALUE}\tsuffix_form"
+    )
+    assert suf[6] == (
+        "elu\tel\tsufiks\t\tpojedyncza\twołacz\t\t"
+        f"{DIVIDER_VALUE}\tsuffix_form"
     )
     assert suf[13] == (
-        f"owu\towo\tsufiks\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
+        "grafij\tgrafia\tsufiks\t\tmnoga\tdopełniacz\t\t"
+        f"{DIVIDER_VALUE}\tsuffix_form"
     )
+    assert suf[15] == (
+        f"li\tły\tsufiks\tprzymiotnik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form"
+    )
+    assert suf[17] == (
+        f"owu\towo\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form"
+    )
+    assert all(", " not in ln.split(f"\t{DIVIDER_VALUE}")[0] for ln in suf)
     suf_rel = (
         (output / "wiktionary_suffixes" / "relations.tsv")
         .read_text(encoding="utf-8")
@@ -1575,36 +1597,56 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [
         ("el", "")
     ]
-    assert split_ctag_columns("f").split("\t")[3] == "żeński"
-    assert split_ctag_columns("perf").split("\t")[5] == "dokonany"
-    assert split_ctag_columns("impt:sg:sec").split("\t")[1:5] == [
+    assert split_ctag_columns("") == ("\t" * 17,)
+    assert split_ctag_columns("f")[0].split("\t")[3] == "żeński"
+    assert split_ctag_columns("perf")[0].split("\t")[5] == "dokonany"
+    assert split_ctag_columns("impt:sg:sec")[0].split("\t")[1:5] == [
         "pojedyncza",
         "",
         "",
         "rozkazujący",
     ]
-    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[0] == (
+    assert split_ctag_columns("praet:sg:m1:cond")[0].split("\t")[0] == (
         "czas przeszły"
     )
-    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[4] == (
+    assert split_ctag_columns("praet:sg:m1:cond")[0].split("\t")[4] == (
         "przypuszczający"
     )
-    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[0] == (
+    assert split_ctag_columns("fin:sg:ter:imperf")[0].split("\t")[0] == (
         "czas nieprzeszły"
     )
-    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[4] == (
+    assert split_ctag_columns("fin:sg:ter:imperf")[0].split("\t")[4] == (
         "oznajmujący"
     )
     assert normalize_nkjp_ctag("cond:sg:m1.m2.m3:pri:imperf") == (
         "czasownik",
         "cond:sg:m1.m2.m3:pri:imperf",
     )
-    cond_cols = split_ctag_columns("cond:sg:m1.m2.m3:pri:imperf").split("\t")
+    cond_rows = split_ctag_columns("cond:sg:m1.m2.m3:pri:imperf")
+    expected_cond_rows = 3
+    assert len(cond_rows) == expected_cond_rows
+    cond_cols = cond_rows[0].split("\t")
     assert cond_cols[4] == "przypuszczający"
     assert cond_cols[9] == "pierwsza"
-    praet_cols = split_ctag_columns("praet:sg:m1.m2.m3:pri:imperf").split("\t")
+    praet_rows = split_ctag_columns("praet:sg:m1.m2.m3:pri:imperf")
+    assert len(praet_rows) == expected_cond_rows
+    praet_cols = praet_rows[0].split("\t")
     assert praet_cols[4] == "oznajmujący"
     assert praet_cols[9] == "pierwsza"
+    # Cartesian 1NF expansion across multiple slots.
+    subst_rows = split_ctag_columns("subst:sg:nom.acc:m2.m3")
+    expected_subst_rows = 4
+    assert len(subst_rows) == expected_subst_rows
+    assert {(r.split("\t")[2], r.split("\t")[3]) for r in subst_rows} == {
+        ("mianownik", "męski żywotny"),
+        ("mianownik", "męski nieżywotny"),
+        ("biernik", "męski żywotny"),
+        ("biernik", "męski nieżywotny"),
+    }
+    adj_rows = split_ctag_columns("adj:sg:nom.voc:m1.m2.m3:pos")
+    expected_adj_rows = 6
+    assert len(adj_rows) == expected_adj_rows
+    assert all(", " not in r for r in adj_rows)
     with pytest.raises(ValueError, match="Unknown NKJP/SGJP feature token"):
         split_ctag_columns("subst:bogus")
 
@@ -1732,19 +1774,16 @@ def test_obserwatorium_uw_restructure(tmp_path: Path) -> None:
     ]
     rec_lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
     assert rec_lines == [
-        f"form\tlemma\tpos\t{DIVIDER_COLUMN}\ttags.label",
-        (
-            f"\tsmartfonistka\t\t{DIVIDER_VALUE}\t"
-            "Jednostka ciągła, Derywat prosty"
-        ),
-        f"\tdać radę\tfraza\t{DIVIDER_VALUE}\tJednostka ciągła, Fraza",
-        f"\tprepers\t\t{DIVIDER_VALUE}\tJednostka ciągła",
-        f"\tpusty\t\t{DIVIDER_VALUE}\tJednostka ciągła",
-        f"smartfonistki\tsmartfonistka\t\t{DIVIDER_VALUE}\t",
-        f"smartfonistek\tsmartfonistka\t\t{DIVIDER_VALUE}\t",
-        f"\tpreppers\t\t{DIVIDER_VALUE}\t",
-        f"\tsmartfonista\t\t{DIVIDER_VALUE}\t",
-        f"\tsmarfonistka\t\t{DIVIDER_VALUE}\t",
+        f"form\tlemma\tpos\tsłowotwórstwo\t{DIVIDER_COLUMN}",
+        f"\tsmartfonistka\t\tderywat prosty\t{DIVIDER_VALUE}",
+        f"\tdać radę\tfraza\t\t{DIVIDER_VALUE}",
+        f"smartfonistki\tsmartfonistka\t\t\t{DIVIDER_VALUE}",
+        f"smartfonistek\tsmartfonistka\t\t\t{DIVIDER_VALUE}",
+        f"\tprepers\t\t\t{DIVIDER_VALUE}",
+        f"\tpusty\t\t\t{DIVIDER_VALUE}",
+        f"\tpreppers\t\t\t{DIVIDER_VALUE}",
+        f"\tsmartfonista\t\t\t{DIVIDER_VALUE}",
+        f"\tsmarfonistka\t\t\t{DIVIDER_VALUE}",
     ]
     rel_lines = (
         (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
@@ -1903,25 +1942,32 @@ def test_sgjp_polimorf_derived_row_families(tmp_path: Path) -> None:
     lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
-    forms = [r["form"] for r in rows]
-    assert forms == [
-        "ładny",
-        "nieładny",
-        "kot",
-        "czytał",
-        "czytał",
-        "czytałby",
-        "czytałbym",
-        "czytałem",
-        "czytałeś",
-    ]
-    assert rows[1]["czas.zaprzeczenie"] == "przecząca"
-    assert rows[4]["czas.tryb"] == "oznajmujący"
-    assert rows[4]["czas_zaim.osoba"] == "trzecia"
-    assert rows[5]["czas.tryb"] == "przypuszczający"
-    assert rows[6]["czas_zaim.osoba"] == "pierwsza"
-    assert rows[7]["czas_zaim.osoba"] == "pierwsza"
-    assert rows[8]["czas_zaim.osoba"] == "druga"
+    assert all(", " not in ln.split(f"\t{DIVIDER_VALUE}")[0] for ln in lines)
+    expected_total_rows = 25
+    assert len(rows) == expected_total_rows
+    by_form = {
+        f: [r for r in rows if r["form"] == f]
+        for f in {r["form"] for r in rows}
+    }
+    expected_genders = 3
+    assert len(by_form["ładny"]) == expected_genders
+    assert len(by_form["nieładny"]) == expected_genders
+    assert all(
+        r["czas.zaprzeczenie"] == "przecząca" for r in by_form["nieładny"]
+    )
+    assert len(by_form["kot"]) == 1
+    assert any(
+        r["czas.tryb"] == "oznajmujący" and r["czas_zaim.osoba"] == "trzecia"
+        for r in by_form["czytał"]
+    )
+    assert any(
+        r["czas.tryb"] == "przypuszczający" for r in by_form["czytałby"]
+    )
+    assert all(
+        r["czas_zaim.osoba"] == "pierwsza" for r in by_form["czytałbym"]
+    )
+    assert all(r["czas_zaim.osoba"] == "pierwsza" for r in by_form["czytałem"])
+    assert all(r["czas_zaim.osoba"] == "druga" for r in by_form["czytałeś"])
     # Sample resolves exception against full records.tsv too.
     s_lines = (
         (dst / "sample_records.tsv").read_text(encoding="utf-8").splitlines()
@@ -1934,8 +1980,53 @@ def test_sgjp_polimorf_derived_row_families(tmp_path: Path) -> None:
     assert "derived_row_families" not in rec_meta
     assert "exceptions_file" not in rec_meta
     assert summary["stats"] == {
-        "per_source": {"polimorf": 9},
-        "total_records": 9,
+        "per_source": {"polimorf": expected_total_rows},
+        "total_records": expected_total_rows,
+    }
+
+
+def test_sgjp_polimorf_1nf_dedup_same_and_non_contiguous_blocks(
+    tmp_path: Path,
+) -> None:
+    """Deduplicate overlapping atomic rows within and across blocks."""
+    native = tmp_path / "words"
+    src = native / "sgjp"
+    src.mkdir(parents=True)
+    (src / "lexemes.tsv").write_text("lemma\nauto\nbaba\n", encoding="utf-8")
+    (src / "tags_schemas.tsv").write_text(
+        "tag_id\ttag\n"
+        "1\tsubst:sg:nom.acc:m3\n"
+        "2\tsubst:sg:nom.gen.dat.acc.inst.loc.voc:m3\n"
+        "3\tsubst:sg:nom:f\n",
+        encoding="utf-8",
+    )
+    # "auto" appears twice in non-contiguous blocks separated by "baba".
+    (src / "records.tsv").write_text(
+        "form\tlexeme_row\ttag\n"
+        "auto\t1\t1\n"
+        "auto\t1\t2\n"
+        "baba\t2\t3\n"
+        "auto\t1\t1\n",
+        encoding="utf-8",
+    )
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {"sgjp": {"records": {"path": "sgjp/records.tsv", "rows": 4}}},
+    )
+    lines = (
+        (output / "sgjp" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    # Header + 7 unique cases for "auto" + 1 row for "baba".
+    expected_lines = 9
+    assert len(lines) == expected_lines
+    assert len(lines[1:]) == len(set(lines[1:]))
+    assert all(", " not in ln.split(f"\t{DIVIDER_VALUE}")[0] for ln in lines)
+    assert summary["stats"] == {
+        "per_source": {"sgjp": 8},
+        "total_records": 8,
     }
 
 
@@ -1959,3 +2050,374 @@ def test_affix_uw_and_relation_contract_helpers() -> None:
     assert "derywacja" in CANONICAL_RELATION_TYPES
     assert "etymologia" in CANONICAL_RELATION_TYPES
     assert "przykład afiksu" in CANONICAL_RELATION_TYPES
+
+
+def test_plwordnet_morphological_relations_recovery(tmp_path: Path) -> None:
+    """Recover 9 morphological sense relations with clean directions."""
+    native = tmp_path / "words"
+    src = native / "plwordnet"
+    src.mkdir(parents=True)
+    (src / "lexical_entries.tsv").write_text(
+        "written_form\tpart_of_speech\n"
+        "dom\tn\ndomek\tn\npomocnik\tn\npomocniczka\tn\n"
+        "kura\tn\nkurczę\tn\nzrobić\tv\nrobić\tv\n",
+        encoding="utf-8",
+    )
+    (src / "senses.tsv").write_text(
+        "entry_row\n1\n2\n3\n4\n5\n6\n7\n8\n", encoding="utf-8"
+    )
+    (src / "relation_types.tsv").write_text(
+        "relation\n"
+        "derivation\ndiminutive:plwn:56\nfeminine\nyoung\n"
+        "simple_aspect_pi\nanto_gradable\n",
+        encoding="utf-8",
+    )
+    (src / "sense_relations.tsv").write_text(
+        "sense_row\trelation_row\ttarget_row\n"
+        "1\t1\t1\n1\t1\t2\n2\t2\t1\n4\t3\t3\n6\t4\t5\n7\t5\t8\n1\t6\t2\n",
+        encoding="utf-8",
+    )
+    (src / "sample_sense_relations.tsv").write_text(
+        "sense_row\trelation_row\ttarget_row\tsources\n2\t2\t1\tplwordnet\n",
+        encoding="utf-8",
+    )
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "plwordnet": {
+                "wn.xml.gz": {
+                    "lexical_entries": {
+                        "path": "plwordnet/lexical_entries.tsv",
+                        "storage": "local",
+                        "rows": 8,
+                    }
+                }
+            }
+        },
+    )
+    rel_lines = (
+        (output / "plwordnet" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rel_lines == [
+        (
+            "source\ttarget\trelation_type\tsource_pos\ttarget_pos\t"
+            f"{DIVIDER_COLUMN}"
+        ),
+        f"dom\tdomek\tderywacja\trzeczownik\trzeczownik\t{DIVIDER_VALUE}",
+        f"dom\tdomek\tzdrobnienie\trzeczownik\trzeczownik\t{DIVIDER_VALUE}",
+        (
+            "pomocnik\tpomocniczka\tforma żeńska\trzeczownik\trzeczownik\t"
+            f"{DIVIDER_VALUE}"
+        ),
+        (
+            "kura\tkurczę\tnazwa istoty młodej\trzeczownik\trzeczownik\t"
+            f"{DIVIDER_VALUE}"
+        ),
+        (
+            "zrobić\trobić\tpara aspektowa prosta\tczasownik\tczasownik\t"
+            f"{DIVIDER_VALUE}"
+        ),
+    ]
+    srel_lines = (
+        (output / "plwordnet" / "sample_relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert srel_lines == [rel_lines[0], rel_lines[2]]
+    assert summary["stats"] == {
+        "per_source": {"plwordnet": 13},
+        "total_records": 13,
+    }
+
+
+def test_kaikki_pl_recovery_tags_gerund_etym_and_reltypes(
+    tmp_path: Path,
+) -> None:
+    """Recover depreciative, gerund, lexical tags, etym, rel types."""
+    native = tmp_path / "words"
+    src = native / "kaikki_plwiktionary"
+    src.mkdir(parents=True)
+    (src / "pos_titles.tsv").write_text(
+        'pos_title_id\tpos_title\n1\t"rzeczownik"\n', encoding="utf-8"
+    )
+    (src / "tags_schemas.tsv").write_text(
+        'schema_id\ttags\n1\t["masculine","relational"]\n2\t["neuter"]\n',
+        encoding="utf-8",
+    )
+    (src / "forms_endings.tsv").write_text(
+        'pattern_id\tcut\tendings\n1\t0\t["y"]\n', encoding="utf-8"
+    )
+    (src / "forms_tags_schemas.tsv").write_text(
+        'schema_id\tforms.tags\n1\t[["nominative","plural","depreciative"]]\n',
+        encoding="utf-8",
+    )
+    (src / "related_tags_schemas.tsv").write_text(
+        'schema_id\ttags\n1\t["noun","diminutive"]\n'
+        '2\t["noun","plural","no-singulative"]\n'
+        '3\t["augmentative"]\n4\t["variant"]\n5\t["word-forming"]\n',
+        encoding="utf-8",
+    )
+    (src / "records_categories.tsv").write_text(
+        "record_row\tcategory\n"
+        '2\t"Język polski - rzeczowniki odczasownikowe"\n',
+        encoding="utf-8",
+    )
+    (src / "etymology.tsv").write_text(
+        'record_row\ttext\n1\t"od rzeczownika kot"\n', encoding="utf-8"
+    )
+    (src / "records.tsv").write_text(
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\t"
+        "senses.id.hash\ttags\tword\n"
+        '1\t1\t1\t"g"\t"h1"\t1\t"pan"\n'
+        '\t\t1\t"g"\t"h2"\t2\t"skinienie"\n',
+        encoding="utf-8",
+    )
+    (src / "related.tsv").write_text(
+        "record_row\tword\ttags_id\n"
+        '1\t"panek"\t1\n1\t"bucięta"\t2\n1\t"panisko"\t3\n'
+        '1\t"panw"\t4\n1\t"pano"\t5\n',
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_plwiktionary": {
+                "pl.jsonl.gz": {
+                    "records": {
+                        "path": "kaikki_plwiktionary/records.tsv",
+                        "rows": 2,
+                        "related_table": {
+                            "path": "kaikki_plwiktionary/related.tsv",
+                            "rows": 5,
+                        },
+                    }
+                }
+            }
+        },
+    )
+    recs = (
+        (output / "kaikki_plwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert any(
+        "forma deprecjatywna" in ln and "relational" in ln for ln in recs
+    )
+    assert all("od rzeczownika kot" not in ln for ln in recs)
+    assert any(
+        "\tskinienie\tczasownik\trzeczownik odsłowny\t" in ln for ln in recs
+    )
+    assert any(
+        "\tbucięta\trzeczownik\t" in ln
+        and "plurale tantum" in ln
+        and "no-singulative" in ln
+        for ln in recs
+    )
+    rels = (
+        (output / "kaikki_plwiktionary" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rels == [
+        f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}",
+        f"pan\tpanek\tzdrobnienie\t{DIVIDER_VALUE}",
+        f"pan\tbucięta\tpokrewne\t{DIVIDER_VALUE}",
+        f"pan\tpanisko\tzgrubienie\t{DIVIDER_VALUE}",
+        f"pan\tpanw\twariant\t{DIVIDER_VALUE}",
+        f"pan\tpano\tsłowotwórcze\t{DIVIDER_VALUE}",
+    ]
+
+
+def test_kaikki_en_recovery_aspect_depr_pt_and_relations(
+    tmp_path: Path,
+) -> None:
+    """Recover derogatory, aspect, pluralia tantum, and relations."""
+    native = tmp_path / "words"
+    src = native / "kaikki_enwiktionary"
+    src.mkdir(parents=True)
+    (src / "records_head_name_exceptions.tsv").write_text(
+        "record_row\thead_templates.name\n", encoding="utf-8"
+    )
+    (src / "records_tags_schemas.tsv").write_text(
+        "schema_id\tsenses.tags\n1\t[]\n", encoding="utf-8"
+    )
+    (src / "records_categories.tsv").write_text(
+        "record_row\tcategory\n"
+        '1\t"Polish pluralia tantum"\n'
+        '1\t"Polish terms prefixed with od-"\n'
+        '1\t"Polish deverbals"\n',
+        encoding="utf-8",
+    )
+    (src / "etymology_templates.tsv").write_text(
+        'record_row\tname\n1\t"deverbal"\n', encoding="utf-8"
+    )
+    (src / "etymology_links.tsv").write_text(
+        'record_row\tdisplay\tlang\n1\t"brać"\t"Polish"\n', encoding="utf-8"
+    )
+    (src / "etymology_nodes.tsv").write_text(
+        'record_row\trelation\tlang\tterm\n1\t"der"\t"sla-pro"\t"*bьrati"\n',
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "head_templates.args.1\tpos\tsenses.tags\tsenses.id.hash\tword\n"
+        '"nv-p"\t"noun"\t1\t"r1"\t"odbierki"\n',
+        encoding="utf-8",
+    )
+    (src / "inflected_forms_tags_schemas.tsv").write_text(
+        "schema_id\tsenses.tags\n"
+        '1\t["derogatory","nominative","plural"]\n'
+        '2\t["future","first-person","singular"]\n'
+        '3\t["future","present","first-person","singular"]\n'
+        '4\t["present","third-person","singular"]\n',
+        encoding="utf-8",
+    )
+    (src / "inflected_forms_alternatives.tsv").write_text(
+        "inflected_row\tform\n", encoding="utf-8"
+    )
+    (src / "inflected_forms_head_args2_exceptions.tsv").write_text(
+        "inflected_row\thead_templates.args.2\n", encoding="utf-8"
+    )
+    (src / "inflected_forms_categories.tsv").write_text(
+        'inflected_row\tcategory\n1\t"Polish pluralia tantum"\n',
+        encoding="utf-8",
+    )
+    (src / "inflected_forms.tsv").write_text(
+        "word\tpos\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"pany"\t"noun"\t"pan"\t1\t"h1"\n'
+        '"będę"\t"verb"\t"być"\t2\t"h2"\n'
+        '"zrobię"\t"verb"\t"zrobić"\t2\t"h3"\n'
+        '"pochodzę"\t"verb"\t"pochodzić"\t3\t"h4"\n'
+        '"robi"\t"verb"\t"robić"\t4\t"h5"\n',
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_enwiktionary": {
+                "records": {
+                    "path": "kaikki_enwiktionary/records.tsv",
+                    "rows": 1,
+                },
+                "inflected_forms": {
+                    "path": "kaikki_enwiktionary/inflected_forms.tsv",
+                    "rows": 5,
+                },
+            }
+        },
+    )
+    recs = (
+        (output / "kaikki_enwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert any(
+        "\todbierki\trzeczownik\t" in ln
+        and "plurale tantum" in ln
+        and "Polish deverbals" in ln
+        and "deverbal" in ln
+        for ln in recs
+    )
+    assert any(
+        "pany\tpan\trzeczownik\tforma deprecjatywna\t" in ln
+        and "plurale tantum" in ln
+        for ln in recs
+    )
+    assert any(
+        "będę\tbyć\tczasownik\tczas przyszły być\t" in ln
+        and "niedokonany" in ln
+        for ln in recs
+    )
+    assert any(
+        "zrobię\tzrobić\tczasownik\tczas nieprzeszły\t" in ln
+        and "dokonany" in ln
+        for ln in recs
+    )
+    assert any(
+        "pochodzę\tpochodzić\tczasownik\tczas nieprzeszły\t" in ln
+        and "dokonany" not in ln
+        and "niedokonany" not in ln
+        for ln in recs
+    )
+    assert any(
+        "robi\trobić\tczasownik\tczas nieprzeszły\t" in ln
+        and "niedokonany" in ln
+        for ln in recs
+    )
+    rels = (
+        (output / "kaikki_enwiktionary" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rels == [
+        (
+            f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}\t"
+            "etymology_relation"
+        ),
+        f"odbierki\tbrać\tetymologia\t{DIVIDER_VALUE}\t",
+        f"odbierki\t*bьrati\tetymologia\t{DIVIDER_VALUE}\tder",
+        f"od\todbierki\tprzykład afiksu\t{DIVIDER_VALUE}\t",
+    ]
+
+
+def test_wiktionary_suffixes_dual_infl_and_variants(tmp_path: Path) -> None:
+    """Expand dual suffix_form rows, infl specs, and variant edges."""
+    native = tmp_path / "words"
+    src = native / "wiktionary_suffixes"
+    src.mkdir(parents=True)
+    (src / "records.tsv").write_text(
+        "suffix\tkind\tmeaning_en\tsource_languages\texamples\n"
+        "ce\tsuffix,suffix_form\t"
+        "forms neuter nouns; infl of -ca deprecative nom p; "
+        "infl of -ka dat//loc s\t\t\n"
+        "en\tsuffix,suffix_form\tinfl of -ny short form\t\t\n"
+        "ewicz\tsuffix\talternative form of -owicz, forms surnames\t"
+        "sla-pro\t\n",
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "wiktionary_suffixes": {
+                "suffixes.tsv": {
+                    "records": {
+                        "path": "wiktionary_suffixes/records.tsv",
+                        "rows": 3,
+                    }
+                }
+            }
+        },
+    )
+    aff = (
+        (output / "wiktionary_suffixes" / "affixes.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert any(
+        "ce\tca\tsufiks\t\tforma deprecjatywna\tmnoga\tmianownik\t" in ln
+        for ln in aff
+    )
+    assert any(
+        "ce\tka\tsufiks\t\t\tpojedyncza\tcelownik\t" in ln for ln in aff
+    )
+    assert any(
+        "ce\tka\tsufiks\t\t\tpojedyncza\tmiejscownik\t" in ln for ln in aff
+    )
+    assert all(", " not in ln.split(f"\t{DIVIDER_VALUE}")[0] for ln in aff)
+    assert any("en\tny\tsufiks\t\tforma orzecznikowa\t" in ln for ln in aff)
+    assert any("\tewicz\tsufiks\trzeczownik\t" in ln for ln in aff)
+    assert all("sla-pro" not in ln for ln in aff)
+    rels = (
+        (output / "wiktionary_suffixes" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rels == [
+        f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}",
+        f"ewicz\towicz\twariant\t{DIVIDER_VALUE}",
+    ]
