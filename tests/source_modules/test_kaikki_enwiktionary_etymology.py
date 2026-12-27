@@ -25,23 +25,13 @@ from polmorfex.source_modules.kaikki_enwiktionary.constants import (
     KAIKKI_EN_ADMIN_CATEGORIES,
     KAIKKI_EN_ADMIN_CATEGORY_PATTERNS,
 )
-from tests.helpers import TWO, load_yaml_mapping, write_raw_jsonl
+from tests.helpers import TWO, load_yaml_mapping, make_sense, write_raw_jsonl
 from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
 )
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def make_sense(word: str, pos: str, *tags: str) -> dict[str, Any]:
-    """Return the kaikki-en sense JSON of a form."""
-    slug = word.replace(" ", "_")
-    return {
-        "tags": ["masculine", *tags],
-        "id": f"en-{slug}-pl-{pos}-AbCdEf18",
-        "categories": [{"name": "Polish nouns"}],
-    }
 
 
 def test_stage00b_kaikki_en_strips_admin_categories(tmp_path: Path) -> None:

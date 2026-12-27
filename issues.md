@@ -1548,7 +1548,7 @@ tylko `json_values` i `COMMON_NAME`
   `tests/test_listed_deferral.py`. Zaktualizować importy w
   `tests/source_modules/test_polimorf.py`
   i `tests/test_listed_deferral.py`.
-- [ ] Przenieść `make_sense` z
+- [x] Przenieść `make_sense` z
   `tests/source_modules/test_kaikki_enwiktionary_etymology.py` do
   `tests/helpers/` (np. `tests/helpers/cells.py` obok `kaikki_cells`,
   z eksportem w `tests/helpers/__init__.py`) i zaktualizować import

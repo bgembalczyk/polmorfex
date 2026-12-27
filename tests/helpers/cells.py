@@ -52,6 +52,16 @@ def kaikki_cells() -> dict[str, str]:
     }
 
 
+def make_sense(word: str, pos: str, *tags: str) -> dict[str, Any]:
+    """Return the kaikki-en sense JSON of a form."""
+    slug = word.replace(" ", "_")
+    return {
+        "tags": ["masculine", *tags],
+        "id": f"en-{slug}-pl-{pos}-AbCdEf18",
+        "categories": [{"name": "Polish nouns"}],
+    }
+
+
 def adecl_paradigm(word: str) -> list[dict[str, Any]]:
     """Return the regular declension forms of an adjectival ``word``."""
     rule = paradigm_summary()

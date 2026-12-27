@@ -17,6 +17,7 @@ from tests.helpers.ccpl import (
 from tests.helpers.cells import (
     adecl_paradigm,
     kaikki_cells,
+    make_sense,
     unisegments_cells,
     us_rec,
     uw_cells,
@@ -159,6 +160,7 @@ __all__ = [
     "json_values",
     "kaikki_cells",
     "load_yaml_mapping",
+    "make_sense",
     "merge",
     "options",
     "parse_cli",
