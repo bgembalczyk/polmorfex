@@ -1,16 +1,17 @@
-form	affix	affix_type	odm.liczba	odm.przypadek	odm.rodzaj	DIVIDER	senses.id.hash	lexical_tags
-filie	filia	sufiks	mnoga	mianownik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filii	filia	sufiks	pojedyncza	dopełniacz		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filii	filia	sufiks	mnoga	dopełniacz		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filij	filia	sufiks	mnoga	dopełniacz		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filii	filia	sufiks	pojedyncza	celownik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filiom	filia	sufiks	mnoga	celownik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filię	filia	sufiks	pojedyncza	biernik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filie	filia	sufiks	mnoga	biernik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filią	filia	sufiks	pojedyncza	narzędnik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filiami	filia	sufiks	mnoga	narzędnik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filii	filia	sufiks	pojedyncza	miejscownik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filiach	filia	sufiks	mnoga	miejscownik		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filio	filia	sufiks	pojedyncza	wołacz		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filiach	filia	sufiks	mnoga	wołacz		<-- NORMALIZED | RAW -->	"DF1L3RxS"	
-filia	filia	sufiks				<-- NORMALIZED | RAW -->	"DF1L3RxS"	
+form	affix	affix_type	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	DIVIDER
+filie	filia	sufiks		mnoga	mianownik		<-- NORMALIZED | RAW -->
+filii	filia	sufiks		pojedyncza	dopełniacz		<-- NORMALIZED | RAW -->
+filii	filia	sufiks		mnoga	dopełniacz		<-- NORMALIZED | RAW -->
+filij	filia	sufiks		mnoga	dopełniacz		<-- NORMALIZED | RAW -->
+filii	filia	sufiks		pojedyncza	celownik		<-- NORMALIZED | RAW -->
+filiom	filia	sufiks		mnoga	celownik		<-- NORMALIZED | RAW -->
+filię	filia	sufiks		pojedyncza	biernik		<-- NORMALIZED | RAW -->
+filie	filia	sufiks		mnoga	biernik		<-- NORMALIZED | RAW -->
+filią	filia	sufiks		pojedyncza	narzędnik		<-- NORMALIZED | RAW -->
+filiami	filia	sufiks		mnoga	narzędnik		<-- NORMALIZED | RAW -->
+filii	filia	sufiks		pojedyncza	miejscownik		<-- NORMALIZED | RAW -->
+filiach	filia	sufiks		mnoga	miejscownik		<-- NORMALIZED | RAW -->
+filio	filia	sufiks		pojedyncza	wołacz		<-- NORMALIZED | RAW -->
+filiach	filia	sufiks		mnoga	wołacz		<-- NORMALIZED | RAW -->
+filia	filia	sufiks					<-- NORMALIZED | RAW -->
+	fil	sufiks					<-- NORMALIZED | RAW -->

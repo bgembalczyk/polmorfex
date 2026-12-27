@@ -1,9 +1,9 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    ccpl: 56380
-    kaikki_enwiktionary: 119986
-    kaikki_plwiktionary: 518669
+    ccpl: 48092
+    kaikki_enwiktionary: 119870
+    kaikki_plwiktionary: 518668
     morphynet: 133873
     nkjp1m: 35642
     obserwatorium_uw: 6421
@@ -14,13 +14,13 @@ stats:
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3944
-  total_records: 28635588
+  total_records: 28627183
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
-    rows: 31
-    bytes: 4085
+    rows: 29
+    bytes: 3652
     columns:
     - form
     - lemma
@@ -42,11 +42,10 @@ tables:
     - zaim.poprzyimkowość
     - fon.wokaliczność
     - DIVIDER
-    - ns
   kaikki_enwiktionary/sample_affixes.tsv:
     path: kaikki_enwiktionary/sample_affixes.tsv
     rows: 67
-    bytes: 3851
+    bytes: 3112
     columns:
     - form
     - affix
@@ -54,14 +53,13 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - slowotw.typ
     - DIVIDER
     - senses.tags
-    - senses.id.hash
-    - etymology_template
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
-    rows: 3659
-    bytes: 472793
+    rows: 3660
+    bytes: 431880
     columns:
     - form
     - lemma
@@ -76,40 +74,37 @@ tables:
     - czas_zaim.osoba
     - przym_przysl.stopień
     - rzecz.plurale_tantum
+    - rzecz.singulare_tantum
     - zaim.akcent
+    - slowotw.typ
     - DIVIDER
     - senses.tags
-    - senses.id.hash
-    - morph_categories
-    - etymology_template
   kaikki_enwiktionary/sample_relations.tsv:
     path: kaikki_enwiktionary/sample_relations.tsv
-    rows: 297
-    bytes: 16467
+    rows: 211
+    bytes: 12772
     columns:
     - source
     - target
     - relation_type
     - DIVIDER
-    - etymology_relation
   kaikki_plwiktionary/sample_affixes.tsv:
     path: kaikki_plwiktionary/sample_affixes.tsv
-    rows: 15
-    bytes: 1216
+    rows: 16
+    bytes: 1073
     columns:
     - form
     - affix
     - affix_type
+    - podklasa
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
     - DIVIDER
-    - senses.id.hash
-    - lexical_tags
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
-    rows: 2977
-    bytes: 329054
+    rows: 2976
+    bytes: 296115
     columns:
     - form
     - lemma
@@ -121,9 +116,8 @@ tables:
     - czas.aspekt
     - przym_przysl.stopień
     - rzecz.plurale_tantum
+    - slowotw.typ
     - DIVIDER
-    - senses.id.hash
-    - lexical_tags
   kaikki_plwiktionary/sample_relations.tsv:
     path: kaikki_plwiktionary/sample_relations.tsv
     rows: 300
@@ -298,7 +292,7 @@ tables:
   wiktionary_suffixes/sample_affixes.tsv:
     path: wiktionary_suffixes/sample_affixes.tsv
     rows: 423
-    bytes: 26796
+    bytes: 22144
     columns:
     - form
     - affix
@@ -309,7 +303,6 @@ tables:
     - odm.przypadek
     - odm.rodzaj
     - DIVIDER
-    - kind
     storage: git
   wiktionary_suffixes/sample_relations.tsv:
     path: wiktionary_suffixes/sample_relations.tsv
