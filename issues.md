@@ -878,22 +878,22 @@ stałe, importy). Nazwa nadal używana w `src/` zostaje.
 - [x] `pipeline/sense_id/functions.py`: `collapse_column_names`,
   `compile_split_id_restorer`, `key_read_columns`,
   `key_values_from_batch`.
-- [ ] `pipeline/form_cleanup/functions.py`: `expand_dictionary_cells`,
+- [x] `pipeline/form_cleanup/functions.py`: `expand_dictionary_cells`,
   `iter_forms_source_exceptions`, `iter_long_companion_file`,
   `load_column_dictionaries`; `pipeline/etymology_cleanup/functions.py`:
   `render_etymology_node`, `set_template_arg`.
-- [ ] `pipeline/pl_cleanup/functions.py`: `iter_pl_etymology_links`,
+  Usunięte przez `ea854aab`.
+- [x] `pipeline/pl_cleanup/functions.py`: `iter_pl_etymology_links`,
   `iter_pl_etymology_texts`; `pipeline/pl_compaction.py`: `compose`,
   `restore_pl_cells`; `pipeline/related_cleanup/functions.py`:
   `iter_groups`, `load_related_tags`.
-- [ ] `source_modules/plwordnet/cleanup/functions.py`:
+  Usunięte przez `ea854aab`.
+- [x] `source_modules/plwordnet/cleanup/functions.py`:
   `_companion_paths`, `_iter_keyed_examples`, `_read_ids`,
   `load_relation_types`, `synset_parts_of_speech`, `with_inverses`.
-- [ ] `pipeline/conditional_defaults.py`: `load_conditional_defaults`;
-  `pipeline/lifted_tables/join.py`: `lifted_columns`,
-  `original_columns`; `core/io/functions.py`: `read_columns`;
-  `core/nested_values.py`: `render_json`; `core/types.py`:
-  `Inflection`.
+  Usunięte przez `ea854aab`.
+- [ ] `core/types.py`: `Inflection` (resztę tego punktu usunął
+  `ea854aab`).
 - [ ] Nagłówki form: po `2bfac9cc` nagłówki wyjątków nie są nigdzie
   zapisywane. Usunąć z wyniku `extract_form_headers` listę wyjątków,
   a z nimi `FormHeaderRow`, `FORM_HEADER_COLUMNS`, nieużywane pola
@@ -915,16 +915,14 @@ commit po spójnym etapie, bez `git push`).
 
 Otwarte ponownie 2026-12-27: po `2bfac9cc` funkcje `core/morphology`
 (`clean`, `clean_word`, `canonical_word`, `is_word`) nie mają już użyć
-w `src/`.
+w `src/`. Same funkcje i ich testy usunął już `ea854aab`.
 
 - [ ] Przenieść `MORPH_SEPARATOR` i `RESERVED` z
   `src/polmorfex/core/morphology/constants.py` do
   `src/polmorfex/core/constants.py` (dodać do `__all__`) i przepiąć
   import `RESERVED` w `core/filters/functions.py`.
-- [ ] Usunąć pakiet `src/polmorfex/core/morphology/` razem z testami
-  jego funkcji (`tests/test_canonical_word.py`, test
-  `canonical_word` w `tests/test_properties.py`; testy innych funkcji
-  w tych plikach zostają).
+- [ ] Usunąć pakiet `src/polmorfex/core/morphology/`; nieużywane
+  `GLUED`, `INVISIBLE` i `TEMPLATE` usunąć razem z nim.
 - Weryfikacja: brak odwołań do `core.morphology` w `src` i `tests`,
   reguły filtrowania słów bez zmian, `ruff`, `mypy --strict`,
   `lint-imports`, `pytest`.
@@ -1273,7 +1271,8 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 ### REF-418 — przenieść `json_values` i `COMMON_NAME` na poziom pakietu i usunąć `readers/`
 
 Otwarte ponownie 2026-12-27: po `2bfac9cc` z `readers/` używane są już
-tylko `json_values`, `COMMON_NAME` i `UPOS`.
+tylko `json_values` i `COMMON_NAME`
+(`UPOS` stracił użycie po `ea854aab`).
 
 - [ ] Przenieść `json_values` z
   `src/polmorfex/readers/base/functions.py` do nowego modułu
@@ -1284,10 +1283,8 @@ tylko `json_values`, `COMMON_NAME` i `UPOS`.
   `src/polmorfex/constants.py`, dodać do `__all__` i zaktualizować import
   w `source_modules/_families/morfeusz/compaction.py` (po REF-419:
   `families/`).
-- [ ] Przenieść `UPOS` z `readers/lexical/constants.py` do
-  `source_modules/unisegments_metamorphosis/constants.py` i zaktualizować
-  import w `parsers.py` tego pakietu.
-- [ ] Usunąć pakiet `src/polmorfex/readers/`.
+- [ ] Usunąć pakiet `src/polmorfex/readers/` razem z resztą jego
+  nieużywanej zawartości (`UPOS`, `inflection_meta.py`).
 - [ ] Zaktualizować `.importlinter` (usunąć warstwę `polmorfex.readers`
   z kontraktu `warstwy-pakietow`) oraz odnośniki do `readers/` w `docs/`
   i wiki.
@@ -1394,7 +1391,7 @@ tylko `json_values`, `COMMON_NAME` i `UPOS`.
 - [ ] W `src/polmorfex/source_modules/plwordnet/cleanup/functions.py`
   upublicznić przez usunięcie wiodącego `_` funkcje:
   `_is_malformed_definition`, `_is_placeholder_example`,
-  `_relation_columns`, `_read_columns`, `_write_relations`,
+  `_relation_columns`, `_write_relations`,
   `_write_senses`, `_check_parts_of_speech`,
   `_write_deferred_relations` i `_write_pos_exceptions`. Zaktualizować
   importy i wywołania w `functions.py`, `plwn_synset_writer.py`
@@ -1402,7 +1399,7 @@ tylko `json_values`, `COMMON_NAME` i `UPOS`.
 - [ ] Uprościć typy wyników (lub zastąpić je nazwanymi typami/klasami)
   funkcji z `plwordnet/cleanup/functions.py`: `without_inverses`,
   `relation_columns` (`_relation_columns`), `extract_plwn_synset`,
-  `read_columns` (`_read_columns`), `extract_plwn_entry`,
+  `extract_plwn_entry`,
   `write_senses` (`_write_senses`) i `write_plwn_links`. Uzgodnić typ
   wyniku `extract_plwn_entry` z `PlWordNetEntryWriter._learn`
   i zaktualizować wywołania (`plwn_synset_writer.py`,
