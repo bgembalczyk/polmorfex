@@ -1104,7 +1104,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-413 — upublicznić `_numbers` w `pipeline/sense_coverage.py`
 
-- [ ] W `src/polmorfex/pipeline/sense_coverage.py` zmienić funkcję
+- [x] W `src/polmorfex/pipeline/sense_coverage.py` zmienić funkcję
   `_numbers` na publiczną `numbers` i zaktualizować jej wywołania
   w `covers`. Zachować sygnaturę i reguły parsowania numerów znaczeń
   oraz zakresów.

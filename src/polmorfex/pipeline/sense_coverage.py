@@ -13,7 +13,7 @@ def decode_sense(cell: str) -> str:
     return value if isinstance(value, str) else ""
 
 
-def _numbers(text: str) -> tuple[int, ...]:
+def numbers(text: str) -> tuple[int, ...]:
     """Parse ``N`` or ``N.x`` into a tuple of numbers."""
     return tuple(int(part) for part in text.strip().split("."))
 
@@ -25,12 +25,12 @@ def covers(value: str, sense: str) -> bool | None:
     stands for every ``N.x``; a range without an end keeps its start.
     """
     try:
-        wanted = _numbers(sense)
+        wanted = numbers(sense)
         bounds = []
         for part in value.split(","):
             start, _, end = part.partition("-")
-            first = _numbers(start)
-            bounds.append((first, _numbers(end) if end.strip() else first))
+            first = numbers(start)
+            bounds.append((first, numbers(end) if end.strip() else first))
     except ValueError:
         return None
     return any(
