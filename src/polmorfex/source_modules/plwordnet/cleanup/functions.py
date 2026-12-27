@@ -42,8 +42,12 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
 from polmorfex.source_modules.plwordnet.cleanup.named_tuples import (
     ExtractedEntry,
     ExtractedSynset,
+    LinkEntries,
+    NumberedRelation,
     PlwnEntryHead,
     PlwnSense,
+    RelationColumns,
+    SenseTables,
     SynsetRow,
 )
 from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
@@ -83,7 +87,7 @@ def shorten_id(node_id: str) -> str:
     return cell
 
 
-def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
+def without_inverses(nodes: PlwnNodes) -> list[NumberedRelation]:
     """Return ``(row, relation, target row)`` without inverses.
 
     A relation is left out only if ``with_inverses`` restores it, so
@@ -91,7 +95,7 @@ def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
     ``with_inverses`` sorts by.
     """
     names = list(nodes.rows)
-    numbered: list[tuple[int, str, int]] = []
+    numbered: list[NumberedRelation] = []
     previous: tuple[int, str, str, str] = (0, "", "", "")
     for row, relation, target in nodes.relations:
         name = names[row - 1]
@@ -103,9 +107,9 @@ def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
             msg = f"Repeated or unsorted relation {relation} of {name!r}"
             raise ValueError(msg)
         previous = order
-        numbered.append((row, relation, nodes.rows[target]))
+        numbered.append(NumberedRelation(row, relation, nodes.rows[target]))
     known = set(numbered)
-    kept: list[tuple[int, str, int]] = []
+    kept: list[NumberedRelation] = []
     for row, key, target_row in numbered:
         one_way = key == PLWN_ALSO and (
             row == target_row or (target_row, key, row) not in known
@@ -126,7 +130,7 @@ def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
             symmetric and target_row < row
         ):
             continue
-        kept.append((row, relation, target_row))
+        kept.append(NumberedRelation(row, relation, target_row))
     return kept
 
 
@@ -176,7 +180,7 @@ def is_placeholder_example(text: str) -> bool:
     return code or not TWO_LETTERS.search(text)
 
 
-def relation_columns(row: Mapping[str, str], prefix: str) -> list[list[Any]]:
+def relation_columns(row: Mapping[str, str], prefix: str) -> RelationColumns:
     """Load the columns of the relation attributes below ``prefix``."""
     return [
         cast("list[Any]", json.loads(row[f"{prefix}.attributes.{key}"]))
@@ -321,7 +325,7 @@ def write_relations(
     root: Path,
     target: Path,
     columns: tuple[str, ...],
-    found: tuple[PlwnNodes, list[tuple[int, str, int]], list[str]],
+    found: tuple[PlwnNodes, list[NumberedRelation], list[str]],
     *,
     public: bool,
 ) -> dict[str, Any]:
@@ -352,14 +356,14 @@ def write_relations(
 
 def write_senses(
     root: Path, target: Path, state: PlwnState, *, public: bool
-) -> tuple[dict[str, Any], dict[str, Any]]:
+) -> SenseTables:
     """Write ``senses.tsv`` with the rows of the entries and synsets.
 
     A sense of a synset which left has no synset row, and its link is
     listed in the deferred table. Return the entries of both tables.
     """
     if not state.links:
-        return {}, {}
+        return SenseTables({}, {})
     lost: list[tuple[tuple[str, ...], tuple[bool, str]]] = []
     with ExitStack() as stack:
         writer = open_sampled_tsv(stack, target, PLWN_SENSE_COLUMNS)
@@ -389,7 +393,7 @@ def write_senses(
     meta = file_meta(root, writer, PLWN_SENSE_COLUMNS)
     meta["affected_rows"] = len({entry_row for entry_row, _ in state.links})
     if not lost:
-        return {"senses_file": meta}, {}
+        return SenseTables({"senses_file": meta}, {})
     path = root / DEFERRED_DIRNAME / target.relative_to(root)
     with ExitStack() as stack:
         writer = open_sampled_tsv(stack, path, DEFERRED_SENSE_COLUMNS)
@@ -402,7 +406,9 @@ def write_senses(
             )
     deferred = file_meta(root, writer, DEFERRED_SENSE_COLUMNS)
     deferred["reasons"] = {DEFERRED_SYNSET_REASON: len(lost)}
-    return {"senses_file": meta}, {"deferred_senses_file": deferred}
+    return SenseTables(
+        {"senses_file": meta}, {"deferred_senses_file": deferred}
+    )
 
 
 def check_parts_of_speech(state: PlwnState) -> None:
@@ -490,7 +496,7 @@ def write_pos_exceptions(
 
 def write_plwn_links(
     root: Path, directory: Path, state: PlwnState, *, public: bool
-) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
+) -> dict[str, LinkEntries]:
     """Write the tables that need the rows of all other tables.
 
     Return the SUMMARY entries of each main table by its key: the ones
@@ -519,7 +525,7 @@ def write_plwn_links(
     exceptions = write_pos_exceptions(root, directory, state, public=public)
     if types is not None:
         shared["relation_types_file"] = types
-    found = {}
+    found: dict[str, LinkEntries] = {}
     for key, name, columns, nodes, kept in (
         (
             PLWN_ENTRIES_KEY,
@@ -542,7 +548,9 @@ def write_plwn_links(
         )
         deferred = write_deferred_relations(root, target, nodes, public=public)
         if key == PLWN_SYNSETS_KEY:
-            found[key] = (relations | shared | exceptions, deferred)
+            found[key] = LinkEntries(relations | shared | exceptions, deferred)
         else:
-            found[key] = (relations | shared, deferred | lost_senses)
+            found[key] = LinkEntries(
+                relations | shared, deferred | lost_senses
+            )
     return found

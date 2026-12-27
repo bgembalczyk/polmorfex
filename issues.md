@@ -1433,7 +1433,7 @@ tylko `json_values` i `COMMON_NAME`
   `_write_deferred_relations` i `_write_pos_exceptions`. Zaktualizować
   importy i wywołania w `functions.py`, `plwn_synset_writer.py`
   i `plwn_entry_writer.py`.
-- [ ] Uprościć typy wyników (lub zastąpić je nazwanymi typami/klasami)
+- [x] Uprościć typy wyników (lub zastąpić je nazwanymi typami/klasami)
   funkcji z `plwordnet/cleanup/functions.py`: `without_inverses`,
   `relation_columns` (`_relation_columns`), `extract_plwn_synset`,
   `extract_plwn_entry`,
