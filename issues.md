@@ -1993,7 +1993,7 @@ SRC-07m, krok e na końcu.
 
 ### SRC-10 — `obserwatorium_uw`
 
-- [ ] Przenieść `pipeline/obserwatorium_uw_cleanup.py` (931 linii) do
+- [x] Przenieść `pipeline/obserwatorium_uw_cleanup.py` (931 linii) do
   `source_modules/obserwatorium_uw/cleanup/`, a plik
   `pipeline/source_words/table_writers/uw_sidecars.py` bezpośrednio do
   `source_modules/obserwatorium_uw/uw_sidecars.py`. Po SRC-09.
@@ -2014,6 +2014,11 @@ SRC-07m, krok e na końcu.
      oraz wpisów w `SUMMARY.yaml`.
 - Testy: `tests/test_uw_cleanup.py`,
   `tests/source_modules/test_obserwatorium_uw.py`.
+- Wykonanie (2026-12-26): pakiet czyszczenia przeniesiony do
+  `source_modules/obserwatorium_uw/cleanup/`, a `uw_sidecars.py` do
+  `source_modules/obserwatorium_uw/uw_sidecars.py`; poprawiono importy
+  (`registrations`, `functions`, testy, dokumentacja). Bramki zielone:
+  ruff, mypy --strict, lint-imports, 737 testów.
 
 ### SRC-12 — `polimorf`
 

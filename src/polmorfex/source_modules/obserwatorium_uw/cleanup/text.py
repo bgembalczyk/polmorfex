@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
     _SPACE,
     _URL_TAIL,
     _ZERO_WIDTH,

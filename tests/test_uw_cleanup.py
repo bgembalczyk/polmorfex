@@ -8,12 +8,12 @@ import pytest
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import Normalized
-from polmorfex.pipeline.obserwatorium_uw_cleanup import form_defect
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
 from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.source_modules.obserwatorium_uw.cleanup import form_defect
 from tests.helpers import (
     load_yaml_mapping,
     singleton_lists_write_manifest,

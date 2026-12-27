@@ -2,8 +2,10 @@
 
 import pytest
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup import cleaner as uw_cleaner
 from polmorfex.pipeline.source_words import functions
+from polmorfex.source_modules.obserwatorium_uw.cleanup import (
+    cleaner as uw_cleaner,
+)
 
 
 @pytest.fixture

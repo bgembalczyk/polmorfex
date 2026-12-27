@@ -1,13 +1,14 @@
 """Czyszczenie i scalanie danych źródła ``obserwatorium_uw``.
 
-Pakiet wyodrębniony z modułu ``obserwatorium_uw_cleanup`` (SRC-10a):
+Pakiet wyodrębniony z monolitu czyszczenia (SRC-10a) i przeniesiony
+do pakietu źródła (SRC-10c):
 stałe i kolumny w :mod:`constants`, tekst w :mod:`text`, indeks haseł w
 :mod:`index`, ogniwa HTML w :mod:`html_cells`, formy w :mod:`forms`,
 odsylacze w :mod:`references`, rekordy i kolumny w :mod:`records`,
 lista uw_listed w :mod:`listed` oraz scalanie w :mod:`merger`.
 """
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
     HOMONYM,
     UW_JSON_COLUMNS,
     UW_KEY,
@@ -15,23 +16,28 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     UW_SOURCE,
     UW_TABLE_COLUMNS,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.forms import form_defect
-from polmorfex.pipeline.obserwatorium_uw_cleanup.index import UwIndex, uw_index
-from polmorfex.pipeline.obserwatorium_uw_cleanup.listed import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.forms import form_defect
+from polmorfex.source_modules.obserwatorium_uw.cleanup.index import (
+    UwIndex,
+    uw_index,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.listed import (
     UwListed,
     uw_listed,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.merger import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.merger import (
     UwMerger,
     uw_metadata,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.records import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.records import (
     uw_columns,
     uw_deferral,
     uw_record_row,
     uw_redirect_row,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.text import split_homonym
+from polmorfex.source_modules.obserwatorium_uw.cleanup.text import (
+    split_homonym,
+)
 
 __all__ = [
     "HOMONYM",

@@ -9,12 +9,14 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.column_layout import (
-    UwColumnLayout,
-)
-from polmorfex.pipeline.obserwatorium_uw_cleanup.records import uw_columns
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     COLUMN_LAYOUTS,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.column_layout import (
+    UwColumnLayout,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.records import (
+    uw_columns,
 )
 from tests.helpers import uw_cells
 

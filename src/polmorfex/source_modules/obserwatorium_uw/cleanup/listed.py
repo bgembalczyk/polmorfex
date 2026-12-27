@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
 
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
     DEFINITION_FORM_REASON,
     ENTRY_REFERENCES,
     EXAMPLES_TABLE,
@@ -32,12 +32,14 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     VARIANTS_TABLE,
     YEAR_COLUMNS,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.records import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.records import (
     _example_items,
     _reference_items,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.references import _Target
-from polmorfex.pipeline.obserwatorium_uw_cleanup.text import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.references import (
+    _Target,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.text import (
     _value,
     split_homonym,
 )

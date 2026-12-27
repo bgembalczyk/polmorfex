@@ -9,8 +9,10 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import _ENTRY_ID
-from polmorfex.pipeline.obserwatorium_uw_cleanup.text import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
+    _ENTRY_ID,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.text import (
     _plain,
     _url_key,
     split_homonym,

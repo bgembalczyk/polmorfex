@@ -3,9 +3,11 @@
 from dataclasses import dataclass
 from typing import override
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.records import uw_columns
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     ColumnLayout,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.records import (
+    uw_columns,
 )
 
 

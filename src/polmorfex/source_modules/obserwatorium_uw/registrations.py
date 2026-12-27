@@ -13,18 +13,6 @@ from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words.registry import ADAPTERS
-from polmorfex.pipeline.obserwatorium_uw_cleanup import (
-    HOMONYM,
-    UW_SOURCE,
-    UwMerger,
-)
-from polmorfex.pipeline.obserwatorium_uw_cleanup.cleaner import UwCleaner
-from polmorfex.pipeline.obserwatorium_uw_cleanup.column_layout import (
-    UwColumnLayout,
-)
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
-    OPTIONAL_COLUMNS,
-)
 from polmorfex.pipeline.sense_id import EXTRA_SPLIT_IDS, SplitIdSpec
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
@@ -41,9 +29,6 @@ from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.source_words.table_writers.column_layout import (
     COLUMN_LAYOUTS,
 )
-from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
-    UwSidecars,
-)
 from polmorfex.pipeline.table_cleanup import (
     RECORD_SIDECARS,
     SIDE_TABLE_MERGERS,
@@ -52,10 +37,25 @@ from polmorfex.pipeline.table_cleanup import (
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
+from polmorfex.source_modules.obserwatorium_uw.cleanup import (
+    HOMONYM,
+    UW_SOURCE,
+    UwMerger,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.cleaner import UwCleaner
+from polmorfex.source_modules.obserwatorium_uw.cleanup.column_layout import (
+    UwColumnLayout,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
+    OPTIONAL_COLUMNS,
+)
 from polmorfex.source_modules.obserwatorium_uw.constants import (
     OBSERVATORIUM_LABELS,
     OBSERVATORIUM_SENSE_LABELS,
     OBSERVATORIUM_SKIP,
+)
+from polmorfex.source_modules.obserwatorium_uw.uw_sidecars import (
+    UwSidecars,
 )
 
 SAMPLE_FIELDS.register(

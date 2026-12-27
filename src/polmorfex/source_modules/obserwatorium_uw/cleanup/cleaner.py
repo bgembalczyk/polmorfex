@@ -2,22 +2,24 @@
 
 from typing import TYPE_CHECKING, Self
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
     UW_JSON_COLUMNS,
     UW_KEY,
     UW_REDIRECTS_PART,
     UW_TABLE_COLUMNS,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.index import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.index import (
     UwIndex,
     uw_index,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.listed import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.listed import (
     UwListed,
     uw_listed,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.merger import uw_metadata
-from polmorfex.pipeline.obserwatorium_uw_cleanup.records import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.merger import (
+    uw_metadata,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.records import (
     uw_deferral,
     uw_record_row,
     uw_redirect_row,

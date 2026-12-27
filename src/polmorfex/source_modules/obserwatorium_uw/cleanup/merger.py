@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
     _MOVED_COLUMNS,
     _REDIRECT_COLUMNS,
     ENTRY_LEVEL,
@@ -28,7 +28,7 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     UW_TABLE_COLUMNS,
     VARIANTS_TABLE,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.text import _value
+from polmorfex.source_modules.obserwatorium_uw.cleanup.text import _value
 
 
 def uw_metadata(

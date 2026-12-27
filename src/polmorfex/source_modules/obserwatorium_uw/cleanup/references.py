@@ -10,18 +10,20 @@ from polmorfex.core.io import json_text
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
-    from polmorfex.pipeline.obserwatorium_uw_cleanup.index import UwIndex
+    from polmorfex.source_modules.obserwatorium_uw.cleanup.index import UwIndex
 
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
     _CROSS_REFERENCE,
     _LIST_WORDS,
     _POINTER,
     _REFERENCE_CELL,
     _SENSE,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.html_cells import _cell_links
-from polmorfex.pipeline.obserwatorium_uw_cleanup.text import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.html_cells import (
+    _cell_links,
+)
+from polmorfex.source_modules.obserwatorium_uw.cleanup.text import (
     _plain,
     split_homonym,
 )

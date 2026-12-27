@@ -6,10 +6,12 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from polmorfex.pipeline.obserwatorium_uw_cleanup.html_cells import _Cell
+    from polmorfex.source_modules.obserwatorium_uw.cleanup.html_cells import (
+        _Cell,
+    )
 
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
     _DOUBLE_QUOTES,
     _EDGE,
     _EXTRA_WORDS,
@@ -21,7 +23,7 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     PHRASE_NOT_FORM_REASON,
     UNRELATED_FORM_REASON,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.text import _plain
+from polmorfex.source_modules.obserwatorium_uw.cleanup.text import _plain
 
 
 def _unclosed(form: str, closer: str) -> bool:

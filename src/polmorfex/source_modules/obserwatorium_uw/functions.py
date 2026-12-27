@@ -3,7 +3,6 @@
 import re
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup import split_homonym
 from polmorfex.readers.base import (
     Entry,
     joined,
@@ -16,6 +15,7 @@ from polmorfex.readers.base.entry import (
     Relation,
     Sense,
 )
+from polmorfex.source_modules.obserwatorium_uw.cleanup import split_homonym
 from polmorfex.source_modules.obserwatorium_uw.constants import (
     OBSERVATORIUM_SEE_ALSO_LABEL,
     UW_LINKS,

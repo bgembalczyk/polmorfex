@@ -12,10 +12,10 @@ from polmorfex.pipeline.singleton_lists.constants import (
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
 
-    from polmorfex.pipeline.obserwatorium_uw_cleanup.index import UwIndex
+    from polmorfex.source_modules.obserwatorium_uw.cleanup.index import UwIndex
 
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.constants import (
     _MOVED_COLUMNS,
     _REDIRECT_COLUMNS,
     _REMOVED_COMMENT,
@@ -45,24 +45,24 @@ from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     VARIANTS_TABLE,
     YEAR_COLUMNS,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.forms import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.forms import (
     _forms,
     form_defect,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.html_cells import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.html_cells import (
     _Example,
     _examples,
     _parse,
     _source_cuts,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.references import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.references import (
     _pointer,
     _redirect,
     _references,
     _Target,
     _variants,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup.text import (
+from polmorfex.source_modules.obserwatorium_uw.cleanup.text import (
     _plain,
     _value,
     split_homonym,
