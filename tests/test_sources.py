@@ -10,7 +10,6 @@ from polmorfex.core.source_flags import PUBLIC_LICENSES, public_licenses
 from polmorfex.sources import (
     SourceError,
     SourceManifest,
-    discover_manifests,
 )
 from polmorfex.sources.manifest_schema import ManifestSchema
 from tests.helpers import (
@@ -73,7 +72,7 @@ def test_discover_manifests_rejects_missing_directory(
 ) -> None:
     """Verifying nothing must not look like success."""
     with pytest.raises(SourceError, match=r"No SOURCE\.yaml"):
-        discover_manifests(tmp_path / "nope")
+        SourceManifest.discover(tmp_path / "nope")
 
 
 def write_manifest_text(tmp_path: Path, files: str) -> Path:

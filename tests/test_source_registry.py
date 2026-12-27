@@ -17,7 +17,6 @@ from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.sources import (
     SourceError,
     SourceManifest,
-    discover_manifests,
 )
 from tests.helpers import (
     REPO_ROOT,
@@ -36,7 +35,7 @@ def test_registry_covers_every_adapter_and_manifest() -> None:
     assert len(ids) == len(SPECS_BY_ID.values())
     assert ids == set(ADAPTERS)
     assert ids == set(SOURCE_READERS)
-    assert ids == {m.source_id for m in discover_manifests(SOURCES_DIR)}
+    assert ids == {m.source_id for m in SourceManifest.discover(SOURCES_DIR)}
 
 
 def test_a_source_without_a_package_is_reported(

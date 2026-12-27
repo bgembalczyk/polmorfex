@@ -4,10 +4,8 @@ from polmorfex.sources.constants import (
     SHA256_RE,
 )
 from polmorfex.sources.manifest import (
-    discover_manifests,
     is_reference_file,
     raw_source_path,
-    select_manifests,
 )
 from polmorfex.sources.manifest_schema import StorageMode
 from polmorfex.sources.source_error import SourceError
@@ -20,8 +18,6 @@ __all__ = [
     "SourceFile",
     "SourceManifest",
     "StorageMode",
-    "discover_manifests",
     "is_reference_file",
     "raw_source_path",
-    "select_manifests",
 ]

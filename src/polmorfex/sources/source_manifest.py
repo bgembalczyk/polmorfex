@@ -70,6 +70,32 @@ class SourceManifest:
         return None
 
     @classmethod
+    def discover(cls, sources_dir: Path) -> list[SourceManifest]:
+        """Discover and parse all ``SOURCE.yaml`` manifests.
+
+        Sources live in ``<sources_dir>/<group>/<id>/``.
+        """
+        paths = sorted(sources_dir.glob("*/*/SOURCE.yaml"))
+        if not paths:
+            msg = f"No SOURCE.yaml manifests found in {sources_dir}"
+            raise SourceError(msg)
+        return [cls.load(path) for path in paths]
+
+    @staticmethod
+    def filter_ids(
+        manifests: list[SourceManifest],
+        source_ids: set[str] | None,
+    ) -> list[SourceManifest]:
+        """Keep the requested manifests; ``None`` keeps all of them."""
+        if source_ids is None:
+            return manifests
+        unknown = sorted(source_ids - {m.source_id for m in manifests})
+        if unknown:
+            msg = f"Unknown source ID(s): {', '.join(unknown)}"
+            raise SourceError(msg)
+        return [m for m in manifests if m.source_id in source_ids]
+
+    @classmethod
     def select(
         cls,
         sources_dir: Path,
@@ -92,13 +118,9 @@ class SourceManifest:
         from polmorfex.core.source_flags.functions import (  # noqa: PLC0415
             require_supported,
         )
-        from polmorfex.sources.manifest import (  # noqa: PLC0415
-            discover_manifests,
-            select_manifests,
-        )
 
-        manifests = select_manifests(
-            discover_manifests(sources_dir),
+        manifests = cls.filter_ids(
+            cls.discover(sources_dir),
             None if source_ids is None else set(source_ids),
         )
         if source_ids is None:
