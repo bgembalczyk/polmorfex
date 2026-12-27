@@ -9,6 +9,10 @@ from polmorfex.pipeline.parsed_sources import (
     CANONICAL_POS,
     COPIED_SOURCES,
     DIVIDER_COLUMN,
+    DIVIDER_NORM_COLUMN,
+    DIVIDER_NORM_VALUE,
+    DIVIDER_RAW_COLUMN,
+    DIVIDER_RAW_VALUE,
     DIVIDER_VALUE,
     ParsedSources,
     ParsedSourcesOptions,
@@ -672,12 +676,20 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
+    assert rec_lines[0] == (
+        "lemma\tpos\tpodklasa\todm.rodzaj\t"
+        f"{DIVIDER_NORM_COLUMN}\tsenses.tags\t{DIVIDER_RAW_COLUMN}\t"
+        "senses.id.hash"
+    )
     assert rec_lines[1].startswith("pseudo-\tafiks\t\t\t")
     assert rec_lines[1].endswith(
-        f'{DIVIDER_VALUE}\tmorpheme, colloquial\t"r1"'
+        f"{DIVIDER_NORM_VALUE}\tmorpheme, colloquial\t"
+        f'{DIVIDER_RAW_VALUE}\t"r1"'
     )
     assert rec_lines[2].startswith("zima\tprzysłówek\t\t\t")
-    assert rec_lines[2].endswith(f'{DIVIDER_VALUE}\t\t"r2"')
+    assert rec_lines[2].endswith(
+        f'{DIVIDER_NORM_VALUE}\t\t{DIVIDER_RAW_VALUE}\t"r2"'
+    )
     assert rec_lines[3].startswith(
         "przyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t"
     )

@@ -18,10 +18,15 @@ from polmorfex.pipeline.parsed_sources.constants import (
     COPIED_SOURCE_TABLES,
     COPIED_SOURCES,
     DIVIDER_COLUMN,
+    DIVIDER_NORM_COLUMN,
+    DIVIDER_NORM_VALUE,
+    DIVIDER_RAW_COLUMN,
+    DIVIDER_RAW_VALUE,
     DIVIDER_VALUE,
     DROPPED_TABLE_COLUMNS,
     NORMALIZED_COLUMNS,
     TABLE_DIVIDERS,
+    TABLE_SOURCE_COLUMNS,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.parsed_sources.normalization import (
@@ -105,27 +110,60 @@ class _FileOutcome:
     norm_idx: list[int] | None
 
 
+def _split_source_raw(
+    raw_header: list[str],
+    raw_idx: list[int],
+    source_cols: tuple[str, ...],
+    rel: str,
+) -> tuple[list[int], list[int]]:
+    """Split remaining indices into ``SOURCE`` and ``RAW`` lists."""
+    by_name = {raw_header[i]: i for i in raw_idx}
+    if missing := [col for col in source_cols if col not in by_name]:
+        msg = f"Missing SOURCE column(s) in {rel}: {', '.join(missing)}"
+        raise ValueError(msg)
+    source_set = set(source_cols)
+    source_idx = [by_name[col] for col in source_cols]
+    rest_idx = [i for i in raw_idx if raw_header[i] not in source_set]
+    return source_idx, rest_idx
+
+
+def _raw_header_tail(
+    raw_header: list[str],
+    raw_idx: list[int],
+    source_cols: tuple[str, ...],
+    rel: str,
+) -> list[str]:
+    if not source_cols:
+        return [DIVIDER_COLUMN, *(raw_header[i] for i in raw_idx)]
+    source_idx, rest_idx = _split_source_raw(
+        raw_header, raw_idx, source_cols, rel
+    )
+    return [
+        DIVIDER_NORM_COLUMN,
+        *(raw_header[i] for i in source_idx),
+        DIVIDER_RAW_COLUMN,
+        *(raw_header[i] for i in rest_idx),
+    ]
+
+
 def _prune_empty_norm_cols(
     tmp_path: Path,
     target: Path,
-    raw_header: list[str],
+    out_header: list[str],
     kept_norm_idx: list[int],
-    raw_tail_idx: list[int],
 ) -> None:
     """Rewrite ``tmp_path`` into ``target`` without empty norm cols."""
-    kept_cols = [NORMALIZED_COLUMNS[i] for i in kept_norm_idx]
-    out_header = [
-        *kept_cols,
-        DIVIDER_COLUMN,
-        *(raw_header[i] for i in raw_tail_idx),
-    ]
     div_idx = len(NORMALIZED_COLUMNS)
+    pruned_header = [
+        *(NORMALIZED_COLUMNS[i] for i in kept_norm_idx),
+        *out_header[div_idx:],
+    ]
     with (
         tmp_path.open(encoding="utf-8") as reader,
         target.open("w", encoding="utf-8", newline="\n") as writer,
     ):
         reader.readline()
-        writer.write("\t".join(out_header) + "\n")
+        writer.write("\t".join(pruned_header) + "\n")
         for line in reader:
             cells = split_tsv_line(line)
             out_cells = [
@@ -134,6 +172,26 @@ def _prune_empty_norm_cols(
             ]
             writer.write("\t".join(out_cells) + "\n")
     tmp_path.unlink()
+
+
+def _format_tail(
+    raw_cells: list[str],
+    raw_idx: list[int],
+    source_idx: list[int],
+    rest_idx: list[int],
+) -> str:
+    if not source_idx:
+        raw_part = (
+            "\t" + "\t".join(raw_cells[i] for i in raw_idx) if raw_idx else ""
+        )
+        return f"\t{DIVIDER_VALUE}{raw_part}\n"
+    src_part = "\t".join(raw_cells[i] for i in source_idx)
+    rest_part = (
+        "\t" + "\t".join(raw_cells[i] for i in rest_idx) if rest_idx else ""
+    )
+    return (
+        f"\t{DIVIDER_NORM_VALUE}\t{src_part}\t{DIVIDER_RAW_VALUE}{rest_part}\n"
+    )
 
 
 def _normalize_stream(
@@ -146,6 +204,12 @@ def _normalize_stream(
     """Stream unique rows; track active norm cols and defer bad ones."""
     norm = build_table_normalizer(ctx, deferred.header)
     rewrite_raw = build_raw_rewriter(ctx, deferred.header)
+    source_cols = TABLE_SOURCE_COLUMNS.get((ctx.source, ctx.filename), ())
+    source_idx, rest_idx = (
+        _split_source_raw(deferred.header, raw_idx, source_cols, ctx.rel)
+        if source_cols
+        else ([], raw_idx)
+    )
     seen: set[str] = set()
     active = [False] * len(NORMALIZED_COLUMNS)
     row_count = 0
@@ -157,10 +221,7 @@ def _normalize_stream(
             deferred.write(cells, exc)
             continue
         raw_cells = rewrite_raw(cells) if rewrite_raw is not None else cells
-        raw_part = (
-            "\t" + "\t".join(raw_cells[i] for i in raw_idx) if raw_idx else ""
-        )
-        tail = f"\t{DIVIDER_VALUE}{raw_part}\n"
+        tail = _format_tail(raw_cells, raw_idx, source_idx, rest_idx)
         for form, lemma, pos, ctag in expanded:
             feat_cols = split_ctag_columns(ctag)
             out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}{tail}"
@@ -215,6 +276,12 @@ def _copy_file(
             return _FileOutcome(0, 0, 0, None)
         raw_header = split_tsv_line(first)
         out_header, raw_idx = _column_plan(raw_header, dropped, front, ctx.rel)
+        source_cols = TABLE_SOURCE_COLUMNS.get((ctx.source, ctx.filename), ())
+        if front is not None and source_cols:
+            out_header = [
+                *NORMALIZED_COLUMNS,
+                *_raw_header_tail(raw_header, raw_idx, source_cols, ctx.rel),
+            ]
         writer.write("\t".join(out_header) + "\n")
         if front is None:
             row_count = sum(
@@ -244,7 +311,7 @@ def _copy_file(
             write_path.replace(target)
         else:
             _prune_empty_norm_cols(
-                write_path, target, raw_header, kept_norm_idx, raw_idx
+                write_path, target, out_header, kept_norm_idx
             )
     return _FileOutcome(
         target.stat().st_size, row_count, deferred_count, kept_norm_idx
@@ -256,6 +323,7 @@ def _update_columns(
     dropped: frozenset[str],
     front: tuple[str, ...] | None,
     outcome: _FileOutcome,
+    source_cols: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Update ``bytes``, ``rows``, and columns in a summary entry."""
     size, rows = outcome.size, outcome.rows
@@ -269,7 +337,19 @@ def _update_columns(
                 if outcome.norm_idx is not None
                 else list(NORMALIZED_COLUMNS)
             )
-            updated["columns"] = [*norm_cols, DIVIDER_COLUMN, *filtered]
+            if source_cols:
+                src_set = set(source_cols)
+                src_keep = [c for c in source_cols if c in filtered]
+                rest = [c for c in filtered if c not in src_set]
+                tail_cols = [
+                    DIVIDER_NORM_COLUMN,
+                    *src_keep,
+                    DIVIDER_RAW_COLUMN,
+                    *rest,
+                ]
+            else:
+                tail_cols = [DIVIDER_COLUMN, *filtered]
+            updated["columns"] = [*norm_cols, *tail_cols]
         else:
             updated["columns"] = filtered
     if isinstance(jcols := entry.get("json_columns"), list):
@@ -310,7 +390,8 @@ def _copy_sample(
             forced_norm_idx=kept_norm_idx,
         )
         if dropped or front is not None:
-            return _update_columns(sample, dropped, front, outcome)
+            scols = TABLE_SOURCE_COLUMNS.get((ctx.source, ctx.filename), ())
+            return _update_columns(sample, dropped, front, outcome, scols)
     return sample
 
 
@@ -405,8 +486,13 @@ def _copy_node(
     final_outcome = _FileOutcome(
         outcome.size, rows, outcome.deferred, outcome.norm_idx
     )
+    scols = (
+        TABLE_SOURCE_COLUMNS.get((ctx.source, ctx.filename), ())
+        if ctx is not None
+        else ()
+    )
     return (
-        (_update_columns(copied, dropped, front, final_outcome), rows)
+        (_update_columns(copied, dropped, front, final_outcome, scols), rows)
         if dropped or front is not None
         else (copied, rows)
     )

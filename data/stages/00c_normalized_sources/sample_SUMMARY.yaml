@@ -86,7 +86,7 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 536
-    bytes: 51835
+    bytes: 64716
     columns:
     - lemma
     - pos
@@ -94,8 +94,9 @@ tables:
     - odm.liczba
     - odm.rodzaj
     - czas.aspekt
-    - DIVIDER
+    - DIVIDER_NORM
     - senses.tags
+    - DIVIDER_RAW
     - senses.id.hash
     - sources
   kaikki_plwiktionary/sample_etymology_links.tsv:

@@ -104,6 +104,16 @@ NORMALIZED_COLUMNS: tuple[str, ...] = (
 )
 DIVIDER_COLUMN = "DIVIDER"
 DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
+DIVIDER_NORM_COLUMN = "DIVIDER_NORM"
+DIVIDER_NORM_VALUE = "<-- NORMALIZED | SOURCE -->"
+DIVIDER_RAW_COLUMN = "DIVIDER_RAW"
+DIVIDER_RAW_VALUE = "<-- SOURCE | RAW -->"
+
+# Tables that keep selected unnormalized columns between DIVIDER_NORM
+# and DIVIDER_RAW (after optional RAW rewriting, e.g. flattening).
+TABLE_SOURCE_COLUMNS: dict[tuple[str, str], tuple[str, ...]] = {
+    ("kaikki_enwiktionary", "records.tsv"): ("senses.tags",),
+}
 
 # NKJP/SGJP tag class -> Polish subtype label (only non-redundant info
 # beyond coarse ``pos``, ``czas.tryb``, and ``czas_zaim.osoba``).
@@ -278,9 +288,14 @@ __all__ = [
     "COPIED_SOURCES",
     "COPIED_SOURCE_TABLES",
     "DIVIDER_COLUMN",
+    "DIVIDER_NORM_COLUMN",
+    "DIVIDER_NORM_VALUE",
+    "DIVIDER_RAW_COLUMN",
+    "DIVIDER_RAW_VALUE",
     "DIVIDER_VALUE",
     "DROPPED_TABLE_COLUMNS",
     "NORMALIZED_COLUMNS",
     "POS_LABELS",
     "TABLE_DIVIDERS",
+    "TABLE_SOURCE_COLUMNS",
 ]
