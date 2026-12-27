@@ -1,4 +1,4 @@
-form	lemma	pos	podklasa	tryb	liczba	przypadek	rodzaj	osoba	stopień	aspekt	zaprzeczenie	zbiorowość	składnia	akcent	poprzyimkowość	wokaliczność	aglutynacyjność	kropka	inne	DIVIDER	sources
+form	lemma	pos	podklasa	czas.tryb	odm.liczba	odm.przypadek	odm.rodzaj	czas_zaim.osoba	przym_przysl.stopień	czas.aspekt	czas.zaprzeczenie	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	zaim.poprzyimkowość	fon.wokaliczność	czas.aglutynacyjność	skrot.kropka	rzecz.plurale_tantum	DIVIDER	sources
 najagresywniejszemu	agresywny	przymiotnik			pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		najwyższy											<-- NORMALIZED | RAW -->	polimorf
 antymitotyków	antymitotyk	rzeczownik			mnoga	dopełniacz	męski nieżywotny													<-- NORMALIZED | RAW -->	polimorf
 apetyczniejszy	apetyczny	przymiotnik			pojedyncza	biernik	męski nieżywotny		wyższy											<-- NORMALIZED | RAW -->	polimorf

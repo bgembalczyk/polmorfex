@@ -96,16 +96,58 @@ class _DeferredWriter:
             self._handle = None
 
 
+@dataclass(frozen=True, slots=True)
+class _FileOutcome:
+    size: int
+    rows: int
+    deferred: int
+    norm_idx: list[int] | None
+
+
+def _prune_empty_norm_cols(
+    tmp_path: Path,
+    target: Path,
+    raw_header: list[str],
+    kept_norm_idx: list[int],
+    raw_tail_idx: list[int],
+) -> None:
+    """Rewrite ``tmp_path`` into ``target`` without empty norm cols."""
+    kept_cols = [NORMALIZED_COLUMNS[i] for i in kept_norm_idx]
+    out_header = [
+        *kept_cols,
+        DIVIDER_COLUMN,
+        *(raw_header[i] for i in raw_tail_idx),
+    ]
+    div_idx = len(NORMALIZED_COLUMNS)
+    with (
+        tmp_path.open(encoding="utf-8") as reader,
+        target.open("w", encoding="utf-8", newline="\n") as writer,
+    ):
+        reader.readline()
+        writer.write("\t".join(out_header) + "\n")
+        for line in reader:
+            cells = split_tsv_line(line)
+            out_cells = [
+                *(cells[i] for i in kept_norm_idx),
+                *cells[div_idx:],
+            ]
+            writer.write("\t".join(out_cells) + "\n")
+    tmp_path.unlink()
+
+
 def _normalize_stream(
     reader: IO[str],
     writer: IO[str],
     ctx: TableContext,
     raw_idx: list[int],
     deferred: _DeferredWriter,
-) -> int:
-    """Stream normalized unique rows; defer corrupted rows."""
+) -> tuple[int, list[bool]]:
+    """Stream unique rows; track active norm cols and defer bad ones."""
     norm = build_table_normalizer(ctx, deferred.header)
     seen: set[str] = set()
+    active = [False] * len(NORMALIZED_COLUMNS)
+    active[0] = True
+    active[1] = True
     row_count = 0
     for line in reader:
         cells = split_tsv_line(line)
@@ -124,9 +166,14 @@ def _normalize_stream(
             if out_line in seen:
                 continue
             seen.add(out_line)
+            if pos:
+                active[2] = True
+            for offset, val in enumerate(feat_cols.split("\t"), 3):
+                if val:
+                    active[offset] = True
             writer.write(out_line)
             row_count += 1
-    return row_count
+    return row_count, active
 
 
 def _copy_file(
@@ -134,8 +181,10 @@ def _copy_file(
     dst_root: Path,
     dropped: frozenset[str] = frozenset(),
     front: tuple[str, ...] | None = None,
-) -> tuple[int, int, int]:
-    """Copy or normalize TSV; return ``(bytes, rows, deferred)``."""
+    *,
+    forced_norm_idx: list[int] | None = None,
+) -> _FileOutcome:
+    """Copy or normalize TSV and drop empty normalized columns."""
     src = ctx.src_root / ctx.rel
     target = dst_root / ctx.rel
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -143,14 +192,22 @@ def _copy_file(
         shutil.copy2(src, target)
         with src.open(encoding="utf-8") as fh:
             rows = max(0, sum(1 for _ in fh) - 1)
-        return target.stat().st_size, rows, 0
+        return _FileOutcome(target.stat().st_size, rows, 0, None)
+    write_path = (
+        target.with_suffix(f"{target.suffix}.tmp")
+        if front is not None
+        else target
+    )
+    kept_norm_idx: list[int] | None = None
     with (
         src.open(encoding="utf-8") as reader,
-        target.open("w", encoding="utf-8", newline="\n") as writer,
+        write_path.open("w", encoding="utf-8", newline="\n") as writer,
     ):
         first = reader.readline()
         if not first:
-            return 0, 0, 0
+            if write_path != target:
+                write_path.replace(target)
+            return _FileOutcome(0, 0, 0, None)
         raw_header = split_tsv_line(first)
         out_header, raw_idx = _column_plan(raw_header, dropped, front, ctx.rel)
         writer.write("\t".join(out_header) + "\n")
@@ -166,33 +223,48 @@ def _copy_file(
         else:
             deferred = _DeferredWriter(dst_root, ctx.rel, raw_header)
             try:
-                row_count = _normalize_stream(
+                row_count, active = _normalize_stream(
                     reader, writer, ctx, raw_idx, deferred
                 )
             finally:
                 deferred.close()
             deferred_count = deferred.count
-    return target.stat().st_size, row_count, deferred_count
+            kept_norm_idx = (
+                forced_norm_idx
+                if forced_norm_idx is not None
+                else [i for i, is_on in enumerate(active) if is_on]
+            )
+    if front is not None and kept_norm_idx is not None:
+        if len(kept_norm_idx) == len(NORMALIZED_COLUMNS):
+            write_path.replace(target)
+        else:
+            _prune_empty_norm_cols(
+                write_path, target, raw_header, kept_norm_idx, raw_idx
+            )
+    return _FileOutcome(
+        target.stat().st_size, row_count, deferred_count, kept_norm_idx
+    )
 
 
 def _update_columns(
     entry: dict[str, Any],
     dropped: frozenset[str],
     front: tuple[str, ...] | None,
-    size: int,
-    rows: int,
+    outcome: _FileOutcome,
 ) -> dict[str, Any]:
     """Update ``bytes``, ``rows``, and columns in a summary entry."""
+    size, rows = outcome.size, outcome.rows
     updated = {**entry, "bytes": size, "rows": rows}
     excluded = dropped | set(front) if front is not None and size else dropped
     if isinstance(cols := entry.get("columns"), list):
         filtered = [col for col in cols if col not in excluded]
         if front is not None and size:
-            updated["columns"] = [
-                *NORMALIZED_COLUMNS,
-                DIVIDER_COLUMN,
-                *filtered,
-            ]
+            norm_cols = (
+                [NORMALIZED_COLUMNS[i] for i in outcome.norm_idx]
+                if outcome.norm_idx is not None
+                else list(NORMALIZED_COLUMNS)
+            )
+            updated["columns"] = [*norm_cols, DIVIDER_COLUMN, *filtered]
         else:
             updated["columns"] = filtered
     if isinstance(jcols := entry.get("json_columns"), list):
@@ -213,10 +285,10 @@ def _copy_sample(
     ctx: TableContext | None,
     dst_root: Path,
     sample: dict[str, Any],
-    dropped: frozenset[str],
-    front: tuple[str, ...] | None,
+    spec: tuple[frozenset[str], tuple[str, ...] | None, list[int] | None],
 ) -> dict[str, Any]:
     """Copy or normalize a ``sample_file`` entry when present."""
+    dropped, front, kept_norm_idx = spec
     if ctx is not None and isinstance(sample_path := sample.get("path"), str):
         sample_ctx = TableContext(
             src_root=ctx.src_root,
@@ -225,11 +297,15 @@ def _copy_sample(
             rel=sample_path,
             full_path=ctx.full_path,
         )
-        size, rows, _deferred = _copy_file(
-            sample_ctx, dst_root, dropped, front
+        outcome = _copy_file(
+            sample_ctx,
+            dst_root,
+            dropped,
+            front,
+            forced_norm_idx=kept_norm_idx,
         )
         if dropped or front is not None:
-            return _update_columns(sample, dropped, front, size, rows)
+            return _update_columns(sample, dropped, front, outcome)
     return sample
 
 
@@ -238,9 +314,7 @@ def _copy_own_file(
     dst_root: Path,
     node: dict[str, Any],
     source: str,
-) -> tuple[
-    frozenset[str], tuple[str, ...] | None, TableContext, int, int, int
-]:
+) -> tuple[frozenset[str], tuple[str, ...] | None, TableContext, _FileOutcome]:
     """Copy or normalize a node's own file and return metadata."""
     raw_path = node["path"]
     filename = PurePosixPath(raw_path).name
@@ -254,8 +328,8 @@ def _copy_own_file(
         rel=raw_path,
         full_path=src_root / raw_path,
     )
-    size, rows, deferred = _copy_file(ctx, dst_root, dropped, front)
-    return dropped, front, ctx, size, rows, deferred
+    outcome = _copy_file(ctx, dst_root, dropped, front)
+    return dropped, front, ctx, outcome
 
 
 def _attach_deferred(
@@ -290,13 +364,14 @@ def _copy_node(
     dropped: frozenset[str]
     front: tuple[str, ...] | None
     ctx: TableContext | None
-    deferred_rows = 0
     if has_path and keep_own:
-        dropped, front, ctx, own_size, rows, deferred_rows = _copy_own_file(
+        dropped, front, ctx, outcome = _copy_own_file(
             src_root, dst_root, node, source
         )
     else:
-        dropped, front, ctx, own_size, rows = frozenset(), None, None, 0, 0
+        dropped, front, ctx = frozenset(), None, None
+        outcome = _FileOutcome(0, 0, 0, None)
+    rows = outcome.rows
     copied: dict[str, Any] = {}
     for key, value in node.items():
         if key.startswith("deferred_"):
@@ -304,7 +379,7 @@ def _copy_node(
         if key == "sample_file" and isinstance(value, dict):
             if keep_own:
                 copied[key] = _copy_sample(
-                    ctx, dst_root, value, dropped, front
+                    ctx, dst_root, value, (dropped, front, outcome.norm_idx)
                 )
         elif isinstance(value, dict):
             child, child_rows = _copy_node(
@@ -321,9 +396,12 @@ def _copy_node(
             copied[key] = value
     if not copied:
         return None, 0
-    _attach_deferred(copied, dst_root, ctx, deferred_rows)
+    _attach_deferred(copied, dst_root, ctx, outcome.deferred)
+    final_outcome = _FileOutcome(
+        outcome.size, rows, outcome.deferred, outcome.norm_idx
+    )
     return (
-        (_update_columns(copied, dropped, front, own_size, rows), rows)
+        (_update_columns(copied, dropped, front, final_outcome), rows)
         if dropped or front is not None
         else (copied, rows)
     )

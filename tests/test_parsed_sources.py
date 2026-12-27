@@ -10,7 +10,6 @@ from polmorfex.pipeline.parsed_sources import (
     COPIED_SOURCES,
     DIVIDER_COLUMN,
     DIVIDER_VALUE,
-    NORMALIZED_COLUMNS,
     ParsedSources,
     ParsedSourcesOptions,
 )
@@ -410,24 +409,30 @@ def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    norm_hdr = "\t".join(NORMALIZED_COLUMNS)
-    assert lines[0] == f"{norm_hdr}\t{DIVIDER_COLUMN}\tns\tdataset"
+    expected_cols = [
+        "form",
+        "lemma",
+        "pos",
+        "odm.liczba",
+        "odm.przypadek",
+        "odm.rodzaj",
+        "rzecz_licz.zbiorowość",
+        "licz.składnia",
+        DIVIDER_COLUMN,
+        "ns",
+        "dataset",
+    ]
+    assert lines[0] == "\t".join(expected_cols)
     assert lines[1] == (
-        "no\tno\tpartykuła" + "\t" * 17 + f"\t{DIVIDER_VALUE}\tfalse\tccpl"
+        f"no\tno\tpartykuła\t\t\t\t\t\t{DIVIDER_VALUE}\tfalse\tccpl"
     )
-    assert lines[2].split("\t")[:14] == [
+    assert lines[2].split("\t")[:8] == [
         "dwoje",
         "dwa",
         "liczebnik",
-        "",
-        "",
         "mnoga",
         "biernik",
         "męski osobowy",
-        "",
-        "",
-        "",
-        "",
         "zbiorowy",
         "rządzący",
     ]
@@ -455,12 +460,7 @@ def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
     assert rec["deferred_file"]["path"] == "deferred/ccpl/records.tsv"
     assert rec["deferred_file"]["rows"] == expected_deferred_lines - 1
     assert rec["json_columns"] == []
-    assert rec["columns"] == [
-        *NORMALIZED_COLUMNS,
-        DIVIDER_COLUMN,
-        "ns",
-        "dataset",
-    ]
+    assert rec["columns"] == expected_cols
 
 
 def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
@@ -503,18 +503,15 @@ def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
             .splitlines()[1]
         )
         assert line == (
-            "kot\tkot\trzeczownik\t\t\tpojedyncza\tmianownik\tmęski żywotny"
-            + "\t" * 12
-            + f"\t{DIVIDER_VALUE}"
+            "kot\tkot\trzeczownik\tpojedyncza\tmianownik\tmęski żywotny"
+            f"\t{DIVIDER_VALUE}"
         )
     nline = (
         (output / "nkjp1m" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
     )
-    assert nline == (
-        "hej\thej\tfraza związana" + "\t" * 17 + f"\t{DIVIDER_VALUE}\t1"
-    )
+    assert nline == (f"hej\thej\tfraza związana\t{DIVIDER_VALUE}\t1")
 
 
 def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
@@ -548,21 +545,23 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    norm_hdr = "\t".join(NORMALIZED_COLUMNS)
-    assert lines[0] == f"{norm_hdr}\t{DIVIDER_COLUMN}\tsegmentation"
+    assert lines[0] == (
+        "form\tlemma\tpos\tpodklasa\tczas.tryb\todm.liczba\todm.przypadek\t"
+        f"odm.rodzaj\tczas.aspekt\t{DIVIDER_COLUMN}\tsegmentation"
+    )
     assert lines[1].startswith(
-        "kota\tkot\trzeczownik\t\t\tpojedyncza\tdopełniacz\tmęski żywotny\t"
+        "kota\tkot\trzeczownik\t\t\tpojedyncza\tdopełniacz\tmęski żywotny\t\t"
     )
     assert lines[2].startswith(
-        "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\t\t\tniedokonany\t"
+        "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\tniedokonany\t"
     )
     assert lines[3].startswith(
         "wydając\twydawać\tczasownik\timiesłów przysłówkowy współczesny\t"
-        "\t\t\t\t\t\tniedokonany\t"
+        "\t\t\t\tniedokonany\t"
     )
     assert lines[4].startswith(
         "szło\tiść\tczasownik\tczas przeszły\toznajmujący\tpojedyncza\t\t"
-        "nijaki\t\t\tniedokonany\t"
+        "nijaki\tniedokonany\t"
     )
 
 
@@ -639,40 +638,16 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     )
     expected_inf_lines = 3
     assert len(inf_lines) == expected_inf_lines
-    assert inf_lines[1].split("\t")[:15] == [
-        "cię",
-        "ty",
-        "zaimek",
-        "",
-        "",
-        "pojedyncza",
-        "biernik",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "nieakcentowana",
-    ]
-    assert inf_lines[2].split("\t")[:15] == [
-        "ciebie",
-        "ty",
-        "zaimek",
-        "",
-        "",
-        "pojedyncza",
-        "biernik",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "nieakcentowana",
-    ]
+    assert inf_lines[0].startswith(
+        "form\tlemma\tpos\todm.liczba\todm.przypadek\tzaim.akcent\t"
+        f"{DIVIDER_COLUMN}\t"
+    )
+    assert inf_lines[1].startswith(
+        "cię\tty\tzaimek\tpojedyncza\tbiernik\tnieakcentowana\t"
+    )
+    assert inf_lines[2].startswith(
+        "ciebie\tty\tzaimek\tpojedyncza\tbiernik\tnieakcentowana\t"
+    )
 
     dec_lines = (
         (output / "kaikki_enwiktionary" / "declinable_forms.tsv")
@@ -683,14 +658,14 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     expected_dec_lines = 24
     assert len(dec_lines) == expected_dec_lines
     assert dec_lines[1].startswith(
-        "lepszy\tdobry\tprzymiotnik\t\t\t\t\t\t\twyższy\t"
+        "lepszy\tdobry\tprzymiotnik\t\t\t\twyższy\t"
     )
     assert dec_lines[2].startswith(
-        "lepszego\tdobry\tprzymiotnik\t\t\tpojedyncza\tdopełniacz\t"
-        "męski osobowy, męski żywotny, męski nieżywotny\t\twyższy\t"
+        "lepszego\tdobry\tprzymiotnik\tpojedyncza\tdopełniacz\t"
+        "męski osobowy, męski żywotny, męski nieżywotny\twyższy\t"
     )
     assert dec_lines[-1].startswith(
-        "lepszy_alt\tdobry\tprzymiotnik\t\t\t\t\t\t\twyższy\t"
+        "lepszy_alt\tdobry\tprzymiotnik\t\t\t\twyższy\t"
     )
 
     rec_lines = (
@@ -698,14 +673,12 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert rec_lines[1].startswith("\tpseudo-\tafiks\t\t")
-    assert rec_lines[2].startswith("\tzima\tprzysłówek\t\t")
+    assert rec_lines[1].startswith("\tpseudo-\tafiks\t\t\t")
+    assert rec_lines[2].startswith("\tzima\tprzysłówek\t\t\t")
     assert rec_lines[3].startswith(
-        "\tprzyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t"
+        "\tprzyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t"
     )
-    assert rec_lines[4].startswith(
-        "\tdom\trzeczownik\t\t\t\t\tmęski nieżywotny\t"
-    )
+    assert rec_lines[4].startswith("\tdom\trzeczownik\t\tmęski nieżywotny\t")
     assert summary["stats"] == {
         "per_source": {"kaikki_enwiktionary": 29},
         "total_records": 29,
@@ -771,22 +744,20 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     expected_pl_lines = 4
     assert len(rec_lines) == expected_pl_lines
     assert rec_lines[1].startswith(
-        "kotu\tkot\trzeczownik\t\t\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
+        "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
     )
     assert rec_lines[2].startswith(
-        "kota\tkot\trzeczownik\t\t\tmnoga\tmianownik\tmęski nieżywotny\t"
+        "kota\tkot\trzeczownik\tmnoga\tmianownik\tmęski nieżywotny\t"
     )
     assert rec_lines[3].startswith(
-        "kot\tkot\trzeczownik\t\t\t\t\tmęski nieżywotny\t"
+        "kot\tkot\trzeczownik\t\t\tmęski nieżywotny\t"
     )
     rel_lines = (
         (output / "kaikki_plwiktionary" / "related.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert rel_lines[1].startswith(
-        "\tkocur\trzeczownik\t\t\t\t\tmęski nieżywotny\t"
-    )
+    assert rel_lines[1].startswith("\tkocur\trzeczownik\tmęski nieżywotny\t")
     assert rel_lines[2].startswith("\tkotek\t\t\t")
 
     (src / "records.tsv").write_text(
@@ -898,17 +869,14 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
             },
         },
     )
-    assert (
-        (output / "plwordnet" / "lexical_entries.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()[1]
-        .startswith("\tkot\trzeczownik\t\t")
-    )
+    assert (output / "plwordnet" / "lexical_entries.tsv").read_text(
+        encoding="utf-8"
+    ).splitlines()[1] == f"\tkot\trzeczownik\t{DIVIDER_VALUE}"
     assert (
         (output / "plwordnet" / "synset_pos_exceptions.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
-        .startswith("\t\tprzymiotnik\t\t")
+        .startswith(f"\t\tprzymiotnik\t{DIVIDER_VALUE}\t")
     )
     mn = (
         (output / "morphynet" / "records.tsv")
@@ -917,27 +885,27 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     )
     expected_mn_lines = 3
     assert len(mn) == expected_mn_lines
-    assert mn[1].startswith("\tsłowo\trzeczownik\t\t")
-    assert mn[2].startswith("\tsłownik\t\t\t")
+    assert mn[1].startswith(f"\tsłowo\trzeczownik\t{DIVIDER_VALUE}\t")
+    assert mn[2].startswith(f"\tsłownik\t\t{DIVIDER_VALUE}\t")
     obs = (
         (output / "obserwatorium_uw" / "attested_forms.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
     )
-    assert obs.startswith("smartfonistki\tsmartfonistka\t\t\t")
+    assert obs.startswith(f"smartfonistki\tsmartfonistka\t{DIVIDER_VALUE}\t")
     wfn = (
         (output / "polish_wfn" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert wfn[1].startswith("\t+kroć\tafiks\t\t")
-    assert wfn[2].startswith("\tkot\t\t\t")
+    assert wfn[1].startswith(f"\t+kroć\tafiks\t{DIVIDER_VALUE}\t")
+    assert wfn[2].startswith(f"\tkot\t\t{DIVIDER_VALUE}\t")
     suf = (
         (output / "wiktionary_suffixes" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
     )
-    assert suf.startswith("\taczka\tafiks\t\t")
+    assert suf.startswith(f"\taczka\tafiks\t{DIVIDER_VALUE}\t")
     sff = (
         (output / "wiktionary_suffixes" / "suffix_forms.tsv")
         .read_text(encoding="utf-8")
@@ -946,13 +914,13 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     # 12 unique rows + header (2nd "li" particle row deduplicated).
     expected_sff_lines = 13
     assert len(sff) == expected_sff_lines
-    assert sff[1].startswith("ach\tum\trzeczownik\t\t")
-    assert sff[2].startswith("ach\ta\trzeczownik\t\t")
-    assert sff[3].startswith("ego\t\tprzymiotnik\t\t")
-    assert sff[4].startswith("elu\tel\t\t\t")
-    assert sff[8].startswith("grafij\tgrafia\t\t\t")
-    assert sff[10].startswith("li\tły\tprzymiotnik\t\t")
-    assert sff[12].startswith("owu\towo\trzeczownik\t\t")
+    assert sff[1] == f"ach\tum\trzeczownik\t{DIVIDER_VALUE}"
+    assert sff[2] == f"ach\ta\trzeczownik\t{DIVIDER_VALUE}"
+    assert sff[3] == f"ego\t\tprzymiotnik\t{DIVIDER_VALUE}"
+    assert sff[4] == f"elu\tel\t\t{DIVIDER_VALUE}"
+    assert sff[8] == f"grafij\tgrafia\t\t{DIVIDER_VALUE}"
+    assert sff[10] == f"li\tły\tprzymiotnik\t{DIVIDER_VALUE}"
+    assert sff[12] == f"owu\towo\trzeczownik\t{DIVIDER_VALUE}"
 
 
 def test_parse_divider_rejects_missing_column(tmp_path: Path) -> None:

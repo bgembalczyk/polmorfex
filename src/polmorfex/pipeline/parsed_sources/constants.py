@@ -87,33 +87,36 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
 }
 
 # Normalized prefix columns and single divider marker for Stage 00c.
+# Prefixes indicate which POS group each feature applies to.
+# Columns between ``lemma`` and ``DIVIDER`` that are empty across an
+# entire table are omitted from that table's output TSV and sample.
 NORMALIZED_COLUMNS: tuple[str, ...] = (
     "form",
     "lemma",
     "pos",
     "podklasa",
-    "tryb",
-    "liczba",
-    "przypadek",
-    "rodzaj",
-    "osoba",
-    "stopień",
-    "aspekt",
-    "zaprzeczenie",
-    "zbiorowość",
-    "składnia",
-    "akcent",
-    "poprzyimkowość",
-    "wokaliczność",
-    "aglutynacyjność",
-    "kropka",
-    "inne",
+    "czas.tryb",
+    "odm.liczba",
+    "odm.przypadek",
+    "odm.rodzaj",
+    "czas_zaim.osoba",
+    "przym_przysl.stopień",
+    "czas.aspekt",
+    "czas.zaprzeczenie",
+    "rzecz_licz.zbiorowość",
+    "licz.składnia",
+    "zaim.akcent",
+    "zaim.poprzyimkowość",
+    "fon.wokaliczność",
+    "czas.aglutynacyjność",
+    "skrot.kropka",
+    "rzecz.plurale_tantum",
 )
 DIVIDER_COLUMN = "DIVIDER"
 DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
 
-# NKJP/SGJP tag class -> Polish subtype label (only when adding info
-# beyond coarse ``pos`` and ``tryb``).
+# NKJP/SGJP tag class -> Polish subtype label (only non-redundant info
+# beyond coarse ``pos``, ``czas.tryb``, and ``czas_zaim.osoba``).
 SUBTYPE_LABELS: dict[str, str] = {
     "depr": "forma deprecjatywna",
     "fin": "czas nieprzeszły",
@@ -128,16 +131,16 @@ SUBTYPE_LABELS: dict[str, str] = {
     "pant": "imiesłów przysłówkowy uprzedni",
     "bedzie": "czas przyszły być",
     "aglt": "aglutynant",
-    "winien": "czasownik winien",
+    "winien": "winien",
     "pred": "predykatyw",
     "adja": "forma złożeniowa",
     "adjp": "forma poprzyimkowa",
     "adjc": "forma orzecznikowa",
-    "ppron12": "osobowy 1./2. osoby",
-    "ppron3": "osobowy 3. osoby",
+    "ppron12": "osobowy",
+    "ppron3": "osobowy",
     "siebie": "zwrotny",
-    "numcomp": "człon liczebnika",
-    "romandig": "liczba rzymska",
+    "numcomp": "człon",
+    "romandig": "rzymska",
     "xxs": "obcy odmienny",
     "xxx": "obcy nieodmienny",
 }
