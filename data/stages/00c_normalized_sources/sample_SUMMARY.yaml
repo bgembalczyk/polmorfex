@@ -2,19 +2,19 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 56380
-    kaikki_enwiktionary: 83169
-    kaikki_plwiktionary: 329681
+    kaikki_enwiktionary: 119986
+    kaikki_plwiktionary: 518669
     morphynet: 133873
     nkjp1m: 35642
     obserwatorium_uw: 6421
     plwordnet: 239723
-    polimorf: 5921555
+    polimorf: 14377758
     polish_wfn: 452104
-    sgjp: 5228113
+    sgjp: 12690698
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
-    wiktionary_suffixes: 3924
-  total_records: 12490975
+    wiktionary_suffixes: 3944
+  total_records: 28635588
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -60,8 +60,8 @@ tables:
     - etymology_template
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
-    rows: 2772
-    bytes: 363621
+    rows: 3659
+    bytes: 472793
     columns:
     - form
     - lemma
@@ -108,8 +108,8 @@ tables:
     - lexical_tags
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
-    rows: 1814
-    bytes: 216373
+    rows: 2977
+    bytes: 329054
     columns:
     - form
     - lemma
@@ -205,8 +205,8 @@ tables:
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
-    rows: 342
-    bytes: 49427
+    rows: 731
+    bytes: 99034
     columns:
     - form
     - lemma
@@ -233,8 +233,8 @@ tables:
   sgjp/sample_records.tsv:
     path: sgjp/sample_records.tsv
     storage: git
-    rows: 312
-    bytes: 43735
+    rows: 663
+    bytes: 87200
     columns:
     - form
     - lemma
@@ -297,8 +297,8 @@ tables:
     storage: git
   wiktionary_suffixes/sample_affixes.tsv:
     path: wiktionary_suffixes/sample_affixes.tsv
-    rows: 410
-    bytes: 25846
+    rows: 423
+    bytes: 26796
     columns:
     - form
     - affix

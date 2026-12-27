@@ -43,6 +43,7 @@ from polmorfex.pipeline.parsed_sources.normalization import (
     expand_suffix_meaning_entries,
     extract_plwikt_lexical_tags,
     extract_suffix_variants,
+    find_multi_block_lemmas,
     infer_affix_type,
     infer_suffix_target_pos,
     infer_uw_pos,
@@ -166,36 +167,83 @@ def _format_tail(raw_cells: list[str], raw_idx: list[int]) -> str:
     return f"\t{DIVIDER_VALUE}{raw_part}\n"
 
 
+class _RowDeduper:
+    """Exact line deduplicator with low-RAM lemma-block mode."""
+
+    def __init__(self, multi_block: frozenset[str] | None = None) -> None:
+        self._multi_block = multi_block
+        self._global: set[str] = set()
+        self._block: set[str] = set()
+        self._multi: dict[str, set[str]] = {}
+        self._current_lemma: str | None = None
+
+    def add(self, lemma: str, line: str) -> bool:
+        """Record ``line``; return True if new, False if duplicate."""
+        if self._multi_block is None:
+            if line in self._global:
+                return False
+            self._global.add(line)
+            return True
+        if lemma in self._multi_block:
+            bucket = self._multi.setdefault(lemma, set())
+            if line in bucket:
+                return False
+            bucket.add(line)
+            return True
+        if lemma != self._current_lemma:
+            self._block.clear()
+            self._current_lemma = lemma
+        if line in self._block:
+            return False
+        self._block.add(line)
+        return True
+
+
+def _mark_expanded_active(
+    active: list[bool],
+    lead: tuple[str, str, str, str],
+    feat_cols: str | None,
+) -> None:
+    form, lemma, pos, seg = lead
+    if form:
+        active[0] = True
+    if lemma:
+        active[1] = True
+    if pos:
+        active[2] = True
+    if feat_cols is not None:
+        for offset, val in enumerate(feat_cols.split("\t"), 3):
+            if val:
+                active[offset] = True
+    if seg:
+        active[-1] = True
+
+
 def _write_expanded_rows(
     writer: IO[str],
     expanded: list[tuple[str, str, str, str]],
     seg_tail: tuple[str, str],
-    seen: set[str] | None,
-    active: list[bool],
+    dedup: _RowDeduper,
+    active_state: tuple[list[bool], set[str]],
 ) -> int:
     """Deduplicate, track active columns, and write expanded rows."""
     written = 0
     seg, tail = seg_tail
+    active, seen_ctags = active_state
     for form, lemma, pos, ctag in expanded:
-        feat_cols = split_ctag_columns(ctag)
-        out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}\t{seg}{tail}"
-        if seen is not None:
-            if out_line in seen:
+        mark_ctag = ctag not in seen_ctags
+        for feat_cols in split_ctag_columns(ctag):
+            out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}\t{seg}{tail}"
+            if not dedup.add(lemma, out_line):
                 continue
-            seen.add(out_line)
-        if form:
-            active[0] = True
-        if lemma:
-            active[1] = True
-        if pos:
-            active[2] = True
-        for offset, val in enumerate(feat_cols.split("\t"), 3):
-            if val:
-                active[offset] = True
-        if seg:
-            active[-1] = True
-        writer.write(out_line)
-        written += 1
+            _mark_expanded_active(
+                active,
+                (form, lemma, pos, seg),
+                feat_cols if mark_ctag else None,
+            )
+            writer.write(out_line)
+            written += 1
+        seen_ctags.add(ctag)
     return written
 
 
@@ -215,11 +263,16 @@ def _normalize_stream(
         and "segmentation" in deferred.header
         else None
     )
-    # SGJP and PoliMorf hold 5M+ unique rows; per-row dedup avoids GBs.
-    seen: set[str] | None = (
-        None if ctx.source in ("polimorf", "sgjp") else set()
+    # SGJP/PoliMorf expand to 12M-14M rows; block dedup keeps RAM low.
+    multi_block = (
+        find_multi_block_lemmas(ctx.src_root, ctx.source, ctx.rel)
+        if ctx.source in ("polimorf", "sgjp")
+        else None
     )
+    dedup = _RowDeduper(multi_block)
     active = [False] * len(NORMALIZED_COLUMNS)
+    seen_ctags: set[str] = set()
+    active_state = (active, seen_ctags)
     row_count = 0
     for line in reader:
         cells = split_tsv_line(line)
@@ -232,7 +285,7 @@ def _normalize_stream(
         tail = _format_tail(raw_cells, raw_idx)
         seg = cells[seg_idx] if seg_idx is not None else ""
         row_count += _write_expanded_rows(
-            writer, expanded, (seg, tail), seen, active
+            writer, expanded, (seg, tail), dedup, active_state
         )
     return row_count, active
 
@@ -484,32 +537,35 @@ def _write_split_rows(
     affix_label = POS_LABELS["affix"]
     a_tail = tail if aff_tail is None else aff_tail
     for form, lemma, pos, ctag in expanded:
-        feat_cols = split_ctag_columns(ctag)
+        feat_rows = split_ctag_columns(ctag)
         if pos == affix_label:
             atype = affix_type if affix_type is not None else ""
             norm_form = normalize_affix_text(form) if form else ""
             norm_affix = normalize_affix_text(lemma)
-            out_line = (
-                f"{norm_form}\t{norm_affix}\t{atype}\t\t{feat_cols}{a_tail}"
-            )
-            if out_line in state.aff_seen:
-                continue
-            state.aff_seen.add(out_line)
-            _mark_active(
-                state.aff_active,
-                (norm_form, norm_affix, atype, ""),
-                feat_cols,
-            )
-            state.aff_writer.write(out_line)
-            state.aff_rows += 1
+            for feat_cols in feat_rows:
+                out_line = (
+                    f"{norm_form}\t{norm_affix}\t{atype}\t\t"
+                    f"{feat_cols}{a_tail}"
+                )
+                if out_line in state.aff_seen:
+                    continue
+                state.aff_seen.add(out_line)
+                _mark_active(
+                    state.aff_active,
+                    (norm_form, norm_affix, atype, ""),
+                    feat_cols,
+                )
+                state.aff_writer.write(out_line)
+                state.aff_rows += 1
         else:
-            out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}\t{tail}"
-            if out_line in state.rec_seen:
-                continue
-            state.rec_seen.add(out_line)
-            _mark_active(state.rec_active, (form, lemma, pos), feat_cols)
-            state.rec_writer.write(out_line)
-            state.rec_rows += 1
+            for feat_cols in feat_rows:
+                out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}\t{tail}"
+                if out_line in state.rec_seen:
+                    continue
+                state.rec_seen.add(out_line)
+                _mark_active(state.rec_active, (form, lemma, pos), feat_cols)
+                state.rec_writer.write(out_line)
+                state.rec_rows += 1
 
 
 def _finalize_norm_file(
@@ -2005,15 +2061,17 @@ def _emit_suffix_row(
     ctag_and_tail: tuple[str, str],
 ) -> int:
     ctag, tail = ctag_and_tail
-    feat_cols = split_ctag_columns(ctag)
     form_v, aff_v, atype, target_pos = lead
-    out = f"{form_v}\t{aff_v}\t{atype}\t{target_pos}\t{feat_cols}{tail}"
-    if out in seen:
-        return 0
-    seen.add(out)
-    _mark_active(active, lead, feat_cols)
-    writer.write(out)
-    return 1
+    written = 0
+    for feat_cols in split_ctag_columns(ctag):
+        out = f"{form_v}\t{aff_v}\t{atype}\t{target_pos}\t{feat_cols}{tail}"
+        if out in seen:
+            continue
+        seen.add(out)
+        _mark_active(active, lead, feat_cols)
+        writer.write(out)
+        written += 1
+    return written
 
 
 def _write_suffixes_affixes_part(

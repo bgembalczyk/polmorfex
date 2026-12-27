@@ -33,10 +33,23 @@ ała	eć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
 	blast	sufiks						<-- NORMALIZED | RAW -->	suffix
 	ce	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
 ce	ca	sufiks		forma deprecjatywna	mnoga	mianownik		<-- NORMALIZED | RAW -->	suffix_form
-ce	ca	sufiks			mnoga	mianownik, biernik, wołacz		<-- NORMALIZED | RAW -->	suffix_form
-ce	ec	sufiks			mnoga	mianownik, biernik, wołacz	męski żywotny, męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	iec	sufiks			mnoga	mianownik, biernik, wołacz	męski żywotny, męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	ka	sufiks			pojedyncza	celownik, miejscownik		<-- NORMALIZED | RAW -->	suffix_form
+ce	ca	sufiks			mnoga	mianownik		<-- NORMALIZED | RAW -->	suffix_form
+ce	ca	sufiks			mnoga	biernik		<-- NORMALIZED | RAW -->	suffix_form
+ce	ca	sufiks			mnoga	wołacz		<-- NORMALIZED | RAW -->	suffix_form
+ce	ec	sufiks			mnoga	mianownik	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	ec	sufiks			mnoga	mianownik	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	ec	sufiks			mnoga	biernik	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	ec	sufiks			mnoga	biernik	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	ec	sufiks			mnoga	wołacz	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	ec	sufiks			mnoga	wołacz	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	iec	sufiks			mnoga	mianownik	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	iec	sufiks			mnoga	mianownik	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	iec	sufiks			mnoga	biernik	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	iec	sufiks			mnoga	biernik	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	iec	sufiks			mnoga	wołacz	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	iec	sufiks			mnoga	wołacz	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
+ce	ka	sufiks			pojedyncza	celownik		<-- NORMALIZED | RAW -->	suffix_form
+ce	ka	sufiks			pojedyncza	miejscownik		<-- NORMALIZED | RAW -->	suffix_form
 ce	tać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
 	cefalia	sufiks						<-- NORMALIZED | RAW -->	suffix
 	cen	sufiks						<-- NORMALIZED | RAW -->	suffix

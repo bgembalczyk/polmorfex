@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import product
 from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
@@ -440,10 +441,10 @@ _ENWIKT_RECORD_GRAMMATICAL_TAGS: frozenset[str] = frozenset(
 
 
 @lru_cache(maxsize=4096)
-def split_ctag_columns(ctag: str) -> str:
-    """Split an NKJP/SGJP ``ctag`` into 17 tab-joined Polish columns."""
+def split_ctag_columns(ctag: str) -> tuple[str, ...]:
+    """Expand an NKJP/SGJP ``ctag`` into atomic 1NF tab-joined rows."""
     if not ctag:
-        return "\t".join(_EMPTY_FEATURES)
+        return ("\t".join(_EMPTY_FEATURES),)
     parts = ctag.split(":")
     head = parts[0]
     head_tokens = head.split(".")
@@ -469,7 +470,10 @@ def split_ctag_columns(ctag: str) -> str:
                 slots[slot_idx].append(label)
     if class_mood and not slots[_MOOD_SLOT]:
         slots[_MOOD_SLOT].append(class_mood)
-    return "\t".join((subtype, *(", ".join(s) for s in slots)))
+    slot_values = tuple(tuple(s) if s else ("",) for s in slots)
+    return tuple(
+        "\t".join((subtype, *combo)) for combo in product(*slot_values)
+    )
 
 
 def _pos_label(code: str) -> str:
@@ -1078,6 +1082,28 @@ def _build_sparse_row_resolver(
         return row_to_idx.get(tuple(cells[j] for j in idxs), 0)
 
     return _lookup
+
+
+def find_multi_block_lemmas(
+    src_root: Path, source: str, rel: str
+) -> frozenset[str]:
+    """Return lemmas appearing in >1 non-contiguous block in ``rel``."""
+    lexemes = _read_single_col(src_root / source / "lexemes.tsv", "lemma")
+    seen: set[str] = set()
+    multi: set[str] = set()
+    prev: str | None = None
+    with (src_root / rel).open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        li = _col_index(header, "lexeme_row", rel)
+        for line in fh:
+            lemma = lexemes[int(split_tsv_line(line)[li]) - 1]
+            if lemma != prev:
+                if lemma in seen:
+                    multi.add(lemma)
+                else:
+                    seen.add(lemma)
+                prev = lemma
+    return frozenset(multi)
 
 
 def _build_sgjp_like(ctx: TableContext, header: list[str]) -> RowNormalizer:
