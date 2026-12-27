@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.io import dump_yaml
-from polmorfex.core.source_flags import SPECS_BY_ID, SourceSpec
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
 )
@@ -16,6 +15,7 @@ from polmorfex.pipeline.source_words import (
 )
 from tests.helpers import (
     SENTENCE,
+    demo_source,
     export,
     export_files,
     load_yaml_mapping,
@@ -25,15 +25,7 @@ from tests.helpers import (
 if TYPE_CHECKING:
     from pathlib import Path
 
-
-@pytest.fixture(autouse=True)
-def _demo_source(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Register a stand-in corpus of sentences in JSON cells."""
-    monkeypatch.setitem(
-        SPECS_BY_ID._items,  # noqa: SLF001
-        "demo",
-        SourceSpec.of("demo"),
-    )
+pytestmark = pytest.mark.usefixtures(demo_source.__name__)
 
 
 def test_every_record_and_cell_is_kept(tmp_path: Path) -> None:

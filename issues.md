@@ -1567,7 +1567,7 @@ tylko `json_values` i `COMMON_NAME`
 - [x] Przenieść z `tests/test_sources.py` do `tests/helpers/` (np.
   `tests/helpers/manifests.py`): `write_manifest_text`
   i `write_license_manifest`.
-- [ ] Przenieść `_demo_source` (jako nazwę publiczną) z
+- [x] Przenieść `_demo_source` (jako nazwę publiczną) z
   `tests/test_source_words.py` do `tests/helpers/`.
 - [ ] Przenieść z `tests/test_plwordnet_cleanup.py` do `tests/helpers/`
   (np. nowy moduł `tests/helpers/plwordnet.py`, bez kolizji z istniejącą

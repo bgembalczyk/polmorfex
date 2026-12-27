@@ -105,6 +105,9 @@ from tests.helpers.sgjp import (
     stored_rows,
     table_summary,
 )
+from tests.helpers.source_words import (
+    demo_source,
+)
 from tests.helpers.strategies import (
     json_values,
 )
@@ -168,6 +171,7 @@ __all__ = [
     "ccpl_token_row",
     "cells_of",
     "create_fixture_sources",
+    "demo_source",
     "error_record",
     "export",
     "export_files",
