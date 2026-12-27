@@ -592,7 +592,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `pipeline/etymology_cleanup/constants.py` (obecnie siedem). Usunąć
   wiodący `_` z nazw, dodać nowe nazwy do `__all__` i zaktualizować
   importy oraz użycia. Zachować dotychczasowe wartości i wzorce.
-- [ ] Uprościć typy wyników pięciu funkcji z
+- [x] Uprościć typy wyników pięciu funkcji z
   `src/polmorfex/pipeline/etymology_cleanup/functions.py`
   (`_split_top_modifiers`, `clean_etymology_arg`,
   `_dedup_cleaned_templates`, `_clean_single_template`,

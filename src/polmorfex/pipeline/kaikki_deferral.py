@@ -452,7 +452,7 @@ class KaikkiListed:
             return []
         for rule in checks.template_filters:
             row, _ = filter_template_group(row, rule)
-        row, _, _ = clean_etymology_row(row)
+        row = clean_etymology_row(row).row
         if columns := self.dedup_groups.get("etymology_links"):
             row, _ = deduplicate_row_lists(row, {"etymology_links": columns})
         links = extract_etymology_links(row.get("etymology_links", ""))

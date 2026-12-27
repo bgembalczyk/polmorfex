@@ -68,7 +68,7 @@ class ListCleanup:
         """Clean etymology args and count collapsed duplicates."""
         before_names = row.get("etymology_templates.name", "")
         before_count = len(json.loads(before_names)) if before_names else 0
-        updated, _, _ = clean_etymology_row(row)
+        updated = clean_etymology_row(row).row
         after_names = updated.get("etymology_templates.name", "")
         after_count = len(json.loads(after_names)) if after_names else 0
         if removed_dups := before_count - after_count:

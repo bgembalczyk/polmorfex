@@ -276,8 +276,8 @@ class RowChecks:
         temp_row = row
         for rule in self.template_filters:
             temp_row, _ = filter_template_group(temp_row, rule)
-        _, nodes, bad = clean_etymology_row(temp_row)
-        return nodes, bad
+        ety_result = clean_etymology_row(temp_row)
+        return ety_result.nodes, ety_result.bad_columns
 
     def prepare_row(
         self,

@@ -41,6 +41,13 @@ from polmorfex.pipeline.etymology_cleanup.etymology_parse_error import (
     EtymologyParseError,
 )
 from polmorfex.pipeline.etymology_cleanup.html_text_stripper import strip_html
+from polmorfex.pipeline.etymology_cleanup.result_types import (
+    CleanedEtymologyArg,
+    CleanedEtymologyRow,
+    CleanedTemplate,
+    DeduplicatedTemplates,
+    SplitModifiers,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -175,14 +182,14 @@ def strip_ref_modifiers(text: str) -> str:
         pos = end + 1
 
 
-def split_top_modifiers(expr: str) -> tuple[str, list[str]]:
-    """Split ``head<mod1><mod2>`` into ``(head, [mod1, mod2])``."""
+def split_top_modifiers(expr: str) -> SplitModifiers:
+    """Split ``head<mod1><mod2>`` into head and modifiers."""
     first = expr.find("<")
     if first == -1:
         if ">" in expr:
             msg = f"Unmatched '>' in {expr!r}"
             raise EtymologyParseError(msg)
-        return expr.strip(), []
+        return SplitModifiers(expr.strip(), [])
     head = expr[:first].strip()
     mods: list[str] = []
     pos = first
@@ -199,7 +206,7 @@ def split_top_modifiers(expr: str) -> tuple[str, list[str]]:
             raise EtymologyParseError(msg)
         mods.append(expr[pos + 1 : end])
         pos = end + 1
-    return head, mods
+    return SplitModifiers(head, mods)
 
 
 def parse_head(head: str) -> tuple[str, str, str]:
@@ -220,14 +227,15 @@ def parse_node_recursive(
     nodes: list[EtymologyNode],
 ) -> str:
     """Recursively parse one etymology expression into ``nodes``."""
-    head, mods = split_top_modifiers(expr)
+    top = split_top_modifiers(expr)
+    head, mods = top.head, top.modifiers
     head_rel, lang, term = parse_head(head)
     relation = edge_relation or head_rel
     sense_id = ""
     alt = ""
     gloss = ""
     uncertain = False
-    nested_ety: list[tuple[str, list[str]]] = []
+    nested_ety: list[SplitModifiers] = []
 
     for mod in mods:
         if mod == "unc":
@@ -239,11 +247,11 @@ def parse_node_recursive(
         elif mod.startswith("t:"):
             gloss = mod[2:].strip()
         elif mod.startswith("ety:"):
-            sub_rel, children = split_top_modifiers(mod[4:].strip())
-            if not sub_rel or not children:
+            sub = split_top_modifiers(mod[4:].strip())
+            if not sub.head or not sub.modifiers:
                 msg = f"Malformed <ety:...> modifier in {expr!r}"
                 raise EtymologyParseError(msg)
-            nested_ety.append((sub_rel, children))
+            nested_ety.append(sub)
         else:
             msg = f"Unsupported etymology modifier <{mod}> in {expr!r}"
             raise EtymologyParseError(msg)
@@ -266,9 +274,9 @@ def parse_node_recursive(
             uncertain=uncertain,
         )
     )
-    for sub_rel, children in nested_ety:
-        for child_expr in children:
-            parse_node_recursive(child_expr, ctx, node_id, sub_rel, nodes)
+    for sub in nested_ety:
+        for child_expr in sub.modifiers:
+            parse_node_recursive(child_expr, ctx, node_id, sub.head, nodes)
     return head
 
 
@@ -278,7 +286,7 @@ def clean_etymology_arg(
     template_index: int,
     template_name: str,
     arg_index: int,
-) -> tuple[str, list[EtymologyNode]]:
+) -> CleanedEtymologyArg:
     """Clean one etymology template argument and extract tree nodes."""
     had_raw_obj = bool(RAW_OBJ_RE.search(raw))
     text = decode_wiktextract_list(raw)
@@ -300,7 +308,7 @@ def clean_etymology_arg(
         if "<" in cleaned or ">" in cleaned:
             msg = f"Leftover angle brackets after HTML strip: {raw!r}"
             raise EtymologyParseError(msg)
-        return cleaned, []
+        return CleanedEtymologyArg(cleaned, [])
 
     text = WHITESPACE_RE.sub(" ", text).strip()
     is_structured = (
@@ -310,7 +318,7 @@ def clean_etymology_arg(
         if "<" in text or ">" in text:
             msg = f"Unexpected markup in etymology arg: {raw!r}"
             raise EtymologyParseError(msg)
-        return text, []
+        return CleanedEtymologyArg(text, [])
 
     nodes: list[EtymologyNode] = []
     cleaned_head = parse_node_recursive(
@@ -320,7 +328,7 @@ def clean_etymology_arg(
         "",
         nodes,
     )
-    return cleaned_head, nodes
+    return CleanedEtymologyArg(cleaned_head, nodes)
 
 
 def dedup_cleaned_templates(
@@ -329,7 +337,7 @@ def dedup_cleaned_templates(
     present_cols: list[str],
     cleaned_cols: dict[str, list[object]],
     nodes_by_tmpl: list[list[EtymologyNode]],
-) -> tuple[dict[str, str], tuple[EtymologyNode, ...]]:
+) -> DeduplicatedTemplates:
     """Deduplicate identical cleaned templates and reindex nodes."""
     seen: set[tuple[str, tuple[EtymologyNode, ...]]] = set()
     kept_indices: list[int] = []
@@ -362,7 +370,7 @@ def dedup_cleaned_templates(
             for node in nodes_by_tmpl[old_idx]
         ]
         reindexed.extend(merge_arg2_relation_into_arg3(tmpl_nodes))
-    return updated, tuple(reindexed)
+    return DeduplicatedTemplates(updated, tuple(reindexed))
 
 
 def merge_arg2_relation_into_arg3(
@@ -466,7 +474,7 @@ def clean_single_template(
     tname: str,
     present_cols: list[str],
     decoded_cols: dict[str, list[object]],
-) -> tuple[dict[str, object], list[EtymologyNode], list[str]]:
+) -> CleanedTemplate:
     """Clean all argument columns of one template index."""
     cleaned_vals: dict[str, object] = {}
     tmpl_nodes: list[EtymologyNode] = []
@@ -478,7 +486,7 @@ def clean_single_template(
             cleaned_vals[col] = val
             continue
         try:
-            cleaned_val, arg_nodes = clean_etymology_arg(
+            arg_result = clean_etymology_arg(
                 val,
                 template_index=tmpl_idx,
                 template_name=tname,
@@ -487,26 +495,27 @@ def clean_single_template(
         except EtymologyParseError:
             bad_cols.append(col)
             continue
-        cleaned_vals[col] = cleaned_val
-        tmpl_nodes.extend(arg_nodes)
-    return cleaned_vals, tmpl_nodes, bad_cols
+        cleaned_vals[col] = arg_result.text
+        tmpl_nodes.extend(arg_result.nodes)
+    return CleanedTemplate(cleaned_vals, tmpl_nodes, bad_cols)
 
 
 def clean_etymology_row(
     row: Mapping[str, str],
-) -> tuple[dict[str, str], tuple[EtymologyNode, ...], tuple[str, ...]]:
+) -> CleanedEtymologyRow:
     """Clean ``etymology_templates.args.{1,2,3}`` in one row.
 
-    Returns ``(updated_row, extracted_nodes, bad_columns)``. When
-    ``bad_columns`` is non-empty, ``updated_row`` is unchanged so the
-    row can be deferred with its original source values.
+    Returns a ``CleanedEtymologyRow`` with ``row``, ``nodes`` and
+    ``bad_columns``. When ``bad_columns`` is non-empty, ``row`` is
+    unchanged so the row can be deferred with its original source
+    values.
     """
     name_cell = row.get("etymology_templates.name", "")
     if not name_cell:
-        return dict(row), (), ()
+        return CleanedEtymologyRow(dict(row), (), ())
     names = json.loads(name_cell)
     if not isinstance(names, list):
-        return dict(row), (), ()
+        return CleanedEtymologyRow(dict(row), (), ())
 
     present_cols = [c for c in ETYMOLOGY_ARG_COLUMNS if c in row]
     decoded_cols: dict[str, list[object]] = {
@@ -520,22 +529,22 @@ def clean_etymology_row(
     bad_cols: list[str] = []
 
     for tmpl_idx, tmpl_name in enumerate(names):
-        vals, tmpl_nodes, errs = clean_single_template(
+        template = clean_single_template(
             tmpl_idx, str(tmpl_name or ""), present_cols, decoded_cols
         )
-        nodes_by_tmpl.append(tmpl_nodes)
-        for col, val in vals.items():
+        nodes_by_tmpl.append(template.nodes)
+        for col, val in template.values.items():
             cleaned_cols[col][tmpl_idx] = val
-        for col in errs:
+        for col in template.bad_columns:
             if col not in bad_cols:
                 bad_cols.append(col)
 
     if bad_cols:
-        return dict(row), (), tuple(bad_cols)
-    updated, reindexed = dedup_cleaned_templates(
+        return CleanedEtymologyRow(dict(row), (), tuple(bad_cols))
+    dedup = dedup_cleaned_templates(
         row, names, present_cols, cleaned_cols, nodes_by_tmpl
     )
-    return updated, reindexed, ()
+    return CleanedEtymologyRow(dedup.row, dedup.nodes, ())
 
 
 def default_link_page(display: str, lang: str) -> str:
