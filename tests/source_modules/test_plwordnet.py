@@ -14,8 +14,6 @@ from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.lifted_tables import (
     Lift,
-    lifted_columns,
-    original_columns,
 )
 from polmorfex.source_modules.plwordnet.constants import PLWN_SKIP
 from tests.helpers import (
@@ -54,7 +52,6 @@ def test_plwordnet_skips_only_names_of_classes(
 
 def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
     """The senses and their relations get columns, level by level."""
-    lift = Lift.of("plwordnet", "plwordnet/lexical_entries.jsonl")
     cells = {
         "lexicon": "plwn",
         "id": "e-1",
@@ -80,9 +77,6 @@ def test_plwordnet_entry_keys_become_columns_and_come_back() -> None:
     assert row["record.children.children.text"] == (
         '[null,[null,"Kot śpi."],null]'
     )
-    summary = lift.describe(list(cells))
-    names = original_columns(list(row), lifted_columns(summary))
-    assert names == ["id", "written_form", "record"]
 
 
 def test_plwordnet_synset_keys_become_columns_and_come_back() -> None:

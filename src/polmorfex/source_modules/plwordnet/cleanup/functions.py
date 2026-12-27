@@ -2,7 +2,7 @@
 
 import json
 import unicodedata
-from collections import Counter, defaultdict
+from collections import Counter
 from contextlib import ExitStack
 from operator import itemgetter
 from typing import TYPE_CHECKING, cast
@@ -10,12 +10,8 @@ from typing import TYPE_CHECKING, cast
 from polmorfex.core.io import (
     SampledTsvWriter,
     escape,
-    read_tsv_batches_arrow,
-    str_column,
-    unescape,
 )
 from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
-from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 from polmorfex.pipeline.singleton_lists.constants import DEFERRED_DIRNAME
 from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 from polmorfex.source_modules.plwordnet.cleanup.constants import (
@@ -51,7 +47,7 @@ from polmorfex.source_modules.plwordnet.cleanup.relation_type import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator, Mapping
+    from collections.abc import Mapping
     from pathlib import Path
     from typing import Any
 
@@ -77,37 +73,6 @@ def shorten_id(node_id: str) -> str:
         msg = f"Ambiguous plWordNet identifier {node_id!r}"
         raise ValueError(msg)
     return cell
-
-
-def synset_parts_of_speech(
-    links: Iterable[tuple[int, int]],
-    entry_pos: list[str],
-    ids: list[str],
-    known: Mapping[int, str],
-) -> list[str]:
-    """Return the part of speech of the entries of each synset.
-
-    ``links`` has the entry row and the synset row of each sense with a
-    synset, ``ids`` the identifier of each synset and ``known`` the
-    part of speech of the rows which have no sense.
-    """
-    found: list[str | None] = [
-        known.get(row) for row in range(1, len(ids) + 1)
-    ]
-    for entry_row, synset_row in links:
-        pos = entry_pos[entry_row - 1]
-        if found[synset_row - 1] not in {None, pos}:
-            msg = (
-                f"Synset {ids[synset_row - 1]!r} has senses of the parts"
-                f" of speech {found[synset_row - 1]!r} and {pos!r}"
-            )
-            raise ValueError(msg)
-        found[synset_row - 1] = pos
-    parts = [pos for pos in found if pos is not None]
-    if len(parts) != len(ids):
-        msg = f"Synset {ids[found.index(None)]!r} has no sense"
-        raise ValueError(msg)
-    return parts
 
 
 def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
@@ -155,28 +120,6 @@ def without_inverses(nodes: PlwnNodes) -> list[tuple[int, str, int]]:
             continue
         kept.append((row, relation, target_row))
     return kept
-
-
-def with_inverses(
-    relations: Iterable[tuple[int, str, int]],
-    types: Mapping[str, RelationType],
-    ids: list[str],
-) -> dict[int, list[tuple[str, str, str]]]:
-    """Return ``(target, relType, relation)`` lists in source order.
-
-    ``ids`` has the identifier of each row.
-    """
-    found: defaultdict[int, list[tuple[str, str, str]]] = defaultdict(list)
-    for row, relation, target_row in relations:
-        kind = types[relation]
-        found[row].append((ids[target_row - 1], kind.rel_type, relation))
-        if kind.inverse:
-            found[target_row].append(
-                (ids[row - 1], types[kind.inverse].rel_type, kind.inverse)
-            )
-    for items in found.values():
-        items.sort()
-    return dict(found)
 
 
 def strip_prefix(value: str, prefix: str, label: str) -> str:
@@ -280,60 +223,6 @@ def extract_plwn_synset(
     )
 
 
-def load_relation_types(
-    path: Path, dropped: Mapping[str, str]
-) -> dict[str, RelationType]:
-    """Load the attributes of each relation key.
-
-    ``dropped`` gives the cells of the columns which the file lacks.
-    """
-    stored = [name for name in PLWN_REL_TYPE_COLUMNS if name not in dropped]
-    lookup: dict[str, RelationType] = {}
-    for batch in read_tsv_batches_arrow(path, stored):
-        columns = [str_column(batch, col) for col in stored]
-        for values in zip(*columns, strict=True):
-            cells = dict(zip(stored, values, strict=True)) | dict(dropped)
-            lookup[unescape(cells["relation"])] = RelationType(
-                *(unescape(cells[name]) for name in RelationType._fields)
-            )
-    return lookup
-
-
-def _read_columns(
-    path: Path, columns: tuple[str, ...]
-) -> Iterator[tuple[str, ...]]:
-    """Stream the unescaped cells of ``columns``."""
-    for batch in read_tsv_batches_arrow(path, list(columns)):
-        cells = [str_column(batch, column) for column in columns]
-        for values in zip(*cells, strict=True):
-            yield tuple(unescape(value) for value in values)
-
-
-def _companion_paths(
-    table_path: Path, summary: Mapping[str, Any], meta: Mapping[str, Any]
-) -> dict[str, Path]:
-    """Return the path of each ``*_file`` entry of ``meta``."""
-    return {
-        name: resolve_dictionary_path(
-            table_path, str(summary["path"]), str(entry["path"])
-        )
-        for name, entry in meta.items()
-        if name.endswith("_file")
-    }
-
-
-def _read_ids(
-    path: Path, column: str, meta: Mapping[str, Any], level: str
-) -> list[str]:
-    """Return the full identifier of each sense ("unit") or synset."""
-    prefix = str(meta[f"{level}_id_prefix"])
-    suffixes = cast("Mapping[str, str]", meta["id_suffixes"])
-    return [
-        f"{prefix}{expand_id(cell, suffixes)}"
-        for (cell,) in _read_columns(path, (column,))
-    ]
-
-
 def extract_plwn_entry(
     row: Mapping[str, str],
 ) -> tuple[
@@ -390,27 +279,6 @@ def extract_plwn_entry(
                 raise ValueError(msg)
         senses.append((sense_id, synset_id, rels, exs))
     return (pos_num, row["written_form"], row["part_of_speech"]), senses
-
-
-def _iter_keyed_examples(
-    path: Path, columns: tuple[str, ...]
-) -> Iterator[tuple[int, list[str]]]:
-    """Stream grouped ``(row_num, [text, ...])``."""
-    key_col, t_col = columns
-    current: int | None = None
-    items: list[str] = []
-    for batch in read_tsv_batches_arrow(path, list(columns)):
-        rows = str_column(batch, key_col)
-        texts = str_column(batch, t_col)
-        for r_s, tx in zip(rows, texts, strict=True):
-            r_num = int(r_s)
-            if current is not None and r_num != current:
-                yield current, items
-                items = []
-            current = r_num
-            items.append(unescape(tx))
-    if current is not None:
-        yield current, items
 
 
 def write_plwn_relation_types(

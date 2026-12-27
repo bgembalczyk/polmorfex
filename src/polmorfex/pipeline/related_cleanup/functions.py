@@ -3,7 +3,7 @@
 import json
 from typing import TYPE_CHECKING, cast
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.pl_cleanup import PlDeferred
 from polmorfex.pipeline.related_cleanup.constants import (
     CITATION_REASON,
@@ -23,7 +23,6 @@ from polmorfex.pipeline.related_cleanup.constants import (
     PHRASE_LABELS,
     PHRASE_WITHOUT_HEADWORD_REASON,
     RELATED_EQUAL_SENSE_MARKER,
-    RELATED_TAGS_SCHEMA_COLUMNS,
     RELATION_LABELS,
     RELATION_REASON,
     RELATION_TAG_CONFLICT_REASON,
@@ -47,8 +46,7 @@ from polmorfex.pipeline.related_cleanup.related_split import RelatedSplit
 from polmorfex.pipeline.sense_coverage import decode_sense
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Mapping
-    from pathlib import Path
+    from collections.abc import Mapping
 
 
 def phrase_defer_reason(
@@ -359,37 +357,3 @@ def split_relation(word: str) -> tuple[str, str]:
         if word.startswith(f"{label} "):
             return label, word.removeprefix(f"{label} ")
     return "", word
-
-
-def iter_groups(
-    path: Path,
-    columns: tuple[str, ...],
-    dropped: Mapping[str, str] | None,
-) -> Iterator[tuple[int, list[tuple[str, ...]]]]:
-    """Stream the rows of ``path`` grouped by ``record_row``."""
-    current_row: int | None = None
-    items: list[tuple[str, ...]] = []
-    for batch in read_tsv_batches_arrow(path, list(columns), dropped):
-        cells = [str_column(batch, name) for name in columns]
-        for r_s, *values in zip(*cells, strict=True):
-            r_num = int(r_s)
-            if current_row is not None and r_num != current_row:
-                yield current_row, items
-                items = []
-            current_row = r_num
-            items.append(tuple(values))
-    if current_row is not None:
-        yield current_row, items
-
-
-def load_related_tags(path: Path) -> dict[str, object]:
-    """Load ``related_tags_schemas.tsv`` into a lookup dictionary."""
-    lookup: dict[str, object] = {}
-    for batch in read_tsv_batches_arrow(
-        path, list(RELATED_TAGS_SCHEMA_COLUMNS)
-    ):
-        ids = str_column(batch, "schema_id")
-        vals = str_column(batch, "tags")
-        for sid, val in zip(ids, vals, strict=True):
-            lookup[sid] = json.loads(val)
-    return lookup

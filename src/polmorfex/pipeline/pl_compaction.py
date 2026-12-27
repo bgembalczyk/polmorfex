@@ -15,7 +15,6 @@ last ``cut`` characters and one of the ``endings``.
 import json
 import re
 from itertools import takewhile
-from typing import cast
 
 from polmorfex.core.io import json_text
 
@@ -86,13 +85,6 @@ _SUFFIXES = (" był", " była", " było", " byli", " były")
 type Recipe = list[tuple[str, str, int] | list[object] | None]
 
 
-def compose(before: str, base: str, after: str) -> str:
-    """Build a compound form, moving ``się`` before the base."""
-    if before.endswith(f"{_REFLEXIVE} "):
-        base = base.removesuffix(_REFLEXIVE)
-    return f"{before}{base}{after}"
-
-
 def _decompose(
     form: str, bases: dict[str, int]
 ) -> tuple[str, str, int] | None:
@@ -139,13 +131,6 @@ def encode_endings(headword: str, forms: list[str]) -> list[object]:
     return [len(headword) - stem, [form[stem:] for form in forms]]
 
 
-def decode_endings(headword: str, pattern: list[object]) -> list[str]:
-    """Rebuild the forms of a pattern of endings."""
-    cut, endings = cast("tuple[int, list[str]]", pattern)
-    stem = headword[: len(headword) - cut]
-    return [stem + ending for ending in endings]
-
-
 def split_gloss_label(gloss: str) -> tuple[str, str]:
     """Split a gloss into its opening label and the rest."""
     if found := _GLOSS_LABEL_RE.fullmatch(gloss):
@@ -177,20 +162,3 @@ def compact_pl_cells(row: dict[str, str]) -> None:
     if recipe:
         row[FORMS_RECIPE_COLUMN] = json_text(recipe)
     row["forms.form"] = json_text(encode_endings(headword, literal))
-
-
-def restore_pl_cells(cells: dict[str, str]) -> None:
-    """Rebuild the forms that ``compact_pl_cells`` stored as endings.
-
-    Rows with a label or a recipe are deferred, so there is nothing
-    else to rebuild.
-    """
-    # Only the Kaikki PL rows have the recipe column.
-    if FORMS_RECIPE_COLUMN not in cells or not cells.get("forms.form", ""):
-        return
-    headword = str(json.loads(cells.get("word", "") or '""'))
-    forms = json.loads(cells["forms.form"])
-    # A list of forms starts with text, a pattern with a number.
-    if forms and isinstance(forms[0], int):
-        forms = decode_endings(headword, forms)
-    cells["forms.form"] = json_text(forms)

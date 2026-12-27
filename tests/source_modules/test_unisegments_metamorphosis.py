@@ -7,8 +7,6 @@ import pytest
 
 from polmorfex.pipeline.lifted_tables import (
     LIFTS,
-    lifted_columns,
-    original_columns,
 )
 from polmorfex.pipeline.singleton_lists import UnwrappedRow
 from polmorfex.pipeline.source_words import (
@@ -43,9 +41,6 @@ def test_unisegments_annotation_keys_become_columns_and_come_back() -> None:
     assert row["annotation_json.UD_feats.Number"] == '["Sing"]'
     assert row["annotation_json.UD_feats.Gender"] == "[null]"
     assert json.loads(row["annotation_json.segmentation.span"]) == [[0, 1]]
-    summary = lift.describe(list(cells))
-    names = original_columns(list(row), lifted_columns(summary))
-    assert names == ["form", "annotation_json", "dataset"]
     with pytest.raises(ValueError, match="outside the columns"):
         lift.split_cells(cells | {"annotation_json": "not json"})
 

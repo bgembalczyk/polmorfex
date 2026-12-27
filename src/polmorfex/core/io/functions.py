@@ -3,21 +3,15 @@
 import hashlib
 from typing import TYPE_CHECKING, cast
 
-import pyarrow as pa
-import pyarrow.csv as pacsv
 import yaml
 
-from polmorfex.core.functions import split_tsv_line
-from polmorfex.core.io.arrow_tsv_options import ArrowTsvOptions
 from polmorfex.core.io.constants import SAMPLE_PREFIX
 from polmorfex.core.io.types import YAML_DUMPER, YamlValue
 from polmorfex.core.paths import SUMMARY_FILENAME
 
 if TYPE_CHECKING:
     from collections.abc import (
-        Iterator,
         Mapping,
-        Sequence,
     )
     from pathlib import Path
 
@@ -99,89 +93,3 @@ def write_summary_yaml(
         "tables": dict(sorted(samples.items())),
     }
     write_yaml(sample_path_of(summary_path), sample)
-
-
-def read_tsv_header(path: Path) -> list[str]:
-    """Return the column names of a TSV file."""
-    with path.open(encoding="utf-8") as handle:
-        return split_tsv_line(handle.readline())
-
-
-def arrow_tsv_options(
-    tsv_path: Path,
-    names: Sequence[str],
-) -> ArrowTsvOptions:
-    """Validate TSV header and return Arrow CSV reader options."""
-    header = read_tsv_header(tsv_path)
-    missing = [name for name in names if name not in header]
-    if missing:
-        msg = f"{tsv_path} lacks columns: {', '.join(missing)}"
-        raise ValueError(msg)
-    unique_names = list(dict.fromkeys(names))
-    parse_opts = pacsv.ParseOptions(
-        delimiter="\t",
-        quote_char=False,
-        double_quote=False,
-    )
-    convert_opts = pacsv.ConvertOptions(
-        include_columns=unique_names,
-        column_types=dict.fromkeys(unique_names, pa.string()),
-        null_values=[],
-    )
-    return ArrowTsvOptions(parse=parse_opts, convert=convert_opts)
-
-
-def read_tsv_batches_arrow(
-    tsv_path: Path,
-    names: Sequence[str],
-    constants: Mapping[str, str] | None = None,
-) -> Iterator[pa.RecordBatch]:
-    """Stream selected TSV columns as Arrow ``RecordBatch``es.
-
-    A column of ``constants`` is not in the file; each of its cells is
-    the value given there.
-    """
-    fill = {
-        name: cell for name, cell in (constants or {}).items() if name in names
-    }
-    if fill:
-        stored = [name for name in names if name not in fill]
-        for batch in read_tsv_batches_arrow(tsv_path, stored):
-            full = batch
-            for name, cell in fill.items():
-                full = full.append_column(
-                    name, pa.array([cell] * batch.num_rows, pa.string())
-                )
-            yield full
-        return
-    options = arrow_tsv_options(tsv_path, names)
-    read_opts = pacsv.ReadOptions(
-        use_threads=False,
-        block_size=4 * 1024 * 1024,
-    )
-    try:
-        with pacsv.open_csv(
-            tsv_path,
-            read_options=read_opts,
-            parse_options=options.parse,
-            convert_options=options.convert,
-        ) as reader:
-            yield from reader
-    except pa.ArrowInvalid as exc:
-        msg = f"Malformed row in {tsv_path}: {exc}"
-        raise ValueError(msg) from exc
-
-
-def read_columns(
-    tsv_path: Path,
-    names: Sequence[str],
-) -> Iterator[tuple[str, ...]]:
-    """Yield the requested columns of each row, found by header name."""
-    for batch in read_tsv_batches_arrow(tsv_path, names):
-        cols = [str_column(batch, name) for name in names]
-        yield from zip(*cols, strict=True)
-
-
-def str_column(batch: pa.RecordBatch | pa.Table, name: str) -> list[str]:
-    """Return one column of ``batch`` as a list of strings."""
-    return cast("list[str]", batch.column(name).to_pylist())
