@@ -22,9 +22,11 @@ from polmorfex.source_modules.ccpl.table import (
     split_record,
 )
 from tests.helpers import (
+    WORDS,
     ccpl_record,
     error_record,
     export_nkjp,
+    nkjp_sentence,
     sentence,
     token,
     token_node,
@@ -34,7 +36,6 @@ from tests.helpers import (
 
 if TYPE_CHECKING:
     from pathlib import Path
-    from typing import Any
 
 
 def test_ccpl_tokens_have_a_row_each_with_their_space_flag() -> None:
@@ -108,43 +109,11 @@ def test_nkjp1m_tokens_are_scalars_of_their_columns() -> None:
     ]
 
 
-def _sentence(*words: tuple[str, str, str, bool]) -> dict[str, Any]:
-    """Return a sentence of ``(token, lemma, tag, no space)`` words."""
-    tokens, lemmas, tags, nps = (
-        list(column) for column in zip(*words, strict=True)
-    )
-    return {
-        "cposes": ["X"] * len(words),
-        "lemmas": lemmas,
-        "nps": nps,
-        "poses": [tag.partition(":")[0] for tag in tags],
-        "tags": tags,
-        "tokens": tokens,
-        "split": "train",
-        "dataset": "nkjp1m",
-    }
-
-
-# Token, lemma, tag, no space before and the reason of the deferral.
-WORDS = [
-    ("Kot", "kot", "subst:sg:nom:m2", False, "sentence_start_token"),
-    ("i", "i", "conj", False, ""),
-    ("koty", "kot", "subst:pl:nom:m2", False, "lemma_other_than_token"),
-    ("em", "em", "aglt:sg:pri:imperf:wok", True, "wrong_agglutinate_lemma"),
-    ("śmy", "być", "aglt:pl:pri:imperf:nwok", True, "lemma_other_than_token"),
-    ("ż", "+ż", "qub", True, "affix_notation_lemma"),
-    ("+", "+", "interp", False, ""),
-    (".", ".", "interp", True, "no_space_before"),
-    ("_", "_", "interp", False, ""),
-    ("pro\xadszył", "proszył", "praet:sg:m1:imperf", False, ""),
-]
-
-
 def test_listed_nkjp1m_tokens_are_deferred_with_their_numbers(
     tmp_path: Path,
 ) -> None:
     """A deferred token keeps its cells; both tables make the source."""
-    sentence = _sentence(*(word[:4] for word in WORDS))
+    sentence = nkjp_sentence(*(word[:4] for word in WORDS))
     directory, tables = export_nkjp(tmp_path, [sentence, sentence])
     entry = tables["nkjp1m"]["records"]
     lines = (directory / entry["path"]).read_text("utf-8").splitlines()

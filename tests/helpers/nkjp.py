@@ -19,6 +19,37 @@ from polmorfex.core.io import (
 from tests.helpers.constants import NKJP_COLUMNS
 from tests.helpers.manifests import load_yaml_mapping, write_manifest
 
+# Token, lemma, tag, no space before and the reason of the deferral.
+WORDS = [
+    ("Kot", "kot", "subst:sg:nom:m2", False, "sentence_start_token"),
+    ("i", "i", "conj", False, ""),
+    ("koty", "kot", "subst:pl:nom:m2", False, "lemma_other_than_token"),
+    ("em", "em", "aglt:sg:pri:imperf:wok", True, "wrong_agglutinate_lemma"),
+    ("śmy", "być", "aglt:pl:pri:imperf:nwok", True, "lemma_other_than_token"),
+    ("ż", "+ż", "qub", True, "affix_notation_lemma"),
+    ("+", "+", "interp", False, ""),
+    (".", ".", "interp", True, "no_space_before"),
+    ("_", "_", "interp", False, ""),
+    ("pro\xadszył", "proszył", "praet:sg:m1:imperf", False, ""),
+]
+
+
+def nkjp_sentence(*words: tuple[str, str, str, bool]) -> dict[str, Any]:
+    """Return a sentence of ``(token, lemma, tag, no space)`` words."""
+    tokens, lemmas, tags, nps = (
+        list(column) for column in zip(*words, strict=True)
+    )
+    return {
+        "cposes": ["X"] * len(words),
+        "lemmas": lemmas,
+        "nps": nps,
+        "poses": [tag.partition(":")[0] for tag in tags],
+        "tags": tags,
+        "tokens": tokens,
+        "split": "train",
+        "dataset": "nkjp1m",
+    }
+
 
 def write_nkjp(root: Path, sentences: list[dict[str, Any]]) -> None:
     """Write a Stage 00a export of NKJP1M, one file."""

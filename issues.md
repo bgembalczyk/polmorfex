@@ -1559,7 +1559,7 @@ tylko `json_values` i `COMMON_NAME`
   w `tests/helpers/__init__.py`): `_URL`, `_link`, `_record`,
   `_export`, `_references`, `_texts`, `_YEARS`, `_listed` i `_reasons`.
   Zaktualizować importy i wywołania w `tests/test_uw_cleanup.py`.
-- [ ] Przenieść `_sentence` (jako publiczną funkcję bez kolizji
+- [x] Przenieść `_sentence` (jako publiczną funkcję bez kolizji
   z `tests.helpers.sentence`, np. w `tests/helpers/nkjp.py`) oraz
   `WORDS` z `tests/test_token_rows.py` do `tests/helpers/` (z eksportem
   w `tests/helpers/__init__.py`) i zaktualizować importy oraz użycia

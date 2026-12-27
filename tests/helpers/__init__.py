@@ -64,7 +64,9 @@ from tests.helpers.manifests import (
     write_unsupported_source,
 )
 from tests.helpers.nkjp import (
+    WORDS,
     export_nkjp,
+    nkjp_sentence,
     write_nkjp,
 )
 from tests.helpers.polimorf import (
@@ -153,6 +155,7 @@ __all__ = [
     "UW_URL",
     "UW_YEARS",
     "WIKTIONARY_PREFIX_ITEM_SPEC",
+    "WORDS",
     "Token",
     "adecl_paradigm",
     "assert_round_trip",
@@ -176,6 +179,7 @@ __all__ = [
     "load_yaml_mapping",
     "make_sense",
     "merge",
+    "nkjp_sentence",
     "options",
     "parse_cli",
     "read_jsonl",
