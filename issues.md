@@ -1432,7 +1432,7 @@ tylko `json_values` i `COMMON_NAME`
 - [x] W `src/polmorfex/source_modules/unisegments_metamorphosis/broken_items.py`
   zmienić `_WRONG_ANNOTATION` na publiczne `WRONG_ANNOTATION`
   i zaktualizować użycie w `BROKEN_ITEMS`.
-- [ ] W `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/constants.py`
+- [x] W `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/constants.py`
   zmienić `_KEPT_COLUMNS`, `_OWN_COLUMNS` i `_STORED_FEATURES` na
   publiczne `KEPT_COLUMNS`, `OWN_COLUMNS` i `STORED_FEATURES` (oraz
   dodać `__all__` obejmujące stałe modułu).

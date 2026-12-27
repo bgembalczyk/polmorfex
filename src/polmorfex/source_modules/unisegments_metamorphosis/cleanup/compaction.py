@@ -12,12 +12,12 @@ from typing import TYPE_CHECKING, ClassVar
 from polmorfex.core.io import escape, json_text, unescape
 
 from .constants import (
-    _KEPT_COLUMNS,
-    _OWN_COLUMNS,
-    _STORED_FEATURES,
     COMPACT_COLUMNS,
     INCONSISTENT_ANIMACY_REASON,
+    KEPT_COLUMNS,
+    OWN_COLUMNS,
     SEGMENTATION_MISMATCH_REASON,
+    STORED_FEATURES,
     UD_FEATURES,
     UNRESTORABLE_FEATURES_REASON,
 )
@@ -50,17 +50,17 @@ class UniSegmentsCompaction:
         other = "|".join(
             f"{name}={value}"
             for name, value in feats.items()
-            if name not in _STORED_FEATURES and derived.get(name) != value
+            if name not in STORED_FEATURES and derived.get(name) != value
         )
         gender = ".".join(
             feats[name] for name in ("Gender", "Animacy") if name in feats
         )
         return {
-            **{column: row[column] for column in _KEPT_COLUMNS},
+            **{column: row[column] for column in KEPT_COLUMNS},
             "gender": escape(gender),
             **{
                 column: escape(feats.get(name, ""))
-                for column, name in _OWN_COLUMNS.items()
+                for column, name in OWN_COLUMNS.items()
             },
             "other_feats": escape(other),
         }
@@ -72,7 +72,7 @@ class UniSegmentsCompaction:
         """Return the ``restored_columns`` cells of one table row."""
         feats = {
             name: value
-            for column, name in _OWN_COLUMNS.items()
+            for column, name in OWN_COLUMNS.items()
             if (value := unescape(cells[column]))
         }
         gender, _, animacy = unescape(cells["gender"]).partition(".")
