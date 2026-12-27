@@ -864,6 +864,39 @@ i `polish_wfn`).
   `uv run pytest -q`, zwłaszcza `test_core.py`, `test_raw_sources.py`,
   `test_source_words.py` i `test_parsed_sources.py`.
 
+### REF-427 — usunąć martwy kod po usunięciu odczytu 00b
+
+Po `2bfac9cc` poniższe definicje nie mają użyć w `src/` (sprawdzone
+2026-12-27). Usunąć je razem z eksportami w `__init__.py`, testami tylko
+tych definicji i wszystkim, co przez to przestaje być używane (funkcje,
+stałe, importy). Nazwa nadal używana w `src/` zostaje.
+
+- [ ] `pipeline/singleton_lists/functions.py`: `expand_mapped_cells`,
+  `expand_sense_index_cell`, `expand_shape_constants`,
+  `join_unwrapped_labelled`, `rewrap_cells`;
+  `pipeline/shared_cells/functions.py`: `unfold_names`.
+- [ ] `pipeline/sense_id/functions.py`: `collapse_column_names`,
+  `compile_split_id_restorer`, `key_read_columns`,
+  `key_values_from_batch`.
+- [ ] `pipeline/form_cleanup/functions.py`: `expand_dictionary_cells`,
+  `iter_forms_source_exceptions`, `iter_long_companion_file`,
+  `load_column_dictionaries`; `pipeline/etymology_cleanup/functions.py`:
+  `render_etymology_node`, `set_template_arg`.
+- [ ] `pipeline/pl_cleanup/functions.py`: `iter_pl_etymology_links`,
+  `iter_pl_etymology_texts`; `pipeline/pl_compaction.py`: `compose`,
+  `restore_pl_cells`; `pipeline/related_cleanup/functions.py`:
+  `iter_groups`, `load_related_tags`.
+- [ ] `source_modules/plwordnet/cleanup/functions.py`:
+  `_companion_paths`, `_iter_keyed_examples`, `_read_ids`,
+  `load_relation_types`, `synset_parts_of_speech`, `with_inverses`.
+- [ ] `pipeline/conditional_defaults.py`: `load_conditional_defaults`;
+  `pipeline/lifted_tables/join.py`: `lifted_columns`,
+  `original_columns`; `core/io/functions.py`: `read_columns`;
+  `core/nested_values.py`: `render_json`; `core/types.py`:
+  `Inflection`.
+- Weryfikacja: `ruff`, `mypy --strict`, `lint-imports`, `pytest`;
+  zapisywane dane bez zmian.
+
 ## Zadania refaktoryzacyjne dla innego agenta (2026-12-19)
 
 Zadania zlecone przez użytkownika, jeszcze niewykonane. Każde ma analizę
@@ -873,9 +906,21 @@ commit po spójnym etapie, bez `git push`).
 
 ### REF-403 — przenieść stałe z `core/morphology` do `core/constants.py`
 
-- [x] Zamknięte 2026-12-27 jako nieaktualne: po przywróceniu etapu 00c
-  (`8c6b1c13`) pakiet `core/morphology` ma też funkcje, których używa 00c
-  (np. `canonical_word`), więc nie jest do usunięcia.
+Otwarte ponownie 2026-12-27: po `2bfac9cc` funkcje `core/morphology`
+(`clean`, `clean_word`, `canonical_word`, `is_word`) nie mają już użyć
+w `src/`.
+
+- [ ] Przenieść `MORPH_SEPARATOR` i `RESERVED` z
+  `src/polmorfex/core/morphology/constants.py` do
+  `src/polmorfex/core/constants.py` (dodać do `__all__`) i przepiąć
+  import `RESERVED` w `core/filters/functions.py`.
+- [ ] Usunąć pakiet `src/polmorfex/core/morphology/` razem z testami
+  jego funkcji (`tests/test_canonical_word.py`, test
+  `canonical_word` w `tests/test_properties.py`; testy innych funkcji
+  w tych plikach zostają).
+- Weryfikacja: brak odwołań do `core.morphology` w `src` i `tests`,
+  reguły filtrowania słów bez zmian, `ruff`, `mypy --strict`,
+  `lint-imports`, `pytest`.
 
 ### REF-404 — `select_sources` jako metoda klasowa `SourceManifest`
 
@@ -1186,13 +1231,10 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   - `registry.py`: rejestr `DERIVED_ROWS`,
   - `tag_rules.py`: klasa `TagRules`,
   - `row_folder.py`: klasa `RowFolder`,
-  - `derived_row_restorer.py`: klasa `DerivedRowRestorer`,
-  - `functions.py`: `derived_rows_for`, `scattered_lines`,
-  - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
-    dotychczasowych importów `from polmorfex.pipeline.derived_rows import …`).
+
 - [ ] Zachować brak cykli importów (`constants` → rekordy danych →
-  `TagRules` → `RowFolder` / `DerivedRowRestorer` → `registry` /
-  `functions` → `__init__`), działanie składania i odtwarzania wierszy
+  `TagRules` → `RowFolder` → `registry` /
+  `functions` → `__init__`), działanie składania wierszy
   pochodnych oraz format `derived_rows_exceptions.tsv`
   i `derived_row_families` w `SUMMARY.yaml`.
 - Weryfikacja: `uv run ruff check src tests`, `uv run ruff format`,
@@ -1209,7 +1251,6 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   - `conditional_default.py`: klasa `ConditionalDefault`,
   - `registry.py`: rejestr `CONDITIONAL_DEFAULTS`,
   - `functions.py`: `conditional_defaults_for`, `encode_defaults`,
-    `load_conditional_defaults`,
   - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
     dotychczasowych importów
     `from polmorfex.pipeline.conditional_defaults import …`).
@@ -1224,13 +1265,33 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-418 — przenieść `json_values` i `COMMON_NAME` na poziom pakietu i usunąć `readers/`
 
-- [x] Zamknięte 2026-12-27 jako nieaktualne: po przywróceniu etapu 00c
-  (`8c6b1c13`) pakiet `readers/` to znów pełne czytniki 00c, a nie tylko
-  `json_values` i `COMMON_NAME`. Jeśli kopia 00b do 00c zastąpi czytniki
-  na stałe, usunięcie martwego kodu wymaga nowego zadania.
+Otwarte ponownie 2026-12-27: po `2bfac9cc` z `readers/` używane są już
+tylko `json_values`, `COMMON_NAME` i `UPOS`.
+
+- [ ] Przenieść `json_values` z
+  `src/polmorfex/readers/base/functions.py` do nowego modułu
+  `src/polmorfex/functions.py` i zaktualizować import w
+  `src/polmorfex/pipeline/raw_sources/json_export.py`.
+- [ ] Przenieść `COMMON_NAME` z
+  `src/polmorfex/readers/base/constants.py` do
+  `src/polmorfex/constants.py`, dodać do `__all__` i zaktualizować import
+  w `source_modules/_families/morfeusz/compaction.py` (po REF-419:
+  `families/`).
+- [ ] Przenieść `UPOS` z `readers/lexical/constants.py` do
+  `source_modules/unisegments_metamorphosis/constants.py` i zaktualizować
+  import w `parsers.py` tego pakietu.
+- [ ] Usunąć pakiet `src/polmorfex/readers/`.
+- [ ] Zaktualizować `.importlinter` (usunąć warstwę `polmorfex.readers`
+  z kontraktu `warstwy-pakietow`) oraz odnośniki do `readers/` w `docs/`
+  i wiki.
+- Weryfikacja: brak odwołań do `polmorfex.readers` w `src` i `tests`,
+  `ruff`, `mypy --strict`, `lint-imports`, `pytest`.
 
 ### REF-419 — zmienić nazwę `source_modules/_families` na `source_modules/families`
 
+- [ ] Usunąć puste pakiety rodzin `_families/kaikki/`
+  i `_families/wiktionary_affixes/` (po `2bfac9cc` mają tylko
+  `__init__.py`); `families/kaikki/` utworzy dopiero SRC-08d.
 - [ ] Przenieść `src/polmorfex/source_modules/_families/` do
   `src/polmorfex/source_modules/families/` (`git mv`).
 - [ ] W `src/polmorfex/source_modules/__init__.py` zaktualizować pętlę
@@ -1314,10 +1375,8 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   pojedynczego znaczenia spójny z `extract_plwn_entry`
   w `plwordnet/cleanup/functions.py`). Zaktualizować wywołania w
   `set_aside` i `write_row`.
-- [ ] W `src/polmorfex/source_modules/plwordnet/cleanup/node_children.py`
-  zmienić nazwę klasy `_NodeChildren` na publiczną `NodeChildren`
-  i zaktualizować jej importy oraz użycia w `plwn_synset_merger.py`
-  i `plwn_entry_merger.py`.
+- [x] Zamknięte 2026-12-27: `node_children.py` i mergery usunął
+  `2bfac9cc`.
 - [ ] Przenieść `PLWN_REL_TYPE_COLUMNS` z
   `plwordnet/cleanup/functions.py` do `plwordnet/cleanup/constants.py`
   (dodać do `__all__`). Aby uniknąć cyklu z `relation_type.py`
@@ -1326,26 +1385,21 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   "dc_identifier", "dc_description", "inverse")`. Zaktualizować
   import w `functions.py`.
 - [ ] W `src/polmorfex/source_modules/plwordnet/cleanup/functions.py`
-  upublicznić 12 funkcji przez usunięcie wiodącego `_`:
+  upublicznić przez usunięcie wiodącego `_` funkcje:
   `_is_malformed_definition`, `_is_placeholder_example`,
-  `_relation_columns`, `_read_columns`, `_companion_paths`,
-  `_read_ids`, `_iter_keyed_examples`, `_write_relations`,
+  `_relation_columns`, `_read_columns`, `_write_relations`,
   `_write_senses`, `_check_parts_of_speech`,
   `_write_deferred_relations` i `_write_pos_exceptions`. Zaktualizować
-  wszystkie importy i wywołania w `functions.py`,
-  `plwn_synset_writer.py`, `plwn_entry_writer.py`,
-  `plwn_synset_merger.py`, `plwn_entry_merger.py` i `node_children.py`.
+  importy i wywołania w `functions.py`, `plwn_synset_writer.py`
+  i `plwn_entry_writer.py`.
 - [ ] Uprościć typy wyników (lub zastąpić je nazwanymi typami/klasami)
-  9 funkcji w `plwordnet/cleanup/functions.py`:
-  `without_inverses`, `with_inverses`, `relation_columns`
-  (`_relation_columns`), `extract_plwn_synset`, `read_columns`
-  (`_read_columns`), `extract_plwn_entry`, `iter_keyed_examples`
-  (`_iter_keyed_examples`), `write_senses` (`_write_senses`)
-  i `write_plwn_links`. Uzgodnić typ wyniku `extract_plwn_entry`
-  z `PlWordNetEntryWriter._learn` i zaktualizować wszystkie wywołania
-  (`plwn_synset_writer.py`, `plwn_entry_writer.py`,
-  `plwn_synset_merger.py`, `plwn_entry_merger.py`, `node_children.py`,
-  `plwordnet/export.py` oraz testy).
+  funkcji z `plwordnet/cleanup/functions.py`: `without_inverses`,
+  `relation_columns` (`_relation_columns`), `extract_plwn_synset`,
+  `read_columns` (`_read_columns`), `extract_plwn_entry`,
+  `write_senses` (`_write_senses`) i `write_plwn_links`. Uzgodnić typ
+  wyniku `extract_plwn_entry` z `PlWordNetEntryWriter._learn`
+  i zaktualizować wywołania (`plwn_synset_writer.py`,
+  `plwn_entry_writer.py`, `plwordnet/export.py` oraz testy).
 - Uproszczenie typu zwracanego przez `PlWordNetEntryWriter.written`
   (wspólny kontrakt `TableEncoder.written`) jest objęte zadaniem REF-410.
 - Zachować numerację wpisów, zliczanie sensów, strumieniowanie relacji
@@ -1435,7 +1489,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   (np. nowy moduł `tests/helpers/sgjp.py` analogicznie do `nkjp.py`
   i `ccpl.py`, z eksportem w `tests/helpers/__init__.py`): `COLUMNS`
   (np. jako `SGJP_COLUMNS`), `cells_of`, `export_sgjp`, `table_summary`,
-  `stored_rows`, `restored_rows`, `assert_round_trip` oraz definicję
+  `stored_rows`, `assert_round_trip` oraz definicję
   markera `pytestmark` (`pytest.mark.usefixtures("unlisted")`, z
   zachowaniem przypisania `pytestmark` na poziomie modułu
   `test_sgjp.py`, żeby pytest nadal aplikował fiksturę `unlisted`).
@@ -1444,9 +1498,9 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 - [ ] Przenieść z `tests/source_modules/test_polimorf.py` do
   `tests/helpers/` (np. nowy moduł `tests/helpers/polimorf.py`
   z eksportem w `tests/helpers/__init__.py`): `COLUMNS`, `COMMON`,
-  `Cells`, `KOT`, `FIRM`, `KTO`, `PO`, `export` (np. jako
+  `KOT`, `FIRM`, `KTO`, `PO`, `export` (np. jako
   `export_polimorf`, żeby nie kolidowało z `tests.helpers.export`),
-  `stored`, `restored`, `escaped` oraz współdzieloną z `test_sgjp.py`
+  `stored` oraz współdzieloną z `test_sgjp.py`
   definicję `pytestmark` (z zachowaniem przypisania `pytestmark` na
   poziomie modułu `test_polimorf.py`). Rozważyć przeniesienie także
   `AFF` i `NEG`, żeby całkowicie usunąć import `test_polimorf` z
@@ -1476,8 +1530,8 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `tests/test_source_words.py` do `tests/helpers/`.
 - [ ] Przenieść z `tests/test_plwordnet_cleanup.py` do `tests/helpers/`
   (np. nowy moduł `tests/helpers/plwordnet.py`, bez kolizji z istniejącą
-  nazwą `export`): `Child`, `Summary`, `NOTED`, `relation`, `entry`,
-  `synset`, `export`, `read_children`, `table_lines`,
+  nazwą `export`): `NOTED`, `relation`, `entry`,
+  `synset`, `export`, `table_lines`,
   `deferred_synsets` oraz współdzieloną definicję `pytestmark`
   (z zachowaniem przypisania `pytestmark` w `test_plwordnet_cleanup.py`).
 - [ ] Przenieść z `tests/test_listed_deferral.py` do `tests/helpers/`
@@ -1810,6 +1864,10 @@ rejestrami (`LISTED_CONDITIONS`, `ITEM_DEFERRAL_SPECS`); nie dublować
 ich. Przed SRC-09a stoi krok SRC-09a0 (rejestr `DROPPED_COLUMNS`),
 a po SRC-10b1 krok SRC-10b3 (zliczanie powtórzeń UW).
 
+Uwaga 2026-12-27: `2bfac9cc` usunął odczyt 00b, więc kroki odczytu
+(07d, 07f, 07i, 07l, 08b) odpadają, a `RecordRestorer`
+i `RECORD_RESTORERS` z projektu niżej nie są potrzebne.
+
 Projekt haków (każdy krok dodaje tylko metody, których sam używa):
 
 - Zapis: klasa bazowa `TablePlugin` (wszystkie metody puste) i rejestr
@@ -1864,19 +1922,9 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
   w `source_words/raw_source.py` i eksporty pakietu `form_headers`.
   Zachować wybór reguły z `FORM_HEADER_RULES` oraz zwracanie `None`,
   gdy źródło nie ma reguły lub brakuje wymaganych kolumn.
-- [ ] SRC-07d: `RecordRestorer` i nagłówki form, odczyt.
-  Przenieść `_iter_header_groups` i `_reinsert_headers` z
-  `pipeline/form_headers/form_header_merger.py` do
-  `pipeline/form_headers/functions.py` jako publiczne
-  `iter_header_groups` i `reinsert_headers`. Uprościć typ wyniku
-  `iter_header_groups`, np. przez nazwany typ grupy z numerem wiersza
-  i nagłówkami albo metodę klasy zwracającą takie grupy.
-  `reinsert_headers` nadal modyfikuje komórki w miejscu i zwraca `None`.
-  Zaktualizować wywołania w `FormHeaderMerger`. Zachować strumieniowe
-  grupowanie wierszy TSV na granicach partii, `NO_HEADERS_SENTINEL`
-  i odtwarzanie nagłówków na pierwotnych indeksach.
+- [x] SRC-07d: zamknięte 2026-12-27, odczyt usunął `2bfac9cc`.
 - [ ] SRC-07e: szablony `head` (`inflected_cleanup`), zapis.
-- [ ] SRC-07f: szablony `head`, odczyt.
+- [x] SRC-07f: zamknięte 2026-12-27, odczyt usunął `2bfac9cc`.
 - [ ] SRC-07g: tabele boczne etymologii, zapis.
   Uprościć typy wyników `EtymologySidecars.split_nodes` i `_split_links`
   w `source_words/table_writers/etymology_sidecars.py`. Rozważyć
@@ -1885,12 +1933,12 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
   Dostosować wywołania w `TableWriters` i `write_etymology_links`.
   Zachować kolejność elementów, powody odłożenia i format tabel.
 - [ ] SRC-07h: kontrole i czyszczenie etymologii.
-- [ ] SRC-07i: etymologia, odczyt.
+- [x] SRC-07i: zamknięte 2026-12-27, odczyt usunął `2bfac9cc`.
 - [ ] SRC-07j: paradygmaty, zapis i układ kolumn.
   Wydzielić pola i metody Kaikki EN z `ColumnLayout` do podklasy
   dziedziczącej po `ColumnLayout` (zgodnie z REF-408).
 - [ ] SRC-07k: paradygmaty, kontrole wiersza.
-- [ ] SRC-07l: paradygmaty, odczyt.
+- [x] SRC-07l: zamknięte 2026-12-27, odczyt usunął `2bfac9cc`.
 - [ ] SRC-07m: `git mv` `form_headers`, `inflected_cleanup`
   i `etymology_cleanup` do `source_modules/kaikki_enwiktionary/`.
 - [ ] SRC-07n: `git mv` `kaikki_en_cleanup` i pluginów paradygmatów tamże.
@@ -1917,29 +1965,13 @@ SRC-07m, krok e na końcu.
   ją przez haki źródła. Wydzielić pola i obsługę Kaikki PL
   (`clean_pl_etymology`, `clean_related`, `listed`) z bazowego
   `ColumnLayout` do podklasy (zgodnie z REF-408).
-- [ ] SRC-08b: czyszczenie PL, odczyt.
-- [ ] SRC-08c: hasła powiązane (`related_cleanup`), zapis i odczyt.
-  Uprościć typ wyniku `RelatedMerger._related_items` z
-  `src/polmorfex/pipeline/related_cleanup/related_merger.py`.
-  Zamiast anonimowej krotki `tuple[object, object, object]` użyć
-  nazwanego typu z polami na słowo, indeks znaczenia i tagi.
-  Dostosować `merge_into` i zachować kolejność fraz oraz haseł,
-  obsługę znacznika równego znaczenia i format kolumn `related.*`.
-  Uprościć także wynik `GroupStream.take` z
-  `src/polmorfex/pipeline/related_cleanup/group_stream.py`. Zastąpić
-  `list[tuple[str, ...]]` kolekcją nazwanych wierszy dostosowanych do
-  danych tabel haseł i fraz. Sprawdzić możliwość użycia `RelatedRow`
-  i `RelatedPhrase`. Dostosować odczyt grup i oba użycia `take`
-  w `RelatedMerger`. Zachować strumieniowość, numerację od 1 i pusty
-  wynik bez przesuwania strumienia, gdy numer wiersza nie pasuje.
-
+- [x] SRC-08b: zamknięte 2026-12-27, odczyt usunął `2bfac9cc`.
+- [ ] SRC-08c: hasła powiązane (`related_cleanup`), zapis.
   W `src/polmorfex/pipeline/related_cleanup/functions.py` upublicznić
   `_names_headword`, `_is_phrase`, `_defer_phrases`, `_sense_code`,
   `_defer_listed` i `_encode_related` przez usunięcie wiodącego `_`.
   Uprościć typy wyników `defer_phrases`, `defer_listed`,
-  `encode_related`, `drop_poorer_duplicates` i `iter_groups`. Uzgodnić
-  typ elementów zwracanych przez `iter_groups` z `GroupStream.take`
-  i zachować grupowanie również na granicy partii TSV.
+  `encode_related` i `drop_poorer_duplicates`.
 
   Przenieść `extract_related_rows` do `RelatedSplit` jako metodę
   klasową tworzącą wynik. Zaktualizować wywołania, eksporty i testy,
@@ -1951,8 +1983,8 @@ SRC-07m, krok e na końcu.
   do `source_modules/kaikki_plwiktionary/`. Przenieść cały pakiet
   `related_cleanup`, w tym `functions.py`, po wydzieleniu haków
   zapisu i odczytu w SRC-08c. Razem z `pl_cleanup` przenieść
-  `pl_form_cleanup_stats.py`, `pl_etymology_merger.py`
-  i `pl_deferred.py`. Użycia `PlFormCleanupStats`, `PlEtymologyMerger`
+  `pl_form_cleanup_stats.py`
+  i `pl_deferred.py`. Użycia `PlFormCleanupStats`
   i `PlDeferred` przenieść do kodu źródła przy wydzielaniu haków
   zapisu, odczytu i obsługi haseł powiązanych (SRC-08a–c). Rdzeń ma
   korzystać z haków, a wspólny zapis odroczonych elementów obsługiwać
@@ -1965,8 +1997,7 @@ SRC-07m, krok e na końcu.
   sygnatury i reguły czyszczenia.
   Uprościć też typy wyników `_split_form_value`, `clean_pl_forms_row`,
   `split_malformed_forms`, `split_malformed_gloss`, `split_pl_links`,
-  `split_malformed_etymology`, `encode_pl_etymology_links`,
-  `iter_pl_etymology_texts` i `iter_pl_etymology_links`. Użyć nazwanych
+  `split_malformed_etymology` i `encode_pl_etymology_links`. Użyć nazwanych
   typów wynikowych lub metod klas, które zwracają takie obiekty.
   Rozważyć wspólne typy dla rozdzielania aktywnych i odłożonych danych.
   Zaktualizować wywołania i zachować liczniki, powody odłożenia,
