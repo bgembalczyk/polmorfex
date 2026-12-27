@@ -128,26 +128,15 @@ tables:
     - skrot.kropka
     - DIVIDER
     - sources
-  plwordnet/sample_lexical_entries.tsv:
-    path: plwordnet/sample_lexical_entries.tsv
-    storage: git
+  plwordnet/sample_records.tsv:
+    path: plwordnet/sample_records.tsv
     rows: 100
-    bytes: 5978
+    bytes: 4970
     columns:
     - lemma
     - pos
     - DIVIDER
-    - sources
-  plwordnet/sample_synset_pos_exceptions.tsv:
-    path: plwordnet/sample_synset_pos_exceptions.tsv
     storage: git
-    rows: 100
-    bytes: 5326
-    columns:
-    - pos
-    - DIVIDER
-    - synset_row
-    - sources
   polimorf/sample_derived_rows_exceptions.tsv:
     path: polimorf/sample_derived_rows_exceptions.tsv
     storage: git

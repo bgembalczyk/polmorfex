@@ -20,12 +20,7 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
     "kaikki_plwiktionary": frozenset({"records.tsv"}),
     "nkjp1m": frozenset({"records.tsv"}),
     "obserwatorium_uw": frozenset({"records.tsv"}),
-    "plwordnet": frozenset(
-        {
-            "lexical_entries.tsv",
-            "synset_pos_exceptions.tsv",
-        }
-    ),
+    "plwordnet": frozenset({"lexical_entries.tsv"}),
     "polimorf": frozenset({"derived_rows_exceptions.tsv", "records.tsv"}),
     "sgjp": frozenset({"derived_rows_exceptions.tsv", "records.tsv"}),
 }
@@ -234,7 +229,6 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
     ),
     ("nkjp1m", "records.tsv"): ("tokens", "tags"),
     ("plwordnet", "lexical_entries.tsv"): ("written_form", "part_of_speech"),
-    ("plwordnet", "synset_pos_exceptions.tsv"): ("part_of_speech",),
     ("polimorf", "records.tsv"): ("form", "lexeme_row", "tag"),
     ("polish_wfn", "records.tsv"): ("word",),
     ("sgjp", "records.tsv"): ("form", "lexeme_row", "tag"),

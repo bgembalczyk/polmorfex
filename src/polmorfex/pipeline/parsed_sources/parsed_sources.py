@@ -1243,6 +1243,77 @@ def _merge_obserwatorium_uw_container(
     return out, rec_rows + rel_rows
 
 
+def _merge_plwordnet_container(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+) -> tuple[dict[str, Any], int]:
+    """Emit ``plwordnet/lexical_entries.tsv`` as ``records.tsv``."""
+    src_node = node["lexical_entries"]
+    dropped, front, ctx, outcome = _copy_own_file(
+        src_root, dst_root, src_node, "plwordnet"
+    )
+    out_rel = str(PurePosixPath(ctx.rel).with_name("records.tsv"))
+    (dst_root / ctx.rel).replace(dst_root / out_rel)
+    norm_cols = [NORMALIZED_COLUMNS[i] for i in (outcome.norm_idx or ())]
+    columns = [*norm_cols, DIVIDER_COLUMN]
+    entry: dict[str, Any] = {
+        "path": out_rel,
+        "rows": outcome.rows,
+        "bytes": outcome.size,
+        "columns": columns,
+    }
+    if "storage" in src_node:
+        entry["storage"] = src_node["storage"]
+    sample = src_node.get("sample_file")
+    if isinstance(sample, dict) and isinstance(
+        spath := sample.get("path"), str
+    ):
+        s_out_rel = str(PurePosixPath(spath).with_name("sample_records.tsv"))
+        s_ctx = TableContext(
+            src_root=src_root,
+            source="plwordnet",
+            filename=ctx.filename,
+            rel=spath,
+            full_path=ctx.full_path,
+        )
+        s_dropped = (
+            dropped
+            if "sources" in (src_node.get("columns") or ())
+            else dropped | frozenset({"sources"})
+        )
+        s_outcome = _copy_file(
+            s_ctx,
+            dst_root,
+            s_dropped,
+            front,
+            forced_norm_idx=outcome.norm_idx,
+        )
+        (dst_root / spath).replace(dst_root / s_out_rel)
+        s_entry: dict[str, Any] = {
+            "path": s_out_rel,
+            "rows": s_outcome.rows,
+            "bytes": s_outcome.size,
+            "columns": columns,
+        }
+        if "storage" in sample:
+            s_entry["storage"] = sample["storage"]
+        entry["sample_file"] = s_entry
+    return {"records": entry}, outcome.rows
+
+
+def _should_merge_plwordnet(
+    source: str, node: dict[str, Any], *, has_path: bool
+) -> bool:
+    return (
+        source == "plwordnet"
+        and not has_path
+        and ("plwordnet", "lexical_entries.tsv") in TABLE_DIVIDERS
+        and isinstance(node.get("lexical_entries"), dict)
+        and isinstance(node["lexical_entries"].get("path"), str)
+    )
+
+
 def _should_merge_obserwatorium_uw(
     source: str, node: dict[str, Any], *, has_path: bool
 ) -> bool:
@@ -1307,6 +1378,8 @@ def _maybe_merge_container(
         return _merge_kaikki_pl_container(src_root, dst_root, node)
     if _should_merge_obserwatorium_uw(source, node, has_path=has_path):
         return _merge_obserwatorium_uw_container(src_root, dst_root, node)
+    if _should_merge_plwordnet(source, node, has_path=has_path):
+        return _merge_plwordnet_container(src_root, dst_root, node)
     return None
 
 

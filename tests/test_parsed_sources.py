@@ -238,6 +238,15 @@ def test_parse_copies_selected_child_under_skipped_parent(
 ) -> None:
     """Keep allowed nested files when their parent file is omitted."""
     monkeypatch.setattr(parsed_sources_module, "TABLE_DIVIDERS", {})
+    monkeypatch.setattr(
+        parsed_sources_module,
+        "COPIED_SOURCE_TABLES",
+        {
+            "plwordnet": frozenset(
+                {"lexical_entries.tsv", "synset_pos_exceptions.tsv"}
+            )
+        },
+    )
     native = tmp_path / "words"
     src = native / "plwordnet"
     src.mkdir(parents=True)
@@ -971,7 +980,13 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     (native / "plwordnet" / "lexical_entries.tsv").write_text(
         "written_form\tpart_of_speech\nkot\tn\n", encoding="utf-8"
     )
+    (native / "plwordnet" / "sample_lexical_entries.tsv").write_text(
+        "written_form\tpart_of_speech\nkot\tn\n", encoding="utf-8"
+    )
     (native / "plwordnet" / "synset_pos_exceptions.tsv").write_text(
+        "synset_row\tpart_of_speech\n33\ta\n", encoding="utf-8"
+    )
+    (native / "plwordnet" / "sample_synset_pos_exceptions.tsv").write_text(
         "synset_row\tpart_of_speech\n33\ta\n", encoding="utf-8"
     )
     (native / "morphynet" / "records.tsv").write_text(
@@ -999,19 +1014,40 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         "owu\t(archaic, only after ku) infl of -ów dat s; noun form of -owo\n",
         encoding="utf-8",
     )
-    output, _ = _run_parse(
+    output, summary = _run_parse(
         tmp_path,
         native,
         {
             "plwordnet": {
-                "lexical_entries": {
-                    "path": "plwordnet/lexical_entries.tsv",
-                    "rows": 1,
-                },
-                "synset_pos_exceptions": {
-                    "path": "plwordnet/synset_pos_exceptions.tsv",
-                    "rows": 1,
-                },
+                "wn.xml.gz": {
+                    "lexical_entries": {
+                        "path": "plwordnet/lexical_entries.tsv",
+                        "storage": "local",
+                        "rows": 1,
+                        "sample_file": {
+                            "path": "plwordnet/sample_lexical_entries.tsv",
+                            "storage": "git",
+                            "rows": 1,
+                        },
+                    },
+                    "synsets": {
+                        "path": "plwordnet/synsets.tsv",
+                        "rows": 1,
+                        "plwordnet_synsets": {
+                            "pos_exceptions_file": {
+                                "path": "plwordnet/synset_pos_exceptions.tsv",
+                                "rows": 1,
+                                "sample_file": {
+                                    "path": (
+                                        "plwordnet/"
+                                        "sample_synset_pos_exceptions.tsv"
+                                    ),
+                                    "rows": 1,
+                                },
+                            }
+                        },
+                    },
+                }
             },
             "morphynet": {
                 "records": {"path": "morphynet/records.tsv", "rows": 1}
@@ -1031,15 +1067,28 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
             },
         },
     )
-    assert (output / "plwordnet" / "lexical_entries.tsv").read_text(
-        encoding="utf-8"
-    ).splitlines()[1] == f"kot\trzeczownik\t{DIVIDER_VALUE}"
-    assert (
-        (output / "plwordnet" / "synset_pos_exceptions.tsv")
+    assert sorted(p.name for p in (output / "plwordnet").iterdir()) == [
+        "records.tsv",
+        "sample_records.tsv",
+    ]
+    plw = (
+        (output / "plwordnet" / "records.tsv")
         .read_text(encoding="utf-8")
-        .splitlines()[1]
-        .startswith(f"przymiotnik\t{DIVIDER_VALUE}\t")
+        .splitlines()
     )
+    assert plw == [
+        f"lemma\tpos\t{DIVIDER_COLUMN}",
+        f"kot\trzeczownik\t{DIVIDER_VALUE}",
+    ]
+    assert (output / "plwordnet" / "sample_records.tsv").read_text(
+        encoding="utf-8"
+    ).splitlines() == plw
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    assert list(tables["plwordnet"]["wn.xml.gz"]) == ["records"]
+    stats = summary["stats"]
+    assert isinstance(stats, dict)
+    assert stats["per_source"]["plwordnet"] == 1
     mn = (
         (output / "morphynet" / "records.tsv")
         .read_text(encoding="utf-8")

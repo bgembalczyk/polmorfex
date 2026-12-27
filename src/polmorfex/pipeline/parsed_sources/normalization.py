@@ -1103,13 +1103,6 @@ def _build_plwordnet_entries(header: list[str], rel: str) -> RowNormalizer:
     ]
 
 
-def _build_plwordnet_exceptions(header: list[str], rel: str) -> RowNormalizer:
-    pi = _col_index(header, "part_of_speech", rel)
-    return lambda cells: [
-        ("", "", _pos_label(PLWORDNET_POS_MAP[cells[pi]]), "")
-    ]
-
-
 def _build_morphynet(header: list[str], rel: str) -> RowNormalizer:
     sw = _col_index(header, "source_word", rel)
     tw = _col_index(header, "target_word", rel)
@@ -1197,9 +1190,6 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
     ),
     ("plwordnet", "lexical_entries.tsv"): (
         lambda ctx, h: _build_plwordnet_entries(h, ctx.rel)
-    ),
-    ("plwordnet", "synset_pos_exceptions.tsv"): (
-        lambda ctx, h: _build_plwordnet_exceptions(h, ctx.rel)
     ),
     ("morphynet", "records.tsv"): lambda ctx, h: _build_morphynet(h, ctx.rel),
     ("polish_wfn", "records.tsv"): lambda ctx, h: _build_polish_wfn(
