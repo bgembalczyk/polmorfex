@@ -1259,7 +1259,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `_check_script_and_chars`, `_check_filter_predicates`,
   `_check_tag_pos`, `_check_word_shape`, `_check_lex_noise`
   i `_check_casing_and_errors`. Zaktualizować ich wywołania w module.
-- [ ] Uprościć typy wyników (lub zastąpić je klasami / nazwanymi typami)
+- [x] Uprościć typy wyników (lub zastąpić je klasami / nazwanymi typami)
   dla `check_broken`, `check_script_and_chars`,
   `check_filter_predicates`, `check_tag_pos`, `check_word_shape`,
   `check_lex_noise`, `check_casing_and_errors` oraz `ccpl_deferral_hit`:

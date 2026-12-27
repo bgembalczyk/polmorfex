@@ -7,7 +7,7 @@ Every rejected token row is routed losslessly to
 
 import json
 import unicodedata
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 from polmorfex.core.filters.functions import (
     contains_non_latin_letter,
@@ -37,6 +37,8 @@ from polmorfex.source_modules.ccpl.cleanup.token_context import (
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
+
+    from polmorfex.pipeline.types import Hit
 
 
 def token_has_blank_ctag(row: Mapping[str, str]) -> bool:
@@ -107,9 +109,16 @@ def pair_cols(*, orth_hit: bool, base_hit: bool) -> tuple[str, ...]:
     return tuple(cols)
 
 
-def check_broken(
-    row: Mapping[str, str],
-) -> tuple[str, str, str, tuple[str, tuple[str, ...]] | None]:
+class CcplBrokenToken(NamedTuple):
+    """Decoded CCPL token fields and a possible deferral hit."""
+
+    orth: str
+    base: str
+    ctag: str
+    hit: Hit | None
+
+
+def check_broken(row: Mapping[str, str]) -> CcplBrokenToken:
     """Decode token fields or return ``ccpl_broken_token``."""
     raw_orth = row.get("orth", "")
     raw_base = row.get("lex.base", "")
@@ -125,7 +134,7 @@ def check_broken(
         and isinstance(ctag, str)
         and ctag
     ):
-        return orth, base, ctag, None
+        return CcplBrokenToken(orth, base, ctag, None)
     bad: list[str] = []
     if not isinstance(orth, str) or not orth:
         bad.append("orth")
@@ -133,12 +142,10 @@ def check_broken(
         bad.append("lex.base")
     if not isinstance(ctag, str) or not ctag:
         bad.append("lex.ctag")
-    return "", "", "", ("ccpl_broken_token", tuple(bad))
+    return CcplBrokenToken("", "", "", ("ccpl_broken_token", tuple(bad)))
 
 
-def check_script_and_chars(
-    orth: str, base: str
-) -> tuple[str, tuple[str, ...]] | None:
+def check_script_and_chars(orth: str, base: str) -> Hit | None:
     """Check anonymization, letters, Latin script, and Unicode noise."""
     if cols := pair_cols(
         orth_hit=orth.startswith("@"), base_hit=base.startswith("@")
@@ -161,9 +168,7 @@ def check_script_and_chars(
     return None
 
 
-def check_filter_predicates(
-    orth_low: str, base_low: str
-) -> tuple[str, tuple[str, ...]] | None:
+def check_filter_predicates(orth_low: str, base_low: str) -> Hit | None:
     """Check URL/code/unit/hyphen/multiword/reserved/digit filters."""
     checks = (
         ("ccpl_url_or_email", is_url_or_email(orth_low)),
@@ -184,9 +189,7 @@ def check_filter_predicates(
     return None
 
 
-def check_tag_pos(
-    ctag: str, ctx: CcplTokenContext
-) -> tuple[str, tuple[str, ...]] | None:
+def check_tag_pos(ctag: str, ctx: CcplTokenContext) -> Hit | None:
     """Check malformed ctags, non-word tags, and blank heads."""
     pos = ctag.split(":", 1)[0]
     if (
@@ -210,7 +213,7 @@ def check_word_shape(
     base: str,
     pos: str,
     ctx: CcplTokenContext,
-) -> tuple[str, tuple[str, ...]] | None:
+) -> Hit | None:
     """Check emoticons, repeats, Roman numerals, brev, and hashtags."""
     orth_low = orth.lower()
     base_low = base.lower()
@@ -257,7 +260,7 @@ def check_lex_noise(
     base: str,
     pos: str,
     ctx: CcplTokenContext,
-) -> tuple[str, tuple[str, ...]] | None:
+) -> Hit | None:
     """Check foreign/ign, filter predicates, punctuation, and noise."""
     if pos == "xxx":
         return "ccpl_foreign_xxx", ("lex.ctag",)
@@ -272,9 +275,7 @@ def check_lex_noise(
     return check_word_shape(orth, base, pos, ctx)
 
 
-def check_casing_and_errors(
-    orth: str, base: str
-) -> tuple[str, tuple[str, ...]] | None:
+def check_casing_and_errors(orth: str, base: str) -> Hit | None:
     """Check CamelCase, capitalized base, diacritics, and past verbs."""
     if cols := pair_cols(
         orth_hit=CAMELCASE_RE.search(orth) is not None,
@@ -297,23 +298,23 @@ def check_casing_and_errors(
 def ccpl_deferral_hit(
     row: Mapping[str, str],
     context: object = None,
-) -> tuple[str, tuple[str, ...]]:
+) -> Hit:
     """Return ``(reason, columns)`` for a CCPL row, or ``("", ())``."""
     ctx = (
         context
         if isinstance(context, CcplTokenContext)
         else CcplTokenContext()
     )
-    orth, base, ctag, broken = check_broken(row)
-    if broken is not None:
-        return broken
-    if hit := check_tag_pos(ctag, ctx):
+    token = check_broken(row)
+    if token.hit is not None:
+        return token.hit
+    if hit := check_tag_pos(token.ctag, ctx):
         return hit
-    if hit := check_script_and_chars(orth, base):
+    if hit := check_script_and_chars(token.orth, token.base):
         return hit
-    pos = ctag.split(":", 1)[0]
-    if hit := check_lex_noise(orth, base, pos, ctx):
+    pos = token.ctag.split(":", 1)[0]
+    if hit := check_lex_noise(token.orth, token.base, pos, ctx):
         return hit
-    if hit := check_casing_and_errors(orth, base):
+    if hit := check_casing_and_errors(token.orth, token.base):
         return hit
     return "", ()
