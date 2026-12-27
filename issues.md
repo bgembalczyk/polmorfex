@@ -814,7 +814,7 @@ czytały maski i kolumny `in_<źródło>`; `LEMMA_SOURCES`,
   `unisegments_metamorphosis`, `sgjp`, `polimorf`, `nkjp1m`
   i `polish_wfn` przenieść do `__init__.py` ich pakietów (jak w `ccpl`);
   uprościć `validate_source_registry`.
-- [ ] Przenieść `validate_source_registry` z
+- [x] Przenieść `validate_source_registry` z
   `src/polmorfex/pipeline/source_registry/functions.py` do nowego
   `src/polmorfex/pipeline/functions.py` i usunąć pakiet
   `src/polmorfex/pipeline/source_registry/`. Zaktualizować importy

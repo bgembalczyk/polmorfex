@@ -10,9 +10,9 @@ from polmorfex.core.source_flags import (
     SPECS_BY_ID,
 )
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
+from polmorfex.pipeline.functions import validate_source_registry
 from polmorfex.pipeline.lifted_tables import LIFTS, Lift
 from polmorfex.pipeline.normalized_words import ADAPTERS
-from polmorfex.pipeline.source_registry import validate_source_registry
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.sources import (
     SourceError,
