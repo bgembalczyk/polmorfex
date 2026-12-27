@@ -1443,7 +1443,7 @@ tylko `json_values` i `COMMON_NAME`
   `__all__`).
 - [x] Zaktualizować użycia w `COMPACT_COLUMNS` oraz importy i odwołania
   w `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/compaction.py`.
-- [ ] Uprościć typy wyników metod `UniSegmentsCompaction.deferral`
+- [x] Uprościć typy wyników metod `UniSegmentsCompaction.deferral`
   (`tuple[str, tuple[str, ...]]`) i `UniSegmentsCompaction._spans`
   (`list[list[int]]`) w `compaction.py`:
   - dla `deferral` użyć `Hit` (z `pipeline/types.py` po REF-414) albo

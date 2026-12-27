@@ -28,6 +28,11 @@ from .constants import (
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
+    from polmorfex.pipeline.types import Hit
+
+# Character indices of one morph inside the unescaped segmentation.
+type Span = list[int]
+
 
 class UniSegmentsCompaction:
     """Compact and restore rows of the UniSegments word table."""
@@ -100,9 +105,7 @@ class UniSegmentsCompaction:
         return out
 
     @staticmethod
-    def deferral(
-        row: Mapping[str, str], columns: Sequence[str]
-    ) -> tuple[str, tuple[str, ...]]:
+    def deferral(row: Mapping[str, str], columns: Sequence[str]) -> Hit:
         """Return ``(reason, columns)`` if ``row`` fails compaction."""
         gender = row.get(f"{FEATURE_PREFIX}Gender", "")
         animacy = row.get(f"{FEATURE_PREFIX}Animacy", "")
@@ -149,9 +152,9 @@ class UniSegmentsCompaction:
         return {"Voice": "Act", "VerbForm": "Inf"}
 
     @staticmethod
-    def _spans(segmentation: str) -> list[list[int]]:
+    def _spans(segmentation: str) -> list[Span]:
         """Return consecutive character indices of the morphs."""
-        spans: list[list[int]] = []
+        spans: list[Span] = []
         start = 0
         for morph in segmentation.split(MORPH_SEPARATOR):
             spans.append(list(range(start, start + len(morph))))
