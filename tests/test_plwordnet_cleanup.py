@@ -1,15 +1,9 @@
 """Tests of the Stage 00b cleanup of ``plwordnet``."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from polmorfex.core.io import dump_yaml
-from polmorfex.pipeline.source_words import (
-    SourceWords,
-    SourceWordsOptions,
-)
 from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_DC_DESC_KEY,
     PLWN_DC_ID_KEY,
@@ -22,71 +16,29 @@ from polmorfex.source_modules.plwordnet.cleanup.functions import (
     shorten_id,
 )
 from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import inverse_of
-from tests.helpers import NOTED, entry, load_yaml_mapping, relation, synset
-from tests.helpers import singleton_lists_write_manifest as write_manifest
+from tests.helpers import (
+    NOTED,
+    UNLISTED_MARKER,
+    deferred_synsets,
+    entry,
+    export_plwordnet,
+    relation,
+    synset,
+    table_lines,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 # The tests of the writing mechanisms use rows which the lists take.
-pytestmark = pytest.mark.usefixtures("unlisted")
+pytestmark = UNLISTED_MARKER
 
 type Child = dict[str, Any]
-type Summary = dict[str, Any]
-
-
-def export(
-    tmp_path: Path,
-    entries: list[dict[str, Any]],
-    synsets: list[dict[str, Any]],
-) -> tuple[Path, Summary]:
-    """Run Stage 00b on the records; return its directory and tables."""
-    raw = tmp_path / "raw"
-    (raw / "plwordnet").mkdir(parents=True)
-    tables = {}
-    for table, records in (("lexical_entries", entries), ("synsets", synsets)):
-        path = f"plwordnet/{table}.jsonl"
-        (raw / path).write_text(
-            "".join(json.dumps(record) + "\n" for record in records), "utf-8"
-        )
-        tables[table] = {
-            "path": path,
-            "columns": list(records[0]),
-            "json_columns": ["record"],
-        }
-    (raw / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"plwordnet": {"wn.xml.gz": tables}}}), "utf-8"
-    )
-    write_manifest(tmp_path / "sources", "plwordnet")
-    SourceWords.export(
-        SourceWordsOptions(
-            raw_dir=raw,
-            sources_dir=tmp_path / "sources",
-            output_dir=tmp_path / "out",
-            sources=("plwordnet",),
-        )
-    )
-    summary = load_yaml_mapping((tmp_path / "out/SUMMARY.yaml").read_text())
-    return tmp_path / "out", summary["tables"]["plwordnet"]
-
-
-def table_lines(path: Path) -> list[list[str]]:
-    """Return the cells of the lines of a TSV without its header."""
-    lines = path.read_text(encoding="utf-8").splitlines()[1:]
-    return [line.split("\t") for line in lines]
-
-
-def deferred_synsets(out: Path) -> list[tuple[str, str, str]]:
-    """Return the id, reason and columns of each deferred synset."""
-    path = out / "deferred/plwordnet/synsets.tsv"
-    header = path.read_text(encoding="utf-8").splitlines()[0].split("\t")
-    at = header.index("id")
-    return [(row[at], row[-2], row[-1]) for row in table_lines(path)]
 
 
 def test_relation_with_a_note_is_deferred_alone(tmp_path: Path) -> None:
     """The entry and the synset of a relation with a note stay."""
-    out, tables = export(
+    out, tables = export_plwordnet(
         tmp_path,
         [
             entry(1, {"a": ("x", [relation("unt", "b", "other", **NOTED)])}),
@@ -120,7 +72,7 @@ def test_note_without_its_attributes_is_refused(
     """A note and ``dc:relation`` only come together."""
     dc = {key: value for key, value in NOTED.items() if key != missing}
     with pytest.raises(ValueError, match="Unexpected relation note in 'plwn"):
-        export(
+        export_plwordnet(
             tmp_path,
             [entry(1, {"a": ("x", [])})],
             [synset(2, "x", [relation("syn", "x", "other", **dc)])],
@@ -145,7 +97,7 @@ def test_relation_with_identifier_comes_back(tmp_path: Path) -> None:
             ("z", "plwn:3446", "obiekt_V-N"),
         )
     ]
-    out, _tables = export(
+    out, _tables = export_plwordnet(
         tmp_path,
         [entry(1, {"a": ("x", []), "b": ("y", []), "c": ("z", [])})],
         [synset(2, "x", children), synset(3, "y", []), synset(4, "z", [])],
@@ -158,7 +110,7 @@ def test_only_malformed_definitions_are_deferred(tmp_path: Path) -> None:
     bad = ["og.", "lecytyna. <as3DD>", "$ suma", ". tytuł", ": kropka"]
     good = ['"cytat"', "{ } nawias", "< > nawias", "[ ] nawias", "(…) x"]
     names = [f"s{number}" for number in range(len(bad + good))]
-    out, _tables = export(
+    out, _tables = export_plwordnet(
         tmp_path,
         [entry(1, {name: (name, []) for name in names})],
         [
@@ -228,7 +180,7 @@ def test_inverse_relations_come_back_in_order(tmp_path: Path) -> None:
     }
     # ``x`` and ``y`` point at each other; ``z`` only points at ``x``.
     synsets["x"].insert(0, relation("syn", "y", "also"))
-    out, _tables = export(
+    out, _tables = export_plwordnet(
         tmp_path,
         [
             entry(1, {"a": ("z", senses["a"])}),
@@ -271,7 +223,7 @@ def test_relation_that_cannot_come_back_is_refused(
 ) -> None:
     """The writer names the synset whose relation breaks a rule."""
     with pytest.raises(ValueError, match=message) as error:
-        export(
+        export_plwordnet(
             tmp_path,
             [entry(1, {"a": ("x", []), "b": ("y", [])})],
             [synset(2, "x", children), synset(3, "y", [])],
@@ -282,7 +234,7 @@ def test_relation_that_cannot_come_back_is_refused(
 def test_sense_of_unknown_synset_is_refused(tmp_path: Path) -> None:
     """``synset_row`` must point to a row of ``synsets.tsv``."""
     with pytest.raises(ValueError, match="'plwn-unt-b' of unknown 'plwn-syn"):
-        export(
+        export_plwordnet(
             tmp_path,
             [entry(1, {"a": ("x", []), "b": ("y", [])})],
             [synset(2, "x", [])],
@@ -332,13 +284,13 @@ def test_synset_that_other_tables_do_not_give_is_refused(
 ) -> None:
     """``position`` and ``part_of_speech`` must follow from the rows."""
     with pytest.raises(ValueError, match=message):
-        export(tmp_path, [entry(1, {"a": ("x", [])})], synsets)
+        export_plwordnet(tmp_path, [entry(1, {"a": ("x", [])})], synsets)
 
 
 def test_senses_of_two_parts_of_speech_are_refused(tmp_path: Path) -> None:
     """All entries of a synset have its part of speech."""
     with pytest.raises(ValueError, match="'plwn-syn-x' has senses of"):
-        export(
+        export_plwordnet(
             tmp_path,
             [
                 entry(1, {"a": ("x", [])}),
@@ -350,7 +302,7 @@ def test_senses_of_two_parts_of_speech_are_refused(tmp_path: Path) -> None:
 
 def test_derived_synset_columns_come_back(tmp_path: Path) -> None:
     """``part_of_speech`` is not stored; ``position`` is not read."""
-    _out, tables = export(
+    _out, tables = export_plwordnet(
         tmp_path,
         [
             entry(1, {"a": ("y", [])}, pos="v"),
@@ -370,7 +322,7 @@ def test_texts_are_cleaned(tmp_path: Path) -> None:
     dirty = "\u200bczes\u0301c\u0301\xa0\xa0 sło\xadwo\u2009x\ufeff "
     raw = entry(1, {"a": ("x", [{"tag": "Example", "text": dirty}])})
     raw["written_form"] = "dwa\xa0 sło\u200bwa"
-    out, _tables = export(
+    out, _tables = export_plwordnet(
         tmp_path,
         [raw],
         [
@@ -396,7 +348,7 @@ def test_placeholder_and_repeated_examples(tmp_path: Path) -> None:
         {"tag": "Example", "text": text}
         for text in [*bad, *good, "kotek", " kotek"]
     ]
-    out, tables = export(
+    out, tables = export_plwordnet(
         tmp_path,
         [entry(1, {"a": ("x", examples), "b": ("x", examples[-2:])})],
         [synset(2, "x", [])],
@@ -416,7 +368,7 @@ def test_definition_that_is_a_headword_is_deferred(tmp_path: Path) -> None:
     """A definition must say more than a headword of its synset."""
     names = ["x", "y", "z"]
     definitions = ["Słowo1.", "słowo1 i coś.", "słowo1"]
-    out, _tables = export(
+    out, _tables = export_plwordnet(
         tmp_path,
         [
             entry(1, {"a": ("x", []), "b": ("y", [])}),
@@ -469,7 +421,7 @@ def test_relations_that_cannot_be_true_are_deferred(tmp_path: Path) -> None:
         raw = entry(number, {name: (found, senses.get(name, []))}, pos=pos)
         entries.append(raw | {"written_form": form})
     synsets = {found: pos for _, found, pos in forms.values()}
-    out, tables = export(
+    out, tables = export_plwordnet(
         tmp_path,
         entries,
         [
@@ -499,7 +451,7 @@ def test_relations_that_cannot_be_true_are_deferred(tmp_path: Path) -> None:
 
 def test_entries_have_no_position_or_id(tmp_path: Path) -> None:
     """A row number is not the number of an entry, so none is given."""
-    _out, tables = export(
+    _out, tables = export_plwordnet(
         tmp_path,
         [entry(1, {"a": ("x", [])}), entry(2, {"b": ("x", [])})],
         [synset(3, "x", [])],
@@ -511,4 +463,6 @@ def test_entries_have_no_position_or_id(tmp_path: Path) -> None:
 def test_entry_out_of_its_row_is_refused(tmp_path: Path) -> None:
     """A ``position`` other than the row number would be lost."""
     with pytest.raises(ValueError, match="Entry 2 is not in row 1"):
-        export(tmp_path, [entry(2, {"a": ("x", [])})], [synset(3, "x", [])])
+        export_plwordnet(
+            tmp_path, [entry(2, {"a": ("x", [])})], [synset(3, "x", [])]
+        )

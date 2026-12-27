@@ -1569,7 +1569,7 @@ tylko `json_values` i `COMMON_NAME`
   i `write_license_manifest`.
 - [x] Przenieść `_demo_source` (jako nazwę publiczną) z
   `tests/test_source_words.py` do `tests/helpers/`.
-- [ ] Przenieść z `tests/test_plwordnet_cleanup.py` do `tests/helpers/`
+- [x] Przenieść z `tests/test_plwordnet_cleanup.py` do `tests/helpers/`
   (np. nowy moduł `tests/helpers/plwordnet.py`, bez kolizji z istniejącą
   nazwą `export`): `NOTED`, `relation`, `entry`,
   `synset`, `export`, `table_lines`,

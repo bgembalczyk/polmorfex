@@ -21,6 +21,7 @@ from tests.helpers import (
     NEG,
     PO,
     entry,
+    export_plwordnet,
     export_polimorf,
     export_sgjp,
     load_yaml_mapping,
@@ -28,13 +29,10 @@ from tests.helpers import (
     stored,
     stored_rows,
     synset,
+    table_lines,
     table_summary,
     write_manifest,
     write_raw_jsonl,
-)
-from tests.test_plwordnet_cleanup import (
-    export,
-    table_lines,
 )
 
 if TYPE_CHECKING:
@@ -383,7 +381,7 @@ def test_plwordnet_records_and_what_points_at_them(tmp_path: Path) -> None:
         defined(10, "w", "Czwarta."),
     ]
     synsets[1]["record"]["attributes"]["ili"] = "i1"
-    out, tables = export(tmp_path, entries, synsets)
+    out, tables = export_plwordnet(tmp_path, entries, synsets)
     deferred = out / "deferred/plwordnet"
     assert reasons_of(deferred / "synsets.tsv", "id") == [
         ("plwn-syn-y", "synset_with_ili"),

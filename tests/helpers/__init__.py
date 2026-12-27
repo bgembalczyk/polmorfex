@@ -73,9 +73,12 @@ from tests.helpers.nkjp import (
 )
 from tests.helpers.plwordnet import (
     NOTED,
+    deferred_synsets,
     entry,
+    export_plwordnet,
     relation,
     synset,
+    table_lines,
 )
 from tests.helpers.polimorf import (
     AFF,
@@ -178,12 +181,14 @@ __all__ = [
     "ccpl_token_row",
     "cells_of",
     "create_fixture_sources",
+    "deferred_synsets",
     "demo_source",
     "entry",
     "error_record",
     "export",
     "export_files",
     "export_nkjp",
+    "export_plwordnet",
     "export_polimorf",
     "export_sgjp",
     "export_uw",
@@ -208,6 +213,7 @@ __all__ = [
     "stored",
     "stored_rows",
     "synset",
+    "table_lines",
     "table_summary",
     "tok",
     "token",
