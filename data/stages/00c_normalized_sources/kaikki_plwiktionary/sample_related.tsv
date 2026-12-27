@@ -1,61 +1,61 @@
 form	lemma	pos	ctag	DIVIDER	record_row	sources
-	Albania	subst	subst:f	<-- NORMALIZED | RAW -->	268	kaikki_plwiktionary
+	Albania	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	268	kaikki_plwiktionary
 	Albańczyk		m1.m2.m3	<-- NORMALIZED | RAW -->	268	kaikki_plwiktionary
 	Albanka		f	<-- NORMALIZED | RAW -->	268	kaikki_plwiktionary
 	albańskość		f	<-- NORMALIZED | RAW -->	268	kaikki_plwiktionary
-	po albańsku	adv		<-- NORMALIZED | RAW -->	268	kaikki_plwiktionary
+	po albańsku	przysłówek		<-- NORMALIZED | RAW -->	268	kaikki_plwiktionary
 	-fil			<-- NORMALIZED | RAW -->	391	kaikki_plwiktionary
-	Numea	subst	subst:f	<-- NORMALIZED | RAW -->	900	kaikki_plwiktionary
-	numeański	adj		<-- NORMALIZED | RAW -->	900	kaikki_plwiktionary
-	Egipt	subst	subst:m3	<-- NORMALIZED | RAW -->	1077	kaikki_plwiktionary
-	egipski	adj		<-- NORMALIZED | RAW -->	1077	kaikki_plwiktionary
-	Nowa Zelandia	subst	subst:f	<-- NORMALIZED | RAW -->	1251	kaikki_plwiktionary
-	nowozelandzki	adj		<-- NORMALIZED | RAW -->	1251	kaikki_plwiktionary
-	zygmuntówka	subst	subst:f	<-- NORMALIZED | RAW -->	1649	kaikki_plwiktionary
+	Numea	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	900	kaikki_plwiktionary
+	numeański	przymiotnik		<-- NORMALIZED | RAW -->	900	kaikki_plwiktionary
+	Egipt	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	1077	kaikki_plwiktionary
+	egipski	przymiotnik		<-- NORMALIZED | RAW -->	1077	kaikki_plwiktionary
+	Nowa Zelandia	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	1251	kaikki_plwiktionary
+	nowozelandzki	przymiotnik		<-- NORMALIZED | RAW -->	1251	kaikki_plwiktionary
+	zygmuntówka	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	1649	kaikki_plwiktionary
 	Zygmuś		m1.m2.m3	<-- NORMALIZED | RAW -->	1649	kaikki_plwiktionary
-	zygmuntowski	adj		<-- NORMALIZED | RAW -->	1649	kaikki_plwiktionary
-	Dębica	subst	subst:f	<-- NORMALIZED | RAW -->	2282	kaikki_plwiktionary
-	dębicki	adj		<-- NORMALIZED | RAW -->	2282	kaikki_plwiktionary
-	E-mail	subst	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+	zygmuntowski	przymiotnik		<-- NORMALIZED | RAW -->	1649	kaikki_plwiktionary
+	Dębica	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	2282	kaikki_plwiktionary
+	dębicki	przymiotnik		<-- NORMALIZED | RAW -->	2282	kaikki_plwiktionary
+	E-mail	rzeczownik	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
 	mailowanie		n	<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
 	mailingowanie		n	<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
 	mail		m3	<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
-	mailować	verb		<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
-	mailowy	adj		<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
-	Adamowice	subst	subst:m2.m3.f.n	<-- NORMALIZED | RAW -->	4326	kaikki_plwiktionary
+	mailować	czasownik		<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+	mailowy	przymiotnik		<-- NORMALIZED | RAW -->	4273	kaikki_plwiktionary
+	Adamowice	rzeczownik	subst:m2.m3.f.n	<-- NORMALIZED | RAW -->	4326	kaikki_plwiktionary
 	Adamowiczanin		m1.m2.m3	<-- NORMALIZED | RAW -->	4326	kaikki_plwiktionary
 	Adamowiczanka		f	<-- NORMALIZED | RAW -->	4326	kaikki_plwiktionary
-	babcia	subst		<-- NORMALIZED | RAW -->	5018	kaikki_plwiktionary
+	babcia	rzeczownik		<-- NORMALIZED | RAW -->	5018	kaikki_plwiktionary
 	prababcia			<-- NORMALIZED | RAW -->	5018	kaikki_plwiktionary
-	duch	subst	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+	duch	rzeczownik	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
 	duszek		m1.m2.m3	<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
 	dusza		f	<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
 	duchowny		m1.m2.m3	<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
 	duchowieństwo		n	<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
 	uduchowienie		n	<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
-	duchowy	adj		<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
-	duchowo	adv		<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
-	marzenie	subst	subst:n	<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+	duchowy	przymiotnik		<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+	duchowo	przysłówek		<-- NORMALIZED | RAW -->	5200	kaikki_plwiktionary
+	marzenie	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
 	marzycielstwo		n	<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
 	marzycielskość		f	<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
 	marzydło		n	<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
-	marzyć	verb		<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
-	marzycielski	adj		<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
-	marzycielsko	adv		<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
-	wyrzec	verb		<-- NORMALIZED | RAW -->	5555	kaikki_plwiktionary
+	marzyć	czasownik		<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+	marzycielski	przymiotnik		<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+	marzycielsko	przysłówek		<-- NORMALIZED | RAW -->	5503	kaikki_plwiktionary
+	wyrzec	czasownik		<-- NORMALIZED | RAW -->	5555	kaikki_plwiktionary
 	wyrzec się		perf	<-- NORMALIZED | RAW -->	5555	kaikki_plwiktionary
 	wyrzekać się		imperf	<-- NORMALIZED | RAW -->	5555	kaikki_plwiktionary
-	wyrzekanie	subst	subst:n	<-- NORMALIZED | RAW -->	5555	kaikki_plwiktionary
-	anonimizacja	subst	subst:f	<-- NORMALIZED | RAW -->	5876	kaikki_plwiktionary
+	wyrzekanie	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	5555	kaikki_plwiktionary
+	anonimizacja	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	5876	kaikki_plwiktionary
 	anonim		m1.m2.m3	<-- NORMALIZED | RAW -->	5876	kaikki_plwiktionary
-	anonimizować	verb	verb:imperf	<-- NORMALIZED | RAW -->	5876	kaikki_plwiktionary
-	anonimowy	adj		<-- NORMALIZED | RAW -->	5876	kaikki_plwiktionary
-	niekartkowanie	subst	subst:n	<-- NORMALIZED | RAW -->	5884	kaikki_plwiktionary
+	anonimizować	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	5876	kaikki_plwiktionary
+	anonimowy	przymiotnik		<-- NORMALIZED | RAW -->	5876	kaikki_plwiktionary
+	niekartkowanie	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	5884	kaikki_plwiktionary
 	kartka		f	<-- NORMALIZED | RAW -->	5884	kaikki_plwiktionary
 	karty		m2.m3.f.n	<-- NORMALIZED | RAW -->	5884	kaikki_plwiktionary
-	kartkować	verb	verb:imperf	<-- NORMALIZED | RAW -->	5884	kaikki_plwiktionary
-	kartonowy	adj		<-- NORMALIZED | RAW -->	5884	kaikki_plwiktionary
-	pies	subst	subst:m2	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+	kartkować	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	5884	kaikki_plwiktionary
+	kartonowy	przymiotnik		<-- NORMALIZED | RAW -->	5884	kaikki_plwiktionary
+	pies	rzeczownik	subst:m2	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
 	piesek		m2	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
 	psowate		m2.m3.f.n	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
 	psiarnia		f	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
@@ -72,30 +72,30 @@ form	lemma	pos	ctag	DIVIDER	record_row	sources
 	napsioczenie		n	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
 	popsioczenie		n	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
 	Piesiewicz		f	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
-	psioczyć	verb	verb:imperf	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+	psioczyć	czasownik	verb:imperf	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
 	napsioczyć		perf	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
 	popsioczyć		perf	<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
-	psi	adj		<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
-	psio	adv		<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
-	fatum	subst	subst:n	<-- NORMALIZED | RAW -->	6477	kaikki_plwiktionary
-	fatalny	adj		<-- NORMALIZED | RAW -->	6477	kaikki_plwiktionary
-	fatalnie	adv		<-- NORMALIZED | RAW -->	6477	kaikki_plwiktionary
-	półprzeźroczysty	adj		<-- NORMALIZED | RAW -->	6723	kaikki_plwiktionary
-	półprzezroczystość	subst	subst:f	<-- NORMALIZED | RAW -->	6723	kaikki_plwiktionary
-	hipster	subst	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	7481	kaikki_plwiktionary
+	psi	przymiotnik		<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+	psio	przysłówek		<-- NORMALIZED | RAW -->	5950	kaikki_plwiktionary
+	fatum	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	6477	kaikki_plwiktionary
+	fatalny	przymiotnik		<-- NORMALIZED | RAW -->	6477	kaikki_plwiktionary
+	fatalnie	przysłówek		<-- NORMALIZED | RAW -->	6477	kaikki_plwiktionary
+	półprzeźroczysty	przymiotnik		<-- NORMALIZED | RAW -->	6723	kaikki_plwiktionary
+	półprzezroczystość	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	6723	kaikki_plwiktionary
+	hipster	rzeczownik	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	7481	kaikki_plwiktionary
 	hipsterka		f	<-- NORMALIZED | RAW -->	7481	kaikki_plwiktionary
-	Holsztyn	subst	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	8678	kaikki_plwiktionary
+	Holsztyn	rzeczownik	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	8678	kaikki_plwiktionary
 	Holsztynianka		f	<-- NORMALIZED | RAW -->	8678	kaikki_plwiktionary
-	Gobi	subst		<-- NORMALIZED | RAW -->	9441	kaikki_plwiktionary
-	europoseł	subst	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	10959	kaikki_plwiktionary
+	Gobi	rzeczownik		<-- NORMALIZED | RAW -->	9441	kaikki_plwiktionary
+	europoseł	rzeczownik	subst:m1.m2.m3	<-- NORMALIZED | RAW -->	10959	kaikki_plwiktionary
 	europosłanka		f	<-- NORMALIZED | RAW -->	10959	kaikki_plwiktionary
-	Pruszcz	subst	subst:m3	<-- NORMALIZED | RAW -->	11198	kaikki_plwiktionary
-	Salerno	subst	subst:n	<-- NORMALIZED | RAW -->	11465	kaikki_plwiktionary
-	salerneński	adj		<-- NORMALIZED | RAW -->	11465	kaikki_plwiktionary
-	Szymanów	subst	subst:m3	<-- NORMALIZED | RAW -->	11697	kaikki_plwiktionary
+	Pruszcz	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	11198	kaikki_plwiktionary
+	Salerno	rzeczownik	subst:n	<-- NORMALIZED | RAW -->	11465	kaikki_plwiktionary
+	salerneński	przymiotnik		<-- NORMALIZED | RAW -->	11465	kaikki_plwiktionary
+	Szymanów	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	11697	kaikki_plwiktionary
 	szymanowianin		m1.m2.m3	<-- NORMALIZED | RAW -->	11697	kaikki_plwiktionary
 	szymanowianka		f	<-- NORMALIZED | RAW -->	11697	kaikki_plwiktionary
-	Władysław	subst	subst:m3	<-- NORMALIZED | RAW -->	11977	kaikki_plwiktionary
-	władysławski	adj		<-- NORMALIZED | RAW -->	11977	kaikki_plwiktionary
-	racjonalizacja	subst	subst:f	<-- NORMALIZED | RAW -->	13656	kaikki_plwiktionary
-	racjonalizatorski	adj		<-- NORMALIZED | RAW -->	13656	kaikki_plwiktionary
+	Władysław	rzeczownik	subst:m3	<-- NORMALIZED | RAW -->	11977	kaikki_plwiktionary
+	władysławski	przymiotnik		<-- NORMALIZED | RAW -->	11977	kaikki_plwiktionary
+	racjonalizacja	rzeczownik	subst:f	<-- NORMALIZED | RAW -->	13656	kaikki_plwiktionary
+	racjonalizatorski	przymiotnik		<-- NORMALIZED | RAW -->	13656	kaikki_plwiktionary

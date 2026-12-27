@@ -8,6 +8,7 @@ from polmorfex.pipeline.parsed_sources.constants import (
     DIVIDER_VALUE,
     DROPPED_TABLE_COLUMNS,
     NORMALIZED_COLUMNS,
+    POS_LABELS,
     TABLE_DIVIDERS,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
@@ -21,6 +22,7 @@ __all__ = [
     "DIVIDER_VALUE",
     "DROPPED_TABLE_COLUMNS",
     "NORMALIZED_COLUMNS",
+    "POS_LABELS",
     "TABLE_DIVIDERS",
     "ParsedSources",
     "ParsedSourcesOptions",

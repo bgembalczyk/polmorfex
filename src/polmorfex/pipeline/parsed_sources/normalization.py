@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
+from polmorfex.pipeline.parsed_sources.constants import POS_LABELS
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -290,6 +291,11 @@ def unquote_json_str(value: str) -> str:
     return value
 
 
+def _pos_label(code: str) -> str:
+    """Map internal coarse POS code to Polish full label or ``''``."""
+    return POS_LABELS.get(code, "")
+
+
 def normalize_nkjp_ctag(raw: str) -> tuple[str, str]:
     """Normalize an NKJP/SGJP tag into ``(pos, ctag)``."""
     if not raw:
@@ -299,7 +305,7 @@ def normalize_nkjp_ctag(raw: str) -> tuple[str, str]:
     if head not in NKJP_POS_MAP:
         msg = f"Unknown NKJP/SGJP tag class: {head!r} in {raw!r}"
         raise ValueError(msg)
-    pos = NKJP_POS_MAP[head]
+    pos = _pos_label(NKJP_POS_MAP[head])
     if head == "qub":
         parts[0] = "part"
     elif head == "burk":
@@ -314,7 +320,8 @@ def normalize_nkjp_ctag(raw: str) -> tuple[str, str]:
 def normalize_ccpl_ctag(raw: str) -> tuple[str, str]:
     """Normalize a CCPL tag, handling the 4 known corrupted tags."""
     if raw in CCPL_TAG_FIXES:
-        return CCPL_TAG_FIXES[raw]
+        code, ctag = CCPL_TAG_FIXES[raw]
+        return _pos_label(code), ctag
     return normalize_nkjp_ctag(raw)
 
 
@@ -392,10 +399,10 @@ def normalize_ud_row(
         "ADV": _join_ctag("adv", deg),
     }
     if upos in by_upos:
-        return pos, by_upos[upos]
+        return _pos_label(pos), by_upos[upos]
     if upos == "VERB":
-        return pos, _ud_verb_ctag(form, gen, num, asp)
-    return pos, pos
+        return _pos_label(pos), _ud_verb_ctag(form, gen, num, asp)
+    return _pos_label(pos), pos
 
 
 def _enwikt_participle_ctag(
@@ -462,8 +469,8 @@ def normalize_enwikt_tags(
         "num": _join_ctag("num", num, cas, gen),
     }
     if pos == "verb":
-        return pos, _enwikt_verb_ctag(tset, num, cas, gen, per)
-    return pos, by_pos.get(pos, _join_ctag(pos, num, cas, gen))
+        return _pos_label(pos), _enwikt_verb_ctag(tset, num, cas, gen, per)
+    return _pos_label(pos), by_pos.get(pos, _join_ctag(pos, num, cas, gen))
 
 
 def normalize_enwikt_record_ctag(
@@ -475,13 +482,13 @@ def normalize_enwikt_record_ctag(
         msg = f"Unknown enWiktionary pos: {pos_raw!r}"
         raise ValueError(msg)
     if arg1 in {"", "pl", "-"}:
-        return pos, ""
+        return _pos_label(pos), ""
     if arg1 == "pass" and head_name_exc == "pl-participle":
-        return "verb", "ppas"
+        return _pos_label("verb"), "ppas"
     mapped = ENWIKT_HEAD_ARG_MAP.get(arg1)
     if mapped is not None:
-        return pos, mapped[1]
-    return pos, ""
+        return _pos_label(pos), mapped[1]
+    return _pos_label(pos), ""
 
 
 def normalize_plwikt_ctag(
@@ -509,14 +516,17 @@ def normalize_plwikt_ctag(
     elif "superlative" in combined:
         deg = "sup"
     if cls == "subst":
-        return pos, _join_ctag("subst", num, cas, gen)
+        return _pos_label(pos), _join_ctag("subst", num, cas, gen)
     if cls == "adj":
-        return pos, _join_ctag("adj", num, cas, gen, deg)
+        return _pos_label(pos), _join_ctag("adj", num, cas, gen, deg)
     if cls in {"ger", "verb"}:
         if "gerund" in lset:
-            return "verb", _join_ctag("ger", num, cas, gen)
-        return pos, _join_ctag(cls, num, cas, gen)
-    return pos, _join_ctag(cls, num, cas, gen) if (num or cas or gen) else ""
+            return _pos_label("verb"), _join_ctag("ger", num, cas, gen)
+        return _pos_label(pos), _join_ctag(cls, num, cas, gen)
+    return (
+        _pos_label(pos),
+        _join_ctag(cls, num, cas, gen) if (num or cas or gen) else "",
+    )
 
 
 def normalize_plwikt_related(tags: list[str]) -> tuple[str, str]:
@@ -539,7 +549,7 @@ def normalize_plwikt_related(tags: list[str]) -> tuple[str, str]:
     )
     if not pos and (num or gen or asp):
         ctag = ":".join(s for s in (num, gen, asp) if s)
-    return pos, ctag
+    return _pos_label(pos), ctag
 
 
 def expand_suffix_forms_meaning(meaning: str) -> list[tuple[str, str]]:
@@ -550,14 +560,14 @@ def expand_suffix_forms_meaning(meaning: str) -> list[tuple[str, str]]:
         if not part:
             continue
         if match := SUFFIX_FORM_RE.match(part):
-            pos = SUFFIX_FORMS_POS_MAP[match.group(1)]
+            pos = _pos_label(SUFFIX_FORMS_POS_MAP[match.group(1)])
             out.append((match.group(2), pos))
         elif match := SUFFIX_INFL_RE.search(part):
             out.append((match.group(1), ""))
         elif "adjectives" in part:
-            out.append(("", "adj"))
+            out.append(("", _pos_label("adj")))
         elif "particle" in part:
-            out.append(("", "part"))
+            out.append(("", _pos_label("part")))
         else:
             out.append(("", ""))
     return out or [("", "")]
@@ -984,12 +994,16 @@ def _build_ud(header: list[str], rel: str) -> RowNormalizer:
 def _build_plwordnet_entries(header: list[str], rel: str) -> RowNormalizer:
     wi = _col_index(header, "written_form", rel)
     pi = _col_index(header, "part_of_speech", rel)
-    return lambda cells: [("", cells[wi], PLWORDNET_POS_MAP[cells[pi]], "")]
+    return lambda cells: [
+        ("", cells[wi], _pos_label(PLWORDNET_POS_MAP[cells[pi]]), "")
+    ]
 
 
 def _build_plwordnet_exceptions(header: list[str], rel: str) -> RowNormalizer:
     pi = _col_index(header, "part_of_speech", rel)
-    return lambda cells: [("", "", PLWORDNET_POS_MAP[cells[pi]], "")]
+    return lambda cells: [
+        ("", "", _pos_label(PLWORDNET_POS_MAP[cells[pi]]), "")
+    ]
 
 
 def _build_morphynet(header: list[str], rel: str) -> RowNormalizer:
@@ -998,8 +1012,8 @@ def _build_morphynet(header: list[str], rel: str) -> RowNormalizer:
     sp = _col_index(header, "source_pos", rel)
     tp = _col_index(header, "target_pos", rel)
     return lambda cells: [
-        ("", cells[sw], MORPHYNET_POS_MAP[cells[sp]], ""),
-        ("", cells[tw], MORPHYNET_POS_MAP[cells[tp]], ""),
+        ("", cells[sw], _pos_label(MORPHYNET_POS_MAP[cells[sp]]), ""),
+        ("", cells[tw], _pos_label(MORPHYNET_POS_MAP[cells[tp]]), ""),
     ]
 
 
@@ -1008,7 +1022,7 @@ def _build_polish_wfn(header: list[str], rel: str) -> RowNormalizer:
 
     def _norm(cells: list[str]) -> list[NormalizedRow]:
         word = cells[wi]
-        pos = "affix" if word[:1] in {"+", "-"} else ""
+        pos = _pos_label("affix") if word[:1] in {"+", "-"} else ""
         return [("", word, pos, "")]
 
     return _norm
@@ -1035,7 +1049,11 @@ _SIMPLE_LEMMA_SPECS: dict[tuple[str, str], tuple[str, bool, str]] = {
     ("obserwatorium_uw", "redirects.tsv"): ("headword", True, ""),
     ("obserwatorium_uw", "references.tsv"): ("target", True, ""),
     ("obserwatorium_uw", "variants.tsv"): ("variant", True, ""),
-    ("wiktionary_suffixes", "records.tsv"): ("suffix", False, "affix"),
+    ("wiktionary_suffixes", "records.tsv"): (
+        "suffix",
+        False,
+        _pos_label("affix"),
+    ),
 }
 
 _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {

@@ -91,31 +91,29 @@ NORMALIZED_COLUMNS: tuple[str, ...] = ("form", "lemma", "pos", "ctag")
 DIVIDER_COLUMN = "DIVIDER"
 DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
 
-# Closed canonical coarse POS inventory shared across all 21 tables.
-# Matches SGJP/Morfeusz 2 base classes plus affix/phrase/dig/sym/interp.
-CANONICAL_POS: frozenset[str] = frozenset(
-    {
-        "subst",
-        "adj",
-        "verb",
-        "adv",
-        "pron",
-        "num",
-        "prep",
-        "conj",
-        "comp",
-        "part",
-        "interj",
-        "brev",
-        "frag",
-        "affix",
-        "phrase",
-        "dig",
-        "sym",
-        "interp",
-        "x",
-    }
-)
+# Internal coarse POS code -> Polish full label for Stage 00c ``pos``.
+# Unknown/unrecognized class ("x": xxx, xxs, ign) maps to empty string.
+POS_LABELS: dict[str, str] = {
+    "subst": "rzeczownik",
+    "adj": "przymiotnik",
+    "verb": "czasownik",
+    "adv": "przysłówek",
+    "pron": "zaimek",
+    "num": "liczebnik",
+    "prep": "przyimek",
+    "conj": "spójnik współrzędny",
+    "comp": "spójnik podrzędny",
+    "part": "partykuła",
+    "interj": "wykrzyknik",
+    "brev": "skrót",
+    "frag": "fraza związana",
+    "affix": "afiks",
+    "phrase": "fraza",
+    "dig": "liczba",
+    "sym": "symbol",
+    "interp": "interpunkcja",
+}
+CANONICAL_POS: frozenset[str] = frozenset(POS_LABELS.values())
 
 # (source, filename) -> source cols consumed into NORMALIZED columns.
 # Remaining columns keep their original order after DIVIDER.
@@ -184,5 +182,6 @@ __all__ = [
     "DIVIDER_VALUE",
     "DROPPED_TABLE_COLUMNS",
     "NORMALIZED_COLUMNS",
+    "POS_LABELS",
     "TABLE_DIVIDERS",
 ]

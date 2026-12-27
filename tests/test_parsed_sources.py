@@ -410,14 +410,18 @@ def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
     assert lines[0] == (
         f"form\tlemma\tpos\tctag\t{DIVIDER_COLUMN}\tns\tdataset"
     )
-    assert lines[1] == (f"no\tno\tpart\tpart\t{DIVIDER_VALUE}\tfalse\tccpl")
-    assert lines[2].startswith("Co\tco\tsubst\tsubst:sg:nom:n\t")
-    assert lines[3].startswith(
-        "zmniejszenie\tzmniejszyć\tverb\tger:sg:nom:n:perf:aff\t"
+    assert lines[1] == (
+        f"no\tno\tpartykuła\tpart\t{DIVIDER_VALUE}\tfalse\tccpl"
     )
-    assert lines[4].startswith("co\tco\tprep\t\t")
-    assert lines[5].startswith("pokazujący\tpokazywać\tverb\t\t")
-    assert lines[6].startswith("dwoje\tdwa\tnum\tnum:pl:acc:m1:rec:col\t")
+    assert lines[2].startswith("Co\tco\trzeczownik\tsubst:sg:nom:n\t")
+    assert lines[3].startswith(
+        "zmniejszenie\tzmniejszyć\tczasownik\tger:sg:nom:n:perf:aff\t"
+    )
+    assert lines[4].startswith("co\tco\tprzyimek\t\t")
+    assert lines[5].startswith("pokazujący\tpokazywać\tczasownik\t\t")
+    assert lines[6].startswith(
+        "dwoje\tdwa\tliczebnik\tnum:pl:acc:m1:rec:col\t"
+    )
     assert (output / "ccpl" / "sample_records.tsv").read_text(
         encoding="utf-8"
     ) == (output / "ccpl" / "records.tsv").read_text(encoding="utf-8")
@@ -477,13 +481,15 @@ def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
             .read_text(encoding="utf-8")
             .splitlines()[1]
         )
-        assert line == (f"kot\tkot\tsubst\tsubst:sg:nom:m2\t{DIVIDER_VALUE}")
+        assert line == (
+            f"kot\tkot\trzeczownik\tsubst:sg:nom:m2\t{DIVIDER_VALUE}"
+        )
     nline = (
         (output / "nkjp1m" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
     )
-    assert nline == (f"hej\thej\tfrag\tfrag\t{DIVIDER_VALUE}\t1")
+    assert nline == (f"hej\thej\tfraza związana\tfrag\t{DIVIDER_VALUE}\t1")
 
 
 def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
@@ -520,10 +526,10 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
     assert lines[0] == (
         f"form\tlemma\tpos\tctag\t{DIVIDER_COLUMN}\tsegmentation"
     )
-    assert lines[1].startswith("kota\tkot\tsubst\tsubst:sg:gen:m2\t")
-    assert lines[2].startswith("dawać\tdawać\tverb\tinf:imperf\t")
-    assert lines[3].startswith("wydając\twydawać\tverb\tpcon:imperf\t")
-    assert lines[4].startswith("szło\tiść\tverb\tpraet:sg:n:imperf\t")
+    assert lines[1].startswith("kota\tkot\trzeczownik\tsubst:sg:gen:m2\t")
+    assert lines[2].startswith("dawać\tdawać\tczasownik\tinf:imperf\t")
+    assert lines[3].startswith("wydając\twydawać\tczasownik\tpcon:imperf\t")
+    assert lines[4].startswith("szło\tiść\tczasownik\tpraet:sg:n:imperf\t")
 
 
 def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
@@ -599,8 +605,8 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     )
     expected_inf_lines = 3
     assert len(inf_lines) == expected_inf_lines
-    assert inf_lines[1].startswith("cię\tty\tpron\tpron:sg:acc:nakc\t")
-    assert inf_lines[2].startswith("ciebie\tty\tpron\tpron:sg:acc:nakc\t")
+    assert inf_lines[1].startswith("cię\tty\tzaimek\tpron:sg:acc:nakc\t")
+    assert inf_lines[2].startswith("ciebie\tty\tzaimek\tpron:sg:acc:nakc\t")
 
     dec_lines = (
         (output / "kaikki_enwiktionary" / "declinable_forms.tsv")
@@ -610,21 +616,23 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     # 1 base + 21 paradigm forms + 1 alternative + header.
     expected_dec_lines = 24
     assert len(dec_lines) == expected_dec_lines
-    assert dec_lines[1].startswith("lepszy\tdobry\tadj\tadj:com\t")
+    assert dec_lines[1].startswith("lepszy\tdobry\tprzymiotnik\tadj:com\t")
     assert dec_lines[2].startswith(
-        "lepszego\tdobry\tadj\tadj:sg:gen:m1.m2.m3:com\t"
+        "lepszego\tdobry\tprzymiotnik\tadj:sg:gen:m1.m2.m3:com\t"
     )
-    assert dec_lines[-1].startswith("lepszy_alt\tdobry\tadj\tadj:com\t")
+    assert dec_lines[-1].startswith(
+        "lepszy_alt\tdobry\tprzymiotnik\tadj:com\t"
+    )
 
     rec_lines = (
         (output / "kaikki_enwiktionary" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert rec_lines[1].startswith("\tpseudo-\taffix\t\t")
-    assert rec_lines[2].startswith("\tzima\tadv\t\t")
-    assert rec_lines[3].startswith("\tprzyłozóny\tverb\tppas\t")
-    assert rec_lines[4].startswith("\tdom\tsubst\tsubst:m3\t")
+    assert rec_lines[1].startswith("\tpseudo-\tafiks\t\t")
+    assert rec_lines[2].startswith("\tzima\tprzysłówek\t\t")
+    assert rec_lines[3].startswith("\tprzyłozóny\tczasownik\tppas\t")
+    assert rec_lines[4].startswith("\tdom\trzeczownik\tsubst:m3\t")
     assert summary["stats"] == {
         "per_source": {"kaikki_enwiktionary": 29},
         "total_records": 29,
@@ -689,15 +697,15 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     # 2 endings + 1 lemma row (since "kot" not in {"kotu", "kota"}).
     expected_pl_lines = 4
     assert len(rec_lines) == expected_pl_lines
-    assert rec_lines[1].startswith("kotu\tkot\tsubst\tsubst:sg:gen:m3\t")
-    assert rec_lines[2].startswith("kota\tkot\tsubst\tsubst:pl:nom:m3\t")
-    assert rec_lines[3].startswith("kot\tkot\tsubst\tsubst:m3\t")
+    assert rec_lines[1].startswith("kotu\tkot\trzeczownik\tsubst:sg:gen:m3\t")
+    assert rec_lines[2].startswith("kota\tkot\trzeczownik\tsubst:pl:nom:m3\t")
+    assert rec_lines[3].startswith("kot\tkot\trzeczownik\tsubst:m3\t")
     rel_lines = (
         (output / "kaikki_plwiktionary" / "related.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert rel_lines[1].startswith("\tkocur\tsubst\tsubst:m3\t")
+    assert rel_lines[1].startswith("\tkocur\trzeczownik\tsubst:m3\t")
     assert rel_lines[2].startswith("\tkotek\t\t\t")
 
     (src / "records.tsv").write_text(
@@ -813,13 +821,13 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         (output / "plwordnet" / "lexical_entries.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
-        .startswith("\tkot\tsubst\t\t")
+        .startswith("\tkot\trzeczownik\t\t")
     )
     assert (
         (output / "plwordnet" / "synset_pos_exceptions.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
-        .startswith("\t\tadj\t\t")
+        .startswith("\t\tprzymiotnik\t\t")
     )
     mn = (
         (output / "morphynet" / "records.tsv")
@@ -828,7 +836,7 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     )
     expected_mn_lines = 3
     assert len(mn) == expected_mn_lines
-    assert mn[1].startswith("\tsłowo\tsubst\t\t")
+    assert mn[1].startswith("\tsłowo\trzeczownik\t\t")
     assert mn[2].startswith("\tsłownik\t\t\t")
     obs = (
         (output / "obserwatorium_uw" / "attested_forms.tsv")
@@ -841,14 +849,14 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert wfn[1].startswith("\t+kroć\taffix\t\t")
+    assert wfn[1].startswith("\t+kroć\tafiks\t\t")
     assert wfn[2].startswith("\tkot\t\t\t")
     suf = (
         (output / "wiktionary_suffixes" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
     )
-    assert suf.startswith("\taczka\taffix\t\t")
+    assert suf.startswith("\taczka\tafiks\t\t")
     sff = (
         (output / "wiktionary_suffixes" / "suffix_forms.tsv")
         .read_text(encoding="utf-8")
@@ -857,13 +865,13 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     # 12 unique rows + header (2nd "li" particle row deduplicated).
     expected_sff_lines = 13
     assert len(sff) == expected_sff_lines
-    assert sff[1].startswith("ach\tum\tsubst\t\t")
-    assert sff[2].startswith("ach\ta\tsubst\t\t")
-    assert sff[3].startswith("ego\t\tadj\t\t")
+    assert sff[1].startswith("ach\tum\trzeczownik\t\t")
+    assert sff[2].startswith("ach\ta\trzeczownik\t\t")
+    assert sff[3].startswith("ego\t\tprzymiotnik\t\t")
     assert sff[4].startswith("elu\tel\t\t\t")
     assert sff[8].startswith("grafij\tgrafia\t\t\t")
-    assert sff[10].startswith("li\tły\tadj\t\t")
-    assert sff[12].startswith("owu\towo\tsubst\t\t")
+    assert sff[10].startswith("li\tły\tprzymiotnik\t\t")
+    assert sff[12].startswith("owu\towo\trzeczownik\t\t")
 
 
 def test_parse_divider_rejects_missing_column(tmp_path: Path) -> None:
@@ -903,6 +911,8 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     ]
     for pos, _ctag in results:
         assert pos in CANONICAL_POS
+    assert normalize_nkjp_ctag("xxx") == ("", "xxx")
+    assert normalize_nkjp_ctag("xxs:nom") == ("", "xxs:nom")
     assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [
         ("el", "")
     ]

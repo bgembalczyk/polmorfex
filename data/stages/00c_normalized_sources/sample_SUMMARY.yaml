@@ -20,7 +20,7 @@ tables:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 31
-    bytes: 2432
+    bytes: 2605
     columns:
     - form
     - lemma
@@ -33,7 +33,7 @@ tables:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
     rows: 2203
-    bytes: 223496
+    bytes: 237688
     columns:
     - form
     - lemma
@@ -73,7 +73,7 @@ tables:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 9699
+    bytes: 10220
     columns:
     - form
     - lemma
@@ -113,7 +113,7 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 536
-    bytes: 42703
+    bytes: 45642
     columns:
     - form
     - lemma
@@ -173,7 +173,7 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 1729
-    bytes: 175190
+    bytes: 186199
     columns:
     - form
     - lemma
@@ -186,7 +186,7 @@ tables:
     path: kaikki_plwiktionary/sample_related.tsv
     storage: git
     rows: 100
-    bytes: 6974
+    bytes: 7307
     columns:
     - form
     - lemma
@@ -226,7 +226,7 @@ tables:
     path: morphynet/sample_records.tsv
     storage: git
     rows: 200
-    bytes: 12766
+    bytes: 13941
     columns:
     - form
     - lemma
@@ -240,7 +240,7 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 40
-    bytes: 2662
+    bytes: 2834
     columns:
     - form
     - lemma
@@ -261,7 +261,7 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 5616
+    bytes: 6188
     columns:
     - form
     - lemma
@@ -273,7 +273,7 @@ tables:
     path: plwordnet/sample_synset_pos_exceptions.tsv
     storage: git
     rows: 100
-    bytes: 4882
+    bytes: 5642
     columns:
     - form
     - lemma
@@ -303,7 +303,7 @@ tables:
     path: polimorf/sample_records.tsv
     storage: git
     rows: 281
-    bytes: 24155
+    bytes: 25905
     columns:
     - form
     - lemma
@@ -341,7 +341,7 @@ tables:
     path: sgjp/sample_records.tsv
     storage: git
     rows: 251
-    bytes: 20591
+    bytes: 22143
     columns:
     - form
     - lemma
@@ -362,7 +362,7 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 125
-    bytes: 12554
+    bytes: 13314
     columns:
     - form
     - lemma
@@ -398,7 +398,7 @@ tables:
     path: wiktionary_suffixes/sample_suffix_forms.tsv
     storage: git
     rows: 111
-    bytes: 7017
+    bytes: 7620
     columns:
     - form
     - lemma
