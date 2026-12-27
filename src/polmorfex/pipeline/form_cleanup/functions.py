@@ -342,7 +342,7 @@ def form_deferral_rule_for(
     return rule
 
 
-def _flush_section(
+def flush_section(
     section: SectionState,
     lists: tuple[list[object], list[object], list[object]],
     kept_set: set[int],
@@ -369,7 +369,7 @@ def _flush_section(
             )
 
 
-def _apply_header_item(
+def apply_header_item(
     section: SectionState,
     idx: int,
     form_val: str | None,
@@ -386,7 +386,7 @@ def _apply_header_item(
     section.header_indices.append(idx)
 
 
-def _starts_new_section(section: SectionState, item_tags: set[str]) -> bool:
+def starts_new_section(section: SectionState, item_tags: set[str]) -> bool:
     """Tell whether a header item begins a new inflection table."""
     if "table-tags" in item_tags:
         return True
@@ -453,10 +453,10 @@ def split_deferred_forms(
             {str(tag) for tag in tags} if isinstance(tags, list) else set()
         )
         if rule.header_tags & item_tags:
-            if _starts_new_section(section, item_tags):
-                _flush_section(section, loaded, kept_set, deferred)
+            if starts_new_section(section, item_tags):
+                flush_section(section, loaded, kept_set, deferred)
                 section = SectionState()
-            _apply_header_item(
+            apply_header_item(
                 section, idx, fm if isinstance(fm, str) else None, item_tags
             )
             kept_set.add(idx)
@@ -480,7 +480,7 @@ def split_deferred_forms(
         section.kept_forms += 1
         kept_set.add(idx)
 
-    _flush_section(section, loaded, kept_set, deferred)
+    flush_section(section, loaded, kept_set, deferred)
     deferred.sort(key=lambda item: item.form_index)
     kept_indices = sorted(kept_set)
 
@@ -678,7 +678,7 @@ def forms_sense_index_rule_for(
     return rule
 
 
-def _covers_row_sense(target_cell: str, source_cell: str) -> bool:
+def covers_row_sense(target_cell: str, source_cell: str) -> bool:
     """Tell whether every value of the list covers the row sense."""
     sense = decode_sense(source_cell)
     value = json.loads(target_cell)
@@ -700,7 +700,7 @@ def extract_forms_sense_index_exception(
         target_cell = ""
     if target_cell and (
         target_cell == source_cell
-        or _covers_row_sense(target_cell, source_cell)
+        or covers_row_sense(target_cell, source_cell)
     ):
         return None, True
     if not target_cell:
