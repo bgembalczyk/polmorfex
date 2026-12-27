@@ -31,18 +31,9 @@ if TYPE_CHECKING:
     from typing import Any
 
     from polmorfex.pipeline.types import Hit
-    from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
-        PlwnRelation,
+    from polmorfex.source_modules.plwordnet.cleanup.named_tuples import (
+        PlwnSense,
     )
-
-
-class PlwnSense(NamedTuple):
-    """One sense of a learned plWordNet lexical entry."""
-
-    sense_id: str
-    synset_id: str
-    relations: list[PlwnRelation]
-    examples: list[str]
 
 
 class PlwnEntry(NamedTuple):
@@ -67,8 +58,9 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
 
     def written(self, row: Mapping[str, str]) -> tuple[dict[str, str], Hit]:
         """Return the listed cells of an entry."""
-        (_, written_form, _), _ = extract_plwn_entry(row)
-        return {"written_form": clean_text(unescape(written_form))}, NO_HIT
+        head, _ = extract_plwn_entry(row)
+        written_form = clean_text(unescape(head.written_form))
+        return {"written_form": written_form}, NO_HIT
 
     def prepare_listed(
         self, rows: Iterable[Mapping[str, str]], /, *, listed: bool
@@ -81,11 +73,11 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         """Find the examples which more than one sense would have."""
         found: Counter[str] = Counter()
         for row in rows:
-            for _, _, _, examples in extract_plwn_entry(row)[1]:
+            for sense in extract_plwn_entry(row).senses:
                 found.update(
                     {
                         text
-                        for text in map(clean_text, examples)
+                        for text in map(clean_text, sense.examples)
                         if not is_placeholder_example(text)
                     }
                 )
@@ -131,13 +123,15 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
 
     def _learn(self, row: Mapping[str, str]) -> PlwnEntry:
         """Check the numbering and keep what the other tables need."""
-        (position, written_form, pos), found = extract_plwn_entry(row)
+        head, senses = extract_plwn_entry(row)
+        position = head.position
+        written_form = head.written_form
+        pos = head.part_of_speech
         headword = clean_text(unescape(written_form))
         self.state.entries_seen += 1
         if int(position) != self.state.entries_seen:
             msg = f"Entry {position} is not in row {self.state.entries_seen}"
             raise ValueError(msg)
-        senses = [PlwnSense(*item) for item in found]
         for sense in senses:
             self.state.all_senses[f"{PLWN_UNIT_PREFIX}{sense.sense_id}"] = (
                 headword,
