@@ -886,13 +886,13 @@ commit po spójnym etapie, bez `git push`).
 
 ### REF-404 — `select_sources` jako metoda klasowa `SourceManifest`
 
-- [ ] Przenieść `select_sources` z
+- [x] Przenieść `select_sources` z
   `src/polmorfex/core/source_flags/functions.py` do `SourceManifest`
   w `src/polmorfex/sources/source_manifest.py` jako `@classmethod`.
   Wykorzystać `cls.load` przy odczycie manifestów. Uporządkować
   zależności między `sources` i `core/source_flags`, aby uniknąć cyklu
   importów. Zachować `require_supported` dla etapu 00b.
-- [ ] Zaktualizować wywołania w `pipeline/raw_sources/raw_sources.py`,
+- [x] Zaktualizować wywołania w `pipeline/raw_sources/raw_sources.py`,
   `pipeline/runner/functions.py` i `tests/test_source_registry.py`.
   Usunąć zbędny eksport `select_sources` z `core/source_flags`.
 - Weryfikacja obejmuje kolejność manifestów, wybór domyślny i jawny,

@@ -9,7 +9,6 @@ from polmorfex.core.source_flags.functions import (
     public_licenses,
     public_source_ids,
     require_supported,
-    select_sources,
 )
 from polmorfex.core.source_flags.source_spec import SourceSpec
 
@@ -21,5 +20,4 @@ __all__ = [
     "public_licenses",
     "public_source_ids",
     "require_supported",
-    "select_sources",
 ]

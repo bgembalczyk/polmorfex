@@ -1,5 +1,6 @@
 """The ``SourceManifest`` class."""
 
+import warnings
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -11,7 +12,7 @@ from polmorfex.sources.source_error import SourceError
 from polmorfex.sources.source_file import SourceFile
 
 if TYPE_CHECKING:
-    from collections.abc import Collection
+    from collections.abc import Collection, Iterable
     from pathlib import Path
 
 
@@ -67,6 +68,56 @@ class SourceManifest:
         if manifest.license_spdx in licenses:
             return manifest
         return None
+
+    @classmethod
+    def select(
+        cls,
+        sources_dir: Path,
+        source_ids: Iterable[str] | None = None,
+    ) -> list[SourceManifest]:
+        """Choose the sources to run.
+
+        ``None`` chooses every declared source except those in
+        ``DISABLED_BY_DEFAULT``; an explicit selection may name them.
+
+        The one selection every stage and ``fetch``/``verify`` use.
+        It refuses unknown ids and sources without a registry entry.
+        """
+        # Lazy imports keep ``sources`` free of import-time
+        # dependencies on ``core.source_flags`` (no import cycle).
+        from polmorfex.core.source_flags.constants import (  # noqa: PLC0415
+            DISABLED_BY_DEFAULT,
+            SPECS_BY_ID,
+        )
+        from polmorfex.core.source_flags.functions import (  # noqa: PLC0415
+            require_supported,
+        )
+        from polmorfex.sources.manifest import (  # noqa: PLC0415
+            discover_manifests,
+            select_manifests,
+        )
+
+        manifests = select_manifests(
+            discover_manifests(sources_dir),
+            None if source_ids is None else set(source_ids),
+        )
+        if source_ids is None:
+            manifests = [
+                manifest
+                for manifest in manifests
+                if manifest.source_id not in DISABLED_BY_DEFAULT
+            ]
+            # A manifest whose source package is not installed is
+            # skipped with a warning.
+            for manifest in manifests:
+                if manifest.source_id not in SPECS_BY_ID:
+                    warnings.warn(
+                        f"Skipping {manifest.source_id}: no source package",
+                        stacklevel=2,
+                    )
+            manifests = [m for m in manifests if m.source_id in SPECS_BY_ID]
+        require_supported(manifest.source_id for manifest in manifests)
+        return manifests
 
     def resolve_file(self, item: SourceFile, downloads_dir: Path) -> Path:
         """Local filesystem path for one declared source file."""

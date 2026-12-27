@@ -8,7 +8,6 @@ import pytest
 from polmorfex.core.source_flags import (
     DISABLED_BY_DEFAULT,
     SPECS_BY_ID,
-    select_sources,
 )
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.lifted_tables import LIFTS, Lift
@@ -17,6 +16,7 @@ from polmorfex.pipeline.source_registry import validate_source_registry
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.sources import (
     SourceError,
+    SourceManifest,
     discover_manifests,
 )
 from tests.helpers import (
@@ -62,20 +62,20 @@ def test_stage_lists_come_from_the_registry() -> None:
 def test_select_sources_checks_ids_before_any_work(tmp_path: Path) -> None:
     """Unknown and unsupported sources are refused with their names."""
     sources_dir, _ = create_fixture_sources(tmp_path / "data")
-    assert [m.source_id for m in select_sources(sources_dir, {"sgjp"})] == [
-        "sgjp"
-    ]
+    assert [
+        m.source_id for m in SourceManifest.select(sources_dir, {"sgjp"})
+    ] == ["sgjp"]
     declared = {
         path.parent.name for path in sources_dir.glob("*/*/SOURCE.yaml")
     }
-    assert {m.source_id for m in select_sources(sources_dir)} == (
+    assert {m.source_id for m in SourceManifest.select(sources_dir)} == (
         {name for name in declared if name not in DISABLED_BY_DEFAULT}
     )
-    assert [m.source_id for m in select_sources(sources_dir, {"sgjp"})] == [
-        "sgjp"
-    ]
+    assert [
+        m.source_id for m in SourceManifest.select(sources_dir, {"sgjp"})
+    ] == ["sgjp"]
     with pytest.raises(SourceError, match=r"Unknown source ID.*nope"):
-        select_sources(sources_dir, {"nope"})
+        SourceManifest.select(sources_dir, {"nope"})
 
 
 def test_source_without_a_package_is_skipped_or_refused(
@@ -85,12 +85,14 @@ def test_source_without_a_package_is_skipped_or_refused(
     sources, _ = create_fixture_sources(tmp_path / "data")
     write_unsupported_source(sources)
     with pytest.warns(UserWarning, match="mystery"):
-        chosen = select_sources(sources)
+        chosen = SourceManifest.select(sources)
     assert "mystery" not in {m.source_id for m in chosen}
     assert "sgjp" in {m.source_id for m in chosen}
     with pytest.raises(SourceError, match=r"Unsupported.*mystery"):
-        select_sources(sources, {"mystery"})
-    assert [m.source_id for m in select_sources(sources, {"sgjp"})] == ["sgjp"]
+        SourceManifest.select(sources, {"mystery"})
+    assert [m.source_id for m in SourceManifest.select(sources, {"sgjp"})] == [
+        "sgjp"
+    ]
 
 
 def test_core_has_no_dependency_on_pipeline() -> None:

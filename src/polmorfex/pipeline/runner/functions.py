@@ -5,7 +5,6 @@ from graphlib import CycleError, TopologicalSorter
 from typing import TYPE_CHECKING
 
 from polmorfex.core.io import locked_roots
-from polmorfex.core.source_flags import select_sources
 from polmorfex.pipeline.constants import STAGES
 from polmorfex.pipeline.runner.dataclasses import (
     PipelineOptions,
@@ -15,6 +14,7 @@ from polmorfex.pipeline.runner.registry import (
     STAGE_DIRS,
     STAGE_SPECS,
 )
+from polmorfex.sources import SourceManifest
 
 if TYPE_CHECKING:
     from polmorfex.pipeline.runner.protocols import StageResult
@@ -67,7 +67,7 @@ def run_pipeline(
     opts = options if options is not None else PipelineOptions()
     indices = opts.stage_range()
     # Refuse unknown and unsupported sources before touching any output.
-    manifests = select_sources(opts.sources_dir, opts.source_ids)
+    manifests = SourceManifest.select(opts.sources_dir, opts.source_ids)
     if not manifests:
         msg = "No sources selected"
         raise ValueError(msg)

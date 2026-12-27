@@ -1,18 +1,14 @@
-"""Functions over the source registry and the source selection."""
+"""Functions over the source registry."""
 
-import warnings
 from typing import TYPE_CHECKING
 
 from polmorfex.core.source_flags.constants import (
-    DISABLED_BY_DEFAULT,
     PUBLIC_LICENSES,
     SPECS_BY_ID,
 )
 from polmorfex.sources import (
     SourceError,
     SourceManifest,
-    discover_manifests,
-    select_manifests,
 )
 
 if TYPE_CHECKING:
@@ -49,37 +45,3 @@ def require_supported(source_ids: Iterable[str]) -> None:
     if unsupported:
         msg = f"Unsupported source(s): {', '.join(unsupported)}"
         raise SourceError(msg)
-
-
-def select_sources(
-    sources_dir: Path,
-    source_ids: Iterable[str] | None = None,
-) -> list[SourceManifest]:
-    """Choose the sources to run.
-
-    ``None`` chooses every declared source except those in
-    ``DISABLED_BY_DEFAULT``; an explicit selection may name them.
-
-    The one selection every stage and ``fetch``/``verify`` use. It
-    refuses unknown ids and sources without a registry entry.
-    """
-    manifests = select_manifests(
-        discover_manifests(sources_dir),
-        None if source_ids is None else set(source_ids),
-    )
-    if source_ids is None:
-        manifests = [
-            manifest
-            for manifest in manifests
-            if manifest.source_id not in DISABLED_BY_DEFAULT
-        ]
-        # A manifest whose source package is not installed is skipped.
-        for manifest in manifests:
-            if manifest.source_id not in SPECS_BY_ID:
-                warnings.warn(
-                    f"Skipping {manifest.source_id}: no source package",
-                    stacklevel=2,
-                )
-        manifests = [m for m in manifests if m.source_id in SPECS_BY_ID]
-    require_supported(manifest.source_id for manifest in manifests)
-    return manifests

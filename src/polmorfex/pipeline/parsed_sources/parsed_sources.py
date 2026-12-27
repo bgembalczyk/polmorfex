@@ -13,16 +13,14 @@ from polmorfex.core.io import (
     write_summary_yaml,
 )
 from polmorfex.core.paths import PARSED_SOURCES_DIRNAME, SUMMARY_FILENAME
-from polmorfex.core.source_flags import (
-    require_supported,
-    select_sources,
-)
+from polmorfex.core.source_flags import require_supported
 from polmorfex.pipeline.parsed_sources.constants import (
     COPIED_SOURCE_TABLES,
     COPIED_SOURCES,
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.source_table_result import SourceTableResult
+from polmorfex.sources import SourceManifest
 
 
 def _copy_file(src_root: Path, dst_root: Path, rel: str) -> None:
@@ -110,7 +108,7 @@ class ParsedSources(SourceTableResult):
         )
         require_supported(selected)
         if opts.source_ids is not None:
-            select_sources(opts.sources_dir, opts.source_ids)
+            SourceManifest.select(opts.sources_dir, opts.source_ids)
         if missing := selected - available.keys():
             msg = f"Missing Stage 00b sources: {', '.join(sorted(missing))}"
             raise ValueError(msg)

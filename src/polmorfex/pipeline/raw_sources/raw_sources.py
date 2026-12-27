@@ -12,7 +12,7 @@ from polmorfex.core.io import (
 )
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import RAW_SOURCES_DIRNAME
-from polmorfex.core.source_flags import public_source_ids, select_sources
+from polmorfex.core.source_flags import public_source_ids
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
 from polmorfex.pipeline.raw_sources.dataclasses import (
     Input,
@@ -20,7 +20,7 @@ from polmorfex.pipeline.raw_sources.dataclasses import (
 )
 from polmorfex.pipeline.raw_sources.exported_job import ExportedJob
 from polmorfex.pipeline.source_table_result import SourceTableResult
-from polmorfex.sources import is_reference_file
+from polmorfex.sources import SourceManifest, is_reference_file
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,7 +36,7 @@ class RawSources(SourceTableResult):
         t0 = time.perf_counter()
         opts = options if options is not None else RawSourcesOptions()
         summary_path = prepare_output_dir(opts.output_dir)
-        manifests = select_sources(opts.sources_dir, opts.source_ids)
+        manifests = SourceManifest.select(opts.sources_dir, opts.source_ids)
         inputs = [
             Input(
                 manifest.source_id,
