@@ -1090,7 +1090,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-412 — podzielić `pipeline/shared_cells.py` na pakiet
 
-- [ ] Zamienić `src/polmorfex/pipeline/shared_cells.py` na pakiet
+- [x] Zamienić `src/polmorfex/pipeline/shared_cells.py` na pakiet
   `src/polmorfex/pipeline/shared_cells/` zgodny z układem REF-378:
   - `constants.py`: `SHARED_CELLS_KEY` (z `__all__`),
   - `shared_cells.py`: klasa `SharedCells`,
@@ -1099,7 +1099,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   - `functions.py`: `shared_cells_for`, `fold_names`, `unfold_names`,
   - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
     dotychczasowych importów `from polmorfex.pipeline.shared_cells import …`).
-- [ ] Upewnić się, że w pakiecie nie ma cykli importów
+- [x] Upewnić się, że w pakiecie nie ma cykli importów
   (`constants` → klasy → `registry` → `functions` → `__init__`) oraz
   zaktualizować ewentualne odnośniki w `docs/` i wiki.
 - Zachować działanie tabel współdzielonych (`lexemes.tsv`, klucz
