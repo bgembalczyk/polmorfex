@@ -1,127 +1,127 @@
-source_lemma	target	relation_type
-aktyno	aktynomikoza	example
-akusto	akustooptyka	example
-akwa	akwakultura	example
-ana	anafaza	example
-apo	apograf	example
-arachno	arachnofobia	example
-archeo	archeologia	example
-areo	areografia	example
-artro	artrologia	example
-arytmo	arytmograf	example
-asteno	astenosfera	example
-atmo	atmometr	example
-audio	audiograf	example
-awio	awiofon	example
-balneo	balneoterapia	example
-baro	barograf	example
-bary	barymetria	example
-biblio	bibliomania	example
-blasto	blastocysta	example
-brachy	brachylogia	example
-brio	briofag	example
-broncho	bronchografia	example
-centro	centrolewica	example
-centy	centymetr	example
-chalko	chalkografia	example
-chemo	chemoautotrofia	example
-chiro	chirograf	example
-chole	cholecystografia	example
-chondro	chondroblast	example
-chrysto	chrystologia	example
-cyklo	cyklogram	example
-cysto	cystografia	example
-cyto	cytoblast	example
-daktylo	daktylografia	example
-decy	decygram	example
-deka	dekagram	example
-desmo	desmologia	example
-dia	diachroniczny	example
-diafano	diafanometr	example
-dynamo	dynamograf	example
-dys	dysharmonia	example
-egzo	egzobiologia	example
-eks	eksmąż	example
-eksa	eksametr	example
-ekstra	ekstranowoczesny	example
-ekto	ektogeneza	example
-elasto	elastometr	example
-elektro	elektronarzędzie	example
-endo	endogamia	example
-entero	enterobakteria	example
-entomo	entomofag	example
-eo	eocen	example
-ergo	ergonomia	example
-erytro	erytrocyt	example
-eto	etologia	example
-eu	eufonia	example
-farmako	farmakodynamika	example
-femto	femtometr	example
-feno	fenografia	example
-ferro	ferromagnetyzm	example
-filo	filogenia	example
-fizjo	fizjogeografia	example
-fizjo	fizjoterapia	example
-flebo	flebografia	example
-fono	fonologia	example
-ftyzjo	ftyzjologia	example
-galakto	galaktografia	example
-gallo	gallofil	example
-gastro	gastroskop	example
-gastro	gastronomia	example
-germano	germanofobia	example
-giga	gigametr	example
-gineko	ginekologia	example
-gliko	glikogen	example
-gloso	glosografia	example
-glotto	glottologia	example
-gono	gonocyt	example
-granulo	granulocyt	example
-grawi	grawimetr	example
-haplo	haplofaza	example
-hepta	heptametr	example
-hetero	heterogamia	example
-hiero	hieroglif	example
-higro	higrofobia	example
-hipo	hipoalergiczny	example
-hipso	hipsometria	example
-histo	histogen	example
-homeo	homeopatia	example
-hydro	hydrologia	example
-im	immoralizm	example
-kardio	kardiografia	example
-kortyko	kortykotropina	example
-kseno	ksenofilia	example
-logo	logoterapia	example
-magneto	magnetowid	example
-melo	melodeklamacja	example
-mielo	mielografia	example
-mimo	mimojazdowy	example
-mini	minispódniczka	example
-między	międzynarodowy	example
-ni	nigdy	example
-onto	ontologia	example
-ornito	ornitologia	example
-oro	orografia	example
-pa	pałąk	example
-po	ponarzekać	example
-po	ponalepiać	example
-po	pogrzebać	example
-po	poświata	example
-po	pomorze	example
-po	podole	example
-po	pogranicze	example
-po	pojezierze	example
-pra	praporządek	example
-pra	prajęzyk	example
-pra	prastary	example
-pra	pradziadek	example
-pra	prababcia	example
-pra	prawnuk	example
-pra	prawnuczka	example
-przed	przedgórze	example
-pół	półwysep	example
-super	supermocarstwo	example
-syn	synonim	example
-trój	trójgłowy	example
-wszech	wszechświat	example
+source	target	relation_type	DIVIDER
+aktyno	aktynomikoza	przykład afiksu	<-- NORMALIZED | RAW -->
+akusto	akustooptyka	przykład afiksu	<-- NORMALIZED | RAW -->
+akwa	akwakultura	przykład afiksu	<-- NORMALIZED | RAW -->
+ana	anafaza	przykład afiksu	<-- NORMALIZED | RAW -->
+apo	apograf	przykład afiksu	<-- NORMALIZED | RAW -->
+arachno	arachnofobia	przykład afiksu	<-- NORMALIZED | RAW -->
+archeo	archeologia	przykład afiksu	<-- NORMALIZED | RAW -->
+areo	areografia	przykład afiksu	<-- NORMALIZED | RAW -->
+artro	artrologia	przykład afiksu	<-- NORMALIZED | RAW -->
+arytmo	arytmograf	przykład afiksu	<-- NORMALIZED | RAW -->
+asteno	astenosfera	przykład afiksu	<-- NORMALIZED | RAW -->
+atmo	atmometr	przykład afiksu	<-- NORMALIZED | RAW -->
+audio	audiograf	przykład afiksu	<-- NORMALIZED | RAW -->
+awio	awiofon	przykład afiksu	<-- NORMALIZED | RAW -->
+balneo	balneoterapia	przykład afiksu	<-- NORMALIZED | RAW -->
+baro	barograf	przykład afiksu	<-- NORMALIZED | RAW -->
+bary	barymetria	przykład afiksu	<-- NORMALIZED | RAW -->
+biblio	bibliomania	przykład afiksu	<-- NORMALIZED | RAW -->
+blasto	blastocysta	przykład afiksu	<-- NORMALIZED | RAW -->
+brachy	brachylogia	przykład afiksu	<-- NORMALIZED | RAW -->
+brio	briofag	przykład afiksu	<-- NORMALIZED | RAW -->
+broncho	bronchografia	przykład afiksu	<-- NORMALIZED | RAW -->
+centro	centrolewica	przykład afiksu	<-- NORMALIZED | RAW -->
+centy	centymetr	przykład afiksu	<-- NORMALIZED | RAW -->
+chalko	chalkografia	przykład afiksu	<-- NORMALIZED | RAW -->
+chemo	chemoautotrofia	przykład afiksu	<-- NORMALIZED | RAW -->
+chiro	chirograf	przykład afiksu	<-- NORMALIZED | RAW -->
+chole	cholecystografia	przykład afiksu	<-- NORMALIZED | RAW -->
+chondro	chondroblast	przykład afiksu	<-- NORMALIZED | RAW -->
+chrysto	chrystologia	przykład afiksu	<-- NORMALIZED | RAW -->
+cyklo	cyklogram	przykład afiksu	<-- NORMALIZED | RAW -->
+cysto	cystografia	przykład afiksu	<-- NORMALIZED | RAW -->
+cyto	cytoblast	przykład afiksu	<-- NORMALIZED | RAW -->
+daktylo	daktylografia	przykład afiksu	<-- NORMALIZED | RAW -->
+decy	decygram	przykład afiksu	<-- NORMALIZED | RAW -->
+deka	dekagram	przykład afiksu	<-- NORMALIZED | RAW -->
+desmo	desmologia	przykład afiksu	<-- NORMALIZED | RAW -->
+dia	diachroniczny	przykład afiksu	<-- NORMALIZED | RAW -->
+diafano	diafanometr	przykład afiksu	<-- NORMALIZED | RAW -->
+dynamo	dynamograf	przykład afiksu	<-- NORMALIZED | RAW -->
+dys	dysharmonia	przykład afiksu	<-- NORMALIZED | RAW -->
+egzo	egzobiologia	przykład afiksu	<-- NORMALIZED | RAW -->
+eks	eksmąż	przykład afiksu	<-- NORMALIZED | RAW -->
+eksa	eksametr	przykład afiksu	<-- NORMALIZED | RAW -->
+ekstra	ekstranowoczesny	przykład afiksu	<-- NORMALIZED | RAW -->
+ekto	ektogeneza	przykład afiksu	<-- NORMALIZED | RAW -->
+elasto	elastometr	przykład afiksu	<-- NORMALIZED | RAW -->
+elektro	elektronarzędzie	przykład afiksu	<-- NORMALIZED | RAW -->
+endo	endogamia	przykład afiksu	<-- NORMALIZED | RAW -->
+entero	enterobakteria	przykład afiksu	<-- NORMALIZED | RAW -->
+entomo	entomofag	przykład afiksu	<-- NORMALIZED | RAW -->
+eo	eocen	przykład afiksu	<-- NORMALIZED | RAW -->
+ergo	ergonomia	przykład afiksu	<-- NORMALIZED | RAW -->
+erytro	erytrocyt	przykład afiksu	<-- NORMALIZED | RAW -->
+eto	etologia	przykład afiksu	<-- NORMALIZED | RAW -->
+eu	eufonia	przykład afiksu	<-- NORMALIZED | RAW -->
+farmako	farmakodynamika	przykład afiksu	<-- NORMALIZED | RAW -->
+femto	femtometr	przykład afiksu	<-- NORMALIZED | RAW -->
+feno	fenografia	przykład afiksu	<-- NORMALIZED | RAW -->
+ferro	ferromagnetyzm	przykład afiksu	<-- NORMALIZED | RAW -->
+filo	filogenia	przykład afiksu	<-- NORMALIZED | RAW -->
+fizjo	fizjogeografia	przykład afiksu	<-- NORMALIZED | RAW -->
+fizjo	fizjoterapia	przykład afiksu	<-- NORMALIZED | RAW -->
+flebo	flebografia	przykład afiksu	<-- NORMALIZED | RAW -->
+fono	fonologia	przykład afiksu	<-- NORMALIZED | RAW -->
+ftyzjo	ftyzjologia	przykład afiksu	<-- NORMALIZED | RAW -->
+galakto	galaktografia	przykład afiksu	<-- NORMALIZED | RAW -->
+gallo	gallofil	przykład afiksu	<-- NORMALIZED | RAW -->
+gastro	gastroskop	przykład afiksu	<-- NORMALIZED | RAW -->
+gastro	gastronomia	przykład afiksu	<-- NORMALIZED | RAW -->
+germano	germanofobia	przykład afiksu	<-- NORMALIZED | RAW -->
+giga	gigametr	przykład afiksu	<-- NORMALIZED | RAW -->
+gineko	ginekologia	przykład afiksu	<-- NORMALIZED | RAW -->
+gliko	glikogen	przykład afiksu	<-- NORMALIZED | RAW -->
+gloso	glosografia	przykład afiksu	<-- NORMALIZED | RAW -->
+glotto	glottologia	przykład afiksu	<-- NORMALIZED | RAW -->
+gono	gonocyt	przykład afiksu	<-- NORMALIZED | RAW -->
+granulo	granulocyt	przykład afiksu	<-- NORMALIZED | RAW -->
+grawi	grawimetr	przykład afiksu	<-- NORMALIZED | RAW -->
+haplo	haplofaza	przykład afiksu	<-- NORMALIZED | RAW -->
+hepta	heptametr	przykład afiksu	<-- NORMALIZED | RAW -->
+hetero	heterogamia	przykład afiksu	<-- NORMALIZED | RAW -->
+hiero	hieroglif	przykład afiksu	<-- NORMALIZED | RAW -->
+higro	higrofobia	przykład afiksu	<-- NORMALIZED | RAW -->
+hipo	hipoalergiczny	przykład afiksu	<-- NORMALIZED | RAW -->
+hipso	hipsometria	przykład afiksu	<-- NORMALIZED | RAW -->
+histo	histogen	przykład afiksu	<-- NORMALIZED | RAW -->
+homeo	homeopatia	przykład afiksu	<-- NORMALIZED | RAW -->
+hydro	hydrologia	przykład afiksu	<-- NORMALIZED | RAW -->
+im	immoralizm	przykład afiksu	<-- NORMALIZED | RAW -->
+kardio	kardiografia	przykład afiksu	<-- NORMALIZED | RAW -->
+kortyko	kortykotropina	przykład afiksu	<-- NORMALIZED | RAW -->
+kseno	ksenofilia	przykład afiksu	<-- NORMALIZED | RAW -->
+logo	logoterapia	przykład afiksu	<-- NORMALIZED | RAW -->
+magneto	magnetowid	przykład afiksu	<-- NORMALIZED | RAW -->
+melo	melodeklamacja	przykład afiksu	<-- NORMALIZED | RAW -->
+mielo	mielografia	przykład afiksu	<-- NORMALIZED | RAW -->
+mimo	mimojazdowy	przykład afiksu	<-- NORMALIZED | RAW -->
+mini	minispódniczka	przykład afiksu	<-- NORMALIZED | RAW -->
+między	międzynarodowy	przykład afiksu	<-- NORMALIZED | RAW -->
+ni	nigdy	przykład afiksu	<-- NORMALIZED | RAW -->
+onto	ontologia	przykład afiksu	<-- NORMALIZED | RAW -->
+ornito	ornitologia	przykład afiksu	<-- NORMALIZED | RAW -->
+oro	orografia	przykład afiksu	<-- NORMALIZED | RAW -->
+pa	pałąk	przykład afiksu	<-- NORMALIZED | RAW -->
+po	ponarzekać	przykład afiksu	<-- NORMALIZED | RAW -->
+po	ponalepiać	przykład afiksu	<-- NORMALIZED | RAW -->
+po	pogrzebać	przykład afiksu	<-- NORMALIZED | RAW -->
+po	poświata	przykład afiksu	<-- NORMALIZED | RAW -->
+po	pomorze	przykład afiksu	<-- NORMALIZED | RAW -->
+po	podole	przykład afiksu	<-- NORMALIZED | RAW -->
+po	pogranicze	przykład afiksu	<-- NORMALIZED | RAW -->
+po	pojezierze	przykład afiksu	<-- NORMALIZED | RAW -->
+pra	praporządek	przykład afiksu	<-- NORMALIZED | RAW -->
+pra	prajęzyk	przykład afiksu	<-- NORMALIZED | RAW -->
+pra	prastary	przykład afiksu	<-- NORMALIZED | RAW -->
+pra	pradziadek	przykład afiksu	<-- NORMALIZED | RAW -->
+pra	prababcia	przykład afiksu	<-- NORMALIZED | RAW -->
+pra	prawnuk	przykład afiksu	<-- NORMALIZED | RAW -->
+pra	prawnuczka	przykład afiksu	<-- NORMALIZED | RAW -->
+przed	przedgórze	przykład afiksu	<-- NORMALIZED | RAW -->
+pół	półwysep	przykład afiksu	<-- NORMALIZED | RAW -->
+super	supermocarstwo	przykład afiksu	<-- NORMALIZED | RAW -->
+syn	synonim	przykład afiksu	<-- NORMALIZED | RAW -->
+trój	trójgłowy	przykład afiksu	<-- NORMALIZED | RAW -->
+wszech	wszechświat	przykład afiksu	<-- NORMALIZED | RAW -->

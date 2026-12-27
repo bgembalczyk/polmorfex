@@ -27,6 +27,7 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
 
 # Columns excluded when copying selected Stage 00b TSV tables to 00c.
 DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
+    ("ccpl", "records.tsv"): frozenset({"dataset"}),
     ("kaikki_plwiktionary", "records.tsv"): frozenset({"senses.glosses"}),
     ("wiktionary_prefixes", "records.tsv"): frozenset(
         {
@@ -70,19 +71,65 @@ NORMALIZED_COLUMNS: tuple[str, ...] = (
     "zaim.poprzyimkowość",
     "fon.wokaliczność",
     "skrot.kropka",
+    "segmentation",
 )
 DIVIDER_COLUMN = "DIVIDER"
 DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
-DIVIDER_NORM_COLUMN = "DIVIDER_NORM"
-DIVIDER_NORM_VALUE = "<-- NORMALIZED | SOURCE -->"
-DIVIDER_RAW_COLUMN = "DIVIDER_RAW"
-DIVIDER_RAW_VALUE = "<-- SOURCE | RAW -->"
 
-# Tables that keep selected unnormalized columns between DIVIDER_NORM
-# and DIVIDER_RAW (after optional RAW rewriting, e.g. flattening).
-TABLE_SOURCE_COLUMNS: dict[tuple[str, str], tuple[str, ...]] = {
-    ("kaikki_enwiktionary", "records.tsv"): ("senses.tags",),
+# Normalized columns for dedicated Stage 00c ``affixes.tsv`` tables.
+# Empty normalized columns are pruned per table, matching records.tsv.
+AFFIX_NORMALIZED_COLUMNS: tuple[str, ...] = (
+    "form",
+    "affix",
+    "affix_type",
+    "target_pos",
+    *NORMALIZED_COLUMNS[3:-1],
+)
+AFFIX_TYPE_LABELS: dict[str, str] = {
+    "prefix": "prefiks",
+    "suffix": "sufiks",
 }
+
+# Normalized columns for dedicated Stage 00c ``relations.tsv`` tables.
+# Empty normalized columns are pruned per source, matching records.tsv.
+RELATION_NORMALIZED_COLUMNS: tuple[str, ...] = (
+    "source",
+    "target",
+    "relation_type",
+    "source_pos",
+    "target_pos",
+    "affix",
+)
+
+# Relation code -> canonical Polish label for ``relation_type``.
+# Direction of ``source -> target`` per type:
+# - derivation: base -> derivative (polish_wfn)
+# - derivation_prefix: base -> derivative (morphynet)
+# - derivation_suffix: base -> derivative (morphynet)
+# - etymology: headword -> word/affix from etymology section
+#   (kaikki_plwiktionary; keep direction because entries include loose
+#   references like ``pątnik -> droga`` and affixes like ``-och``)
+# - related: headword -> related word (kaikki_plwiktionary)
+# - phrase: headword -> phrase/collocation (kaikki_plwiktionary)
+# - example: affix -> example word (wiktionary_prefixes/suffixes)
+# - reference: headword -> referenced headword (obserwatorium_uw)
+# - redirect: headword/variant -> target headword (obserwatorium_uw)
+# - variant: headword -> variant (obserwatorium_uw)
+RELATION_TYPE_LABELS: dict[str, str] = {
+    "derivation": "derywacja",
+    "derivation_prefix": "derywacja prefiksalna",
+    "derivation_suffix": "derywacja sufiksalna",
+    "etymology": "etymologia",
+    "related": "pokrewne",
+    "phrase": "fraza",
+    "example": "przykład afiksu",
+    "reference": "odsyłacz",
+    "redirect": "przekierowanie",
+    "variant": "wariant",
+}
+CANONICAL_RELATION_TYPES: frozenset[str] = frozenset(
+    RELATION_TYPE_LABELS.values()
+)
 
 # NKJP/SGJP tag class -> Polish subtype label (only non-redundant info
 # beyond coarse ``pos``, ``czas.tryb``, and ``czas_zaim.osoba``).
@@ -126,7 +173,7 @@ CLASS_MOOD_LABELS: dict[str, str] = {
 }
 
 # Atomic NKJP/SGJP feature token -> (slot index in 0..16, Polish label).
-# Slots match NORMALIZED_COLUMNS[4:], grouped by prefix.
+# Slots match NORMALIZED_COLUMNS[4:-1], grouped by prefix.
 CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
     "sg": (0, "pojedyncza"),
     "pl": (0, "mnoga"),
@@ -239,6 +286,7 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
         "form",
         "lemma",
         "upos",
+        "segmentation",
         "gender",
         "aspect",
         "case",
@@ -251,18 +299,18 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
 }
 
 __all__ = [
+    "AFFIX_NORMALIZED_COLUMNS",
+    "AFFIX_TYPE_LABELS",
     "CANONICAL_POS",
+    "CANONICAL_RELATION_TYPES",
     "COPIED_SOURCES",
     "COPIED_SOURCE_TABLES",
     "DIVIDER_COLUMN",
-    "DIVIDER_NORM_COLUMN",
-    "DIVIDER_NORM_VALUE",
-    "DIVIDER_RAW_COLUMN",
-    "DIVIDER_RAW_VALUE",
     "DIVIDER_VALUE",
     "DROPPED_TABLE_COLUMNS",
     "NORMALIZED_COLUMNS",
     "POS_LABELS",
+    "RELATION_NORMALIZED_COLUMNS",
+    "RELATION_TYPE_LABELS",
     "TABLE_DIVIDERS",
-    "TABLE_SOURCE_COLUMNS",
 ]

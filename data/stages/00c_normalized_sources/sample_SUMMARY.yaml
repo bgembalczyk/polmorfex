@@ -3,24 +3,24 @@ stats:
   per_source:
     ccpl: 56380
     kaikki_enwiktionary: 82872
-    kaikki_plwiktionary: 329599
-    morphynet: 116221
+    kaikki_plwiktionary: 329598
+    morphynet: 133873
     nkjp1m: 35642
     obserwatorium_uw: 6421
     plwordnet: 194771
     polimorf: 5921555
-    polish_wfn: 262887
+    polish_wfn: 452104
     sgjp: 5228113
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3818
-  total_records: 12238669
+  total_records: 12445537
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 31
-    bytes: 4248
+    bytes: 4085
     columns:
     - form
     - lemma
@@ -43,11 +43,24 @@ tables:
     - fon.wokaliczność
     - DIVIDER
     - ns
-    - dataset
+  kaikki_enwiktionary/sample_affixes.tsv:
+    path: kaikki_enwiktionary/sample_affixes.tsv
+    rows: 67
+    bytes: 3753
+    columns:
+    - form
+    - affix
+    - affix_type
+    - odm.liczba
+    - odm.przypadek
+    - odm.rodzaj
+    - DIVIDER
+    - senses.tags
+    - senses.id.hash
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
-    rows: 2839
-    bytes: 425626
+    rows: 2772
+    bytes: 353410
     columns:
     - form
     - lemma
@@ -62,14 +75,26 @@ tables:
     - czas_zaim.osoba
     - przym_przysl.stopień
     - zaim.akcent
-    - DIVIDER_NORM
+    - DIVIDER
     - senses.tags
-    - DIVIDER_RAW
+    - senses.id.hash
+  kaikki_plwiktionary/sample_affixes.tsv:
+    path: kaikki_plwiktionary/sample_affixes.tsv
+    rows: 15
+    bytes: 1188
+    columns:
+    - form
+    - affix
+    - affix_type
+    - odm.liczba
+    - odm.przypadek
+    - odm.rodzaj
+    - DIVIDER
     - senses.id.hash
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
-    rows: 1829
-    bytes: 205371
+    rows: 1814
+    bytes: 204204
     columns:
     - form
     - lemma
@@ -85,23 +110,34 @@ tables:
   kaikki_plwiktionary/sample_relations.tsv:
     path: kaikki_plwiktionary/sample_relations.tsv
     rows: 300
-    bytes: 9830
+    bytes: 17432
     columns:
-    - source_lemma
+    - source
     - target
     - relation_type
+    - DIVIDER
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
-    storage: git
-    rows: 200
-    bytes: 13531
+    rows: 145
+    bytes: 6848
     columns:
     - lemma
     - pos
     - DIVIDER
-    - morpheme
-    - affix_type
-    - dataset
+    storage: git
+  morphynet/sample_relations.tsv:
+    path: morphynet/sample_relations.tsv
+    rows: 100
+    bytes: 9357
+    columns:
+    - source
+    - target
+    - relation_type
+    - source_pos
+    - target_pos
+    - affix
+    - DIVIDER
+    storage: git
   nkjp1m/sample_records.tsv:
     path: nkjp1m/sample_records.tsv
     storage: git
@@ -208,44 +244,47 @@ tables:
     - czas.tryb
     - czas.aspekt
     - przym_przysl.stopień
-    - DIVIDER
     - segmentation
+    - DIVIDER
     - sources
-  wiktionary_prefixes/sample_records.tsv:
-    path: wiktionary_prefixes/sample_records.tsv
+  wiktionary_prefixes/sample_affixes.tsv:
+    path: wiktionary_prefixes/sample_affixes.tsv
     rows: 139
-    bytes: 5146
+    bytes: 5431
     columns:
-    - lemma
-    - pos
+    - affix
+    - affix_type
     - DIVIDER
     storage: git
   wiktionary_prefixes/sample_relations.tsv:
     path: wiktionary_prefixes/sample_relations.tsv
     rows: 126
-    bytes: 3187
+    bytes: 7473
     columns:
-    - source_lemma
+    - source
     - target
     - relation_type
+    - DIVIDER
     storage: git
-  wiktionary_suffixes/sample_records.tsv:
-    path: wiktionary_suffixes/sample_records.tsv
+  wiktionary_suffixes/sample_affixes.tsv:
+    path: wiktionary_suffixes/sample_affixes.tsv
     rows: 324
-    bytes: 16600
+    bytes: 17821
     columns:
     - form
-    - lemma
-    - pos
+    - affix
+    - affix_type
+    - target_pos
     - DIVIDER
     - kind
     storage: git
   wiktionary_suffixes/sample_relations.tsv:
     path: wiktionary_suffixes/sample_relations.tsv
     rows: 235
-    bytes: 5293
+    bytes: 13285
     columns:
-    - source_lemma
+    - source
     - target
     - relation_type
+    - DIVIDER
     storage: git

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.parsed_sources.constants import (
+    AFFIX_TYPE_LABELS,
     CLASS_MOOD_LABELS,
     CTAG_FEATURE_SLOTS,
     NORMALIZED_COLUMNS,
@@ -1227,26 +1228,88 @@ def _build_plwordnet_entries(header: list[str], rel: str) -> RowNormalizer:
     ]
 
 
-def _build_morphynet(header: list[str], rel: str) -> RowNormalizer:
-    sw = _col_index(header, "source_word", rel)
-    tw = _col_index(header, "target_word", rel)
-    sp = _col_index(header, "source_pos", rel)
-    tp = _col_index(header, "target_pos", rel)
-    return lambda cells: [
-        ("", cells[sw], _pos_label(MORPHYNET_POS_MAP[cells[sp]]), ""),
-        ("", cells[tw], _pos_label(MORPHYNET_POS_MAP[cells[tp]]), ""),
-    ]
+def normalize_morphynet_pos(raw: str) -> str:
+    """Map a MorphyNet POS code to a Polish full label or ``''``."""
+    return _pos_label(MORPHYNET_POS_MAP[raw])
 
 
-def _build_polish_wfn(header: list[str], rel: str) -> RowNormalizer:
-    wi = _col_index(header, "word", rel)
+_UW_PHRASE_LABELS: frozenset[str] = frozenset(
+    {
+        "Wyrażenie rzeczownikowe",
+        "Zwrot",
+        "Wyrażenie określające",
+        "Fraza",
+    }
+)
 
-    def _norm(cells: list[str]) -> list[NormalizedRow]:
-        word = cells[wi]
-        pos = _pos_label("affix") if word[:1] in {"+", "-"} else ""
-        return [("", word, pos, "")]
 
-    return _norm
+def normalize_affix_text(text: str) -> str:
+    """Strip leading ``-``/``+`` and trailing ``-`` from an affix."""
+    return text.strip().lstrip("-+").rstrip("-")
+
+
+def infer_uw_pos(tags_label: str) -> str:
+    """Return ``'fraza'`` when UW ``tags.label`` marks a phrase."""
+    if not tags_label:
+        return ""
+    if any(
+        part.strip() in _UW_PHRASE_LABELS for part in tags_label.split(",")
+    ):
+        return _pos_label("phrase")
+    return ""
+
+
+def normalize_polish_wfn_pos(word: str) -> str:
+    """Return ``'afiks'`` for Polish WFN affix nodes, else ``''``."""
+    return _pos_label("affix") if word[:1] in {"+", "-"} else ""
+
+
+def infer_affix_type(lemma: str, raw_hint: str = "") -> str:
+    """Return ``'prefiks'``, ``'sufiks'``, or ``''`` for an affix."""
+    if raw_hint in AFFIX_TYPE_LABELS:
+        return AFFIX_TYPE_LABELS[raw_hint]
+    if lemma.endswith("-") and not lemma.startswith(("-", "+")):
+        return "prefiks"
+    if lemma.startswith(("-", "+")) and not lemma.endswith("-"):
+        return "sufiks"
+    return ""
+
+
+def _plwikt_affix_hint(tags: list[str]) -> str:
+    has_pref = "prefix" in tags
+    has_suf = "suffix" in tags
+    if has_pref and not has_suf:
+        return "prefix"
+    if has_suf and not has_pref:
+        return "suffix"
+    return ""
+
+
+def build_affix_type_resolver(
+    ctx: TableContext, header: list[str]
+) -> Callable[[list[str], str], str]:
+    """Build ``(raw_cells, lemma) -> affix_type`` for one source."""
+    if ctx.source == "kaikki_enwiktionary" and "pos" in header:
+        pi = header.index("pos")
+        return lambda cells, lemma: infer_affix_type(
+            lemma, unquote_json_str(cells[pi])
+        )
+    if (
+        ctx.source == "kaikki_plwiktionary"
+        and ctx.filename == "related.tsv"
+        and "tags_id" in header
+    ):
+        ti = header.index("tags_id")
+        schemas: dict[str, list[str]] = _read_json_id_map(
+            ctx.src_root / ctx.source / "related_tags_schemas.tsv",
+            "schema_id",
+            "tags",
+        )
+        hints = {k: _plwikt_affix_hint(v) for k, v in schemas.items()}
+        return lambda cells, lemma: infer_affix_type(
+            lemma, hints.get(cells[ti], "") if cells[ti] else ""
+        )
+    return lambda _cells, lemma: infer_affix_type(lemma)
 
 
 def _build_suffix_forms(header: list[str], rel: str) -> RowNormalizer:
@@ -1315,10 +1378,6 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
     ),
     ("plwordnet", "lexical_entries.tsv"): (
         lambda ctx, h: _build_plwordnet_entries(h, ctx.rel)
-    ),
-    ("morphynet", "records.tsv"): lambda ctx, h: _build_morphynet(h, ctx.rel),
-    ("polish_wfn", "records.tsv"): lambda ctx, h: _build_polish_wfn(
-        h, ctx.rel
     ),
     ("wiktionary_suffixes", "suffix_forms.tsv"): (
         lambda ctx, h: _build_suffix_forms(h, ctx.rel)
