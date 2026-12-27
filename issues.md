@@ -576,7 +576,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `src/polmorfex/pipeline/etymology_cleanup/functions.py`
   (obecnie 12). Usunąć wiodący `_` z nazw, zaktualizować wywołania
   i importy oraz zachować sygnatury i wyniki przetwarzania etymologii.
-- [ ] Przenieść `_render_etymology_node` i `_set_template_arg` z
+- [x] Przenieść `_render_etymology_node` i `_set_template_arg` z
   `pipeline/etymology_cleanup/etymology_node_merger.py` do
   `pipeline/etymology_cleanup/functions.py` jako publiczne funkcje
   `render_etymology_node` i `set_template_arg`. Zaktualizować importy

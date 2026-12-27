@@ -5,7 +5,6 @@ from itertools import groupby
 from typing import TYPE_CHECKING, Any, cast
 
 from polmorfex.core.io import (
-    json_text,
     read_tsv_batches_arrow,
     read_tsv_header,
 )
@@ -19,54 +18,15 @@ from polmorfex.pipeline.etymology_cleanup.constants import (
     ETYMOLOGY_NODES_KEY,
     ETYMON_TEMPLATES,
 )
+from polmorfex.pipeline.etymology_cleanup.functions import (
+    render_etymology_node,
+    set_template_arg,
+)
 from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from pathlib import Path
-
-
-def _render_etymology_node(
-    node: dict[str, str], children: list[dict[str, str]]
-) -> str:
-    """Render a node with its lexical modifiers and descendants."""
-    lang, term = node["lang"], node["term"]
-    head = f"{lang}:{term}" if lang else term
-    if not head and node["relation"]:
-        head = f":{node['relation']}"
-    modifiers = [
-        f"<{label}:{node.get(key, '')}>"
-        for label, key in (("id", "sense_id"), ("alt", "alt"), ("t", "gloss"))
-        if node.get(key, "")
-    ]
-    if node["uncertain"] == "true":
-        modifiers.append("<unc>")
-    for relation, group in groupby(
-        children, key=lambda child: child["relation"]
-    ):
-        terms = "".join(f"<{child['rendered']}>" for child in group)
-        modifiers.append(f"<ety:{relation}{terms}>")
-    return head + "".join(modifiers)
-
-
-def _set_template_arg(
-    cells: dict[str, str],
-    arg_num: int,
-    template_idx: int,
-    value: str,
-) -> None:
-    """Set ``etymology_templates.args.<arg_num>[template_idx]``."""
-    column = f"etymology_templates.args.{arg_num}"
-    cell = cells.get(column, "")
-    if cell:
-        values = cast("list[object]", json.loads(cell))
-    else:
-        names = cast(
-            "list[object]", json.loads(cells["etymology_templates.name"])
-        )
-        values = [None] * len(names)
-    values[template_idx] = value
-    cells[column] = json_text(values)
 
 
 class EtymologyNodeMerger:
@@ -130,7 +90,7 @@ class EtymologyNodeMerger:
             root_node: dict[str, str] | None = None
             for node in reversed(list(group)):
                 children = list(reversed(parents.get(node["node_id"], [])))
-                rendered = _render_etymology_node(node, children)
+                rendered = render_etymology_node(node, children)
                 if parent := node["parent_node_id"]:
                     parents.setdefault(parent, []).append(
                         {**node, "rendered": rendered}
@@ -146,7 +106,7 @@ class EtymologyNodeMerger:
                 and root_node["relation"]
                 and (root_node["lang"] or root_node["term"])
             ):
-                _set_template_arg(
+                set_template_arg(
                     cells, _MERGE_ARG2, tmpl_idx, f":{root_node['relation']}"
                 )
-            _set_template_arg(cells, arg_num, tmpl_idx, root)
+            set_template_arg(cells, arg_num, tmpl_idx, root)

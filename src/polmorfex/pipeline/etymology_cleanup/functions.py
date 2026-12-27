@@ -16,7 +16,8 @@ Cleans Wiktionary ``etymology_templates.args.{1,2,3}`` values in
 import ast
 import json
 from dataclasses import replace
-from typing import TYPE_CHECKING
+from itertools import groupby
+from typing import TYPE_CHECKING, cast
 
 from polmorfex.core.io import (
     json_text,
@@ -563,3 +564,46 @@ def extract_etymology_links(cell: str) -> tuple[EtymologyLinkRow, ...]:
             )
         )
     return tuple(rows)
+
+
+def render_etymology_node(
+    node: dict[str, str], children: list[dict[str, str]]
+) -> str:
+    """Render a node with its lexical modifiers and descendants."""
+    lang, term = node["lang"], node["term"]
+    head = f"{lang}:{term}" if lang else term
+    if not head and node["relation"]:
+        head = f":{node['relation']}"
+    modifiers = [
+        f"<{label}:{node.get(key, '')}>"
+        for label, key in (("id", "sense_id"), ("alt", "alt"), ("t", "gloss"))
+        if node.get(key, "")
+    ]
+    if node["uncertain"] == "true":
+        modifiers.append("<unc>")
+    for relation, group in groupby(
+        children, key=lambda child: child["relation"]
+    ):
+        terms = "".join(f"<{child['rendered']}>" for child in group)
+        modifiers.append(f"<ety:{relation}{terms}>")
+    return head + "".join(modifiers)
+
+
+def set_template_arg(
+    cells: dict[str, str],
+    arg_num: int,
+    template_idx: int,
+    value: str,
+) -> None:
+    """Set ``etymology_templates.args.<arg_num>[template_idx]``."""
+    column = f"etymology_templates.args.{arg_num}"
+    cell = cells.get(column, "")
+    if cell:
+        values = cast("list[object]", json.loads(cell))
+    else:
+        names = cast(
+            "list[object]", json.loads(cells["etymology_templates.name"])
+        )
+        values = [None] * len(names)
+    values[template_idx] = value
+    cells[column] = json_text(values)
