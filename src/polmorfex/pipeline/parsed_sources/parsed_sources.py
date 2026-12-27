@@ -88,11 +88,10 @@ def _column_plan(
     rest_idx = [
         i for name, i in index_by_name.items() if name not in front_set
     ]
-    out_header = [
-        *NORMALIZED_COLUMNS,
-        DIVIDER_COLUMN,
-        *(header[i] for i in rest_idx),
-    ]
+    raw_tail = (
+        [DIVIDER_COLUMN, *(header[i] for i in rest_idx)] if rest_idx else []
+    )
+    out_header = [*NORMALIZED_COLUMNS, *raw_tail]
     return out_header, rest_idx
 
 
@@ -163,10 +162,10 @@ def _prune_empty_norm_cols(
 
 
 def _format_tail(raw_cells: list[str], raw_idx: list[int]) -> str:
-    raw_part = (
-        "\t" + "\t".join(raw_cells[i] for i in raw_idx) if raw_idx else ""
-    )
-    return f"\t{DIVIDER_VALUE}{raw_part}\n"
+    if not raw_idx:
+        return "\n"
+    raw_part = "\t".join(raw_cells[i] for i in raw_idx)
+    return f"\t{DIVIDER_VALUE}\t{raw_part}\n"
 
 
 def _mark_expanded_active(
@@ -348,7 +347,8 @@ def _update_columns(
                 if outcome.norm_idx is not None
                 else list(NORMALIZED_COLUMNS)
             )
-            updated["columns"] = [*norm_cols, DIVIDER_COLUMN, *filtered]
+            raw_tail = [DIVIDER_COLUMN, *filtered] if filtered else []
+            updated["columns"] = [*norm_cols, *raw_tail]
         else:
             updated["columns"] = filtered
     if isinstance(jcols := entry.get("json_columns"), list):
@@ -696,7 +696,6 @@ _EN_REL_COLS: list[str] = [
     "source",
     "target",
     "relation_type",
-    DIVIDER_COLUMN,
 ]
 _EN_ETYM_REL_MAP: dict[str, str] = {
     "der": "etymology_der",
@@ -775,7 +774,7 @@ def _write_kaikki_en_relations_file(
 
         def _emit(src_w: str, tgt_w: str, rlbl: str) -> None:
             nonlocal rows
-            out = f"{src_w}\t{tgt_w}\t{rlbl}\t{DIVIDER_VALUE}\n"
+            out = f"{src_w}\t{tgt_w}\t{rlbl}\n"
             if out not in seen:
                 seen.add(out)
                 writer.write(out)
@@ -977,7 +976,7 @@ def _read_pl_headwords(records_path: Path) -> list[str]:
         ]
 
 
-_PL_TAIL_COLS: list[str] = [DIVIDER_COLUMN]
+_PL_TAIL_COLS: list[str] = []
 
 
 def _stream_kaikki_pl_part(
@@ -988,7 +987,7 @@ def _stream_kaikki_pl_part(
     """Stream one plWiktionary lexicon table into split TSVs."""
     src = ctx.src_root / ctx.rel
     affix_label = POS_LABELS["affix"]
-    tail = f"\t{DIVIDER_VALUE}\n"
+    tail = "\n"
     with src.open(encoding="utf-8") as reader:
         first = reader.readline()
         if not first:
@@ -1094,7 +1093,7 @@ def _write_kaikki_pl_relations_file(
     edge_specs: list[tuple[str, str, str]],
     headwords: list[str],
 ) -> tuple[int, int]:
-    """Write deduplicated plWiktionary relations TSV with DIVIDER."""
+    """Write deduplicated plWiktionary relations TSV."""
     target = dst_root / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     rel_schemas_path = (
@@ -1111,7 +1110,7 @@ def _write_kaikki_pl_relations_file(
     seen: set[str] = set()
     row_count = 0
     with target.open("w", encoding="utf-8", newline="\n") as writer:
-        writer.write(f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}\n")
+        writer.write("source\ttarget\trelation_type\n")
         for edge_rel, target_col, rel_type in edge_specs:
             default_label = RELATION_TYPE_LABELS[rel_type]
             with (src_root / edge_rel).open(encoding="utf-8") as reader:
@@ -1147,9 +1146,7 @@ def _write_kaikki_pl_relations_file(
                         if tid
                         else default_label
                     )
-                    out_line = (
-                        f"{src_lemma}\t{tgt}\t{rel_label}\t{DIVIDER_VALUE}\n"
-                    )
+                    out_line = f"{src_lemma}\t{tgt}\t{rel_label}\n"
                     if out_line in seen:
                         continue
                     seen.add(out_line)
@@ -1290,7 +1287,7 @@ def _merge_kaikki_pl_container(
         rel_size, rel_rows = _write_kaikki_pl_relations_file(
             src_root, dst_root, rel_out, full_edges, headwords
         )
-        rel_cols = ["source", "target", "relation_type", DIVIDER_COLUMN]
+        rel_cols = ["source", "target", "relation_type"]
         rel_entry: dict[str, Any] = {
             "path": rel_out,
             "rows": rel_rows,
@@ -1461,13 +1458,13 @@ def _write_uw_records_file(
     seen_lemmas: set[str] = set()
     row_count = 0
     with target.open("w", encoding="utf-8", newline="\n") as writer:
-        writer.write(f"form\tlemma\tpos\tsłowotwórstwo\t{DIVIDER_COLUMN}\n")
+        writer.write("form\tlemma\tpos\tslowotw.typ\n")
         for lemma, tags in labeled:
             pos = infer_uw_pos(tags)
             wf = infer_uw_word_formation(tags)
             if not pos and not wf:
                 continue
-            out = f"\t{lemma}\t{pos}\t{wf}\t{DIVIDER_VALUE}\n"
+            out = f"\t{lemma}\t{pos}\t{wf}\n"
             if out in seen_lines:
                 continue
             seen_lines.add(out)
@@ -1475,7 +1472,7 @@ def _write_uw_records_file(
             writer.write(out)
             row_count += 1
         for form, lemma in attested:
-            out = f"{form}\t{lemma}\t\t\t{DIVIDER_VALUE}\n"
+            out = f"{form}\t{lemma}\t\t\n"
             if out in seen_lines:
                 continue
             seen_lines.add(out)
@@ -1492,7 +1489,7 @@ def _write_uw_records_file(
             if not lemma or lemma in seen_lemmas:
                 continue
             seen_lemmas.add(lemma)
-            writer.write(f"\t{lemma}\t\t\t{DIVIDER_VALUE}\n")
+            writer.write(f"\t{lemma}\t\t\n")
             row_count += 1
     return target.stat().st_size, row_count
 
@@ -1505,10 +1502,10 @@ def _write_uw_relations_file(
     seen: set[str] = set()
     row_count = 0
     with target.open("w", encoding="utf-8", newline="\n") as writer:
-        writer.write(f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}\n")
+        writer.write("source\ttarget\trelation_type\n")
         for src_lemma, tgt, rel_type in triples:
             rel_label = RELATION_TYPE_LABELS[rel_type]
-            out = f"{src_lemma}\t{tgt}\t{rel_label}\t{DIVIDER_VALUE}\n"
+            out = f"{src_lemma}\t{tgt}\t{rel_label}\n"
             if out in seen:
                 continue
             seen.add(out)
@@ -1583,8 +1580,7 @@ def _merge_obserwatorium_uw_container(
                 "form",
                 "lemma",
                 "pos",
-                "słowotwórstwo",
-                DIVIDER_COLUMN,
+                "slowotw.typ",
             ],
         },
         "relations": {
@@ -1592,7 +1588,7 @@ def _merge_obserwatorium_uw_container(
             "storage": "local",
             "rows": rel_rows,
             "bytes": rel_size,
-            "columns": ["source", "target", "relation_type", DIVIDER_COLUMN],
+            "columns": ["source", "target", "relation_type"],
         },
     }
     return out, rec_rows + rel_rows
@@ -1615,7 +1611,6 @@ _PLWN_REL_COLS: list[str] = [
     "relation_type",
     "source_pos",
     "target_pos",
-    DIVIDER_COLUMN,
 ]
 
 
@@ -1686,10 +1681,7 @@ def _write_plwn_relations_file(
             if rel_code == "derivation" and src_w == tgt_w:
                 continue
             rlbl = RELATION_TYPE_LABELS[rel_code]
-            out = (
-                f"{src_w}\t{tgt_w}\t{rlbl}\t{src_p}\t{tgt_p}"
-                f"\t{DIVIDER_VALUE}\n"
-            )
+            out = f"{src_w}\t{tgt_w}\t{rlbl}\t{src_p}\t{tgt_p}\n"
             if out in seen:
                 continue
             seen.add(out)
@@ -1710,8 +1702,7 @@ def _merge_plwordnet_container(
     )
     out_rel = str(PurePosixPath(ctx.rel).with_name("records.tsv"))
     (dst_root / ctx.rel).replace(dst_root / out_rel)
-    norm_cols = [NORMALIZED_COLUMNS[i] for i in (outcome.norm_idx or ())]
-    columns = [*norm_cols, DIVIDER_COLUMN]
+    columns = [NORMALIZED_COLUMNS[i] for i in (outcome.norm_idx or ())]
     entry: dict[str, Any] = {
         "path": out_rel,
         "rows": outcome.rows,
@@ -1837,7 +1828,7 @@ def _build_affix_relations_entry(
     sample_info: tuple[Path, str | None] | None = None,
 ) -> tuple[dict[str, Any], int]:
     rel_out = str(PurePosixPath(rec_rel).with_name("relations.tsv"))
-    rel_cols = ["source", "target", "relation_type", DIVIDER_COLUMN]
+    rel_cols = ["source", "target", "relation_type"]
     triples = _read_affix_example_triples(rec_src_path, lemma_col)
     rsize, rrows = _write_uw_relations_file(dst_root / rel_out, triples)
     entry: dict[str, Any] = {
@@ -1877,10 +1868,10 @@ def _build_prefixes_affixes_file(
     ):
         header = split_tsv_line(fh.readline())
         (pi,) = _uw_col_idx(header, ("prefix",), str(src_path))
-        writer.write(f"affix\taffix_type\t{DIVIDER_COLUMN}\n")
+        writer.write("affix\taffix_type\n")
         for line in fh:
             prefix = normalize_affix_text(split_tsv_line(line)[pi])
-            out = f"{prefix}\tprefiks\t{DIVIDER_VALUE}\n"
+            out = f"{prefix}\tprefiks\n"
             if out in seen:
                 continue
             seen.add(out)
@@ -1900,7 +1891,7 @@ def _merge_wiktionary_prefixes_container(
     rec_src = src_root / rec_rel
     aff_rel = str(PurePosixPath(rec_rel).with_name("affixes.tsv"))
     size, rows = _build_prefixes_affixes_file(dst_root / aff_rel, rec_src)
-    cols = ["affix", "affix_type", DIVIDER_COLUMN]
+    cols = ["affix", "affix_type"]
     aff_entry: dict[str, Any] = {
         "path": aff_rel,
         "rows": rows,
@@ -1942,7 +1933,7 @@ def _merge_wiktionary_prefixes_container(
     return {"affixes": aff_entry, "relations": rel_entry}, rows + rel_rows
 
 
-_SUF_TAIL_COLS: list[str] = [DIVIDER_COLUMN]
+_SUF_TAIL_COLS: list[str] = []
 
 
 def _emit_suffix_row(
@@ -1974,7 +1965,7 @@ def _write_suffixes_affixes_part(
 ) -> int:
     rel = str(src_path)
     written = 0
-    tail = f"\t{DIVIDER_VALUE}\n"
+    tail = "\n"
     with src_path.open(encoding="utf-8") as fh:
         header = split_tsv_line(fh.readline())
         si, ki = _uw_col_idx(header, ("suffix", "kind"), rel)
@@ -2017,7 +2008,7 @@ def _write_suffix_forms_part(
     with src_path.open(encoding="utf-8") as fh:
         header = split_tsv_line(fh.readline())
         si, mi = _uw_col_idx(header, ("suffix", "meaning_en"), rel)
-        tail = f"\t{DIVIDER_VALUE}\n"
+        tail = "\n"
         for line in fh:
             cells = split_tsv_line(line)
             suffix = normalize_affix_text(cells[si])
@@ -2167,10 +2158,8 @@ def _build_morphynet_files(
     ):
         header = split_tsv_line(fh.readline())
         sw, tw, sp, tp, mi, ai = _uw_col_idx(header, req, rel)
-        rec_out.write(f"lemma\tpos\t{DIVIDER_COLUMN}\n")
-        rel_out.write(
-            "\t".join((*RELATION_NORMALIZED_COLUMNS, DIVIDER_COLUMN)) + "\n"
-        )
+        rec_out.write("lemma\tpos\n")
+        rel_out.write("\t".join(RELATION_NORMALIZED_COLUMNS) + "\n")
         for line in fh:
             cells = split_tsv_line(line)
             affix = cells[ai]
@@ -2182,7 +2171,7 @@ def _build_morphynet_files(
             src_pos = normalize_morphynet_pos(cells[sp])
             tgt_pos = normalize_morphynet_pos(cells[tp])
             for lemma, pos in ((src_word, src_pos), (tgt_word, tgt_pos)):
-                rec_line = f"{lemma}\t{pos}\t{DIVIDER_VALUE}\n"
+                rec_line = f"{lemma}\t{pos}\n"
                 if rec_line not in seen_rec:
                     seen_rec.add(rec_line)
                     rec_out.write(rec_line)
@@ -2190,7 +2179,7 @@ def _build_morphynet_files(
             norm_affix = normalize_affix_text(cells[mi])
             rel_line = (
                 f"{src_word}\t{tgt_word}\t{rel_type}\t"
-                f"{src_pos}\t{tgt_pos}\t{norm_affix}\t{DIVIDER_VALUE}\n"
+                f"{src_pos}\t{tgt_pos}\t{norm_affix}\n"
             )
             if rel_line not in seen_rel:
                 seen_rel.add(rel_line)
@@ -2214,8 +2203,8 @@ def _merge_morphynet_container(
     (rec_size, rec_rows), (rel_size, rel_rows) = _build_morphynet_files(
         src_root / rec_rel, dst_root / rec_rel, dst_root / rel_out
     )
-    rec_cols = ["lemma", "pos", DIVIDER_COLUMN]
-    rel_cols = [*RELATION_NORMALIZED_COLUMNS, DIVIDER_COLUMN]
+    rec_cols = ["lemma", "pos"]
+    rel_cols = list(RELATION_NORMALIZED_COLUMNS)
     rec_entry: dict[str, Any] = {
         "path": rec_rel,
         "rows": rec_rows,
@@ -2317,24 +2306,22 @@ def _build_polish_wfn_files(
         _ni, wi, pi = _uw_col_idx(
             header, ("node_id", "word", "parent_id"), rel
         )
-        rec_out.write(f"lemma\t{DIVIDER_COLUMN}\n")
-        aff_out.write(f"affix\taffix_type\t{DIVIDER_COLUMN}\n")
-        rel_out.write(f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}\n")
+        rec_out.write("lemma\n")
+        aff_out.write("affix\taffix_type\n")
+        rel_out.write("source\ttarget\trelation_type\n")
         for line in fh:
             cells = split_tsv_line(line)
             word, parent_id = cells[wi], cells[pi]
             is_aff = normalize_polish_wfn_pos(word) == affix_label
             tgt_word = normalize_affix_text(word) if is_aff else word
             if is_aff:
-                out_line = (
-                    f"{tgt_word}\t{infer_affix_type(word)}\t{DIVIDER_VALUE}\n"
-                )
+                out_line = f"{tgt_word}\t{infer_affix_type(word)}\n"
                 if out_line not in seen_aff:
                     seen_aff.add(out_line)
                     aff_out.write(out_line)
                     counts[1] += 1
             else:
-                out_line = f"{word}\t{DIVIDER_VALUE}\n"
+                out_line = f"{word}\n"
                 if out_line not in seen_rec:
                     seen_rec.add(out_line)
                     rec_out.write(out_line)
@@ -2346,7 +2333,7 @@ def _build_polish_wfn_files(
                 msg = f"Unknown parent_id {parent_id!r} in {rel}"
                 raise ValueError(msg)
             src_word = _norm_wfn_node(parent_word)
-            rline = f"{src_word}\t{tgt_word}\t{deriv_label}\t{DIVIDER_VALUE}\n"
+            rline = f"{src_word}\t{tgt_word}\t{deriv_label}\n"
             if rline not in seen_rel:
                 seen_rel.add(rline)
                 rel_out.write(rline)
@@ -2384,9 +2371,9 @@ def _merge_polish_wfn_container(
         (dst_root / rec_rel, dst_root / aff_out, dst_root / rel_out),
         word_by_id,
     )
-    rec_cols = ["lemma", DIVIDER_COLUMN]
-    aff_cols = ["affix", "affix_type", DIVIDER_COLUMN]
-    rel_cols = ["source", "target", "relation_type", DIVIDER_COLUMN]
+    rec_cols = ["lemma"]
+    aff_cols = ["affix", "affix_type"]
+    rel_cols = ["source", "target", "relation_type"]
     rec_entry: dict[str, Any] = {
         "path": rec_rel,
         "rows": rec_rows,
@@ -2600,37 +2587,90 @@ def _maybe_merge_container(
     return None
 
 
+def _collect_table_paths(node: dict[str, Any], out: set[str] | None) -> None:
+    if out is None:
+        return
+    raw_path = node.get("path")
+    if isinstance(raw_path, str) and raw_path.endswith(".tsv"):
+        out.add(raw_path)
+    for key, value in node.items():
+        if key in (
+            "sample_file",
+            "deferred_file",
+            "deferred_files",
+            "raw_deferred_file",
+            "raw_deferred_files",
+            "removed_file",
+        ):
+            continue
+        if isinstance(value, dict):
+            _collect_table_paths(value, out)
+
+
+@dataclass(frozen=True, slots=True)
+class _CopyScope:
+    source: str
+    allowed_files: frozenset[str] | None = None
+    normalized_paths: set[str] | None = None
+
+
+def _record_normalized(
+    scope: _CopyScope,
+    raw_path: object,
+    front: tuple[str, ...] | None,
+    *,
+    keep_own: bool,
+) -> None:
+    if (
+        scope.normalized_paths is not None
+        and isinstance(raw_path, str)
+        and keep_own
+        and front is not None
+    ):
+        scope.normalized_paths.add(raw_path)
+
+
+def _should_skip_key(
+    key: str, front: tuple[str, ...] | None, source: str
+) -> bool:
+    return key.startswith("deferred_") or (
+        key == "derived_row_families"
+        and front is not None
+        and source in ("polimorf", "sgjp")
+    )
+
+
 def _copy_node(
     src_root: Path,
     dst_root: Path,
     node: dict[str, Any],
-    *,
-    source: str,
-    allowed_files: frozenset[str] | None = None,
+    scope: _CopyScope,
 ) -> tuple[dict[str, Any] | None, int]:
     """Copy or normalize non-deferred Stage 00b files under ``node``."""
     raw_path = node.get("path")
     has_path = isinstance(raw_path, str)
     if (
         merged := _maybe_merge_container(
-            src_root, dst_root, node, source, has_path=has_path
+            src_root, dst_root, node, scope.source, has_path=has_path
         )
     ) is not None:
+        _collect_table_paths(merged[0], scope.normalized_paths)
         return merged
     keep_own = not isinstance(raw_path, str) or _is_kept_path(
-        raw_path, allowed_files
+        raw_path, scope.allowed_files
     )
     dropped, front, ctx, outcome = _copy_own_if_kept(
-        src_root, dst_root, node, source, should_copy=has_path and keep_own
+        src_root,
+        dst_root,
+        node,
+        scope.source,
+        should_copy=has_path and keep_own,
     )
+    _record_normalized(scope, raw_path, front, keep_own=keep_own)
     rows = outcome.rows
     copied: dict[str, Any] = {}
     for key, value in node.items():
-        if key.startswith("deferred_") or (
-            key == "derived_row_families"
-            and front is not None
-            and source in ("polimorf", "sgjp")
-        ):
+        if _should_skip_key(key, front, scope.source):
             continue
         if key == "sample_file" and isinstance(value, dict):
             if keep_own:
@@ -2638,13 +2678,7 @@ def _copy_node(
                     ctx, dst_root, value, (dropped, front, outcome.norm_idx)
                 )
         elif isinstance(value, dict):
-            child, child_rows = _copy_node(
-                src_root,
-                dst_root,
-                value,
-                source=source,
-                allowed_files=allowed_files,
-            )
+            child, child_rows = _copy_node(src_root, dst_root, value, scope)
             if child is not None:
                 copied[key] = child
                 rows += 0 if has_path else child_rows
@@ -2701,17 +2735,26 @@ class ParsedSources(SourceTableResult):
         total_raw_deferred = 0
         enabled = COPIED_SOURCES | COPIED_SOURCE_TABLES.keys()
         for source in sorted(selected & enabled):
-            allowed = COPIED_SOURCE_TABLES.get(source)
+            scope = _CopyScope(
+                source=source,
+                allowed_files=COPIED_SOURCE_TABLES.get(source),
+                normalized_paths=set(),
+            )
             copied, rows = _copy_node(
                 opts.source_words_dir,
                 opts.output_dir,
                 available[source],
-                source=source,
-                allowed_files=allowed,
+                scope,
             )
             if copied is not None:
+                norm_set = frozenset(scope.normalized_paths or ())
                 active_rows, def_rows, rem_rows, raw_def_rows, cleaned = (
-                    clean_source_summary(opts.output_dir, source, copied)
+                    clean_source_summary(
+                        opts.output_dir,
+                        source,
+                        copied,
+                        normalized_paths=norm_set,
+                    )
                 )
                 tables[source] = copied
                 counts[source] = active_rows if cleaned else rows
@@ -2733,8 +2776,8 @@ class ParsedSources(SourceTableResult):
                 "description": (
                     "Stage 00c normalized TSV tables (records.tsv,"
                     " affixes.tsv, relations.tsv) with type-specific"
-                    " normalized columns, single DIVIDER, and remaining"
-                    " RAW columns."
+                    " normalized columns, and DIVIDER only before"
+                    " remaining RAW columns."
                 ),
                 "tables": tables,
                 "stats": stats,

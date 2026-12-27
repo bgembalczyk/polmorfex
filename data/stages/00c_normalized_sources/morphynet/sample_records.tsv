@@ -1,146 +1,146 @@
-lemma	pos	DIVIDER
-różowy	przymiotnik	<-- NORMALIZED | RAW -->
-różowawy	przymiotnik	<-- NORMALIZED | RAW -->
-uważny	przymiotnik	<-- NORMALIZED | RAW -->
-nieuważny	przymiotnik	<-- NORMALIZED | RAW -->
-dziadek	rzeczownik	<-- NORMALIZED | RAW -->
-pradziadek	rzeczownik	<-- NORMALIZED | RAW -->
-mięsień	rzeczownik	<-- NORMALIZED | RAW -->
-mięśniowy	przymiotnik	<-- NORMALIZED | RAW -->
-Dziadkowiec	rzeczownik	<-- NORMALIZED | RAW -->
-ćpać	czasownik	<-- NORMALIZED | RAW -->
-ćpun	rzeczownik	<-- NORMALIZED | RAW -->
-jasnoróżowy	przymiotnik	<-- NORMALIZED | RAW -->
-mięśniak	rzeczownik	<-- NORMALIZED | RAW -->
-ćpanie	rzeczownik	<-- NORMALIZED | RAW -->
-jankes	rzeczownik	<-- NORMALIZED | RAW -->
-jankeski	przymiotnik	<-- NORMALIZED | RAW -->
-sowietologia	rzeczownik	<-- NORMALIZED | RAW -->
-sowietologiczny	przymiotnik	<-- NORMALIZED | RAW -->
-dotyk	rzeczownik	<-- NORMALIZED | RAW -->
-dotykowy	przymiotnik	<-- NORMALIZED | RAW -->
-jankeska	rzeczownik	<-- NORMALIZED | RAW -->
-Jankes	rzeczownik	<-- NORMALIZED | RAW -->
-Jankeska	rzeczownik	<-- NORMALIZED | RAW -->
-łono	rzeczownik	<-- NORMALIZED | RAW -->
-łonowy	przymiotnik	<-- NORMALIZED | RAW -->
-powolny	przymiotnik	<-- NORMALIZED | RAW -->
-powolność	rzeczownik	<-- NORMALIZED | RAW -->
-prawica	rzeczownik	<-- NORMALIZED | RAW -->
-prawicowy	przymiotnik	<-- NORMALIZED | RAW -->
-różowo	przysłówek	<-- NORMALIZED | RAW -->
-powolnie	przysłówek	<-- NORMALIZED | RAW -->
-dewastować	czasownik	<-- NORMALIZED | RAW -->
-zdewastować	czasownik	<-- NORMALIZED | RAW -->
-marzyciel	rzeczownik	<-- NORMALIZED | RAW -->
-marzycielski	przymiotnik	<-- NORMALIZED | RAW -->
-marzycielka	rzeczownik	<-- NORMALIZED | RAW -->
-uważność	rzeczownik	<-- NORMALIZED | RAW -->
-uważnie	przysłówek	<-- NORMALIZED | RAW -->
-korelacja	rzeczownik	<-- NORMALIZED | RAW -->
-korelować	czasownik	<-- NORMALIZED | RAW -->
-bezstronny	przymiotnik	<-- NORMALIZED | RAW -->
-bezstronność	rzeczownik	<-- NORMALIZED | RAW -->
-snuć	czasownik	<-- NORMALIZED | RAW -->
-osnowa	rzeczownik	<-- NORMALIZED | RAW -->
-marzycielstwo	rzeczownik	<-- NORMALIZED | RAW -->
-mililitr	rzeczownik	<-- NORMALIZED | RAW -->
-mililitrowy	przymiotnik	<-- NORMALIZED | RAW -->
-nasnuć	czasownik	<-- NORMALIZED | RAW -->
-osnuć	czasownik	<-- NORMALIZED | RAW -->
-posnuć	czasownik	<-- NORMALIZED | RAW -->
-rozsnuć	czasownik	<-- NORMALIZED | RAW -->
-usnuć	czasownik	<-- NORMALIZED | RAW -->
-wsnuć	czasownik	<-- NORMALIZED | RAW -->
-wysnuć	czasownik	<-- NORMALIZED | RAW -->
-zasnuć	czasownik	<-- NORMALIZED | RAW -->
-różowiutki	przymiotnik	<-- NORMALIZED | RAW -->
-nota	rzeczownik	<-- NORMALIZED | RAW -->
-notka	rzeczownik	<-- NORMALIZED | RAW -->
-androginia	rzeczownik	<-- NORMALIZED | RAW -->
-androginiczny	przymiotnik	<-- NORMALIZED | RAW -->
-asymetria	rzeczownik	<-- NORMALIZED | RAW -->
-asymetryczny	przymiotnik	<-- NORMALIZED | RAW -->
-bezstronnie	przysłówek	<-- NORMALIZED | RAW -->
-dziadeczek	rzeczownik	<-- NORMALIZED | RAW -->
-dziadkowy	przymiotnik	<-- NORMALIZED | RAW -->
-notować	czasownik	<-- NORMALIZED | RAW -->
-różowość	rzeczownik	<-- NORMALIZED | RAW -->
-różowić	czasownik	<-- NORMALIZED | RAW -->
-różowiuchny	przymiotnik	<-- NORMALIZED | RAW -->
-dotykać	czasownik	<-- NORMALIZED | RAW -->
-dotykalny	przymiotnik	<-- NORMALIZED | RAW -->
-Saudyjczyk	rzeczownik	<-- NORMALIZED | RAW -->
-Saudyjka	rzeczownik	<-- NORMALIZED | RAW -->
-wyczesywać	czasownik	<-- NORMALIZED | RAW -->
-wyczesywanie	rzeczownik	<-- NORMALIZED | RAW -->
-podciśnienie	rzeczownik	<-- NORMALIZED | RAW -->
-podciśnieniowy	przymiotnik	<-- NORMALIZED | RAW -->
-echolalia	rzeczownik	<-- NORMALIZED | RAW -->
-echolaliczny	przymiotnik	<-- NORMALIZED | RAW -->
-niekonsekwentny	przymiotnik	<-- NORMALIZED | RAW -->
-niekonsekwentność	rzeczownik	<-- NORMALIZED | RAW -->
-niekonsekwentnie	przysłówek	<-- NORMALIZED | RAW -->
-powolniak	rzeczownik	<-- NORMALIZED | RAW -->
-autokorelacja	rzeczownik	<-- NORMALIZED | RAW -->
-korelacyjny	przymiotnik	<-- NORMALIZED | RAW -->
-dębiczanin	rzeczownik	<-- NORMALIZED | RAW -->
-dębiczanka	rzeczownik	<-- NORMALIZED | RAW -->
-ćpacz	rzeczownik	<-- NORMALIZED | RAW -->
-ćpnąć	czasownik	<-- NORMALIZED | RAW -->
-zaćpać	czasownik	<-- NORMALIZED | RAW -->
-ceklarz	rzeczownik	<-- NORMALIZED | RAW -->
-ceklarstwo	rzeczownik	<-- NORMALIZED | RAW -->
-ceklarka	rzeczownik	<-- NORMALIZED | RAW -->
-ceklarski	przymiotnik	<-- NORMALIZED | RAW -->
-kapsel	rzeczownik	<-- NORMALIZED | RAW -->
-kapslowy	przymiotnik	<-- NORMALIZED | RAW -->
-powątpiewać	czasownik	<-- NORMALIZED | RAW -->
-powątpiewanie	rzeczownik	<-- NORMALIZED | RAW -->
-przyznawać	czasownik	<-- NORMALIZED | RAW -->
-przyznawanie	rzeczownik	<-- NORMALIZED | RAW -->
-szarawy	przymiotnik	<-- NORMALIZED | RAW -->
-szarawo	przysłówek	<-- NORMALIZED | RAW -->
-prawicowiec	rzeczownik	<-- NORMALIZED | RAW -->
-prawiczek	rzeczownik	<-- NORMALIZED | RAW -->
-prawicówka	rzeczownik	<-- NORMALIZED | RAW -->
-dyżurny	przymiotnik	<-- NORMALIZED | RAW -->
-dyżurna	rzeczownik	<-- NORMALIZED | RAW -->
-timokracja	rzeczownik	<-- NORMALIZED | RAW -->
-timokratyczny	przymiotnik	<-- NORMALIZED | RAW -->
-łoniak	rzeczownik	<-- NORMALIZED | RAW -->
-proklamować	czasownik	<-- NORMALIZED | RAW -->
-proklamacja	rzeczownik	<-- NORMALIZED | RAW -->
-proklamowanie	rzeczownik	<-- NORMALIZED | RAW -->
-dewastacja	rzeczownik	<-- NORMALIZED | RAW -->
-dewastator	rzeczownik	<-- NORMALIZED | RAW -->
-dewastowanie	rzeczownik	<-- NORMALIZED | RAW -->
-makulatura	rzeczownik	<-- NORMALIZED | RAW -->
-makulaturowy	przymiotnik	<-- NORMALIZED | RAW -->
-gastroenterolog	rzeczownik	<-- NORMALIZED | RAW -->
-gastroenterologia	rzeczownik	<-- NORMALIZED | RAW -->
-gastroenterologiczny	przymiotnik	<-- NORMALIZED | RAW -->
-falset	rzeczownik	<-- NORMALIZED | RAW -->
-falsetowy	przymiotnik	<-- NORMALIZED | RAW -->
-falsecista	rzeczownik	<-- NORMALIZED | RAW -->
-falsetysta	rzeczownik	<-- NORMALIZED | RAW -->
-falsecik	rzeczownik	<-- NORMALIZED | RAW -->
-kontrastowanie	rzeczownik	<-- NORMALIZED | RAW -->
-skontrastowanie	rzeczownik	<-- NORMALIZED | RAW -->
-snucie	rzeczownik	<-- NORMALIZED | RAW -->
-utrwalać	czasownik	<-- NORMALIZED | RAW -->
-utrwalacz	rzeczownik	<-- NORMALIZED | RAW -->
-utrwalanie	rzeczownik	<-- NORMALIZED | RAW -->
-regulaminowy	przymiotnik	<-- NORMALIZED | RAW -->
-regulaminowo	przysłówek	<-- NORMALIZED | RAW -->
-hetytologia	rzeczownik	<-- NORMALIZED | RAW -->
-hetytologiczny	przymiotnik	<-- NORMALIZED | RAW -->
-tczewianin	rzeczownik	<-- NORMALIZED | RAW -->
-tczewianka	rzeczownik	<-- NORMALIZED | RAW -->
-władysławianin	rzeczownik	<-- NORMALIZED | RAW -->
-władysławianka	rzeczownik	<-- NORMALIZED | RAW -->
-poganizowanie	rzeczownik	<-- NORMALIZED | RAW -->
-spoganizowanie	rzeczownik	<-- NORMALIZED | RAW -->
-letarg	rzeczownik	<-- NORMALIZED | RAW -->
-letargiczny	przymiotnik	<-- NORMALIZED | RAW -->
-dotyczyć	czasownik	<-- NORMALIZED | RAW -->
+lemma	pos
+różowy	przymiotnik
+różowawy	przymiotnik
+uważny	przymiotnik
+nieuważny	przymiotnik
+dziadek	rzeczownik
+pradziadek	rzeczownik
+mięsień	rzeczownik
+mięśniowy	przymiotnik
+Dziadkowiec	rzeczownik
+ćpać	czasownik
+ćpun	rzeczownik
+jasnoróżowy	przymiotnik
+mięśniak	rzeczownik
+ćpanie	rzeczownik
+jankes	rzeczownik
+jankeski	przymiotnik
+sowietologia	rzeczownik
+sowietologiczny	przymiotnik
+dotyk	rzeczownik
+dotykowy	przymiotnik
+jankeska	rzeczownik
+Jankes	rzeczownik
+Jankeska	rzeczownik
+łono	rzeczownik
+łonowy	przymiotnik
+powolny	przymiotnik
+powolność	rzeczownik
+prawica	rzeczownik
+prawicowy	przymiotnik
+różowo	przysłówek
+powolnie	przysłówek
+dewastować	czasownik
+zdewastować	czasownik
+marzyciel	rzeczownik
+marzycielski	przymiotnik
+marzycielka	rzeczownik
+uważność	rzeczownik
+uważnie	przysłówek
+korelacja	rzeczownik
+korelować	czasownik
+bezstronny	przymiotnik
+bezstronność	rzeczownik
+snuć	czasownik
+osnowa	rzeczownik
+marzycielstwo	rzeczownik
+mililitr	rzeczownik
+mililitrowy	przymiotnik
+nasnuć	czasownik
+osnuć	czasownik
+posnuć	czasownik
+rozsnuć	czasownik
+usnuć	czasownik
+wsnuć	czasownik
+wysnuć	czasownik
+zasnuć	czasownik
+różowiutki	przymiotnik
+nota	rzeczownik
+notka	rzeczownik
+androginia	rzeczownik
+androginiczny	przymiotnik
+asymetria	rzeczownik
+asymetryczny	przymiotnik
+bezstronnie	przysłówek
+dziadeczek	rzeczownik
+dziadkowy	przymiotnik
+notować	czasownik
+różowość	rzeczownik
+różowić	czasownik
+różowiuchny	przymiotnik
+dotykać	czasownik
+dotykalny	przymiotnik
+Saudyjczyk	rzeczownik
+Saudyjka	rzeczownik
+wyczesywać	czasownik
+wyczesywanie	rzeczownik
+podciśnienie	rzeczownik
+podciśnieniowy	przymiotnik
+echolalia	rzeczownik
+echolaliczny	przymiotnik
+niekonsekwentny	przymiotnik
+niekonsekwentność	rzeczownik
+niekonsekwentnie	przysłówek
+powolniak	rzeczownik
+autokorelacja	rzeczownik
+korelacyjny	przymiotnik
+dębiczanin	rzeczownik
+dębiczanka	rzeczownik
+ćpacz	rzeczownik
+ćpnąć	czasownik
+zaćpać	czasownik
+ceklarz	rzeczownik
+ceklarstwo	rzeczownik
+ceklarka	rzeczownik
+ceklarski	przymiotnik
+kapsel	rzeczownik
+kapslowy	przymiotnik
+powątpiewać	czasownik
+powątpiewanie	rzeczownik
+przyznawać	czasownik
+przyznawanie	rzeczownik
+szarawy	przymiotnik
+szarawo	przysłówek
+prawicowiec	rzeczownik
+prawiczek	rzeczownik
+prawicówka	rzeczownik
+dyżurny	przymiotnik
+dyżurna	rzeczownik
+timokracja	rzeczownik
+timokratyczny	przymiotnik
+łoniak	rzeczownik
+proklamować	czasownik
+proklamacja	rzeczownik
+proklamowanie	rzeczownik
+dewastacja	rzeczownik
+dewastator	rzeczownik
+dewastowanie	rzeczownik
+makulatura	rzeczownik
+makulaturowy	przymiotnik
+gastroenterolog	rzeczownik
+gastroenterologia	rzeczownik
+gastroenterologiczny	przymiotnik
+falset	rzeczownik
+falsetowy	przymiotnik
+falsecista	rzeczownik
+falsetysta	rzeczownik
+falsecik	rzeczownik
+kontrastowanie	rzeczownik
+skontrastowanie	rzeczownik
+snucie	rzeczownik
+utrwalać	czasownik
+utrwalacz	rzeczownik
+utrwalanie	rzeczownik
+regulaminowy	przymiotnik
+regulaminowo	przysłówek
+hetytologia	rzeczownik
+hetytologiczny	przymiotnik
+tczewianin	rzeczownik
+tczewianka	rzeczownik
+władysławianin	rzeczownik
+władysławianka	rzeczownik
+poganizowanie	rzeczownik
+spoganizowanie	rzeczownik
+letarg	rzeczownik
+letargiczny	przymiotnik
+dotyczyć	czasownik

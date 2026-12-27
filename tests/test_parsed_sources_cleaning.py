@@ -255,20 +255,20 @@ def test_clean_table_file_dedup_and_sample_no_route(tmp_path: Path) -> None:
     """Deduplicate apostrophe pairs without writing sample buckets."""
     root = tmp_path / "00c"
     (root / "polimorf").mkdir(parents=True)
-    header = f"form\tlemma\tpos\t{DIVIDER_COLUMN}\n"
+    header = "form\tlemma\tpos\n"
     (root / "polimorf" / "records.tsv").write_text(
         header
-        + f"fame\u2019owy\tfame\u2019owy\tprzymiotnik\t{DIVIDER_VALUE}\n"
-        + f"fame'owy\tfame'owy\tprzymiotnik\t{DIVIDER_VALUE}\n"
-        + f"quiz\tquiz\trzeczownik\t{DIVIDER_VALUE}\n"
-        + f"Polska\tPolska\trzeczownik\t{DIVIDER_VALUE}\n",
+        + "fame\u2019owy\tfame\u2019owy\tprzymiotnik\n"
+        + "fame'owy\tfame'owy\tprzymiotnik\n"
+        + "quiz\tquiz\trzeczownik\n"
+        + "Polska\tPolska\trzeczownik\n",
         encoding="utf-8",
     )
     (root / "polimorf" / "sample_records.tsv").write_text(
         header
-        + f"quiz\tquiz\trzeczownik\t{DIVIDER_VALUE}\n"
-        + f"bać się\tbać się\tczasownik\t{DIVIDER_VALUE}\n"
-        + f"MP3\tMP3\trzeczownik\t{DIVIDER_VALUE}\n",
+        + "quiz\tquiz\trzeczownik\n"
+        + "bać się\tbać się\tczasownik\n"
+        + "MP3\tMP3\trzeczownik\n",
         encoding="utf-8",
     )
     full = clean_table_file(root, "polimorf", "polimorf/records.tsv")
@@ -283,11 +283,12 @@ def test_clean_table_file_dedup_and_sample_no_route(tmp_path: Path) -> None:
         .splitlines()
     )
     assert lines == [
-        f"form\tlemma\tpos\t{DIVIDER_COLUMN}",
-        f"fame'owy\tfame'owy\tprzymiotnik\t{DIVIDER_VALUE}",
-        f"quiz\tquiz\trzeczownik\t{DIVIDER_VALUE}",
-        f"Polska\tPolska\trzeczownik\t{DIVIDER_VALUE}",
+        "form\tlemma\tpos",
+        "fame'owy\tfame'owy\tprzymiotnik",
+        "quiz\tquiz\trzeczownik",
+        "Polska\tPolska\trzeczownik",
     ]
+    assert DIVIDER_COLUMN not in lines[0]
     sample = clean_table_file(
         root,
         "polimorf",
@@ -299,6 +300,77 @@ def test_clean_table_file_dedup_and_sample_no_route(tmp_path: Path) -> None:
     assert sample.rows == 1
     assert not (root / "deferred").exists()
     assert not (root / "removed").exists()
+
+
+def test_clean_table_file_no_divider_skips_non_canonical_header(
+    tmp_path: Path,
+) -> None:
+    """Direct clean_table_file ignores non-canonical headers."""
+    root = tmp_path / "00c"
+    (root / "polish_wfn").mkdir(parents=True)
+    raw = "node_id\tword\tparent_id\n0\tbać się\t\n"
+    (root / "polish_wfn" / "records.tsv").write_text(raw, encoding="utf-8")
+    assert (
+        clean_table_file(root, "polish_wfn", "polish_wfn/records.tsv") is None
+    )
+    assert (root / "polish_wfn" / "records.tsv").read_text(
+        encoding="utf-8"
+    ) == raw
+
+
+def test_clean_table_file_with_divider_preserves_divider_and_raw(
+    tmp_path: Path,
+) -> None:
+    """Tables with RAW columns keep DIVIDER in active and buckets."""
+    root = tmp_path / "00c"
+    (root / "kaikki_enwiktionary").mkdir(parents=True)
+    header = f"form\tlemma\tpos\t{DIVIDER_COLUMN}\tsenses.tags\n"
+    (root / "kaikki_enwiktionary" / "records.tsv").write_text(
+        header
+        + f"kot\tkot\trzeczownik\t{DIVIDER_VALUE}\tcolloquial\n"
+        + f"bać się\tbać się\tczasownik\t{DIVIDER_VALUE}\trare\n"
+        + f"MP3\tMP3\trzeczownik\t{DIVIDER_VALUE}\t\n",
+        encoding="utf-8",
+    )
+    out = clean_table_file(
+        root, "kaikki_enwiktionary", "kaikki_enwiktionary/records.tsv"
+    )
+    assert out is not None
+    assert out.rows == 1
+    assert out.columns == [
+        "form",
+        "lemma",
+        "pos",
+        DIVIDER_COLUMN,
+        "senses.tags",
+    ]
+    active = (
+        (root / "kaikki_enwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert active == [
+        header.rstrip("\n"),
+        f"kot\tkot\trzeczownik\t{DIVIDER_VALUE}\tcolloquial",
+    ]
+    deferred = (
+        (root / "deferred" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert deferred[0] == (
+        f"form\tlemma\tpos\t{DIVIDER_COLUMN}\tsenses.tags\t"
+        "defer_reason\tdefer_columns"
+    )
+    removed = (
+        (root / "removed" / "kaikki_enwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert removed[0] == (
+        f"form\tlemma\tpos\t{DIVIDER_COLUMN}\tsenses.tags\t"
+        "remove_reason\tremove_columns"
+    )
 
 
 def test_ccpl_raw_and_norm_deferred_no_collision(tmp_path: Path) -> None:
@@ -386,6 +458,7 @@ def test_ccpl_raw_and_norm_deferred_no_collision(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
+    assert DIVIDER_COLUMN not in norm_def[0]
     assert norm_def[0].endswith("defer_reason\tdefer_columns")
     assert norm_def[1].endswith("\tforeign_latin_diacritic\tform,lemma")
     rem = (
@@ -393,6 +466,7 @@ def test_ccpl_raw_and_norm_deferred_no_collision(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
+    assert DIVIDER_COLUMN not in rem[0]
     assert rem[1].endswith("\tcode_or_id\tform,lemma")
     tables = summary["tables"]
     assert isinstance(tables, dict)

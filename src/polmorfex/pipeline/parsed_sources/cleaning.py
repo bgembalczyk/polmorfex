@@ -17,8 +17,11 @@ from polmorfex.core.filters.functions import (
 )
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.parsed_sources.constants import (
+    AFFIX_NORMALIZED_COLUMNS,
     DIVIDER_COLUMN,
+    NORMALIZED_COLUMNS,
     POS_LABELS,
+    RELATION_NORMALIZED_COLUMNS,
 )
 
 if TYPE_CHECKING:
@@ -54,7 +57,26 @@ _CLASSIFY_COLS: dict[TableKind, tuple[str, ...]] = {
     "affixes": ("form", "affix"),
     "relations": ("source", "target"),
 }
+_CANONICAL_COLS: dict[TableKind, frozenset[str]] = {
+    "records": frozenset(NORMALIZED_COLUMNS),
+    "affixes": frozenset(AFFIX_NORMALIZED_COLUMNS),
+    "relations": frozenset(RELATION_NORMALIZED_COLUMNS),
+}
 _SUBST_LABEL = POS_LABELS["subst"]
+
+
+def _is_normalized_header(header: list[str], kind: TableKind) -> bool:
+    """Return True if a header without DIVIDER matches a 00c schema."""
+    if not header:
+        return False
+    header_set = set(header)
+    if not header_set <= _CANONICAL_COLS[kind]:
+        return False
+    if kind == "records":
+        return bool(header_set & {"form", "lemma"})
+    if kind == "affixes":
+        return "affix" in header_set
+    return {"source", "target"} <= header_set
 
 
 class RowDeduper:
@@ -413,18 +435,22 @@ def _stream_clean(
     return rows, active
 
 
-def clean_table_file(
+@dataclass(frozen=True, slots=True)
+class _CleanConfig:
+    route_outputs: bool = True
+    forced_norm_cols: list[str] | None = None
+    assume_normalized: bool | None = None
+
+
+def _clean_table_impl(
     dst_root: Path,
     source: str,
     rel_path: str,
-    *,
-    route_outputs: bool = True,
-    forced_norm_cols: list[str] | None = None,
+    cfg: _CleanConfig,
 ) -> CleanOutcome | None:
     """Normalize, route, deduplicate, and prune one 00c TSV file.
 
-    Returns ``None`` when the file has no ``DIVIDER`` column (e.g.
-    verbatim copies).
+    Returns ``None`` for non-normalized verbatim copies.
     """
     target = dst_root / rel_path
     with target.open(encoding="utf-8") as fh:
@@ -432,10 +458,16 @@ def clean_table_file(
     if not first:
         return None
     header = split_tsv_line(first)
-    if DIVIDER_COLUMN not in header:
-        return None
-    div_idx = header.index(DIVIDER_COLUMN)
     kind = _table_kind_from_path(rel_path)
+    if DIVIDER_COLUMN in header:
+        div_idx = header.index(DIVIDER_COLUMN)
+    elif cfg.assume_normalized is False or (
+        cfg.assume_normalized is None
+        and not _is_normalized_header(header, kind)
+    ):
+        return None
+    else:
+        div_idx = len(header)
     plan = _make_clean_plan(source, kind, header, div_idx)
     multi_block = (
         _find_multi_block_norm_lemmas(target, plan.dedup_idx)
@@ -448,13 +480,13 @@ def clean_table_file(
         dst_root / "removed" / rel_path,
         header,
         "remove",
-        enabled=route_outputs,
+        enabled=cfg.route_outputs,
     )
     def_writer = _BucketWriter(
         dst_root / "deferred" / rel_path,
         header,
         "defer",
-        enabled=route_outputs,
+        enabled=cfg.route_outputs,
     )
     try:
         with (
@@ -475,8 +507,8 @@ def clean_table_file(
     rem_bytes = rem_writer.size()
     def_bytes = def_writer.size()
 
-    if forced_norm_cols is not None:
-        forced_set = set(forced_norm_cols)
+    if cfg.forced_norm_cols is not None:
+        forced_set = set(cfg.forced_norm_cols)
         kept_idx = [i for i in range(div_idx) if header[i] in forced_set]
     elif rows == 0:
         kept_idx = list(range(div_idx))
@@ -499,6 +531,29 @@ def clean_table_file(
         deferred_bytes=def_bytes,
         removed_rows=rem_writer.rows,
         removed_bytes=rem_bytes,
+    )
+
+
+def clean_table_file(
+    dst_root: Path,
+    source: str,
+    rel_path: str,
+    *,
+    route_outputs: bool = True,
+    forced_norm_cols: list[str] | None = None,
+) -> CleanOutcome | None:
+    """Normalize, route, deduplicate, and prune one 00c TSV file.
+
+    Returns ``None`` for non-normalized verbatim copies.
+    """
+    return _clean_table_impl(
+        dst_root,
+        source,
+        rel_path,
+        _CleanConfig(
+            route_outputs=route_outputs,
+            forced_norm_cols=forced_norm_cols,
+        ),
     )
 
 
@@ -547,12 +602,15 @@ def _clean_sample_entry(
         spath := sample.get("path"), str
     ):
         return
-    s_outcome = clean_table_file(
+    s_outcome = _clean_table_impl(
         dst_root,
         source,
         spath,
-        route_outputs=False,
-        forced_norm_cols=kept_norm_cols,
+        _CleanConfig(
+            route_outputs=False,
+            forced_norm_cols=kept_norm_cols,
+            assume_normalized=True,
+        ),
     )
     if s_outcome is not None:
         sample["rows"] = s_outcome.rows
@@ -561,7 +619,11 @@ def _clean_sample_entry(
 
 
 def clean_source_summary(
-    dst_root: Path, source: str, node: dict[str, Any]
+    dst_root: Path,
+    source: str,
+    node: dict[str, Any],
+    *,
+    normalized_paths: frozenset[str] | None = None,
 ) -> tuple[int, int, int, int, bool]:
     """Clean every normalized TSV under a source summary subtree.
 
@@ -575,7 +637,25 @@ def clean_source_summary(
         and raw_path.endswith(".tsv")
         and not raw_path.startswith(("deferred/", "removed/"))
     ):
-        outcome = clean_table_file(dst_root, source, raw_path)
+        if normalized_paths is not None and raw_path not in normalized_paths:
+            rows = node.get("rows")
+            return (
+                rows if isinstance(rows, int) else 0,
+                0,
+                0,
+                raw_def_total,
+                False,
+            )
+        outcome = _clean_table_impl(
+            dst_root,
+            source,
+            raw_path,
+            _CleanConfig(
+                assume_normalized=True
+                if normalized_paths is not None
+                else None
+            ),
+        )
         if outcome is not None:
             _attach_bucket_meta(node, raw_path, outcome)
             _clean_sample_entry(dst_root, source, node, outcome.kept_norm_cols)
@@ -602,7 +682,7 @@ def clean_source_summary(
         if key in skip_keys or not isinstance(value, dict):
             continue
         a_rows, d_rows, r_rows, rd_rows, c_any = clean_source_summary(
-            dst_root, source, value
+            dst_root, source, value, normalized_paths=normalized_paths
         )
         active_total += a_rows
         deferred_total += d_rows

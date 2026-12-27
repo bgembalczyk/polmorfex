@@ -1,101 +1,101 @@
-source	target	relation_type	DIVIDER
-cop	Zopf	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-knag	Knagge	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-fana	Fahne	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-tip-top	tiptop	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-serwus	servus	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-gloka	Glocke	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-anksel	Hangsel	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-bólca	Bolzen	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-szpel	Speil	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-ordnung	Ordnung	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-hónem	honem	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-wsegdy	wszegdy	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-ausius	Ausschuss	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-elo	hello	etymologia	<-- NORMALIZED | RAW -->
-bars	bardzo	etymologia	<-- NORMALIZED | RAW -->
-maks	maksimum	etymologia	<-- NORMALIZED | RAW -->
-lisa	liszka	etymologia	<-- NORMALIZED | RAW -->
-reta	ratować	etymologia	<-- NORMALIZED | RAW -->
-Klima	Klemens	etymologia	<-- NORMALIZED | RAW -->
-samum	Samum	etymologia	<-- NORMALIZED | RAW -->
-fuk	fukać	etymologia	<-- NORMALIZED | RAW -->
-drugie	drugi	etymologia	<-- NORMALIZED | RAW -->
-rypa	rypać	etymologia	<-- NORMALIZED | RAW -->
-spiseg	spisek	etymologia	<-- NORMALIZED | RAW -->
-dołu	dół	etymologia	<-- NORMALIZED | RAW -->
-odrobinę	odrobina	etymologia	<-- NORMALIZED | RAW -->
-biegiem	bieg	etymologia	<-- NORMALIZED | RAW -->
-jada	jadać	etymologia	<-- NORMALIZED | RAW -->
-skosem	skos	etymologia	<-- NORMALIZED | RAW -->
-zbij	zbijać	etymologia	<-- NORMALIZED | RAW -->
-pędem	pęd	etymologia	<-- NORMALIZED | RAW -->
-górką	górka	etymologia	<-- NORMALIZED | RAW -->
-kez	kedyz	etymologia	<-- NORMALIZED | RAW -->
-ukradkiem	ukradek	etymologia	<-- NORMALIZED | RAW -->
-półgębkiem	półgębek	etymologia	<-- NORMALIZED | RAW -->
-iksde	XD	etymologia	<-- NORMALIZED | RAW -->
-alternatą	alternata	etymologia	<-- NORMALIZED | RAW -->
-wynos	wynosić	etymologia	<-- NORMALIZED | RAW -->
-kapiszi	capisci	etymologia	<-- NORMALIZED | RAW -->
-omackiem	omacek	etymologia	<-- NORMALIZED | RAW -->
-Froncek	Franciszek	etymologia	<-- NORMALIZED | RAW -->
-Łuka	Łukasz	etymologia	<-- NORMALIZED | RAW -->
-Wichta	Wichtora	etymologia	<-- NORMALIZED | RAW -->
-durchem	durch	etymologia	<-- NORMALIZED | RAW -->
-omóna	omanić	etymologia	<-- NORMALIZED | RAW -->
-przepusta	przepuścić	etymologia	<-- NORMALIZED | RAW -->
-supernacja	subordynacja	etymologia	<-- NORMALIZED | RAW -->
-chachmęt	chachmęcić	etymologia	<-- NORMALIZED | RAW -->
-memel	Memel	etymologia	<-- NORMALIZED | RAW -->
-mytłać	mytlić	etymologia	<-- NORMALIZED | RAW -->
-pokracz	pokraczać	etymologia	<-- NORMALIZED | RAW -->
-naprochy	naprószyć	etymologia	<-- NORMALIZED | RAW -->
-onoraz	jednoraz	etymologia	<-- NORMALIZED | RAW -->
-zawdy	zawżdy	etymologia	<-- NORMALIZED | RAW -->
-kołowrot	kołowrotek	etymologia	<-- NORMALIZED | RAW -->
-jęka	jęknąć	etymologia	<-- NORMALIZED | RAW -->
-dziaka	dziakać	etymologia	<-- NORMALIZED | RAW -->
-zgłęba	zgłębić	etymologia	<-- NORMALIZED | RAW -->
-pobłoga	pobłożyć	etymologia	<-- NORMALIZED | RAW -->
-przerąb	przerąbać	etymologia	<-- NORMALIZED | RAW -->
-poskuta	poskutać	etymologia	<-- NORMALIZED | RAW -->
-spława	spławić	etymologia	<-- NORMALIZED | RAW -->
-czajkiem	czaić	etymologia	<-- NORMALIZED | RAW -->
-przekomary	przekomarzać	etymologia	<-- NORMALIZED | RAW -->
-wyćwika	wyćwiczyć	etymologia	<-- NORMALIZED | RAW -->
-wszeń	wszędzie	etymologia	<-- NORMALIZED | RAW -->
-przełaz	przełazić	etymologia	<-- NORMALIZED | RAW -->
-upodoba	upodobać	etymologia	<-- NORMALIZED | RAW -->
-odrzyny	odrzynać	etymologia	<-- NORMALIZED | RAW -->
-gawrosz	gavroche	etymologia	<-- NORMALIZED | RAW -->
-swędra	swędzieć	etymologia	<-- NORMALIZED | RAW -->
-zdziery	zdzierać	etymologia	<-- NORMALIZED | RAW -->
-koleją	kolej	etymologia	<-- NORMALIZED | RAW -->
-kurła	kurwa	etymologia	<-- NORMALIZED | RAW -->
-Młódka	młódka	etymologia	<-- NORMALIZED | RAW -->
-skręta	skręcić	etymologia	<-- NORMALIZED | RAW -->
-sporząda	sporządzić	etymologia	<-- NORMALIZED | RAW -->
-wydzierz	wydzierżawić	etymologia	<-- NORMALIZED | RAW -->
-a	Ala	przykład afiksu	<-- NORMALIZED | RAW -->
-mimo	mimochodem	przykład afiksu	<-- NORMALIZED | RAW -->
-no	stegno	przykład afiksu	<-- NORMALIZED | RAW -->
-cha	Pietrucha	przykład afiksu	<-- NORMALIZED | RAW -->
-owicz	Ihnatowicz	przykład afiksu	<-- NORMALIZED | RAW -->
-ować	legitymować	przykład afiksu	<-- NORMALIZED | RAW -->
-ia	Genia	przykład afiksu	<-- NORMALIZED | RAW -->
-ć	aboć	przykład afiksu	<-- NORMALIZED | RAW -->
-ż	aliż	przykład afiksu	<-- NORMALIZED | RAW -->
-cha	Teocha	przykład afiksu	<-- NORMALIZED | RAW -->
-ka	Uliśka	przykład afiksu	<-- NORMALIZED | RAW -->
-sia	Uliśka	przykład afiksu	<-- NORMALIZED | RAW -->
-ądź	chylądzią	przykład afiksu	<-- NORMALIZED | RAW -->
-ob	obświarczyć	przykład afiksu	<-- NORMALIZED | RAW -->
-ia	Ruzia	przykład afiksu	<-- NORMALIZED | RAW -->
-owa	Wychowa	przykład afiksu	<-- NORMALIZED | RAW -->
-ać	chrochać	przykład afiksu	<-- NORMALIZED | RAW -->
-ować	taraszkować	przykład afiksu	<-- NORMALIZED | RAW -->
-ś	Jędryś	przykład afiksu	<-- NORMALIZED | RAW -->
-od	odchrzypnąć	przykład afiksu	<-- NORMALIZED | RAW -->
-uś	Aguś	przykład afiksu	<-- NORMALIZED | RAW -->
-ać	znowiać	przykład afiksu	<-- NORMALIZED | RAW -->
+source	target	relation_type
+cop	Zopf	etymologia: zapożyczenie
+knag	Knagge	etymologia: zapożyczenie
+fana	Fahne	etymologia: zapożyczenie
+tip-top	tiptop	etymologia: zapożyczenie
+serwus	servus	etymologia: zapożyczenie książkowe
+gloka	Glocke	etymologia: zapożyczenie
+anksel	Hangsel	etymologia: zapożyczenie
+bólca	Bolzen	etymologia: zapożyczenie
+szpel	Speil	etymologia: zapożyczenie
+ordnung	Ordnung	etymologia: zapożyczenie
+hónem	honem	etymologia: zapożyczenie
+wsegdy	wszegdy	etymologia: wyraz rodzimy
+ausius	Ausschuss	etymologia: zapożyczenie
+elo	hello	etymologia
+bars	bardzo	etymologia
+maks	maksimum	etymologia
+lisa	liszka	etymologia
+reta	ratować	etymologia
+Klima	Klemens	etymologia
+samum	Samum	etymologia
+fuk	fukać	etymologia
+drugie	drugi	etymologia
+rypa	rypać	etymologia
+spiseg	spisek	etymologia
+dołu	dół	etymologia
+odrobinę	odrobina	etymologia
+biegiem	bieg	etymologia
+jada	jadać	etymologia
+skosem	skos	etymologia
+zbij	zbijać	etymologia
+pędem	pęd	etymologia
+górką	górka	etymologia
+kez	kedyz	etymologia
+ukradkiem	ukradek	etymologia
+półgębkiem	półgębek	etymologia
+iksde	XD	etymologia
+alternatą	alternata	etymologia
+wynos	wynosić	etymologia
+kapiszi	capisci	etymologia
+omackiem	omacek	etymologia
+Froncek	Franciszek	etymologia
+Łuka	Łukasz	etymologia
+Wichta	Wichtora	etymologia
+durchem	durch	etymologia
+omóna	omanić	etymologia
+przepusta	przepuścić	etymologia
+supernacja	subordynacja	etymologia
+chachmęt	chachmęcić	etymologia
+memel	Memel	etymologia
+mytłać	mytlić	etymologia
+pokracz	pokraczać	etymologia
+naprochy	naprószyć	etymologia
+onoraz	jednoraz	etymologia
+zawdy	zawżdy	etymologia
+kołowrot	kołowrotek	etymologia
+jęka	jęknąć	etymologia
+dziaka	dziakać	etymologia
+zgłęba	zgłębić	etymologia
+pobłoga	pobłożyć	etymologia
+przerąb	przerąbać	etymologia
+poskuta	poskutać	etymologia
+spława	spławić	etymologia
+czajkiem	czaić	etymologia
+przekomary	przekomarzać	etymologia
+wyćwika	wyćwiczyć	etymologia
+wszeń	wszędzie	etymologia
+przełaz	przełazić	etymologia
+upodoba	upodobać	etymologia
+odrzyny	odrzynać	etymologia
+gawrosz	gavroche	etymologia
+swędra	swędzieć	etymologia
+zdziery	zdzierać	etymologia
+koleją	kolej	etymologia
+kurła	kurwa	etymologia
+Młódka	młódka	etymologia
+skręta	skręcić	etymologia
+sporząda	sporządzić	etymologia
+wydzierz	wydzierżawić	etymologia
+a	Ala	przykład afiksu
+mimo	mimochodem	przykład afiksu
+no	stegno	przykład afiksu
+cha	Pietrucha	przykład afiksu
+owicz	Ihnatowicz	przykład afiksu
+ować	legitymować	przykład afiksu
+ia	Genia	przykład afiksu
+ć	aboć	przykład afiksu
+ż	aliż	przykład afiksu
+cha	Teocha	przykład afiksu
+ka	Uliśka	przykład afiksu
+sia	Uliśka	przykład afiksu
+ądź	chylądzią	przykład afiksu
+ob	obświarczyć	przykład afiksu
+ia	Ruzia	przykład afiksu
+owa	Wychowa	przykład afiksu
+ać	chrochać	przykład afiksu
+ować	taraszkować	przykład afiksu
+ś	Jędryś	przykład afiksu
+od	odchrzypnąć	przykład afiksu
+uś	Aguś	przykład afiksu
+ać	znowiać	przykład afiksu

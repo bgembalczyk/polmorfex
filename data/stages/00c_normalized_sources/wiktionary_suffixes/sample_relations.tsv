@@ -1,254 +1,254 @@
-source	target	relation_type	DIVIDER
-aczka	pływaczka	przykład afiksu	<-- NORMALIZED | RAW -->
-aczka	obieraczka	przykład afiksu	<-- NORMALIZED | RAW -->
-aczka	białaczka	przykład afiksu	<-- NORMALIZED | RAW -->
-aczka	żółtaczka	przykład afiksu	<-- NORMALIZED | RAW -->
-aczka	padaczka	przykład afiksu	<-- NORMALIZED | RAW -->
-ada	błazenada	przykład afiksu	<-- NORMALIZED | RAW -->
-aj	mazgaj	przykład afiksu	<-- NORMALIZED | RAW -->
-al	nochal	przykład afiksu	<-- NORMALIZED | RAW -->
-alia	generalia	przykład afiksu	<-- NORMALIZED | RAW -->
-alka	umywalka	przykład afiksu	<-- NORMALIZED | RAW -->
-alność	umieralność	przykład afiksu	<-- NORMALIZED | RAW -->
-an	chloran	przykład afiksu	<-- NORMALIZED | RAW -->
-an	młodzian	przykład afiksu	<-- NORMALIZED | RAW -->
-any	dobrany	przykład afiksu	<-- NORMALIZED | RAW -->
-ar	ciężar	przykład afiksu	<-- NORMALIZED | RAW -->
-ara	typiara	przykład afiksu	<-- NORMALIZED | RAW -->
-ara	gówniara	przykład afiksu	<-- NORMALIZED | RAW -->
-ara	jesieniara	przykład afiksu	<-- NORMALIZED | RAW -->
-atka	kolczatka	przykład afiksu	<-- NORMALIZED | RAW -->
-atka	lwiatka	przykład afiksu	<-- NORMALIZED | RAW -->
-atka	małpiatka	przykład afiksu	<-- NORMALIZED | RAW -->
-atka	palczatka	przykład afiksu	<-- NORMALIZED | RAW -->
-awa	wrzawa	przykład afiksu	<-- NORMALIZED | RAW -->
-awica	pląsawica	przykład afiksu	<-- NORMALIZED | RAW -->
-awka	pijawka	przykład afiksu	<-- NORMALIZED | RAW -->
-aza	amylaza	przykład afiksu	<-- NORMALIZED | RAW -->
-ała	jąkała	przykład afiksu	<-- NORMALIZED | RAW -->
-aś	chłopaś	przykład afiksu	<-- NORMALIZED | RAW -->
-aż	sprzedaż	przykład afiksu	<-- NORMALIZED | RAW -->
-blast	cytoblast	przykład afiksu	<-- NORMALIZED | RAW -->
-ce	miejsce	przykład afiksu	<-- NORMALIZED | RAW -->
-ce	serce	przykład afiksu	<-- NORMALIZED | RAW -->
-chromia	autochromia	przykład afiksu	<-- NORMALIZED | RAW -->
-ci	ć	wariant	<-- NORMALIZED | RAW -->
-cia	babcia	przykład afiksu	<-- NORMALIZED | RAW -->
-cie	śpiewacie	przykład afiksu	<-- NORMALIZED | RAW -->
-cja	rekrutacja	przykład afiksu	<-- NORMALIZED | RAW -->
-cyd	biocyd	przykład afiksu	<-- NORMALIZED | RAW -->
-cyt	amebocyt	przykład afiksu	<-- NORMALIZED | RAW -->
-cz	zdobycz	przykład afiksu	<-- NORMALIZED | RAW -->
-da	prawda	przykład afiksu	<-- NORMALIZED | RAW -->
-da	krzywda	przykład afiksu	<-- NORMALIZED | RAW -->
-drom	aerodrom	przykład afiksu	<-- NORMALIZED | RAW -->
-eczki	cieniuteczki	przykład afiksu	<-- NORMALIZED | RAW -->
-eczny	straszeczny	przykład afiksu	<-- NORMALIZED | RAW -->
-ej	szalej	przykład afiksu	<-- NORMALIZED | RAW -->
-ej	bierniej	przykład afiksu	<-- NORMALIZED | RAW -->
-ej	bardziej	przykład afiksu	<-- NORMALIZED | RAW -->
-ejszy	dzisiejszy	przykład afiksu	<-- NORMALIZED | RAW -->
-elnia	czytelnia	przykład afiksu	<-- NORMALIZED | RAW -->
-en	acetylen	przykład afiksu	<-- NORMALIZED | RAW -->
-eniek	chłopeniek	przykład afiksu	<-- NORMALIZED | RAW -->
-eniek	listeniek	przykład afiksu	<-- NORMALIZED | RAW -->
-enka	jutrzenka	przykład afiksu	<-- NORMALIZED | RAW -->
-ent	decydent	przykład afiksu	<-- NORMALIZED | RAW -->
-er	aporter	przykład afiksu	<-- NORMALIZED | RAW -->
-eria	magnateria	przykład afiksu	<-- NORMALIZED | RAW -->
-eria	wirtuozeria	przykład afiksu	<-- NORMALIZED | RAW -->
-ewicz	antoszkiewicz	przykład afiksu	<-- NORMALIZED | RAW -->
-ewicz	owicz	wariant	<-- NORMALIZED | RAW -->
-ewo	andrzejewo	przykład afiksu	<-- NORMALIZED | RAW -->
-eć	bieleć	przykład afiksu	<-- NORMALIZED | RAW -->
-eć	bordowieć	przykład afiksu	<-- NORMALIZED | RAW -->
-eć	drożeć	przykład afiksu	<-- NORMALIZED | RAW -->
-eć	jaśnieć	przykład afiksu	<-- NORMALIZED | RAW -->
-eł	koteł	przykład afiksu	<-- NORMALIZED | RAW -->
-eł	guzieł	przykład afiksu	<-- NORMALIZED | RAW -->
-eł	pieseł	przykład afiksu	<-- NORMALIZED | RAW -->
-eł	liseł	przykład afiksu	<-- NORMALIZED | RAW -->
-eńki	cieniusieńki	przykład afiksu	<-- NORMALIZED | RAW -->
-eńki	cieniuteńki	przykład afiksu	<-- NORMALIZED | RAW -->
-eńko	brateńko	przykład afiksu	<-- NORMALIZED | RAW -->
-fag	bakteriofag	przykład afiksu	<-- NORMALIZED | RAW -->
-fagia	antropofagia	przykład afiksu	<-- NORMALIZED | RAW -->
-fan	alofan	przykład afiksu	<-- NORMALIZED | RAW -->
-fikacja	amonifikacja	przykład afiksu	<-- NORMALIZED | RAW -->
-fil	alkalifil	przykład afiksu	<-- NORMALIZED | RAW -->
-fit	geofit	przykład afiksu	<-- NORMALIZED | RAW -->
-fob	homofob	przykład afiksu	<-- NORMALIZED | RAW -->
-fob	hydrofob	przykład afiksu	<-- NORMALIZED | RAW -->
-fon	telefon	przykład afiksu	<-- NORMALIZED | RAW -->
-for	hydrofor	przykład afiksu	<-- NORMALIZED | RAW -->
-foreza	elektroforeza	przykład afiksu	<-- NORMALIZED | RAW -->
-frenia	cyklofrenia	przykład afiksu	<-- NORMALIZED | RAW -->
-gen	alergen	przykład afiksu	<-- NORMALIZED | RAW -->
-genia	antropogenia	przykład afiksu	<-- NORMALIZED | RAW -->
-genny	konfliktogenny	przykład afiksu	<-- NORMALIZED | RAW -->
-gonia	amfigonia	przykład afiksu	<-- NORMALIZED | RAW -->
-graf	aktynograf	przykład afiksu	<-- NORMALIZED | RAW -->
-graf	bibliograf	przykład afiksu	<-- NORMALIZED | RAW -->
-gram	ideogram	przykład afiksu	<-- NORMALIZED | RAW -->
-ich	żenich	przykład afiksu	<-- NORMALIZED | RAW -->
-ich	budzich	przykład afiksu	<-- NORMALIZED | RAW -->
-icha	kowalicha	przykład afiksu	<-- NORMALIZED | RAW -->
-ida	geoida	przykład afiksu	<-- NORMALIZED | RAW -->
-ida	id	wariant	<-- NORMALIZED | RAW -->
-iec	chudziec	przykład afiksu	<-- NORMALIZED | RAW -->
-iec	ec	wariant	<-- NORMALIZED | RAW -->
-iem	em	wariant	<-- NORMALIZED | RAW -->
-ing	grzybing	przykład afiksu	<-- NORMALIZED | RAW -->
-io	józio	przykład afiksu	<-- NORMALIZED | RAW -->
-ita	abrahamita	przykład afiksu	<-- NORMALIZED | RAW -->
-ita	lechita	przykład afiksu	<-- NORMALIZED | RAW -->
-ity	pracowity	przykład afiksu	<-- NORMALIZED | RAW -->
-iwać	doszukiwać	przykład afiksu	<-- NORMALIZED | RAW -->
-iwać	ywać	wariant	<-- NORMALIZED | RAW -->
-ić	spowolnić	przykład afiksu	<-- NORMALIZED | RAW -->
-iś	żartowniś	przykład afiksu	<-- NORMALIZED | RAW -->
-iś	ś	wariant	<-- NORMALIZED | RAW -->
-k	bardzok	przykład afiksu	<-- NORMALIZED | RAW -->
-liza	atmoliza	przykład afiksu	<-- NORMALIZED | RAW -->
-log	biolog	przykład afiksu	<-- NORMALIZED | RAW -->
-mancja	aeromancja	przykład afiksu	<-- NORMALIZED | RAW -->
-mania	automania	przykład afiksu	<-- NORMALIZED | RAW -->
-mat	mlekomat	przykład afiksu	<-- NORMALIZED | RAW -->
-mat	paczkomat	przykład afiksu	<-- NORMALIZED | RAW -->
-mer	blastomer	przykład afiksu	<-- NORMALIZED | RAW -->
-mer	polimer	przykład afiksu	<-- NORMALIZED | RAW -->
-mo	pismo	przykład afiksu	<-- NORMALIZED | RAW -->
-morfa	izomorfa	przykład afiksu	<-- NORMALIZED | RAW -->
-morfa	morf	wariant	<-- NORMALIZED | RAW -->
-morfoza	metamorfoza	przykład afiksu	<-- NORMALIZED | RAW -->
-mycyna	aktynomycyna	przykład afiksu	<-- NORMALIZED | RAW -->
-na	arcyksiężna	przykład afiksu	<-- NORMALIZED | RAW -->
-ni	żytni	przykład afiksu	<-- NORMALIZED | RAW -->
-ni	wschodni	przykład afiksu	<-- NORMALIZED | RAW -->
-niczka	solniczka	przykład afiksu	<-- NORMALIZED | RAW -->
-nomia	ergonomia	przykład afiksu	<-- NORMALIZED | RAW -->
-nąć	siorbnąć	przykład afiksu	<-- NORMALIZED | RAW -->
-och	kręcioch	przykład afiksu	<-- NORMALIZED | RAW -->
-och	pieszczoch	przykład afiksu	<-- NORMALIZED | RAW -->
-och	śpioch	przykład afiksu	<-- NORMALIZED | RAW -->
-och	wiercioch	przykład afiksu	<-- NORMALIZED | RAW -->
-och	chudzioch	przykład afiksu	<-- NORMALIZED | RAW -->
-och	tłuścioch	przykład afiksu	<-- NORMALIZED | RAW -->
-oid	bakteroid	przykład afiksu	<-- NORMALIZED | RAW -->
-ok	jabcok	przykład afiksu	<-- NORMALIZED | RAW -->
-olić	świergolić	przykład afiksu	<-- NORMALIZED | RAW -->
-ony	zaginiony	przykład afiksu	<-- NORMALIZED | RAW -->
-opia	ametropia	przykład afiksu	<-- NORMALIZED | RAW -->
-opsja	chromatopsja	przykład afiksu	<-- NORMALIZED | RAW -->
-ora	kasiora	przykład afiksu	<-- NORMALIZED | RAW -->
-oro	czworo	przykład afiksu	<-- NORMALIZED | RAW -->
-osmia	hiperosmia	przykład afiksu	<-- NORMALIZED | RAW -->
-osz	jarosz	przykład afiksu	<-- NORMALIZED | RAW -->
-ot	stukot	przykład afiksu	<-- NORMALIZED | RAW -->
-otać	rechotać	przykład afiksu	<-- NORMALIZED | RAW -->
-owanie	soczewkowanie	przykład afiksu	<-- NORMALIZED | RAW -->
-ować	pracować	przykład afiksu	<-- NORMALIZED | RAW -->
-owica	ropowica	przykład afiksu	<-- NORMALIZED | RAW -->
-owie	pustkowie	przykład afiksu	<-- NORMALIZED | RAW -->
-owisko	kretowisko	przykład afiksu	<-- NORMALIZED | RAW -->
-ownia	siłownia	przykład afiksu	<-- NORMALIZED | RAW -->
-ownica	gofrownica	przykład afiksu	<-- NORMALIZED | RAW -->
-oć	dobroć	przykład afiksu	<-- NORMALIZED | RAW -->
-oł	kwiczoł	przykład afiksu	<-- NORMALIZED | RAW -->
-oła	pierdoła	przykład afiksu	<-- NORMALIZED | RAW -->
-pata	alopata	przykład afiksu	<-- NORMALIZED | RAW -->
-pata	meteoropata	przykład afiksu	<-- NORMALIZED | RAW -->
-patia	allelopatia	przykład afiksu	<-- NORMALIZED | RAW -->
-pedia	hipnopedia	przykład afiksu	<-- NORMALIZED | RAW -->
-plan	akwaplan	przykład afiksu	<-- NORMALIZED | RAW -->
-plast	termoplast	przykład afiksu	<-- NORMALIZED | RAW -->
-skop	mikroskop	przykład afiksu	<-- NORMALIZED | RAW -->
-skopia	geoskopia	przykład afiksu	<-- NORMALIZED | RAW -->
-som	alosom	przykład afiksu	<-- NORMALIZED | RAW -->
-somia	nanosomia	przykład afiksu	<-- NORMALIZED | RAW -->
-stat	aerostat	przykład afiksu	<-- NORMALIZED | RAW -->
-staza	homeostaza	przykład afiksu	<-- NORMALIZED | RAW -->
-steron	androsteron	przykład afiksu	<-- NORMALIZED | RAW -->
-teka	filmoteka	przykład afiksu	<-- NORMALIZED | RAW -->
-terma	izoterma	przykład afiksu	<-- NORMALIZED | RAW -->
-termia	aluminotermia	przykład afiksu	<-- NORMALIZED | RAW -->
-trof	autotrof	przykład afiksu	<-- NORMALIZED | RAW -->
-tropia	alotropia	przykład afiksu	<-- NORMALIZED | RAW -->
-tropina	kortykotropina	przykład afiksu	<-- NORMALIZED | RAW -->
-twa	pastwa	przykład afiksu	<-- NORMALIZED | RAW -->
-twa	modlitwa	przykład afiksu	<-- NORMALIZED | RAW -->
-ty	szyty	przykład afiksu	<-- NORMALIZED | RAW -->
-ty	czuty	przykład afiksu	<-- NORMALIZED | RAW -->
-ty	zgięty	przykład afiksu	<-- NORMALIZED | RAW -->
-ty	zamknięty	przykład afiksu	<-- NORMALIZED | RAW -->
-tymia	dystymia	przykład afiksu	<-- NORMALIZED | RAW -->
-typia	fototypia	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	lizuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	pieściuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	pleciuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	śmierdziuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	młodziuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	prościuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	staruch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	kłamczuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	kopciuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	leniuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	łakomczuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	niewieściuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	smoluch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	niedbaluch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	ospaluch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	uparciuch	przykład afiksu	<-- NORMALIZED | RAW -->
-uch	zmarzluch	przykład afiksu	<-- NORMALIZED | RAW -->
-uga	pleciuga	przykład afiksu	<-- NORMALIZED | RAW -->
-uk	andrzejczuk	przykład afiksu	<-- NORMALIZED | RAW -->
-uk	wilniuk	przykład afiksu	<-- NORMALIZED | RAW -->
-ul	chłopul	przykład afiksu	<-- NORMALIZED | RAW -->
-ul	smarkul	przykład afiksu	<-- NORMALIZED | RAW -->
-ula	babula	przykład afiksu	<-- NORMALIZED | RAW -->
-ulek	ojczulek	przykład afiksu	<-- NORMALIZED | RAW -->
-ulka	buziulka	przykład afiksu	<-- NORMALIZED | RAW -->
-ur	wilczur	przykład afiksu	<-- NORMALIZED | RAW -->
-ura	bzdura	przykład afiksu	<-- NORMALIZED | RAW -->
-ura	administratura	przykład afiksu	<-- NORMALIZED | RAW -->
-usi	cieniusi	przykład afiksu	<-- NORMALIZED | RAW -->
-usio	milusio	przykład afiksu	<-- NORMALIZED | RAW -->
-usz	słabeusz	przykład afiksu	<-- NORMALIZED | RAW -->
-uszka	dziewuszka	przykład afiksu	<-- NORMALIZED | RAW -->
-utki	cieniutki	przykład afiksu	<-- NORMALIZED | RAW -->
-uśki	cieniuśki	przykład afiksu	<-- NORMALIZED | RAW -->
-wa	prukwa	przykład afiksu	<-- NORMALIZED | RAW -->
-yc	koniuszyc	przykład afiksu	<-- NORMALIZED | RAW -->
-ych	jędrych	przykład afiksu	<-- NORMALIZED | RAW -->
-ych	ich	wariant	<-- NORMALIZED | RAW -->
-yczka	twarzyczka	przykład afiksu	<-- NORMALIZED | RAW -->
-yczka	iczka	wariant	<-- NORMALIZED | RAW -->
-yczny	historyczny	przykład afiksu	<-- NORMALIZED | RAW -->
-yczny	iczny	wariant	<-- NORMALIZED | RAW -->
-yl	szczyl	przykład afiksu	<-- NORMALIZED | RAW -->
-yn	chloryn	przykład afiksu	<-- NORMALIZED | RAW -->
-yn	in	wariant	<-- NORMALIZED | RAW -->
-ynier	kosynier	przykład afiksu	<-- NORMALIZED | RAW -->
-ynier	inier	wariant	<-- NORMALIZED | RAW -->
-ynka	inka	wariant	<-- NORMALIZED | RAW -->
-yny	postrzyżyny	przykład afiksu	<-- NORMALIZED | RAW -->
-ysz	gorysz	przykład afiksu	<-- NORMALIZED | RAW -->
-yszek	chłopyszek	przykład afiksu	<-- NORMALIZED | RAW -->
-yt	it	wariant	<-- NORMALIZED | RAW -->
-yty	należyty	przykład afiksu	<-- NORMALIZED | RAW -->
-ywo	tworzywo	przykład afiksu	<-- NORMALIZED | RAW -->
-ywo	iwo	wariant	<-- NORMALIZED | RAW -->
-yzacja	dialektyzacja	przykład afiksu	<-- NORMALIZED | RAW -->
-yzować	doktoryzować	przykład afiksu	<-- NORMALIZED | RAW -->
-yzować	izować	wariant	<-- NORMALIZED | RAW -->
-yć	tańczyć	przykład afiksu	<-- NORMALIZED | RAW -->
-yć	ić	wariant	<-- NORMALIZED | RAW -->
-zofia	antropozofia	przykład afiksu	<-- NORMALIZED | RAW -->
-zoik	paleozoik	przykład afiksu	<-- NORMALIZED | RAW -->
-ą	chcą	przykład afiksu	<-- NORMALIZED | RAW -->
-ą	lubią	przykład afiksu	<-- NORMALIZED | RAW -->
-ą	mogą	przykład afiksu	<-- NORMALIZED | RAW -->
-ą	matką	przykład afiksu	<-- NORMALIZED | RAW -->
-ą	białą	przykład afiksu	<-- NORMALIZED | RAW -->
-ąc	mówiąc	przykład afiksu	<-- NORMALIZED | RAW -->
-ęga	mordęga	przykład afiksu	<-- NORMALIZED | RAW -->
+source	target	relation_type
+aczka	pływaczka	przykład afiksu
+aczka	obieraczka	przykład afiksu
+aczka	białaczka	przykład afiksu
+aczka	żółtaczka	przykład afiksu
+aczka	padaczka	przykład afiksu
+ada	błazenada	przykład afiksu
+aj	mazgaj	przykład afiksu
+al	nochal	przykład afiksu
+alia	generalia	przykład afiksu
+alka	umywalka	przykład afiksu
+alność	umieralność	przykład afiksu
+an	chloran	przykład afiksu
+an	młodzian	przykład afiksu
+any	dobrany	przykład afiksu
+ar	ciężar	przykład afiksu
+ara	typiara	przykład afiksu
+ara	gówniara	przykład afiksu
+ara	jesieniara	przykład afiksu
+atka	kolczatka	przykład afiksu
+atka	lwiatka	przykład afiksu
+atka	małpiatka	przykład afiksu
+atka	palczatka	przykład afiksu
+awa	wrzawa	przykład afiksu
+awica	pląsawica	przykład afiksu
+awka	pijawka	przykład afiksu
+aza	amylaza	przykład afiksu
+ała	jąkała	przykład afiksu
+aś	chłopaś	przykład afiksu
+aż	sprzedaż	przykład afiksu
+blast	cytoblast	przykład afiksu
+ce	miejsce	przykład afiksu
+ce	serce	przykład afiksu
+chromia	autochromia	przykład afiksu
+ci	ć	wariant
+cia	babcia	przykład afiksu
+cie	śpiewacie	przykład afiksu
+cja	rekrutacja	przykład afiksu
+cyd	biocyd	przykład afiksu
+cyt	amebocyt	przykład afiksu
+cz	zdobycz	przykład afiksu
+da	prawda	przykład afiksu
+da	krzywda	przykład afiksu
+drom	aerodrom	przykład afiksu
+eczki	cieniuteczki	przykład afiksu
+eczny	straszeczny	przykład afiksu
+ej	szalej	przykład afiksu
+ej	bierniej	przykład afiksu
+ej	bardziej	przykład afiksu
+ejszy	dzisiejszy	przykład afiksu
+elnia	czytelnia	przykład afiksu
+en	acetylen	przykład afiksu
+eniek	chłopeniek	przykład afiksu
+eniek	listeniek	przykład afiksu
+enka	jutrzenka	przykład afiksu
+ent	decydent	przykład afiksu
+er	aporter	przykład afiksu
+eria	magnateria	przykład afiksu
+eria	wirtuozeria	przykład afiksu
+ewicz	antoszkiewicz	przykład afiksu
+ewicz	owicz	wariant
+ewo	andrzejewo	przykład afiksu
+eć	bieleć	przykład afiksu
+eć	bordowieć	przykład afiksu
+eć	drożeć	przykład afiksu
+eć	jaśnieć	przykład afiksu
+eł	koteł	przykład afiksu
+eł	guzieł	przykład afiksu
+eł	pieseł	przykład afiksu
+eł	liseł	przykład afiksu
+eńki	cieniusieńki	przykład afiksu
+eńki	cieniuteńki	przykład afiksu
+eńko	brateńko	przykład afiksu
+fag	bakteriofag	przykład afiksu
+fagia	antropofagia	przykład afiksu
+fan	alofan	przykład afiksu
+fikacja	amonifikacja	przykład afiksu
+fil	alkalifil	przykład afiksu
+fit	geofit	przykład afiksu
+fob	homofob	przykład afiksu
+fob	hydrofob	przykład afiksu
+fon	telefon	przykład afiksu
+for	hydrofor	przykład afiksu
+foreza	elektroforeza	przykład afiksu
+frenia	cyklofrenia	przykład afiksu
+gen	alergen	przykład afiksu
+genia	antropogenia	przykład afiksu
+genny	konfliktogenny	przykład afiksu
+gonia	amfigonia	przykład afiksu
+graf	aktynograf	przykład afiksu
+graf	bibliograf	przykład afiksu
+gram	ideogram	przykład afiksu
+ich	żenich	przykład afiksu
+ich	budzich	przykład afiksu
+icha	kowalicha	przykład afiksu
+ida	geoida	przykład afiksu
+ida	id	wariant
+iec	chudziec	przykład afiksu
+iec	ec	wariant
+iem	em	wariant
+ing	grzybing	przykład afiksu
+io	józio	przykład afiksu
+ita	abrahamita	przykład afiksu
+ita	lechita	przykład afiksu
+ity	pracowity	przykład afiksu
+iwać	doszukiwać	przykład afiksu
+iwać	ywać	wariant
+ić	spowolnić	przykład afiksu
+iś	żartowniś	przykład afiksu
+iś	ś	wariant
+k	bardzok	przykład afiksu
+liza	atmoliza	przykład afiksu
+log	biolog	przykład afiksu
+mancja	aeromancja	przykład afiksu
+mania	automania	przykład afiksu
+mat	mlekomat	przykład afiksu
+mat	paczkomat	przykład afiksu
+mer	blastomer	przykład afiksu
+mer	polimer	przykład afiksu
+mo	pismo	przykład afiksu
+morfa	izomorfa	przykład afiksu
+morfa	morf	wariant
+morfoza	metamorfoza	przykład afiksu
+mycyna	aktynomycyna	przykład afiksu
+na	arcyksiężna	przykład afiksu
+ni	żytni	przykład afiksu
+ni	wschodni	przykład afiksu
+niczka	solniczka	przykład afiksu
+nomia	ergonomia	przykład afiksu
+nąć	siorbnąć	przykład afiksu
+och	kręcioch	przykład afiksu
+och	pieszczoch	przykład afiksu
+och	śpioch	przykład afiksu
+och	wiercioch	przykład afiksu
+och	chudzioch	przykład afiksu
+och	tłuścioch	przykład afiksu
+oid	bakteroid	przykład afiksu
+ok	jabcok	przykład afiksu
+olić	świergolić	przykład afiksu
+ony	zaginiony	przykład afiksu
+opia	ametropia	przykład afiksu
+opsja	chromatopsja	przykład afiksu
+ora	kasiora	przykład afiksu
+oro	czworo	przykład afiksu
+osmia	hiperosmia	przykład afiksu
+osz	jarosz	przykład afiksu
+ot	stukot	przykład afiksu
+otać	rechotać	przykład afiksu
+owanie	soczewkowanie	przykład afiksu
+ować	pracować	przykład afiksu
+owica	ropowica	przykład afiksu
+owie	pustkowie	przykład afiksu
+owisko	kretowisko	przykład afiksu
+ownia	siłownia	przykład afiksu
+ownica	gofrownica	przykład afiksu
+oć	dobroć	przykład afiksu
+oł	kwiczoł	przykład afiksu
+oła	pierdoła	przykład afiksu
+pata	alopata	przykład afiksu
+pata	meteoropata	przykład afiksu
+patia	allelopatia	przykład afiksu
+pedia	hipnopedia	przykład afiksu
+plan	akwaplan	przykład afiksu
+plast	termoplast	przykład afiksu
+skop	mikroskop	przykład afiksu
+skopia	geoskopia	przykład afiksu
+som	alosom	przykład afiksu
+somia	nanosomia	przykład afiksu
+stat	aerostat	przykład afiksu
+staza	homeostaza	przykład afiksu
+steron	androsteron	przykład afiksu
+teka	filmoteka	przykład afiksu
+terma	izoterma	przykład afiksu
+termia	aluminotermia	przykład afiksu
+trof	autotrof	przykład afiksu
+tropia	alotropia	przykład afiksu
+tropina	kortykotropina	przykład afiksu
+twa	pastwa	przykład afiksu
+twa	modlitwa	przykład afiksu
+ty	szyty	przykład afiksu
+ty	czuty	przykład afiksu
+ty	zgięty	przykład afiksu
+ty	zamknięty	przykład afiksu
+tymia	dystymia	przykład afiksu
+typia	fototypia	przykład afiksu
+uch	lizuch	przykład afiksu
+uch	pieściuch	przykład afiksu
+uch	pleciuch	przykład afiksu
+uch	śmierdziuch	przykład afiksu
+uch	młodziuch	przykład afiksu
+uch	prościuch	przykład afiksu
+uch	staruch	przykład afiksu
+uch	kłamczuch	przykład afiksu
+uch	kopciuch	przykład afiksu
+uch	leniuch	przykład afiksu
+uch	łakomczuch	przykład afiksu
+uch	niewieściuch	przykład afiksu
+uch	smoluch	przykład afiksu
+uch	niedbaluch	przykład afiksu
+uch	ospaluch	przykład afiksu
+uch	uparciuch	przykład afiksu
+uch	zmarzluch	przykład afiksu
+uga	pleciuga	przykład afiksu
+uk	andrzejczuk	przykład afiksu
+uk	wilniuk	przykład afiksu
+ul	chłopul	przykład afiksu
+ul	smarkul	przykład afiksu
+ula	babula	przykład afiksu
+ulek	ojczulek	przykład afiksu
+ulka	buziulka	przykład afiksu
+ur	wilczur	przykład afiksu
+ura	bzdura	przykład afiksu
+ura	administratura	przykład afiksu
+usi	cieniusi	przykład afiksu
+usio	milusio	przykład afiksu
+usz	słabeusz	przykład afiksu
+uszka	dziewuszka	przykład afiksu
+utki	cieniutki	przykład afiksu
+uśki	cieniuśki	przykład afiksu
+wa	prukwa	przykład afiksu
+yc	koniuszyc	przykład afiksu
+ych	jędrych	przykład afiksu
+ych	ich	wariant
+yczka	twarzyczka	przykład afiksu
+yczka	iczka	wariant
+yczny	historyczny	przykład afiksu
+yczny	iczny	wariant
+yl	szczyl	przykład afiksu
+yn	chloryn	przykład afiksu
+yn	in	wariant
+ynier	kosynier	przykład afiksu
+ynier	inier	wariant
+ynka	inka	wariant
+yny	postrzyżyny	przykład afiksu
+ysz	gorysz	przykład afiksu
+yszek	chłopyszek	przykład afiksu
+yt	it	wariant
+yty	należyty	przykład afiksu
+ywo	tworzywo	przykład afiksu
+ywo	iwo	wariant
+yzacja	dialektyzacja	przykład afiksu
+yzować	doktoryzować	przykład afiksu
+yzować	izować	wariant
+yć	tańczyć	przykład afiksu
+yć	ić	wariant
+zofia	antropozofia	przykład afiksu
+zoik	paleozoik	przykład afiksu
+ą	chcą	przykład afiksu
+ą	lubią	przykład afiksu
+ą	mogą	przykład afiksu
+ą	matką	przykład afiksu
+ą	białą	przykład afiksu
+ąc	mówiąc	przykład afiksu
+ęga	mordęga	przykład afiksu
