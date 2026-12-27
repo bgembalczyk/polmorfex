@@ -1175,6 +1175,32 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
 }
 
 
+def build_raw_rewriter(
+    ctx: TableContext,
+    header: list[str],
+) -> Callable[[list[str]], list[str]] | None:
+    """Return optional RAW cell rewriter (e.g. flatten schema IDs)."""
+    if (ctx.source, ctx.filename) != ("kaikki_enwiktionary", "records.tsv"):
+        return None
+    schemas_path = ctx.src_root / ctx.source / "records_tags_schemas.tsv"
+    if not schemas_path.exists() or "senses.tags" not in header:
+        return None
+    ti = header.index("senses.tags")
+    schemas: dict[str, list[str]] = _read_json_id_map(
+        schemas_path, "schema_id", "senses.tags"
+    )
+    flat = {k: ", ".join(v) for k, v in schemas.items()}
+
+    def _rewrite(cells: list[str]) -> list[str]:
+        if not cells[ti]:
+            return cells
+        out = list(cells)
+        out[ti] = flat[cells[ti]]
+        return out
+
+    return _rewrite
+
+
 def build_table_normalizer(
     ctx: TableContext,
     header: list[str],

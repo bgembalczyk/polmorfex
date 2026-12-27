@@ -603,10 +603,14 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         'record_row\thead_templates.name\n3\t"pl-participle"\n',
         encoding="utf-8",
     )
+    (src / "records_tags_schemas.tsv").write_text(
+        'schema_id\tsenses.tags\n1\t["morpheme","colloquial"]\n2\t[]\n',
+        encoding="utf-8",
+    )
     (src / "records.tsv").write_text(
         "head_templates.args.1\tpos\tsenses.tags\tsenses.id.hash\tword\n"
         '"pl"\t"prefix"\t1\t"r1"\t"pseudo-"\n'
-        '"-"\t"adv"\t1\t"r2"\t"zima"\n'
+        '"-"\t"adv"\t2\t"r2"\t"zima"\n'
         '"pass"\t"verb"\t1\t"r3"\t"przyłozóny"\n'
         '"m-in"\t"noun"\t1\t"r4"\t"dom"\n',
         encoding="utf-8",
@@ -674,7 +678,11 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         .splitlines()
     )
     assert rec_lines[1].startswith("pseudo-\tafiks\t\t\t")
+    assert rec_lines[1].endswith(
+        f'{DIVIDER_VALUE}\tmorpheme, colloquial\t"r1"'
+    )
     assert rec_lines[2].startswith("zima\tprzysłówek\t\t\t")
+    assert rec_lines[2].endswith(f'{DIVIDER_VALUE}\t\t"r2"')
     assert rec_lines[3].startswith(
         "przyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t"
     )

@@ -140,7 +140,7 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 536
-    bytes: 47686
+    bytes: 51835
     columns:
     - lemma
     - pos

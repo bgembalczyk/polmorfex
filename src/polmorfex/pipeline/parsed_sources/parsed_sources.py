@@ -27,6 +27,7 @@ from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.parsed_sources.normalization import (
     DeferRowError,
     TableContext,
+    build_raw_rewriter,
     build_table_normalizer,
     split_ctag_columns,
 )
@@ -144,6 +145,7 @@ def _normalize_stream(
 ) -> tuple[int, list[bool]]:
     """Stream unique rows; track active norm cols and defer bad ones."""
     norm = build_table_normalizer(ctx, deferred.header)
+    rewrite_raw = build_raw_rewriter(ctx, deferred.header)
     seen: set[str] = set()
     active = [False] * len(NORMALIZED_COLUMNS)
     row_count = 0
@@ -154,8 +156,9 @@ def _normalize_stream(
         except DeferRowError as exc:
             deferred.write(cells, exc)
             continue
+        raw_cells = rewrite_raw(cells) if rewrite_raw is not None else cells
         raw_part = (
-            "\t" + "\t".join(cells[i] for i in raw_idx) if raw_idx else ""
+            "\t" + "\t".join(raw_cells[i] for i in raw_idx) if raw_idx else ""
         )
         tail = f"\t{DIVIDER_VALUE}{raw_part}\n"
         for form, lemma, pos, ctag in expanded:
