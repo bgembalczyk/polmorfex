@@ -894,6 +894,13 @@ stałe, importy). Nazwa nadal używana w `src/` zostaje.
   `original_columns`; `core/io/functions.py`: `read_columns`;
   `core/nested_values.py`: `render_json`; `core/types.py`:
   `Inflection`.
+- [ ] Nagłówki form: po `2bfac9cc` nagłówki wyjątków nie są nigdzie
+  zapisywane. Usunąć z wyniku `extract_form_headers` listę wyjątków,
+  a z nimi `FormHeaderRow`, `FORM_HEADER_COLUMNS`, nieużywane pola
+  i parametry `table_writers/form_headers.py::FormHeaders`
+  (`form_headers`, `form_headers_rows`, `stack`, `sampling`) i gałąź
+  podsumowania zależną od liczby zapisanych wyjątków. `standard_rows`
+  w `SUMMARY.yaml` bez zmian.
 - Weryfikacja: `ruff`, `mypy --strict`, `lint-imports`, `pytest`;
   zapisywane dane bez zmian.
 
@@ -1908,12 +1915,11 @@ Kroki (po kolei, jeden commit na krok; SRC-08a–d stoją przed SRC-07m):
   `LISTED_CHECKS`.
 - [ ] SRC-07c: `TablePlugin` i nagłówki form, zapis.
   Uprościć typ wyniku `extract_form_headers` z
-  `src/polmorfex/pipeline/form_headers/functions.py`. Zastąpić krotkę
-  nazwanym typem z polami na wiersz, nagłówki wyjątków i informację
-  o standardowym nagłówku lub przenieść operację do metody klasy
-  zwracającej taki obiekt. Zaktualizować wywołania w `row_checks.py`
+  `src/polmorfex/pipeline/form_headers/functions.py`: po REF-427 to
+  wiersz i informacja o standardowym nagłówku; zastąpić krotkę nazwanym
+  typem i zaktualizować wywołania w `row_checks.py`
   i `table_writers/form_headers.py`. Zachować obsługę standardowych
-  nagłówków, wyjątków i znacznika `NO_HEADERS_SENTINEL`.
+  nagłówków i znacznika `NO_HEADERS_SENTINEL`.
   Zmienić też `_matches_default_headers` na publiczną funkcję
   `matches_default_headers` w tym samym module, aktualizując jej
   wywołanie w `extract_form_headers` i zachowując reguły dopasowania.
