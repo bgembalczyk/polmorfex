@@ -60,7 +60,9 @@ from tests.helpers.manifests import (
     load_yaml_mapping,
     singleton_lists_write_manifest,
     sources_write_manifest,
+    write_license_manifest,
     write_manifest,
+    write_manifest_text,
     write_unsupported_source,
 )
 from tests.helpers.nkjp import (
@@ -208,7 +210,9 @@ __all__ = [
     "without_html",
     "write_ccpl",
     "write_files",
+    "write_license_manifest",
     "write_manifest",
+    "write_manifest_text",
     "write_nkjp",
     "write_raw",
     "write_raw_jsonl",

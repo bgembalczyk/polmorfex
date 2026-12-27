@@ -82,3 +82,26 @@ def write_manifest(directory: Path, names: list[str], storage: str) -> None:
     (directory / "SOURCE.yaml").write_text(
         dump_yaml(source_manifest), encoding="utf-8"
     )
+
+
+def write_manifest_text(tmp_path: Path, files: str) -> Path:
+    """Write a ``demo`` manifest whose ``files`` block is ``files``."""
+    manifest_path = tmp_path / "demo" / "SOURCE.yaml"
+    manifest_path.parent.mkdir()
+    manifest_path.write_text(
+        f"id: demo\nname: Demo\nfiles:\n{files}", encoding="utf-8"
+    )
+    return manifest_path
+
+
+def write_license_manifest(tmp_path: Path, source_id: str, spdx: str) -> Path:
+    """Write a manifest declaring one license for ``source_id``."""
+    directory = tmp_path / "lexical" / source_id
+    directory.mkdir(parents=True)
+    manifest_path = directory / "SOURCE.yaml"
+    manifest_path.write_text(
+        f"id: {source_id}\nname: X\nlicense:\n  spdx: {spdx}\n"
+        f"files:\n  - path: data.tsv\n    sha256: '{'a' * 64}'\n",
+        encoding="utf-8",
+    )
+    return manifest_path

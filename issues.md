@@ -1564,7 +1564,7 @@ tylko `json_values` i `COMMON_NAME`
   `WORDS` z `tests/test_token_rows.py` do `tests/helpers/` (z eksportem
   w `tests/helpers/__init__.py`) i zaktualizować importy oraz użycia
   w `tests/test_token_rows.py`.
-- [ ] Przenieść z `tests/test_sources.py` do `tests/helpers/` (np.
+- [x] Przenieść z `tests/test_sources.py` do `tests/helpers/` (np.
   `tests/helpers/manifests.py`): `write_manifest_text`
   i `write_license_manifest`.
 - [ ] Przenieść `_demo_source` (jako nazwę publiczną) z
