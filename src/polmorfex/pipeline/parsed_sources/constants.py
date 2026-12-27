@@ -78,6 +78,20 @@ DIVIDER_NORM_VALUE = "<-- NORMALIZED | SOURCE -->"
 DIVIDER_RAW_COLUMN = "DIVIDER_RAW"
 DIVIDER_RAW_VALUE = "<-- SOURCE | RAW -->"
 
+# Normalized columns for dedicated Stage 00c ``affixes.tsv`` tables.
+# Empty normalized columns are pruned per table, matching records.tsv.
+AFFIX_NORMALIZED_COLUMNS: tuple[str, ...] = (
+    "form",
+    "affix",
+    "affix_type",
+    "target_pos",
+    *NORMALIZED_COLUMNS[3:],
+)
+AFFIX_TYPE_LABELS: dict[str, str] = {
+    "prefix": "prefiks",
+    "suffix": "sufiks",
+}
+
 # Tables that keep selected unnormalized columns between DIVIDER_NORM
 # and DIVIDER_RAW (after optional RAW rewriting, e.g. flattening).
 TABLE_SOURCE_COLUMNS: dict[tuple[str, str], tuple[str, ...]] = {
@@ -251,6 +265,8 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
 }
 
 __all__ = [
+    "AFFIX_NORMALIZED_COLUMNS",
+    "AFFIX_TYPE_LABELS",
     "CANONICAL_POS",
     "COPIED_SOURCES",
     "COPIED_SOURCE_TABLES",

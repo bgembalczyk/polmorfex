@@ -44,10 +44,25 @@ tables:
     - DIVIDER
     - ns
     - dataset
+  kaikki_enwiktionary/sample_affixes.tsv:
+    path: kaikki_enwiktionary/sample_affixes.tsv
+    rows: 67
+    bytes: 5445
+    columns:
+    - form
+    - affix
+    - affix_type
+    - odm.liczba
+    - odm.przypadek
+    - odm.rodzaj
+    - DIVIDER_NORM
+    - senses.tags
+    - DIVIDER_RAW
+    - senses.id.hash
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
-    rows: 2839
-    bytes: 425626
+    rows: 2772
+    bytes: 419955
     columns:
     - form
     - lemma
@@ -66,10 +81,23 @@ tables:
     - senses.tags
     - DIVIDER_RAW
     - senses.id.hash
+  kaikki_plwiktionary/sample_affixes.tsv:
+    path: kaikki_plwiktionary/sample_affixes.tsv
+    rows: 15
+    bytes: 1218
+    columns:
+    - form
+    - affix
+    - affix_type
+    - odm.liczba
+    - odm.przypadek
+    - odm.rodzaj
+    - DIVIDER
+    - senses.id.hash
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
-    rows: 1829
-    bytes: 205371
+    rows: 1814
+    bytes: 204204
     columns:
     - form
     - lemma
@@ -220,13 +248,13 @@ tables:
     - DIVIDER
     - segmentation
     - sources
-  wiktionary_prefixes/sample_records.tsv:
-    path: wiktionary_prefixes/sample_records.tsv
+  wiktionary_prefixes/sample_affixes.tsv:
+    path: wiktionary_prefixes/sample_affixes.tsv
     rows: 139
-    bytes: 5146
+    bytes: 5431
     columns:
-    - lemma
-    - pos
+    - affix
+    - affix_type
     - DIVIDER
     storage: git
   wiktionary_prefixes/sample_relations.tsv:
@@ -238,14 +266,15 @@ tables:
     - target
     - relation_type
     storage: git
-  wiktionary_suffixes/sample_records.tsv:
-    path: wiktionary_suffixes/sample_records.tsv
+  wiktionary_suffixes/sample_affixes.tsv:
+    path: wiktionary_suffixes/sample_affixes.tsv
     rows: 324
-    bytes: 16600
+    bytes: 17821
     columns:
     - form
-    - lemma
-    - pos
+    - affix
+    - affix_type
+    - target_pos
     - DIVIDER
     - kind
     storage: git
