@@ -778,7 +778,7 @@ def test_kaikki_en_declinable_does_not_leak_base_tags(tmp_path: Path) -> None:
 
 
 def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
-    """Expand plWiktionary endings, add lemma row, reject mismatch."""
+    """Restructure plWiktionary into records + relations."""
     native = tmp_path / "words"
     src = native / "kaikki_plwiktionary"
     src.mkdir(parents=True)
@@ -799,77 +799,163 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     )
     (src / "related_tags_schemas.tsv").write_text(
         'schema_id\ttags\n1\t["noun","masculine","inanimate"]\n'
-        '2\t["diminutive"]\n',
+        '2\t["verb","imperfective"]\n',
         encoding="utf-8",
     )
     (src / "records.tsv").write_text(
-        "forms.form\tforms.tags\tpos_title\tsenses.glosses\ttags\tword\n"
-        '1\t1\t1\t"gloss"\t1\t"kot"\n',
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\t"
+        "senses.id.hash\ttags\tword\n"
+        '1\t1\t1\t"gloss"\t"h1"\t1\t"kot"\n',
+        encoding="utf-8",
+    )
+    (src / "sample_records.tsv").write_text(
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\t"
+        "senses.id.hash\ttags\tword\n"
+        '1\t1\t1\t"gloss"\t"h1"\t1\t"kot"\n',
         encoding="utf-8",
     )
     (src / "related.tsv").write_text(
-        'record_row\tword\ttags_id\n1\t"kocur"\t1\n1\t"kotek"\t2\n',
+        'record_row\tword\ttags_id\n1\t"kocur"\t1\n1\t"kocić"\t2\n'
+        '1\t"kocić"\t2\n',
         encoding="utf-8",
     )
-    output, _ = _run_parse(
-        tmp_path,
-        native,
-        {
-            "kaikki_plwiktionary": {
+    (src / "sample_related.tsv").write_text(
+        'record_row\tword\ttags_id\n1\t"kocur"\t1\n', encoding="utf-8"
+    )
+    (src / "etymology_links.tsv").write_text(
+        'record_row\tdisplay\n1\t"-ik"\n', encoding="utf-8"
+    )
+    (src / "sample_etymology_links.tsv").write_text(
+        'record_row\tdisplay\n1\t"-ik"\n', encoding="utf-8"
+    )
+    (src / "related_phrases.tsv").write_text(
+        'record_row\tword\n1\t"dziki kot"\n', encoding="utf-8"
+    )
+    (src / "sample_related_phrases.tsv").write_text(
+        'record_row\tword\n1\t"dziki kot"\n', encoding="utf-8"
+    )
+    pl_tree: dict[str, object] = {
+        "kaikki_plwiktionary": {
+            "plwiktionary-pl.jsonl.gz": {
                 "records": {
                     "path": "kaikki_plwiktionary/records.tsv",
                     "rows": 1,
-                },
-                "related": {
-                    "path": "kaikki_plwiktionary/related.tsv",
-                    "rows": 2,
-                },
+                    "sample_file": {
+                        "path": "kaikki_plwiktionary/sample_records.tsv",
+                        "rows": 1,
+                    },
+                    "related_table": {
+                        "path": "kaikki_plwiktionary/related.tsv",
+                        "rows": 3,
+                        "sample_file": {
+                            "path": "kaikki_plwiktionary/sample_related.tsv",
+                            "rows": 1,
+                        },
+                        "phrases_file": {
+                            "path": "kaikki_plwiktionary/related_phrases.tsv",
+                            "rows": 1,
+                            "sample_file": {
+                                "path": (
+                                    "kaikki_plwiktionary/"
+                                    "sample_related_phrases.tsv"
+                                ),
+                                "rows": 1,
+                            },
+                        },
+                    },
+                    "etymology_tables": {
+                        "links_file": {
+                            "path": "kaikki_plwiktionary/etymology_links.tsv",
+                            "rows": 1,
+                            "sample_file": {
+                                "path": (
+                                    "kaikki_plwiktionary/"
+                                    "sample_etymology_links.tsv"
+                                ),
+                                "rows": 1,
+                            },
+                        }
+                    },
+                }
             }
-        },
-    )
-    rec_lines = (
-        (output / "kaikki_plwiktionary" / "records.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    # 2 endings + 1 lemma row (since "kot" not in {"kotu", "kota"}).
-    expected_pl_lines = 4
+        }
+    }
+    output, summary = _run_parse(tmp_path, native, pl_tree)
+    dst = output / "kaikki_plwiktionary"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "relations.tsv",
+        "sample_records.tsv",
+        "sample_relations.tsv",
+    ]
+    rec_lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    # 2 endings + 1 lemma + 2 unique related ("kocić" deduplicated).
+    expected_pl_lines = 6
     assert len(rec_lines) == expected_pl_lines
+    assert rec_lines[0] == (
+        "form\tlemma\tpos\todm.liczba\todm.przypadek\todm.rodzaj\t"
+        f"czas.aspekt\t{DIVIDER_COLUMN}\tsenses.id.hash"
+    )
     assert rec_lines[1].startswith(
-        "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
+        "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t\t"
     )
     assert rec_lines[2].startswith(
-        "kota\tkot\trzeczownik\tmnoga\tmianownik\tmęski nieżywotny\t"
+        "kota\tkot\trzeczownik\tmnoga\tmianownik\tmęski nieżywotny\t\t"
     )
     assert rec_lines[3].startswith(
-        "kot\tkot\trzeczownik\t\t\tmęski nieżywotny\t"
+        "kot\tkot\trzeczownik\t\t\tmęski nieżywotny\t\t"
     )
+    assert rec_lines[4].startswith("\tkocur\trzeczownik\t\t\tmęski nieżywotny")
+    assert rec_lines[5].startswith("\tkocić\tczasownik\t\t\t\tniedokonany")
     rel_lines = (
-        (output / "kaikki_plwiktionary" / "related.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
+        (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
     )
-    assert rel_lines[1].startswith("kocur\trzeczownik\tmęski nieżywotny\t")
-    assert rel_lines[2].startswith("kotek\t\t\t")
+    assert rel_lines == [
+        "source_lemma\ttarget\trelation_type",
+        "kot\tkocur\trelated",
+        "kot\tkocić\trelated",
+        "kot\t-ik\tetymology",
+        "kot\tdziki kot\tphrase",
+    ]
+    assert (dst / "sample_records.tsv").read_text(
+        encoding="utf-8"
+    ).splitlines()[0] == rec_lines[0]
+    assert (dst / "sample_relations.tsv").read_text(
+        encoding="utf-8"
+    ).splitlines() == [
+        "source_lemma\ttarget\trelation_type",
+        "kot\tkocur\trelated",
+        "kot\t-ik\tetymology",
+        "kot\tdziki kot\tphrase",
+    ]
+    assert summary["stats"] == {
+        "per_source": {"kaikki_plwiktionary": 9},
+        "total_records": 9,
+    }
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    assert list(tables["kaikki_plwiktionary"]["plwiktionary-pl.jsonl.gz"]) == [
+        "records",
+        "relations",
+    ]
 
+    (src / "related.tsv").write_text(
+        'record_row\tword\ttags_id\n99\t"kocur"\t1\n', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Invalid record_row 99"):
+        _run_parse(tmp_path / "bad_row", native, pl_tree)
+
+    (src / "related.tsv").write_text(
+        'record_row\tword\ttags_id\n1\t"kocur"\t1\n', encoding="utf-8"
+    )
     (src / "records.tsv").write_text(
-        "forms.form\tforms.tags\tpos_title\tsenses.glosses\ttags\tword\n"
-        '1\t2\t1\t"gloss"\t1\t"kot"\n',
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\t"
+        "senses.id.hash\ttags\tword\n"
+        '1\t2\t1\t"gloss"\t"h1"\t1\t"kot"\n',
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="Length mismatch"):
-        _run_parse(
-            tmp_path / "bad",
-            native,
-            {
-                "kaikki_plwiktionary": {
-                    "records": {
-                        "path": "kaikki_plwiktionary/records.tsv",
-                        "rows": 1,
-                    }
-                }
-            },
-        )
+        _run_parse(tmp_path / "bad", native, pl_tree)
 
 
 def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:

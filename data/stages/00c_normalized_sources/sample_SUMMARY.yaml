@@ -3,7 +3,7 @@ stats:
   per_source:
     ccpl: 56380
     kaikki_enwiktionary: 82872
-    kaikki_plwiktionary: 242390
+    kaikki_plwiktionary: 329599
     morphynet: 116221
     nkjp1m: 35642
     obserwatorium_uw: 1054
@@ -14,7 +14,7 @@ stats:
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 139
     wiktionary_suffixes: 3583
-  total_records: 9441088
+  total_records: 9528297
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -66,20 +66,10 @@ tables:
     - senses.tags
     - DIVIDER_RAW
     - senses.id.hash
-  kaikki_plwiktionary/sample_etymology_links.tsv:
-    path: kaikki_plwiktionary/sample_etymology_links.tsv
-    storage: git
-    rows: 100
-    bytes: 3499
-    columns:
-    - record_row
-    - display
-    - sources
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
-    storage: git
-    rows: 1729
-    bytes: 231904
+    rows: 1829
+    bytes: 205371
     columns:
     - form
     - lemma
@@ -88,33 +78,18 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - czas.aspekt
     - przym_przysl.stopień
     - DIVIDER
     - senses.id.hash
-    - sources
-  kaikki_plwiktionary/sample_related.tsv:
-    path: kaikki_plwiktionary/sample_related.tsv
-    storage: git
-    rows: 100
-    bytes: 8389
+  kaikki_plwiktionary/sample_relations.tsv:
+    path: kaikki_plwiktionary/sample_relations.tsv
+    rows: 300
+    bytes: 9830
     columns:
-    - lemma
-    - pos
-    - odm.liczba
-    - odm.rodzaj
-    - czas.aspekt
-    - DIVIDER
-    - record_row
-    - sources
-  kaikki_plwiktionary/sample_related_phrases.tsv:
-    path: kaikki_plwiktionary/sample_related_phrases.tsv
-    storage: git
-    rows: 100
-    bytes: 4787
-    columns:
-    - record_row
-    - word
-    - sources
+    - source_lemma
+    - target
+    - relation_type
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     storage: git

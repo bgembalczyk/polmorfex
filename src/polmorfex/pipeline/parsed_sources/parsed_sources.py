@@ -35,6 +35,7 @@ from polmorfex.pipeline.parsed_sources.normalization import (
     build_raw_rewriter,
     build_table_normalizer,
     split_ctag_columns,
+    unquote_json_str,
 )
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.sources import SourceManifest
@@ -653,6 +654,336 @@ def _merge_kaikki_en_container(
     return {"records": entry}, outcome.rows
 
 
+def _read_pl_headwords(records_path: Path) -> list[str]:
+    """Read unquoted 1-based ``word`` list from full plWiktionary."""
+    with records_path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        if "word" not in header:
+            msg = f"Missing required column 'word' in {records_path}"
+            raise ValueError(msg)
+        wi = header.index("word")
+        return [
+            unquote_json_str(split_tsv_line(line)[wi])
+            for line in fh
+            if line.strip()
+        ]
+
+
+def _stream_kaikki_pl_part(
+    writer: IO[str],
+    ctx: TableContext,
+    dst_root: Path,
+    *,
+    seen: set[str],
+    active: list[bool],
+) -> tuple[int, int]:
+    """Stream one ``kaikki_plwiktionary`` lexicon table into records."""
+    src = ctx.src_root / ctx.rel
+    with src.open(encoding="utf-8") as reader:
+        first = reader.readline()
+        if not first:
+            return 0, 0
+        raw_header = split_tsv_line(first)
+        front = TABLE_DIVIDERS[("kaikki_plwiktionary", ctx.filename)]
+        dropped = DROPPED_TABLE_COLUMNS.get(
+            ("kaikki_plwiktionary", ctx.filename), frozenset()
+        )
+        _column_plan(raw_header, dropped, front, ctx.rel)
+        hash_idx = (
+            raw_header.index("senses.id.hash")
+            if ctx.filename == "records.tsv" and "senses.id.hash" in raw_header
+            else None
+        )
+        norm = build_table_normalizer(ctx, raw_header)
+        deferred = _DeferredWriter(dst_root, ctx.rel, raw_header)
+        row_count = 0
+        try:
+            for line in reader:
+                cells = split_tsv_line(line)
+                try:
+                    expanded = norm(cells)
+                except DeferRowError as exc:
+                    deferred.write(cells, exc)
+                    continue
+                hash_val = cells[hash_idx] if hash_idx is not None else ""
+                tail = f"\t{DIVIDER_VALUE}\t{hash_val}\n"
+                row_count += _write_expanded_rows(
+                    writer, expanded, tail, seen, active
+                )
+        finally:
+            deferred.close()
+    return row_count, deferred.count
+
+
+def _build_kaikki_pl_records_file(
+    dst_root: Path,
+    rel: str,
+    inputs: list[TableContext],
+    *,
+    forced_norm_idx: list[int] | None = None,
+) -> tuple[_FileOutcome, list[dict[str, Any]]]:
+    """Build merged ``kaikki_plwiktionary/records.tsv`` (or sample)."""
+    target = dst_root / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    write_path = target.with_suffix(f"{target.suffix}.tmp")
+    out_header = [*NORMALIZED_COLUMNS, DIVIDER_COLUMN, "senses.id.hash"]
+    seen: set[str] = set()
+    active = [False] * len(NORMALIZED_COLUMNS)
+    total_rows = 0
+    total_deferred = 0
+    deferred_files: list[dict[str, Any]] = []
+    with write_path.open("w", encoding="utf-8", newline="\n") as writer:
+        writer.write("\t".join(out_header) + "\n")
+        for ctx in inputs:
+            part_rows, part_deferred = _stream_kaikki_pl_part(
+                writer, ctx, dst_root, seen=seen, active=active
+            )
+            total_rows += part_rows
+            total_deferred += part_deferred
+            if part_deferred:
+                dpath = dst_root / "deferred" / ctx.rel
+                deferred_files.append(
+                    {
+                        "path": f"deferred/{ctx.rel}",
+                        "rows": part_deferred,
+                        "bytes": dpath.stat().st_size,
+                    }
+                )
+    kept_norm_idx = (
+        forced_norm_idx
+        if forced_norm_idx is not None
+        else [i for i, is_on in enumerate(active) if is_on]
+    )
+    if len(kept_norm_idx) == len(NORMALIZED_COLUMNS):
+        write_path.replace(target)
+    else:
+        _prune_empty_norm_cols(write_path, target, out_header, kept_norm_idx)
+    return (
+        _FileOutcome(
+            target.stat().st_size, total_rows, total_deferred, kept_norm_idx
+        ),
+        deferred_files,
+    )
+
+
+def _write_kaikki_pl_relations_file(
+    src_root: Path,
+    dst_root: Path,
+    rel: str,
+    edge_specs: list[tuple[str, str, str]],
+    headwords: list[str],
+) -> tuple[int, int]:
+    """Write deduplicated ``source_lemma, target, relation_type``."""
+    target = dst_root / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    seen: set[str] = set()
+    row_count = 0
+    with target.open("w", encoding="utf-8", newline="\n") as writer:
+        writer.write("source_lemma\ttarget\trelation_type\n")
+        for edge_rel, target_col, rel_type in edge_specs:
+            with (src_root / edge_rel).open(encoding="utf-8") as reader:
+                header = split_tsv_line(reader.readline())
+                if "record_row" not in header or target_col not in header:
+                    msg = (
+                        f"Missing required column(s) in {edge_rel}: "
+                        f"record_row, {target_col}"
+                    )
+                    raise ValueError(msg)
+                ri = header.index("record_row")
+                ti = header.index(target_col)
+                for line in reader:
+                    cells = split_tsv_line(line)
+                    row_num = int(cells[ri])
+                    if row_num < 1 or row_num > len(headwords):
+                        msg = (
+                            f"Invalid record_row {row_num} in {edge_rel} "
+                            f"(expected 1..{len(headwords)})"
+                        )
+                        raise ValueError(msg)
+                    src_lemma = headwords[row_num - 1]
+                    tgt = unquote_json_str(cells[ti])
+                    out_line = f"{src_lemma}\t{tgt}\t{rel_type}\n"
+                    if out_line in seen:
+                        continue
+                    seen.add(out_line)
+                    writer.write(out_line)
+                    row_count += 1
+    return target.stat().st_size, row_count
+
+
+def _pl_edge_node(
+    records_node: dict[str, Any], path_keys: tuple[str, ...]
+) -> dict[str, Any] | None:
+    cur: Any = records_node
+    for key in path_keys:
+        if not isinstance(cur, dict):
+            return None
+        cur = cur.get(key)
+    if isinstance(cur, dict) and isinstance(cur.get("path"), str):
+        return cur
+    return None
+
+
+def _collect_pl_edges(
+    records_node: dict[str, Any],
+) -> tuple[list[tuple[str, str, str]], list[tuple[str, str, str]]]:
+    specs: tuple[tuple[tuple[str, ...], str, str], ...] = (
+        (("related_table",), "word", "related"),
+        (("etymology_tables", "links_file"), "display", "etymology"),
+        (("related_table", "phrases_file"), "word", "phrase"),
+    )
+    full_edges: list[tuple[str, str, str]] = []
+    sample_edges: list[tuple[str, str, str]] = []
+    for keys, target_col, rel_type in specs:
+        enode = _pl_edge_node(records_node, keys)
+        if enode is None:
+            continue
+        full_edges.append((cast("str", enode["path"]), target_col, rel_type))
+        sample = enode.get("sample_file")
+        if isinstance(sample, dict) and isinstance(
+            spath := sample.get("path"), str
+        ):
+            sample_edges.append((spath, target_col, rel_type))
+    return full_edges, sample_edges
+
+
+def _merge_kaikki_pl_container(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+) -> tuple[dict[str, Any], int]:
+    """Restructure ``kaikki_plwiktionary`` into records + relations."""
+    records_node = node["records"]
+    rec_rel = cast("str", records_node["path"])
+    full_records_path = src_root / rec_rel
+    related_node = _pl_edge_node(records_node, ("related_table",))
+    full_inputs = [
+        TableContext(
+            src_root=src_root,
+            source="kaikki_plwiktionary",
+            filename=PurePosixPath(rec_rel).name,
+            rel=rec_rel,
+            full_path=full_records_path,
+        )
+    ]
+    sample_inputs: list[TableContext] = []
+    if isinstance(rsample := records_node.get("sample_file"), dict) and (
+        isinstance(rspath := rsample.get("path"), str)
+    ):
+        sample_inputs.append(
+            TableContext(
+                src_root=src_root,
+                source="kaikki_plwiktionary",
+                filename=PurePosixPath(rec_rel).name,
+                rel=rspath,
+                full_path=full_records_path,
+            )
+        )
+    if related_node is not None:
+        rel_path = cast("str", related_node["path"])
+        full_inputs.append(
+            TableContext(
+                src_root=src_root,
+                source="kaikki_plwiktionary",
+                filename=PurePosixPath(rel_path).name,
+                rel=rel_path,
+                full_path=src_root / rel_path,
+            )
+        )
+        if isinstance(lsamp := related_node.get("sample_file"), dict) and (
+            isinstance(lspath := lsamp.get("path"), str)
+        ):
+            sample_inputs.append(
+                TableContext(
+                    src_root=src_root,
+                    source="kaikki_plwiktionary",
+                    filename=PurePosixPath(rel_path).name,
+                    rel=lspath,
+                    full_path=src_root / rel_path,
+                )
+            )
+    outcome, deferred_files = _build_kaikki_pl_records_file(
+        dst_root, rec_rel, full_inputs
+    )
+    kept_idx = outcome.norm_idx or []
+    rec_cols = [
+        *(NORMALIZED_COLUMNS[i] for i in kept_idx),
+        DIVIDER_COLUMN,
+        "senses.id.hash",
+    ]
+    records_entry: dict[str, Any] = {
+        "path": rec_rel,
+        "rows": outcome.rows,
+        "bytes": outcome.size,
+        "columns": rec_cols,
+        "json_columns": ["senses.id.hash"],
+    }
+    if deferred_files:
+        records_entry["deferred_file"] = deferred_files[0]
+        if len(deferred_files) > 1:
+            records_entry["deferred_files"] = deferred_files
+    if sample_inputs and isinstance(
+        rsample := records_node.get("sample_file"), dict
+    ):
+        srel = cast("str", rsample["path"])
+        soutcome, _sdef = _build_kaikki_pl_records_file(
+            dst_root,
+            srel,
+            sample_inputs,
+            forced_norm_idx=outcome.norm_idx,
+        )
+        records_entry["sample_file"] = {
+            "path": srel,
+            "rows": soutcome.rows,
+            "bytes": soutcome.size,
+            "columns": rec_cols,
+        }
+    out: dict[str, Any] = {"records": records_entry}
+    total_rows = outcome.rows
+    full_edges, sample_edges = _collect_pl_edges(records_node)
+    if full_edges:
+        headwords = _read_pl_headwords(full_records_path)
+        rel_out = str(PurePosixPath(rec_rel).with_name("relations.tsv"))
+        rel_size, rel_rows = _write_kaikki_pl_relations_file(
+            src_root, dst_root, rel_out, full_edges, headwords
+        )
+        rel_cols = ["source_lemma", "target", "relation_type"]
+        rel_entry: dict[str, Any] = {
+            "path": rel_out,
+            "rows": rel_rows,
+            "bytes": rel_size,
+            "columns": rel_cols,
+        }
+        if sample_edges:
+            srel_out = str(
+                PurePosixPath(rec_rel).with_name("sample_relations.tsv")
+            )
+            ssize, srows = _write_kaikki_pl_relations_file(
+                src_root, dst_root, srel_out, sample_edges, headwords
+            )
+            rel_entry["sample_file"] = {
+                "path": srel_out,
+                "rows": srows,
+                "bytes": ssize,
+                "columns": rel_cols,
+            }
+        out["relations"] = rel_entry
+        total_rows += rel_rows
+    return out, total_rows
+
+
+def _should_merge_kaikki_pl(
+    source: str, node: dict[str, Any], *, has_path: bool
+) -> bool:
+    return (
+        source == "kaikki_plwiktionary"
+        and not has_path
+        and ("kaikki_plwiktionary", "records.tsv") in TABLE_DIVIDERS
+        and isinstance(node.get("records"), dict)
+        and isinstance(node["records"].get("path"), str)
+    )
+
+
 def _should_merge_kaikki_en(
     source: str, node: dict[str, Any], *, has_path: bool
 ) -> bool:
@@ -680,6 +1011,21 @@ def _copy_own_if_kept(
     return _copy_own_file(src_root, dst_root, node, source)
 
 
+def _maybe_merge_container(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+    source: str,
+    *,
+    has_path: bool,
+) -> tuple[dict[str, Any], int] | None:
+    if _should_merge_kaikki_en(source, node, has_path=has_path):
+        return _merge_kaikki_en_container(src_root, dst_root, node)
+    if _should_merge_kaikki_pl(source, node, has_path=has_path):
+        return _merge_kaikki_pl_container(src_root, dst_root, node)
+    return None
+
+
 def _copy_node(
     src_root: Path,
     dst_root: Path,
@@ -691,8 +1037,12 @@ def _copy_node(
     """Copy or normalize non-deferred Stage 00b files under ``node``."""
     raw_path = node.get("path")
     has_path = isinstance(raw_path, str)
-    if _should_merge_kaikki_en(source, node, has_path=has_path):
-        return _merge_kaikki_en_container(src_root, dst_root, node)
+    if (
+        merged := _maybe_merge_container(
+            src_root, dst_root, node, source, has_path=has_path
+        )
+    ) is not None:
+        return merged
     keep_own = not isinstance(raw_path, str) or _is_kept_path(
         raw_path, allowed_files
     )

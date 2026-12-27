@@ -17,14 +17,7 @@ COPIED_SOURCES: frozenset[str] = frozenset(
 # because their values are already merged into the normalized outputs.
 COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
     "kaikki_enwiktionary": frozenset({"records.tsv"}),
-    "kaikki_plwiktionary": frozenset(
-        {
-            "etymology_links.tsv",
-            "records.tsv",
-            "related.tsv",
-            "related_phrases.tsv",
-        }
-    ),
+    "kaikki_plwiktionary": frozenset({"records.tsv"}),
     "nkjp1m": frozenset({"records.tsv"}),
     "obserwatorium_uw": frozenset(
         {
