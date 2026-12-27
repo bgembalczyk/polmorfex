@@ -4,7 +4,7 @@ import gzip
 import json
 import zipfile
 from typing import TYPE_CHECKING
-from xml.etree.ElementTree import ParseError, TreeBuilder
+from xml.etree.ElementTree import ParseError
 
 from defusedxml import ElementTree as DefusedET
 
@@ -31,7 +31,7 @@ from polmorfex.pipeline.raw_sources.hooks import (
     XmlArchiveRules,
 )
 from polmorfex.pipeline.raw_sources.json_export import json_records
-from polmorfex.pipeline.raw_sources.xml_export import tag_name, xml_data
+from polmorfex.pipeline.raw_sources.xml_element import XmlElement, xml_parser
 from polmorfex.pipeline.sample_words import (
     in_sample,
     record_words,
@@ -42,7 +42,6 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
     from contextlib import ExitStack
     from pathlib import Path
-    from xml.etree.ElementTree import Element
 
 
 class Tables:
@@ -169,28 +168,29 @@ class Tables:
         synsets = self.jsonl(
             "synsets", ("lexicon", "position", "id", "record"), ("record",)
         )
-        stack: list[Element] = []
+        stack: list[XmlElement] = []
         lexicon = ""
         position = 0
         with gzip.open(path) as handle:
+            parser = xml_parser(keep_comments=False)
             for event, elem in DefusedET.iterparse(
-                handle, events=("start", "end")
+                handle, events=("start", "end"), parser=parser
             ):
                 if event == "start":
                     stack.append(elem)
-                    if tag_name(elem) == "Lexicon":
+                    if elem.tag_name() == "Lexicon":
                         lexicon = elem.get("id", "")
                         position = 0
                     continue
                 if len(stack) == LEXICON_RECORD_DEPTH:
-                    tag = tag_name(elem)
+                    tag = elem.tag_name()
                     position += 1
                     base = (
                         lexicon,
                         position,
                         elem.get("id", ""),
                     )
-                    payload = xml_data(elem)
+                    payload = elem.xml_data()
                     if tag == "LexicalEntry":
                         lemma = elem.find("Lemma")
                         written = (
@@ -237,9 +237,7 @@ class Tables:
                 continue
             data = archive.read(member)
             try:
-                parser = DefusedET.XMLParser(
-                    target=TreeBuilder(insert_comments=True, insert_pis=True)
-                )
+                parser = xml_parser(keep_comments=True)
                 parser.feed(data)
                 root = parser.close()
             except ParseError as exc:
@@ -257,8 +255,11 @@ class Tables:
                     ),
                 )
                 continue
-            found: list[tuple[str, Element]] = []
-            document = xml_data(root, found, "sentence")
+            if not isinstance(root, XmlElement):
+                msg = f"XML root is not an XmlElement: {type(root)}"
+                raise TypeError(msg)
+            found: list[tuple[str, XmlElement]] = []
+            document = root.xml_data(found, "sentence")
             if not found and rules.root_row_when_empty:
                 self.row(
                     records,
@@ -266,7 +267,7 @@ class Tables:
                         member.filename,
                         "ccl",
                         "0",
-                        tag_name(root),
+                        root.tag_name(),
                         "",
                         document,
                     ),
@@ -278,9 +279,9 @@ class Tables:
                         member.filename,
                         "ccl",
                         path,
-                        tag_name(element),
+                        element.tag_name(),
                         element.get(XML_ID, element.get("id", "")),
-                        xml_data(element),
+                        element.xml_data(),
                     ),
                 )
 

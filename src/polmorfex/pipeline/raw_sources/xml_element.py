@@ -1,6 +1,6 @@
 """XML element type of the ``raw_sources`` stage."""
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 from xml.etree.ElementTree import (
     Comment,
     Element,
@@ -12,9 +12,16 @@ from defusedxml import ElementTree as DefusedET
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+    from typing import Any
+
+    # ``Element`` is generic in the stubs but not subscriptable at
+    # runtime, so the parameter appears only for type checkers.
+    _ElementBase = Element[Any]
+else:
+    _ElementBase = Element
 
 
-class XmlElement(Element[Any]):
+class XmlElement(_ElementBase):
     """Element with helpers for the ``raw_sources`` export."""
 
     __slots__ = ()

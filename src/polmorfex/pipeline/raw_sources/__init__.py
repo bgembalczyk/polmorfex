@@ -16,11 +16,6 @@ from polmorfex.pipeline.raw_sources.exported_job import ExportedJob
 from polmorfex.pipeline.raw_sources.json_export import json_records
 from polmorfex.pipeline.raw_sources.raw_sources import RawSources
 from polmorfex.pipeline.raw_sources.tables import Tables
-from polmorfex.pipeline.raw_sources.xml_export import (
-    tag_name,
-    xml_data,
-    xml_name,
-)
 
 __all__ = [
     "HEADERLESS",
@@ -35,7 +30,4 @@ __all__ = [
     "RawSourcesOptions",
     "Tables",
     "json_records",
-    "tag_name",
-    "xml_data",
-    "xml_name",
 ]
