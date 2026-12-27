@@ -3,16 +3,13 @@
 import json
 from typing import TYPE_CHECKING, Any
 
-import pyarrow.parquet as pq
 import pytest
 
 from polmorfex.core.io import dump_yaml
-from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
 )
@@ -83,19 +80,6 @@ def stored(out: Path, name: str = "records") -> list[str]:
     return path.read_text(encoding="utf-8").splitlines()[1:]
 
 
-def restored(out: Path, tables: dict[str, Any]) -> list[Cells]:
-    """Read the records back, and check their columns."""
-    records = list(RawSource(out, "polimorf", tables).records("records"))
-    assert all(set(row.cells) == set(COLUMNS) for row in records)
-    assert {row.cells["dataset"] for row in records} <= {"polimorf"}
-    return [tuple(row.cells[name] for name in COLUMNS[:-1]) for row in records]
-
-
-def escaped(row: Cells) -> Cells:
-    """Return ``row`` with the quotes as a TSV cell has them."""
-    return tuple(cell.replace('"', '\\"') for cell in row)
-
-
 def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
     """Categories and tags are stored short and read back in full."""
     rows = [KOT, FIRM, KTO, PO]
@@ -125,7 +109,6 @@ def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
         "subst",
         "depr",
     ]
-    assert restored(out, tables) == [escaped(row) for row in rows]
 
 
 def test_distant_duplicates_are_dropped(tmp_path: Path) -> None:
@@ -133,10 +116,9 @@ def test_distant_duplicates_are_dropped(tmp_path: Path) -> None:
     archaic = (*KOT[:4], "daw.")
     unique = [KOT, KTO, archaic]
     repeated = [KOT, KTO, KOT]
-    out, tables = export(tmp_path, [*unique, *repeated])
+    _out, tables = export(tmp_path, [*unique, *repeated])
     dropped = tables["p.tab"]["records"]["deduplicated_rows"]
     assert dropped == len(repeated)
-    assert restored(out, tables) == unique
 
 
 @pytest.mark.parametrize(
@@ -164,7 +146,7 @@ def test_a_lexeme_is_stored_once(tmp_path: Path) -> None:
     """Forms share a lexeme only if all of its columns agree."""
     form = ("kota", *KOT[1:2], "subst:sg:gen:m2", COMMON, "")
     rows = [KOT, form, (*form[:4], "daw."), (*form[:2], "adv", "", "")]
-    out, tables = export(tmp_path, rows)
+    out, _tables = export(tmp_path, rows)
     assert stored(out) == [
         "kot\t1\t1",
         "kota\t1\t2",
@@ -172,7 +154,6 @@ def test_a_lexeme_is_stored_once(tmp_path: Path) -> None:
         "kota\t1\t3",
     ]
     assert stored(out, "lexemes") == ["kot\t\t", "kot\t\tdaw."]
-    assert restored(out, tables) == rows
 
 
 def test_a_lexeme_number_must_be_its_row(
@@ -201,7 +182,6 @@ def test_negated_rows_are_derived(tmp_path: Path) -> None:
     assert table["deduplicated_rows"] == 1
     families = table["derived_row_families"]["families"]
     assert families["negation"]["rows"] == 1
-    assert restored(out, tables) == [KOT, AFF, NEG, own]
 
 
 @pytest.mark.parametrize(
@@ -226,7 +206,6 @@ def test_personal_past_is_derived_after_duplicates(tmp_path: Path) -> None:
     """A repeated base row is folded once, a missing form is listed."""
     base = ("brakło", "braknąć", "praet:sg:n:perf", "", "")
     third = ("brakło", "braknąć", "praet:sg:n:ter:perf", "", "")
-    first = ("brakłom", "braknąć", "praet:sg:n:pri:perf", "", "")
     second = ("brakłoś", "braknąć", "praet:sg:n:sec:perf", "", "")
     cond = ("brakłoby", "braknąć", "cond:sg:n:ter:perf", "", "")
     rows = [base, base, third, third, second, cond]
@@ -242,20 +221,3 @@ def test_personal_past_is_derived_after_duplicates(tmp_path: Path) -> None:
     ]
     table = tables["p.tab"]["records"]
     assert table["deduplicated_rows"] == len([base, third])
-    assert first not in restored(out, tables)
-    assert sorted(restored(out, tables)) == sorted([base, third, second, cond])
-
-
-def test_entries_are_the_same_as_in_the_source(tmp_path: Path) -> None:
-    """Stage 00c sees every row once, with its category and quotes."""
-    rows = [NEG, KOT, FIRM, KTO, PO, AFF, KOT]
-    out, tables = export(tmp_path, rows)
-    normalized = tmp_path / "normalized"
-    ExportedTable.export(
-        normalized,
-        frozenset({"polimorf"}),
-        RawSource(out, "polimorf", tables),
-    )
-    table = pq.read_table(normalized / "polimorf" / "entries.parquet")
-    entries = [(row["form"], row["lemma"]) for row in table.to_pylist()]
-    assert entries == [row[:2] for row in (KOT, FIRM, KTO, PO, AFF, NEG)]

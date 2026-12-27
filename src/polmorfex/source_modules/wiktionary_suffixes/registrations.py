@@ -1,7 +1,5 @@
 """Registrations of the ``wiktionary_suffixes`` source."""
 
-from functools import partial
-
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
@@ -12,7 +10,6 @@ from polmorfex.pipeline.listed_deferral import (
     LISTED_CONDITIONS,
     Condition,
 )
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.singleton_lists.constants import CONSTANT_COLUMNS
 from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
@@ -20,15 +17,10 @@ from polmorfex.pipeline.source_words.dropped_columns import (
     AFFIX_DROPPED,
     DROPPED_COLUMNS,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.text_cleanup import (
     TEXT_CLEANUP_SPECS,
     WIKTIONARY_PLACEHOLDER_COLS,
     TextCleanupSpec,
-)
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules._families.wiktionary_affixes.adapter import (
-    affixes,
 )
 from polmorfex.source_modules.wiktionary_suffixes.broken_items import (
     BROKEN_ITEMS,
@@ -111,18 +103,3 @@ LISTED_CONDITIONS.register(
 )
 
 DROPPED_COLUMNS.register("wiktionary_suffixes", {"records": AFFIX_DROPPED})
-
-ADAPTERS.register(
-    "wiktionary_suffixes",
-    partial(affixes, kind="suffix"),
-)
-
-SOURCE_READERS.register(
-    "wiktionary_suffixes",
-    partial(
-        RawSource.native_words,
-        fields=("suffix", "variants", "examples"),
-        tables=("records", "suffix_forms"),
-        lists=("variants", "examples"),
-    ),
-)

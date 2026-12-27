@@ -1,68 +1,25 @@
 """Tests of the ccpl source package."""
 
+import json
 import zipfile
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
+
+import pytest
 
 from polmorfex.pipeline.raw_sources import (
     RawSources,
     RawSourcesOptions,
 )
-from tests.helpers import read_jsonl, write_manifest
-
-if TYPE_CHECKING:
-    from pathlib import Path
-
-import json
-from typing import TYPE_CHECKING, Any
-
-import pytest
-
-from polmorfex.readers import Entry
 from polmorfex.source_modules.ccpl.table import (
     COLUMNS,
     build_token,
     split_record,
     split_token,
 )
-from tests.helpers import FULL_TOKEN, staged
+from tests.helpers import FULL_TOKEN, read_jsonl, write_manifest
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def test_ccpl_reads_both_releases_but_not_resource_forks(
-    tmp_path: Path,
-) -> None:
-    """A document of both releases counts twice; macOS forks never."""
-    xml = (
-        "<chunkList><tok><orth>leci</orth>"
-        '<lex disamb="1"><base>lecie\u0107</base><ctag>fin</ctag></lex>'
-        "</tok></chunkList>"
-    )
-    paths = (tmp_path / "new.zip", tmp_path / "old.zip")
-    for path in paths:
-        with zipfile.ZipFile(path, "w") as archive:
-            archive.writestr(f"{path.stem}/1.ann.xml", xml)
-            archive.writestr(f"__MACOSX/{path.stem}/._1.ann.xml", "junk")
-    leci = Entry("leci", "lecie\u0107", "fin", token=True)
-    assert staged("ccpl", paths, tmp_path) == [leci, leci]
-
-
-def test_ccpl_empty_document_gives_no_words(tmp_path: Path) -> None:
-    """A document without tokens adds nothing; the other one does."""
-    paths = (tmp_path / "new.zip", tmp_path / "old.zip")
-    with zipfile.ZipFile(paths[0], "w") as archive:
-        archive.writestr("new/1.ann.xml", "<chunkList/>")
-    with zipfile.ZipFile(paths[1], "w") as archive:
-        archive.writestr(
-            "old/1.ann.xml",
-            "<chunkList><tok><orth>kot</orth>"
-            '<lex disamb="1"><base>kot</base>'
-            "<ctag>subst:sg:nom:m2</ctag></lex></tok></chunkList>",
-        )
-    assert staged("ccpl", paths, tmp_path) == [
-        Entry("kot", "kot", "subst:sg:nom:m2", token=True)
-    ]
 
 
 def test_ccpl_sentence_is_spread_over_columns_by_tag() -> None:

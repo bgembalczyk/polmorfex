@@ -1,9 +1,5 @@
 """Constants of the ``parsed_sources`` stage."""
 
-from polmorfex.pipeline.parsed_parquet import ENTRY_COLUMNS, KEY_COLUMNS
-
-COLUMNS = (*ENTRY_COLUMNS, *KEY_COLUMNS, "sources")
-
 # Sources temporarily copied verbatim from Stage 00b into Stage 00c.
 COPIED_SOURCES: frozenset[str] = frozenset(
     {
@@ -91,7 +87,6 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
 }
 
 __all__ = [
-    "COLUMNS",
     "COPIED_SOURCES",
     "COPIED_SOURCE_TABLES",
     "DROPPED_TABLE_COLUMNS",

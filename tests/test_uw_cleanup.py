@@ -6,24 +6,18 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from polmorfex.core.functions import split_tsv_line
-from polmorfex.pipeline.lifted_tables.row import Row
-from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.source_modules.obserwatorium_uw.cleanup import form_defect
 from tests.helpers import (
-    load_yaml_mapping,
     singleton_lists_write_manifest,
     write_raw_jsonl,
 )
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-    from polmorfex.readers import Entry
 
 _URL = "https://obserwatoriumjezykowe.uw.edu.pl/hasla"
 
@@ -62,8 +56,8 @@ def _record(
 
 def _export(
     tmp_path: Path, records: list[dict[str, Any]]
-) -> tuple[dict[str, list[dict[str, str]]], dict[str, Entry]]:
-    """Return the Stage 00b tables and the Stage 00c entries."""
+) -> dict[str, list[dict[str, str]]]:
+    """Return the Stage 00b tables."""
     sources = tmp_path / "sources"
     singleton_lists_write_manifest(sources, "obserwatorium_uw")
     write_raw_jsonl(
@@ -91,18 +85,7 @@ def _export(
                 dict(zip(names, split_tsv_line(line + "\n"), strict=True))
                 for line in lines
             ]
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    extracted = tmp_path / "words"
-    extracted.mkdir()
-    words = RawSource(
-        out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
-    ).extract_words(extracted)
-    entries = {}
-    for entry, _ in Normalized.normalize_words(
-        "obserwatorium_uw", Row.read(words)
-    ):
-        entries[entry.form or entry.analyses[0].form] = entry
-    return tables, entries
+    return tables
 
 
 def _references(
@@ -135,7 +118,7 @@ def test_references_become_one_target_a_row(tmp_path: Path) -> None:
         + _link("9-2", "j")
         + ", bank żywności"
     )
-    tables, entries = _export(
+    tables = _export(
         tmp_path,
         [
             _record(
@@ -159,15 +142,6 @@ def test_references_become_one_target_a_row(tmp_path: Path) -> None:
         ('"kultura dej"', "", ""),
         ('"bank żywności"', "", ""),
     ]
-    assert [r.other for r in entries["kot"].relations] == [
-        "ten uczuć, gdy",
-        "urlop psi",
-        "as",
-        "cyberchondryk",
-        "kultura dej",
-        "bank żywności",
-    ]
-    assert entries["kot"].senses[0].fields[0].value.startswith("por. ten")
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -175,7 +149,7 @@ def test_pointer_and_prose_cells_move(tmp_path: Path) -> None:
     """``zob. X`` is a reference; a sentence is information."""
     sentence = "Znaleziono poświadczenia dwóch form tego wyrazu."
     pointer = "Zob. " + _link("slug2", "leming") + "."
-    tables, entries = _export(
+    tables = _export(
         tmp_path,
         [
             _record(
@@ -191,16 +165,13 @@ def test_pointer_and_prose_cells_move(tmp_path: Path) -> None:
     )
     assert _references(tables) == [('"leming"', "", "")]
     assert tables["references"][0]["level"] == "entry"
-    fields = dict(entries["kot"].fields)
-    assert fields["Informacje dodatkowe"] == sentence
-    assert "Informacje pozajęzykowe" not in fields
 
 
 @pytest.mark.usefixtures("unlisted")
 def test_variants_keep_known_phrases_whole(tmp_path: Path) -> None:
     """Known phrases and parentheses with commas are one variant."""
     text = "sorry, mamy taki klimat; sheee(...s)sh (np. a, b)"
-    tables, entries = _export(
+    tables = _export(
         tmp_path,
         [
             _record(
@@ -215,17 +186,13 @@ def test_variants_keep_known_phrases_whole(tmp_path: Path) -> None:
         '"sorry, mamy taki klimat"',
         '"sheee(...s)sh (np. a, b)"',
     ]
-    assert [r.other for r in entries["kot"].relations] == [
-        "sorry, mamy taki klimat",
-        "sheeesh",
-    ]
 
 
 @pytest.mark.usefixtures("unlisted")
 def test_redirects_are_never_split(tmp_path: Path) -> None:
     """A redirect has one target, with or without HTML."""
     name = "kozak w necie, pizda w świecie"
-    tables, entries = _export(
+    tables = _export(
         tmp_path,
         [
             _record(
@@ -248,7 +215,6 @@ def test_redirects_are_never_split(tmp_path: Path) -> None:
         f'"{name}"',
         '"kozak"',
     ]
-    assert [r.other for r in entries["kozak"].relations] == [name]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -263,7 +229,7 @@ def test_examples_end_at_their_source(tmp_path: Path) -> None:
         '\r<br/>Dwa [<a href="http://a.pl/4">Źródło</a>].'
         "\r<br/>Trzy (źródło)\r<br/>Bez źródła."
     )
-    tables, entries = _export(
+    tables = _export(
         tmp_path,
         [
             _record(
@@ -284,7 +250,7 @@ def test_examples_end_at_their_source(tmp_path: Path) -> None:
         "Trzy",
         "Bez źródła.",
     ]
-    assert entries["kot"].senses[0].examples == tuple(texts)
+    assert _texts(tables) == texts
     assert [r["source_url"] for r in tables["examples"]] == [
         '"http://a.pl/1"',
         '"http://a.pl/2"',
@@ -312,8 +278,8 @@ def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
         "kultura dej",
         senses=[("Definicja", "d", ""), ("Przykłady użycia", "x", html)],
     )
-    tables, entries = _export(tmp_path, [record])
-    assert entries["kultura dej"].senses[0].examples == (
+    tables = _export(tmp_path, [record])
+    assert _texts(tables) == [
         "Raz (facebook.com; post prywatny)",
         "Dwa [zasłyszane].",
         (
@@ -321,7 +287,7 @@ def test_unlinked_sources_and_marks(tmp_path: Path) -> None:
             'Cztery kultura "dej". („Kultura”)'
         ),
         "Pi\u0105ć źle",
-    )
+    ]
     assert [r["form"] for r in tables["attested_forms"]] == [
         '"kultura \\"dej\\""',
     ]
@@ -340,11 +306,11 @@ def test_broken_addresses_and_removed_comments(tmp_path: Path) -> None:
     )
     senses = [("Definicja", "d", ""), ("Przykłady użycia", "x", html)]
     record = _record(1, "kot", senses=senses)
-    tables, entries = _export(tmp_path, [record])
-    assert entries["kot"].senses[0].examples == (
+    tables = _export(tmp_path, [record])
+    assert _texts(tables) == [
         "Raz",
         "O [komentarz usunięty]",
-    )
+    ]
     assert [r["source_url"] for r in tables["examples"]] == [
         "",
         '"http://a.pl/x?y"',
@@ -373,7 +339,7 @@ def test_repeated_self_and_unknown_references(tmp_path: Path) -> None:
         senses=senses,
     )
     others = [_record(2, "kot II"), _record(3, "leming")]
-    tables, _ = _export(tmp_path, [record, *others, _record(4, "as I")])
+    tables = _export(tmp_path, [record, *others, _record(4, "as I")])
     assert [
         (r["level"], r["target"], r["target_homonym"])
         for r in tables["references"]
@@ -407,7 +373,7 @@ def test_whole_rows_are_deferred(tmp_path: Path) -> None:
         _record(6, "anti", fields=[("Odsyłacze", "zob. nic", "")]),
         _record(7, "pies", fields=[("Odsyłacze", "zob. konfa", "")]),
     ]
-    tables, _ = _export(tmp_path, records)
+    tables = _export(tmp_path, records)
     assert [r["headword"] for r in tables["records"]] == [
         '"myko"',
         '"Konfa"',
@@ -464,10 +430,9 @@ def test_mislabeled_variants_are_examples(tmp_path: Path, name: str) -> None:
     html = 'Jeden (<a href="u1">Źródło</a>)<br/>Dwa (<a href="u2">Źródło</a>)'
     senses = [("Definicja", "d", ""), ("Warianty", "x", html)]
     record = _record(1, name, senses=senses)
-    tables, entries = _export(tmp_path, [record])
+    tables = _export(tmp_path, [record])
     assert "variants" not in tables
-    assert entries[name].senses[0].examples == ("Jeden", "Dwa")
-    assert not entries[name].relations
+    assert _texts(tables) == ["Jeden", "Dwa"]
 
 
 def test_changed_mislabeled_source_is_refused(tmp_path: Path) -> None:
@@ -503,7 +468,7 @@ def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
         ],
     )
     redirect["tags"] += [{"label": "Opracowane w 2022"}]
-    tables, entries = _export(tmp_path, [record, redirect])
+    tables = _export(tmp_path, [record, redirect])
     (row,) = tables["records"]
     assert (row["headword"], row["homonym"]) == ('"as"', '"II"')
     assert (row["registered_year"], row["developed_year"]) == ("2021", "2022")
@@ -518,10 +483,6 @@ def test_homonyms_years_and_the_notice(tmp_path: Path) -> None:
         ('"Uwaga."', "sparse_value", "redirects.note"),
         ("2022", "sparse_value", "redirects.developed_year"),
     ]
-    entry = entries["as"]
-    assert (entry.homonym, entry.labels) == ("II", ("Rzeczownik",))
-    assert not entry.fields
-    assert entries["pies"].homonym == "I"
 
 
 def test_a_remark_under_variants_is_refused(tmp_path: Path) -> None:
@@ -595,7 +556,7 @@ def test_listed_records_and_redirects_are_deferred(tmp_path: Path) -> None:
         _listed(13, "ryś I", redirect, []),
         _listed(14, "łoś", [("Odsyłacze", "zob. as II", "")], []),
     ]
-    tables, _ = _export(tmp_path, records)
+    tables = _export(tmp_path, records)
     assert [r["headword"] for r in tables["records"]] == ['"kot"']
     assert [r["headword"] for r in tables["redirects"]] == [
         '"pies"',
@@ -653,7 +614,7 @@ def test_listed_elements_are_deferred_and_columns_restored(
         _listed(4, "pies"),
         _listed(5, "lis"),
     ]
-    tables, _ = _export(tmp_path, records)
+    tables = _export(tmp_path, records)
     assert [r["target"] for r in tables["references"]] == ['"lis"']
     assert [r["variant"] for r in tables["variants"]] == ['"kocur"']
     assert _texts(tables) == ["Czysty"]
@@ -681,22 +642,6 @@ def test_listed_elements_are_deferred_and_columns_restored(
         ('"Bez adresu"', "missing_source_url", "examples.text"),
         ('"kot"', "form_from_definition", "attested_forms.form"),
     ]
-    out = tmp_path / "00b"
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    source = RawSource(
-        out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
-    )
-    cells = next(iter(source.records("records"))).cells
-    (sense,) = json.loads(cells["senses"])
-    fields = {f["label"]: f["text"] for f in sense["fields"]}
-    assert fields["Odsyłacze"] == [
-        {
-            "level": "sense",
-            "target": "lis",
-            "target_homonym": "",
-            "target_sense": "",
-        }
-    ]
 
 
 def test_only_forms_of_examples_stay(tmp_path: Path) -> None:
@@ -712,7 +657,7 @@ def test_only_forms_of_examples_stay(tmp_path: Path) -> None:
             ],
         )
     ]
-    tables, _ = _export(tmp_path, records)
+    tables = _export(tmp_path, records)
     assert [
         (r["example_index"], r["form"]) for r in tables["attested_forms"]
     ] == [("1", '"kota"')]

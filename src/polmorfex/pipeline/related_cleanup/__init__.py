@@ -55,8 +55,6 @@ from polmorfex.pipeline.related_cleanup.functions import (
     split_relation,
     word_defer_reason,
 )
-from polmorfex.pipeline.related_cleanup.group_stream import GroupStream
-from polmorfex.pipeline.related_cleanup.related_merger import RelatedMerger
 from polmorfex.pipeline.related_cleanup.related_notes import RelatedNotes
 from polmorfex.pipeline.related_cleanup.related_phrase import RelatedPhrase
 from polmorfex.pipeline.related_cleanup.related_row import RelatedRow
@@ -102,8 +100,6 @@ __all__ = [
     "TRUNCATED_REASON",
     "WORD_LABELS",
     "WORD_RE",
-    "GroupStream",
-    "RelatedMerger",
     "RelatedNotes",
     "RelatedPhrase",
     "RelatedRow",

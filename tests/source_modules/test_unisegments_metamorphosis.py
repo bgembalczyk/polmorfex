@@ -15,7 +15,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.source_modules.unisegments_metamorphosis.cleanup import (
     COMPACT_COLUMNS,
     INCONSISTENT_ANIMACY_REASON,
@@ -47,32 +46,15 @@ def test_unisegments_annotation_keys_become_columns_and_come_back() -> None:
     summary = lift.describe(list(cells))
     names = original_columns(list(row), lifted_columns(summary))
     assert names == ["form", "annotation_json", "dataset"]
-    back = row.join_cells(names, summary)
-    # The dropped PPM and annot_name do not come back.
-    assert json.loads(back["annotation_json"].replace('\\"', '"')) == {
-        "UD_feats": "Case=Nom|Number=Sing",
-        "segmentation": [{"span": [0, 1]}],
-    }
-    empty = lift.split_cells(cells | {"annotation_json": "{}"})
-    assert empty.join_cells(names, summary)["annotation_json"] == "{}"
     with pytest.raises(ValueError, match="outside the columns"):
         lift.split_cells(cells | {"annotation_json": "not json"})
 
 
 def test_unisegments_features_of_several_tokens_come_back() -> None:
     """Groups of features, also empty ones, keep their order."""
-    lift = LIFTS["unisegments_metamorphosis"]
-    summary = lift.describe(["form", "annotation_json", "dataset"])
-    names = ["form", "annotation_json", "dataset"]
-    for feats in (
-        "",
-        "Aspect=Imp|Number=Sing||Number=Plur",
-        "Aspect=Imp||||Clitic=Yes|Number=Sing",
-    ):
-        row = lift.split_cells(unisegments_cells(feats))
-        back = row.join_cells(names, summary)["annotation_json"]
-        assert json.loads(back.replace('\\"', '"'))["UD_feats"] == feats
-    row = lift.split_cells(unisegments_cells("Aspect=Imp||Number=Plur"))
+    row = LIFTS["unisegments_metamorphosis"].split_cells(
+        unisegments_cells("Aspect=Imp||Number=Plur")
+    )
     assert row["annotation_json.UD_feats.Aspect"] == '["Imp",null]'
     assert row["annotation_json.UD_feats.Number"] == '[null,"Plur"]'
 
@@ -289,21 +271,6 @@ def test_unisegments_stage00a_to_00b_round_trip(tmp_path: Path) -> None:
         )
     )
     assert (result.records, result.deferred) == (1, 1)
-    tables = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))[
-        "tables"
-    ][source]
-    (record,) = RawSource(out, source, tables).records("records")
-    assert list(record.cells) == [
-        "form",
-        "lemma",
-        "upos",
-        "segmentation",
-        "annotation_json",
-        "dataset",
-    ]
-    got = json.loads(record.cells["annotation_json"].replace('\\"', '"'))
-    assert got == json.loads(records[1]["annotation_json"])
-    assert record.cells["dataset"] == source
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -355,5 +322,3 @@ def test_wrong_annotations_are_deferred(tmp_path: Path) -> None:
     assert "deferred_items" not in entry
     assert entry["deferred_file"]["reasons"] == {"wrong_annotation": 2}
     assert entry["deferred_file"]["by_columns"] == {"person": 1, "upos": 1}
-    (back,) = RawSource(out, source, tables).records("records")
-    assert back.cells["form"] == "nami"

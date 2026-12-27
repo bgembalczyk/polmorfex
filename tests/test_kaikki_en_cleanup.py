@@ -7,9 +7,6 @@ from typing import TYPE_CHECKING, Any, cast
 import pytest
 
 from polmorfex.pipeline.etymology_cleanup import (
-    ETYMOLOGY_LINK_COLUMNS,
-    ETYMOLOGY_LINKS_KEY,
-    EtymologyLinkMerger,
     EtymologyNode,
     extract_etymology_links,
 )
@@ -29,7 +26,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
@@ -190,17 +186,10 @@ def test_link_without_language_round_trip(tmp_path: Path) -> None:
             sources=("kaikki_enwiktionary",),
         )
     )
-    tables = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))[
-        "tables"
-    ]["kaikki_enwiktionary"]
     deferred = out / "deferred" / "kaikki_enwiktionary" / "etymology_links.tsv"
     assert deferred.read_text("utf-8").splitlines()[1] == (
         '1\t0\t"monter"\t\t\tlink_without_language\tanchor'
     )
-    (record,) = RawSource(out, "kaikki_enwiktionary", tables).records(
-        "records"
-    )
-    assert json.loads(record.cells["etymology_links"]) == links[1:]
 
 
 def _paradigm_row(word: str, *extra: list[str]) -> dict[str, str]:
@@ -369,21 +358,6 @@ def test_compact_records_round_trip(tmp_path: Path) -> None:
         "inflected_forms_alternatives",
     ):
         assert (directory / f"{name}.tsv").is_file()
-    tables = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))[
-        "tables"
-    ]["kaikki_enwiktionary"]
-    raw = RawSource(out, "kaikki_enwiktionary", tables)
-    restored = {
-        json.loads(r.cells["word"]): r.cells
-        for part in ("records", "inflected_forms")
-        for r in raw.records(part)
-    }
-    assert len(restored) == len(records)
-    for original in records:
-        cells = restored[original["word"]]
-        for column in columns[2:]:
-            got = json.loads(cells.get(column) or "null")
-            assert got == original.get(column), (original["word"], column)
 
 
 @pytest.mark.parametrize(
@@ -555,13 +529,6 @@ def test_derived_values_round_trip(tmp_path: Path) -> None:
     ):
         path = out / _SOURCE / f"{name}.tsv"
         assert path.read_text("utf-8").splitlines() == rows
-    tables = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))[
-        "tables"
-    ][_SOURCE]
-    restored = list(RawSource(out, _SOURCE, tables).records("records"))
-    for original, record in zip(records, restored, strict=True):
-        for column in ("head_templates", "forms"):
-            assert json.loads(record.cells[column]) == original[column]
 
 
 @pytest.mark.parametrize(
@@ -597,19 +564,6 @@ def test_link_cells_round_trip(
     (row,) = extract_etymology_links(json.dumps([link]))
     values = row.to_cells(1)
     assert values[2:] == cells
-    path = tmp_path / "etymology_links.tsv"
-    header = "\t".join(ETYMOLOGY_LINK_COLUMNS)
-    path.write_text(f"{header}\n" + "\t".join(values) + "\n", "utf-8")
-    merger = EtymologyLinkMerger(
-        tmp_path / "records.tsv",
-        {
-            "path": "records.tsv",
-            ETYMOLOGY_LINKS_KEY: {"path": "etymology_links.tsv"},
-        },
-    )
-    restored: dict[str, str] = {}
-    merger.merge_into(1, restored)
-    assert json.loads(restored["etymology_links"]) == [link]
 
 
 def test_link_anchor_which_cannot_be_split() -> None:
@@ -1001,19 +955,6 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         row["record_row"]
         for row in _rows(out / _SOURCE / "etymology_templates.tsv")
     ] == ["13"]
-    raw = RawSource(out, _SOURCE, tables)
-    cells = {
-        json.loads(r.cells["word"]): r.cells for r in raw.records("records")
-    }
-    # Deferred templates add and lose nothing.
-    assert json.loads(cells["wół"]["etymology_templates"]) == [tree]
-    assert json.loads(cells["bóbr"]["etymology_templates"]) == [
-        {"name": "dbt", "args": {"1": "pl"}}
-    ]
-    assert not cells["byk"].get("etymology_templates")
-    assert not cells["osa"].get("etymology_templates")
-    # No template is made of a node which is gone.
-    assert not cells["lis"].get("etymology_templates")
     assert [
         (row["inflected_row"], row["category"], row["defer_reason"])
         for row in _rows(deferred / "inflected_forms_categories.tsv")
@@ -1025,8 +966,6 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         row["inflected_row"]
         for row in _rows(out / _SOURCE / "inflected_forms_categories.tsv")
     ] == ["1", "2", "3", "5"]
-    forms = [r.cells.get("forms", "") for r in raw.records("inflected_forms")]
-    assert [bool(cell) for cell in forms] == [True, False, False, False, False]
 
 
 def test_dropped_columns_are_restored(
@@ -1061,16 +1000,7 @@ def test_dropped_columns_are_restored(
     adjective["forms"].append({"form": "bit", "tags": ["alternative"]})
     records.append(adjective)
 
-    def read(directory: Path) -> tuple[Path, list[dict[str, str]]]:
-        out, tables = _export_listed(directory, records)
-        raw = RawSource(out, _SOURCE, tables)
-        return out, [
-            dict(record.cells)
-            for table in ("records", "inflected_forms", "declinable_forms")
-            for record in raw.records(table)
-        ]
-
-    out, shortened = read(tmp_path / "listed")
+    out, _ = _export_listed(tmp_path / "listed", records)
     header = (out / _SOURCE / "records.tsv").read_text("utf-8")
     assert "forms.form" not in header.splitlines()[0].split("\t")
     templates = out / _SOURCE / "etymology_templates.tsv"
@@ -1080,11 +1010,6 @@ def test_dropped_columns_are_restored(
     ]
     variants = out / _SOURCE / "declinable_forms_alternatives.tsv"
     assert "tags" not in variants.read_text("utf-8").splitlines()[0]
-    request.getfixturevalue("unlisted")
-    full = read(tmp_path / "full")[1]
-    # The deferred template is the only difference.
-    full[0]["etymology_templates"] = shortened[0]["etymology_templates"]
-    assert full == shortened
     with ExitStack() as stack:
         writer = TableTsvWriter.open(
             stack, tmp_path / "t.tsv", ["a", "b"], {"a": "x"}

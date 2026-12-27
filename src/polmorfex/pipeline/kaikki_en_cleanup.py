@@ -10,20 +10,15 @@ import json
 import re
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
-from polmorfex.pipeline.constants import DROPPED_COLUMNS_KEY
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.etymology_cleanup import ETYMON_TEMPLATES
-from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
-    from pathlib import Path
 
     from polmorfex.pipeline.etymology_cleanup import (
         EtymologyNode,
-        EtymologyNodeMerger,
     )
-    from polmorfex.pipeline.form_cleanup import LoadedDictionary
 
 KAIKKI_EN_SOURCE = "kaikki_enwiktionary"
 MALFORMED_CONJUGATION_REASON = "malformed_conjugation"
@@ -459,161 +454,3 @@ def etymology_templates_summary() -> dict[str, Any]:
         "omitted_names": sorted(ETYMON_TEMPLATES),
         "omitted_args_1": _ETYMON_ARG1,
     }
-
-
-def _rows_by_position(
-    table_path: Path, summary: Mapping[str, Any], meta: Mapping[str, Any]
-) -> Iterator[tuple[int, list[str]]]:
-    """Yield ``(row, other cells)`` of a row-keyed sidecar TSV."""
-    path = resolve_dictionary_path(
-        table_path, str(summary["path"]), str(meta["path"])
-    )
-    columns = list(meta["columns"])
-    constants = meta.get(DROPPED_COLUMNS_KEY)
-    for batch in read_tsv_batches_arrow(path, columns, constants):
-        for key, *cells in zip(
-            *(str_column(batch, column) for column in columns), strict=True
-        ):
-            yield int(key), cells
-
-
-class KaikkiEnFormRestorer:
-    """Restore the columns which Stage 00b derives or stores long."""
-
-    def __init__(
-        self,
-        table_path: Path,
-        summary: Mapping[str, Any],
-        dictionaries: Mapping[str, LoadedDictionary],
-        nodes: EtymologyNodeMerger,
-    ) -> None:
-        """Load the sidecar tables named by the table summary."""
-        self._paradigm = summary.get(PARADIGM_KEY)
-        schemas = dictionaries.get("senses.tags")
-        self._tag_schemas = schemas.lookup if schemas else {}
-        self._nodes = nodes
-        self._head_tags = summary.get(HEAD_ARG_TAGS_KEY)
-        self._inflection = summary.get(INFLECTION_TEMPLATE_KEY)
-        self._etymology = summary.get(ETYMOLOGY_TEMPLATES_KEY)
-        self._alternatives: dict[int, list[tuple[Any, Any]]] = {}
-        self._inflection_exceptions: dict[int, str] = {}
-        self._head_name = summary.get(HEAD_NAME_KEY)
-        self._head_names: dict[int, str] = {}
-        self._templates: dict[int, dict[int, list[str]]] = {}
-        meta = summary.get(ALTERNATIVES_KEY)
-        self._forms = self._paradigm is not None or meta is not None
-        if meta is not None:
-            for row, (form, tags) in _rows_by_position(
-                table_path, summary, meta
-            ):
-                self._alternatives.setdefault(row, []).append(
-                    (json.loads(form), json.loads(tags))
-                )
-        if exc := (self._inflection or {}).get("exceptions_file"):
-            for row, (cell,) in _rows_by_position(table_path, summary, exc):
-                self._inflection_exceptions[row] = cell
-        if exc := (self._head_name or {}).get("exceptions_file"):
-            for row, (cell,) in _rows_by_position(table_path, summary, exc):
-                self._head_names[row] = cell
-        if (moved := self._etymology) and moved.get("path"):
-            for row, (index, *cells) in _rows_by_position(
-                table_path, summary, moved
-            ):
-                self._templates.setdefault(row, {})[int(index)] = cells
-        # Whether this table has columns to restore.
-        self.active = (
-            self._forms or self.decodes or self._etymology is not None
-        )
-
-    @property
-    def decodes(self) -> bool:
-        """Return whether ``restore_decoded`` has anything to do."""
-        return any(
-            rule is not None
-            for rule in (
-                self._head_tags,
-                self._inflection,
-                self._head_name,
-            )
-        )
-
-    def restore_into(self, position: int, cells: dict[str, str]) -> None:
-        """Rebuild the columns held by other tables, before decoding."""
-        if self._etymology is not None:
-            self._restore_templates(position, cells)
-        if self._forms:
-            self._restore_forms(position, cells)
-
-    def restore_decoded(self, position: int, cells: dict[str, str]) -> None:
-        """Rebuild what follows from the dictionary-decoded cells."""
-        if rule := self._head_name:
-            cells[rule["column"]] = self._head_names.get(
-                position, predict_head_name(cells, rule)
-            )
-        if self._head_tags is not None:
-            arg1 = _value(cells, "head_templates.args.1") or ""
-            tags = json.loads(cells["senses.tags"])
-            if missing := set(self._head_tags.get(arg1, ())) - set(tags):
-                cells["senses.tags"] = json_text(sorted([*tags, *missing]))
-        if rule := self._inflection:
-            cells[rule["column"]] = self._inflection_exceptions.get(
-                position,
-                predict_inflection_template(
-                    cells, rule["prefix"], rule["form_tag"]
-                ),
-            )
-
-    def _restore_forms(self, position: int, cells: dict[str, str]) -> None:
-        """Rebuild ``forms.*`` (and ``pos``) of the 1-based row."""
-        forms: list[Any] = []
-        tags: list[Any] = []
-        if rule := self._paradigm:
-            stem = str(json.loads(cells["word"])).removesuffix(
-                rule["stem_suffix"]
-            )
-            forms = [stem + ending for ending in rule["endings"]]
-            tags = list(rule["tags"])
-            sense_cell = cells["senses.tags"]
-            sense_tags = json.loads(
-                self._tag_schemas.get(sense_cell, sense_cell)
-            )
-            degree = set(rule["degree_tags"]) & set(sense_tags)
-            cells["pos"] = json_text(
-                rule["degree_pos" if degree else "default_pos"]
-            )
-        else:
-            # Only records without sourced forms moved to this table.
-            cells["forms.source"] = ""
-        for form, form_tags in self._alternatives.get(position, ()):
-            forms.append(form)
-            tags.append(form_tags)
-        cells["forms.form"] = json_text(forms) if forms else ""
-        cells["forms.tags"] = json_text(tags) if tags else ""
-
-    def _restore_templates(self, position: int, cells: dict[str, str]) -> None:
-        """Rebuild ``etymology_templates.*`` of the 1-based row."""
-        rows = self._templates.get(position, {})
-        etymon = self._nodes.etymon_name(position)
-        names: list[Any] = []
-        args: list[list[str | None]] = [[], [], []]
-        # Deferred templates leave gaps in the indices.
-        for index in sorted({*rows, *([0] if etymon else [])}):
-            if index in rows:
-                name, *values = rows[index]
-                names.append(json.loads(name))
-            else:
-                names.append(etymon)
-                values = [json_text(_ETYMON_ARG1), "", ""]
-            for items, value in zip(args, values, strict=True):
-                items.append(value)
-        cells[ETYMOLOGY_TEMPLATE_COLUMNS[0]] = (
-            json_text(names) if names else ""
-        )
-        for column, items in zip(
-            ETYMOLOGY_TEMPLATE_COLUMNS[1:], args, strict=True
-        ):
-            cells[column] = (
-                json_text([json.loads(v) if v else None for v in items])
-                if any(items)
-                else ""
-            )

@@ -54,7 +54,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.form_cleanup.form_deferral_rule import (
         FormDeferralRule,
     )
-    from polmorfex.pipeline.form_cleanup.form_item import FormItem
     from polmorfex.pipeline.form_cleanup.forms_sense_index_rule import (
         FormsSenseIndexRule,
     )
@@ -531,35 +530,6 @@ def write_kept_forms(
             if kept_indices
             else ""
         )
-
-
-def merge_deferred_forms(
-    active_forms: Sequence[object],
-    active_sources: Sequence[object],
-    active_tags: Sequence[object],
-    deferred_rows: Sequence[FormItem],
-) -> FormLists:
-    """Rebuild original ``forms.*`` lists from active and moved."""
-    total = len(active_forms) + len(deferred_rows)
-    by_index = {item.form_index: item for item in deferred_rows}
-    forms: list[object] = []
-    sources: list[object] = []
-    tags: list[object] = []
-    active_iter = iter(
-        zip(active_forms, active_sources, active_tags, strict=True)
-    )
-    for idx in range(total):
-        item = by_index.get(idx)
-        if item is not None:
-            forms.append(item.form)
-            sources.append(item.source)
-            tags.append(item.tags)
-        else:
-            fm, src, tgs = next(active_iter)
-            forms.append(fm)
-            sources.append(src)
-            tags.append(tgs)
-    return FormLists(forms, sources, tags)
 
 
 def forms_source_rule_for(

@@ -20,17 +20,14 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 
 import msgspec
 
-from polmorfex.core.io import read_tsv_batches_arrow, str_column
 from polmorfex.core.source_registry import SourceRegistry
-from polmorfex.pipeline.form_cleanup import resolve_dictionary_path
-from polmorfex.pipeline.lifted_tables.row import Row
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
     from pathlib import Path
 
+    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.source_words.source_row import SourceRow
-    from polmorfex.pipeline.word_extraction.types import ScatteredRows
 
 DERIVED_ROWS_KEY = "derived_row_families"
 EXCEPTIONS_TABLE = "derived_rows_exceptions"
@@ -153,7 +150,7 @@ class RowFolder:
 
     spec: DerivedRowsSpec
     columns: Sequence[str]
-    scattered: ScatteredRows
+    scattered: dict[str, list[Row]]
     deduplicate: bool = False
     # Rows which leave the table whole: they are not paired.
     aside: Callable[[Row], bool] | None = None
@@ -369,48 +366,3 @@ def scattered_lines(
                 handle.seek(start)
                 for line in handle.read(end - start).splitlines():
                     yield path, line
-
-
-class DerivedRowRestorer:
-    """Make the left out rows of one table again."""
-
-    def __init__(self, table_path: Path, summary: Mapping[str, Any]) -> None:
-        """Load the rules and the exceptions of the table."""
-        meta = summary[DERIVED_ROWS_KEY]
-        self._form = str(meta["form_column"])
-        self._tag = str(meta["tag_column"])
-        self._tags = TagRules(
-            BaseRule(
-                rule["pattern"],
-                tuple(DerivedRow(**row) for row in rule["rows"]),
-            )
-            for family in meta["families"].values()
-            for rule in family["rules"]
-        )
-        self._missing: dict[int, set[str]] = {}
-        if table := meta.get(EXCEPTIONS_FILE_KEY):
-            path = resolve_dictionary_path(
-                table_path, str(summary["path"]), str(table["path"])
-            )
-            for batch in read_tsv_batches_arrow(path, EXCEPTIONS_COLUMNS):
-                for number, tag in zip(
-                    *(str_column(batch, name) for name in EXCEPTIONS_COLUMNS),
-                    strict=True,
-                ):
-                    self._missing.setdefault(int(number), set()).add(tag)
-
-    def rows_of(self, position: int, cells: Row) -> Iterator[Row]:
-        """Yield the rows derived from the table row ``position``."""
-        derived_rows = self._tags.rows_of(cells[self._tag])
-        if not derived_rows:
-            return
-        missing = self._missing.get(position, ())
-        for derived in derived_rows:
-            if derived.tag in missing:
-                continue
-            made = Row(cells)
-            made[self._form] = (
-                f"{derived.prefix}{cells[self._form]}{derived.suffix}"
-            )
-            made[self._tag] = derived.tag
-            yield made

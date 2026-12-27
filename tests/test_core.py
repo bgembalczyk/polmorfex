@@ -185,7 +185,6 @@ def test_sample_without_rows_keeps_no_sample_file(tmp_path: Path) -> None:
     assert not sample.exists()
     assert writer.sample_rows == 0
     assert writer.sample_summary(tmp_path) is None
-    writer.keep_columns(["word"])
     assert "sample_file" not in writer.summary(tmp_path)
 
 

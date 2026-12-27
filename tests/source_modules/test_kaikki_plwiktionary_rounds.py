@@ -24,7 +24,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.helpers import TWO, load_yaml_mapping, write_raw_jsonl
 from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
@@ -111,26 +110,6 @@ def test_stage00b_kaikki_pl_stage1_round_trip(tmp_path: Path) -> None:
     assert json.loads(schema_lines[1].split("\t")[1]) == [
         ["potential", "rare", "nominative"]
     ]
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["pos"]) == "adv_phrase"
-    assert json.loads(read_back[0].cells["senses"])[0]["id"] == (
-        "pl-bez_końca-pl-adv_phrase-~TxGyYXK1"
-    )
-    assert json.loads(read_back[0].cells["etymology_links"]) == [
-        ["bez", "bez#bez (język polski)"],
-        ["koniec", "koniec"],
-    ]
-    assert json.loads(read_back[0].cells["forms"])[0]["tags"] == [
-        "potential",
-        "rare",
-        "nominative",
-    ]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -212,18 +191,6 @@ def test_stage00b_kaikki_pl_stage2_round_trip(tmp_path: Path) -> None:
     hdr = lines[0].split("\t")
     rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
     assert [r["senses.sense_index"] for r in rows] == ["", "2"]
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    for rec, expected in zip(read_back, records, strict=True):
-        assert json.loads(rec.cells["tags"]) == expected["tags"]
-        assert json.loads(rec.cells["senses"]) == expected["senses"]
-        if "forms" in expected:
-            assert json.loads(rec.cells["forms"]) == expected["forms"]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -316,26 +283,6 @@ def test_stage00b_kaikki_pl_stage3_related_round_trip(tmp_path: Path) -> None:
     assert rel_meta["dropped_collocations"] == len(records)
     assert not list(out.rglob("*collocation*"))
     assert rel_meta["kept_notes"] == {"self_references": 1}
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["related"]) == [
-        {"word": "Piotrek", "sense_index": "1.1", "tags": ["noun"]},
-        {"word": "Piotrowy", "tags": ["adjective"]},
-        {"word": "Piotruś", "sense_index": "1-2", "tags": ["noun"]},
-        {"word": "Piotr"},
-    ]
-    assert read_back[1].cells["related"] == ""
-    assert json.loads(read_back[2].cells["related"]) == [
-        {"word": "bielczanin"}
-    ]
-    assert json.loads(read_back[3].cells["related"]) == [
-        {"word": "Felikulanka"}
-    ]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -423,27 +370,3 @@ def test_stage00b_kaikki_pl_stage4_round_trip(tmp_path: Path) -> None:
     assert pl_tbl[PL_FORMS_CLEANUP_KEY]["citation_stripped"] == 1
     assert pl_tbl[PL_FORMS_CLEANUP_KEY]["newline_split"] == 1
     assert pl_tbl[PL_FORMS_CLEANUP_KEY]["slash_split"] == 1
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_plwiktionary",
-            summary["tables"]["kaikki_plwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["etymology_texts"]) == [
-        "z fr. Algérie"
-    ]
-    assert json.loads(read_back[0].cells["etymology_links"]) == [
-        records[0]["etymology_links"][0]
-    ]
-    assert json.loads(read_back[0].cells["forms"]) == [
-        {"form": "hamburgery", "tags": ["nominative"], "sense_index": "1.1"},
-        {"form": "Algierii", "tags": ["genitive"], "sense_index": "1.1"},
-        {
-            "form": "Algieryj",
-            "tags": ["genitive", "dated"],
-            "sense_index": "1.1",
-        },
-        {"form": "Danii", "tags": ["genitive"], "sense_index": "1.1"},
-        {"form": "Danij", "tags": ["genitive", "dated"], "sense_index": "1.1"},
-    ]

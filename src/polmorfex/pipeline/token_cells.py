@@ -30,8 +30,5 @@ class TokenCells(Protocol):
     def metadata(self) -> dict[str, Any]:
         """Describe the stored lemmas for ``SUMMARY.yaml``."""
 
-    def restore(self, cells: dict[str, str], meta: Mapping[str, str]) -> None:
-        """Put the lemma back into the JSON cells of one token."""
-
 
 TOKEN_CELLS: SourceRegistry[TokenCells] = SourceRegistry("TOKEN_CELLS")

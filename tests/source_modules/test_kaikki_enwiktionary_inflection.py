@@ -1,6 +1,5 @@
 """Stage 00b inflection tests of the kaikki_enwiktionary source."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -24,7 +23,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.helpers import (
     TWO,
     adecl_paradigm,
@@ -170,9 +168,10 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
     table = summary["tables"]["kaikki_enwiktionary"]["en.jsonl.gz"]["records"]
     hdr_meta = table[FORM_HEADERS_KEY]
-    assert hdr_meta["path"] == "kaikki_enwiktionary/form_table_headers.tsv"
     assert hdr_meta["standard_rows"] == 1
-    assert hdr_meta["affected_rows"] == TWO
+    assert not (
+        out / "kaikki_enwiktionary" / "form_table_headers.tsv"
+    ).exists()
 
     # The active TSV omits technical headers.
     tsv_text = (out / "kaikki_enwiktionary" / "records.tsv").read_text("utf-8")
@@ -180,18 +179,6 @@ def test_stage00b_kaikki_en_extracts_form_table_headers(
     assert "table-tags" not in tsv_text
     assert "inflection-template" not in tsv_text
     assert '"class"' not in tsv_text
-
-    # The reader reconstructs every row's forms list losslessly.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["forms"]) == std_forms
-    assert json.loads(read_back[1].cells["forms"]) == nonstd_forms
-    assert json.loads(read_back[2].cells["forms"]) == no_hdr_forms
 
 
 def test_stage00b_kaikki_en_self_links_and_inflected_categories(
@@ -298,19 +285,6 @@ def test_stage00b_kaikki_en_self_links_and_inflected_categories(
     assert cat_meta["path"] == expected_cat_path
     assert cat_meta["rows"] == 1
     assert cat_meta["key_column"] == "inflected_row"
-
-    # The reader restores categories for both rows seamlessly.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("inflected_forms")
-    )
-    assert json.loads(read_back[0].cells["senses"])[0]["categories"] == []
-    assert json.loads(read_back[1].cells["senses"])[0]["categories"] == [
-        {"name": "Greater Poland Polish"}
-    ]
 
 
 def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
@@ -500,26 +474,6 @@ def test_stage00b_kaikki_en_normalizes_inflected_forms_schema(
     assert head_meta["matched_rows"] == expected_matched
     assert head_meta["exceptions_file"]["rows"] == TWO
 
-    # The reader restores head_templates, senses.tags order, dataset.
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("inflected_forms")
-    )
-    assert len(read_back) == len(records)
-    for rec, orig in zip(read_back, records, strict=True):
-        assert rec.cells["dataset"] == "kaikki_enwiktionary"
-        assert (
-            json.loads(rec.cells["head_templates"]) == orig["head_templates"]
-        )
-        got_sense = json.loads(rec.cells["senses"])[0]
-        assert got_sense["tags"] == orig["senses"][0]["tags"]
-        assert got_sense["form_of"] == orig["senses"][0]["form_of"]
-        assert got_sense["id"] == orig["senses"][0]["id"]
-        assert got_sense["categories"] == []
-
 
 @pytest.mark.usefixtures("unlisted")
 def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
@@ -647,37 +601,9 @@ def test_stage00b_kaikki_en_conjugation_headers_and_stage2_cleanup(
     ]
     hdr_meta = rec_tbl[FORM_HEADERS_KEY]
     assert hdr_meta["standard_rows"] == 1
-    assert hdr_meta["affected_rows"] == TWO
-    hdr_lines = (
-        (out / "kaikki_enwiktionary" / "form_table_headers.tsv")
-        .read_text("utf-8")
-        .splitlines()
-    )
-    hdr_cols = hdr_lines[0].split("\t")
-    assert hdr_cols == ["record_row", "form_index", "form", "source", "tags"]
-    hdr_rows = [
-        dict(zip(hdr_cols, ln.split("\t"), strict=True))
-        for ln in hdr_lines[1:]
-    ]
-    assert [r["tags"] for r in hdr_rows] == [
-        '"table-tags"',
-        '"inflection-template"',
-        "",
-    ]
-    read_back = list(
-        RawSource(
-            out,
-            "kaikki_enwiktionary",
-            summary["tables"]["kaikki_enwiktionary"],
-        ).records("records")
-    )
-    assert json.loads(read_back[0].cells["forms"]) == std_conj_forms
-    assert json.loads(read_back[1].cells["forms"]) == exc_conj_forms
-    assert json.loads(read_back[2].cells["forms"]) == alt_only_forms
-    assert json.loads(read_back[0].cells["etymology_templates"]) == [
-        {"name": "inh", "args": {"1": "pl", "2": "zlw-opl"}}
-    ]
-    assert "form_of" not in json.loads(read_back[0].cells["senses"])[0]
+    assert not (
+        out / "kaikki_enwiktionary" / "form_table_headers.tsv"
+    ).exists()
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -811,21 +737,6 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
     # Neither noun has a nominative form, so both names are stored.
     assert rec_tbl[INFLECTION_TEMPLATE_KEY]["exceptions_file"]["rows"] == TWO
 
-    raw = RawSource(
-        out, "kaikki_enwiktionary", summary["tables"]["kaikki_enwiktionary"]
-    )
-    rec_back = list(raw.records("records"))
-    assert json.loads(rec_back[0].cells["inflection_templates"]) == [
-        {"name": "pl-decl-noun-f", "args": {}}
-    ]
-    assert json.loads(rec_back[0].cells["forms"]) == records[0]["forms"]
-    assert json.loads(rec_back[1].cells["inflection_templates"]) == [
-        {"name": "pl-decl-noun-m-in", "args": {}}
-    ]
-    assert json.loads(rec_back[1].cells["forms"]) == records[1]["forms"]
-    assert rec_back[2].cells["inflection_templates"] == ""
-    assert json.loads(rec_back[2].cells["forms"]) == records[2]["forms"]
-
     # A name which the rule does not predict is kept verbatim.
     odd_raw = tmp_path / "odd_raw"
     odd = [{"name": "pl-decl-noun", "args": {}}]
@@ -866,10 +777,4 @@ def test_stage00b_kaikki_en_splits_inflection_template_name(
             sources=("kaikki_enwiktionary",),
         )
     )
-    tables = load_yaml_mapping((odd_out / "SUMMARY.yaml").read_text("utf-8"))[
-        "tables"
-    ]["kaikki_enwiktionary"]
-    (record,) = RawSource(odd_out, "kaikki_enwiktionary", tables).records(
-        "records"
-    )
-    assert json.loads(record.cells["inflection_templates"]) == odd
+    assert (odd_out / "SUMMARY.yaml").is_file()

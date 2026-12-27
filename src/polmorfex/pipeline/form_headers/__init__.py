@@ -25,9 +25,6 @@ from polmorfex.pipeline.form_headers.constants import (
     NO_HEADERS_SENTINEL,
     VERB_ASPECT_TABLE_TAGS,
 )
-from polmorfex.pipeline.form_headers.form_header_merger import (
-    FormHeaderMerger,
-)
 from polmorfex.pipeline.form_headers.form_header_row import FormHeaderRow
 from polmorfex.pipeline.form_headers.form_header_rule import FormHeaderRule
 from polmorfex.pipeline.form_headers.functions import (
@@ -50,7 +47,6 @@ __all__ = [
     "FORM_HEADER_RULES",
     "NO_HEADERS_SENTINEL",
     "VERB_ASPECT_TABLE_TAGS",
-    "FormHeaderMerger",
     "FormHeaderRow",
     "FormHeaderRule",
     "conjugation_headers",

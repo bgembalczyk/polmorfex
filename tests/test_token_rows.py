@@ -17,8 +17,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.token_rows import TokenRows
 from polmorfex.source_modules.ccpl.table import (
     TOKEN_ROWS,
     split_record,
@@ -27,7 +25,6 @@ from tests.helpers import (
     ccpl_record,
     error_record,
     export_nkjp,
-    load_yaml_mapping,
     sentence,
     token,
     token_node,
@@ -111,16 +108,6 @@ def test_nkjp1m_tokens_are_scalars_of_their_columns() -> None:
     ]
 
 
-def test_the_summary_describes_the_rows() -> None:
-    """A reader finds the layout of the rows in the table summary."""
-    described = TOKEN_ROWS.describe()
-    assert TokenRows.from_summary(described) == TokenRows(
-        TOKEN_ROWS.columns, TOKEN_ROWS.positions, numbered=False
-    )
-    assert described["token_rows"]["numbered"] is False
-    assert TokenRows.from_summary({}) is None
-
-
 def _sentence(*words: tuple[str, str, str, bool]) -> dict[str, Any]:
     """Return a sentence of ``(token, lemma, tag, no space)`` words."""
     tokens, lemmas, tags, nps = (
@@ -167,7 +154,6 @@ def test_listed_nkjp1m_tokens_are_deferred_with_their_numbers(
         "lemmas": "",
         "nps": "",
     }
-    kept = [word for word in WORDS if not word[4]] * 2
     tokens = [line.split("\t")[1] for line in lines[1:]]
     assert tokens == ["i", "+", "_", "proszył"] * 2
     deferred = entry["deferred_file"]
@@ -188,28 +174,6 @@ def test_listed_nkjp1m_tokens_are_deferred_with_their_numbers(
     ]
     starts = [row["token_row"] for row in found if row["sentence_start"]]
     assert starts == ["1", str(size + 1)]
-    records = list(RawSource(directory, "nkjp1m", tables).records("records"))
-    assert [r.number for r in records] == list(range(1, len(kept) + 1))
-    read = [json.loads(r.cells["tokens"]) for r in records]
-    assert read == tokens
-    assert [json.loads(r.cells["lemmas"]) for r in records] == tokens
-    assert [r.cells["nps"] for r in records] == ["false"] * len(kept)
-    assert [r.cells["sentence_start"] for r in records] == [""] * len(kept)
-    assert "sentence" not in records[0].cells
-    assert [r.cells["cposes"] for r in records] == ['"X"'] * len(kept)
-    assert json.loads(records[0].cells["poses"]) == "conj"
-
-
-def test_nkjp1m_unquoted_escaping_round_trip(tmp_path: Path) -> None:
-    """Quotes and backslashes round-trip cleanly in NKJP1M."""
-    # The first word starts the sentence, so it is deferred.
-    words = ["a", '"', "\\", 'a"b\\c']
-    sentence = _sentence(*((w, w, "interp", False) for w in words))
-    directory, tables = export_nkjp(tmp_path, [sentence])
-    records = list(RawSource(directory, "nkjp1m", tables).records("records"))
-    quoted = ['"\\""', '"\\\\"', '"a\\"b\\\\c"']
-    assert [r.cells["tokens"] for r in records] == quoted
-    assert [r.cells["lemmas"] for r in records] == quoted
 
 
 def test_ccpl_words_are_found_from_the_rows_of_tokens(
@@ -261,21 +225,6 @@ def test_ccpl_words_are_found_from_the_rows_of_tokens(
             sources=("ccpl",),
         )
     )
-    directory = result.summary_path.parent
-    summary = load_yaml_mapping(
-        (directory / "SUMMARY.yaml").read_text("utf-8")
-    )
-    tables = summary["tables"]["ccpl"]
-    scratch = tmp_path / "scratch"
-    scratch.mkdir()
-    table = RawSource(directory, "ccpl", tables).extract_words(scratch)
-    header, *lines = table.read_text(encoding="utf-8").splitlines()
-    found = [
-        dict(zip(header.split("\t"), line.split("\t"), strict=True))
-        for line in lines
-    ]
-    assert [r["word"] for r in found] == ["a", "kot", "i"]
-    assert "parse_error" not in found[-1]
     expected_deferred = 2
     assert result.deferred == expected_deferred
 

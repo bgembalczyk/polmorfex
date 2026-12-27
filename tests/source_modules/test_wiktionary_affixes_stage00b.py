@@ -8,7 +8,6 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.helpers import load_yaml_mapping, write_raw_jsonl
 from tests.helpers import (
     singleton_lists_write_manifest as write_manifest,
@@ -111,16 +110,6 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
         == expected_placeholders
     )
     assert pref_meta["text_cleanup"]["leading_ellipsis_stripped"] == 1
-    pref_back = list(
-        RawSource(
-            out,
-            "wiktionary_prefixes",
-            summary["tables"]["wiktionary_prefixes"],
-        ).records("records")
-    )
-    assert pref_back[0].cells["dataset"] == "wiktionary_prefixes"
-    assert pref_back[0].cells["variants"] == ""
-    assert pref_back[0].cells["meaning_pl"] == "wskazujący na zwierzchnictwo"
 
     suff_tables = summary["tables"]["wiktionary_suffixes"]["suffixes.tsv"]
     assert suff_tables["records"]["rows"] == 1
@@ -134,14 +123,3 @@ def test_stage00b_wiktionary_affixes_cleanup_and_split(
     assert suff_tables["records"]["text_cleanup"] == {
         "leading_ellipsis_stripped": 1,
     }
-    suff_src = RawSource(
-        out, "wiktionary_suffixes", summary["tables"]["wiktionary_suffixes"]
-    )
-    rec_back = list(suff_src.records("records"))
-    sf_back = list(suff_src.records("suffix_forms"))
-    assert rec_back[0].cells["meaning_pl"] == "tworzący przymiotniki"
-    assert rec_back[0].cells["etymology_pl"] == "< (1.2) test"
-    assert sf_back[0].cells["suffix"] == "-a"
-    assert sf_back[0].cells["kind"] == "suffix_form"
-    assert sf_back[0].cells["sources"] == "en"
-    assert sf_back[0].cells["dataset"] == "wiktionary_suffixes"

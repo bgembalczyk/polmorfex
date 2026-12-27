@@ -106,28 +106,3 @@ type SidecarFactory = Callable[
 RECORD_SIDECARS: SourceRegistry[SidecarFactory] = SourceRegistry(
     "RECORD_SIDECARS"
 )
-
-
-class SideTableMerger(Protocol):
-    """Merge the side tables of one source into the raw cells."""
-
-    def __init__(self, path: Path, summary: Mapping[str, Any], /) -> None:
-        """Load what the side tables say about this table."""
-
-    @property
-    def active(self) -> bool:
-        """Whether any side table of the source is present."""
-
-    def merge_into(self, row_num: int, cells: dict[str, str], /) -> None:
-        """Restore the cells of the 1-based ``row_num``."""
-
-    @classmethod
-    def column_changes(
-        cls, summary: Mapping[str, Any], /
-    ) -> tuple[Sequence[str], Sequence[str]]:
-        """Return the restored and replaced columns of the table."""
-
-
-SIDE_TABLE_MERGERS: SourceRegistry[type[SideTableMerger]] = SourceRegistry(
-    "SIDE_TABLE_MERGERS"
-)

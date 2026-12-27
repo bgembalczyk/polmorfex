@@ -26,7 +26,6 @@ from polmorfex.source_modules.obserwatorium_uw.cleanup.listed import (
     uw_listed,
 )
 from polmorfex.source_modules.obserwatorium_uw.cleanup.merger import (
-    UwMerger,
     uw_metadata,
 )
 from polmorfex.source_modules.obserwatorium_uw.cleanup.records import (
@@ -48,7 +47,6 @@ __all__ = [
     "UW_TABLE_COLUMNS",
     "UwIndex",
     "UwListed",
-    "UwMerger",
     "form_defect",
     "split_homonym",
     "uw_columns",

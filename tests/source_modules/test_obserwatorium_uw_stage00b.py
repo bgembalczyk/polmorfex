@@ -1,6 +1,5 @@
 """Stage 00b cleanup tests of the obserwatorium_uw source."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
 import pytest
@@ -25,12 +24,10 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from polmorfex.pipeline.source_words.raw_source import RawSource
 from tests.helpers import (
     DEFINED,
     TWO,
     load_yaml_mapping,
-    without_html,
     write_raw_jsonl,
 )
 from tests.helpers import (
@@ -134,14 +131,6 @@ def test_stage00b_uw_defers_sparse_and_missing_required(
     assert d_rows[0][DEFER_REASON_COLUMN] == SPARSE_COLUMN_REASON
     assert d_rows[1][DEFER_REASON_COLUMN] == MISSING_REQUIRED_REASON
     assert d_rows[1][DEFER_COLUMNS_COLUMN] == "headword,tags.label"
-    read_back = list(
-        RawSource(
-            out,
-            "obserwatorium_uw",
-            summary["tables"]["obserwatorium_uw"],
-        ).records("records")
-    )
-    assert [json.loads(r.cells["headword"]) for r in read_back] == ["kot"]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -217,20 +206,6 @@ def test_stage00b_uw_deduplicates_rows_and_drops_constant_dataset(
     assert table[DEDUPLICATED_ROWS_KEY] == 1
     assert "dataset" not in table["columns"]
     assert table[CONSTANT_COLUMNS_KEY] == {"dataset": "obserwatorium_uw"}
-
-    read_back = list(
-        RawSource(
-            out,
-            "obserwatorium_uw",
-            summary["tables"]["obserwatorium_uw"],
-        ).records("records")
-    )
-    assert [json.loads(r.cells["headword"]) for r in read_back] == [
-        "uwu",
-        "szkiełkowiczka",
-        "szkiełkowiczka",
-    ]
-    assert all(r.cells["dataset"] == "obserwatorium_uw" for r in read_back)
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -357,21 +332,6 @@ def test_stage00b_uw_unwraps_senses_and_spreads_labelled_fields(
     }
 
     # The reader restores the 1-sense rows losslessly.
-    read_back = list(
-        RawSource(
-            out,
-            "obserwatorium_uw",
-            summary["tables"]["obserwatorium_uw"],
-        ).records("records")
-    )
-    assert len(read_back) == TWO
-    assert len(json.loads(read_back[0].cells["senses"])) == 1
-    definition, examples = without_html(records[1]["senses"][0]["fields"])
-    assert json.loads(read_back[1].cells["senses"]) == [
-        {"fields": [definition, {**examples, "text": ["Mam kota."]}]}
-    ]
-    (reference,) = json.loads(read_back[1].cells["fields"])
-    assert [item["target"] for item in reference["text"]] == ["uwu"]
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -550,23 +510,6 @@ def test_stage00b_uw_normalizes_tags_label_dictionary(
     ]
 
     # The reader restores sorted label lists.
-    read_back = list(
-        RawSource(
-            out,
-            "obserwatorium_uw",
-            summary["tables"]["obserwatorium_uw"],
-        ).records("records")
-    )
-    expected_tags = [
-        [{"label": "Rzeczownik"}, {"label": "Derywat prosty"}],
-        [
-            {"label": "Rzeczownik"},
-            {"label": "Derywat prosty"},
-            {"label": "Język potoczny"},
-        ],
-    ]
-    for rec, expected in zip(read_back, expected_tags, strict=True):
-        assert json.loads(rec.cells["tags"]) == expected
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -652,31 +595,4 @@ def test_stage00b_uw_redirects_and_noise_cleanup(tmp_path: Path) -> None:
         "target",
         "target_homonym",
         "tags.label",
-    ]
-    raw = RawSource(
-        out, "obserwatorium_uw", summary["tables"]["obserwatorium_uw"]
-    )
-    rec_back = list(raw.records("records"))
-    red_back = list(raw.records("redirects"))
-    assert [json.loads(r.cells["headword"]) for r in rec_back] == [
-        "prolifer",
-        "hasło",
-    ]
-    assert rec_back[0].cells["fields"] == ""
-    assert json.loads(rec_back[1].cells["senses"])[0]["fields"][0] == {
-        "label": "Definicja",
-        "text": "znaczenie",
-    }
-    target = {"target": "hasło", "target_homonym": ""}
-    assert json.loads(red_back[0].cells["fields"]) == [
-        {"label": "Odsyłacze", "text": [target]}
-    ]
-    assert "senses" not in red_back[0].cells
-    assert json.loads(red_back[0].cells["tags"]) == [
-        {"label": "Odsyłacz"},
-        {"label": "Rzeczownik"},
-    ]
-    assert json.loads(rec_back[1].cells["tags"]) == [
-        {"label": "Odsyłacz"},
-        {"label": "Rzeczownik"},
     ]

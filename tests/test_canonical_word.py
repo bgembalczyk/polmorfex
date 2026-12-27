@@ -6,12 +6,6 @@ import pytest
 
 from polmorfex.core.filters import has_reserved_character
 from polmorfex.core.morphology import canonical_word, clean_word
-from polmorfex.pipeline.parsed_sources import COLUMNS
-from polmorfex.readers import Entry
-from polmorfex.source_modules._families.morfeusz.entries import tab_entry
-from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
-    unisegments_entries,
-)
 from polmorfex.source_modules.unisegments_metamorphosis.parsers import (
     unisegments_pos,
 )
@@ -43,23 +37,6 @@ def test_joiners_stay_in_the_key_and_are_removed_by_name() -> None:
     assert not has_reserved_character(canonical_word("i/lub"))
 
 
-def test_a_source_entry_keeps_its_form_homonym_and_key() -> None:
-    """00c stores the source's form and homonym, and the key."""
-    entry = tab_entry(["Zamek", "zamek:s1", "subst:sg:nom:m3"])
-    assert (entry.form, entry.lemma, entry.homonym) == (
-        "Zamek",
-        "zamek",
-        "s1",
-    )
-    row = Entry("Do­mu", "Dom", homonym="2").encode("sgjp")
-    named = dict(zip(COLUMNS, row, strict=True))
-    assert named["form"] == "Do­mu"
-    assert named["form_key"] == "domu"
-    assert named["lemma_key"] == "dom"
-    assert named["homonym"] == "2"
-    assert named["sources"] == "sgjp"
-
-
 @pytest.mark.parametrize(
     ("upos", "count", "tags"),
     [
@@ -76,18 +53,3 @@ def test_unisegments_pos_follows_the_lemmas(
 ) -> None:
     """Each lemma of a form gets its own UPOS, or none if unclear."""
     assert unisegments_pos(upos, count) == tags
-
-
-def test_unisegments_entries_carry_the_pos_of_each_lemma() -> None:
-    """The reader no longer loses the POS of multi-lemma forms."""
-    line = "chciałabym\tchcieć|by|być\tVERB|AUX|AUX\tchci + a\t{}"
-    entries = list(unisegments_entries([line]))
-    assert [(item.lemma, item.pos) for item in entries] == [
-        ("chcieć", "V"),
-        ("by", "V"),
-        ("być", "V"),
-    ]
-    first = entries[0]
-    assert first.inflection is not None
-    assert first.inflection.lemmas == ("chcieć", "by", "być")
-    assert all(item.inflection is None for item in entries[1:])

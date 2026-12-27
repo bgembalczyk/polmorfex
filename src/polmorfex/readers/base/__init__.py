@@ -1,4 +1,4 @@
-"""Entries and the parsing helpers shared by the sources."""
+"""Shared constants and JSON helpers for raw source reading."""
 
 from polmorfex.readers.base.constants import (
     ARCHAIC_QUALIFIERS,
@@ -13,19 +13,10 @@ from polmorfex.readers.base.constants import (
     PARTICIPLE_TAG_MIN_PARTS,
     RARE_QUALIFIERS,
 )
-from polmorfex.readers.base.entry import Entry
 from polmorfex.readers.base.functions import (
-    joined,
     json_values,
-    single_word,
 )
 from polmorfex.readers.base.inflection_meta import InflectionMeta
-from polmorfex.readers.base.tags import (
-    common_lemma_pos_flag,
-    is_base_participle_gerund_tag,
-    qualifier_meta,
-    tag_pos_meta,
-)
 
 __all__ = [
     "ARCHAIC_QUALIFIERS",
@@ -39,13 +30,6 @@ __all__ = [
     "PARTICIPLE_GERUND_POS",
     "PARTICIPLE_TAG_MIN_PARTS",
     "RARE_QUALIFIERS",
-    "Entry",
     "InflectionMeta",
-    "common_lemma_pos_flag",
-    "is_base_participle_gerund_tag",
-    "joined",
     "json_values",
-    "qualifier_meta",
-    "single_word",
-    "tag_pos_meta",
 ]

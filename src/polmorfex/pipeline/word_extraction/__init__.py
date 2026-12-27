@@ -1,31 +1,13 @@
-"""Extract the words of the native tables, as Stage 00c needs them."""
+"""JSONL record reading for Stage 00b."""
 
 from polmorfex.core.constants import XML_ID
-from polmorfex.pipeline.word_extraction.cells import cell_value
 from polmorfex.pipeline.word_extraction.constants import (
     BASE_COLUMNS,
 )
-from polmorfex.pipeline.word_extraction.native import native_names
-from polmorfex.pipeline.word_extraction.raw_records import native_columns
 from polmorfex.pipeline.word_extraction.record import Record
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.pipeline.word_extraction.word_table import WordTable
-from polmorfex.pipeline.word_extraction.xml_nodes import (
-    children,
-    tag_name,
-    text,
-)
 
 __all__ = [
     "BASE_COLUMNS",
-    "SOURCE_READERS",
     "XML_ID",
     "Record",
-    "WordTable",
-    "cell_value",
-    "children",
-    "native_columns",
-    "native_names",
-    "tag_name",
-    "text",
 ]

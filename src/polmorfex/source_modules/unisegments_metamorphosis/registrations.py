@@ -1,19 +1,15 @@
 """Registrations of the ``unisegments_metamorphosis`` source."""
 
-from functools import partial
-
 from polmorfex.core.source_flags.constants import SPECS_BY_ID
 from polmorfex.core.source_flags.source_spec import SourceSpec
 from polmorfex.pipeline.constants import SAMPLE_FIELDS
 from polmorfex.pipeline.item_deferral import ITEM_DEFERRAL_SPECS
 from polmorfex.pipeline.lifted_tables.lift import Lift
 from polmorfex.pipeline.lifted_tables.registry import LIFTS
-from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.listed_deferral import (
     LISTED_CONDITIONS,
     Condition,
 )
-from polmorfex.pipeline.normalized_words.registry import ADAPTERS
 from polmorfex.pipeline.raw_sources.constants import HEADERLESS
 from polmorfex.pipeline.raw_sources.hooks import TABULAR_RULES, TabularRules
 from polmorfex.pipeline.row_compaction import ROW_COMPACTIONS
@@ -22,11 +18,6 @@ from polmorfex.pipeline.singleton_lists.constants import (
     SINGLETON_LISTS,
 )
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
-from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
-from polmorfex.source_modules.unisegments_metamorphosis.adapter import (
-    unisegments,
-)
 from polmorfex.source_modules.unisegments_metamorphosis.broken_items import (
     BROKEN_ITEMS,
 )
@@ -103,14 +94,4 @@ DROPPED_COLUMNS.register(
     {
         "records": {"person": "", "pron_type": "", "other_feats": ""},
     },
-)
-
-ADAPTERS.register(
-    "unisegments_metamorphosis",
-    partial(Row.adapt, adapter=unisegments),
-)
-
-SOURCE_READERS.register(
-    "unisegments_metamorphosis",
-    partial(RawSource.native_words, fields=("form",)),
 )
