@@ -71,7 +71,6 @@ from polmorfex.pipeline.singleton_lists import (
     expand_sense_index_cell,
     expand_shape_constants,
     join_unwrapped_labelled,
-    join_unwrapped_objects,
     rewrap_cells,
 )
 from polmorfex.pipeline.table_cleanup import (
@@ -188,7 +187,7 @@ def restore_cells(
         head_restorer.restore_into(cells, row_num=row_num)
     list_cols = summary.get(LISTS_KEY, {})
     if unwrapped_objs := summary.get(UNWRAPPED_OBJECTS_KEY):
-        cells = join_unwrapped_objects(cells, unwrapped_objs, list_cols)
+        cells = Row.join_unwrapped_objects(cells, unwrapped_objs, list_cols)
     if unwrapped_labelled := summary.get(UNWRAPPED_LABELLED_KEY):
         cells = join_unwrapped_labelled(cells, unwrapped_labelled)
     if compact_si := summary.get(COMPACT_SENSE_INDEX_KEY):

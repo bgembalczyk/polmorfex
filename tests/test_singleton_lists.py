@@ -10,6 +10,7 @@ from polmorfex.pipeline.pl_cleanup import (
     SAFE_SLASH_RE,
 )
 from polmorfex.pipeline.singleton_lists import (
+    UnwrappedRow,
     cell_has_non_null,
     cell_has_value,
     collapse_uniform_cell,
@@ -18,7 +19,6 @@ from polmorfex.pipeline.singleton_lists import (
     rewrap_cell,
     sparse_hits,
     unwrap_cell,
-    unwrap_row,
 )
 from tests.helpers import TWO
 
@@ -83,7 +83,7 @@ def test_unwrap_row_preserves_all_original_columns_when_deferred() -> None:
         "c": "[1,2]",
         "other": "keep",
     }
-    processed, multi = unwrap_row(row, ("a", "b", "c"))
+    processed, multi = UnwrappedRow.unwrap_row(row, ("a", "b", "c"))
     assert processed == row
     assert multi == ("b", "c")
 

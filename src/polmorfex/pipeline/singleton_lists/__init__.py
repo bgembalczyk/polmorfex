@@ -85,7 +85,6 @@ from polmorfex.pipeline.singleton_lists.functions import (
     has_non_null,
     has_value,
     join_unwrapped_labelled,
-    join_unwrapped_objects,
     mapped_columns_for,
     missing_required_hits,
     non_constant_hits,
@@ -107,7 +106,6 @@ from polmorfex.pipeline.singleton_lists.functions import (
     table_splits_for,
     uniform_list_columns_for,
     unwrap_cell,
-    unwrap_row,
     unwrapped_labelled_for,
     unwrapped_objects_for,
 )
@@ -205,7 +203,6 @@ __all__ = [
     "has_non_null",
     "has_value",
     "join_unwrapped_labelled",
-    "join_unwrapped_objects",
     "mapped_columns_for",
     "missing_required_hits",
     "non_constant_hits",
@@ -227,7 +224,6 @@ __all__ = [
     "table_splits_for",
     "uniform_list_columns_for",
     "unwrap_cell",
-    "unwrap_row",
     "unwrapped_labelled_for",
     "unwrapped_objects_for",
 ]

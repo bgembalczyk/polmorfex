@@ -10,7 +10,7 @@ from polmorfex.pipeline.lifted_tables import (
     lifted_columns,
     original_columns,
 )
-from polmorfex.pipeline.singleton_lists import unwrap_row
+from polmorfex.pipeline.singleton_lists import UnwrappedRow
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
@@ -114,7 +114,7 @@ def _row(
     columns = tuple(
         name for name in lifted if name.startswith("annotation_json.UD_")
     )
-    row, multi = unwrap_row(lifted, columns, {})
+    row, multi = UnwrappedRow.unwrap_row(lifted, columns, {})
     assert not multi
     return row
 

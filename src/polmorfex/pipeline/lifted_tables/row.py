@@ -17,6 +17,7 @@ from polmorfex.pipeline.lifted_tables.constants import (
     LISTS_KEY,
     NULLABLE_KEY,
     OBJECTS_KEY,
+    SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.join import build
@@ -230,3 +231,34 @@ class Row(dict[str, str]):
                 if self[part(name, key)]
             }
         )
+
+    @classmethod
+    def join_unwrapped_objects(
+        cls,
+        cells: Mapping[str, str],
+        objects: Mapping[str, Sequence[str]],
+        list_columns: Mapping[str, Sequence[str]] | None = None,
+    ) -> Row:
+        """Rebuild unwrapped single-object columns from their keys.
+
+        When all key columns are empty, an empty object ``"{}"`` is
+        told apart from an absent parent list by checking sibling
+        columns of the same lifted list in ``list_columns``.
+        """
+        if not objects:
+            return cls(cells)
+        updated = cls(cells)
+        lists = list_columns or {}
+        for name, keys in objects.items():
+            text = updated.join_object(name, keys)
+            if text == "{}":
+                parent, sep, child = name.rpartition(SEPARATOR)
+                siblings = lists.get(parent) if sep else None
+                if siblings and not any(
+                    updated.get(part(parent, key), "")
+                    for key in siblings
+                    if key != child
+                ):
+                    text = ""
+            updated[name] = text
+        return updated

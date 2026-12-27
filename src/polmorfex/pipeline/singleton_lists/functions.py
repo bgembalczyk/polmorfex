@@ -23,7 +23,6 @@ from polmorfex.pipeline.lifted_tables.constants import (
     SEPARATOR,
 )
 from polmorfex.pipeline.lifted_tables.functions import part
-from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.lifted_tables.spread import spread_object
 from polmorfex.pipeline.singleton_lists.constants import (
     CONSTANT_COLUMNS,
@@ -43,7 +42,6 @@ from polmorfex.pipeline.singleton_lists.registry import (
     SHAPE_CONSTANT_COLUMNS,
     TABLE_SPLITS,
 )
-from polmorfex.pipeline.singleton_lists.unwrapped_row import UnwrappedRow
 
 if TYPE_CHECKING:
     import re
@@ -686,33 +684,6 @@ def unwrap_cell(cell: str, depth: int = 1) -> tuple[str, bool]:
     return current, False
 
 
-def unwrap_row(
-    row: Mapping[str, str],
-    columns: Sequence[str],
-    depths: Mapping[str, int] | None = None,
-) -> UnwrappedRow:
-    """Unwrap singleton-list ``columns`` of ``row`` or mark it deferred.
-
-    When at least one qualifying column holds a multi-element list, the
-    original row is returned untouched together with all triggering
-    column names.
-    """
-    if not columns:
-        return UnwrappedRow(dict(row), ())
-    depth_map = depths or {}
-    unwrapped: dict[str, str] = {}
-    multi: list[str] = []
-    for column in columns:
-        new_cell, is_multi = unwrap_cell(row[column], depth_map.get(column, 1))
-        if is_multi:
-            multi.append(column)
-        else:
-            unwrapped[column] = new_cell
-    if multi:
-        return UnwrappedRow(dict(row), tuple(multi))
-    return UnwrappedRow({**row, **unwrapped}, ())
-
-
 def rewrap_cell(cell: str, depth: int = 1) -> str:
     """Restore a JSON list cell from its unwrapped representation."""
     if not cell or cell == "[]":
@@ -819,33 +790,3 @@ def spread_unwrapped_objects(
         else:
             spread_object(name, cell, tuple(keys), (), out)
     return out
-
-
-def join_unwrapped_objects(
-    cells: Mapping[str, str],
-    objects: Mapping[str, Sequence[str]],
-    list_columns: Mapping[str, Sequence[str]] | None = None,
-) -> Row:
-    """Rebuild unwrapped single-object columns from their key columns.
-
-    When all key columns are empty, an empty object ``"{}"`` is told
-    apart from an absent parent list by checking sibling columns of the
-    same lifted list in ``list_columns``.
-    """
-    if not objects:
-        return Row(cells)
-    updated = Row(cells)
-    lists = list_columns or {}
-    for name, keys in objects.items():
-        text = updated.join_object(name, keys)
-        if text == "{}":
-            parent, sep, child = name.rpartition(SEPARATOR)
-            siblings = lists.get(parent) if sep else None
-            if siblings and not any(
-                updated.get(part(parent, key), "")
-                for key in siblings
-                if key != child
-            ):
-                text = ""
-        updated[name] = text
-    return updated

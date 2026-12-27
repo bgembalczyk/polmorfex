@@ -44,6 +44,7 @@ from polmorfex.pipeline.singleton_lists import (
     DerivedTemplateSpec,
     ShapeConstantSpec,
     TableSplit,
+    UnwrappedRow,
     cell_has_non_null,
     filter_row_values,
     missing_required_hits,
@@ -53,7 +54,6 @@ from polmorfex.pipeline.singleton_lists import (
     sparse_hits,
     spread_unwrapped_labelled,
     spread_unwrapped_objects,
-    unwrap_row,
 )
 from polmorfex.pipeline.source_words.hooks import DEFERRAL_CHECKS
 from polmorfex.pipeline.text_cleanup import (
@@ -285,7 +285,7 @@ class RowChecks:
         row_context: object = None,
     ) -> tuple[dict[str, str], str, tuple[str, ...]]:
         """Unwrap, spread objects, and check for deferral triggers."""
-        processed, multi_cols = unwrap_row(
+        processed, multi_cols = UnwrappedRow.unwrap_row(
             row, self.unwrapped, self.unwrapped_depths
         )
         if multi_cols:
