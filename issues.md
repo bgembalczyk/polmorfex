@@ -663,7 +663,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   i `_apply_ellipsis_cleanup` przez usunięcie wiodącego `_`.
   Zaktualizować ich wywołania w module i zachować sygnatury oraz reguły
   czyszczenia tekstu.
-- [ ] Uprościć typy wyników `clear_placeholders`
+- [x] Uprościć typy wyników `clear_placeholders`
   (`tuple[dict[str, str], int]`) i `clean_text_row`
   (`tuple[dict[str, str], TextCleanupStats]`) w
   `src/polmorfex/pipeline/text_cleanup/functions.py` przez nazwane typy

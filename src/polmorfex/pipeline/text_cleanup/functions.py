@@ -9,6 +9,10 @@ from polmorfex.pipeline.text_cleanup.constants import (
     INDENT_RE,
     ZERO_WIDTH_RE,
 )
+from polmorfex.pipeline.text_cleanup.result_types import (
+    CleanedTextRow,
+    PlaceholderCleared,
+)
 from polmorfex.pipeline.text_cleanup.text_cleanup_stats import (
     TextCleanupStats,
 )
@@ -23,17 +27,17 @@ if TYPE_CHECKING:
 
 def clear_placeholders(
     row: Mapping[str, str], spec: TextCleanupSpec | None
-) -> tuple[dict[str, str], int]:
+) -> PlaceholderCleared:
     """Replace exact placeholder cells with ``""`` per ``spec``."""
     if spec is None or not spec.placeholder:
-        return dict(row), 0
+        return PlaceholderCleared(dict(row), 0)
     updated = dict(row)
     cleared = 0
     for col in spec.placeholder_columns:
         if updated.get(col) == spec.placeholder:
             updated[col] = ""
             cleared += 1
-    return updated, cleared
+    return PlaceholderCleared(updated, cleared)
 
 
 def clean_json_strings(
@@ -199,11 +203,11 @@ def clean_text_row(
     part_cols: set[str],
     *,
     json_cols: set[str] | None = None,
-) -> tuple[dict[str, str], TextCleanupStats]:
+) -> CleanedTextRow:
     """Apply plain-text normalization rules to active ``row`` cells."""
     stats = TextCleanupStats()
     if spec is None:
-        return dict(row), stats
+        return CleanedTextRow(dict(row), stats)
     updated = dict(row)
     apply_corrections(updated, spec, part_cols, stats)
     apply_ellipsis_cleanup(updated, spec, part_cols, stats)
@@ -215,4 +219,4 @@ def clean_text_row(
         if col in part_cols and col in updated:
             updated[col], count = INDENT_RE.subn("", updated[col])
             stats.indent_markers_stripped += count
-    return updated, stats
+    return CleanedTextRow(updated, stats)
