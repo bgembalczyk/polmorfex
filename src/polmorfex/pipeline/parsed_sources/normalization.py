@@ -317,12 +317,95 @@ PARADIGM_FORMS: tuple[tuple[str, tuple[str, ...]], ...] = (
 # Standard suffix_forms meaning_en pattern and POS mapping.
 # Maps suffix form POS to canonical word class (subst/adj/verb).
 SUFFIX_FORM_RE = re.compile(r"^(noun|adjective|verb) form of -(\S+)$")
-SUFFIX_INFL_RE = re.compile(r"(?:\([^)]*\)\s*)?infl of -(\S+)\s+")
+SUFFIX_INFL_RE = re.compile(r"(?:\([^)]*\)\s*)?infl of -(\S+)\s+(.+)$")
+SUFFIX_VARIANT_RE = re.compile(
+    r"\b(?:alternative|alt)\s+form\s+of\s+-([^\s,;()\"“”]+)",
+    re.IGNORECASE,
+)
 SUFFIX_FORMS_POS_MAP: dict[str, str] = {
     "noun": "subst",
     "adjective": "adj",
     "verb": "verb",
 }
+_SUFFIX_INFL_CASE_MAP: dict[str, str] = {
+    "nom": "nom",
+    "gen": "gen",
+    "dat": "dat",
+    "acc": "acc",
+    "ins": "inst",
+    "inst": "inst",
+    "loc": "loc",
+    "voc": "voc",
+}
+_SUFFIX_INFL_NUM_MAP: dict[str, str] = {"s": "sg", "p": "pl"}
+_SUFFIX_INFL_GEN_MAP: dict[str, str] = {"an": "m2", "inan": "m3"}
+_SUFFIX_DESC_PATTERNS: tuple[tuple[str, str, str], ...] = (
+    (
+        (
+            "personal, animate, and inanimate masculine genitive singular "
+            "adjectives"
+        ),
+        "adj",
+        "adj:sg:gen:m1.m2.m3",
+    ),
+    (
+        "personal masculine genitive singular adjectives",
+        "adj",
+        "adj:sg:gen:m1",
+    ),
+    ("neuter genitive singular adjectives", "adj", "adj:sg:gen:n"),
+    (
+        "personal and animate masculine accusative singular adjectives",
+        "adj",
+        "adj:sg:acc:m1.m2",
+    ),
+    (
+        "feminine accusative singular long form of adjectives",
+        "adj",
+        "adj:sg:acc:f",
+    ),
+    (
+        "feminine instrumental singular long form of adjectives",
+        "adj",
+        "adj:sg:inst:f",
+    ),
+)
+_SUFFIX_TARGET_POS_RE: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(?:nouns?|surnames?|gerunds?|diminutives?)\b"), "subst"),
+    (re.compile(r"\b(?:adjectives?|participles?)\b"), "adj"),
+    (re.compile(r"\bverbs?\b"), "verb"),
+    (re.compile(r"\badverbs?\b"), "adv"),
+)
+PLWIKT_LEMMA_LEXICAL_TAGS: frozenset[str] = frozenset(
+    {"relational", "possessive", "qualitative", "stem", "participle"}
+)
+PLWIKT_RELATED_LEXICAL_TAGS: frozenset[str] = frozenset(
+    {
+        "diminutive",
+        "augmentative",
+        "variant",
+        "word-forming",
+        "cardinal",
+        "ordinal",
+        "no-singulative",
+    }
+)
+PLWIKT_GERUND_CATEGORY = "Język polski - rzeczowniki odczasownikowe"
+ENWIKT_PLURALIA_TANTUM_CATEGORY = "Polish pluralia tantum"
+_ENWIKT_MORPH_CATEGORIES: frozenset[str] = frozenset(
+    {
+        "Polish back-formations",
+        "Polish deverbals",
+        "Polish onomatopoeias",
+        "Polish pleonastic compounds",
+        "Polish pluralia tantum",
+        "Polish singularia tantum",
+        "Polish univerbations",
+    }
+)
+_ENWIKT_DIMINUTIVE_PREFIX = "Polish diminutives of "
+_ENWIKT_PREFIXED_CAT = "Polish terms prefixed with "
+_ENWIKT_SUFFIXED_CAT = "Polish terms suffixed with "
 
 
 def unquote_json_str(value: str) -> str:
@@ -516,32 +599,52 @@ def _enwikt_participle_ctag(
 
 
 def _enwikt_verb_ctag(
-    tags: set[str], num: str, cas: str, gen: str, per: str
+    tags: set[str],
+    feats: tuple[str, str, str, str],
+    lemma: str = "",
 ) -> str:
+    num, cas, gen, per = feats
     if "participle" in tags:
         return _enwikt_participle_ctag(tags, num, cas, gen)
     asp = "imperf" if "imperfect" in tags else ""
+    has_fut, has_pres = "future" in tags, "present" in tags
     if "conditional" in tags:
-        return (
+        res = (
             _join_ctag("imps", "cond")
             if "impersonal" in tags
             else _join_ctag("praet", num, gen, per, asp, "cond")
         )
-    if "imperative" in tags:
-        return _join_ctag("impt", num, per)
-    if "impersonal" in tags:
-        return "imps"
-    if "past" in tags:
-        return _join_ctag("praet", num, gen, per, asp)
-    return (
-        _join_ctag("fin", num, per)
-        if ("future" in tags or "present" in tags)
-        else _join_ctag("verb", num, gen, per)
-    )
+    elif "imperative" in tags:
+        res = _join_ctag("impt", num, per)
+    elif "impersonal" in tags:
+        res = "imps"
+    elif "past" in tags:
+        res = _join_ctag("praet", num, gen, per, asp)
+    elif has_fut and lemma == "być":
+        res = _join_ctag("bedzie", num, per, "imperf")
+    elif has_fut or has_pres:
+        f_asp = (
+            "" if (has_fut and has_pres) else ("perf" if has_fut else "imperf")
+        )
+        res = _join_ctag("fin", num, per, f_asp)
+    else:
+        res = _join_ctag("verb", num, gen, per)
+    return res
+
+
+def _with_pt(ctag: str, *, pluralia_tantum: bool) -> str:
+    if not pluralia_tantum:
+        return ctag
+    return _join_ctag(ctag, "pt") if ctag else "pt"
 
 
 def normalize_enwikt_tags(
-    pos_raw: str, tags: list[str], *, head_args2_exc: str = ""
+    pos_raw: str,
+    tags: list[str],
+    *,
+    head_args2_exc: str = "",
+    lemma: str = "",
+    pluralia_tantum: bool = False,
 ) -> tuple[str, str]:
     """Map an enWiktionary ``(pos, tags)`` entry to ``(pos, ctag)``."""
     pos = ENWIKT_POS_MAP.get(pos_raw, "")
@@ -562,16 +665,20 @@ def normalize_enwikt_tags(
     elif "superlative" in tset or "superlative" in head_args2_exc:
         deg = "sup"
     akc = "nakc" if "unstressed" in tset else ""
+    subst_cls = "depr" if "derogatory" in tset else "subst"
     by_pos = {
-        "subst": _join_ctag("subst", num, cas, gen),
+        "subst": _join_ctag(subst_cls, num, cas, gen),
         "adj": _join_ctag("adj", num, cas, gen, deg),
         "adv": _join_ctag("adv", deg),
         "pron": _join_ctag("pron", num, cas, gen, per, akc),
         "num": _join_ctag("num", num, cas, gen),
     }
-    if pos == "verb":
-        return _pos_label(pos), _enwikt_verb_ctag(tset, num, cas, gen, per)
-    return _pos_label(pos), by_pos.get(pos, _join_ctag(pos, num, cas, gen))
+    ctag = (
+        _enwikt_verb_ctag(tset, (num, cas, gen, per), lemma)
+        if pos == "verb"
+        else by_pos.get(pos, _join_ctag(pos, num, cas, gen))
+    )
+    return _pos_label(pos), _with_pt(ctag, pluralia_tantum=pluralia_tantum)
 
 
 def normalize_enwikt_record_ctag(
@@ -579,6 +686,8 @@ def normalize_enwikt_record_ctag(
     arg1: str,
     head_name_exc: str = "",
     sense_tags: tuple[str, ...] = (),
+    *,
+    pluralia_tantum: bool = False,
 ) -> tuple[str, str]:
     """Map ``kaikki_enwiktionary/records.tsv`` to ``(pos, ctag)``."""
     pos = ENWIKT_POS_MAP.get(pos_raw, "")
@@ -603,41 +712,44 @@ def normalize_enwikt_record_ctag(
             base_ctag = mapped[1]
     if trans:
         base_ctag = _join_ctag(base_ctag or pos, *trans)
-    return _pos_label(pos), base_ctag
+    return (
+        _pos_label(pos),
+        _with_pt(base_ctag, pluralia_tantum=pluralia_tantum),
+    )
 
 
 def normalize_plwikt_ctag(
     pos_title: str,
     lemma_tags: list[str],
     form_tags: list[str] | None = None,
+    *,
+    is_gerund: bool = False,
 ) -> tuple[str, str]:
     """Map a plWiktionary entry/form to ``(pos, ctag)``."""
     base = PLWIKT_POS_TITLE_MAP.get(pos_title)
     if base is None:
         msg = f"Unknown plWiktionary pos_title: {pos_title!r}"
         raise ValueError(msg)
-    pos, cls = base
+    pos, cls = ("verb", "ger") if is_gerund else base
     lset = set(lemma_tags)
     fset = set(form_tags) if form_tags is not None else set()
     combined = lset | fset
     num = _extract_ordered(fset or lset, TAG_NUMBER_MAP, NUMBER_ORDER)
     cas = _extract_ordered(fset, TAG_CASE_MAP, CASE_ORDER)
-    form_gen = _extract_genders(fset)
-    lemma_gen = _extract_genders(lset)
-    gen = form_gen or lemma_gen
+    gen = _extract_genders(fset) or _extract_genders(lset)
     deg = ""
     if "comparative" in combined:
         deg = "com"
     elif "superlative" in combined:
         deg = "sup"
     if cls == "subst":
-        return _pos_label(pos), _join_ctag("subst", num, cas, gen)
+        scls = "depr" if "depreciative" in fset else "subst"
+        return _pos_label(pos), _join_ctag(scls, num, cas, gen)
     if cls == "adj":
         return _pos_label(pos), _join_ctag("adj", num, cas, gen, deg)
     if cls in {"ger", "verb"}:
-        if "gerund" in lset:
-            return _pos_label("verb"), _join_ctag("ger", num, cas, gen)
-        return _pos_label(pos), _join_ctag(cls, num, cas, gen)
+        vcls = "ger" if (is_gerund or "gerund" in lset) else cls
+        return _pos_label("verb"), _join_ctag(vcls, num, cas, gen)
     return (
         _pos_label(pos),
         _join_ctag(cls, num, cas, gen) if (num or cas or gen) else "",
@@ -659,33 +771,113 @@ def normalize_plwikt_related(tags: list[str]) -> tuple[str, str]:
         asp = "imperf"
     elif "perfective" in tset:
         asp = "perf"
+    pt = "pt" if "no-singulative" in tset else ""
+    has_feat = bool(num or gen or asp or pt)
     ctag = (
-        _join_ctag(pos, num, gen, asp) if pos and (num or gen or asp) else ""
+        _join_ctag(pos, num, gen, asp, pt)
+        if pos and has_feat
+        else ":".join(s for s in (num, gen, asp, pt) if s)
     )
-    if not pos and (num or gen or asp):
-        ctag = ":".join(s for s in (num, gen, asp) if s)
     return _pos_label(pos), ctag
 
 
-def expand_suffix_forms_meaning(meaning: str) -> list[tuple[str, str]]:
-    """Expand ``meaning_en`` into ``(lemma, pos)`` pairs."""
-    out: list[tuple[str, str]] = []
+def extract_plwikt_lexical_tags(
+    tags: list[str], *, related: bool = False
+) -> str:
+    """Return sorted non-NKJP lexical tags joined by ', '."""
+    allowed = (
+        PLWIKT_RELATED_LEXICAL_TAGS if related else PLWIKT_LEMMA_LEXICAL_TAGS
+    )
+    found = sorted(set(tags) & allowed)
+    return ", ".join(found)
+
+
+def is_enwikt_morph_category(category: str) -> bool:
+    """Return True when an enWiktionary category is morphological."""
+    return category in _ENWIKT_MORPH_CATEGORIES or category.startswith(
+        _ENWIKT_DIMINUTIVE_PREFIX
+    )
+
+
+def parse_enwikt_affix_category(category: str) -> str | None:
+    """Extract affix text from enWiktionary prefix/suffix category."""
+    if category.startswith(_ENWIKT_PREFIXED_CAT):
+        return category.removeprefix(_ENWIKT_PREFIXED_CAT)
+    if category.startswith(_ENWIKT_SUFFIXED_CAT):
+        return category.removeprefix(_ENWIKT_SUFFIXED_CAT)
+    return None
+
+
+def _parse_suffix_infl_spec(spec: str) -> str:
+    """Parse Wiktionary ``infl of -base <spec>`` into a ctag."""
+    tokens = spec.replace("//", " ").split()
+    cls = ""
+    if "deprecative" in tokens:
+        cls = "depr"
+    elif "short" in tokens and "form" in tokens:
+        cls = "adjc"
+    tset = set(tokens)
+    cas = _extract_ordered(tset, _SUFFIX_INFL_CASE_MAP, CASE_ORDER)
+    num = _extract_ordered(tset, _SUFFIX_INFL_NUM_MAP, NUMBER_ORDER)
+    gen = _extract_ordered(tset, _SUFFIX_INFL_GEN_MAP, GENDER_ORDER)
+    return (
+        _join_ctag(cls, num, cas, gen)
+        if cls
+        else ":".join(s for s in (num, cas, gen) if s)
+    )
+
+
+def expand_suffix_meaning_entries(
+    meaning: str,
+) -> list[tuple[str, str, str]]:
+    """Expand ``meaning_en`` into ``(lemma, target_pos, ctag)``."""
+    out: list[tuple[str, str, str]] = []
     for raw_part in meaning.split(";"):
         part = raw_part.strip()
         if not part:
             continue
         if match := SUFFIX_FORM_RE.match(part):
             pos = _pos_label(SUFFIX_FORMS_POS_MAP[match.group(1)])
-            out.append((match.group(2), pos))
+            out.append((match.group(2), pos, ""))
         elif match := SUFFIX_INFL_RE.search(part):
-            out.append((match.group(1), ""))
+            ctag = _parse_suffix_infl_spec(match.group(2))
+            out.append((match.group(1), "", ctag))
+        elif desc := next(
+            (d for d in _SUFFIX_DESC_PATTERNS if d[0] in part), None
+        ):
+            out.append(("", _pos_label(desc[1]), desc[2]))
         elif "adjectives" in part:
-            out.append(("", _pos_label("adj")))
+            out.append(("", _pos_label("adj"), ""))
         elif "particle" in part:
-            out.append(("", _pos_label("part")))
-        else:
-            out.append(("", ""))
-    return out or [("", "")]
+            out.append(("", _pos_label("part"), ""))
+    return out
+
+
+def expand_suffix_forms_meaning(meaning: str) -> list[tuple[str, str]]:
+    """Expand ``meaning_en`` into ``(lemma, pos)`` pairs."""
+    entries = expand_suffix_meaning_entries(meaning)
+    return [(lemma, pos) for lemma, pos, _ctag in entries] or [("", "")]
+
+
+def infer_suffix_target_pos(meaning: str) -> str:
+    """Infer unambiguous ``target_pos`` from base suffix ``meaning_en``.
+
+    Returns the Polish POS label only when a single word class matches
+    across all semicolon-separated clauses; otherwise returns ``''``.
+    """
+    found: set[str] = set()
+    lower = meaning.lower()
+    for pat, pos_code in _SUFFIX_TARGET_POS_RE:
+        if pat.search(lower):
+            found.add(pos_code)
+    if len(found) == 1:
+        return _pos_label(next(iter(found)))
+    return ""
+
+
+def extract_suffix_variants(meaning: str) -> list[str]:
+    """Extract base suffixes from ``alternative/alt form of -X``."""
+    return [m.group(1) for m in SUFFIX_VARIANT_RE.finditer(meaning)]
 
 
 def _col_index(header: list[str], name: str, rel: str) -> int:
@@ -960,6 +1152,14 @@ def _build_kaikki_en_inflected(
         "inflected_row",
         "head_templates.args.2",
     )
+    cats = _read_row_list_map(
+        src_dir / "inflected_forms_categories.tsv",
+        "inflected_row",
+        "category",
+    )
+    pt_rows = {
+        k for k, v in cats.items() if ENWIKT_PLURALIA_TANTUM_CATEGORY in v
+    }
     orig_row = _build_orig_row_resolver(full_path, header)
 
     def _norm(cells: list[str]) -> list[NormalizedRow]:
@@ -971,6 +1171,8 @@ def _build_kaikki_en_inflected(
             pos_raw,
             schemas[cells[ti]],
             head_args2_exc=excs.get(row_id, ""),
+            lemma=lemma,
+            pluralia_tantum=row_id in pt_rows,
         )
         rows: list[NormalizedRow] = [(word, lemma, pos, ctag)]
         rows.extend((alt, lemma, pos, ctag) for alt in alts.get(row_id, ()))
@@ -1017,7 +1219,7 @@ def _build_kaikki_en_declinable(
             else "verb"
         )
         pos, base_ctag = normalize_enwikt_tags(
-            pos_raw, base_tags, head_args2_exc=exc
+            pos_raw, base_tags, head_args2_exc=exc, lemma=lemma
         )
         rows: list[NormalizedRow] = [(word, lemma, pos, base_ctag)]
         if word.endswith("y"):
@@ -1027,7 +1229,10 @@ def _build_kaikki_en_declinable(
             ]
             for ending, ptags in PARADIGM_FORMS:
                 ppos, pctag = normalize_enwikt_tags(
-                    pos_raw, [*paradigm_base, *ptags], head_args2_exc=exc
+                    pos_raw,
+                    [*paradigm_base, *ptags],
+                    head_args2_exc=exc,
+                    lemma=lemma,
                 )
                 rows.append((stem + ending, lemma, ppos, pctag))
         rows.extend(
@@ -1060,6 +1265,12 @@ def _build_kaikki_en_records(
         )
         schemas = {k: tuple(v) for k, v in raw_schemas.items()}
     sti = header.index("senses.tags") if "senses.tags" in header else None
+    cats = _read_row_list_map(
+        src_dir / "records_categories.tsv", "record_row", "category"
+    )
+    pt_rows = {
+        k for k, v in cats.items() if ENWIKT_PLURALIA_TANTUM_CATEGORY in v
+    }
     orig_row = _build_orig_row_resolver(full_path, header)
 
     def _norm(cells: list[str]) -> list[NormalizedRow]:
@@ -1069,7 +1280,11 @@ def _build_kaikki_en_records(
         arg1 = unquote_json_str(cells[ai])
         stags = schemas.get(cells[sti], ()) if sti is not None else ()
         pos, ctag = normalize_enwikt_record_ctag(
-            pos_raw, arg1, excs.get(row_id, ""), stags
+            pos_raw,
+            arg1,
+            excs.get(row_id, ""),
+            stags,
+            pluralia_tantum=row_id in pt_rows,
         )
         return [("", lemma, pos, ctag)]
 
@@ -1077,7 +1292,10 @@ def _build_kaikki_en_records(
 
 
 def _build_kaikki_pl_records(
-    src_dir: Path, header: list[str], rel: str
+    src_dir: Path,
+    header: list[str],
+    rel: str,
+    full_path: Path | None = None,
 ) -> RowNormalizer:
     wi = _col_index(header, "word", rel)
     pi = _col_index(header, "pos_title", rel)
@@ -1104,8 +1322,15 @@ def _build_kaikki_pl_records(
                 continue
             ec = split_tsv_line(line)
             endings_map[ec[eki]] = (int(ec[eci]), json.loads(ec[eei]))
+    cats = _read_row_list_map(
+        src_dir / "records_categories.tsv", "record_row", "category"
+    )
+    gerund_rows = {k for k, v in cats.items() if PLWIKT_GERUND_CATEGORY in v}
+    orig_row = _build_orig_row_resolver(full_path, header)
 
     def _norm(cells: list[str]) -> list[NormalizedRow]:
+        row_id = orig_row(cells)
+        is_ger = row_id in gerund_rows
         word = unquote_json_str(cells[wi])
         pos_title = pos_titles[cells[pi]]
         ltags = lemma_tags_map[cells[ti]] if cells[ti] else []
@@ -1127,10 +1352,14 @@ def _build_kaikki_pl_records(
             for ending, ftags in zip(endings, ftags_list, strict=True):
                 form = stem + ending
                 generated.add(form)
-                pos, ctag = normalize_plwikt_ctag(pos_title, ltags, ftags)
+                pos, ctag = normalize_plwikt_ctag(
+                    pos_title, ltags, ftags, is_gerund=is_ger
+                )
                 rows.append((form, word, pos, ctag))
         if word not in generated:
-            lpos, lctag = normalize_plwikt_ctag(pos_title, ltags)
+            lpos, lctag = normalize_plwikt_ctag(
+                pos_title, ltags, is_gerund=is_ger
+            )
             rows.append((word, word, lpos, lctag))
         return rows
 
@@ -1368,7 +1597,7 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
     ),
     ("kaikki_plwiktionary", "records.tsv"): (
         lambda ctx, h: _build_kaikki_pl_records(
-            ctx.src_root / ctx.source, h, ctx.rel
+            ctx.src_root / ctx.source, h, ctx.rel, ctx.full_path
         )
     ),
     ("kaikki_plwiktionary", "related.tsv"): (

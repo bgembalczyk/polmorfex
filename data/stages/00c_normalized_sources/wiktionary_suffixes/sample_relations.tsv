@@ -32,6 +32,7 @@ blast	cytoblast	przykład afiksu	<-- NORMALIZED | RAW -->
 ce	miejsce	przykład afiksu	<-- NORMALIZED | RAW -->
 ce	serce	przykład afiksu	<-- NORMALIZED | RAW -->
 chromia	autochromia	przykład afiksu	<-- NORMALIZED | RAW -->
+ci	ć	wariant	<-- NORMALIZED | RAW -->
 cia	babcia	przykład afiksu	<-- NORMALIZED | RAW -->
 cie	śpiewacie	przykład afiksu	<-- NORMALIZED | RAW -->
 cja	rekrutacja	przykład afiksu	<-- NORMALIZED | RAW -->
@@ -57,6 +58,7 @@ er	aporter	przykład afiksu	<-- NORMALIZED | RAW -->
 eria	magnateria	przykład afiksu	<-- NORMALIZED | RAW -->
 eria	wirtuozeria	przykład afiksu	<-- NORMALIZED | RAW -->
 ewicz	antoszkiewicz	przykład afiksu	<-- NORMALIZED | RAW -->
+ewicz	owicz	wariant	<-- NORMALIZED | RAW -->
 ewo	andrzejewo	przykład afiksu	<-- NORMALIZED | RAW -->
 eć	bieleć	przykład afiksu	<-- NORMALIZED | RAW -->
 eć	bordowieć	przykład afiksu	<-- NORMALIZED | RAW -->
@@ -92,15 +94,20 @@ ich	żenich	przykład afiksu	<-- NORMALIZED | RAW -->
 ich	budzich	przykład afiksu	<-- NORMALIZED | RAW -->
 icha	kowalicha	przykład afiksu	<-- NORMALIZED | RAW -->
 ida	geoida	przykład afiksu	<-- NORMALIZED | RAW -->
+ida	id	wariant	<-- NORMALIZED | RAW -->
 iec	chudziec	przykład afiksu	<-- NORMALIZED | RAW -->
+iec	ec	wariant	<-- NORMALIZED | RAW -->
+iem	em	wariant	<-- NORMALIZED | RAW -->
 ing	grzybing	przykład afiksu	<-- NORMALIZED | RAW -->
 io	józio	przykład afiksu	<-- NORMALIZED | RAW -->
 ita	abrahamita	przykład afiksu	<-- NORMALIZED | RAW -->
 ita	lechita	przykład afiksu	<-- NORMALIZED | RAW -->
 ity	pracowity	przykład afiksu	<-- NORMALIZED | RAW -->
 iwać	doszukiwać	przykład afiksu	<-- NORMALIZED | RAW -->
+iwać	ywać	wariant	<-- NORMALIZED | RAW -->
 ić	spowolnić	przykład afiksu	<-- NORMALIZED | RAW -->
 iś	żartowniś	przykład afiksu	<-- NORMALIZED | RAW -->
+iś	ś	wariant	<-- NORMALIZED | RAW -->
 k	bardzok	przykład afiksu	<-- NORMALIZED | RAW -->
 liza	atmoliza	przykład afiksu	<-- NORMALIZED | RAW -->
 log	biolog	przykład afiksu	<-- NORMALIZED | RAW -->
@@ -112,6 +119,7 @@ mer	blastomer	przykład afiksu	<-- NORMALIZED | RAW -->
 mer	polimer	przykład afiksu	<-- NORMALIZED | RAW -->
 mo	pismo	przykład afiksu	<-- NORMALIZED | RAW -->
 morfa	izomorfa	przykład afiksu	<-- NORMALIZED | RAW -->
+morfa	morf	wariant	<-- NORMALIZED | RAW -->
 morfoza	metamorfoza	przykład afiksu	<-- NORMALIZED | RAW -->
 mycyna	aktynomycyna	przykład afiksu	<-- NORMALIZED | RAW -->
 na	arcyksiężna	przykład afiksu	<-- NORMALIZED | RAW -->
@@ -212,19 +220,29 @@ uśki	cieniuśki	przykład afiksu	<-- NORMALIZED | RAW -->
 wa	prukwa	przykład afiksu	<-- NORMALIZED | RAW -->
 yc	koniuszyc	przykład afiksu	<-- NORMALIZED | RAW -->
 ych	jędrych	przykład afiksu	<-- NORMALIZED | RAW -->
+ych	ich	wariant	<-- NORMALIZED | RAW -->
 yczka	twarzyczka	przykład afiksu	<-- NORMALIZED | RAW -->
+yczka	iczka	wariant	<-- NORMALIZED | RAW -->
 yczny	historyczny	przykład afiksu	<-- NORMALIZED | RAW -->
+yczny	iczny	wariant	<-- NORMALIZED | RAW -->
 yl	szczyl	przykład afiksu	<-- NORMALIZED | RAW -->
 yn	chloryn	przykład afiksu	<-- NORMALIZED | RAW -->
+yn	in	wariant	<-- NORMALIZED | RAW -->
 ynier	kosynier	przykład afiksu	<-- NORMALIZED | RAW -->
+ynier	inier	wariant	<-- NORMALIZED | RAW -->
+ynka	inka	wariant	<-- NORMALIZED | RAW -->
 yny	postrzyżyny	przykład afiksu	<-- NORMALIZED | RAW -->
 ysz	gorysz	przykład afiksu	<-- NORMALIZED | RAW -->
 yszek	chłopyszek	przykład afiksu	<-- NORMALIZED | RAW -->
+yt	it	wariant	<-- NORMALIZED | RAW -->
 yty	należyty	przykład afiksu	<-- NORMALIZED | RAW -->
 ywo	tworzywo	przykład afiksu	<-- NORMALIZED | RAW -->
+ywo	iwo	wariant	<-- NORMALIZED | RAW -->
 yzacja	dialektyzacja	przykład afiksu	<-- NORMALIZED | RAW -->
 yzować	doktoryzować	przykład afiksu	<-- NORMALIZED | RAW -->
+yzować	izować	wariant	<-- NORMALIZED | RAW -->
 yć	tańczyć	przykład afiksu	<-- NORMALIZED | RAW -->
+yć	ić	wariant	<-- NORMALIZED | RAW -->
 zofia	antropozofia	przykład afiksu	<-- NORMALIZED | RAW -->
 zoik	paleozoik	przykład afiksu	<-- NORMALIZED | RAW -->
 ą	chcą	przykład afiksu	<-- NORMALIZED | RAW -->

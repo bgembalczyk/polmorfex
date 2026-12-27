@@ -692,30 +692,32 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     expected_hdr = (
         "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\todm.rodzaj\t"
         "czas.aspekt\tczas.przechodniość\tprzym_przysl.stopień\tzaim.akcent\t"
-        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash"
+        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash\t"
+        "morph_categories\tetymology_template"
     )
     assert lines[0] == expected_hdr
     expected_rec_lines = 30
     assert len(lines) == expected_rec_lines
     assert lines[4].startswith("\tpisać\tczasownik\t\t\t\t\tniedokonany\t")
-    assert lines[4].endswith(f'{DIVIDER_VALUE}\tliterary\t"r5"')
+    assert lines[4].endswith(f'{DIVIDER_VALUE}\tliterary\t"r5"\t\t')
     assert lines[5].startswith("cię\tty\tzaimek\t\tpojedyncza\tbiernik\t")
-    assert lines[5].endswith(f'{DIVIDER_VALUE}\t\t"h1"')
+    assert lines[5].endswith(f'{DIVIDER_VALUE}\t\t"h1"\t\t')
     assert lines[6].startswith("ciebie\tty\tzaimek\t")
     assert lines[7].startswith("lepszy\tdobry\tprzymiotnik\t")
     assert lines[-1].startswith("lepszy_alt\tdobry\tprzymiotnik\t")
     aff_lines = (dst / "affixes.tsv").read_text(encoding="utf-8").splitlines()
     expected_aff_hdr = (
         "form\taffix\taffix_type\todm.liczba\todm.przypadek\todm.rodzaj\t"
-        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash"
+        f"{DIVIDER_COLUMN}\tsenses.tags\tsenses.id.hash\t"
+        "morph_categories\tetymology_template"
     )
     assert aff_lines == [
         expected_aff_hdr,
-        (f'\tpseudo\tprefiks\t\t\t\t{DIVIDER_VALUE}\tcolloquial\t"r1"'),
+        f'\tpseudo\tprefiks\t\t\t\t{DIVIDER_VALUE}\tcolloquial\t"r1"\t\t',
         (
             "nego\tny\tsufiks\tpojedyncza\tdopełniacz\t"
             "męski osobowy, męski żywotny, męski nieżywotny\t"
-            f'{DIVIDER_VALUE}\t\t"h2"'
+            f'{DIVIDER_VALUE}\t\t"h2"\t\t'
         ),
     ]
     sample_lines = (
@@ -930,7 +932,8 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     assert len(rec_lines) == expected_pl_lines
     assert rec_lines[0] == (
         "form\tlemma\tpos\todm.liczba\todm.przypadek\todm.rodzaj\t"
-        f"czas.aspekt\t{DIVIDER_COLUMN}\tsenses.id.hash"
+        f"czas.aspekt\t{DIVIDER_COLUMN}\tsenses.id.hash\t"
+        "lexical_tags\tetymology_text"
     )
     assert rec_lines[1].startswith(
         "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t\t"
@@ -947,15 +950,15 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     assert aff_lines == [
         (
             "form\taffix\taffix_type\todm.liczba\todm.przypadek\todm.rodzaj\t"
-            f"{DIVIDER_COLUMN}\tsenses.id.hash"
+            f"{DIVIDER_COLUMN}\tsenses.id.hash\tlexical_tags\tetymology_text"
         ),
         (
             f"ata\taty\tsufiks\tpojedyncza\tmianownik\tżeński\t{DIVIDER_VALUE}"
-            '\t"h2"'
+            '\t"h2"\t\t'
         ),
-        f'aty\taty\tsufiks\t\t\t\t{DIVIDER_VALUE}\t"h2"',
-        f"\tletni\tsufiks\t\t\t\t{DIVIDER_VALUE}\t",
-        f"\tprawo\tprefiks\t\t\t\t{DIVIDER_VALUE}\t",
+        f'aty\taty\tsufiks\t\t\t\t{DIVIDER_VALUE}\t"h2"\t\t',
+        f"\tletni\tsufiks\t\t\t\t{DIVIDER_VALUE}\t\t\t",
+        f"\tprawo\tprefiks\t\t\t\t{DIVIDER_VALUE}\t\t\t",
     ]
     saff_lines = (
         (dst / "sample_affixes.tsv").read_text(encoding="utf-8").splitlines()
@@ -1440,8 +1443,8 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
         .splitlines()
     )
     assert pref == [
-        f"affix\taffix_type\t{DIVIDER_COLUMN}",
-        f"aktyno\tprefiks\t{DIVIDER_VALUE}",
+        f"affix\taffix_type\t{DIVIDER_COLUMN}\tmeaning_en\tsource_languages",
+        f"aktyno\tprefiks\t{DIVIDER_VALUE}\tactino-\tgrc",
     ]
     spref = (
         (output / "wiktionary_prefixes" / "sample_affixes.tsv")
@@ -1476,25 +1479,40 @@ def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
     expected_suf_lines = 14
     assert len(suf) == expected_suf_lines
     assert suf[0] == (
-        f"form\taffix\taffix_type\ttarget_pos\t{DIVIDER_COLUMN}\tkind"
-    )
-    assert suf[1] == f"\taczka\tsufiks\t\t{DIVIDER_VALUE}\tsuffix"
-    assert suf[2] == (
-        f"ach\tum\tsufiks\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
-    )
-    assert suf[3] == (
-        f"ach\ta\tsufiks\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
+        "form\taffix\taffix_type\ttarget_pos\todm.liczba\todm.przypadek\t"
+        f"odm.rodzaj\t{DIVIDER_COLUMN}\tkind\tmeaning_en\tsource_languages"
     )
     assert (
-        suf[4] == f"\tego\tsufiks\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form"
+        suf[1] == f"\taczka\tsufiks\t\t\t\t\t{DIVIDER_VALUE}\tsuffix\tdesc\t"
     )
-    assert suf[5] == f"elu\tel\tsufiks\t\t{DIVIDER_VALUE}\tsuffix_form"
-    assert suf[9] == f"grafij\tgrafia\tsufiks\t\t{DIVIDER_VALUE}\tsuffix_form"
+    assert suf[2] == (
+        f"ach\tum\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form\t"
+        "noun form of -um; noun form of -a\t"
+    )
+    assert suf[3] == (
+        f"ach\ta\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form\t"
+        "noun form of -um; noun form of -a\t"
+    )
+    assert suf[4] == (
+        "\tego\tsufiks\tprzymiotnik\tpojedyncza\tdopełniacz\tmęski osobowy\t"
+        f"{DIVIDER_VALUE}\tsuffix_form\t"
+        "forms personal masculine genitive singular adjectives\t"
+    )
+    assert suf[5] == (
+        f"elu\tel\tsufiks\t\tpojedyncza\tmiejscownik, wołacz\t\t"
+        f"{DIVIDER_VALUE}\tsuffix_form\tinfl of -el loc//voc s\t"
+    )
+    assert suf[9] == (
+        f"grafij\tgrafia\tsufiks\t\tmnoga\tdopełniacz\t\t"
+        f"{DIVIDER_VALUE}\tsuffix_form\t(archaic) infl of -grafia gen p\t"
+    )
     assert suf[11] == (
-        f"li\tły\tsufiks\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form"
+        f"li\tły\tsufiks\tprzymiotnik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form\t"
+        "interrogative particle; emphatic particle; adjective form of -ły\t"
     )
     assert suf[13] == (
-        f"owu\towo\tsufiks\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form"
+        f"owu\towo\tsufiks\trzeczownik\t\t\t\t{DIVIDER_VALUE}\tsuffix_form\t"
+        "(archaic, only after ku) infl of -ów dat s; noun form of -owo\t"
     )
     suf_rel = (
         (output / "wiktionary_suffixes" / "relations.tsv")
@@ -1959,3 +1977,374 @@ def test_affix_uw_and_relation_contract_helpers() -> None:
     assert "derywacja" in CANONICAL_RELATION_TYPES
     assert "etymologia" in CANONICAL_RELATION_TYPES
     assert "przykład afiksu" in CANONICAL_RELATION_TYPES
+
+
+def test_plwordnet_morphological_relations_recovery(tmp_path: Path) -> None:
+    """Recover 9 morphological sense relations with clean directions."""
+    native = tmp_path / "words"
+    src = native / "plwordnet"
+    src.mkdir(parents=True)
+    (src / "lexical_entries.tsv").write_text(
+        "written_form\tpart_of_speech\n"
+        "dom\tn\ndomek\tn\npomocnik\tn\npomocniczka\tn\n"
+        "kura\tn\nkurczę\tn\nzrobić\tv\nrobić\tv\n",
+        encoding="utf-8",
+    )
+    (src / "senses.tsv").write_text(
+        "entry_row\n1\n2\n3\n4\n5\n6\n7\n8\n", encoding="utf-8"
+    )
+    (src / "relation_types.tsv").write_text(
+        "relation\n"
+        "derivation\ndiminutive:plwn:56\nfeminine\nyoung\n"
+        "simple_aspect_pi\nanto_gradable\n",
+        encoding="utf-8",
+    )
+    (src / "sense_relations.tsv").write_text(
+        "sense_row\trelation_row\ttarget_row\n"
+        "1\t1\t1\n1\t1\t2\n2\t2\t1\n4\t3\t3\n6\t4\t5\n7\t5\t8\n1\t6\t2\n",
+        encoding="utf-8",
+    )
+    (src / "sample_sense_relations.tsv").write_text(
+        "sense_row\trelation_row\ttarget_row\tsources\n2\t2\t1\tplwordnet\n",
+        encoding="utf-8",
+    )
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "plwordnet": {
+                "wn.xml.gz": {
+                    "lexical_entries": {
+                        "path": "plwordnet/lexical_entries.tsv",
+                        "storage": "local",
+                        "rows": 8,
+                    }
+                }
+            }
+        },
+    )
+    rel_lines = (
+        (output / "plwordnet" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rel_lines == [
+        (
+            "source\ttarget\trelation_type\tsource_pos\ttarget_pos\t"
+            f"{DIVIDER_COLUMN}"
+        ),
+        f"dom\tdomek\tderywacja\trzeczownik\trzeczownik\t{DIVIDER_VALUE}",
+        f"dom\tdomek\tzdrobnienie\trzeczownik\trzeczownik\t{DIVIDER_VALUE}",
+        (
+            "pomocnik\tpomocniczka\tforma żeńska\trzeczownik\trzeczownik\t"
+            f"{DIVIDER_VALUE}"
+        ),
+        (
+            "kura\tkurczę\tnazwa istoty młodej\trzeczownik\trzeczownik\t"
+            f"{DIVIDER_VALUE}"
+        ),
+        (
+            "zrobić\trobić\tpara aspektowa prosta\tczasownik\tczasownik\t"
+            f"{DIVIDER_VALUE}"
+        ),
+    ]
+    srel_lines = (
+        (output / "plwordnet" / "sample_relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert srel_lines == [rel_lines[0], rel_lines[2]]
+    assert summary["stats"] == {
+        "per_source": {"plwordnet": 13},
+        "total_records": 13,
+    }
+
+
+def test_kaikki_pl_recovery_tags_gerund_etym_and_reltypes(
+    tmp_path: Path,
+) -> None:
+    """Recover depreciative, gerund, lexical tags, etym, rel types."""
+    native = tmp_path / "words"
+    src = native / "kaikki_plwiktionary"
+    src.mkdir(parents=True)
+    (src / "pos_titles.tsv").write_text(
+        'pos_title_id\tpos_title\n1\t"rzeczownik"\n', encoding="utf-8"
+    )
+    (src / "tags_schemas.tsv").write_text(
+        'schema_id\ttags\n1\t["masculine","relational"]\n2\t["neuter"]\n',
+        encoding="utf-8",
+    )
+    (src / "forms_endings.tsv").write_text(
+        'pattern_id\tcut\tendings\n1\t0\t["y"]\n', encoding="utf-8"
+    )
+    (src / "forms_tags_schemas.tsv").write_text(
+        'schema_id\tforms.tags\n1\t[["nominative","plural","depreciative"]]\n',
+        encoding="utf-8",
+    )
+    (src / "related_tags_schemas.tsv").write_text(
+        'schema_id\ttags\n1\t["noun","diminutive"]\n'
+        '2\t["noun","plural","no-singulative"]\n'
+        '3\t["augmentative"]\n4\t["variant"]\n5\t["word-forming"]\n',
+        encoding="utf-8",
+    )
+    (src / "records_categories.tsv").write_text(
+        "record_row\tcategory\n"
+        '2\t"Język polski - rzeczowniki odczasownikowe"\n',
+        encoding="utf-8",
+    )
+    (src / "etymology.tsv").write_text(
+        'record_row\ttext\n1\t"od rzeczownika kot"\n', encoding="utf-8"
+    )
+    (src / "records.tsv").write_text(
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\t"
+        "senses.id.hash\ttags\tword\n"
+        '1\t1\t1\t"g"\t"h1"\t1\t"pan"\n'
+        '\t\t1\t"g"\t"h2"\t2\t"skinienie"\n',
+        encoding="utf-8",
+    )
+    (src / "related.tsv").write_text(
+        "record_row\tword\ttags_id\n"
+        '1\t"panek"\t1\n1\t"bucięta"\t2\n1\t"panisko"\t3\n'
+        '1\t"panw"\t4\n1\t"pano"\t5\n',
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_plwiktionary": {
+                "pl.jsonl.gz": {
+                    "records": {
+                        "path": "kaikki_plwiktionary/records.tsv",
+                        "rows": 2,
+                        "related_table": {
+                            "path": "kaikki_plwiktionary/related.tsv",
+                            "rows": 5,
+                        },
+                    }
+                }
+            }
+        },
+    )
+    recs = (
+        (output / "kaikki_plwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert any(
+        "forma deprecjatywna" in ln
+        and "relational" in ln
+        and "od rzeczownika kot" in ln
+        for ln in recs
+    )
+    assert any(
+        "\tskinienie\tczasownik\trzeczownik odsłowny\t" in ln for ln in recs
+    )
+    assert any(
+        "\tbucięta\trzeczownik\t" in ln
+        and "plurale tantum" in ln
+        and "no-singulative" in ln
+        for ln in recs
+    )
+    rels = (
+        (output / "kaikki_plwiktionary" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rels == [
+        f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}",
+        f"pan\tpanek\tzdrobnienie\t{DIVIDER_VALUE}",
+        f"pan\tbucięta\tpokrewne\t{DIVIDER_VALUE}",
+        f"pan\tpanisko\tzgrubienie\t{DIVIDER_VALUE}",
+        f"pan\tpanw\twariant\t{DIVIDER_VALUE}",
+        f"pan\tpano\tsłowotwórcze\t{DIVIDER_VALUE}",
+    ]
+
+
+def test_kaikki_en_recovery_aspect_depr_pt_and_relations(
+    tmp_path: Path,
+) -> None:
+    """Recover derogatory, aspect, pluralia tantum, and relations."""
+    native = tmp_path / "words"
+    src = native / "kaikki_enwiktionary"
+    src.mkdir(parents=True)
+    (src / "records_head_name_exceptions.tsv").write_text(
+        "record_row\thead_templates.name\n", encoding="utf-8"
+    )
+    (src / "records_tags_schemas.tsv").write_text(
+        "schema_id\tsenses.tags\n1\t[]\n", encoding="utf-8"
+    )
+    (src / "records_categories.tsv").write_text(
+        "record_row\tcategory\n"
+        '1\t"Polish pluralia tantum"\n'
+        '1\t"Polish terms prefixed with od-"\n'
+        '1\t"Polish deverbals"\n',
+        encoding="utf-8",
+    )
+    (src / "etymology_templates.tsv").write_text(
+        'record_row\tname\n1\t"deverbal"\n', encoding="utf-8"
+    )
+    (src / "etymology_links.tsv").write_text(
+        'record_row\tdisplay\tlang\n1\t"brać"\t"Polish"\n', encoding="utf-8"
+    )
+    (src / "etymology_nodes.tsv").write_text(
+        'record_row\trelation\tlang\tterm\n1\t"der"\t"sla-pro"\t"*bьrati"\n',
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "head_templates.args.1\tpos\tsenses.tags\tsenses.id.hash\tword\n"
+        '"nv-p"\t"noun"\t1\t"r1"\t"odbierki"\n',
+        encoding="utf-8",
+    )
+    (src / "inflected_forms_tags_schemas.tsv").write_text(
+        "schema_id\tsenses.tags\n"
+        '1\t["derogatory","nominative","plural"]\n'
+        '2\t["future","first-person","singular"]\n'
+        '3\t["future","present","first-person","singular"]\n'
+        '4\t["present","third-person","singular"]\n',
+        encoding="utf-8",
+    )
+    (src / "inflected_forms_alternatives.tsv").write_text(
+        "inflected_row\tform\n", encoding="utf-8"
+    )
+    (src / "inflected_forms_head_args2_exceptions.tsv").write_text(
+        "inflected_row\thead_templates.args.2\n", encoding="utf-8"
+    )
+    (src / "inflected_forms_categories.tsv").write_text(
+        'inflected_row\tcategory\n1\t"Polish pluralia tantum"\n',
+        encoding="utf-8",
+    )
+    (src / "inflected_forms.tsv").write_text(
+        "word\tpos\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"pany"\t"noun"\t"pan"\t1\t"h1"\n'
+        '"będę"\t"verb"\t"być"\t2\t"h2"\n'
+        '"zrobię"\t"verb"\t"zrobić"\t2\t"h3"\n'
+        '"pochodzę"\t"verb"\t"pochodzić"\t3\t"h4"\n'
+        '"robi"\t"verb"\t"robić"\t4\t"h5"\n',
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_enwiktionary": {
+                "records": {
+                    "path": "kaikki_enwiktionary/records.tsv",
+                    "rows": 1,
+                },
+                "inflected_forms": {
+                    "path": "kaikki_enwiktionary/inflected_forms.tsv",
+                    "rows": 5,
+                },
+            }
+        },
+    )
+    recs = (
+        (output / "kaikki_enwiktionary" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert any(
+        "\todbierki\trzeczownik\t" in ln
+        and "plurale tantum" in ln
+        and "Polish deverbals" in ln
+        and "deverbal" in ln
+        for ln in recs
+    )
+    assert any(
+        "pany\tpan\trzeczownik\tforma deprecjatywna\t" in ln
+        and "plurale tantum" in ln
+        for ln in recs
+    )
+    assert any(
+        "będę\tbyć\tczasownik\tczas przyszły być\t" in ln
+        and "niedokonany" in ln
+        for ln in recs
+    )
+    assert any(
+        "zrobię\tzrobić\tczasownik\tczas nieprzeszły\t" in ln
+        and "dokonany" in ln
+        for ln in recs
+    )
+    assert any(
+        "pochodzę\tpochodzić\tczasownik\tczas nieprzeszły\t" in ln
+        and "dokonany" not in ln
+        and "niedokonany" not in ln
+        for ln in recs
+    )
+    assert any(
+        "robi\trobić\tczasownik\tczas nieprzeszły\t" in ln
+        and "niedokonany" in ln
+        for ln in recs
+    )
+    rels = (
+        (output / "kaikki_enwiktionary" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rels == [
+        (
+            f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}\t"
+            "target_lang\tetymology_relation"
+        ),
+        f"odbierki\tbrać\tetymologia\t{DIVIDER_VALUE}\tPolish\t",
+        f"odbierki\t*bьrati\tetymologia\t{DIVIDER_VALUE}\tsla-pro\tder",
+        f"od\todbierki\tprzykład afiksu\t{DIVIDER_VALUE}\tPolish\t",
+    ]
+
+
+def test_wiktionary_suffixes_dual_infl_and_variants(tmp_path: Path) -> None:
+    """Expand dual suffix_form rows, infl specs, and variant edges."""
+    native = tmp_path / "words"
+    src = native / "wiktionary_suffixes"
+    src.mkdir(parents=True)
+    (src / "records.tsv").write_text(
+        "suffix\tkind\tmeaning_en\tsource_languages\texamples\n"
+        "ce\tsuffix,suffix_form\t"
+        "forms neuter nouns; infl of -ca deprecative nom p; "
+        "infl of -ka dat//loc s\t\t\n"
+        "en\tsuffix,suffix_form\tinfl of -ny short form\t\t\n"
+        "ewicz\tsuffix\talternative form of -owicz, forms surnames\t"
+        "sla-pro\t\n",
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "wiktionary_suffixes": {
+                "suffixes.tsv": {
+                    "records": {
+                        "path": "wiktionary_suffixes/records.tsv",
+                        "rows": 3,
+                    }
+                }
+            }
+        },
+    )
+    aff = (
+        (output / "wiktionary_suffixes" / "affixes.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert any(
+        "ce\tca\tsufiks\t\tforma deprecjatywna\tmnoga\tmianownik\t" in ln
+        for ln in aff
+    )
+    assert any(
+        "ce\tka\tsufiks\t\t\tpojedyncza\tcelownik, miejscownik\t" in ln
+        for ln in aff
+    )
+    assert any("en\tny\tsufiks\t\tforma orzecznikowa\t" in ln for ln in aff)
+    assert any(
+        "\tewicz\tsufiks\trzeczownik\t" in ln and "sla-pro" in ln for ln in aff
+    )
+    rels = (
+        (output / "wiktionary_suffixes" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert rels == [
+        f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}",
+        f"ewicz\towicz\twariant\t{DIVIDER_VALUE}",
+    ]

@@ -29,20 +29,6 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
 DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
     ("ccpl", "records.tsv"): frozenset({"dataset"}),
     ("kaikki_plwiktionary", "records.tsv"): frozenset({"senses.glosses"}),
-    ("wiktionary_prefixes", "records.tsv"): frozenset(
-        {
-            "examples",
-            "meaning_en",
-            "source_languages",
-        }
-    ),
-    ("wiktionary_suffixes", "records.tsv"): frozenset(
-        {
-            "examples",
-            "meaning_en",
-            "source_languages",
-        }
-    ),
 }
 
 # Normalized prefix columns and single divider marker for Stage 00c.
@@ -114,7 +100,13 @@ RELATION_NORMALIZED_COLUMNS: tuple[str, ...] = (
 # - example: affix -> example word (wiktionary_prefixes/suffixes)
 # - reference: headword -> referenced headword (obserwatorium_uw)
 # - redirect: headword/variant -> target headword (obserwatorium_uw)
-# - variant: headword -> variant (obserwatorium_uw)
+# - variant: headword -> variant (obserwatorium_uw, kaikki_plwiktionary,
+#   wiktionary_suffixes)
+# - diminutive/augmentative/feminine/masculine/young: base -> derivative
+#   (plwordnet reversed from 00b; kaikki_plwiktionary base -> deriv)
+# - simple_aspect_pi/secondary_aspect_pi: perf -> imperf (plwordnet)
+# - pertainym: source -> target (plwordnet)
+# - word_forming: base -> derivative (kaikki_plwiktionary)
 RELATION_TYPE_LABELS: dict[str, str] = {
     "derivation": "derywacja",
     "derivation_prefix": "derywacja prefiksalna",
@@ -126,6 +118,15 @@ RELATION_TYPE_LABELS: dict[str, str] = {
     "reference": "odsyłacz",
     "redirect": "przekierowanie",
     "variant": "wariant",
+    "diminutive": "zdrobnienie",
+    "augmentative": "zgrubienie",
+    "feminine": "forma żeńska",
+    "masculine": "forma męska",
+    "young": "nazwa istoty młodej",
+    "simple_aspect_pi": "para aspektowa prosta",
+    "secondary_aspect_pi": "para aspektowa wtórna",
+    "pertainym": "przymiotnik relacyjny",
+    "word_forming": "słowotwórcze",
 }
 CANONICAL_RELATION_TYPES: frozenset[str] = frozenset(
     RELATION_TYPE_LABELS.values()

@@ -30,17 +30,27 @@ from polmorfex.pipeline.parsed_sources.constants import (
 )
 from polmorfex.pipeline.parsed_sources.dataclasses import ParsedSourcesOptions
 from polmorfex.pipeline.parsed_sources.normalization import (
+    PLWORDNET_POS_MAP,
     DeferRowError,
     TableContext,
+    _build_orig_row_resolver,
+    _read_json_id_map,
+    _read_row_list_map,
+    _read_row_str_map,
     build_affix_type_resolver,
     build_raw_rewriter,
     build_table_normalizer,
-    expand_suffix_forms_meaning,
+    expand_suffix_meaning_entries,
+    extract_plwikt_lexical_tags,
+    extract_suffix_variants,
     infer_affix_type,
+    infer_suffix_target_pos,
     infer_uw_pos,
+    is_enwikt_morph_category,
     normalize_affix_text,
     normalize_morphynet_pos,
     normalize_polish_wfn_pos,
+    parse_enwikt_affix_category,
     split_ctag_columns,
     unquote_json_str,
 )
@@ -525,6 +535,39 @@ def _finalize_norm_file(
     return _FileOutcome(target.stat().st_size, rows, deferred, kept_idx)
 
 
+def _load_en_raw_extras(
+    ctx: TableContext, raw_header: list[str]
+) -> tuple[
+    dict[int, str],
+    dict[int, str],
+    object,
+]:
+    src_dir = ctx.src_root / "kaikki_enwiktionary"
+    if ctx.filename == "records.tsv":
+        cats = _read_row_list_map(
+            src_dir / "records_categories.tsv", "record_row", "category"
+        )
+        tmpls = _read_row_str_map(
+            src_dir / "etymology_templates.tsv", "record_row", "name"
+        )
+    elif ctx.filename == "inflected_forms.tsv":
+        cats = _read_row_list_map(
+            src_dir / "inflected_forms_categories.tsv",
+            "inflected_row",
+            "category",
+        )
+        tmpls = {}
+    else:
+        return {}, {}, _build_orig_row_resolver(None, raw_header)
+    morph = {
+        k: ", ".join(c for c in v if is_enwikt_morph_category(c))
+        for k, v in cats.items()
+    }
+    morph = {k: v for k, v in morph.items() if v}
+    orig_row = _build_orig_row_resolver(ctx.full_path, raw_header)
+    return morph, tmpls, orig_row
+
+
 def _stream_kaikki_en_part(
     state: _SplitState,
     ctx: TableContext,
@@ -545,10 +588,15 @@ def _stream_kaikki_en_part(
         rewrite_raw = (
             build_raw_rewriter(ctx, raw_header) if is_records else None
         )
+        morph_map, tmpl_map, orig_row_raw = _load_en_raw_extras(
+            ctx, raw_header
+        )
+        orig_row = cast("Any", orig_row_raw)
         deferred = _DeferredWriter(dst_root, ctx.rel, raw_header)
         try:
             for line in reader:
                 cells = split_tsv_line(line)
+                row_id = int(orig_row(cells)) if (morph_map or tmpl_map) else 0
                 try:
                     expanded = norm(cells)
                 except DeferRowError as exc:
@@ -558,8 +606,11 @@ def _stream_kaikki_en_part(
                     rewrite_raw(cells) if rewrite_raw is not None else cells
                 )
                 tags_val = raw_cells[tags_idx] if tags_idx is not None else ""
+                mcat = morph_map.get(row_id, "")
+                tmpl = tmpl_map.get(row_id, "")
                 tail = (
-                    f"\t{DIVIDER_VALUE}\t{tags_val}\t{raw_cells[hash_idx]}\n"
+                    f"\t{DIVIDER_VALUE}\t{tags_val}\t{raw_cells[hash_idx]}"
+                    f"\t{mcat}\t{tmpl}\n"
                 )
                 atype = (
                     affix_type_fn(cells, expanded[0][1])
@@ -657,6 +708,124 @@ def _build_split_summary(
     return out, total_rows, rec_cols, aff_cols
 
 
+_EN_TAIL_COLS: list[str] = [
+    DIVIDER_COLUMN,
+    "senses.tags",
+    "senses.id.hash",
+    "morph_categories",
+    "etymology_template",
+]
+_EN_REL_COLS: list[str] = [
+    "source",
+    "target",
+    "relation_type",
+    DIVIDER_COLUMN,
+    "target_lang",
+    "etymology_relation",
+]
+
+
+def _write_kaikki_en_relations_file(
+    target: Path,
+    edge_paths: dict[str, Path],
+    headwords: list[str],
+) -> tuple[int, int]:
+    """Write deduplicated enWiktionary etymology and affix relations."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    seen: set[str] = set()
+    rows = 0
+    etym_lbl = RELATION_TYPE_LABELS["etymology"]
+    ex_lbl = RELATION_TYPE_LABELS["example"]
+
+    def _emit(
+        writer: IO[str],
+        src_w: str,
+        tgt_w: str,
+        meta: tuple[str, str, str],
+    ) -> None:
+        nonlocal rows
+        rlbl, tlang, erel = meta
+        out = f"{src_w}\t{tgt_w}\t{rlbl}\t{DIVIDER_VALUE}\t{tlang}\t{erel}\n"
+        if out not in seen:
+            seen.add(out)
+            writer.write(out)
+            rows += 1
+
+    with target.open("w", encoding="utf-8", newline="\n") as writer:
+        writer.write("\t".join(_EN_REL_COLS) + "\n")
+        if (lp := edge_paths.get("links")) is not None and lp.exists():
+            with lp.open(encoding="utf-8") as fh:
+                hdr = split_tsv_line(fh.readline())
+                ri, di, li = _uw_col_idx(
+                    hdr, ("record_row", "display", "lang"), str(lp)
+                )
+                for line in fh:
+                    c = split_tsv_line(line)
+                    hw = _uw_row_lemma(c[ri], headwords, str(lp))
+                    _emit(
+                        writer,
+                        hw,
+                        unquote_json_str(c[di]),
+                        (etym_lbl, unquote_json_str(c[li]), ""),
+                    )
+        if (np := edge_paths.get("nodes")) is not None and np.exists():
+            with np.open(encoding="utf-8") as fh:
+                hdr = split_tsv_line(fh.readline())
+                ri, rli, li, ti = _uw_col_idx(
+                    hdr, ("record_row", "relation", "lang", "term"), str(np)
+                )
+                for line in fh:
+                    c = split_tsv_line(line)
+                    hw = _uw_row_lemma(c[ri], headwords, str(np))
+                    _emit(
+                        writer,
+                        hw,
+                        unquote_json_str(c[ti]),
+                        (
+                            etym_lbl,
+                            unquote_json_str(c[li]),
+                            unquote_json_str(c[rli]),
+                        ),
+                    )
+        if (cp := edge_paths.get("cats")) is not None and cp.exists():
+            with cp.open(encoding="utf-8") as fh:
+                hdr = split_tsv_line(fh.readline())
+                ri, ci = _uw_col_idx(hdr, ("record_row", "category"), str(cp))
+                for line in fh:
+                    c = split_tsv_line(line)
+                    aff = parse_enwikt_affix_category(unquote_json_str(c[ci]))
+                    if aff is None:
+                        continue
+                    hw = _uw_row_lemma(c[ri], headwords, str(cp))
+                    _emit(
+                        writer,
+                        normalize_affix_text(aff),
+                        hw,
+                        (ex_lbl, "Polish", ""),
+                    )
+    return target.stat().st_size, rows
+
+
+def _collect_en_edge_paths(
+    src_root: Path, rec_rel: str
+) -> tuple[dict[str, Path], dict[str, Path]]:
+    base = src_root / PurePosixPath(rec_rel).parent
+    mapping = {
+        "links": "etymology_links.tsv",
+        "nodes": "etymology_nodes.tsv",
+        "cats": "records_categories.tsv",
+    }
+    full = {
+        k: base / name for k, name in mapping.items() if (base / name).exists()
+    }
+    samp = {
+        k: base / f"sample_{name}"
+        for k, name in mapping.items()
+        if (base / f"sample_{name}").exists()
+    }
+    return full, samp
+
+
 def _build_kaikki_en_merged_file(
     dst_root: Path,
     rels: tuple[str, str],
@@ -670,9 +839,8 @@ def _build_kaikki_en_merged_file(
     rec_target.parent.mkdir(parents=True, exist_ok=True)
     rec_tmp = rec_target.with_suffix(f"{rec_target.suffix}.tmp")
     aff_tmp = aff_target.with_suffix(f"{aff_target.suffix}.tmp")
-    tail_cols = [DIVIDER_COLUMN, "senses.tags", "senses.id.hash"]
-    rec_header = [*NORMALIZED_COLUMNS, *tail_cols]
-    aff_header = [*AFFIX_NORMALIZED_COLUMNS, *tail_cols]
+    rec_header = [*NORMALIZED_COLUMNS, *_EN_TAIL_COLS]
+    aff_header = [*AFFIX_NORMALIZED_COLUMNS, *_EN_TAIL_COLS]
     total_deferred = 0
     deferred_files: list[dict[str, Any]] = []
     with (
@@ -753,9 +921,11 @@ def _merge_kaikki_en_container(
     rec_out, aff_out, deferred_files = _build_kaikki_en_merged_file(
         dst_root, (rec_rel, aff_rel), full_inputs
     )
-    tail_cols = [DIVIDER_COLUMN, "senses.tags", "senses.id.hash"]
     out, total_rows, rec_cols, aff_cols = _build_split_summary(
-        (rec_rel, aff_rel), (rec_out, aff_out), tail_cols, deferred_files
+        (rec_rel, aff_rel),
+        (rec_out, aff_out),
+        _EN_TAIL_COLS,
+        deferred_files,
     )
     if sample_inputs and isinstance(
         sample_node := records_node.get("sample_file"), dict
@@ -781,6 +951,34 @@ def _merge_kaikki_en_container(
                 "bytes": saff_out.size,
                 "columns": aff_cols,
             }
+    full_edges, samp_edges = _collect_en_edge_paths(src_root, rec_rel)
+    if full_edges:
+        headwords = _read_pl_headwords(src_root / rec_rel)
+        rel_out = str(PurePosixPath(rec_rel).with_name("relations.tsv"))
+        rel_size, rel_rows = _write_kaikki_en_relations_file(
+            dst_root / rel_out, full_edges, headwords
+        )
+        rel_entry: dict[str, Any] = {
+            "path": rel_out,
+            "rows": rel_rows,
+            "bytes": rel_size,
+            "columns": _EN_REL_COLS,
+        }
+        if samp_edges:
+            srel_out = str(
+                PurePosixPath(rec_rel).with_name("sample_relations.tsv")
+            )
+            ssize, srows = _write_kaikki_en_relations_file(
+                dst_root / srel_out, samp_edges, headwords
+            )
+            rel_entry["sample_file"] = {
+                "path": srel_out,
+                "rows": srows,
+                "bytes": ssize,
+                "columns": _EN_REL_COLS,
+            }
+        out["relations"] = rel_entry
+        total_rows += rel_rows
     return out, total_rows
 
 
@@ -799,6 +997,42 @@ def _read_pl_headwords(records_path: Path) -> list[str]:
         ]
 
 
+_PL_TAIL_COLS: list[str] = [
+    DIVIDER_COLUMN,
+    "senses.id.hash",
+    "lexical_tags",
+    "etymology_text",
+]
+
+
+def _load_pl_raw_extras(
+    ctx: TableContext, raw_header: list[str]
+) -> tuple[dict[str, str], dict[int, str], object]:
+    src_dir = ctx.src_root / "kaikki_plwiktionary"
+    is_rec = ctx.filename == "records.tsv"
+    schema_name = "tags_schemas.tsv" if is_rec else "related_tags_schemas.tsv"
+    schema_path = src_dir / schema_name
+    lex_map: dict[str, str] = {}
+    if schema_path.exists():
+        raw_schemas: dict[str, list[str]] = _read_json_id_map(
+            schema_path, "schema_id", "tags"
+        )
+        lex_map = {
+            k: extract_plwikt_lexical_tags(v, related=not is_rec)
+            for k, v in raw_schemas.items()
+        }
+    etym_path = src_dir / "etymology.tsv"
+    etym_map = (
+        _read_row_str_map(etym_path, "record_row", "text")
+        if is_rec and etym_path.exists()
+        else {}
+    )
+    orig_row = _build_orig_row_resolver(
+        ctx.full_path if is_rec and etym_map else None, raw_header
+    )
+    return lex_map, etym_map, orig_row
+
+
 def _stream_kaikki_pl_part(
     state: _SplitState,
     ctx: TableContext,
@@ -807,6 +1041,7 @@ def _stream_kaikki_pl_part(
     """Stream one plWiktionary lexicon table into split TSVs."""
     src = ctx.src_root / ctx.rel
     affix_label = POS_LABELS["affix"]
+    is_rec = ctx.filename == "records.tsv"
     with src.open(encoding="utf-8") as reader:
         first = reader.readline()
         if not first:
@@ -819,22 +1054,32 @@ def _stream_kaikki_pl_part(
         _column_plan(raw_header, dropped, front, ctx.rel)
         hash_idx = (
             raw_header.index("senses.id.hash")
-            if ctx.filename == "records.tsv" and "senses.id.hash" in raw_header
+            if is_rec and "senses.id.hash" in raw_header
             else None
         )
+        tag_col = "tags" if is_rec else "tags_id"
+        tag_idx = raw_header.index(tag_col) if tag_col in raw_header else None
+        lex_map, etym_map, orig_row_raw = _load_pl_raw_extras(ctx, raw_header)
+        orig_row = cast("Any", orig_row_raw)
         norm = build_table_normalizer(ctx, raw_header)
         affix_type_fn = build_affix_type_resolver(ctx, raw_header)
         deferred = _DeferredWriter(dst_root, ctx.rel, raw_header)
         try:
             for line in reader:
                 cells = split_tsv_line(line)
+                row_id = int(orig_row(cells)) if etym_map else 0
                 try:
                     expanded = norm(cells)
                 except DeferRowError as exc:
                     deferred.write(cells, exc)
                     continue
                 hash_val = cells[hash_idx] if hash_idx is not None else ""
-                tail = f"\t{DIVIDER_VALUE}\t{hash_val}\n"
+                tid = cells[tag_idx] if tag_idx is not None else ""
+                lex_val = lex_map.get(tid, "") if tid else ""
+                etym_val = etym_map.get(row_id, "")
+                tail = (
+                    f"\t{DIVIDER_VALUE}\t{hash_val}\t{lex_val}\t{etym_val}\n"
+                )
                 atype = (
                     affix_type_fn(cells, expanded[0][1])
                     if any(pos == affix_label for _, _, pos, _ in expanded)
@@ -859,9 +1104,8 @@ def _build_kaikki_pl_records_file(
     rec_target.parent.mkdir(parents=True, exist_ok=True)
     rec_tmp = rec_target.with_suffix(f"{rec_target.suffix}.tmp")
     aff_tmp = aff_target.with_suffix(f"{aff_target.suffix}.tmp")
-    tail_cols = [DIVIDER_COLUMN, "senses.id.hash"]
-    rec_header = [*NORMALIZED_COLUMNS, *tail_cols]
-    aff_header = [*AFFIX_NORMALIZED_COLUMNS, *tail_cols]
+    rec_header = [*NORMALIZED_COLUMNS, *_PL_TAIL_COLS]
+    aff_header = [*AFFIX_NORMALIZED_COLUMNS, *_PL_TAIL_COLS]
     total_deferred = 0
     deferred_files: list[dict[str, Any]] = []
     with (
@@ -900,6 +1144,19 @@ def _build_kaikki_pl_records_file(
     return rec_out, aff_out, deferred_files
 
 
+def _pl_related_rel_label(tags: list[str]) -> str:
+    tset = set(tags)
+    for tag, code in (
+        ("diminutive", "diminutive"),
+        ("augmentative", "augmentative"),
+        ("variant", "variant"),
+        ("word-forming", "word_forming"),
+    ):
+        if tag in tset:
+            return RELATION_TYPE_LABELS[code]
+    return RELATION_TYPE_LABELS["related"]
+
+
 def _write_kaikki_pl_relations_file(
     src_root: Path,
     dst_root: Path,
@@ -910,12 +1167,23 @@ def _write_kaikki_pl_relations_file(
     """Write deduplicated plWiktionary relations TSV with DIVIDER."""
     target = dst_root / rel
     target.parent.mkdir(parents=True, exist_ok=True)
+    rel_schemas_path = (
+        src_root / "kaikki_plwiktionary" / "related_tags_schemas.tsv"
+    )
+    rel_tag_labels: dict[str, str] = {}
+    if rel_schemas_path.exists():
+        raw_rel_schemas: dict[str, list[str]] = _read_json_id_map(
+            rel_schemas_path, "schema_id", "tags"
+        )
+        rel_tag_labels = {
+            k: _pl_related_rel_label(v) for k, v in raw_rel_schemas.items()
+        }
     seen: set[str] = set()
     row_count = 0
     with target.open("w", encoding="utf-8", newline="\n") as writer:
         writer.write(f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}\n")
         for edge_rel, target_col, rel_type in edge_specs:
-            rel_label = RELATION_TYPE_LABELS[rel_type]
+            default_label = RELATION_TYPE_LABELS[rel_type]
             with (src_root / edge_rel).open(encoding="utf-8") as reader:
                 header = split_tsv_line(reader.readline())
                 if "record_row" not in header or target_col not in header:
@@ -926,6 +1194,11 @@ def _write_kaikki_pl_relations_file(
                     raise ValueError(msg)
                 ri = header.index("record_row")
                 ti = header.index(target_col)
+                tag_i = (
+                    header.index("tags_id")
+                    if rel_type == "related" and "tags_id" in header
+                    else None
+                )
                 for line in reader:
                     cells = split_tsv_line(line)
                     row_num = int(cells[ri])
@@ -938,6 +1211,12 @@ def _write_kaikki_pl_relations_file(
                     src_lemma = headwords[row_num - 1]
                     # Keep dashes in etymology target (words + affixes).
                     tgt = unquote_json_str(cells[ti])
+                    tid = cells[tag_i] if tag_i is not None else ""
+                    rel_label = (
+                        rel_tag_labels.get(tid, default_label)
+                        if tid
+                        else default_label
+                    )
                     out_line = (
                         f"{src_lemma}\t{tgt}\t{rel_label}\t{DIVIDER_VALUE}\n"
                     )
@@ -1044,9 +1323,11 @@ def _merge_kaikki_pl_container(
     rec_out, aff_out, deferred_files = _build_kaikki_pl_records_file(
         dst_root, (rec_rel, aff_rel), full_inputs
     )
-    tail_cols = [DIVIDER_COLUMN, "senses.id.hash"]
     out, total_rows, rec_cols, aff_cols = _build_split_summary(
-        (rec_rel, aff_rel), (rec_out, aff_out), tail_cols, deferred_files
+        (rec_rel, aff_rel),
+        (rec_out, aff_out),
+        _PL_TAIL_COLS,
+        deferred_files,
     )
     if sample_inputs and isinstance(
         rsample := records_node.get("sample_file"), dict
@@ -1376,12 +1657,112 @@ def _merge_obserwatorium_uw_container(
     return out, rec_rows + rel_rows
 
 
+_PLWN_REL_SPECS: dict[str, tuple[str, bool]] = {
+    "derivation": ("derivation", False),
+    "diminutive:plwn:56": ("diminutive", True),
+    "augmentative:plwn:57": ("augmentative", True),
+    "feminine": ("feminine", True),
+    "other:plwn:3587": ("masculine", True),
+    "young": ("young", True),
+    "simple_aspect_pi": ("simple_aspect_pi", False),
+    "secondary_aspect_pi": ("secondary_aspect_pi", False),
+    "other:plwn:195": ("pertainym", False),
+}
+_PLWN_REL_COLS: list[str] = [
+    "source",
+    "target",
+    "relation_type",
+    "source_pos",
+    "target_pos",
+    DIVIDER_COLUMN,
+]
+
+
+def _load_plwn_lookups(
+    plwn_dir: Path,
+) -> tuple[list[tuple[str, str]], list[int], list[str]]:
+    entries: list[tuple[str, str]] = []
+    with (plwn_dir / "lexical_entries.tsv").open(encoding="utf-8") as fh:
+        hdr = split_tsv_line(fh.readline())
+        wi, pi = _uw_col_idx(
+            hdr, ("written_form", "part_of_speech"), "lexical_entries.tsv"
+        )
+        for line in fh:
+            if not line.strip():
+                continue
+            c = split_tsv_line(line)
+            pos = POS_LABELS.get(PLWORDNET_POS_MAP.get(c[pi], ""), "")
+            entries.append((c[wi], pos))
+    senses: list[int] = []
+    with (plwn_dir / "senses.tsv").open(encoding="utf-8") as fh:
+        hdr = split_tsv_line(fh.readline())
+        (ei,) = _uw_col_idx(hdr, ("entry_row",), "senses.tsv")
+        for line in fh:
+            if not line.strip():
+                continue
+            senses.append(int(split_tsv_line(line)[ei]))
+    rel_types: list[str] = []
+    with (plwn_dir / "relation_types.tsv").open(encoding="utf-8") as fh:
+        hdr = split_tsv_line(fh.readline())
+        (ri,) = _uw_col_idx(hdr, ("relation",), "relation_types.tsv")
+        for line in fh:
+            if not line.strip():
+                continue
+            rel_types.append(split_tsv_line(line)[ri])
+    return entries, senses, rel_types
+
+
+def _write_plwn_relations_file(
+    src_path: Path,
+    target: Path,
+    lookups: tuple[list[tuple[str, str]], list[int], list[str]],
+) -> tuple[int, int]:
+    entries, senses, rel_types = lookups
+    target.parent.mkdir(parents=True, exist_ok=True)
+    seen: set[str] = set()
+    rows = 0
+    with (
+        src_path.open(encoding="utf-8") as fh,
+        target.open("w", encoding="utf-8", newline="\n") as writer,
+    ):
+        hdr = split_tsv_line(fh.readline())
+        si, ri, ti = _uw_col_idx(
+            hdr, ("sense_row", "relation_row", "target_row"), str(src_path)
+        )
+        writer.write("\t".join(_PLWN_REL_COLS) + "\n")
+        for line in fh:
+            c = split_tsv_line(line)
+            raw_rel = rel_types[int(c[ri]) - 1]
+            spec = _PLWN_REL_SPECS.get(raw_rel)
+            if spec is None:
+                continue
+            rel_code, reverse = spec
+            src_w, src_p = entries[senses[int(c[si]) - 1] - 1]
+            tgt_w, tgt_p = entries[senses[int(c[ti]) - 1] - 1]
+            if reverse:
+                src_w, tgt_w = tgt_w, src_w
+                src_p, tgt_p = tgt_p, src_p
+            if rel_code == "derivation" and src_w == tgt_w:
+                continue
+            rlbl = RELATION_TYPE_LABELS[rel_code]
+            out = (
+                f"{src_w}\t{tgt_w}\t{rlbl}\t{src_p}\t{tgt_p}"
+                f"\t{DIVIDER_VALUE}\n"
+            )
+            if out in seen:
+                continue
+            seen.add(out)
+            writer.write(out)
+            rows += 1
+    return target.stat().st_size, rows
+
+
 def _merge_plwordnet_container(
     src_root: Path,
     dst_root: Path,
     node: dict[str, Any],
 ) -> tuple[dict[str, Any], int]:
-    """Emit ``plwordnet/lexical_entries.tsv`` as ``records.tsv``."""
+    """Emit ``plwordnet`` records and morphological relations TSVs."""
     src_node = node["lexical_entries"]
     dropped, front, ctx, outcome = _copy_own_file(
         src_root, dst_root, src_node, "plwordnet"
@@ -1432,28 +1813,78 @@ def _merge_plwordnet_container(
         if "storage" in sample:
             s_entry["storage"] = sample["storage"]
         entry["sample_file"] = s_entry
-    return {"records": entry}, outcome.rows
+    out: dict[str, Any] = {"records": entry}
+    total_rows = outcome.rows
+    plwn_dir = src_root / "plwordnet"
+    req_rel = (
+        plwn_dir / "sense_relations.tsv",
+        plwn_dir / "senses.tsv",
+        plwn_dir / "relation_types.tsv",
+    )
+    if all(p.exists() for p in req_rel):
+        lookups = _load_plwn_lookups(plwn_dir)
+        rel_out = str(PurePosixPath(out_rel).with_name("relations.tsv"))
+        rsize, rrows = _write_plwn_relations_file(
+            req_rel[0], dst_root / rel_out, lookups
+        )
+        rel_entry: dict[str, Any] = {
+            "path": rel_out,
+            "rows": rrows,
+            "bytes": rsize,
+            "columns": _PLWN_REL_COLS,
+        }
+        if "storage" in src_node:
+            rel_entry["storage"] = src_node["storage"]
+        samp_sr = plwn_dir / "sample_sense_relations.tsv"
+        if samp_sr.exists():
+            srel_out = str(
+                PurePosixPath(out_rel).with_name("sample_relations.tsv")
+            )
+            ssize, srows = _write_plwn_relations_file(
+                samp_sr, dst_root / srel_out, lookups
+            )
+            sr_entry: dict[str, Any] = {
+                "path": srel_out,
+                "rows": srows,
+                "bytes": ssize,
+                "columns": _PLWN_REL_COLS,
+            }
+            if isinstance(sample, dict) and "storage" in sample:
+                sr_entry["storage"] = sample["storage"]
+            rel_entry["sample_file"] = sr_entry
+        out["relations"] = rel_entry
+        total_rows += rrows
+    return out, total_rows
 
 
 def _read_affix_example_triples(
     src_path: Path, lemma_col: str
 ) -> list[tuple[str, str, str]]:
-    """Read ``(affix, example, 'example')`` triples."""
+    """Read ``example`` and suffix ``variant`` triples."""
     rel = str(src_path)
     triples: list[tuple[str, str, str]] = []
     with src_path.open(encoding="utf-8") as fh:
         header = split_tsv_line(fh.readline())
         li, ei = _uw_col_idx(header, (lemma_col, "examples"), rel)
+        mi = (
+            header.index("meaning_en")
+            if lemma_col == "suffix" and "meaning_en" in header
+            else None
+        )
         for line in fh:
             cells = split_tsv_line(line)
             lemma = normalize_affix_text(cells[li])
             raw_ex = cells[ei]
-            if not raw_ex:
-                continue
-            for item in raw_ex.split(","):
-                target = item.strip()
-                if target:
-                    triples.append((lemma, target, "example"))
+            if raw_ex:
+                for item in raw_ex.split(","):
+                    target = item.strip()
+                    if target:
+                        triples.append((lemma, target, "example"))
+            if mi is not None and cells[mi]:
+                triples.extend(
+                    (lemma, normalize_affix_text(base), "variant")
+                    for base in extract_suffix_variants(cells[mi])
+                )
     return triples
 
 
@@ -1505,10 +1936,22 @@ def _build_prefixes_affixes_file(
     ):
         header = split_tsv_line(fh.readline())
         (pi,) = _uw_col_idx(header, ("prefix",), str(src_path))
-        writer.write(f"affix\taffix_type\t{DIVIDER_COLUMN}\n")
+        mi = header.index("meaning_en") if "meaning_en" in header else None
+        si = (
+            header.index("source_languages")
+            if "source_languages" in header
+            else None
+        )
+        writer.write(
+            f"affix\taffix_type\t{DIVIDER_COLUMN}"
+            "\tmeaning_en\tsource_languages\n"
+        )
         for line in fh:
-            prefix = normalize_affix_text(split_tsv_line(line)[pi])
-            out = f"{prefix}\tprefiks\t{DIVIDER_VALUE}\n"
+            cells = split_tsv_line(line)
+            prefix = normalize_affix_text(cells[pi])
+            meaning = cells[mi] if mi is not None else ""
+            langs = cells[si] if si is not None else ""
+            out = f"{prefix}\tprefiks\t{DIVIDER_VALUE}\t{meaning}\t{langs}\n"
             if out in seen:
                 continue
             seen.add(out)
@@ -1528,7 +1971,13 @@ def _merge_wiktionary_prefixes_container(
     rec_src = src_root / rec_rel
     aff_rel = str(PurePosixPath(rec_rel).with_name("affixes.tsv"))
     size, rows = _build_prefixes_affixes_file(dst_root / aff_rel, rec_src)
-    cols = ["affix", "affix_type", DIVIDER_COLUMN]
+    cols = [
+        "affix",
+        "affix_type",
+        DIVIDER_COLUMN,
+        "meaning_en",
+        "source_languages",
+    ]
     aff_entry: dict[str, Any] = {
         "path": aff_rel,
         "rows": rows,
@@ -1570,28 +2019,85 @@ def _merge_wiktionary_prefixes_container(
     return {"affixes": aff_entry, "relations": rel_entry}, rows + rel_rows
 
 
+_SUF_TAIL_COLS: list[str] = [
+    DIVIDER_COLUMN,
+    "kind",
+    "meaning_en",
+    "source_languages",
+]
+
+
+def _emit_suffix_row(
+    writer: IO[str],
+    seen: set[str],
+    active: list[bool],
+    lead: tuple[str, str, str, str],
+    ctag_and_tail: tuple[str, str],
+) -> int:
+    ctag, tail = ctag_and_tail
+    feat_cols = split_ctag_columns(ctag)
+    form_v, aff_v, atype, target_pos = lead
+    out = f"{form_v}\t{aff_v}\t{atype}\t{target_pos}\t{feat_cols}{tail}"
+    if out in seen:
+        return 0
+    seen.add(out)
+    _mark_active(active, lead, feat_cols)
+    writer.write(out)
+    return 1
+
+
 def _write_suffixes_affixes_part(
-    writer: IO[str], src_path: Path, seen: set[str]
+    writer: IO[str],
+    src_path: Path,
+    seen: set[str],
+    active: list[bool],
 ) -> int:
     rel = str(src_path)
     written = 0
     with src_path.open(encoding="utf-8") as fh:
         header = split_tsv_line(fh.readline())
         si, ki = _uw_col_idx(header, ("suffix", "kind"), rel)
+        mi = header.index("meaning_en") if "meaning_en" in header else None
+        li = (
+            header.index("source_languages")
+            if "source_languages" in header
+            else None
+        )
         for line in fh:
             cells = split_tsv_line(line)
             suffix = normalize_affix_text(cells[si])
-            out = f"\t{suffix}\tsufiks\t\t{DIVIDER_VALUE}\t{cells[ki]}\n"
-            if out in seen:
-                continue
-            seen.add(out)
-            writer.write(out)
-            written += 1
+            kind = cells[ki]
+            meaning = cells[mi] if mi is not None else ""
+            langs = cells[li] if li is not None else ""
+            base_target_pos = infer_suffix_target_pos(meaning)
+            base_tail = f"\t{DIVIDER_VALUE}\t{kind}\t{meaning}\t{langs}\n"
+            written += _emit_suffix_row(
+                writer,
+                seen,
+                active,
+                ("", suffix, "sufiks", base_target_pos),
+                ("", base_tail),
+            )
+            if "suffix_form" in kind and meaning:
+                ftail = f"\t{DIVIDER_VALUE}\tsuffix_form\t{meaning}\t{langs}\n"
+                for lemma, pos, ctag in expand_suffix_meaning_entries(meaning):
+                    fv = suffix if lemma else ""
+                    av = normalize_affix_text(lemma) if lemma else suffix
+                    written += _emit_suffix_row(
+                        writer,
+                        seen,
+                        active,
+                        (fv, av, "sufiks", pos),
+                        (ctag, ftail),
+                    )
     return written
 
 
 def _write_suffix_forms_part(
-    writer: IO[str], src_path: Path, seen: set[str]
+    writer: IO[str],
+    src_path: Path,
+    seen: set[str],
+    active: list[bool],
 ) -> int:
     rel = str(src_path)
     written = 0
@@ -1601,22 +2107,19 @@ def _write_suffix_forms_part(
         for line in fh:
             cells = split_tsv_line(line)
             suffix = normalize_affix_text(cells[si])
-            for lemma, pos in expand_suffix_forms_meaning(cells[mi]):
-                if lemma:
-                    form_val = suffix
-                    affix_val = normalize_affix_text(lemma)
-                else:
-                    form_val = ""
-                    affix_val = suffix
-                out = (
-                    f"{form_val}\t{affix_val}\tsufiks\t{pos}"
-                    f"\t{DIVIDER_VALUE}\tsuffix_form\n"
+            meaning = cells[mi]
+            tail = f"\t{DIVIDER_VALUE}\tsuffix_form\t{meaning}\t\n"
+            entries = expand_suffix_meaning_entries(meaning) or [("", "", "")]
+            for lemma, pos, ctag in entries:
+                fv = suffix if lemma else ""
+                av = normalize_affix_text(lemma) if lemma else suffix
+                written += _emit_suffix_row(
+                    writer,
+                    seen,
+                    active,
+                    (fv, av, "sufiks", pos),
+                    (ctag, tail),
                 )
-                if out in seen:
-                    continue
-                seen.add(out)
-                writer.write(out)
-                written += 1
     return written
 
 
@@ -1624,18 +2127,27 @@ def _build_suffixes_merged_file(
     target: Path,
     records_path: Path,
     forms_path: Path | None,
-) -> tuple[int, int]:
+    forced_idx: list[int] | None = None,
+) -> _FileOutcome:
     target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target.with_suffix(f"{target.suffix}.tmp")
+    full_header = [*AFFIX_NORMALIZED_COLUMNS, *_SUF_TAIL_COLS]
     seen: set[str] = set()
+    active = [False] * len(AFFIX_NORMALIZED_COLUMNS)
     rows = 0
-    with target.open("w", encoding="utf-8", newline="\n") as writer:
-        writer.write(
-            f"form\taffix\taffix_type\ttarget_pos\t{DIVIDER_COLUMN}\tkind\n"
+    with tmp_path.open("w", encoding="utf-8", newline="\n") as writer:
+        writer.write("\t".join(full_header) + "\n")
+        rows += _write_suffixes_affixes_part(
+            writer, records_path, seen, active
         )
-        rows += _write_suffixes_affixes_part(writer, records_path, seen)
         if forms_path is not None:
-            rows += _write_suffix_forms_part(writer, forms_path, seen)
-    return target.stat().st_size, rows
+            rows += _write_suffix_forms_part(writer, forms_path, seen, active)
+    return _finalize_norm_file(
+        tmp_path,
+        target,
+        full_header,
+        (active, forced_idx, AFFIX_NORMALIZED_COLUMNS, rows, 0),
+    )
 
 
 def _merge_wiktionary_suffixes_container(
@@ -1654,21 +2166,17 @@ def _merge_wiktionary_suffixes_container(
         if forms_node is not None
         else None
     )
-    size, rows = _build_suffixes_merged_file(
+    outcome = _build_suffixes_merged_file(
         dst_root / aff_rel, rec_src, forms_path
     )
     cols = [
-        "form",
-        "affix",
-        "affix_type",
-        "target_pos",
-        DIVIDER_COLUMN,
-        "kind",
+        *(AFFIX_NORMALIZED_COLUMNS[i] for i in (outcome.norm_idx or ())),
+        *_SUF_TAIL_COLS,
     ]
     entry: dict[str, Any] = {
         "path": aff_rel,
-        "rows": rows,
-        "bytes": size,
+        "rows": outcome.rows,
+        "bytes": outcome.size,
         "columns": cols,
     }
     if "storage" in rec_node:
@@ -1691,13 +2199,13 @@ def _merge_wiktionary_suffixes_container(
             and isinstance(fsample.get("path"), str)
             else None
         )
-        ssize, srows = _build_suffixes_merged_file(
-            dst_root / saff_rel, sample_src, sforms_path
+        s_outcome = _build_suffixes_merged_file(
+            dst_root / saff_rel, sample_src, sforms_path, outcome.norm_idx
         )
         s_entry: dict[str, Any] = {
             "path": saff_rel,
-            "rows": srows,
-            "bytes": ssize,
+            "rows": s_outcome.rows,
+            "bytes": s_outcome.size,
             "columns": cols,
         }
         if sample_storage is not None:
@@ -1710,7 +2218,7 @@ def _merge_wiktionary_suffixes_container(
         "suffix",
         (sample_src, sample_storage) if sample_src is not None else None,
     )
-    return {"affixes": entry, "relations": rel_entry}, rows + rel_rows
+    return {"affixes": entry, "relations": rel_entry}, outcome.rows + rel_rows
 
 
 _MORPHYNET_AFFIX_RELATIONS: dict[str, str] = {
