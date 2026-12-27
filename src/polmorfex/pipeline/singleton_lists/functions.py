@@ -15,13 +15,10 @@ For every qualifying column:
 
 import json
 from dataclasses import replace
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from polmorfex.core.io import json_text
-from polmorfex.pipeline.lifted_tables.constants import (
-    LABEL_VALUES,
-    SEPARATOR,
-)
+from polmorfex.pipeline.lifted_tables.constants import LABEL_VALUES
 from polmorfex.pipeline.lifted_tables.functions import part
 from polmorfex.pipeline.lifted_tables.spread import spread_object
 from polmorfex.pipeline.singleton_lists.constants import (
@@ -52,17 +49,6 @@ if TYPE_CHECKING:
     )
     from polmorfex.pipeline.singleton_lists.table_split import TableSplit
     from polmorfex.pipeline.singleton_lists.types import ColumnItems
-
-
-def expand_sense_index_cell(cell: str, spec: Mapping[str, Any]) -> str:
-    """Restore a compact sense index cell to its JSON string form."""
-    if not cell:
-        return json_text(str(spec["default"]))
-    if cell == "-":
-        return ""
-    if cell == "null":
-        return cell
-    return json_text(f"{cell}{spec['suffix']}")
 
 
 def singleton_columns_for(
@@ -223,41 +209,6 @@ def shape_constant_hits(
         if row[col] != expected:
             hits.append(col)
     return tuple(hits)
-
-
-def expand_mapped_cells(
-    cells: Mapping[str, str],
-    mapped: Mapping[str, Mapping[str, Any]],
-) -> dict[str, str]:
-    """Restore mapped columns from their source columns and lookup."""
-    if not mapped:
-        return dict(cells)
-    updated = dict(cells)
-    for target, spec in mapped.items():
-        src_val = updated.get(str(spec["source"]), "")
-        lookup: Mapping[str, str] = spec["mapping"]
-        if src_val in lookup:
-            updated[target] = lookup[src_val]
-        elif not src_val:
-            updated[target] = ""
-        else:
-            msg = f"Unmapped source value {src_val!r} for {target!r}"
-            raise KeyError(msg)
-    return updated
-
-
-def expand_shape_constants(
-    cells: Mapping[str, str],
-    specs: Mapping[str, Mapping[str, str]],
-) -> dict[str, str]:
-    """Restore shape-constant columns from their template columns."""
-    if not specs:
-        return dict(cells)
-    updated = dict(cells)
-    for target, spec in specs.items():
-        template_cell = updated.get(spec["template"], "")
-        updated[target] = fill_json_shape(template_cell, spec["value"])
-    return updated
 
 
 def filtered_values_for(source: str, columns: Sequence[str]) -> ColumnItems:
@@ -625,36 +576,6 @@ def spread_unwrapped_labelled(
     return out
 
 
-def join_unwrapped_labelled(
-    cells: Mapping[str, str], labelled: Mapping[str, Sequence[str]]
-) -> dict[str, str]:
-    """Rebuild unwrapped labeled triples from per-label columns."""
-    if not labelled:
-        return dict(cells)
-    updated = dict(cells)
-    for prefix, labels in labelled.items():
-        out_labels: list[str] = []
-        out_texts: list[object] = []
-        out_htmls: list[object] = []
-        for label in labels:
-            text_cell = updated.get(part(part(prefix, label), "text"), "")
-            html_cell = updated.get(part(part(prefix, label), "html"), "")
-            if not text_cell and not html_cell:
-                continue
-            out_labels.append(label)
-            out_texts.append(json.loads(text_cell) if text_cell else None)
-            out_htmls.append(json.loads(html_cell) if html_cell else None)
-        if out_labels:
-            updated[part(prefix, "label")] = json_text(out_labels)
-            updated[part(prefix, "text")] = json_text(out_texts)
-            updated[part(prefix, "html")] = json_text(out_htmls)
-        else:
-            updated[part(prefix, "label")] = "[]"
-            updated[part(prefix, "text")] = "[]"
-            updated[part(prefix, "html")] = "[]"
-    return updated
-
-
 def unwrap_cell(cell: str, depth: int = 1) -> tuple[str, bool]:
     """Unwrap ``depth`` levels of one JSON list cell.
 
@@ -682,68 +603,6 @@ def unwrap_cell(cell: str, depth: int = 1) -> tuple[str, bool]:
             continue
         return cell, True
     return current, False
-
-
-def rewrap_cell(cell: str, depth: int = 1) -> str:
-    """Restore a JSON list cell from its unwrapped representation."""
-    if not cell or cell == "[]":
-        return cell
-    current = cell
-    for _ in range(depth - 1):
-        if current != "null":
-            current = f"[{current}]"
-    return f"[{current}]"
-
-
-def has_non_empty_sibling(
-    cells: Mapping[str, str],
-    column: str,
-    unwrapped: set[str],
-    list_columns: Mapping[str, Sequence[str]],
-) -> bool:
-    """Return whether a lifted-list sibling holds a non-empty value."""
-    parent = column.partition(SEPARATOR)[0]
-    if parent not in list_columns:
-        return False
-    prefix = f"{parent}{SEPARATOR}"
-    return any(
-        other != column
-        and other.startswith(prefix)
-        and cells.get(other, "") not in {"", "[]"}
-        for other in unwrapped
-    )
-
-
-def rewrap_cells(
-    cells: Mapping[str, str],
-    columns: Sequence[str],
-    list_columns: Mapping[str, Sequence[str]] | None = None,
-    depths: Mapping[str, int] | None = None,
-) -> dict[str, str]:
-    """Restore unwrapped singleton-list ``columns`` in ``cells``.
-
-    When ``cell == "[]"`` belongs to a lifted list whose sibling column
-    holds a non-empty singleton value, ``"[]"`` is that sole element and
-    rewraps to ``"[[]]"`` instead of an empty outer list.
-    """
-    if not columns:
-        return dict(cells)
-    updated = dict(cells)
-    lists = list_columns or {}
-    depth_map = depths or {}
-    unwrapped_set = set(columns)
-    for column in columns:
-        if column not in updated:
-            continue
-        cell = updated[column]
-        depth = depth_map.get(column, 1)
-        if cell == "[]" and has_non_empty_sibling(
-            cells, column, unwrapped_set, lists
-        ):
-            updated[column] = "[[]]"
-        else:
-            updated[column] = rewrap_cell(cell, depth)
-    return updated
 
 
 def unwrapped_objects_for(

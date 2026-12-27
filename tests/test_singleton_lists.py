@@ -16,53 +16,10 @@ from polmorfex.pipeline.singleton_lists import (
     collapse_uniform_cell,
     fill_json_shape,
     missing_required_hits,
-    rewrap_cell,
     sparse_hits,
     unwrap_cell,
 )
 from tests.helpers import TWO
-
-
-@pytest.mark.parametrize(
-    ("before", "after"),
-    [
-        ('["kot"]', '"kot"'),
-        ("[42]", "42"),
-        ("[true]", "true"),
-        ('[{"1":"m-in"}]', '{"1":"m-in"}'),
-        ('[["noun","masculine"]]', '["noun","masculine"]'),
-        ("[null]", "null"),
-        ("[]", "[]"),
-        ("", ""),
-    ],
-)
-def test_unwrap_and_rewrap_cell_preserves_types(
-    before: str, after: str
-) -> None:
-    """Unwrapping removes the outer list and round-trips cleanly."""
-    unwrapped, is_multi = unwrap_cell(before)
-    assert unwrapped == after
-    assert not is_multi
-    assert rewrap_cell(unwrapped) == before
-
-
-@pytest.mark.parametrize(
-    ("before", "after"),
-    [
-        ('[["cat"]]', '"cat"'),
-        ("[null]", "null"),
-        ("[[]]", "[]"),
-        ("[]", "[]"),
-        ("", ""),
-    ],
-)
-def test_unwrap_and_rewrap_cell_nested_depth(before: str, after: str) -> None:
-    """Nested unwrapping peels two list levels while keeping null."""
-    unwrapped, is_multi = unwrap_cell(before, depth=TWO)
-    assert unwrapped == after
-    assert not is_multi
-    if before != "[[]]":
-        assert rewrap_cell(unwrapped, depth=TWO) == before
 
 
 def test_unwrap_cell_flags_multi_element_and_rejects_non_list() -> None:

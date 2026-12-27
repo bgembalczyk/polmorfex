@@ -13,7 +13,6 @@ from polmorfex.pipeline.shared_cells.constants import SHARED_CELLS_KEY
 from polmorfex.pipeline.shared_cells.functions import (
     fold_names,
     shared_cells_for,
-    unfold_names,
 )
 from polmorfex.pipeline.shared_cells.registry import SHARED_CELLS
 from polmorfex.pipeline.shared_cells.shared_cells import SharedCells
@@ -24,5 +23,4 @@ __all__ = [
     "SharedCells",
     "fold_names",
     "shared_cells_for",
-    "unfold_names",
 ]

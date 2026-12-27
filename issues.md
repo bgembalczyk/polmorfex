@@ -871,7 +871,7 @@ Po `2bfac9cc` poniższe definicje nie mają użyć w `src/` (sprawdzone
 tych definicji i wszystkim, co przez to przestaje być używane (funkcje,
 stałe, importy). Nazwa nadal używana w `src/` zostaje.
 
-- [ ] `pipeline/singleton_lists/functions.py`: `expand_mapped_cells`,
+- [x] `pipeline/singleton_lists/functions.py`: `expand_mapped_cells`,
   `expand_sense_index_cell`, `expand_shape_constants`,
   `join_unwrapped_labelled`, `rewrap_cells`;
   `pipeline/shared_cells/functions.py`: `unfold_names`.

@@ -1,13 +1,11 @@
 """Lookups and column-name helpers of the shared cells."""
 
-from itertools import chain
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
-from polmorfex.pipeline.shared_cells.constants import SHARED_CELLS_KEY
 from polmorfex.pipeline.shared_cells.registry import SHARED_CELLS
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping, Sequence
+    from collections.abc import Sequence
 
     from polmorfex.pipeline.shared_cells.shared_cells import SharedCells
 
@@ -29,18 +27,3 @@ def fold_names(columns: Sequence[str], spec: SharedCells) -> list[str]:
         for name in columns
         if name not in spec.columns[1:]
     ]
-
-
-def unfold_names(
-    columns: Sequence[str], summary: Mapping[str, Any]
-) -> list[str]:
-    """Put the shared columns in the place of their key."""
-    meta = summary.get(SHARED_CELLS_KEY)
-    if meta is None:
-        return list(columns)
-    return list(
-        chain.from_iterable(
-            meta["value_columns"] if name == meta["key_column"] else (name,)
-            for name in columns
-        )
-    )
