@@ -29,6 +29,12 @@ from polmorfex.pipeline.form_cleanup.registries import (
     FORM_DEFERRAL_RULES,
     TEMPLATE_FILTERS,
 )
+from polmorfex.pipeline.form_cleanup.result_types import (
+    CompanionTableMatch,
+    DeduplicatedListGroup,
+    DeduplicatedRowLists,
+    FilteredTemplateGroup,
+)
 from polmorfex.pipeline.form_cleanup.section_state import SectionState
 from polmorfex.pipeline.form_cleanup.template_filter_rule import (
     TemplateFilterRule,
@@ -39,9 +45,6 @@ from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping, Sequence
 
-    from polmorfex.pipeline.form_cleanup.companion_table_spec import (
-        CompanionTableSpec,
-    )
     from polmorfex.pipeline.form_cleanup.dictionary_column_spec import (
         DictionaryColumnSpec,
     )
@@ -81,11 +84,11 @@ def template_filters_for(
 
 def filter_template_group(
     row: Mapping[str, str], rule: TemplateFilterRule
-) -> tuple[dict[str, str], int]:
+) -> FilteredTemplateGroup:
     """Drop excluded template entries across synchronized columns."""
     name_cell = row.get(rule.name_column, "")
     if not name_cell:
-        return dict(row), 0
+        return FilteredTemplateGroup(dict(row), 0)
     names = json.loads(name_cell)
     if not isinstance(names, list):
         msg = f"Expected JSON list in {rule.name_column!r}"
@@ -97,30 +100,30 @@ def filter_template_group(
     ]
     removed = len(names) - len(kept)
     if not removed:
-        return dict(row), 0
+        return FilteredTemplateGroup(dict(row), 0)
     updated = dict(row)
     if not kept:
         for col in rule.columns:
             updated[col] = ""
-        return updated, removed
+        return FilteredTemplateGroup(updated, removed)
     for col in rule.columns:
         cell = row.get(col, "")
         if not cell:
             continue
         items = json.loads(cell)
         updated[col] = json_text([items[i] for i in kept])
-    return updated, removed
+    return FilteredTemplateGroup(updated, removed)
 
 
 def companion_tables_for(
     source: str, columns: Sequence[str]
-) -> tuple[tuple[CompanionTableSpec, tuple[str, ...]], ...]:
+) -> tuple[CompanionTableMatch, ...]:
     """Return companion-table specs and their matched ``columns``."""
     configured = COMPANION_TABLES.get(source, ())
     if not configured:
         return ()
     present = set(columns)
-    result: list[tuple[CompanionTableSpec, tuple[str, ...]]] = []
+    result: list[CompanionTableMatch] = []
     for spec in configured:
         if spec.columns:
             matched = tuple(c for c in spec.columns if c in present)
@@ -133,7 +136,7 @@ def companion_tables_for(
         if matched and (
             spec.key_column in ROW_KEY_COLUMNS or spec.key_column in present
         ):
-            result.append((spec, matched))
+            result.append(CompanionTableMatch(spec, matched))
     return tuple(result)
 
 
@@ -155,10 +158,10 @@ def deduplicated_lists_for(
 
 def deduplicate_list_group(
     row: Mapping[str, str], columns: Sequence[str]
-) -> tuple[dict[str, str], int]:
+) -> DeduplicatedListGroup:
     """Deduplicate synchronized lifted-list ``columns`` in order."""
     if not columns or not any(row.get(col, "") for col in columns):
-        return dict(row), 0
+        return DeduplicatedListGroup(dict(row), 0)
     lists = [json.loads(row[col]) for col in columns]
     if not all(isinstance(items, list) for items in lists):
         msg = f"Expected JSON lists for deduplication in {columns!r}"
@@ -176,27 +179,28 @@ def deduplicate_list_group(
             kept.append(idx)
     removed = length - len(kept)
     if not removed:
-        return dict(row), 0
+        return DeduplicatedListGroup(dict(row), 0)
     updated = dict(row)
     for col, items in zip(columns, lists, strict=True):
         updated[col] = json_text([items[i] for i in kept])
-    return updated, removed
+    return DeduplicatedListGroup(updated, removed)
 
 
 def deduplicate_row_lists(
     row: Mapping[str, str],
     groups: Mapping[str, Sequence[str]],
-) -> tuple[dict[str, str], dict[str, int]]:
+) -> DeduplicatedRowLists:
     """Deduplicate all configured lifted-list groups in ``row``."""
     if not groups:
-        return dict(row), {}
+        return DeduplicatedRowLists(dict(row), {})
     updated = dict(row)
     removed_by_group: dict[str, int] = {}
     for group, cols in groups.items():
-        updated, removed = deduplicate_list_group(updated, cols)
-        if removed:
-            removed_by_group[group] = removed
-    return updated, removed_by_group
+        group_result = deduplicate_list_group(updated, cols)
+        updated = group_result.row
+        if group_result.removed:
+            removed_by_group[group] = group_result.removed
+    return DeduplicatedRowLists(updated, removed_by_group)
 
 
 def dictionary_columns_for(
