@@ -204,7 +204,7 @@ ENWIKT_HEAD_ARG_MAP: dict[str, tuple[str, str]] = {
     "f": ("subst", "subst:f"),
     "f-pr": ("subst", "subst:f"),
     "n": ("subst", "subst:n"),
-    "nv-p": ("subst", "subst:pl:m2.m3.f.n"),
+    "nv-p": ("subst", "subst:pl:nvir"),
     "m-anml-p": ("subst", "subst:pl:m2"),
     "m-in,n": ("subst", "subst:m3.n"),
     "impf": ("verb", "verb:imperf"),
@@ -254,7 +254,36 @@ CASE_ORDER: tuple[str, ...] = (
     "voc",
 )
 NUMBER_ORDER: tuple[str, ...] = ("sg", "pl")
-GENDER_ORDER: tuple[str, ...] = ("m1", "m2", "m3", "f", "n")
+GENDER_ORDER: tuple[str, ...] = (
+    "m1",
+    "m2",
+    "m3",
+    "m",
+    "ma",
+    "mnv",
+    "f",
+    "n",
+    "vir",
+    "nvir",
+)
+_GENDER_TOKENS: frozenset[str] = frozenset(GENDER_ORDER)
+_LEXICAL_GENDER_HEADS: frozenset[str] = frozenset({"subst", "depr", "ger"})
+_NVIR_SET: frozenset[str] = frozenset({"m2", "m3", "f", "n"})
+_MASC_ALL_SET: frozenset[str] = frozenset({"m1", "m2", "m3"})
+_MASC_ANIM_SET: frozenset[str] = frozenset({"m1", "m2"})
+_MASC_NVIR_SET: frozenset[str] = frozenset({"m2", "m3"})
+_GENDER_TRIPLE_MAP: dict[str, tuple[str, str, str]] = {
+    "m1": ("męski", "żywotny", "osobowy"),
+    "m2": ("męski", "żywotny", "nieosobowy"),
+    "m3": ("męski", "nieżywotny", ""),
+    "m": ("męski", "", ""),
+    "ma": ("męski", "żywotny", ""),
+    "mnv": ("męski", "", "nieosobowy"),
+    "f": ("żeński", "", ""),
+    "n": ("nijaki", "", ""),
+    "vir": ("męskoosobowy", "", ""),
+    "nvir": ("niemęskoosobowy", "", ""),
+}
 PERSON_ORDER: tuple[str, ...] = ("pri", "sec", "ter")
 
 TAG_CASE_MAP: dict[str, str] = {
@@ -339,7 +368,7 @@ _SUFFIX_INFL_CASE_MAP: dict[str, str] = {
     "voc": "voc",
 }
 _SUFFIX_INFL_NUM_MAP: dict[str, str] = {"s": "sg", "p": "pl"}
-_SUFFIX_INFL_GEN_MAP: dict[str, str] = {"an": "m2", "inan": "m3"}
+_SUFFIX_INFL_GEN_MAP: dict[str, str] = {"an": "ma", "inan": "m3"}
 _SUFFIX_DESC_PATTERNS: tuple[tuple[str, str, str], ...] = (
     (
         (
@@ -407,6 +436,9 @@ def unquote_json_str(value: str) -> str:
 
 
 _FEATURE_SLOT_COUNT = len(NORMALIZED_COLUMNS) - 5
+_NUMBER_SLOT = NORMALIZED_COLUMNS.index("odm.liczba") - 4
+_GENDER_SLOT = NORMALIZED_COLUMNS.index("odm.rodzaj") - 4
+_PERSONALITY_SLOT = NORMALIZED_COLUMNS.index("odm.osobowość") - 4
 _MOOD_SLOT = NORMALIZED_COLUMNS.index("czas.tryb") - 4
 _EMPTY_FEATURES: tuple[str, ...] = ("",) * (_FEATURE_SLOT_COUNT + 1)
 
@@ -430,26 +462,83 @@ _ENWIKT_RECORD_GRAMMATICAL_TAGS: frozenset[str] = frozenset(
 )
 
 
-@lru_cache(maxsize=4096)
-def split_ctag_columns(ctag: str) -> tuple[str, ...]:
-    """Expand an NKJP/SGJP ``ctag`` into atomic 1NF tab-joined rows."""
-    if not ctag:
-        return ("\t".join(_EMPTY_FEATURES),)
+def _reduce_plural_agreement_genders(
+    remaining: set[str],
+    add: Callable[[tuple[str, str, str]], None],
+) -> None:
+    if remaining >= _NVIR_SET:
+        remaining -= _NVIR_SET
+        add(("niemęskoosobowy", "", ""))
+    for tok, triple in (
+        ("m1", ("męskoosobowy", "", "")),
+        ("vir", ("męskoosobowy", "", "")),
+        ("nvir", ("niemęskoosobowy", "", "")),
+    ):
+        if tok in remaining:
+            remaining.discard(tok)
+            add(triple)
+
+
+def _reduce_genders(
+    gender_tokens: frozenset[str],
+    *,
+    num: str,
+    is_plural_agreement: bool,
+) -> tuple[tuple[str, str, str], ...]:
+    """Reduce raw gender tokens to canonical 3-column triples."""
+    if not gender_tokens:
+        return (("", "", ""),)
+    remaining = set(gender_tokens)
+    out: list[tuple[str, str, str]] = []
+
+    def _add(triple: tuple[str, str, str]) -> None:
+        if triple not in out:
+            out.append(triple)
+
+    if is_plural_agreement:
+        _reduce_plural_agreement_genders(remaining, _add)
+    if num == "mnoga" and remaining >= _NVIR_SET and "m1" not in remaining:
+        remaining -= _NVIR_SET
+        _add(("niemęskoosobowy", "", ""))
+    for group, triple in (
+        (_MASC_ALL_SET, ("męski", "", "")),
+        (_MASC_ANIM_SET, ("męski", "żywotny", "")),
+        (_MASC_NVIR_SET, ("męski", "", "nieosobowy")),
+    ):
+        if remaining >= group:
+            remaining -= group
+            _add(triple)
+            break
+    for tok in GENDER_ORDER:
+        if tok in remaining:
+            _add(_GENDER_TRIPLE_MAP[tok])
+    return tuple(out)
+
+
+def _parse_ctag_parts(
+    ctag: str,
+) -> tuple[str, str, list[list[str]], frozenset[str]]:
     parts = ctag.split(":")
-    head = parts[0]
-    head_tokens = head.split(".")
-    if all(tok in CTAG_FEATURE_SLOTS for tok in head_tokens):
-        subtype = ""
-        class_mood = ""
-        feat_parts = parts
+    raw_head = parts[0]
+    head_tokens = raw_head.split(".")
+    if all(
+        tok in CTAG_FEATURE_SLOTS or tok in _GENDER_TOKENS
+        for tok in head_tokens
+    ):
+        head, subtype, class_mood, feat_parts = "", "", "", parts
     else:
+        head = raw_head
         subtype = SUBTYPE_LABELS.get(head, "")
         class_mood = CLASS_MOOD_LABELS.get(head, "")
         feat_parts = parts[1:]
     slots: list[list[str]] = [[] for _ in range(_FEATURE_SLOT_COUNT)]
+    gender_tokens: set[str] = set()
     for part in feat_parts:
         for tok in part.split("."):
             if not tok:
+                continue
+            if tok in _GENDER_TOKENS:
+                gender_tokens.add(tok)
                 continue
             mapping = CTAG_FEATURE_SLOTS.get(tok)
             if mapping is None:
@@ -460,10 +549,47 @@ def split_ctag_columns(ctag: str) -> tuple[str, ...]:
                 slots[slot_idx].append(label)
     if class_mood and not slots[_MOOD_SLOT]:
         slots[_MOOD_SLOT].append(class_mood)
-    slot_values = tuple(tuple(s) if s else ("",) for s in slots)
-    return tuple(
-        "\t".join((subtype, *combo)) for combo in product(*slot_values)
+    return head, subtype, slots, frozenset(gender_tokens)
+
+
+@lru_cache(maxsize=4096)
+def split_ctag_columns(ctag: str) -> tuple[str, ...]:
+    """Expand an NKJP/SGJP ``ctag`` into atomic 1NF tab-joined rows."""
+    if not ctag:
+        return ("\t".join(_EMPTY_FEATURES),)
+    head, subtype, slots, gender_set = _parse_ctag_parts(ctag)
+    numbers = tuple(slots[_NUMBER_SLOT]) if slots[_NUMBER_SLOT] else ("",)
+    before_g = tuple(tuple(s) if s else ("",) for s in slots[1:_GENDER_SLOT])
+    after_g = tuple(
+        tuple(s) if s else ("",) for s in slots[_PERSONALITY_SLOT + 1 :]
     )
+    is_lex_head = head in _LEXICAL_GENDER_HEADS
+    before_combos = tuple(product(*before_g))
+    after_combos = tuple(product(*after_g))
+    rows: list[str] = []
+    for num in numbers:
+        triples = _reduce_genders(
+            gender_set,
+            num=num,
+            is_plural_agreement=(num == "mnoga" and not is_lex_head),
+        )
+        rows.extend(
+            "\t".join(
+                (
+                    subtype,
+                    num,
+                    *before_vals,
+                    g_kind,
+                    g_anim,
+                    g_pers,
+                    *after_vals,
+                )
+            )
+            for before_vals in before_combos
+            for g_kind, g_anim, g_pers in triples
+            for after_vals in after_combos
+        )
+    return tuple(rows)
 
 
 def _pos_label(code: str) -> str:
@@ -507,28 +633,68 @@ def _extract_ordered(
     return ".".join(tok for tok in order if tok in found)
 
 
-def _extract_genders(tags: set[str]) -> str:
-    genders: set[str] = set()
+def _extract_masc_genders(tags: set[str]) -> set[str]:
+    has_anim = "animate" in tags
+    has_inan = "inanimate" in tags
+    has_pers = "personal" in tags or "person" in tags or "virile" in tags
+    has_anml = "animal-not-person" in tags
+    if has_anim and has_inan:
+        return {"m"}
+    if has_pers or has_anml:
+        out: set[str] = set()
+        if has_pers:
+            out.add("m1")
+        if has_anml:
+            out.add("m2")
+        return out
+    if has_anim:
+        return {"ma"}
+    if has_inan:
+        return {"m3"}
+    return {"mnv"} if "nonvirile" in tags else {"m"}
+
+
+def _extract_genders(
+    tags: set[str], *, plwikt_form_table: bool = False
+) -> str:
     has_masc = "masculine" in tags
-    if has_masc and ("personal" in tags or "virile" in tags):
-        genders.add("m1")
-    if has_masc and "animate" in tags:
-        genders.add("m2")
-    if has_masc and "inanimate" in tags:
-        genders.add("m3")
-    if "virile" in tags and not has_masc:
-        genders.add("m1")
-    if has_masc and not (
-        {"personal", "virile", "animate", "inanimate"} & tags
+    has_nvir = "nonvirile" in tags
+    has_pl = "plural" in tags
+    has_fem_or_neut = bool({"feminine", "neuter"} & tags)
+    genders: set[str] = set()
+    if plwikt_form_table and has_pl and has_masc and has_nvir:
+        genders.update(("vir", "nvir"))
+    elif (
+        plwikt_form_table
+        and has_pl
+        and has_masc
+        and not (
+            {
+                "animate",
+                "inanimate",
+                "nonvirile",
+                "virile",
+                "personal",
+                "person",
+            }
+            & tags
+        )
     ):
-        if "nonvirile" in tags:
-            genders.update(("m2", "m3"))
-        else:
-            genders.update(("m1", "m2", "m3"))
-    if "nonvirile" in tags and not (
-        {"masculine", "feminine", "neuter"} & tags
+        genders.add("vir")
+    elif (
+        plwikt_form_table
+        and has_pl
+        and has_nvir
+        and not (has_masc or has_fem_or_neut)
     ):
-        genders.update(("m2", "m3", "f", "n"))
+        genders.add("nvir")
+    elif has_masc:
+        genders |= _extract_masc_genders(tags)
+    else:
+        if "virile" in tags:
+            genders.add("vir")
+        if has_nvir and not has_fem_or_neut:
+            genders.add("nvir")
     if "feminine" in tags:
         genders.add("f")
     if "neuter" in tags:
@@ -769,7 +935,9 @@ def normalize_plwikt_ctag(
     combined = lset | fset
     num = _extract_ordered(fset or lset, TAG_NUMBER_MAP, NUMBER_ORDER)
     cas = _extract_ordered(fset, TAG_CASE_MAP, CASE_ORDER)
-    gen = _extract_genders(fset) or _extract_genders(lset)
+    gen = _extract_genders(fset, plwikt_form_table=True) or _extract_genders(
+        lset
+    )
     deg = ""
     if "comparative" in combined:
         deg = "com"

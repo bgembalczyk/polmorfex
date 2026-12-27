@@ -188,7 +188,7 @@ AFFIX_ENRICHABLE_COLUMNS: frozenset[str] = frozenset(
 
 # Level 3 columns allowed only for lemma-only rows (``form == ""``).
 LEMMA_ONLY_ENRICHABLE_COLUMNS: frozenset[str] = frozenset(
-    {"odm.rodzaj", "czas.aspekt"}
+    {"odm.rodzaj", "odm.żywotność", "odm.osobowość", "czas.aspekt"}
 )
 
 # Whitelisted ``podklasa`` values eligible for Level 3 enrichment.

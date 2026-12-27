@@ -1,30 +1,30 @@
-form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspekt	czas.zaprzeczenie	czas.aglutynacyjność	czas_zaim.osoba	przym_przysl.stopień	rzecz.plurale_tantum	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	zaim.poprzyimkowość	fon.wokaliczność
-powolny	powolny	przymiotnik		pojedyncza	mianownik	męski nieżywotny						równy						
-zniszczy	zniszczyć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			trzecia							
-znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski nieżywotny		niedokonany	twierdząca									
-Rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski nieżywotny												
-wyglądali	wyglądać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany										
-wartą	warta	rzeczownik		pojedyncza	narzędnik	żeński												
-rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski nieżywotny												
-wycisnę	wycisnąć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			pierwsza							
-calowy	calowy	przymiotnik		pojedyncza	mianownik	męski nieżywotny						równy						
-zgadzało	zgadzać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany										
-okradane	okradać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik	nijaki		niedokonany	twierdząca									
-calowy	calowy	przymiotnik		pojedyncza	biernik	męski nieżywotny						równy						
-bylo	bylo	czasownik	czas przeszły				oznajmujący											
-rysuj	rysować	czasownik		pojedyncza			rozkazujący	niedokonany			druga							
-dotychczasowa	dotychczasowy	przymiotnik		pojedyncza	mianownik	żeński						równy						
-wciska	wciskać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			trzecia							
-Dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy												
-wypisany	wypisać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	biernik	męski nieżywotny		dokonany	twierdząca									
-unikam	unikać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			pierwsza							
-dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy												
-rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski nieżywotny												
-obcymi	obcy	przymiotnik		mnoga	narzędnik	męski nieżywotny						równy						
-wartą	wart	przymiotnik		pojedyncza	narzędnik	żeński						równy						
-rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski żywotny												
-spisała	spisać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	dokonany										
-starterem	starter	rzeczownik		pojedyncza	narzędnik	męski nieżywotny												
-Rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski nieżywotny												
-ochów	ochy	rzeczownik		mnoga	dopełniacz	nijaki												
-podlegają	podlegać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany			trzecia							
+form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	odm.żywotność	odm.osobowość	czas.tryb	czas.aspekt	czas.zaprzeczenie	czas.aglutynacyjność	czas_zaim.osoba	przym_przysl.stopień	rzecz.plurale_tantum	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	zaim.poprzyimkowość	fon.wokaliczność
+powolny	powolny	przymiotnik		pojedyncza	mianownik	męski	nieżywotny							równy						
+zniszczy	zniszczyć	czasownik	czas nieprzeszły	pojedyncza					oznajmujący	dokonany			trzecia							
+znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski	nieżywotny			niedokonany	twierdząca									
+Rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski	nieżywotny													
+wyglądali	wyglądać	czasownik	czas przeszły	mnoga		męskoosobowy			oznajmujący	niedokonany										
+wartą	warta	rzeczownik		pojedyncza	narzędnik	żeński														
+rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski	nieżywotny													
+wycisnę	wycisnąć	czasownik	czas nieprzeszły	pojedyncza					oznajmujący	dokonany			pierwsza							
+calowy	calowy	przymiotnik		pojedyncza	mianownik	męski	nieżywotny							równy						
+zgadzało	zgadzać	czasownik	czas przeszły	pojedyncza		nijaki			oznajmujący	niedokonany										
+okradane	okradać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik	nijaki				niedokonany	twierdząca									
+calowy	calowy	przymiotnik		pojedyncza	biernik	męski	nieżywotny							równy						
+bylo	bylo	czasownik	czas przeszły						oznajmujący											
+rysuj	rysować	czasownik		pojedyncza					rozkazujący	niedokonany			druga							
+dotychczasowa	dotychczasowy	przymiotnik		pojedyncza	mianownik	żeński								równy						
+wciska	wciskać	czasownik	czas nieprzeszły	pojedyncza					oznajmujący	niedokonany			trzecia							
+Dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski	żywotny	osobowy												
+wypisany	wypisać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	biernik	męski	nieżywotny			dokonany	twierdząca									
+unikam	unikać	czasownik	czas nieprzeszły	pojedyncza					oznajmujący	niedokonany			pierwsza							
+dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski	żywotny	osobowy												
+rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski	nieżywotny													
+obcymi	obcy	przymiotnik		mnoga	narzędnik	męski	nieżywotny							równy						
+wartą	wart	przymiotnik		pojedyncza	narzędnik	żeński								równy						
+rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski	żywotny	nieosobowy												
+spisała	spisać	czasownik	czas przeszły	pojedyncza		żeński			oznajmujący	dokonany										
+starterem	starter	rzeczownik		pojedyncza	narzędnik	męski	nieżywotny													
+Rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski	nieżywotny													
+ochów	ochy	rzeczownik		mnoga	dopełniacz	nijaki														
+podlegają	podlegać	czasownik	czas nieprzeszły	mnoga					oznajmujący	niedokonany			trzecia							

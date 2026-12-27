@@ -32,6 +32,9 @@ if TYPE_CHECKING:
 _EMPTY_FROZEN: frozenset[int] = frozenset()
 _DIGEST_SIZE = 4
 _PAST_TENSE_SUBCLASS = "czas przeszły"
+_MASCULINE_LABEL = "męski"
+_ANIMACY_PAIR: frozenset[str] = frozenset({"żywotny", "nieżywotny"})
+_PERSONALITY_PAIR: frozenset[str] = frozenset({"osobowy", "nieosobowy"})
 _DERIVATION_SUBTYPES: frozenset[str] = RELATION_TYPE_HIERARCHY[DERIVATION_TYPE]
 
 
@@ -42,6 +45,7 @@ class Candidate:
     payload: tuple[str, ...]
     datasets: set[str]
     private_only_cols: frozenset[int]
+    origin_datasets: set[str]
 
 
 @dataclass(slots=True)
@@ -84,6 +88,9 @@ class DedupSpec:
     cross_source_only_l2: bool
     pos_idx: int
     podklasa_idx: int
+    gender_idx: int
+    animacy_idx: int
+    personality_idx: int
     person_idx: int
     tantum_idx: int
     rel_type_idx: int
@@ -173,6 +180,9 @@ def build_dedup_spec(
         cross_source_only_l2=cross_source_only_l2,
         pos_idx=col_idx.get("pos", -1),
         podklasa_idx=col_idx.get("podklasa", -1),
+        gender_idx=col_idx.get("odm.rodzaj", -1),
+        animacy_idx=col_idx.get("odm.żywotność", -1),
+        personality_idx=col_idx.get("odm.osobowość", -1),
         person_idx=col_idx.get("czas_zaim.osoba", -1),
         tantum_idx=tantum_idx,
         rel_type_idx=col_idx.get("relation_type", -1),
@@ -206,6 +216,7 @@ def make_candidate(
         payload=payload,
         datasets={source},
         private_only_cols=private_cols,
+        origin_datasets={source},
     )
 
 
@@ -218,6 +229,7 @@ def _exact_dedup(rows: list[Candidate], stats: DedupStats) -> list[Candidate]:
             by_payload[row.payload] = row
         else:
             existing.datasets |= row.datasets
+            existing.origin_datasets |= row.origin_datasets
             if existing.private_only_cols:
                 existing.private_only_cols &= row.private_only_cols
             stats.exact += 1
@@ -394,6 +406,24 @@ def _pos_compatible_for_enrichment(
     )
 
 
+def _gender_compatible_for_enrichment(
+    enricher: Candidate,
+    base: Candidate,
+    spec: DedupSpec,
+) -> bool:
+    """Forbid animacy/personality on non-masculine ``odm.rodzaj``."""
+    if spec.gender_idx < 0:
+        return True
+    ep, bp = enricher.payload, base.payload
+    merged_gender = bp[spec.gender_idx] or ep[spec.gender_idx]
+    if not merged_gender or merged_gender == _MASCULINE_LABEL:
+        return True
+    for col in (spec.animacy_idx, spec.personality_idx):
+        if col >= 0 and (bp[col] or ep[col]):
+            return False
+    return True
+
+
 def _enrich_pair_columns(
     enricher: Candidate,
     base: Candidate,
@@ -402,9 +432,11 @@ def _enrich_pair_columns(
     is_lemma_row: bool,
 ) -> tuple[int, ...] | None:
     """Return ``E_only`` indices if ``enricher`` can enrich ``base``."""
-    if not enricher.datasets.isdisjoint(base.datasets):
+    if not enricher.origin_datasets.isdisjoint(base.origin_datasets):
         return None
     if not _pos_compatible_for_enrichment(enricher, base, spec):
+        return None
+    if not _gender_compatible_for_enrichment(enricher, base, spec):
         return None
     e_only: list[int] = []
     has_b_only = False
@@ -465,10 +497,12 @@ def _merge_enriched_base(
     """Merge non-conflicted enrichers into a copy of ``base``."""
     merged_cells = list(base.payload)
     merged_datasets = set(base.datasets)
+    merged_origin = set(base.origin_datasets)
     for enricher, e_only in applied:
         for col in e_only:
             merged_cells[col] = enricher.payload[col]
         merged_datasets |= enricher.datasets
+        merged_origin |= enricher.origin_datasets
     new_private: set[int] = set()
     for col, val in enumerate(merged_cells):
         if not val:
@@ -492,6 +526,7 @@ def _merge_enriched_base(
         private_only_cols=frozenset(new_private)
         if new_private
         else _EMPTY_FROZEN,
+        origin_datasets=merged_origin,
     )
 
 
@@ -538,6 +573,7 @@ def _drop_redundant_mutual(
         else:
             prev, prev_mutual = existing
             prev.datasets |= cand.datasets
+            prev.origin_datasets |= cand.origin_datasets
             if prev.private_only_cols:
                 prev.private_only_cols &= cand.private_only_cols
             by_payload[cand.payload] = (prev, prev_mutual and is_mutual)
@@ -620,6 +656,7 @@ def _merge_relation_pair(
         payload=tuple(merged),
         datasets=a_row.datasets | b_row.datasets,
         private_only_cols=new_private or _EMPTY_FROZEN,
+        origin_datasets=a_row.origin_datasets | b_row.origin_datasets,
     )
 
 
@@ -813,11 +850,90 @@ def _fold_column(
             merged_val,
             *rep.payload[col_idx + 1 :],
         )
+        merged_origin: set[str] = set()
+        for item in grp:
+            merged_origin |= item.origin_datasets
         out.append(
             Candidate(
                 payload=merged_payload,
                 datasets=set(rep.datasets),
                 private_only_cols=rep.private_only_cols,
+                origin_datasets=merged_origin,
+            )
+        )
+        stats.folded += len(grp) - 1
+    return out
+
+
+@dataclass(frozen=True, slots=True)
+class _MascFoldRule:
+    target_col: int
+    pair: frozenset[str]
+    require_animacy: str | None = None
+    require_empty_personality: bool = False
+
+
+def _fold_masc_binary(
+    rows: list[Candidate],
+    rule: _MascFoldRule,
+    spec: DedupSpec,
+    stats: DedupStats,
+) -> list[Candidate]:
+    """Fold complete masculine binary pair into empty target cell."""
+    out: list[Candidate] = []
+    groups: dict[
+        tuple[frozenset[str], frozenset[int], tuple[str, ...]],
+        list[Candidate],
+    ] = {}
+    target_col = rule.target_col
+    g_idx, a_idx, p_idx = (
+        spec.gender_idx,
+        spec.animacy_idx,
+        spec.personality_idx,
+    )
+    for row in rows:
+        p = row.payload
+        if (
+            p[g_idx] != _MASCULINE_LABEL
+            or p[target_col] not in rule.pair
+            or (
+                rule.require_animacy is not None
+                and p[a_idx] != rule.require_animacy
+            )
+            or (rule.require_empty_personality and p_idx >= 0 and p[p_idx])
+        ):
+            out.append(row)
+            continue
+        key = (
+            frozenset(row.datasets),
+            row.private_only_cols,
+            p[:target_col] + p[target_col + 1 :],
+        )
+        groups.setdefault(key, []).append(row)
+    for grp in groups.values():
+        if {item.payload[target_col] for item in grp} != rule.pair:
+            out.extend(grp)
+            continue
+        rep = grp[0]
+        merged_payload = (
+            *rep.payload[:target_col],
+            "",
+            *rep.payload[target_col + 1 :],
+        )
+        merged_origin: set[str] = set()
+        for item in grp:
+            merged_origin |= item.origin_datasets
+        priv = (
+            rep.private_only_cols - {target_col}
+            if target_col in rep.private_only_cols
+            else rep.private_only_cols
+        )
+        out.append(
+            Candidate(
+                payload=merged_payload,
+                datasets=set(rep.datasets),
+                private_only_cols=priv or _EMPTY_FROZEN,
+                origin_datasets=merged_origin,
             )
         )
         stats.folded += len(grp) - 1
@@ -829,8 +945,36 @@ def _apply_syncretism_folding(
     spec: DedupSpec,
     stats: DedupStats,
 ) -> list[Candidate]:
-    """Level 4: losslessly fold syncretic values using ``|``."""
+    """Level 4: fold masculine tree pairs, then fold with ``|``."""
     out = rows
+    if spec.table_type in {"records", "affixes"}:
+        if (
+            len(out) > 1
+            and spec.gender_idx >= 0
+            and spec.animacy_idx >= 0
+            and spec.personality_idx >= 0
+        ):
+            out = _fold_masc_binary(
+                out,
+                _MascFoldRule(
+                    spec.personality_idx,
+                    _PERSONALITY_PAIR,
+                    require_animacy="żywotny",
+                ),
+                spec,
+                stats,
+            )
+        if len(out) > 1 and spec.gender_idx >= 0 and spec.animacy_idx >= 0:
+            out = _fold_masc_binary(
+                out,
+                _MascFoldRule(
+                    spec.animacy_idx,
+                    _ANIMACY_PAIR,
+                    require_empty_personality=True,
+                ),
+                spec,
+                stats,
+            )
     for col_idx in spec.fold_indices:
         if len(out) <= 1:
             break

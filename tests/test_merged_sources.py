@@ -1549,6 +1549,7 @@ def test_level4_syncretism_folding_roundtrip_and_guards() -> None:
                 ),
                 datasets={"polimorf", "priv"},
                 private_only_cols=frozenset(),
+                origin_datasets={"polimorf", "priv"},
             ),
             Candidate(
                 payload=(
@@ -1562,6 +1563,7 @@ def test_level4_syncretism_folding_roundtrip_and_guards() -> None:
                 ),
                 datasets={"polimorf", "priv"},
                 private_only_cols=frozenset({4}),
+                origin_datasets={"polimorf", "priv"},
             ),
         ],
         col_idx=4,
@@ -1598,3 +1600,257 @@ def test_level4_syncretism_folding_roundtrip_and_guards() -> None:
     assert out_aff[0].payload[4] == "miejscownik|narzędnik"
     assert out_aff[0].payload[5] == "męski żywotny|nijaki"
     assert stats_aff.folded == 3  # noqa: PLR2004
+
+
+def test_origin_datasets_gender_tree_and_guards() -> None:
+    """Test origin_datasets L3, gender guards, L2 & L4 binary fold."""
+    cols = (
+        "form",
+        "lemma",
+        "pos",
+        "odm.liczba",
+        "odm.przypadek",
+        "odm.rodzaj",
+        "odm.żywotność",
+        "odm.osobowość",
+    )
+    spec = build_dedup_spec("records", cols)
+    pub = frozenset({"kaikki_plwiktionary", "morphynet", "plwordnet", "sgjp"})
+
+    # neofaszyzm: polish_wfn propagated in L2 must not block L3.
+    stats_neo = DedupStats()
+    out_neo = deduplicate_group(
+        ("", "neofaszyzm"),
+        [
+            ("polish_wfn", ("", "neofaszyzm", "", "", "", "", "", "")),
+            (
+                "kaikki_plwiktionary",
+                ("", "neofaszyzm", "", "", "", "męski", "", ""),
+            ),
+            (
+                "morphynet",
+                ("", "neofaszyzm", "rzeczownik", "", "", "", "", ""),
+            ),
+            (
+                "plwordnet",
+                ("", "neofaszyzm", "rzeczownik", "", "", "", "", ""),
+            ),
+        ],
+        spec,
+        pub,
+        stats_neo,
+    )
+    assert len(out_neo) == 1
+    assert out_neo[0].datasets == {
+        "kaikki_plwiktionary",
+        "morphynet",
+        "plwordnet",
+        "polish_wfn",
+    }
+    assert out_neo[0].payload == (
+        "",
+        "neofaszyzm",
+        "rzeczownik",
+        "",
+        "",
+        "męski",
+        "",
+        "",
+    )
+    assert out_neo[0].private_only_cols == frozenset()
+
+    # Never attach animacy/personality to feminine or neuter.
+    stats_guard = DedupStats()
+    out_guard = deduplicate_group(
+        ("", "kobieta"),
+        [
+            (
+                "plwordnet",
+                ("", "kobieta", "rzeczownik", "", "", "żeński", "", ""),
+            ),
+            ("sgjp", ("", "kobieta", "", "", "", "", "żywotny", "osobowy")),
+        ],
+        spec,
+        pub,
+        stats_guard,
+    )
+    assert len(out_guard) == 2  # noqa: PLR2004
+    assert stats_guard.complementary == 0
+
+    # Level 2 subsumption along masculine tree.
+    stats_l2 = DedupStats()
+    out_l2 = deduplicate_group(
+        ("", "test"),
+        [
+            ("morphynet", ("", "test", "rzeczownik", "", "", "męski", "", "")),
+            (
+                "sgjp",
+                ("", "test", "rzeczownik", "", "", "męski", "nieżywotny", ""),
+            ),
+        ],
+        spec,
+        pub,
+        stats_l2,
+    )
+    assert len(out_l2) == 1
+    assert out_l2[0].payload[5:8] == ("męski", "nieżywotny", "")
+    assert stats_l2.subsumed == 1
+
+    stats_l2b = DedupStats()
+    out_l2b = deduplicate_group(
+        ("", "kot"),
+        [
+            (
+                "morphynet",
+                ("", "kot", "rzeczownik", "", "", "męski", "żywotny", ""),
+            ),
+            (
+                "sgjp",
+                (
+                    "",
+                    "kot",
+                    "rzeczownik",
+                    "",
+                    "",
+                    "męski",
+                    "żywotny",
+                    "osobowy",
+                ),
+            ),
+        ],
+        spec,
+        pub,
+        stats_l2b,
+    )
+    assert len(out_l2b) == 1
+    assert out_l2b[0].payload[5:8] == ("męski", "żywotny", "osobowy")
+
+    # Level 4 masculine tree collapse; no | in animacy/personality.
+    stats_fold = DedupStats()
+    out_fold = deduplicate_group(
+        ("dobrego", "dobry"),
+        [
+            (
+                "sgjp",
+                (
+                    "dobrego",
+                    "dobry",
+                    "przymiotnik",
+                    "pojedyncza",
+                    "dopełniacz",
+                    "męski",
+                    "żywotny",
+                    "osobowy",
+                ),
+            ),
+            (
+                "sgjp",
+                (
+                    "dobrego",
+                    "dobry",
+                    "przymiotnik",
+                    "pojedyncza",
+                    "dopełniacz",
+                    "męski",
+                    "żywotny",
+                    "nieosobowy",
+                ),
+            ),
+            (
+                "sgjp",
+                (
+                    "dobrego",
+                    "dobry",
+                    "przymiotnik",
+                    "pojedyncza",
+                    "dopełniacz",
+                    "męski",
+                    "nieżywotny",
+                    "",
+                ),
+            ),
+        ],
+        spec,
+        pub,
+        stats_fold,
+    )
+    assert len(out_fold) == 1
+    assert out_fold[0].payload[5:8] == ("męski", "", "")
+    assert stats_fold.folded == 2  # noqa: PLR2004
+
+    # Standard | folding on odm.rodzaj.
+    stats_ab = DedupStats()
+    out_ab = deduplicate_group(
+        ("abietynowemu", "abietynowy"),
+        [
+            (
+                "sgjp",
+                (
+                    "abietynowemu",
+                    "abietynowy",
+                    "przymiotnik",
+                    "pojedyncza",
+                    "celownik",
+                    "męski",
+                    "",
+                    "",
+                ),
+            ),
+            (
+                "sgjp",
+                (
+                    "abietynowemu",
+                    "abietynowy",
+                    "przymiotnik",
+                    "pojedyncza",
+                    "celownik",
+                    "nijaki",
+                    "",
+                    "",
+                ),
+            ),
+        ],
+        spec,
+        pub,
+        stats_ab,
+    )
+    assert len(out_ab) == 1
+    assert out_ab[0].payload[5:8] == ("męski|nijaki", "", "")
+
+    stats_pl = DedupStats()
+    out_pl = deduplicate_group(
+        ("ablaktowalnym", "ablaktowalny"),
+        [
+            (
+                "sgjp",
+                (
+                    "ablaktowalnym",
+                    "ablaktowalny",
+                    "przymiotnik",
+                    "mnoga",
+                    "celownik",
+                    "męskoosobowy",
+                    "",
+                    "",
+                ),
+            ),
+            (
+                "sgjp",
+                (
+                    "ablaktowalnym",
+                    "ablaktowalny",
+                    "przymiotnik",
+                    "mnoga",
+                    "celownik",
+                    "niemęskoosobowy",
+                    "",
+                    "",
+                ),
+            ),
+        ],
+        spec,
+        pub,
+        stats_pl,
+    )
+    assert len(out_pl) == 1
+    assert out_pl[0].payload[5:8] == ("męskoosobowy|niemęskoosobowy", "", "")

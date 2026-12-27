@@ -1,41 +1,41 @@
 stage: 00d_merged_sources
 stats:
   input_per_table:
-    records: 28184824
-    affixes: 5903
+    records: 17436828
+    affixes: 5558
     relations: 335506
   per_table:
-    records: 5537440
+    records: 5494305
     affixes: 4243
     relations: 292236
   per_dataset:
-    ccpl: 39576
-    kaikki_enwiktionary: 69210
-    kaikki_plwiktionary: 242499
-    morphynet: 133674
-    nkjp1m: 29588
-    obserwatorium_uw: 5061
-    plwordnet: 171970
-    polimorf: 5097847
-    polish_wfn: 460943
-    sgjp: 4538005
+    ccpl: 40788
+    kaikki_enwiktionary: 68037
+    kaikki_plwiktionary: 222157
+    morphynet: 133734
+    nkjp1m: 29907
+    obserwatorium_uw: 5044
+    plwordnet: 172077
+    polimorf: 5079631
+    polish_wfn: 454051
+    sgjp: 4519143
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3976
-  total_input_records: 28526233
-  total_records: 5833919
+  total_input_records: 17777892
+  total_records: 5790784
   dedup:
-    exact: 12898130
-    subsumed: 225709
-    complementary: 118323
-    folded: 9450152
-    total_removed: 22692314
+    exact: 7917110
+    subsumed: 235965
+    complementary: 97159
+    folded: 3736874
+    total_removed: 11987108
 tables:
   sample_affixes.tsv:
     path: sample_affixes.tsv
     storage: git
     rows: 100
-    bytes: 5379
+    bytes: 5496
     columns:
     - dataset
     - form
@@ -46,12 +46,13 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
     - slowotw.typ
   sample_records.tsv:
     path: sample_records.tsv
     storage: git
-    rows: 487
-    bytes: 68642
+    rows: 485
+    bytes: 63989
     columns:
     - dataset
     - form
@@ -61,6 +62,8 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
+    - odm.osobowość
     - czas.tryb
     - czas.aspekt
     - czas.zaprzeczenie

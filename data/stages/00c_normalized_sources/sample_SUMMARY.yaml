@@ -2,20 +2,20 @@ stage: 00c_normalized_sources
 stats:
   per_source:
     ccpl: 44911
-    kaikki_enwiktionary: 119094
-    kaikki_plwiktionary: 496169
+    kaikki_enwiktionary: 90420
+    kaikki_plwiktionary: 326316
     morphynet: 133738
     nkjp1m: 33632
     obserwatorium_uw: 5012
     plwordnet: 171926
-    polimorf: 14376154
+    polimorf: 8769676
     polish_wfn: 451835
-    sgjp: 12689428
+    sgjp: 7746095
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
-    wiktionary_suffixes: 3944
-  total_records: 28526233
-  total_deferred: 95497
+    wiktionary_suffixes: 3941
+  total_records: 17777892
+  total_deferred: 92120
   total_removed: 2169
   total_raw_deferred: 7
 tables:
@@ -23,7 +23,7 @@ tables:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 29
-    bytes: 2919
+    bytes: 3021
     columns:
     - form
     - lemma
@@ -32,6 +32,8 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
+    - odm.osobowość
     - czas.tryb
     - czas.aspekt
     - czas.zaprzeczenie
@@ -60,8 +62,8 @@ tables:
     - senses.tags
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
-    rows: 3390
-    bytes: 409734
+    rows: 2518
+    bytes: 297059
     columns:
     - form
     - lemma
@@ -70,6 +72,8 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
+    - odm.osobowość
     - czas.tryb
     - czas.aspekt
     - czas.przechodniość
@@ -92,7 +96,7 @@ tables:
   kaikki_plwiktionary/sample_affixes.tsv:
     path: kaikki_plwiktionary/sample_affixes.tsv
     rows: 16
-    bytes: 665
+    bytes: 698
     columns:
     - form
     - affix
@@ -101,10 +105,11 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
-    rows: 2862
-    bytes: 212813
+    rows: 1844
+    bytes: 133267
     columns:
     - form
     - lemma
@@ -113,6 +118,7 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
     - czas.aspekt
     - przym_przysl.stopień
     - rzecz.plurale_tantum
@@ -149,7 +155,7 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 36
-    bytes: 3914
+    bytes: 4058
     columns:
     - form
     - lemma
@@ -158,6 +164,8 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
+    - odm.osobowość
     - czas.tryb
     - czas.aspekt
     - czas_zaim.osoba
@@ -193,8 +201,8 @@ tables:
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
-    rows: 731
-    bytes: 99034
+    rows: 495
+    bytes: 66931
     columns:
     - form
     - lemma
@@ -203,6 +211,8 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
+    - odm.osobowość
     - czas.tryb
     - czas.aspekt
     - czas.zaprzeczenie
@@ -221,8 +231,8 @@ tables:
   sgjp/sample_records.tsv:
     path: sgjp/sample_records.tsv
     storage: git
-    rows: 663
-    bytes: 87200
+    rows: 454
+    bytes: 59525
     columns:
     - form
     - lemma
@@ -231,6 +241,8 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
+    - odm.osobowość
     - czas.tryb
     - czas.aspekt
     - czas.zaprzeczenie
@@ -249,7 +261,7 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 125
-    bytes: 16113
+    bytes: 16501
     columns:
     - form
     - lemma
@@ -258,6 +270,8 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
+    - odm.osobowość
     - czas.tryb
     - czas.aspekt
     - przym_przysl.stopień
@@ -284,7 +298,7 @@ tables:
   wiktionary_suffixes/sample_affixes.tsv:
     path: wiktionary_suffixes/sample_affixes.tsv
     rows: 423
-    bytes: 11561
+    bytes: 11989
     columns:
     - form
     - affix
@@ -294,6 +308,7 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - odm.żywotność
     storage: git
   wiktionary_suffixes/sample_relations.tsv:
     path: wiktionary_suffixes/sample_relations.tsv

@@ -1,17 +1,17 @@
-form	affix	affix_type	podklasa	odm.liczba	odm.przypadek	odm.rodzaj
-filie	filia	sufiks		mnoga	mianownik	
-filii	filia	sufiks		pojedyncza	dopełniacz	
-filii	filia	sufiks		mnoga	dopełniacz	
-filij	filia	sufiks		mnoga	dopełniacz	
-filii	filia	sufiks		pojedyncza	celownik	
-filiom	filia	sufiks		mnoga	celownik	
-filię	filia	sufiks		pojedyncza	biernik	
-filie	filia	sufiks		mnoga	biernik	
-filią	filia	sufiks		pojedyncza	narzędnik	
-filiami	filia	sufiks		mnoga	narzędnik	
-filii	filia	sufiks		pojedyncza	miejscownik	
-filiach	filia	sufiks		mnoga	miejscownik	
-filio	filia	sufiks		pojedyncza	wołacz	
-filiach	filia	sufiks		mnoga	wołacz	
-filia	filia	sufiks				
-	fil	sufiks				
+form	affix	affix_type	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	odm.żywotność
+filie	filia	sufiks		mnoga	mianownik		
+filii	filia	sufiks		pojedyncza	dopełniacz		
+filii	filia	sufiks		mnoga	dopełniacz		
+filij	filia	sufiks		mnoga	dopełniacz		
+filii	filia	sufiks		pojedyncza	celownik		
+filiom	filia	sufiks		mnoga	celownik		
+filię	filia	sufiks		pojedyncza	biernik		
+filie	filia	sufiks		mnoga	biernik		
+filią	filia	sufiks		pojedyncza	narzędnik		
+filiami	filia	sufiks		mnoga	narzędnik		
+filii	filia	sufiks		pojedyncza	miejscownik		
+filiach	filia	sufiks		mnoga	miejscownik		
+filio	filia	sufiks		pojedyncza	wołacz		
+filiach	filia	sufiks		mnoga	wołacz		
+filia	filia	sufiks					
+	fil	sufiks					
