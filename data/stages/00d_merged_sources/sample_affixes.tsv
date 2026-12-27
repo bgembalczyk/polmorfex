@@ -1,19 +1,16 @@
 dataset	form	affix	affix_type	target_pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	slowotw.typ
-kaikki_enwiktionary		indo	prefiks						internacjonalizm
-kaikki_enwiktionary		homeo	prefiks						
-kaikki_enwiktionary		izo	prefiks						
 wiktionary_prefixes		asteno	prefiks						
 wiktionary_prefixes		cyklo	prefiks						
 wiktionary_prefixes		dynamo	prefiks						
-wiktionary_prefixes		homeo	prefiks						
-wiktionary_prefixes		izo	prefiks						
-wiktionary_suffixes	ała	eć	sufiks	czasownik					
-wiktionary_suffixes	ej	eć	sufiks	czasownik					
 wiktionary_suffixes		eć	sufiks	czasownik					
+kaikki_enwiktionary|wiktionary_prefixes		homeo	prefiks						
+kaikki_enwiktionary		indo	prefiks						internacjonalizm
+kaikki_enwiktionary|wiktionary_prefixes		izo	prefiks						
 wiktionary_suffixes		na	sufiks						
 wiktionary_suffixes		yl	sufiks	rzeczownik					
 wiktionary_suffixes	ano	eć	sufiks	czasownik					
 wiktionary_suffixes	ał	eć	sufiks	czasownik					
+wiktionary_suffixes	ała	eć	sufiks	czasownik					
 wiktionary_suffixes	ałaby	eć	sufiks	czasownik					
 wiktionary_suffixes	ałabym	eć	sufiks	czasownik					
 wiktionary_suffixes	ałabyś	eć	sufiks	czasownik					
@@ -36,6 +33,7 @@ wiktionary_suffixes	ałybyście	eć	sufiks	czasownik
 wiktionary_suffixes	ałybyśmy	eć	sufiks	czasownik					
 wiktionary_suffixes	ałyście	eć	sufiks	czasownik					
 wiktionary_suffixes	ałyśmy	eć	sufiks	czasownik					
+wiktionary_suffixes	ej	eć	sufiks	czasownik					
 wiktionary_suffixes	ejcie	eć	sufiks	czasownik					
 wiktionary_suffixes	eje	eć	sufiks	czasownik					
 wiktionary_suffixes	ejecie	eć	sufiks	czasownik					
@@ -73,6 +71,8 @@ wiktionary_suffixes	ną	na	sufiks	rzeczownik
 wiktionary_suffixes	nę	na	sufiks	rzeczownik					
 wiktionary_suffixes	owe	owa	sufiks	rzeczownik					
 wiktionary_suffixes	owej	owa	sufiks	rzeczownik					
+wiktionary_suffixes	owiskami	owisko	sufiks	rzeczownik					
+wiktionary_suffixes	owiskiem	owisko	sufiks	rzeczownik					
 wiktionary_suffixes	owiskom	owisko	sufiks	rzeczownik					
 wiktionary_suffixes	owisku	owisko	sufiks	rzeczownik					
 wiktionary_suffixes	owscy	owski	sufiks	przymiotnik					

@@ -1,8 +1,11 @@
 """Class of the ``merged_sources`` stage."""
 
+import tempfile
 import time
+from collections import defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast, override
 
 from polmorfex.core.constants import SAMPLE_MODULUS
@@ -19,19 +22,31 @@ from polmorfex.core.paths import MERGED_SOURCES_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.merged_sources.constants import (
     DATASET_COLUMN,
+    DATASET_SEPARATOR,
+    N_BUCKETS,
     SKIP_SUMMARY_KEYS,
+    TABLE_GROUP_COLUMNS,
     TABLE_KEY_COLUMNS,
     TABLE_SCHEMAS,
     TABLE_TYPES,
 )
 from polmorfex.pipeline.merged_sources.dataclasses import MergedSourcesOptions
+from polmorfex.pipeline.merged_sources.deduplication import (
+    Candidate,
+    DedupSpec,
+    DedupStats,
+    bucket_index,
+    build_dedup_spec,
+    deduplicate_group,
+)
 from polmorfex.pipeline.parsed_sources.constants import DIVIDER_COLUMN
 from polmorfex.pipeline.stage_result import StageResult
 from polmorfex.sources import SourceManifest
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-    from pathlib import Path
+
+_BUCKET_BUFFER_BYTES = 65536
 
 
 def _extract_key(cells: Sequence[str], key_indices: tuple[int, int]) -> str:
@@ -92,6 +107,8 @@ class _TablePlan:
     table_type: str
     out_columns: list[str]
     key_indices: tuple[int, int]
+    group_indices: tuple[int, int]
+    dedup_spec: DedupSpec
     inputs: list[_InputHeader]
 
 
@@ -155,7 +172,7 @@ def _plan_table(
     table_type: str,
     raw_inputs: list[tuple[str, Path]],
 ) -> _TablePlan:
-    """Build output column plan for one merged table type."""
+    """Build output column and dedup plans for one merged table type."""
     canonical = TABLE_SCHEMAS[table_type]
     canonical_set = frozenset(canonical)
     parsed_inputs: list[_InputHeader] = []
@@ -167,15 +184,23 @@ def _plan_table(
     out_norm = [col for col in canonical if col in seen_norm]
     out_columns = [DATASET_COLUMN, *out_norm]
     col_index = {name: idx for idx, name in enumerate(out_columns)}
+    payload_index = {name: idx for idx, name in enumerate(out_norm)}
     primary_name, fallback_name = TABLE_KEY_COLUMNS[table_type]
     key_indices = (
         col_index.get(primary_name, -1),
         col_index.get(fallback_name, -1),
     )
+    first_group, second_group = TABLE_GROUP_COLUMNS[table_type]
+    group_indices = (
+        payload_index.get(first_group, -1),
+        payload_index.get(second_group, -1),
+    )
     return _TablePlan(
         table_type=table_type,
         out_columns=out_columns,
         key_indices=key_indices,
+        group_indices=group_indices,
+        dedup_spec=build_dedup_spec(table_type, out_norm),
         inputs=parsed_inputs,
     )
 
@@ -191,16 +216,183 @@ def _column_copy_pairs(
     )
 
 
+@dataclass(slots=True)
+class _MergeState:
+    plan: _TablePlan
+    writer: _MergedTsvWriter
+    public_ids: frozenset[str]
+    input_per_dataset: dict[str, int]
+    per_dataset: dict[str, int]
+    stats: DedupStats
+
+
+def _write_candidate(state: _MergeState, candidate: Candidate) -> None:
+    """Emit one deduplicated candidate with sample isolation."""
+    datasets = candidate.datasets
+    for ds in datasets:
+        state.per_dataset[ds] = state.per_dataset.get(ds, 0) + 1
+    full_row = (DATASET_SEPARATOR.join(sorted(datasets)), *candidate.payload)
+    key = _extract_key(full_row, state.plan.key_indices)
+    if not candidate.private_only_cols:
+        public_datasets = sorted(d for d in datasets if d in state.public_ids)
+        if public_datasets:
+            public = [
+                DATASET_SEPARATOR.join(public_datasets),
+                *candidate.payload,
+            ]
+            sampled = in_canary_sample(key, SAMPLE_MODULUS)
+            state.writer.write_public(
+                full_row, public, sampled=sampled, key=key
+            )
+            return
+    state.writer.write_public(full_row, None, sampled=False, key=key)
+
+
+def _write_singleton(
+    state: _MergeState,
+    source: str,
+    payload: tuple[str, ...],
+) -> None:
+    """Fast path emitting a single-row group without Candidate alloc."""
+    state.per_dataset[source] = state.per_dataset.get(source, 0) + 1
+    full_row = (source, *payload)
+    key = _extract_key(full_row, state.plan.key_indices)
+    if source in state.public_ids:
+        sampled = in_canary_sample(key, SAMPLE_MODULUS)
+        state.writer.write_public(
+            full_row, list(full_row), sampled=sampled, key=key
+        )
+        return
+    state.writer.write_public(full_row, None, sampled=False, key=key)
+
+
+def _emit_groups(
+    state: _MergeState,
+    groups: dict[tuple[str, str], list[tuple[str, tuple[str, ...]]]],
+) -> None:
+    """Deduplicate and emit grouped rows in sorted key order."""
+    spec = state.plan.dedup_spec
+    for group_key in sorted(groups):
+        raw_rows = groups[group_key]
+        if len(raw_rows) == 1:
+            source, payload = raw_rows[0]
+            _write_singleton(state, source, payload)
+            continue
+        for candidate in deduplicate_group(
+            group_key, raw_rows, spec, state.public_ids, state.stats
+        ):
+            _write_candidate(state, candidate)
+
+
+def _merge_in_memory(state: _MergeState) -> None:
+    """Group and deduplicate smaller tables entirely in memory."""
+    groups: dict[tuple[str, str], list[tuple[str, tuple[str, ...]]]] = (
+        defaultdict(list)
+    )
+    out_width = len(state.plan.out_columns)
+    g1_idx, g2_idx = state.plan.group_indices
+    for info in state.plan.inputs:
+        copy_pairs = _column_copy_pairs(state.plan.out_columns, info)
+        expected_width = len(info.columns)
+        row = [""] * out_width
+        row[0] = info.source
+        count = 0
+        with info.path.open(encoding="utf-8") as reader:
+            reader.readline()
+            for line in reader:
+                cells = split_tsv_line(line)
+                if len(cells) != expected_width:
+                    msg = (
+                        f"Expected {expected_width} columns, got "
+                        f"{len(cells)} in {info.path}"
+                    )
+                    raise ValueError(msg)
+                for out_idx, in_idx in copy_pairs:
+                    row[out_idx] = cells[in_idx]
+                payload = tuple(row[1:])
+                first = payload[g1_idx] if g1_idx >= 0 else ""
+                second = payload[g2_idx] if g2_idx >= 0 else ""
+                groups[first, second].append((info.source, payload))
+                count += 1
+        state.input_per_dataset[info.source] = (
+            state.input_per_dataset.get(info.source, 0) + count
+        )
+    _emit_groups(state, groups)
+
+
+def _merge_bucketed(state: _MergeState) -> None:
+    """Partition large tables into deterministic hash buckets."""
+    out_width = len(state.plan.out_columns)
+    g1_idx, g2_idx = state.plan.group_indices
+    p_g1 = g1_idx + 1 if g1_idx >= 0 else -1
+    p_g2 = g2_idx + 1 if g2_idx >= 0 else -1
+    with tempfile.TemporaryDirectory(prefix="polmorfex_00d_") as tmp_name:
+        tmp_dir = Path(tmp_name)
+        bucket_paths = [
+            tmp_dir / f"bucket_{i:03d}.tsv" for i in range(N_BUCKETS)
+        ]
+        with ExitStack() as bucket_stack:
+            handles = [
+                bucket_stack.enter_context(
+                    path.open(
+                        "w",
+                        encoding="utf-8",
+                        buffering=_BUCKET_BUFFER_BYTES,
+                    )
+                )
+                for path in bucket_paths
+            ]
+            for info in state.plan.inputs:
+                copy_pairs = _column_copy_pairs(state.plan.out_columns, info)
+                expected_width = len(info.columns)
+                row = [""] * out_width
+                row[0] = info.source
+                count = 0
+                with info.path.open(encoding="utf-8") as reader:
+                    reader.readline()
+                    for line in reader:
+                        cells = split_tsv_line(line)
+                        if len(cells) != expected_width:
+                            msg = (
+                                f"Expected {expected_width} columns, got "
+                                f"{len(cells)} in {info.path}"
+                            )
+                            raise ValueError(msg)
+                        for out_idx, in_idx in copy_pairs:
+                            row[out_idx] = cells[in_idx]
+                        first = row[p_g1] if p_g1 >= 0 else ""
+                        second = row[p_g2] if p_g2 >= 0 else ""
+                        b_idx = bucket_index(first, second, N_BUCKETS)
+                        handles[b_idx].write("\t".join(row) + "\n")
+                        count += 1
+                state.input_per_dataset[info.source] = (
+                    state.input_per_dataset.get(info.source, 0) + count
+                )
+        for path in bucket_paths:
+            if path.stat().st_size == 0:
+                continue
+            groups: dict[
+                tuple[str, str], list[tuple[str, tuple[str, ...]]]
+            ] = defaultdict(list)
+            with path.open(encoding="utf-8") as reader:
+                for line in reader:
+                    cells = split_tsv_line(line)
+                    source = cells[0]
+                    payload = tuple(cells[1:])
+                    first = payload[g1_idx] if g1_idx >= 0 else ""
+                    second = payload[g2_idx] if g2_idx >= 0 else ""
+                    groups[first, second].append((source, payload))
+            _emit_groups(state, groups)
+            groups.clear()
+
+
 def _merge_one_table(
     plan: _TablePlan,
     output_dir: Path,
     public_ids: frozenset[str],
-) -> tuple[dict[str, object], dict[str, int]]:
-    """Stream all input TSVs for one type into a merged output table."""
+) -> tuple[dict[str, object], int, int, DedupStats]:
+    """Merge and deduplicate all inputs for one table type."""
     target = output_dir / f"{plan.table_type}.tsv"
-    per_dataset: dict[str, int] = {}
-    out_width = len(plan.out_columns)
-    primary_idx, fallback_idx = plan.key_indices
     with ExitStack() as stack:
         writer = _MergedTsvWriter.open_merged(
             stack,
@@ -208,47 +400,40 @@ def _merge_one_table(
             plan.out_columns,
             plan.key_indices,
         )
-        for info in plan.inputs:
-            copy_pairs = _column_copy_pairs(plan.out_columns, info)
-            expected_width = len(info.columns)
-            is_public = info.source in public_ids
-            row = [""] * out_width
-            row[0] = info.source
-            count = 0
-            with info.path.open(encoding="utf-8") as reader:
-                reader.readline()
-                for line in reader:
-                    cells = split_tsv_line(line)
-                    if len(cells) != expected_width:
-                        msg = (
-                            f"Expected {expected_width} columns, got "
-                            f"{len(cells)} in {info.path}"
-                        )
-                        raise ValueError(msg)
-                    for out_idx, in_idx in copy_pairs:
-                        row[out_idx] = cells[in_idx]
-                    key = (
-                        row[primary_idx]
-                        if primary_idx >= 0 and row[primary_idx]
-                        else (row[fallback_idx] if fallback_idx >= 0 else "")
-                    )
-                    sampled = is_public and in_canary_sample(
-                        key, SAMPLE_MODULUS
-                    )
-                    public = list(row) if is_public else None
-                    writer.write_public(
-                        tuple(row),
-                        public,
-                        sampled=sampled,
-                        key=key,
-                    )
-                    count += 1
-            per_dataset[info.source] = per_dataset.get(info.source, 0) + count
+        state = _MergeState(
+            plan=plan,
+            writer=writer,
+            public_ids=public_ids,
+            input_per_dataset={},
+            per_dataset={},
+            stats=DedupStats(),
+        )
+        if plan.table_type == "records":
+            _merge_bucketed(state)
+        else:
+            _merge_in_memory(state)
+    input_rows = sum(state.input_per_dataset.values())
+    output_rows = state.writer.rows
     entry: dict[str, object] = {
-        **writer.summary(output_dir),
-        "per_dataset": per_dataset,
+        **state.writer.summary(output_dir),
+        "input_rows": input_rows,
+        "input_per_dataset": dict(sorted(state.input_per_dataset.items())),
+        "per_dataset": dict(sorted(state.per_dataset.items())),
+        "dedup": state.stats.to_dict(),
     }
-    return entry, per_dataset
+    return entry, input_rows, output_rows, state.stats
+
+
+def _accumulate_dataset_counts(
+    target: dict[str, int],
+    counts: object,
+) -> None:
+    """Add per-dataset counts from a table summary dict."""
+    if not isinstance(counts, dict):
+        return
+    for source, count in counts.items():
+        if isinstance(source, str) and isinstance(count, int):
+            target[source] = target.get(source, 0) + count
 
 
 @dataclass(frozen=True, slots=True)
@@ -264,7 +449,7 @@ class MergedSources(StageResult):
     def merge(
         options: MergedSourcesOptions | None = None,
     ) -> MergedSources:
-        """Merge active Stage 00c tables into flat per-type tables."""
+        """Merge and deduplicate active Stage 00c tables."""
         t0 = time.perf_counter()
         opts = options if options is not None else MergedSourcesOptions()
         summary_path = prepare_output_dir(opts.output_dir)
@@ -299,23 +484,24 @@ class MergedSources(StageResult):
                 inputs_by_type,
             )
         tables_summary: dict[str, object] = {}
+        input_per_table: dict[str, int] = {}
         per_table: dict[str, int] = {}
         per_dataset_total: dict[str, int] = {}
+        agg_dedup = DedupStats()
         for table_type in TABLE_TYPES:
             raw_inputs = inputs_by_type[table_type]
             if not raw_inputs:
                 continue
             plan = _plan_table(table_type, raw_inputs)
-            entry, per_dataset = _merge_one_table(
+            entry, in_rows, out_rows, table_stats = _merge_one_table(
                 plan, opts.output_dir, public_ids
             )
             tables_summary[table_type] = entry
-            table_rows = sum(per_dataset.values())
-            per_table[table_type] = table_rows
-            for source, count in per_dataset.items():
-                per_dataset_total[source] = (
-                    per_dataset_total.get(source, 0) + count
-                )
+            input_per_table[table_type] = in_rows
+            per_table[table_type] = out_rows
+            agg_dedup.add(table_stats)
+            _accumulate_dataset_counts(per_dataset_total, entry["per_dataset"])
+        total_input_records = sum(input_per_table.values())
         total_records = sum(per_table.values())
         write_summary_yaml(
             summary_path,
@@ -324,14 +510,18 @@ class MergedSources(StageResult):
                 "description": (
                     "Stage 00d merged flat TSV tables (records.tsv,"
                     " affixes.tsv, relations.tsv) across Stage 00c"
-                    " sources with a dataset provenance column and"
+                    " sources with deterministic lossless deduplication"
+                    " (Levels 1-3), a dataset provenance column, and"
                     " normalized columns only."
                 ),
                 "tables": tables_summary,
                 "stats": {
+                    "input_per_table": input_per_table,
                     "per_table": per_table,
                     "per_dataset": dict(sorted(per_dataset_total.items())),
+                    "total_input_records": total_input_records,
                     "total_records": total_records,
+                    "dedup": agg_dedup.to_dict(),
                 },
             },
             public_keys=("stats",),
