@@ -17,9 +17,9 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     REPEATED_EXAMPLE_REASON,
 )
 from polmorfex.source_modules.plwordnet.cleanup.functions import (
-    _is_placeholder_example,
     clean_text,
     extract_plwn_entry,
+    is_placeholder_example,
 )
 from polmorfex.source_modules.plwordnet.cleanup.plwordnet_writer_base import (
     PlWordNetWriterBase,
@@ -86,7 +86,7 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
                     {
                         text
                         for text in map(clean_text, examples)
-                        if not _is_placeholder_example(text)
+                        if not is_placeholder_example(text)
                     }
                 )
         self.repeated_examples = frozenset(
@@ -108,7 +108,7 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         for text in texts:
             cleaned = clean_text(text)
             reason = ""
-            if _is_placeholder_example(cleaned):
+            if is_placeholder_example(cleaned):
                 reason = PLACEHOLDER_EXAMPLE_REASON
             elif cleaned in seen:
                 self.duplicate_examples += 1

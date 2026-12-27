@@ -152,7 +152,7 @@ def file_meta(
     return meta
 
 
-def _is_malformed_definition(definition: str) -> bool:
+def is_malformed_definition(definition: str) -> bool:
     """Return whether a definition is cut or has a stray mark."""
     return MALFORMED_DEFINITION.search(definition) is not None
 
@@ -163,13 +163,13 @@ def clean_text(text: str) -> str:
     return unicodedata.normalize("NFC", text)
 
 
-def _is_placeholder_example(text: str) -> bool:
+def is_placeholder_example(text: str) -> bool:
     """Return whether an example has no words, only a mark or code."""
     code = len(text) <= CODE_LENGTH and text.isalpha() and text.islower()
     return code or not TWO_LETTERS.search(text)
 
 
-def _relation_columns(row: Mapping[str, str], prefix: str) -> list[list[Any]]:
+def relation_columns(row: Mapping[str, str], prefix: str) -> list[list[Any]]:
     """Load the columns of the relation attributes below ``prefix``."""
     return [
         cast("list[Any]", json.loads(row[f"{prefix}.attributes.{key}"]))
@@ -192,7 +192,7 @@ def extract_plwn_synset(
     raw_tags = row.get("record.children.tag", "")
     if raw_tags:
         tags = cast("list[str]", json.loads(raw_tags))
-        attributes = _relation_columns(row, "record.children")
+        attributes = relation_columns(row, "record.children")
         texts = cast(
             "list[str | None]", json.loads(row["record.children.text"])
         )
@@ -247,7 +247,7 @@ def extract_plwn_entry(
     if sids[0] is not None or ssyns[0] is not None or ctags[0] is not None:
         msg = f"Unexpected Lemma attributes/children in {pos_num}"
         raise ValueError(msg)
-    attributes = _relation_columns(row, "record.children.children")
+    attributes = relation_columns(row, "record.children.children")
     ctexts = cast(
         "list[list[str | None] | None]",
         json.loads(row["record.children.children.text"]),
@@ -316,7 +316,7 @@ def write_plwn_relation_types(
     return meta
 
 
-def _write_relations(
+def write_relations(
     root: Path,
     target: Path,
     columns: tuple[str, ...],
@@ -349,7 +349,7 @@ def _write_relations(
     return {"relations_file": meta}
 
 
-def _write_senses(
+def write_senses(
     root: Path, target: Path, state: PlwnState, *, public: bool
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Write ``senses.tsv`` with the rows of the entries and synsets.
@@ -404,7 +404,7 @@ def _write_senses(
     return {"senses_file": meta}, {"deferred_senses_file": deferred}
 
 
-def _check_parts_of_speech(state: PlwnState) -> None:
+def check_parts_of_speech(state: PlwnState) -> None:
     """Refuse a synset whose part of speech is not of its entries.
 
     All synsets and senses are checked, also those which left.
@@ -432,7 +432,7 @@ def _check_parts_of_speech(state: PlwnState) -> None:
             raise ValueError(msg)
 
 
-def _write_deferred_relations(
+def write_deferred_relations(
     root: Path, target: Path, nodes: PlwnNodes, *, public: bool
 ) -> dict[str, Any]:
     """Write the deferred relations of ``nodes`` in source order."""
@@ -455,7 +455,7 @@ def _write_deferred_relations(
     return {f"deferred_{target.stem}_file": meta}
 
 
-def _write_pos_exceptions(
+def write_pos_exceptions(
     root: Path, directory: Path, state: PlwnState, *, public: bool
 ) -> dict[str, Any]:
     """Write the part of speech of the synsets without a sense row.
@@ -511,11 +511,11 @@ def write_plwn_links(
     types = write_plwn_relation_types(
         root, directory, written, listed=state.listed, public=public
     )
-    shared, lost_senses = _write_senses(
+    shared, lost_senses = write_senses(
         root, directory / "senses.tsv", state, public=public
     )
-    _check_parts_of_speech(state)
-    exceptions = _write_pos_exceptions(root, directory, state, public=public)
+    check_parts_of_speech(state)
+    exceptions = write_pos_exceptions(root, directory, state, public=public)
     if types is not None:
         shared["relation_types_file"] = types
     found = {}
@@ -536,12 +536,10 @@ def write_plwn_links(
         ),
     ):
         target = directory / name
-        relations = _write_relations(
+        relations = write_relations(
             root, target, columns, (nodes, kept, keys), public=public
         )
-        deferred = _write_deferred_relations(
-            root, target, nodes, public=public
-        )
+        deferred = write_deferred_relations(root, target, nodes, public=public)
         if key == PLWN_SYNSETS_KEY:
             found[key] = (relations | shared | exceptions, deferred)
         else:

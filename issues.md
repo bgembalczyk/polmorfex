@@ -1425,7 +1425,7 @@ tylko `json_values` i `COMMON_NAME`
   wprost jako literały `("relation", "rel_type", "dc_type",
   "dc_identifier", "dc_description", "inverse")`. Zaktualizować
   import w `functions.py`.
-- [ ] W `src/polmorfex/source_modules/plwordnet/cleanup/functions.py`
+- [x] W `src/polmorfex/source_modules/plwordnet/cleanup/functions.py`
   upublicznić przez usunięcie wiodącego `_` funkcje:
   `_is_malformed_definition`, `_is_placeholder_example`,
   `_relation_columns`, `_write_relations`,

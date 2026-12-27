@@ -17,9 +17,9 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     SYNONYM_DEFINITION_REASON,
 )
 from polmorfex.source_modules.plwordnet.cleanup.functions import (
-    _is_malformed_definition,
     clean_text,
     extract_plwn_synset,
+    is_malformed_definition,
     shorten_id,
 )
 from polmorfex.source_modules.plwordnet.cleanup.plwordnet_writer_base import (
@@ -72,7 +72,7 @@ class PlWordNetSynsetWriter(PlWordNetWriterBase):
         _, _, ili, _, raw_definition = flat
         definition = clean_text(raw_definition)
         reason = ""
-        if _is_malformed_definition(definition):
+        if is_malformed_definition(definition):
             reason = MALFORMED_DEFINITION_REASON
         elif definition and self._is_headword(row["id"], definition):
             reason = SYNONYM_DEFINITION_REASON
