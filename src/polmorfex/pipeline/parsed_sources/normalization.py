@@ -268,7 +268,23 @@ TAG_PERSON_MAP: dict[str, str] = {
 }
 TAG_DEGREE_MAP: dict[str, str] = {"comparative": "com", "superlative": "sup"}
 
-# Adjectival paradigm matching 00b SUMMARY.yaml paradigm_forms.
+# Slot-specific tags stripped before expanding PARADIGM_FORMS so base
+# gender/number/case never leak into generated paradigm rows.
+_PARADIGM_STRIP_TAGS: frozenset[str] = frozenset(
+    {
+        "animate",
+        "feminine",
+        "inanimate",
+        "masculine",
+        "neuter",
+        "nonvirile",
+        "personal",
+        "plural",
+        "singular",
+        "virile",
+        *TAG_CASE_MAP,
+    }
+)
 PARADIGM_FORMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("ego", ("genitive", "masculine", "singular")),
     ("ej", ("feminine", "genitive", "singular")),
@@ -881,9 +897,12 @@ def _build_kaikki_en_declinable(
         rows: list[NormalizedRow] = [(word, lemma, pos, base_ctag)]
         if word.endswith("y"):
             stem = word[:-1]
+            paradigm_base = [
+                t for t in base_tags if t not in _PARADIGM_STRIP_TAGS
+            ]
             for ending, ptags in PARADIGM_FORMS:
                 ppos, pctag = normalize_enwikt_tags(
-                    pos_raw, [*base_tags, *ptags], head_args2_exc=exc
+                    pos_raw, [*paradigm_base, *ptags], head_args2_exc=exc
                 )
                 rows.append((stem + ending, lemma, ppos, pctag))
         rows.extend(

@@ -194,6 +194,35 @@ def _format_tail(
     )
 
 
+def _write_expanded_rows(
+    writer: IO[str],
+    expanded: list[tuple[str, str, str, str]],
+    tail: str,
+    seen: set[str],
+    active: list[bool],
+) -> int:
+    """Deduplicate, track active columns, and write expanded rows."""
+    written = 0
+    for form, lemma, pos, ctag in expanded:
+        feat_cols = split_ctag_columns(ctag)
+        out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}{tail}"
+        if out_line in seen:
+            continue
+        seen.add(out_line)
+        if form:
+            active[0] = True
+        if lemma:
+            active[1] = True
+        if pos:
+            active[2] = True
+        for offset, val in enumerate(feat_cols.split("\t"), 3):
+            if val:
+                active[offset] = True
+        writer.write(out_line)
+        written += 1
+    return written
+
+
 def _normalize_stream(
     reader: IO[str],
     writer: IO[str],
@@ -222,23 +251,7 @@ def _normalize_stream(
             continue
         raw_cells = rewrite_raw(cells) if rewrite_raw is not None else cells
         tail = _format_tail(raw_cells, raw_idx, source_idx, rest_idx)
-        for form, lemma, pos, ctag in expanded:
-            feat_cols = split_ctag_columns(ctag)
-            out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}{tail}"
-            if out_line in seen:
-                continue
-            seen.add(out_line)
-            if form:
-                active[0] = True
-            if lemma:
-                active[1] = True
-            if pos:
-                active[2] = True
-            for offset, val in enumerate(feat_cols.split("\t"), 3):
-                if val:
-                    active[offset] = True
-            writer.write(out_line)
-            row_count += 1
+        row_count += _write_expanded_rows(writer, expanded, tail, seen, active)
     return row_count, active
 
 
@@ -433,6 +446,240 @@ def _attach_deferred(
         }
 
 
+_KAIKKI_EN_MERGE_KEYS: tuple[str, ...] = (
+    "records",
+    "inflected_forms",
+    "declinable_forms",
+)
+
+
+def _prepare_kaikki_en_part(
+    raw_header: list[str], ctx: TableContext
+) -> tuple[int, int | None]:
+    front = TABLE_DIVIDERS[("kaikki_enwiktionary", ctx.filename)]
+    _column_plan(raw_header, frozenset(), front, ctx.rel)
+    if "senses.id.hash" not in raw_header:
+        msg = f"Missing required column 'senses.id.hash' in {ctx.rel}"
+        raise ValueError(msg)
+    is_records = ctx.filename == "records.tsv"
+    tags_idx = (
+        raw_header.index("senses.tags")
+        if is_records and "senses.tags" in raw_header
+        else None
+    )
+    return raw_header.index("senses.id.hash"), tags_idx
+
+
+def _stream_kaikki_en_part(
+    writer: IO[str],
+    ctx: TableContext,
+    dst_root: Path,
+    *,
+    seen: set[str],
+    active: list[bool],
+) -> tuple[int, int]:
+    """Stream one ``kaikki_enwiktionary`` table into the merged TSV."""
+    src = ctx.src_root / ctx.rel
+    is_records = ctx.filename == "records.tsv"
+    with src.open(encoding="utf-8") as reader:
+        first = reader.readline()
+        if not first:
+            return 0, 0
+        raw_header = split_tsv_line(first)
+        hash_idx, tags_idx = _prepare_kaikki_en_part(raw_header, ctx)
+        norm = build_table_normalizer(ctx, raw_header)
+        rewrite_raw = (
+            build_raw_rewriter(ctx, raw_header) if is_records else None
+        )
+        deferred = _DeferredWriter(dst_root, ctx.rel, raw_header)
+        row_count = 0
+        try:
+            for line in reader:
+                cells = split_tsv_line(line)
+                try:
+                    expanded = norm(cells)
+                except DeferRowError as exc:
+                    deferred.write(cells, exc)
+                    continue
+                raw_cells = (
+                    rewrite_raw(cells) if rewrite_raw is not None else cells
+                )
+                tags_val = raw_cells[tags_idx] if tags_idx is not None else ""
+                tail = (
+                    f"\t{DIVIDER_NORM_VALUE}\t{tags_val}"
+                    f"\t{DIVIDER_RAW_VALUE}\t{raw_cells[hash_idx]}\n"
+                )
+                row_count += _write_expanded_rows(
+                    writer, expanded, tail, seen, active
+                )
+        finally:
+            deferred.close()
+    return row_count, deferred.count
+
+
+def _build_kaikki_en_merged_file(
+    dst_root: Path,
+    rel: str,
+    inputs: list[TableContext],
+    *,
+    forced_norm_idx: list[int] | None = None,
+) -> tuple[_FileOutcome, list[dict[str, Any]]]:
+    """Merge ``kaikki_enwiktionary`` inputs into ``dst_root/rel``."""
+    target = dst_root / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    write_path = target.with_suffix(f"{target.suffix}.tmp")
+    out_header = [
+        *NORMALIZED_COLUMNS,
+        DIVIDER_NORM_COLUMN,
+        "senses.tags",
+        DIVIDER_RAW_COLUMN,
+        "senses.id.hash",
+    ]
+    seen: set[str] = set()
+    active = [False] * len(NORMALIZED_COLUMNS)
+    total_rows = 0
+    total_deferred = 0
+    deferred_files: list[dict[str, Any]] = []
+    with write_path.open("w", encoding="utf-8", newline="\n") as writer:
+        writer.write("\t".join(out_header) + "\n")
+        for ctx in inputs:
+            part_rows, part_deferred = _stream_kaikki_en_part(
+                writer, ctx, dst_root, seen=seen, active=active
+            )
+            total_rows += part_rows
+            total_deferred += part_deferred
+            if part_deferred:
+                dpath = dst_root / "deferred" / ctx.rel
+                deferred_files.append(
+                    {
+                        "path": f"deferred/{ctx.rel}",
+                        "rows": part_deferred,
+                        "bytes": dpath.stat().st_size,
+                    }
+                )
+    kept_norm_idx = (
+        forced_norm_idx
+        if forced_norm_idx is not None
+        else [i for i, is_on in enumerate(active) if is_on]
+    )
+    if len(kept_norm_idx) == len(NORMALIZED_COLUMNS):
+        write_path.replace(target)
+    else:
+        _prune_empty_norm_cols(write_path, target, out_header, kept_norm_idx)
+    return (
+        _FileOutcome(
+            target.stat().st_size, total_rows, total_deferred, kept_norm_idx
+        ),
+        deferred_files,
+    )
+
+
+def _merge_kaikki_en_container(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+) -> tuple[dict[str, Any], int]:
+    """Merge ``records``, ``inflected_forms``, ``declinable_forms``."""
+    full_inputs: list[TableContext] = []
+    sample_inputs: list[TableContext] = []
+    for key in _KAIKKI_EN_MERGE_KEYS:
+        child = node.get(key)
+        if not isinstance(child, dict) or not isinstance(
+            raw_path := child.get("path"), str
+        ):
+            continue
+        filename = PurePosixPath(raw_path).name
+        full_ctx = TableContext(
+            src_root=src_root,
+            source="kaikki_enwiktionary",
+            filename=filename,
+            rel=raw_path,
+            full_path=src_root / raw_path,
+        )
+        full_inputs.append(full_ctx)
+        sample = child.get("sample_file")
+        if isinstance(sample, dict) and isinstance(
+            spath := sample.get("path"), str
+        ):
+            sample_inputs.append(
+                TableContext(
+                    src_root=src_root,
+                    source="kaikki_enwiktionary",
+                    filename=filename,
+                    rel=spath,
+                    full_path=src_root / raw_path,
+                )
+            )
+    records_node = node["records"]
+    rel = cast("str", records_node["path"])
+    outcome, deferred_files = _build_kaikki_en_merged_file(
+        dst_root, rel, full_inputs
+    )
+    kept_idx = outcome.norm_idx or []
+    merged_cols = [
+        *(NORMALIZED_COLUMNS[i] for i in kept_idx),
+        DIVIDER_NORM_COLUMN,
+        "senses.tags",
+        DIVIDER_RAW_COLUMN,
+        "senses.id.hash",
+    ]
+    entry: dict[str, Any] = {
+        "path": rel,
+        "rows": outcome.rows,
+        "bytes": outcome.size,
+        "columns": merged_cols,
+        "json_columns": ["senses.id.hash"],
+    }
+    if deferred_files:
+        entry["deferred_file"] = deferred_files[0]
+        if len(deferred_files) > 1:
+            entry["deferred_files"] = deferred_files
+    if sample_inputs and isinstance(
+        sample_node := records_node.get("sample_file"), dict
+    ):
+        srel = cast("str", sample_node["path"])
+        soutcome, _sdef = _build_kaikki_en_merged_file(
+            dst_root,
+            srel,
+            sample_inputs,
+            forced_norm_idx=outcome.norm_idx,
+        )
+        entry["sample_file"] = {
+            "path": srel,
+            "rows": soutcome.rows,
+            "bytes": soutcome.size,
+            "columns": merged_cols,
+        }
+    return {"records": entry}, outcome.rows
+
+
+def _should_merge_kaikki_en(
+    source: str, node: dict[str, Any], *, has_path: bool
+) -> bool:
+    return (
+        source == "kaikki_enwiktionary"
+        and not has_path
+        and ("kaikki_enwiktionary", "records.tsv") in TABLE_DIVIDERS
+        and isinstance(node.get("records"), dict)
+        and isinstance(node["records"].get("path"), str)
+    )
+
+
+def _copy_own_if_kept(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+    source: str,
+    *,
+    should_copy: bool,
+) -> tuple[
+    frozenset[str], tuple[str, ...] | None, TableContext | None, _FileOutcome
+]:
+    if not should_copy:
+        return frozenset(), None, None, _FileOutcome(0, 0, 0, None)
+    return _copy_own_file(src_root, dst_root, node, source)
+
+
 def _copy_node(
     src_root: Path,
     dst_root: Path,
@@ -444,19 +691,14 @@ def _copy_node(
     """Copy or normalize non-deferred Stage 00b files under ``node``."""
     raw_path = node.get("path")
     has_path = isinstance(raw_path, str)
+    if _should_merge_kaikki_en(source, node, has_path=has_path):
+        return _merge_kaikki_en_container(src_root, dst_root, node)
     keep_own = not isinstance(raw_path, str) or _is_kept_path(
         raw_path, allowed_files
     )
-    dropped: frozenset[str]
-    front: tuple[str, ...] | None
-    ctx: TableContext | None
-    if has_path and keep_own:
-        dropped, front, ctx, outcome = _copy_own_file(
-            src_root, dst_root, node, source
-        )
-    else:
-        dropped, front, ctx = frozenset(), None, None
-        outcome = _FileOutcome(0, 0, 0, None)
+    dropped, front, ctx, outcome = _copy_own_if_kept(
+        src_root, dst_root, node, source, should_copy=has_path and keep_own
+    )
     rows = outcome.rows
     copied: dict[str, Any] = {}
     for key, value in node.items():

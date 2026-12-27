@@ -565,7 +565,7 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
 
 
 def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
-    """Test inflected, declinable (1->N), and records (pl ignored)."""
+    """Merge records, inflected, and declinable into one records.tsv."""
     native = tmp_path / "words"
     src = native / "kaikki_enwiktionary"
     src.mkdir(parents=True)
@@ -584,6 +584,11 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         '"cię"\t"pron"\t"ty"\t1\t"h1"\n',
         encoding="utf-8",
     )
+    (src / "sample_inflected_forms.tsv").write_text(
+        "word\tpos\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"cię"\t"pron"\t"ty"\t1\t"h1"\n',
+        encoding="utf-8",
+    )
     (src / "declinable_forms_tags_schemas.tsv").write_text(
         'schema_id\tsenses.tags\n1\t["comparative"]\n', encoding="utf-8"
     )
@@ -594,6 +599,11 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         "record_row\thead_templates.args.2\n", encoding="utf-8"
     )
     (src / "declinable_forms.tsv").write_text(
+        "word\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"lepszy"\t"dobry"\t1\t"d1"\n',
+        encoding="utf-8",
+    )
+    (src / "sample_declinable_forms.tsv").write_text(
         "word\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
         '"lepszy"\t"dobry"\t1\t"d1"\n',
         encoding="utf-8",
@@ -618,6 +628,12 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         '"impf"\t"verb"\t3\t"r5"\t"pisać"\n',
         encoding="utf-8",
     )
+    (src / "sample_records.tsv").write_text(
+        "head_templates.args.1\tpos\tsenses.tags\tsenses.id.hash\tword\n"
+        '"pl"\t"prefix"\t1\t"r1"\t"pseudo-"\n'
+        '"impf"\t"verb"\t3\t"r5"\t"pisać"\n',
+        encoding="utf-8",
+    )
     output, summary = _run_parse(
         tmp_path,
         native,
@@ -626,87 +642,139 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
                 "inflected_forms": {
                     "path": "kaikki_enwiktionary/inflected_forms.tsv",
                     "rows": 1,
+                    "sample_file": {
+                        "path": (
+                            "kaikki_enwiktionary/sample_inflected_forms.tsv"
+                        ),
+                        "rows": 1,
+                    },
+                },
+                "declinable_forms": {
+                    "path": "kaikki_enwiktionary/declinable_forms.tsv",
+                    "rows": 1,
+                    "sample_file": {
+                        "path": (
+                            "kaikki_enwiktionary/sample_declinable_forms.tsv"
+                        ),
+                        "rows": 1,
+                    },
+                },
+                "records": {
+                    "path": "kaikki_enwiktionary/records.tsv",
+                    "rows": 5,
+                    "sample_file": {
+                        "path": "kaikki_enwiktionary/sample_records.tsv",
+                        "rows": 2,
+                    },
+                },
+            }
+        },
+    )
+    dst = output / "kaikki_enwiktionary"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "sample_records.tsv",
+    ]
+    lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    expected_hdr = (
+        "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\todm.rodzaj\t"
+        "czas.aspekt\tczas.przechodniość\tprzym_przysl.stopień\tzaim.akcent\t"
+        f"{DIVIDER_NORM_COLUMN}\tsenses.tags\t{DIVIDER_RAW_COLUMN}\t"
+        "senses.id.hash"
+    )
+    assert lines[0] == expected_hdr
+    expected_total_lines = 31
+    assert len(lines) == expected_total_lines
+    assert lines[1].startswith("\tpseudo-\tafiks\t")
+    assert lines[1].endswith(
+        f'{DIVIDER_NORM_VALUE}\tcolloquial\t{DIVIDER_RAW_VALUE}\t"r1"'
+    )
+    assert lines[5].startswith("\tpisać\tczasownik\t\t\t\t\tniedokonany\t")
+    assert lines[5].endswith(
+        f'{DIVIDER_NORM_VALUE}\tliterary\t{DIVIDER_RAW_VALUE}\t"r5"'
+    )
+    assert lines[6].startswith("cię\tty\tzaimek\t\tpojedyncza\tbiernik\t")
+    assert lines[6].endswith(
+        f'{DIVIDER_NORM_VALUE}\t\t{DIVIDER_RAW_VALUE}\t"h1"'
+    )
+    assert lines[7].startswith("ciebie\tty\tzaimek\t")
+    assert lines[8].startswith("lepszy\tdobry\tprzymiotnik\t")
+    assert lines[-1].startswith("lepszy_alt\tdobry\tprzymiotnik\t")
+    sample_lines = (
+        (dst / "sample_records.tsv").read_text(encoding="utf-8").splitlines()
+    )
+    assert sample_lines[0] == expected_hdr
+    # 2 records + 2 inflected + 23 declinable + header.
+    expected_sample_lines = 28
+    assert len(sample_lines) == expected_sample_lines
+    assert summary["stats"] == {
+        "per_source": {"kaikki_enwiktionary": 30},
+        "total_records": 30,
+    }
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    assert list(tables["kaikki_enwiktionary"]) == ["records"]
+    assert tables["kaikki_enwiktionary"]["records"]["rows"] == (
+        expected_total_lines - 1
+    )
+
+
+def test_kaikki_en_declinable_does_not_leak_base_tags(tmp_path: Path) -> None:
+    """Base masculine/singular must not leak into paradigm rows."""
+    native = tmp_path / "words"
+    src = native / "kaikki_enwiktionary"
+    src.mkdir(parents=True)
+    (src / "declinable_forms_tags_schemas.tsv").write_text(
+        "schema_id\tsenses.tags\n"
+        '1\t["adjectival","masculine","participle","passive","singular"]\n',
+        encoding="utf-8",
+    )
+    (src / "declinable_forms_alternatives.tsv").write_text(
+        "record_row\tform\n", encoding="utf-8"
+    )
+    (src / "declinable_forms_head_args2_exceptions.tsv").write_text(
+        "record_row\thead_templates.args.2\n", encoding="utf-8"
+    )
+    (src / "declinable_forms.tsv").write_text(
+        "word\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"pity"\t"pić"\t1\t"ZWRm8kgh"\n',
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "head_templates.args.1\tpos\tsenses.tags\tsenses.id.hash\tword\n",
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_enwiktionary": {
+                "records": {
+                    "path": "kaikki_enwiktionary/records.tsv",
+                    "rows": 0,
                 },
                 "declinable_forms": {
                     "path": "kaikki_enwiktionary/declinable_forms.tsv",
                     "rows": 1,
                 },
-                "records": {
-                    "path": "kaikki_enwiktionary/records.tsv",
-                    "rows": 5,
-                },
             }
         },
     )
-    inf_lines = (
-        (output / "kaikki_enwiktionary" / "inflected_forms.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    expected_inf_lines = 3
-    assert len(inf_lines) == expected_inf_lines
-    assert inf_lines[0].startswith(
-        "form\tlemma\tpos\todm.liczba\todm.przypadek\tzaim.akcent\t"
-        f"{DIVIDER_COLUMN}\t"
-    )
-    assert inf_lines[1].startswith(
-        "cię\tty\tzaimek\tpojedyncza\tbiernik\tnieakcentowana\t"
-    )
-    assert inf_lines[2].startswith(
-        "ciebie\tty\tzaimek\tpojedyncza\tbiernik\tnieakcentowana\t"
-    )
-
-    dec_lines = (
-        (output / "kaikki_enwiktionary" / "declinable_forms.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    # 1 base + 21 paradigm forms + 1 alternative + header.
-    expected_dec_lines = 24
-    assert len(dec_lines) == expected_dec_lines
-    assert dec_lines[1].startswith(
-        "lepszy\tdobry\tprzymiotnik\t\t\t\twyższy\t"
-    )
-    assert dec_lines[2].startswith(
-        "lepszego\tdobry\tprzymiotnik\tpojedyncza\tdopełniacz\t"
-        "męski osobowy, męski żywotny, męski nieżywotny\twyższy\t"
-    )
-    assert dec_lines[-1].startswith(
-        "lepszy_alt\tdobry\tprzymiotnik\t\t\t\twyższy\t"
-    )
-
-    rec_lines = (
+    rows = (
         (output / "kaikki_enwiktionary" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert rec_lines[0] == (
-        "lemma\tpos\tpodklasa\todm.rodzaj\tczas.aspekt\tczas.przechodniość\t"
-        f"{DIVIDER_NORM_COLUMN}\tsenses.tags\t{DIVIDER_RAW_COLUMN}\t"
-        "senses.id.hash"
-    )
-    assert rec_lines[1].startswith("pseudo-\tafiks\t\t\t\t\t")
-    assert rec_lines[1].endswith(
-        f'{DIVIDER_NORM_VALUE}\tcolloquial\t{DIVIDER_RAW_VALUE}\t"r1"'
-    )
-    assert rec_lines[2].startswith("zima\tprzysłówek\t\t\t\t\t")
-    assert rec_lines[2].endswith(
-        f'{DIVIDER_NORM_VALUE}\t\t{DIVIDER_RAW_VALUE}\t"r2"'
-    )
-    assert rec_lines[3].startswith(
-        "przyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t\t\t"
-    )
-    assert rec_lines[4].startswith("dom\trzeczownik\t\tmęski nieżywotny\t\t\t")
-    assert rec_lines[5].startswith(
-        "pisać\tczasownik\t\t\tniedokonany\tprzechodni\t"
-    )
-    assert rec_lines[5].endswith(
-        f'{DIVIDER_NORM_VALUE}\tliterary\t{DIVIDER_RAW_VALUE}\t"r5"'
-    )
-    assert summary["stats"] == {
-        "per_source": {"kaikki_enwiktionary": 30},
-        "total_records": 30,
+    hdr = rows[0].split("\t")
+    by_form = {
+        line.split("\t")[0]: dict(zip(hdr, line.split("\t"), strict=True))
+        for line in rows[1:]
     }
+    assert by_form["pitej"]["odm.liczba"] == "pojedyncza"
+    assert by_form["pitej"]["odm.rodzaj"] == "żeński"
+    assert by_form["pitą"]["odm.rodzaj"] == "żeński"
+    assert by_form["pitych"]["odm.liczba"] == "mnoga"
+    assert by_form["pitymi"]["odm.liczba"] == "mnoga"
 
 
 def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:

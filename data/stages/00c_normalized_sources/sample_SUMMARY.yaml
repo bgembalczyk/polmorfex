@@ -44,28 +44,10 @@ tables:
     - DIVIDER
     - ns
     - dataset
-  kaikki_enwiktionary/sample_declinable_forms.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms.tsv
-    storage: git
-    rows: 2203
-    bytes: 340287
-    columns:
-    - form
-    - lemma
-    - pos
-    - podklasa
-    - odm.liczba
-    - odm.przypadek
-    - odm.rodzaj
-    - przym_przysl.stopień
-    - DIVIDER
-    - senses.id.hash
-    - sources
-  kaikki_enwiktionary/sample_inflected_forms.tsv:
-    path: kaikki_enwiktionary/sample_inflected_forms.tsv
-    storage: git
-    rows: 100
-    bytes: 13578
+  kaikki_enwiktionary/sample_records.tsv:
+    path: kaikki_enwiktionary/sample_records.tsv
+    rows: 2839
+    bytes: 425626
     columns:
     - form
     - lemma
@@ -76,30 +58,14 @@ tables:
     - odm.rodzaj
     - czas.tryb
     - czas.aspekt
+    - czas.przechodniość
     - czas_zaim.osoba
     - przym_przysl.stopień
     - zaim.akcent
-    - DIVIDER
-    - senses.id.hash
-    - sources
-  kaikki_enwiktionary/sample_records.tsv:
-    path: kaikki_enwiktionary/sample_records.tsv
-    storage: git
-    rows: 536
-    bytes: 64510
-    columns:
-    - lemma
-    - pos
-    - podklasa
-    - odm.liczba
-    - odm.rodzaj
-    - czas.aspekt
-    - czas.przechodniość
     - DIVIDER_NORM
     - senses.tags
     - DIVIDER_RAW
     - senses.id.hash
-    - sources
   kaikki_plwiktionary/sample_etymology_links.tsv:
     path: kaikki_plwiktionary/sample_etymology_links.tsv
     storage: git
