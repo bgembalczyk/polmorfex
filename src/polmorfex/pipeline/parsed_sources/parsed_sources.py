@@ -146,8 +146,6 @@ def _normalize_stream(
     norm = build_table_normalizer(ctx, deferred.header)
     seen: set[str] = set()
     active = [False] * len(NORMALIZED_COLUMNS)
-    active[0] = True
-    active[1] = True
     row_count = 0
     for line in reader:
         cells = split_tsv_line(line)
@@ -166,6 +164,10 @@ def _normalize_stream(
             if out_line in seen:
                 continue
             seen.add(out_line)
+            if form:
+                active[0] = True
+            if lemma:
+                active[1] = True
             if pos:
                 active[2] = True
             for offset, val in enumerate(feat_cols.split("\t"), 3):

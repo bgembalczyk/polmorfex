@@ -1,101 +1,101 @@
-form	lemma	pos	DIVIDER	sources
-	tracz bielaczek	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	bruzdonosy	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	menopauzalny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	hipertrofia łechtaczki	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	powolny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	pogonić ... kota	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	ropucha wodna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	przekopnica właściwa	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	przedsprzedaż	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	wylękniony	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	rozświetlacz	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	samochód policyjny	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	trzcina pospolita	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	trąba powietrzna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	biegus brodźcowaty	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	defekator	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	dębiczanka	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	kapslowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	elektroradiologia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	pomaluśku	przysłówek	<-- NORMALIZED | RAW -->	plwordnet
-	winglet	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	konchowanie uszu	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	łabędź trąbiący	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	wymoczkowaty	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	Dziadek	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	ceklarz	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	dwuboista	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	kataster wodny	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	zaskorupianie się	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	proboszczowski	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	Saudyjczyk	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	podchmielać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	barczja alpejska	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	zadanie kłamu	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	symultanizm	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	echolalia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	powątpiewać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	ćpać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	kolczak smukły	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	sowietologia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	gobijski	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	czerpalnik	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	matinka	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	skalnica nakrapiana	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	ćwierćton	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	zrumienienie	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	napój bezalkoholowy	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	klubowiec	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	radar meteorologiczny	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	kusacz duży	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	asymetria	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	kostropaty	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	makia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	kreskowany	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	bezstronny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	calowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	kanczylowate	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	piaskolec	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	polityka przemysłowa	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	referendum gminne	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	smakowicie	przysłówek	<-- NORMALIZED | RAW -->	plwordnet
-	czterdziestomilionowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	łopatologicznie	przysłówek	<-- NORMALIZED | RAW -->	plwordnet
-	tyroksyna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	nadszarpać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	lirogony	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	srebrzykokształtne	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	szymanowski	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	sztutowski	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	timokratyczny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	galeria bojowa	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	gardłacz	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	androginia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	porak	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	pszenica makaronowa	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	krewetka zmienna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	numerus clausus	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	żywy kościotrup	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	mruknąć	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	anginka	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	nasilić się	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	podać się	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	starszy sztygar	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	tabelaryczny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	brygadowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	nerecznica walijska	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	dziadek	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	stuła	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	utrwalać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	proklamować	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	pan i władca	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	fałszywa polędwica	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	tiazol	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	uprzykrzać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
-	holsztyński	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	nota	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	dyżurna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	arkuszowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
-	odciągnięcie	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
-	apetyczniejszy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+lemma	pos	DIVIDER	sources
+tracz bielaczek	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+bruzdonosy	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+menopauzalny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+hipertrofia łechtaczki	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+powolny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+pogonić ... kota	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+ropucha wodna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+przekopnica właściwa	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+przedsprzedaż	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+wylękniony	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+rozświetlacz	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+samochód policyjny	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+trzcina pospolita	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+trąba powietrzna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+biegus brodźcowaty	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+defekator	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+dębiczanka	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+kapslowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+elektroradiologia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+pomaluśku	przysłówek	<-- NORMALIZED | RAW -->	plwordnet
+winglet	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+konchowanie uszu	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+łabędź trąbiący	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+wymoczkowaty	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+Dziadek	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+ceklarz	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+dwuboista	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+kataster wodny	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+zaskorupianie się	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+proboszczowski	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+Saudyjczyk	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+podchmielać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+barczja alpejska	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+zadanie kłamu	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+symultanizm	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+echolalia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+powątpiewać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+ćpać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+kolczak smukły	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+sowietologia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+gobijski	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+czerpalnik	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+matinka	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+skalnica nakrapiana	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+ćwierćton	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+zrumienienie	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+napój bezalkoholowy	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+klubowiec	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+radar meteorologiczny	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+kusacz duży	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+asymetria	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+kostropaty	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+makia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+kreskowany	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+bezstronny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+calowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+kanczylowate	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+piaskolec	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+polityka przemysłowa	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+referendum gminne	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+smakowicie	przysłówek	<-- NORMALIZED | RAW -->	plwordnet
+czterdziestomilionowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+łopatologicznie	przysłówek	<-- NORMALIZED | RAW -->	plwordnet
+tyroksyna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+nadszarpać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+lirogony	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+srebrzykokształtne	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+szymanowski	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+sztutowski	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+timokratyczny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+galeria bojowa	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+gardłacz	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+androginia	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+porak	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+pszenica makaronowa	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+krewetka zmienna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+numerus clausus	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+żywy kościotrup	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+mruknąć	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+anginka	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+nasilić się	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+podać się	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+starszy sztygar	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+tabelaryczny	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+brygadowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+nerecznica walijska	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+dziadek	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+stuła	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+utrwalać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+proklamować	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+pan i władca	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+fałszywa polędwica	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+tiazol	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+uprzykrzać	czasownik	<-- NORMALIZED | RAW -->	plwordnet
+holsztyński	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+nota	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+dyżurna	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+arkuszowy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet
+odciągnięcie	rzeczownik	<-- NORMALIZED | RAW -->	plwordnet
+apetyczniejszy	przymiotnik	<-- NORMALIZED | RAW -->	plwordnet

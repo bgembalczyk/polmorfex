@@ -673,12 +673,12 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert rec_lines[1].startswith("\tpseudo-\tafiks\t\t\t")
-    assert rec_lines[2].startswith("\tzima\tprzysłówek\t\t\t")
+    assert rec_lines[1].startswith("pseudo-\tafiks\t\t\t")
+    assert rec_lines[2].startswith("zima\tprzysłówek\t\t\t")
     assert rec_lines[3].startswith(
-        "\tprzyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t"
+        "przyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t"
     )
-    assert rec_lines[4].startswith("\tdom\trzeczownik\t\tmęski nieżywotny\t")
+    assert rec_lines[4].startswith("dom\trzeczownik\t\tmęski nieżywotny\t")
     assert summary["stats"] == {
         "per_source": {"kaikki_enwiktionary": 29},
         "total_records": 29,
@@ -757,8 +757,8 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert rel_lines[1].startswith("\tkocur\trzeczownik\tmęski nieżywotny\t")
-    assert rel_lines[2].startswith("\tkotek\t\t\t")
+    assert rel_lines[1].startswith("kocur\trzeczownik\tmęski nieżywotny\t")
+    assert rel_lines[2].startswith("kotek\t\t\t")
 
     (src / "records.tsv").write_text(
         "forms.form\tforms.tags\tpos_title\tsenses.glosses\ttags\tword\n"
@@ -871,12 +871,12 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     )
     assert (output / "plwordnet" / "lexical_entries.tsv").read_text(
         encoding="utf-8"
-    ).splitlines()[1] == f"\tkot\trzeczownik\t{DIVIDER_VALUE}"
+    ).splitlines()[1] == f"kot\trzeczownik\t{DIVIDER_VALUE}"
     assert (
         (output / "plwordnet" / "synset_pos_exceptions.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
-        .startswith(f"\t\tprzymiotnik\t{DIVIDER_VALUE}\t")
+        .startswith(f"przymiotnik\t{DIVIDER_VALUE}\t")
     )
     mn = (
         (output / "morphynet" / "records.tsv")
@@ -885,8 +885,8 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     )
     expected_mn_lines = 3
     assert len(mn) == expected_mn_lines
-    assert mn[1].startswith(f"\tsłowo\trzeczownik\t{DIVIDER_VALUE}\t")
-    assert mn[2].startswith(f"\tsłownik\t\t{DIVIDER_VALUE}\t")
+    assert mn[1].startswith(f"słowo\trzeczownik\t{DIVIDER_VALUE}\t")
+    assert mn[2].startswith(f"słownik\t\t{DIVIDER_VALUE}\t")
     obs = (
         (output / "obserwatorium_uw" / "attested_forms.tsv")
         .read_text(encoding="utf-8")
@@ -898,14 +898,14 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert wfn[1].startswith(f"\t+kroć\tafiks\t{DIVIDER_VALUE}\t")
-    assert wfn[2].startswith(f"\tkot\t\t{DIVIDER_VALUE}\t")
+    assert wfn[1].startswith(f"+kroć\tafiks\t{DIVIDER_VALUE}\t")
+    assert wfn[2].startswith(f"kot\t\t{DIVIDER_VALUE}\t")
     suf = (
         (output / "wiktionary_suffixes" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
     )
-    assert suf.startswith(f"\taczka\tafiks\t{DIVIDER_VALUE}\t")
+    assert suf.startswith(f"aczka\tafiks\t{DIVIDER_VALUE}\t")
     sff = (
         (output / "wiktionary_suffixes" / "suffix_forms.tsv")
         .read_text(encoding="utf-8")

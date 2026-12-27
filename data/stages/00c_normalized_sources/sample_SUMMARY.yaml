@@ -140,9 +140,8 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 536
-    bytes: 48227
+    bytes: 47686
     columns:
-    - form
     - lemma
     - pos
     - podklasa
@@ -220,9 +219,8 @@ tables:
     path: kaikki_plwiktionary/sample_related.tsv
     storage: git
     rows: 100
-    bytes: 8494
+    bytes: 8389
     columns:
-    - form
     - lemma
     - pos
     - odm.liczba
@@ -262,9 +260,8 @@ tables:
     path: morphynet/sample_records.tsv
     storage: git
     rows: 200
-    bytes: 13736
+    bytes: 13531
     columns:
-    - form
     - lemma
     - pos
     - DIVIDER
@@ -310,9 +307,8 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 6083
+    bytes: 5978
     columns:
-    - form
     - lemma
     - pos
     - DIVIDER
@@ -321,10 +317,8 @@ tables:
     path: plwordnet/sample_synset_pos_exceptions.tsv
     storage: git
     rows: 100
-    bytes: 5537
+    bytes: 5326
     columns:
-    - form
-    - lemma
     - pos
     - DIVIDER
     - synset_row
@@ -468,9 +462,8 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 213
-    bytes: 16621
+    bytes: 16403
     columns:
-    - form
     - lemma
     - pos
     - DIVIDER
