@@ -30,6 +30,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.source_words.source_row import SourceRow
+    from polmorfex.pipeline.word_extraction.types import ScatteredRows
 
 DERIVED_ROWS_KEY = "derived_row_families"
 EXCEPTIONS_TABLE = "derived_rows_exceptions"
@@ -152,7 +153,7 @@ class RowFolder:
 
     spec: DerivedRowsSpec
     columns: Sequence[str]
-    scattered: dict[str, list[Row]]
+    scattered: ScatteredRows
     deduplicate: bool = False
     # Rows which leave the table whole: they are not paired.
     aside: Callable[[Row], bool] | None = None

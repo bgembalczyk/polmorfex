@@ -86,6 +86,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Sequence
     from pathlib import Path
 
+    from polmorfex.pipeline.word_extraction.types import ScatteredRows
+
 
 def parse_jsonl_rows(
     lines: Iterable[str | bytes], file: str, summary: dict[str, Any]
@@ -112,7 +114,7 @@ def parse_jsonl_rows(
 
 def read_scattered_rows(
     tables: Sequence[tuple[Path, str, dict[str, Any]]], key_column: str
-) -> dict[str, list[Row]]:
+) -> ScatteredRows:
     """Return the rows of the keys that stand in several places.
 
     ``tables`` are the path, file and summary of Stage 00a tables read
@@ -126,7 +128,7 @@ def read_scattered_rows(
     return found
 
 
-def _restore_derived_prefixes(
+def restore_derived_prefixes(
     cells: dict[str, str], summary: dict[str, Any]
 ) -> dict[str, str]:
     """Restore prefix-derived and mapped columns."""
@@ -146,7 +148,7 @@ def _restore_derived_prefixes(
     return cells
 
 
-def _restore_scalar_cells(
+def restore_scalar_cells(
     cells: dict[str, str],
     summary: dict[str, Any],
     dictionaries: dict[str, LoadedDictionary],
@@ -167,7 +169,7 @@ def _restore_scalar_cells(
     if lemmas := summary.get(RESTATED_LEMMAS_KEY):
         for token_cells in TOKEN_CELLS.values():
             token_cells.restore(cells, lemmas)
-    return _restore_derived_prefixes(cells, summary)
+    return restore_derived_prefixes(cells, summary)
 
 
 def restore_cells(
@@ -179,7 +181,7 @@ def restore_cells(
 ) -> Row:
     """Apply Stage 00b metadata reversals to one row's cell mapping."""
     kaikki_forms, head_restorer = restorers
-    cells = _restore_scalar_cells(cells, summary, dictionaries)
+    cells = restore_scalar_cells(cells, summary, dictionaries)
     if kaikki_forms.decodes:
         kaikki_forms.restore_decoded(row_num, cells)
     restore_pl_cells(cells)

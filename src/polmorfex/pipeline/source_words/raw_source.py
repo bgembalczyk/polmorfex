@@ -132,9 +132,9 @@ from polmorfex.pipeline.word_extraction.word_table import WordTable
 if TYPE_CHECKING:
     from collections.abc import Iterator, Sequence
 
-    from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.source_words.hooks import SourceExport
     from polmorfex.pipeline.source_words.reshape import Reshape
+    from polmorfex.pipeline.word_extraction.types import ScatteredRows
 
 
 @dataclass(frozen=True, slots=True)
@@ -191,7 +191,7 @@ class RawSource:
 
     def scattered_rows(
         self, table: str, files: Sequence[str], key_column: str
-    ) -> dict[str, list[Row]]:
+    ) -> ScatteredRows:
         """Return the rows of keys whose rows do not stand together."""
         tables = [
             (self.root / raw_table["path"], file, raw_table)

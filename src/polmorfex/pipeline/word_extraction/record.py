@@ -37,7 +37,8 @@ from polmorfex.pipeline.shared_cells import SharedCellsReader
 from polmorfex.pipeline.singleton_lists import MAPPED_COLUMNS_KEY
 from polmorfex.pipeline.table_cleanup import SIDE_TABLE_MERGERS
 from polmorfex.pipeline.token_rows import TokenRows
-from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES, RowMerger
+from polmorfex.pipeline.word_extraction.functions import merge_companions
+from polmorfex.pipeline.word_extraction.hooks import ROW_RESTORES
 from polmorfex.pipeline.word_extraction.raw_records import (
     merge_side_tables,
     native_columns,
@@ -53,16 +54,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.lifted_tables.row import Row
-
-
-def merge_companions(
-    position: int,
-    cells: Row,
-    mergers: Sequence[RowMerger],
-) -> None:
-    """Call ``merge_into`` of every registered row merger."""
-    for merger in mergers:
-        merger.merge_into(position, cells)
 
 
 @dataclass(frozen=True, slots=True)

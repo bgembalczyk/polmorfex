@@ -1062,21 +1062,21 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-411 — porządki w pakiecie `word_extraction`
 
-- [ ] Przenieść funkcję `merge_companions` z
+- [x] Przenieść funkcję `merge_companions` z
   `src/polmorfex/pipeline/word_extraction/record.py` do nowego modułu
   `src/polmorfex/pipeline/word_extraction/functions.py`, tak aby
   `record.py` zawierał wyłącznie klasę `Record`.
-- [ ] Zaktualizować importy w `word_extraction/record.py` (przenieść
+- [x] Zaktualizować importy w `word_extraction/record.py` (przenieść
   importy używane tylko przez `merge_companions`, m.in. `RowMerger`
   i `Sequence`, do `functions.py`). Zachować sygnaturę i kolejność
   wywołań `merge_into` zarejestrowanych klas scalających.
-- [ ] W `src/polmorfex/pipeline/word_extraction/raw_records.py`
+- [x] W `src/polmorfex/pipeline/word_extraction/raw_records.py`
   upublicznić funkcje `_restore_derived_prefixes`
   i `_restore_scalar_cells` przez usunięcie wiodącego `_`
   (`restore_derived_prefixes`, `restore_scalar_cells`) oraz
   zaktualizować ich wywołania w `restore_scalar_cells`
   i `restore_cells`.
-- [ ] Uprościć typ zwracany przez `read_scattered_rows`
+- [x] Uprościć typ zwracany przez `read_scattered_rows`
   (`dict[str, list[Row]]`) w
   `src/polmorfex/pipeline/word_extraction/raw_records.py` albo zastąpić
   go nazwanym typem lub klasą. Zaktualizować wywołania w
