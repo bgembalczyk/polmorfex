@@ -555,21 +555,23 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
     )
     assert lines[0] == (
         "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\t"
-        f"odm.rodzaj\tczas.tryb\tczas.aspekt\t{DIVIDER_COLUMN}\tsegmentation"
+        f"odm.rodzaj\tczas.tryb\tczas.aspekt\tsegmentation\t{DIVIDER_COLUMN}"
     )
-    assert lines[1].startswith(
+    assert lines[1] == (
         "kota\tkot\trzeczownik\t\tpojedyncza\tdopełniacz\tmęski żywotny\t\t\t"
+        f"kot-a\t{DIVIDER_VALUE}"
     )
-    assert lines[2].startswith(
+    assert lines[2] == (
         "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\tniedokonany\t"
+        f"d-a-w-a-ć\t{DIVIDER_VALUE}"
     )
-    assert lines[3].startswith(
+    assert lines[3] == (
         "wydając\twydawać\tczasownik\timiesłów przysłówkowy współczesny\t"
-        "\t\t\t\tniedokonany\t"
+        f"\t\t\t\tniedokonany\twy-d-a-jąc\t{DIVIDER_VALUE}"
     )
-    assert lines[4].startswith(
+    assert lines[4] == (
         "szło\tiść\tczasownik\tczas przeszły\tpojedyncza\t\t"
-        "nijaki\toznajmujący\tniedokonany\t"
+        f"nijaki\toznajmujący\tniedokonany\tsz-ł-o\t{DIVIDER_VALUE}"
     )
 
 

@@ -208,15 +208,16 @@ def _format_tail(
 def _write_expanded_rows(
     writer: IO[str],
     expanded: list[tuple[str, str, str, str]],
-    tail: str,
+    seg_tail: tuple[str, str],
     seen: set[str] | None,
     active: list[bool],
 ) -> int:
     """Deduplicate, track active columns, and write expanded rows."""
     written = 0
+    seg, tail = seg_tail
     for form, lemma, pos, ctag in expanded:
         feat_cols = split_ctag_columns(ctag)
-        out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}{tail}"
+        out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}\t{seg}{tail}"
         if seen is not None:
             if out_line in seen:
                 continue
@@ -230,6 +231,8 @@ def _write_expanded_rows(
         for offset, val in enumerate(feat_cols.split("\t"), 3):
             if val:
                 active[offset] = True
+        if seg:
+            active[-1] = True
         writer.write(out_line)
         written += 1
     return written
@@ -251,6 +254,12 @@ def _normalize_stream(
         if source_cols
         else ([], raw_idx)
     )
+    seg_idx = (
+        deferred.header.index("segmentation")
+        if ctx.source == "unisegments_metamorphosis"
+        and "segmentation" in deferred.header
+        else None
+    )
     # SGJP and PoliMorf hold 5M+ unique rows; per-row dedup avoids GBs.
     seen: set[str] | None = (
         None if ctx.source in ("polimorf", "sgjp") else set()
@@ -266,7 +275,10 @@ def _normalize_stream(
             continue
         raw_cells = rewrite_raw(cells) if rewrite_raw is not None else cells
         tail = _format_tail(raw_cells, raw_idx, source_idx, rest_idx)
-        row_count += _write_expanded_rows(writer, expanded, tail, seen, active)
+        seg = cells[seg_idx] if seg_idx is not None else ""
+        row_count += _write_expanded_rows(
+            writer, expanded, (seg, tail), seen, active
+        )
     return row_count, active
 
 
@@ -546,7 +558,7 @@ def _write_split_rows(
             state.aff_writer.write(out_line)
             state.aff_rows += 1
         else:
-            out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}{tail}"
+            out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}\t{tail}"
             if out_line in state.rec_seen:
                 continue
             state.rec_seen.add(out_line)

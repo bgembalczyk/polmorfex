@@ -70,6 +70,7 @@ NORMALIZED_COLUMNS: tuple[str, ...] = (
     "zaim.poprzyimkowość",
     "fon.wokaliczność",
     "skrot.kropka",
+    "segmentation",
 )
 DIVIDER_COLUMN = "DIVIDER"
 DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
@@ -85,7 +86,7 @@ AFFIX_NORMALIZED_COLUMNS: tuple[str, ...] = (
     "affix",
     "affix_type",
     "target_pos",
-    *NORMALIZED_COLUMNS[3:],
+    *NORMALIZED_COLUMNS[3:-1],
 )
 AFFIX_TYPE_LABELS: dict[str, str] = {
     "prefix": "prefiks",
@@ -140,7 +141,7 @@ CLASS_MOOD_LABELS: dict[str, str] = {
 }
 
 # Atomic NKJP/SGJP feature token -> (slot index in 0..16, Polish label).
-# Slots match NORMALIZED_COLUMNS[4:], grouped by prefix.
+# Slots match NORMALIZED_COLUMNS[4:-1], grouped by prefix.
 CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
     "sg": (0, "pojedyncza"),
     "pl": (0, "mnoga"),
@@ -253,6 +254,7 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
         "form",
         "lemma",
         "upos",
+        "segmentation",
         "gender",
         "aspect",
         "case",

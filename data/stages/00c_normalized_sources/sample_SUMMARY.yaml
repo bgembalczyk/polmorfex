@@ -245,8 +245,8 @@ tables:
     - czas.tryb
     - czas.aspekt
     - przym_przysl.stopień
-    - DIVIDER
     - segmentation
+    - DIVIDER
     - sources
   wiktionary_prefixes/sample_affixes.tsv:
     path: wiktionary_prefixes/sample_affixes.tsv
