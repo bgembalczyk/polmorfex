@@ -413,12 +413,24 @@ def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
     norm_hdr = "\t".join(NORMALIZED_COLUMNS)
     assert lines[0] == f"{norm_hdr}\t{DIVIDER_COLUMN}\tns\tdataset"
     assert lines[1] == (
-        f"no\tno\tpartykuła\t\t\t\t\t\t\t\t\t\t{DIVIDER_VALUE}\tfalse\tccpl"
+        "no\tno\tpartykuła" + "\t" * 17 + f"\t{DIVIDER_VALUE}\tfalse\tccpl"
     )
-    assert lines[2].startswith(
-        "dwoje\tdwa\tliczebnik\t\tmnoga\tbiernik\tmęski osobowy\t\t\t\t\t"
-        "rządzący, zbiorowy\t"
-    )
+    assert lines[2].split("\t")[:14] == [
+        "dwoje",
+        "dwa",
+        "liczebnik",
+        "",
+        "",
+        "mnoga",
+        "biernik",
+        "męski osobowy",
+        "",
+        "",
+        "",
+        "",
+        "zbiorowy",
+        "rządzący",
+    ]
     expected_kept_lines = 3
     assert len(lines) == expected_kept_lines
     assert (output / "ccpl" / "sample_records.tsv").read_text(
@@ -491,8 +503,9 @@ def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
             .splitlines()[1]
         )
         assert line == (
-            "kot\tkot\trzeczownik\t\tpojedyncza\tmianownik\tmęski żywotny"
-            f"\t\t\t\t\t\t{DIVIDER_VALUE}"
+            "kot\tkot\trzeczownik\t\t\tpojedyncza\tmianownik\tmęski żywotny"
+            + "\t" * 12
+            + f"\t{DIVIDER_VALUE}"
         )
     nline = (
         (output / "nkjp1m" / "records.tsv")
@@ -500,7 +513,7 @@ def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
         .splitlines()[1]
     )
     assert nline == (
-        f"hej\thej\tfraza związana\t\t\t\t\t\t\t\t\t\t{DIVIDER_VALUE}\t1"
+        "hej\thej\tfraza związana" + "\t" * 17 + f"\t{DIVIDER_VALUE}\t1"
     )
 
 
@@ -538,18 +551,18 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
     norm_hdr = "\t".join(NORMALIZED_COLUMNS)
     assert lines[0] == f"{norm_hdr}\t{DIVIDER_COLUMN}\tsegmentation"
     assert lines[1].startswith(
-        "kota\tkot\trzeczownik\t\tpojedyncza\tdopełniacz\tmęski żywotny\t"
+        "kota\tkot\trzeczownik\t\t\tpojedyncza\tdopełniacz\tmęski żywotny\t"
     )
     assert lines[2].startswith(
-        "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\t\tniedokonany\t"
+        "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\t\t\tniedokonany\t"
     )
     assert lines[3].startswith(
         "wydając\twydawać\tczasownik\timiesłów przysłówkowy współczesny\t"
-        "\t\t\t\t\tniedokonany\t"
+        "\t\t\t\t\t\tniedokonany\t"
     )
     assert lines[4].startswith(
-        "szło\tiść\tczasownik\tczas przeszły\tpojedyncza\t\tnijaki\t"
-        "\t\tniedokonany\t"
+        "szło\tiść\tczasownik\tczas przeszły\toznajmujący\tpojedyncza\t\t"
+        "nijaki\t\t\tniedokonany\t"
     )
 
 
@@ -626,12 +639,40 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     )
     expected_inf_lines = 3
     assert len(inf_lines) == expected_inf_lines
-    assert inf_lines[1].startswith(
-        "cię\tty\tzaimek\t\tpojedyncza\tbiernik\t\t\t\t\t\tnieakcentowana\t"
-    )
-    assert inf_lines[2].startswith(
-        "ciebie\tty\tzaimek\t\tpojedyncza\tbiernik\t\t\t\t\t\tnieakcentowana\t"
-    )
+    assert inf_lines[1].split("\t")[:15] == [
+        "cię",
+        "ty",
+        "zaimek",
+        "",
+        "",
+        "pojedyncza",
+        "biernik",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "nieakcentowana",
+    ]
+    assert inf_lines[2].split("\t")[:15] == [
+        "ciebie",
+        "ty",
+        "zaimek",
+        "",
+        "",
+        "pojedyncza",
+        "biernik",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "nieakcentowana",
+    ]
 
     dec_lines = (
         (output / "kaikki_enwiktionary" / "declinable_forms.tsv")
@@ -642,14 +683,14 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     expected_dec_lines = 24
     assert len(dec_lines) == expected_dec_lines
     assert dec_lines[1].startswith(
-        "lepszy\tdobry\tprzymiotnik\t\t\t\t\t\twyższy\t"
+        "lepszy\tdobry\tprzymiotnik\t\t\t\t\t\t\twyższy\t"
     )
     assert dec_lines[2].startswith(
-        "lepszego\tdobry\tprzymiotnik\t\tpojedyncza\tdopełniacz\t"
+        "lepszego\tdobry\tprzymiotnik\t\t\tpojedyncza\tdopełniacz\t"
         "męski osobowy, męski żywotny, męski nieżywotny\t\twyższy\t"
     )
     assert dec_lines[-1].startswith(
-        "lepszy_alt\tdobry\tprzymiotnik\t\t\t\t\t\twyższy\t"
+        "lepszy_alt\tdobry\tprzymiotnik\t\t\t\t\t\t\twyższy\t"
     )
 
     rec_lines = (
@@ -663,7 +704,7 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         "\tprzyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t"
     )
     assert rec_lines[4].startswith(
-        "\tdom\trzeczownik\t\t\t\tmęski nieżywotny\t"
+        "\tdom\trzeczownik\t\t\t\t\tmęski nieżywotny\t"
     )
     assert summary["stats"] == {
         "per_source": {"kaikki_enwiktionary": 29},
@@ -730,13 +771,13 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     expected_pl_lines = 4
     assert len(rec_lines) == expected_pl_lines
     assert rec_lines[1].startswith(
-        "kotu\tkot\trzeczownik\t\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
+        "kotu\tkot\trzeczownik\t\t\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
     )
     assert rec_lines[2].startswith(
-        "kota\tkot\trzeczownik\t\tmnoga\tmianownik\tmęski nieżywotny\t"
+        "kota\tkot\trzeczownik\t\t\tmnoga\tmianownik\tmęski nieżywotny\t"
     )
     assert rec_lines[3].startswith(
-        "kot\tkot\trzeczownik\t\t\t\tmęski nieżywotny\t"
+        "kot\tkot\trzeczownik\t\t\t\t\tmęski nieżywotny\t"
     )
     rel_lines = (
         (output / "kaikki_plwiktionary" / "related.tsv")
@@ -744,7 +785,7 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
         .splitlines()
     )
     assert rel_lines[1].startswith(
-        "\tkocur\trzeczownik\t\t\t\tmęski nieżywotny\t"
+        "\tkocur\trzeczownik\t\t\t\t\tmęski nieżywotny\t"
     )
     assert rel_lines[2].startswith("\tkotek\t\t\t")
 
@@ -959,8 +1000,21 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [
         ("el", "")
     ]
-    assert split_ctag_columns("f") == "\t\t\tżeński\t\t\t\t\t"
-    assert split_ctag_columns("perf") == "\t\t\t\t\t\tdokonany\t\t"
+    assert split_ctag_columns("f").split("\t")[4] == "żeński"
+    assert split_ctag_columns("perf").split("\t")[7] == "dokonany"
+    assert split_ctag_columns("impt:sg:sec").split("\t")[:3] == [
+        "",
+        "rozkazujący",
+        "pojedyncza",
+    ]
+    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[:2] == [
+        "czas przeszły",
+        "przypuszczający",
+    ]
+    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[:2] == [
+        "czas nieprzeszły",
+        "oznajmujący",
+    ]
     with pytest.raises(ValueError, match="Unknown NKJP/SGJP feature token"):
         split_ctag_columns("subst:bogus")
 

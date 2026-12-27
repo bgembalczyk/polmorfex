@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.parsed_sources.constants import (
+    CLASS_MOOD_LABELS,
     CTAG_FEATURE_SLOTS,
     POS_LABELS,
     SUBTYPE_LABELS,
@@ -309,13 +310,13 @@ def unquote_json_str(value: str) -> str:
     return value
 
 
-_EMPTY_FEATURES: tuple[str, ...] = ("", "", "", "", "", "", "", "", "")
-_FEATURE_SLOT_COUNT = 8
+_FEATURE_SLOT_COUNT = 16
+_EMPTY_FEATURES: tuple[str, ...] = ("",) * (_FEATURE_SLOT_COUNT + 1)
 
 
 @lru_cache(maxsize=4096)
 def split_ctag_columns(ctag: str) -> str:
-    """Split an NKJP/SGJP ``ctag`` into 9 tab-joined Polish columns."""
+    """Split an NKJP/SGJP ``ctag`` into 17 tab-joined Polish columns."""
     if not ctag:
         return "\t".join(_EMPTY_FEATURES)
     parts = ctag.split(":")
@@ -323,9 +324,11 @@ def split_ctag_columns(ctag: str) -> str:
     head_tokens = head.split(".")
     if all(tok in CTAG_FEATURE_SLOTS for tok in head_tokens):
         subtype = ""
+        class_mood = ""
         feat_parts = parts
     else:
         subtype = SUBTYPE_LABELS.get(head, "")
+        class_mood = CLASS_MOOD_LABELS.get(head, "")
         feat_parts = parts[1:]
     slots: list[list[str]] = [[] for _ in range(_FEATURE_SLOT_COUNT)]
     for part in feat_parts:
@@ -339,6 +342,8 @@ def split_ctag_columns(ctag: str) -> str:
             slot_idx, label = mapping
             if label not in slots[slot_idx]:
                 slots[slot_idx].append(label)
+    if class_mood and not slots[0]:
+        slots[0].append(class_mood)
     return "\t".join((subtype, *(", ".join(s) for s in slots)))
 
 

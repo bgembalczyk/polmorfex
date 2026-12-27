@@ -20,12 +20,13 @@ tables:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 31
-    bytes: 3718
+    bytes: 4185
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -33,6 +34,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - ns
@@ -41,12 +49,13 @@ tables:
     path: kaikki_enwiktionary/sample_declinable_forms.tsv
     storage: git
     rows: 2203
-    bytes: 349105
+    bytes: 366821
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -54,6 +63,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - senses.id.hash
@@ -89,12 +105,13 @@ tables:
     path: kaikki_enwiktionary/sample_inflected_forms.tsv
     storage: git
     rows: 100
-    bytes: 13262
+    bytes: 14426
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -102,6 +119,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - senses.id.hash
@@ -137,12 +161,13 @@ tables:
     path: kaikki_enwiktionary/sample_records.tsv
     storage: git
     rows: 536
-    bytes: 50937
+    bytes: 55317
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -150,6 +175,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - senses.tags
@@ -205,12 +237,13 @@ tables:
     path: kaikki_plwiktionary/sample_records.tsv
     storage: git
     rows: 1729
-    bytes: 238826
+    bytes: 252750
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -218,6 +251,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - senses.id.hash
@@ -226,12 +266,13 @@ tables:
     path: kaikki_plwiktionary/sample_related.tsv
     storage: git
     rows: 100
-    bytes: 9133
+    bytes: 10025
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -239,6 +280,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - record_row
@@ -274,12 +322,13 @@ tables:
     path: morphynet/sample_records.tsv
     storage: git
     rows: 200
-    bytes: 15609
+    bytes: 17301
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -287,6 +336,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - morpheme
@@ -296,12 +352,13 @@ tables:
     path: nkjp1m/sample_records.tsv
     storage: git
     rows: 40
-    bytes: 3796
+    bytes: 4208
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -309,6 +366,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - sources
@@ -325,12 +389,13 @@ tables:
     path: plwordnet/sample_lexical_entries.tsv
     storage: git
     rows: 100
-    bytes: 7056
+    bytes: 7948
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -338,6 +403,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - sources
@@ -345,12 +417,13 @@ tables:
     path: plwordnet/sample_synset_pos_exceptions.tsv
     storage: git
     rows: 100
-    bytes: 6510
+    bytes: 7402
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -358,6 +431,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - synset_row
@@ -383,12 +463,13 @@ tables:
     path: polimorf/sample_records.tsv
     storage: git
     rows: 281
-    bytes: 36838
+    bytes: 39340
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -396,6 +477,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - sources
@@ -429,12 +517,13 @@ tables:
     path: sgjp/sample_records.tsv
     storage: git
     rows: 251
-    bytes: 31976
+    bytes: 34226
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -442,6 +531,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - sources
@@ -458,12 +554,13 @@ tables:
     path: unisegments_metamorphosis/sample_records.tsv
     storage: git
     rows: 125
-    bytes: 16155
+    bytes: 17439
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -471,6 +568,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - segmentation
@@ -488,12 +592,13 @@ tables:
     path: wiktionary_suffixes/sample_records.tsv
     storage: git
     rows: 213
-    bytes: 18611
+    bytes: 20407
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -501,6 +606,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - kind
@@ -510,12 +622,13 @@ tables:
     path: wiktionary_suffixes/sample_suffix_forms.tsv
     storage: git
     rows: 111
-    bytes: 8576
+    bytes: 9556
     columns:
     - form
     - lemma
     - pos
     - podklasa
+    - tryb
     - liczba
     - przypadek
     - rodzaj
@@ -523,6 +636,13 @@ tables:
     - stopień
     - aspekt
     - zaprzeczenie
+    - zbiorowość
+    - składnia
+    - akcent
+    - poprzyimkowość
+    - wokaliczność
+    - aglutynacyjność
+    - kropka
     - inne
     - DIVIDER
     - sources

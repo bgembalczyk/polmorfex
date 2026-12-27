@@ -1,41 +1,41 @@
-form	lemma	pos	podklasa	liczba	przypadek	rodzaj	osoba	stopień	aspekt	zaprzeczenie	inne	DIVIDER	sources
-Maréchal	Maréchal		obcy odmienny		mianownik							<-- NORMALIZED | RAW -->	nkjp1m
-na	na	przyimek			miejscownik							<-- NORMALIZED | RAW -->	nkjp1m
-na	na	przyimek			biernik							<-- NORMALIZED | RAW -->	nkjp1m
-łono	łono	rzeczownik		pojedyncza	biernik	nijaki					niezbiorowy	<-- NORMALIZED | RAW -->	nkjp1m
-powątpiewać	powątpiewać	czasownik	bezokolicznik						niedokonany			<-- NORMALIZED | RAW -->	nkjp1m
-powolny	powolny	przymiotnik		pojedyncza	mianownik	męski osobowy		równy				<-- NORMALIZED | RAW -->	nkjp1m
-przyznawać	przyznawać	czasownik	bezokolicznik						niedokonany			<-- NORMALIZED | RAW -->	nkjp1m
-dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy						<-- NORMALIZED | RAW -->	nkjp1m
-mięsień	mięsień	rzeczownik		pojedyncza	mianownik	męski nieżywotny						<-- NORMALIZED | RAW -->	nkjp1m
-MIME	MIME		obcy odmienny		mianownik							<-- NORMALIZED | RAW -->	nkjp1m
-NTS	NTS	rzeczownik		pojedyncza	mianownik	nijaki					niezbiorowy	<-- NORMALIZED | RAW -->	nkjp1m
-Szymańska	Szymańska	rzeczownik		pojedyncza	mianownik	żeński						<-- NORMALIZED | RAW -->	nkjp1m
-powolny	powolny	przymiotnik		pojedyncza	biernik	męski nieżywotny		równy				<-- NORMALIZED | RAW -->	nkjp1m
-utrwalać	utrwalać	czasownik	bezokolicznik						niedokonany			<-- NORMALIZED | RAW -->	nkjp1m
-Ferenz	Ferenz	rzeczownik		pojedyncza	mianownik	męski osobowy						<-- NORMALIZED | RAW -->	nkjp1m
-letarg	letarg	rzeczownik		pojedyncza	biernik	męski nieżywotny						<-- NORMALIZED | RAW -->	nkjp1m
-falset	falset	rzeczownik		pojedyncza	biernik	męski nieżywotny						<-- NORMALIZED | RAW -->	nkjp1m
-Derel	Derel	rzeczownik		pojedyncza	mianownik	męski osobowy						<-- NORMALIZED | RAW -->	nkjp1m
-Jendruszko	Jendruszko	rzeczownik		pojedyncza	mianownik	męski osobowy						<-- NORMALIZED | RAW -->	nkjp1m
-galicienne	galicienne		obcy odmienny		mianownik							<-- NORMALIZED | RAW -->	nkjp1m
-1709	1709	liczba										<-- NORMALIZED | RAW -->	nkjp1m
-powolny	powolny	przymiotnik		pojedyncza	mianownik	męski nieżywotny		równy				<-- NORMALIZED | RAW -->	nkjp1m
-Scribla	Scribla		obcy odmienny		mianownik							<-- NORMALIZED | RAW -->	nkjp1m
-uważny	uważny	przymiotnik		pojedyncza	biernik	męski nieżywotny		równy				<-- NORMALIZED | RAW -->	nkjp1m
-Ahlmann	Ahlmann	rzeczownik		pojedyncza	mianownik	męski osobowy						<-- NORMALIZED | RAW -->	nkjp1m
-8,3	8,3	liczba										<-- NORMALIZED | RAW -->	nkjp1m
-korelacja	korelacja	rzeczownik		pojedyncza	mianownik	żeński						<-- NORMALIZED | RAW -->	nkjp1m
-1465	1465	liczba										<-- NORMALIZED | RAW -->	nkjp1m
-nota	nota		obcy nieodmienny									<-- NORMALIZED | RAW -->	nkjp1m
-psr	psr	skrót									bez kropki	<-- NORMALIZED | RAW -->	nkjp1m
-smakowicie	smakowicie	przysłówek						równy				<-- NORMALIZED | RAW -->	nkjp1m
-asymetria	asymetria	rzeczownik		pojedyncza	mianownik	żeński						<-- NORMALIZED | RAW -->	nkjp1m
-mięsień	mięsień	rzeczownik		pojedyncza	biernik	męski nieżywotny						<-- NORMALIZED | RAW -->	nkjp1m
-dziadek	dziadek	rzeczownik		pojedyncza	wołacz	męski osobowy						<-- NORMALIZED | RAW -->	nkjp1m
-Maruszew	Maruszew	rzeczownik		pojedyncza	biernik	męski nieżywotny						<-- NORMALIZED | RAW -->	nkjp1m
-przekreślić	przekreślić	czasownik	bezokolicznik						dokonany			<-- NORMALIZED | RAW -->	nkjp1m
-calowy	calowy	przymiotnik		pojedyncza	biernik	męski nieżywotny		równy				<-- NORMALIZED | RAW -->	nkjp1m
-FAMEG	FAMEG	rzeczownik		pojedyncza	mianownik	męski nieżywotny						<-- NORMALIZED | RAW -->	nkjp1m
-Merimbula	Merimbula		obcy odmienny		mianownik							<-- NORMALIZED | RAW -->	nkjp1m
-łono	łono	rzeczownik		pojedyncza	mianownik	nijaki					niezbiorowy	<-- NORMALIZED | RAW -->	nkjp1m
+form	lemma	pos	podklasa	tryb	liczba	przypadek	rodzaj	osoba	stopień	aspekt	zaprzeczenie	zbiorowość	składnia	akcent	poprzyimkowość	wokaliczność	aglutynacyjność	kropka	inne	DIVIDER	sources
+Maréchal	Maréchal		obcy odmienny			mianownik														<-- NORMALIZED | RAW -->	nkjp1m
+na	na	przyimek				miejscownik														<-- NORMALIZED | RAW -->	nkjp1m
+na	na	przyimek				biernik														<-- NORMALIZED | RAW -->	nkjp1m
+łono	łono	rzeczownik			pojedyncza	biernik	nijaki					niezbiorowy								<-- NORMALIZED | RAW -->	nkjp1m
+powątpiewać	powątpiewać	czasownik	bezokolicznik							niedokonany										<-- NORMALIZED | RAW -->	nkjp1m
+powolny	powolny	przymiotnik			pojedyncza	mianownik	męski osobowy		równy											<-- NORMALIZED | RAW -->	nkjp1m
+przyznawać	przyznawać	czasownik	bezokolicznik							niedokonany										<-- NORMALIZED | RAW -->	nkjp1m
+dziadek	dziadek	rzeczownik			pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->	nkjp1m
+mięsień	mięsień	rzeczownik			pojedyncza	mianownik	męski nieżywotny													<-- NORMALIZED | RAW -->	nkjp1m
+MIME	MIME		obcy odmienny			mianownik														<-- NORMALIZED | RAW -->	nkjp1m
+NTS	NTS	rzeczownik			pojedyncza	mianownik	nijaki					niezbiorowy								<-- NORMALIZED | RAW -->	nkjp1m
+Szymańska	Szymańska	rzeczownik			pojedyncza	mianownik	żeński													<-- NORMALIZED | RAW -->	nkjp1m
+powolny	powolny	przymiotnik			pojedyncza	biernik	męski nieżywotny		równy											<-- NORMALIZED | RAW -->	nkjp1m
+utrwalać	utrwalać	czasownik	bezokolicznik							niedokonany										<-- NORMALIZED | RAW -->	nkjp1m
+Ferenz	Ferenz	rzeczownik			pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->	nkjp1m
+letarg	letarg	rzeczownik			pojedyncza	biernik	męski nieżywotny													<-- NORMALIZED | RAW -->	nkjp1m
+falset	falset	rzeczownik			pojedyncza	biernik	męski nieżywotny													<-- NORMALIZED | RAW -->	nkjp1m
+Derel	Derel	rzeczownik			pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->	nkjp1m
+Jendruszko	Jendruszko	rzeczownik			pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->	nkjp1m
+galicienne	galicienne		obcy odmienny			mianownik														<-- NORMALIZED | RAW -->	nkjp1m
+1709	1709	liczba																		<-- NORMALIZED | RAW -->	nkjp1m
+powolny	powolny	przymiotnik			pojedyncza	mianownik	męski nieżywotny		równy											<-- NORMALIZED | RAW -->	nkjp1m
+Scribla	Scribla		obcy odmienny			mianownik														<-- NORMALIZED | RAW -->	nkjp1m
+uważny	uważny	przymiotnik			pojedyncza	biernik	męski nieżywotny		równy											<-- NORMALIZED | RAW -->	nkjp1m
+Ahlmann	Ahlmann	rzeczownik			pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->	nkjp1m
+8,3	8,3	liczba																		<-- NORMALIZED | RAW -->	nkjp1m
+korelacja	korelacja	rzeczownik			pojedyncza	mianownik	żeński													<-- NORMALIZED | RAW -->	nkjp1m
+1465	1465	liczba																		<-- NORMALIZED | RAW -->	nkjp1m
+nota	nota		obcy nieodmienny																	<-- NORMALIZED | RAW -->	nkjp1m
+psr	psr	skrót																bez kropki		<-- NORMALIZED | RAW -->	nkjp1m
+smakowicie	smakowicie	przysłówek							równy											<-- NORMALIZED | RAW -->	nkjp1m
+asymetria	asymetria	rzeczownik			pojedyncza	mianownik	żeński													<-- NORMALIZED | RAW -->	nkjp1m
+mięsień	mięsień	rzeczownik			pojedyncza	biernik	męski nieżywotny													<-- NORMALIZED | RAW -->	nkjp1m
+dziadek	dziadek	rzeczownik			pojedyncza	wołacz	męski osobowy													<-- NORMALIZED | RAW -->	nkjp1m
+Maruszew	Maruszew	rzeczownik			pojedyncza	biernik	męski nieżywotny													<-- NORMALIZED | RAW -->	nkjp1m
+przekreślić	przekreślić	czasownik	bezokolicznik							dokonany										<-- NORMALIZED | RAW -->	nkjp1m
+calowy	calowy	przymiotnik			pojedyncza	biernik	męski nieżywotny		równy											<-- NORMALIZED | RAW -->	nkjp1m
+FAMEG	FAMEG	rzeczownik			pojedyncza	mianownik	męski nieżywotny													<-- NORMALIZED | RAW -->	nkjp1m
+Merimbula	Merimbula		obcy odmienny			mianownik														<-- NORMALIZED | RAW -->	nkjp1m
+łono	łono	rzeczownik			pojedyncza	mianownik	nijaki					niezbiorowy								<-- NORMALIZED | RAW -->	nkjp1m
