@@ -5,11 +5,7 @@ from polmorfex.core.source_flags.constants import (
     PUBLIC_LICENSES,
     SPECS_BY_ID,
 )
-from polmorfex.core.source_flags.functions import (
-    public_licenses,
-    public_source_ids,
-    require_supported,
-)
+from polmorfex.core.source_flags.functions import public_licenses
 from polmorfex.core.source_flags.source_spec import SourceSpec
 
 __all__ = [
@@ -18,6 +14,4 @@ __all__ = [
     "SPECS_BY_ID",
     "SourceSpec",
     "public_licenses",
-    "public_source_ids",
-    "require_supported",
 ]

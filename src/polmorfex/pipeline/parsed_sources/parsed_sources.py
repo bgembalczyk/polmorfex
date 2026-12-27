@@ -13,7 +13,6 @@ from polmorfex.core.io import (
     write_summary_yaml,
 )
 from polmorfex.core.paths import PARSED_SOURCES_DIRNAME, SUMMARY_FILENAME
-from polmorfex.core.source_flags import require_supported
 from polmorfex.pipeline.parsed_sources.constants import (
     COPIED_SOURCE_TABLES,
     COPIED_SOURCES,
@@ -106,7 +105,7 @@ class ParsedSources(SourceTableResult):
         selected = (
             set(available) if opts.source_ids is None else opts.source_ids
         )
-        require_supported(selected)
+        SourceManifest.require_supported(selected)
         if opts.source_ids is not None:
             SourceManifest.select(opts.sources_dir, opts.source_ids)
         if missing := selected - available.keys():

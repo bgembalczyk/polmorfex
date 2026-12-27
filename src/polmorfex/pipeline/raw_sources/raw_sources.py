@@ -12,7 +12,6 @@ from polmorfex.core.io import (
 )
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import RAW_SOURCES_DIRNAME
-from polmorfex.core.source_flags import public_source_ids
 from polmorfex.pipeline.raw_sources.constants import SPLIT_SOURCES
 from polmorfex.pipeline.raw_sources.dataclasses import (
     Input,
@@ -72,7 +71,7 @@ class RawSources(SourceTableResult):
             partial(
                 ExportedJob.export,
                 opts.output_dir,
-                public_source_ids(opts.sources_dir),
+                SourceManifest.public_ids(opts.sources_dir),
                 flat,
             ),
             jobs,

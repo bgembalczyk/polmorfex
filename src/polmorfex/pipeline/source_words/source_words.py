@@ -8,10 +8,10 @@ from typing import TYPE_CHECKING, Any, cast
 from polmorfex.core.io import atomic_stage, load_yaml, write_summary_yaml
 from polmorfex.core.parallel import parallel_map, worker_count
 from polmorfex.core.paths import SOURCE_WORDS_DIRNAME, SUMMARY_FILENAME
-from polmorfex.core.source_flags import public_source_ids, require_supported
 from polmorfex.pipeline.source_table_result import SourceTableResult
 from polmorfex.pipeline.source_words.dataclasses import SourceWordsOptions
 from polmorfex.pipeline.source_words.raw_source import RawSource
+from polmorfex.sources import SourceManifest
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -44,7 +44,7 @@ class SourceWords(SourceTableResult):
         selected = tuple(dict.fromkeys(opts.sources)) or tuple(
             sorted(table_names)
         )
-        require_supported(selected)
+        SourceManifest.require_supported(selected)
         opts.output_dir.mkdir(parents=True, exist_ok=True)
         summary_path = opts.output_dir / SUMMARY_FILENAME
         summary: dict[str, Any] = (
@@ -70,7 +70,7 @@ class SourceWords(SourceTableResult):
             summary["tables"] = {}
             summary["stats"]["per_source"] = {}
             summary["stats"]["deferred_per_source"] = {}
-        public = public_source_ids(opts.sources_dir)
+        public = SourceManifest.public_ids(opts.sources_dir)
         inputs = [
             RawSource(opts.raw_dir, source, raw_summary["tables"][source])
             for source in selected

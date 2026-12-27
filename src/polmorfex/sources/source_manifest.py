@@ -7,6 +7,11 @@ from typing import TYPE_CHECKING
 import msgspec
 import yaml
 
+from polmorfex.core.source_flags.constants import (
+    DISABLED_BY_DEFAULT,
+    SPECS_BY_ID,
+)
+from polmorfex.core.source_flags.functions import public_licenses
 from polmorfex.sources.manifest_schema import ManifestSchema
 from polmorfex.sources.source_error import SourceError
 from polmorfex.sources.source_file import SourceFile
@@ -109,16 +114,6 @@ class SourceManifest:
         The one selection every stage and ``fetch``/``verify`` use.
         It refuses unknown ids and sources without a registry entry.
         """
-        # Lazy imports keep ``sources`` free of import-time
-        # dependencies on ``core.source_flags`` (no import cycle).
-        from polmorfex.core.source_flags.constants import (  # noqa: PLC0415
-            DISABLED_BY_DEFAULT,
-            SPECS_BY_ID,
-        )
-        from polmorfex.core.source_flags.functions import (  # noqa: PLC0415
-            require_supported,
-        )
-
         manifests = cls.filter_ids(
             cls.discover(sources_dir),
             None if source_ids is None else set(source_ids),
@@ -138,8 +133,27 @@ class SourceManifest:
                         stacklevel=2,
                     )
             manifests = [m for m in manifests if m.source_id in SPECS_BY_ID]
-        require_supported(manifest.source_id for manifest in manifests)
+        cls.require_supported(manifest.source_id for manifest in manifests)
         return manifests
+
+    @classmethod
+    def public_ids(cls, sources_dir: Path) -> frozenset[str]:
+        """Return the ids of sources whose values may be committed."""
+        found: set[str] = set()
+        for path in sources_dir.glob("*/*/SOURCE.yaml"):
+            licenses = public_licenses(path.parent.name)
+            manifest = cls.load_public(path, licenses)
+            if manifest is not None:
+                found.add(manifest.source_id)
+        return frozenset(found)
+
+    @staticmethod
+    def require_supported(source_ids: Iterable[str]) -> None:
+        """Raise ``SourceError`` for a source the registry lacks."""
+        unsupported = sorted(set(source_ids) - SPECS_BY_ID.keys())
+        if unsupported:
+            msg = f"Unsupported source(s): {', '.join(unsupported)}"
+            raise SourceError(msg)
 
     def resolve_file(self, item: SourceFile, downloads_dir: Path) -> Path:
         """Local filesystem path for one declared source file."""
