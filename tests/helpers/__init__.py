@@ -51,6 +51,10 @@ from tests.helpers.constants import (
     WIKTIONARY_PREFIX_ITEM_SPEC,
     Token,
 )
+from tests.helpers.downloads import (
+    GuardOptions,
+    write_marker,
+)
 from tests.helpers.fixtures import (
     create_fixture_sources,
     options,
@@ -204,6 +208,7 @@ __all__ = [
     "UW_YEARS",
     "WIKTIONARY_PREFIX_ITEM_SPEC",
     "WORDS",
+    "GuardOptions",
     "Token",
     "adecl_paradigm",
     "affix",
@@ -289,6 +294,7 @@ __all__ = [
     "write_license_manifest",
     "write_manifest",
     "write_manifest_text",
+    "write_marker",
     "write_nkjp",
     "write_raw",
     "write_raw_jsonl",

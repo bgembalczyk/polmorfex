@@ -1,27 +1,12 @@
 """Tests refusing stage outputs overlapping the downloads directory."""
 
-from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 
 from polmorfex.core.io import atomic_stage
 from polmorfex.core.paths import DEFAULT_DOWNLOADS_DIR
-
-
-@dataclass(frozen=True)
-class GuardOptions:
-    """Options of the guard demo stage."""
-
-    output_dir: Path
-
-
-def write_marker(options: GuardOptions | None) -> Path:
-    """Write a marker file into the pending directory."""
-    assert options is not None
-    marker = options.output_dir / "result.txt"
-    marker.write_text("done\n", encoding="utf-8")
-    return marker
+from tests.helpers import GuardOptions, write_marker
 
 
 @pytest.mark.parametrize(

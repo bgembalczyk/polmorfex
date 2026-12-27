@@ -1589,7 +1589,7 @@ tylko `json_values` i `COMMON_NAME`
   `_node`, `_paradigm_row`, `_record`, `_TREE`, `_declined`, `_listed`,
   `_form_record`, `_adjective_record`, `_export_listed`, `_rows`,
   `_words`.
-- [ ] Przenieść z `tests/test_downloads_guard.py` do `tests/helpers/`:
+- [x] Przenieść z `tests/test_downloads_guard.py` do `tests/helpers/`:
   `GuardOptions` i `write_marker`.
 - [ ] Przenieść z `tests/test_decorators.py` do `tests/helpers/`:
   `DemoOptions`, `build` i `named_build`.
