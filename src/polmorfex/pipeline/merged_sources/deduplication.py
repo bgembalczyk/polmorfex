@@ -1,13 +1,19 @@
-"""Deterministic Level 1-3 deduplication for Stage 00d tables."""
+"""Deterministic Level 1-4 deduplication for Stage 00d tables."""
 
 import hashlib
+from collections import deque
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from polmorfex.pipeline.merged_sources.constants import (
     AFFIX_BLOCKED_NULL_PODKLASA,
+    AFFIX_ENRICHABLE_COLUMNS,
+    AFFIX_TYPE_COLUMN,
+    DATASET_SEPARATOR,
+    DERIVATION_TYPE,
     ENRICHABLE_COLUMNS,
     ENRICHABLE_SUBCLASSES,
+    ENRICHABLE_TANTUM_VALUES,
     FOREIGN_SUBCLASSES,
     LEMMA_ONLY_ENRICHABLE_COLUMNS,
     N_BUCKETS,
@@ -15,6 +21,8 @@ from polmorfex.pipeline.merged_sources.constants import (
     RECORD_NO_NULL_SUBSUMPTION_COLUMNS,
     RECORD_PODKLASA_HIERARCHY,
     RELATION_TYPE_HIERARCHY,
+    TABLE_FOLD_COLUMNS,
+    TANTUM_COLUMN,
     UNSUBSUMABLE_RELATION_TYPES,
 )
 
@@ -24,6 +32,7 @@ if TYPE_CHECKING:
 _EMPTY_FROZEN: frozenset[int] = frozenset()
 _DIGEST_SIZE = 4
 _PAST_TENSE_SUBCLASS = "czas przeszły"
+_DERIVATION_SUBTYPES: frozenset[str] = RELATION_TYPE_HIERARCHY[DERIVATION_TYPE]
 
 
 @dataclass(slots=True)
@@ -37,22 +46,24 @@ class Candidate:
 
 @dataclass(slots=True)
 class DedupStats:
-    """Row removal counters across Level 1, 2, and 3 deduplication."""
+    """Row removal counters across Level 1-4 deduplication."""
 
     exact: int = 0
     subsumed: int = 0
     complementary: int = 0
+    folded: int = 0
 
     @property
     def total_removed(self) -> int:
-        """Return total rows removed by all three levels."""
-        return self.exact + self.subsumed + self.complementary
+        """Return total rows removed by all four levels."""
+        return self.exact + self.subsumed + self.complementary + self.folded
 
     def add(self, other: DedupStats) -> None:
         """Accumulate counters from ``other``."""
         self.exact += other.exact
         self.subsumed += other.subsumed
         self.complementary += other.complementary
+        self.folded += other.folded
 
     def to_dict(self) -> dict[str, int]:
         """Serialize counters for ``SUMMARY.yaml``."""
@@ -60,6 +71,7 @@ class DedupStats:
             "exact": self.exact,
             "subsumed": self.subsumed,
             "complementary": self.complementary,
+            "folded": self.folded,
             "total_removed": self.total_removed,
         }
 
@@ -73,12 +85,20 @@ class DedupSpec:
     pos_idx: int
     podklasa_idx: int
     person_idx: int
+    tantum_idx: int
     rel_type_idx: int
+    src_pos_idx: int
+    tgt_pos_idx: int
+    affix_type_idx: int
+    affix_idx: int
     no_null_cols: frozenset[int]
     blocked_null_podklasa: frozenset[str]
     hierarchies: dict[int, dict[str, frozenset[str]]]
     enrichable_cols: frozenset[int]
     lemma_only_enrichable_cols: frozenset[int]
+    enrichable_subclasses: frozenset[str]
+    enrichable_tantum_values: frozenset[str]
+    fold_indices: tuple[int, ...]
 
 
 def bucket_index(
@@ -117,12 +137,20 @@ def build_dedup_spec(
         lemma_only_cols = frozenset(
             col_idx[c] for c in LEMMA_ONLY_ENRICHABLE_COLUMNS if c in col_idx
         )
+        enrichable_subclasses = ENRICHABLE_SUBCLASSES
+        enrichable_tantum_values = ENRICHABLE_TANTUM_VALUES
+        tantum_idx = col_idx.get(TANTUM_COLUMN, -1)
     elif table_type == "affixes":
         no_null_cols = _EMPTY_FROZEN
         blocked_null_podklasa = AFFIX_BLOCKED_NULL_PODKLASA
-        cross_source_only_l2 = True
-        enrichable_cols = _EMPTY_FROZEN
+        cross_source_only_l2 = False
+        enrichable_cols = frozenset(
+            col_idx[c] for c in AFFIX_ENRICHABLE_COLUMNS if c in col_idx
+        )
         lemma_only_cols = _EMPTY_FROZEN
+        enrichable_subclasses = frozenset()
+        enrichable_tantum_values = frozenset()
+        tantum_idx = -1
     elif table_type == "relations":
         if "relation_type" in col_idx:
             hierarchies[col_idx["relation_type"]] = RELATION_TYPE_HIERARCHY
@@ -131,21 +159,35 @@ def build_dedup_spec(
         cross_source_only_l2 = False
         enrichable_cols = _EMPTY_FROZEN
         lemma_only_cols = _EMPTY_FROZEN
+        enrichable_subclasses = frozenset()
+        enrichable_tantum_values = frozenset()
+        tantum_idx = -1
     else:
         msg = f"Unsupported table type for deduplication: {table_type!r}"
         raise ValueError(msg)
+    fold_indices = tuple(
+        col_idx[c] for c in TABLE_FOLD_COLUMNS[table_type] if c in col_idx
+    )
     return DedupSpec(
         table_type=table_type,
         cross_source_only_l2=cross_source_only_l2,
         pos_idx=col_idx.get("pos", -1),
         podklasa_idx=col_idx.get("podklasa", -1),
         person_idx=col_idx.get("czas_zaim.osoba", -1),
+        tantum_idx=tantum_idx,
         rel_type_idx=col_idx.get("relation_type", -1),
+        src_pos_idx=col_idx.get("source_pos", -1),
+        tgt_pos_idx=col_idx.get("target_pos", -1),
+        affix_type_idx=col_idx.get(AFFIX_TYPE_COLUMN, -1),
+        affix_idx=col_idx.get("affix", -1),
         no_null_cols=no_null_cols,
         blocked_null_podklasa=blocked_null_podklasa,
         hierarchies=hierarchies,
         enrichable_cols=enrichable_cols,
         lemma_only_enrichable_cols=lemma_only_cols,
+        enrichable_subclasses=enrichable_subclasses,
+        enrichable_tantum_values=enrichable_tantum_values,
+        fold_indices=fold_indices,
     )
 
 
@@ -326,7 +368,9 @@ def _is_enrichable_cell(
     if idx in spec.enrichable_cols:
         return True
     if idx == spec.podklasa_idx:
-        return value in ENRICHABLE_SUBCLASSES
+        return value in spec.enrichable_subclasses
+    if idx == spec.tantum_idx:
+        return value in spec.enrichable_tantum_values
     return is_lemma_row and idx in spec.lemma_only_enrichable_cols
 
 
@@ -532,14 +576,170 @@ def _covers_candidate(sub: Candidate, sup: Candidate) -> bool:
     return strict
 
 
+def _relation_pos_compatible(
+    a_row: Candidate,
+    b_row: Candidate,
+    spec: DedupSpec,
+) -> bool:
+    """Return True if ``source_pos`` and ``target_pos`` agree."""
+    ap, bp = a_row.payload, b_row.payload
+    for col in (spec.src_pos_idx, spec.tgt_pos_idx):
+        if col < 0:
+            continue
+        av, bv = ap[col], bp[col]
+        if av and bv and av != bv:
+            return False
+    return True
+
+
+def _merge_relation_pair(
+    a_row: Candidate,
+    b_row: Candidate,
+    spec: DedupSpec,
+) -> Candidate:
+    """Join derivation-affix ``a_row`` with subtype ``b_row``."""
+    ap, bp = a_row.payload, b_row.payload
+    merged = list(ap)
+    merged[spec.rel_type_idx] = bp[spec.rel_type_idx]
+    if spec.src_pos_idx >= 0:
+        merged[spec.src_pos_idx] = ap[spec.src_pos_idx] or bp[spec.src_pos_idx]
+    if spec.tgt_pos_idx >= 0:
+        merged[spec.tgt_pos_idx] = ap[spec.tgt_pos_idx] or bp[spec.tgt_pos_idx]
+    merged[spec.affix_type_idx] = ap[spec.affix_type_idx]
+    merged[spec.affix_idx] = ap[spec.affix_idx]
+    new_private = frozenset(
+        col
+        for col, val in enumerate(merged)
+        if val
+        and not (
+            (ap[col] == val and col not in a_row.private_only_cols)
+            or (bp[col] == val and col not in b_row.private_only_cols)
+        )
+    )
+    return Candidate(
+        payload=tuple(merged),
+        datasets=a_row.datasets | b_row.datasets,
+        private_only_cols=new_private or _EMPTY_FROZEN,
+    )
+
+
+def _bipartite_components(
+    edges: list[tuple[int, int]],
+) -> list[tuple[set[int], set[int], list[tuple[int, int]]]]:
+    """Return connected components of compatible ``(a, b)`` edges."""
+    adj_a: dict[int, list[int]] = {}
+    adj_b: dict[int, list[int]] = {}
+    for a_idx, b_idx in edges:
+        adj_a.setdefault(a_idx, []).append(b_idx)
+        adj_b.setdefault(b_idx, []).append(a_idx)
+    seen_a: set[int] = set()
+    seen_b: set[int] = set()
+    components: list[tuple[set[int], set[int], list[tuple[int, int]]]] = []
+    for start_a in adj_a:
+        if start_a in seen_a:
+            continue
+        comp_a: set[int] = {start_a}
+        comp_b: set[int] = set()
+        queue: deque[tuple[bool, int]] = deque([(True, start_a)])
+        seen_a.add(start_a)
+        while queue:
+            is_a, node = queue.popleft()
+            if is_a:
+                for nxt in adj_a[node]:
+                    if nxt not in seen_b:
+                        seen_b.add(nxt)
+                        comp_b.add(nxt)
+                        queue.append((False, nxt))
+            else:
+                for nxt in adj_b[node]:
+                    if nxt not in seen_a:
+                        seen_a.add(nxt)
+                        comp_a.add(nxt)
+                        queue.append((True, nxt))
+        comp_edges = [
+            (a_idx, b_idx) for a_idx, b_idx in edges if a_idx in comp_a
+        ]
+        components.append((comp_a, comp_b, comp_edges))
+    return components
+
+
+def _partition_relation_rows(
+    rows: list[Candidate],
+    spec: DedupSpec,
+) -> tuple[list[int], list[int]]:
+    """Split rows into derivation-affix (A) and subtype (B) indices."""
+    a_indices: list[int] = []
+    b_indices: list[int] = []
+    for idx, row in enumerate(rows):
+        p = row.payload
+        rel = p[spec.rel_type_idx]
+        has_affix = bool(p[spec.affix_idx])
+        has_affix_type = bool(p[spec.affix_type_idx])
+        if rel == DERIVATION_TYPE and has_affix and has_affix_type:
+            a_indices.append(idx)
+        elif (
+            rel in _DERIVATION_SUBTYPES
+            and not has_affix
+            and not has_affix_type
+        ):
+            b_indices.append(idx)
+    return a_indices, b_indices
+
+
+def _apply_relation_join(
+    rows: list[Candidate],
+    spec: DedupSpec,
+    stats: DedupStats,
+) -> list[Candidate]:
+    """Level 3 for ``relations.tsv``: join affix with subtype."""
+    if (
+        len(rows) <= 1
+        or spec.rel_type_idx < 0
+        or spec.affix_idx < 0
+        or spec.affix_type_idx < 0
+    ):
+        return rows
+    a_indices, b_indices = _partition_relation_rows(rows, spec)
+    if not a_indices or not b_indices:
+        return rows
+    edges = [
+        (a_idx, b_idx)
+        for a_idx in a_indices
+        for b_idx in b_indices
+        if _relation_pos_compatible(rows[a_idx], rows[b_idx], spec)
+    ]
+    if not edges:
+        return rows
+    consumed: set[int] = set()
+    joined: list[Candidate] = []
+    for comp_a, comp_b, comp_edges in _bipartite_components(edges):
+        if len(comp_edges) >= len(comp_a) + len(comp_b):
+            continue
+        consumed |= comp_a
+        consumed |= comp_b
+        joined.extend(
+            _merge_relation_pair(rows[a_idx], rows[b_idx], spec)
+            for a_idx, b_idx in comp_edges
+        )
+    if not consumed:
+        return rows
+    combined = [row for idx, row in enumerate(rows) if idx not in consumed]
+    combined.extend(joined)
+    out = _exact_dedup(combined, DedupStats())
+    stats.complementary += len(rows) - len(out)
+    return out
+
+
 def _apply_complementary_enrichment(
     rows: list[Candidate],
     group_key: tuple[str, str],
     spec: DedupSpec,
     stats: DedupStats,
 ) -> list[Candidate]:
-    """Level 3: mutually enrich compatible ``records.tsv`` rows."""
-    if spec.table_type != "records" or len(rows) <= 1:
+    """Level 3: mutually enrich compatible rows."""
+    if spec.table_type == "relations":
+        return _apply_relation_join(rows, spec, stats)
+    if spec.table_type not in {"records", "affixes"} or len(rows) <= 1:
         return rows
     enricher_targets = _find_enrichment_targets(
         rows, spec, is_lemma_row=not group_key[0]
@@ -578,6 +778,66 @@ def _apply_complementary_enrichment(
     return out
 
 
+def _fold_column(
+    rows: list[Candidate],
+    col_idx: int,
+    stats: DedupStats,
+) -> list[Candidate]:
+    """Fold non-empty ``col_idx`` values sharing provenance."""
+    out: list[Candidate] = []
+    groups: dict[
+        tuple[frozenset[str], frozenset[int], tuple[str, ...]],
+        list[Candidate],
+    ] = {}
+    for row in rows:
+        val = row.payload[col_idx]
+        if not val:
+            out.append(row)
+            continue
+        key = (
+            frozenset(row.datasets),
+            row.private_only_cols,
+            row.payload[:col_idx] + row.payload[col_idx + 1 :],
+        )
+        groups.setdefault(key, []).append(row)
+    for grp in groups.values():
+        if len(grp) == 1:
+            out.append(grp[0])
+            continue
+        rep = grp[0]
+        merged_val = DATASET_SEPARATOR.join(
+            sorted({item.payload[col_idx] for item in grp})
+        )
+        merged_payload = (
+            *rep.payload[:col_idx],
+            merged_val,
+            *rep.payload[col_idx + 1 :],
+        )
+        out.append(
+            Candidate(
+                payload=merged_payload,
+                datasets=set(rep.datasets),
+                private_only_cols=rep.private_only_cols,
+            )
+        )
+        stats.folded += len(grp) - 1
+    return out
+
+
+def _apply_syncretism_folding(
+    rows: list[Candidate],
+    spec: DedupSpec,
+    stats: DedupStats,
+) -> list[Candidate]:
+    """Level 4: losslessly fold syncretic values using ``|``."""
+    out = rows
+    for col_idx in spec.fold_indices:
+        if len(out) <= 1:
+            break
+        out = _fold_column(out, col_idx, stats)
+    return out
+
+
 def deduplicate_group(
     group_key: tuple[str, str],
     raw_rows: list[tuple[str, tuple[str, ...]]],
@@ -585,7 +845,7 @@ def deduplicate_group(
     public_ids: frozenset[str],
     stats: DedupStats,
 ) -> list[Candidate]:
-    """Run Level 1 -> Level 2 -> Level 3 on one key group."""
+    """Run Level 1 -> Level 2 -> Level 3 -> Level 4 on one group."""
     candidates = [
         make_candidate(source, payload, public_ids)
         for source, payload in raw_rows
@@ -599,6 +859,9 @@ def deduplicate_group(
     candidates = _apply_complementary_enrichment(
         candidates, group_key, spec, stats
     )
+    if len(candidates) <= 1:
+        return candidates
+    candidates = _apply_syncretism_folding(candidates, spec, stats)
     candidates.sort(key=lambda item: item.payload)
     return candidates
 

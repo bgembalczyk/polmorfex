@@ -5,30 +5,31 @@ stats:
     affixes: 5903
     relations: 335506
   per_table:
-    records: 14986618
-    affixes: 5832
-    relations: 300479
+    records: 5537440
+    affixes: 4243
+    relations: 292236
   per_dataset:
-    ccpl: 44942
-    kaikki_enwiktionary: 133300
-    kaikki_plwiktionary: 513349
-    morphynet: 136493
-    nkjp1m: 33632
-    obserwatorium_uw: 5251
-    plwordnet: 175567
-    polimorf: 14376154
-    polish_wfn: 473938
-    sgjp: 12689428
+    ccpl: 39576
+    kaikki_enwiktionary: 69210
+    kaikki_plwiktionary: 242499
+    morphynet: 133674
+    nkjp1m: 29588
+    obserwatorium_uw: 5061
+    plwordnet: 171970
+    polimorf: 5097847
+    polish_wfn: 460943
+    sgjp: 4538005
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
-    wiktionary_suffixes: 3944
+    wiktionary_suffixes: 3976
   total_input_records: 28526233
-  total_records: 15292929
+  total_records: 5833919
   dedup:
-    exact: 12895162
-    subsumed: 225698
-    complementary: 112444
-    total_removed: 13233304
+    exact: 12898130
+    subsumed: 225709
+    complementary: 118323
+    folded: 9450152
+    total_removed: 22692314
 tables:
   sample_affixes.tsv:
     path: sample_affixes.tsv
@@ -49,8 +50,8 @@ tables:
   sample_records.tsv:
     path: sample_records.tsv
     storage: git
-    rows: 727
-    bytes: 92898
+    rows: 487
+    bytes: 68642
     columns:
     - dataset
     - form
@@ -67,8 +68,7 @@ tables:
     - czas.przechodniość
     - czas_zaim.osoba
     - przym_przysl.stopień
-    - rzecz.plurale_tantum
-    - rzecz.singulare_tantum
+    - rzecz.tantum
     - rzecz_licz.zbiorowość
     - licz.składnia
     - zaim.akcent
@@ -81,7 +81,7 @@ tables:
     path: sample_relations.tsv
     storage: git
     rows: 100
-    bytes: 7154
+    bytes: 7088
     columns:
     - dataset
     - source
@@ -89,4 +89,5 @@ tables:
     - relation_type
     - source_pos
     - target_pos
+    - affix_type
     - affix

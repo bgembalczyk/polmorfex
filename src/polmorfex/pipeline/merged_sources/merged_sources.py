@@ -21,14 +21,25 @@ from polmorfex.core.io.sampled_tsv_writer import SampledTsvWriter
 from polmorfex.core.paths import MERGED_SOURCES_DIRNAME, SUMMARY_FILENAME
 from polmorfex.core.sampling import in_canary_sample
 from polmorfex.pipeline.merged_sources.constants import (
+    AFFIX_TYPE_COLUMN,
     DATASET_COLUMN,
     DATASET_SEPARATOR,
+    DERIVATION_TYPE,
     N_BUCKETS,
+    PLURALE_TANTUM_COLUMN,
+    PREFIX_DERIVATION_TYPE,
+    PREFIX_LABEL,
+    RELATED_TYPE,
+    SINGULARE_TANTUM_COLUMN,
     SKIP_SUMMARY_KEYS,
+    SUFFIX_DERIVATION_TYPE,
+    SUFFIX_LABEL,
     TABLE_GROUP_COLUMNS,
+    TABLE_INPUT_SCHEMAS,
     TABLE_KEY_COLUMNS,
     TABLE_SCHEMAS,
     TABLE_TYPES,
+    TANTUM_COLUMN,
 )
 from polmorfex.pipeline.merged_sources.dataclasses import MergedSourcesOptions
 from polmorfex.pipeline.merged_sources.deduplication import (
@@ -173,15 +184,38 @@ def _plan_table(
     raw_inputs: list[tuple[str, Path]],
 ) -> _TablePlan:
     """Build output column and dedup plans for one merged table type."""
-    canonical = TABLE_SCHEMAS[table_type]
-    canonical_set = frozenset(canonical)
+    canonical_in = TABLE_INPUT_SCHEMAS[table_type]
+    canonical_in_set = frozenset(canonical_in)
+    canonical_out = TABLE_SCHEMAS[table_type]
     parsed_inputs: list[_InputHeader] = []
     seen_norm: set[str] = set()
     for source, path in raw_inputs:
-        info = _read_header(table_type, source, path, canonical_set)
+        info = _read_header(table_type, source, path, canonical_in_set)
         parsed_inputs.append(info)
         seen_norm.update(info.norm_cols)
-    out_norm = [col for col in canonical if col in seen_norm]
+    if table_type == "records":
+        has_tantum = (
+            PLURALE_TANTUM_COLUMN in seen_norm
+            or SINGULARE_TANTUM_COLUMN in seen_norm
+        )
+        out_norm = [
+            col
+            for col in canonical_out
+            if (has_tantum if col == TANTUM_COLUMN else col in seen_norm)
+        ]
+    elif table_type == "relations":
+        has_affix_type = "affix" in seen_norm and "relation_type" in seen_norm
+        out_norm = [
+            col
+            for col in canonical_out
+            if (
+                has_affix_type
+                if col == AFFIX_TYPE_COLUMN
+                else col in seen_norm
+            )
+        ]
+    else:
+        out_norm = [col for col in canonical_out if col in seen_norm]
     out_columns = [DATASET_COLUMN, *out_norm]
     col_index = {name: idx for idx, name in enumerate(out_columns)}
     payload_index = {name: idx for idx, name in enumerate(out_norm)}
@@ -212,8 +246,68 @@ def _column_copy_pairs(
     """Map normalized input cell indices to output column indices."""
     out_index = {name: idx for idx, name in enumerate(out_columns)}
     return tuple(
-        (out_index[name], in_idx) for in_idx, name in enumerate(info.norm_cols)
+        (out_index[name], in_idx)
+        for in_idx, name in enumerate(info.norm_cols)
+        if name in out_index
     )
+
+
+def _tantum_indices(
+    out_columns: list[str],
+    info: _InputHeader,
+) -> tuple[int, int, int]:
+    """Return ``(out_idx, plurale_in_idx, singulare_in_idx)``."""
+    if TANTUM_COLUMN not in out_columns:
+        return (-1, -1, -1)
+    in_index = {name: idx for idx, name in enumerate(info.norm_cols)}
+    return (
+        out_columns.index(TANTUM_COLUMN),
+        in_index.get(PLURALE_TANTUM_COLUMN, -1),
+        in_index.get(SINGULARE_TANTUM_COLUMN, -1),
+    )
+
+
+def _extract_tantum(
+    cells: Sequence[str],
+    pt_in_idx: int,
+    st_in_idx: int,
+    path: Path,
+) -> str:
+    """Merge plurale/singulare tantum cells into one value."""
+    pt_val = cells[pt_in_idx] if pt_in_idx >= 0 else ""
+    st_val = cells[st_in_idx] if st_in_idx >= 0 else ""
+    if pt_val and st_val and pt_val != st_val:
+        msg = f"Conflicting tantum values {pt_val!r} and {st_val!r} in {path}"
+        raise ValueError(msg)
+    return pt_val or st_val
+
+
+def _project_relation_row(
+    row: list[str],
+    out_index: dict[str, int],
+) -> None:
+    """Split ``affix_type`` and canonicalize undirected ``pokrewne``."""
+    rel_idx = out_index.get("relation_type", -1)
+    if rel_idx < 0:
+        return
+    affix_type_idx = out_index.get(AFFIX_TYPE_COLUMN, -1)
+    rel_val = row[rel_idx]
+    if affix_type_idx >= 0:
+        if rel_val == SUFFIX_DERIVATION_TYPE:
+            row[rel_idx] = DERIVATION_TYPE
+            row[affix_type_idx] = SUFFIX_LABEL
+        elif rel_val == PREFIX_DERIVATION_TYPE:
+            row[rel_idx] = DERIVATION_TYPE
+            row[affix_type_idx] = PREFIX_LABEL
+    if rel_val == RELATED_TYPE:
+        src_idx = out_index.get("source", -1)
+        tgt_idx = out_index.get("target", -1)
+        if src_idx >= 0 and tgt_idx >= 0 and row[src_idx] > row[tgt_idx]:
+            row[src_idx], row[tgt_idx] = row[tgt_idx], row[src_idx]
+            sp_idx = out_index.get("source_pos", -1)
+            tp_idx = out_index.get("target_pos", -1)
+            if sp_idx >= 0 and tp_idx >= 0:
+                row[sp_idx], row[tp_idx] = row[tp_idx], row[sp_idx]
 
 
 @dataclass(slots=True)
@@ -290,12 +384,12 @@ def _merge_in_memory(state: _MergeState) -> None:
         defaultdict(list)
     )
     out_width = len(state.plan.out_columns)
+    out_index = {name: idx for idx, name in enumerate(state.plan.out_columns)}
+    is_relations = state.plan.table_type == "relations"
     g1_idx, g2_idx = state.plan.group_indices
     for info in state.plan.inputs:
         copy_pairs = _column_copy_pairs(state.plan.out_columns, info)
         expected_width = len(info.columns)
-        row = [""] * out_width
-        row[0] = info.source
         count = 0
         with info.path.open(encoding="utf-8") as reader:
             reader.readline()
@@ -307,8 +401,12 @@ def _merge_in_memory(state: _MergeState) -> None:
                         f"{len(cells)} in {info.path}"
                     )
                     raise ValueError(msg)
+                row = [""] * out_width
+                row[0] = info.source
                 for out_idx, in_idx in copy_pairs:
                     row[out_idx] = cells[in_idx]
+                if is_relations:
+                    _project_relation_row(row, out_index)
                 payload = tuple(row[1:])
                 first = payload[g1_idx] if g1_idx >= 0 else ""
                 second = payload[g2_idx] if g2_idx >= 0 else ""
@@ -344,6 +442,10 @@ def _merge_bucketed(state: _MergeState) -> None:
             ]
             for info in state.plan.inputs:
                 copy_pairs = _column_copy_pairs(state.plan.out_columns, info)
+                t_out, pt_in, st_in = _tantum_indices(
+                    state.plan.out_columns, info
+                )
+                has_tantum = t_out >= 0 and (pt_in >= 0 or st_in >= 0)
                 expected_width = len(info.columns)
                 row = [""] * out_width
                 row[0] = info.source
@@ -360,6 +462,10 @@ def _merge_bucketed(state: _MergeState) -> None:
                             raise ValueError(msg)
                         for out_idx, in_idx in copy_pairs:
                             row[out_idx] = cells[in_idx]
+                        if has_tantum:
+                            row[t_out] = _extract_tantum(
+                                cells, pt_in, st_in, info.path
+                            )
                         first = row[p_g1] if p_g1 >= 0 else ""
                         second = row[p_g2] if p_g2 >= 0 else ""
                         b_idx = bucket_index(first, second, N_BUCKETS)
@@ -511,8 +617,9 @@ class MergedSources(StageResult):
                     "Stage 00d merged flat TSV tables (records.tsv,"
                     " affixes.tsv, relations.tsv) across Stage 00c"
                     " sources with deterministic lossless deduplication"
-                    " (Levels 1-3), a dataset provenance column, and"
-                    " normalized columns only."
+                    " (Levels 1-4, including | syncretism folding), a"
+                    " dataset provenance column, and normalized columns"
+                    " only."
                 ),
                 "tables": tables_summary,
                 "stats": {
