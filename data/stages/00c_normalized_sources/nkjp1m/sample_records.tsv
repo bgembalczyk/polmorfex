@@ -1,5 +1,4 @@
 form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspekt	czas_zaim.osoba	przym_przysl.stopień	rzecz.plurale_tantum	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	zaim.poprzyimkowość	fon.wokaliczność	skrot.kropka	DIVIDER	sources
-Maréchal	Maréchal		obcy odmienny		mianownik													<-- NORMALIZED | RAW -->	nkjp1m
 na	na	przyimek			miejscownik													<-- NORMALIZED | RAW -->	nkjp1m
 na	na	przyimek			biernik													<-- NORMALIZED | RAW -->	nkjp1m
 łono	łono	rzeczownik		pojedyncza	biernik	nijaki						niezbiorowy						<-- NORMALIZED | RAW -->	nkjp1m
@@ -19,14 +18,11 @@ falset	falset	rzeczownik		pojedyncza	biernik	męski nieżywotny												<-- N
 Derel	Derel	rzeczownik		pojedyncza	mianownik	męski osobowy												<-- NORMALIZED | RAW -->	nkjp1m
 Jendruszko	Jendruszko	rzeczownik		pojedyncza	mianownik	męski osobowy												<-- NORMALIZED | RAW -->	nkjp1m
 galicienne	galicienne		obcy odmienny		mianownik													<-- NORMALIZED | RAW -->	nkjp1m
-1709	1709	liczba																<-- NORMALIZED | RAW -->	nkjp1m
 powolny	powolny	przymiotnik		pojedyncza	mianownik	męski nieżywotny				równy								<-- NORMALIZED | RAW -->	nkjp1m
 Scribla	Scribla		obcy odmienny		mianownik													<-- NORMALIZED | RAW -->	nkjp1m
 uważny	uważny	przymiotnik		pojedyncza	biernik	męski nieżywotny				równy								<-- NORMALIZED | RAW -->	nkjp1m
 Ahlmann	Ahlmann	rzeczownik		pojedyncza	mianownik	męski osobowy												<-- NORMALIZED | RAW -->	nkjp1m
-8,3	8,3	liczba																<-- NORMALIZED | RAW -->	nkjp1m
 korelacja	korelacja	rzeczownik		pojedyncza	mianownik	żeński												<-- NORMALIZED | RAW -->	nkjp1m
-1465	1465	liczba																<-- NORMALIZED | RAW -->	nkjp1m
 nota	nota		obcy nieodmienny															<-- NORMALIZED | RAW -->	nkjp1m
 psr	psr	skrót															bez kropki	<-- NORMALIZED | RAW -->	nkjp1m
 smakowicie	smakowicie	przysłówek								równy								<-- NORMALIZED | RAW -->	nkjp1m

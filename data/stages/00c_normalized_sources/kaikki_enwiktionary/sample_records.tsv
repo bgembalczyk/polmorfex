@@ -2,7 +2,6 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	zima	przysłówek														<-- NORMALIZED | RAW -->	
 	wow	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial
 	sorry	wykrzyknik														<-- NORMALIZED | RAW -->	informal
-	dzień dobry	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic
 	cop	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	minimum	przysłówek														<-- NORMALIZED | RAW -->	
 	AFC	rzeczownik				nijaki										<-- NORMALIZED | RAW -->	
@@ -10,7 +9,6 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	pardon	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial
 	ave	wykrzyknik														<-- NORMALIZED | RAW -->	literary
 	knag	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	tête-à-tête	przysłówek														<-- NORMALIZED | RAW -->	literary
 	Ala	rzeczownik				żeński									zdrobnienie	<-- NORMALIZED | RAW -->	
 	prese	przysłówek														<-- NORMALIZED | RAW -->	
 	elo	wykrzyknik														<-- NORMALIZED | RAW -->	slang
@@ -27,86 +25,47 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	chlup	wykrzyknik													onomatopeja	<-- NORMALIZED | RAW -->	onomatopoeic
 	tip-top	przysłówek														<-- NORMALIZED | RAW -->	colloquial
 	pierdut	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial
-	podatek dochodowy	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	w dół	przysłówek														<-- NORMALIZED | RAW -->	
 	spoko	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial
 	pantomima	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
 	stricte	przysłówek														<-- NORMALIZED | RAW -->	
 	czego	zaimek														<-- NORMALIZED | RAW -->	colloquial
 	tankini	rzeczownik				nijaki										<-- NORMALIZED | RAW -->	
-	gdzie Rzym, gdzie Krym	fraza														<-- NORMALIZED | RAW -->	humorous, idiomatic
 	Klima	rzeczownik				męski osobowy									zdrobnienie	<-- NORMALIZED | RAW -->	
-	mieć nadzieję	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
 	Heraklit	rzeczownik				męski osobowy										<-- NORMALIZED | RAW -->	
 	dba	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	glacjologia	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	zła passa	rzeczownik				żeński										<-- NORMALIZED | RAW -->	idiomatic
-	budować zamki na lodzie	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
 	trochę	przysłówek														<-- NORMALIZED | RAW -->	
 	kermas	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	notabene	partykuła														<-- NORMALIZED | RAW -->	literary
-	gówno prawda	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic, vulgar
 	mimochodem	przysłówek														<-- NORMALIZED | RAW -->	
 	opak	przysłówek														<-- NORMALIZED | RAW -->	archaic
 	samum	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	zarada	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	rychło w czas	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	prędzej czy później	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na pewno	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	miłego dnia	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	jelonek rogacz	rzeczownik				męski żywotny										<-- NORMALIZED | RAW -->	
-	gdzie indziej	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na pamięć	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	wzdłuż	przysłówek														<-- NORMALIZED | RAW -->	
 	preces	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	Łowicz
-	na zewnątrz	przysłówek														<-- NORMALIZED | RAW -->	
 	fuk	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	po prostu	partykuła														<-- NORMALIZED | RAW -->	colloquial, idiomatic
 	drugie	przysłówek														<-- NORMALIZED | RAW -->	
 	fejs	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	informal
-	od czasu kiedy	spójnik współrzędny														<-- NORMALIZED | RAW -->	idiomatic
 	kamfora	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
 	stegno	rzeczownik				nijaki									derywacja wsteczna	<-- NORMALIZED | RAW -->	
 	duń.	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	dystans do siebie	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	fakt dokonany	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	japa	wykrzyknik													etymologia niepewna	<-- NORMALIZED | RAW -->	derogatory
 	tokoferol	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	mimeograf	rzeczownik				męski nieżywotny									internacjonalizm	<-- NORMALIZED | RAW -->	dated, rare
-	obóz koncentracyjny	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	idiomatic
 	rypa	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	spiseg	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	Internet, sarcastic
-	sobota pracująca	rzeczownik				żeński										<-- NORMALIZED | RAW -->	historical
-	tu jest pies pogrzebany	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	pod rząd	przysłówek														<-- NORMALIZED | RAW -->	idiomatic, proscribed
-	most wiszący	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	dołu	przysłówek														<-- NORMALIZED | RAW -->	
-	po grób	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	raz na ruski rok	przysłówek														<-- NORMALIZED | RAW -->	colloquial, humorous, idiomatic
 	dzięks	wykrzyknik														<-- NORMALIZED | RAW -->	slang
 	baś	wykrzyknik													onomatopeja	<-- NORMALIZED | RAW -->	often, reduplication
 	mikrofilm	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	chcieć to móc	fraza														<-- NORMALIZED | RAW -->	idiomatic
 	Eurodeterrent	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	w zamian	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	Anglja	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	oko za oko, ząb za ząb	fraza														<-- NORMALIZED | RAW -->	idiomatic
 	Pietrucha	rzeczownik				żeński									zdrobnienie	<-- NORMALIZED | RAW -->	
 	pyk	rzeczownik				męski nieżywotny									onomatopeja	<-- NORMALIZED | RAW -->	
-	jaki ojciec, taki syn	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	na dół	przysłówek														<-- NORMALIZED | RAW -->	
 	odrobinę	przysłówek														<-- NORMALIZED | RAW -->	
 	kupę	zaimek														<-- NORMALIZED | RAW -->	colloquial
 	biegiem	przysłówek														<-- NORMALIZED | RAW -->	
-	Polak nie wielbłąd, pić musi	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	jasne, jasne	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial, idiomatic, sarcastic
 	jada	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	gdzie dwóch Polaków, tam trzy opinie	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	gdzie dwóch Polaków, tam trzy partie	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	gdzie dwóch Polaków, tam trzy poglądy	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	gdzie dwóch Polaków, tam trzy punkty widzenia	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	silnik turbośmigłowy	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	kąt natarcia	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	nieznane	rzeczownik				nijaki										<-- NORMALIZED | RAW -->	
 	skosem	przysłówek														<-- NORMALIZED | RAW -->	
 	Ihnatowicz	rzeczownik				męski osobowy										<-- NORMALIZED | RAW -->	
@@ -116,220 +75,50 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	serwus	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial, dated
 	zbij	rzeczownik				męski żywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	pędem	przysłówek														<-- NORMALIZED | RAW -->	
-	czas to pieniądz	fraza														<-- NORMALIZED | RAW -->	idiomatic
 	górką	przysłówek														<-- NORMALIZED | RAW -->	
 	ujdzie	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial
 	kez	przysłówek														<-- NORMALIZED | RAW -->	
-	na chuj	zaimek														<-- NORMALIZED | RAW -->	idiomatic, vulgar
 	głosem	przysłówek														<-- NORMALIZED | RAW -->	
 	orwellizm	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	klipa	rzeczownik				żeński									onomatopeja	<-- NORMALIZED | RAW -->	
 	pokrótce	przysłówek													uniwerbizacja	<-- NORMALIZED | RAW -->	
-	kurwa mać	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic, vulgar
 	ukradkiem	przysłówek														<-- NORMALIZED | RAW -->	colloquial
 	chyłkiem	przysłówek														<-- NORMALIZED | RAW -->	
-	dopiero co	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na bank	partykuła														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	na ogół	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	nie tak	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	wzdłuż i wszerz	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	ęsi	wykrzyknik													onomatopeja	<-- NORMALIZED | RAW -->	childish
-	za darmo	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na dodatek	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	w sprawie	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	z powodu	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	odnośnie do	przyimek														<-- NORMALIZED | RAW -->	formal, idiomatic, proscribed, sometimes
-	na podobieństwo	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	mimo to	spójnik współrzędny														<-- NORMALIZED | RAW -->	idiomatic
-	o włos	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	o mały włos	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	tył na przód	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na mocy	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	na wszelki wypadek	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	słowo w słowo	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na ukos	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na skos	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na bok	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	o włos od	przyimek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	ze strony	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	za sprawą	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	na niby	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	chytać	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	
-	na szczęście	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	półgębkiem	przysłówek														<-- NORMALIZED | RAW -->	
-	na fest	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	co prawda	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	mieć na myśli	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	póki co	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic, proscribed
 	naprędce	przysłówek													uniwerbizacja	<-- NORMALIZED | RAW -->	
 	cacy	przysłówek													onomatopeja	<-- NORMALIZED | RAW -->	
-	tak naprawdę	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	równie dobrze	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	i tak	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	mimo wszystko	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	co więcej	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	jakim cudem	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	kiedy indziej	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	do woli	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	w lot	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na opak	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	nie żeby	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	z całym szacunkiem	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	wręcz przeciwnie	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	po dziś dzień	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	w sobie	przysłówek														<-- NORMALIZED | RAW -->	idiomatic, literary
-	od teraz	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na odwrót	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na pusty żołądek	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	tu i tam	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na golasa	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	mieć znaczenie	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	o wiele	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	poniekąd	partykuła													uniwerbizacja	<-- NORMALIZED | RAW -->	formal
-	na widok	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	mieć w plecy	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	mieć miejsce	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	jako że	spójnik współrzędny														<-- NORMALIZED | RAW -->	idiomatic, literary
-	od zawsze	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	w żaden sposób	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na raz	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	łeb w łeb	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	w przeddzień	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na cacy	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	dlatego że	spójnik współrzędny														<-- NORMALIZED | RAW -->	idiomatic
-	w głąb	przyimek														<-- NORMALIZED | RAW -->	idiomatic
 	ówdzie	przysłówek														<-- NORMALIZED | RAW -->	literary
-	dzielić włos na czworo	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	nad wyraz	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	dzień w dzień	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	w biały dzień	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na pohybel	wykrzyknik														<-- NORMALIZED | RAW -->	humorous, idiomatic, literary
-	chcąc nie chcąc	partykuła														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	morda w kubeł	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial, idiomatic, vulgar
-	a nuż	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic
-	co prędzej	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	mudzić	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	Łowicz
-	mieć potąd	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	idiomatic
-	dość powiedzieć	partykuła														<-- NORMALIZED | RAW -->	idiomatic
 	ziem	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	bić na alarm	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
 	mniam	wykrzyknik													onomatopeja	<-- NORMALIZED | RAW -->	colloquial
 	legitymować	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	
-	na wspak	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	ostrzyć sobie apetyt	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
 	apiać	przysłówek														<-- NORMALIZED | RAW -->	colloquial, dialectal
-	o mało	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	lada dzień	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
 	iksde	wykrzyknik														<-- NORMALIZED | RAW -->	Internet, humorous, sometimes
-	na abarot	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	dzień i noc	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na baczność	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	trzymać straż	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	strach się bać	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic
-	ubogi krewny	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	idiomatic
-	nie czyjś interes	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	szukać igły w stogu siana	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	na zeszyt	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	na kredyt	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	nawet, nawet	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic, Łowicz
-	mieć zryty beret	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	niezależnie od	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	zależnie od	przyimek														<-- NORMALIZED | RAW -->	idiomatic
 	póty	spójnik współrzędny														<-- NORMALIZED | RAW -->	dialectal, literary
-	bić brawo	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
 	oścież	przysłówek														<-- NORMALIZED | RAW -->	idiomatic, obsolete
-	samolot turbośmigłowy	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	Pan Bóg nierychliwy, ale sprawiedliwy	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	gość w dom, Bóg w dom	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	raz na jakiś czas	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na całość	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	Genia	rzeczownik				żeński									zdrobnienie	<-- NORMALIZED | RAW -->	
-	jak nie urok, to sraczka	fraza														<-- NORMALIZED | RAW -->	vulgar
-	w przód	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na tyle	spójnik współrzędny														<-- NORMALIZED | RAW -->	idiomatic
-	a sio	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic
 	aboć	spójnik współrzędny														<-- NORMALIZED | RAW -->	Middle, Polish, dialectal
 	aliż	partykuła														<-- NORMALIZED | RAW -->	archaic
 	alternatą	przysłówek														<-- NORMALIZED | RAW -->	obsolete
-	na poczet	przyimek														<-- NORMALIZED | RAW -->	idiomatic, literary
 	szast-prast	przysłówek													onomatopeja	<-- NORMALIZED | RAW -->	colloquial
-	byle zbyć	przysłówek														<-- NORMALIZED | RAW -->	derogatory, idiomatic
-	drzeć koty	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	trzymać za słowo	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	idiomatic
 	adjabatycznie	przysłówek														<-- NORMALIZED | RAW -->	
-	lać miód na serce	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	a więc	partykuła														<-- NORMALIZED | RAW -->	idiomatic
 	jeny	wykrzyknik														<-- NORMALIZED | RAW -->	colloquial
-	pod koniec	przysłówek														<-- NORMALIZED | RAW -->	
-	nad życie	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	lepiej nie mówić	fraza														<-- NORMALIZED | RAW -->	idiomatic
-	mówić sam za siebie	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	chcieć przez to powiedzieć	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	idiomatic
-	nie chcieć znać	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	idiomatic
-	cześć pracy	wykrzyknik														<-- NORMALIZED | RAW -->	humorous
-	co jakiś czas	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	jak na zamówienie	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na pół	przysłówek														<-- NORMALIZED | RAW -->	
-	na cały regulator	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	wynos	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	na ful	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	na całej linii	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	nie można powiedzieć	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic
-	mało powiedzieć	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	tuż, tuż	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	śmiać się w kułak	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	policzyć na palcach jednej ręki	czasownik						dokonany	przechodni							<-- NORMALIZED | RAW -->	idiomatic
-	prowadzić życie	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	co chwila	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	bo nie	partykuła														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	brać na dywanik	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	idiomatic
-	po raz wtóry	przysłówek														<-- NORMALIZED | RAW -->	idiomatic, literary
-	raz i drugi	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	mierzyć wysoko	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	chodzić od drzwi do drzwi	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
 	wżdy	partykuła														<-- NORMALIZED | RAW -->	archaic, contrastive
-	okrągły stół	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	idiomatic
-	no chyba	partykuła														<-- NORMALIZED | RAW -->	colloquial
 	toćka	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	żyć nie umierać	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic
-	pod dyktando	przyimek														<-- NORMALIZED | RAW -->	idiomatic
 	kapiszi	partykuła														<-- NORMALIZED | RAW -->	slang
-	jak na lekarstwo	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na zdrowy rozum	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na korzyść	przyimek														<-- NORMALIZED | RAW -->	idiomatic
-	wet za wet	przysłówek														<-- NORMALIZED | RAW -->	idiomatic, literary
-	ot co	partykuła														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	pod słońce	przysłówek														<-- NORMALIZED | RAW -->	
-	ale ale	partykuła														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	nie i nie	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	nie to nie	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	może by	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	nie wiedzieć czemu	partykuła														<-- NORMALIZED | RAW -->	idiomatic
-	prać brudy	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	brud, smród i ubóstwo	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	colloquial, derogatory, idiomatic
-	brud, smród i ubóstwo	rzeczownik				nijaki										<-- NORMALIZED | RAW -->	colloquial, derogatory, idiomatic
-	na własność	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	pierdzieć w stołek	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	colloquial, idiomatic, mildly, vulgar
-	tylko i wyłącznie	partykuła													złożenie pleonastyczne	<-- NORMALIZED | RAW -->	emphatic
-	na przyboś	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
 	omackiem	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	nic dodać, nic ująć	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic
-	na co	zaimek														<-- NORMALIZED | RAW -->	colloquial
-	wisieć i powiewać	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	colloquial, idiomatic
-	coś tam	rzeczownik				nijaki										<-- NORMALIZED | RAW -->	colloquial, informal
 	jprdl	wykrzyknik														<-- NORMALIZED | RAW -->	Internet, vulgar
 	dęba	przysłówek														<-- NORMALIZED | RAW -->	
 	gloka	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	teraz zaraz	przysłówek														<-- NORMALIZED | RAW -->	colloquial, idiomatic
 	bezlisz	przysłówek														<-- NORMALIZED | RAW -->	Middle, Polish
-	na pierwszy ogień	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	na hura	przysłówek														<-- NORMALIZED | RAW -->	colloquial, derogatory, idiomatic
 	siemasz	wykrzyknik														<-- NORMALIZED | RAW -->	slang
-	trzymać się za kieszeń	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
 	Froncek	rzeczownik				męski osobowy										<-- NORMALIZED | RAW -->	
 	Łuka	rzeczownik				męski osobowy										<-- NORMALIZED | RAW -->	
 	obrosę	przysłówek														<-- NORMALIZED | RAW -->	
-	na ogólak	przysłówek														<-- NORMALIZED | RAW -->	
 	Teocha	rzeczownik				żeński									zdrobnienie	<-- NORMALIZED | RAW -->	
 	Uliśka	rzeczownik				żeński									zdrobnienie	<-- NORMALIZED | RAW -->	
 	Wichta	rzeczownik				żeński									zdrobnienie	<-- NORMALIZED | RAW -->	
@@ -337,14 +126,11 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	chylądzią	przysłówek														<-- NORMALIZED | RAW -->	
 	obświarczyć	czasownik						dokonany	przechodni							<-- NORMALIZED | RAW -->	
 	Ruzia	rzeczownik				żeński									zdrobnienie	<-- NORMALIZED | RAW -->	
-	tu nie bądź	przysłówek														<-- NORMALIZED | RAW -->	
 	Wychowa	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
 	anksel	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	bólca	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	na wypadek	przyimek														<-- NORMALIZED | RAW -->	idiomatic
 	cetno	przysłówek														<-- NORMALIZED | RAW -->	dialectal, obsolete
 	durchem	przysłówek														<-- NORMALIZED | RAW -->	
-	chwiérutać	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	
 	omóna	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	przepusta	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	supernacja	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
@@ -355,20 +141,16 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	memel	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	mytłać	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	
 	pokracz	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	biec jak rajtar	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
 	szpel	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	chrochać	czasownik						niedokonany	nieprzechodni						onomatopeja	<-- NORMALIZED | RAW -->	
 	cytak	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	jakkléj	przysłówek														<-- NORMALIZED | RAW -->	
 	naprochy	rzeczownik		mnoga		męski żywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	naprochy	rzeczownik		mnoga		męski nieżywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	naprochy	rzeczownik		mnoga		żeński						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	naprochy	rzeczownik		mnoga		nijaki						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	na za rok	przysłówek														<-- NORMALIZED | RAW -->	
 	onoraz	przysłówek														<-- NORMALIZED | RAW -->	
 	sygit	przysłówek														<-- NORMALIZED | RAW -->	
 	zawdy	przysłówek														<-- NORMALIZED | RAW -->	Łowicz
-	zwága	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	kołowrot	rzeczownik				męski nieżywotny									derywacja wsteczna	<-- NORMALIZED | RAW -->	
 	jęka	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	collocation, derogatory, regional
 	ordnung	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	Poznań
@@ -376,26 +158,17 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	pośrodek	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	Poznań
 	dziaka	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	taraszkować	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	
-	dzień dnia	przysłówek														<-- NORMALIZED | RAW -->	
 	kucbaja	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	gách	rzeczownik				męski osobowy										<-- NORMALIZED | RAW -->	
-	przodziéj	przysłówek														<-- NORMALIZED | RAW -->	
 	zgłęba	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	hónem	przysłówek														<-- NORMALIZED | RAW -->	
 	Jędryś	rzeczownik				męski nieżywotny									zdrobnienie	<-- NORMALIZED | RAW -->	
 	pobłoga	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	boszcz	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	przerąb	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	stoják	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	dziád	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	gląd	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	o male	przysłówek														<-- NORMALIZED | RAW -->	
-	nasád	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	w cały świat	przysłówek														<-- NORMALIZED | RAW -->	colloquial, derogatory, idiomatic, regional
 	poskuta	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	spława	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	pomrzyć	czasownik						dokonany	nieprzechodni							<-- NORMALIZED | RAW -->	
-	mieć romans	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	humorous
 	czajkiem	przysłówek														<-- NORMALIZED | RAW -->	
 	przekomary	rzeczownik		mnoga		męski żywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	przekomary	rzeczownik		mnoga		męski nieżywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
@@ -405,23 +178,12 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	bułasyć	czasownik						niedokonany	nieprzechodni						onomatopeja	<-- NORMALIZED | RAW -->	
 	odchrzypnąć	czasownik						dokonany	przechodni							<-- NORMALIZED | RAW -->	
 	pedać	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	
-	w opak	przysłówek														<-- NORMALIZED | RAW -->	
-	námioł	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	na młóto	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	ôdmach	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	prácka	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	záchciáł	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	bącek	rzeczownik				męski żywotny										<-- NORMALIZED | RAW -->	
-	psia bryć	rzeczownik				żeński										<-- NORMALIZED | RAW -->	mildly, vulgar
-	pál	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	wszeń	przysłówek														<-- NORMALIZED | RAW -->	
-	na uwziątek	przysłówek														<-- NORMALIZED | RAW -->	
 	przełaz	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	upodoba	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	mieć za nic	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	
 	wsegdy	przysłówek														<-- NORMALIZED | RAW -->	
 	hołowa	rzeczownik				żeński										<-- NORMALIZED | RAW -->	Middle, Polish
-	trzymać krótko	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	colloquial, idiomatic
 	Aguś	rzeczownik				żeński									zdrobnienie	<-- NORMALIZED | RAW -->	
 	Aguś	rzeczownik				żeński									derywacja wsteczna	<-- NORMALIZED | RAW -->	
 	szczupać	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	
@@ -429,65 +191,34 @@ form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspek
 	brzustynki	rzeczownik		mnoga		męski nieżywotny						plurale tantum				<-- NORMALIZED | RAW -->	
 	brzustynki	rzeczownik		mnoga		żeński						plurale tantum				<-- NORMALIZED | RAW -->	
 	brzustynki	rzeczownik		mnoga		nijaki						plurale tantum				<-- NORMALIZED | RAW -->	
-	ćklánka	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
 	konnami	przysłówek														<-- NORMALIZED | RAW -->	
 	odrzyny	rzeczownik		mnoga		męski żywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	odrzyny	rzeczownik		mnoga		męski nieżywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	odrzyny	rzeczownik		mnoga		żeński						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	odrzyny	rzeczownik		mnoga		nijaki						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	na podób	przyimek														<-- NORMALIZED | RAW -->	Łowicz
-	precesyjá	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	przyznawać się do siebie	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	
 	nę	wykrzyknik														<-- NORMALIZED | RAW -->	Middle, Polish
-	na sprzedaż	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	wziąć się w półki	czasownik						dokonany	nieprzechodni							<-- NORMALIZED | RAW -->	
 	scesnóć	czasownik						dokonany	nieprzechodni							<-- NORMALIZED | RAW -->	
-	tak trzymać	wykrzyknik														<-- NORMALIZED | RAW -->	idiomatic
 	gawrosz	rzeczownik				męski osobowy										<-- NORMALIZED | RAW -->	literary
-	ôbstoje	rzeczownik		mnoga		męski żywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	ôbstoje	rzeczownik		mnoga		męski nieżywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	ôbstoje	rzeczownik		mnoga		żeński						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
-	ôbstoje	rzeczownik		mnoga		nijaki						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	
 	unistorzyć	czasownik						dokonany	przechodni							<-- NORMALIZED | RAW -->	
-	za kawałek	przysłówek														<-- NORMALIZED | RAW -->	Łowicz
 	krosić	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	Łowicz
-	być za pumietło	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	Łowicz
 	porgać	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	Łowicz
-	prukać kwiaty wodą	czasownik						niedokonany								<-- NORMALIZED | RAW -->	Łowicz
 	przyłozóny	czasownik	imiesłów przymiotnikowy bierny													<-- NORMALIZED | RAW -->	Łowicz
 	serzyć	czasownik						niedokonany								<-- NORMALIZED | RAW -->	Łowicz
 	swędra	rzeczownik				żeński										<-- NORMALIZED | RAW -->	Łowicz
-	ûgodać	czasownik						dokonany								<-- NORMALIZED | RAW -->	Łowicz
-	ûpęd	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	Łowicz
 	zdziery	rzeczownik		mnoga		męski żywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	Łowicz
 	zdziery	rzeczownik		mnoga		męski nieżywotny						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	Łowicz
 	zdziery	rzeczownik		mnoga		żeński						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	Łowicz
 	zdziery	rzeczownik		mnoga		nijaki						plurale tantum			derywat odczasownikowy	<-- NORMALIZED | RAW -->	Łowicz
 	znowiać	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	Łowicz
 	koleją	przysłówek														<-- NORMALIZED | RAW -->	
-	Biała Noga	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	Cárna	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	raz w kilka czas	przysłówek														<-- NORMALIZED | RAW -->	
-	dziś na jutro	przysłówek														<-- NORMALIZED | RAW -->	
-	po równo	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	przyjść na koniec	czasownik						dokonany	nieprzechodni							<-- NORMALIZED | RAW -->	
 	kurła	wykrzyknik														<-- NORMALIZED | RAW -->	Internet, humorous
 	Młódka	rzeczownik				żeński										<-- NORMALIZED | RAW -->	
-	oddany chleb	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	Bogu oddawać	czasownik						niedokonany	przechodni							<-- NORMALIZED | RAW -->	
 	kę	przysłówek														<-- NORMALIZED | RAW -->	Łowicz
 	skręta	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	Łowicz
 	sporząda	rzeczownik				żeński									derywat odczasownikowy	<-- NORMALIZED | RAW -->	Łowicz
 	wydzierz	rzeczownik				męski nieżywotny									derywat odczasownikowy	<-- NORMALIZED | RAW -->	Łowicz
 	ausius	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
 	copnik	rzeczownik				męski osobowy										<-- NORMALIZED | RAW -->	
-	mieć na piwo	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	
-	dopust boski	rzeczownik				męski nieżywotny										<-- NORMALIZED | RAW -->	
-	godać na jedno	czasownik						niedokonany	nieprzechodni							<-- NORMALIZED | RAW -->	idiomatic
-	a tu	przysłówek														<-- NORMALIZED | RAW -->	
-	a tymczasem	przysłówek														<-- NORMALIZED | RAW -->	
-	tak i owak	przysłówek														<-- NORMALIZED | RAW -->	idiomatic
-	tak jakoś	przysłówek														<-- NORMALIZED | RAW -->	
 wyglądali	wyglądać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący			trzecia						<-- NORMALIZED | RAW -->	
 znajdowałyśmy	znajdować	czasownik	czas przeszły			męski żywotny	oznajmujący			pierwsza						<-- NORMALIZED | RAW -->	
 znajdowałyśmy	znajdować	czasownik	czas przeszły			męski nieżywotny	oznajmujący			pierwsza						<-- NORMALIZED | RAW -->	
@@ -1591,7 +1322,6 @@ najstarszym	stary	przymiotnik		pojedyncza	miejscownik	męski nieżywotny					naj
 najstarszej	stary	przymiotnik		pojedyncza	miejscownik	żeński					najwyższy					<-- NORMALIZED | RAW -->	
 najstarszym	stary	przymiotnik		pojedyncza	miejscownik	nijaki					najwyższy					<-- NORMALIZED | RAW -->	
 najstarszych	stary	przymiotnik		mnoga	miejscownik	męski osobowy					najwyższy					<-- NORMALIZED | RAW -->	
-nástarszy	stary	przymiotnik									najwyższy					<-- NORMALIZED | RAW -->	
 najzieleńszy	zielony	przymiotnik									najwyższy					<-- NORMALIZED | RAW -->	
 najzieleńszego	zielony	przymiotnik		pojedyncza	dopełniacz	męski osobowy					najwyższy					<-- NORMALIZED | RAW -->	
 najzieleńszego	zielony	przymiotnik		pojedyncza	dopełniacz	męski żywotny					najwyższy					<-- NORMALIZED | RAW -->	

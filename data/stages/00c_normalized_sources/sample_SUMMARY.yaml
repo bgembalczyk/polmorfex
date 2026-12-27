@@ -1,20 +1,23 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    ccpl: 48092
-    kaikki_enwiktionary: 119870
-    kaikki_plwiktionary: 518668
-    morphynet: 133873
-    nkjp1m: 35642
-    obserwatorium_uw: 6421
-    plwordnet: 239723
-    polimorf: 14377758
-    polish_wfn: 452104
-    sgjp: 12690698
+    ccpl: 44911
+    kaikki_enwiktionary: 119094
+    kaikki_plwiktionary: 496169
+    morphynet: 133738
+    nkjp1m: 33632
+    obserwatorium_uw: 5012
+    plwordnet: 171926
+    polimorf: 14376154
+    polish_wfn: 451835
+    sgjp: 12689428
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3944
-  total_records: 28627183
+  total_records: 28526233
+  total_deferred: 95497
+  total_removed: 2169
+  total_raw_deferred: 7
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -58,8 +61,8 @@ tables:
     - senses.tags
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
-    rows: 3660
-    bytes: 431880
+    rows: 3390
+    bytes: 409734
     columns:
     - form
     - lemma
@@ -81,8 +84,8 @@ tables:
     - senses.tags
   kaikki_enwiktionary/sample_relations.tsv:
     path: kaikki_enwiktionary/sample_relations.tsv
-    rows: 211
-    bytes: 12772
+    rows: 100
+    bytes: 5511
     columns:
     - source
     - target
@@ -103,8 +106,8 @@ tables:
     - DIVIDER
   kaikki_plwiktionary/sample_records.tsv:
     path: kaikki_plwiktionary/sample_records.tsv
-    rows: 2976
-    bytes: 296115
+    rows: 2862
+    bytes: 284371
     columns:
     - form
     - lemma
@@ -120,8 +123,8 @@ tables:
     - DIVIDER
   kaikki_plwiktionary/sample_relations.tsv:
     path: kaikki_plwiktionary/sample_relations.tsv
-    rows: 300
-    bytes: 17444
+    rows: 151
+    bytes: 8557
     columns:
     - source
     - target
@@ -152,8 +155,8 @@ tables:
   nkjp1m/sample_records.tsv:
     path: nkjp1m/sample_records.tsv
     storage: git
-    rows: 40
-    bytes: 4194
+    rows: 36
+    bytes: 3914
     columns:
     - form
     - lemma
@@ -177,8 +180,8 @@ tables:
     - sources
   plwordnet/sample_records.tsv:
     path: plwordnet/sample_records.tsv
-    rows: 100
-    bytes: 4970
+    rows: 67
+    bytes: 3195
     columns:
     - lemma
     - pos
@@ -186,8 +189,8 @@ tables:
     storage: git
   plwordnet/sample_relations.tsv:
     path: plwordnet/sample_relations.tsv
-    rows: 38
-    bytes: 3221
+    rows: 33
+    bytes: 2760
     columns:
     - source
     - target

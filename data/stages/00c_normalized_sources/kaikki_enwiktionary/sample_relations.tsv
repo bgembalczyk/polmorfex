@@ -1,121 +1,28 @@
 source	target	relation_type	DIVIDER
-pseudo-	ψευδής	etymologia: derywat	<-- NORMALIZED | RAW -->
-wow	wow	etymologia: zapożyczenie niezaadaptowane	<-- NORMALIZED | RAW -->
-sorry	sorry	etymologia: zapożyczenie niezaadaptowane	<-- NORMALIZED | RAW -->
 cop	Zopf	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-psycho-	ψυχή	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-minimum	minimum	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-im-	im-	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-zoo-	ζῷον	etymologia: derywat	<-- NORMALIZED | RAW -->
-AFC	AFC	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-kilo-	kilo-	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-mega-	μέγα-	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-hemi-	ἡμι-	etymologia: derywat	<-- NORMALIZED | RAW -->
-tetra-	τετρα-	etymologia: derywat	<-- NORMALIZED | RAW -->
-hepta-	ἑπτά	etymologia: derywat	<-- NORMALIZED | RAW -->
-hetero-	ἕτερος	etymologia: derywat	<-- NORMALIZED | RAW -->
-geo-	γεω-	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-ergo	ergō	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-pardon	pardon	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-ave	avē̆	etymologia: zapożyczenie niezaadaptowane	<-- NORMALIZED | RAW -->
-inter-	inter	etymologia: derywat	<-- NORMALIZED | RAW -->
-mini-	minium	etymologia: derywat	<-- NORMALIZED | RAW -->
-syn-	συν-	etymologia: derywat	<-- NORMALIZED | RAW -->
-lipo-	λῐ́πος	etymologia: derywat	<-- NORMALIZED | RAW -->
-histo-	ἱστός	etymologia: derywat	<-- NORMALIZED | RAW -->
-helio-	ἥλιος	etymologia: derywat	<-- NORMALIZED | RAW -->
-quasi-	quasi-	etymologia: zapożyczenie niezaadaptowane	<-- NORMALIZED | RAW -->
 knag	Knagge	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-meta-	μετα-	etymologia: derywat	<-- NORMALIZED | RAW -->
-tête-à-tête	tête-à-tête	etymologia: zapożyczenie niezaadaptowane	<-- NORMALIZED | RAW -->
-para-	παρα-	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-props	props	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-pro-	prō-	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-hydro-	ὑδρο-	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-post-	post	etymologia: derywat	<-- NORMALIZED | RAW -->
-magneto-	μαγνῆτις	etymologia: derywat	<-- NORMALIZED | RAW -->
-pan-	πᾰν-	etymologia: derywat	<-- NORMALIZED | RAW -->
 fana	Fahne	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-holo-	ὅλος	etymologia: derywat	<-- NORMALIZED | RAW -->
-onto-	ὤν	etymologia: derywat	<-- NORMALIZED | RAW -->
 tip-top	tiptop	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-haplo-	ἁπλόος	etymologia: derywat	<-- NORMALIZED | RAW -->
-stricte	stricte	etymologia: zapożyczenie niezaadaptowane	<-- NORMALIZED | RAW -->
-trochę	trochę	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-notabene	notā bene	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-logo-	λόγος	etymologia: derywat	<-- NORMALIZED | RAW -->
-opak	*opakъ	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-glotto-	γλῶττα	etymologia: derywat	<-- NORMALIZED | RAW -->
-ornito-	ὄρνις	etymologia: derywat	<-- NORMALIZED | RAW -->
-oro-	ὄρος	etymologia: derywat	<-- NORMALIZED | RAW -->
-steno-	στενός	etymologia: derywat	<-- NORMALIZED | RAW -->
-kardio-	καρδία	etymologia: derywat	<-- NORMALIZED | RAW -->
-homeo-	ὅμοιος	etymologia: derywat	<-- NORMALIZED | RAW -->
-wzdłuż	*vъz dľ̥žь	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-fakt dokonany	fait accompli	etymologia: kalka	<-- NORMALIZED | RAW -->
-obóz koncentracyjny	Konzentrationslager	etymologia: kalka	<-- NORMALIZED | RAW -->
-tu jest pies pogrzebany	da liegt der Hund begraben	etymologia: kalka	<-- NORMALIZED | RAW -->
-ko-	co-	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
--c	*-ťi	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-melo-	μέλος	etymologia: derywat	<-- NORMALIZED | RAW -->
 serwus	servus	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-mano-	μανός	etymologia: derywat	<-- NORMALIZED | RAW -->
-amfi-	ἀμφί	etymologia: derywat	<-- NORMALIZED | RAW -->
-mielo-	μυελός	etymologia: derywat	<-- NORMALIZED | RAW -->
-wice-	vice-	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
-chytać	*xytati	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-póki co	пока́ что	etymologia: kalka	<-- NORMALIZED | RAW -->
-ówdzie	*ovъde	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-na pohybel	на поги́бель	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-mudzić	mudzić	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-ziem	*zèmь	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-kseno-	ξένος	etymologia: derywat	<-- NORMALIZED | RAW -->
-oksy-	ὀξύς	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-kortyko-	cortex	etymologia: derywat	<-- NORMALIZED | RAW -->
-izo-	ἴσος	etymologia: derywat	<-- NORMALIZED | RAW -->
-galakto-	γάλα	etymologia: derywat	<-- NORMALIZED | RAW -->
-gineko-	γυναικός	etymologia: derywat	<-- NORMALIZED | RAW -->
-gliko-	γλυκύς	etymologia: derywat	<-- NORMALIZED | RAW -->
-gloso-	γλῶσσᾰ	etymologia: derywat	<-- NORMALIZED | RAW -->
-granulo-	granulum	etymologia: derywat	<-- NORMALIZED | RAW -->
-higro-	ὑγρός	etymologia: derywat	<-- NORMALIZED | RAW -->
-hipso-	ὕψος	etymologia: derywat	<-- NORMALIZED | RAW -->
-apiać	опя́ть	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-sklero-	σκληρός	etymologia: derywat	<-- NORMALIZED | RAW -->
-na abarot	наоборо́т	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-póty	*po ty	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-wżdy	wżdy	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-dęba	ди́ба	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
 gloka	Glocke	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-bezlisz	bezlisz	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
 anksel	Hangsel	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
 bólca	Bolzen	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-cetno	cetno	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-socjo-	socius	etymologia: zapożyczenie książkowe	<-- NORMALIZED | RAW -->
 szpel	Speil	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
 ordnung	Ordnung	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-pośrodek	pośrodek	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
 hónem	honem	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
 wsegdy	wszegdy	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-szczupać	*ščupati	etymologia: wyraz rodzimy	<-- NORMALIZED | RAW -->
-unistorzyć	уничто́жить	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
 ausius	Ausschuss	etymologia: zapożyczenie	<-- NORMALIZED | RAW -->
-pre-	prae-	etymologia	<-- NORMALIZED | RAW -->
 elo	hello	etymologia	<-- NORMALIZED | RAW -->
 bars	bardzo	etymologia	<-- NORMALIZED | RAW -->
-nara	na razie	etymologia	<-- NORMALIZED | RAW -->
 maks	maksimum	etymologia	<-- NORMALIZED | RAW -->
 lisa	liszka	etymologia	<-- NORMALIZED | RAW -->
 reta	ratować	etymologia	<-- NORMALIZED | RAW -->
-indo-	India	etymologia	<-- NORMALIZED | RAW -->
 Klima	Klemens	etymologia	<-- NORMALIZED | RAW -->
 samum	Samum	etymologia	<-- NORMALIZED | RAW -->
 fuk	fukać	etymologia	<-- NORMALIZED | RAW -->
 drugie	drugi	etymologia	<-- NORMALIZED | RAW -->
-stegno	-no	etymologia	<-- NORMALIZED | RAW -->
 rypa	rypać	etymologia	<-- NORMALIZED | RAW -->
 spiseg	spisek	etymologia	<-- NORMALIZED | RAW -->
-pod rząd	z rzędu	etymologia	<-- NORMALIZED | RAW -->
 dołu	dół	etymologia	<-- NORMALIZED | RAW -->
 odrobinę	odrobina	etymologia	<-- NORMALIZED | RAW -->
 biegiem	bieg	etymologia	<-- NORMALIZED | RAW -->
@@ -125,22 +32,15 @@ zbij	zbijać	etymologia	<-- NORMALIZED | RAW -->
 pędem	pęd	etymologia	<-- NORMALIZED | RAW -->
 górką	górka	etymologia	<-- NORMALIZED | RAW -->
 kez	kedyz	etymologia	<-- NORMALIZED | RAW -->
-na chuj	na co	etymologia	<-- NORMALIZED | RAW -->
-kurwa mać	mać	etymologia	<-- NORMALIZED | RAW -->
 ukradkiem	ukradek	etymologia	<-- NORMALIZED | RAW -->
-odnośnie do	relativement à	etymologia	<-- NORMALIZED | RAW -->
 półgębkiem	półgębek	etymologia	<-- NORMALIZED | RAW -->
-na cacy	cacy	etymologia	<-- NORMALIZED | RAW -->
 iksde	XD	etymologia	<-- NORMALIZED | RAW -->
 alternatą	alternata	etymologia	<-- NORMALIZED | RAW -->
 wynos	wynosić	etymologia	<-- NORMALIZED | RAW -->
 kapiszi	capisci	etymologia	<-- NORMALIZED | RAW -->
-na przyboś	przyboś	etymologia	<-- NORMALIZED | RAW -->
 omackiem	omacek	etymologia	<-- NORMALIZED | RAW -->
-siemasz	jak się masz	etymologia	<-- NORMALIZED | RAW -->
 Froncek	Franciszek	etymologia	<-- NORMALIZED | RAW -->
 Łuka	Łukasz	etymologia	<-- NORMALIZED | RAW -->
-obrosę	w obrosę	etymologia	<-- NORMALIZED | RAW -->
 Wichta	Wichtora	etymologia	<-- NORMALIZED | RAW -->
 durchem	durch	etymologia	<-- NORMALIZED | RAW -->
 omóna	omanić	etymologia	<-- NORMALIZED | RAW -->
@@ -150,37 +50,26 @@ chachmęt	chachmęcić	etymologia	<-- NORMALIZED | RAW -->
 memel	Memel	etymologia	<-- NORMALIZED | RAW -->
 mytłać	mytlić	etymologia	<-- NORMALIZED | RAW -->
 pokracz	pokraczać	etymologia	<-- NORMALIZED | RAW -->
-jakkléj	jakkolwiek	etymologia	<-- NORMALIZED | RAW -->
 naprochy	naprószyć	etymologia	<-- NORMALIZED | RAW -->
 onoraz	jednoraz	etymologia	<-- NORMALIZED | RAW -->
 zawdy	zawżdy	etymologia	<-- NORMALIZED | RAW -->
-zwága	zważyć	etymologia	<-- NORMALIZED | RAW -->
 kołowrot	kołowrotek	etymologia	<-- NORMALIZED | RAW -->
 jęka	jęknąć	etymologia	<-- NORMALIZED | RAW -->
 dziaka	dziakać	etymologia	<-- NORMALIZED | RAW -->
-przodziéj	przód	etymologia	<-- NORMALIZED | RAW -->
 zgłęba	zgłębić	etymologia	<-- NORMALIZED | RAW -->
 pobłoga	pobłożyć	etymologia	<-- NORMALIZED | RAW -->
 przerąb	przerąbać	etymologia	<-- NORMALIZED | RAW -->
-nasád	nasadzić	etymologia	<-- NORMALIZED | RAW -->
 poskuta	poskutać	etymologia	<-- NORMALIZED | RAW -->
 spława	spławić	etymologia	<-- NORMALIZED | RAW -->
 czajkiem	czaić	etymologia	<-- NORMALIZED | RAW -->
 przekomary	przekomarzać	etymologia	<-- NORMALIZED | RAW -->
 wyćwika	wyćwiczyć	etymologia	<-- NORMALIZED | RAW -->
-námioł	namleć	etymologia	<-- NORMALIZED | RAW -->
-ôdmach	odmachnąć	etymologia	<-- NORMALIZED | RAW -->
-záchciáł	zachcieć	etymologia	<-- NORMALIZED | RAW -->
-pál	palić	etymologia	<-- NORMALIZED | RAW -->
 wszeń	wszędzie	etymologia	<-- NORMALIZED | RAW -->
 przełaz	przełazić	etymologia	<-- NORMALIZED | RAW -->
 upodoba	upodobać	etymologia	<-- NORMALIZED | RAW -->
-hołowa	голова	etymologia	<-- NORMALIZED | RAW -->
 odrzyny	odrzynać	etymologia	<-- NORMALIZED | RAW -->
 gawrosz	gavroche	etymologia	<-- NORMALIZED | RAW -->
-ôbstoje	obstać	etymologia	<-- NORMALIZED | RAW -->
 swędra	swędzieć	etymologia	<-- NORMALIZED | RAW -->
-ûpęd	upędzić	etymologia	<-- NORMALIZED | RAW -->
 zdziery	zdzierać	etymologia	<-- NORMALIZED | RAW -->
 koleją	kolej	etymologia	<-- NORMALIZED | RAW -->
 kurła	kurwa	etymologia	<-- NORMALIZED | RAW -->

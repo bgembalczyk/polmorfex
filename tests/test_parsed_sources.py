@@ -446,7 +446,7 @@ def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
         encoding="utf-8"
     ) == (output / "ccpl" / "records.tsv").read_text(encoding="utf-8")
     deferred = (
-        (output / "deferred" / "ccpl" / "records.tsv")
+        (output / "deferred" / "raw" / "ccpl" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
@@ -461,8 +461,8 @@ def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
     rec = tables["ccpl"]["records"]
     expected_rows = 2
     assert rec["rows"] == expected_rows
-    assert rec["deferred_file"]["path"] == "deferred/ccpl/records.tsv"
-    assert rec["deferred_file"]["rows"] == expected_deferred_lines - 1
+    assert rec["raw_deferred_file"]["path"] == "deferred/raw/ccpl/records.tsv"
+    assert rec["raw_deferred_file"]["rows"] == expected_deferred_lines - 1
     assert rec["json_columns"] == []
     assert rec["columns"] == expected_cols
 
@@ -694,7 +694,8 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         f"{DIVIDER_COLUMN}\tsenses.tags"
     )
     assert lines[0] == expected_hdr
-    expected_rec_lines = 38
+    # ``lepszy_alt`` is routed to deferred/ as multiword (underscore).
+    expected_rec_lines = 37
     assert len(lines) == expected_rec_lines
     assert lines[4].startswith("\tpisać\tczasownik\t\t\t\t\tniedokonany\t")
     assert lines[4].endswith(f"{DIVIDER_VALUE}\tliterary")
@@ -702,7 +703,7 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
     assert lines[5].endswith(f"{DIVIDER_VALUE}\t")
     assert lines[6].startswith("ciebie\tty\tzaimek\t")
     assert lines[7].startswith("lepszy\tdobry\tprzymiotnik\t")
-    assert lines[-1].startswith("lepszy_alt\tdobry\tprzymiotnik\t")
+    assert all("lepszy_alt" not in ln for ln in lines)
     assert all(", " not in ln.split(f"\t{DIVIDER_VALUE}")[0] for ln in lines)
     aff_lines = (dst / "affixes.tsv").read_text(encoding="utf-8").splitlines()
     expected_aff_hdr = (
@@ -729,16 +730,19 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         (dst / "sample_records.tsv").read_text(encoding="utf-8").splitlines()
     )
     assert sample_lines[0] == expected_hdr
-    # 1 record + 2 inflected + 31 declinable + header.
-    expected_sample_lines = 35
+    # 1 record + 2 inflected + 30 declinable + header.
+    expected_sample_lines = 34
     assert len(sample_lines) == expected_sample_lines
     saff_lines = (
         (dst / "sample_affixes.tsv").read_text(encoding="utf-8").splitlines()
     )
     assert saff_lines == aff_lines
     assert summary["stats"] == {
-        "per_source": {"kaikki_enwiktionary": 41},
-        "total_records": 41,
+        "per_source": {"kaikki_enwiktionary": 40},
+        "total_records": 40,
+        "total_deferred": 1,
+        "total_removed": 0,
+        "total_raw_deferred": 0,
     }
     tables = summary["tables"]
     assert isinstance(tables, dict)
@@ -974,10 +978,15 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
         f"kot\tkocić\tpokrewne\t{DIVIDER_VALUE}",
         f"kot\tletni\tpokrewne\t{DIVIDER_VALUE}",
         f"kot\tprawo\tpokrewne\t{DIVIDER_VALUE}",
-        f"kot\tprawo-\tpokrewne\t{DIVIDER_VALUE}",
-        f"kot\t-ik\tetymologia\t{DIVIDER_VALUE}",
-        f"kot\tdziki kot\tfraza\t{DIVIDER_VALUE}",
     ]
+    assert (
+        len(
+            (output / "deferred" / "kaikki_plwiktionary" / "relations.tsv")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
+        == len(rel_lines) - 1
+    )
     assert (dst / "sample_records.tsv").read_text(
         encoding="utf-8"
     ).splitlines()[0] == rec_lines[0]
@@ -987,12 +996,13 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
         f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}",
         f"kot\tkocur\tpokrewne\t{DIVIDER_VALUE}",
         f"kot\tletni\tpokrewne\t{DIVIDER_VALUE}",
-        f"kot\t-ik\tetymologia\t{DIVIDER_VALUE}",
-        f"kot\tdziki kot\tfraza\t{DIVIDER_VALUE}",
     ]
     assert summary["stats"] == {
-        "per_source": {"kaikki_plwiktionary": 16},
-        "total_records": 16,
+        "per_source": {"kaikki_plwiktionary": 13},
+        "total_records": 13,
+        "total_deferred": 3,
+        "total_removed": 0,
+        "total_raw_deferred": 0,
     }
     tables = summary["tables"]
     assert isinstance(tables, dict)
@@ -1136,11 +1146,11 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     )
     assert mn_rel == [
         (
-            "source\ttarget\trelation_type\tsource_pos\ttarget_pos\taffix\t"
+            "source\ttarget\trelation_type\tsource_pos\taffix\t"
             f"{DIVIDER_COLUMN}"
         ),
         (
-            "słowo\tsłownik\tderywacja sufiksalna\trzeczownik\t\tnik\t"
+            "słowo\tsłownik\tderywacja sufiksalna\trzeczownik\tnik\t"
             f"{DIVIDER_VALUE}"
         ),
     ]
@@ -1758,16 +1768,15 @@ def test_obserwatorium_uw_restructure(tmp_path: Path) -> None:
     ]
     rec_lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
     assert rec_lines == [
-        f"form\tlemma\tpos\tsłowotwórstwo\t{DIVIDER_COLUMN}",
-        f"\tsmartfonistka\t\tderywat prosty\t{DIVIDER_VALUE}",
-        f"\tdać radę\tfraza\t\t{DIVIDER_VALUE}",
-        f"smartfonistki\tsmartfonistka\t\t\t{DIVIDER_VALUE}",
-        f"smartfonistek\tsmartfonistka\t\t\t{DIVIDER_VALUE}",
-        f"\tprepers\t\t\t{DIVIDER_VALUE}",
-        f"\tpusty\t\t\t{DIVIDER_VALUE}",
-        f"\tpreppers\t\t\t{DIVIDER_VALUE}",
-        f"\tsmartfonista\t\t\t{DIVIDER_VALUE}",
-        f"\tsmarfonistka\t\t\t{DIVIDER_VALUE}",
+        f"form\tlemma\tsłowotwórstwo\t{DIVIDER_COLUMN}",
+        f"\tsmartfonistka\tderywat prosty\t{DIVIDER_VALUE}",
+        f"smartfonistki\tsmartfonistka\t\t{DIVIDER_VALUE}",
+        f"smartfonistek\tsmartfonistka\t\t{DIVIDER_VALUE}",
+        f"\tprepers\t\t{DIVIDER_VALUE}",
+        f"\tpusty\t\t{DIVIDER_VALUE}",
+        f"\tpreppers\t\t{DIVIDER_VALUE}",
+        f"\tsmartfonista\t\t{DIVIDER_VALUE}",
+        f"\tsmarfonistka\t\t{DIVIDER_VALUE}",
     ]
     rel_lines = (
         (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
@@ -1777,7 +1786,6 @@ def test_obserwatorium_uw_restructure(tmp_path: Path) -> None:
         f"prepers\tpreppers\tprzekierowanie\t{DIVIDER_VALUE}",
         f"pusty\t\tprzekierowanie\t{DIVIDER_VALUE}",
         f"smartfonistka\tsmartfonista\todsyłacz\t{DIVIDER_VALUE}",
-        f"smartfonistka\tsmartfonistka\todsyłacz\t{DIVIDER_VALUE}",
         f"smartfonistka\tsmarfonistka\twariant\t{DIVIDER_VALUE}",
     ]
     tables = summary["tables"]
@@ -1787,8 +1795,11 @@ def test_obserwatorium_uw_restructure(tmp_path: Path) -> None:
     assert entries["records"]["storage"] == "local"
     assert entries["relations"]["storage"] == "local"
     assert summary["stats"] == {
-        "per_source": {"obserwatorium_uw": 14},
-        "total_records": 14,
+        "per_source": {"obserwatorium_uw": 12},
+        "total_records": 12,
+        "total_deferred": 1,
+        "total_removed": 1,
+        "total_raw_deferred": 0,
     }
 
 
@@ -2244,7 +2255,6 @@ def test_kaikki_pl_recovery_tags_gerund_etym_and_reltypes(
         f"pan\tbucięta\tpokrewne\t{DIVIDER_VALUE}",
         f"pan\tpanisko\tzgrubienie\t{DIVIDER_VALUE}",
         f"pan\tpanw\twariant\t{DIVIDER_VALUE}",
-        f"pan\t-fil\tsłowotwórcze\t{DIVIDER_VALUE}",
         f"pan\tjeden\tpokrewne\t{DIVIDER_VALUE}",
         f"pan\tpierwszy\tpokrewne\t{DIVIDER_VALUE}",
     ]
@@ -2403,7 +2413,6 @@ def test_kaikki_en_recovery_aspect_depr_pt_and_relations(
     )
     assert rels == [
         f"source\ttarget\trelation_type\t{DIVIDER_COLUMN}",
-        f"odbierki\t*bьrati\tetymologia: derywat\t{DIVIDER_VALUE}",
         f"odbierki\tA\tetymologia: zapożyczenie\t{DIVIDER_VALUE}",
         f"odbierki\tB\tetymologia: wyraz rodzimy\t{DIVIDER_VALUE}",
         f"odbierki\tC\tetymologia: zapożyczenie książkowe\t{DIVIDER_VALUE}",

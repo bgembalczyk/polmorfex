@@ -102,7 +102,7 @@ NKJP_POS_MAP: dict[str, str] = {
 }
 
 # Known corrupted tags in CCPL (6 rows total across 4 unique strings).
-# Routed to deferred/ccpl/records.tsv instead of guessing fixes.
+# Routed to deferred/raw/ccpl/records.tsv instead of guessing fixes.
 CCPL_CORRUPTED_TAGS: frozenset[str] = frozenset(
     {
         "subst:sg:nom:N",

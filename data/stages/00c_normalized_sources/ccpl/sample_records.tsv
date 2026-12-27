@@ -12,7 +12,7 @@ zgadzało	zgadzać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	nied
 okradane	okradać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik	nijaki		niedokonany	twierdząca										<-- NORMALIZED | RAW -->
 calowy	calowy	przymiotnik		pojedyncza	biernik	męski nieżywotny						równy							<-- NORMALIZED | RAW -->
 bylo	bylo	czasownik	czas przeszły				oznajmujący												<-- NORMALIZED | RAW -->
-Rysuj	rysować	czasownik		pojedyncza			rozkazujący	niedokonany			druga								<-- NORMALIZED | RAW -->
+rysuj	rysować	czasownik		pojedyncza			rozkazujący	niedokonany			druga								<-- NORMALIZED | RAW -->
 dotychczasowa	dotychczasowy	przymiotnik		pojedyncza	mianownik	żeński						równy							<-- NORMALIZED | RAW -->
 wciska	wciskać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			trzecia								<-- NORMALIZED | RAW -->
 Dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->
@@ -20,7 +20,7 @@ wypisany	wypisać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	biernik	
 unikam	unikać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			pierwsza								<-- NORMALIZED | RAW -->
 dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->
 rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski nieżywotny													<-- NORMALIZED | RAW -->
-OBCYMI	obcy	przymiotnik		mnoga	narzędnik	męski nieżywotny						równy							<-- NORMALIZED | RAW -->
+obcymi	obcy	przymiotnik		mnoga	narzędnik	męski nieżywotny						równy							<-- NORMALIZED | RAW -->
 wartą	wart	przymiotnik		pojedyncza	narzędnik	żeński						równy							<-- NORMALIZED | RAW -->
 rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski żywotny													<-- NORMALIZED | RAW -->
 spisała	spisać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	dokonany											<-- NORMALIZED | RAW -->

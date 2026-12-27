@@ -18,6 +18,10 @@ from polmorfex.core.io import (
     write_summary_yaml,
 )
 from polmorfex.core.paths import PARSED_SOURCES_DIRNAME, SUMMARY_FILENAME
+from polmorfex.pipeline.parsed_sources.cleaning import (
+    RowDeduper,
+    clean_source_summary,
+)
 from polmorfex.pipeline.parsed_sources.constants import (
     AFFIX_NORMALIZED_COLUMNS,
     COPIED_SOURCE_TABLES,
@@ -93,12 +97,12 @@ def _column_plan(
 
 
 class _DeferredWriter:
-    """Lazily write corrupted raw rows to ``deferred/<rel>``."""
+    """Lazily write corrupted raw rows to ``deferred/raw/<rel>``."""
 
     def __init__(
         self, dst_root: Path, rel: str, raw_header: list[str]
     ) -> None:
-        self._path = dst_root / "deferred" / rel
+        self._path = dst_root / "deferred" / "raw" / rel
         self.header = raw_header
         self._handle: IO[str] | None = None
         self.count = 0
@@ -165,38 +169,6 @@ def _format_tail(raw_cells: list[str], raw_idx: list[int]) -> str:
     return f"\t{DIVIDER_VALUE}{raw_part}\n"
 
 
-class _RowDeduper:
-    """Exact line deduplicator with low-RAM lemma-block mode."""
-
-    def __init__(self, multi_block: frozenset[str] | None = None) -> None:
-        self._multi_block = multi_block
-        self._global: set[str] = set()
-        self._block: set[str] = set()
-        self._multi: dict[str, set[str]] = {}
-        self._current_lemma: str | None = None
-
-    def add(self, lemma: str, line: str) -> bool:
-        """Record ``line``; return True if new, False if duplicate."""
-        if self._multi_block is None:
-            if line in self._global:
-                return False
-            self._global.add(line)
-            return True
-        if lemma in self._multi_block:
-            bucket = self._multi.setdefault(lemma, set())
-            if line in bucket:
-                return False
-            bucket.add(line)
-            return True
-        if lemma != self._current_lemma:
-            self._block.clear()
-            self._current_lemma = lemma
-        if line in self._block:
-            return False
-        self._block.add(line)
-        return True
-
-
 def _mark_expanded_active(
     active: list[bool],
     lead: tuple[str, str, str, str],
@@ -221,7 +193,7 @@ def _write_expanded_rows(
     writer: IO[str],
     expanded: list[tuple[str, str, str, str]],
     seg_tail: tuple[str, str],
-    dedup: _RowDeduper,
+    dedup: RowDeduper,
     active_state: tuple[list[bool], set[str]],
 ) -> int:
     """Deduplicate, track active columns, and write expanded rows."""
@@ -267,7 +239,7 @@ def _normalize_stream(
         if ctx.source in ("polimorf", "sgjp")
         else None
     )
-    dedup = _RowDeduper(multi_block)
+    dedup = RowDeduper(multi_block)
     active = [False] * len(NORMALIZED_COLUMNS)
     seen_ctags: set[str] = set()
     active_state = (active, seen_ctags)
@@ -469,9 +441,9 @@ def _attach_deferred(
     deferred_rows: int,
 ) -> None:
     if deferred_rows and ctx is not None:
-        deferred_path = dst_root / "deferred" / ctx.rel
-        copied["deferred_file"] = {
-            "path": f"deferred/{ctx.rel}",
+        deferred_path = dst_root / "deferred" / "raw" / ctx.rel
+        copied["raw_deferred_file"] = {
+            "path": f"deferred/raw/{ctx.rel}",
             "rows": deferred_rows,
             "bytes": deferred_path.stat().st_size,
         }
@@ -697,9 +669,9 @@ def _build_split_summary(
         "columns": rec_cols,
     }
     if deferred_files:
-        rec_entry["deferred_file"] = deferred_files[0]
+        rec_entry["raw_deferred_file"] = deferred_files[0]
         if len(deferred_files) > 1:
-            rec_entry["deferred_files"] = deferred_files
+            rec_entry["raw_deferred_files"] = deferred_files
     out: dict[str, Any] = {"records": rec_entry}
     total_rows = rec_out.rows
     aff_cols: list[str] = []
@@ -868,10 +840,10 @@ def _build_kaikki_en_merged_file(
             part_deferred = _stream_kaikki_en_part(state, ctx, dst_root)
             total_deferred += part_deferred
             if part_deferred:
-                dpath = dst_root / "deferred" / ctx.rel
+                dpath = dst_root / "deferred" / "raw" / ctx.rel
                 deferred_files.append(
                     {
-                        "path": f"deferred/{ctx.rel}",
+                        "path": f"deferred/raw/{ctx.rel}",
                         "rows": part_deferred,
                         "bytes": dpath.stat().st_size,
                     }
@@ -1084,10 +1056,10 @@ def _build_kaikki_pl_records_file(
             part_deferred = _stream_kaikki_pl_part(state, ctx, dst_root)
             total_deferred += part_deferred
             if part_deferred:
-                dpath = dst_root / "deferred" / ctx.rel
+                dpath = dst_root / "deferred" / "raw" / ctx.rel
                 deferred_files.append(
                     {
-                        "path": f"deferred/{ctx.rel}",
+                        "path": f"deferred/raw/{ctx.rel}",
                         "rows": part_deferred,
                         "bytes": dpath.stat().st_size,
                     }
@@ -2724,6 +2696,9 @@ class ParsedSources(SourceTableResult):
             raise ValueError(msg)
         tables: dict[str, dict[str, Any]] = {}
         counts: dict[str, int] = {}
+        total_deferred = 0
+        total_removed = 0
+        total_raw_deferred = 0
         enabled = COPIED_SOURCES | COPIED_SOURCE_TABLES.keys()
         for source in sorted(selected & enabled):
             allowed = COPIED_SOURCE_TABLES.get(source)
@@ -2735,8 +2710,22 @@ class ParsedSources(SourceTableResult):
                 allowed_files=allowed,
             )
             if copied is not None:
+                active_rows, def_rows, rem_rows, raw_def_rows, cleaned = (
+                    clean_source_summary(opts.output_dir, source, copied)
+                )
                 tables[source] = copied
-                counts[source] = rows
+                counts[source] = active_rows if cleaned else rows
+                total_deferred += def_rows
+                total_removed += rem_rows
+                total_raw_deferred += raw_def_rows
+        stats: dict[str, Any] = {
+            "per_source": counts,
+            "total_records": sum(counts.values()),
+        }
+        if total_deferred or total_removed or total_raw_deferred:
+            stats["total_deferred"] = total_deferred
+            stats["total_removed"] = total_removed
+            stats["total_raw_deferred"] = total_raw_deferred
         write_summary_yaml(
             summary_path,
             {
@@ -2748,10 +2737,7 @@ class ParsedSources(SourceTableResult):
                     " RAW columns."
                 ),
                 "tables": tables,
-                "stats": {
-                    "per_source": counts,
-                    "total_records": sum(counts.values()),
-                },
+                "stats": stats,
             },
             public_keys=("stats",),
         )

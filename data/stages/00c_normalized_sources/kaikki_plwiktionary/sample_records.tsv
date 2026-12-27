@@ -66,29 +66,22 @@ albańskie	albański	przymiotnik	relacyjny	mnoga	wołacz	męski nieżywotny					
 albańskie	albański	przymiotnik	relacyjny	mnoga	wołacz	żeński					<-- NORMALIZED | RAW -->
 albańskie	albański	przymiotnik	relacyjny	mnoga	wołacz	nijaki					<-- NORMALIZED | RAW -->
 albański	albański	przymiotnik	relacyjny								<-- NORMALIZED | RAW -->
-nr nr	nr	skrót		mnoga	mianownik						<-- NORMALIZED | RAW -->
 nry	nr	skrót		mnoga	mianownik						<-- NORMALIZED | RAW -->
 nr.	nr	skrót		pojedyncza	dopełniacz						<-- NORMALIZED | RAW -->
 nru	nr	skrót		pojedyncza	dopełniacz						<-- NORMALIZED | RAW -->
-nr. nr.	nr	skrót		mnoga	dopełniacz						<-- NORMALIZED | RAW -->
 nrów	nr	skrót		mnoga	dopełniacz						<-- NORMALIZED | RAW -->
 nr.	nr	skrót		pojedyncza	celownik						<-- NORMALIZED | RAW -->
 nrowi	nr	skrót		pojedyncza	celownik						<-- NORMALIZED | RAW -->
-nr. nr.	nr	skrót		mnoga	celownik						<-- NORMALIZED | RAW -->
 nrom	nr	skrót		mnoga	celownik						<-- NORMALIZED | RAW -->
-nr nr	nr	skrót		mnoga	biernik						<-- NORMALIZED | RAW -->
 nry	nr	skrót		mnoga	biernik						<-- NORMALIZED | RAW -->
 nr.	nr	skrót		pojedyncza	narzędnik						<-- NORMALIZED | RAW -->
 nrem	nr	skrót		pojedyncza	narzędnik						<-- NORMALIZED | RAW -->
-nr. nr.	nr	skrót		mnoga	narzędnik						<-- NORMALIZED | RAW -->
 nrami	nr	skrót		mnoga	narzędnik						<-- NORMALIZED | RAW -->
 nr.	nr	skrót		pojedyncza	miejscownik						<-- NORMALIZED | RAW -->
 nrze	nr	skrót		pojedyncza	miejscownik						<-- NORMALIZED | RAW -->
-nr. nr.	nr	skrót		mnoga	miejscownik						<-- NORMALIZED | RAW -->
 nrach	nr	skrót		mnoga	miejscownik						<-- NORMALIZED | RAW -->
 nr.	nr	skrót		pojedyncza	wołacz						<-- NORMALIZED | RAW -->
 nrze	nr	skrót		pojedyncza	wołacz						<-- NORMALIZED | RAW -->
-nr nr	nr	skrót		mnoga	wołacz						<-- NORMALIZED | RAW -->
 nry	nr	skrót		mnoga	wołacz						<-- NORMALIZED | RAW -->
 nr	nr	skrót									<-- NORMALIZED | RAW -->
 kondygnacji	kondygnacja	rzeczownik		pojedyncza	dopełniacz	żeński					<-- NORMALIZED | RAW -->
@@ -327,20 +320,6 @@ Zygmuntowie	Zygmunt	rzeczownik		mnoga	wołacz	męski nieżywotny					<-- NORMALI
 Zygmunt	Zygmunt	rzeczownik				męski osobowy					<-- NORMALIZED | RAW -->
 Zygmunt	Zygmunt	rzeczownik				męski żywotny					<-- NORMALIZED | RAW -->
 Zygmunt	Zygmunt	rzeczownik				męski nieżywotny					<-- NORMALIZED | RAW -->
-płyty 20-bocznej	płyta 20-boczna	rzeczownik		pojedyncza	dopełniacz	żeński					<-- NORMALIZED | RAW -->
-płycie 20-bocznej	płyta 20-boczna	rzeczownik		pojedyncza	celownik	żeński					<-- NORMALIZED | RAW -->
-płytę 20-boczną	płyta 20-boczna	rzeczownik		pojedyncza	biernik	żeński					<-- NORMALIZED | RAW -->
-płytą 20-boczną	płyta 20-boczna	rzeczownik		pojedyncza	narzędnik	żeński					<-- NORMALIZED | RAW -->
-płycie 20-bocznej	płyta 20-boczna	rzeczownik		pojedyncza	miejscownik	żeński					<-- NORMALIZED | RAW -->
-płyto 20-boczna	płyta 20-boczna	rzeczownik		pojedyncza	wołacz	żeński					<-- NORMALIZED | RAW -->
-płyty 20-boczne	płyta 20-boczna	rzeczownik		mnoga	mianownik	żeński					<-- NORMALIZED | RAW -->
-płyt 20-bocznych	płyta 20-boczna	rzeczownik		mnoga	dopełniacz	żeński					<-- NORMALIZED | RAW -->
-płytom 20-bocznym	płyta 20-boczna	rzeczownik		mnoga	celownik	żeński					<-- NORMALIZED | RAW -->
-płyty 20-boczne	płyta 20-boczna	rzeczownik		mnoga	biernik	żeński					<-- NORMALIZED | RAW -->
-płytami 20-bocznymi	płyta 20-boczna	rzeczownik		mnoga	narzędnik	żeński					<-- NORMALIZED | RAW -->
-płytach 20-bocznych	płyta 20-boczna	rzeczownik		mnoga	miejscownik	żeński					<-- NORMALIZED | RAW -->
-płyty 20-boczne	płyta 20-boczna	rzeczownik		mnoga	wołacz	żeński					<-- NORMALIZED | RAW -->
-płyta 20-boczna	płyta 20-boczna	rzeczownik				żeński					<-- NORMALIZED | RAW -->
 ałtajska	ałtajski	przymiotnik	relacyjny	pojedyncza	mianownik	żeński					<-- NORMALIZED | RAW -->
 ałtajskie	ałtajski	przymiotnik	relacyjny	pojedyncza	mianownik	nijaki					<-- NORMALIZED | RAW -->
 ałtajscy	ałtajski	przymiotnik	relacyjny	mnoga	mianownik	męski osobowy					<-- NORMALIZED | RAW -->
@@ -434,48 +413,6 @@ pinezkami	pinezka	rzeczownik		mnoga	narzędnik	żeński					<-- NORMALIZED | RAW
 pinezkach	pinezka	rzeczownik		mnoga	miejscownik	żeński					<-- NORMALIZED | RAW -->
 pinezki	pinezka	rzeczownik		mnoga	wołacz	żeński					<-- NORMALIZED | RAW -->
 pinezka	pinezka	rzeczownik				żeński					<-- NORMALIZED | RAW -->
-pirata drogowego	pirat drogowy	rzeczownik		pojedyncza	dopełniacz	męski osobowy					<-- NORMALIZED | RAW -->
-pirata drogowego	pirat drogowy	rzeczownik		pojedyncza	dopełniacz	męski żywotny					<-- NORMALIZED | RAW -->
-pirata drogowego	pirat drogowy	rzeczownik		pojedyncza	dopełniacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-piratowi drogowemu	pirat drogowy	rzeczownik		pojedyncza	celownik	męski osobowy					<-- NORMALIZED | RAW -->
-piratowi drogowemu	pirat drogowy	rzeczownik		pojedyncza	celownik	męski żywotny					<-- NORMALIZED | RAW -->
-piratowi drogowemu	pirat drogowy	rzeczownik		pojedyncza	celownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pirata drogowego	pirat drogowy	rzeczownik		pojedyncza	biernik	męski osobowy					<-- NORMALIZED | RAW -->
-pirata drogowego	pirat drogowy	rzeczownik		pojedyncza	biernik	męski żywotny					<-- NORMALIZED | RAW -->
-pirata drogowego	pirat drogowy	rzeczownik		pojedyncza	biernik	męski nieżywotny					<-- NORMALIZED | RAW -->
-piratem drogowym	pirat drogowy	rzeczownik		pojedyncza	narzędnik	męski osobowy					<-- NORMALIZED | RAW -->
-piratem drogowym	pirat drogowy	rzeczownik		pojedyncza	narzędnik	męski żywotny					<-- NORMALIZED | RAW -->
-piratem drogowym	pirat drogowy	rzeczownik		pojedyncza	narzędnik	męski nieżywotny					<-- NORMALIZED | RAW -->
-piracie drogowym	pirat drogowy	rzeczownik		pojedyncza	miejscownik	męski osobowy					<-- NORMALIZED | RAW -->
-piracie drogowym	pirat drogowy	rzeczownik		pojedyncza	miejscownik	męski żywotny					<-- NORMALIZED | RAW -->
-piracie drogowym	pirat drogowy	rzeczownik		pojedyncza	miejscownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-piracie drogowy	pirat drogowy	rzeczownik		pojedyncza	wołacz	męski osobowy					<-- NORMALIZED | RAW -->
-piracie drogowy	pirat drogowy	rzeczownik		pojedyncza	wołacz	męski żywotny					<-- NORMALIZED | RAW -->
-piracie drogowy	pirat drogowy	rzeczownik		pojedyncza	wołacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-piraci drogowi	pirat drogowy	rzeczownik		mnoga	mianownik	męski osobowy					<-- NORMALIZED | RAW -->
-piraci drogowi	pirat drogowy	rzeczownik		mnoga	mianownik	męski żywotny					<-- NORMALIZED | RAW -->
-piraci drogowi	pirat drogowy	rzeczownik		mnoga	mianownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-piratów drogowych	pirat drogowy	rzeczownik		mnoga	dopełniacz	męski osobowy					<-- NORMALIZED | RAW -->
-piratów drogowych	pirat drogowy	rzeczownik		mnoga	dopełniacz	męski żywotny					<-- NORMALIZED | RAW -->
-piratów drogowych	pirat drogowy	rzeczownik		mnoga	dopełniacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-piratom drogowym	pirat drogowy	rzeczownik		mnoga	celownik	męski osobowy					<-- NORMALIZED | RAW -->
-piratom drogowym	pirat drogowy	rzeczownik		mnoga	celownik	męski żywotny					<-- NORMALIZED | RAW -->
-piratom drogowym	pirat drogowy	rzeczownik		mnoga	celownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-piratów drogowych	pirat drogowy	rzeczownik		mnoga	biernik	męski osobowy					<-- NORMALIZED | RAW -->
-piratów drogowych	pirat drogowy	rzeczownik		mnoga	biernik	męski żywotny					<-- NORMALIZED | RAW -->
-piratów drogowych	pirat drogowy	rzeczownik		mnoga	biernik	męski nieżywotny					<-- NORMALIZED | RAW -->
-piratami drogowymi	pirat drogowy	rzeczownik		mnoga	narzędnik	męski osobowy					<-- NORMALIZED | RAW -->
-piratami drogowymi	pirat drogowy	rzeczownik		mnoga	narzędnik	męski żywotny					<-- NORMALIZED | RAW -->
-piratami drogowymi	pirat drogowy	rzeczownik		mnoga	narzędnik	męski nieżywotny					<-- NORMALIZED | RAW -->
-piratach drogowych	pirat drogowy	rzeczownik		mnoga	miejscownik	męski osobowy					<-- NORMALIZED | RAW -->
-piratach drogowych	pirat drogowy	rzeczownik		mnoga	miejscownik	męski żywotny					<-- NORMALIZED | RAW -->
-piratach drogowych	pirat drogowy	rzeczownik		mnoga	miejscownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-piraci drogowi	pirat drogowy	rzeczownik		mnoga	wołacz	męski osobowy					<-- NORMALIZED | RAW -->
-piraci drogowi	pirat drogowy	rzeczownik		mnoga	wołacz	męski żywotny					<-- NORMALIZED | RAW -->
-piraci drogowi	pirat drogowy	rzeczownik		mnoga	wołacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-pirat drogowy	pirat drogowy	rzeczownik				męski osobowy					<-- NORMALIZED | RAW -->
-pirat drogowy	pirat drogowy	rzeczownik				męski żywotny					<-- NORMALIZED | RAW -->
-pirat drogowy	pirat drogowy	rzeczownik				męski nieżywotny					<-- NORMALIZED | RAW -->
 Eurolandu	Euroland	rzeczownik		pojedyncza	dopełniacz	męski nieżywotny					<-- NORMALIZED | RAW -->
 Eurolandowi	Euroland	rzeczownik		pojedyncza	celownik	męski nieżywotny					<-- NORMALIZED | RAW -->
 Eurolandem	Euroland	rzeczownik		pojedyncza	narzędnik	męski nieżywotny					<-- NORMALIZED | RAW -->
@@ -496,19 +433,6 @@ pięćdziesięciocentówkami	pięćdziesięciocentówka	rzeczownik		mnoga	narzę
 pięćdziesięciocentówkach	pięćdziesięciocentówka	rzeczownik		mnoga	miejscownik	żeński					<-- NORMALIZED | RAW -->
 pięćdziesięciocentówki	pięćdziesięciocentówka	rzeczownik		mnoga	wołacz	żeński					<-- NORMALIZED | RAW -->
 pięćdziesięciocentówka	pięćdziesięciocentówka	rzeczownik				żeński					<-- NORMALIZED | RAW -->
-pomnika przyrody	pomnik przyrody	rzeczownik		pojedyncza	dopełniacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomnikowi przyrody	pomnik przyrody	rzeczownik		pojedyncza	celownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomnikiem przyrody	pomnik przyrody	rzeczownik		pojedyncza	narzędnik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomniku przyrody	pomnik przyrody	rzeczownik		pojedyncza	miejscownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomniku przyrody	pomnik przyrody	rzeczownik		pojedyncza	wołacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomniki przyrody	pomnik przyrody	rzeczownik		mnoga	mianownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomników przyrody	pomnik przyrody	rzeczownik		mnoga	dopełniacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomnikom przyrody	pomnik przyrody	rzeczownik		mnoga	celownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomniki przyrody	pomnik przyrody	rzeczownik		mnoga	biernik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomnikami przyrody	pomnik przyrody	rzeczownik		mnoga	narzędnik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomnikach przyrody	pomnik przyrody	rzeczownik		mnoga	miejscownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomniki przyrody	pomnik przyrody	rzeczownik		mnoga	wołacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-pomnik przyrody	pomnik przyrody	rzeczownik				męski nieżywotny					<-- NORMALIZED | RAW -->
 braniewska	braniewski	przymiotnik	relacyjny	pojedyncza	mianownik	żeński					<-- NORMALIZED | RAW -->
 braniewskie	braniewski	przymiotnik	relacyjny	pojedyncza	mianownik	nijaki					<-- NORMALIZED | RAW -->
 braniewscy	braniewski	przymiotnik	relacyjny	mnoga	mianownik	męski osobowy					<-- NORMALIZED | RAW -->
@@ -682,21 +606,6 @@ nowalijkach	nowalijka	rzeczownik		mnoga	miejscownik	żeński					<-- NORMALIZED 
 nowalijko	nowalijka	rzeczownik		pojedyncza	wołacz	żeński					<-- NORMALIZED | RAW -->
 nowalijki	nowalijka	rzeczownik		mnoga	wołacz	żeński					<-- NORMALIZED | RAW -->
 nowalijka	nowalijka	rzeczownik				żeński					<-- NORMALIZED | RAW -->
-konferencji naukowej	konferencja naukowa	rzeczownik		pojedyncza	dopełniacz	żeński					<-- NORMALIZED | RAW -->
-konferencji naukowej	konferencja naukowa	rzeczownik		pojedyncza	celownik	żeński					<-- NORMALIZED | RAW -->
-konferencję naukową	konferencja naukowa	rzeczownik		pojedyncza	biernik	żeński					<-- NORMALIZED | RAW -->
-konferencją naukową	konferencja naukowa	rzeczownik		pojedyncza	narzędnik	żeński					<-- NORMALIZED | RAW -->
-konferencji naukowej	konferencja naukowa	rzeczownik		pojedyncza	miejscownik	żeński					<-- NORMALIZED | RAW -->
-konferencjo naukowa	konferencja naukowa	rzeczownik		pojedyncza	wołacz	żeński					<-- NORMALIZED | RAW -->
-konferencje naukowe	konferencja naukowa	rzeczownik		mnoga	mianownik	żeński					<-- NORMALIZED | RAW -->
-konferencji naukowych	konferencja naukowa	rzeczownik		mnoga	dopełniacz	żeński					<-- NORMALIZED | RAW -->
-konferencyj naukowych	konferencja naukowa	rzeczownik		mnoga	dopełniacz	żeński					<-- NORMALIZED | RAW -->
-konferencjom naukowym	konferencja naukowa	rzeczownik		mnoga	celownik	żeński					<-- NORMALIZED | RAW -->
-konferencje naukowe	konferencja naukowa	rzeczownik		mnoga	biernik	żeński					<-- NORMALIZED | RAW -->
-konferencjami naukowymi	konferencja naukowa	rzeczownik		mnoga	narzędnik	żeński					<-- NORMALIZED | RAW -->
-konferencjach naukowych	konferencja naukowa	rzeczownik		mnoga	miejscownik	żeński					<-- NORMALIZED | RAW -->
-konferencje naukowe	konferencja naukowa	rzeczownik		mnoga	wołacz	żeński					<-- NORMALIZED | RAW -->
-konferencja naukowa	konferencja naukowa	rzeczownik				żeński					<-- NORMALIZED | RAW -->
 ugody	ugoda	rzeczownik		pojedyncza	dopełniacz	żeński					<-- NORMALIZED | RAW -->
 ugodzie	ugoda	rzeczownik		pojedyncza	celownik	żeński					<-- NORMALIZED | RAW -->
 ugodę	ugoda	rzeczownik		pojedyncza	biernik	żeński					<-- NORMALIZED | RAW -->
@@ -1191,12 +1100,6 @@ półprzeźroczystościami	półprzeźroczystość	rzeczownik		mnoga	narzędnik	
 półprzeźroczystościach	półprzeźroczystość	rzeczownik		mnoga	miejscownik	żeński					<-- NORMALIZED | RAW -->
 półprzeźroczystości	półprzeźroczystość	rzeczownik		mnoga	wołacz	żeński					<-- NORMALIZED | RAW -->
 półprzeźroczystość	półprzeźroczystość	rzeczownik				żeński					<-- NORMALIZED | RAW -->
-świętego spokoju	święty spokój	rzeczownik		pojedyncza	dopełniacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-świętemu spokojowi	święty spokój	rzeczownik		pojedyncza	celownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-świętym spokojem	święty spokój	rzeczownik		pojedyncza	narzędnik	męski nieżywotny					<-- NORMALIZED | RAW -->
-świętym spokoju	święty spokój	rzeczownik		pojedyncza	miejscownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-święty spokoju	święty spokój	rzeczownik		pojedyncza	wołacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-święty spokój	święty spokój	rzeczownik				męski nieżywotny					<-- NORMALIZED | RAW -->
 hymnologie	hymnologia	rzeczownik		mnoga	mianownik	żeński					<-- NORMALIZED | RAW -->
 hymnologii	hymnologia	rzeczownik		pojedyncza	dopełniacz	żeński					<-- NORMALIZED | RAW -->
 hymnologii	hymnologia	rzeczownik		mnoga	dopełniacz	żeński					<-- NORMALIZED | RAW -->
@@ -1212,19 +1115,6 @@ hymnologiach	hymnologia	rzeczownik		mnoga	miejscownik	żeński					<-- NORMALIZE
 hymnologio	hymnologia	rzeczownik		pojedyncza	wołacz	żeński					<-- NORMALIZED | RAW -->
 hymnologie	hymnologia	rzeczownik		mnoga	wołacz	żeński					<-- NORMALIZED | RAW -->
 hymnologia	hymnologia	rzeczownik				żeński					<-- NORMALIZED | RAW -->
-wypadku losowego	wypadek losowy	rzeczownik		pojedyncza	dopełniacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadkowi losowemu	wypadek losowy	rzeczownik		pojedyncza	celownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadkiem losowym	wypadek losowy	rzeczownik		pojedyncza	narzędnik	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadku losowym	wypadek losowy	rzeczownik		pojedyncza	miejscownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadku losowy	wypadek losowy	rzeczownik		pojedyncza	wołacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadki losowe	wypadek losowy	rzeczownik		mnoga	mianownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadków losowych	wypadek losowy	rzeczownik		mnoga	dopełniacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadkom losowym	wypadek losowy	rzeczownik		mnoga	celownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadki losowe	wypadek losowy	rzeczownik		mnoga	biernik	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadkami losowymi	wypadek losowy	rzeczownik		mnoga	narzędnik	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadkach losowych	wypadek losowy	rzeczownik		mnoga	miejscownik	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadki losowe	wypadek losowy	rzeczownik		mnoga	wołacz	męski nieżywotny					<-- NORMALIZED | RAW -->
-wypadek losowy	wypadek losowy	rzeczownik				męski nieżywotny					<-- NORMALIZED | RAW -->
 hipsterska	hipsterski	przymiotnik	relacyjny	pojedyncza	mianownik	żeński					<-- NORMALIZED | RAW -->
 hipsterskie	hipsterski	przymiotnik	relacyjny	pojedyncza	mianownik	nijaki					<-- NORMALIZED | RAW -->
 hipsterscy	hipsterski	przymiotnik	relacyjny	mnoga	mianownik	męski osobowy					<-- NORMALIZED | RAW -->
@@ -2847,12 +2737,10 @@ racjonalizator	racjonalizator	rzeczownik				męski nieżywotny					<-- NORMALIZE
 	Albańczyk					męski nieżywotny					<-- NORMALIZED | RAW -->
 	Albanka					żeński					<-- NORMALIZED | RAW -->
 	albańskość					żeński					<-- NORMALIZED | RAW -->
-	po albańsku	przysłówek									<-- NORMALIZED | RAW -->
 	Numea	rzeczownik				żeński					<-- NORMALIZED | RAW -->
 	numeański	przymiotnik									<-- NORMALIZED | RAW -->
 	Egipt	rzeczownik				męski nieżywotny					<-- NORMALIZED | RAW -->
 	egipski	przymiotnik									<-- NORMALIZED | RAW -->
-	Nowa Zelandia	rzeczownik				żeński					<-- NORMALIZED | RAW -->
 	nowozelandzki	przymiotnik									<-- NORMALIZED | RAW -->
 	zygmuntówka	rzeczownik				żeński					<-- NORMALIZED | RAW -->
 	Zygmuś					męski osobowy				zdrobnienie	<-- NORMALIZED | RAW -->
@@ -2901,8 +2789,6 @@ racjonalizator	racjonalizator	rzeczownik				męski nieżywotny					<-- NORMALIZE
 	marzycielski	przymiotnik									<-- NORMALIZED | RAW -->
 	marzycielsko	przysłówek									<-- NORMALIZED | RAW -->
 	wyrzec	czasownik									<-- NORMALIZED | RAW -->
-	wyrzec się						dokonany				<-- NORMALIZED | RAW -->
-	wyrzekać się						niedokonany				<-- NORMALIZED | RAW -->
 	wyrzekanie	rzeczownik				nijaki					<-- NORMALIZED | RAW -->
 	anonimizacja	rzeczownik				żeński					<-- NORMALIZED | RAW -->
 	anonim					męski osobowy					<-- NORMALIZED | RAW -->
