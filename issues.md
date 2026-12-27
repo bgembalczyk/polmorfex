@@ -1407,12 +1407,12 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-425 — upublicznić stałe w `wiktionary_suffixes/`
 
-- [ ] W `src/polmorfex/source_modules/wiktionary_suffixes/corrections.py`
+- [x] W `src/polmorfex/source_modules/wiktionary_suffixes/corrections.py`
   zmienić 7 stałych na publiczne (usunąć wiodący `_`):
   `_EN`, `_PL`, `_EMPTY_MEANINGS`, `_CUT_MEANINGS`, `_OSC_START`,
   `_IN_START` i `_ETYMOLOGIES`. Zaktualizować ich użycia w module
   i zachować `CORRECTIONS`.
-- [ ] W `src/polmorfex/source_modules/wiktionary_suffixes/broken_items.py`
+- [x] W `src/polmorfex/source_modules/wiktionary_suffixes/broken_items.py`
   zmienić 5 stałych na publiczne (usunąć wiodący `_`):
   `_TEMPLATE_RESIDUE`, `_LANGUAGE_NAME_ONLY`, `_TRUNCATED_ETYMOLOGY`,
   `_CROSS_REFERENCE` i `_WRONG_EXAMPLE`. Zaktualizować ich użycia

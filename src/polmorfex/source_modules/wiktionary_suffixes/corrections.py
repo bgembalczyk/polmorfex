@@ -6,11 +6,11 @@ against the Kaikki dumps of the same Wiktionaries.
 
 from polmorfex.pipeline.text_cleanup import CellCorrection
 
-_EN = "kaikki_enwiktionary"
-_PL = "kaikki_plwiktionary"
+EN = "kaikki_enwiktionary"
+PL = "kaikki_plwiktionary"
 
 # Suffix and ``meaning_en`` of the cells which are empty.
-_EMPTY_MEANINGS = (
+EMPTY_MEANINGS = (
     ("ida", "alternative form of -id (“-ide”)"),
     ("iec", "alternative form of -ec"),
     ("iwać", "alternative form of -ywać"),
@@ -30,7 +30,7 @@ _EMPTY_MEANINGS = (
 )
 
 # Suffix, cut ``meaning_en`` and its full text.
-_CUT_MEANINGS = (
+CUT_MEANINGS = (
     (
         "or",
         "forms; noun form of -ora",
@@ -85,41 +85,41 @@ _CUT_MEANINGS = (
     ("ynier", "(rare)", "(rare) alternative form of -inier"),
 )
 
-_OSC_START = (
+OSC_START = (
     "prasł *-ostь por białor -асць, czes -ost, ros -ость, scs -ость,"
     " słc -osť, słń -ost i "
 )
-_IN_START = (
+IN_START = (
     "prasł *-inъ Przyrostek ten posłużył do utworzenia pierwotnych form nazw "
 )
 
 # Suffix, broken ``etymology_pl`` and its full text.
-_ETYMOLOGIES = (
+ETYMOLOGIES = (
     (
         "alny",
         "pol -al -ny etym2n łac -alis -ālis, ~e + pol -ny",
         "pol -al -ny; łac -ālis, ~e + pol -ny",
     ),
-    ("ość", f"{_OSC_START}etym2n ukr -ість -ість", f"{_OSC_START}ukr -ість"),
+    ("ość", f"{OSC_START}etym2n ukr -ість -ість", f"{OSC_START}ukr -ість"),
     (
         "in",
-        f"{_IN_START}źródło dla pl Będzin , źródło dla pl Połczyn .",
-        f"{_IN_START}pol Będzin, pol Połczyn.",
+        f"{IN_START}źródło dla pl Będzin , źródło dla pl Połczyn .",
+        f"{IN_START}pol Będzin, pol Połczyn.",
     ),
     ("yna", "zob -ina#pl -ina", "zob -ina"),
 )
 
 CORRECTIONS = (
     *(
-        CellCorrection(suffix, "meaning_en", "", new, _EN)
-        for suffix, new in _EMPTY_MEANINGS
+        CellCorrection(suffix, "meaning_en", "", new, EN)
+        for suffix, new in EMPTY_MEANINGS
     ),
     *(
-        CellCorrection(suffix, "meaning_en", old, new, _EN)
-        for suffix, old, new in _CUT_MEANINGS
+        CellCorrection(suffix, "meaning_en", old, new, EN)
+        for suffix, old, new in CUT_MEANINGS
     ),
     *(
-        CellCorrection(suffix, "etymology_pl", old, new, _PL)
-        for suffix, old, new in _ETYMOLOGIES
+        CellCorrection(suffix, "etymology_pl", old, new, PL)
+        for suffix, old, new in ETYMOLOGIES
     ),
 )
