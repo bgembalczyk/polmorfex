@@ -7,20 +7,20 @@ table. Nothing is repaired; the values go to ``deferred``.
 from polmorfex.pipeline.item_deferral import BrokenItem, ItemDeferralSpec
 
 # The import lost the exponent: 10⁶ became ``106``.
-_LOST_EXPONENT = "lost_exponent"
+LOST_EXPONENT = "lost_exponent"
 # What is left of a template which links to Wikipedia.
-_TEMPLATE_RESIDUE = "template_residue"
+TEMPLATE_RESIDUE = "template_residue"
 # Etymologies of several senses glued without a separator.
-_MERGED_ETYMOLOGIES = "merged_etymologies"
+MERGED_ETYMOLOGIES = "merged_etymologies"
 # A base word which starts like a variant of the prefix.
-_EXAMPLE_WITHOUT_AFFIX = "example_without_affix"
-_MISSPELLED_EXAMPLE = "misspelled_example"
-_LANGUAGE_NAME_ONLY = "language_name_only"
-_TRUNCATED_ETYMOLOGY = "truncated_etymology"
+EXAMPLE_WITHOUT_AFFIX = "example_without_affix"
+MISSPELLED_EXAMPLE = "misspelled_example"
+LANGUAGE_NAME_ONLY = "language_name_only"
+TRUNCATED_ETYMOLOGY = "truncated_etymology"
 # A pointer to another entry or place instead of a meaning.
-_CROSS_REFERENCE = "cross_reference"
+CROSS_REFERENCE = "cross_reference"
 
-_MEANINGS = tuple(
+MEANINGS = tuple(
     BrokenItem(prefix, "meaning_pl", value, reason)
     for prefix, value, reason in (
         (
@@ -29,46 +29,46 @@ _MEANINGS = tuple(
                 "pierwszy człon wyrazów złożonych oznaczających jednostki "
                 "miary trylion (10-18) razy mniejsze od podstawowych"
             ),
-            _LOST_EXPONENT,
+            LOST_EXPONENT,
         ),
-        ("atto", "wikipedia atto", _TEMPLATE_RESIDUE),
-        ("hekto", "wikipedia hekto", _TEMPLATE_RESIDUE),
-        ("kilo", "wikipedia kilo", _TEMPLATE_RESIDUE),
+        ("atto", "wikipedia atto", TEMPLATE_RESIDUE),
+        ("hekto", "wikipedia hekto", TEMPLATE_RESIDUE),
+        ("kilo", "wikipedia kilo", TEMPLATE_RESIDUE),
         (
             "mega",
             "fiz przedrostek układu SI oznaczający 106",
-            _LOST_EXPONENT,
+            LOST_EXPONENT,
         ),
-        ("mega", "inform przedrostek oznaczający 220", _LOST_EXPONENT),
+        ("mega", "inform przedrostek oznaczający 220", LOST_EXPONENT),
         (
             "zetta",
             (
                 "fiz pierwszy człon wyrazów złożonych oznaczających jednostki "
                 "miary 1021 razy większe od podstawowych"
             ),
-            _LOST_EXPONENT,
+            LOST_EXPONENT,
         ),
-        ("zetta", "wikipedia zetta", _TEMPLATE_RESIDUE),
-        ("multi", "zob wielo-", _CROSS_REFERENCE),
-        ("na", "zob. przykłady", _CROSS_REFERENCE),
+        ("zetta", "wikipedia zetta", TEMPLATE_RESIDUE),
+        ("multi", "zob wielo-", CROSS_REFERENCE),
+        ("na", "zob. przykłady", CROSS_REFERENCE),
     )
 )
 
-_BROKEN_ETYMOLOGIES = tuple(
+BROKEN_ETYMOLOGIES = tuple(
     BrokenItem(prefix, "etymology_pl", value, reason)
     for prefix, value, reason in (
-        ("de", "łac", _LANGUAGE_NAME_ONLY),
+        ("de", "łac", LANGUAGE_NAME_ONLY),
         (
             "owo",
             "łac ovum ōv|um, ~ī → jajo; dublet pol jajo",
-            _TEMPLATE_RESIDUE,
+            TEMPLATE_RESIDUE,
         ),
-        ("geronto", "gr γέρων > D γέροντος → starzec", _TRUNCATED_ETYMOLOGY),
+        ("geronto", "gr γέρων > D γέροντος → starzec", TRUNCATED_ETYMOLOGY),
     )
 )
 
-_ETYMOLOGIES = tuple(
-    BrokenItem(prefix, "etymology_pl", value, _MERGED_ETYMOLOGIES)
+ETYMOLOGIES = tuple(
+    BrokenItem(prefix, "etymology_pl", value, MERGED_ETYMOLOGIES)
     for prefix, value in (
         (
             "auto",
@@ -94,14 +94,14 @@ _ETYMOLOGIES = tuple(
     )
 )
 
-_EXAMPLES = (
-    BrokenItem("z", "examples", "szokować", _EXAMPLE_WITHOUT_AFFIX),
-    BrokenItem("z", "examples", "sypać", _EXAMPLE_WITHOUT_AFFIX),
-    BrokenItem("heksa", "examples", "heksamtr", _MISSPELLED_EXAMPLE),
+EXAMPLES = (
+    BrokenItem("z", "examples", "szokować", EXAMPLE_WITHOUT_AFFIX),
+    BrokenItem("z", "examples", "sypać", EXAMPLE_WITHOUT_AFFIX),
+    BrokenItem("heksa", "examples", "heksamtr", MISSPELLED_EXAMPLE),
 )
 
 BROKEN_ITEMS = ItemDeferralSpec(
     key_column="prefix",
-    items=(*_MEANINGS, *_ETYMOLOGIES, *_BROKEN_ETYMOLOGIES, *_EXAMPLES),
+    items=(*MEANINGS, *ETYMOLOGIES, *BROKEN_ETYMOLOGIES, *EXAMPLES),
     separators={"meaning_pl": "; ", "examples": ","},
 )

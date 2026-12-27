@@ -1389,7 +1389,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-424 — upublicznić stałe w `wiktionary_prefixes/broken_items.py`
 
-- [ ] W `src/polmorfex/source_modules/wiktionary_prefixes/broken_items.py`
+- [x] W `src/polmorfex/source_modules/wiktionary_prefixes/broken_items.py`
   zmienić 12 stałych na publiczne (usunąć wiodący `_`):
   `_LOST_EXPONENT`, `_TEMPLATE_RESIDUE`, `_MERGED_ETYMOLOGIES`,
   `_EXAMPLE_WITHOUT_AFFIX`, `_MISSPELLED_EXAMPLE`,
@@ -1401,6 +1401,9 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run pytest -q`, zwłaszcza
   `tests/source_modules/test_wiktionary_prefixes.py`
   i `tests/source_modules/test_wiktionary_affixes_stage00b.py`.
+- Wykonano 2026-12-27: wszystkie 12 stałych publicznych, użycia w module
+  zaktualizowane, `BROKEN_ITEMS` bez zmian; ruff, mypy --strict i pytest
+  (741 testów) przeszły.
 
 ### REF-425 — upublicznić stałe w `wiktionary_suffixes/`
 
