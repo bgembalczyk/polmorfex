@@ -58,7 +58,7 @@ def deferred_etymology_modifier_columns(
     )
 
 
-def _find_matching_angle(text: str, start: int) -> int:
+def find_matching_angle(text: str, start: int) -> int:
     """Return index of ``>`` balancing ``<`` at ``start``, or -1."""
     depth = 0
     for idx in range(start, len(text)):
@@ -72,7 +72,7 @@ def _find_matching_angle(text: str, start: int) -> int:
     return -1
 
 
-def _extract_link_text(token: str) -> str:
+def extract_link_text(token: str) -> str:
     """Extract display text from ``<LINK(['...']){} >``."""
     prefix = "<LINK("
     if not token.startswith(prefix):
@@ -95,11 +95,11 @@ def _extract_link_text(token: str) -> str:
     return str(items[-1])
 
 
-def _decode_list_token(inner: str, pos: int, raw: str) -> tuple[str, int]:
+def decode_list_token(inner: str, pos: int, raw: str) -> tuple[str, int]:
     """Decode one element of a wiktextract Python-list repr."""
     ch = inner[pos]
     if ch in {"'", '"'}:
-        end = _scan_python_string(inner, pos)
+        end = scan_python_string(inner, pos)
         try:
             val = ast.literal_eval(inner[pos:end])
         except (SyntaxError, ValueError) as exc:
@@ -107,13 +107,13 @@ def _decode_list_token(inner: str, pos: int, raw: str) -> tuple[str, int]:
             raise EtymologyParseError(msg) from exc
         return str(val), end
     if ch == "<":
-        end = _find_matching_angle(inner, pos)
+        end = find_matching_angle(inner, pos)
         if end == -1:
             msg = f"Unclosed object token in {raw!r}"
             raise EtymologyParseError(msg)
         token = inner[pos : end + 1]
         if token.startswith("<LINK("):
-            return _extract_link_text(token), end + 1
+            return extract_link_text(token), end + 1
         if token.startswith(("<TEMPLATE(", "<URL(")):
             return "", end + 1
         msg = f"Unsupported object token {token!r}"
@@ -122,7 +122,7 @@ def _decode_list_token(inner: str, pos: int, raw: str) -> tuple[str, int]:
     raise EtymologyParseError(msg)
 
 
-def _decode_wiktextract_list(raw: str) -> str:
+def decode_wiktextract_list(raw: str) -> str:
     """Decode wiktextract list repr containing TEMPLATE/LINK/URL."""
     if not (raw.startswith("[") and raw.endswith("]")):
         return raw
@@ -137,12 +137,12 @@ def _decode_wiktextract_list(raw: str) -> str:
             pos += 1
         if pos >= length:
             break
-        piece, pos = _decode_list_token(inner, pos, raw)
+        piece, pos = decode_list_token(inner, pos, raw)
         parts.append(piece)
     return "".join(parts)
 
 
-def _scan_python_string(text: str, start: int) -> int:
+def scan_python_string(text: str, start: int) -> int:
     """Return index after a quoted Python string at ``start``."""
     quote = text[start]
     idx = start + 1
@@ -158,7 +158,7 @@ def _scan_python_string(text: str, start: int) -> int:
     raise EtymologyParseError(msg)
 
 
-def _strip_ref_modifiers(text: str) -> str:
+def strip_ref_modifiers(text: str) -> str:
     """Remove all balanced ``<ref:...>`` bibliographic blocks."""
     out: list[str] = []
     pos = 0
@@ -168,14 +168,14 @@ def _strip_ref_modifiers(text: str) -> str:
             out.append(text[pos:])
             return "".join(out)
         out.append(text[pos:idx])
-        end = _find_matching_angle(text, idx)
+        end = find_matching_angle(text, idx)
         if end == -1:
             msg = f"Unclosed <ref:...> modifier in {text!r}"
             raise EtymologyParseError(msg)
         pos = end + 1
 
 
-def _split_top_modifiers(expr: str) -> tuple[str, list[str]]:
+def split_top_modifiers(expr: str) -> tuple[str, list[str]]:
     """Split ``head<mod1><mod2>`` into ``(head, [mod1, mod2])``."""
     first = expr.find("<")
     if first == -1:
@@ -193,7 +193,7 @@ def _split_top_modifiers(expr: str) -> tuple[str, list[str]]:
         if expr[pos] != "<":
             msg = f"Unexpected trailing text in {expr!r} at {pos}"
             raise EtymologyParseError(msg)
-        end = _find_matching_angle(expr, pos)
+        end = find_matching_angle(expr, pos)
         if end == -1:
             msg = f"Unclosed '<' in {expr!r} at {pos}"
             raise EtymologyParseError(msg)
@@ -202,7 +202,7 @@ def _split_top_modifiers(expr: str) -> tuple[str, list[str]]:
     return head, mods
 
 
-def _parse_head(head: str) -> tuple[str, str, str]:
+def parse_head(head: str) -> tuple[str, str, str]:
     """Split ``head`` into ``(relation, lang, term)``."""
     if head.startswith(":"):
         return head[1:].strip(), "", ""
@@ -212,7 +212,7 @@ def _parse_head(head: str) -> tuple[str, str, str]:
     return "", "", head
 
 
-def _parse_node_recursive(
+def parse_node_recursive(
     expr: str,
     ctx: tuple[int, str, int],
     parent_id: int | None,
@@ -220,8 +220,8 @@ def _parse_node_recursive(
     nodes: list[EtymologyNode],
 ) -> str:
     """Recursively parse one etymology expression into ``nodes``."""
-    head, mods = _split_top_modifiers(expr)
-    head_rel, lang, term = _parse_head(head)
+    head, mods = split_top_modifiers(expr)
+    head_rel, lang, term = parse_head(head)
     relation = edge_relation or head_rel
     sense_id = ""
     alt = ""
@@ -239,7 +239,7 @@ def _parse_node_recursive(
         elif mod.startswith("t:"):
             gloss = mod[2:].strip()
         elif mod.startswith("ety:"):
-            sub_rel, children = _split_top_modifiers(mod[4:].strip())
+            sub_rel, children = split_top_modifiers(mod[4:].strip())
             if not sub_rel or not children:
                 msg = f"Malformed <ety:...> modifier in {expr!r}"
                 raise EtymologyParseError(msg)
@@ -268,7 +268,7 @@ def _parse_node_recursive(
     )
     for sub_rel, children in nested_ety:
         for child_expr in children:
-            _parse_node_recursive(child_expr, ctx, node_id, sub_rel, nodes)
+            parse_node_recursive(child_expr, ctx, node_id, sub_rel, nodes)
     return head
 
 
@@ -281,8 +281,8 @@ def clean_etymology_arg(
 ) -> tuple[str, list[EtymologyNode]]:
     """Clean one etymology template argument and extract tree nodes."""
     had_raw_obj = bool(_RAW_OBJ_RE.search(raw))
-    text = _decode_wiktextract_list(raw)
-    text = _strip_ref_modifiers(text)
+    text = decode_wiktextract_list(raw)
+    text = strip_ref_modifiers(text)
     if _RAW_OBJ_RE.search(text):
         msg = f"Unresolved template/link object outside <ref>: {raw!r}"
         raise EtymologyParseError(msg)
@@ -313,7 +313,7 @@ def clean_etymology_arg(
         return text, []
 
     nodes: list[EtymologyNode] = []
-    cleaned_head = _parse_node_recursive(
+    cleaned_head = parse_node_recursive(
         text,
         (template_index, template_name, arg_index),
         None,
@@ -323,7 +323,7 @@ def clean_etymology_arg(
     return cleaned_head, nodes
 
 
-def _dedup_cleaned_templates(
+def dedup_cleaned_templates(
     row: Mapping[str, str],
     names: list[object],
     present_cols: list[str],
@@ -361,11 +361,11 @@ def _dedup_cleaned_templates(
             replace(node, template_index=new_idx)
             for node in nodes_by_tmpl[old_idx]
         ]
-        reindexed.extend(_merge_arg2_relation_into_arg3(tmpl_nodes))
+        reindexed.extend(merge_arg2_relation_into_arg3(tmpl_nodes))
     return updated, tuple(reindexed)
 
 
-def _merge_arg2_relation_into_arg3(
+def merge_arg2_relation_into_arg3(
     nodes: list[EtymologyNode],
 ) -> list[EtymologyNode]:
     """Fold a pure ``:relation`` arg-2 root into the arg-3 root node."""
@@ -461,7 +461,7 @@ def strip_tsv_column(path: Path, column_name: str) -> None:
     path.write_text("".join(out_lines), encoding="utf-8")
 
 
-def _clean_single_template(
+def clean_single_template(
     tmpl_idx: int,
     tname: str,
     present_cols: list[str],
@@ -520,7 +520,7 @@ def clean_etymology_row(
     bad_cols: list[str] = []
 
     for tmpl_idx, tmpl_name in enumerate(names):
-        vals, tmpl_nodes, errs = _clean_single_template(
+        vals, tmpl_nodes, errs = clean_single_template(
             tmpl_idx, str(tmpl_name or ""), present_cols, decoded_cols
         )
         nodes_by_tmpl.append(tmpl_nodes)
@@ -532,7 +532,7 @@ def clean_etymology_row(
 
     if bad_cols:
         return dict(row), (), tuple(bad_cols)
-    updated, reindexed = _dedup_cleaned_templates(
+    updated, reindexed = dedup_cleaned_templates(
         row, names, present_cols, cleaned_cols, nodes_by_tmpl
     )
     return updated, reindexed, ()

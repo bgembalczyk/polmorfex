@@ -572,7 +572,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   `_HtmlTextStripper` na `HtmlTextStripper`, dodać docstring
   `__init__` i zaktualizować wywołanie w `strip_html`. Zachować
   dotychczasowe wyniki parsowania HTML i normalizacji białych znaków.
-- [ ] Upublicznić wszystkie prywatne funkcje w
+- [x] Upublicznić wszystkie prywatne funkcje w
   `src/polmorfex/pipeline/etymology_cleanup/functions.py`
   (obecnie 12). Usunąć wiodący `_` z nazw, zaktualizować wywołania
   i importy oraz zachować sygnatury i wyniki przetwarzania etymologii.
