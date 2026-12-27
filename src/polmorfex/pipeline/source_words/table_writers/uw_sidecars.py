@@ -32,7 +32,7 @@ class UwSidecars:
         default_factory=dict
     )
 
-    def clean_uw(
+    def clean(
         self,
         stack: ExitStack,
         location: tuple[str, Path],
@@ -65,7 +65,7 @@ class UwSidecars:
                 )
         return cells
 
-    def apply_uw_metadata(self, summary: dict[str, Any], part: str) -> None:
+    def apply_metadata(self, summary: dict[str, Any], part: str) -> None:
         """Attach the UW long tables and how to read them back."""
         if self.layout.cleaner is None:
             return

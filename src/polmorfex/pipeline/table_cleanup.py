@@ -11,9 +11,20 @@ from polmorfex.core.source_registry import SourceRegistry
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Mapping, Sequence
+    from contextlib import ExitStack
+    from pathlib import Path
     from typing import Any
 
     from polmorfex.pipeline.item_deferral import DeferredItem
+    from polmorfex.pipeline.source_words.table_writers import (
+        pl_cleanup_writers,
+    )
+    from polmorfex.pipeline.source_words.table_writers.column_layout import (
+        ColumnLayout,
+    )
+    from polmorfex.pipeline.source_words.table_writers.table_files import (
+        TableFiles,
+    )
 
 # The long tables of one record, as rows of TSV values.
 type Tables = dict[str, list[tuple[str, ...]]]
@@ -48,4 +59,30 @@ type CleanerFactory = Callable[[Iterable[Mapping[str, str]]], TableCleaner]
 
 TABLE_CLEANERS: SourceRegistry[CleanerFactory] = SourceRegistry(
     "TABLE_CLEANERS"
+)
+
+
+class RecordSidecarWriter(Protocol):
+    """Write the record sidecar tables of one source."""
+
+    def clean(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        record: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Resolve references; write the sidecar tables and rows."""
+
+    def apply_metadata(self, summary: dict[str, Any], part: str) -> None:
+        """Attach the sidecar tables to the summary of ``part``."""
+
+
+type SidecarFactory = Callable[
+    [TableFiles, ColumnLayout, pl_cleanup_writers.PlCleanup],
+    RecordSidecarWriter,
+]
+
+RECORD_SIDECARS: SourceRegistry[SidecarFactory] = SourceRegistry(
+    "RECORD_SIDECARS"
 )

@@ -107,8 +107,9 @@ from polmorfex.pipeline.source_words.table_writers.pl_cleanup_writers import (
 from polmorfex.pipeline.source_words.table_writers.related_sidecars import (
     RelatedSidecars,
 )
-from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
-    UwSidecars,
+from polmorfex.pipeline.table_cleanup import (
+    RECORD_SIDECARS,
+    RecordSidecarWriter,
 )
 from polmorfex.pipeline.token_cells import (
     RESTATED_LEMMAS_KEY,
@@ -249,7 +250,7 @@ class TableWriters:
     etymology_sidecars: EtymologySidecars = field(init=False)
     pl_cleanup: PlCleanup = field(init=False)
     related: RelatedSidecars = field(init=False)
-    uw_sidecars: UwSidecars = field(init=False)
+    sidecars: RecordSidecarWriter | None = field(init=False)
 
     def __post_init__(self) -> None:
         """Build the helper classes from files, layout and columns."""
@@ -277,10 +278,11 @@ class TableWriters:
             layout=self.layout,
             pl_cleanup=self.pl_cleanup,
         )
-        self.uw_sidecars = UwSidecars(
-            files=self.files,
-            layout=self.layout,
-            pl_cleanup=self.pl_cleanup,
+        factory = RECORD_SIDECARS.get(self.files.source)
+        self.sidecars = (
+            None
+            if factory is None
+            else factory(self.files, self.layout, self.pl_cleanup)
         )
 
     def _header(self, part_cols: list[str]) -> list[str]:
@@ -500,6 +502,18 @@ class TableWriters:
             stack, location, (record_row, nodes), sampling
         )
 
+    def _clean_sidecars(
+        self,
+        stack: ExitStack,
+        location: tuple[str, Path],
+        payload: tuple[int, dict[str, str]],
+        sampling: tuple[bool, str],
+    ) -> dict[str, str]:
+        """Resolve source references; write the sidecar tables."""
+        if self.sidecars is None:
+            return payload[1]
+        return self.sidecars.clean(stack, location, payload, sampling)
+
     def _transform_active_row(
         self,
         stack: ExitStack,
@@ -620,7 +634,7 @@ class TableWriters:
         processed = self.cells.apply_text_cleanup(
             active_part, processed, part_cols_set
         )
-        processed = self.uw_sidecars.clean_uw(
+        processed = self._clean_sidecars(
             stack,
             (active_part, active_target),
             (record_row, processed),
@@ -719,7 +733,8 @@ class TableWriters:
             )
         self._apply_derived_row_metadata(summary, part)
         self.paradigms.apply_paradigm_metadata(summary, part)
-        self.uw_sidecars.apply_uw_metadata(summary, part)
+        if self.sidecars is not None:
+            self.sidecars.apply_metadata(summary, part)
         _ = part_cols_set
         return summary
 

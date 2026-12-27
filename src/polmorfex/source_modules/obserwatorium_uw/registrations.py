@@ -31,7 +31,10 @@ from polmorfex.pipeline.singleton_lists.registry import TABLE_SPLITS
 from polmorfex.pipeline.singleton_lists.table_split import TableSplit
 from polmorfex.pipeline.source_words.dropped_columns import DROPPED_COLUMNS
 from polmorfex.pipeline.source_words.raw_source import RawSource
-from polmorfex.pipeline.table_cleanup import TABLE_CLEANERS
+from polmorfex.pipeline.source_words.table_writers.uw_sidecars import (
+    UwSidecars,
+)
+from polmorfex.pipeline.table_cleanup import RECORD_SIDECARS, TABLE_CLEANERS
 from polmorfex.pipeline.text_cleanup import TEXT_CLEANUP_SPECS, TextCleanupSpec
 from polmorfex.pipeline.word_extraction.registry import SOURCE_READERS
 from polmorfex.source_modules.obserwatorium_uw.adapter import uw
@@ -134,6 +137,8 @@ CONSTANT_COLUMNS.register(
 DEDUPLICATE_ROWS.register("obserwatorium_uw")
 
 TABLE_CLEANERS.register("obserwatorium_uw", UwCleaner.from_records)
+
+RECORD_SIDECARS.register("obserwatorium_uw", UwSidecars)
 
 UNWRAPPED_LABELLED.register(
     "obserwatorium_uw",
