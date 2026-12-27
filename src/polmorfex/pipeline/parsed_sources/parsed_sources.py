@@ -1,5 +1,6 @@
 """Class of the ``parsed_sources`` stage."""
 
+import json
 import shutil
 import time
 from dataclasses import dataclass
@@ -972,6 +973,287 @@ def _merge_kaikki_pl_container(
     return out, total_rows
 
 
+def _read_uw_labels(path: Path) -> dict[str, str]:
+    """Read ``label_id`` -> unquoted ``label`` map for UW tags."""
+    with path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        if "label_id" not in header or "label" not in header:
+            msg = f"Missing required column(s) in {path}: label_id, label"
+            raise ValueError(msg)
+        ki = header.index("label_id")
+        vi = header.index("label")
+        return {
+            (cells := split_tsv_line(line))[ki]: unquote_json_str(cells[vi])
+            for line in fh
+            if line.strip()
+        }
+
+
+def _resolve_uw_tags(raw: str, labels: dict[str, str], rel: str) -> str:
+    """Resolve JSON list of UW ``label_id`` values to Polish text."""
+    if not raw:
+        return ""
+    parsed = json.loads(raw)
+    if not isinstance(parsed, list):
+        msg = f"Invalid tags.label JSON list in {rel}: {raw}"
+        raise TypeError(msg)
+    out: list[str] = []
+    for item in parsed:
+        key = str(item)
+        if key not in labels:
+            msg = f"Unknown label_id {key!r} in {rel}"
+            raise ValueError(msg)
+        out.append(labels[key])
+    return ", ".join(out)
+
+
+def _uw_row_lemma(raw_row: str, headwords: list[str], rel: str) -> str:
+    row_num = int(raw_row)
+    if row_num < 1 or row_num > len(headwords):
+        msg = (
+            f"Invalid record_row {row_num} in {rel} "
+            f"(expected 1..{len(headwords)})"
+        )
+        raise ValueError(msg)
+    return headwords[row_num - 1]
+
+
+def _uw_col_idx(
+    header: list[str], cols: tuple[str, ...], rel: str
+) -> list[int]:
+    if missing := [c for c in cols if c not in header]:
+        msg = f"Missing required column(s) in {rel}: {', '.join(missing)}"
+        raise ValueError(msg)
+    return [header.index(c) for c in cols]
+
+
+def _read_uw_records(
+    src_root: Path, rel: str, labels: dict[str, str]
+) -> tuple[list[str], list[tuple[str, str]]]:
+    """Read 1-based headwords and resolved tag labels from records."""
+    headwords: list[str] = []
+    lemmas: list[tuple[str, str]] = []
+    with (src_root / rel).open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        hi, ti = _uw_col_idx(header, ("headword", "tags.label"), rel)
+        for line in fh:
+            cells = split_tsv_line(line)
+            hw = unquote_json_str(cells[hi])
+            tags = _resolve_uw_tags(cells[ti], labels, rel)
+            headwords.append(hw)
+            lemmas.append((hw, tags))
+    return headwords, lemmas
+
+
+def _read_uw_attested(
+    src_root: Path, rel: str, headwords: list[str]
+) -> list[tuple[str, str]]:
+    """Read unquoted ``(form, source_lemma)`` pairs."""
+    pairs: list[tuple[str, str]] = []
+    with (src_root / rel).open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        ri, fi = _uw_col_idx(header, ("record_row", "form"), rel)
+        for line in fh:
+            cells = split_tsv_line(line)
+            lemma = _uw_row_lemma(cells[ri], headwords, rel)
+            pairs.append((unquote_json_str(cells[fi]), lemma))
+    return pairs
+
+
+def _read_uw_redirects(
+    src_root: Path, rel: str, labels: dict[str, str]
+) -> tuple[list[tuple[str, str]], list[str], list[tuple[str, str, str]]]:
+    """Read labeled headwords, targets, and redirect triples."""
+    labeled: list[tuple[str, str]] = []
+    targets: list[str] = []
+    triples: list[tuple[str, str, str]] = []
+    with (src_root / rel).open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        hi, ti, li = _uw_col_idx(
+            header, ("headword", "target", "tags.label"), rel
+        )
+        for line in fh:
+            cells = split_tsv_line(line)
+            hw = unquote_json_str(cells[hi])
+            tgt = unquote_json_str(cells[ti])
+            tags = _resolve_uw_tags(cells[li], labels, rel)
+            labeled.append((hw, tags))
+            if tgt:
+                targets.append(tgt)
+            triples.append((hw, tgt, "redirect"))
+    return labeled, targets, triples
+
+
+def _read_uw_edge_table(
+    src_root: Path,
+    rel: str,
+    target_col: str,
+    rel_type: str,
+    headwords: list[str],
+) -> tuple[list[str], list[tuple[str, str, str]]]:
+    """Read targets and ``(source_lemma, target, rel_type)`` triples."""
+    targets: list[str] = []
+    triples: list[tuple[str, str, str]] = []
+    with (src_root / rel).open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        ri, ti = _uw_col_idx(header, ("record_row", target_col), rel)
+        for line in fh:
+            cells = split_tsv_line(line)
+            src_lemma = _uw_row_lemma(cells[ri], headwords, rel)
+            tgt = unquote_json_str(cells[ti])
+            if tgt:
+                targets.append(tgt)
+            triples.append((src_lemma, tgt, rel_type))
+    return targets, triples
+
+
+def _write_uw_records_file(
+    target: Path,
+    labeled: list[tuple[str, str]],
+    unlabeled: list[str],
+    attested: list[tuple[str, str]],
+) -> tuple[int, int]:
+    """Write deduplicated UW ``records.tsv`` with unique lemma rows."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    seen_lines: set[str] = set()
+    seen_lemmas: set[str] = set()
+    row_count = 0
+    with target.open("w", encoding="utf-8", newline="\n") as writer:
+        writer.write(f"form\tlemma\t{DIVIDER_COLUMN}\ttags.label\n")
+        for lemma, tags in labeled:
+            if not tags:
+                continue
+            out = f"\t{lemma}\t{DIVIDER_VALUE}\t{tags}\n"
+            if out in seen_lines:
+                continue
+            seen_lines.add(out)
+            seen_lemmas.add(lemma)
+            writer.write(out)
+            row_count += 1
+        for form, lemma in attested:
+            out = f"{form}\t{lemma}\t{DIVIDER_VALUE}\t\n"
+            if out in seen_lines:
+                continue
+            seen_lines.add(out)
+            writer.write(out)
+            row_count += 1
+        for lemma in (
+            *(lm for lm, tags in labeled if not tags),
+            *unlabeled,
+        ):
+            if not lemma or lemma in seen_lemmas:
+                continue
+            seen_lemmas.add(lemma)
+            writer.write(f"\t{lemma}\t{DIVIDER_VALUE}\t\n")
+            row_count += 1
+    return target.stat().st_size, row_count
+
+
+def _write_uw_relations_file(
+    target: Path, triples: list[tuple[str, str, str]]
+) -> tuple[int, int]:
+    """Write deduplicated UW ``relations.tsv`` triples."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    seen: set[str] = set()
+    row_count = 0
+    with target.open("w", encoding="utf-8", newline="\n") as writer:
+        writer.write("source_lemma\ttarget\trelation_type\n")
+        for src_lemma, tgt, rel_type in triples:
+            out = f"{src_lemma}\t{tgt}\t{rel_type}\n"
+            if out in seen:
+                continue
+            seen.add(out)
+            writer.write(out)
+            row_count += 1
+    return target.stat().st_size, row_count
+
+
+def _uw_cleanup_path(records_node: dict[str, Any], key: str) -> str | None:
+    sub = _pl_edge_node(records_node, ("uw_cleanup", "tables", key))
+    return cast("str", sub["path"]) if sub is not None else None
+
+
+def _uw_labels_path(records_node: dict[str, Any], rec_rel: str) -> Path:
+    sub = _pl_edge_node(records_node, ("dictionary_columns", "tags.label"))
+    if sub is not None:
+        return Path(cast("str", sub["path"]))
+    return Path(str(PurePosixPath(rec_rel).with_name("tags_labels.tsv")))
+
+
+def _merge_obserwatorium_uw_container(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+) -> tuple[dict[str, Any], int]:
+    """Restructure ``obserwatorium_uw`` into records + relations."""
+    records_node = node["records"]
+    rec_rel = cast("str", records_node["path"])
+    labels = _read_uw_labels(src_root / _uw_labels_path(records_node, rec_rel))
+    headwords, rec_labeled = _read_uw_records(src_root, rec_rel, labels)
+    attested_rel = _uw_cleanup_path(records_node, "attested_forms")
+    attested = (
+        _read_uw_attested(src_root, attested_rel, headwords)
+        if attested_rel is not None
+        else []
+    )
+    labeled: list[tuple[str, str]] = list(rec_labeled)
+    unlabeled: list[str] = []
+    triples: list[tuple[str, str, str]] = []
+    redir_node = _pl_edge_node(node, ("redirects",))
+    if redir_node is not None:
+        rd_lab, rd_tgt, rd_tri = _read_uw_redirects(
+            src_root, cast("str", redir_node["path"]), labels
+        )
+        labeled.extend(rd_lab)
+        unlabeled.extend(rd_tgt)
+        triples.extend(rd_tri)
+    for key, target_col, rel_type in (
+        ("references", "target", "reference"),
+        ("variants", "variant", "variant"),
+    ):
+        edge_rel = _uw_cleanup_path(records_node, key)
+        if edge_rel is None:
+            continue
+        tgts, edge_tri = _read_uw_edge_table(
+            src_root, edge_rel, target_col, rel_type, headwords
+        )
+        unlabeled.extend(tgts)
+        triples.extend(edge_tri)
+    rec_size, rec_rows = _write_uw_records_file(
+        dst_root / rec_rel, labeled, unlabeled, attested
+    )
+    rel_out = str(PurePosixPath(rec_rel).with_name("relations.tsv"))
+    rel_size, rel_rows = _write_uw_relations_file(dst_root / rel_out, triples)
+    out: dict[str, Any] = {
+        "records": {
+            "path": rec_rel,
+            "storage": "local",
+            "rows": rec_rows,
+            "bytes": rec_size,
+            "columns": ["form", "lemma", DIVIDER_COLUMN, "tags.label"],
+        },
+        "relations": {
+            "path": rel_out,
+            "storage": "local",
+            "rows": rel_rows,
+            "bytes": rel_size,
+            "columns": ["source_lemma", "target", "relation_type"],
+        },
+    }
+    return out, rec_rows + rel_rows
+
+
+def _should_merge_obserwatorium_uw(
+    source: str, node: dict[str, Any], *, has_path: bool
+) -> bool:
+    return (
+        source == "obserwatorium_uw"
+        and not has_path
+        and isinstance(node.get("records"), dict)
+        and isinstance(node["records"].get("path"), str)
+    )
+
+
 def _should_merge_kaikki_pl(
     source: str, node: dict[str, Any], *, has_path: bool
 ) -> bool:
@@ -1023,6 +1305,8 @@ def _maybe_merge_container(
         return _merge_kaikki_en_container(src_root, dst_root, node)
     if _should_merge_kaikki_pl(source, node, has_path=has_path):
         return _merge_kaikki_pl_container(src_root, dst_root, node)
+    if _should_merge_obserwatorium_uw(source, node, has_path=has_path):
+        return _merge_obserwatorium_uw_container(src_root, dst_root, node)
     return None
 
 

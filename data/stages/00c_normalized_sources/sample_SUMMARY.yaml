@@ -6,7 +6,7 @@ stats:
     kaikki_plwiktionary: 329599
     morphynet: 116221
     nkjp1m: 35642
-    obserwatorium_uw: 1054
+    obserwatorium_uw: 6421
     plwordnet: 194771
     polimorf: 4543095
     polish_wfn: 262887
@@ -14,7 +14,7 @@ stats:
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 139
     wiktionary_suffixes: 3583
-  total_records: 9528297
+  total_records: 9533664
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv

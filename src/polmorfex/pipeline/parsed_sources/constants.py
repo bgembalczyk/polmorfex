@@ -19,15 +19,7 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
     "kaikki_enwiktionary": frozenset({"records.tsv"}),
     "kaikki_plwiktionary": frozenset({"records.tsv"}),
     "nkjp1m": frozenset({"records.tsv"}),
-    "obserwatorium_uw": frozenset(
-        {
-            "attested_forms.tsv",
-            "records.tsv",
-            "redirects.tsv",
-            "references.tsv",
-            "variants.tsv",
-        }
-    ),
+    "obserwatorium_uw": frozenset({"records.tsv"}),
     "plwordnet": frozenset(
         {
             "lexical_entries.tsv",
@@ -41,14 +33,6 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
 # Columns excluded when copying selected Stage 00b TSV tables to 00c.
 DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
     ("kaikki_plwiktionary", "records.tsv"): frozenset({"senses.glosses"}),
-    ("obserwatorium_uw", "records.tsv"): frozenset(
-        {
-            "developed_year",
-            "registered_year",
-            "senses.fields.Definicja.text",
-        }
-    ),
-    ("obserwatorium_uw", "references.tsv"): frozenset({"level"}),
     ("wiktionary_prefixes", "records.tsv"): frozenset(
         {
             "meaning_en",
@@ -249,11 +233,6 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
         "target_pos",
     ),
     ("nkjp1m", "records.tsv"): ("tokens", "tags"),
-    ("obserwatorium_uw", "attested_forms.tsv"): ("form",),
-    ("obserwatorium_uw", "records.tsv"): ("headword",),
-    ("obserwatorium_uw", "redirects.tsv"): ("headword",),
-    ("obserwatorium_uw", "references.tsv"): ("target",),
-    ("obserwatorium_uw", "variants.tsv"): ("variant",),
     ("plwordnet", "lexical_entries.tsv"): ("written_form", "part_of_speech"),
     ("plwordnet", "synset_pos_exceptions.tsv"): ("part_of_speech",),
     ("polimorf", "records.tsv"): ("form", "lexeme_row", "tag"),

@@ -959,12 +959,11 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
 
 
 def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
-    """Test plwordnet, morphynet, obserwatorium, wfn, and suffixes."""
+    """Test plwordnet, morphynet, polish_wfn, and suffixes."""
     native = tmp_path / "words"
     for dname in (
         "plwordnet",
         "morphynet",
-        "obserwatorium_uw",
         "polish_wfn",
         "wiktionary_suffixes",
     ):
@@ -978,14 +977,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     (native / "morphynet" / "records.tsv").write_text(
         "source_word\ttarget_word\tsource_pos\ttarget_pos\tmorpheme\n"
         "słowo\tsłownik\tN\tU\tnik\n",
-        encoding="utf-8",
-    )
-    (native / "obserwatorium_uw" / "records.tsv").write_text(
-        'headword\tregistered_year\n"smartfonistka"\t2021\n',
-        encoding="utf-8",
-    )
-    (native / "obserwatorium_uw" / "attested_forms.tsv").write_text(
-        'record_row\texample_index\tform\n1\t1\t"smartfonistki"\n',
         encoding="utf-8",
     )
     (native / "polish_wfn" / "records.tsv").write_text(
@@ -1025,13 +1016,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
             "morphynet": {
                 "records": {"path": "morphynet/records.tsv", "rows": 1}
             },
-            "obserwatorium_uw": {
-                "records": {"path": "obserwatorium_uw/records.tsv", "rows": 1},
-                "attested_forms": {
-                    "path": "obserwatorium_uw/attested_forms.tsv",
-                    "rows": 1,
-                },
-            },
             "polish_wfn": {
                 "records": {"path": "polish_wfn/records.tsv", "rows": 2}
             },
@@ -1065,12 +1049,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     assert len(mn) == expected_mn_lines
     assert mn[1].startswith(f"słowo\trzeczownik\t{DIVIDER_VALUE}\t")
     assert mn[2].startswith(f"słownik\t\t{DIVIDER_VALUE}\t")
-    obs = (
-        (output / "obserwatorium_uw" / "attested_forms.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()[1]
-    )
-    assert obs.startswith(f"smartfonistki\tsmartfonistka\t{DIVIDER_VALUE}\t")
     wfn = (
         (output / "polish_wfn" / "records.tsv")
         .read_text(encoding="utf-8")
@@ -1197,3 +1175,147 @@ def test_parse_deduplicates_identical_output_rows(tmp_path: Path) -> None:
     assert lines[1].endswith(f"{DIVIDER_VALUE}\tfalse\tccpl")
     assert lines[2].endswith(f"{DIVIDER_VALUE}\ttrue\tccpl")
     assert summary["stats"] == {"per_source": {"ccpl": 2}, "total_records": 2}
+
+
+def _write_uw_fixture(native: Path) -> dict[str, object]:
+    src = native / "obserwatorium_uw"
+    src.mkdir(parents=True)
+    (src / "tags_labels.tsv").write_text(
+        'label_id\tlabel\n1\t"Jednostka ciągła"\n2\t"Derywat prosty"\n',
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "headword\tregistered_year\ttags.label\n"
+        '"smartfonistka"\t2021\t[1,2]\n',
+        encoding="utf-8",
+    )
+    (src / "attested_forms.tsv").write_text(
+        "record_row\texample_index\tform\n"
+        '1\t1\t"smartfonistki"\n'
+        '1\t2\t"smartfonistki"\n'
+        '1\t3\t"smartfonistek"\n',
+        encoding="utf-8",
+    )
+    (src / "redirects.tsv").write_text(
+        "headword\ttarget\ttags.label\n"
+        '"prepers"\t"preppers"\t[1]\n'
+        '"pusty"\t""\t[1]\n',
+        encoding="utf-8",
+    )
+    (src / "references.tsv").write_text(
+        "record_row\tlevel\ttarget\n"
+        '1\tsense\t"smartfonista"\n'
+        '1\tsense\t"smartfonistka"\n'
+        '1\tsense\t"smartfonista"\n',
+        encoding="utf-8",
+    )
+    (src / "variants.tsv").write_text(
+        'record_row\tvariant\n1\t"smarfonistka"\n1\t"smarfonistka"\n',
+        encoding="utf-8",
+    )
+    return {
+        "obserwatorium_uw": {
+            "entries.jsonl": {
+                "records": {
+                    "path": "obserwatorium_uw/records.tsv",
+                    "storage": "local",
+                    "rows": 1,
+                    "dictionary_columns": {
+                        "tags.label": {
+                            "path": "obserwatorium_uw/tags_labels.tsv",
+                            "storage": "local",
+                            "rows": 2,
+                        }
+                    },
+                    "uw_cleanup": {
+                        "tables": {
+                            "attested_forms": {
+                                "path": "obserwatorium_uw/attested_forms.tsv",
+                                "storage": "local",
+                                "rows": 3,
+                            },
+                            "references": {
+                                "path": "obserwatorium_uw/references.tsv",
+                                "storage": "local",
+                                "rows": 3,
+                            },
+                            "variants": {
+                                "path": "obserwatorium_uw/variants.tsv",
+                                "storage": "local",
+                                "rows": 2,
+                            },
+                        }
+                    },
+                },
+                "redirects": {
+                    "path": "obserwatorium_uw/redirects.tsv",
+                    "storage": "local",
+                    "rows": 2,
+                },
+            }
+        }
+    }
+
+
+def test_obserwatorium_uw_restructure(tmp_path: Path) -> None:
+    """Merge 5 UW tables into deduplicated records and relations."""
+    native = tmp_path / "words"
+    uw_tree = _write_uw_fixture(native)
+    output, summary = _run_parse(tmp_path, native, uw_tree)
+    dst = output / "obserwatorium_uw"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "relations.tsv",
+    ]
+    rec_lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    assert rec_lines == [
+        f"form\tlemma\t{DIVIDER_COLUMN}\ttags.label",
+        f"\tsmartfonistka\t{DIVIDER_VALUE}\tJednostka ciągła, Derywat prosty",
+        f"\tprepers\t{DIVIDER_VALUE}\tJednostka ciągła",
+        f"\tpusty\t{DIVIDER_VALUE}\tJednostka ciągła",
+        f"smartfonistki\tsmartfonistka\t{DIVIDER_VALUE}\t",
+        f"smartfonistek\tsmartfonistka\t{DIVIDER_VALUE}\t",
+        f"\tpreppers\t{DIVIDER_VALUE}\t",
+        f"\tsmartfonista\t{DIVIDER_VALUE}\t",
+        f"\tsmarfonistka\t{DIVIDER_VALUE}\t",
+    ]
+    rel_lines = (
+        (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
+    )
+    assert rel_lines == [
+        "source_lemma\ttarget\trelation_type",
+        "prepers\tpreppers\tredirect",
+        "pusty\t\tredirect",
+        "smartfonistka\tsmartfonista\treference",
+        "smartfonistka\tsmartfonistka\treference",
+        "smartfonistka\tsmarfonistka\tvariant",
+    ]
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    entries = tables["obserwatorium_uw"]["entries.jsonl"]
+    assert list(entries) == ["records", "relations"]
+    assert entries["records"]["storage"] == "local"
+    assert entries["relations"]["storage"] == "local"
+    assert summary["stats"] == {
+        "per_source": {"obserwatorium_uw": 13},
+        "total_records": 13,
+    }
+
+
+def test_obserwatorium_uw_rejects_bad_fk(tmp_path: Path) -> None:
+    """Raise ValueError on unknown label_id or invalid record_row."""
+    native = tmp_path / "words"
+    uw_tree = _write_uw_fixture(native)
+    (native / "obserwatorium_uw" / "records.tsv").write_text(
+        'headword\ttags.label\n"smartfonistka"\t[99]\n', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Unknown label_id"):
+        _run_parse(tmp_path, native, uw_tree)
+    (native / "obserwatorium_uw" / "records.tsv").write_text(
+        'headword\ttags.label\n"smartfonistka"\t[1]\n', encoding="utf-8"
+    )
+    (native / "obserwatorium_uw" / "references.tsv").write_text(
+        'record_row\ttarget\n99\t"x"\n', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Invalid record_row 99"):
+        _run_parse(tmp_path, native, uw_tree)

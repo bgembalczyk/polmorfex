@@ -1030,24 +1030,6 @@ def _build_kaikki_pl_related(
     return _norm
 
 
-def _build_obserwatorium_attested(
-    src_dir: Path, header: list[str], rel: str
-) -> RowNormalizer:
-    fi = _col_index(header, "form", rel)
-    ri = _col_index(header, "record_row", rel)
-    headwords = [
-        unquote_json_str(hw)
-        for hw in _read_single_col(src_dir / "records.tsv", "headword")
-    ]
-
-    def _norm(cells: list[str]) -> list[NormalizedRow]:
-        form = unquote_json_str(cells[fi])
-        lemma = headwords[int(cells[ri]) - 1]
-        return [(form, lemma, "", "")]
-
-    return _norm
-
-
 def _build_simple_lemma(
     header: list[str], rel: str, col: str, *, unquote: bool, pos: str = ""
 ) -> RowNormalizer:
@@ -1167,10 +1149,6 @@ def _build_suffix_forms(header: list[str], rel: str) -> RowNormalizer:
 type _Builder = Callable[[TableContext, list[str]], RowNormalizer]
 
 _SIMPLE_LEMMA_SPECS: dict[tuple[str, str], tuple[str, bool, str]] = {
-    ("obserwatorium_uw", "records.tsv"): ("headword", True, ""),
-    ("obserwatorium_uw", "redirects.tsv"): ("headword", True, ""),
-    ("obserwatorium_uw", "references.tsv"): ("target", True, ""),
-    ("obserwatorium_uw", "variants.tsv"): ("variant", True, ""),
     ("wiktionary_suffixes", "records.tsv"): (
         "suffix",
         False,
@@ -1224,11 +1202,6 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
         lambda ctx, h: _build_plwordnet_exceptions(h, ctx.rel)
     ),
     ("morphynet", "records.tsv"): lambda ctx, h: _build_morphynet(h, ctx.rel),
-    ("obserwatorium_uw", "attested_forms.tsv"): (
-        lambda ctx, h: _build_obserwatorium_attested(
-            ctx.src_root / ctx.source, h, ctx.rel
-        )
-    ),
     ("polish_wfn", "records.tsv"): lambda ctx, h: _build_polish_wfn(
         h, ctx.rel
     ),
