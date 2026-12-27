@@ -27,6 +27,7 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_INVERSES,
     PLWN_ONE_WAY_ALSO,
     PLWN_POS_COLUMNS,
+    PLWN_REL_TYPE_COLUMNS,
     PLWN_RELATION_KEYS,
     PLWN_SENSE_COLUMNS,
     PLWN_SENSE_REL_COLUMNS,
@@ -42,9 +43,6 @@ from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
     PlwnRelation,
     inverse_of,
 )
-from polmorfex.source_modules.plwordnet.cleanup.relation_type import (
-    RelationType,
-)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -53,6 +51,9 @@ if TYPE_CHECKING:
 
     from polmorfex.source_modules.plwordnet.cleanup.plwn_nodes import PlwnNodes
     from polmorfex.source_modules.plwordnet.cleanup.plwn_state import PlwnState
+    from polmorfex.source_modules.plwordnet.cleanup.relation_type import (
+        RelationType,
+    )
 
 
 def expand_id(cell: str, suffixes: Mapping[str, str]) -> str:
@@ -149,9 +150,6 @@ def file_meta(
     meta["columns"] = list(columns)
     meta["json_columns"] = []
     return meta
-
-
-PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = ("relation", *RelationType._fields)
 
 
 def _is_malformed_definition(definition: str) -> bool:

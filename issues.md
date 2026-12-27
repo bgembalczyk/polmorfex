@@ -1418,7 +1418,7 @@ tylko `json_values` i `COMMON_NAME`
   `set_aside` i `write_row`.
 - [x] Zamknięte 2026-12-27: `node_children.py` i mergery usunął
   `2bfac9cc`.
-- [ ] Przenieść `PLWN_REL_TYPE_COLUMNS` z
+- [x] Przenieść `PLWN_REL_TYPE_COLUMNS` z
   `plwordnet/cleanup/functions.py` do `plwordnet/cleanup/constants.py`
   (dodać do `__all__`). Aby uniknąć cyklu z `relation_type.py`
   (który importuje stałe z `constants.py`), zapisać krotkę nazw kolumn

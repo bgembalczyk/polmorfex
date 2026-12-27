@@ -133,6 +133,17 @@ PLWN_SYNSET_REL_COLUMNS: tuple[str, ...] = (
     "target_row",
 )
 PLWN_SYNSET_EX_COLUMNS: tuple[str, ...] = ("synset_row", "text")
+# The columns of the relation-type table, in the order of the fields
+# of ``RelationType``; written as literals because ``relation_type``
+# imports these constants.
+PLWN_REL_TYPE_COLUMNS: tuple[str, ...] = (
+    "relation",
+    "rel_type",
+    "dc_type",
+    "dc_identifier",
+    "dc_description",
+    "inverse",
+)
 
 PLWN_SOURCE = "plwordnet"
 EXPORT_COMPATIBILITY_REASON = "export_compatibility"
@@ -190,6 +201,7 @@ __all__ = [
     "PLWN_ONE_WAY_ALSO",
     "PLWN_POS_COLUMNS",
     "PLWN_RELATION_KEYS",
+    "PLWN_REL_TYPE_COLUMNS",
     "PLWN_SENSE_COLUMNS",
     "PLWN_SENSE_EX_COLUMNS",
     "PLWN_SENSE_REL_COLUMNS",
