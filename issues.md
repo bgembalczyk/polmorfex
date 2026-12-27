@@ -892,7 +892,7 @@ stałe, importy). Nazwa nadal używana w `src/` zostaje.
   `_companion_paths`, `_iter_keyed_examples`, `_read_ids`,
   `load_relation_types`, `synset_parts_of_speech`, `with_inverses`.
   Usunięte przez `ea854aab`.
-- [ ] `core/types.py`: `Inflection` (resztę tego punktu usunął
+- [x] `core/types.py`: `Inflection` (resztę tego punktu usunął
   `ea854aab`).
 - [ ] Nagłówki form: po `2bfac9cc` nagłówki wyjątków nie są nigdzie
   zapisywane. Usunąć z wyniku `extract_form_headers` listę wyjątków,
