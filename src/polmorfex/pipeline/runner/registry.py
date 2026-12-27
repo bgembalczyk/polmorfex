@@ -1,6 +1,7 @@
 """Stage registry: DAG definitions, lookups, and dependency indexes."""
 
 from polmorfex.core.paths import (
+    MERGED_SOURCES_DIRNAME,
     PARSED_SOURCES_DIRNAME,
     RAW_SOURCES_DIRNAME,
     SOURCE_WORDS_DIRNAME,
@@ -20,6 +21,7 @@ STAGE_SPECS: tuple[StageDefinition, ...] = (
     StageDefinition("00a", RAW_SOURCES_DIRNAME, ()),
     StageDefinition("00b", SOURCE_WORDS_DIRNAME, ("00a",)),
     StageDefinition("00c", PARSED_SOURCES_DIRNAME, ("00b",)),
+    StageDefinition("00d", MERGED_SOURCES_DIRNAME, ("00c",)),
 )
 
 # The stage names declared by STAGE_SPECS must match the canonical

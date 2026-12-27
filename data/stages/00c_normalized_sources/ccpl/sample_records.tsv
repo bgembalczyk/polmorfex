@@ -1,32 +1,30 @@
-form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspekt	czas.zaprzeczenie	czas.aglutynacyjność	czas_zaim.osoba	przym_przysl.stopień	rzecz.plurale_tantum	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	zaim.poprzyimkowość	fon.wokaliczność	DIVIDER	ns
-powolny	powolny	przymiotnik		pojedyncza	mianownik	męski nieżywotny						równy							<-- NORMALIZED | RAW -->	false
-zniszczy	zniszczyć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			trzecia								<-- NORMALIZED | RAW -->	false
-znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski nieżywotny		niedokonany	twierdząca										<-- NORMALIZED | RAW -->	false
-Rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski nieżywotny													<-- NORMALIZED | RAW -->	false
-wyglądali	wyglądać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany											<-- NORMALIZED | RAW -->	true
-wartą	warta	rzeczownik		pojedyncza	narzędnik	żeński													<-- NORMALIZED | RAW -->	false
-rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski nieżywotny													<-- NORMALIZED | RAW -->	false
-wycisnę	wycisnąć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			pierwsza								<-- NORMALIZED | RAW -->	false
-calowy	calowy	przymiotnik		pojedyncza	mianownik	męski nieżywotny						równy							<-- NORMALIZED | RAW -->	false
-zgadzało	zgadzać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany											<-- NORMALIZED | RAW -->	false
-okradane	okradać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik	nijaki		niedokonany	twierdząca										<-- NORMALIZED | RAW -->	true
-calowy	calowy	przymiotnik		pojedyncza	biernik	męski nieżywotny						równy							<-- NORMALIZED | RAW -->	false
-bylo	bylo	czasownik	czas przeszły				oznajmujący												<-- NORMALIZED | RAW -->	false
-Rysuj	rysować	czasownik		pojedyncza			rozkazujący	niedokonany			druga								<-- NORMALIZED | RAW -->	false
-dotychczasowa	dotychczasowy	przymiotnik		pojedyncza	mianownik	żeński						równy							<-- NORMALIZED | RAW -->	true
-wciska	wciskać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			trzecia								<-- NORMALIZED | RAW -->	false
-Dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->	false
-wypisany	wypisać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	biernik	męski nieżywotny		dokonany	twierdząca										<-- NORMALIZED | RAW -->	false
-wciska	wciskać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			trzecia								<-- NORMALIZED | RAW -->	true
-unikam	unikać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			pierwsza								<-- NORMALIZED | RAW -->	false
-dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy													<-- NORMALIZED | RAW -->	false
-rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski nieżywotny													<-- NORMALIZED | RAW -->	false
-OBCYMI	obcy	przymiotnik		mnoga	narzędnik	męski nieżywotny						równy							<-- NORMALIZED | RAW -->	true
-wycisnę	wycisnąć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			pierwsza								<-- NORMALIZED | RAW -->	true
-wartą	wart	przymiotnik		pojedyncza	narzędnik	żeński						równy							<-- NORMALIZED | RAW -->	false
-rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski żywotny													<-- NORMALIZED | RAW -->	false
-spisała	spisać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	dokonany											<-- NORMALIZED | RAW -->	false
-starterem	starter	rzeczownik		pojedyncza	narzędnik	męski nieżywotny													<-- NORMALIZED | RAW -->	false
-Rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski nieżywotny													<-- NORMALIZED | RAW -->	false
-ochów	ochy	rzeczownik		mnoga	dopełniacz	nijaki													<-- NORMALIZED | RAW -->	false
-podlegają	podlegać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany			trzecia								<-- NORMALIZED | RAW -->	false
+form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspekt	czas.zaprzeczenie	czas.aglutynacyjność	czas_zaim.osoba	przym_przysl.stopień	rzecz.plurale_tantum	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	zaim.poprzyimkowość	fon.wokaliczność
+powolny	powolny	przymiotnik		pojedyncza	mianownik	męski nieżywotny						równy						
+zniszczy	zniszczyć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			trzecia							
+znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski nieżywotny		niedokonany	twierdząca									
+Rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski nieżywotny												
+wyglądali	wyglądać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany										
+wartą	warta	rzeczownik		pojedyncza	narzędnik	żeński												
+rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski nieżywotny												
+wycisnę	wycisnąć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			pierwsza							
+calowy	calowy	przymiotnik		pojedyncza	mianownik	męski nieżywotny						równy						
+zgadzało	zgadzać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany										
+okradane	okradać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik	nijaki		niedokonany	twierdząca									
+calowy	calowy	przymiotnik		pojedyncza	biernik	męski nieżywotny						równy						
+bylo	bylo	czasownik	czas przeszły				oznajmujący											
+rysuj	rysować	czasownik		pojedyncza			rozkazujący	niedokonany			druga							
+dotychczasowa	dotychczasowy	przymiotnik		pojedyncza	mianownik	żeński						równy						
+wciska	wciskać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			trzecia							
+Dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy												
+wypisany	wypisać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	biernik	męski nieżywotny		dokonany	twierdząca									
+unikam	unikać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			pierwsza							
+dziadek	dziadek	rzeczownik		pojedyncza	mianownik	męski osobowy												
+rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski nieżywotny												
+obcymi	obcy	przymiotnik		mnoga	narzędnik	męski nieżywotny						równy						
+wartą	wart	przymiotnik		pojedyncza	narzędnik	żeński						równy						
+rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	biernik	męski żywotny												
+spisała	spisać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	dokonany										
+starterem	starter	rzeczownik		pojedyncza	narzędnik	męski nieżywotny												
+Rozświetlacz	rozświetlacz	rzeczownik		pojedyncza	mianownik	męski nieżywotny												
+ochów	ochy	rzeczownik		mnoga	dopełniacz	nijaki												
+podlegają	podlegać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany			trzecia							

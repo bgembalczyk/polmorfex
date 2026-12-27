@@ -1,140 +1,140 @@
-affix	affix_type	DIVIDER
-aktyno	prefiks	<-- NORMALIZED | RAW -->
-akusto	prefiks	<-- NORMALIZED | RAW -->
-akwa	prefiks	<-- NORMALIZED | RAW -->
-ambi	prefiks	<-- NORMALIZED | RAW -->
-ana	prefiks	<-- NORMALIZED | RAW -->
-ante	prefiks	<-- NORMALIZED | RAW -->
-apo	prefiks	<-- NORMALIZED | RAW -->
-arachno	prefiks	<-- NORMALIZED | RAW -->
-archeo	prefiks	<-- NORMALIZED | RAW -->
-areo	prefiks	<-- NORMALIZED | RAW -->
-artro	prefiks	<-- NORMALIZED | RAW -->
-arytmo	prefiks	<-- NORMALIZED | RAW -->
-asteno	prefiks	<-- NORMALIZED | RAW -->
-atmo	prefiks	<-- NORMALIZED | RAW -->
-audio	prefiks	<-- NORMALIZED | RAW -->
-awio	prefiks	<-- NORMALIZED | RAW -->
-balneo	prefiks	<-- NORMALIZED | RAW -->
-baro	prefiks	<-- NORMALIZED | RAW -->
-bary	prefiks	<-- NORMALIZED | RAW -->
-biblio	prefiks	<-- NORMALIZED | RAW -->
-blasto	prefiks	<-- NORMALIZED | RAW -->
-brachy	prefiks	<-- NORMALIZED | RAW -->
-brio	prefiks	<-- NORMALIZED | RAW -->
-broncho	prefiks	<-- NORMALIZED | RAW -->
-ceno	prefiks	<-- NORMALIZED | RAW -->
-centro	prefiks	<-- NORMALIZED | RAW -->
-centy	prefiks	<-- NORMALIZED | RAW -->
-chalko	prefiks	<-- NORMALIZED | RAW -->
-chemo	prefiks	<-- NORMALIZED | RAW -->
-chiro	prefiks	<-- NORMALIZED | RAW -->
-chole	prefiks	<-- NORMALIZED | RAW -->
-chondro	prefiks	<-- NORMALIZED | RAW -->
-chrono	prefiks	<-- NORMALIZED | RAW -->
-chrysto	prefiks	<-- NORMALIZED | RAW -->
-cyklo	prefiks	<-- NORMALIZED | RAW -->
-cysto	prefiks	<-- NORMALIZED | RAW -->
-cyto	prefiks	<-- NORMALIZED | RAW -->
-daktylo	prefiks	<-- NORMALIZED | RAW -->
-decy	prefiks	<-- NORMALIZED | RAW -->
-deka	prefiks	<-- NORMALIZED | RAW -->
-desmo	prefiks	<-- NORMALIZED | RAW -->
-dia	prefiks	<-- NORMALIZED | RAW -->
-diafano	prefiks	<-- NORMALIZED | RAW -->
-dynamo	prefiks	<-- NORMALIZED | RAW -->
-dys	prefiks	<-- NORMALIZED | RAW -->
-egzo	prefiks	<-- NORMALIZED | RAW -->
-eks	prefiks	<-- NORMALIZED | RAW -->
-eksa	prefiks	<-- NORMALIZED | RAW -->
-ekstra	prefiks	<-- NORMALIZED | RAW -->
-ekto	prefiks	<-- NORMALIZED | RAW -->
-elasto	prefiks	<-- NORMALIZED | RAW -->
-elektro	prefiks	<-- NORMALIZED | RAW -->
-encefalo	prefiks	<-- NORMALIZED | RAW -->
-endo	prefiks	<-- NORMALIZED | RAW -->
-entero	prefiks	<-- NORMALIZED | RAW -->
-entomo	prefiks	<-- NORMALIZED | RAW -->
-eo	prefiks	<-- NORMALIZED | RAW -->
-ergo	prefiks	<-- NORMALIZED | RAW -->
-erytro	prefiks	<-- NORMALIZED | RAW -->
-eto	prefiks	<-- NORMALIZED | RAW -->
-eu	prefiks	<-- NORMALIZED | RAW -->
-farmako	prefiks	<-- NORMALIZED | RAW -->
-femto	prefiks	<-- NORMALIZED | RAW -->
-feno	prefiks	<-- NORMALIZED | RAW -->
-ferro	prefiks	<-- NORMALIZED | RAW -->
-filo	prefiks	<-- NORMALIZED | RAW -->
-fizjo	prefiks	<-- NORMALIZED | RAW -->
-flebo	prefiks	<-- NORMALIZED | RAW -->
-fono	prefiks	<-- NORMALIZED | RAW -->
-ftyzjo	prefiks	<-- NORMALIZED | RAW -->
-galakto	prefiks	<-- NORMALIZED | RAW -->
-gallo	prefiks	<-- NORMALIZED | RAW -->
-gastro	prefiks	<-- NORMALIZED | RAW -->
-germano	prefiks	<-- NORMALIZED | RAW -->
-giga	prefiks	<-- NORMALIZED | RAW -->
-gineko	prefiks	<-- NORMALIZED | RAW -->
-gliko	prefiks	<-- NORMALIZED | RAW -->
-gloso	prefiks	<-- NORMALIZED | RAW -->
-glotto	prefiks	<-- NORMALIZED | RAW -->
-gono	prefiks	<-- NORMALIZED | RAW -->
-grafo	prefiks	<-- NORMALIZED | RAW -->
-granulo	prefiks	<-- NORMALIZED | RAW -->
-grawi	prefiks	<-- NORMALIZED | RAW -->
-haplo	prefiks	<-- NORMALIZED | RAW -->
-hepta	prefiks	<-- NORMALIZED | RAW -->
-hetero	prefiks	<-- NORMALIZED | RAW -->
-hiero	prefiks	<-- NORMALIZED | RAW -->
-higro	prefiks	<-- NORMALIZED | RAW -->
-hipno	prefiks	<-- NORMALIZED | RAW -->
-hipo	prefiks	<-- NORMALIZED | RAW -->
-hipso	prefiks	<-- NORMALIZED | RAW -->
-histo	prefiks	<-- NORMALIZED | RAW -->
-homeo	prefiks	<-- NORMALIZED | RAW -->
-hydro	prefiks	<-- NORMALIZED | RAW -->
-im	prefiks	<-- NORMALIZED | RAW -->
-izo	prefiks	<-- NORMALIZED | RAW -->
-judeo	prefiks	<-- NORMALIZED | RAW -->
-kardio	prefiks	<-- NORMALIZED | RAW -->
-kortyko	prefiks	<-- NORMALIZED | RAW -->
-kseno	prefiks	<-- NORMALIZED | RAW -->
-logo	prefiks	<-- NORMALIZED | RAW -->
-magneto	prefiks	<-- NORMALIZED | RAW -->
-makro	prefiks	<-- NORMALIZED | RAW -->
-mano	prefiks	<-- NORMALIZED | RAW -->
-melo	prefiks	<-- NORMALIZED | RAW -->
-mielo	prefiks	<-- NORMALIZED | RAW -->
-mikro	prefiks	<-- NORMALIZED | RAW -->
-mili	prefiks	<-- NORMALIZED | RAW -->
-mimo	prefiks	<-- NORMALIZED | RAW -->
-mini	prefiks	<-- NORMALIZED | RAW -->
-mizo	prefiks	<-- NORMALIZED | RAW -->
-między	prefiks	<-- NORMALIZED | RAW -->
-nekro	prefiks	<-- NORMALIZED | RAW -->
-neuro	prefiks	<-- NORMALIZED | RAW -->
-ni	prefiks	<-- NORMALIZED | RAW -->
-onto	prefiks	<-- NORMALIZED | RAW -->
-ornito	prefiks	<-- NORMALIZED | RAW -->
-oro	prefiks	<-- NORMALIZED | RAW -->
-pa	prefiks	<-- NORMALIZED | RAW -->
-pan	prefiks	<-- NORMALIZED | RAW -->
-para	prefiks	<-- NORMALIZED | RAW -->
-pato	prefiks	<-- NORMALIZED | RAW -->
-pneumo	prefiks	<-- NORMALIZED | RAW -->
-po	prefiks	<-- NORMALIZED | RAW -->
-pra	prefiks	<-- NORMALIZED | RAW -->
-przed	prefiks	<-- NORMALIZED | RAW -->
-pół	prefiks	<-- NORMALIZED | RAW -->
-quasi	prefiks	<-- NORMALIZED | RAW -->
-sklero	prefiks	<-- NORMALIZED | RAW -->
-socjo	prefiks	<-- NORMALIZED | RAW -->
-spektro	prefiks	<-- NORMALIZED | RAW -->
-stereo	prefiks	<-- NORMALIZED | RAW -->
-super	prefiks	<-- NORMALIZED | RAW -->
-syn	prefiks	<-- NORMALIZED | RAW -->
-są	prefiks	<-- NORMALIZED | RAW -->
-trój	prefiks	<-- NORMALIZED | RAW -->
-turbo	prefiks	<-- NORMALIZED | RAW -->
-wice	prefiks	<-- NORMALIZED | RAW -->
-wszech	prefiks	<-- NORMALIZED | RAW -->
+affix	affix_type
+aktyno	prefiks
+akusto	prefiks
+akwa	prefiks
+ambi	prefiks
+ana	prefiks
+ante	prefiks
+apo	prefiks
+arachno	prefiks
+archeo	prefiks
+areo	prefiks
+artro	prefiks
+arytmo	prefiks
+asteno	prefiks
+atmo	prefiks
+audio	prefiks
+awio	prefiks
+balneo	prefiks
+baro	prefiks
+bary	prefiks
+biblio	prefiks
+blasto	prefiks
+brachy	prefiks
+brio	prefiks
+broncho	prefiks
+ceno	prefiks
+centro	prefiks
+centy	prefiks
+chalko	prefiks
+chemo	prefiks
+chiro	prefiks
+chole	prefiks
+chondro	prefiks
+chrono	prefiks
+chrysto	prefiks
+cyklo	prefiks
+cysto	prefiks
+cyto	prefiks
+daktylo	prefiks
+decy	prefiks
+deka	prefiks
+desmo	prefiks
+dia	prefiks
+diafano	prefiks
+dynamo	prefiks
+dys	prefiks
+egzo	prefiks
+eks	prefiks
+eksa	prefiks
+ekstra	prefiks
+ekto	prefiks
+elasto	prefiks
+elektro	prefiks
+encefalo	prefiks
+endo	prefiks
+entero	prefiks
+entomo	prefiks
+eo	prefiks
+ergo	prefiks
+erytro	prefiks
+eto	prefiks
+eu	prefiks
+farmako	prefiks
+femto	prefiks
+feno	prefiks
+ferro	prefiks
+filo	prefiks
+fizjo	prefiks
+flebo	prefiks
+fono	prefiks
+ftyzjo	prefiks
+galakto	prefiks
+gallo	prefiks
+gastro	prefiks
+germano	prefiks
+giga	prefiks
+gineko	prefiks
+gliko	prefiks
+gloso	prefiks
+glotto	prefiks
+gono	prefiks
+grafo	prefiks
+granulo	prefiks
+grawi	prefiks
+haplo	prefiks
+hepta	prefiks
+hetero	prefiks
+hiero	prefiks
+higro	prefiks
+hipno	prefiks
+hipo	prefiks
+hipso	prefiks
+histo	prefiks
+homeo	prefiks
+hydro	prefiks
+im	prefiks
+izo	prefiks
+judeo	prefiks
+kardio	prefiks
+kortyko	prefiks
+kseno	prefiks
+logo	prefiks
+magneto	prefiks
+makro	prefiks
+mano	prefiks
+melo	prefiks
+mielo	prefiks
+mikro	prefiks
+mili	prefiks
+mimo	prefiks
+mini	prefiks
+mizo	prefiks
+między	prefiks
+nekro	prefiks
+neuro	prefiks
+ni	prefiks
+onto	prefiks
+ornito	prefiks
+oro	prefiks
+pa	prefiks
+pan	prefiks
+para	prefiks
+pato	prefiks
+pneumo	prefiks
+po	prefiks
+pra	prefiks
+przed	prefiks
+pół	prefiks
+quasi	prefiks
+sklero	prefiks
+socjo	prefiks
+spektro	prefiks
+stereo	prefiks
+super	prefiks
+syn	prefiks
+są	prefiks
+trój	prefiks
+turbo	prefiks
+wice	prefiks
+wszech	prefiks

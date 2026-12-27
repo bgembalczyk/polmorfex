@@ -1,424 +1,424 @@
-form	affix	affix_type	target_pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	DIVIDER	kind
-	aczka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ada	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	aj	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-aj	ać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	al	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	alia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	alka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	alność	sufiks						<-- NORMALIZED | RAW -->	suffix
-	an	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-an	anin	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	any	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	any	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-any	an	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ar	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ar	ara	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ara	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ariusz	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	as	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	atka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	awa	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-awa	awy	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-	awica	sufiks						<-- NORMALIZED | RAW -->	suffix
-	awka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	aza	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ała	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ała	ać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ała	eć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	aś	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	aż	sufiks						<-- NORMALIZED | RAW -->	suffix
-	biont	sufiks						<-- NORMALIZED | RAW -->	suffix
-	bioza	sufiks						<-- NORMALIZED | RAW -->	suffix
-	blast	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ce	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-ce	ca	sufiks		forma deprecjatywna	mnoga	mianownik		<-- NORMALIZED | RAW -->	suffix_form
-ce	ca	sufiks			mnoga	mianownik		<-- NORMALIZED | RAW -->	suffix_form
-ce	ca	sufiks			mnoga	biernik		<-- NORMALIZED | RAW -->	suffix_form
-ce	ca	sufiks			mnoga	wołacz		<-- NORMALIZED | RAW -->	suffix_form
-ce	ec	sufiks			mnoga	mianownik	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	ec	sufiks			mnoga	mianownik	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	ec	sufiks			mnoga	biernik	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	ec	sufiks			mnoga	biernik	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	ec	sufiks			mnoga	wołacz	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	ec	sufiks			mnoga	wołacz	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	iec	sufiks			mnoga	mianownik	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	iec	sufiks			mnoga	mianownik	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	iec	sufiks			mnoga	biernik	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	iec	sufiks			mnoga	biernik	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	iec	sufiks			mnoga	wołacz	męski żywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	iec	sufiks			mnoga	wołacz	męski nieżywotny	<-- NORMALIZED | RAW -->	suffix_form
-ce	ka	sufiks			pojedyncza	celownik		<-- NORMALIZED | RAW -->	suffix_form
-ce	ka	sufiks			pojedyncza	miejscownik		<-- NORMALIZED | RAW -->	suffix_form
-ce	tać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	cefalia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	cen	sufiks						<-- NORMALIZED | RAW -->	suffix
-	centryczny	sufiks						<-- NORMALIZED | RAW -->	suffix
-	chromia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ci	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-ci	cia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ci	ty	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-	cia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-cia	cie	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-cia	cio	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	cie	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-cie	cia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-cie	cio	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-cie	yć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	cio	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-cio	cia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	cja	sufiks						<-- NORMALIZED | RAW -->	suffix
-	cyd	sufiks						<-- NORMALIZED | RAW -->	suffix
-	cyt	sufiks						<-- NORMALIZED | RAW -->	suffix
-	cz	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-cz	tać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	da	sufiks						<-- NORMALIZED | RAW -->	suffix
-	drom	sufiks						<-- NORMALIZED | RAW -->	suffix
-	eczki	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	eczki	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-eczki	eczka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	eczny	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ej	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-ej	eć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	ejszy	sufiks						<-- NORMALIZED | RAW -->	suffix
-	elnia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	em	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-em	mo	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	emia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	en	sufiks						<-- NORMALIZED | RAW -->	suffix
-	eniek	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-eniek	eńka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	enka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ent	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	er	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	eria	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ew	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ewicz	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ewo	sufiks						<-- NORMALIZED | RAW -->	suffix
-	eć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix
-	eł	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-eł	ło	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	eńki	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	eńki	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-eńki	eńka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	eńko	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-eńko	eńka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	fag	sufiks						<-- NORMALIZED | RAW -->	suffix
-	fagia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	fan	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	fazja	sufiks						<-- NORMALIZED | RAW -->	suffix
-	fikacja	sufiks						<-- NORMALIZED | RAW -->	suffix
-	fil	sufiks						<-- NORMALIZED | RAW -->	suffix
-	fit	sufiks						<-- NORMALIZED | RAW -->	suffix
-	fob	sufiks						<-- NORMALIZED | RAW -->	suffix
-	fon	sufiks						<-- NORMALIZED | RAW -->	suffix
-	fonia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	for	sufiks						<-- NORMALIZED | RAW -->	suffix
-	foreza	sufiks						<-- NORMALIZED | RAW -->	suffix
-	frenia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	gen	sufiks						<-- NORMALIZED | RAW -->	suffix
-	genia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	genny	sufiks						<-- NORMALIZED | RAW -->	suffix
-	gonia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	graf	sufiks						<-- NORMALIZED | RAW -->	suffix
-	gram	sufiks						<-- NORMALIZED | RAW -->	suffix
-	iatra	sufiks						<-- NORMALIZED | RAW -->	suffix
-	iatria	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ich	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-ich	icha	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ich	i	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-	icha	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-icha	ich	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ida	sufiks						<-- NORMALIZED | RAW -->	suffix
-	iec	sufiks						<-- NORMALIZED | RAW -->	suffix
-	iem	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-iem	io	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ing	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	io	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-io	ia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ita	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-ita	ity	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-	ity	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	ity	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-ity	ita	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ity	it	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	iwać	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ić	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix
-	iś	sufiks						<-- NORMALIZED | RAW -->	suffix
-	k	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-k	ko	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	kać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix
-	kolwiek	sufiks						<-- NORMALIZED | RAW -->	suffix
-	lalia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	liza	sufiks						<-- NORMALIZED | RAW -->	suffix
-	log	sufiks						<-- NORMALIZED | RAW -->	suffix
-	mancja	sufiks						<-- NORMALIZED | RAW -->	suffix
-	mania	sufiks						<-- NORMALIZED | RAW -->	suffix
-	mat	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	mer	sufiks						<-- NORMALIZED | RAW -->	suffix
-	mo	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	morfa	sufiks						<-- NORMALIZED | RAW -->	suffix
-	morfoza	sufiks						<-- NORMALIZED | RAW -->	suffix
-	mycyna	sufiks						<-- NORMALIZED | RAW -->	suffix
-	na	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-na	no	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-na	ny	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-	ni	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	ni	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-ni	eń	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ni	ny	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-	niczka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	nomia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	nąć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix
-	oba	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	och	sufiks						<-- NORMALIZED | RAW -->	suffix
-	oid	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ok	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ol	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-ol	olić	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	olić	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix
-	onim	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ony	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	ony	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-ony	on	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	opia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	opsja	sufiks						<-- NORMALIZED | RAW -->	suffix
-	or	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-or	ora	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ora	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ora	or	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	oro	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-oro	ora	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	osmia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	osz	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ot	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ot	ota	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	otać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix
-	owanie	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ować	sufiks						<-- NORMALIZED | RAW -->	suffix
-	owica	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	owie	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-owie	ów	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-owie	a	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-owie	owo	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	owisko	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ownia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ownica	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	oć	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	oł	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-oł	oła	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	oła	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ołak	sufiks						<-- NORMALIZED | RAW -->	suffix
-	pata	sufiks						<-- NORMALIZED | RAW -->	suffix
-	patia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	pedia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	plan	sufiks						<-- NORMALIZED | RAW -->	suffix
-	plast	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ploid	sufiks						<-- NORMALIZED | RAW -->	suffix
-	skop	sufiks						<-- NORMALIZED | RAW -->	suffix
-	skopia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	som	sufiks						<-- NORMALIZED | RAW -->	suffix
-	somia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	stat	sufiks						<-- NORMALIZED | RAW -->	suffix
-	staza	sufiks						<-- NORMALIZED | RAW -->	suffix
-	steron	sufiks						<-- NORMALIZED | RAW -->	suffix
-	tać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix
-	teka	sufiks						<-- NORMALIZED | RAW -->	suffix
-	terma	sufiks						<-- NORMALIZED | RAW -->	suffix
-	termia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	tomia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	trof	sufiks						<-- NORMALIZED | RAW -->	suffix
-	trofia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	tropia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	tropina	sufiks						<-- NORMALIZED | RAW -->	suffix
-	twa	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ty	sufiks						<-- NORMALIZED | RAW -->	suffix
-	tymia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	typia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	uch	sufiks						<-- NORMALIZED | RAW -->	suffix
-	uga	sufiks						<-- NORMALIZED | RAW -->	suffix
-	uk	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ul	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ul	ula	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ula	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ula	ul	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ulek	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ulek	ulka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ulka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ulka	ulek	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	unek	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	ur	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ur	ura	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ura	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ura	ur	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	uria	sufiks						<-- NORMALIZED | RAW -->	suffix
-	usi	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	usi	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-usi	usia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	usio	sufiks						<-- NORMALIZED | RAW -->	suffix
-	usz	sufiks						<-- NORMALIZED | RAW -->	suffix
-	uszka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-uszka	uszek	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-uszka	uszko	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	utki	sufiks						<-- NORMALIZED | RAW -->	suffix
-	uśki	sufiks						<-- NORMALIZED | RAW -->	suffix
-	wa	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-wa	wać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	y	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	y	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-y	a	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-y	i	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-y	yć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	yc	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-yc	yca	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ych	sufiks						<-- NORMALIZED | RAW -->	suffix
-	yczka	sufiks						<-- NORMALIZED | RAW -->	suffix
-	yczny	sufiks						<-- NORMALIZED | RAW -->	suffix
-	yl	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	yn	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-yn	yna	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-yn	yny	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ynier	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ynka	sufiks						<-- NORMALIZED | RAW -->	suffix
-	yny	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-yny	yn	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-yny	yna	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ysz	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-ysz	yć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	yszek	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-	yt	sufiks						<-- NORMALIZED | RAW -->	suffix
-	yty	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-yty	yt	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ywo	sufiks						<-- NORMALIZED | RAW -->	suffix
-	yzacja	sufiks						<-- NORMALIZED | RAW -->	suffix
-	yzować	sufiks						<-- NORMALIZED | RAW -->	suffix
-	yć	sufiks						<-- NORMALIZED | RAW -->	suffix
-	zaur	sufiks						<-- NORMALIZED | RAW -->	suffix
-	zofia	sufiks						<-- NORMALIZED | RAW -->	suffix
-	zoik	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ztwo	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ą	sufiks						<-- NORMALIZED | RAW -->	suffix,suffix_form
-	ą	sufiks	przymiotnik		pojedyncza	biernik	żeński	<-- NORMALIZED | RAW -->	suffix_form
-	ą	sufiks	przymiotnik		pojedyncza	narzędnik	żeński	<-- NORMALIZED | RAW -->	suffix_form
-ą	a	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ą	i	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-ą	yć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-	ąc	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix
-	ć	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix,suffix_form
-ć	cie	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-	ęga	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ł	sufiks						<-- NORMALIZED | RAW -->	suffix
-	ście	sufiks						<-- NORMALIZED | RAW -->	suffix
-	śmy	sufiks						<-- NORMALIZED | RAW -->	suffix
-	źń	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix
-achną	achny	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-acza	acz	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-aczkami	aczka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-anci	ant	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ania	anie	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-aria	arium	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-arom	ar	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-arom	ara	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-asiach	aś	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-asom	as	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-aste	asty	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-atce	atka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-atem	at	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-atorów	ator	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-aw	awa	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-awicą	awica	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ałobyś	ać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ałobyś	eć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ałyby	ać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ałyby	eć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-bie	ba	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-cami	ca	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-cami	ce	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-cami	ec	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-cami	iec	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ckiemu	cki	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-ckimi	cki	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-dłach	dło	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-elecem	elec	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-elom	el	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-enowi	en	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-erem	er	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-eńskiemu	eński	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-fagię	fagia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-forezo	foreza	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-grafów	graf	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-inem	in	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ingi	ing	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-inierem	inier	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ino	ina	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-iwaliby	iwać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-izacjom	izacja	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-kam	kać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-kich	ki	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-krotne	krotny	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-liwym	liwy	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-logio	logia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-matami	mat	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-merowi	mer	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-morfu	morf	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-niecie	nąć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ochną	ochny	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-oczą	otać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-oliłem	olić	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-onimowi	onim	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-opsją	opsja	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-orowi	or	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-osi	os	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-otałyby	otać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-otem	ot	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-owaliby	ować	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-owatemu	owaty	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-owałoby	ować	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-owały	ować	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-owiach	owie	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-owiczowi	owicz	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-owiną	owina	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-owscy	owski	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-owskich	owski	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-ołakowi	ołak	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-planami	plan	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-plastom	plast	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-plastowi	plast	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ploidowi	ploid	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-si	sia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-si	szy	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-statowi	stat	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-stazo	staza	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-steronu	steron	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-szych	szy	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-taliśmy	tać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-termie	termia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-termie	terma	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-termij	termia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-trofiach	trofia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-tw	twa	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-tymio	tymia	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ujesz	ywać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ujesz	ować	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ujesz	wać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ujesz	iwać	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-uki	uk	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ukowi	uk	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ulem	ul	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ulowi	ul	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-uszami	usz	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-uszką	uszka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-wiach	ew	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-wom	wa	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ycu	yc	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-yczkami	yczka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ykę	yka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-yliście	yć	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-ynek	ynka	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ynierze	ynier	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ytów	yt	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-yw	ywo	sufiks	rzeczownik					<-- NORMALIZED | RAW -->	suffix_form
-ywego	ywy	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
-yzowalibyśmy	yzować	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-yzowałem	yzować	sufiks	czasownik					<-- NORMALIZED | RAW -->	suffix_form
-zkiemu	zki	sufiks	przymiotnik					<-- NORMALIZED | RAW -->	suffix_form
+form	affix	affix_type	target_pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj
+	aczka	sufiks	rzeczownik				
+	ada	sufiks	rzeczownik				
+	aj	sufiks					
+aj	ać	sufiks	czasownik				
+	al	sufiks	rzeczownik				
+	alia	sufiks	rzeczownik				
+	alka	sufiks	rzeczownik				
+	alność	sufiks					
+	an	sufiks	rzeczownik				
+an	anin	sufiks	rzeczownik				
+	any	sufiks					
+	any	sufiks	przymiotnik				
+any	an	sufiks	rzeczownik				
+	ar	sufiks	rzeczownik				
+ar	ara	sufiks	rzeczownik				
+	ara	sufiks	rzeczownik				
+	ariusz	sufiks	rzeczownik				
+	as	sufiks	rzeczownik				
+	atka	sufiks	rzeczownik				
+	awa	sufiks					
+awa	awy	sufiks	przymiotnik				
+	awica	sufiks					
+	awka	sufiks	rzeczownik				
+	aza	sufiks					
+	ała	sufiks	czasownik				
+ała	ać	sufiks	czasownik				
+ała	eć	sufiks	czasownik				
+	aś	sufiks	rzeczownik				
+	aż	sufiks					
+	biont	sufiks					
+	bioza	sufiks					
+	blast	sufiks					
+	ce	sufiks					
+ce	ca	sufiks		forma deprecjatywna	mnoga	mianownik	
+ce	ca	sufiks			mnoga	mianownik	
+ce	ca	sufiks			mnoga	biernik	
+ce	ca	sufiks			mnoga	wołacz	
+ce	ec	sufiks			mnoga	mianownik	męski żywotny
+ce	ec	sufiks			mnoga	mianownik	męski nieżywotny
+ce	ec	sufiks			mnoga	biernik	męski żywotny
+ce	ec	sufiks			mnoga	biernik	męski nieżywotny
+ce	ec	sufiks			mnoga	wołacz	męski żywotny
+ce	ec	sufiks			mnoga	wołacz	męski nieżywotny
+ce	iec	sufiks			mnoga	mianownik	męski żywotny
+ce	iec	sufiks			mnoga	mianownik	męski nieżywotny
+ce	iec	sufiks			mnoga	biernik	męski żywotny
+ce	iec	sufiks			mnoga	biernik	męski nieżywotny
+ce	iec	sufiks			mnoga	wołacz	męski żywotny
+ce	iec	sufiks			mnoga	wołacz	męski nieżywotny
+ce	ka	sufiks			pojedyncza	celownik	
+ce	ka	sufiks			pojedyncza	miejscownik	
+ce	tać	sufiks	czasownik				
+	cefalia	sufiks					
+	cen	sufiks					
+	centryczny	sufiks					
+	chromia	sufiks					
+	ci	sufiks					
+ci	cia	sufiks	rzeczownik				
+ci	ty	sufiks	przymiotnik				
+	cia	sufiks	rzeczownik				
+cia	cie	sufiks	rzeczownik				
+cia	cio	sufiks	rzeczownik				
+	cie	sufiks					
+cie	cia	sufiks	rzeczownik				
+cie	cio	sufiks	rzeczownik				
+cie	yć	sufiks	czasownik				
+	cio	sufiks	rzeczownik				
+cio	cia	sufiks	rzeczownik				
+	cja	sufiks					
+	cyd	sufiks					
+	cyt	sufiks					
+	cz	sufiks					
+cz	tać	sufiks	czasownik				
+	da	sufiks					
+	drom	sufiks					
+	eczki	sufiks					
+	eczki	sufiks	przymiotnik				
+eczki	eczka	sufiks	rzeczownik				
+	eczny	sufiks					
+	ej	sufiks					
+ej	eć	sufiks	czasownik				
+	ejszy	sufiks					
+	elnia	sufiks					
+	em	sufiks	rzeczownik				
+em	mo	sufiks	rzeczownik				
+	emia	sufiks					
+	en	sufiks					
+	eniek	sufiks	rzeczownik				
+eniek	eńka	sufiks	rzeczownik				
+	enka	sufiks	rzeczownik				
+	ent	sufiks	rzeczownik				
+	er	sufiks	rzeczownik				
+	eria	sufiks	rzeczownik				
+	ew	sufiks	rzeczownik				
+	ewicz	sufiks	rzeczownik				
+	ewo	sufiks					
+	eć	sufiks	czasownik				
+	eł	sufiks	rzeczownik				
+eł	ło	sufiks	rzeczownik				
+	eńki	sufiks					
+	eńki	sufiks	przymiotnik				
+eńki	eńka	sufiks	rzeczownik				
+	eńko	sufiks	rzeczownik				
+eńko	eńka	sufiks	rzeczownik				
+	fag	sufiks					
+	fagia	sufiks					
+	fan	sufiks	rzeczownik				
+	fazja	sufiks					
+	fikacja	sufiks					
+	fil	sufiks					
+	fit	sufiks					
+	fob	sufiks					
+	fon	sufiks					
+	fonia	sufiks					
+	for	sufiks					
+	foreza	sufiks					
+	frenia	sufiks					
+	gen	sufiks					
+	genia	sufiks					
+	genny	sufiks					
+	gonia	sufiks					
+	graf	sufiks					
+	gram	sufiks					
+	iatra	sufiks					
+	iatria	sufiks					
+	ich	sufiks					
+ich	icha	sufiks	rzeczownik				
+ich	i	sufiks	przymiotnik				
+	icha	sufiks	rzeczownik				
+icha	ich	sufiks	rzeczownik				
+	ida	sufiks					
+	iec	sufiks					
+	iem	sufiks	rzeczownik				
+iem	io	sufiks	rzeczownik				
+	ing	sufiks	rzeczownik				
+	io	sufiks	rzeczownik				
+io	ia	sufiks	rzeczownik				
+	ita	sufiks					
+ita	ity	sufiks	przymiotnik				
+	ity	sufiks					
+	ity	sufiks	przymiotnik				
+ity	ita	sufiks	rzeczownik				
+ity	it	sufiks	rzeczownik				
+	iwać	sufiks					
+	ić	sufiks	czasownik				
+	iś	sufiks					
+	k	sufiks					
+k	ko	sufiks	rzeczownik				
+	kać	sufiks	czasownik				
+	kolwiek	sufiks					
+	lalia	sufiks					
+	liza	sufiks					
+	log	sufiks					
+	mancja	sufiks					
+	mania	sufiks					
+	mat	sufiks	rzeczownik				
+	mer	sufiks					
+	mo	sufiks	rzeczownik				
+	morfa	sufiks					
+	morfoza	sufiks					
+	mycyna	sufiks					
+	na	sufiks					
+na	no	sufiks	rzeczownik				
+na	ny	sufiks	przymiotnik				
+	ni	sufiks					
+	ni	sufiks	przymiotnik				
+ni	eń	sufiks	rzeczownik				
+ni	ny	sufiks	przymiotnik				
+	niczka	sufiks	rzeczownik				
+	nomia	sufiks					
+	nąć	sufiks	czasownik				
+	oba	sufiks	rzeczownik				
+	och	sufiks					
+	oid	sufiks					
+	ok	sufiks	rzeczownik				
+	ol	sufiks					
+ol	olić	sufiks	czasownik				
+	olić	sufiks	czasownik				
+	onim	sufiks					
+	ony	sufiks					
+	ony	sufiks	przymiotnik				
+ony	on	sufiks	rzeczownik				
+	opia	sufiks					
+	opsja	sufiks					
+	or	sufiks	rzeczownik				
+or	ora	sufiks	rzeczownik				
+	ora	sufiks	rzeczownik				
+ora	or	sufiks	rzeczownik				
+	oro	sufiks	rzeczownik				
+oro	ora	sufiks	rzeczownik				
+	osmia	sufiks					
+	osz	sufiks					
+	ot	sufiks	rzeczownik				
+ot	ota	sufiks	rzeczownik				
+	otać	sufiks	czasownik				
+	owanie	sufiks	rzeczownik				
+	ować	sufiks					
+	owica	sufiks	rzeczownik				
+	owie	sufiks	rzeczownik				
+owie	ów	sufiks	rzeczownik				
+owie	a	sufiks	rzeczownik				
+owie	owo	sufiks	rzeczownik				
+	owisko	sufiks	rzeczownik				
+	ownia	sufiks	rzeczownik				
+	ownica	sufiks	rzeczownik				
+	oć	sufiks	rzeczownik				
+	oł	sufiks	rzeczownik				
+oł	oła	sufiks	rzeczownik				
+	oła	sufiks	rzeczownik				
+	ołak	sufiks					
+	pata	sufiks					
+	patia	sufiks					
+	pedia	sufiks					
+	plan	sufiks					
+	plast	sufiks					
+	ploid	sufiks					
+	skop	sufiks					
+	skopia	sufiks					
+	som	sufiks					
+	somia	sufiks					
+	stat	sufiks					
+	staza	sufiks					
+	steron	sufiks					
+	tać	sufiks	czasownik				
+	teka	sufiks					
+	terma	sufiks					
+	termia	sufiks					
+	tomia	sufiks					
+	trof	sufiks					
+	trofia	sufiks					
+	tropia	sufiks					
+	tropina	sufiks					
+	twa	sufiks	rzeczownik				
+	ty	sufiks					
+	tymia	sufiks					
+	typia	sufiks					
+	uch	sufiks					
+	uga	sufiks					
+	uk	sufiks	rzeczownik				
+	ul	sufiks	rzeczownik				
+ul	ula	sufiks	rzeczownik				
+	ula	sufiks	rzeczownik				
+ula	ul	sufiks	rzeczownik				
+	ulek	sufiks	rzeczownik				
+ulek	ulka	sufiks	rzeczownik				
+	ulka	sufiks	rzeczownik				
+ulka	ulek	sufiks	rzeczownik				
+	unek	sufiks	rzeczownik				
+	ur	sufiks	rzeczownik				
+ur	ura	sufiks	rzeczownik				
+	ura	sufiks	rzeczownik				
+ura	ur	sufiks	rzeczownik				
+	uria	sufiks					
+	usi	sufiks					
+	usi	sufiks	przymiotnik				
+usi	usia	sufiks	rzeczownik				
+	usio	sufiks					
+	usz	sufiks					
+	uszka	sufiks	rzeczownik				
+uszka	uszek	sufiks	rzeczownik				
+uszka	uszko	sufiks	rzeczownik				
+	utki	sufiks					
+	uśki	sufiks					
+	wa	sufiks					
+wa	wać	sufiks	czasownik				
+	y	sufiks					
+	y	sufiks	przymiotnik				
+y	a	sufiks	rzeczownik				
+y	i	sufiks	przymiotnik				
+y	yć	sufiks	czasownik				
+	yc	sufiks	rzeczownik				
+yc	yca	sufiks	rzeczownik				
+	ych	sufiks					
+	yczka	sufiks					
+	yczny	sufiks					
+	yl	sufiks	rzeczownik				
+	yn	sufiks	rzeczownik				
+yn	yna	sufiks	rzeczownik				
+yn	yny	sufiks	rzeczownik				
+	ynier	sufiks					
+	ynka	sufiks					
+	yny	sufiks	rzeczownik				
+yny	yn	sufiks	rzeczownik				
+yny	yna	sufiks	rzeczownik				
+	ysz	sufiks					
+ysz	yć	sufiks	czasownik				
+	yszek	sufiks	rzeczownik				
+	yt	sufiks					
+	yty	sufiks	rzeczownik				
+yty	yt	sufiks	rzeczownik				
+	ywo	sufiks					
+	yzacja	sufiks					
+	yzować	sufiks					
+	yć	sufiks					
+	zaur	sufiks					
+	zofia	sufiks					
+	zoik	sufiks					
+	ztwo	sufiks					
+	ą	sufiks					
+	ą	sufiks	przymiotnik		pojedyncza	biernik	żeński
+	ą	sufiks	przymiotnik		pojedyncza	narzędnik	żeński
+ą	a	sufiks	rzeczownik				
+ą	i	sufiks	przymiotnik				
+ą	yć	sufiks	czasownik				
+	ąc	sufiks	przymiotnik				
+	ć	sufiks	rzeczownik				
+ć	cie	sufiks	rzeczownik				
+	ęga	sufiks					
+	ł	sufiks					
+	ście	sufiks					
+	śmy	sufiks					
+	źń	sufiks	rzeczownik				
+achną	achny	sufiks	przymiotnik				
+acza	acz	sufiks	rzeczownik				
+aczkami	aczka	sufiks	rzeczownik				
+anci	ant	sufiks	rzeczownik				
+ania	anie	sufiks	rzeczownik				
+aria	arium	sufiks	rzeczownik				
+arom	ar	sufiks	rzeczownik				
+arom	ara	sufiks	rzeczownik				
+asiach	aś	sufiks	rzeczownik				
+asom	as	sufiks	rzeczownik				
+aste	asty	sufiks	przymiotnik				
+atce	atka	sufiks	rzeczownik				
+atem	at	sufiks	rzeczownik				
+atorów	ator	sufiks	rzeczownik				
+aw	awa	sufiks	rzeczownik				
+awicą	awica	sufiks	rzeczownik				
+ałobyś	ać	sufiks	czasownik				
+ałobyś	eć	sufiks	czasownik				
+ałyby	ać	sufiks	czasownik				
+ałyby	eć	sufiks	czasownik				
+bie	ba	sufiks	rzeczownik				
+cami	ca	sufiks	rzeczownik				
+cami	ce	sufiks	rzeczownik				
+cami	ec	sufiks	rzeczownik				
+cami	iec	sufiks	rzeczownik				
+ckiemu	cki	sufiks	przymiotnik				
+ckimi	cki	sufiks	przymiotnik				
+dłach	dło	sufiks	rzeczownik				
+elecem	elec	sufiks	rzeczownik				
+elom	el	sufiks	rzeczownik				
+enowi	en	sufiks	rzeczownik				
+erem	er	sufiks	rzeczownik				
+eńskiemu	eński	sufiks	przymiotnik				
+fagię	fagia	sufiks	rzeczownik				
+forezo	foreza	sufiks	rzeczownik				
+grafów	graf	sufiks	rzeczownik				
+inem	in	sufiks	rzeczownik				
+ingi	ing	sufiks	rzeczownik				
+inierem	inier	sufiks	rzeczownik				
+ino	ina	sufiks	rzeczownik				
+iwaliby	iwać	sufiks	czasownik				
+izacjom	izacja	sufiks	rzeczownik				
+kam	kać	sufiks	czasownik				
+kich	ki	sufiks	przymiotnik				
+krotne	krotny	sufiks	przymiotnik				
+liwym	liwy	sufiks	przymiotnik				
+logio	logia	sufiks	rzeczownik				
+matami	mat	sufiks	rzeczownik				
+merowi	mer	sufiks	rzeczownik				
+morfu	morf	sufiks	rzeczownik				
+niecie	nąć	sufiks	czasownik				
+ochną	ochny	sufiks	przymiotnik				
+oczą	otać	sufiks	czasownik				
+oliłem	olić	sufiks	czasownik				
+onimowi	onim	sufiks	rzeczownik				
+opsją	opsja	sufiks	rzeczownik				
+orowi	or	sufiks	rzeczownik				
+osi	os	sufiks	rzeczownik				
+otałyby	otać	sufiks	czasownik				
+otem	ot	sufiks	rzeczownik				
+owaliby	ować	sufiks	czasownik				
+owatemu	owaty	sufiks	przymiotnik				
+owałoby	ować	sufiks	czasownik				
+owały	ować	sufiks	czasownik				
+owiach	owie	sufiks	rzeczownik				
+owiczowi	owicz	sufiks	rzeczownik				
+owiną	owina	sufiks	rzeczownik				
+owscy	owski	sufiks	przymiotnik				
+owskich	owski	sufiks	przymiotnik				
+ołakowi	ołak	sufiks	rzeczownik				
+planami	plan	sufiks	rzeczownik				
+plastom	plast	sufiks	rzeczownik				
+plastowi	plast	sufiks	rzeczownik				
+ploidowi	ploid	sufiks	rzeczownik				
+si	sia	sufiks	rzeczownik				
+si	szy	sufiks	przymiotnik				
+statowi	stat	sufiks	rzeczownik				
+stazo	staza	sufiks	rzeczownik				
+steronu	steron	sufiks	rzeczownik				
+szych	szy	sufiks	przymiotnik				
+taliśmy	tać	sufiks	czasownik				
+termie	termia	sufiks	rzeczownik				
+termie	terma	sufiks	rzeczownik				
+termij	termia	sufiks	rzeczownik				
+trofiach	trofia	sufiks	rzeczownik				
+tw	twa	sufiks	rzeczownik				
+tymio	tymia	sufiks	rzeczownik				
+ujesz	ywać	sufiks	czasownik				
+ujesz	ować	sufiks	czasownik				
+ujesz	wać	sufiks	czasownik				
+ujesz	iwać	sufiks	czasownik				
+uki	uk	sufiks	rzeczownik				
+ukowi	uk	sufiks	rzeczownik				
+ulem	ul	sufiks	rzeczownik				
+ulowi	ul	sufiks	rzeczownik				
+uszami	usz	sufiks	rzeczownik				
+uszką	uszka	sufiks	rzeczownik				
+wiach	ew	sufiks	rzeczownik				
+wom	wa	sufiks	rzeczownik				
+ycu	yc	sufiks	rzeczownik				
+yczkami	yczka	sufiks	rzeczownik				
+ykę	yka	sufiks	rzeczownik				
+yliście	yć	sufiks	czasownik				
+ynek	ynka	sufiks	rzeczownik				
+ynierze	ynier	sufiks	rzeczownik				
+ytów	yt	sufiks	rzeczownik				
+yw	ywo	sufiks	rzeczownik				
+ywego	ywy	sufiks	przymiotnik				
+yzowalibyśmy	yzować	sufiks	czasownik				
+yzowałem	yzować	sufiks	czasownik				
+zkiemu	zki	sufiks	przymiotnik				

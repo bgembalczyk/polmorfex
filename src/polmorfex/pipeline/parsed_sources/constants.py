@@ -27,7 +27,7 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
 
 # Columns excluded when copying selected Stage 00b TSV tables to 00c.
 DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
-    ("ccpl", "records.tsv"): frozenset({"dataset"}),
+    ("ccpl", "records.tsv"): frozenset({"dataset", "ns"}),
     ("kaikki_plwiktionary", "records.tsv"): frozenset({"senses.glosses"}),
 }
 
@@ -51,12 +51,14 @@ NORMALIZED_COLUMNS: tuple[str, ...] = (
     "czas_zaim.osoba",
     "przym_przysl.stopień",
     "rzecz.plurale_tantum",
+    "rzecz.singulare_tantum",
     "rzecz_licz.zbiorowość",
     "licz.składnia",
     "zaim.akcent",
     "zaim.poprzyimkowość",
     "fon.wokaliczność",
     "skrot.kropka",
+    "slowotw.typ",
     "segmentation",
 )
 DIVIDER_COLUMN = "DIVIDER"
@@ -112,6 +114,12 @@ RELATION_TYPE_LABELS: dict[str, str] = {
     "derivation_prefix": "derywacja prefiksalna",
     "derivation_suffix": "derywacja sufiksalna",
     "etymology": "etymologia",
+    "etymology_der": "etymologia: derywat",
+    "etymology_bor": "etymologia: zapożyczenie",
+    "etymology_inh": "etymologia: wyraz rodzimy",
+    "etymology_lbor": "etymologia: zapożyczenie książkowe",
+    "etymology_ubor": "etymologia: zapożyczenie niezaadaptowane",
+    "etymology_calque": "etymologia: kalka",
     "related": "pokrewne",
     "phrase": "fraza",
     "example": "przykład afiksu",
@@ -160,6 +168,13 @@ SUBTYPE_LABELS: dict[str, str] = {
     "romandig": "rzymska",
     "xxs": "obcy odmienny",
     "xxx": "obcy nieodmienny",
+    "adjrel": "relacyjny",
+    "adjqual": "jakościowy",
+    "adjposs": "dzierżawczy",
+    "numcard": "główny",
+    "numord": "porządkowy",
+    "partic": "imiesłów",
+    "stem": "temat",
 }
 
 # NKJP/SGJP finite verb classes that carry indicative mood unless cond.
@@ -173,7 +188,7 @@ CLASS_MOOD_LABELS: dict[str, str] = {
     "winien": "oznajmujący",
 }
 
-# Atomic NKJP/SGJP feature token -> (slot index in 0..16, Polish label).
+# Atomic NKJP/SGJP feature token -> (slot index in 0..18, Polish label).
 # Slots match NORMALIZED_COLUMNS[4:-1], grouped by prefix.
 CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
     "sg": (0, "pojedyncza"),
@@ -206,18 +221,29 @@ CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
     "com": (9, "wyższy"),
     "sup": (9, "najwyższy"),
     "pt": (10, "plurale tantum"),
-    "col": (11, "zbiorowy"),
-    "ncol": (11, "niezbiorowy"),
-    "rec": (12, "rządzący"),
-    "congr": (12, "uzgadniający"),
-    "akc": (13, "akcentowana"),
-    "nakc": (13, "nieakcentowana"),
-    "praep": (14, "poprzyimkowa"),
-    "npraep": (14, "niepoprzyimkowa"),
-    "wok": (15, "wokaliczna"),
-    "nwok": (15, "niewokaliczna"),
-    "pun": (16, "z kropką"),
-    "npun": (16, "bez kropki"),
+    "st": (11, "singulare tantum"),
+    "col": (12, "zbiorowy"),
+    "ncol": (12, "niezbiorowy"),
+    "rec": (13, "rządzący"),
+    "congr": (13, "uzgadniający"),
+    "akc": (14, "akcentowana"),
+    "nakc": (14, "nieakcentowana"),
+    "praep": (15, "poprzyimkowa"),
+    "npraep": (15, "niepoprzyimkowa"),
+    "wok": (16, "wokaliczna"),
+    "nwok": (16, "niewokaliczna"),
+    "pun": (17, "z kropką"),
+    "npun": (17, "bez kropki"),
+    "dim": (18, "zdrobnienie"),
+    "aug": (18, "zgrubienie"),
+    "var": (18, "wariant"),
+    "dev": (18, "derywat odczasownikowy"),
+    "onom": (18, "onomatopeja"),
+    "backform": (18, "derywacja wsteczna"),
+    "univ": (18, "uniwerbizacja"),
+    "pleon": (18, "złożenie pleonastyczne"),
+    "intnat": (18, "internacjonalizm"),
+    "etym_unc": (18, "etymologia niepewna"),
 }
 
 # Internal coarse POS code -> Polish full label for Stage 00c ``pos``.

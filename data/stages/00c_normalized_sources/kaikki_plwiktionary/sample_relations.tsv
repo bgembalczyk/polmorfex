@@ -1,301 +1,152 @@
-source	target	relation_type	DIVIDER
-albański	Albania	pokrewne	<-- NORMALIZED | RAW -->
-albański	Albańczyk	pokrewne	<-- NORMALIZED | RAW -->
-albański	Albanka	pokrewne	<-- NORMALIZED | RAW -->
-albański	albańskość	pokrewne	<-- NORMALIZED | RAW -->
-albański	po albańsku	pokrewne	<-- NORMALIZED | RAW -->
--filia	-fil	słowotwórcze	<-- NORMALIZED | RAW -->
-numeanka	Numea	pokrewne	<-- NORMALIZED | RAW -->
-numeanka	numeański	pokrewne	<-- NORMALIZED | RAW -->
-Egipcjanin	Egipt	pokrewne	<-- NORMALIZED | RAW -->
-Egipcjanin	egipski	pokrewne	<-- NORMALIZED | RAW -->
-Nowozelandka	Nowa Zelandia	pokrewne	<-- NORMALIZED | RAW -->
-Nowozelandka	nowozelandzki	pokrewne	<-- NORMALIZED | RAW -->
-Zygmunt	zygmuntówka	pokrewne	<-- NORMALIZED | RAW -->
-Zygmunt	Zygmuś	zdrobnienie	<-- NORMALIZED | RAW -->
-Zygmunt	zygmuntowski	pokrewne	<-- NORMALIZED | RAW -->
-dębiczanka	Dębica	pokrewne	<-- NORMALIZED | RAW -->
-dębiczanka	dębicki	pokrewne	<-- NORMALIZED | RAW -->
-mailing	E-mail	pokrewne	<-- NORMALIZED | RAW -->
-mailing	mailowanie	pokrewne	<-- NORMALIZED | RAW -->
-mailing	mailingowanie	pokrewne	<-- NORMALIZED | RAW -->
-mailing	mail	pokrewne	<-- NORMALIZED | RAW -->
-mailing	mailować	pokrewne	<-- NORMALIZED | RAW -->
-mailing	mailowy	pokrewne	<-- NORMALIZED | RAW -->
-adamowicki	Adamowice	pokrewne	<-- NORMALIZED | RAW -->
-adamowicki	Adamowiczanin	pokrewne	<-- NORMALIZED | RAW -->
-adamowicki	Adamowiczanka	pokrewne	<-- NORMALIZED | RAW -->
-prababka	babcia	pokrewne	<-- NORMALIZED | RAW -->
-prababka	prababcia	zdrobnienie	<-- NORMALIZED | RAW -->
-duchowość	duch	pokrewne	<-- NORMALIZED | RAW -->
-duchowość	duszek	pokrewne	<-- NORMALIZED | RAW -->
-duchowość	dusza	pokrewne	<-- NORMALIZED | RAW -->
-duchowość	duchowny	pokrewne	<-- NORMALIZED | RAW -->
-duchowość	duchowieństwo	pokrewne	<-- NORMALIZED | RAW -->
-duchowość	uduchowienie	pokrewne	<-- NORMALIZED | RAW -->
-duchowość	duchowy	pokrewne	<-- NORMALIZED | RAW -->
-duchowość	duchowo	pokrewne	<-- NORMALIZED | RAW -->
-marzyciel	marzenie	pokrewne	<-- NORMALIZED | RAW -->
-marzyciel	marzycielstwo	pokrewne	<-- NORMALIZED | RAW -->
-marzyciel	marzycielskość	pokrewne	<-- NORMALIZED | RAW -->
-marzyciel	marzydło	pokrewne	<-- NORMALIZED | RAW -->
-marzyciel	marzyć	pokrewne	<-- NORMALIZED | RAW -->
-marzyciel	marzycielski	pokrewne	<-- NORMALIZED | RAW -->
-marzyciel	marzycielsko	pokrewne	<-- NORMALIZED | RAW -->
-wyrzeczenie	wyrzec	pokrewne	<-- NORMALIZED | RAW -->
-wyrzeczenie	wyrzec się	pokrewne	<-- NORMALIZED | RAW -->
-wyrzeczenie	wyrzekać się	pokrewne	<-- NORMALIZED | RAW -->
-wyrzeczenie	wyrzekanie	pokrewne	<-- NORMALIZED | RAW -->
-anonimizowanie	anonimizacja	pokrewne	<-- NORMALIZED | RAW -->
-anonimizowanie	anonim	pokrewne	<-- NORMALIZED | RAW -->
-anonimizowanie	anonimizować	pokrewne	<-- NORMALIZED | RAW -->
-anonimizowanie	anonimowy	pokrewne	<-- NORMALIZED | RAW -->
-kartkowanie	niekartkowanie	pokrewne	<-- NORMALIZED | RAW -->
-kartkowanie	kartka	pokrewne	<-- NORMALIZED | RAW -->
-kartkowanie	karty	pokrewne	<-- NORMALIZED | RAW -->
-kartkowanie	kartkować	pokrewne	<-- NORMALIZED | RAW -->
-kartkowanie	kartonowy	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	pies	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	piesek	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psowate	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psiarnia	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psiarz	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psica	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psiątko	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psina	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psiaczek	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psinka	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	pieseczek	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psiak	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psisko	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	piechol	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	napsioczenie	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	popsioczenie	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	Piesiewicz	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psioczyć	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	napsioczyć	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	popsioczyć	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psi	pokrewne	<-- NORMALIZED | RAW -->
-psioczenie	psio	pokrewne	<-- NORMALIZED | RAW -->
-fatalność	fatum	pokrewne	<-- NORMALIZED | RAW -->
-fatalność	fatalny	pokrewne	<-- NORMALIZED | RAW -->
-fatalność	fatalnie	pokrewne	<-- NORMALIZED | RAW -->
-półprzeźroczystość	półprzeźroczysty	pokrewne	<-- NORMALIZED | RAW -->
-półprzeźroczystość	półprzezroczystość	pokrewne	<-- NORMALIZED | RAW -->
-hipsterski	hipster	pokrewne	<-- NORMALIZED | RAW -->
-hipsterski	hipsterka	pokrewne	<-- NORMALIZED | RAW -->
-holsztyński	Holsztyn	pokrewne	<-- NORMALIZED | RAW -->
-holsztyński	Holsztynianka	pokrewne	<-- NORMALIZED | RAW -->
-gobijski	Gobi	pokrewne	<-- NORMALIZED | RAW -->
-europoselski	europoseł	pokrewne	<-- NORMALIZED | RAW -->
-europoselski	europosłanka	pokrewne	<-- NORMALIZED | RAW -->
-pruszczański	Pruszcz	pokrewne	<-- NORMALIZED | RAW -->
-salernitański	Salerno	pokrewne	<-- NORMALIZED | RAW -->
-salernitański	salerneński	pokrewne	<-- NORMALIZED | RAW -->
-szymanowski	Szymanów	pokrewne	<-- NORMALIZED | RAW -->
-szymanowski	szymanowianin	pokrewne	<-- NORMALIZED | RAW -->
-szymanowski	szymanowianka	pokrewne	<-- NORMALIZED | RAW -->
-władysławianin	Władysław	pokrewne	<-- NORMALIZED | RAW -->
-władysławianin	władysławski	pokrewne	<-- NORMALIZED | RAW -->
-racjonalizator	racjonalizacja	pokrewne	<-- NORMALIZED | RAW -->
-racjonalizator	racjonalizatorski	pokrewne	<-- NORMALIZED | RAW -->
-Teresa	Terespol	etymologia	<-- NORMALIZED | RAW -->
-Teresa	Teresin	etymologia	<-- NORMALIZED | RAW -->
-leń	leny	etymologia	<-- NORMALIZED | RAW -->
-czarnooki	czarno-	etymologia	<-- NORMALIZED | RAW -->
-czarnooki	oko	etymologia	<-- NORMALIZED | RAW -->
-czarnooki	-i	etymologia	<-- NORMALIZED | RAW -->
-niemowlę	nie	etymologia	<-- NORMALIZED | RAW -->
-niemowlę	mówić	etymologia	<-- NORMALIZED | RAW -->
-łódzki	Łódź	etymologia	<-- NORMALIZED | RAW -->
-łódzki	-ski	etymologia	<-- NORMALIZED | RAW -->
-ałtajski	Ałtaj	etymologia	<-- NORMALIZED | RAW -->
-ałtajski	-ski	etymologia	<-- NORMALIZED | RAW -->
-pięćdziesięciocentówka	pięćdziesiąt	etymologia	<-- NORMALIZED | RAW -->
-pięćdziesięciocentówka	-o-	etymologia	<-- NORMALIZED | RAW -->
-pięćdziesięciocentówka	cent	etymologia	<-- NORMALIZED | RAW -->
-pięćdziesięciocentówka	-ówka	etymologia	<-- NORMALIZED | RAW -->
-podsiedlecki	pod-	etymologia	<-- NORMALIZED | RAW -->
-podsiedlecki	siedlecki	etymologia	<-- NORMALIZED | RAW -->
-podinowrocławski	pod-	etymologia	<-- NORMALIZED | RAW -->
-podinowrocławski	inowrocławski	etymologia	<-- NORMALIZED | RAW -->
-stałość	stały	etymologia	<-- NORMALIZED | RAW -->
-stałość	-ość	etymologia	<-- NORMALIZED | RAW -->
-kangurzyca	kangur	etymologia	<-- NORMALIZED | RAW -->
-kangurzyca	-yca	etymologia	<-- NORMALIZED | RAW -->
-długorogi	długo	etymologia	<-- NORMALIZED | RAW -->
-długorogi	róg	etymologia	<-- NORMALIZED | RAW -->
-saharyjski	Sahara	etymologia	<-- NORMALIZED | RAW -->
-saharyjski	-ski	etymologia	<-- NORMALIZED | RAW -->
-parzygnat	parzyć	etymologia	<-- NORMALIZED | RAW -->
-parzygnat	gnat	etymologia	<-- NORMALIZED | RAW -->
-niestosowność	nie	etymologia	<-- NORMALIZED | RAW -->
-niestosowność	stosowność	etymologia	<-- NORMALIZED | RAW -->
-rozmówca	rozmowa	etymologia	<-- NORMALIZED | RAW -->
-rozmówca	-ca	etymologia	<-- NORMALIZED | RAW -->
-sychemita	Sychem	etymologia	<-- NORMALIZED | RAW -->
-sychemita	-ita	etymologia	<-- NORMALIZED | RAW -->
-salezjanka	salezjanin	etymologia	<-- NORMALIZED | RAW -->
-salezjanka	-ka	etymologia	<-- NORMALIZED | RAW -->
-umiarkowaność	umiarkowany	etymologia	<-- NORMALIZED | RAW -->
-umiarkowaność	-ość	etymologia	<-- NORMALIZED | RAW -->
-trzeciorzędność	trzeciorzędny	etymologia	<-- NORMALIZED | RAW -->
-trzeciorzędność	-ość	etymologia	<-- NORMALIZED | RAW -->
-rozległość	rozległy	etymologia	<-- NORMALIZED | RAW -->
-rozległość	-ość	etymologia	<-- NORMALIZED | RAW -->
-wątkowość	wątkowy	etymologia	<-- NORMALIZED | RAW -->
-wątkowość	-ość	etymologia	<-- NORMALIZED | RAW -->
-wspólność	wspólny	etymologia	<-- NORMALIZED | RAW -->
-wspólność	-ość	etymologia	<-- NORMALIZED | RAW -->
-niepospolitość	niepospolity	etymologia	<-- NORMALIZED | RAW -->
-niepospolitość	-ość	etymologia	<-- NORMALIZED | RAW -->
-fatalność	fatalny	etymologia	<-- NORMALIZED | RAW -->
-fatalność	-ość	etymologia	<-- NORMALIZED | RAW -->
-ostawość	ostawy	etymologia	<-- NORMALIZED | RAW -->
-ostawość	-ość	etymologia	<-- NORMALIZED | RAW -->
-półsurowość	półsurowy	etymologia	<-- NORMALIZED | RAW -->
-półsurowość	-ość	etymologia	<-- NORMALIZED | RAW -->
-późność	późny	etymologia	<-- NORMALIZED | RAW -->
-późność	-ość	etymologia	<-- NORMALIZED | RAW -->
-półprzeźroczystość	półprzeźroczysty	etymologia	<-- NORMALIZED | RAW -->
-półprzeźroczystość	-ość	etymologia	<-- NORMALIZED | RAW -->
-miecznikówna	miecznik	etymologia	<-- NORMALIZED | RAW -->
-miecznikówna	-ówna	etymologia	<-- NORMALIZED | RAW -->
-miecznikówna	miecz	etymologia	<-- NORMALIZED | RAW -->
-miecznikówna	-nik	etymologia	<-- NORMALIZED | RAW -->
-hipsterski	hipster	etymologia	<-- NORMALIZED | RAW -->
-hipsterski	-ski	etymologia	<-- NORMALIZED | RAW -->
-diabli	diabeł	etymologia	<-- NORMALIZED | RAW -->
-diabli	-i	etymologia	<-- NORMALIZED | RAW -->
-Balearka	Baleary	etymologia	<-- NORMALIZED | RAW -->
-Balearka	-ka	etymologia	<-- NORMALIZED | RAW -->
-przedsamobójczy	przed-	etymologia	<-- NORMALIZED | RAW -->
-przedsamobójczy	samobójczy	etymologia	<-- NORMALIZED | RAW -->
-kcyński	Kcynia	etymologia	<-- NORMALIZED | RAW -->
-kcyński	-ski	etymologia	<-- NORMALIZED | RAW -->
-kioskarka	kioskarz	etymologia	<-- NORMALIZED | RAW -->
-kioskarka	-ka	etymologia	<-- NORMALIZED | RAW -->
-mahometański	mahometanin	etymologia	<-- NORMALIZED | RAW -->
-mahometański	-ski	etymologia	<-- NORMALIZED | RAW -->
-mahometański	Mahomet	etymologia	<-- NORMALIZED | RAW -->
-mahometański	-anin	etymologia	<-- NORMALIZED | RAW -->
-przyszowicki	Przyszowice	etymologia	<-- NORMALIZED | RAW -->
-przyszowicki	-ski	etymologia	<-- NORMALIZED | RAW -->
-salernitański	-ski	etymologia	<-- NORMALIZED | RAW -->
-niebyt	nie-	etymologia	<-- NORMALIZED | RAW -->
-niebyt	byt	etymologia	<-- NORMALIZED | RAW -->
-szymanowski	Szymanów	etymologia	<-- NORMALIZED | RAW -->
-szymanowski	-ski	etymologia	<-- NORMALIZED | RAW -->
-władysławianin	Władysław	etymologia	<-- NORMALIZED | RAW -->
-władysławianin	-anin	etymologia	<-- NORMALIZED | RAW -->
-ludobójca	ludobójczy	etymologia	<-- NORMALIZED | RAW -->
-ludobójca	-a	etymologia	<-- NORMALIZED | RAW -->
-latarenka	latarnia	etymologia	<-- NORMALIZED | RAW -->
-latarenka	-ka	etymologia	<-- NORMALIZED | RAW -->
-ziębicki	Ziębice	etymologia	<-- NORMALIZED | RAW -->
-ziębicki	-ski	etymologia	<-- NORMALIZED | RAW -->
-skrytobójstwo	skrytobójca	etymologia	<-- NORMALIZED | RAW -->
-skrytobójstwo	-stwo	etymologia	<-- NORMALIZED | RAW -->
-geofizyk	geo-	etymologia	<-- NORMALIZED | RAW -->
-geofizyk	fizyk	etymologia	<-- NORMALIZED | RAW -->
-zakała	zakalić	etymologia	<-- NORMALIZED | RAW -->
-trud	nie szczędzić trudu	fraza	<-- NORMALIZED | RAW -->
-trud	zadać sobie trud	fraza	<-- NORMALIZED | RAW -->
-trud	odpocząć po trudzie	fraza	<-- NORMALIZED | RAW -->
-Teresa	Maria Teresa	fraza	<-- NORMALIZED | RAW -->
-wiedza	wiedza encyklopedyczna	fraza	<-- NORMALIZED | RAW -->
-łączniczka	łączniczka dowództwa	fraza	<-- NORMALIZED | RAW -->
-łączniczka	łączniczka batalionu	fraza	<-- NORMALIZED | RAW -->
-śliczny	śliczny dzień	fraza	<-- NORMALIZED | RAW -->
-śliczny	śliczna buzia	fraza	<-- NORMALIZED | RAW -->
-śliczny	śliczne dziecko	fraza	<-- NORMALIZED | RAW -->
-śliczny	śliczne kwiaty	fraza	<-- NORMALIZED | RAW -->
-Zygmunt	król Zygmunt	fraza	<-- NORMALIZED | RAW -->
-Zygmunt	Zygmunt Stary	fraza	<-- NORMALIZED | RAW -->
-Zygmunt	Zygmunt August	fraza	<-- NORMALIZED | RAW -->
-Zygmunt	Zygmunt III Waza	fraza	<-- NORMALIZED | RAW -->
-górski	rower górski	fraza	<-- NORMALIZED | RAW -->
-górski	kupalnik górski	fraza	<-- NORMALIZED | RAW -->
-górski	kajakarstwo górskie	fraza	<-- NORMALIZED | RAW -->
-górski	Krynica Górska	fraza	<-- NORMALIZED | RAW -->
-górski	pasmo górskie	fraza	<-- NORMALIZED | RAW -->
-górski	różeniec górski	fraza	<-- NORMALIZED | RAW -->
-rozwaga	robić coś z rozwagą	fraza	<-- NORMALIZED | RAW -->
-łódzki	województwo łódzkie	fraza	<-- NORMALIZED | RAW -->
-łódzki	aglomeracja łódzka	fraza	<-- NORMALIZED | RAW -->
-łódzki	Wyżyna Łódzka	fraza	<-- NORMALIZED | RAW -->
-ałtajski	Kraj Ałtajski	fraza	<-- NORMALIZED | RAW -->
-ałtajski	Rejon ałtajski	fraza	<-- NORMALIZED | RAW -->
-ałtajski	dekanat ałtajski	fraza	<-- NORMALIZED | RAW -->
-ałtajski	fiołek ałtajski	fraza	<-- NORMALIZED | RAW -->
-ałtajski	górzak ałtajski	fraza	<-- NORMALIZED | RAW -->
-ałtajski	kret ałtajski	fraza	<-- NORMALIZED | RAW -->
-ałtajski	ułar ałtajski	fraza	<-- NORMALIZED | RAW -->
-ałtajski	owca ałtajska	fraza	<-- NORMALIZED | RAW -->
-ałtajski	pleszka ałtajska	fraza	<-- NORMALIZED | RAW -->
-ałtajski	smagliczka ałtajska	fraza	<-- NORMALIZED | RAW -->
-ałtajski	smużka ałtajska	fraza	<-- NORMALIZED | RAW -->
-ałtajski	szczekuszka ałtajska	fraza	<-- NORMALIZED | RAW -->
-ałtajski	świstunka ałtajska	fraza	<-- NORMALIZED | RAW -->
-ałtajski	metropolia ałtajska	fraza	<-- NORMALIZED | RAW -->
-ałtajski	języki ałtajskie	fraza	<-- NORMALIZED | RAW -->
-ałtajski	uralo-ałtajskie	fraza	<-- NORMALIZED | RAW -->
-ałtajski	ludy ałtajskie	fraza	<-- NORMALIZED | RAW -->
-e-learning	metodyka e-learningu	fraza	<-- NORMALIZED | RAW -->
-pomnik przyrody	pomnik przyrody ożywionej	fraza	<-- NORMALIZED | RAW -->
-pomnik przyrody	pomnik przyrody nieożywionej	fraza	<-- NORMALIZED | RAW -->
-braniewski	powiat braniewski	fraza	<-- NORMALIZED | RAW -->
-braniewski	braniewski browar	fraza	<-- NORMALIZED | RAW -->
-braniewski	braniewska bazylika	fraza	<-- NORMALIZED | RAW -->
-inteligentny	inteligentny człowiek	fraza	<-- NORMALIZED | RAW -->
-inteligentny	inteligentna kobieta	fraza	<-- NORMALIZED | RAW -->
-inteligentny	„inteligentna” maszyna	fraza	<-- NORMALIZED | RAW -->
-nowalijka	wiosenne nowalijki	fraza	<-- NORMALIZED | RAW -->
-eksterminacja	polityka eksterminacji	fraza	<-- NORMALIZED | RAW -->
-eksterminacja	eksterminacja pośrednia	fraza	<-- NORMALIZED | RAW -->
-eksterminacja	ofiara eksterminacji	fraza	<-- NORMALIZED | RAW -->
-eksterminacja	poddać eksterminacji	fraza	<-- NORMALIZED | RAW -->
-eksterminacja	prowadzić eksterminację	fraza	<-- NORMALIZED | RAW -->
-eksterminacja	eksterminacja narodu	fraza	<-- NORMALIZED | RAW -->
-saharyjski	Atlas Saharyjski	fraza	<-- NORMALIZED | RAW -->
-saharyjski	cyprys saharyjski	fraza	<-- NORMALIZED | RAW -->
-saharyjski	dżunglotymal saharyjski	fraza	<-- NORMALIZED | RAW -->
-saharyjski	gepard saharyjski	fraza	<-- NORMALIZED | RAW -->
-saharyjski	język arabski saharyjski	fraza	<-- NORMALIZED | RAW -->
-saharyjski	teren saharyjski	fraza	<-- NORMALIZED | RAW -->
-saharyjski	trznadel saharyjski	fraza	<-- NORMALIZED | RAW -->
-saharyjski	białorzytka saharyjska	fraza	<-- NORMALIZED | RAW -->
-saharyjski	granica mauretańsko-saharyjska	fraza	<-- NORMALIZED | RAW -->
-saharyjski	hubara saharyjska	fraza	<-- NORMALIZED | RAW -->
-saharyjski	platforma saharyjska	fraza	<-- NORMALIZED | RAW -->
-saharyjski	pokrzewka saharyjska	fraza	<-- NORMALIZED | RAW -->
-saharyjski	roślinność saharyjsko-górska	fraza	<-- NORMALIZED | RAW -->
-saharyjski	Saharyjska Arabska Republika Demokratyczna	fraza	<-- NORMALIZED | RAW -->
-saharyjski	strefa saharyjsko-sahelska Afryki Północnej	fraza	<-- NORMALIZED | RAW -->
-saharyjski	sztuka saharyjska	fraza	<-- NORMALIZED | RAW -->
-saharyjski	terytorium saharyjskie	fraza	<-- NORMALIZED | RAW -->
-saharyjski	warstwa powietrza saharyjskiego	fraza	<-- NORMALIZED | RAW -->
-saharyjski	saharyjscy Arabowie	fraza	<-- NORMALIZED | RAW -->
-saharyjski	języki nilo-saharyjskie	fraza	<-- NORMALIZED | RAW -->
-ramówka	ramówka wiosenna	fraza	<-- NORMALIZED | RAW -->
-ramówka	nowa ramówka	fraza	<-- NORMALIZED | RAW -->
-rozmówca	inteligentny rozmówca	fraza	<-- NORMALIZED | RAW -->
-rozmówca	tajemniczy rozmówca	fraza	<-- NORMALIZED | RAW -->
-rozmówca	kolejny rozmówca	fraza	<-- NORMALIZED | RAW -->
-anonimizowanie	anonimizowanie dokumentu	fraza	<-- NORMALIZED | RAW -->
-omski	obwód omski	fraza	<-- NORMALIZED | RAW -->
-omski	okręg omski	fraza	<-- NORMALIZED | RAW -->
-użański	Użański Park Narodowy	fraza	<-- NORMALIZED | RAW -->
-temeski	komitat temeski	fraza	<-- NORMALIZED | RAW -->
-daszoguski	wilajet daszoguski	fraza	<-- NORMALIZED | RAW -->
-gobijski	ajmak gobijsko-ałtajski	fraza	<-- NORMALIZED | RAW -->
-gobijski	ajmak gobijsko-sumberski	fraza	<-- NORMALIZED | RAW -->
-gobijski	Ałtaj Gobijski	fraza	<-- NORMALIZED | RAW -->
-gobijski	Mały Rezerwat Gobijski	fraza	<-- NORMALIZED | RAW -->
-gobijski	Wielki Rezerwat Gobijski	fraza	<-- NORMALIZED | RAW -->
-nachiczewański	Nachiczewańska Republika Autonomiczna	fraza	<-- NORMALIZED | RAW -->
-mahometański	wyznanie mahometańskie	fraza	<-- NORMALIZED | RAW -->
-hazacki	żur hazacki	fraza	<-- NORMALIZED | RAW -->
-hazacki	kuchnia hazacka	fraza	<-- NORMALIZED | RAW -->
-hazacki	wsie hazackie	fraza	<-- NORMALIZED | RAW -->
-północnosemicki	pismo północnosemickie	fraza	<-- NORMALIZED | RAW -->
+source	target	relation_type
+albański	Albania	pokrewne
+albański	Albańczyk	pokrewne
+albański	Albanka	pokrewne
+albański	albańskość	pokrewne
+numeanka	Numea	pokrewne
+numeanka	numeański	pokrewne
+Egipcjanin	Egipt	pokrewne
+Egipcjanin	egipski	pokrewne
+Nowozelandka	nowozelandzki	pokrewne
+Zygmunt	zygmuntówka	pokrewne
+Zygmunt	Zygmuś	zdrobnienie
+Zygmunt	zygmuntowski	pokrewne
+dębiczanka	Dębica	pokrewne
+dębiczanka	dębicki	pokrewne
+mailing	E-mail	pokrewne
+mailing	mailowanie	pokrewne
+mailing	mailingowanie	pokrewne
+mailing	mail	pokrewne
+mailing	mailować	pokrewne
+mailing	mailowy	pokrewne
+adamowicki	Adamowice	pokrewne
+adamowicki	Adamowiczanin	pokrewne
+adamowicki	Adamowiczanka	pokrewne
+prababka	babcia	pokrewne
+prababka	prababcia	zdrobnienie
+duchowość	duch	pokrewne
+duchowość	duszek	pokrewne
+duchowość	dusza	pokrewne
+duchowość	duchowny	pokrewne
+duchowość	duchowieństwo	pokrewne
+duchowość	uduchowienie	pokrewne
+duchowość	duchowy	pokrewne
+duchowość	duchowo	pokrewne
+marzyciel	marzenie	pokrewne
+marzyciel	marzycielstwo	pokrewne
+marzyciel	marzycielskość	pokrewne
+marzyciel	marzydło	pokrewne
+marzyciel	marzyć	pokrewne
+marzyciel	marzycielski	pokrewne
+marzyciel	marzycielsko	pokrewne
+wyrzeczenie	wyrzec	pokrewne
+wyrzeczenie	wyrzekanie	pokrewne
+anonimizowanie	anonimizacja	pokrewne
+anonimizowanie	anonim	pokrewne
+anonimizowanie	anonimizować	pokrewne
+anonimizowanie	anonimowy	pokrewne
+kartkowanie	niekartkowanie	pokrewne
+kartkowanie	kartka	pokrewne
+kartkowanie	karty	pokrewne
+kartkowanie	kartkować	pokrewne
+kartkowanie	kartonowy	pokrewne
+psioczenie	pies	pokrewne
+psioczenie	piesek	pokrewne
+psioczenie	psowate	pokrewne
+psioczenie	psiarnia	pokrewne
+psioczenie	psiarz	pokrewne
+psioczenie	psica	pokrewne
+psioczenie	psiątko	pokrewne
+psioczenie	psina	pokrewne
+psioczenie	psiaczek	pokrewne
+psioczenie	psinka	pokrewne
+psioczenie	pieseczek	pokrewne
+psioczenie	psiak	pokrewne
+psioczenie	psisko	pokrewne
+psioczenie	piechol	pokrewne
+psioczenie	napsioczenie	pokrewne
+psioczenie	popsioczenie	pokrewne
+psioczenie	Piesiewicz	pokrewne
+psioczenie	psioczyć	pokrewne
+psioczenie	napsioczyć	pokrewne
+psioczenie	popsioczyć	pokrewne
+psioczenie	psi	pokrewne
+psioczenie	psio	pokrewne
+fatalność	fatum	pokrewne
+fatalność	fatalny	pokrewne
+fatalność	fatalnie	pokrewne
+półprzeźroczystość	półprzeźroczysty	pokrewne
+półprzeźroczystość	półprzezroczystość	pokrewne
+hipsterski	hipster	pokrewne
+hipsterski	hipsterka	pokrewne
+holsztyński	Holsztyn	pokrewne
+holsztyński	Holsztynianka	pokrewne
+gobijski	Gobi	pokrewne
+europoselski	europoseł	pokrewne
+europoselski	europosłanka	pokrewne
+pruszczański	Pruszcz	pokrewne
+salernitański	Salerno	pokrewne
+salernitański	salerneński	pokrewne
+szymanowski	Szymanów	pokrewne
+szymanowski	szymanowianin	pokrewne
+szymanowski	szymanowianka	pokrewne
+władysławianin	Władysław	pokrewne
+władysławianin	władysławski	pokrewne
+racjonalizator	racjonalizacja	pokrewne
+racjonalizator	racjonalizatorski	pokrewne
+Teresa	Terespol	etymologia
+Teresa	Teresin	etymologia
+leń	leny	etymologia
+czarnooki	oko	etymologia
+niemowlę	nie	etymologia
+niemowlę	mówić	etymologia
+łódzki	Łódź	etymologia
+ałtajski	Ałtaj	etymologia
+pięćdziesięciocentówka	pięćdziesiąt	etymologia
+pięćdziesięciocentówka	cent	etymologia
+podsiedlecki	siedlecki	etymologia
+podinowrocławski	inowrocławski	etymologia
+stałość	stały	etymologia
+kangurzyca	kangur	etymologia
+długorogi	długo	etymologia
+długorogi	róg	etymologia
+saharyjski	Sahara	etymologia
+parzygnat	parzyć	etymologia
+parzygnat	gnat	etymologia
+niestosowność	nie	etymologia
+niestosowność	stosowność	etymologia
+rozmówca	rozmowa	etymologia
+sychemita	Sychem	etymologia
+salezjanka	salezjanin	etymologia
+umiarkowaność	umiarkowany	etymologia
+trzeciorzędność	trzeciorzędny	etymologia
+rozległość	rozległy	etymologia
+wątkowość	wątkowy	etymologia
+wspólność	wspólny	etymologia
+niepospolitość	niepospolity	etymologia
+fatalność	fatalny	etymologia
+ostawość	ostawy	etymologia
+półsurowość	półsurowy	etymologia
+późność	późny	etymologia
+półprzeźroczystość	półprzeźroczysty	etymologia
+miecznikówna	miecznik	etymologia
+miecznikówna	miecz	etymologia
+hipsterski	hipster	etymologia
+diabli	diabeł	etymologia
+Balearka	Baleary	etymologia
+przedsamobójczy	samobójczy	etymologia
+kcyński	Kcynia	etymologia
+kioskarka	kioskarz	etymologia
+mahometański	mahometanin	etymologia
+mahometański	Mahomet	etymologia
+przyszowicki	Przyszowice	etymologia
+niebyt	byt	etymologia
+szymanowski	Szymanów	etymologia
+władysławianin	Władysław	etymologia
+ludobójca	ludobójczy	etymologia
+latarenka	latarnia	etymologia
+ziębicki	Ziębice	etymologia
+skrytobójstwo	skrytobójca	etymologia
+geofizyk	fizyk	etymologia
+zakała	zakalić	etymologia
+ałtajski	uralo-ałtajskie	fraza

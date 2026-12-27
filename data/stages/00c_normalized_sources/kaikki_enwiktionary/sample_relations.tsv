@@ -1,298 +1,101 @@
-source	target	relation_type	DIVIDER	etymology_relation
-pseudo-	ψευδής	etymologia	<-- NORMALIZED | RAW -->	
-wow	wow	etymologia	<-- NORMALIZED | RAW -->	
-sorry	sorry	etymologia	<-- NORMALIZED | RAW -->	
-cop	Zopf	etymologia	<-- NORMALIZED | RAW -->	
-psycho-	ψυχή	etymologia	<-- NORMALIZED | RAW -->	
-minimum	minimum	etymologia	<-- NORMALIZED | RAW -->	
-im-	im-	etymologia	<-- NORMALIZED | RAW -->	
-zoo-	ζῷον	etymologia	<-- NORMALIZED | RAW -->	
-AFC	AFC	etymologia	<-- NORMALIZED | RAW -->	
-kilo-	kilo-	etymologia	<-- NORMALIZED | RAW -->	
-mega-	μέγα-	etymologia	<-- NORMALIZED | RAW -->	
-hemi-	ἡμι-	etymologia	<-- NORMALIZED | RAW -->	
-tetra-	τετρα-	etymologia	<-- NORMALIZED | RAW -->	
-hepta-	ἑπτά	etymologia	<-- NORMALIZED | RAW -->	
-hetero-	ἕτερος	etymologia	<-- NORMALIZED | RAW -->	
-geo-	γεω-	etymologia	<-- NORMALIZED | RAW -->	
-pardon	pardon	etymologia	<-- NORMALIZED | RAW -->	
-pre-	prae-	etymologia	<-- NORMALIZED | RAW -->	
-inter-	inter	etymologia	<-- NORMALIZED | RAW -->	
-mini-	minium	etymologia	<-- NORMALIZED | RAW -->	
-syn-	συν-	etymologia	<-- NORMALIZED | RAW -->	
-histo-	ἱστός	etymologia	<-- NORMALIZED | RAW -->	
-helio-	ἥλιος	etymologia	<-- NORMALIZED | RAW -->	
-quasi-	quasi-	etymologia	<-- NORMALIZED | RAW -->	
-knag	Knagge	etymologia	<-- NORMALIZED | RAW -->	
-meta-	μετα-	etymologia	<-- NORMALIZED | RAW -->	
-tête-à-tête	tête-à-tête	etymologia	<-- NORMALIZED | RAW -->	
-para-	παρα-	etymologia	<-- NORMALIZED | RAW -->	
-elo	hello	etymologia	<-- NORMALIZED | RAW -->	
-props	props	etymologia	<-- NORMALIZED | RAW -->	
-hydro-	ὑδρο-	etymologia	<-- NORMALIZED | RAW -->	
-post-	post	etymologia	<-- NORMALIZED | RAW -->	
-magneto-	μαγνῆτις	etymologia	<-- NORMALIZED | RAW -->	
-bars	bardzo	etymologia	<-- NORMALIZED | RAW -->	
-nara	na razie	etymologia	<-- NORMALIZED | RAW -->	
-maks	maksimum	etymologia	<-- NORMALIZED | RAW -->	
-lisa	liszka	etymologia	<-- NORMALIZED | RAW -->	
-fana	Fahne	etymologia	<-- NORMALIZED | RAW -->	
-reta	ratować	etymologia	<-- NORMALIZED | RAW -->	
-holo-	ὅλος	etymologia	<-- NORMALIZED | RAW -->	
-indo-	India	etymologia	<-- NORMALIZED | RAW -->	
-onto-	ὤν	etymologia	<-- NORMALIZED | RAW -->	
-tip-top	tiptop	etymologia	<-- NORMALIZED | RAW -->	
-haplo-	ἁπλόος	etymologia	<-- NORMALIZED | RAW -->	
-stricte	stricte	etymologia	<-- NORMALIZED | RAW -->	
-Klima	Klemens	etymologia	<-- NORMALIZED | RAW -->	
-logo-	λόγος	etymologia	<-- NORMALIZED | RAW -->	
-opak	*opakъ	etymologia	<-- NORMALIZED | RAW -->	
-samum	Samum	etymologia	<-- NORMALIZED | RAW -->	
-glotto-	γλῶττα	etymologia	<-- NORMALIZED | RAW -->	
-ornito-	ὄρνις	etymologia	<-- NORMALIZED | RAW -->	
-oro-	ὄρος	etymologia	<-- NORMALIZED | RAW -->	
-steno-	στενός	etymologia	<-- NORMALIZED | RAW -->	
-kardio-	καρδία	etymologia	<-- NORMALIZED | RAW -->	
-homeo-	ὅμοιος	etymologia	<-- NORMALIZED | RAW -->	
-wzdłuż	*vъz dľ̥žь	etymologia	<-- NORMALIZED | RAW -->	
-fuk	fukać	etymologia	<-- NORMALIZED | RAW -->	
-drugie	drugi	etymologia	<-- NORMALIZED | RAW -->	
-stegno	-no	etymologia	<-- NORMALIZED | RAW -->	
-fakt dokonany	fait accompli	etymologia	<-- NORMALIZED | RAW -->	
-obóz koncentracyjny	Konzentrationslager	etymologia	<-- NORMALIZED | RAW -->	
-rypa	rypać	etymologia	<-- NORMALIZED | RAW -->	
-spiseg	spisek	etymologia	<-- NORMALIZED | RAW -->	
-tu jest pies pogrzebany	da liegt der Hund begraben	etymologia	<-- NORMALIZED | RAW -->	
-pod rząd	z rzędu	etymologia	<-- NORMALIZED | RAW -->	
-dołu	dół	etymologia	<-- NORMALIZED | RAW -->	
-ko-	co-	etymologia	<-- NORMALIZED | RAW -->	
--c	*-ťi	etymologia	<-- NORMALIZED | RAW -->	
-melo-	μέλος	etymologia	<-- NORMALIZED | RAW -->	
-odrobinę	odrobina	etymologia	<-- NORMALIZED | RAW -->	
-biegiem	bieg	etymologia	<-- NORMALIZED | RAW -->	
-jada	jadać	etymologia	<-- NORMALIZED | RAW -->	
-skosem	skos	etymologia	<-- NORMALIZED | RAW -->	
-serwus	servus	etymologia	<-- NORMALIZED | RAW -->	
-zbij	zbijać	etymologia	<-- NORMALIZED | RAW -->	
-pędem	pęd	etymologia	<-- NORMALIZED | RAW -->	
-górką	górka	etymologia	<-- NORMALIZED | RAW -->	
-kez	kedyz	etymologia	<-- NORMALIZED | RAW -->	
-na chuj	na co	etymologia	<-- NORMALIZED | RAW -->	
-mano-	μανός	etymologia	<-- NORMALIZED | RAW -->	
-amfi-	ἀμφί	etymologia	<-- NORMALIZED | RAW -->	
-mielo-	μυελός	etymologia	<-- NORMALIZED | RAW -->	
-wice-	vice-	etymologia	<-- NORMALIZED | RAW -->	
-kurwa mać	mać	etymologia	<-- NORMALIZED | RAW -->	
-ukradkiem	ukradek	etymologia	<-- NORMALIZED | RAW -->	
-odnośnie do	relativement à	etymologia	<-- NORMALIZED | RAW -->	
-chytać	*xytati	etymologia	<-- NORMALIZED | RAW -->	
-półgębkiem	półgębek	etymologia	<-- NORMALIZED | RAW -->	
-na cacy	cacy	etymologia	<-- NORMALIZED | RAW -->	
-ówdzie	*ovъde	etymologia	<-- NORMALIZED | RAW -->	
-mudzić	mudzić	etymologia	<-- NORMALIZED | RAW -->	
-kseno-	ξένος	etymologia	<-- NORMALIZED | RAW -->	
-oksy-	ὀξύς	etymologia	<-- NORMALIZED | RAW -->	
-kortyko-	cortex	etymologia	<-- NORMALIZED | RAW -->	
-izo-	ἴσος	etymologia	<-- NORMALIZED | RAW -->	
-galakto-	γάλα	etymologia	<-- NORMALIZED | RAW -->	
-gineko-	γυναικός	etymologia	<-- NORMALIZED | RAW -->	
-gliko-	γλυκύς	etymologia	<-- NORMALIZED | RAW -->	
-granulo-	granulum	etymologia	<-- NORMALIZED | RAW -->	
-higro-	ὑγρός	etymologia	<-- NORMALIZED | RAW -->	
-hipso-	ὕψος	etymologia	<-- NORMALIZED | RAW -->	
-sklero-	σκληρός	etymologia	<-- NORMALIZED | RAW -->	
-iksde	XD	etymologia	<-- NORMALIZED | RAW -->	
-póty	*po ty	etymologia	<-- NORMALIZED | RAW -->	
-alternatą	alternata	etymologia	<-- NORMALIZED | RAW -->	
-wynos	wynosić	etymologia	<-- NORMALIZED | RAW -->	
-wżdy	wżdy	etymologia	<-- NORMALIZED | RAW -->	
-kapiszi	capisci	etymologia	<-- NORMALIZED | RAW -->	
-na przyboś	przyboś	etymologia	<-- NORMALIZED | RAW -->	
-omackiem	omacek	etymologia	<-- NORMALIZED | RAW -->	
-gloka	Glocke	etymologia	<-- NORMALIZED | RAW -->	
-bezlisz	bezlisz	etymologia	<-- NORMALIZED | RAW -->	
-siemasz	jak się masz	etymologia	<-- NORMALIZED | RAW -->	
-Froncek	Franciszek	etymologia	<-- NORMALIZED | RAW -->	
-Łuka	Łukasz	etymologia	<-- NORMALIZED | RAW -->	
-obrosę	w obrosę	etymologia	<-- NORMALIZED | RAW -->	
-Wichta	Wichtora	etymologia	<-- NORMALIZED | RAW -->	
-anksel	Hangsel	etymologia	<-- NORMALIZED | RAW -->	
-bólca	Bolzen	etymologia	<-- NORMALIZED | RAW -->	
-cetno	cetno	etymologia	<-- NORMALIZED | RAW -->	
-durchem	durch	etymologia	<-- NORMALIZED | RAW -->	
-omóna	omanić	etymologia	<-- NORMALIZED | RAW -->	
-przepusta	przepuścić	etymologia	<-- NORMALIZED | RAW -->	
-supernacja	subordynacja	etymologia	<-- NORMALIZED | RAW -->	
-chachmęt	chachmęcić	etymologia	<-- NORMALIZED | RAW -->	
-socjo-	socius	etymologia	<-- NORMALIZED | RAW -->	
-memel	Memel	etymologia	<-- NORMALIZED | RAW -->	
-mytłać	mytlić	etymologia	<-- NORMALIZED | RAW -->	
-pokracz	pokraczać	etymologia	<-- NORMALIZED | RAW -->	
-szpel	Speil	etymologia	<-- NORMALIZED | RAW -->	
-jakkléj	jakkolwiek	etymologia	<-- NORMALIZED | RAW -->	
-naprochy	naprószyć	etymologia	<-- NORMALIZED | RAW -->	
-onoraz	jednoraz	etymologia	<-- NORMALIZED | RAW -->	
-zawdy	zawżdy	etymologia	<-- NORMALIZED | RAW -->	
-zwága	zważyć	etymologia	<-- NORMALIZED | RAW -->	
-kołowrot	kołowrotek	etymologia	<-- NORMALIZED | RAW -->	
-jęka	jęknąć	etymologia	<-- NORMALIZED | RAW -->	
-ordnung	Ordnung	etymologia	<-- NORMALIZED | RAW -->	
-pośrodek	pośrodek	etymologia	<-- NORMALIZED | RAW -->	
-dziaka	dziakać	etymologia	<-- NORMALIZED | RAW -->	
-przodziéj	przód	etymologia	<-- NORMALIZED | RAW -->	
-zgłęba	zgłębić	etymologia	<-- NORMALIZED | RAW -->	
-hónem	honem	etymologia	<-- NORMALIZED | RAW -->	
-pobłoga	pobłożyć	etymologia	<-- NORMALIZED | RAW -->	
-przerąb	przerąbać	etymologia	<-- NORMALIZED | RAW -->	
-nasád	nasadzić	etymologia	<-- NORMALIZED | RAW -->	
-poskuta	poskutać	etymologia	<-- NORMALIZED | RAW -->	
-spława	spławić	etymologia	<-- NORMALIZED | RAW -->	
-czajkiem	czaić	etymologia	<-- NORMALIZED | RAW -->	
-przekomary	przekomarzać	etymologia	<-- NORMALIZED | RAW -->	
-wyćwika	wyćwiczyć	etymologia	<-- NORMALIZED | RAW -->	
-námioł	namleć	etymologia	<-- NORMALIZED | RAW -->	
-ôdmach	odmachnąć	etymologia	<-- NORMALIZED | RAW -->	
-záchciáł	zachcieć	etymologia	<-- NORMALIZED | RAW -->	
-pál	palić	etymologia	<-- NORMALIZED | RAW -->	
-wszeń	wszędzie	etymologia	<-- NORMALIZED | RAW -->	
-przełaz	przełazić	etymologia	<-- NORMALIZED | RAW -->	
-upodoba	upodobać	etymologia	<-- NORMALIZED | RAW -->	
-wsegdy	wszegdy	etymologia	<-- NORMALIZED | RAW -->	
-hołowa	голова	etymologia	<-- NORMALIZED | RAW -->	
-szczupać	*ščupati	etymologia	<-- NORMALIZED | RAW -->	
-odrzyny	odrzynać	etymologia	<-- NORMALIZED | RAW -->	
-gawrosz	gavroche	etymologia	<-- NORMALIZED | RAW -->	
-ôbstoje	obstać	etymologia	<-- NORMALIZED | RAW -->	
-swędra	swędzieć	etymologia	<-- NORMALIZED | RAW -->	
-ûpęd	upędzić	etymologia	<-- NORMALIZED | RAW -->	
-zdziery	zdzierać	etymologia	<-- NORMALIZED | RAW -->	
-koleją	kolej	etymologia	<-- NORMALIZED | RAW -->	
-kurła	kurwa	etymologia	<-- NORMALIZED | RAW -->	
-Młódka	młódka	etymologia	<-- NORMALIZED | RAW -->	
-skręta	skręcić	etymologia	<-- NORMALIZED | RAW -->	
-sporząda	sporządzić	etymologia	<-- NORMALIZED | RAW -->	
-wydzierz	wydzierżawić	etymologia	<-- NORMALIZED | RAW -->	
-ausius	Ausschuss	etymologia	<-- NORMALIZED | RAW -->	
-pseudo-	ψευδής	etymologia	<-- NORMALIZED | RAW -->	der
-wow	wow	etymologia	<-- NORMALIZED | RAW -->	ubor
-sorry	sorry	etymologia	<-- NORMALIZED | RAW -->	ubor
-cop	Zopf	etymologia	<-- NORMALIZED | RAW -->	bor
-psycho-	ψυχή	etymologia	<-- NORMALIZED | RAW -->	lbor
-minimum	minimum	etymologia	<-- NORMALIZED | RAW -->	lbor
-im-	im-	etymologia	<-- NORMALIZED | RAW -->	lbor
-zoo-	ζῷον	etymologia	<-- NORMALIZED | RAW -->	der
-AFC	AFC	etymologia	<-- NORMALIZED | RAW -->	bor
-kilo-	kilo-	etymologia	<-- NORMALIZED | RAW -->	bor
-mega-	μέγα-	etymologia	<-- NORMALIZED | RAW -->	lbor
-hemi-	ἡμι-	etymologia	<-- NORMALIZED | RAW -->	der
-tetra-	τετρα-	etymologia	<-- NORMALIZED | RAW -->	der
-hepta-	ἑπτά	etymologia	<-- NORMALIZED | RAW -->	der
-hetero-	ἕτερος	etymologia	<-- NORMALIZED | RAW -->	der
-geo-	γεω-	etymologia	<-- NORMALIZED | RAW -->	lbor
-ergo	ergō	etymologia	<-- NORMALIZED | RAW -->	lbor
-pardon	pardon	etymologia	<-- NORMALIZED | RAW -->	bor
-ave	avē̆	etymologia	<-- NORMALIZED | RAW -->	ubor
-inter-	inter	etymologia	<-- NORMALIZED | RAW -->	der
-mini-	minium	etymologia	<-- NORMALIZED | RAW -->	der
-syn-	συν-	etymologia	<-- NORMALIZED | RAW -->	der
-lipo-	λῐ́πος	etymologia	<-- NORMALIZED | RAW -->	der
-histo-	ἱστός	etymologia	<-- NORMALIZED | RAW -->	der
-helio-	ἥλιος	etymologia	<-- NORMALIZED | RAW -->	der
-quasi-	quasi-	etymologia	<-- NORMALIZED | RAW -->	ubor
-knag	Knagge	etymologia	<-- NORMALIZED | RAW -->	bor
-meta-	μετα-	etymologia	<-- NORMALIZED | RAW -->	der
-tête-à-tête	tête-à-tête	etymologia	<-- NORMALIZED | RAW -->	ubor
-para-	παρα-	etymologia	<-- NORMALIZED | RAW -->	lbor
-props	props	etymologia	<-- NORMALIZED | RAW -->	bor
-pro-	prō-	etymologia	<-- NORMALIZED | RAW -->	lbor
-hydro-	ὑδρο-	etymologia	<-- NORMALIZED | RAW -->	lbor
-post-	post	etymologia	<-- NORMALIZED | RAW -->	der
-magneto-	μαγνῆτις	etymologia	<-- NORMALIZED | RAW -->	der
-pan-	πᾰν-	etymologia	<-- NORMALIZED | RAW -->	der
-fana	Fahne	etymologia	<-- NORMALIZED | RAW -->	bor
-holo-	ὅλος	etymologia	<-- NORMALIZED | RAW -->	der
-onto-	ὤν	etymologia	<-- NORMALIZED | RAW -->	der
-tip-top	tiptop	etymologia	<-- NORMALIZED | RAW -->	bor
-haplo-	ἁπλόος	etymologia	<-- NORMALIZED | RAW -->	der
-stricte	stricte	etymologia	<-- NORMALIZED | RAW -->	ubor
-trochę	trochę	etymologia	<-- NORMALIZED | RAW -->	inh
-notabene	notā bene	etymologia	<-- NORMALIZED | RAW -->	lbor
-logo-	λόγος	etymologia	<-- NORMALIZED | RAW -->	der
-opak	*opakъ	etymologia	<-- NORMALIZED | RAW -->	inh
-glotto-	γλῶττα	etymologia	<-- NORMALIZED | RAW -->	der
-ornito-	ὄρνις	etymologia	<-- NORMALIZED | RAW -->	der
-oro-	ὄρος	etymologia	<-- NORMALIZED | RAW -->	der
-steno-	στενός	etymologia	<-- NORMALIZED | RAW -->	der
-kardio-	καρδία	etymologia	<-- NORMALIZED | RAW -->	der
-homeo-	ὅμοιος	etymologia	<-- NORMALIZED | RAW -->	der
-wzdłuż	*vъz dľ̥žь	etymologia	<-- NORMALIZED | RAW -->	inh
-fakt dokonany	fait accompli	etymologia	<-- NORMALIZED | RAW -->	calque
-obóz koncentracyjny	Konzentrationslager	etymologia	<-- NORMALIZED | RAW -->	calque
-tu jest pies pogrzebany	da liegt der Hund begraben	etymologia	<-- NORMALIZED | RAW -->	calque
-ko-	co-	etymologia	<-- NORMALIZED | RAW -->	lbor
--c	*-ťi	etymologia	<-- NORMALIZED | RAW -->	inh
-melo-	μέλος	etymologia	<-- NORMALIZED | RAW -->	der
-serwus	servus	etymologia	<-- NORMALIZED | RAW -->	lbor
-mano-	μανός	etymologia	<-- NORMALIZED | RAW -->	der
-amfi-	ἀμφί	etymologia	<-- NORMALIZED | RAW -->	der
-mielo-	μυελός	etymologia	<-- NORMALIZED | RAW -->	der
-wice-	vice-	etymologia	<-- NORMALIZED | RAW -->	lbor
-chytać	*xytati	etymologia	<-- NORMALIZED | RAW -->	inh
-póki co	пока́ что	etymologia	<-- NORMALIZED | RAW -->	calque
-ówdzie	*ovъde	etymologia	<-- NORMALIZED | RAW -->	inh
-na pohybel	на поги́бель	etymologia	<-- NORMALIZED | RAW -->	bor
-mudzić	mudzić	etymologia	<-- NORMALIZED | RAW -->	inh
-ziem	*zèmь	etymologia	<-- NORMALIZED | RAW -->	inh
-kseno-	ξένος	etymologia	<-- NORMALIZED | RAW -->	der
-oksy-	ὀξύς	etymologia	<-- NORMALIZED | RAW -->	bor
-kortyko-	cortex	etymologia	<-- NORMALIZED | RAW -->	der
-izo-	ἴσος	etymologia	<-- NORMALIZED | RAW -->	der
-galakto-	γάλα	etymologia	<-- NORMALIZED | RAW -->	der
-gineko-	γυναικός	etymologia	<-- NORMALIZED | RAW -->	der
-gliko-	γλυκύς	etymologia	<-- NORMALIZED | RAW -->	der
-gloso-	γλῶσσᾰ	etymologia	<-- NORMALIZED | RAW -->	der
-granulo-	granulum	etymologia	<-- NORMALIZED | RAW -->	der
-higro-	ὑγρός	etymologia	<-- NORMALIZED | RAW -->	der
-hipso-	ὕψος	etymologia	<-- NORMALIZED | RAW -->	der
-apiać	опя́ть	etymologia	<-- NORMALIZED | RAW -->	bor
-sklero-	σκληρός	etymologia	<-- NORMALIZED | RAW -->	der
-na abarot	наоборо́т	etymologia	<-- NORMALIZED | RAW -->	bor
-póty	*po ty	etymologia	<-- NORMALIZED | RAW -->	inh
-wżdy	wżdy	etymologia	<-- NORMALIZED | RAW -->	inh
-dęba	ди́ба	etymologia	<-- NORMALIZED | RAW -->	bor
-gloka	Glocke	etymologia	<-- NORMALIZED | RAW -->	bor
-bezlisz	bezlisz	etymologia	<-- NORMALIZED | RAW -->	inh
-anksel	Hangsel	etymologia	<-- NORMALIZED | RAW -->	bor
-bólca	Bolzen	etymologia	<-- NORMALIZED | RAW -->	bor
-cetno	cetno	etymologia	<-- NORMALIZED | RAW -->	inh
-socjo-	socius	etymologia	<-- NORMALIZED | RAW -->	lbor
-szpel	Speil	etymologia	<-- NORMALIZED | RAW -->	bor
-ordnung	Ordnung	etymologia	<-- NORMALIZED | RAW -->	bor
-pośrodek	pośrodek	etymologia	<-- NORMALIZED | RAW -->	inh
-hónem	honem	etymologia	<-- NORMALIZED | RAW -->	bor
-wsegdy	wszegdy	etymologia	<-- NORMALIZED | RAW -->	inh
-szczupać	*ščupati	etymologia	<-- NORMALIZED | RAW -->	inh
-unistorzyć	уничто́жить	etymologia	<-- NORMALIZED | RAW -->	bor
-ausius	Ausschuss	etymologia	<-- NORMALIZED | RAW -->	bor
-a	Ala	przykład afiksu	<-- NORMALIZED | RAW -->	
-mimo	mimochodem	przykład afiksu	<-- NORMALIZED | RAW -->	
-no	stegno	przykład afiksu	<-- NORMALIZED | RAW -->	
-cha	Pietrucha	przykład afiksu	<-- NORMALIZED | RAW -->	
-owicz	Ihnatowicz	przykład afiksu	<-- NORMALIZED | RAW -->	
-ować	legitymować	przykład afiksu	<-- NORMALIZED | RAW -->	
-ia	Genia	przykład afiksu	<-- NORMALIZED | RAW -->	
-ć	aboć	przykład afiksu	<-- NORMALIZED | RAW -->	
-ż	aliż	przykład afiksu	<-- NORMALIZED | RAW -->	
-cha	Teocha	przykład afiksu	<-- NORMALIZED | RAW -->	
-ka	Uliśka	przykład afiksu	<-- NORMALIZED | RAW -->	
-sia	Uliśka	przykład afiksu	<-- NORMALIZED | RAW -->	
-ądź	chylądzią	przykład afiksu	<-- NORMALIZED | RAW -->	
-ob	obświarczyć	przykład afiksu	<-- NORMALIZED | RAW -->	
-ia	Ruzia	przykład afiksu	<-- NORMALIZED | RAW -->	
-owa	Wychowa	przykład afiksu	<-- NORMALIZED | RAW -->	
-ać	chrochać	przykład afiksu	<-- NORMALIZED | RAW -->	
-ować	taraszkować	przykład afiksu	<-- NORMALIZED | RAW -->	
-ś	Jędryś	przykład afiksu	<-- NORMALIZED | RAW -->	
-od	odchrzypnąć	przykład afiksu	<-- NORMALIZED | RAW -->	
-uś	Aguś	przykład afiksu	<-- NORMALIZED | RAW -->	
-ać	znowiać	przykład afiksu	<-- NORMALIZED | RAW -->	
+source	target	relation_type
+cop	Zopf	etymologia: zapożyczenie
+knag	Knagge	etymologia: zapożyczenie
+fana	Fahne	etymologia: zapożyczenie
+tip-top	tiptop	etymologia: zapożyczenie
+serwus	servus	etymologia: zapożyczenie książkowe
+gloka	Glocke	etymologia: zapożyczenie
+anksel	Hangsel	etymologia: zapożyczenie
+bólca	Bolzen	etymologia: zapożyczenie
+szpel	Speil	etymologia: zapożyczenie
+ordnung	Ordnung	etymologia: zapożyczenie
+hónem	honem	etymologia: zapożyczenie
+wsegdy	wszegdy	etymologia: wyraz rodzimy
+ausius	Ausschuss	etymologia: zapożyczenie
+elo	hello	etymologia
+bars	bardzo	etymologia
+maks	maksimum	etymologia
+lisa	liszka	etymologia
+reta	ratować	etymologia
+Klima	Klemens	etymologia
+samum	Samum	etymologia
+fuk	fukać	etymologia
+drugie	drugi	etymologia
+rypa	rypać	etymologia
+spiseg	spisek	etymologia
+dołu	dół	etymologia
+odrobinę	odrobina	etymologia
+biegiem	bieg	etymologia
+jada	jadać	etymologia
+skosem	skos	etymologia
+zbij	zbijać	etymologia
+pędem	pęd	etymologia
+górką	górka	etymologia
+kez	kedyz	etymologia
+ukradkiem	ukradek	etymologia
+półgębkiem	półgębek	etymologia
+iksde	XD	etymologia
+alternatą	alternata	etymologia
+wynos	wynosić	etymologia
+kapiszi	capisci	etymologia
+omackiem	omacek	etymologia
+Froncek	Franciszek	etymologia
+Łuka	Łukasz	etymologia
+Wichta	Wichtora	etymologia
+durchem	durch	etymologia
+omóna	omanić	etymologia
+przepusta	przepuścić	etymologia
+supernacja	subordynacja	etymologia
+chachmęt	chachmęcić	etymologia
+memel	Memel	etymologia
+mytłać	mytlić	etymologia
+pokracz	pokraczać	etymologia
+naprochy	naprószyć	etymologia
+onoraz	jednoraz	etymologia
+zawdy	zawżdy	etymologia
+kołowrot	kołowrotek	etymologia
+jęka	jęknąć	etymologia
+dziaka	dziakać	etymologia
+zgłęba	zgłębić	etymologia
+pobłoga	pobłożyć	etymologia
+przerąb	przerąbać	etymologia
+poskuta	poskutać	etymologia
+spława	spławić	etymologia
+czajkiem	czaić	etymologia
+przekomary	przekomarzać	etymologia
+wyćwika	wyćwiczyć	etymologia
+wszeń	wszędzie	etymologia
+przełaz	przełazić	etymologia
+upodoba	upodobać	etymologia
+odrzyny	odrzynać	etymologia
+gawrosz	gavroche	etymologia
+swędra	swędzieć	etymologia
+zdziery	zdzierać	etymologia
+koleją	kolej	etymologia
+kurła	kurwa	etymologia
+Młódka	młódka	etymologia
+skręta	skręcić	etymologia
+sporząda	sporządzić	etymologia
+wydzierz	wydzierżawić	etymologia
+a	Ala	przykład afiksu
+mimo	mimochodem	przykład afiksu
+no	stegno	przykład afiksu
+cha	Pietrucha	przykład afiksu
+owicz	Ihnatowicz	przykład afiksu
+ować	legitymować	przykład afiksu
+ia	Genia	przykład afiksu
+ć	aboć	przykład afiksu
+ż	aliż	przykład afiksu
+cha	Teocha	przykład afiksu
+ka	Uliśka	przykład afiksu
+sia	Uliśka	przykład afiksu
+ądź	chylądzią	przykład afiksu
+ob	obświarczyć	przykład afiksu
+ia	Ruzia	przykład afiksu
+owa	Wychowa	przykład afiksu
+ać	chrochać	przykład afiksu
+ować	taraszkować	przykład afiksu
+ś	Jędryś	przykład afiksu
+od	odchrzypnąć	przykład afiksu
+uś	Aguś	przykład afiksu
+ać	znowiać	przykład afiksu

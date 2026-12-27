@@ -1,0 +1,822 @@
+dataset	form	lemma	pos	podklasa	odm.liczba	odm.przypadek	odm.rodzaj	czas.tryb	czas.aspekt	czas.zaprzeczenie	czas.aglutynacyjność	czas.przechodniość	czas_zaim.osoba	przym_przysl.stopień	rzecz.plurale_tantum	rzecz.singulare_tantum	rzecz_licz.zbiorowość	licz.składnia	zaim.akcent	zaim.poprzyimkowość	fon.wokaliczność	skrot.kropka	slowotw.typ	segmentation
+ccpl	noty	nota	rzeczownik		mnoga	biernik	żeński																	
+ccpl	not	nota	rzeczownik		mnoga	dopełniacz	żeński																	
+kaikki_enwiktionary	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpała	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpało	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpali	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpały	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpały	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący					trzecia											
+kaikki_enwiktionary	ćpa	ćpać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany				trzecia											
+kaikki_enwiktionary	ćpano	ćpać	czasownik	forma bezosobowa				oznajmujący																
+kaikki_enwiktionary	ćpam	ćpać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany				pierwsza											
+kaikki_enwiktionary	ćpaj	ćpać	czasownik		pojedyncza			rozkazujący					druga											
+kaikki_enwiktionary	nocie	nota	rzeczownik		pojedyncza	celownik																		
+kaikki_enwiktionary	nocie	nota	rzeczownik		pojedyncza	miejscownik																		
+kaikki_enwiktionary	notę	nota	rzeczownik		pojedyncza	biernik																		
+kaikki_enwiktionary	notą	nota	rzeczownik		pojedyncza	narzędnik																		
+kaikki_plwiktionary	dębiczanki	dębiczanka	rzeczownik		mnoga	mianownik	żeński																	
+kaikki_plwiktionary	dębiczanki	dębiczanka	rzeczownik		pojedyncza	dopełniacz	żeński																	
+kaikki_plwiktionary	dębiczanek	dębiczanka	rzeczownik		mnoga	dopełniacz	żeński																	
+kaikki_plwiktionary	dębiczance	dębiczanka	rzeczownik		pojedyncza	celownik	żeński																	
+kaikki_plwiktionary	dębiczankom	dębiczanka	rzeczownik		mnoga	celownik	żeński																	
+kaikki_plwiktionary	dębiczankę	dębiczanka	rzeczownik		pojedyncza	biernik	żeński																	
+kaikki_plwiktionary	dębiczanki	dębiczanka	rzeczownik		mnoga	biernik	żeński																	
+kaikki_plwiktionary	dębiczanką	dębiczanka	rzeczownik		pojedyncza	narzędnik	żeński																	
+kaikki_plwiktionary	dębiczankami	dębiczanka	rzeczownik		mnoga	narzędnik	żeński																	
+kaikki_plwiktionary	dębiczance	dębiczanka	rzeczownik		pojedyncza	miejscownik	żeński																	
+kaikki_plwiktionary	dębiczankach	dębiczanka	rzeczownik		mnoga	miejscownik	żeński																	
+kaikki_plwiktionary	dębiczanko	dębiczanka	rzeczownik		pojedyncza	wołacz	żeński																	
+kaikki_plwiktionary	dębiczanki	dębiczanka	rzeczownik		mnoga	wołacz	żeński																	
+kaikki_plwiktionary	dębiczanka	dębiczanka	rzeczownik				żeński																	
+kaikki_plwiktionary		nota	rzeczownik				żeński																	
+morphynet		ćpać	czasownik																					
+morphynet		nota	rzeczownik																					
+morphynet		dębiczanka	rzeczownik																					
+morphynet		kapslowy	przymiotnik																					
+nkjp1m	nota	nota		obcy nieodmienny																				
+plwordnet		dębiczanka	rzeczownik																					
+plwordnet		kapslowy	przymiotnik																					
+plwordnet		ćpać	czasownik																					
+plwordnet		nota	rzeczownik																					
+plwordnet		apetyczniejszy	przymiotnik																					
+polimorf	ćpacie	ćpać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany				druga											
+polimorf	ćpać	ćpać	czasownik	bezokolicznik					niedokonany															
+polimorf	ćpa	ćpać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany				trzecia											
+polimorf	ćpająca	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	żeński		niedokonany	twierdząca														
+polimorf	ćpająca	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	żeński		niedokonany	twierdząca														
+polimorf	niećpająca	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	żeński		niedokonany	przecząca														
+polimorf	niećpająca	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	żeński		niedokonany	przecząca														
+polimorf	ćpającą	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	żeński		niedokonany	twierdząca														
+polimorf	ćpającą	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	żeński		niedokonany	twierdząca														
+polimorf	niećpającą	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	żeński		niedokonany	przecząca														
+polimorf	niećpającą	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	żeński		niedokonany	przecząca														
+polimorf	ćpając	ćpać	czasownik	imiesłów przysłówkowy współczesny					niedokonany															
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	żeński		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	nijaki		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	żeński		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	nijaki		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	żeński		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	nijaki		niedokonany	twierdząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	żeński		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	nijaki		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	żeński		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	nijaki		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski żywotny		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	żeński		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	nijaki		niedokonany	przecząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	nijaki		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	nijaki		niedokonany	twierdząca														
+polimorf	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	nijaki		niedokonany	twierdząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	nijaki		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	nijaki		niedokonany	przecząca														
+polimorf	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	nijaki		niedokonany	przecząca														
+polimorf	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski żywotny		niedokonany	twierdząca														
+polimorf	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski żywotny		niedokonany	przecząca														
+polimorf	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	nijaki		niedokonany	twierdząca														
+polimorf	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski osobowy		niedokonany	przecząca														
+polimorf	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski żywotny		niedokonany	przecząca														
+polimorf	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	nijaki		niedokonany	przecząca														
+polimorf	ćpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	żeński		niedokonany	twierdząca														
+polimorf	ćpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	żeński		niedokonany	twierdząca														
+polimorf	ćpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	żeński		niedokonany	twierdząca														
+polimorf	niećpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	żeński		niedokonany	przecząca														
+polimorf	niećpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	żeński		niedokonany	przecząca														
+polimorf	niećpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	żeński		niedokonany	przecząca														
+polimorf	ćpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	nijaki		niedokonany	twierdząca														
+polimorf	niećpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	nijaki		niedokonany	przecząca														
+polimorf	ćpająco	ćpać	czasownik	przysłówek odimiesłowowy																				
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski osobowy		niedokonany	twierdząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski osobowy		niedokonany	przecząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	żeński		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	nijaki		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	żeński		niedokonany	twierdząca														
+polimorf	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	nijaki		niedokonany	twierdząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski osobowy		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski żywotny		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	żeński		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	nijaki		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	żeński		niedokonany	przecząca														
+polimorf	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	nijaki		niedokonany	przecząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski osobowy		niedokonany	twierdząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski osobowy		niedokonany	przecząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski nieżywotny		niedokonany	przecząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski nieżywotny		niedokonany	twierdząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski osobowy		niedokonany	przecząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski żywotny		niedokonany	przecząca														
+polimorf	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski nieżywotny		niedokonany	przecząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	żeński		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	nijaki		niedokonany	twierdząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	żeński		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	nijaki		niedokonany	przecząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	nijaki		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	nijaki		niedokonany	twierdząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	nijaki		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	nijaki		niedokonany	przecząca														
+polimorf	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski osobowy		niedokonany	twierdząca														
+polimorf	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski żywotny		niedokonany	twierdząca														
+polimorf	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski nieżywotny		niedokonany	twierdząca														
+polimorf	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	żeński		niedokonany	twierdząca														
+polimorf	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	nijaki		niedokonany	twierdząca														
+polimorf	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski osobowy		niedokonany	przecząca														
+polimorf	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski żywotny		niedokonany	przecząca														
+polimorf	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski nieżywotny		niedokonany	przecząca														
+polimorf	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	żeński		niedokonany	przecząca														
+polimorf	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	nijaki		niedokonany	przecząca														
+polimorf	ćpają	ćpać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany				trzecia											
+polimorf	ćpajcie	ćpać	czasownik		mnoga			rozkazujący	niedokonany				druga											
+polimorf	ćpaj	ćpać	czasownik		pojedyncza			rozkazujący	niedokonany				druga											
+polimorf	ćpajmy	ćpać	czasownik		mnoga			rozkazujący	niedokonany				pierwsza											
+polimorf	ćpali	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany															
+polimorf	ćpali	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany				trzecia											
+polimorf	ćpaliby	ćpać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany				trzecia											
+polimorf	ćpalibyśmy	ćpać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpalibyście	ćpać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany				druga											
+polimorf	ćpaliśmy	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpaliście	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany				druga											
+polimorf	ćpała	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	niedokonany															
+polimorf	ćpała	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	niedokonany				trzecia											
+polimorf	ćpałaby	ćpać	czasownik		pojedyncza		żeński	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałabym	ćpać	czasownik		pojedyncza		żeński	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałabyś	ćpać	czasownik		pojedyncza		żeński	przypuszczający	niedokonany				druga											
+polimorf	ćpałam	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałaś	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	niedokonany				druga											
+polimorf	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany															
+polimorf	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący	niedokonany															
+polimorf	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący	niedokonany															
+polimorf	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany				trzecia											
+polimorf	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący	niedokonany				trzecia											
+polimorf	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący	niedokonany				trzecia											
+polimorf	ćpałby	ćpać	czasownik		pojedyncza		męski osobowy	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałby	ćpać	czasownik		pojedyncza		męski żywotny	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałby	ćpać	czasownik		pojedyncza		męski nieżywotny	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałbym	ćpać	czasownik		pojedyncza		męski osobowy	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałbym	ćpać	czasownik		pojedyncza		męski żywotny	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałbym	ćpać	czasownik		pojedyncza		męski nieżywotny	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałbyś	ćpać	czasownik		pojedyncza		męski osobowy	przypuszczający	niedokonany				druga											
+polimorf	ćpałbyś	ćpać	czasownik		pojedyncza		męski żywotny	przypuszczający	niedokonany				druga											
+polimorf	ćpałbyś	ćpać	czasownik		pojedyncza		męski nieżywotny	przypuszczający	niedokonany				druga											
+polimorf	ćpałem	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałem	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałem	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałeś	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany				druga											
+polimorf	ćpałeś	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący	niedokonany				druga											
+polimorf	ćpałeś	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący	niedokonany				druga											
+polimorf	ćpało	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany															
+polimorf	ćpało	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany				trzecia											
+polimorf	ćpałoby	ćpać	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałobym	ćpać	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałobyś	ćpać	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany				druga											
+polimorf	ćpałom	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałoś	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany				druga											
+polimorf	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący	niedokonany															
+polimorf	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący	niedokonany															
+polimorf	ćpały	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący	niedokonany															
+polimorf	ćpały	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący	niedokonany															
+polimorf	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący	niedokonany				trzecia											
+polimorf	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący	niedokonany				trzecia											
+polimorf	ćpały	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący	niedokonany				trzecia											
+polimorf	ćpały	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący	niedokonany				trzecia											
+polimorf	ćpałyby	ćpać	czasownik		mnoga		męski żywotny	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałyby	ćpać	czasownik		mnoga		męski nieżywotny	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałyby	ćpać	czasownik		mnoga		żeński	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałyby	ćpać	czasownik		mnoga		nijaki	przypuszczający	niedokonany				trzecia											
+polimorf	ćpałybyśmy	ćpać	czasownik		mnoga		męski żywotny	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałybyśmy	ćpać	czasownik		mnoga		męski nieżywotny	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałybyśmy	ćpać	czasownik		mnoga		żeński	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałybyśmy	ćpać	czasownik		mnoga		nijaki	przypuszczający	niedokonany				pierwsza											
+polimorf	ćpałybyście	ćpać	czasownik		mnoga		męski żywotny	przypuszczający	niedokonany				druga											
+polimorf	ćpałybyście	ćpać	czasownik		mnoga		męski nieżywotny	przypuszczający	niedokonany				druga											
+polimorf	ćpałybyście	ćpać	czasownik		mnoga		żeński	przypuszczający	niedokonany				druga											
+polimorf	ćpałybyście	ćpać	czasownik		mnoga		nijaki	przypuszczający	niedokonany				druga											
+polimorf	ćpałyśmy	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałyśmy	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałyśmy	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałyśmy	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący	niedokonany				pierwsza											
+polimorf	ćpałyście	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący	niedokonany				druga											
+polimorf	ćpałyście	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący	niedokonany				druga											
+polimorf	ćpałyście	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący	niedokonany				druga											
+polimorf	ćpałyście	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący	niedokonany				druga											
+polimorf	ćpam	ćpać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany				pierwsza											
+polimorf	ćpamy	ćpać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany				pierwsza											
+polimorf	ćpaniach	ćpać	czasownik	rzeczownik odsłowny	mnoga	miejscownik	nijaki		niedokonany	twierdząca														
+polimorf	niećpaniach	ćpać	czasownik	rzeczownik odsłowny	mnoga	miejscownik	nijaki		niedokonany	przecząca														
+polimorf	ćpania	ćpać	czasownik	rzeczownik odsłowny	mnoga	mianownik	nijaki		niedokonany	twierdząca														
+polimorf	ćpania	ćpać	czasownik	rzeczownik odsłowny	mnoga	biernik	nijaki		niedokonany	twierdząca														
+polimorf	niećpania	ćpać	czasownik	rzeczownik odsłowny	mnoga	mianownik	nijaki		niedokonany	przecząca														
+polimorf	niećpania	ćpać	czasownik	rzeczownik odsłowny	mnoga	biernik	nijaki		niedokonany	przecząca														
+polimorf	ćpania	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	dopełniacz	nijaki		niedokonany	twierdząca														
+polimorf	niećpania	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	dopełniacz	nijaki		niedokonany	przecząca														
+polimorf	ćpaniami	ćpać	czasownik	rzeczownik odsłowny	mnoga	narzędnik	nijaki		niedokonany	twierdząca														
+polimorf	niećpaniami	ćpać	czasownik	rzeczownik odsłowny	mnoga	narzędnik	nijaki		niedokonany	przecząca														
+polimorf	ćpanie	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	mianownik	nijaki		niedokonany	twierdząca														
+polimorf	ćpanie	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	biernik	nijaki		niedokonany	twierdząca														
+polimorf	niećpanie	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	mianownik	nijaki		niedokonany	przecząca														
+polimorf	niećpanie	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	biernik	nijaki		niedokonany	przecząca														
+polimorf	ćpaniem	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	narzędnik	nijaki		niedokonany	twierdząca														
+polimorf	niećpaniem	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	narzędnik	nijaki		niedokonany	przecząca														
+polimorf	ćpaniom	ćpać	czasownik	rzeczownik odsłowny	mnoga	celownik	nijaki		niedokonany	twierdząca														
+polimorf	niećpaniom	ćpać	czasownik	rzeczownik odsłowny	mnoga	celownik	nijaki		niedokonany	przecząca														
+polimorf	ćpaniu	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	celownik	nijaki		niedokonany	twierdząca														
+polimorf	ćpaniu	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	miejscownik	nijaki		niedokonany	twierdząca														
+polimorf	niećpaniu	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	celownik	nijaki		niedokonany	przecząca														
+polimorf	niećpaniu	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	miejscownik	nijaki		niedokonany	przecząca														
+polimorf	ćpano	ćpać	czasownik	forma bezosobowa				oznajmujący	niedokonany															
+polimorf	ćpań	ćpać	czasownik	rzeczownik odsłowny	mnoga	dopełniacz	nijaki		niedokonany	twierdząca														
+polimorf	niećpań	ćpać	czasownik	rzeczownik odsłowny	mnoga	dopełniacz	nijaki		niedokonany	przecząca														
+polimorf	ćpasz	ćpać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany				druga											
+polimorf	dębiczance	dębiczanka	rzeczownik		pojedyncza	celownik	żeński																	
+polimorf	dębiczance	dębiczanka	rzeczownik		pojedyncza	miejscownik	żeński																	
+polimorf	dębiczanek	dębiczanka	rzeczownik		mnoga	dopełniacz	żeński																	
+polimorf	dębiczankach	dębiczanka	rzeczownik		mnoga	miejscownik	żeński																	
+polimorf	dębiczanka	dębiczanka	rzeczownik		pojedyncza	mianownik	żeński																	
+polimorf	dębiczankami	dębiczanka	rzeczownik		mnoga	narzędnik	żeński																	
+polimorf	dębiczanką	dębiczanka	rzeczownik		pojedyncza	narzędnik	żeński																	
+polimorf	dębiczankę	dębiczanka	rzeczownik		pojedyncza	biernik	żeński																	
+polimorf	dębiczanki	dębiczanka	rzeczownik		mnoga	mianownik	żeński																	
+polimorf	dębiczanki	dębiczanka	rzeczownik		mnoga	biernik	żeński																	
+polimorf	dębiczanki	dębiczanka	rzeczownik		mnoga	wołacz	żeński																	
+polimorf	dębiczanki	dębiczanka	rzeczownik		pojedyncza	dopełniacz	żeński																	
+polimorf	dębiczanko	dębiczanka	rzeczownik		pojedyncza	wołacz	żeński																	
+polimorf	dębiczankom	dębiczanka	rzeczownik		mnoga	celownik	żeński																	
+polimorf	kapslowa	kapslowy	przymiotnik		pojedyncza	mianownik	żeński							równy										
+polimorf	kapslowa	kapslowy	przymiotnik		pojedyncza	wołacz	żeński							równy										
+polimorf	kapslową	kapslowy	przymiotnik		pojedyncza	biernik	żeński							równy										
+polimorf	kapslową	kapslowy	przymiotnik		pojedyncza	narzędnik	żeński							równy										
+polimorf	kapslowego	kapslowy	przymiotnik		pojedyncza	biernik	męski osobowy							równy										
+polimorf	kapslowego	kapslowy	przymiotnik		pojedyncza	biernik	męski żywotny							równy										
+polimorf	kapslowego	kapslowy	przymiotnik		pojedyncza	dopełniacz	męski osobowy							równy										
+polimorf	kapslowego	kapslowy	przymiotnik		pojedyncza	dopełniacz	męski żywotny							równy										
+polimorf	kapslowego	kapslowy	przymiotnik		pojedyncza	dopełniacz	męski nieżywotny							równy										
+polimorf	kapslowego	kapslowy	przymiotnik		pojedyncza	dopełniacz	nijaki							równy										
+polimorf	kapslowej	kapslowy	przymiotnik		pojedyncza	celownik	żeński							równy										
+polimorf	kapslowej	kapslowy	przymiotnik		pojedyncza	dopełniacz	żeński							równy										
+polimorf	kapslowej	kapslowy	przymiotnik		pojedyncza	miejscownik	żeński							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	biernik	męski żywotny							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	biernik	męski nieżywotny							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	biernik	żeński							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	biernik	nijaki							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	mianownik	męski żywotny							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	mianownik	męski nieżywotny							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	mianownik	żeński							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	mianownik	nijaki							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	wołacz	męski żywotny							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	wołacz	męski nieżywotny							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	wołacz	żeński							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		mnoga	wołacz	nijaki							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		pojedyncza	biernik	nijaki							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		pojedyncza	mianownik	nijaki							równy										
+polimorf	kapslowe	kapslowy	przymiotnik		pojedyncza	wołacz	nijaki							równy										
+polimorf	kapslowemu	kapslowy	przymiotnik		pojedyncza	celownik	męski osobowy							równy										
+polimorf	kapslowemu	kapslowy	przymiotnik		pojedyncza	celownik	męski żywotny							równy										
+polimorf	kapslowemu	kapslowy	przymiotnik		pojedyncza	celownik	męski nieżywotny							równy										
+polimorf	kapslowemu	kapslowy	przymiotnik		pojedyncza	celownik	nijaki							równy										
+polimorf	kapslowi	kapslowy	przymiotnik		mnoga	mianownik	męski osobowy							równy										
+polimorf	kapslowi	kapslowy	przymiotnik		mnoga	wołacz	męski osobowy							równy										
+polimorf	kapslowo	kapslowy	przymiotnik	forma złożeniowa																				
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	biernik	męski osobowy							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	męski osobowy							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	męski żywotny							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	męski nieżywotny							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	żeński							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	nijaki							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	męski osobowy							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	męski żywotny							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	męski nieżywotny							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	żeński							równy										
+polimorf	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	nijaki							równy										
+polimorf	kapslowy	kapslowy	przymiotnik		pojedyncza	biernik	męski nieżywotny							równy										
+polimorf	kapslowy	kapslowy	przymiotnik		pojedyncza	mianownik	męski osobowy							równy										
+polimorf	kapslowy	kapslowy	przymiotnik		pojedyncza	mianownik	męski żywotny							równy										
+polimorf	kapslowy	kapslowy	przymiotnik		pojedyncza	mianownik	męski nieżywotny							równy										
+polimorf	kapslowy	kapslowy	przymiotnik		pojedyncza	wołacz	męski osobowy							równy										
+polimorf	kapslowy	kapslowy	przymiotnik		pojedyncza	wołacz	męski żywotny							równy										
+polimorf	kapslowy	kapslowy	przymiotnik		pojedyncza	wołacz	męski nieżywotny							równy										
+polimorf	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	męski osobowy							równy										
+polimorf	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	męski żywotny							równy										
+polimorf	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	męski nieżywotny							równy										
+polimorf	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	żeński							równy										
+polimorf	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	nijaki							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		mnoga	celownik	męski osobowy							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		mnoga	celownik	męski żywotny							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		mnoga	celownik	męski nieżywotny							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		mnoga	celownik	żeński							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		mnoga	celownik	nijaki							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		pojedyncza	narzędnik	męski osobowy							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		pojedyncza	narzędnik	męski żywotny							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		pojedyncza	narzędnik	męski nieżywotny							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		pojedyncza	narzędnik	nijaki							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		pojedyncza	miejscownik	męski osobowy							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		pojedyncza	miejscownik	męski żywotny							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		pojedyncza	miejscownik	męski nieżywotny							równy										
+polimorf	kapslowym	kapslowy	przymiotnik		pojedyncza	miejscownik	nijaki							równy										
+polimorf	nasiarczaniach	nasiarczanie	rzeczownik		mnoga	miejscownik	nijaki										niezbiorowy							
+polimorf	nasiarczaniami	nasiarczanie	rzeczownik		mnoga	narzędnik	nijaki										niezbiorowy							
+polimorf	nasiarczania	nasiarczanie	rzeczownik		mnoga	mianownik	nijaki										niezbiorowy							
+polimorf	nasiarczania	nasiarczanie	rzeczownik		mnoga	biernik	nijaki										niezbiorowy							
+polimorf	nasiarczania	nasiarczanie	rzeczownik		mnoga	wołacz	nijaki										niezbiorowy							
+polimorf	nasiarczania	nasiarczanie	rzeczownik		pojedyncza	dopełniacz	nijaki										niezbiorowy							
+polimorf	nasiarczaniem	nasiarczanie	rzeczownik		pojedyncza	narzędnik	nijaki										niezbiorowy							
+polimorf	nasiarczanie	nasiarczanie	rzeczownik		pojedyncza	mianownik	nijaki										niezbiorowy							
+polimorf	nasiarczanie	nasiarczanie	rzeczownik		pojedyncza	biernik	nijaki										niezbiorowy							
+polimorf	nasiarczanie	nasiarczanie	rzeczownik		pojedyncza	wołacz	nijaki										niezbiorowy							
+polimorf	nasiarczaniom	nasiarczanie	rzeczownik		mnoga	celownik	nijaki										niezbiorowy							
+polimorf	nasiarczaniu	nasiarczanie	rzeczownik		pojedyncza	celownik	nijaki										niezbiorowy							
+polimorf	nasiarczaniu	nasiarczanie	rzeczownik		pojedyncza	miejscownik	nijaki										niezbiorowy							
+polimorf	nasiarczań	nasiarczanie	rzeczownik		mnoga	dopełniacz	nijaki										niezbiorowy							
+polimorf	niejarzmowościach	niejarzmowość	rzeczownik		mnoga	miejscownik	żeński																	
+polimorf	niejarzmowościami	niejarzmowość	rzeczownik		mnoga	narzędnik	żeński																	
+polimorf	niejarzmowością	niejarzmowość	rzeczownik		pojedyncza	narzędnik	żeński																	
+polimorf	niejarzmowości	niejarzmowość	rzeczownik		mnoga	dopełniacz	żeński																	
+polimorf	niejarzmowości	niejarzmowość	rzeczownik		mnoga	mianownik	żeński																	
+polimorf	niejarzmowości	niejarzmowość	rzeczownik		mnoga	biernik	żeński																	
+polimorf	niejarzmowości	niejarzmowość	rzeczownik		mnoga	wołacz	żeński																	
+polimorf	niejarzmowości	niejarzmowość	rzeczownik		pojedyncza	celownik	żeński																	
+polimorf	niejarzmowości	niejarzmowość	rzeczownik		pojedyncza	miejscownik	żeński																	
+polimorf	niejarzmowości	niejarzmowość	rzeczownik		pojedyncza	dopełniacz	żeński																	
+polimorf	niejarzmowości	niejarzmowość	rzeczownik		pojedyncza	wołacz	żeński																	
+polimorf	niejarzmowościom	niejarzmowość	rzeczownik		mnoga	celownik	żeński																	
+polimorf	niejarzmowość	niejarzmowość	rzeczownik		pojedyncza	biernik	żeński																	
+polimorf	niejarzmowość	niejarzmowość	rzeczownik		pojedyncza	mianownik	żeński																	
+polimorf	nocie	nota	rzeczownik		pojedyncza	celownik	żeński																	
+polimorf	nocie	nota	rzeczownik		pojedyncza	miejscownik	żeński																	
+polimorf	notach	nota	rzeczownik		mnoga	miejscownik	żeński																	
+polimorf	notami	nota	rzeczownik		mnoga	narzędnik	żeński																	
+polimorf	nota	nota	rzeczownik		pojedyncza	mianownik	żeński																	
+polimorf	notą	nota	rzeczownik		pojedyncza	narzędnik	żeński																	
+polimorf	notę	nota	rzeczownik		pojedyncza	biernik	żeński																	
+polimorf	not	nota	rzeczownik		mnoga	dopełniacz	żeński																	
+polimorf	notom	nota	rzeczownik		mnoga	celownik	żeński																	
+polimorf	noto	nota	rzeczownik		pojedyncza	wołacz	żeński																	
+polimorf	noty	nota	rzeczownik		mnoga	mianownik	żeński																	
+polimorf	noty	nota	rzeczownik		mnoga	biernik	żeński																	
+polimorf	noty	nota	rzeczownik		mnoga	wołacz	żeński																	
+polimorf	noty	nota	rzeczownik		pojedyncza	dopełniacz	żeński																	
+polimorf	obchodowościach	obchodowość	rzeczownik		mnoga	miejscownik	żeński																	
+polimorf	obchodowościami	obchodowość	rzeczownik		mnoga	narzędnik	żeński																	
+polimorf	obchodowością	obchodowość	rzeczownik		pojedyncza	narzędnik	żeński																	
+polimorf	obchodowości	obchodowość	rzeczownik		mnoga	dopełniacz	żeński																	
+polimorf	obchodowości	obchodowość	rzeczownik		mnoga	mianownik	żeński																	
+polimorf	obchodowości	obchodowość	rzeczownik		mnoga	biernik	żeński																	
+polimorf	obchodowości	obchodowość	rzeczownik		mnoga	wołacz	żeński																	
+polimorf	obchodowości	obchodowość	rzeczownik		pojedyncza	celownik	żeński																	
+polimorf	obchodowości	obchodowość	rzeczownik		pojedyncza	miejscownik	żeński																	
+polimorf	obchodowości	obchodowość	rzeczownik		pojedyncza	dopełniacz	żeński																	
+polimorf	obchodowości	obchodowość	rzeczownik		pojedyncza	wołacz	żeński																	
+polimorf	obchodowościom	obchodowość	rzeczownik		mnoga	celownik	żeński																	
+polimorf	obchodowość	obchodowość	rzeczownik		pojedyncza	biernik	żeński																	
+polimorf	obchodowość	obchodowość	rzeczownik		pojedyncza	mianownik	żeński																	
+sgjp	dębiczance	dębiczanka	rzeczownik		pojedyncza	celownik	żeński																	
+sgjp	dębiczance	dębiczanka	rzeczownik		pojedyncza	miejscownik	żeński																	
+sgjp	dębiczanek	dębiczanka	rzeczownik		mnoga	dopełniacz	żeński																	
+sgjp	dębiczanka	dębiczanka	rzeczownik		pojedyncza	mianownik	żeński																	
+sgjp	dębiczankach	dębiczanka	rzeczownik		mnoga	miejscownik	żeński																	
+sgjp	dębiczankami	dębiczanka	rzeczownik		mnoga	narzędnik	żeński																	
+sgjp	dębiczanki	dębiczanka	rzeczownik		mnoga	mianownik	żeński																	
+sgjp	dębiczanki	dębiczanka	rzeczownik		mnoga	biernik	żeński																	
+sgjp	dębiczanki	dębiczanka	rzeczownik		mnoga	wołacz	żeński																	
+sgjp	dębiczanki	dębiczanka	rzeczownik		pojedyncza	dopełniacz	żeński																	
+sgjp	dębiczanko	dębiczanka	rzeczownik		pojedyncza	wołacz	żeński																	
+sgjp	dębiczankom	dębiczanka	rzeczownik		mnoga	celownik	żeński																	
+sgjp	dębiczanką	dębiczanka	rzeczownik		pojedyncza	narzędnik	żeński																	
+sgjp	dębiczankę	dębiczanka	rzeczownik		pojedyncza	biernik	żeński																	
+sgjp	kapslowa	kapslowy	przymiotnik		pojedyncza	mianownik	żeński							równy										
+sgjp	kapslowa	kapslowy	przymiotnik		pojedyncza	wołacz	żeński							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	biernik	męski żywotny							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	biernik	męski nieżywotny							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	biernik	żeński							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	biernik	nijaki							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	mianownik	męski żywotny							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	mianownik	męski nieżywotny							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	mianownik	żeński							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	mianownik	nijaki							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	wołacz	męski żywotny							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	wołacz	męski nieżywotny							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	wołacz	żeński							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		mnoga	wołacz	nijaki							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		pojedyncza	biernik	nijaki							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		pojedyncza	mianownik	nijaki							równy										
+sgjp	kapslowe	kapslowy	przymiotnik		pojedyncza	wołacz	nijaki							równy										
+sgjp	kapslowego	kapslowy	przymiotnik		pojedyncza	biernik	męski osobowy							równy										
+sgjp	kapslowego	kapslowy	przymiotnik		pojedyncza	biernik	męski żywotny							równy										
+sgjp	kapslowego	kapslowy	przymiotnik		pojedyncza	dopełniacz	męski osobowy							równy										
+sgjp	kapslowego	kapslowy	przymiotnik		pojedyncza	dopełniacz	męski żywotny							równy										
+sgjp	kapslowego	kapslowy	przymiotnik		pojedyncza	dopełniacz	męski nieżywotny							równy										
+sgjp	kapslowego	kapslowy	przymiotnik		pojedyncza	dopełniacz	nijaki							równy										
+sgjp	kapslowej	kapslowy	przymiotnik		pojedyncza	celownik	żeński							równy										
+sgjp	kapslowej	kapslowy	przymiotnik		pojedyncza	dopełniacz	żeński							równy										
+sgjp	kapslowej	kapslowy	przymiotnik		pojedyncza	miejscownik	żeński							równy										
+sgjp	kapslowemu	kapslowy	przymiotnik		pojedyncza	celownik	męski osobowy							równy										
+sgjp	kapslowemu	kapslowy	przymiotnik		pojedyncza	celownik	męski żywotny							równy										
+sgjp	kapslowemu	kapslowy	przymiotnik		pojedyncza	celownik	męski nieżywotny							równy										
+sgjp	kapslowemu	kapslowy	przymiotnik		pojedyncza	celownik	nijaki							równy										
+sgjp	kapslowi	kapslowy	przymiotnik		mnoga	mianownik	męski osobowy							równy										
+sgjp	kapslowi	kapslowy	przymiotnik		mnoga	wołacz	męski osobowy							równy										
+sgjp	kapslowo	kapslowy	przymiotnik	forma złożeniowa																				
+sgjp	kapslowy	kapslowy	przymiotnik		pojedyncza	biernik	męski nieżywotny							równy										
+sgjp	kapslowy	kapslowy	przymiotnik		pojedyncza	mianownik	męski osobowy							równy										
+sgjp	kapslowy	kapslowy	przymiotnik		pojedyncza	mianownik	męski żywotny							równy										
+sgjp	kapslowy	kapslowy	przymiotnik		pojedyncza	mianownik	męski nieżywotny							równy										
+sgjp	kapslowy	kapslowy	przymiotnik		pojedyncza	wołacz	męski osobowy							równy										
+sgjp	kapslowy	kapslowy	przymiotnik		pojedyncza	wołacz	męski żywotny							równy										
+sgjp	kapslowy	kapslowy	przymiotnik		pojedyncza	wołacz	męski nieżywotny							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	biernik	męski osobowy							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	męski osobowy							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	męski żywotny							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	męski nieżywotny							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	żeński							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	dopełniacz	nijaki							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	męski osobowy							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	męski żywotny							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	męski nieżywotny							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	żeński							równy										
+sgjp	kapslowych	kapslowy	przymiotnik		mnoga	miejscownik	nijaki							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		mnoga	celownik	męski osobowy							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		mnoga	celownik	męski żywotny							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		mnoga	celownik	męski nieżywotny							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		mnoga	celownik	żeński							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		mnoga	celownik	nijaki							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		pojedyncza	narzędnik	męski osobowy							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		pojedyncza	narzędnik	męski żywotny							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		pojedyncza	narzędnik	męski nieżywotny							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		pojedyncza	narzędnik	nijaki							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		pojedyncza	miejscownik	męski osobowy							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		pojedyncza	miejscownik	męski żywotny							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		pojedyncza	miejscownik	męski nieżywotny							równy										
+sgjp	kapslowym	kapslowy	przymiotnik		pojedyncza	miejscownik	nijaki							równy										
+sgjp	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	męski osobowy							równy										
+sgjp	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	męski żywotny							równy										
+sgjp	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	męski nieżywotny							równy										
+sgjp	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	żeński							równy										
+sgjp	kapslowymi	kapslowy	przymiotnik		mnoga	narzędnik	nijaki							równy										
+sgjp	kapslową	kapslowy	przymiotnik		pojedyncza	biernik	żeński							równy										
+sgjp	kapslową	kapslowy	przymiotnik		pojedyncza	narzędnik	żeński							równy										
+sgjp	nasiarczania	nasiarczanie	rzeczownik		mnoga	mianownik	nijaki										niezbiorowy							
+sgjp	nasiarczania	nasiarczanie	rzeczownik		mnoga	biernik	nijaki										niezbiorowy							
+sgjp	nasiarczania	nasiarczanie	rzeczownik		mnoga	wołacz	nijaki										niezbiorowy							
+sgjp	nasiarczania	nasiarczanie	rzeczownik		pojedyncza	dopełniacz	nijaki										niezbiorowy							
+sgjp	nasiarczaniach	nasiarczanie	rzeczownik		mnoga	miejscownik	nijaki										niezbiorowy							
+sgjp	nasiarczaniami	nasiarczanie	rzeczownik		mnoga	narzędnik	nijaki										niezbiorowy							
+sgjp	nasiarczanie	nasiarczanie	rzeczownik		pojedyncza	mianownik	nijaki										niezbiorowy							
+sgjp	nasiarczanie	nasiarczanie	rzeczownik		pojedyncza	biernik	nijaki										niezbiorowy							
+sgjp	nasiarczanie	nasiarczanie	rzeczownik		pojedyncza	wołacz	nijaki										niezbiorowy							
+sgjp	nasiarczaniem	nasiarczanie	rzeczownik		pojedyncza	narzędnik	nijaki										niezbiorowy							
+sgjp	nasiarczaniom	nasiarczanie	rzeczownik		mnoga	celownik	nijaki										niezbiorowy							
+sgjp	nasiarczaniu	nasiarczanie	rzeczownik		pojedyncza	celownik	nijaki										niezbiorowy							
+sgjp	nasiarczaniu	nasiarczanie	rzeczownik		pojedyncza	miejscownik	nijaki										niezbiorowy							
+sgjp	nasiarczań	nasiarczanie	rzeczownik		mnoga	dopełniacz	nijaki										niezbiorowy							
+sgjp	niejarzmowości	niejarzmowość	rzeczownik		mnoga	dopełniacz	żeński																	
+sgjp	niejarzmowości	niejarzmowość	rzeczownik		mnoga	mianownik	żeński																	
+sgjp	niejarzmowości	niejarzmowość	rzeczownik		mnoga	biernik	żeński																	
+sgjp	niejarzmowości	niejarzmowość	rzeczownik		mnoga	wołacz	żeński																	
+sgjp	niejarzmowości	niejarzmowość	rzeczownik		pojedyncza	celownik	żeński																	
+sgjp	niejarzmowości	niejarzmowość	rzeczownik		pojedyncza	miejscownik	żeński																	
+sgjp	niejarzmowości	niejarzmowość	rzeczownik		pojedyncza	dopełniacz	żeński																	
+sgjp	niejarzmowości	niejarzmowość	rzeczownik		pojedyncza	wołacz	żeński																	
+sgjp	niejarzmowościach	niejarzmowość	rzeczownik		mnoga	miejscownik	żeński																	
+sgjp	niejarzmowościami	niejarzmowość	rzeczownik		mnoga	narzędnik	żeński																	
+sgjp	niejarzmowościom	niejarzmowość	rzeczownik		mnoga	celownik	żeński																	
+sgjp	niejarzmowością	niejarzmowość	rzeczownik		pojedyncza	narzędnik	żeński																	
+sgjp	niejarzmowość	niejarzmowość	rzeczownik		pojedyncza	biernik	żeński																	
+sgjp	niejarzmowość	niejarzmowość	rzeczownik		pojedyncza	mianownik	żeński																	
+sgjp	nocie	nota	rzeczownik		pojedyncza	celownik	żeński																	
+sgjp	nocie	nota	rzeczownik		pojedyncza	miejscownik	żeński																	
+sgjp	not	nota	rzeczownik		mnoga	dopełniacz	żeński																	
+sgjp	nota	nota	rzeczownik		pojedyncza	mianownik	żeński																	
+sgjp	notach	nota	rzeczownik		mnoga	miejscownik	żeński																	
+sgjp	notami	nota	rzeczownik		mnoga	narzędnik	żeński																	
+sgjp	noto	nota	rzeczownik		pojedyncza	wołacz	żeński																	
+sgjp	notom	nota	rzeczownik		mnoga	celownik	żeński																	
+sgjp	noty	nota	rzeczownik		mnoga	mianownik	żeński																	
+sgjp	noty	nota	rzeczownik		mnoga	biernik	żeński																	
+sgjp	noty	nota	rzeczownik		mnoga	wołacz	żeński																	
+sgjp	noty	nota	rzeczownik		pojedyncza	dopełniacz	żeński																	
+sgjp	notą	nota	rzeczownik		pojedyncza	narzędnik	żeński																	
+sgjp	notę	nota	rzeczownik		pojedyncza	biernik	żeński																	
+sgjp	obchodowości	obchodowość	rzeczownik		mnoga	dopełniacz	żeński																	
+sgjp	obchodowości	obchodowość	rzeczownik		mnoga	mianownik	żeński																	
+sgjp	obchodowości	obchodowość	rzeczownik		mnoga	biernik	żeński																	
+sgjp	obchodowości	obchodowość	rzeczownik		mnoga	wołacz	żeński																	
+sgjp	obchodowości	obchodowość	rzeczownik		pojedyncza	celownik	żeński																	
+sgjp	obchodowości	obchodowość	rzeczownik		pojedyncza	miejscownik	żeński																	
+sgjp	obchodowości	obchodowość	rzeczownik		pojedyncza	dopełniacz	żeński																	
+sgjp	obchodowości	obchodowość	rzeczownik		pojedyncza	wołacz	żeński																	
+sgjp	obchodowościach	obchodowość	rzeczownik		mnoga	miejscownik	żeński																	
+sgjp	obchodowościami	obchodowość	rzeczownik		mnoga	narzędnik	żeński																	
+sgjp	obchodowościom	obchodowość	rzeczownik		mnoga	celownik	żeński																	
+sgjp	obchodowością	obchodowość	rzeczownik		pojedyncza	narzędnik	żeński																	
+sgjp	obchodowość	obchodowość	rzeczownik		pojedyncza	biernik	żeński																	
+sgjp	obchodowość	obchodowość	rzeczownik		pojedyncza	mianownik	żeński																	
+sgjp	ćpa	ćpać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany				trzecia											
+sgjp	ćpacie	ćpać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany				druga											
+sgjp	ćpaj	ćpać	czasownik		pojedyncza			rozkazujący	niedokonany				druga											
+sgjp	ćpajcie	ćpać	czasownik		mnoga			rozkazujący	niedokonany				druga											
+sgjp	ćpajmy	ćpać	czasownik		mnoga			rozkazujący	niedokonany				pierwsza											
+sgjp	ćpają	ćpać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany				trzecia											
+sgjp	ćpając	ćpać	czasownik	imiesłów przysłówkowy współczesny					niedokonany															
+sgjp	ćpająca	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	żeński		niedokonany	twierdząca														
+sgjp	ćpająca	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	żeński		niedokonany	twierdząca														
+sgjp	niećpająca	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	żeński		niedokonany	przecząca														
+sgjp	niećpająca	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	żeński		niedokonany	przecząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	żeński		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	nijaki		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	żeński		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	nijaki		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	żeński		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	nijaki		niedokonany	twierdząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	żeński		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	nijaki		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	żeński		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	nijaki		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski żywotny		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	żeński		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	nijaki		niedokonany	przecząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	nijaki		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	nijaki		niedokonany	twierdząca														
+sgjp	ćpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	nijaki		niedokonany	twierdząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	nijaki		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	nijaki		niedokonany	przecząca														
+sgjp	niećpające	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	nijaki		niedokonany	przecząca														
+sgjp	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski żywotny		niedokonany	twierdząca														
+sgjp	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski żywotny		niedokonany	przecząca														
+sgjp	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	nijaki		niedokonany	twierdząca														
+sgjp	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski osobowy		niedokonany	przecząca														
+sgjp	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski żywotny		niedokonany	przecząca														
+sgjp	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpającego	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	nijaki		niedokonany	przecząca														
+sgjp	ćpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	żeński		niedokonany	twierdząca														
+sgjp	ćpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	żeński		niedokonany	twierdząca														
+sgjp	ćpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	żeński		niedokonany	twierdząca														
+sgjp	niećpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	żeński		niedokonany	przecząca														
+sgjp	niećpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	żeński		niedokonany	przecząca														
+sgjp	niećpającej	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	żeński		niedokonany	przecząca														
+sgjp	ćpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	nijaki		niedokonany	twierdząca														
+sgjp	niećpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpającemu	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	nijaki		niedokonany	przecząca														
+sgjp	ćpająco	ćpać	czasownik	przysłówek odimiesłowowy																				
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski osobowy		niedokonany	twierdząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	mianownik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	wołacz	męski osobowy		niedokonany	przecząca														
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski nieżywotny		niedokonany	przecząca														
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski nieżywotny		niedokonany	twierdząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	mianownik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski osobowy		niedokonany	przecząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski żywotny		niedokonany	przecząca														
+sgjp	niećpający	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	wołacz	męski nieżywotny		niedokonany	przecząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski osobowy		niedokonany	twierdząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	biernik	męski osobowy		niedokonany	przecząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	żeński		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	nijaki		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	żeński		niedokonany	twierdząca														
+sgjp	ćpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	nijaki		niedokonany	twierdząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski osobowy		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski żywotny		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	żeński		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	dopełniacz	nijaki		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	żeński		niedokonany	przecząca														
+sgjp	niećpających	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	miejscownik	nijaki		niedokonany	przecząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	żeński		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	nijaki		niedokonany	twierdząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	żeński		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	celownik	nijaki		niedokonany	przecząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	nijaki		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	nijaki		niedokonany	twierdząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	nijaki		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpającym	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	miejscownik	nijaki		niedokonany	przecząca														
+sgjp	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski osobowy		niedokonany	twierdząca														
+sgjp	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski żywotny		niedokonany	twierdząca														
+sgjp	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski nieżywotny		niedokonany	twierdząca														
+sgjp	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	żeński		niedokonany	twierdząca														
+sgjp	ćpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	nijaki		niedokonany	twierdząca														
+sgjp	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski osobowy		niedokonany	przecząca														
+sgjp	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski żywotny		niedokonany	przecząca														
+sgjp	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	męski nieżywotny		niedokonany	przecząca														
+sgjp	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	żeński		niedokonany	przecząca														
+sgjp	niećpającymi	ćpać	czasownik	imiesłów przymiotnikowy czynny	mnoga	narzędnik	nijaki		niedokonany	przecząca														
+sgjp	ćpającą	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	żeński		niedokonany	twierdząca														
+sgjp	ćpającą	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	żeński		niedokonany	twierdząca														
+sgjp	niećpającą	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	żeński		niedokonany	przecząca														
+sgjp	niećpającą	ćpać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	narzędnik	żeński		niedokonany	przecząca														
+sgjp	ćpali	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany															
+sgjp	ćpali	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany				trzecia											
+sgjp	ćpaliby	ćpać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany				trzecia											
+sgjp	ćpalibyśmy	ćpać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpalibyście	ćpać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany				druga											
+sgjp	ćpaliśmy	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpaliście	ćpać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany				druga											
+sgjp	ćpam	ćpać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany				pierwsza											
+sgjp	ćpamy	ćpać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany				pierwsza											
+sgjp	ćpania	ćpać	czasownik	rzeczownik odsłowny	mnoga	mianownik	nijaki		niedokonany	twierdząca														
+sgjp	ćpania	ćpać	czasownik	rzeczownik odsłowny	mnoga	biernik	nijaki		niedokonany	twierdząca														
+sgjp	niećpania	ćpać	czasownik	rzeczownik odsłowny	mnoga	mianownik	nijaki		niedokonany	przecząca														
+sgjp	niećpania	ćpać	czasownik	rzeczownik odsłowny	mnoga	biernik	nijaki		niedokonany	przecząca														
+sgjp	ćpania	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	dopełniacz	nijaki		niedokonany	twierdząca														
+sgjp	niećpania	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	dopełniacz	nijaki		niedokonany	przecząca														
+sgjp	ćpaniach	ćpać	czasownik	rzeczownik odsłowny	mnoga	miejscownik	nijaki		niedokonany	twierdząca														
+sgjp	niećpaniach	ćpać	czasownik	rzeczownik odsłowny	mnoga	miejscownik	nijaki		niedokonany	przecząca														
+sgjp	ćpaniami	ćpać	czasownik	rzeczownik odsłowny	mnoga	narzędnik	nijaki		niedokonany	twierdząca														
+sgjp	niećpaniami	ćpać	czasownik	rzeczownik odsłowny	mnoga	narzędnik	nijaki		niedokonany	przecząca														
+sgjp	ćpanie	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	mianownik	nijaki		niedokonany	twierdząca														
+sgjp	ćpanie	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	biernik	nijaki		niedokonany	twierdząca														
+sgjp	niećpanie	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	mianownik	nijaki		niedokonany	przecząca														
+sgjp	niećpanie	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	biernik	nijaki		niedokonany	przecząca														
+sgjp	ćpaniem	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	narzędnik	nijaki		niedokonany	twierdząca														
+sgjp	niećpaniem	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	narzędnik	nijaki		niedokonany	przecząca														
+sgjp	ćpaniom	ćpać	czasownik	rzeczownik odsłowny	mnoga	celownik	nijaki		niedokonany	twierdząca														
+sgjp	niećpaniom	ćpać	czasownik	rzeczownik odsłowny	mnoga	celownik	nijaki		niedokonany	przecząca														
+sgjp	ćpaniu	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	celownik	nijaki		niedokonany	twierdząca														
+sgjp	ćpaniu	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	miejscownik	nijaki		niedokonany	twierdząca														
+sgjp	niećpaniu	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	celownik	nijaki		niedokonany	przecząca														
+sgjp	niećpaniu	ćpać	czasownik	rzeczownik odsłowny	pojedyncza	miejscownik	nijaki		niedokonany	przecząca														
+sgjp	ćpano	ćpać	czasownik	forma bezosobowa				oznajmujący	niedokonany															
+sgjp	ćpasz	ćpać	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany				druga											
+sgjp	ćpać	ćpać	czasownik	bezokolicznik					niedokonany															
+sgjp	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany															
+sgjp	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący	niedokonany															
+sgjp	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący	niedokonany															
+sgjp	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany				trzecia											
+sgjp	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący	niedokonany				trzecia											
+sgjp	ćpał	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący	niedokonany				trzecia											
+sgjp	ćpałby	ćpać	czasownik		pojedyncza		męski osobowy	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałby	ćpać	czasownik		pojedyncza		męski żywotny	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałby	ćpać	czasownik		pojedyncza		męski nieżywotny	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałbym	ćpać	czasownik		pojedyncza		męski osobowy	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałbym	ćpać	czasownik		pojedyncza		męski żywotny	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałbym	ćpać	czasownik		pojedyncza		męski nieżywotny	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałbyś	ćpać	czasownik		pojedyncza		męski osobowy	przypuszczający	niedokonany				druga											
+sgjp	ćpałbyś	ćpać	czasownik		pojedyncza		męski żywotny	przypuszczający	niedokonany				druga											
+sgjp	ćpałbyś	ćpać	czasownik		pojedyncza		męski nieżywotny	przypuszczający	niedokonany				druga											
+sgjp	ćpałem	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałem	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałem	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałeś	ćpać	czasownik	czas przeszły	pojedyncza		męski osobowy	oznajmujący	niedokonany				druga											
+sgjp	ćpałeś	ćpać	czasownik	czas przeszły	pojedyncza		męski żywotny	oznajmujący	niedokonany				druga											
+sgjp	ćpałeś	ćpać	czasownik	czas przeszły	pojedyncza		męski nieżywotny	oznajmujący	niedokonany				druga											
+sgjp	ćpała	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	niedokonany															
+sgjp	ćpała	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	niedokonany				trzecia											
+sgjp	ćpałaby	ćpać	czasownik		pojedyncza		żeński	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałabym	ćpać	czasownik		pojedyncza		żeński	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałabyś	ćpać	czasownik		pojedyncza		żeński	przypuszczający	niedokonany				druga											
+sgjp	ćpałam	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałaś	ćpać	czasownik	czas przeszły	pojedyncza		żeński	oznajmujący	niedokonany				druga											
+sgjp	ćpało	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany															
+sgjp	ćpało	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany				trzecia											
+sgjp	ćpałoby	ćpać	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałobym	ćpać	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałobyś	ćpać	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany				druga											
+sgjp	ćpałom	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałoś	ćpać	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany				druga											
+sgjp	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący	niedokonany															
+sgjp	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący	niedokonany															
+sgjp	ćpały	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący	niedokonany															
+sgjp	ćpały	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący	niedokonany															
+sgjp	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący	niedokonany				trzecia											
+sgjp	ćpały	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący	niedokonany				trzecia											
+sgjp	ćpały	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący	niedokonany				trzecia											
+sgjp	ćpały	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący	niedokonany				trzecia											
+sgjp	ćpałyby	ćpać	czasownik		mnoga		męski żywotny	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałyby	ćpać	czasownik		mnoga		męski nieżywotny	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałyby	ćpać	czasownik		mnoga		żeński	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałyby	ćpać	czasownik		mnoga		nijaki	przypuszczający	niedokonany				trzecia											
+sgjp	ćpałybyśmy	ćpać	czasownik		mnoga		męski żywotny	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałybyśmy	ćpać	czasownik		mnoga		męski nieżywotny	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałybyśmy	ćpać	czasownik		mnoga		żeński	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałybyśmy	ćpać	czasownik		mnoga		nijaki	przypuszczający	niedokonany				pierwsza											
+sgjp	ćpałybyście	ćpać	czasownik		mnoga		męski żywotny	przypuszczający	niedokonany				druga											
+sgjp	ćpałybyście	ćpać	czasownik		mnoga		męski nieżywotny	przypuszczający	niedokonany				druga											
+sgjp	ćpałybyście	ćpać	czasownik		mnoga		żeński	przypuszczający	niedokonany				druga											
+sgjp	ćpałybyście	ćpać	czasownik		mnoga		nijaki	przypuszczający	niedokonany				druga											
+sgjp	ćpałyśmy	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałyśmy	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałyśmy	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałyśmy	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący	niedokonany				pierwsza											
+sgjp	ćpałyście	ćpać	czasownik	czas przeszły	mnoga		męski żywotny	oznajmujący	niedokonany				druga											
+sgjp	ćpałyście	ćpać	czasownik	czas przeszły	mnoga		męski nieżywotny	oznajmujący	niedokonany				druga											
+sgjp	ćpałyście	ćpać	czasownik	czas przeszły	mnoga		żeński	oznajmujący	niedokonany				druga											
+sgjp	ćpałyście	ćpać	czasownik	czas przeszły	mnoga		nijaki	oznajmujący	niedokonany				druga											
+sgjp	ćpań	ćpać	czasownik	rzeczownik odsłowny	mnoga	dopełniacz	nijaki		niedokonany	twierdząca														
+sgjp	niećpań	ćpać	czasownik	rzeczownik odsłowny	mnoga	dopełniacz	nijaki		niedokonany	przecząca														

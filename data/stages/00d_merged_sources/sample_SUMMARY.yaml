@@ -1,0 +1,82 @@
+stage: 00d_merged_sources
+stats:
+  per_table:
+    records: 28184824
+    affixes: 5903
+    relations: 335506
+  per_dataset:
+    ccpl: 44911
+    kaikki_enwiktionary: 119094
+    kaikki_plwiktionary: 496169
+    morphynet: 133738
+    nkjp1m: 33632
+    obserwatorium_uw: 5012
+    plwordnet: 171926
+    polimorf: 14376154
+    polish_wfn: 451835
+    sgjp: 12689428
+    unisegments_metamorphosis: 125
+    wiktionary_prefixes: 265
+    wiktionary_suffixes: 3944
+  total_records: 28526233
+tables:
+  sample_affixes.tsv:
+    path: sample_affixes.tsv
+    storage: git
+    rows: 100
+    bytes: 5301
+    columns:
+    - dataset
+    - form
+    - affix
+    - affix_type
+    - target_pos
+    - podklasa
+    - odm.liczba
+    - odm.przypadek
+    - odm.rodzaj
+    - slowotw.typ
+  sample_records.tsv:
+    path: sample_records.tsv
+    storage: git
+    rows: 821
+    bytes: 93497
+    columns:
+    - dataset
+    - form
+    - lemma
+    - pos
+    - podklasa
+    - odm.liczba
+    - odm.przypadek
+    - odm.rodzaj
+    - czas.tryb
+    - czas.aspekt
+    - czas.zaprzeczenie
+    - czas.aglutynacyjność
+    - czas.przechodniość
+    - czas_zaim.osoba
+    - przym_przysl.stopień
+    - rzecz.plurale_tantum
+    - rzecz.singulare_tantum
+    - rzecz_licz.zbiorowość
+    - licz.składnia
+    - zaim.akcent
+    - zaim.poprzyimkowość
+    - fon.wokaliczność
+    - skrot.kropka
+    - slowotw.typ
+    - segmentation
+  sample_relations.tsv:
+    path: sample_relations.tsv
+    storage: git
+    rows: 100
+    bytes: 7012
+    columns:
+    - dataset
+    - source
+    - target
+    - relation_type
+    - source_pos
+    - target_pos
+    - affix
