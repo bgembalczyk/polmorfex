@@ -894,7 +894,7 @@ stałe, importy). Nazwa nadal używana w `src/` zostaje.
   Usunięte przez `ea854aab`.
 - [x] `core/types.py`: `Inflection` (resztę tego punktu usunął
   `ea854aab`).
-- [ ] Nagłówki form: po `2bfac9cc` nagłówki wyjątków nie są nigdzie
+- [x] Nagłówki form: po `2bfac9cc` nagłówki wyjątków nie są nigdzie
   zapisywane. Usunąć z wyniku `extract_form_headers` listę wyjątków,
   a z nimi `FormHeaderRow`, `FORM_HEADER_COLUMNS`, nieużywane pola
   i parametry `table_writers/form_headers.py::FormHeaders`

@@ -368,7 +368,7 @@ class RowChecks:
         ):
             row, _ = split_deferred_forms(row, self.form_deferral)
         if self.form_header_rule:
-            row, _, _ = extract_form_headers(row, self.form_header_rule)
+            row, _ = extract_form_headers(row, self.form_header_rule)
         return row
 
     def paradigm_mismatch(self, processed: dict[str, str]) -> tuple[str, ...]:

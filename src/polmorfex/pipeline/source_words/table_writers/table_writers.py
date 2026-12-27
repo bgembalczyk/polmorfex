@@ -548,10 +548,8 @@ class TableWriters:
             active_part, "forms.form"
         ):
             processed = self.headers.extract(
-                stack,
                 (active_part, active_target),
                 (record_row, processed),
-                sampling,
             )
         items = self.paradigms.write_alternatives(
             stack,
@@ -718,18 +716,10 @@ class TableWriters:
         self.related.apply_related_metadata(summary, part)
         self.pl_cleanup.apply_pl_etymology_metadata(summary, part)
         self.pl_cleanup.apply_pl_deferred_metadata(summary, part)
-        if self.checks.form_header_rule and (
-            part in self.headers.form_headers
-            or self.headers.form_headers_standard.get(part, 0) > 0
-        ):
+        standard_rows = self.headers.form_headers_standard.get(part, 0)
+        if self.checks.form_header_rule and standard_rows > 0:
             summary[FORM_HEADERS_KEY] = TableTsvWriter.form_headers_summary(
-                self.files.root,
-                self.headers.form_headers.get(part),
-                self.checks.form_header_rule,
-                (
-                    self.headers.form_headers_rows.get(part, 0),
-                    self.headers.form_headers_standard.get(part, 0),
-                ),
+                self.checks.form_header_rule, standard_rows
             )
         self._apply_derived_row_metadata(summary, part)
         self.paradigms.apply_paradigm_metadata(summary, part)

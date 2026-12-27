@@ -20,8 +20,6 @@ from polmorfex.pipeline.form_cleanup import (
     DictionaryColumnSpec,
 )
 from polmorfex.pipeline.form_headers import (
-    FORM_HEADER_COLUMNS,
-    FORM_HEADER_JSON_COLUMNS,
     FormHeaderRule,
     default_rule_summary,
 )
@@ -259,19 +257,11 @@ class TableTsvWriter(SampledTsvWriter):
 
     @staticmethod
     def form_headers_summary(
-        root: Path,
-        writer: SampledTsvWriter | None,
         rule: FormHeaderRule,
-        counts: tuple[int, int],
+        standard_rows: int,
     ) -> dict[str, Any]:
         """Return the summary dictionary of ``form_table_headers``."""
-        affected_rows, standard_rows = counts
-        entry: dict[str, Any] = {}
-        if writer is not None:
-            entry = writer.summary(root)
-            entry["columns"] = list(FORM_HEADER_COLUMNS)
-            entry["json_columns"] = list(FORM_HEADER_JSON_COLUMNS)
-            entry["affected_rows"] = affected_rows
-        entry["standard_rows"] = standard_rows
-        entry["default_rule"] = default_rule_summary(rule)
-        return entry
+        return {
+            "standard_rows": standard_rows,
+            "default_rule": default_rule_summary(rule),
+        }

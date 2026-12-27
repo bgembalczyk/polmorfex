@@ -10,7 +10,6 @@ from polmorfex.pipeline.form_headers.constants import (
     DEFAULT_HEADER_SOURCE,
     DEFAULT_TABLE_TAG,
     FORM_HEADER_RULES,
-    NO_HEADERS_SENTINEL,
     VERB_ASPECT_TABLE_TAGS,
 )
 from polmorfex.pipeline.form_headers.form_header_row import FormHeaderRow
@@ -145,16 +144,16 @@ def _matches_default_headers(
 
 def extract_form_headers(
     row: Mapping[str, str], rule: FormHeaderRule
-) -> tuple[dict[str, str], tuple[FormHeaderRow, ...], bool]:
+) -> tuple[dict[str, str], bool]:
     """Strip technical table headers from ``forms.{form,source,tags}``.
 
-    Returns ``(updated_row, exception_headers, is_standard)``. Standard
-    two-item headers matching ``inflection_templates.name`` are omitted
-    from the exceptions TSV and reconstructed from metadata.
+    Returns ``(updated_row, is_standard)``. Standard two-item headers
+    matching ``inflection_templates.name`` are reconstructed from
+    metadata.
     """
     loaded = load_form_lists(row, rule.columns)
     if loaded is None:
-        return dict(row), (), False
+        return dict(row), False
     forms, sources, tags_list = loaded
 
     headers: list[FormHeaderRow] = []
@@ -169,16 +168,7 @@ def extract_form_headers(
 
     template_name = decode_template_name(row.get(rule.template_column, ""))
     if not headers:
-        if (
-            template_name is not None
-            or conjugation_headers(
-                row.get("pos", ""), row.get("head_templates.args.1", "")
-            )
-            is not None
-        ):
-            sentinel = FormHeaderRow(NO_HEADERS_SENTINEL, None, None, None)
-            return dict(row), (sentinel,), False
-        return dict(row), (), False
+        return dict(row), False
 
     updated = dict(row)
     write_kept_forms(updated, rule.columns, loaded, kept_indices)
@@ -186,5 +176,5 @@ def extract_form_headers(
     if kept_indices and _matches_default_headers(
         row, rule, template_name, headers
     ):
-        return updated, (), True
-    return updated, tuple(headers), False
+        return updated, True
+    return updated, False

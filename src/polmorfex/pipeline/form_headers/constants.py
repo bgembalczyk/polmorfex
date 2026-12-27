@@ -10,19 +10,6 @@ if TYPE_CHECKING:
     )
 
 FORM_HEADERS_KEY = "form_table_headers"
-FORM_HEADER_COLUMNS: tuple[str, ...] = (
-    "record_row",
-    "form_index",
-    "form",
-    "source",
-    "tags",
-)
-FORM_HEADER_JSON_COLUMNS: tuple[str, ...] = (
-    "form",
-    "source",
-    "tags",
-)
-NO_HEADERS_SENTINEL = -1
 DEFAULT_TABLE_TAG = "no-table-tags"
 DEFAULT_HEADER_SOURCE = "declension"
 DEFAULT_CONJUGATION_SOURCE = "conjugation"
@@ -43,9 +30,6 @@ __all__ = [
     "DEFAULT_HEADER_SOURCE",
     "DEFAULT_TABLE_TAG",
     "FORM_HEADERS_KEY",
-    "FORM_HEADER_COLUMNS",
-    "FORM_HEADER_JSON_COLUMNS",
     "FORM_HEADER_RULES",
-    "NO_HEADERS_SENTINEL",
     "VERB_ASPECT_TABLE_TAGS",
 ]
