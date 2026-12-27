@@ -1575,7 +1575,7 @@ tylko `json_values` i `COMMON_NAME`
   `synset`, `export`, `table_lines`,
   `deferred_synsets` oraz współdzieloną definicję `pytestmark`
   (z zachowaniem przypisania `pytestmark` w `test_plwordnet_cleanup.py`).
-- [ ] Przenieść z `tests/test_listed_deferral.py` do `tests/helpers/`
+- [x] Przenieść z `tests/test_listed_deferral.py` do `tests/helpers/`
   (np. `tests/helpers/listed_deferral.py`): `rows_of`, `reasons_of`,
   `export_source`, `annotated`, `affix`, `IDENTIFIED`, `word`,
   `defined`.
