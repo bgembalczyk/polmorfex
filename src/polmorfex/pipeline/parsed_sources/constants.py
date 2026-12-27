@@ -16,31 +16,10 @@ COPIED_SOURCES: frozenset[str] = frozenset(
 # Consumed lookup/schema/exception/alternative tables are excluded
 # because their values are already merged into the normalized outputs.
 COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
-    "kaikki_enwiktionary": frozenset(
-        {
-            "declinable_forms.tsv",
-            "inflected_forms.tsv",
-            "records.tsv",
-        }
-    ),
-    "kaikki_plwiktionary": frozenset(
-        {
-            "etymology_links.tsv",
-            "records.tsv",
-            "related.tsv",
-            "related_phrases.tsv",
-        }
-    ),
+    "kaikki_enwiktionary": frozenset({"records.tsv"}),
+    "kaikki_plwiktionary": frozenset({"records.tsv"}),
     "nkjp1m": frozenset({"records.tsv"}),
-    "obserwatorium_uw": frozenset(
-        {
-            "attested_forms.tsv",
-            "records.tsv",
-            "redirects.tsv",
-            "references.tsv",
-            "variants.tsv",
-        }
-    ),
+    "obserwatorium_uw": frozenset({"records.tsv"}),
     "plwordnet": frozenset(
         {
             "lexical_entries.tsv",
@@ -54,14 +33,6 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
 # Columns excluded when copying selected Stage 00b TSV tables to 00c.
 DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
     ("kaikki_plwiktionary", "records.tsv"): frozenset({"senses.glosses"}),
-    ("obserwatorium_uw", "records.tsv"): frozenset(
-        {
-            "developed_year",
-            "registered_year",
-            "senses.fields.Definicja.text",
-        }
-    ),
-    ("obserwatorium_uw", "references.tsv"): frozenset({"level"}),
     ("wiktionary_prefixes", "records.tsv"): frozenset(
         {
             "meaning_en",
@@ -85,25 +56,36 @@ NORMALIZED_COLUMNS: tuple[str, ...] = (
     "lemma",
     "pos",
     "podklasa",
-    "czas.tryb",
     "odm.liczba",
     "odm.przypadek",
     "odm.rodzaj",
-    "czas_zaim.osoba",
-    "przym_przysl.stopień",
+    "czas.tryb",
     "czas.aspekt",
     "czas.zaprzeczenie",
+    "czas.aglutynacyjność",
+    "czas.przechodniość",
+    "czas_zaim.osoba",
+    "przym_przysl.stopień",
+    "rzecz.plurale_tantum",
     "rzecz_licz.zbiorowość",
     "licz.składnia",
     "zaim.akcent",
     "zaim.poprzyimkowość",
     "fon.wokaliczność",
-    "czas.aglutynacyjność",
     "skrot.kropka",
-    "rzecz.plurale_tantum",
 )
 DIVIDER_COLUMN = "DIVIDER"
 DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
+DIVIDER_NORM_COLUMN = "DIVIDER_NORM"
+DIVIDER_NORM_VALUE = "<-- NORMALIZED | SOURCE -->"
+DIVIDER_RAW_COLUMN = "DIVIDER_RAW"
+DIVIDER_RAW_VALUE = "<-- SOURCE | RAW -->"
+
+# Tables that keep selected unnormalized columns between DIVIDER_NORM
+# and DIVIDER_RAW (after optional RAW rewriting, e.g. flattening).
+TABLE_SOURCE_COLUMNS: dict[tuple[str, str], tuple[str, ...]] = {
+    ("kaikki_enwiktionary", "records.tsv"): ("senses.tags",),
+}
 
 # NKJP/SGJP tag class -> Polish subtype label (only non-redundant info
 # beyond coarse ``pos``, ``czas.tryb``, and ``czas_zaim.osoba``).
@@ -145,50 +127,51 @@ CLASS_MOOD_LABELS: dict[str, str] = {
     "winien": "oznajmujący",
 }
 
-# Atomic NKJP/SGJP feature token -> (slot index in 0..15, Polish label).
-# Slots match NORMALIZED_COLUMNS[4:]: tryb, liczba, przypadek, rodzaj,
-# osoba, stopień, aspekt, zaprzeczenie, 7 2-bit pairs, and inne (pt).
+# Atomic NKJP/SGJP feature token -> (slot index in 0..16, Polish label).
+# Slots match NORMALIZED_COLUMNS[4:], grouped by prefix.
 CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
-    "cond": (0, "przypuszczający"),
-    "sg": (1, "pojedyncza"),
-    "pl": (1, "mnoga"),
-    "nom": (2, "mianownik"),
-    "gen": (2, "dopełniacz"),
-    "dat": (2, "celownik"),
-    "acc": (2, "biernik"),
-    "inst": (2, "narzędnik"),
-    "loc": (2, "miejscownik"),
-    "voc": (2, "wołacz"),
-    "m1": (3, "męski osobowy"),
-    "m2": (3, "męski żywotny"),
-    "m3": (3, "męski nieżywotny"),
-    "f": (3, "żeński"),
-    "n": (3, "nijaki"),
-    "pri": (4, "pierwsza"),
-    "sec": (4, "druga"),
-    "ter": (4, "trzecia"),
-    "pos": (5, "równy"),
-    "com": (5, "wyższy"),
-    "sup": (5, "najwyższy"),
-    "imperf": (6, "niedokonany"),
-    "perf": (6, "dokonany"),
-    "aff": (7, "twierdząca"),
-    "neg": (7, "przecząca"),
-    "col": (8, "zbiorowy"),
-    "ncol": (8, "niezbiorowy"),
-    "rec": (9, "rządzący"),
-    "congr": (9, "uzgadniający"),
-    "akc": (10, "akcentowana"),
-    "nakc": (10, "nieakcentowana"),
-    "praep": (11, "poprzyimkowa"),
-    "npraep": (11, "niepoprzyimkowa"),
-    "wok": (12, "wokaliczna"),
-    "nwok": (12, "niewokaliczna"),
-    "agl": (13, "z końcówką ruchomą"),
-    "nagl": (13, "bez końcówki ruchomej"),
-    "pun": (14, "z kropką"),
-    "npun": (14, "bez kropki"),
-    "pt": (15, "plurale tantum"),
+    "sg": (0, "pojedyncza"),
+    "pl": (0, "mnoga"),
+    "nom": (1, "mianownik"),
+    "gen": (1, "dopełniacz"),
+    "dat": (1, "celownik"),
+    "acc": (1, "biernik"),
+    "inst": (1, "narzędnik"),
+    "loc": (1, "miejscownik"),
+    "voc": (1, "wołacz"),
+    "m1": (2, "męski osobowy"),
+    "m2": (2, "męski żywotny"),
+    "m3": (2, "męski nieżywotny"),
+    "f": (2, "żeński"),
+    "n": (2, "nijaki"),
+    "cond": (3, "przypuszczający"),
+    "imperf": (4, "niedokonany"),
+    "perf": (4, "dokonany"),
+    "aff": (5, "twierdząca"),
+    "neg": (5, "przecząca"),
+    "agl": (6, "z końcówką ruchomą"),
+    "nagl": (6, "bez końcówki ruchomej"),
+    "trans": (7, "przechodni"),
+    "intrans": (7, "nieprzechodni"),
+    "pri": (8, "pierwsza"),
+    "sec": (8, "druga"),
+    "ter": (8, "trzecia"),
+    "pos": (9, "równy"),
+    "com": (9, "wyższy"),
+    "sup": (9, "najwyższy"),
+    "pt": (10, "plurale tantum"),
+    "col": (11, "zbiorowy"),
+    "ncol": (11, "niezbiorowy"),
+    "rec": (12, "rządzący"),
+    "congr": (12, "uzgadniający"),
+    "akc": (13, "akcentowana"),
+    "nakc": (13, "nieakcentowana"),
+    "praep": (14, "poprzyimkowa"),
+    "npraep": (14, "niepoprzyimkowa"),
+    "wok": (15, "wokaliczna"),
+    "nwok": (15, "niewokaliczna"),
+    "pun": (16, "z kropką"),
+    "npun": (16, "bez kropki"),
 }
 
 # Internal coarse POS code -> Polish full label for Stage 00c ``pos``.
@@ -250,11 +233,6 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
         "target_pos",
     ),
     ("nkjp1m", "records.tsv"): ("tokens", "tags"),
-    ("obserwatorium_uw", "attested_forms.tsv"): ("form",),
-    ("obserwatorium_uw", "records.tsv"): ("headword",),
-    ("obserwatorium_uw", "redirects.tsv"): ("headword",),
-    ("obserwatorium_uw", "references.tsv"): ("target",),
-    ("obserwatorium_uw", "variants.tsv"): ("variant",),
     ("plwordnet", "lexical_entries.tsv"): ("written_form", "part_of_speech"),
     ("plwordnet", "synset_pos_exceptions.tsv"): ("part_of_speech",),
     ("polimorf", "records.tsv"): ("form", "lexeme_row", "tag"),
@@ -279,9 +257,14 @@ __all__ = [
     "COPIED_SOURCES",
     "COPIED_SOURCE_TABLES",
     "DIVIDER_COLUMN",
+    "DIVIDER_NORM_COLUMN",
+    "DIVIDER_NORM_VALUE",
+    "DIVIDER_RAW_COLUMN",
+    "DIVIDER_RAW_VALUE",
     "DIVIDER_VALUE",
     "DROPPED_TABLE_COLUMNS",
     "NORMALIZED_COLUMNS",
     "POS_LABELS",
     "TABLE_DIVIDERS",
+    "TABLE_SOURCE_COLUMNS",
 ]

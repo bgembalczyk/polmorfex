@@ -11,6 +11,7 @@ from polmorfex.core.functions import split_tsv_line
 from polmorfex.pipeline.parsed_sources.constants import (
     CLASS_MOOD_LABELS,
     CTAG_FEATURE_SLOTS,
+    NORMALIZED_COLUMNS,
     POS_LABELS,
     SUBTYPE_LABELS,
 )
@@ -267,7 +268,23 @@ TAG_PERSON_MAP: dict[str, str] = {
 }
 TAG_DEGREE_MAP: dict[str, str] = {"comparative": "com", "superlative": "sup"}
 
-# Adjectival paradigm matching 00b SUMMARY.yaml paradigm_forms.
+# Slot-specific tags stripped before expanding PARADIGM_FORMS so base
+# gender/number/case never leak into generated paradigm rows.
+_PARADIGM_STRIP_TAGS: frozenset[str] = frozenset(
+    {
+        "animate",
+        "feminine",
+        "inanimate",
+        "masculine",
+        "neuter",
+        "nonvirile",
+        "personal",
+        "plural",
+        "singular",
+        "virile",
+        *TAG_CASE_MAP,
+    }
+)
 PARADIGM_FORMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("ego", ("genitive", "masculine", "singular")),
     ("ej", ("feminine", "genitive", "singular")),
@@ -310,8 +327,28 @@ def unquote_json_str(value: str) -> str:
     return value
 
 
-_FEATURE_SLOT_COUNT = 16
+_FEATURE_SLOT_COUNT = 17
+_MOOD_SLOT = NORMALIZED_COLUMNS.index("czas.tryb") - 4
 _EMPTY_FEATURES: tuple[str, ...] = ("",) * (_FEATURE_SLOT_COUNT + 1)
+
+# Grammatical tags in kaikki_enwiktionary/records.tsv senses.tags that
+# belong in NORMALIZED rather than SOURCE.
+_ENWIKT_RECORD_GRAMMATICAL_TAGS: frozenset[str] = frozenset(
+    {
+        "adjectival",
+        "animal-not-person",
+        "feminine",
+        "intransitive",
+        "masculine",
+        "morpheme",
+        "nonvirile",
+        "participle",
+        "passive",
+        "person",
+        "plural",
+        "transitive",
+    }
+)
 
 
 @lru_cache(maxsize=4096)
@@ -342,8 +379,8 @@ def split_ctag_columns(ctag: str) -> str:
             slot_idx, label = mapping
             if label not in slots[slot_idx]:
                 slots[slot_idx].append(label)
-    if class_mood and not slots[0]:
-        slots[0].append(class_mood)
+    if class_mood and not slots[_MOOD_SLOT]:
+        slots[_MOOD_SLOT].append(class_mood)
     return "\t".join((subtype, *(", ".join(s) for s in slots)))
 
 
@@ -533,21 +570,35 @@ def normalize_enwikt_tags(
 
 
 def normalize_enwikt_record_ctag(
-    pos_raw: str, arg1: str, head_name_exc: str = ""
+    pos_raw: str,
+    arg1: str,
+    head_name_exc: str = "",
+    sense_tags: tuple[str, ...] = (),
 ) -> tuple[str, str]:
     """Map ``kaikki_enwiktionary/records.tsv`` to ``(pos, ctag)``."""
     pos = ENWIKT_POS_MAP.get(pos_raw, "")
     if not pos:
         msg = f"Unknown enWiktionary pos: {pos_raw!r}"
         raise ValueError(msg)
-    if arg1 in {"", "pl", "-"}:
-        return _pos_label(pos), ""
+    trans = [
+        tok
+        for tag, tok in (
+            ("transitive", "trans"),
+            ("intransitive", "intrans"),
+        )
+        if tag in sense_tags
+    ]
+    base_ctag = ""
     if arg1 == "pass" and head_name_exc == "pl-participle":
-        return _pos_label("verb"), "ppas"
-    mapped = ENWIKT_HEAD_ARG_MAP.get(arg1)
-    if mapped is not None:
-        return _pos_label(pos), mapped[1]
-    return _pos_label(pos), ""
+        pos = "verb"
+        base_ctag = "ppas"
+    elif arg1 not in {"", "pl", "-"}:
+        mapped = ENWIKT_HEAD_ARG_MAP.get(arg1)
+        if mapped is not None:
+            base_ctag = mapped[1]
+    if trans:
+        base_ctag = _join_ctag(base_ctag or pos, *trans)
+    return _pos_label(pos), base_ctag
 
 
 def normalize_plwikt_ctag(
@@ -846,9 +897,12 @@ def _build_kaikki_en_declinable(
         rows: list[NormalizedRow] = [(word, lemma, pos, base_ctag)]
         if word.endswith("y"):
             stem = word[:-1]
+            paradigm_base = [
+                t for t in base_tags if t not in _PARADIGM_STRIP_TAGS
+            ]
             for ending, ptags in PARADIGM_FORMS:
                 ppos, pctag = normalize_enwikt_tags(
-                    pos_raw, [*base_tags, *ptags], head_args2_exc=exc
+                    pos_raw, [*paradigm_base, *ptags], head_args2_exc=exc
                 )
                 rows.append((stem + ending, lemma, ppos, pctag))
         rows.extend(
@@ -873,6 +927,14 @@ def _build_kaikki_en_records(
         "record_row",
         "head_templates.name",
     )
+    schemas_path = src_dir / "records_tags_schemas.tsv"
+    schemas: dict[str, tuple[str, ...]] = {}
+    if schemas_path.exists():
+        raw_schemas: dict[str, list[str]] = _read_json_id_map(
+            schemas_path, "schema_id", "senses.tags"
+        )
+        schemas = {k: tuple(v) for k, v in raw_schemas.items()}
+    sti = header.index("senses.tags") if "senses.tags" in header else None
     orig_row = _build_orig_row_resolver(full_path, header)
 
     def _norm(cells: list[str]) -> list[NormalizedRow]:
@@ -880,8 +942,9 @@ def _build_kaikki_en_records(
         lemma = unquote_json_str(cells[wi])
         pos_raw = unquote_json_str(cells[pi])
         arg1 = unquote_json_str(cells[ai])
+        stags = schemas.get(cells[sti], ()) if sti is not None else ()
         pos, ctag = normalize_enwikt_record_ctag(
-            pos_raw, arg1, excs.get(row_id, "")
+            pos_raw, arg1, excs.get(row_id, ""), stags
         )
         return [("", lemma, pos, ctag)]
 
@@ -963,24 +1026,6 @@ def _build_kaikki_pl_related(
         word = unquote_json_str(cells[wi])
         pos, ctag = cache[cells[ti]] if cells[ti] else ("", "")
         return [("", word, pos, ctag)]
-
-    return _norm
-
-
-def _build_obserwatorium_attested(
-    src_dir: Path, header: list[str], rel: str
-) -> RowNormalizer:
-    fi = _col_index(header, "form", rel)
-    ri = _col_index(header, "record_row", rel)
-    headwords = [
-        unquote_json_str(hw)
-        for hw in _read_single_col(src_dir / "records.tsv", "headword")
-    ]
-
-    def _norm(cells: list[str]) -> list[NormalizedRow]:
-        form = unquote_json_str(cells[fi])
-        lemma = headwords[int(cells[ri]) - 1]
-        return [(form, lemma, "", "")]
 
     return _norm
 
@@ -1104,10 +1149,6 @@ def _build_suffix_forms(header: list[str], rel: str) -> RowNormalizer:
 type _Builder = Callable[[TableContext, list[str]], RowNormalizer]
 
 _SIMPLE_LEMMA_SPECS: dict[tuple[str, str], tuple[str, bool, str]] = {
-    ("obserwatorium_uw", "records.tsv"): ("headword", True, ""),
-    ("obserwatorium_uw", "redirects.tsv"): ("headword", True, ""),
-    ("obserwatorium_uw", "references.tsv"): ("target", True, ""),
-    ("obserwatorium_uw", "variants.tsv"): ("variant", True, ""),
     ("wiktionary_suffixes", "records.tsv"): (
         "suffix",
         False,
@@ -1161,11 +1202,6 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
         lambda ctx, h: _build_plwordnet_exceptions(h, ctx.rel)
     ),
     ("morphynet", "records.tsv"): lambda ctx, h: _build_morphynet(h, ctx.rel),
-    ("obserwatorium_uw", "attested_forms.tsv"): (
-        lambda ctx, h: _build_obserwatorium_attested(
-            ctx.src_root / ctx.source, h, ctx.rel
-        )
-    ),
     ("polish_wfn", "records.tsv"): lambda ctx, h: _build_polish_wfn(
         h, ctx.rel
     ),
@@ -1189,7 +1225,12 @@ def build_raw_rewriter(
     schemas: dict[str, list[str]] = _read_json_id_map(
         schemas_path, "schema_id", "senses.tags"
     )
-    flat = {k: ", ".join(v) for k, v in schemas.items()}
+    flat = {
+        k: ", ".join(
+            tag for tag in v if tag not in _ENWIKT_RECORD_GRAMMATICAL_TAGS
+        )
+        for k, v in schemas.items()
+    }
 
     def _rewrite(cells: list[str]) -> list[str]:
         if not cells[ti]:

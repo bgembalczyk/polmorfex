@@ -9,6 +9,10 @@ from polmorfex.pipeline.parsed_sources import (
     CANONICAL_POS,
     COPIED_SOURCES,
     DIVIDER_COLUMN,
+    DIVIDER_NORM_COLUMN,
+    DIVIDER_NORM_VALUE,
+    DIVIDER_RAW_COLUMN,
+    DIVIDER_RAW_VALUE,
     DIVIDER_VALUE,
     ParsedSources,
     ParsedSourcesOptions,
@@ -541,11 +545,11 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
         .splitlines()
     )
     assert lines[0] == (
-        "form\tlemma\tpos\tpodklasa\tczas.tryb\todm.liczba\todm.przypadek\t"
-        f"odm.rodzaj\tczas.aspekt\t{DIVIDER_COLUMN}\tsegmentation"
+        "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\t"
+        f"odm.rodzaj\tczas.tryb\tczas.aspekt\t{DIVIDER_COLUMN}\tsegmentation"
     )
     assert lines[1].startswith(
-        "kota\tkot\trzeczownik\t\t\tpojedyncza\tdopełniacz\tmęski żywotny\t\t"
+        "kota\tkot\trzeczownik\t\tpojedyncza\tdopełniacz\tmęski żywotny\t\t\t"
     )
     assert lines[2].startswith(
         "dawać\tdawać\tczasownik\tbezokolicznik\t\t\t\t\tniedokonany\t"
@@ -555,13 +559,13 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
         "\t\t\t\tniedokonany\t"
     )
     assert lines[4].startswith(
-        "szło\tiść\tczasownik\tczas przeszły\toznajmujący\tpojedyncza\t\t"
-        "nijaki\tniedokonany\t"
+        "szło\tiść\tczasownik\tczas przeszły\tpojedyncza\t\t"
+        "nijaki\toznajmujący\tniedokonany\t"
     )
 
 
 def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
-    """Test inflected, declinable (1->N), and records (pl ignored)."""
+    """Merge records, inflected, and declinable into one records.tsv."""
     native = tmp_path / "words"
     src = native / "kaikki_enwiktionary"
     src.mkdir(parents=True)
@@ -580,6 +584,11 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         '"cię"\t"pron"\t"ty"\t1\t"h1"\n',
         encoding="utf-8",
     )
+    (src / "sample_inflected_forms.tsv").write_text(
+        "word\tpos\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"cię"\t"pron"\t"ty"\t1\t"h1"\n',
+        encoding="utf-8",
+    )
     (src / "declinable_forms_tags_schemas.tsv").write_text(
         'schema_id\tsenses.tags\n1\t["comparative"]\n', encoding="utf-8"
     )
@@ -594,12 +603,20 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         '"lepszy"\t"dobry"\t1\t"d1"\n',
         encoding="utf-8",
     )
+    (src / "sample_declinable_forms.tsv").write_text(
+        "word\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"lepszy"\t"dobry"\t1\t"d1"\n',
+        encoding="utf-8",
+    )
     (src / "records_head_name_exceptions.tsv").write_text(
         'record_row\thead_templates.name\n3\t"pl-participle"\n',
         encoding="utf-8",
     )
     (src / "records_tags_schemas.tsv").write_text(
-        'schema_id\tsenses.tags\n1\t["morpheme","colloquial"]\n2\t[]\n',
+        "schema_id\tsenses.tags\n"
+        '1\t["morpheme","colloquial"]\n'
+        "2\t[]\n"
+        '3\t["transitive","literary"]\n',
         encoding="utf-8",
     )
     (src / "records.tsv").write_text(
@@ -607,7 +624,14 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         '"pl"\t"prefix"\t1\t"r1"\t"pseudo-"\n'
         '"-"\t"adv"\t2\t"r2"\t"zima"\n'
         '"pass"\t"verb"\t1\t"r3"\t"przyłozóny"\n'
-        '"m-in"\t"noun"\t1\t"r4"\t"dom"\n',
+        '"m-in"\t"noun"\t1\t"r4"\t"dom"\n'
+        '"impf"\t"verb"\t3\t"r5"\t"pisać"\n',
+        encoding="utf-8",
+    )
+    (src / "sample_records.tsv").write_text(
+        "head_templates.args.1\tpos\tsenses.tags\tsenses.id.hash\tword\n"
+        '"pl"\t"prefix"\t1\t"r1"\t"pseudo-"\n'
+        '"impf"\t"verb"\t3\t"r5"\t"pisać"\n',
         encoding="utf-8",
     )
     output, summary = _run_parse(
@@ -618,78 +642,143 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
                 "inflected_forms": {
                     "path": "kaikki_enwiktionary/inflected_forms.tsv",
                     "rows": 1,
+                    "sample_file": {
+                        "path": (
+                            "kaikki_enwiktionary/sample_inflected_forms.tsv"
+                        ),
+                        "rows": 1,
+                    },
+                },
+                "declinable_forms": {
+                    "path": "kaikki_enwiktionary/declinable_forms.tsv",
+                    "rows": 1,
+                    "sample_file": {
+                        "path": (
+                            "kaikki_enwiktionary/sample_declinable_forms.tsv"
+                        ),
+                        "rows": 1,
+                    },
+                },
+                "records": {
+                    "path": "kaikki_enwiktionary/records.tsv",
+                    "rows": 5,
+                    "sample_file": {
+                        "path": "kaikki_enwiktionary/sample_records.tsv",
+                        "rows": 2,
+                    },
+                },
+            }
+        },
+    )
+    dst = output / "kaikki_enwiktionary"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "sample_records.tsv",
+    ]
+    lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    expected_hdr = (
+        "form\tlemma\tpos\tpodklasa\todm.liczba\todm.przypadek\todm.rodzaj\t"
+        "czas.aspekt\tczas.przechodniość\tprzym_przysl.stopień\tzaim.akcent\t"
+        f"{DIVIDER_NORM_COLUMN}\tsenses.tags\t{DIVIDER_RAW_COLUMN}\t"
+        "senses.id.hash"
+    )
+    assert lines[0] == expected_hdr
+    expected_total_lines = 31
+    assert len(lines) == expected_total_lines
+    assert lines[1].startswith("\tpseudo-\tafiks\t")
+    assert lines[1].endswith(
+        f'{DIVIDER_NORM_VALUE}\tcolloquial\t{DIVIDER_RAW_VALUE}\t"r1"'
+    )
+    assert lines[5].startswith("\tpisać\tczasownik\t\t\t\t\tniedokonany\t")
+    assert lines[5].endswith(
+        f'{DIVIDER_NORM_VALUE}\tliterary\t{DIVIDER_RAW_VALUE}\t"r5"'
+    )
+    assert lines[6].startswith("cię\tty\tzaimek\t\tpojedyncza\tbiernik\t")
+    assert lines[6].endswith(
+        f'{DIVIDER_NORM_VALUE}\t\t{DIVIDER_RAW_VALUE}\t"h1"'
+    )
+    assert lines[7].startswith("ciebie\tty\tzaimek\t")
+    assert lines[8].startswith("lepszy\tdobry\tprzymiotnik\t")
+    assert lines[-1].startswith("lepszy_alt\tdobry\tprzymiotnik\t")
+    sample_lines = (
+        (dst / "sample_records.tsv").read_text(encoding="utf-8").splitlines()
+    )
+    assert sample_lines[0] == expected_hdr
+    # 2 records + 2 inflected + 23 declinable + header.
+    expected_sample_lines = 28
+    assert len(sample_lines) == expected_sample_lines
+    assert summary["stats"] == {
+        "per_source": {"kaikki_enwiktionary": 30},
+        "total_records": 30,
+    }
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    assert list(tables["kaikki_enwiktionary"]) == ["records"]
+    assert tables["kaikki_enwiktionary"]["records"]["rows"] == (
+        expected_total_lines - 1
+    )
+
+
+def test_kaikki_en_declinable_does_not_leak_base_tags(tmp_path: Path) -> None:
+    """Base masculine/singular must not leak into paradigm rows."""
+    native = tmp_path / "words"
+    src = native / "kaikki_enwiktionary"
+    src.mkdir(parents=True)
+    (src / "declinable_forms_tags_schemas.tsv").write_text(
+        "schema_id\tsenses.tags\n"
+        '1\t["adjectival","masculine","participle","passive","singular"]\n',
+        encoding="utf-8",
+    )
+    (src / "declinable_forms_alternatives.tsv").write_text(
+        "record_row\tform\n", encoding="utf-8"
+    )
+    (src / "declinable_forms_head_args2_exceptions.tsv").write_text(
+        "record_row\thead_templates.args.2\n", encoding="utf-8"
+    )
+    (src / "declinable_forms.tsv").write_text(
+        "word\tsenses.form_of.word\tsenses.tags\tsenses.id.hash\n"
+        '"pity"\t"pić"\t1\t"ZWRm8kgh"\n',
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "head_templates.args.1\tpos\tsenses.tags\tsenses.id.hash\tword\n",
+        encoding="utf-8",
+    )
+    output, _ = _run_parse(
+        tmp_path,
+        native,
+        {
+            "kaikki_enwiktionary": {
+                "records": {
+                    "path": "kaikki_enwiktionary/records.tsv",
+                    "rows": 0,
                 },
                 "declinable_forms": {
                     "path": "kaikki_enwiktionary/declinable_forms.tsv",
                     "rows": 1,
                 },
-                "records": {
-                    "path": "kaikki_enwiktionary/records.tsv",
-                    "rows": 4,
-                },
             }
         },
     )
-    inf_lines = (
-        (output / "kaikki_enwiktionary" / "inflected_forms.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    expected_inf_lines = 3
-    assert len(inf_lines) == expected_inf_lines
-    assert inf_lines[0].startswith(
-        "form\tlemma\tpos\todm.liczba\todm.przypadek\tzaim.akcent\t"
-        f"{DIVIDER_COLUMN}\t"
-    )
-    assert inf_lines[1].startswith(
-        "cię\tty\tzaimek\tpojedyncza\tbiernik\tnieakcentowana\t"
-    )
-    assert inf_lines[2].startswith(
-        "ciebie\tty\tzaimek\tpojedyncza\tbiernik\tnieakcentowana\t"
-    )
-
-    dec_lines = (
-        (output / "kaikki_enwiktionary" / "declinable_forms.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    # 1 base + 21 paradigm forms + 1 alternative + header.
-    expected_dec_lines = 24
-    assert len(dec_lines) == expected_dec_lines
-    assert dec_lines[1].startswith(
-        "lepszy\tdobry\tprzymiotnik\t\t\t\twyższy\t"
-    )
-    assert dec_lines[2].startswith(
-        "lepszego\tdobry\tprzymiotnik\tpojedyncza\tdopełniacz\t"
-        "męski osobowy, męski żywotny, męski nieżywotny\twyższy\t"
-    )
-    assert dec_lines[-1].startswith(
-        "lepszy_alt\tdobry\tprzymiotnik\t\t\t\twyższy\t"
-    )
-
-    rec_lines = (
+    rows = (
         (output / "kaikki_enwiktionary" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert rec_lines[1].startswith("pseudo-\tafiks\t\t\t")
-    assert rec_lines[1].endswith(
-        f'{DIVIDER_VALUE}\tmorpheme, colloquial\t"r1"'
-    )
-    assert rec_lines[2].startswith("zima\tprzysłówek\t\t\t")
-    assert rec_lines[2].endswith(f'{DIVIDER_VALUE}\t\t"r2"')
-    assert rec_lines[3].startswith(
-        "przyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t"
-    )
-    assert rec_lines[4].startswith("dom\trzeczownik\t\tmęski nieżywotny\t")
-    assert summary["stats"] == {
-        "per_source": {"kaikki_enwiktionary": 29},
-        "total_records": 29,
+    hdr = rows[0].split("\t")
+    by_form = {
+        line.split("\t")[0]: dict(zip(hdr, line.split("\t"), strict=True))
+        for line in rows[1:]
     }
+    assert by_form["pitej"]["odm.liczba"] == "pojedyncza"
+    assert by_form["pitej"]["odm.rodzaj"] == "żeński"
+    assert by_form["pitą"]["odm.rodzaj"] == "żeński"
+    assert by_form["pitych"]["odm.liczba"] == "mnoga"
+    assert by_form["pitymi"]["odm.liczba"] == "mnoga"
 
 
 def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
-    """Expand plWiktionary endings, add lemma row, reject mismatch."""
+    """Restructure plWiktionary into records + relations."""
     native = tmp_path / "words"
     src = native / "kaikki_plwiktionary"
     src.mkdir(parents=True)
@@ -710,86 +799,171 @@ def test_group_b_kaikki_pl_expansion_and_mismatch(tmp_path: Path) -> None:
     )
     (src / "related_tags_schemas.tsv").write_text(
         'schema_id\ttags\n1\t["noun","masculine","inanimate"]\n'
-        '2\t["diminutive"]\n',
+        '2\t["verb","imperfective"]\n',
         encoding="utf-8",
     )
     (src / "records.tsv").write_text(
-        "forms.form\tforms.tags\tpos_title\tsenses.glosses\ttags\tword\n"
-        '1\t1\t1\t"gloss"\t1\t"kot"\n',
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\t"
+        "senses.id.hash\ttags\tword\n"
+        '1\t1\t1\t"gloss"\t"h1"\t1\t"kot"\n',
+        encoding="utf-8",
+    )
+    (src / "sample_records.tsv").write_text(
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\t"
+        "senses.id.hash\ttags\tword\n"
+        '1\t1\t1\t"gloss"\t"h1"\t1\t"kot"\n',
         encoding="utf-8",
     )
     (src / "related.tsv").write_text(
-        'record_row\tword\ttags_id\n1\t"kocur"\t1\n1\t"kotek"\t2\n',
+        'record_row\tword\ttags_id\n1\t"kocur"\t1\n1\t"kocić"\t2\n'
+        '1\t"kocić"\t2\n',
         encoding="utf-8",
     )
-    output, _ = _run_parse(
-        tmp_path,
-        native,
-        {
-            "kaikki_plwiktionary": {
+    (src / "sample_related.tsv").write_text(
+        'record_row\tword\ttags_id\n1\t"kocur"\t1\n', encoding="utf-8"
+    )
+    (src / "etymology_links.tsv").write_text(
+        'record_row\tdisplay\n1\t"-ik"\n', encoding="utf-8"
+    )
+    (src / "sample_etymology_links.tsv").write_text(
+        'record_row\tdisplay\n1\t"-ik"\n', encoding="utf-8"
+    )
+    (src / "related_phrases.tsv").write_text(
+        'record_row\tword\n1\t"dziki kot"\n', encoding="utf-8"
+    )
+    (src / "sample_related_phrases.tsv").write_text(
+        'record_row\tword\n1\t"dziki kot"\n', encoding="utf-8"
+    )
+    pl_tree: dict[str, object] = {
+        "kaikki_plwiktionary": {
+            "plwiktionary-pl.jsonl.gz": {
                 "records": {
                     "path": "kaikki_plwiktionary/records.tsv",
                     "rows": 1,
-                },
-                "related": {
-                    "path": "kaikki_plwiktionary/related.tsv",
-                    "rows": 2,
-                },
+                    "sample_file": {
+                        "path": "kaikki_plwiktionary/sample_records.tsv",
+                        "rows": 1,
+                    },
+                    "related_table": {
+                        "path": "kaikki_plwiktionary/related.tsv",
+                        "rows": 3,
+                        "sample_file": {
+                            "path": "kaikki_plwiktionary/sample_related.tsv",
+                            "rows": 1,
+                        },
+                        "phrases_file": {
+                            "path": "kaikki_plwiktionary/related_phrases.tsv",
+                            "rows": 1,
+                            "sample_file": {
+                                "path": (
+                                    "kaikki_plwiktionary/"
+                                    "sample_related_phrases.tsv"
+                                ),
+                                "rows": 1,
+                            },
+                        },
+                    },
+                    "etymology_tables": {
+                        "links_file": {
+                            "path": "kaikki_plwiktionary/etymology_links.tsv",
+                            "rows": 1,
+                            "sample_file": {
+                                "path": (
+                                    "kaikki_plwiktionary/"
+                                    "sample_etymology_links.tsv"
+                                ),
+                                "rows": 1,
+                            },
+                        }
+                    },
+                }
             }
-        },
-    )
-    rec_lines = (
-        (output / "kaikki_plwiktionary" / "records.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    # 2 endings + 1 lemma row (since "kot" not in {"kotu", "kota"}).
-    expected_pl_lines = 4
+        }
+    }
+    output, summary = _run_parse(tmp_path, native, pl_tree)
+    dst = output / "kaikki_plwiktionary"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "relations.tsv",
+        "sample_records.tsv",
+        "sample_relations.tsv",
+    ]
+    rec_lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    # 2 endings + 1 lemma + 2 unique related ("kocić" deduplicated).
+    expected_pl_lines = 6
     assert len(rec_lines) == expected_pl_lines
+    assert rec_lines[0] == (
+        "form\tlemma\tpos\todm.liczba\todm.przypadek\todm.rodzaj\t"
+        f"czas.aspekt\t{DIVIDER_COLUMN}\tsenses.id.hash"
+    )
     assert rec_lines[1].startswith(
-        "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t"
+        "kotu\tkot\trzeczownik\tpojedyncza\tdopełniacz\tmęski nieżywotny\t\t"
     )
     assert rec_lines[2].startswith(
-        "kota\tkot\trzeczownik\tmnoga\tmianownik\tmęski nieżywotny\t"
+        "kota\tkot\trzeczownik\tmnoga\tmianownik\tmęski nieżywotny\t\t"
     )
     assert rec_lines[3].startswith(
-        "kot\tkot\trzeczownik\t\t\tmęski nieżywotny\t"
+        "kot\tkot\trzeczownik\t\t\tmęski nieżywotny\t\t"
     )
+    assert rec_lines[4].startswith("\tkocur\trzeczownik\t\t\tmęski nieżywotny")
+    assert rec_lines[5].startswith("\tkocić\tczasownik\t\t\t\tniedokonany")
     rel_lines = (
-        (output / "kaikki_plwiktionary" / "related.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()
+        (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
     )
-    assert rel_lines[1].startswith("kocur\trzeczownik\tmęski nieżywotny\t")
-    assert rel_lines[2].startswith("kotek\t\t\t")
+    assert rel_lines == [
+        "source_lemma\ttarget\trelation_type",
+        "kot\tkocur\trelated",
+        "kot\tkocić\trelated",
+        "kot\t-ik\tetymology",
+        "kot\tdziki kot\tphrase",
+    ]
+    assert (dst / "sample_records.tsv").read_text(
+        encoding="utf-8"
+    ).splitlines()[0] == rec_lines[0]
+    assert (dst / "sample_relations.tsv").read_text(
+        encoding="utf-8"
+    ).splitlines() == [
+        "source_lemma\ttarget\trelation_type",
+        "kot\tkocur\trelated",
+        "kot\t-ik\tetymology",
+        "kot\tdziki kot\tphrase",
+    ]
+    assert summary["stats"] == {
+        "per_source": {"kaikki_plwiktionary": 9},
+        "total_records": 9,
+    }
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    assert list(tables["kaikki_plwiktionary"]["plwiktionary-pl.jsonl.gz"]) == [
+        "records",
+        "relations",
+    ]
 
+    (src / "related.tsv").write_text(
+        'record_row\tword\ttags_id\n99\t"kocur"\t1\n', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Invalid record_row 99"):
+        _run_parse(tmp_path / "bad_row", native, pl_tree)
+
+    (src / "related.tsv").write_text(
+        'record_row\tword\ttags_id\n1\t"kocur"\t1\n', encoding="utf-8"
+    )
     (src / "records.tsv").write_text(
-        "forms.form\tforms.tags\tpos_title\tsenses.glosses\ttags\tword\n"
-        '1\t2\t1\t"gloss"\t1\t"kot"\n',
+        "forms.form\tforms.tags\tpos_title\tsenses.glosses\t"
+        "senses.id.hash\ttags\tword\n"
+        '1\t2\t1\t"gloss"\t"h1"\t1\t"kot"\n',
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="Length mismatch"):
-        _run_parse(
-            tmp_path / "bad",
-            native,
-            {
-                "kaikki_plwiktionary": {
-                    "records": {
-                        "path": "kaikki_plwiktionary/records.tsv",
-                        "rows": 1,
-                    }
-                }
-            },
-        )
+        _run_parse(tmp_path / "bad", native, pl_tree)
 
 
 def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
-    """Test plwordnet, morphynet, obserwatorium, wfn, and suffixes."""
+    """Test plwordnet, morphynet, polish_wfn, and suffixes."""
     native = tmp_path / "words"
     for dname in (
         "plwordnet",
         "morphynet",
-        "obserwatorium_uw",
         "polish_wfn",
         "wiktionary_suffixes",
     ):
@@ -803,14 +977,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     (native / "morphynet" / "records.tsv").write_text(
         "source_word\ttarget_word\tsource_pos\ttarget_pos\tmorpheme\n"
         "słowo\tsłownik\tN\tU\tnik\n",
-        encoding="utf-8",
-    )
-    (native / "obserwatorium_uw" / "records.tsv").write_text(
-        'headword\tregistered_year\n"smartfonistka"\t2021\n',
-        encoding="utf-8",
-    )
-    (native / "obserwatorium_uw" / "attested_forms.tsv").write_text(
-        'record_row\texample_index\tform\n1\t1\t"smartfonistki"\n',
         encoding="utf-8",
     )
     (native / "polish_wfn" / "records.tsv").write_text(
@@ -850,13 +1016,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
             "morphynet": {
                 "records": {"path": "morphynet/records.tsv", "rows": 1}
             },
-            "obserwatorium_uw": {
-                "records": {"path": "obserwatorium_uw/records.tsv", "rows": 1},
-                "attested_forms": {
-                    "path": "obserwatorium_uw/attested_forms.tsv",
-                    "rows": 1,
-                },
-            },
             "polish_wfn": {
                 "records": {"path": "polish_wfn/records.tsv", "rows": 2}
             },
@@ -890,12 +1049,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     assert len(mn) == expected_mn_lines
     assert mn[1].startswith(f"słowo\trzeczownik\t{DIVIDER_VALUE}\t")
     assert mn[2].startswith(f"słownik\t\t{DIVIDER_VALUE}\t")
-    obs = (
-        (output / "obserwatorium_uw" / "attested_forms.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()[1]
-    )
-    assert obs.startswith(f"smartfonistki\tsmartfonistka\t{DIVIDER_VALUE}\t")
     wfn = (
         (output / "polish_wfn" / "records.tsv")
         .read_text(encoding="utf-8")
@@ -971,21 +1124,26 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [
         ("el", "")
     ]
-    assert split_ctag_columns("f").split("\t")[4] == "żeński"
-    assert split_ctag_columns("perf").split("\t")[7] == "dokonany"
-    assert split_ctag_columns("impt:sg:sec").split("\t")[:3] == [
+    assert split_ctag_columns("f").split("\t")[3] == "żeński"
+    assert split_ctag_columns("perf").split("\t")[5] == "dokonany"
+    assert split_ctag_columns("impt:sg:sec").split("\t")[1:5] == [
+        "pojedyncza",
+        "",
         "",
         "rozkazujący",
-        "pojedyncza",
     ]
-    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[:2] == [
-        "czas przeszły",
-        "przypuszczający",
-    ]
-    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[:2] == [
-        "czas nieprzeszły",
-        "oznajmujący",
-    ]
+    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[0] == (
+        "czas przeszły"
+    )
+    assert split_ctag_columns("praet:sg:m1:cond").split("\t")[4] == (
+        "przypuszczający"
+    )
+    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[0] == (
+        "czas nieprzeszły"
+    )
+    assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[4] == (
+        "oznajmujący"
+    )
     with pytest.raises(ValueError, match="Unknown NKJP/SGJP feature token"):
         split_ctag_columns("subst:bogus")
 
@@ -1017,3 +1175,147 @@ def test_parse_deduplicates_identical_output_rows(tmp_path: Path) -> None:
     assert lines[1].endswith(f"{DIVIDER_VALUE}\tfalse\tccpl")
     assert lines[2].endswith(f"{DIVIDER_VALUE}\ttrue\tccpl")
     assert summary["stats"] == {"per_source": {"ccpl": 2}, "total_records": 2}
+
+
+def _write_uw_fixture(native: Path) -> dict[str, object]:
+    src = native / "obserwatorium_uw"
+    src.mkdir(parents=True)
+    (src / "tags_labels.tsv").write_text(
+        'label_id\tlabel\n1\t"Jednostka ciągła"\n2\t"Derywat prosty"\n',
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "headword\tregistered_year\ttags.label\n"
+        '"smartfonistka"\t2021\t[1,2]\n',
+        encoding="utf-8",
+    )
+    (src / "attested_forms.tsv").write_text(
+        "record_row\texample_index\tform\n"
+        '1\t1\t"smartfonistki"\n'
+        '1\t2\t"smartfonistki"\n'
+        '1\t3\t"smartfonistek"\n',
+        encoding="utf-8",
+    )
+    (src / "redirects.tsv").write_text(
+        "headword\ttarget\ttags.label\n"
+        '"prepers"\t"preppers"\t[1]\n'
+        '"pusty"\t""\t[1]\n',
+        encoding="utf-8",
+    )
+    (src / "references.tsv").write_text(
+        "record_row\tlevel\ttarget\n"
+        '1\tsense\t"smartfonista"\n'
+        '1\tsense\t"smartfonistka"\n'
+        '1\tsense\t"smartfonista"\n',
+        encoding="utf-8",
+    )
+    (src / "variants.tsv").write_text(
+        'record_row\tvariant\n1\t"smarfonistka"\n1\t"smarfonistka"\n',
+        encoding="utf-8",
+    )
+    return {
+        "obserwatorium_uw": {
+            "entries.jsonl": {
+                "records": {
+                    "path": "obserwatorium_uw/records.tsv",
+                    "storage": "local",
+                    "rows": 1,
+                    "dictionary_columns": {
+                        "tags.label": {
+                            "path": "obserwatorium_uw/tags_labels.tsv",
+                            "storage": "local",
+                            "rows": 2,
+                        }
+                    },
+                    "uw_cleanup": {
+                        "tables": {
+                            "attested_forms": {
+                                "path": "obserwatorium_uw/attested_forms.tsv",
+                                "storage": "local",
+                                "rows": 3,
+                            },
+                            "references": {
+                                "path": "obserwatorium_uw/references.tsv",
+                                "storage": "local",
+                                "rows": 3,
+                            },
+                            "variants": {
+                                "path": "obserwatorium_uw/variants.tsv",
+                                "storage": "local",
+                                "rows": 2,
+                            },
+                        }
+                    },
+                },
+                "redirects": {
+                    "path": "obserwatorium_uw/redirects.tsv",
+                    "storage": "local",
+                    "rows": 2,
+                },
+            }
+        }
+    }
+
+
+def test_obserwatorium_uw_restructure(tmp_path: Path) -> None:
+    """Merge 5 UW tables into deduplicated records and relations."""
+    native = tmp_path / "words"
+    uw_tree = _write_uw_fixture(native)
+    output, summary = _run_parse(tmp_path, native, uw_tree)
+    dst = output / "obserwatorium_uw"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "relations.tsv",
+    ]
+    rec_lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    assert rec_lines == [
+        f"form\tlemma\t{DIVIDER_COLUMN}\ttags.label",
+        f"\tsmartfonistka\t{DIVIDER_VALUE}\tJednostka ciągła, Derywat prosty",
+        f"\tprepers\t{DIVIDER_VALUE}\tJednostka ciągła",
+        f"\tpusty\t{DIVIDER_VALUE}\tJednostka ciągła",
+        f"smartfonistki\tsmartfonistka\t{DIVIDER_VALUE}\t",
+        f"smartfonistek\tsmartfonistka\t{DIVIDER_VALUE}\t",
+        f"\tpreppers\t{DIVIDER_VALUE}\t",
+        f"\tsmartfonista\t{DIVIDER_VALUE}\t",
+        f"\tsmarfonistka\t{DIVIDER_VALUE}\t",
+    ]
+    rel_lines = (
+        (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
+    )
+    assert rel_lines == [
+        "source_lemma\ttarget\trelation_type",
+        "prepers\tpreppers\tredirect",
+        "pusty\t\tredirect",
+        "smartfonistka\tsmartfonista\treference",
+        "smartfonistka\tsmartfonistka\treference",
+        "smartfonistka\tsmarfonistka\tvariant",
+    ]
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    entries = tables["obserwatorium_uw"]["entries.jsonl"]
+    assert list(entries) == ["records", "relations"]
+    assert entries["records"]["storage"] == "local"
+    assert entries["relations"]["storage"] == "local"
+    assert summary["stats"] == {
+        "per_source": {"obserwatorium_uw": 13},
+        "total_records": 13,
+    }
+
+
+def test_obserwatorium_uw_rejects_bad_fk(tmp_path: Path) -> None:
+    """Raise ValueError on unknown label_id or invalid record_row."""
+    native = tmp_path / "words"
+    uw_tree = _write_uw_fixture(native)
+    (native / "obserwatorium_uw" / "records.tsv").write_text(
+        'headword\ttags.label\n"smartfonistka"\t[99]\n', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Unknown label_id"):
+        _run_parse(tmp_path, native, uw_tree)
+    (native / "obserwatorium_uw" / "records.tsv").write_text(
+        'headword\ttags.label\n"smartfonistka"\t[1]\n', encoding="utf-8"
+    )
+    (native / "obserwatorium_uw" / "references.tsv").write_text(
+        'record_row\ttarget\n99\t"x"\n', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Invalid record_row 99"):
+        _run_parse(tmp_path, native, uw_tree)

@@ -40,6 +40,8 @@ repos:
         args: [--pytest-test-first]
         exclude: ^tests/(conftest\.py|helpers/)
       - id: trailing-whitespace
+        # Trailing tabs in TSV files are delimiters for empty final columns.
+        exclude: ^data/(sources|stages)/.+\.tsv$
 
   # ---------------------------------------------------------------- python
   - repo: https://github.com/asottile/pyupgrade

@@ -3,10 +3,10 @@ stats:
   per_source:
     ccpl: 56380
     kaikki_enwiktionary: 82872
-    kaikki_plwiktionary: 242390
+    kaikki_plwiktionary: 329599
     morphynet: 116221
     nkjp1m: 35642
-    obserwatorium_uw: 1054
+    obserwatorium_uw: 6421
     plwordnet: 194771
     polimorf: 4543095
     polish_wfn: 262887
@@ -14,7 +14,7 @@ stats:
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 139
     wiktionary_suffixes: 3583
-  total_records: 9441088
+  total_records: 9533664
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -26,92 +26,28 @@ tables:
     - lemma
     - pos
     - podklasa
-    - czas.tryb
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
-    - czas_zaim.osoba
-    - przym_przysl.stopień
+    - czas.tryb
     - czas.aspekt
     - czas.zaprzeczenie
+    - czas.aglutynacyjność
+    - czas_zaim.osoba
+    - przym_przysl.stopień
+    - rzecz.plurale_tantum
     - rzecz_licz.zbiorowość
     - licz.składnia
     - zaim.akcent
     - zaim.poprzyimkowość
     - fon.wokaliczność
-    - czas.aglutynacyjność
-    - rzecz.plurale_tantum
     - DIVIDER
     - ns
     - dataset
-  kaikki_enwiktionary/sample_declinable_forms.tsv:
-    path: kaikki_enwiktionary/sample_declinable_forms.tsv
-    storage: git
-    rows: 2203
-    bytes: 340287
-    columns:
-    - form
-    - lemma
-    - pos
-    - podklasa
-    - odm.liczba
-    - odm.przypadek
-    - odm.rodzaj
-    - przym_przysl.stopień
-    - DIVIDER
-    - senses.id.hash
-    - sources
-  kaikki_enwiktionary/sample_inflected_forms.tsv:
-    path: kaikki_enwiktionary/sample_inflected_forms.tsv
-    storage: git
-    rows: 100
-    bytes: 13578
-    columns:
-    - form
-    - lemma
-    - pos
-    - podklasa
-    - czas.tryb
-    - odm.liczba
-    - odm.przypadek
-    - odm.rodzaj
-    - czas_zaim.osoba
-    - przym_przysl.stopień
-    - czas.aspekt
-    - zaim.akcent
-    - DIVIDER
-    - senses.id.hash
-    - sources
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
-    storage: git
-    rows: 536
-    bytes: 51835
-    columns:
-    - lemma
-    - pos
-    - podklasa
-    - odm.liczba
-    - odm.rodzaj
-    - czas.aspekt
-    - DIVIDER
-    - senses.tags
-    - senses.id.hash
-    - sources
-  kaikki_plwiktionary/sample_etymology_links.tsv:
-    path: kaikki_plwiktionary/sample_etymology_links.tsv
-    storage: git
-    rows: 100
-    bytes: 3499
-    columns:
-    - record_row
-    - display
-    - sources
-  kaikki_plwiktionary/sample_records.tsv:
-    path: kaikki_plwiktionary/sample_records.tsv
-    storage: git
-    rows: 1729
-    bytes: 231904
+    rows: 2839
+    bytes: 425626
     columns:
     - form
     - lemma
@@ -120,33 +56,40 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - czas.tryb
+    - czas.aspekt
+    - czas.przechodniość
+    - czas_zaim.osoba
+    - przym_przysl.stopień
+    - zaim.akcent
+    - DIVIDER_NORM
+    - senses.tags
+    - DIVIDER_RAW
+    - senses.id.hash
+  kaikki_plwiktionary/sample_records.tsv:
+    path: kaikki_plwiktionary/sample_records.tsv
+    rows: 1829
+    bytes: 205371
+    columns:
+    - form
+    - lemma
+    - pos
+    - podklasa
+    - odm.liczba
+    - odm.przypadek
+    - odm.rodzaj
+    - czas.aspekt
     - przym_przysl.stopień
     - DIVIDER
     - senses.id.hash
-    - sources
-  kaikki_plwiktionary/sample_related.tsv:
-    path: kaikki_plwiktionary/sample_related.tsv
-    storage: git
-    rows: 100
-    bytes: 8389
+  kaikki_plwiktionary/sample_relations.tsv:
+    path: kaikki_plwiktionary/sample_relations.tsv
+    rows: 300
+    bytes: 9830
     columns:
-    - lemma
-    - pos
-    - odm.liczba
-    - odm.rodzaj
-    - czas.aspekt
-    - DIVIDER
-    - record_row
-    - sources
-  kaikki_plwiktionary/sample_related_phrases.tsv:
-    path: kaikki_plwiktionary/sample_related_phrases.tsv
-    storage: git
-    rows: 100
-    bytes: 4787
-    columns:
-    - record_row
-    - word
-    - sources
+    - source_lemma
+    - target
+    - relation_type
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     storage: git
@@ -169,20 +112,20 @@ tables:
     - lemma
     - pos
     - podklasa
-    - czas.tryb
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
+    - czas.tryb
+    - czas.aspekt
     - czas_zaim.osoba
     - przym_przysl.stopień
-    - czas.aspekt
+    - rzecz.plurale_tantum
     - rzecz_licz.zbiorowość
     - licz.składnia
     - zaim.akcent
     - zaim.poprzyimkowość
     - fon.wokaliczność
     - skrot.kropka
-    - rzecz.plurale_tantum
     - DIVIDER
     - sources
   plwordnet/sample_lexical_entries.tsv:
@@ -224,22 +167,22 @@ tables:
     - lemma
     - pos
     - podklasa
-    - czas.tryb
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
-    - czas_zaim.osoba
-    - przym_przysl.stopień
+    - czas.tryb
     - czas.aspekt
     - czas.zaprzeczenie
+    - czas.aglutynacyjność
+    - czas_zaim.osoba
+    - przym_przysl.stopień
+    - rzecz.plurale_tantum
     - rzecz_licz.zbiorowość
     - licz.składnia
     - zaim.akcent
     - zaim.poprzyimkowość
     - fon.wokaliczność
-    - czas.aglutynacyjność
     - skrot.kropka
-    - rzecz.plurale_tantum
     - DIVIDER
     - sources
   sgjp/sample_derived_rows_exceptions.tsv:
@@ -261,21 +204,21 @@ tables:
     - lemma
     - pos
     - podklasa
-    - czas.tryb
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
-    - czas_zaim.osoba
-    - przym_przysl.stopień
+    - czas.tryb
     - czas.aspekt
     - czas.zaprzeczenie
+    - czas.aglutynacyjność
+    - czas_zaim.osoba
+    - przym_przysl.stopień
+    - rzecz.plurale_tantum
     - rzecz_licz.zbiorowość
     - licz.składnia
     - zaim.akcent
     - fon.wokaliczność
-    - czas.aglutynacyjność
     - skrot.kropka
-    - rzecz.plurale_tantum
     - DIVIDER
     - sources
   unisegments_metamorphosis/sample_records.tsv:
@@ -288,12 +231,12 @@ tables:
     - lemma
     - pos
     - podklasa
-    - czas.tryb
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
-    - przym_przysl.stopień
+    - czas.tryb
     - czas.aspekt
+    - przym_przysl.stopień
     - DIVIDER
     - segmentation
     - sources
