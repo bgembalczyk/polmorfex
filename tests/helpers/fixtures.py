@@ -10,7 +10,13 @@ import json
 import zipfile
 from typing import TYPE_CHECKING
 
+import pytest
+
 from polmorfex.pipeline.runner import PipelineOptions
+from polmorfex.pipeline.source_words import functions
+from polmorfex.source_modules.obserwatorium_uw.cleanup import (
+    cleaner as uw_cleaner,
+)
 from tests.helpers.constants import NODES
 from tests.helpers.manifests import write_manifest
 
@@ -212,3 +218,15 @@ def create_fixture_sources(root: Path) -> tuple[Path, Path]:
         write_manifest(directory, names, storage)
 
     return sources_dir, downloads_dir
+
+
+@pytest.fixture
+def unlisted(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Export rows without the listed conditions.
+
+    The tests of the writing mechanisms use rows which the user's lists
+    would move aside.
+    """
+    monkeypatch.setattr(functions, "KAIKKI_LISTED_SOURCES", ())
+    monkeypatch.setattr(uw_cleaner, "uw_listed", lambda _rows: None)
+    monkeypatch.setattr(functions, "LISTED_CONDITIONS", {})

@@ -64,6 +64,7 @@ from tests.helpers.fixtures import (
     create_fixture_sources,
     options,
     sources,
+    unlisted,
 )
 from tests.helpers.kaikki_en import (
     KAIKKI_EN_TREE,
@@ -287,6 +288,7 @@ __all__ = [
     "token",
     "token_node",
     "unisegments_cells",
+    "unlisted",
     "us_rec",
     "uw_cells",
     "uw_link",

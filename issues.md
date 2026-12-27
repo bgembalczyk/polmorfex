@@ -1593,7 +1593,7 @@ tylko `json_values` i `COMMON_NAME`
   `GuardOptions` i `write_marker`.
 - [x] Przenieść z `tests/test_decorators.py` do `tests/helpers/`:
   `DemoOptions`, `build` i `named_build`.
-- [ ] Przenieść fiksturę `unlisted` z `tests/conftest.py` do
+- [x] Przenieść fiksturę `unlisted` z `tests/conftest.py` do
   `tests/helpers/` (np. `tests/helpers/fixtures.py`), zachowując jej
   automatyczne wykrywanie przez `pytest` (np. przez re-eksport lub
   `pytest_plugins` w `tests/conftest.py`).
