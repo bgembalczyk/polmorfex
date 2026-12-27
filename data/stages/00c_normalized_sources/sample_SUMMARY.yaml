@@ -410,10 +410,9 @@ tables:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 139
-    bytes: 5654
+    bytes: 5081
     columns:
     - prefix
-    - source_languages
     - examples
     - sources
   wiktionary_suffixes/sample_records.tsv:

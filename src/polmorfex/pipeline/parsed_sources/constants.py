@@ -76,7 +76,12 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
         }
     ),
     ("obserwatorium_uw", "references.tsv"): frozenset({"level"}),
-    ("wiktionary_prefixes", "records.tsv"): frozenset({"meaning_en"}),
+    ("wiktionary_prefixes", "records.tsv"): frozenset(
+        {
+            "meaning_en",
+            "source_languages",
+        }
+    ),
     ("wiktionary_suffixes", "records.tsv"): frozenset(
         {
             "meaning_en",
