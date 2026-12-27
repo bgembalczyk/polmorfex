@@ -48,8 +48,6 @@ from polmorfex.pipeline.related_cleanup.constants import (
 from polmorfex.pipeline.related_cleanup.functions import (
     drop_poorer_duplicates,
     extract_related_rows,
-    iter_groups,
-    load_related_tags,
     phrase_defer_reason,
     related_defer_reason,
     split_relation,
@@ -106,8 +104,6 @@ __all__ = [
     "RelatedSplit",
     "drop_poorer_duplicates",
     "extract_related_rows",
-    "iter_groups",
-    "load_related_tags",
     "phrase_defer_reason",
     "related_defer_reason",
     "split_relation",

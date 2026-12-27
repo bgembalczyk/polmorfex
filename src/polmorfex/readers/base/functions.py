@@ -8,17 +8,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def single_word(text: str) -> str:
-    """Return ``text`` if it is one word, else nothing."""
-    parts = text.split()
-    return parts[0] if len(parts) == 1 else ""
-
-
-def joined(values: set[str]) -> str:
-    """Join non-empty values sorted and separated by ``|``."""
-    return "|".join(sorted(values - {""}))
-
-
 def json_values(path: Path) -> Iterator[Any]:
     """Yield the JSON values of a file, on one line or many each."""
     text = path.read_text(encoding="utf-8").strip()

@@ -7,19 +7,16 @@ lists and preserving inflection-table header context.
 """
 
 import json
-from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.form_cleanup.constants import (
-    DICTIONARY_COLUMNS_KEY,
     ERROR_FORM_REASON,
     ORPHANED_HEADER_REASON,
     ROW_KEY_COLUMNS,
 )
 from polmorfex.pipeline.form_cleanup.deferred_form_row import DeferredFormRow
 from polmorfex.pipeline.form_cleanup.forms_source_rule import FormsSourceRule
-from polmorfex.pipeline.form_cleanup.loaded_dictionary import LoadedDictionary
 from polmorfex.pipeline.form_cleanup.registries import (
     COMPANION_TABLES,
     DEDUPLICATED_LISTS,
@@ -35,7 +32,6 @@ from polmorfex.pipeline.form_cleanup.result_types import (
     DeduplicatedRowLists,
     FilteredTemplateGroup,
     FormLists,
-    LongCompanionEntry,
     SplitDeferredForms,
 )
 from polmorfex.pipeline.form_cleanup.section_state import SectionState
@@ -46,7 +42,7 @@ from polmorfex.pipeline.sense_coverage import covers, decode_sense
 from polmorfex.pipeline.singleton_lists import collapse_uniform_cell
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Mapping, Sequence
+    from collections.abc import Mapping, Sequence
 
     from polmorfex.pipeline.form_cleanup.dictionary_column_spec import (
         DictionaryColumnSpec,
@@ -142,28 +138,6 @@ def companion_tables_for(
     return tuple(result)
 
 
-def iter_long_companion_file(
-    path: Path, key_col: str, long_col: str, val_col: str
-) -> Iterator[LongCompanionEntry]:
-    """Stream grouped ``(row_num, {val_col: json_list})`` entries."""
-    current_row: int | None = None
-    items: list[object] = []
-    for batch in read_tsv_batches_arrow(path, [key_col, long_col]):
-        keys = str_column(batch, key_col)
-        vals = str_column(batch, long_col)
-        for key_s, val_s in zip(keys, vals, strict=True):
-            row_num = int(key_s)
-            if current_row is not None and row_num != current_row:
-                yield LongCompanionEntry(
-                    current_row, {val_col: json_text(items)}
-                )
-                items = []
-            current_row = row_num
-            items.append(json.loads(val_s))
-    if current_row is not None:
-        yield LongCompanionEntry(current_row, {val_col: json_text(items)})
-
-
 def deduplicated_lists_for(
     source: str, columns: Sequence[str]
 ) -> dict[str, tuple[str, ...]]:
@@ -238,15 +212,6 @@ def dictionary_columns_for(
     return tuple(spec for spec in configured if spec.column in present)
 
 
-def resolve_dictionary_path(
-    table_path: Path, table_rel_path: str, dict_rel_path: str
-) -> Path:
-    """Resolve a dictionary TSV path relative to the Stage 00b root."""
-    depth = len(Path(table_rel_path).parts)
-    stage_root = table_path.parents[depth - 1]
-    return stage_root / dict_rel_path
-
-
 def deduplicate_slot_tags(cell: str) -> tuple[str, int]:
     """Deduplicate tags inside each JSON list slot keeping order."""
     items = json.loads(cell)
@@ -281,80 +246,6 @@ def strip_implicit_tag(
         msg = f"Expected sorted tag list for implicit_tag: {items!r}"
         raise ValueError(msg)
     return json_text([tag for tag in items if tag != implicit_tag])
-
-
-def load_column_dictionaries(
-    table_path: Path, summary: Mapping[str, Any]
-) -> dict[str, LoadedDictionary]:
-    """Load all dictionary lookup tables referenced by ``summary``."""
-    raw_dicts: Mapping[str, Mapping[str, Any]] = summary.get(
-        DICTIONARY_COLUMNS_KEY, {}
-    )
-    if not raw_dicts:
-        return {}
-    table_rel = str(summary["path"])
-    loaded: dict[str, LoadedDictionary] = {}
-    for column, meta in raw_dicts.items():
-        dict_path = resolve_dictionary_path(
-            table_path, table_rel, str(meta["path"])
-        )
-        key_col = str(meta["key_column"])
-        split = [str(name) for name in meta.get("value_columns", ())]
-        val_cols = split or [str(meta["value_column"])]
-        lookup: dict[str, str] = {}
-        for batch in read_tsv_batches_arrow(dict_path, [key_col, *val_cols]):
-            keys = str_column(batch, key_col)
-            vals = [str_column(batch, name) for name in val_cols]
-            values = (
-                (f"[{','.join(cells)}]" for cells in zip(*vals, strict=True))
-                if split
-                else vals[0]
-            )
-            lookup.update(zip(keys, values, strict=True))
-        loaded[column] = LoadedDictionary(
-            lookup=lookup,
-            element_wise=bool(meta.get("element_wise", False)),
-            implicit_tag=str(meta.get("implicit_tag", "")),
-            sorted_list=bool(meta.get("sorted", False)),
-        )
-    return loaded
-
-
-def expand_dictionary_cells(
-    cells: Mapping[str, str],
-    dictionaries: Mapping[str, LoadedDictionary],
-) -> dict[str, str]:
-    """Replace dictionary IDs in ``cells`` with full JSON values."""
-    if not dictionaries:
-        return dict(cells)
-    updated = dict(cells)
-    for column, loaded in dictionaries.items():
-        raw_val = updated.get(column, "")
-        if not raw_val:
-            continue
-        if loaded.element_wise:
-            ids = json.loads(raw_val)
-            restored: list[object] = []
-            for item_id in ids:
-                key = str(item_id)
-                if key not in loaded.lookup:
-                    msg = f"Unknown dictionary id {key!r} for {column!r}"
-                    raise KeyError(msg)
-                restored.append(json.loads(loaded.lookup[key]))
-            updated[column] = json_text(restored)
-            continue
-        if raw_val not in loaded.lookup:
-            msg = f"Unknown dictionary id {raw_val!r} for {column!r}"
-            raise KeyError(msg)
-        val = loaded.lookup[raw_val]
-        if loaded.implicit_tag:
-            items = cast("list[str]", json.loads(val))
-            items.append(loaded.implicit_tag)
-            if loaded.sorted_list:
-                items.sort()
-            val = json_text(items)
-        updated[column] = val
-    return updated
 
 
 def form_deferral_rule_for(
@@ -648,18 +539,6 @@ def derived_forms_source_summary(
     if exceptions_entry is not None:
         entry["exceptions_file"] = exceptions_entry
     return entry
-
-
-def iter_forms_source_exceptions(
-    path: Path, source_col: str, dropped: Mapping[str, str] | None
-) -> Iterator[tuple[int, str]]:
-    """Stream ``(record_row, forms.source)`` exception pairs."""
-    columns = ["record_row", source_col]
-    for batch in read_tsv_batches_arrow(path, columns, dropped):
-        rows = str_column(batch, "record_row")
-        vals = str_column(batch, source_col)
-        for row_s, val_s in zip(rows, vals, strict=True):
-            yield int(row_s), val_s
 
 
 def forms_sense_index_rule_for(

@@ -7,12 +7,6 @@ from polmorfex.core.morphology.constants import (
     RESERVED,
     TEMPLATE,
 )
-from polmorfex.core.morphology.functions import (
-    canonical_word,
-    clean,
-    clean_word,
-    is_word,
-)
 
 __all__ = [
     "GLUED",
@@ -20,8 +14,4 @@ __all__ = [
     "MORPH_SEPARATOR",
     "RESERVED",
     "TEMPLATE",
-    "canonical_word",
-    "clean",
-    "clean_word",
-    "is_word",
 ]

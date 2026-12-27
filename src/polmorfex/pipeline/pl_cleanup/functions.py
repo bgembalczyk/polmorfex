@@ -7,9 +7,6 @@ from typing import TYPE_CHECKING, cast
 from polmorfex.core.io import (
     escape,
     json_text,
-    read_tsv_batches_arrow,
-    str_column,
-    unescape,
 )
 from polmorfex.pipeline.etymology_cleanup import LINK_WITHOUT_LANGUAGE_REASON
 from polmorfex.pipeline.pl_cleanup.constants import (
@@ -33,8 +30,6 @@ from polmorfex.pipeline.pl_cleanup.constants import (
     MALFORMED_GLOSS_REASON,
     MIN_SPLIT_PARTS,
     OTHER_SENSE_REASON,
-    PL_ETYMOLOGY_COLUMNS,
-    PL_ETYMOLOGY_LINK_COLUMNS,
     PL_ETYMOLOGY_LINK_DEFAULT_LANG,
     QUAL_PREFIX_RE,
     QUALIFIER_TAGS,
@@ -50,8 +45,7 @@ from polmorfex.pipeline.sense_coverage import covers, decode_sense
 from polmorfex.pipeline.text_cleanup import ZERO_WIDTH_RE
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator, Mapping
-    from pathlib import Path
+    from collections.abc import Mapping
 
 
 def _strip_qualifier(text: str) -> tuple[str, str]:
@@ -371,11 +365,6 @@ def split_link_target(target: str) -> tuple[str, str | None]:
     return page.rstrip(), _anchor_language(anchor)
 
 
-def join_link_target(page: str, lang: str) -> str:
-    """Rebuild the target that ``split_link_target`` split."""
-    return f"{page}#{page} ({lang or PL_ETYMOLOGY_LINK_DEFAULT_LANG})"
-
-
 def encode_pl_etymology_links(cell: str) -> list[tuple[str, str, str]]:
     """Encode ``etymology_links`` into ``(display, page, lang)``."""
     if not cell or cell == "[]":
@@ -406,37 +395,3 @@ def encode_pl_etymology_links(cell: str) -> list[tuple[str, str, str]]:
             )
         )
     return rows
-
-
-def iter_pl_etymology_texts(path: Path) -> Iterator[tuple[int, str]]:
-    """Stream ``(record_row, text_json)`` from ``etymology.tsv``."""
-    for batch in read_tsv_batches_arrow(path, list(PL_ETYMOLOGY_COLUMNS)):
-        rows = str_column(batch, "record_row")
-        texts = str_column(batch, "text")
-        for r_s, t_s in zip(rows, texts, strict=True):
-            yield int(r_s), t_s
-
-
-def iter_pl_etymology_links(
-    path: Path, dropped: Mapping[str, str] | None
-) -> Iterator[tuple[int, list[list[str]]]]:
-    """Stream ``(record_row, [[display, target], ...])`` entries."""
-    current_row: int | None = None
-    items: list[list[str]] = []
-    for batch in read_tsv_batches_arrow(
-        path, list(PL_ETYMOLOGY_LINK_COLUMNS), dropped
-    ):
-        columns = [
-            str_column(batch, name) for name in PL_ETYMOLOGY_LINK_COLUMNS
-        ]
-        for r_s, d_s, p_s, l_s in zip(*columns, strict=True):
-            r_num = int(r_s)
-            if current_row is not None and r_num != current_row:
-                yield current_row, items
-                items = []
-            current_row = r_num
-            display = str(json.loads(d_s))
-            page = unescape(p_s) if p_s else display
-            items.append([display, join_link_target(page, unescape(l_s))])
-    if current_row is not None:
-        yield current_row, items

@@ -4,7 +4,6 @@ import json
 from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
-import pyarrow as pa
 import pytest
 
 from polmorfex.core.constants import (
@@ -15,7 +14,6 @@ from polmorfex.core.constants import (
 )
 from polmorfex.core.io import (
     SampledTsvWriter,
-    str_column,
 )
 from polmorfex.core.io.sampled_jsonl_writer import SampledJsonlWriter
 
@@ -54,16 +52,6 @@ def test_morphology_and_io_helpers(tmp_path: Path) -> None:
         "bytes": (out / "sample_items.tsv").stat().st_size,
         "columns": ["word", "morphs", "sources"],
     }
-
-
-def test_typed_column_readers() -> None:
-    """The column helper reads values from tables and batches."""
-    table = pa.table(
-        {"word": ["kot", "pies"], "flag": [True, False], "count": [1, 2]}
-    )
-    assert str_column(table, "word") == ["kot", "pies"]
-    batch = pa.RecordBatch.from_pydict({"word": ["kot"]})
-    assert str_column(batch, "word") == ["kot"]
 
 
 @pytest.mark.parametrize(

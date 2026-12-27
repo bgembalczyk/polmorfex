@@ -3,13 +3,12 @@
 import json
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import json_text, str_column
+from polmorfex.core.io import json_text
 from polmorfex.pipeline.sense_id.constants import (
     EXTRA_SPLIT_IDS,
     SENSE_ID_COLUMN,
     SENSE_ID_COLUMNS,
     SENSE_ID_CONSTANTS,
-    SENSE_ID_SEPARATOR,
     TWO_PARTS,
 )
 from polmorfex.pipeline.sense_id.derived_id_part import DerivedIdPart
@@ -17,9 +16,7 @@ from polmorfex.pipeline.sense_id.split_id_spec import SplitIdSpec
 
 if TYPE_CHECKING:
     import re
-    from collections.abc import Callable, Mapping, Sequence
-
-    import pyarrow as pa
+    from collections.abc import Mapping, Sequence
 
 
 def split_id_columns_for(
@@ -209,159 +206,3 @@ def split_id_metadata(
     return {
         col: spec.metadata() for col, spec in splits.items() if col in present
     }
-
-
-def derive_part_value(
-    cells: Mapping[str, str], rule: Mapping[str, Any]
-) -> str:
-    """Derive one decoded ID part string from ``cells`` metadata."""
-    raw = cells.get(str(rule["from_column"]), "")
-    if not raw:
-        return ""
-    text = str(json.loads(raw))
-    if replace := rule.get("replace"):
-        text = text.replace(str(replace[0]), str(replace[1]))
-    return text
-
-
-def _restore_one_split_id(
-    cells: dict[str, str], target: str, spec: Mapping[str, Any]
-) -> None:
-    """Recombine one split ID column into ``cells[target]``."""
-    stored_cols = tuple(str(col) for col in spec["columns"])
-    separator = str(spec.get("separator", SENSE_ID_SEPARATOR))
-    json_encoded = bool(spec.get("json_encoded", True))
-    all_parts = tuple(str(col) for col in spec.get("parts", stored_cols))
-    constants: Mapping[str, str] = spec.get("constants", {})
-    derived: Mapping[str, Mapping[str, Any]] = spec.get("derived", {})
-    optional_raw = tuple(str(col) for col in spec.get("optional_parts", ()))
-    if (
-        not json_encoded
-        and not constants
-        and not derived
-        and len(all_parts) == TWO_PARTS
-        and len(stored_cols) == TWO_PARTS
-        and optional_raw == (all_parts[1],)
-    ):
-        first = cells.pop(stored_cols[0], "")
-        second = cells.pop(stored_cols[1], "")
-        cells[target] = f"{first}{separator}{second}" if second else first
-        return
-    stored_values = {col: cells.pop(col, "") for col in stored_cols}
-    if not any(stored_values.values()):
-        cells[target] = ""
-        return
-    optional = frozenset(optional_raw)
-    decoded: list[str] = []
-    for part_col in all_parts:
-        if part_col in stored_values:
-            raw_part = stored_values[part_col]
-            if not raw_part and part_col in optional:
-                continue
-            decoded.append(
-                str(json.loads(raw_part)) if json_encoded else raw_part
-            )
-        elif part_col in constants:
-            decoded.append(str(constants[part_col]))
-        elif part_col in derived:
-            decoded.append(derive_part_value(cells, derived[part_col]))
-        else:
-            msg = f"Missing reconstruction rule for {part_col!r} in {target!r}"
-            raise KeyError(msg)
-    joined = separator.join(decoded)
-    cells[target] = json_text(joined) if json_encoded else joined
-
-
-def restore_split_id_cells(
-    cells: dict[str, str], meta: Mapping[str, Any]
-) -> None:
-    """Recombine split ID columns in ``cells`` in place.
-
-    Supports reduced metadata (``parts``, ``constants``, ``derived``),
-    non-JSON splits (``json_encoded: false``), and legacy metadata.
-    """
-    for target, spec in meta.items():
-        _restore_one_split_id(cells, target, spec)
-
-
-def compile_split_id_restorer(
-    meta: Mapping[str, Any],
-) -> Callable[[dict[str, str]], None]:
-    """Precompile a fast per-row restorer for ``split_id_columns``."""
-    if len(meta) == 1:
-        target, spec = next(iter(meta.items()))
-        stored_cols = tuple(str(col) for col in spec["columns"])
-        separator = str(spec.get("separator", SENSE_ID_SEPARATOR))
-        json_encoded = bool(spec.get("json_encoded", True))
-        all_parts = tuple(str(col) for col in spec.get("parts", stored_cols))
-        constants = spec.get("constants", {})
-        derived = spec.get("derived", {})
-        optional_raw = tuple(
-            str(col) for col in spec.get("optional_parts", ())
-        )
-        if (
-            not json_encoded
-            and not constants
-            and not derived
-            and len(all_parts) == TWO_PARTS
-            and len(stored_cols) == TWO_PARTS
-            and optional_raw == (all_parts[1],)
-        ):
-            first_col, second_col = stored_cols
-
-            def _restore_plain_pair(cells: dict[str, str]) -> None:
-                first = cells.pop(first_col, "")
-                second = cells.pop(second_col, "")
-                cells[target] = (
-                    f"{first}{separator}{second}" if second else first
-                )
-
-            return _restore_plain_pair
-
-    def _restore_all(cells: dict[str, str]) -> None:
-        restore_split_id_cells(cells, meta)
-
-    return _restore_all
-
-
-def collapse_column_names(
-    columns: Sequence[str], meta: Mapping[str, Any]
-) -> list[str]:
-    """Replace split part columns with their logical source column."""
-    if not meta:
-        return list(columns)
-    first_to_target: dict[str, tuple[str, set[str]]] = {}
-    all_parts: set[str] = set()
-    for target, spec in meta.items():
-        part_cols = [str(col) for col in spec["columns"]]
-        part_set = set(part_cols)
-        first_to_target[part_cols[0]] = (target, part_set)
-        all_parts.update(part_set)
-    collapsed: list[str] = []
-    for col in columns:
-        if col in first_to_target:
-            collapsed.append(first_to_target[col][0])
-        elif col not in all_parts:
-            collapsed.append(col)
-    return collapsed
-
-
-def key_read_columns(
-    key_col: str, key_meta: Mapping[str, Any] | None
-) -> list[str]:
-    """Return physical TSV columns needed to reconstruct ``key_col``."""
-    if key_meta:
-        return [str(col) for col in key_meta["columns"]]
-    return [key_col]
-
-
-def key_values_from_batch(
-    batch: pa.RecordBatch,
-    key_col: str,
-    key_meta: Mapping[str, Any] | None,
-) -> list[str]:
-    """Read or rejoin logical key values from one PyArrow batch."""
-    if key_meta:
-        msg = f"Split key column is not supported: {key_col!r}"
-        raise ValueError(msg)
-    return str_column(batch, key_col)

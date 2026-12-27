@@ -12,7 +12,6 @@ from polmorfex.pipeline.form_cleanup import (
 )
 from polmorfex.pipeline.pl_cleanup import (
     clean_pl_forms_row,
-    join_link_target,
     split_link_target,
     split_malformed_etymology,
     split_malformed_forms,
@@ -20,7 +19,6 @@ from polmorfex.pipeline.pl_cleanup import (
     split_pl_links,
 )
 from polmorfex.pipeline.pl_compaction import (
-    decode_endings,
     encode_endings,
     encode_forms,
     split_gloss_label,
@@ -221,7 +219,6 @@ def test_covering_sense_range_is_no_exception(
 def test_link_target_round_trip(target: str, page: str, lang: str) -> None:
     """Every anchor is split and rebuilt without repairs."""
     assert split_link_target(target) == (page, lang)
-    assert join_link_target(page, lang) == target
 
 
 @pytest.mark.usefixtures("unlisted")
@@ -561,7 +558,6 @@ def test_endings_pattern(
 ) -> None:
     """Forms are stored as endings of the headword."""
     assert encode_endings(headword, forms) == pattern
-    assert decode_endings(headword, pattern) == forms
 
 
 @pytest.mark.parametrize(

@@ -4,7 +4,6 @@ from polmorfex.source_modules.plwordnet.cleanup.functions import (
     clean_text,
     extract_plwn_entry,
     extract_plwn_synset,
-    load_relation_types,
     write_plwn_links,
     write_plwn_relation_types,
 )
@@ -21,7 +20,6 @@ __all__ = [
     "clean_text",
     "extract_plwn_entry",
     "extract_plwn_synset",
-    "load_relation_types",
     "write_plwn_links",
     "write_plwn_relation_types",
 ]

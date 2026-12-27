@@ -1,20 +1,13 @@
 """Token functions of the ``ccpl_table`` stage."""
 
-import json
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from polmorfex.source_modules.ccpl.table.constants import (
-    CONTENT_COLUMNS,
     DISAMBIGUATED,
     SEGMENT_COLUMNS,
-    SEGMENT_KEYS,
-    SEGMENTS,
     TOKEN_KEYS,
 )
 from polmorfex.source_modules.ccpl.table.functions import check
-
-if TYPE_CHECKING:
-    from collections.abc import Mapping
 
 
 def blank(value: object) -> bool:
@@ -81,45 +74,3 @@ def split_token(token: dict[str, Any]) -> dict[str, Any]:
             )
             text_of(element, frozenset({"tag", "attributes", "text", "tail"}))
     return columns
-
-
-def build_token(cells: Mapping[str, str]) -> dict[str, Any]:
-    """Return the token that the cells of a row of tokens hold."""
-    value = {name: json.loads(cells[name]) for name in CONTENT_COLUMNS}
-    orth: dict[str, Any] = {"tag": "orth"}
-    if value["orth"] is not None:
-        orth["text"] = value["orth"]
-    children = [orth]
-    bases = value["lex.base"]
-    ctags = value["lex.ctag"]
-    if not isinstance(bases, list):
-        bases = [bases]
-    if not isinstance(ctags, list):
-        ctags = [ctags]
-    for base, ctag in zip(bases, ctags, strict=True):
-        children.append(
-            {
-                "tag": "lex",
-                "attributes": dict(DISAMBIGUATED),
-                "children": [
-                    {"tag": "base", "text": base},
-                    {"tag": "ctag", "text": ctag},
-                ],
-            }
-        )
-    token: dict[str, Any] = {"tag": "tok", "children": children}
-    if SEGMENT_COLUMNS[0] in cells:
-        seg_lists = {
-            key: json.loads(cells[f"{SEGMENTS}.{key}"]) for key in SEGMENT_KEYS
-        }
-        count = len(seg_lists[SEGMENT_KEYS[0]])
-        if count:
-            token[SEGMENTS] = [
-                {key: seg_lists[key][index] for key in SEGMENT_KEYS}
-                for index in range(count)
-            ]
-    elif SEGMENTS in cells:
-        segments = json.loads(cells[SEGMENTS])
-        if segments:
-            token[SEGMENTS] = segments
-    return token

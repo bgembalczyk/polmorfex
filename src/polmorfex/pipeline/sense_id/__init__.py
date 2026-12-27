@@ -22,13 +22,8 @@ from polmorfex.pipeline.sense_id.constants import (
 )
 from polmorfex.pipeline.sense_id.derived_id_part import DerivedIdPart
 from polmorfex.pipeline.sense_id.functions import (
-    collapse_column_names,
-    compile_split_id_restorer,
     expand_column_names,
     expand_row_values,
-    key_read_columns,
-    key_values_from_batch,
-    restore_split_id_cells,
     split_id_columns_for,
     split_id_metadata,
 )
@@ -51,13 +46,8 @@ __all__ = [
     "TWO_PARTS",
     "DerivedIdPart",
     "SplitIdSpec",
-    "collapse_column_names",
-    "compile_split_id_restorer",
     "expand_column_names",
     "expand_row_values",
-    "key_read_columns",
-    "key_values_from_batch",
-    "restore_split_id_cells",
     "split_id_columns_for",
     "split_id_metadata",
 ]

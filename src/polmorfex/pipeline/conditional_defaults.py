@@ -86,20 +86,3 @@ def encode_defaults(
     """Leave out the default values of ``row``."""
     for rule in rules:
         rule.encode_into(row)
-
-
-def load_conditional_defaults(
-    summary: Mapping[str, Any],
-) -> tuple[ConditionalDefault, ...]:
-    """Return the rules written in a table ``summary``."""
-    return tuple(
-        ConditionalDefault(
-            column=column,
-            from_column=meta["from_column"],
-            classes=tuple(meta["classes"]),
-            default=meta["default"],
-            missing=meta["missing"],
-            separator=meta["separator"],
-        )
-        for column, meta in summary.get(CONDITIONAL_DEFAULTS_KEY, {}).items()
-    )

@@ -12,7 +12,6 @@ from polmorfex.pipeline.raw_sources import (
 )
 from polmorfex.source_modules.ccpl.table import (
     COLUMNS,
-    build_token,
     split_record,
     split_token,
 )
@@ -70,11 +69,6 @@ def test_ccpl_token_content_gets_columns_and_comes_back() -> None:
         "segments.lex.ctag": [],
         "segments.ns": [],
     }
-    cells = {name: json.dumps(value) for name, value in columns.items()}
-    back = build_token(cells)
-    # The ``ann`` elements and the white space are not kept.
-    assert [c["tag"] for c in back["children"]] == ["orth", "lex", "lex"]
-    assert split_token(back) == columns
 
 
 @pytest.mark.parametrize(
