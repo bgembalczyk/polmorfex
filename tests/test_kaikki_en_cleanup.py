@@ -31,6 +31,12 @@ from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
 )
 from tests.helpers import (
+    KAikki_EN_SOURCE,
+    KAikki_EN_TREE,
+    kaikki_en_node,
+    kaikki_en_paradigm_row,
+    kaikki_en_record,
+    kaikki_en_row,
     load_yaml_mapping,
     write_raw_jsonl,
 )
@@ -39,99 +45,92 @@ from tests.helpers import singleton_lists_write_manifest as write_manifest
 if TYPE_CHECKING:
     from pathlib import Path
 
-_SOURCE = "kaikki_enwiktionary"
-
-
-def _row(**cells: object) -> dict[str, str]:
-    """Build a processed row from plain values."""
-    columns = {
-        "word": "word",
-        "forms": "forms.form",
-        "arg1": "head_templates.args.1",
-        "args2": "head_templates.args.2",
-        "lemma": "senses.form_of.word",
-        "tags": "senses.tags",
-        "names": "etymology_templates.name",
-        "template_arg": "etymology_templates.args.2",
-    }
-    return {
-        columns[key]: json.dumps(value, ensure_ascii=False)
-        for key, value in cells.items()
-    }
-
-
-def _node(**changes: Any) -> EtymologyNode:  # noqa: ANN401
-    """Return a complete ``ety`` node with ``changes``."""
-    fields: dict[str, Any] = {
-        "template_index": 0,
-        "template_name": "ety",
-        "arg_index": 3,
-        "node_id": 1,
-        "parent_node_id": None,
-        "relation": "inh",
-        "lang": "sla-pro",
-        "term": "*zima",
-        "sense_id": "",
-        "alt": "",
-        "gloss": "",
-        "uncertain": False,
-    }
-    return EtymologyNode(**fields | changes)
-
 
 @pytest.mark.parametrize(
     ("row", "nodes", "reason"),
     [
         (
-            _row(forms=["klęczę", "-(e)m klęczał"]),
+            kaikki_en_row(forms=["klęczę", "-(e)m klęczał"]),
             (),
             "malformed_conjugation",
         ),
-        (_row(args2="nf"), (), "malformed_head_arg"),
-        (_row(args2="feściej<l:dialectal>"), (), "malformed_head_arg"),
-        (_row(args2="noun form"), (), "form_without_lemma"),
+        (kaikki_en_row(args2="nf"), (), "malformed_head_arg"),
         (
-            _row(arg1="m-in", tags=["inanimate"]),
+            kaikki_en_row(args2="feściej<l:dialectal>"),
+            (),
+            "malformed_head_arg",
+        ),
+        (kaikki_en_row(args2="noun form"), (), "form_without_lemma"),
+        (
+            kaikki_en_row(arg1="m-in", tags=["inanimate"]),
             (),
             "inconsistent_head_tags",
         ),
-        (_row(), (_node(relation=""),), "incomplete_etymology"),
-        (_row(), (_node(term=""),), "incomplete_etymology"),
-        (_row(), (_node(term="-"),), "incomplete_etymology"),
-        (_row(), (_node(term="a//b"),), "incomplete_etymology"),
-        (_row(), (_node(term="a, b"),), "incomplete_etymology"),
-        (_row(), (_node(uncertain=True),), "incomplete_etymology"),
         (
-            _row(names=["bor"], template_arg=["Q42"]),
+            kaikki_en_row(),
+            (kaikki_en_node(relation=""),),
+            "incomplete_etymology",
+        ),
+        (kaikki_en_row(), (kaikki_en_node(term=""),), "incomplete_etymology"),
+        (kaikki_en_row(), (kaikki_en_node(term="-"),), "incomplete_etymology"),
+        (
+            kaikki_en_row(),
+            (kaikki_en_node(term="a//b"),),
+            "incomplete_etymology",
+        ),
+        (
+            kaikki_en_row(),
+            (kaikki_en_node(term="a, b"),),
+            "incomplete_etymology",
+        ),
+        (
+            kaikki_en_row(),
+            (kaikki_en_node(uncertain=True),),
+            "incomplete_etymology",
+        ),
+        (
+            kaikki_en_row(names=["bor"], template_arg=["Q42"]),
             (),
             "incomplete_etymology",
         ),
         (
-            _row(names=["bor"], template_arg=["a//b"]),
+            kaikki_en_row(names=["bor"], template_arg=["a//b"]),
             (),
             "incomplete_etymology",
         ),
         (
-            _row(word="najmilszy", lemma="miły", tags=["comparative"]),
+            kaikki_en_row(
+                word="najmilszy", lemma="miły", tags=["comparative"]
+            ),
             (),
             "inconsistent_degree",
         ),
         (
-            _row(word="milszy", lemma="miły", tags=["superlative"]),
+            kaikki_en_row(word="milszy", lemma="miły", tags=["superlative"]),
             (),
             "inconsistent_degree",
         ),
-        (_row(word="k*rwa"), (), "censored_spelling"),
-        (_row(tags=["no-gloss"]), (), "empty_gloss"),
-        (_row(tags=["animate", "inanimate"]), (), "contradictory_gender"),
-        (_row(args2="noun form", lemma="kot"), (), ""),
-        (_row(arg1="m-in", tags=["inanimate", "masculine"]), (), ""),
-        (_row(names=["ety"], template_arg=[":inh"]), (_node(),), ""),
-        (_row(word="nadłuższy", tags=["superlative"]), (), ""),
-        (_row(word="nalepiej", tags=["superlative"]), (), ""),
-        (_row(word="nejdaleczniejszy", tags=["superlative"]), (), ""),
+        (kaikki_en_row(word="k*rwa"), (), "censored_spelling"),
+        (kaikki_en_row(tags=["no-gloss"]), (), "empty_gloss"),
         (
-            _row(word="najemszy", lemma="najemny", tags=["comparative"]),
+            kaikki_en_row(tags=["animate", "inanimate"]),
+            (),
+            "contradictory_gender",
+        ),
+        (kaikki_en_row(args2="noun form", lemma="kot"), (), ""),
+        (kaikki_en_row(arg1="m-in", tags=["inanimate", "masculine"]), (), ""),
+        (
+            kaikki_en_row(names=["ety"], template_arg=[":inh"]),
+            (kaikki_en_node(),),
+            "",
+        ),
+        (kaikki_en_row(word="nadłuższy", tags=["superlative"]), (), ""),
+        (kaikki_en_row(word="nalepiej", tags=["superlative"]), (), ""),
+        (kaikki_en_row(word="nejdaleczniejszy", tags=["superlative"]), (), ""),
+        (
+            kaikki_en_row(
+                word="najemszy", lemma="najemny", tags=["comparative"]
+            ),
             (),
             "",
         ),
@@ -192,39 +191,21 @@ def test_link_without_language_round_trip(tmp_path: Path) -> None:
     )
 
 
-def _paradigm_row(word: str, *extra: list[str]) -> dict[str, str]:
-    """Build a cleaned declinable row with the regular paradigm."""
-    rule = paradigm_summary()
-    forms = [word.removesuffix("y") + ending for ending in rule["endings"]]
-    tags = list(rule["tags"])
-    for form_tags in extra:
-        forms.append("inna")
-        tags.append(form_tags)
-    cells = {
-        "word": word,
-        "pos": "verb",
-        "forms.form": forms,
-        "forms.tags": tags,
-        "senses.tags": ["form-of", "participle"],
-    }
-    return {
-        key: json.dumps(value, ensure_ascii=False)
-        for key, value in cells.items()
-    }
-
-
 def test_paradigm_match() -> None:
     """Regular forms and marked alternatives can be dropped."""
-    assert paradigm_mismatch(_paradigm_row("pity")) == ()
-    assert paradigm_mismatch(_paradigm_row("pity", ["alternative"])) == ()
+    assert paradigm_mismatch(kaikki_en_paradigm_row("pity")) == ()
+    assert (
+        paradigm_mismatch(kaikki_en_paradigm_row("pity", ["alternative"]))
+        == ()
+    )
 
 
 @pytest.mark.parametrize(
     ("row", "columns"),
     [
-        (_paradigm_row("pity") | {"word": '"bity"'}, ("forms.form",)),
-        (_paradigm_row("pity") | {"pos": '"adj"'}, ("pos",)),
-        (_paradigm_row("pity", ["dated"]), ("forms.tags",)),
+        (kaikki_en_paradigm_row("pity") | {"word": '"bity"'}, ("forms.form",)),
+        (kaikki_en_paradigm_row("pity") | {"pos": '"adj"'}, ("pos",)),
+        (kaikki_en_paradigm_row("pity", ["dated"]), ("forms.tags",)),
     ],
 )
 def test_paradigm_mismatch(
@@ -234,34 +215,13 @@ def test_paradigm_mismatch(
     assert paradigm_mismatch(row) == columns
 
 
-def _record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
-    """Return one raw Kaikki EN record with defaults."""
-    tags = fields.pop("tags")
-    form_of = fields.pop("form_of", None)
-    pos = fields.pop("pos", "noun")
-    sense: dict[str, Any] = {
-        "tags": tags,
-        "id": f"en-{word.replace(' ', '_')}-pl-{pos}-AbCdEf11",
-        "categories": [{"name": "Polish nouns"}],
-    }
-    if form_of:
-        sense["form_of"] = [{"word": form_of}]
-    base: dict[str, Any] = {
-        "word": word,
-        "pos": pos,
-        "senses": [sense],
-        "dataset": "kaikki_enwiktionary",
-    }
-    return base | fields
-
-
 @pytest.mark.usefixtures("unlisted")
 def test_compact_records_round_trip(tmp_path: Path) -> None:
     """Every column dropped from ``records.tsv`` is restored."""
     head = {"name": "pl-noun", "args": {"1": "m-anml"}}
     ety = {"name": "ety", "args": {"1": "pl", "2": ":inh", "3": "sla-pro:*x"}}
     records = [
-        _record(
+        kaikki_en_record(
             "kot",
             tags=["animal-not-person", "masculine"],
             head_templates=[head],
@@ -279,7 +239,7 @@ def test_compact_records_round_trip(tmp_path: Path) -> None:
                 {"name": "cog", "args": {}},
             ],
         ),
-        _record(
+        kaikki_en_record(
             "bym",
             pos="conj",
             tags=["morpheme"],
@@ -290,7 +250,7 @@ def test_compact_records_round_trip(tmp_path: Path) -> None:
             # All-null ``args`` differ from missing ``args``.
             etymology_templates=[{"name": "dbt", "args": {}}],
         ),
-        _record(
+        kaikki_en_record(
             "plask",
             tags=["inanimate", "masculine"],
             head_templates=[{"name": "pl-noun", "args": {"1": "m-in"}}],
@@ -305,7 +265,7 @@ def test_compact_records_round_trip(tmp_path: Path) -> None:
                 }
             ],
         ),
-        _record(
+        kaikki_en_record(
             "policyj",
             tags=["form-of", "genitive"],
             head_templates=[
@@ -375,7 +335,7 @@ def test_helper_templates_do_not_keep_a_form(head: str, table: str) -> None:
     matched = next(
         (
             split.table_name
-            for split in TABLE_SPLITS[_SOURCE]
+            for split in TABLE_SPLITS[KAikki_EN_SOURCE]
             if split.matches(row)
         ),
         "records",
@@ -383,14 +343,15 @@ def test_helper_templates_do_not_keep_a_form(head: str, table: str) -> None:
     assert matched == table
 
 
-_TREE = "Etymology tree\nLatin radiusbor.\nPolish radio\n"
-
-
 @pytest.mark.parametrize(
     ("display", "text", "reason"),
     [
-        ("radius", _TREE + "From German Radio.", "etymology_tree_link"),
-        ("Radio", _TREE + "From German Radio.", ""),
+        (
+            "radius",
+            KAikki_EN_TREE + "From German Radio.",
+            "etymology_tree_link",
+        ),
+        ("Radio", KAikki_EN_TREE + "From German Radio.", ""),
         (
             "radio",
             "From x. Compare English (radio), radio.",
@@ -421,17 +382,17 @@ def test_link_reasons_unexpected_text(text: str) -> None:
 
 def test_etymology_text_is_not_stored(tmp_path: Path) -> None:
     """``etymology_text`` reaches the rules but no table."""
-    write_manifest(tmp_path / "sources", _SOURCE)
+    write_manifest(tmp_path / "sources", KAikki_EN_SOURCE)
     record = {
         "word": "radio",
         "pos": "noun",
         "etymology_links": [["radio", "radio#Latin"], ["x", "x#Latin"]],
-        "etymology_text": _TREE + "From x.",
-        "dataset": _SOURCE,
+        "etymology_text": KAikki_EN_TREE + "From x.",
+        "dataset": KAikki_EN_SOURCE,
     }
     write_raw_jsonl(
         tmp_path / "raw",
-        _SOURCE,
+        KAikki_EN_SOURCE,
         "en.jsonl.gz",
         [record, record | {"word": "k*rwa"}],
         json_columns=["word", "pos", "etymology_links", "etymology_text"],
@@ -442,11 +403,11 @@ def test_etymology_text_is_not_stored(tmp_path: Path) -> None:
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",
             output_dir=out,
-            sources=(_SOURCE,),
+            sources=(KAikki_EN_SOURCE,),
         )
     )
     tables = [*out.rglob("*.tsv"), out / "SUMMARY.yaml"]
-    assert (out / "deferred" / _SOURCE / "records.tsv") in tables
+    assert (out / "deferred" / KAikki_EN_SOURCE / "records.tsv") in tables
     for path in tables:
         assert "etymology_text" not in path.read_text("utf-8"), path
 
@@ -468,7 +429,7 @@ def _declined(arg1: str, gender: list[str], word: str = "") -> dict[str, Any]:
     repeated = {"nominative singular"}
     if arg1 in {"m-in", "n"}:
         repeated.add("accusative singular")
-    return _record(
+    return kaikki_en_record(
         word,
         tags=gender,
         head_templates=[{"name": "pl-noun", "args": {"1": arg1}}],
@@ -497,10 +458,10 @@ def test_derived_values_round_trip(tmp_path: Path) -> None:
     ]
     records[-1]["forms"][3]["form"] = "kre"
     columns = ["word", "pos", "head_templates", "forms", "senses"]
-    write_manifest(tmp_path / "sources", _SOURCE)
+    write_manifest(tmp_path / "sources", KAikki_EN_SOURCE)
     write_raw_jsonl(
         tmp_path / "raw",
-        _SOURCE,
+        KAikki_EN_SOURCE,
         "en.jsonl.gz",
         records,
         json_columns=columns,
@@ -511,10 +472,14 @@ def test_derived_values_round_trip(tmp_path: Path) -> None:
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",
             output_dir=out,
-            sources=(_SOURCE,),
+            sources=(KAikki_EN_SOURCE,),
         )
     )
-    stored = (out / _SOURCE / "records.tsv").read_text("utf-8").splitlines()
+    stored = (
+        (out / KAikki_EN_SOURCE / "records.tsv")
+        .read_text("utf-8")
+        .splitlines()
+    )
     header = stored[0].split("\t")
     assert "head_templates.name" not in header
     first = dict(zip(header, stored[1].split("\t"), strict=True))
@@ -527,7 +492,7 @@ def test_derived_values_round_trip(tmp_path: Path) -> None:
             ["record_row\thead_templates.name", '5\t"pl-prop"'],
         ),
     ):
-        path = out / _SOURCE / f"{name}.tsv"
+        path = out / KAikki_EN_SOURCE / f"{name}.tsv"
         assert path.read_text("utf-8").splitlines() == rows
 
 
@@ -606,14 +571,14 @@ def test_template_reason(language: str, third: str, reason: str) -> None:
 @pytest.mark.parametrize(
     ("node", "count", "reason"),
     [
-        (_node(), 1, ""),
-        (_node(), 2, "multiple_nodes"),
-        (_node(term="*lato"), 1, "repeated_term"),
-        (_node(template_name="etymon"), 1, "template_not_ety"),
-        (_node(parent_node_id=1), 1, "nested_node"),
-        (_node(lang=""), 1, "node_without_language"),
+        (kaikki_en_node(), 1, ""),
+        (kaikki_en_node(), 2, "multiple_nodes"),
+        (kaikki_en_node(term="*lato"), 1, "repeated_term"),
+        (kaikki_en_node(template_name="etymon"), 1, "template_not_ety"),
+        (kaikki_en_node(parent_node_id=1), 1, "nested_node"),
+        (kaikki_en_node(lang=""), 1, "node_without_language"),
         # The older reasons come first.
-        (_node(lang=""), 2, "multiple_nodes"),
+        (kaikki_en_node(lang=""), 2, "multiple_nodes"),
     ],
 )
 def test_node_reason(node: EtymologyNode, count: int, reason: str) -> None:
@@ -623,7 +588,9 @@ def test_node_reason(node: EtymologyNode, count: int, reason: str) -> None:
 
 def _listed(word: str, sense: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
     """Return a record with its own sense hash ``sense``."""
-    record = _record(word, tags=fields.pop("tags", ["rare"]), **fields)
+    record = kaikki_en_record(
+        word, tags=fields.pop("tags", ["rare"]), **fields
+    )
     pos = record["pos"]
     record["senses"][0]["id"] = f"en-{word}-pl-{pos}-{sense}"
     return record
@@ -663,12 +630,12 @@ def _export_listed(
     tmp_path: Path, records: list[dict[str, Any]]
 ) -> tuple[Path, dict[str, Any]]:
     """Run Stage 00b on ``records``; return its directory and tables."""
-    write_manifest(tmp_path / "sources", _SOURCE)
+    write_manifest(tmp_path / "sources", KAikki_EN_SOURCE)
     keys = {key: None for record in records for key in record}
     keys.pop("dataset")
     write_raw_jsonl(
         tmp_path / "raw",
-        _SOURCE,
+        KAikki_EN_SOURCE,
         "en.jsonl.gz",
         records,
         json_columns=list(keys),
@@ -679,11 +646,11 @@ def _export_listed(
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",
             output_dir=out,
-            sources=(_SOURCE,),
+            sources=(KAikki_EN_SOURCE,),
         )
     )
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    return out, summary["tables"][_SOURCE]
+    return out, summary["tables"][KAikki_EN_SOURCE]
 
 
 def _rows(path: Path) -> list[dict[str, str]]:
@@ -736,8 +703,8 @@ def test_listed_records_are_deferred(tmp_path: Path) -> None:
         _listed("lis", "Hash0005"),
     ]
     out, _ = _export_listed(tmp_path, records)
-    active = out / _SOURCE
-    assert _words(out / "deferred" / _SOURCE / "records.tsv") == [
+    active = out / KAikki_EN_SOURCE
+    assert _words(out / "deferred" / KAikki_EN_SOURCE / "records.tsv") == [
         ("dom", "lemma_with_forms"),
         ("ów", "lemma_with_form_of"),
         ("rok", "repeated_word"),
@@ -890,7 +857,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         )
     )
     out, tables = _export_listed(tmp_path, [*variants, *lemmas])
-    deferred = out / "deferred" / _SOURCE
+    deferred = out / "deferred" / KAikki_EN_SOURCE
     assert [
         (row["inflected_row"], row["defer_reason"])
         for row in _rows(deferred / "inflected_forms_alternatives.tsv")
@@ -910,7 +877,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     split = tables["en.jsonl.gz"]["declinable_forms"]
     summary = split["deferred_elements"]["alternatives"]
     assert summary["columns"][0] == "record_row"
-    kept = _rows(out / _SOURCE / "declinable_forms_alternatives.tsv")
+    kept = _rows(out / KAikki_EN_SOURCE / "declinable_forms_alternatives.tsv")
     assert [(row["record_row"], list(row)) for row in kept] == [
         ("1", ["record_row", "form"])
     ]
@@ -948,12 +915,13 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         ("repeated_display", "display"),
     ]
     assert [
-        row["display"] for row in _rows(out / _SOURCE / "etymology_links.tsv")
+        row["display"]
+        for row in _rows(out / KAikki_EN_SOURCE / "etymology_links.tsv")
     ] == ['"volley"', '"dd"']
     # The template of a deferred node is not written either.
     assert [
         row["record_row"]
-        for row in _rows(out / _SOURCE / "etymology_templates.tsv")
+        for row in _rows(out / KAikki_EN_SOURCE / "etymology_templates.tsv")
     ] == ["13"]
     assert [
         (row["inflected_row"], row["category"], row["defer_reason"])
@@ -964,7 +932,9 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     ]
     assert [
         row["inflected_row"]
-        for row in _rows(out / _SOURCE / "inflected_forms_categories.tsv")
+        for row in _rows(
+            out / KAikki_EN_SOURCE / "inflected_forms_categories.tsv"
+        )
     ] == ["1", "2", "3", "5"]
 
 
@@ -1001,14 +971,14 @@ def test_dropped_columns_are_restored(
     records.append(adjective)
 
     out, _ = _export_listed(tmp_path / "listed", records)
-    header = (out / _SOURCE / "records.tsv").read_text("utf-8")
+    header = (out / KAikki_EN_SOURCE / "records.tsv").read_text("utf-8")
     assert "forms.form" not in header.splitlines()[0].split("\t")
-    templates = out / _SOURCE / "etymology_templates.tsv"
+    templates = out / KAikki_EN_SOURCE / "etymology_templates.tsv"
     assert templates.read_text("utf-8").splitlines()[0].split("\t") == [
         "record_row",
         "name",
     ]
-    variants = out / _SOURCE / "declinable_forms_alternatives.tsv"
+    variants = out / KAikki_EN_SOURCE / "declinable_forms_alternatives.tsv"
     assert "tags" not in variants.read_text("utf-8").splitlines()[0]
     with ExitStack() as stack:
         writer = TableTsvWriter.open(
@@ -1017,9 +987,9 @@ def test_dropped_columns_are_restored(
         with pytest.raises(ValueError, match="leaves out 'a'"):
             writer.write_public(("y", "b"), None, sampled=False)
         files = TableFiles(
-            tmp_path, _SOURCE, public=True, layout=cast("Any", None)
+            tmp_path, KAikki_EN_SOURCE, public=True, layout=cast("Any", None)
         )
         files.write_row(writer, ("x", "b"), (True, "b"))
     # The sample row keeps its source after the column leaves.
     sample = (tmp_path / "sample_t.tsv").read_text("utf-8")
-    assert sample.splitlines() == ["b\tsources", f"b\t{_SOURCE}"]
+    assert sample.splitlines() == ["b\tsources", f"b\t{KAikki_EN_SOURCE}"]

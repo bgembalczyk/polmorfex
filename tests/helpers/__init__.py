@@ -56,6 +56,14 @@ from tests.helpers.fixtures import (
     options,
     sources,
 )
+from tests.helpers.kaikki_en import (
+    KAikki_EN_SOURCE,
+    KAikki_EN_TREE,
+    kaikki_en_node,
+    kaikki_en_paradigm_row,
+    kaikki_en_record,
+    kaikki_en_row,
+)
 from tests.helpers.kaikki_pl import (
     cell,
     forms_row,
@@ -189,6 +197,8 @@ __all__ = [
     "UW_YEARS",
     "WIKTIONARY_PREFIX_ITEM_SPEC",
     "WORDS",
+    "KAikki_EN_SOURCE",
+    "KAikki_EN_TREE",
     "Token",
     "adecl_paradigm",
     "affix",
@@ -219,6 +229,10 @@ __all__ = [
     "forms_row",
     "json_values",
     "kaikki_cells",
+    "kaikki_en_node",
+    "kaikki_en_paradigm_row",
+    "kaikki_en_record",
+    "kaikki_en_row",
     "listed_record",
     "load_yaml_mapping",
     "make_sense",
