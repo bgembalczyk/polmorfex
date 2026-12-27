@@ -107,6 +107,17 @@ from tests.helpers.strategies import (
 from tests.helpers.tables import (
     read_jsonl,
 )
+from tests.helpers.uw import (
+    UW_URL,
+    UW_YEARS,
+    export_uw,
+    uw_link,
+    uw_listed,
+    uw_reasons,
+    uw_record,
+    uw_references,
+    uw_texts,
+)
 
 __all__ = [
     "AFF",
@@ -139,6 +150,8 @@ __all__ = [
     "UNCHANGED",
     "UNLISTED_MARKER",
     "USAGE_ERROR",
+    "UW_URL",
+    "UW_YEARS",
     "WIKTIONARY_PREFIX_ITEM_SPEC",
     "Token",
     "adecl_paradigm",
@@ -156,6 +169,7 @@ __all__ = [
     "export_nkjp",
     "export_polimorf",
     "export_sgjp",
+    "export_uw",
     "export_wordnet_xml",
     "json_values",
     "kaikki_cells",
@@ -181,6 +195,12 @@ __all__ = [
     "unisegments_cells",
     "us_rec",
     "uw_cells",
+    "uw_link",
+    "uw_listed",
+    "uw_reasons",
+    "uw_record",
+    "uw_references",
+    "uw_texts",
     "without_html",
     "write_ccpl",
     "write_files",

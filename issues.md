@@ -1553,7 +1553,7 @@ tylko `json_values` i `COMMON_NAME`
   `tests/helpers/` (np. `tests/helpers/cells.py` obok `kaikki_cells`,
   z eksportem w `tests/helpers/__init__.py`) i zaktualizować import
   w `test_kaikki_enwiktionary_etymology.py`.
-- [ ] Przenieść z `tests/test_uw_cleanup.py` do `tests/helpers/`
+- [x] Przenieść z `tests/test_uw_cleanup.py` do `tests/helpers/`
   (np. nowy moduł `tests/helpers/uw.py`, jako nazwy publiczne bez
   wiodącego `_` i bez kolizji z istniejącymi eksportami, z eksportem
   w `tests/helpers/__init__.py`): `_URL`, `_link`, `_record`,
