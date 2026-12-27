@@ -5,6 +5,7 @@ import unicodedata
 from functools import cache
 from typing import TYPE_CHECKING
 
+from polmorfex.core.constants import RESERVED
 from polmorfex.core.filters.constants import (
     LEET_DIGITS,
     LEET_MIN_LETTERS,
@@ -13,7 +14,6 @@ from polmorfex.core.filters.constants import (
     ROMAN,
     URL,
 )
-from polmorfex.core.morphology import RESERVED
 
 if TYPE_CHECKING:
     from collections.abc import Callable

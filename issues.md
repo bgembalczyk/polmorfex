@@ -917,12 +917,20 @@ Otwarte ponownie 2026-12-27: po `2bfac9cc` funkcje `core/morphology`
 (`clean`, `clean_word`, `canonical_word`, `is_word`) nie mają już użyć
 w `src/`. Same funkcje i ich testy usunął już `ea854aab`.
 
-- [ ] Przenieść `MORPH_SEPARATOR` i `RESERVED` z
+- [x] Przenieść `MORPH_SEPARATOR` i `RESERVED` z
   `src/polmorfex/core/morphology/constants.py` do
   `src/polmorfex/core/constants.py` (dodać do `__all__`) i przepiąć
   import `RESERVED` w `core/filters/functions.py`.
-- [ ] Usunąć pakiet `src/polmorfex/core/morphology/`; nieużywane
+- [x] Usunąć pakiet `src/polmorfex/core/morphology/`; nieużywane
   `GLUED`, `INVISIBLE` i `TEMPLATE` usunąć razem z nim.
+- Wykonanie (2026-12-27): `MORPH_SEPARATOR` i `RESERVED` przeniesione do
+  `core/constants.py`, import `RESERVED` przepięty na
+  `polmorfex.core.constants`; pakiet `core/morphology/` usunięty razem z
+  nieużytymi `GLUED`, `INVISIBLE`, `TEMPLATE`; brak odwołań do
+  `core.morphology` w `src` i `tests`; bramki (ruff, mypy --strict,
+  lint-imports, pytest 651) zielone. Uwaga: nieaktualny link do
+  `core/morphology/functions.py` w `README.md` (już po `ea854aab`)
+  zostawiono bez zmian — poza zakresem zadania.
 - Weryfikacja: brak odwołań do `core.morphology` w `src` i `tests`,
   reguły filtrowania słów bez zmian, `ruff`, `mypy --strict`,
   `lint-imports`, `pytest`.

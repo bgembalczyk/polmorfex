@@ -21,6 +21,10 @@ SYMMETRIC_RELATIONS = frozenset(
     {"family", "synonym", "antonym", "variant", "see_also"}
 )
 
+# Joiners of the later tables (morphs, lists); no word may hold them.
+MORPH_SEPARATOR = "+"
+RESERVED = frozenset({MORPH_SEPARATOR, "|"})
+
 # Namespace of the XML attribute names and the identifier attribute in
 # it, as ``ElementTree`` spells them in attribute keys.
 XML_NS = "{http://www.w3.org/XML/1998/namespace}"
@@ -31,6 +35,8 @@ __all__ = [
     "MAX_SAMPLE_BYTES",
     "MAX_SAMPLE_ROWS",
     "MIN_SAMPLE_ROWS",
+    "MORPH_SEPARATOR",
+    "RESERVED",
     "SAMPLE_MODULUS",
     "SYMMETRIC_RELATIONS",
     "XML_ID",
