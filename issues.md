@@ -1408,7 +1408,7 @@ tylko `json_values` i `COMMON_NAME`
 
 ### REF-422 — porządki w pakiecie `plwordnet/cleanup/`
 
-- [ ] Uprościć typ zwracany przez `PlWordNetEntryWriter._learn`
+- [x] Uprościć typ zwracany przez `PlWordNetEntryWriter._learn`
   (`tuple[str, str, list[tuple[str, str, list[PlwnRelation], list[str]]]]`)
   w `src/polmorfex/source_modules/plwordnet/cleanup/plwn_entry_writer.py`,
   zastępując zagnieżdżone krotki nazwanymi typami lub klasami wynikowymi

@@ -2,7 +2,7 @@
 
 from collections import Counter
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, ClassVar, NamedTuple
 
 from polmorfex.core.io import escape, unescape
 from polmorfex.pipeline.constants import NO_HIT
@@ -34,6 +34,23 @@ if TYPE_CHECKING:
     from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
         PlwnRelation,
     )
+
+
+class PlwnSense(NamedTuple):
+    """One sense of a learned plWordNet lexical entry."""
+
+    sense_id: str
+    synset_id: str
+    relations: list[PlwnRelation]
+    examples: list[str]
+
+
+class PlwnEntry(NamedTuple):
+    """A learned plWordNet lexical entry with its senses."""
+
+    headword: str
+    pos: str
+    senses: list[PlwnSense]
 
 
 @dataclass(slots=True)
@@ -112,29 +129,27 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
                 kept.append(cleaned)
         return kept
 
-    def _learn(
-        self, row: Mapping[str, str]
-    ) -> tuple[str, str, list[tuple[str, str, list[PlwnRelation], list[str]]]]:
+    def _learn(self, row: Mapping[str, str]) -> PlwnEntry:
         """Check the numbering and keep what the other tables need."""
-        (position, written_form, pos), senses = extract_plwn_entry(row)
+        (position, written_form, pos), found = extract_plwn_entry(row)
         headword = clean_text(unescape(written_form))
         self.state.entries_seen += 1
         if int(position) != self.state.entries_seen:
             msg = f"Entry {position} is not in row {self.state.entries_seen}"
             raise ValueError(msg)
-        for sense_id, synset_id, _, _ in senses:
-            self.state.all_senses[f"{PLWN_UNIT_PREFIX}{sense_id}"] = (
+        senses = [PlwnSense(*item) for item in found]
+        for sense in senses:
+            self.state.all_senses[f"{PLWN_UNIT_PREFIX}{sense.sense_id}"] = (
                 headword,
                 unescape(pos),
-                f"{PLWN_SYNSET_PREFIX}{synset_id}",
+                f"{PLWN_SYNSET_PREFIX}{sense.synset_id}",
             )
-        return headword, pos, senses
+        return PlwnEntry(headword, pos, senses)
 
     def set_aside(self, row: Mapping[str, str]) -> None:
         """Take note of an entry which leaves the table."""
-        _, _, senses = self._learn(row)
-        for sense_id, *_ in senses:
-            self.state.senses.add_aside(f"{PLWN_UNIT_PREFIX}{sense_id}")
+        for sense in self._learn(row).senses:
+            self.state.senses.add_aside(f"{PLWN_UNIT_PREFIX}{sense.sense_id}")
 
     def write_row(
         self,
@@ -146,26 +161,26 @@ class PlWordNetEntryWriter(PlWordNetWriterBase):
         key: str,
     ) -> tuple[str, str]:
         """Extract one entry and stream senses, relations, examples."""
-        headword, pos, senses = self._learn(row)
-        for sense_id, synset_id, relations, examples in senses:
-            unit_id = f"{PLWN_UNIT_PREFIX}{sense_id}"
+        entry = self._learn(row)
+        for sense in entry.senses:
+            unit_id = f"{PLWN_UNIT_PREFIX}{sense.sense_id}"
             sense_row = self._add_node(
                 self.state.senses,
                 unit_id,
-                relations,
+                sense.relations,
                 sampling=(sampled, key),
             )
             self.state.links.append(
-                (row_num, f"{PLWN_SYNSET_PREFIX}{synset_id}")
+                (row_num, f"{PLWN_SYNSET_PREFIX}{sense.synset_id}")
             )
             if usable := self._usable_examples(
-                stack, unit_id, examples, sampled=sampled, key=key
+                stack, unit_id, sense.examples, sampled=sampled, key=key
             ):
                 self.ex_affected += 1
                 self._stream_examples(
                     stack, sense_row, usable, sampled=sampled, key=key
                 )
-        return escape(headword), pos
+        return escape(entry.headword), entry.pos
 
     def summary(self) -> dict[str, Any]:
         """Build ``plwordnet_entries`` SUMMARY metadata."""
