@@ -39,7 +39,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
 
-def _token_has_blank_ctag(row: Mapping[str, str]) -> bool:
+def token_has_blank_ctag(row: Mapping[str, str]) -> bool:
     """Return whether ``row`` carries a ``blank`` ctag analysis."""
     raw = row.get("lex.ctag", "")
     if not raw:
@@ -65,20 +65,20 @@ def ccpl_sentence_contexts(
             prev = rows[idx - 1]
             prev_hash = prev.get("orth") == '"#"' and prev.get("ns") == "true"
         next_blank = (
-            _token_has_blank_ctag(rows[idx + 1]) if idx + 1 < n else False
+            token_has_blank_ctag(rows[idx + 1]) if idx + 1 < n else False
         )
         contexts.append(CcplTokenContext(prev_hash, next_blank))
     return contexts
 
 
-def _has_bad_unicode(text: str) -> bool:
+def has_bad_unicode(text: str) -> bool:
     """Return True if ``text`` has control/format/combining chars."""
     return any(
         unicodedata.category(ch) in BAD_UNICODE_CATEGORIES for ch in text
     )
 
 
-def _is_missing_pl_diacritics(orth_low: str, base_low: str) -> bool:
+def is_missing_pl_diacritics(orth_low: str, base_low: str) -> bool:
     """Return True if ``orth`` drops Polish diacritics of ``base``.
 
     Real inflections that *add* a diacritic (e.g. ``ręką`` -> ``ręka``,
@@ -97,7 +97,7 @@ def _is_missing_pl_diacritics(orth_low: str, base_low: str) -> bool:
     return dropped
 
 
-def _pair_cols(*, orth_hit: bool, base_hit: bool) -> tuple[str, ...]:
+def pair_cols(*, orth_hit: bool, base_hit: bool) -> tuple[str, ...]:
     """Return offending column names among ``orth`` and ``lex.base``."""
     cols: list[str] = []
     if orth_hit:
@@ -107,7 +107,7 @@ def _pair_cols(*, orth_hit: bool, base_hit: bool) -> tuple[str, ...]:
     return tuple(cols)
 
 
-def _check_broken(
+def check_broken(
     row: Mapping[str, str],
 ) -> tuple[str, str, str, tuple[str, tuple[str, ...]] | None]:
     """Decode token fields or return ``ccpl_broken_token``."""
@@ -136,32 +136,32 @@ def _check_broken(
     return "", "", "", ("ccpl_broken_token", tuple(bad))
 
 
-def _check_script_and_chars(
+def check_script_and_chars(
     orth: str, base: str
 ) -> tuple[str, tuple[str, ...]] | None:
     """Check anonymization, letters, Latin script, and Unicode noise."""
-    if cols := _pair_cols(
+    if cols := pair_cols(
         orth_hit=orth.startswith("@"), base_hit=base.startswith("@")
     ):
         return "ccpl_anonymization_placeholder", cols
-    if cols := _pair_cols(
+    if cols := pair_cols(
         orth_hit=not any(ch.isalpha() for ch in orth),
         base_hit=not any(ch.isalpha() for ch in base),
     ):
         return "ccpl_non_alphabetic", cols
-    if cols := _pair_cols(
+    if cols := pair_cols(
         orth_hit=contains_non_latin_letter(orth),
         base_hit=contains_non_latin_letter(base),
     ):
         return "ccpl_non_latin_script", cols
-    if cols := _pair_cols(
-        orth_hit=_has_bad_unicode(orth), base_hit=_has_bad_unicode(base)
+    if cols := pair_cols(
+        orth_hit=has_bad_unicode(orth), base_hit=has_bad_unicode(base)
     ):
         return "ccpl_control_or_combining_char", cols
     return None
 
 
-def _check_filter_predicates(
+def check_filter_predicates(
     orth_low: str, base_low: str
 ) -> tuple[str, tuple[str, ...]] | None:
     """Check URL/code/unit/hyphen/multiword/reserved/digit filters."""
@@ -176,7 +176,7 @@ def _check_filter_predicates(
     for reason, hit in checks:
         if hit:
             return reason, ("orth",)
-    if cols := _pair_cols(
+    if cols := pair_cols(
         orth_hit=any(ch.isdigit() for ch in orth_low),
         base_hit=any(ch.isdigit() for ch in base_low),
     ):
@@ -184,7 +184,7 @@ def _check_filter_predicates(
     return None
 
 
-def _check_tag_pos(
+def check_tag_pos(
     ctag: str, ctx: CcplTokenContext
 ) -> tuple[str, tuple[str, ...]] | None:
     """Check malformed ctags, non-word tags, and blank heads."""
@@ -205,7 +205,7 @@ def _check_tag_pos(
     return None
 
 
-def _check_word_shape(
+def check_word_shape(
     orth: str,
     base: str,
     pos: str,
@@ -230,7 +230,7 @@ def _check_word_shape(
         ),
         (
             "ccpl_repeated_letters",
-            _pair_cols(
+            pair_cols(
                 orth_hit=REPEATED_RE.search(orth_low) is not None,
                 base_hit=REPEATED_RE.search(base_low) is not None,
             ),
@@ -252,7 +252,7 @@ def _check_word_shape(
     return None
 
 
-def _check_lex_noise(
+def check_lex_noise(
     orth: str,
     base: str,
     pos: str,
@@ -263,20 +263,20 @@ def _check_lex_noise(
         return "ccpl_foreign_xxx", ("lex.ctag",)
     if pos == "ign":
         return "ccpl_unknown_ign", ("lex.ctag",)
-    if hit := _check_filter_predicates(orth.lower(), base.lower()):
+    if hit := check_filter_predicates(orth.lower(), base.lower()):
         return hit
     if any(not ch.isalpha() for ch in orth):
         return "ccpl_orth_punctuation_or_symbol", ("orth",)
     if any(not ch.isalpha() for ch in base):
         return "ccpl_multiword_or_punct_base", ("lex.base",)
-    return _check_word_shape(orth, base, pos, ctx)
+    return check_word_shape(orth, base, pos, ctx)
 
 
-def _check_casing_and_errors(
+def check_casing_and_errors(
     orth: str, base: str
 ) -> tuple[str, tuple[str, ...]] | None:
     """Check CamelCase, capitalized base, diacritics, and past verbs."""
-    if cols := _pair_cols(
+    if cols := pair_cols(
         orth_hit=CAMELCASE_RE.search(orth) is not None,
         base_hit=CAMELCASE_RE.search(base) is not None,
     ):
@@ -287,7 +287,7 @@ def _check_casing_and_errors(
         return "ccpl_proper_name_base", ("lex.base",)
     orth_low = orth.lower()
     base_low = base.lower()
-    if _is_missing_pl_diacritics(orth_low, base_low):
+    if is_missing_pl_diacritics(orth_low, base_low):
         return "ccpl_missing_diacritics", ("orth", "lex.base")
     if orth_low == base_low and PAST_ENDINGS_RE.search(orth_low):
         return "ccpl_unlemmatized_past", ("orth", "lex.base")
@@ -304,16 +304,16 @@ def ccpl_deferral_hit(
         if isinstance(context, CcplTokenContext)
         else CcplTokenContext()
     )
-    orth, base, ctag, broken = _check_broken(row)
+    orth, base, ctag, broken = check_broken(row)
     if broken is not None:
         return broken
-    if hit := _check_tag_pos(ctag, ctx):
+    if hit := check_tag_pos(ctag, ctx):
         return hit
-    if hit := _check_script_and_chars(orth, base):
+    if hit := check_script_and_chars(orth, base):
         return hit
     pos = ctag.split(":", 1)[0]
-    if hit := _check_lex_noise(orth, base, pos, ctx):
+    if hit := check_lex_noise(orth, base, pos, ctx):
         return hit
-    if hit := _check_casing_and_errors(orth, base):
+    if hit := check_casing_and_errors(orth, base):
         return hit
     return "", ()

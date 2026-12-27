@@ -1252,7 +1252,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-420 — upublicznić funkcje i uprościć typy wyników w `ccpl/cleanup/functions.py`
 
-- [ ] W `src/polmorfex/source_modules/ccpl/cleanup/functions.py`
+- [x] W `src/polmorfex/source_modules/ccpl/cleanup/functions.py`
   upublicznić 11 funkcji przez usunięcie wiodącego `_`:
   `_token_has_blank_ctag`, `_has_bad_unicode`,
   `_is_missing_pl_diacritics`, `_pair_cols`, `_check_broken`,
