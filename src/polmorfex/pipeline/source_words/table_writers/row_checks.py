@@ -31,7 +31,6 @@ from polmorfex.pipeline.kaikki_en_cleanup import (
     kaikki_en_deferral_hit,
     paradigm_mismatch,
 )
-from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_REDIRECTS_PART
 from polmorfex.pipeline.singleton_lists import (
     AMBIGUOUS_MAPPED_REASON,
     DEFERRED_SPLIT_COLUMN_REASON,
@@ -161,7 +160,7 @@ class RowChecks:
     ) -> tuple[str, tuple[str, ...]]:
         """Run the checks which one source has of its own."""
         if self.layout.cleaner is not None:
-            return self._uw_deferral(processed)
+            return self._cleaner_deferral(processed)
         if self.files.source == KAIKKI_EN_SOURCE:
             return kaikki_en_deferral_hit(processed, nodes)
         token_cells = TOKEN_CELLS.get(self.files.source)
@@ -172,27 +171,30 @@ class RowChecks:
         return "", ()
 
     def _is_redirect(self, processed: dict[str, str]) -> bool:
-        """Tell whether a UW row is a redirect."""
+        """Tell whether the row belongs to a redirect table."""
         split = self.layout.matching_split(processed)
-        return bool(split and split.table_name == UW_REDIRECTS_PART)
+        cleaner = self.layout.cleaner
+        if split is None or cleaner is None:
+            return False
+        return cleaner.is_redirect(split.table_name)
 
-    def _uw_deferral(
+    def _cleaner_deferral(
         self, processed: dict[str, str]
     ) -> tuple[str, tuple[str, ...]]:
-        """Run the old UW checks, then the listed conditions."""
+        """Run the cleaner's checks, then the listed conditions."""
         if (cleaner := self.layout.cleaner) is None:
             return "", ()
         redirect = self._is_redirect(processed)
         reason, hits = cleaner.deferral(processed, redirect=redirect)
         if hits or not cleaner.counted:
             return reason, hits
-        _, cells, _ = self.uw_cleaned(processed)
+        _, cells, _ = self.cleaned_tables(processed)
         return cleaner.record_hit(cells, redirect=redirect)
 
-    def uw_cleaned(
+    def cleaned_tables(
         self, processed: dict[str, str]
     ) -> tuple[bool, dict[str, str], dict[str, list[tuple[str, ...]]]]:
-        """Return a UW row as it would be written, with long tables."""
+        """Return the cleaned row and the long tables to write."""
         redirect = self._is_redirect(processed)
         row = self.cleaned(processed)
         cleaner = self.layout.cleaner

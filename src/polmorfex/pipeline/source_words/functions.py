@@ -99,8 +99,8 @@ def count_listed(
         checks.layout.listed = counted
 
 
-def count_uw(checks: RowChecks, rows: Iterator[SourceRow]) -> None:
-    """Count the repeats of the UW tables before writing them."""
+def count_cleaned(checks: RowChecks, rows: Iterator[SourceRow]) -> None:
+    """Count the repeats before the cleaned tables are written."""
     if checks.layout.cleaner is None:
         return
     unlisted = replace(checks, mapped_values={})
@@ -113,7 +113,7 @@ def count_uw(checks: RowChecks, rows: Iterator[SourceRow]) -> None:
                 RECORDS_PART, processed
             )
         if not hits:
-            kept.append(unlisted.uw_cleaned(processed))
+            kept.append(unlisted.cleaned_tables(processed))
     checks.layout.cleaner.count(kept)
 
 
@@ -190,7 +190,7 @@ def list_records(
 
     ``rows`` gives the rows of the table anew for each counting pass.
     """
-    count_uw(checks, rows())
+    count_cleaned(checks, rows())
     source = checks.layout.source
     conditions = LISTED_CONDITIONS.get(source, ())
     if not (conditions or ITEM_DEFERRAL_SPECS.get(source) or encoder):

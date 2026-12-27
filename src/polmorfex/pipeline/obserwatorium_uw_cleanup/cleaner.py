@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Self
 from polmorfex.pipeline.obserwatorium_uw_cleanup.constants import (
     UW_JSON_COLUMNS,
     UW_KEY,
+    UW_REDIRECTS_PART,
     UW_TABLE_COLUMNS,
 )
 from polmorfex.pipeline.obserwatorium_uw_cleanup.index import (
@@ -47,6 +48,10 @@ class UwCleaner:
     def columns(self, part: str, columns: Sequence[str]) -> list[str]:
         """Return the columns of a table after the cleanup."""
         return uw_columns(part, columns)
+
+    def is_redirect(self, table_name: str) -> bool:
+        """Tell whether ``table_name`` names the redirects table."""
+        return table_name == UW_REDIRECTS_PART
 
     def deferral(
         self, row: Mapping[str, str], *, redirect: bool

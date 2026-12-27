@@ -3,8 +3,6 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.obserwatorium_uw_cleanup import UW_REDIRECTS_PART
-
 if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
@@ -43,7 +41,7 @@ class UwSidecars:
         record_row, row = record
         if (cleaner := self.layout.cleaner) is None:
             return row
-        redirect = location[0] == UW_REDIRECTS_PART
+        redirect = cleaner.is_redirect(location[0])
         cells, tables, items = cleaner.clean(row, redirect=redirect)
         if not redirect and cleaner.counted:
             tables, listed = cleaner.narrow(tables)

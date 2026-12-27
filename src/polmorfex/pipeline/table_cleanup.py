@@ -39,6 +39,9 @@ class TableCleaner(Protocol):
     def columns(self, part: str, columns: Sequence[str]) -> list[str]:
         """Return the columns of a table after the cleanup."""
 
+    def is_redirect(self, table_name: str) -> bool:
+        """Tell whether the table ``table_name`` holds redirects."""
+
     def deferral(
         self, row: Mapping[str, str], *, redirect: bool
     ) -> tuple[str, tuple[str, ...]]:
