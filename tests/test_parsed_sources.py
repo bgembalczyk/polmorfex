@@ -603,7 +603,10 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     (src / "records_tags_schemas.tsv").write_text(
-        'schema_id\tsenses.tags\n1\t["morpheme","colloquial"]\n2\t[]\n',
+        "schema_id\tsenses.tags\n"
+        '1\t["morpheme","colloquial"]\n'
+        "2\t[]\n"
+        '3\t["transitive","literary"]\n',
         encoding="utf-8",
     )
     (src / "records.tsv").write_text(
@@ -611,7 +614,8 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         '"pl"\t"prefix"\t1\t"r1"\t"pseudo-"\n'
         '"-"\t"adv"\t2\t"r2"\t"zima"\n'
         '"pass"\t"verb"\t1\t"r3"\t"przyłozóny"\n'
-        '"m-in"\t"noun"\t1\t"r4"\t"dom"\n',
+        '"m-in"\t"noun"\t1\t"r4"\t"dom"\n'
+        '"impf"\t"verb"\t3\t"r5"\t"pisać"\n',
         encoding="utf-8",
     )
     output, summary = _run_parse(
@@ -629,7 +633,7 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
                 },
                 "records": {
                     "path": "kaikki_enwiktionary/records.tsv",
-                    "rows": 4,
+                    "rows": 5,
                 },
             }
         },
@@ -677,26 +681,31 @@ def test_group_b_kaikki_en_all_three_tables(tmp_path: Path) -> None:
         .splitlines()
     )
     assert rec_lines[0] == (
-        "lemma\tpos\tpodklasa\todm.rodzaj\t"
+        "lemma\tpos\tpodklasa\todm.rodzaj\tczas.aspekt\tczas.przechodniość\t"
         f"{DIVIDER_NORM_COLUMN}\tsenses.tags\t{DIVIDER_RAW_COLUMN}\t"
         "senses.id.hash"
     )
-    assert rec_lines[1].startswith("pseudo-\tafiks\t\t\t")
+    assert rec_lines[1].startswith("pseudo-\tafiks\t\t\t\t\t")
     assert rec_lines[1].endswith(
-        f"{DIVIDER_NORM_VALUE}\tmorpheme, colloquial\t"
-        f'{DIVIDER_RAW_VALUE}\t"r1"'
+        f'{DIVIDER_NORM_VALUE}\tcolloquial\t{DIVIDER_RAW_VALUE}\t"r1"'
     )
-    assert rec_lines[2].startswith("zima\tprzysłówek\t\t\t")
+    assert rec_lines[2].startswith("zima\tprzysłówek\t\t\t\t\t")
     assert rec_lines[2].endswith(
         f'{DIVIDER_NORM_VALUE}\t\t{DIVIDER_RAW_VALUE}\t"r2"'
     )
     assert rec_lines[3].startswith(
-        "przyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t"
+        "przyłozóny\tczasownik\timiesłów przymiotnikowy bierny\t\t\t\t"
     )
-    assert rec_lines[4].startswith("dom\trzeczownik\t\tmęski nieżywotny\t")
+    assert rec_lines[4].startswith("dom\trzeczownik\t\tmęski nieżywotny\t\t\t")
+    assert rec_lines[5].startswith(
+        "pisać\tczasownik\t\t\tniedokonany\tprzechodni\t"
+    )
+    assert rec_lines[5].endswith(
+        f'{DIVIDER_NORM_VALUE}\tliterary\t{DIVIDER_RAW_VALUE}\t"r5"'
+    )
     assert summary["stats"] == {
-        "per_source": {"kaikki_enwiktionary": 29},
-        "total_records": 29,
+        "per_source": {"kaikki_enwiktionary": 30},
+        "total_records": 30,
     }
 
 

@@ -92,6 +92,7 @@ NORMALIZED_COLUMNS: tuple[str, ...] = (
     "czas.aspekt",
     "czas.zaprzeczenie",
     "czas.aglutynacyjność",
+    "czas.przechodniość",
     "czas_zaim.osoba",
     "przym_przysl.stopień",
     "rzecz.plurale_tantum",
@@ -155,7 +156,7 @@ CLASS_MOOD_LABELS: dict[str, str] = {
     "winien": "oznajmujący",
 }
 
-# Atomic NKJP/SGJP feature token -> (slot index in 0..15, Polish label).
+# Atomic NKJP/SGJP feature token -> (slot index in 0..16, Polish label).
 # Slots match NORMALIZED_COLUMNS[4:], grouped by prefix.
 CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
     "sg": (0, "pojedyncza"),
@@ -179,25 +180,27 @@ CTAG_FEATURE_SLOTS: dict[str, tuple[int, str]] = {
     "neg": (5, "przecząca"),
     "agl": (6, "z końcówką ruchomą"),
     "nagl": (6, "bez końcówki ruchomej"),
-    "pri": (7, "pierwsza"),
-    "sec": (7, "druga"),
-    "ter": (7, "trzecia"),
-    "pos": (8, "równy"),
-    "com": (8, "wyższy"),
-    "sup": (8, "najwyższy"),
-    "pt": (9, "plurale tantum"),
-    "col": (10, "zbiorowy"),
-    "ncol": (10, "niezbiorowy"),
-    "rec": (11, "rządzący"),
-    "congr": (11, "uzgadniający"),
-    "akc": (12, "akcentowana"),
-    "nakc": (12, "nieakcentowana"),
-    "praep": (13, "poprzyimkowa"),
-    "npraep": (13, "niepoprzyimkowa"),
-    "wok": (14, "wokaliczna"),
-    "nwok": (14, "niewokaliczna"),
-    "pun": (15, "z kropką"),
-    "npun": (15, "bez kropki"),
+    "trans": (7, "przechodni"),
+    "intrans": (7, "nieprzechodni"),
+    "pri": (8, "pierwsza"),
+    "sec": (8, "druga"),
+    "ter": (8, "trzecia"),
+    "pos": (9, "równy"),
+    "com": (9, "wyższy"),
+    "sup": (9, "najwyższy"),
+    "pt": (10, "plurale tantum"),
+    "col": (11, "zbiorowy"),
+    "ncol": (11, "niezbiorowy"),
+    "rec": (12, "rządzący"),
+    "congr": (12, "uzgadniający"),
+    "akc": (13, "akcentowana"),
+    "nakc": (13, "nieakcentowana"),
+    "praep": (14, "poprzyimkowa"),
+    "npraep": (14, "niepoprzyimkowa"),
+    "wok": (15, "wokaliczna"),
+    "nwok": (15, "niewokaliczna"),
+    "pun": (16, "z kropką"),
+    "npun": (16, "bez kropki"),
 }
 
 # Internal coarse POS code -> Polish full label for Stage 00c ``pos``.

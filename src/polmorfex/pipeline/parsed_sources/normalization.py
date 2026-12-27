@@ -311,9 +311,28 @@ def unquote_json_str(value: str) -> str:
     return value
 
 
-_FEATURE_SLOT_COUNT = 16
+_FEATURE_SLOT_COUNT = 17
 _MOOD_SLOT = NORMALIZED_COLUMNS.index("czas.tryb") - 4
 _EMPTY_FEATURES: tuple[str, ...] = ("",) * (_FEATURE_SLOT_COUNT + 1)
+
+# Grammatical tags in kaikki_enwiktionary/records.tsv senses.tags that
+# belong in NORMALIZED rather than SOURCE.
+_ENWIKT_RECORD_GRAMMATICAL_TAGS: frozenset[str] = frozenset(
+    {
+        "adjectival",
+        "animal-not-person",
+        "feminine",
+        "intransitive",
+        "masculine",
+        "morpheme",
+        "nonvirile",
+        "participle",
+        "passive",
+        "person",
+        "plural",
+        "transitive",
+    }
+)
 
 
 @lru_cache(maxsize=4096)
@@ -535,21 +554,35 @@ def normalize_enwikt_tags(
 
 
 def normalize_enwikt_record_ctag(
-    pos_raw: str, arg1: str, head_name_exc: str = ""
+    pos_raw: str,
+    arg1: str,
+    head_name_exc: str = "",
+    sense_tags: tuple[str, ...] = (),
 ) -> tuple[str, str]:
     """Map ``kaikki_enwiktionary/records.tsv`` to ``(pos, ctag)``."""
     pos = ENWIKT_POS_MAP.get(pos_raw, "")
     if not pos:
         msg = f"Unknown enWiktionary pos: {pos_raw!r}"
         raise ValueError(msg)
-    if arg1 in {"", "pl", "-"}:
-        return _pos_label(pos), ""
+    trans = [
+        tok
+        for tag, tok in (
+            ("transitive", "trans"),
+            ("intransitive", "intrans"),
+        )
+        if tag in sense_tags
+    ]
+    base_ctag = ""
     if arg1 == "pass" and head_name_exc == "pl-participle":
-        return _pos_label("verb"), "ppas"
-    mapped = ENWIKT_HEAD_ARG_MAP.get(arg1)
-    if mapped is not None:
-        return _pos_label(pos), mapped[1]
-    return _pos_label(pos), ""
+        pos = "verb"
+        base_ctag = "ppas"
+    elif arg1 not in {"", "pl", "-"}:
+        mapped = ENWIKT_HEAD_ARG_MAP.get(arg1)
+        if mapped is not None:
+            base_ctag = mapped[1]
+    if trans:
+        base_ctag = _join_ctag(base_ctag or pos, *trans)
+    return _pos_label(pos), base_ctag
 
 
 def normalize_plwikt_ctag(
@@ -875,6 +908,14 @@ def _build_kaikki_en_records(
         "record_row",
         "head_templates.name",
     )
+    schemas_path = src_dir / "records_tags_schemas.tsv"
+    schemas: dict[str, tuple[str, ...]] = {}
+    if schemas_path.exists():
+        raw_schemas: dict[str, list[str]] = _read_json_id_map(
+            schemas_path, "schema_id", "senses.tags"
+        )
+        schemas = {k: tuple(v) for k, v in raw_schemas.items()}
+    sti = header.index("senses.tags") if "senses.tags" in header else None
     orig_row = _build_orig_row_resolver(full_path, header)
 
     def _norm(cells: list[str]) -> list[NormalizedRow]:
@@ -882,8 +923,9 @@ def _build_kaikki_en_records(
         lemma = unquote_json_str(cells[wi])
         pos_raw = unquote_json_str(cells[pi])
         arg1 = unquote_json_str(cells[ai])
+        stags = schemas.get(cells[sti], ()) if sti is not None else ()
         pos, ctag = normalize_enwikt_record_ctag(
-            pos_raw, arg1, excs.get(row_id, "")
+            pos_raw, arg1, excs.get(row_id, ""), stags
         )
         return [("", lemma, pos, ctag)]
 
@@ -1191,7 +1233,12 @@ def build_raw_rewriter(
     schemas: dict[str, list[str]] = _read_json_id_map(
         schemas_path, "schema_id", "senses.tags"
     )
-    flat = {k: ", ".join(v) for k, v in schemas.items()}
+    flat = {
+        k: ", ".join(
+            tag for tag in v if tag not in _ENWIKT_RECORD_GRAMMATICAL_TAGS
+        )
+        for k, v in schemas.items()
+    }
 
     def _rewrite(cells: list[str]) -> list[str]:
         if not cells[ti]:
