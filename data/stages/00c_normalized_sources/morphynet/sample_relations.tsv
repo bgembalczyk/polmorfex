@@ -1,101 +1,101 @@
-source_lemma	target	relation_type	source_pos	target_pos	morpheme
-różowy	różowawy	derivation_suffix	przymiotnik	przymiotnik	awy
-uważny	nieuważny	derivation_prefix	przymiotnik	przymiotnik	nie
-dziadek	pradziadek	derivation_prefix	rzeczownik	rzeczownik	pra
-mięsień	mięśniowy	derivation_suffix	rzeczownik	przymiotnik	owy
-dziadek	Dziadkowiec	derivation_suffix	rzeczownik	rzeczownik	owiec
-ćpać	ćpun	derivation_suffix	czasownik	rzeczownik	un
-różowy	jasnoróżowy	derivation_prefix	przymiotnik	przymiotnik	jasno
-mięsień	mięśniak	derivation_suffix	rzeczownik	rzeczownik	ak
-ćpać	ćpanie	derivation_suffix	czasownik	rzeczownik	anie
-jankes	jankeski	derivation_suffix	rzeczownik	przymiotnik	ski
-sowietologia	sowietologiczny	derivation_suffix	rzeczownik	przymiotnik	iczny
-dotyk	dotykowy	derivation_suffix	rzeczownik	przymiotnik	owy
-jankes	jankeska	derivation_suffix	rzeczownik	rzeczownik	ka
-Jankes	Jankeska	derivation_suffix	rzeczownik	rzeczownik	ka
-łono	łonowy	derivation_suffix	rzeczownik	przymiotnik	owy
-powolny	powolność	derivation_suffix	przymiotnik	rzeczownik	ość
-prawica	prawicowy	derivation_suffix	rzeczownik	przymiotnik	owy
-różowy	różowo	derivation_suffix	przymiotnik	przysłówek	o
-powolny	powolnie	derivation_suffix	przymiotnik	przysłówek	ie
-dewastować	zdewastować	derivation_prefix	czasownik	czasownik	z
-marzyciel	marzycielski	derivation_suffix	rzeczownik	przymiotnik	ski
-marzyciel	marzycielka	derivation_suffix	rzeczownik	rzeczownik	ka
-uważny	uważność	derivation_suffix	przymiotnik	rzeczownik	ość
-uważny	uważnie	derivation_suffix	przymiotnik	przysłówek	ie
-korelacja	korelować	derivation_suffix	rzeczownik	czasownik	ować
-bezstronny	bezstronność	derivation_suffix	przymiotnik	rzeczownik	ość
-snuć	osnowa	derivation_suffix	czasownik	rzeczownik	owy
-marzyciel	marzycielstwo	derivation_suffix	rzeczownik	rzeczownik	stwo
-mililitr	mililitrowy	derivation_suffix	rzeczownik	przymiotnik	owy
-snuć	nasnuć	derivation_prefix	czasownik	czasownik	na
-snuć	osnuć	derivation_prefix	czasownik	czasownik	o
-snuć	posnuć	derivation_prefix	czasownik	czasownik	po
-snuć	rozsnuć	derivation_prefix	czasownik	czasownik	roz
-snuć	usnuć	derivation_prefix	czasownik	czasownik	u
-snuć	wsnuć	derivation_prefix	czasownik	czasownik	w
-snuć	wysnuć	derivation_prefix	czasownik	czasownik	wy
-snuć	zasnuć	derivation_prefix	czasownik	czasownik	za
-różowy	różowiutki	derivation_suffix	przymiotnik	przymiotnik	utki
-nota	notka	derivation_suffix	rzeczownik	rzeczownik	ka
-androginia	androginiczny	derivation_suffix	rzeczownik	przymiotnik	iczny
-asymetria	asymetryczny	derivation_suffix	rzeczownik	przymiotnik	ny
-asymetria	asymetryczny	derivation_suffix	rzeczownik	przymiotnik	yczny
-bezstronny	bezstronnie	derivation_suffix	przymiotnik	przysłówek	ie
-dziadek	dziadeczek	derivation_suffix	rzeczownik	rzeczownik	ek
-dziadek	dziadkowy	derivation_suffix	rzeczownik	przymiotnik	owy
-nota	notować	derivation_suffix	rzeczownik	czasownik	ować
-różowy	różowość	derivation_suffix	przymiotnik	rzeczownik	ość
-różowy	różowić	derivation_suffix	przymiotnik	czasownik	ić
-różowy	różowiuchny	derivation_suffix	przymiotnik	przymiotnik	uchny
-dotyk	dotykać	derivation_suffix	rzeczownik	czasownik	ać
-dotyk	dotykalny	derivation_suffix	rzeczownik	przymiotnik	alny
-Saudyjczyk	Saudyjka	derivation_suffix	rzeczownik	rzeczownik	ka
-wyczesywać	wyczesywanie	derivation_suffix	czasownik	rzeczownik	anie
-podciśnienie	podciśnieniowy	derivation_suffix	rzeczownik	przymiotnik	owy
-echolalia	echolaliczny	derivation_suffix	rzeczownik	przymiotnik	iczny
-niekonsekwentny	niekonsekwentność	derivation_suffix	przymiotnik	rzeczownik	ość
-niekonsekwentny	niekonsekwentnie	derivation_suffix	przymiotnik	przysłówek	ie
-powolny	powolniak	derivation_suffix	przymiotnik	rzeczownik	ak
-korelacja	autokorelacja	derivation_prefix	rzeczownik	rzeczownik	auto
-korelacja	korelacyjny	derivation_suffix	rzeczownik	przymiotnik	ny
-dębiczanin	dębiczanka	derivation_suffix	rzeczownik	rzeczownik	ka
-ćpać	ćpacz	derivation_suffix	czasownik	rzeczownik	acz
-ćpać	ćpnąć	derivation_suffix	czasownik	czasownik	nąć
-ćpać	zaćpać	derivation_prefix	czasownik	czasownik	za
-ceklarz	ceklarstwo	derivation_suffix	rzeczownik	rzeczownik	stwo
-ceklarz	ceklarka	derivation_suffix	rzeczownik	rzeczownik	ka
-ceklarz	ceklarski	derivation_suffix	rzeczownik	przymiotnik	ski
-kapsel	kapslowy	derivation_suffix	rzeczownik	przymiotnik	owy
-powątpiewać	powątpiewanie	derivation_suffix	czasownik	rzeczownik	anie
-przyznawać	przyznawanie	derivation_suffix	czasownik	rzeczownik	anie
-szarawy	szarawo	derivation_suffix	przymiotnik	przysłówek	o
-prawica	prawicowiec	derivation_suffix	rzeczownik	rzeczownik	owiec
-prawica	prawiczek	derivation_suffix	rzeczownik	rzeczownik	ek
-prawica	prawicówka	derivation_suffix	rzeczownik	rzeczownik	ówka
-dyżurny	dyżurna	derivation_suffix	przymiotnik	rzeczownik	a
-timokracja	timokratyczny	derivation_suffix	rzeczownik	przymiotnik	yczny
-łono	łoniak	derivation_suffix	rzeczownik	rzeczownik	ak
-proklamować	proklamacja	derivation_suffix	czasownik	rzeczownik	cja
-proklamować	proklamowanie	derivation_suffix	czasownik	rzeczownik	anie
-dewastować	dewastacja	derivation_suffix	czasownik	rzeczownik	cja
-dewastować	dewastator	derivation_suffix	czasownik	rzeczownik	ator
-dewastować	dewastowanie	derivation_suffix	czasownik	rzeczownik	anie
-makulatura	makulaturowy	derivation_suffix	rzeczownik	przymiotnik	owy
-gastroenterolog	gastroenterologia	derivation_suffix	rzeczownik	rzeczownik	ia
-gastroenterolog	gastroenterologiczny	derivation_suffix	rzeczownik	przymiotnik	iczny
-falset	falsetowy	derivation_suffix	rzeczownik	przymiotnik	owy
-falset	falsecista	derivation_suffix	rzeczownik	rzeczownik	ista
-falset	falsetysta	derivation_suffix	rzeczownik	rzeczownik	ysta
-falset	falsecik	derivation_suffix	rzeczownik	rzeczownik	ik
-kontrastowanie	skontrastowanie	derivation_prefix	rzeczownik	rzeczownik	s
-snuć	snucie	derivation_suffix	czasownik	rzeczownik	ie
-utrwalać	utrwalacz	derivation_suffix	czasownik	rzeczownik	acz
-utrwalać	utrwalanie	derivation_suffix	czasownik	rzeczownik	anie
-regulaminowy	regulaminowo	derivation_suffix	przymiotnik	przysłówek	o
-hetytologia	hetytologiczny	derivation_suffix	rzeczownik	przymiotnik	iczny
-tczewianin	tczewianka	derivation_suffix	rzeczownik	rzeczownik	ka
-władysławianin	władysławianka	derivation_suffix	rzeczownik	rzeczownik	ka
-poganizowanie	spoganizowanie	derivation_prefix	rzeczownik	rzeczownik	s
-letarg	letargiczny	derivation_suffix	rzeczownik	przymiotnik	iczny
-dotyk	dotyczyć	derivation_suffix	rzeczownik	czasownik	yć
+source	target	relation_type	source_pos	target_pos	affix	DIVIDER
+różowy	różowawy	derywacja sufiksalna	przymiotnik	przymiotnik	awy	<-- NORMALIZED | RAW -->
+uważny	nieuważny	derywacja prefiksalna	przymiotnik	przymiotnik	nie	<-- NORMALIZED | RAW -->
+dziadek	pradziadek	derywacja prefiksalna	rzeczownik	rzeczownik	pra	<-- NORMALIZED | RAW -->
+mięsień	mięśniowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+dziadek	Dziadkowiec	derywacja sufiksalna	rzeczownik	rzeczownik	owiec	<-- NORMALIZED | RAW -->
+ćpać	ćpun	derywacja sufiksalna	czasownik	rzeczownik	un	<-- NORMALIZED | RAW -->
+różowy	jasnoróżowy	derywacja prefiksalna	przymiotnik	przymiotnik	jasno	<-- NORMALIZED | RAW -->
+mięsień	mięśniak	derywacja sufiksalna	rzeczownik	rzeczownik	ak	<-- NORMALIZED | RAW -->
+ćpać	ćpanie	derywacja sufiksalna	czasownik	rzeczownik	anie	<-- NORMALIZED | RAW -->
+jankes	jankeski	derywacja sufiksalna	rzeczownik	przymiotnik	ski	<-- NORMALIZED | RAW -->
+sowietologia	sowietologiczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny	<-- NORMALIZED | RAW -->
+dotyk	dotykowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+jankes	jankeska	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+Jankes	Jankeska	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+łono	łonowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+powolny	powolność	derywacja sufiksalna	przymiotnik	rzeczownik	ość	<-- NORMALIZED | RAW -->
+prawica	prawicowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+różowy	różowo	derywacja sufiksalna	przymiotnik	przysłówek	o	<-- NORMALIZED | RAW -->
+powolny	powolnie	derywacja sufiksalna	przymiotnik	przysłówek	ie	<-- NORMALIZED | RAW -->
+dewastować	zdewastować	derywacja prefiksalna	czasownik	czasownik	z	<-- NORMALIZED | RAW -->
+marzyciel	marzycielski	derywacja sufiksalna	rzeczownik	przymiotnik	ski	<-- NORMALIZED | RAW -->
+marzyciel	marzycielka	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+uważny	uważność	derywacja sufiksalna	przymiotnik	rzeczownik	ość	<-- NORMALIZED | RAW -->
+uważny	uważnie	derywacja sufiksalna	przymiotnik	przysłówek	ie	<-- NORMALIZED | RAW -->
+korelacja	korelować	derywacja sufiksalna	rzeczownik	czasownik	ować	<-- NORMALIZED | RAW -->
+bezstronny	bezstronność	derywacja sufiksalna	przymiotnik	rzeczownik	ość	<-- NORMALIZED | RAW -->
+snuć	osnowa	derywacja sufiksalna	czasownik	rzeczownik	owy	<-- NORMALIZED | RAW -->
+marzyciel	marzycielstwo	derywacja sufiksalna	rzeczownik	rzeczownik	stwo	<-- NORMALIZED | RAW -->
+mililitr	mililitrowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+snuć	nasnuć	derywacja prefiksalna	czasownik	czasownik	na	<-- NORMALIZED | RAW -->
+snuć	osnuć	derywacja prefiksalna	czasownik	czasownik	o	<-- NORMALIZED | RAW -->
+snuć	posnuć	derywacja prefiksalna	czasownik	czasownik	po	<-- NORMALIZED | RAW -->
+snuć	rozsnuć	derywacja prefiksalna	czasownik	czasownik	roz	<-- NORMALIZED | RAW -->
+snuć	usnuć	derywacja prefiksalna	czasownik	czasownik	u	<-- NORMALIZED | RAW -->
+snuć	wsnuć	derywacja prefiksalna	czasownik	czasownik	w	<-- NORMALIZED | RAW -->
+snuć	wysnuć	derywacja prefiksalna	czasownik	czasownik	wy	<-- NORMALIZED | RAW -->
+snuć	zasnuć	derywacja prefiksalna	czasownik	czasownik	za	<-- NORMALIZED | RAW -->
+różowy	różowiutki	derywacja sufiksalna	przymiotnik	przymiotnik	utki	<-- NORMALIZED | RAW -->
+nota	notka	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+androginia	androginiczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny	<-- NORMALIZED | RAW -->
+asymetria	asymetryczny	derywacja sufiksalna	rzeczownik	przymiotnik	ny	<-- NORMALIZED | RAW -->
+asymetria	asymetryczny	derywacja sufiksalna	rzeczownik	przymiotnik	yczny	<-- NORMALIZED | RAW -->
+bezstronny	bezstronnie	derywacja sufiksalna	przymiotnik	przysłówek	ie	<-- NORMALIZED | RAW -->
+dziadek	dziadeczek	derywacja sufiksalna	rzeczownik	rzeczownik	ek	<-- NORMALIZED | RAW -->
+dziadek	dziadkowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+nota	notować	derywacja sufiksalna	rzeczownik	czasownik	ować	<-- NORMALIZED | RAW -->
+różowy	różowość	derywacja sufiksalna	przymiotnik	rzeczownik	ość	<-- NORMALIZED | RAW -->
+różowy	różowić	derywacja sufiksalna	przymiotnik	czasownik	ić	<-- NORMALIZED | RAW -->
+różowy	różowiuchny	derywacja sufiksalna	przymiotnik	przymiotnik	uchny	<-- NORMALIZED | RAW -->
+dotyk	dotykać	derywacja sufiksalna	rzeczownik	czasownik	ać	<-- NORMALIZED | RAW -->
+dotyk	dotykalny	derywacja sufiksalna	rzeczownik	przymiotnik	alny	<-- NORMALIZED | RAW -->
+Saudyjczyk	Saudyjka	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+wyczesywać	wyczesywanie	derywacja sufiksalna	czasownik	rzeczownik	anie	<-- NORMALIZED | RAW -->
+podciśnienie	podciśnieniowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+echolalia	echolaliczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny	<-- NORMALIZED | RAW -->
+niekonsekwentny	niekonsekwentność	derywacja sufiksalna	przymiotnik	rzeczownik	ość	<-- NORMALIZED | RAW -->
+niekonsekwentny	niekonsekwentnie	derywacja sufiksalna	przymiotnik	przysłówek	ie	<-- NORMALIZED | RAW -->
+powolny	powolniak	derywacja sufiksalna	przymiotnik	rzeczownik	ak	<-- NORMALIZED | RAW -->
+korelacja	autokorelacja	derywacja prefiksalna	rzeczownik	rzeczownik	auto	<-- NORMALIZED | RAW -->
+korelacja	korelacyjny	derywacja sufiksalna	rzeczownik	przymiotnik	ny	<-- NORMALIZED | RAW -->
+dębiczanin	dębiczanka	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+ćpać	ćpacz	derywacja sufiksalna	czasownik	rzeczownik	acz	<-- NORMALIZED | RAW -->
+ćpać	ćpnąć	derywacja sufiksalna	czasownik	czasownik	nąć	<-- NORMALIZED | RAW -->
+ćpać	zaćpać	derywacja prefiksalna	czasownik	czasownik	za	<-- NORMALIZED | RAW -->
+ceklarz	ceklarstwo	derywacja sufiksalna	rzeczownik	rzeczownik	stwo	<-- NORMALIZED | RAW -->
+ceklarz	ceklarka	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+ceklarz	ceklarski	derywacja sufiksalna	rzeczownik	przymiotnik	ski	<-- NORMALIZED | RAW -->
+kapsel	kapslowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+powątpiewać	powątpiewanie	derywacja sufiksalna	czasownik	rzeczownik	anie	<-- NORMALIZED | RAW -->
+przyznawać	przyznawanie	derywacja sufiksalna	czasownik	rzeczownik	anie	<-- NORMALIZED | RAW -->
+szarawy	szarawo	derywacja sufiksalna	przymiotnik	przysłówek	o	<-- NORMALIZED | RAW -->
+prawica	prawicowiec	derywacja sufiksalna	rzeczownik	rzeczownik	owiec	<-- NORMALIZED | RAW -->
+prawica	prawiczek	derywacja sufiksalna	rzeczownik	rzeczownik	ek	<-- NORMALIZED | RAW -->
+prawica	prawicówka	derywacja sufiksalna	rzeczownik	rzeczownik	ówka	<-- NORMALIZED | RAW -->
+dyżurny	dyżurna	derywacja sufiksalna	przymiotnik	rzeczownik	a	<-- NORMALIZED | RAW -->
+timokracja	timokratyczny	derywacja sufiksalna	rzeczownik	przymiotnik	yczny	<-- NORMALIZED | RAW -->
+łono	łoniak	derywacja sufiksalna	rzeczownik	rzeczownik	ak	<-- NORMALIZED | RAW -->
+proklamować	proklamacja	derywacja sufiksalna	czasownik	rzeczownik	cja	<-- NORMALIZED | RAW -->
+proklamować	proklamowanie	derywacja sufiksalna	czasownik	rzeczownik	anie	<-- NORMALIZED | RAW -->
+dewastować	dewastacja	derywacja sufiksalna	czasownik	rzeczownik	cja	<-- NORMALIZED | RAW -->
+dewastować	dewastator	derywacja sufiksalna	czasownik	rzeczownik	ator	<-- NORMALIZED | RAW -->
+dewastować	dewastowanie	derywacja sufiksalna	czasownik	rzeczownik	anie	<-- NORMALIZED | RAW -->
+makulatura	makulaturowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+gastroenterolog	gastroenterologia	derywacja sufiksalna	rzeczownik	rzeczownik	ia	<-- NORMALIZED | RAW -->
+gastroenterolog	gastroenterologiczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny	<-- NORMALIZED | RAW -->
+falset	falsetowy	derywacja sufiksalna	rzeczownik	przymiotnik	owy	<-- NORMALIZED | RAW -->
+falset	falsecista	derywacja sufiksalna	rzeczownik	rzeczownik	ista	<-- NORMALIZED | RAW -->
+falset	falsetysta	derywacja sufiksalna	rzeczownik	rzeczownik	ysta	<-- NORMALIZED | RAW -->
+falset	falsecik	derywacja sufiksalna	rzeczownik	rzeczownik	ik	<-- NORMALIZED | RAW -->
+kontrastowanie	skontrastowanie	derywacja prefiksalna	rzeczownik	rzeczownik	s	<-- NORMALIZED | RAW -->
+snuć	snucie	derywacja sufiksalna	czasownik	rzeczownik	ie	<-- NORMALIZED | RAW -->
+utrwalać	utrwalacz	derywacja sufiksalna	czasownik	rzeczownik	acz	<-- NORMALIZED | RAW -->
+utrwalać	utrwalanie	derywacja sufiksalna	czasownik	rzeczownik	anie	<-- NORMALIZED | RAW -->
+regulaminowy	regulaminowo	derywacja sufiksalna	przymiotnik	przysłówek	o	<-- NORMALIZED | RAW -->
+hetytologia	hetytologiczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny	<-- NORMALIZED | RAW -->
+tczewianin	tczewianka	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+władysławianin	władysławianka	derywacja sufiksalna	rzeczownik	rzeczownik	ka	<-- NORMALIZED | RAW -->
+poganizowanie	spoganizowanie	derywacja prefiksalna	rzeczownik	rzeczownik	s	<-- NORMALIZED | RAW -->
+letarg	letargiczny	derywacja sufiksalna	rzeczownik	przymiotnik	iczny	<-- NORMALIZED | RAW -->
+dotyk	dotyczyć	derywacja sufiksalna	rzeczownik	czasownik	yć	<-- NORMALIZED | RAW -->

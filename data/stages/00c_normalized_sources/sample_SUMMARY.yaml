@@ -3,7 +3,7 @@ stats:
   per_source:
     ccpl: 56380
     kaikki_enwiktionary: 82872
-    kaikki_plwiktionary: 329599
+    kaikki_plwiktionary: 329598
     morphynet: 133873
     nkjp1m: 35642
     obserwatorium_uw: 6421
@@ -14,13 +14,13 @@ stats:
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3818
-  total_records: 12445538
+  total_records: 12445537
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
     rows: 31
-    bytes: 4248
+    bytes: 4085
     columns:
     - form
     - lemma
@@ -43,11 +43,10 @@ tables:
     - fon.wokaliczność
     - DIVIDER
     - ns
-    - dataset
   kaikki_enwiktionary/sample_affixes.tsv:
     path: kaikki_enwiktionary/sample_affixes.tsv
     rows: 67
-    bytes: 5445
+    bytes: 3753
     columns:
     - form
     - affix
@@ -55,14 +54,13 @@ tables:
     - odm.liczba
     - odm.przypadek
     - odm.rodzaj
-    - DIVIDER_NORM
+    - DIVIDER
     - senses.tags
-    - DIVIDER_RAW
     - senses.id.hash
   kaikki_enwiktionary/sample_records.tsv:
     path: kaikki_enwiktionary/sample_records.tsv
     rows: 2772
-    bytes: 419955
+    bytes: 353410
     columns:
     - form
     - lemma
@@ -77,14 +75,13 @@ tables:
     - czas_zaim.osoba
     - przym_przysl.stopień
     - zaim.akcent
-    - DIVIDER_NORM
+    - DIVIDER
     - senses.tags
-    - DIVIDER_RAW
     - senses.id.hash
   kaikki_plwiktionary/sample_affixes.tsv:
     path: kaikki_plwiktionary/sample_affixes.tsv
     rows: 15
-    bytes: 1218
+    bytes: 1188
     columns:
     - form
     - affix
@@ -113,11 +110,12 @@ tables:
   kaikki_plwiktionary/sample_relations.tsv:
     path: kaikki_plwiktionary/sample_relations.tsv
     rows: 300
-    bytes: 9830
+    bytes: 17432
     columns:
-    - source_lemma
+    - source
     - target
     - relation_type
+    - DIVIDER
   morphynet/sample_records.tsv:
     path: morphynet/sample_records.tsv
     rows: 145
@@ -130,14 +128,15 @@ tables:
   morphynet/sample_relations.tsv:
     path: morphynet/sample_relations.tsv
     rows: 100
-    bytes: 6542
+    bytes: 9357
     columns:
-    - source_lemma
+    - source
     - target
     - relation_type
     - source_pos
     - target_pos
-    - morpheme
+    - affix
+    - DIVIDER
     storage: git
   nkjp1m/sample_records.tsv:
     path: nkjp1m/sample_records.tsv
@@ -260,11 +259,12 @@ tables:
   wiktionary_prefixes/sample_relations.tsv:
     path: wiktionary_prefixes/sample_relations.tsv
     rows: 126
-    bytes: 3187
+    bytes: 7473
     columns:
-    - source_lemma
+    - source
     - target
     - relation_type
+    - DIVIDER
     storage: git
   wiktionary_suffixes/sample_affixes.tsv:
     path: wiktionary_suffixes/sample_affixes.tsv
@@ -281,9 +281,10 @@ tables:
   wiktionary_suffixes/sample_relations.tsv:
     path: wiktionary_suffixes/sample_relations.tsv
     rows: 235
-    bytes: 5293
+    bytes: 13285
     columns:
-    - source_lemma
+    - source
     - target
     - relation_type
+    - DIVIDER
     storage: git

@@ -1233,6 +1233,32 @@ def normalize_morphynet_pos(raw: str) -> str:
     return _pos_label(MORPHYNET_POS_MAP[raw])
 
 
+_UW_PHRASE_LABELS: frozenset[str] = frozenset(
+    {
+        "Wyrażenie rzeczownikowe",
+        "Zwrot",
+        "Wyrażenie określające",
+        "Fraza",
+    }
+)
+
+
+def normalize_affix_text(text: str) -> str:
+    """Strip leading ``-``/``+`` and trailing ``-`` from an affix."""
+    return text.strip().lstrip("-+").rstrip("-")
+
+
+def infer_uw_pos(tags_label: str) -> str:
+    """Return ``'fraza'`` when UW ``tags.label`` marks a phrase."""
+    if not tags_label:
+        return ""
+    if any(
+        part.strip() in _UW_PHRASE_LABELS for part in tags_label.split(",")
+    ):
+        return _pos_label("phrase")
+    return ""
+
+
 def normalize_polish_wfn_pos(word: str) -> str:
     """Return ``'afiks'`` for Polish WFN affix nodes, else ``''``."""
     return _pos_label("affix") if word[:1] in {"+", "-"} else ""
@@ -1242,9 +1268,9 @@ def infer_affix_type(lemma: str, raw_hint: str = "") -> str:
     """Return ``'prefiks'``, ``'sufiks'``, or ``''`` for an affix."""
     if raw_hint in AFFIX_TYPE_LABELS:
         return AFFIX_TYPE_LABELS[raw_hint]
-    if lemma.endswith("-") and not lemma.startswith("-"):
+    if lemma.endswith("-") and not lemma.startswith(("-", "+")):
         return "prefiks"
-    if lemma.startswith("-") and not lemma.endswith("-"):
+    if lemma.startswith(("-", "+")) and not lemma.endswith("-"):
         return "sufiks"
     return ""
 
