@@ -29,68 +29,17 @@ from polmorfex.pipeline.related_cleanup import (
     related_defer_reason,
     word_defer_reason,
 )
-from polmorfex.pipeline.source_words import (
-    SourceWords,
-    SourceWordsOptions,
-)
 from tests.helpers import (
     TWO,
-    load_yaml_mapping,
-    singleton_lists_write_manifest,
-    write_raw_jsonl,
+    cell,
+    forms_row,
+    listed_record,
+    phrases,
+    round_trip,
 )
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-def _cell(value: object) -> str:
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-
-
-def _forms_row(
-    word: str, forms: list[str], senses: list[str] | None = None
-) -> dict[str, str]:
-    return {
-        "word": _cell(word),
-        "senses.sense_index": _cell("1.1"),
-        "forms.form": _cell(forms),
-        "forms.sense_index": _cell(senses or ["1.1"] * len(forms)),
-    }
-
-
-def _round_trip(
-    tmp_path: Path, records: list[dict[str, Any]]
-) -> tuple[Path, dict[str, Any], list[dict[str, str]]]:
-    """Run Stage 00b on ``records`` and read the rows back."""
-    sources = tmp_path / "sources"
-    singleton_lists_write_manifest(sources, "kaikki_plwiktionary")
-    records = [{**r, "dataset": "kaikki_plwiktionary"} for r in records]
-    write_raw_jsonl(
-        tmp_path / "raw",
-        "kaikki_plwiktionary",
-        "pl.jsonl.gz",
-        records,
-        json_columns=list(
-            dict.fromkeys(k for r in records for k in r if k != "dataset")
-        ),
-    )
-    out = tmp_path / "00b"
-    SourceWords.export(
-        SourceWordsOptions(
-            raw_dir=tmp_path / "raw",
-            sources_dir=sources,
-            output_dir=out,
-            sources=("kaikki_plwiktionary",),
-        )
-    )
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    tables = summary["tables"]["kaikki_plwiktionary"]
-    return (
-        out,
-        tables["pl.jsonl.gz"]["records"],
-        [],
-    )
 
 
 @pytest.mark.parametrize(
@@ -106,7 +55,7 @@ def _round_trip(
 )
 def test_malformed_form_is_deferred(form: str) -> None:
     """A visibly broken form leaves the record alone."""
-    updated, deferred = split_malformed_forms(_forms_row("x", [form, "xa"]))
+    updated, deferred = split_malformed_forms(forms_row("x", [form, "xa"]))
     assert [item.reason for item in deferred] == ["malformed_form"]
     assert json.loads(updated["forms.form"]) == ["xa"]
     assert json.loads(updated["forms.sense_index"]) == ["1.1"]
@@ -122,16 +71,16 @@ def test_malformed_form_is_deferred(form: str) -> None:
 )
 def test_form_like_its_headword_is_kept(word: str, form: str) -> None:
     """Characters of the headword and soft hyphens are not errors."""
-    assert split_malformed_forms(_forms_row(word, [form]))[1] == []
+    assert split_malformed_forms(forms_row(word, [form]))[1] == []
 
 
 def test_form_of_other_sense_is_deferred() -> None:
     """Forms of another sense leave, covering ranges stay."""
-    row = _forms_row("zbójnicki", ["a", "b"], ["1.1", "1.2"])
+    row = forms_row("zbójnicki", ["a", "b"], ["1.1", "1.2"])
     updated, deferred = split_malformed_forms(row)
     assert [item.reason for item in deferred] == ["form_of_other_sense"]
     assert json.loads(updated["forms.form"]) == ["a"]
-    both = _forms_row("żołądź", ["a", "b"], ["1.1, 2.1", "1.1, 3.1"])
+    both = forms_row("żołądź", ["a", "b"], ["1.1, 2.1", "1.1, 3.1"])
     assert split_malformed_forms(both)[1] == []
 
 
@@ -141,9 +90,9 @@ def test_form_of_other_sense_is_deferred() -> None:
 )
 def test_malformed_gloss(gloss: str, *, deferred: bool) -> None:
     """A truncated or cited gloss leaves the cell empty."""
-    updated, items = split_malformed_gloss({"senses.glosses": _cell(gloss)})
+    updated, items = split_malformed_gloss({"senses.glosses": cell(gloss)})
     assert bool(items) is deferred
-    assert updated["senses.glosses"] == ("" if deferred else _cell(gloss))
+    assert updated["senses.glosses"] == ("" if deferred else cell(gloss))
 
 
 @pytest.mark.parametrize(
@@ -168,10 +117,10 @@ def test_related_defer_reason(word: str, reason: str) -> None:
 def test_link_without_language_is_deferred() -> None:
     """Only links whose target names an anchor stay."""
     good = ["Dogge", "Dogge#Dogge (język niemiecki)"]
-    cell, items = split_pl_links(
-        _cell([["niem.", "Słownik języka niemieckiego"], good])
+    link_cell, items = split_pl_links(
+        cell([["niem.", "Słownik języka niemieckiego"], good])
     )
-    assert json.loads(cell) == [good]
+    assert json.loads(link_cell) == [good]
     assert [item.reason for item in items] == ["link_without_language"]
 
 
@@ -193,9 +142,9 @@ def test_covering_sense_range_is_no_exception(
 ) -> None:
     """Only ranges missing the row sense stay as exceptions."""
     row = {
-        "forms.form": _cell(["a", "b"]),
-        "forms.sense_index": _cell(value),
-        "senses.sense_index": _cell("1.1"),
+        "forms.form": cell(["a", "b"]),
+        "forms.sense_index": cell(value),
+        "senses.sense_index": cell("1.1"),
     }
     exc, found = extract_forms_sense_index_exception(
         row, FormsSenseIndexRule()
@@ -240,7 +189,7 @@ def test_related_split_round_trip(tmp_path: Path) -> None:
         {**record, "senses": [{"glosses": ["a"], "sense_index": "1.1"}]},
         {**record, "senses": [{"glosses": ["b"], "sense_index": "2.1"}]},
     ]
-    out, table, _ = _round_trip(tmp_path, records)
+    out, table, _ = round_trip(tmp_path, records)
     meta = table["related_table"]
     assert meta["removed_poorer_duplicates"] == TWO
     assert meta["phrases_file"]["rows"] == TWO
@@ -295,7 +244,7 @@ def test_endings_with_sense_index_exception(tmp_path: Path) -> None:
         "forms": forms,
         "senses": [{"glosses": ["a"], "sense_index": "1.1"}],
     }
-    out, table, _ = _round_trip(tmp_path, [record])
+    out, table, _ = round_trip(tmp_path, [record])
     patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
     assert patterns.read_text("utf-8").endswith('1\t1\t["ł","ła"]\n')
     exceptions = table["derived_forms_sense_index"]["exceptions_file"]
@@ -503,7 +452,7 @@ def test_derived_etymology_text_round_trip(tmp_path: Path) -> None:
         | ({"etymology_links": found} if found else {})
         for word, (text, found) in cases.items()
     ]
-    out, table, _ = _round_trip(tmp_path, records)
+    out, table, _ = round_trip(tmp_path, records)
     stored = out / "kaikki_plwiktionary" / "etymology.tsv"
     assert stored.read_text("utf-8").splitlines() == [
         "record_row\ttext",
@@ -533,7 +482,7 @@ def test_forms_endings_round_trip(tmp_path: Path) -> None:
         }
         for word, forms in words.items()
     ]
-    out, table, _ = _round_trip(tmp_path, records)
+    out, table, _ = round_trip(tmp_path, records)
     assert "forms.form" in table["dictionary_columns"]
     patterns = out / "kaikki_plwiktionary" / "forms_endings.tsv"
     lines = patterns.read_text("utf-8").splitlines()
@@ -594,11 +543,11 @@ def test_listed_related_conditions() -> None:
     senses = [None, "1.1", "2.1", None, "1.1", "2.1", "1.1"]
     tags = [["noun"], ["adjective"], ["noun"], ["noun"], None, None, None]
     row = {
-        "word": _cell("kot"),
-        "senses.sense_index": _cell("1.1"),
-        "related.word": _cell(words),
-        "related.sense_index": _cell(senses),
-        "related.tags": _cell(tags),
+        "word": cell("kot"),
+        "senses.sense_index": cell("1.1"),
+        "related.word": cell(words),
+        "related.sense_index": cell(senses),
+        "related.tags": cell(tags),
     }
     split = extract_related_rows(row, {"kot dachowy"})
     assert [(item.values[0], item.reason) for item in split.deferred] == [
@@ -614,35 +563,17 @@ def test_listed_related_conditions() -> None:
     assert [item.word for item in split.phrases] == ["kot w butach"]
 
 
-def _listed_record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
-    """Return a record which meets no condition, with ``fields``."""
-    sense: dict[str, Any] = {"glosses": ["a"], "sense_index": "1.1"}
-    return {
-        "word": word,
-        "pos": "noun",
-        "pos_title": "rzeczownik",
-        "senses": [sense | fields.pop("sense", {})],
-        "forms": [{"form": f"{word}a", "tags": ["genitive"]}],
-        "tags": ["masculine"],
-    } | fields
-
-
-def _phrases(*words: str) -> list[dict[str, str]]:
-    """Return untagged phrases of the first sense."""
-    return [{"word": word, "sense_index": "1.1"} for word in words]
-
-
 def test_listed_rows_are_deferred(tmp_path: Path) -> None:
     """Whole records and elements of the lists move aside."""
     english = ["cat", "cat#cat (język angielski)"]
     records = [
-        _listed_record("a", sense={"sense_index": "2.1"}),
-        _listed_record("b", sense={"topics": ["x"]}),
-        _listed_record("c", sense={"tags": ["x"]}),
+        listed_record("a", sense={"sense_index": "2.1"}),
+        listed_record("b", sense={"topics": ["x"]}),
+        listed_record("c", sense={"tags": ["x"]}),
         # The recipe and the label are found before shortening.
-        _listed_record("miły", forms=[{"form": "bardziej miły"}]),
-        _listed_record("d", sense={"glosses": ["zob. pies"]}),
-        _listed_record(
+        listed_record("miły", forms=[{"form": "bardziej miły"}]),
+        listed_record("d", sense={"glosses": ["zob. pies"]}),
+        listed_record(
             "kot",
             sense={
                 "categories": [
@@ -652,18 +583,18 @@ def test_listed_rows_are_deferred(tmp_path: Path) -> None:
             },
             forms=[{"form": "kota", "tags": ["genitive"]}],
             # "=" phrases are deferred already, so they do not count.
-            related=_phrases("kot i pies", "kot = x", "czarny kot"),
+            related=phrases("kot i pies", "kot = x", "czarny kot"),
             etymology_texts=["pol. a + cat"],
             etymology_links=[["a", "a#a (język polski)"], english],
         ),
-        _listed_record(
+        listed_record(
             "pies",
-            related=_phrases("kot i pies", "pies = x", "kot = x pies"),
+            related=phrases("kot i pies", "pies = x", "kot = x pies"),
             etymology_texts=["pol. a"],
             etymology_links=[["a", "a#a (język polski)"], english],
         ),
     ]
-    out, table, _read_back = _round_trip(tmp_path, records)
+    out, table, _read_back = round_trip(tmp_path, records)
     deferred = out / "deferred" / "kaikki_plwiktionary"
     assert table["deferred_file"]["reasons"] == {
         "forms_with_recipe": 1,
@@ -709,19 +640,19 @@ def test_dropped_columns_are_restored(
 ) -> None:
     """The left out columns of the Polish tables come back."""
     records = [
-        _listed_record(
+        listed_record(
             "kot",
             forms=[{"form": "kota", "tags": ["plural"]}],
-            related=_phrases("czarny kot"),
+            related=phrases("czarny kot"),
             etymology_texts=["pol. a"],
             etymology_links=[["a", "a#a (język polski)"]],
         )
     ]
-    out, _, shortened = _round_trip(tmp_path / "listed", records)
+    out, _, shortened = round_trip(tmp_path / "listed", records)
     header = out / "kaikki_plwiktionary" / "records.tsv"
     assert "gloss_label" not in header.read_text("utf-8").split("\n")[0]
     request.getfixturevalue("unlisted")
-    assert _round_trip(tmp_path / "full", records)[2] == shortened
+    assert round_trip(tmp_path / "full", records)[2] == shortened
 
 
 def test_repeated_etymology_texts_are_deferred(tmp_path: Path) -> None:
@@ -755,7 +686,7 @@ def test_repeated_etymology_texts_are_deferred(tmp_path: Path) -> None:
         | ({"etymology_links": links} if links else {})
         for word, (text, links) in cases.items()
     ]
-    out, table, _restored = _round_trip(tmp_path, records)
+    out, table, _restored = round_trip(tmp_path, records)
     stored = out / "kaikki_plwiktionary" / "etymology.tsv"
     assert stored.read_text("utf-8").splitlines() == [
         "record_row\ttext",
@@ -777,7 +708,7 @@ def test_records_and_words_which_lack_something(tmp_path: Path) -> None:
     """Records without a part and words without tags move aside."""
 
     def record(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
-        return _listed_record(word, **fields)
+        return listed_record(word, **fields)
 
     def untagged(word: str, **fields: Any) -> dict[str, Any]:  # noqa: ANN401
         found = record(word, **fields)
@@ -804,12 +735,12 @@ def test_records_and_words_which_lack_something(tmp_path: Path) -> None:
         record(
             "bor",
             etymology_texts=["od: b"],
-            related=[*_phrases("bor i las"), *word],
+            related=[*phrases("bor i las"), *word],
         ),
         untagged(
             "las",
             etymology_texts=["od: b"],
-            related=_phrases("bor i las"),
+            related=phrases("bor i las"),
         ),
         record(
             "kos",
@@ -817,7 +748,7 @@ def test_records_and_words_which_lack_something(tmp_path: Path) -> None:
             forms=forms("kosa"),
         ),
     ]
-    out, table, _restored = _round_trip(tmp_path, records)
+    out, table, _restored = round_trip(tmp_path, records)
     deferred = out / "deferred" / "kaikki_plwiktionary"
     lines = (deferred / "records.tsv").read_text("utf-8").splitlines()
     names = lines[0].split("\t")

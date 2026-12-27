@@ -1579,7 +1579,7 @@ tylko `json_values` i `COMMON_NAME`
   (np. `tests/helpers/listed_deferral.py`): `rows_of`, `reasons_of`,
   `export_source`, `annotated`, `affix`, `IDENTIFIED`, `word`,
   `defined`.
-- [ ] Przenieść z `tests/test_kaikki_pl_cleanup.py` do `tests/helpers/`
+- [x] Przenieść z `tests/test_kaikki_pl_cleanup.py` do `tests/helpers/`
   (np. `tests/helpers/kaikki_pl.py`, jako nazwy publiczne bez wiodącego
   `_`): `_cell`, `_forms_row`, `_round_trip`, `_listed_record`,
   `_phrases`.
