@@ -1,126 +1,126 @@
-form	lemma	pos	ctag	DIVIDER_NORM	form	lemma	upos	gender	aspect	case	degree	number	DIVIDER_RAW	segmentation	sources
-angela	Angela	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	angela	Angela	PROPN	Fem		Nom		Sing	<-- SRC | RAW -->	angel + a	unisegments_metamorphosis
-christian	Christian	subst	subst:sg:nom:m1	<-- NORMALIZED | SRC -->	christian	Christian	PROPN	Masc.Hum		Nom		Sing	<-- SRC | RAW -->	christian	unisegments_metamorphosis
-gerwazyna	Gerwazyna	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	gerwazyna	Gerwazyna	PROPN	Fem		Nom		Sing	<-- SRC | RAW -->	gerwazyn + a	unisegments_metamorphosis
-hynek	Hynek	subst	subst:sg:nom:m1	<-- NORMALIZED | SRC -->	hynek	Hynek	PROPN	Masc.Hum		Nom		Sing	<-- SRC | RAW -->	hynek	unisegments_metamorphosis
-oliveira	Oliveira	subst	subst:sg:nom:m1	<-- NORMALIZED | SRC -->	oliveira	Oliveira	PROPN	Masc.Hum		Nom		Sing	<-- SRC | RAW -->	oliveir + a	unisegments_metamorphosis
-salander	Salander	subst	subst:sg:nom:m1	<-- NORMALIZED | SRC -->	salander	Salander	PROPN	Masc.Hum		Nom		Sing	<-- SRC | RAW -->	salander	unisegments_metamorphosis
-swann	Swann	subst	subst:sg:nom:m1	<-- NORMALIZED | SRC -->	swann	Swann	PROPN	Masc.Hum		Nom		Sing	<-- SRC | RAW -->	swann	unisegments_metamorphosis
-sylas	Sylas	subst	subst:sg:nom:m1	<-- NORMALIZED | SRC -->	sylas	Sylas	PROPN	Masc.Hum		Nom		Sing	<-- SRC | RAW -->	sylas	unisegments_metamorphosis
-aby	aby	comp	comp	<-- NORMALIZED | SRC -->	aby	aby	SCONJ						<-- SRC | RAW -->	a + by	unisegments_metamorphosis
-ależ	ależ	part	part	<-- NORMALIZED | SRC -->	ależ	ależ	PART						<-- SRC | RAW -->	ale + ż	unisegments_metamorphosis
-babcia	babcia	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	babcia	babcia	NOUN	Fem		Nom		Sing	<-- SRC | RAW -->	babci + a	unisegments_metamorphosis
-beztrosko	beztrosko	adv	adv:pos	<-- NORMALIZED | SRC -->	beztrosko	beztrosko	ADV				Pos		<-- SRC | RAW -->	bez + trosk + o	unisegments_metamorphosis
-bowiem	bowiem	comp	comp	<-- NORMALIZED | SRC -->	bowiem	bowiem	SCONJ						<-- SRC | RAW -->	bo + wie + m	unisegments_metamorphosis
-broń	broń	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	broń	broń	NOUN	Fem		Nom		Sing	<-- SRC | RAW -->	broń	unisegments_metamorphosis
-chyba	chyba	part	part	<-- NORMALIZED | SRC -->	chyba	chyba	PART						<-- SRC | RAW -->	chyb + a	unisegments_metamorphosis
-cierpienie	cierpienie	subst	subst:sg:acc:n	<-- NORMALIZED | SRC -->	cierpienie	cierpienie	NOUN	Neut		Acc		Sing	<-- SRC | RAW -->	cierpi + e + ni + e	unisegments_metamorphosis
-ciszę	cisza	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	ciszę	cisza	NOUN	Fem		Acc		Sing	<-- SRC | RAW -->	cisz + ę	unisegments_metamorphosis
-ciągle	ciągle	adv	adv:pos	<-- NORMALIZED | SRC -->	ciągle	ciągle	ADV				Pos		<-- SRC | RAW -->	ciąg + l + e	unisegments_metamorphosis
-cmentarzu	cmentarz	subst	subst:sg:loc:m3	<-- NORMALIZED | SRC -->	cmentarzu	cmentarz	NOUN	Masc.Inan		Loc		Sing	<-- SRC | RAW -->	cmentarz + u	unisegments_metamorphosis
-ludzie	człowiek	subst	subst:pl:nom:m1	<-- NORMALIZED | SRC -->	ludzie	człowiek	NOUN	Masc.Hum		Nom		Plur	<-- SRC | RAW -->	ludz + ie	unisegments_metamorphosis
-dalej	daleko	adv	adv:com	<-- NORMALIZED | SRC -->	dalej	daleko	ADV				Cmp		<-- SRC | RAW -->	dal + ej	unisegments_metamorphosis
-daszkiem	daszek	subst	subst:sg:inst:m3	<-- NORMALIZED | SRC -->	daszkiem	daszek	NOUN	Masc.Inan		Ins		Sing	<-- SRC | RAW -->	dasz + ki + em	unisegments_metamorphosis
-datę	data	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	datę	data	NOUN	Fem		Acc		Sing	<-- SRC | RAW -->	dat + ę	unisegments_metamorphosis
-dawać	dawać	verb	inf:imperf	<-- NORMALIZED | SRC -->	dawać	dawać	VERB		Imp				<-- SRC | RAW -->	d + a + w + a + ć	unisegments_metamorphosis
-dobrego	dobry	adj	adj:sg:gen:n:pos	<-- NORMALIZED | SRC -->	dobrego	dobry	ADJ	Neut		Gen	Pos	Sing	<-- SRC | RAW -->	dobr + ego	unisegments_metamorphosis
-drugiej	drugi	adj	adj:sg:gen:f:pos	<-- NORMALIZED | SRC -->	drugiej	drugi	ADJ	Fem		Gen	Pos	Sing	<-- SRC | RAW -->	drugi + ej	unisegments_metamorphosis
-dużo	dużo	adv	adv:pos	<-- NORMALIZED | SRC -->	dużo	dużo	ADV				Pos		<-- SRC | RAW -->	duż + o	unisegments_metamorphosis
-dwudziesty	dwudziesty	adj	adj:sg:nom:m3:pos	<-- NORMALIZED | SRC -->	dwudziesty	dwudziesty	ADJ	Masc.Inan		Nom	Pos	Sing	<-- SRC | RAW -->	dw + u + dzies + t + y	unisegments_metamorphosis
-epoki	epoka	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	epoki	epoka	NOUN	Fem		Gen		Sing	<-- SRC | RAW -->	epok + i	unisegments_metamorphosis
-formy	forma	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	formy	forma	NOUN	Fem		Gen		Sing	<-- SRC | RAW -->	form + y	unisegments_metamorphosis
-grubsza	gruby	adj	adj:sg:nom:f:com	<-- NORMALIZED | SRC -->	grubsza	gruby	ADJ	Fem		Nom	Cmp	Sing	<-- SRC | RAW -->	grub + sz + a	unisegments_metamorphosis
-głos	głos	subst	subst:sg:acc:m3	<-- NORMALIZED | SRC -->	głos	głos	NOUN	Masc.Inan		Acc		Sing	<-- SRC | RAW -->	głos	unisegments_metamorphosis
-głowy	głowa	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	głowy	głowa	NOUN	Fem		Gen		Sing	<-- SRC | RAW -->	głow + y	unisegments_metamorphosis
-historię	historia	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	historię	historia	NOUN	Fem		Acc		Sing	<-- SRC | RAW -->	histori + ę	unisegments_metamorphosis
-szło	iść	verb	praet:sg:n:imperf	<-- NORMALIZED | SRC -->	szło	iść	VERB	Neut	Imp			Sing	<-- SRC | RAW -->	sz + ł + o	unisegments_metamorphosis
-jazdy	jazda	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	jazdy	jazda	NOUN	Fem		Gen		Sing	<-- SRC | RAW -->	jazd + y	unisegments_metamorphosis
-jednak	jednak	part	part	<-- NORMALIZED | SRC -->	jednak	jednak	PART						<-- SRC | RAW -->	jedn + ak	unisegments_metamorphosis
-karmić	karmić	verb	inf:imperf	<-- NORMALIZED | SRC -->	karmić	karmić	VERB		Imp				<-- SRC | RAW -->	karm + i + ć	unisegments_metamorphosis
-kieszeni	kieszeń	subst	subst:sg:loc:f	<-- NORMALIZED | SRC -->	kieszeni	kieszeń	NOUN	Fem		Loc		Sing	<-- SRC | RAW -->	kieszen + i	unisegments_metamorphosis
-kobieta	kobieta	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	kobieta	kobieta	NOUN	Fem		Nom		Sing	<-- SRC | RAW -->	kobiet + a	unisegments_metamorphosis
-kolejna	kolejny	adj	adj:sg:nom:f:pos	<-- NORMALIZED | SRC -->	kolejna	kolejny	ADJ	Fem		Nom	Pos	Sing	<-- SRC | RAW -->	kolej + n + a	unisegments_metamorphosis
-końcu	koniec	subst	subst:sg:loc:m3	<-- NORMALIZED | SRC -->	końcu	koniec	NOUN	Masc.Inan		Loc		Sing	<-- SRC | RAW -->	końc + u	unisegments_metamorphosis
-krótko	krótko	adv	adv:pos	<-- NORMALIZED | SRC -->	krótko	krótko	ADV				Pos		<-- SRC | RAW -->	krót + k + o	unisegments_metamorphosis
-lekką	lekki	adj	adj:sg:inst:f:pos	<-- NORMALIZED | SRC -->	lekką	lekki	ADJ	Fem		Ins	Pos	Sing	<-- SRC | RAW -->	lek + k + ą	unisegments_metamorphosis
-miejsce	miejsce	subst	subst:sg:acc:n	<-- NORMALIZED | SRC -->	miejsce	miejsce	NOUN	Neut		Acc		Sing	<-- SRC | RAW -->	miejsc + e	unisegments_metamorphosis
-mocno	mocno	adv	adv:pos	<-- NORMALIZED | SRC -->	mocno	mocno	ADV				Pos		<-- SRC | RAW -->	moc + n + o	unisegments_metamorphosis
-myślał	myśleć	verb	praet:sg:m1:imperf	<-- NORMALIZED | SRC -->	myślał	myśleć	VERB	Masc.Hum	Imp			Sing	<-- SRC | RAW -->	myśl + a + ł	unisegments_metamorphosis
-najwyraźniej	najwyraźniej	part	part	<-- NORMALIZED | SRC -->	najwyraźniej	najwyraźniej	PART						<-- SRC | RAW -->	naj + wy + raź + n + iej	unisegments_metamorphosis
-naprawdę	naprawdę	part	part	<-- NORMALIZED | SRC -->	naprawdę	naprawdę	PART						<-- SRC | RAW -->	na + praw + d + ę	unisegments_metamorphosis
-nie	nie	conj	conj	<-- NORMALIZED | SRC -->	nie	nie	CCONJ						<-- SRC | RAW -->	nie	unisegments_metamorphosis
-niechętnie	niechętnie	adv	adv:pos	<-- NORMALIZED | SRC -->	niechętnie	niechętnie	ADV				Pos		<-- SRC | RAW -->	nie + chęt + n + ie	unisegments_metamorphosis
-niemiecki	niemiecki	adj	adj:sg:nom:m1:pos	<-- NORMALIZED | SRC -->	niemiecki	niemiecki	ADJ	Masc.Hum		Nom	Pos	Sing	<-- SRC | RAW -->	niemiec + k + i	unisegments_metamorphosis
-niewielkiego	niewielki	adj	adj:sg:gen:m3:pos	<-- NORMALIZED | SRC -->	niewielkiego	niewielki	ADJ	Masc.Inan		Gen	Pos	Sing	<-- SRC | RAW -->	nie + wiel + ki + ego	unisegments_metamorphosis
-nocy	noc	subst	subst:sg:loc:f	<-- NORMALIZED | SRC -->	nocy	noc	NOUN	Fem		Loc		Sing	<-- SRC | RAW -->	noc + y	unisegments_metamorphosis
-obecnością	obecność	subst	subst:sg:inst:f	<-- NORMALIZED | SRC -->	obecnością	obecność	NOUN	Fem		Ins		Sing	<-- SRC | RAW -->	obec + n + ości + ą	unisegments_metamorphosis
-oczywiście	oczywiście	adv	adv:pos	<-- NORMALIZED | SRC -->	oczywiście	oczywiście	ADV				Pos		<-- SRC | RAW -->	ocz + y + w + iśc + ie	unisegments_metamorphosis
-oczyścić	oczyścić	verb	inf:perf	<-- NORMALIZED | SRC -->	oczyścić	oczyścić	VERB		Perf				<-- SRC | RAW -->	o + czyśc + i + ć	unisegments_metamorphosis
-oddech	oddech	subst	subst:sg:acc:m3	<-- NORMALIZED | SRC -->	oddech	oddech	NOUN	Masc.Inan		Acc		Sing	<-- SRC | RAW -->	od + dech	unisegments_metamorphosis
-otarła	otrzeć	verb	praet:sg:f:perf	<-- NORMALIZED | SRC -->	otarła	otrzeć	VERB	Fem	Perf			Sing	<-- SRC | RAW -->	o + tar + ł + a	unisegments_metamorphosis
-panu	pan	subst	subst:sg:dat:m1	<-- NORMALIZED | SRC -->	panu	pan	NOUN	Masc.Hum		Dat		Sing	<-- SRC | RAW -->	pan + u	unisegments_metamorphosis
-par	para	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	par	para	NOUN	Fem		Gen		Plur	<-- SRC | RAW -->	par	unisegments_metamorphosis
-patrzyli	patrzyć	verb	praet:pl:m1:imperf	<-- NORMALIZED | SRC -->	patrzyli	patrzyć	VERB	Masc.Hum	Imp			Plur	<-- SRC | RAW -->	patrz + y + l + i	unisegments_metamorphosis
-paznokcie	paznokieć	subst	subst:pl:acc:m3	<-- NORMALIZED | SRC -->	paznokcie	paznokieć	NOUN	Masc.Inan		Acc		Plur	<-- SRC | RAW -->	paz + nokc + ie	unisegments_metamorphosis
-padło	paść	verb	praet:sg:n:perf	<-- NORMALIZED | SRC -->	padło	paść	VERB	Neut	Perf			Sing	<-- SRC | RAW -->	pad + ł + o	unisegments_metamorphosis
-pewnością	pewność	subst	subst:sg:inst:f	<-- NORMALIZED | SRC -->	pewnością	pewność	NOUN	Fem		Ins		Sing	<-- SRC | RAW -->	pewn + ości + ą	unisegments_metamorphosis
-pierwsze	pierwszy	adj	adj:sg:acc:n:pos	<-- NORMALIZED | SRC -->	pierwsze	pierwszy	ADJ	Neut		Acc	Pos	Sing	<-- SRC | RAW -->	pierw + sz + e	unisegments_metamorphosis
-pięknie	pięknie	adv	adv:pos	<-- NORMALIZED | SRC -->	pięknie	pięknie	ADV				Pos		<-- SRC | RAW -->	piękn + ie	unisegments_metamorphosis
-początku	początek	subst	subst:sg:gen:m3	<-- NORMALIZED | SRC -->	początku	początek	NOUN	Masc.Inan		Gen		Sing	<-- SRC | RAW -->	po + cząt + k + u	unisegments_metamorphosis
-podobno	podobno	part	part	<-- NORMALIZED | SRC -->	podobno	podobno	PART						<-- SRC | RAW -->	po + dob + n + o	unisegments_metamorphosis
-podobny	podobny	adj	adj:sg:nom:m3:pos	<-- NORMALIZED | SRC -->	podobny	podobny	ADJ	Masc.Inan		Nom	Pos	Sing	<-- SRC | RAW -->	po + dob + n + y	unisegments_metamorphosis
-prezes	prezes	subst	subst:sg:nom:m1	<-- NORMALIZED | SRC -->	prezes	prezes	NOUN	Masc.Hum		Nom		Sing	<-- SRC | RAW -->	prezes	unisegments_metamorphosis
-przekonała	przekonać	verb	praet:sg:f:perf	<-- NORMALIZED | SRC -->	przekonała	przekonać	VERB	Fem	Perf			Sing	<-- SRC | RAW -->	prze + kon + a + ł + a	unisegments_metamorphosis
-przewagę	przewaga	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	przewagę	przewaga	NOUN	Fem		Acc		Sing	<-- SRC | RAW -->	prze + wag + ę	unisegments_metamorphosis
-przeżyć	przeżyć	verb	inf:perf	<-- NORMALIZED | SRC -->	przeżyć	przeżyć	VERB		Perf				<-- SRC | RAW -->	prze + ży + ć	unisegments_metamorphosis
-przyniosła	przynieść	verb	praet:sg:f:perf	<-- NORMALIZED | SRC -->	przyniosła	przynieść	VERB	Fem	Perf			Sing	<-- SRC | RAW -->	przy + nios + ł + a	unisegments_metamorphosis
-przynosił	przynosić	verb	praet:sg:m1:imperf	<-- NORMALIZED | SRC -->	przynosił	przynosić	VERB	Masc.Hum	Imp			Sing	<-- SRC | RAW -->	przy + nos + i + ł	unisegments_metamorphosis
-przyszłości	przyszłość	subst	subst:sg:loc:f	<-- NORMALIZED | SRC -->	przyszłości	przyszłość	NOUN	Fem		Loc		Sing	<-- SRC | RAW -->	przy + sz + ł + ośc + i	unisegments_metamorphosis
-pytał	pytać	verb	praet:sg:m1:imperf	<-- NORMALIZED | SRC -->	pytał	pytać	VERB	Masc.Hum	Imp			Sing	<-- SRC | RAW -->	pyt + a + ł	unisegments_metamorphosis
-później	późno	adv	adv:com	<-- NORMALIZED | SRC -->	później	późno	ADV				Cmp		<-- SRC | RAW -->	późn + iej	unisegments_metamorphosis
-rodzinna	rodzinny	adj	adj:sg:nom:f:pos	<-- NORMALIZED | SRC -->	rodzinna	rodzinny	ADJ	Fem		Nom	Pos	Sing	<-- SRC | RAW -->	rodz + in + n + a	unisegments_metamorphosis
-lat	rok	subst	subst:pl:gen:m3	<-- NORMALIZED | SRC -->	lat	rok	NOUN	Masc.Inan		Gen		Plur	<-- SRC | RAW -->	lat	unisegments_metamorphosis
-rynku	rynek	subst	subst:sg:loc:m3	<-- NORMALIZED | SRC -->	rynku	rynek	NOUN	Masc.Inan		Loc		Sing	<-- SRC | RAW -->	rynk + u	unisegments_metamorphosis
-rzeczy	rzecz	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	rzeczy	rzecz	NOUN	Fem		Gen		Plur	<-- SRC | RAW -->	rzecz + y	unisegments_metamorphosis
-rzeki	rzeka	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	rzeki	rzeka	NOUN	Fem		Gen		Sing	<-- SRC | RAW -->	rzek + i	unisegments_metamorphosis
-sensem	sens	subst	subst:sg:inst:m3	<-- NORMALIZED | SRC -->	sensem	sens	NOUN	Masc.Inan		Ins		Sing	<-- SRC | RAW -->	sens + em	unisegments_metamorphosis
-sir	sir	subst	subst:sg:nom:m1	<-- NORMALIZED | SRC -->	sir	sir	NOUN	Masc.Hum		Nom		Sing	<-- SRC | RAW -->	sir	unisegments_metamorphosis
-skłonność	skłonność	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	skłonność	skłonność	NOUN	Fem		Acc		Sing	<-- SRC | RAW -->	s + kłon + n + ość	unisegments_metamorphosis
-spojrzenia	spojrzenie	subst	subst:pl:nom:n	<-- NORMALIZED | SRC -->	spojrzenia	spojrzenie	NOUN	Neut		Nom		Plur	<-- SRC | RAW -->	s + po + jrze + ni + a	unisegments_metamorphosis
-sposób	sposób	subst	subst:sg:acc:m3	<-- NORMALIZED | SRC -->	sposób	sposób	NOUN	Masc.Inan		Acc		Sing	<-- SRC | RAW -->	s + po + sób	unisegments_metamorphosis
-sprawach	sprawa	subst	subst:pl:loc:f	<-- NORMALIZED | SRC -->	sprawach	sprawa	NOUN	Fem		Loc		Plur	<-- SRC | RAW -->	s + praw + ach	unisegments_metamorphosis
-stron	strona	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	stron	strona	NOUN	Fem		Gen		Plur	<-- SRC | RAW -->	stron	unisegments_metamorphosis
-szarym	szary	adj	adj:sg:loc:m3:pos	<-- NORMALIZED | SRC -->	szarym	szary	ADJ	Masc.Inan		Loc	Pos	Sing	<-- SRC | RAW -->	szar + ym	unisegments_metamorphosis
-szkole	szkoła	subst	subst:sg:loc:f	<-- NORMALIZED | SRC -->	szkole	szkoła	NOUN	Fem		Loc		Sing	<-- SRC | RAW -->	szkol + e	unisegments_metamorphosis
-trudem	trud	subst	subst:sg:inst:m3	<-- NORMALIZED | SRC -->	trudem	trud	NOUN	Masc.Inan		Ins		Sing	<-- SRC | RAW -->	trud + em	unisegments_metamorphosis
-typu	typ	subst	subst:sg:gen:m3	<-- NORMALIZED | SRC -->	typu	typ	NOUN	Masc.Inan		Gen		Sing	<-- SRC | RAW -->	typ + u	unisegments_metamorphosis
-ukłucie	ukłucie	subst	subst:sg:acc:n	<-- NORMALIZED | SRC -->	ukłucie	ukłucie	NOUN	Neut		Acc		Sing	<-- SRC | RAW -->	u + kłuci + e	unisegments_metamorphosis
-uliczce	uliczka	subst	subst:sg:loc:f	<-- NORMALIZED | SRC -->	uliczce	uliczka	NOUN	Fem		Loc		Sing	<-- SRC | RAW -->	ulicz + c + e	unisegments_metamorphosis
-umowy	umowa	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	umowy	umowa	NOUN	Fem		Gen		Sing	<-- SRC | RAW -->	u + mow + y	unisegments_metamorphosis
-ułożył	ułożyć	verb	praet:sg:m1:perf	<-- NORMALIZED | SRC -->	ułożył	ułożyć	VERB	Masc.Hum	Perf			Sing	<-- SRC | RAW -->	u + łoż + y + ł	unisegments_metamorphosis
-uśmiechnął	uśmiechnąć	verb	praet:sg:m1:perf	<-- NORMALIZED | SRC -->	uśmiechnął	uśmiechnąć	VERB	Masc.Hum	Perf			Sing	<-- SRC | RAW -->	u + śmiech + ną + ł	unisegments_metamorphosis
-ważniejsze	ważny	adj	adj:sg:nom:n:com	<-- NORMALIZED | SRC -->	ważniejsze	ważny	ADJ	Neut		Nom	Cmp	Sing	<-- SRC | RAW -->	waż + ni + ej + sz + e	unisegments_metamorphosis
-wcześniej	wcześnie	adv	adv:com	<-- NORMALIZED | SRC -->	wcześniej	wcześnie	ADV				Cmp		<-- SRC | RAW -->	w + cześ + n + iej	unisegments_metamorphosis
-wesoło	wesoło	adv	adv:pos	<-- NORMALIZED | SRC -->	wesoło	wesoło	ADV				Pos		<-- SRC | RAW -->	wesoł + o	unisegments_metamorphosis
-wizyt	wizyta	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	wizyt	wizyta	NOUN	Fem		Gen		Plur	<-- SRC | RAW -->	wizyt	unisegments_metamorphosis
-wodą	woda	subst	subst:sg:inst:f	<-- NORMALIZED | SRC -->	wodą	woda	NOUN	Fem		Ins		Sing	<-- SRC | RAW -->	wod + ą	unisegments_metamorphosis
-wracali	wracać	verb	praet:pl:m1:imperf	<-- NORMALIZED | SRC -->	wracali	wracać	VERB	Masc.Hum	Imp			Plur	<-- SRC | RAW -->	wrac + a + l + i	unisegments_metamorphosis
-wspólnego	wspólny	adj	adj:sg:gen:n:pos	<-- NORMALIZED | SRC -->	wspólnego	wspólny	ADJ	Neut		Gen	Pos	Sing	<-- SRC | RAW -->	w + spól + n + ego	unisegments_metamorphosis
-wydając	wydawać	verb	pcon:imperf	<-- NORMALIZED | SRC -->	wydając	wydawać	VERB		Imp				<-- SRC | RAW -->	wy + d + a + jąc	unisegments_metamorphosis
-własne	własny	adj	adj:pl:acc:n:pos	<-- NORMALIZED | SRC -->	własne	własny	ADJ	Neut		Acc	Pos	Plur	<-- SRC | RAW -->	włas + n + e	unisegments_metamorphosis
-właśnie	właśnie	part	part	<-- NORMALIZED | SRC -->	właśnie	właśnie	PART						<-- SRC | RAW -->	właś + n + ie	unisegments_metamorphosis
-zadanie	zadanie	subst	subst:sg:nom:n	<-- NORMALIZED | SRC -->	zadanie	zadanie	NOUN	Neut		Nom		Sing	<-- SRC | RAW -->	za + d + a + ni + e	unisegments_metamorphosis
-zapytał	zapytać	verb	praet:sg:m1:perf	<-- NORMALIZED | SRC -->	zapytał	zapytać	VERB	Masc.Hum	Perf			Sing	<-- SRC | RAW -->	za + pyt + a + ł	unisegments_metamorphosis
-zniknęła	zniknąć	verb	praet:sg:f:perf	<-- NORMALIZED | SRC -->	zniknęła	zniknąć	VERB	Fem	Perf			Sing	<-- SRC | RAW -->	z + nik + nę + ł + a	unisegments_metamorphosis
-znosić	znosić	verb	inf:imperf	<-- NORMALIZED | SRC -->	znosić	znosić	VERB		Imp				<-- SRC | RAW -->	z + nos + i + ć	unisegments_metamorphosis
-znów	znów	part	part	<-- NORMALIZED | SRC -->	znów	znów	PART						<-- SRC | RAW -->	z + nów	unisegments_metamorphosis
-zrobić	zrobić	verb	inf:perf	<-- NORMALIZED | SRC -->	zrobić	zrobić	VERB		Perf				<-- SRC | RAW -->	z + rob + i + ć	unisegments_metamorphosis
-zwrócił	zwrócić	verb	praet:sg:m1:perf	<-- NORMALIZED | SRC -->	zwrócił	zwrócić	VERB	Masc.Hum	Perf			Sing	<-- SRC | RAW -->	z + wróc + i + ł	unisegments_metamorphosis
-złota	złoto	subst	subst:sg:gen:n	<-- NORMALIZED | SRC -->	złota	złoto	NOUN	Neut		Gen		Sing	<-- SRC | RAW -->	złot + a	unisegments_metamorphosis
-łóżku	łóżko	subst	subst:sg:loc:n	<-- NORMALIZED | SRC -->	łóżku	łóżko	NOUN	Neut		Loc		Sing	<-- SRC | RAW -->	łóż + k + u	unisegments_metamorphosis
-ścianie	ściana	subst	subst:sg:loc:f	<-- NORMALIZED | SRC -->	ścianie	ściana	NOUN	Fem		Loc		Sing	<-- SRC | RAW -->	ścian + ie	unisegments_metamorphosis
-śmiercią	śmierć	subst	subst:sg:inst:f	<-- NORMALIZED | SRC -->	śmiercią	śmierć	NOUN	Fem		Ins		Sing	<-- SRC | RAW -->	śmierci + ą	unisegments_metamorphosis
-śnieg	śnieg	subst	subst:sg:nom:m3	<-- NORMALIZED | SRC -->	śnieg	śnieg	NOUN	Masc.Inan		Nom		Sing	<-- SRC | RAW -->	śnieg	unisegments_metamorphosis
-śniło	śnić	verb	praet:sg:n:imperf	<-- NORMALIZED | SRC -->	śniło	śnić	VERB	Neut	Imp			Sing	<-- SRC | RAW -->	śn + i + ł + o	unisegments_metamorphosis
-śpiew	śpiew	subst	subst:sg:acc:m3	<-- NORMALIZED | SRC -->	śpiew	śpiew	NOUN	Masc.Inan		Acc		Sing	<-- SRC | RAW -->	śpiew	unisegments_metamorphosis
-żona	żona	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	żona	żona	NOUN	Fem		Nom		Sing	<-- SRC | RAW -->	żon + a	unisegments_metamorphosis
+form	lemma	pos	ctag	DIVIDER	segmentation	sources
+angela	Angela	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	angel + a	unisegments_metamorphosis
+christian	Christian	subst	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	christian	unisegments_metamorphosis
+gerwazyna	Gerwazyna	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	gerwazyn + a	unisegments_metamorphosis
+hynek	Hynek	subst	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	hynek	unisegments_metamorphosis
+oliveira	Oliveira	subst	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	oliveir + a	unisegments_metamorphosis
+salander	Salander	subst	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	salander	unisegments_metamorphosis
+swann	Swann	subst	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	swann	unisegments_metamorphosis
+sylas	Sylas	subst	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	sylas	unisegments_metamorphosis
+aby	aby	comp	comp	<-- NORMALIZED | RAW -->	a + by	unisegments_metamorphosis
+ależ	ależ	part	part	<-- NORMALIZED | RAW -->	ale + ż	unisegments_metamorphosis
+babcia	babcia	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	babci + a	unisegments_metamorphosis
+beztrosko	beztrosko	adv	adv:pos	<-- NORMALIZED | RAW -->	bez + trosk + o	unisegments_metamorphosis
+bowiem	bowiem	comp	comp	<-- NORMALIZED | RAW -->	bo + wie + m	unisegments_metamorphosis
+broń	broń	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	broń	unisegments_metamorphosis
+chyba	chyba	part	part	<-- NORMALIZED | RAW -->	chyb + a	unisegments_metamorphosis
+cierpienie	cierpienie	subst	subst:sg:acc:n	<-- NORMALIZED | RAW -->	cierpi + e + ni + e	unisegments_metamorphosis
+ciszę	cisza	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	cisz + ę	unisegments_metamorphosis
+ciągle	ciągle	adv	adv:pos	<-- NORMALIZED | RAW -->	ciąg + l + e	unisegments_metamorphosis
+cmentarzu	cmentarz	subst	subst:sg:loc:m3	<-- NORMALIZED | RAW -->	cmentarz + u	unisegments_metamorphosis
+ludzie	człowiek	subst	subst:pl:nom:m1	<-- NORMALIZED | RAW -->	ludz + ie	unisegments_metamorphosis
+dalej	daleko	adv	adv:com	<-- NORMALIZED | RAW -->	dal + ej	unisegments_metamorphosis
+daszkiem	daszek	subst	subst:sg:inst:m3	<-- NORMALIZED | RAW -->	dasz + ki + em	unisegments_metamorphosis
+datę	data	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	dat + ę	unisegments_metamorphosis
+dawać	dawać	verb	inf:imperf	<-- NORMALIZED | RAW -->	d + a + w + a + ć	unisegments_metamorphosis
+dobrego	dobry	adj	adj:sg:gen:n:pos	<-- NORMALIZED | RAW -->	dobr + ego	unisegments_metamorphosis
+drugiej	drugi	adj	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	drugi + ej	unisegments_metamorphosis
+dużo	dużo	adv	adv:pos	<-- NORMALIZED | RAW -->	duż + o	unisegments_metamorphosis
+dwudziesty	dwudziesty	adj	adj:sg:nom:m3:pos	<-- NORMALIZED | RAW -->	dw + u + dzies + t + y	unisegments_metamorphosis
+epoki	epoka	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	epok + i	unisegments_metamorphosis
+formy	forma	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	form + y	unisegments_metamorphosis
+grubsza	gruby	adj	adj:sg:nom:f:com	<-- NORMALIZED | RAW -->	grub + sz + a	unisegments_metamorphosis
+głos	głos	subst	subst:sg:acc:m3	<-- NORMALIZED | RAW -->	głos	unisegments_metamorphosis
+głowy	głowa	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	głow + y	unisegments_metamorphosis
+historię	historia	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	histori + ę	unisegments_metamorphosis
+szło	iść	verb	praet:sg:n:imperf	<-- NORMALIZED | RAW -->	sz + ł + o	unisegments_metamorphosis
+jazdy	jazda	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	jazd + y	unisegments_metamorphosis
+jednak	jednak	part	part	<-- NORMALIZED | RAW -->	jedn + ak	unisegments_metamorphosis
+karmić	karmić	verb	inf:imperf	<-- NORMALIZED | RAW -->	karm + i + ć	unisegments_metamorphosis
+kieszeni	kieszeń	subst	subst:sg:loc:f	<-- NORMALIZED | RAW -->	kieszen + i	unisegments_metamorphosis
+kobieta	kobieta	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	kobiet + a	unisegments_metamorphosis
+kolejna	kolejny	adj	adj:sg:nom:f:pos	<-- NORMALIZED | RAW -->	kolej + n + a	unisegments_metamorphosis
+końcu	koniec	subst	subst:sg:loc:m3	<-- NORMALIZED | RAW -->	końc + u	unisegments_metamorphosis
+krótko	krótko	adv	adv:pos	<-- NORMALIZED | RAW -->	krót + k + o	unisegments_metamorphosis
+lekką	lekki	adj	adj:sg:inst:f:pos	<-- NORMALIZED | RAW -->	lek + k + ą	unisegments_metamorphosis
+miejsce	miejsce	subst	subst:sg:acc:n	<-- NORMALIZED | RAW -->	miejsc + e	unisegments_metamorphosis
+mocno	mocno	adv	adv:pos	<-- NORMALIZED | RAW -->	moc + n + o	unisegments_metamorphosis
+myślał	myśleć	verb	praet:sg:m1:imperf	<-- NORMALIZED | RAW -->	myśl + a + ł	unisegments_metamorphosis
+najwyraźniej	najwyraźniej	part	part	<-- NORMALIZED | RAW -->	naj + wy + raź + n + iej	unisegments_metamorphosis
+naprawdę	naprawdę	part	part	<-- NORMALIZED | RAW -->	na + praw + d + ę	unisegments_metamorphosis
+nie	nie	conj	conj	<-- NORMALIZED | RAW -->	nie	unisegments_metamorphosis
+niechętnie	niechętnie	adv	adv:pos	<-- NORMALIZED | RAW -->	nie + chęt + n + ie	unisegments_metamorphosis
+niemiecki	niemiecki	adj	adj:sg:nom:m1:pos	<-- NORMALIZED | RAW -->	niemiec + k + i	unisegments_metamorphosis
+niewielkiego	niewielki	adj	adj:sg:gen:m3:pos	<-- NORMALIZED | RAW -->	nie + wiel + ki + ego	unisegments_metamorphosis
+nocy	noc	subst	subst:sg:loc:f	<-- NORMALIZED | RAW -->	noc + y	unisegments_metamorphosis
+obecnością	obecność	subst	subst:sg:inst:f	<-- NORMALIZED | RAW -->	obec + n + ości + ą	unisegments_metamorphosis
+oczywiście	oczywiście	adv	adv:pos	<-- NORMALIZED | RAW -->	ocz + y + w + iśc + ie	unisegments_metamorphosis
+oczyścić	oczyścić	verb	inf:perf	<-- NORMALIZED | RAW -->	o + czyśc + i + ć	unisegments_metamorphosis
+oddech	oddech	subst	subst:sg:acc:m3	<-- NORMALIZED | RAW -->	od + dech	unisegments_metamorphosis
+otarła	otrzeć	verb	praet:sg:f:perf	<-- NORMALIZED | RAW -->	o + tar + ł + a	unisegments_metamorphosis
+panu	pan	subst	subst:sg:dat:m1	<-- NORMALIZED | RAW -->	pan + u	unisegments_metamorphosis
+par	para	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	par	unisegments_metamorphosis
+patrzyli	patrzyć	verb	praet:pl:m1:imperf	<-- NORMALIZED | RAW -->	patrz + y + l + i	unisegments_metamorphosis
+paznokcie	paznokieć	subst	subst:pl:acc:m3	<-- NORMALIZED | RAW -->	paz + nokc + ie	unisegments_metamorphosis
+padło	paść	verb	praet:sg:n:perf	<-- NORMALIZED | RAW -->	pad + ł + o	unisegments_metamorphosis
+pewnością	pewność	subst	subst:sg:inst:f	<-- NORMALIZED | RAW -->	pewn + ości + ą	unisegments_metamorphosis
+pierwsze	pierwszy	adj	adj:sg:acc:n:pos	<-- NORMALIZED | RAW -->	pierw + sz + e	unisegments_metamorphosis
+pięknie	pięknie	adv	adv:pos	<-- NORMALIZED | RAW -->	piękn + ie	unisegments_metamorphosis
+początku	początek	subst	subst:sg:gen:m3	<-- NORMALIZED | RAW -->	po + cząt + k + u	unisegments_metamorphosis
+podobno	podobno	part	part	<-- NORMALIZED | RAW -->	po + dob + n + o	unisegments_metamorphosis
+podobny	podobny	adj	adj:sg:nom:m3:pos	<-- NORMALIZED | RAW -->	po + dob + n + y	unisegments_metamorphosis
+prezes	prezes	subst	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	prezes	unisegments_metamorphosis
+przekonała	przekonać	verb	praet:sg:f:perf	<-- NORMALIZED | RAW -->	prze + kon + a + ł + a	unisegments_metamorphosis
+przewagę	przewaga	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	prze + wag + ę	unisegments_metamorphosis
+przeżyć	przeżyć	verb	inf:perf	<-- NORMALIZED | RAW -->	prze + ży + ć	unisegments_metamorphosis
+przyniosła	przynieść	verb	praet:sg:f:perf	<-- NORMALIZED | RAW -->	przy + nios + ł + a	unisegments_metamorphosis
+przynosił	przynosić	verb	praet:sg:m1:imperf	<-- NORMALIZED | RAW -->	przy + nos + i + ł	unisegments_metamorphosis
+przyszłości	przyszłość	subst	subst:sg:loc:f	<-- NORMALIZED | RAW -->	przy + sz + ł + ośc + i	unisegments_metamorphosis
+pytał	pytać	verb	praet:sg:m1:imperf	<-- NORMALIZED | RAW -->	pyt + a + ł	unisegments_metamorphosis
+później	późno	adv	adv:com	<-- NORMALIZED | RAW -->	późn + iej	unisegments_metamorphosis
+rodzinna	rodzinny	adj	adj:sg:nom:f:pos	<-- NORMALIZED | RAW -->	rodz + in + n + a	unisegments_metamorphosis
+lat	rok	subst	subst:pl:gen:m3	<-- NORMALIZED | RAW -->	lat	unisegments_metamorphosis
+rynku	rynek	subst	subst:sg:loc:m3	<-- NORMALIZED | RAW -->	rynk + u	unisegments_metamorphosis
+rzeczy	rzecz	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	rzecz + y	unisegments_metamorphosis
+rzeki	rzeka	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	rzek + i	unisegments_metamorphosis
+sensem	sens	subst	subst:sg:inst:m3	<-- NORMALIZED | RAW -->	sens + em	unisegments_metamorphosis
+sir	sir	subst	subst:sg:nom:m1	<-- NORMALIZED | RAW -->	sir	unisegments_metamorphosis
+skłonność	skłonność	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	s + kłon + n + ość	unisegments_metamorphosis
+spojrzenia	spojrzenie	subst	subst:pl:nom:n	<-- NORMALIZED | RAW -->	s + po + jrze + ni + a	unisegments_metamorphosis
+sposób	sposób	subst	subst:sg:acc:m3	<-- NORMALIZED | RAW -->	s + po + sób	unisegments_metamorphosis
+sprawach	sprawa	subst	subst:pl:loc:f	<-- NORMALIZED | RAW -->	s + praw + ach	unisegments_metamorphosis
+stron	strona	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	stron	unisegments_metamorphosis
+szarym	szary	adj	adj:sg:loc:m3:pos	<-- NORMALIZED | RAW -->	szar + ym	unisegments_metamorphosis
+szkole	szkoła	subst	subst:sg:loc:f	<-- NORMALIZED | RAW -->	szkol + e	unisegments_metamorphosis
+trudem	trud	subst	subst:sg:inst:m3	<-- NORMALIZED | RAW -->	trud + em	unisegments_metamorphosis
+typu	typ	subst	subst:sg:gen:m3	<-- NORMALIZED | RAW -->	typ + u	unisegments_metamorphosis
+ukłucie	ukłucie	subst	subst:sg:acc:n	<-- NORMALIZED | RAW -->	u + kłuci + e	unisegments_metamorphosis
+uliczce	uliczka	subst	subst:sg:loc:f	<-- NORMALIZED | RAW -->	ulicz + c + e	unisegments_metamorphosis
+umowy	umowa	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	u + mow + y	unisegments_metamorphosis
+ułożył	ułożyć	verb	praet:sg:m1:perf	<-- NORMALIZED | RAW -->	u + łoż + y + ł	unisegments_metamorphosis
+uśmiechnął	uśmiechnąć	verb	praet:sg:m1:perf	<-- NORMALIZED | RAW -->	u + śmiech + ną + ł	unisegments_metamorphosis
+ważniejsze	ważny	adj	adj:sg:nom:n:com	<-- NORMALIZED | RAW -->	waż + ni + ej + sz + e	unisegments_metamorphosis
+wcześniej	wcześnie	adv	adv:com	<-- NORMALIZED | RAW -->	w + cześ + n + iej	unisegments_metamorphosis
+wesoło	wesoło	adv	adv:pos	<-- NORMALIZED | RAW -->	wesoł + o	unisegments_metamorphosis
+wizyt	wizyta	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	wizyt	unisegments_metamorphosis
+wodą	woda	subst	subst:sg:inst:f	<-- NORMALIZED | RAW -->	wod + ą	unisegments_metamorphosis
+wracali	wracać	verb	praet:pl:m1:imperf	<-- NORMALIZED | RAW -->	wrac + a + l + i	unisegments_metamorphosis
+wspólnego	wspólny	adj	adj:sg:gen:n:pos	<-- NORMALIZED | RAW -->	w + spól + n + ego	unisegments_metamorphosis
+wydając	wydawać	verb	pcon:imperf	<-- NORMALIZED | RAW -->	wy + d + a + jąc	unisegments_metamorphosis
+własne	własny	adj	adj:pl:acc:n:pos	<-- NORMALIZED | RAW -->	włas + n + e	unisegments_metamorphosis
+właśnie	właśnie	part	part	<-- NORMALIZED | RAW -->	właś + n + ie	unisegments_metamorphosis
+zadanie	zadanie	subst	subst:sg:nom:n	<-- NORMALIZED | RAW -->	za + d + a + ni + e	unisegments_metamorphosis
+zapytał	zapytać	verb	praet:sg:m1:perf	<-- NORMALIZED | RAW -->	za + pyt + a + ł	unisegments_metamorphosis
+zniknęła	zniknąć	verb	praet:sg:f:perf	<-- NORMALIZED | RAW -->	z + nik + nę + ł + a	unisegments_metamorphosis
+znosić	znosić	verb	inf:imperf	<-- NORMALIZED | RAW -->	z + nos + i + ć	unisegments_metamorphosis
+znów	znów	part	part	<-- NORMALIZED | RAW -->	z + nów	unisegments_metamorphosis
+zrobić	zrobić	verb	inf:perf	<-- NORMALIZED | RAW -->	z + rob + i + ć	unisegments_metamorphosis
+zwrócił	zwrócić	verb	praet:sg:m1:perf	<-- NORMALIZED | RAW -->	z + wróc + i + ł	unisegments_metamorphosis
+złota	złoto	subst	subst:sg:gen:n	<-- NORMALIZED | RAW -->	złot + a	unisegments_metamorphosis
+łóżku	łóżko	subst	subst:sg:loc:n	<-- NORMALIZED | RAW -->	łóż + k + u	unisegments_metamorphosis
+ścianie	ściana	subst	subst:sg:loc:f	<-- NORMALIZED | RAW -->	ścian + ie	unisegments_metamorphosis
+śmiercią	śmierć	subst	subst:sg:inst:f	<-- NORMALIZED | RAW -->	śmierci + ą	unisegments_metamorphosis
+śnieg	śnieg	subst	subst:sg:nom:m3	<-- NORMALIZED | RAW -->	śnieg	unisegments_metamorphosis
+śniło	śnić	verb	praet:sg:n:imperf	<-- NORMALIZED | RAW -->	śn + i + ł + o	unisegments_metamorphosis
+śpiew	śpiew	subst	subst:sg:acc:m3	<-- NORMALIZED | RAW -->	śpiew	unisegments_metamorphosis
+żona	żona	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	żon + a	unisegments_metamorphosis

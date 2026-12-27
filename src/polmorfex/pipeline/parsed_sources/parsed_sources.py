@@ -17,10 +17,8 @@ from polmorfex.core.paths import PARSED_SOURCES_DIRNAME, SUMMARY_FILENAME
 from polmorfex.pipeline.parsed_sources.constants import (
     COPIED_SOURCE_TABLES,
     COPIED_SOURCES,
-    DIVIDER_NORM_COLUMN,
-    DIVIDER_NORM_VALUE,
-    DIVIDER_RAW_COLUMN,
-    DIVIDER_RAW_VALUE,
+    DIVIDER_COLUMN,
+    DIVIDER_VALUE,
     DROPPED_TABLE_COLUMNS,
     NORMALIZED_COLUMNS,
     TABLE_DIVIDERS,
@@ -39,8 +37,8 @@ def _column_plan(
     dropped: frozenset[str],
     front: tuple[str, ...] | None,
     rel: str,
-) -> tuple[list[str], list[int], list[int]]:
-    """Return output header, SRC indices, and RAW indices."""
+) -> tuple[list[str], list[int]]:
+    """Return output header and kept raw column indices."""
     index_by_name = {
         name: i for i, name in enumerate(header) if name not in dropped
     }
@@ -48,28 +46,24 @@ def _column_plan(
         return (
             [header[i] for i in index_by_name.values()],
             list(index_by_name.values()),
-            [],
         )
     if missing := [name for name in front if name not in index_by_name]:
         names = ", ".join(missing)
         msg = (
-            f"Missing column(s) between {DIVIDER_NORM_COLUMN} and "
-            f"{DIVIDER_RAW_COLUMN} in {rel}: {names}"
+            f"Missing source column(s) before {DIVIDER_COLUMN} "
+            f"in {rel}: {names}"
         )
         raise ValueError(msg)
     front_set = set(front)
-    front_idx = [index_by_name[name] for name in front]
     rest_idx = [
         i for name, i in index_by_name.items() if name not in front_set
     ]
     out_header = [
         *NORMALIZED_COLUMNS,
-        DIVIDER_NORM_COLUMN,
-        *(header[i] for i in front_idx),
-        DIVIDER_RAW_COLUMN,
+        DIVIDER_COLUMN,
         *(header[i] for i in rest_idx),
     ]
-    return out_header, front_idx, rest_idx
+    return out_header, rest_idx
 
 
 def _copy_file(
@@ -95,29 +89,24 @@ def _copy_file(
         if not first:
             return 0, 0
         raw_header = split_tsv_line(first)
-        out_header, front_idx, rest_idx = _column_plan(
-            raw_header, dropped, front, ctx.rel
-        )
+        out_header, raw_idx = _column_plan(raw_header, dropped, front, ctx.rel)
         writer.write("\t".join(out_header) + "\n")
         row_count = 0
         if front is None:
             for line in reader:
                 cells = split_tsv_line(line)
-                writer.write("\t".join(cells[i] for i in front_idx) + "\n")
+                writer.write("\t".join(cells[i] for i in raw_idx) + "\n")
                 row_count += 1
         else:
             norm = build_table_normalizer(ctx, raw_header)
-            prefix = f"\t{DIVIDER_NORM_VALUE}\t"
-            raw_sep = f"\t{DIVIDER_RAW_VALUE}"
             for line in reader:
                 cells = split_tsv_line(line)
-                src_part = "\t".join(cells[i] for i in front_idx)
                 raw_part = (
-                    "\t" + "\t".join(cells[i] for i in rest_idx)
-                    if rest_idx
+                    "\t" + "\t".join(cells[i] for i in raw_idx)
+                    if raw_idx
                     else ""
                 )
-                tail = f"{prefix}{src_part}{raw_sep}{raw_part}\n"
+                tail = f"\t{DIVIDER_VALUE}{raw_part}\n"
                 for form, lemma, pos, ctag in norm(cells):
                     writer.write(f"{form}\t{lemma}\t{pos}\t{ctag}{tail}")
                     row_count += 1
@@ -133,23 +122,19 @@ def _update_columns(
 ) -> dict[str, Any]:
     """Update ``bytes``, ``rows``, and columns in a summary entry."""
     updated = {**entry, "bytes": size, "rows": rows}
+    excluded = dropped | set(front) if front is not None and size else dropped
     if isinstance(cols := entry.get("columns"), list):
-        filtered = [col for col in cols if col not in dropped]
+        filtered = [col for col in cols if col not in excluded]
         if front is not None and size:
-            front_set = set(front)
-            present = [col for col in front if col in filtered]
-            rest = [col for col in filtered if col not in front_set]
             updated["columns"] = [
                 *NORMALIZED_COLUMNS,
-                DIVIDER_NORM_COLUMN,
-                *present,
-                DIVIDER_RAW_COLUMN,
-                *rest,
+                DIVIDER_COLUMN,
+                *filtered,
             ]
         else:
             updated["columns"] = filtered
     if isinstance(jcols := entry.get("json_columns"), list):
-        updated["json_columns"] = [col for col in jcols if col not in dropped]
+        updated["json_columns"] = [col for col in jcols if col not in excluded]
     return updated
 
 
@@ -313,8 +298,7 @@ class ParsedSources(SourceTableResult):
                 "stage": PARSED_SOURCES_DIRNAME,
                 "description": (
                     "Stage 00c normalized TSV tables with form, lemma, pos,"
-                    " ctag, DIVIDER_NORM, SRC columns, DIVIDER_RAW, and RAW"
-                    " columns."
+                    " ctag, DIVIDER, and remaining RAW columns."
                 ),
                 "tables": tables,
                 "stats": {

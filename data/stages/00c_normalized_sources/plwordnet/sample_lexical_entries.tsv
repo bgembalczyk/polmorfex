@@ -1,101 +1,101 @@
-form	lemma	pos	ctag	DIVIDER_NORM	written_form	part_of_speech	DIVIDER_RAW	sources
-	tracz bielaczek	subst		<-- NORMALIZED | SRC -->	tracz bielaczek	n	<-- SRC | RAW -->	plwordnet
-	bruzdonosy	subst		<-- NORMALIZED | SRC -->	bruzdonosy	n	<-- SRC | RAW -->	plwordnet
-	menopauzalny	adj		<-- NORMALIZED | SRC -->	menopauzalny	a	<-- SRC | RAW -->	plwordnet
-	hipertrofia łechtaczki	subst		<-- NORMALIZED | SRC -->	hipertrofia łechtaczki	n	<-- SRC | RAW -->	plwordnet
-	powolny	adj		<-- NORMALIZED | SRC -->	powolny	a	<-- SRC | RAW -->	plwordnet
-	pogonić ... kota	verb		<-- NORMALIZED | SRC -->	pogonić ... kota	v	<-- SRC | RAW -->	plwordnet
-	ropucha wodna	subst		<-- NORMALIZED | SRC -->	ropucha wodna	n	<-- SRC | RAW -->	plwordnet
-	przekopnica właściwa	subst		<-- NORMALIZED | SRC -->	przekopnica właściwa	n	<-- SRC | RAW -->	plwordnet
-	przedsprzedaż	subst		<-- NORMALIZED | SRC -->	przedsprzedaż	n	<-- SRC | RAW -->	plwordnet
-	wylękniony	adj		<-- NORMALIZED | SRC -->	wylękniony	a	<-- SRC | RAW -->	plwordnet
-	rozświetlacz	subst		<-- NORMALIZED | SRC -->	rozświetlacz	n	<-- SRC | RAW -->	plwordnet
-	samochód policyjny	subst		<-- NORMALIZED | SRC -->	samochód policyjny	n	<-- SRC | RAW -->	plwordnet
-	trzcina pospolita	subst		<-- NORMALIZED | SRC -->	trzcina pospolita	n	<-- SRC | RAW -->	plwordnet
-	trąba powietrzna	subst		<-- NORMALIZED | SRC -->	trąba powietrzna	n	<-- SRC | RAW -->	plwordnet
-	biegus brodźcowaty	subst		<-- NORMALIZED | SRC -->	biegus brodźcowaty	n	<-- SRC | RAW -->	plwordnet
-	defekator	subst		<-- NORMALIZED | SRC -->	defekator	n	<-- SRC | RAW -->	plwordnet
-	dębiczanka	subst		<-- NORMALIZED | SRC -->	dębiczanka	n	<-- SRC | RAW -->	plwordnet
-	kapslowy	adj		<-- NORMALIZED | SRC -->	kapslowy	a	<-- SRC | RAW -->	plwordnet
-	elektroradiologia	subst		<-- NORMALIZED | SRC -->	elektroradiologia	n	<-- SRC | RAW -->	plwordnet
-	pomaluśku	adv		<-- NORMALIZED | SRC -->	pomaluśku	r	<-- SRC | RAW -->	plwordnet
-	winglet	subst		<-- NORMALIZED | SRC -->	winglet	n	<-- SRC | RAW -->	plwordnet
-	konchowanie uszu	subst		<-- NORMALIZED | SRC -->	konchowanie uszu	n	<-- SRC | RAW -->	plwordnet
-	łabędź trąbiący	subst		<-- NORMALIZED | SRC -->	łabędź trąbiący	n	<-- SRC | RAW -->	plwordnet
-	wymoczkowaty	adj		<-- NORMALIZED | SRC -->	wymoczkowaty	a	<-- SRC | RAW -->	plwordnet
-	Dziadek	subst		<-- NORMALIZED | SRC -->	Dziadek	n	<-- SRC | RAW -->	plwordnet
-	ceklarz	subst		<-- NORMALIZED | SRC -->	ceklarz	n	<-- SRC | RAW -->	plwordnet
-	dwuboista	subst		<-- NORMALIZED | SRC -->	dwuboista	n	<-- SRC | RAW -->	plwordnet
-	kataster wodny	subst		<-- NORMALIZED | SRC -->	kataster wodny	n	<-- SRC | RAW -->	plwordnet
-	zaskorupianie się	subst		<-- NORMALIZED | SRC -->	zaskorupianie się	n	<-- SRC | RAW -->	plwordnet
-	proboszczowski	adj		<-- NORMALIZED | SRC -->	proboszczowski	a	<-- SRC | RAW -->	plwordnet
-	Saudyjczyk	subst		<-- NORMALIZED | SRC -->	Saudyjczyk	n	<-- SRC | RAW -->	plwordnet
-	podchmielać	verb		<-- NORMALIZED | SRC -->	podchmielać	v	<-- SRC | RAW -->	plwordnet
-	barczja alpejska	subst		<-- NORMALIZED | SRC -->	barczja alpejska	n	<-- SRC | RAW -->	plwordnet
-	zadanie kłamu	subst		<-- NORMALIZED | SRC -->	zadanie kłamu	n	<-- SRC | RAW -->	plwordnet
-	symultanizm	subst		<-- NORMALIZED | SRC -->	symultanizm	n	<-- SRC | RAW -->	plwordnet
-	echolalia	subst		<-- NORMALIZED | SRC -->	echolalia	n	<-- SRC | RAW -->	plwordnet
-	powątpiewać	verb		<-- NORMALIZED | SRC -->	powątpiewać	v	<-- SRC | RAW -->	plwordnet
-	ćpać	verb		<-- NORMALIZED | SRC -->	ćpać	v	<-- SRC | RAW -->	plwordnet
-	kolczak smukły	subst		<-- NORMALIZED | SRC -->	kolczak smukły	n	<-- SRC | RAW -->	plwordnet
-	sowietologia	subst		<-- NORMALIZED | SRC -->	sowietologia	n	<-- SRC | RAW -->	plwordnet
-	gobijski	adj		<-- NORMALIZED | SRC -->	gobijski	a	<-- SRC | RAW -->	plwordnet
-	czerpalnik	subst		<-- NORMALIZED | SRC -->	czerpalnik	n	<-- SRC | RAW -->	plwordnet
-	matinka	subst		<-- NORMALIZED | SRC -->	matinka	n	<-- SRC | RAW -->	plwordnet
-	skalnica nakrapiana	subst		<-- NORMALIZED | SRC -->	skalnica nakrapiana	n	<-- SRC | RAW -->	plwordnet
-	ćwierćton	subst		<-- NORMALIZED | SRC -->	ćwierćton	n	<-- SRC | RAW -->	plwordnet
-	zrumienienie	subst		<-- NORMALIZED | SRC -->	zrumienienie	n	<-- SRC | RAW -->	plwordnet
-	napój bezalkoholowy	subst		<-- NORMALIZED | SRC -->	napój bezalkoholowy	n	<-- SRC | RAW -->	plwordnet
-	klubowiec	subst		<-- NORMALIZED | SRC -->	klubowiec	n	<-- SRC | RAW -->	plwordnet
-	radar meteorologiczny	subst		<-- NORMALIZED | SRC -->	radar meteorologiczny	n	<-- SRC | RAW -->	plwordnet
-	kusacz duży	subst		<-- NORMALIZED | SRC -->	kusacz duży	n	<-- SRC | RAW -->	plwordnet
-	asymetria	subst		<-- NORMALIZED | SRC -->	asymetria	n	<-- SRC | RAW -->	plwordnet
-	kostropaty	adj		<-- NORMALIZED | SRC -->	kostropaty	a	<-- SRC | RAW -->	plwordnet
-	makia	subst		<-- NORMALIZED | SRC -->	makia	n	<-- SRC | RAW -->	plwordnet
-	kreskowany	adj		<-- NORMALIZED | SRC -->	kreskowany	a	<-- SRC | RAW -->	plwordnet
-	bezstronny	adj		<-- NORMALIZED | SRC -->	bezstronny	a	<-- SRC | RAW -->	plwordnet
-	calowy	adj		<-- NORMALIZED | SRC -->	calowy	a	<-- SRC | RAW -->	plwordnet
-	kanczylowate	subst		<-- NORMALIZED | SRC -->	kanczylowate	n	<-- SRC | RAW -->	plwordnet
-	piaskolec	subst		<-- NORMALIZED | SRC -->	piaskolec	n	<-- SRC | RAW -->	plwordnet
-	polityka przemysłowa	subst		<-- NORMALIZED | SRC -->	polityka przemysłowa	n	<-- SRC | RAW -->	plwordnet
-	referendum gminne	subst		<-- NORMALIZED | SRC -->	referendum gminne	n	<-- SRC | RAW -->	plwordnet
-	smakowicie	adv		<-- NORMALIZED | SRC -->	smakowicie	r	<-- SRC | RAW -->	plwordnet
-	czterdziestomilionowy	adj		<-- NORMALIZED | SRC -->	czterdziestomilionowy	a	<-- SRC | RAW -->	plwordnet
-	łopatologicznie	adv		<-- NORMALIZED | SRC -->	łopatologicznie	r	<-- SRC | RAW -->	plwordnet
-	tyroksyna	subst		<-- NORMALIZED | SRC -->	tyroksyna	n	<-- SRC | RAW -->	plwordnet
-	nadszarpać	verb		<-- NORMALIZED | SRC -->	nadszarpać	v	<-- SRC | RAW -->	plwordnet
-	lirogony	subst		<-- NORMALIZED | SRC -->	lirogony	n	<-- SRC | RAW -->	plwordnet
-	srebrzykokształtne	subst		<-- NORMALIZED | SRC -->	srebrzykokształtne	n	<-- SRC | RAW -->	plwordnet
-	szymanowski	adj		<-- NORMALIZED | SRC -->	szymanowski	a	<-- SRC | RAW -->	plwordnet
-	sztutowski	adj		<-- NORMALIZED | SRC -->	sztutowski	a	<-- SRC | RAW -->	plwordnet
-	timokratyczny	adj		<-- NORMALIZED | SRC -->	timokratyczny	a	<-- SRC | RAW -->	plwordnet
-	galeria bojowa	subst		<-- NORMALIZED | SRC -->	galeria bojowa	n	<-- SRC | RAW -->	plwordnet
-	gardłacz	subst		<-- NORMALIZED | SRC -->	gardłacz	n	<-- SRC | RAW -->	plwordnet
-	androginia	subst		<-- NORMALIZED | SRC -->	androginia	n	<-- SRC | RAW -->	plwordnet
-	porak	subst		<-- NORMALIZED | SRC -->	porak	n	<-- SRC | RAW -->	plwordnet
-	pszenica makaronowa	subst		<-- NORMALIZED | SRC -->	pszenica makaronowa	n	<-- SRC | RAW -->	plwordnet
-	krewetka zmienna	subst		<-- NORMALIZED | SRC -->	krewetka zmienna	n	<-- SRC | RAW -->	plwordnet
-	numerus clausus	subst		<-- NORMALIZED | SRC -->	numerus clausus	n	<-- SRC | RAW -->	plwordnet
-	żywy kościotrup	subst		<-- NORMALIZED | SRC -->	żywy kościotrup	n	<-- SRC | RAW -->	plwordnet
-	mruknąć	verb		<-- NORMALIZED | SRC -->	mruknąć	v	<-- SRC | RAW -->	plwordnet
-	anginka	subst		<-- NORMALIZED | SRC -->	anginka	n	<-- SRC | RAW -->	plwordnet
-	nasilić się	verb		<-- NORMALIZED | SRC -->	nasilić się	v	<-- SRC | RAW -->	plwordnet
-	podać się	verb		<-- NORMALIZED | SRC -->	podać się	v	<-- SRC | RAW -->	plwordnet
-	starszy sztygar	subst		<-- NORMALIZED | SRC -->	starszy sztygar	n	<-- SRC | RAW -->	plwordnet
-	tabelaryczny	adj		<-- NORMALIZED | SRC -->	tabelaryczny	a	<-- SRC | RAW -->	plwordnet
-	brygadowy	adj		<-- NORMALIZED | SRC -->	brygadowy	a	<-- SRC | RAW -->	plwordnet
-	nerecznica walijska	subst		<-- NORMALIZED | SRC -->	nerecznica walijska	n	<-- SRC | RAW -->	plwordnet
-	dziadek	subst		<-- NORMALIZED | SRC -->	dziadek	n	<-- SRC | RAW -->	plwordnet
-	stuła	subst		<-- NORMALIZED | SRC -->	stuła	n	<-- SRC | RAW -->	plwordnet
-	utrwalać	verb		<-- NORMALIZED | SRC -->	utrwalać	v	<-- SRC | RAW -->	plwordnet
-	proklamować	verb		<-- NORMALIZED | SRC -->	proklamować	v	<-- SRC | RAW -->	plwordnet
-	pan i władca	subst		<-- NORMALIZED | SRC -->	pan i władca	n	<-- SRC | RAW -->	plwordnet
-	fałszywa polędwica	subst		<-- NORMALIZED | SRC -->	fałszywa polędwica	n	<-- SRC | RAW -->	plwordnet
-	tiazol	subst		<-- NORMALIZED | SRC -->	tiazol	n	<-- SRC | RAW -->	plwordnet
-	uprzykrzać	verb		<-- NORMALIZED | SRC -->	uprzykrzać	v	<-- SRC | RAW -->	plwordnet
-	holsztyński	adj		<-- NORMALIZED | SRC -->	holsztyński	a	<-- SRC | RAW -->	plwordnet
-	nota	subst		<-- NORMALIZED | SRC -->	nota	n	<-- SRC | RAW -->	plwordnet
-	dyżurna	subst		<-- NORMALIZED | SRC -->	dyżurna	n	<-- SRC | RAW -->	plwordnet
-	arkuszowy	adj		<-- NORMALIZED | SRC -->	arkuszowy	a	<-- SRC | RAW -->	plwordnet
-	odciągnięcie	subst		<-- NORMALIZED | SRC -->	odciągnięcie	n	<-- SRC | RAW -->	plwordnet
-	apetyczniejszy	adj		<-- NORMALIZED | SRC -->	apetyczniejszy	a	<-- SRC | RAW -->	plwordnet
+form	lemma	pos	ctag	DIVIDER	sources
+	tracz bielaczek	subst		<-- NORMALIZED | RAW -->	plwordnet
+	bruzdonosy	subst		<-- NORMALIZED | RAW -->	plwordnet
+	menopauzalny	adj		<-- NORMALIZED | RAW -->	plwordnet
+	hipertrofia łechtaczki	subst		<-- NORMALIZED | RAW -->	plwordnet
+	powolny	adj		<-- NORMALIZED | RAW -->	plwordnet
+	pogonić ... kota	verb		<-- NORMALIZED | RAW -->	plwordnet
+	ropucha wodna	subst		<-- NORMALIZED | RAW -->	plwordnet
+	przekopnica właściwa	subst		<-- NORMALIZED | RAW -->	plwordnet
+	przedsprzedaż	subst		<-- NORMALIZED | RAW -->	plwordnet
+	wylękniony	adj		<-- NORMALIZED | RAW -->	plwordnet
+	rozświetlacz	subst		<-- NORMALIZED | RAW -->	plwordnet
+	samochód policyjny	subst		<-- NORMALIZED | RAW -->	plwordnet
+	trzcina pospolita	subst		<-- NORMALIZED | RAW -->	plwordnet
+	trąba powietrzna	subst		<-- NORMALIZED | RAW -->	plwordnet
+	biegus brodźcowaty	subst		<-- NORMALIZED | RAW -->	plwordnet
+	defekator	subst		<-- NORMALIZED | RAW -->	plwordnet
+	dębiczanka	subst		<-- NORMALIZED | RAW -->	plwordnet
+	kapslowy	adj		<-- NORMALIZED | RAW -->	plwordnet
+	elektroradiologia	subst		<-- NORMALIZED | RAW -->	plwordnet
+	pomaluśku	adv		<-- NORMALIZED | RAW -->	plwordnet
+	winglet	subst		<-- NORMALIZED | RAW -->	plwordnet
+	konchowanie uszu	subst		<-- NORMALIZED | RAW -->	plwordnet
+	łabędź trąbiący	subst		<-- NORMALIZED | RAW -->	plwordnet
+	wymoczkowaty	adj		<-- NORMALIZED | RAW -->	plwordnet
+	Dziadek	subst		<-- NORMALIZED | RAW -->	plwordnet
+	ceklarz	subst		<-- NORMALIZED | RAW -->	plwordnet
+	dwuboista	subst		<-- NORMALIZED | RAW -->	plwordnet
+	kataster wodny	subst		<-- NORMALIZED | RAW -->	plwordnet
+	zaskorupianie się	subst		<-- NORMALIZED | RAW -->	plwordnet
+	proboszczowski	adj		<-- NORMALIZED | RAW -->	plwordnet
+	Saudyjczyk	subst		<-- NORMALIZED | RAW -->	plwordnet
+	podchmielać	verb		<-- NORMALIZED | RAW -->	plwordnet
+	barczja alpejska	subst		<-- NORMALIZED | RAW -->	plwordnet
+	zadanie kłamu	subst		<-- NORMALIZED | RAW -->	plwordnet
+	symultanizm	subst		<-- NORMALIZED | RAW -->	plwordnet
+	echolalia	subst		<-- NORMALIZED | RAW -->	plwordnet
+	powątpiewać	verb		<-- NORMALIZED | RAW -->	plwordnet
+	ćpać	verb		<-- NORMALIZED | RAW -->	plwordnet
+	kolczak smukły	subst		<-- NORMALIZED | RAW -->	plwordnet
+	sowietologia	subst		<-- NORMALIZED | RAW -->	plwordnet
+	gobijski	adj		<-- NORMALIZED | RAW -->	plwordnet
+	czerpalnik	subst		<-- NORMALIZED | RAW -->	plwordnet
+	matinka	subst		<-- NORMALIZED | RAW -->	plwordnet
+	skalnica nakrapiana	subst		<-- NORMALIZED | RAW -->	plwordnet
+	ćwierćton	subst		<-- NORMALIZED | RAW -->	plwordnet
+	zrumienienie	subst		<-- NORMALIZED | RAW -->	plwordnet
+	napój bezalkoholowy	subst		<-- NORMALIZED | RAW -->	plwordnet
+	klubowiec	subst		<-- NORMALIZED | RAW -->	plwordnet
+	radar meteorologiczny	subst		<-- NORMALIZED | RAW -->	plwordnet
+	kusacz duży	subst		<-- NORMALIZED | RAW -->	plwordnet
+	asymetria	subst		<-- NORMALIZED | RAW -->	plwordnet
+	kostropaty	adj		<-- NORMALIZED | RAW -->	plwordnet
+	makia	subst		<-- NORMALIZED | RAW -->	plwordnet
+	kreskowany	adj		<-- NORMALIZED | RAW -->	plwordnet
+	bezstronny	adj		<-- NORMALIZED | RAW -->	plwordnet
+	calowy	adj		<-- NORMALIZED | RAW -->	plwordnet
+	kanczylowate	subst		<-- NORMALIZED | RAW -->	plwordnet
+	piaskolec	subst		<-- NORMALIZED | RAW -->	plwordnet
+	polityka przemysłowa	subst		<-- NORMALIZED | RAW -->	plwordnet
+	referendum gminne	subst		<-- NORMALIZED | RAW -->	plwordnet
+	smakowicie	adv		<-- NORMALIZED | RAW -->	plwordnet
+	czterdziestomilionowy	adj		<-- NORMALIZED | RAW -->	plwordnet
+	łopatologicznie	adv		<-- NORMALIZED | RAW -->	plwordnet
+	tyroksyna	subst		<-- NORMALIZED | RAW -->	plwordnet
+	nadszarpać	verb		<-- NORMALIZED | RAW -->	plwordnet
+	lirogony	subst		<-- NORMALIZED | RAW -->	plwordnet
+	srebrzykokształtne	subst		<-- NORMALIZED | RAW -->	plwordnet
+	szymanowski	adj		<-- NORMALIZED | RAW -->	plwordnet
+	sztutowski	adj		<-- NORMALIZED | RAW -->	plwordnet
+	timokratyczny	adj		<-- NORMALIZED | RAW -->	plwordnet
+	galeria bojowa	subst		<-- NORMALIZED | RAW -->	plwordnet
+	gardłacz	subst		<-- NORMALIZED | RAW -->	plwordnet
+	androginia	subst		<-- NORMALIZED | RAW -->	plwordnet
+	porak	subst		<-- NORMALIZED | RAW -->	plwordnet
+	pszenica makaronowa	subst		<-- NORMALIZED | RAW -->	plwordnet
+	krewetka zmienna	subst		<-- NORMALIZED | RAW -->	plwordnet
+	numerus clausus	subst		<-- NORMALIZED | RAW -->	plwordnet
+	żywy kościotrup	subst		<-- NORMALIZED | RAW -->	plwordnet
+	mruknąć	verb		<-- NORMALIZED | RAW -->	plwordnet
+	anginka	subst		<-- NORMALIZED | RAW -->	plwordnet
+	nasilić się	verb		<-- NORMALIZED | RAW -->	plwordnet
+	podać się	verb		<-- NORMALIZED | RAW -->	plwordnet
+	starszy sztygar	subst		<-- NORMALIZED | RAW -->	plwordnet
+	tabelaryczny	adj		<-- NORMALIZED | RAW -->	plwordnet
+	brygadowy	adj		<-- NORMALIZED | RAW -->	plwordnet
+	nerecznica walijska	subst		<-- NORMALIZED | RAW -->	plwordnet
+	dziadek	subst		<-- NORMALIZED | RAW -->	plwordnet
+	stuła	subst		<-- NORMALIZED | RAW -->	plwordnet
+	utrwalać	verb		<-- NORMALIZED | RAW -->	plwordnet
+	proklamować	verb		<-- NORMALIZED | RAW -->	plwordnet
+	pan i władca	subst		<-- NORMALIZED | RAW -->	plwordnet
+	fałszywa polędwica	subst		<-- NORMALIZED | RAW -->	plwordnet
+	tiazol	subst		<-- NORMALIZED | RAW -->	plwordnet
+	uprzykrzać	verb		<-- NORMALIZED | RAW -->	plwordnet
+	holsztyński	adj		<-- NORMALIZED | RAW -->	plwordnet
+	nota	subst		<-- NORMALIZED | RAW -->	plwordnet
+	dyżurna	subst		<-- NORMALIZED | RAW -->	plwordnet
+	arkuszowy	adj		<-- NORMALIZED | RAW -->	plwordnet
+	odciągnięcie	subst		<-- NORMALIZED | RAW -->	plwordnet
+	apetyczniejszy	adj		<-- NORMALIZED | RAW -->	plwordnet

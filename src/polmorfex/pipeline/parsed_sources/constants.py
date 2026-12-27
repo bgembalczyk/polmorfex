@@ -86,12 +86,10 @@ DROPPED_TABLE_COLUMNS: dict[tuple[str, str], frozenset[str]] = {
     ),
 }
 
-# Normalized prefix columns and two divider markers for Stage 00c.
+# Normalized prefix columns and single divider marker for Stage 00c.
 NORMALIZED_COLUMNS: tuple[str, ...] = ("form", "lemma", "pos", "ctag")
-DIVIDER_NORM_COLUMN = "DIVIDER_NORM"
-DIVIDER_NORM_VALUE = "<-- NORMALIZED | SRC -->"
-DIVIDER_RAW_COLUMN = "DIVIDER_RAW"
-DIVIDER_RAW_VALUE = "<-- SRC | RAW -->"
+DIVIDER_COLUMN = "DIVIDER"
+DIVIDER_VALUE = "<-- NORMALIZED | RAW -->"
 
 # Closed canonical coarse POS inventory shared across all 21 tables.
 # Matches SGJP/Morfeusz 2 base classes plus affix/phrase/dig/sym/interp.
@@ -119,8 +117,8 @@ CANONICAL_POS: frozenset[str] = frozenset(
     }
 )
 
-# (source, filename) -> SRC cols between DIVIDER_NORM and DIVIDER_RAW.
-# Remaining columns keep their original order after DIVIDER_RAW.
+# (source, filename) -> source cols consumed into NORMALIZED columns.
+# Remaining columns keep their original order after DIVIDER.
 TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
     ("ccpl", "records.tsv"): ("orth", "lex.base", "lex.ctag"),
     ("kaikki_enwiktionary", "declinable_forms.tsv"): (
@@ -182,10 +180,8 @@ __all__ = [
     "CANONICAL_POS",
     "COPIED_SOURCES",
     "COPIED_SOURCE_TABLES",
-    "DIVIDER_NORM_COLUMN",
-    "DIVIDER_NORM_VALUE",
-    "DIVIDER_RAW_COLUMN",
-    "DIVIDER_RAW_VALUE",
+    "DIVIDER_COLUMN",
+    "DIVIDER_VALUE",
     "DROPPED_TABLE_COLUMNS",
     "NORMALIZED_COLUMNS",
     "TABLE_DIVIDERS",

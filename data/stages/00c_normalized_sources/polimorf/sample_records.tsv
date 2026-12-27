@@ -1,282 +1,282 @@
-form	lemma	pos	ctag	DIVIDER_NORM	form	lexeme_row	tag	DIVIDER_RAW	sources
-najagresywniejszemu	agresywny	adj	adj:sg:dat:m1.m2.m3.n:sup	<-- NORMALIZED | SRC -->	najagresywniejszemu	1174	213	<-- SRC | RAW -->	polimorf
-antymitotyków	antymitotyk	subst	subst:pl:gen:m3	<-- NORMALIZED | SRC -->	antymitotyków	4563	61	<-- SRC | RAW -->	polimorf
-apetyczniejszy	apetyczny	adj	adj:sg:acc:m3:com	<-- NORMALIZED | SRC -->	apetyczniejszy	5043	191	<-- SRC | RAW -->	polimorf
-apetyczniejszy	apetyczny	adj	adj:sg:nom.voc:m1.m2.m3:com	<-- NORMALIZED | SRC -->	apetyczniejszy	5043	192	<-- SRC | RAW -->	polimorf
-arietcie	arietta	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	arietcie	5843	29	<-- SRC | RAW -->	polimorf
-arystotelesowskościami	arystotelesowskość	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	arystotelesowskościami	6111	33	<-- SRC | RAW -->	polimorf
-benefisy	benefis	subst	subst:pl:nom.acc.voc:m3	<-- NORMALIZED | SRC -->	benefisy	9677	57	<-- SRC | RAW -->	polimorf
-bezpostaciowcowi	bezpostaciowiec	subst	subst:sg:dat:m2	<-- NORMALIZED | SRC -->	bezpostaciowcowi	10622	131	<-- SRC | RAW -->	polimorf
-brankardierzy	brankardier	subst	subst:pl:nom.voc:m1	<-- NORMALIZED | SRC -->	brankardierzy	14226	40	<-- SRC | RAW -->	polimorf
-bukowościom	bukowość	subst	subst:pl:dat:f	<-- NORMALIZED | SRC -->	bukowościom	15435	39	<-- SRC | RAW -->	polimorf
-chandrowatości	chandrowatość	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	chandrowatości	17271	30	<-- SRC | RAW -->	polimorf
-chandrowatości	chandrowatość	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | SRC -->	chandrowatości	17271	36	<-- SRC | RAW -->	polimorf
-chandrowatości	chandrowatość	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	chandrowatości	17271	29	<-- SRC | RAW -->	polimorf
-chandrowatości	chandrowatość	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	chandrowatości	17271	37	<-- SRC | RAW -->	polimorf
-chandrowatości	chandrowatość	subst	subst:sg:voc:f	<-- NORMALIZED | SRC -->	chandrowatości	17271	38	<-- SRC | RAW -->	polimorf
-ciepliczanami	ciepliczanin	subst	subst:pl:inst:m1	<-- NORMALIZED | SRC -->	ciepliczanami	19614	44	<-- SRC | RAW -->	polimorf
-ciotowatością	ciotowatość	subst	subst:sg:inst:f	<-- NORMALIZED | SRC -->	ciotowatością	19865	34	<-- SRC | RAW -->	polimorf
-ciupnięci	ciupnąć	verb	ppas:pl:nom.voc:m1:perf:aff	<-- NORMALIZED | SRC -->	ciupnięci	19976	300	<-- SRC | RAW -->	polimorf
-conteimentami	conteiment	subst	subst:pl:inst:m3	<-- NORMALIZED | SRC -->	conteimentami	20194	56	<-- SRC | RAW -->	polimorf
-czerwonomorska	czerwonomorski	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | SRC -->	czerwonomorska	21886	5	<-- SRC | RAW -->	polimorf
-czworoboczni	czworoboczny	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | SRC -->	czworoboczni	22521	18	<-- SRC | RAW -->	polimorf
-ćpać	ćpać	verb	inf:imperf	<-- NORMALIZED | SRC -->	ćpać	22723	134	<-- SRC | RAW -->	polimorf
-dachówkowościom	dachówkowość	subst	subst:pl:dat:f	<-- NORMALIZED | SRC -->	dachówkowościom	22833	39	<-- SRC | RAW -->	polimorf
-delegacyjnościami	delegacyjność	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	delegacyjnościami	23923	33	<-- SRC | RAW -->	polimorf
-dermografizmami	dermografizm	subst	subst:pl:inst:m3	<-- NORMALIZED | SRC -->	dermografizmami	24526	56	<-- SRC | RAW -->	polimorf
-dębiczanka	dębiczanka	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	dębiczanka	25049	31	<-- SRC | RAW -->	polimorf
-domaniowskiej	domaniowski	adj	adj:sg:dat:f:pos	<-- NORMALIZED | SRC -->	domaniowskiej	26775	14	<-- SRC | RAW -->	polimorf
-domaniowskiej	domaniowski	adj	adj:sg:gen:f:pos	<-- NORMALIZED | SRC -->	domaniowskiej	26775	15	<-- SRC | RAW -->	polimorf
-domaniowskiej	domaniowski	adj	adj:sg:loc:f:pos	<-- NORMALIZED | SRC -->	domaniowskiej	26775	16	<-- SRC | RAW -->	polimorf
-domarzną	domarznąć	verb	fin:pl:ter:perf	<-- NORMALIZED | SRC -->	domarzną	26787	228	<-- SRC | RAW -->	polimorf
-drwiącemu	drwiący	adj	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	drwiącemu	28551	17	<-- SRC | RAW -->	polimorf
-drwiącemu	drwić	verb	pact:sg:dat:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | SRC -->	drwiącemu	28552	106	<-- SRC | RAW -->	polimorf
-drżeniu	drżeć	verb	ger:sg:dat.loc:n:imperf:aff	<-- NORMALIZED | SRC -->	drżeniu	28690	156	<-- SRC | RAW -->	polimorf
-drżeniu	drżenie	subst	subst:sg:dat:n:ncol	<-- NORMALIZED | SRC -->	drżeniu	28691	74	<-- SRC | RAW -->	polimorf
-drżeniu	drżenie	subst	subst:sg:loc:n:ncol	<-- NORMALIZED | SRC -->	drżeniu	28691	70	<-- SRC | RAW -->	polimorf
-durowych	durowy	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | SRC -->	durowych	28969	22	<-- SRC | RAW -->	polimorf
-durowych	durowy	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	durowych	28969	23	<-- SRC | RAW -->	polimorf
-durowych	durowy	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	durowych	28969	24	<-- SRC | RAW -->	polimorf
-dwupostaciowe	dwupostaciowy	adj	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	dwupostaciowe	29644	8	<-- SRC | RAW -->	polimorf
-dwupostaciowe	dwupostaciowy	adj	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	dwupostaciowe	29644	9	<-- SRC | RAW -->	polimorf
-dwupostaciowe	dwupostaciowy	adj	adj:sg:acc:n:pos	<-- NORMALIZED | SRC -->	dwupostaciowe	29644	10	<-- SRC | RAW -->	polimorf
-dwupostaciowe	dwupostaciowy	adj	adj:sg:nom.voc:n:pos	<-- NORMALIZED | SRC -->	dwupostaciowe	29644	11	<-- SRC | RAW -->	polimorf
-dygitalizuję	dygitalizować	verb	fin:sg:pri:imperf	<-- NORMALIZED | SRC -->	dygitalizuję	30017	173	<-- SRC | RAW -->	polimorf
-dynamometriami	dynamometria	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	dynamometriami	30179	33	<-- SRC | RAW -->	polimorf
-dyżurna	dyżurna	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	dyżurna	30680	31	<-- SRC | RAW -->	polimorf
-dyżurna	dyżurna	subst	subst:sg:voc:f	<-- NORMALIZED | SRC -->	dyżurna	30680	38	<-- SRC | RAW -->	polimorf
-dyżurna	dyżurny	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | SRC -->	dyżurna	30682	5	<-- SRC | RAW -->	polimorf
-esmańskościami	esmańskość	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	esmańskościami	34327	33	<-- SRC | RAW -->	polimorf
-fraserowskich	fraserowski	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | SRC -->	fraserowskich	38193	22	<-- SRC | RAW -->	polimorf
-fraserowskich	fraserowski	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	fraserowskich	38193	23	<-- SRC | RAW -->	polimorf
-fraserowskich	fraserowski	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	fraserowskich	38193	24	<-- SRC | RAW -->	polimorf
-garbarskościami	garbarskość	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	garbarskościami	39372	33	<-- SRC | RAW -->	polimorf
-gderaczek	gderaczka	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	gderaczek	39876	30	<-- SRC | RAW -->	polimorf
-geostacjonarno	geostacjonarny	adj	adja	<-- NORMALIZED | SRC -->	geostacjonarno	40199	19	<-- SRC | RAW -->	polimorf
-grobowczyku	grobowczyk	subst	subst:sg:loc:m3	<-- NORMALIZED | SRC -->	grobowczyku	42991	62	<-- SRC | RAW -->	polimorf
-grobowczyku	grobowczyk	subst	subst:sg:voc:m3	<-- NORMALIZED | SRC -->	grobowczyku	42991	63	<-- SRC | RAW -->	polimorf
-gwiezdnookości	gwiezdnookość	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	gwiezdnookości	44136	30	<-- SRC | RAW -->	polimorf
-gwiezdnookości	gwiezdnookość	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | SRC -->	gwiezdnookości	44136	36	<-- SRC | RAW -->	polimorf
-gwiezdnookości	gwiezdnookość	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	gwiezdnookości	44136	29	<-- SRC | RAW -->	polimorf
-gwiezdnookości	gwiezdnookość	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	gwiezdnookości	44136	37	<-- SRC | RAW -->	polimorf
-gwiezdnookości	gwiezdnookość	subst	subst:sg:voc:f	<-- NORMALIZED | SRC -->	gwiezdnookości	44136	38	<-- SRC | RAW -->	polimorf
-handikapowało	handikapować	verb	praet:sg:n:imperf	<-- NORMALIZED | SRC -->	handikapowało	44540	138	<-- SRC | RAW -->	polimorf
-humanoidalnościach	humanoidalność	subst	subst:pl:loc:f	<-- NORMALIZED | SRC -->	humanoidalnościach	46965	32	<-- SRC | RAW -->	polimorf
-hungarologom	hungarolog	subst	subst:pl:dat:m1	<-- NORMALIZED | SRC -->	hungarologom	47008	47	<-- SRC | RAW -->	polimorf
-instrumentalizacji	instrumentalizacja	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	instrumentalizacji	49005	29	<-- SRC | RAW -->	polimorf
-instrumentalizacji	instrumentalizacja	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	instrumentalizacji	49005	37	<-- SRC | RAW -->	polimorf
-jeżach	jeż	subst	subst:pl:loc:m3	<-- NORMALIZED | SRC -->	jeżach	51983	55	<-- SRC | RAW -->	polimorf
-judaszowych	judaszowy	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | SRC -->	judaszowych	52335	22	<-- SRC | RAW -->	polimorf
-judaszowych	judaszowy	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	judaszowych	52335	23	<-- SRC | RAW -->	polimorf
-judaszowych	judaszowy	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	judaszowych	52335	24	<-- SRC | RAW -->	polimorf
-kapslowy	kapslowy	adj	adj:sg:acc:m3:pos	<-- NORMALIZED | SRC -->	kapslowy	54154	20	<-- SRC | RAW -->	polimorf
-kapslowy	kapslowy	adj	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | SRC -->	kapslowy	54154	21	<-- SRC | RAW -->	polimorf
-klubowiczkę	klubowiczka	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	klubowiczkę	57613	35	<-- SRC | RAW -->	polimorf
-koedukacyjne	koedukacyjny	adj	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	koedukacyjne	58310	8	<-- SRC | RAW -->	polimorf
-koedukacyjne	koedukacyjny	adj	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	koedukacyjne	58310	9	<-- SRC | RAW -->	polimorf
-koedukacyjne	koedukacyjny	adj	adj:sg:acc:n:pos	<-- NORMALIZED | SRC -->	koedukacyjne	58310	10	<-- SRC | RAW -->	polimorf
-koedukacyjne	koedukacyjny	adj	adj:sg:nom.voc:n:pos	<-- NORMALIZED | SRC -->	koedukacyjne	58310	11	<-- SRC | RAW -->	polimorf
-koksotwórczością	koksotwórczość	subst	subst:sg:inst:f	<-- NORMALIZED | SRC -->	koksotwórczością	58492	34	<-- SRC | RAW -->	polimorf
-kondurangami	kondurango	subst	subst:pl:inst:n:ncol	<-- NORMALIZED | SRC -->	kondurangami	59949	68	<-- SRC | RAW -->	polimorf
-kooperacyjnej	kooperacyjny	adj	adj:sg:dat:f:pos	<-- NORMALIZED | SRC -->	kooperacyjnej	60972	14	<-- SRC | RAW -->	polimorf
-kooperacyjnej	kooperacyjny	adj	adj:sg:gen:f:pos	<-- NORMALIZED | SRC -->	kooperacyjnej	60972	15	<-- SRC | RAW -->	polimorf
-kooperacyjnej	kooperacyjny	adj	adj:sg:loc:f:pos	<-- NORMALIZED | SRC -->	kooperacyjnej	60972	16	<-- SRC | RAW -->	polimorf
-kotwiowi	kotwiowy	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | SRC -->	kotwiowi	62244	18	<-- SRC | RAW -->	polimorf
-kraśnięcia	kraśnię	subst	subst:sg:gen:n:ncol	<-- NORMALIZED | SRC -->	kraśnięcia	62775	66	<-- SRC | RAW -->	polimorf
-metodyce	metodyka	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	metodyce	75225	29	<-- SRC | RAW -->	polimorf
-mikrochronometrowi	mikrochronometr	subst	subst:sg:dat:m3	<-- NORMALIZED | SRC -->	mikrochronometrowi	76552	60	<-- SRC | RAW -->	polimorf
-miksistów	miksista	subst	subst:pl:gen.acc:m1	<-- NORMALIZED | SRC -->	miksistów	76873	49	<-- SRC | RAW -->	polimorf
-ministranturę	ministrantura	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	ministranturę	77360	35	<-- SRC | RAW -->	polimorf
-mozambijsku	mozambijski	adj	adjp:dat	<-- NORMALIZED | SRC -->	mozambijsku	79484	52	<-- SRC | RAW -->	polimorf
-myjki	myjka	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | SRC -->	myjki	80295	36	<-- SRC | RAW -->	polimorf
-myjki	myjka	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	myjki	80295	37	<-- SRC | RAW -->	polimorf
-nagliło	naglić	verb	praet:sg:n:imperf	<-- NORMALIZED | SRC -->	nagliło	81675	138	<-- SRC | RAW -->	polimorf
-nahukawszy	nahukać	verb	pant:perf	<-- NORMALIZED | SRC -->	nahukawszy	81834	95	<-- SRC | RAW -->	polimorf
-naparciom	naprzeć	verb	ger:pl:dat:n:perf:aff	<-- NORMALIZED | SRC -->	naparciom	82654	246	<-- SRC | RAW -->	polimorf
-nasiarczanie	nasiarczać	verb	ger:sg:nom.acc:n:imperf:aff	<-- NORMALIZED | SRC -->	nasiarczanie	83036	153	<-- SRC | RAW -->	polimorf
-nasiarczanie	nasiarczanie	subst	subst:sg:nom.acc.voc:n:ncol	<-- NORMALIZED | SRC -->	nasiarczanie	83037	71	<-- SRC | RAW -->	polimorf
-nasłupność	nasłupność	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	nasłupność	83128	35	<-- SRC | RAW -->	polimorf
-nasłupność	nasłupność	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	nasłupność	83128	31	<-- SRC | RAW -->	polimorf
-naszczypuj	naszczypywać	verb	impt:sg:sec:imperf	<-- NORMALIZED | SRC -->	naszczypuj	83301	166	<-- SRC | RAW -->	polimorf
-nażerając	nażerać	verb	pcon:imperf	<-- NORMALIZED | SRC -->	nażerając	83943	99	<-- SRC | RAW -->	polimorf
-neotypie	neotyp	subst	subst:sg:loc:m3	<-- NORMALIZED | SRC -->	neotypie	84417	62	<-- SRC | RAW -->	polimorf
-neotypie	neotyp	subst	subst:sg:voc:m3	<-- NORMALIZED | SRC -->	neotypie	84417	63	<-- SRC | RAW -->	polimorf
-nieargonowemu	nieargonowy	adj	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	nieargonowemu	87689	17	<-- SRC | RAW -->	polimorf
-niebimetalowymi	niebimetalowy	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niebimetalowymi	91233	28	<-- SRC | RAW -->	polimorf
-niebistrowościami	niebistrowość	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	niebistrowościami	91413	33	<-- SRC | RAW -->	polimorf
-niechwytalnymi	niechwytalny	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niechwytalnymi	94720	28	<-- SRC | RAW -->	polimorf
-niedługojęzycznych	niedługojęzyczny	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | SRC -->	niedługojęzycznych	98054	22	<-- SRC | RAW -->	polimorf
-niedługojęzycznych	niedługojęzyczny	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niedługojęzycznych	98054	23	<-- SRC | RAW -->	polimorf
-niedługojęzycznych	niedługojęzyczny	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niedługojęzycznych	98054	24	<-- SRC | RAW -->	polimorf
-niefałdowi	niefałdowy	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | SRC -->	niefałdowi	102832	18	<-- SRC | RAW -->	polimorf
-niegłodniuteńka	niegłodniuteńki	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | SRC -->	niegłodniuteńka	105368	5	<-- SRC | RAW -->	polimorf
-niegłoskowi	niegłoskowy	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | SRC -->	niegłoskowi	105388	18	<-- SRC | RAW -->	polimorf
-niegodnych	niegodny	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | SRC -->	niegodnych	105627	22	<-- SRC | RAW -->	polimorf
-niegodnych	niegodny	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niegodnych	105627	23	<-- SRC | RAW -->	polimorf
-niegodnych	niegodny	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niegodnych	105627	24	<-- SRC | RAW -->	polimorf
-niejarzmowość	niejarzmowość	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	niejarzmowość	110148	35	<-- SRC | RAW -->	polimorf
-niejarzmowość	niejarzmowość	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	niejarzmowość	110148	31	<-- SRC | RAW -->	polimorf
-niejukagirski	niejukagirski	adj	adj:sg:acc:m3:pos	<-- NORMALIZED | SRC -->	niejukagirski	111362	20	<-- SRC | RAW -->	polimorf
-niejukagirski	niejukagirski	adj	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | SRC -->	niejukagirski	111362	21	<-- SRC | RAW -->	polimorf
-niekadrowymi	niekadrowy	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niekadrowymi	111560	28	<-- SRC | RAW -->	polimorf
-niekalamburowościami	niekalamburowość	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	niekalamburowościami	111674	33	<-- SRC | RAW -->	polimorf
-niekatastroficznym	niekatastroficzny	adj	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niekatastroficznym	112877	25	<-- SRC | RAW -->	polimorf
-niekatastroficznym	niekatastroficzny	adj	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	niekatastroficznym	112877	26	<-- SRC | RAW -->	polimorf
-niekatastroficznym	niekatastroficzny	adj	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	niekatastroficznym	112877	27	<-- SRC | RAW -->	polimorf
-niekępowościach	niekępowość	subst	subst:pl:loc:f	<-- NORMALIZED | SRC -->	niekępowościach	113246	32	<-- SRC | RAW -->	polimorf
-nielokowskiej	nielokowski	adj	adj:sg:dat:f:pos	<-- NORMALIZED | SRC -->	nielokowskiej	119951	14	<-- SRC | RAW -->	polimorf
-nielokowskiej	nielokowski	adj	adj:sg:gen:f:pos	<-- NORMALIZED | SRC -->	nielokowskiej	119951	15	<-- SRC | RAW -->	polimorf
-nielokowskiej	nielokowski	adj	adj:sg:loc:f:pos	<-- NORMALIZED | SRC -->	nielokowskiej	119951	16	<-- SRC | RAW -->	polimorf
-niełącki	niełącki	adj	adj:sg:acc:m3:pos	<-- NORMALIZED | SRC -->	niełącki	120706	20	<-- SRC | RAW -->	polimorf
-niełącki	niełącki	adj	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | SRC -->	niełącki	120706	21	<-- SRC | RAW -->	polimorf
-niełęgowatość	niełęgowatość	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	niełęgowatość	120769	35	<-- SRC | RAW -->	polimorf
-niełęgowatość	niełęgowatość	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	niełęgowatość	120769	31	<-- SRC | RAW -->	polimorf
-niełuseczkowej	niełuseczkowy	adj	adj:sg:dat:f:pos	<-- NORMALIZED | SRC -->	niełuseczkowej	121074	14	<-- SRC | RAW -->	polimorf
-niełuseczkowej	niełuseczkowy	adj	adj:sg:gen:f:pos	<-- NORMALIZED | SRC -->	niełuseczkowej	121074	15	<-- SRC | RAW -->	polimorf
-niełuseczkowej	niełuseczkowy	adj	adj:sg:loc:f:pos	<-- NORMALIZED | SRC -->	niełuseczkowej	121074	16	<-- SRC | RAW -->	polimorf
-niemalenieczcy	niemalenieczki	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | SRC -->	niemalenieczcy	121681	18	<-- SRC | RAW -->	polimorf
-niemorałowość	niemorałowość	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	niemorałowość	125212	35	<-- SRC | RAW -->	polimorf
-niemorałowość	niemorałowość	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	niemorałowość	125212	31	<-- SRC | RAW -->	polimorf
-nienearktycznościami	nienearktyczność	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	nienearktycznościami	127317	33	<-- SRC | RAW -->	polimorf
-nieniżniościom	nieniżniość	subst	subst:pl:dat:f	<-- NORMALIZED | SRC -->	nieniżniościom	128103	39	<-- SRC | RAW -->	polimorf
-nieokruchowe	nieokruchowy	adj	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	nieokruchowe	130551	8	<-- SRC | RAW -->	polimorf
-nieokruchowe	nieokruchowy	adj	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	nieokruchowe	130551	9	<-- SRC | RAW -->	polimorf
-nieokruchowe	nieokruchowy	adj	adj:sg:acc:n:pos	<-- NORMALIZED | SRC -->	nieokruchowe	130551	10	<-- SRC | RAW -->	polimorf
-nieokruchowe	nieokruchowy	adj	adj:sg:nom.voc:n:pos	<-- NORMALIZED | SRC -->	nieokruchowe	130551	11	<-- SRC | RAW -->	polimorf
-nieozimiości	nieozimiość	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	nieozimiości	132393	30	<-- SRC | RAW -->	polimorf
-nieozimiości	nieozimiość	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | SRC -->	nieozimiości	132393	36	<-- SRC | RAW -->	polimorf
-nieozimiości	nieozimiość	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	nieozimiości	132393	29	<-- SRC | RAW -->	polimorf
-nieozimiości	nieozimiość	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	nieozimiości	132393	37	<-- SRC | RAW -->	polimorf
-nieozimiości	nieozimiość	subst	subst:sg:voc:f	<-- NORMALIZED | SRC -->	nieozimiości	132393	38	<-- SRC | RAW -->	polimorf
-niepensylwańskościach	niepensylwańskość	subst	subst:pl:loc:f	<-- NORMALIZED | SRC -->	niepensylwańskościach	134074	32	<-- SRC | RAW -->	polimorf
-nieprzykoszarowej	nieprzykoszarowy	adj	adj:sg:dat:f:pos	<-- NORMALIZED | SRC -->	nieprzykoszarowej	144003	14	<-- SRC | RAW -->	polimorf
-nieprzykoszarowej	nieprzykoszarowy	adj	adj:sg:gen:f:pos	<-- NORMALIZED | SRC -->	nieprzykoszarowej	144003	15	<-- SRC | RAW -->	polimorf
-nieprzykoszarowej	nieprzykoszarowy	adj	adj:sg:loc:f:pos	<-- NORMALIZED | SRC -->	nieprzykoszarowej	144003	16	<-- SRC | RAW -->	polimorf
-nieprzysłabła	nieprzysłabły	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | SRC -->	nieprzysłabła	144297	5	<-- SRC | RAW -->	polimorf
-nieprzywiędłościami	nieprzywiędłość	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	nieprzywiędłościami	144461	33	<-- SRC | RAW -->	polimorf
-niesiedmiowodność	niesiedmiowodność	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	niesiedmiowodność	150476	35	<-- SRC | RAW -->	polimorf
-niesiedmiowodność	niesiedmiowodność	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	niesiedmiowodność	150476	31	<-- SRC | RAW -->	polimorf
-niesolutreńskiego	niesolutreński	adj	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | SRC -->	niesolutreńskiego	152292	12	<-- SRC | RAW -->	polimorf
-niesolutreńskiego	niesolutreński	adj	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	niesolutreńskiego	152292	13	<-- SRC | RAW -->	polimorf
-niesośnieńsku	niesośnieński	adj	adjp:dat	<-- NORMALIZED | SRC -->	niesośnieńsku	152429	52	<-- SRC | RAW -->	polimorf
-niesumnego	niesumny	adj	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | SRC -->	niesumnego	154799	12	<-- SRC | RAW -->	polimorf
-niesumnego	niesumny	adj	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	niesumnego	154799	13	<-- SRC | RAW -->	polimorf
-nietoczniowi	nietoczniowy	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | SRC -->	nietoczniowi	159063	18	<-- SRC | RAW -->	polimorf
-niezakładowym	niezakładowy	adj	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niezakładowym	168547	25	<-- SRC | RAW -->	polimorf
-niezakładowym	niezakładowy	adj	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	niezakładowym	168547	26	<-- SRC | RAW -->	polimorf
-niezakładowym	niezakładowy	adj	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	niezakładowym	168547	27	<-- SRC | RAW -->	polimorf
-niezawrotnymi	niezawrotny	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	niezawrotnymi	169640	28	<-- SRC | RAW -->	polimorf
-nota	nota	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	nota	173327	31	<-- SRC | RAW -->	polimorf
-nowokorczyniance	nowokorczynianka	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	nowokorczyniance	173592	29	<-- SRC | RAW -->	polimorf
-obchodowość	obchodowość	subst	subst:sg:acc:f	<-- NORMALIZED | SRC -->	obchodowość	174118	35	<-- SRC | RAW -->	polimorf
-obchodowość	obchodowość	subst	subst:sg:nom:f	<-- NORMALIZED | SRC -->	obchodowość	174118	31	<-- SRC | RAW -->	polimorf
-obcięciami	obciąć	verb	ger:pl:inst:n:perf:aff	<-- NORMALIZED | SRC -->	obcięciami	174125	243	<-- SRC | RAW -->	polimorf
-obojętnieniom	obojętnieć	verb	ger:pl:dat:n:imperf:aff	<-- NORMALIZED | SRC -->	obojętnieniom	174761	155	<-- SRC | RAW -->	polimorf
-okandyzujecie	okandyzować	verb	fin:pl:sec:perf	<-- NORMALIZED | SRC -->	okandyzujecie	178423	237	<-- SRC | RAW -->	polimorf
-oktostychom	oktostych	subst	subst:pl:dat:m3	<-- NORMALIZED | SRC -->	oktostychom	178914	59	<-- SRC | RAW -->	polimorf
-omsku	omski	adj	adjp:dat	<-- NORMALIZED | SRC -->	omsku	179467	52	<-- SRC | RAW -->	polimorf
-omurowującą	omurowywać	verb	pact:sg:acc.inst:f:imperf:aff	<-- NORMALIZED | SRC -->	omurowującą	179488	100	<-- SRC | RAW -->	polimorf
-opalikowało	opalikować	verb	praet:sg:n:perf	<-- NORMALIZED | SRC -->	opalikowało	179693	234	<-- SRC | RAW -->	polimorf
-opędzona	opędzić	verb	ppas:sg:nom.voc:f:perf:aff	<-- NORMALIZED | SRC -->	opędzona	179867	301	<-- SRC | RAW -->	polimorf
-OPZZ-owsku	OPZZ-owski	adj	adjp:dat	<-- NORMALIZED | SRC -->	OPZZ-owsku	180341	52	<-- SRC | RAW -->	polimorf
-orienburska	orienburski	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | SRC -->	orienburska	180593	5	<-- SRC | RAW -->	polimorf
-paryżanek	paryżanka	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	paryżanek	184822	30	<-- SRC | RAW -->	polimorf
-pawiacką	pawiacki	adj	adj:sg:acc:f:pos	<-- NORMALIZED | SRC -->	pawiacką	185360	6	<-- SRC | RAW -->	polimorf
-pawiacką	pawiacki	adj	adj:sg:inst:f:pos	<-- NORMALIZED | SRC -->	pawiacką	185360	7	<-- SRC | RAW -->	polimorf
-pochopni	pochopny	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | SRC -->	pochopni	190063	18	<-- SRC | RAW -->	polimorf
-podstawowym	podstawowy	adj	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	podstawowym	191761	25	<-- SRC | RAW -->	polimorf
-podstawowym	podstawowy	adj	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	podstawowym	191761	26	<-- SRC | RAW -->	polimorf
-podstawowym	podstawowy	adj	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	podstawowym	191761	27	<-- SRC | RAW -->	polimorf
-pokolorowanych	pokolorować	verb	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | SRC -->	pokolorowanych	192794	311	<-- SRC | RAW -->	polimorf
-pokolorowanych	pokolorować	verb	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | SRC -->	pokolorowanych	192794	312	<-- SRC | RAW -->	polimorf
-poporodowa	poporodowy	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | SRC -->	poporodowa	194947	5	<-- SRC | RAW -->	polimorf
-potrajali	potrajać	verb	praet:pl:m1:imperf	<-- NORMALIZED | SRC -->	potrajali	196713	135	<-- SRC | RAW -->	polimorf
-powyzwalanej	powyzwalać	verb	ppas:sg:gen.dat.loc:f:perf:aff	<-- NORMALIZED | SRC -->	powyzwalanej	197589	307	<-- SRC | RAW -->	polimorf
-pozabiblijno	pozabiblijny	adj	adja	<-- NORMALIZED | SRC -->	pozabiblijno	197623	19	<-- SRC | RAW -->	polimorf
-półfiretu	półfiret	subst	subst:sg:gen:m3	<-- NORMALIZED | SRC -->	półfiretu	198734	53	<-- SRC | RAW -->	polimorf
-przedzielanymi	przedzielać	verb	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff	<-- NORMALIZED | SRC -->	przedzielanymi	203596	164	<-- SRC | RAW -->	polimorf
-przesiękową	przesiękowy	adj	adj:sg:acc:f:pos	<-- NORMALIZED | SRC -->	przesiękową	204967	6	<-- SRC | RAW -->	polimorf
-przesiękową	przesiękowy	adj	adj:sg:inst:f:pos	<-- NORMALIZED | SRC -->	przesiękową	204967	7	<-- SRC | RAW -->	polimorf
-przesmródź	przesmrodzić	verb	impt:sg:sec:perf	<-- NORMALIZED | SRC -->	przesmródź	205014	250	<-- SRC | RAW -->	polimorf
-przesublimowań	przesublimować	verb	ger:pl:gen:n:perf:aff	<-- NORMALIZED | SRC -->	przesublimowań	205117	248	<-- SRC | RAW -->	polimorf
-radioźródle	radioźródło	subst	subst:sg:loc:n:ncol	<-- NORMALIZED | SRC -->	radioźródle	209427	70	<-- SRC | RAW -->	polimorf
-radłowianką	radłowianka	subst	subst:sg:inst:f	<-- NORMALIZED | SRC -->	radłowianką	209447	34	<-- SRC | RAW -->	polimorf
-radżkocku	radżkocki	adj	adjp:dat	<-- NORMALIZED | SRC -->	radżkocku	209585	52	<-- SRC | RAW -->	polimorf
-rekomendatorowi	rekomendator	subst	subst:sg:dat:m1	<-- NORMALIZED | SRC -->	rekomendatorowi	210842	48	<-- SRC | RAW -->	polimorf
-roisz	roić	verb	fin:sg:sec:imperf	<-- NORMALIZED | SRC -->	roisz	212268	172	<-- SRC | RAW -->	polimorf
-rozmierzę	rozmierzyć	verb	fin:sg:pri:perf	<-- NORMALIZED | SRC -->	rozmierzę	213831	231	<-- SRC | RAW -->	polimorf
-rozpulchniamy	rozpulchniać	verb	fin:pl:pri:imperf	<-- NORMALIZED | SRC -->	rozpulchniamy	214257	171	<-- SRC | RAW -->	polimorf
-roztłamszonych	roztłamsić	verb	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | SRC -->	roztłamszonych	214680	311	<-- SRC | RAW -->	polimorf
-roztłamszonych	roztłamsić	verb	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | SRC -->	roztłamszonych	214680	312	<-- SRC | RAW -->	polimorf
-rozżerać	rozżerać	verb	inf:imperf	<-- NORMALIZED | SRC -->	rozżerać	214978	134	<-- SRC | RAW -->	polimorf
-samiutkością	samiutkość	subst	subst:sg:inst:f	<-- NORMALIZED | SRC -->	samiutkością	217166	34	<-- SRC | RAW -->	polimorf
-samokształceń	samokształcenie	subst	subst:pl:gen:n:ncol	<-- NORMALIZED | SRC -->	samokształceń	217317	73	<-- SRC | RAW -->	polimorf
-scenografom	scenograf	subst	subst:pl:dat:m1	<-- NORMALIZED | SRC -->	scenografom	218233	47	<-- SRC | RAW -->	polimorf
-sestynie	sestyna	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	sestynie	219374	29	<-- SRC | RAW -->	polimorf
-sieczonej	siec	verb	ppas:sg:gen.dat.loc:f:imperf:aff	<-- NORMALIZED | SRC -->	sieczonej	219806	146	<-- SRC | RAW -->	polimorf
-spadochroniarzu	spadochroniarz	subst	subst:sg:loc:m1	<-- NORMALIZED | SRC -->	spadochroniarzu	223920	50	<-- SRC | RAW -->	polimorf
-spadochroniarzu	spadochroniarz	subst	subst:sg:voc:m1	<-- NORMALIZED | SRC -->	spadochroniarzu	223920	51	<-- SRC | RAW -->	polimorf
-spóźnialskościom	spóźnialskość	subst	subst:pl:dat:f	<-- NORMALIZED | SRC -->	spóźnialskościom	224941	39	<-- SRC | RAW -->	polimorf
-najstraszliwszemu	straszliwy	adj	adj:sg:dat:m1.m2.m3.n:sup	<-- NORMALIZED | SRC -->	najstraszliwszemu	226904	213	<-- SRC | RAW -->	polimorf
-strycharskiemu	strycharski	adj	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	strycharskiemu	227316	17	<-- SRC | RAW -->	polimorf
-szerokootworowy	szerokootworowy	adj	adj:sg:acc:m3:pos	<-- NORMALIZED | SRC -->	szerokootworowy	230875	20	<-- SRC | RAW -->	polimorf
-szerokootworowy	szerokootworowy	adj	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | SRC -->	szerokootworowy	230875	21	<-- SRC | RAW -->	polimorf
-sztywniąco	sztywnić	verb	pacta	<-- NORMALIZED | SRC -->	sztywniąco	232203	107	<-- SRC | RAW -->	polimorf
-świetlikowe	świetlikowy	adj	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	świetlikowe	233936	8	<-- SRC | RAW -->	polimorf
-świetlikowe	świetlikowy	adj	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	świetlikowe	233936	9	<-- SRC | RAW -->	polimorf
-świetlikowe	świetlikowy	adj	adj:sg:acc:n:pos	<-- NORMALIZED | SRC -->	świetlikowe	233936	10	<-- SRC | RAW -->	polimorf
-świetlikowe	świetlikowy	adj	adj:sg:nom.voc:n:pos	<-- NORMALIZED | SRC -->	świetlikowe	233936	11	<-- SRC | RAW -->	polimorf
-transsudacjami	transsudacja	subst	subst:pl:inst:f	<-- NORMALIZED | SRC -->	transsudacjami	237936	33	<-- SRC | RAW -->	polimorf
-trybalistycznemu	trybalistyczny	adj	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	trybalistycznemu	239024	17	<-- SRC | RAW -->	polimorf
-tryumfującego	tryumfować	verb	pact:sg:acc:m1.m2:imperf:aff	<-- NORMALIZED | SRC -->	tryumfującego	239218	103	<-- SRC | RAW -->	polimorf
-tryumfującego	tryumfować	verb	pact:sg:gen:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | SRC -->	tryumfującego	239218	104	<-- SRC | RAW -->	polimorf
-tryumfującego	tryumfujący	adj	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | SRC -->	tryumfującego	239220	12	<-- SRC | RAW -->	polimorf
-tryumfującego	tryumfujący	adj	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	tryumfującego	239220	13	<-- SRC | RAW -->	polimorf
-trzynastogodzinności	trzynastogodzinność	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	trzynastogodzinności	239668	30	<-- SRC | RAW -->	polimorf
-trzynastogodzinności	trzynastogodzinność	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | SRC -->	trzynastogodzinności	239668	36	<-- SRC | RAW -->	polimorf
-trzynastogodzinności	trzynastogodzinność	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	trzynastogodzinności	239668	29	<-- SRC | RAW -->	polimorf
-trzynastogodzinności	trzynastogodzinność	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	trzynastogodzinności	239668	37	<-- SRC | RAW -->	polimorf
-trzynastogodzinności	trzynastogodzinność	subst	subst:sg:voc:f	<-- NORMALIZED | SRC -->	trzynastogodzinności	239668	38	<-- SRC | RAW -->	polimorf
-udogodniano	udogodniać	verb	imps:imperf	<-- NORMALIZED | SRC -->	udogodniano	241315	157	<-- SRC | RAW -->	polimorf
-ukujmy	ukuć	verb	impt:pl:pri:perf	<-- NORMALIZED | SRC -->	ukujmy	241802	252	<-- SRC | RAW -->	polimorf
-uprzykrzać	uprzykrzać	verb	inf:imperf	<-- NORMALIZED | SRC -->	uprzykrzać	242883	134	<-- SRC | RAW -->	polimorf
-uskładanemu	uskładać	verb	ppas:sg:dat:m1.m2.m3.n:perf:aff	<-- NORMALIZED | SRC -->	uskładanemu	243387	308	<-- SRC | RAW -->	polimorf
-węglowymi	węglowy	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	węglowymi	246454	28	<-- SRC | RAW -->	polimorf
-wmyślono	wmyślić	verb	imps:perf	<-- NORMALIZED | SRC -->	wmyślono	249493	249	<-- SRC | RAW -->	polimorf
-wodniaczkom	wodniaczka	subst	subst:pl:dat:f	<-- NORMALIZED | SRC -->	wodniaczkom	249585	39	<-- SRC | RAW -->	polimorf
-wpraszamy	wpraszać	verb	fin:pl:pri:imperf	<-- NORMALIZED | SRC -->	wpraszamy	250497	171	<-- SRC | RAW -->	polimorf
-wrycia	wryć	verb	ger:pl:nom.acc:n:perf:aff	<-- NORMALIZED | SRC -->	wrycia	250722	240	<-- SRC | RAW -->	polimorf
-wrycia	wryć	verb	ger:sg:gen:n:perf:aff	<-- NORMALIZED | SRC -->	wrycia	250722	241	<-- SRC | RAW -->	polimorf
-wrzęchowatej	wrzęchowaty	adj	adj:sg:dat:f:pos	<-- NORMALIZED | SRC -->	wrzęchowatej	250782	14	<-- SRC | RAW -->	polimorf
-wrzęchowatej	wrzęchowaty	adj	adj:sg:gen:f:pos	<-- NORMALIZED | SRC -->	wrzęchowatej	250782	15	<-- SRC | RAW -->	polimorf
-wrzęchowatej	wrzęchowaty	adj	adj:sg:loc:f:pos	<-- NORMALIZED | SRC -->	wrzęchowatej	250782	16	<-- SRC | RAW -->	polimorf
-wydyma	wydymać	verb	fin:sg:ter:imperf	<-- NORMALIZED | SRC -->	wydyma	252668	169	<-- SRC | RAW -->	polimorf
-wyfarbujcie	wyfarbować	verb	impt:pl:sec:perf	<-- NORMALIZED | SRC -->	wyfarbujcie	252743	251	<-- SRC | RAW -->	polimorf
-wykrzyknikowości	wykrzyknikowość	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	wykrzyknikowości	253353	30	<-- SRC | RAW -->	polimorf
-wykrzyknikowości	wykrzyknikowość	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | SRC -->	wykrzyknikowości	253353	36	<-- SRC | RAW -->	polimorf
-wykrzyknikowości	wykrzyknikowość	subst	subst:sg:dat.loc:f	<-- NORMALIZED | SRC -->	wykrzyknikowości	253353	29	<-- SRC | RAW -->	polimorf
-wykrzyknikowości	wykrzyknikowość	subst	subst:sg:gen:f	<-- NORMALIZED | SRC -->	wykrzyknikowości	253353	37	<-- SRC | RAW -->	polimorf
-wykrzyknikowości	wykrzyknikowość	subst	subst:sg:voc:f	<-- NORMALIZED | SRC -->	wykrzyknikowości	253353	38	<-- SRC | RAW -->	polimorf
-najwykwintniejszych	wykwintny	adj	adj:pl:acc:m1:sup	<-- NORMALIZED | SRC -->	najwykwintniejszych	253406	216	<-- SRC | RAW -->	polimorf
-najwykwintniejszych	wykwintny	adj	adj:pl:gen:m1.m2.m3.f.n:sup	<-- NORMALIZED | SRC -->	najwykwintniejszych	253406	217	<-- SRC | RAW -->	polimorf
-najwykwintniejszych	wykwintny	adj	adj:pl:loc:m1.m2.m3.f.n:sup	<-- NORMALIZED | SRC -->	najwykwintniejszych	253406	218	<-- SRC | RAW -->	polimorf
-wymarzaniu	wymarzać	verb	ger:sg:dat.loc:n:imperf:aff	<-- NORMALIZED | SRC -->	wymarzaniu	253639	156	<-- SRC | RAW -->	polimorf
-wyskarżeniem	wyskarżyć	verb	ger:sg:inst:n:perf:aff	<-- NORMALIZED | SRC -->	wyskarżeniem	254702	245	<-- SRC | RAW -->	polimorf
-wysoczan	wysoczanin	subst	subst:pl:gen.acc:m1	<-- NORMALIZED | SRC -->	wysoczan	254783	49	<-- SRC | RAW -->	polimorf
-wyszemrywali	wyszemrywać	verb	praet:pl:m1:imperf	<-- NORMALIZED | SRC -->	wyszemrywali	255159	135	<-- SRC | RAW -->	polimorf
-wyżówek	wyżówka	subst	subst:pl:gen:f	<-- NORMALIZED | SRC -->	wyżówek	255823	30	<-- SRC | RAW -->	polimorf
-zabsolutyzowanych	zabsolutyzować	verb	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | SRC -->	zabsolutyzowanych	256398	311	<-- SRC | RAW -->	polimorf
-zabsolutyzowanych	zabsolutyzować	verb	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | SRC -->	zabsolutyzowanych	256398	312	<-- SRC | RAW -->	polimorf
-zagajona	zagaić	verb	ppas:sg:nom.voc:f:perf:aff	<-- NORMALIZED | SRC -->	zagajona	257046	301	<-- SRC | RAW -->	polimorf
-zgrzewane	zgrzewać	verb	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff	<-- NORMALIZED | SRC -->	zgrzewane	262132	142	<-- SRC | RAW -->	polimorf
-zgrzewane	zgrzewać	verb	ppas:sg:nom.acc.voc:n:imperf:aff	<-- NORMALIZED | SRC -->	zgrzewane	262132	143	<-- SRC | RAW -->	polimorf
-zmyłkowym	zmyłkowy	adj	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | SRC -->	zmyłkowym	263417	25	<-- SRC | RAW -->	polimorf
-zmyłkowym	zmyłkowy	adj	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	zmyłkowym	263417	26	<-- SRC | RAW -->	polimorf
-zmyłkowym	zmyłkowy	adj	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | SRC -->	zmyłkowym	263417	27	<-- SRC | RAW -->	polimorf
-znajdującego	znajdować	verb	pact:sg:acc:m1.m2:imperf:aff	<-- NORMALIZED | SRC -->	znajdującego	263479	103	<-- SRC | RAW -->	polimorf
-znajdującego	znajdować	verb	pact:sg:gen:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | SRC -->	znajdującego	263479	104	<-- SRC | RAW -->	polimorf
-zniszczy	zniszczyć	verb	fin:sg:ter:perf	<-- NORMALIZED | SRC -->	zniszczy	263641	236	<-- SRC | RAW -->	polimorf
-zwierzchnictwami	zwierzchnictwo	subst	subst:pl:inst:n:ncol	<-- NORMALIZED | SRC -->	zwierzchnictwami	264530	68	<-- SRC | RAW -->	polimorf
-zwilżmy	zwilżyć	verb	impt:pl:pri:perf	<-- NORMALIZED | SRC -->	zwilżmy	264613	252	<-- SRC | RAW -->	polimorf
-żgaj	żgać	verb	impt:sg:sec:imperf	<-- NORMALIZED | SRC -->	żgaj	265419	166	<-- SRC | RAW -->	polimorf
-żonobójco	żonobójca	subst	subst:sg:voc:m1	<-- NORMALIZED | SRC -->	żonobójco	265566	51	<-- SRC | RAW -->	polimorf
+form	lemma	pos	ctag	DIVIDER	sources
+najagresywniejszemu	agresywny	adj	adj:sg:dat:m1.m2.m3.n:sup	<-- NORMALIZED | RAW -->	polimorf
+antymitotyków	antymitotyk	subst	subst:pl:gen:m3	<-- NORMALIZED | RAW -->	polimorf
+apetyczniejszy	apetyczny	adj	adj:sg:acc:m3:com	<-- NORMALIZED | RAW -->	polimorf
+apetyczniejszy	apetyczny	adj	adj:sg:nom.voc:m1.m2.m3:com	<-- NORMALIZED | RAW -->	polimorf
+arietcie	arietta	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+arystotelesowskościami	arystotelesowskość	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+benefisy	benefis	subst	subst:pl:nom.acc.voc:m3	<-- NORMALIZED | RAW -->	polimorf
+bezpostaciowcowi	bezpostaciowiec	subst	subst:sg:dat:m2	<-- NORMALIZED | RAW -->	polimorf
+brankardierzy	brankardier	subst	subst:pl:nom.voc:m1	<-- NORMALIZED | RAW -->	polimorf
+bukowościom	bukowość	subst	subst:pl:dat:f	<-- NORMALIZED | RAW -->	polimorf
+chandrowatości	chandrowatość	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	polimorf
+chandrowatości	chandrowatość	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	polimorf
+chandrowatości	chandrowatość	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+chandrowatości	chandrowatość	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	polimorf
+chandrowatości	chandrowatość	subst	subst:sg:voc:f	<-- NORMALIZED | RAW -->	polimorf
+ciepliczanami	ciepliczanin	subst	subst:pl:inst:m1	<-- NORMALIZED | RAW -->	polimorf
+ciotowatością	ciotowatość	subst	subst:sg:inst:f	<-- NORMALIZED | RAW -->	polimorf
+ciupnięci	ciupnąć	verb	ppas:pl:nom.voc:m1:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+conteimentami	conteiment	subst	subst:pl:inst:m3	<-- NORMALIZED | RAW -->	polimorf
+czerwonomorska	czerwonomorski	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+czworoboczni	czworoboczny	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+ćpać	ćpać	verb	inf:imperf	<-- NORMALIZED | RAW -->	polimorf
+dachówkowościom	dachówkowość	subst	subst:pl:dat:f	<-- NORMALIZED | RAW -->	polimorf
+delegacyjnościami	delegacyjność	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+dermografizmami	dermografizm	subst	subst:pl:inst:m3	<-- NORMALIZED | RAW -->	polimorf
+dębiczanka	dębiczanka	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+domaniowskiej	domaniowski	adj	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	polimorf
+domaniowskiej	domaniowski	adj	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	polimorf
+domaniowskiej	domaniowski	adj	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+domarzną	domarznąć	verb	fin:pl:ter:perf	<-- NORMALIZED | RAW -->	polimorf
+drwiącemu	drwiący	adj	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+drwiącemu	drwić	verb	pact:sg:dat:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+drżeniu	drżeć	verb	ger:sg:dat.loc:n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+drżeniu	drżenie	subst	subst:sg:dat:n:ncol	<-- NORMALIZED | RAW -->	polimorf
+drżeniu	drżenie	subst	subst:sg:loc:n:ncol	<-- NORMALIZED | RAW -->	polimorf
+durowych	durowy	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+durowych	durowy	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+durowych	durowy	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+dwupostaciowe	dwupostaciowy	adj	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+dwupostaciowe	dwupostaciowy	adj	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+dwupostaciowe	dwupostaciowy	adj	adj:sg:acc:n:pos	<-- NORMALIZED | RAW -->	polimorf
+dwupostaciowe	dwupostaciowy	adj	adj:sg:nom.voc:n:pos	<-- NORMALIZED | RAW -->	polimorf
+dygitalizuję	dygitalizować	verb	fin:sg:pri:imperf	<-- NORMALIZED | RAW -->	polimorf
+dynamometriami	dynamometria	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+dyżurna	dyżurna	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+dyżurna	dyżurna	subst	subst:sg:voc:f	<-- NORMALIZED | RAW -->	polimorf
+dyżurna	dyżurny	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+esmańskościami	esmańskość	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+fraserowskich	fraserowski	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+fraserowskich	fraserowski	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+fraserowskich	fraserowski	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+garbarskościami	garbarskość	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+gderaczek	gderaczka	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	polimorf
+geostacjonarno	geostacjonarny	adj	adja	<-- NORMALIZED | RAW -->	polimorf
+grobowczyku	grobowczyk	subst	subst:sg:loc:m3	<-- NORMALIZED | RAW -->	polimorf
+grobowczyku	grobowczyk	subst	subst:sg:voc:m3	<-- NORMALIZED | RAW -->	polimorf
+gwiezdnookości	gwiezdnookość	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	polimorf
+gwiezdnookości	gwiezdnookość	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	polimorf
+gwiezdnookości	gwiezdnookość	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+gwiezdnookości	gwiezdnookość	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	polimorf
+gwiezdnookości	gwiezdnookość	subst	subst:sg:voc:f	<-- NORMALIZED | RAW -->	polimorf
+handikapowało	handikapować	verb	praet:sg:n:imperf	<-- NORMALIZED | RAW -->	polimorf
+humanoidalnościach	humanoidalność	subst	subst:pl:loc:f	<-- NORMALIZED | RAW -->	polimorf
+hungarologom	hungarolog	subst	subst:pl:dat:m1	<-- NORMALIZED | RAW -->	polimorf
+instrumentalizacji	instrumentalizacja	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+instrumentalizacji	instrumentalizacja	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	polimorf
+jeżach	jeż	subst	subst:pl:loc:m3	<-- NORMALIZED | RAW -->	polimorf
+judaszowych	judaszowy	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+judaszowych	judaszowy	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+judaszowych	judaszowy	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+kapslowy	kapslowy	adj	adj:sg:acc:m3:pos	<-- NORMALIZED | RAW -->	polimorf
+kapslowy	kapslowy	adj	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | RAW -->	polimorf
+klubowiczkę	klubowiczka	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	polimorf
+koedukacyjne	koedukacyjny	adj	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+koedukacyjne	koedukacyjny	adj	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+koedukacyjne	koedukacyjny	adj	adj:sg:acc:n:pos	<-- NORMALIZED | RAW -->	polimorf
+koedukacyjne	koedukacyjny	adj	adj:sg:nom.voc:n:pos	<-- NORMALIZED | RAW -->	polimorf
+koksotwórczością	koksotwórczość	subst	subst:sg:inst:f	<-- NORMALIZED | RAW -->	polimorf
+kondurangami	kondurango	subst	subst:pl:inst:n:ncol	<-- NORMALIZED | RAW -->	polimorf
+kooperacyjnej	kooperacyjny	adj	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	polimorf
+kooperacyjnej	kooperacyjny	adj	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	polimorf
+kooperacyjnej	kooperacyjny	adj	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+kotwiowi	kotwiowy	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+kraśnięcia	kraśnię	subst	subst:sg:gen:n:ncol	<-- NORMALIZED | RAW -->	polimorf
+metodyce	metodyka	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+mikrochronometrowi	mikrochronometr	subst	subst:sg:dat:m3	<-- NORMALIZED | RAW -->	polimorf
+miksistów	miksista	subst	subst:pl:gen.acc:m1	<-- NORMALIZED | RAW -->	polimorf
+ministranturę	ministrantura	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	polimorf
+mozambijsku	mozambijski	adj	adjp:dat	<-- NORMALIZED | RAW -->	polimorf
+myjki	myjka	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	polimorf
+myjki	myjka	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	polimorf
+nagliło	naglić	verb	praet:sg:n:imperf	<-- NORMALIZED | RAW -->	polimorf
+nahukawszy	nahukać	verb	pant:perf	<-- NORMALIZED | RAW -->	polimorf
+naparciom	naprzeć	verb	ger:pl:dat:n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+nasiarczanie	nasiarczać	verb	ger:sg:nom.acc:n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+nasiarczanie	nasiarczanie	subst	subst:sg:nom.acc.voc:n:ncol	<-- NORMALIZED | RAW -->	polimorf
+nasłupność	nasłupność	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	polimorf
+nasłupność	nasłupność	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+naszczypuj	naszczypywać	verb	impt:sg:sec:imperf	<-- NORMALIZED | RAW -->	polimorf
+nażerając	nażerać	verb	pcon:imperf	<-- NORMALIZED | RAW -->	polimorf
+neotypie	neotyp	subst	subst:sg:loc:m3	<-- NORMALIZED | RAW -->	polimorf
+neotypie	neotyp	subst	subst:sg:voc:m3	<-- NORMALIZED | RAW -->	polimorf
+nieargonowemu	nieargonowy	adj	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niebimetalowymi	niebimetalowy	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niebistrowościami	niebistrowość	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+niechwytalnymi	niechwytalny	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niedługojęzycznych	niedługojęzyczny	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+niedługojęzycznych	niedługojęzyczny	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niedługojęzycznych	niedługojęzyczny	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niefałdowi	niefałdowy	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+niegłodniuteńka	niegłodniuteńki	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+niegłoskowi	niegłoskowy	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+niegodnych	niegodny	adj	adj:pl:acc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+niegodnych	niegodny	adj	adj:pl:gen:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niegodnych	niegodny	adj	adj:pl:loc:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niejarzmowość	niejarzmowość	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	polimorf
+niejarzmowość	niejarzmowość	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+niejukagirski	niejukagirski	adj	adj:sg:acc:m3:pos	<-- NORMALIZED | RAW -->	polimorf
+niejukagirski	niejukagirski	adj	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | RAW -->	polimorf
+niekadrowymi	niekadrowy	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niekalamburowościami	niekalamburowość	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+niekatastroficznym	niekatastroficzny	adj	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niekatastroficznym	niekatastroficzny	adj	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niekatastroficznym	niekatastroficzny	adj	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niekępowościach	niekępowość	subst	subst:pl:loc:f	<-- NORMALIZED | RAW -->	polimorf
+nielokowskiej	nielokowski	adj	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	polimorf
+nielokowskiej	nielokowski	adj	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	polimorf
+nielokowskiej	nielokowski	adj	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+niełącki	niełącki	adj	adj:sg:acc:m3:pos	<-- NORMALIZED | RAW -->	polimorf
+niełącki	niełącki	adj	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | RAW -->	polimorf
+niełęgowatość	niełęgowatość	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	polimorf
+niełęgowatość	niełęgowatość	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+niełuseczkowej	niełuseczkowy	adj	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	polimorf
+niełuseczkowej	niełuseczkowy	adj	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	polimorf
+niełuseczkowej	niełuseczkowy	adj	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+niemalenieczcy	niemalenieczki	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+niemorałowość	niemorałowość	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	polimorf
+niemorałowość	niemorałowość	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+nienearktycznościami	nienearktyczność	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+nieniżniościom	nieniżniość	subst	subst:pl:dat:f	<-- NORMALIZED | RAW -->	polimorf
+nieokruchowe	nieokruchowy	adj	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+nieokruchowe	nieokruchowy	adj	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+nieokruchowe	nieokruchowy	adj	adj:sg:acc:n:pos	<-- NORMALIZED | RAW -->	polimorf
+nieokruchowe	nieokruchowy	adj	adj:sg:nom.voc:n:pos	<-- NORMALIZED | RAW -->	polimorf
+nieozimiości	nieozimiość	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	polimorf
+nieozimiości	nieozimiość	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	polimorf
+nieozimiości	nieozimiość	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+nieozimiości	nieozimiość	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	polimorf
+nieozimiości	nieozimiość	subst	subst:sg:voc:f	<-- NORMALIZED | RAW -->	polimorf
+niepensylwańskościach	niepensylwańskość	subst	subst:pl:loc:f	<-- NORMALIZED | RAW -->	polimorf
+nieprzykoszarowej	nieprzykoszarowy	adj	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	polimorf
+nieprzykoszarowej	nieprzykoszarowy	adj	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	polimorf
+nieprzykoszarowej	nieprzykoszarowy	adj	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+nieprzysłabła	nieprzysłabły	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+nieprzywiędłościami	nieprzywiędłość	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+niesiedmiowodność	niesiedmiowodność	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	polimorf
+niesiedmiowodność	niesiedmiowodność	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+niesolutreńskiego	niesolutreński	adj	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | RAW -->	polimorf
+niesolutreńskiego	niesolutreński	adj	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niesośnieńsku	niesośnieński	adj	adjp:dat	<-- NORMALIZED | RAW -->	polimorf
+niesumnego	niesumny	adj	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | RAW -->	polimorf
+niesumnego	niesumny	adj	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+nietoczniowi	nietoczniowy	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+niezakładowym	niezakładowy	adj	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niezakładowym	niezakładowy	adj	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niezakładowym	niezakładowy	adj	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+niezawrotnymi	niezawrotny	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+nota	nota	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+nowokorczyniance	nowokorczynianka	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+obchodowość	obchodowość	subst	subst:sg:acc:f	<-- NORMALIZED | RAW -->	polimorf
+obchodowość	obchodowość	subst	subst:sg:nom:f	<-- NORMALIZED | RAW -->	polimorf
+obcięciami	obciąć	verb	ger:pl:inst:n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+obojętnieniom	obojętnieć	verb	ger:pl:dat:n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+okandyzujecie	okandyzować	verb	fin:pl:sec:perf	<-- NORMALIZED | RAW -->	polimorf
+oktostychom	oktostych	subst	subst:pl:dat:m3	<-- NORMALIZED | RAW -->	polimorf
+omsku	omski	adj	adjp:dat	<-- NORMALIZED | RAW -->	polimorf
+omurowującą	omurowywać	verb	pact:sg:acc.inst:f:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+opalikowało	opalikować	verb	praet:sg:n:perf	<-- NORMALIZED | RAW -->	polimorf
+opędzona	opędzić	verb	ppas:sg:nom.voc:f:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+OPZZ-owsku	OPZZ-owski	adj	adjp:dat	<-- NORMALIZED | RAW -->	polimorf
+orienburska	orienburski	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+paryżanek	paryżanka	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	polimorf
+pawiacką	pawiacki	adj	adj:sg:acc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+pawiacką	pawiacki	adj	adj:sg:inst:f:pos	<-- NORMALIZED | RAW -->	polimorf
+pochopni	pochopny	adj	adj:pl:nom.voc:m1:pos	<-- NORMALIZED | RAW -->	polimorf
+podstawowym	podstawowy	adj	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+podstawowym	podstawowy	adj	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+podstawowym	podstawowy	adj	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+pokolorowanych	pokolorować	verb	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+pokolorowanych	pokolorować	verb	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+poporodowa	poporodowy	adj	adj:sg:nom.voc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+potrajali	potrajać	verb	praet:pl:m1:imperf	<-- NORMALIZED | RAW -->	polimorf
+powyzwalanej	powyzwalać	verb	ppas:sg:gen.dat.loc:f:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+pozabiblijno	pozabiblijny	adj	adja	<-- NORMALIZED | RAW -->	polimorf
+półfiretu	półfiret	subst	subst:sg:gen:m3	<-- NORMALIZED | RAW -->	polimorf
+przedzielanymi	przedzielać	verb	ppas:pl:inst:m1.m2.m3.f.n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+przesiękową	przesiękowy	adj	adj:sg:acc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+przesiękową	przesiękowy	adj	adj:sg:inst:f:pos	<-- NORMALIZED | RAW -->	polimorf
+przesmródź	przesmrodzić	verb	impt:sg:sec:perf	<-- NORMALIZED | RAW -->	polimorf
+przesublimowań	przesublimować	verb	ger:pl:gen:n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+radioźródle	radioźródło	subst	subst:sg:loc:n:ncol	<-- NORMALIZED | RAW -->	polimorf
+radłowianką	radłowianka	subst	subst:sg:inst:f	<-- NORMALIZED | RAW -->	polimorf
+radżkocku	radżkocki	adj	adjp:dat	<-- NORMALIZED | RAW -->	polimorf
+rekomendatorowi	rekomendator	subst	subst:sg:dat:m1	<-- NORMALIZED | RAW -->	polimorf
+roisz	roić	verb	fin:sg:sec:imperf	<-- NORMALIZED | RAW -->	polimorf
+rozmierzę	rozmierzyć	verb	fin:sg:pri:perf	<-- NORMALIZED | RAW -->	polimorf
+rozpulchniamy	rozpulchniać	verb	fin:pl:pri:imperf	<-- NORMALIZED | RAW -->	polimorf
+roztłamszonych	roztłamsić	verb	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+roztłamszonych	roztłamsić	verb	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+rozżerać	rozżerać	verb	inf:imperf	<-- NORMALIZED | RAW -->	polimorf
+samiutkością	samiutkość	subst	subst:sg:inst:f	<-- NORMALIZED | RAW -->	polimorf
+samokształceń	samokształcenie	subst	subst:pl:gen:n:ncol	<-- NORMALIZED | RAW -->	polimorf
+scenografom	scenograf	subst	subst:pl:dat:m1	<-- NORMALIZED | RAW -->	polimorf
+sestynie	sestyna	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+sieczonej	siec	verb	ppas:sg:gen.dat.loc:f:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+spadochroniarzu	spadochroniarz	subst	subst:sg:loc:m1	<-- NORMALIZED | RAW -->	polimorf
+spadochroniarzu	spadochroniarz	subst	subst:sg:voc:m1	<-- NORMALIZED | RAW -->	polimorf
+spóźnialskościom	spóźnialskość	subst	subst:pl:dat:f	<-- NORMALIZED | RAW -->	polimorf
+najstraszliwszemu	straszliwy	adj	adj:sg:dat:m1.m2.m3.n:sup	<-- NORMALIZED | RAW -->	polimorf
+strycharskiemu	strycharski	adj	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+szerokootworowy	szerokootworowy	adj	adj:sg:acc:m3:pos	<-- NORMALIZED | RAW -->	polimorf
+szerokootworowy	szerokootworowy	adj	adj:sg:nom.voc:m1.m2.m3:pos	<-- NORMALIZED | RAW -->	polimorf
+sztywniąco	sztywnić	verb	pacta	<-- NORMALIZED | RAW -->	polimorf
+świetlikowe	świetlikowy	adj	adj:pl:acc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+świetlikowe	świetlikowy	adj	adj:pl:nom.voc:m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+świetlikowe	świetlikowy	adj	adj:sg:acc:n:pos	<-- NORMALIZED | RAW -->	polimorf
+świetlikowe	świetlikowy	adj	adj:sg:nom.voc:n:pos	<-- NORMALIZED | RAW -->	polimorf
+transsudacjami	transsudacja	subst	subst:pl:inst:f	<-- NORMALIZED | RAW -->	polimorf
+trybalistycznemu	trybalistyczny	adj	adj:sg:dat:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+tryumfującego	tryumfować	verb	pact:sg:acc:m1.m2:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+tryumfującego	tryumfować	verb	pact:sg:gen:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+tryumfującego	tryumfujący	adj	adj:sg:acc:m1.m2:pos	<-- NORMALIZED | RAW -->	polimorf
+tryumfującego	tryumfujący	adj	adj:sg:gen:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+trzynastogodzinności	trzynastogodzinność	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	polimorf
+trzynastogodzinności	trzynastogodzinność	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	polimorf
+trzynastogodzinności	trzynastogodzinność	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+trzynastogodzinności	trzynastogodzinność	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	polimorf
+trzynastogodzinności	trzynastogodzinność	subst	subst:sg:voc:f	<-- NORMALIZED | RAW -->	polimorf
+udogodniano	udogodniać	verb	imps:imperf	<-- NORMALIZED | RAW -->	polimorf
+ukujmy	ukuć	verb	impt:pl:pri:perf	<-- NORMALIZED | RAW -->	polimorf
+uprzykrzać	uprzykrzać	verb	inf:imperf	<-- NORMALIZED | RAW -->	polimorf
+uskładanemu	uskładać	verb	ppas:sg:dat:m1.m2.m3.n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+węglowymi	węglowy	adj	adj:pl:inst:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+wmyślono	wmyślić	verb	imps:perf	<-- NORMALIZED | RAW -->	polimorf
+wodniaczkom	wodniaczka	subst	subst:pl:dat:f	<-- NORMALIZED | RAW -->	polimorf
+wpraszamy	wpraszać	verb	fin:pl:pri:imperf	<-- NORMALIZED | RAW -->	polimorf
+wrycia	wryć	verb	ger:pl:nom.acc:n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+wrycia	wryć	verb	ger:sg:gen:n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+wrzęchowatej	wrzęchowaty	adj	adj:sg:dat:f:pos	<-- NORMALIZED | RAW -->	polimorf
+wrzęchowatej	wrzęchowaty	adj	adj:sg:gen:f:pos	<-- NORMALIZED | RAW -->	polimorf
+wrzęchowatej	wrzęchowaty	adj	adj:sg:loc:f:pos	<-- NORMALIZED | RAW -->	polimorf
+wydyma	wydymać	verb	fin:sg:ter:imperf	<-- NORMALIZED | RAW -->	polimorf
+wyfarbujcie	wyfarbować	verb	impt:pl:sec:perf	<-- NORMALIZED | RAW -->	polimorf
+wykrzyknikowości	wykrzyknikowość	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	polimorf
+wykrzyknikowości	wykrzyknikowość	subst	subst:pl:nom.acc.voc:f	<-- NORMALIZED | RAW -->	polimorf
+wykrzyknikowości	wykrzyknikowość	subst	subst:sg:dat.loc:f	<-- NORMALIZED | RAW -->	polimorf
+wykrzyknikowości	wykrzyknikowość	subst	subst:sg:gen:f	<-- NORMALIZED | RAW -->	polimorf
+wykrzyknikowości	wykrzyknikowość	subst	subst:sg:voc:f	<-- NORMALIZED | RAW -->	polimorf
+najwykwintniejszych	wykwintny	adj	adj:pl:acc:m1:sup	<-- NORMALIZED | RAW -->	polimorf
+najwykwintniejszych	wykwintny	adj	adj:pl:gen:m1.m2.m3.f.n:sup	<-- NORMALIZED | RAW -->	polimorf
+najwykwintniejszych	wykwintny	adj	adj:pl:loc:m1.m2.m3.f.n:sup	<-- NORMALIZED | RAW -->	polimorf
+wymarzaniu	wymarzać	verb	ger:sg:dat.loc:n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+wyskarżeniem	wyskarżyć	verb	ger:sg:inst:n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+wysoczan	wysoczanin	subst	subst:pl:gen.acc:m1	<-- NORMALIZED | RAW -->	polimorf
+wyszemrywali	wyszemrywać	verb	praet:pl:m1:imperf	<-- NORMALIZED | RAW -->	polimorf
+wyżówek	wyżówka	subst	subst:pl:gen:f	<-- NORMALIZED | RAW -->	polimorf
+zabsolutyzowanych	zabsolutyzować	verb	ppas:pl:acc:m1:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+zabsolutyzowanych	zabsolutyzować	verb	ppas:pl:gen.loc:m1.m2.m3.f.n:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+zagajona	zagaić	verb	ppas:sg:nom.voc:f:perf:aff	<-- NORMALIZED | RAW -->	polimorf
+zgrzewane	zgrzewać	verb	ppas:pl:nom.acc.voc:m2.m3.f.n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+zgrzewane	zgrzewać	verb	ppas:sg:nom.acc.voc:n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+zmyłkowym	zmyłkowy	adj	adj:pl:dat:m1.m2.m3.f.n:pos	<-- NORMALIZED | RAW -->	polimorf
+zmyłkowym	zmyłkowy	adj	adj:sg:inst:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+zmyłkowym	zmyłkowy	adj	adj:sg:loc:m1.m2.m3.n:pos	<-- NORMALIZED | RAW -->	polimorf
+znajdującego	znajdować	verb	pact:sg:acc:m1.m2:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+znajdującego	znajdować	verb	pact:sg:gen:m1.m2.m3.n:imperf:aff	<-- NORMALIZED | RAW -->	polimorf
+zniszczy	zniszczyć	verb	fin:sg:ter:perf	<-- NORMALIZED | RAW -->	polimorf
+zwierzchnictwami	zwierzchnictwo	subst	subst:pl:inst:n:ncol	<-- NORMALIZED | RAW -->	polimorf
+zwilżmy	zwilżyć	verb	impt:pl:pri:perf	<-- NORMALIZED | RAW -->	polimorf
+żgaj	żgać	verb	impt:sg:sec:imperf	<-- NORMALIZED | RAW -->	polimorf
+żonobójco	żonobójca	subst	subst:sg:voc:m1	<-- NORMALIZED | RAW -->	polimorf

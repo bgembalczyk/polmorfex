@@ -8,10 +8,8 @@ from polmorfex.core.io import dump_yaml
 from polmorfex.pipeline.parsed_sources import (
     CANONICAL_POS,
     COPIED_SOURCES,
-    DIVIDER_NORM_COLUMN,
-    DIVIDER_NORM_VALUE,
-    DIVIDER_RAW_COLUMN,
-    DIVIDER_RAW_VALUE,
+    DIVIDER_COLUMN,
+    DIVIDER_VALUE,
     ParsedSources,
     ParsedSourcesOptions,
 )
@@ -357,8 +355,8 @@ def test_parse_drops_configured_columns_when_copying(
     assert rec["rows"] == 1
 
 
-def test_group_a_ccpl_two_dividers_and_bad_tags(tmp_path: Path) -> None:
-    """Normalize CCPL with two dividers, unquoting, and 4 bad tags."""
+def test_group_a_ccpl_divider_and_bad_tags(tmp_path: Path) -> None:
+    """Normalize CCPL, drop consumed source cols, fix 4 bad tags."""
     native = tmp_path / "words"
     src = native / "ccpl"
     src.mkdir(parents=True)
@@ -410,13 +408,9 @@ def test_group_a_ccpl_two_dividers_and_bad_tags(tmp_path: Path) -> None:
         .splitlines()
     )
     assert lines[0] == (
-        f"form\tlemma\tpos\tctag\t{DIVIDER_NORM_COLUMN}\t"
-        f"orth\tlex.base\tlex.ctag\t{DIVIDER_RAW_COLUMN}\tns\tdataset"
+        f"form\tlemma\tpos\tctag\t{DIVIDER_COLUMN}\tns\tdataset"
     )
-    assert lines[1] == (
-        f"no\tno\tpart\tpart\t{DIVIDER_NORM_VALUE}\t"
-        f'"no"\t"no"\t"qub"\t{DIVIDER_RAW_VALUE}\tfalse\tccpl'
-    )
+    assert lines[1] == (f"no\tno\tpart\tpart\t{DIVIDER_VALUE}\tfalse\tccpl")
     assert lines[2].startswith("Co\tco\tsubst\tsubst:sg:nom:n\t")
     assert lines[3].startswith(
         "zmniejszenie\tzmniejszyć\tverb\tger:sg:nom:n:perf:aff\t"
@@ -432,15 +426,16 @@ def test_group_a_ccpl_two_dividers_and_bad_tags(tmp_path: Path) -> None:
     rec = tables["ccpl"]["records"]
     expected_rows = 6
     assert rec["rows"] == expected_rows
-    assert rec["json_columns"] == ["orth"]
-    assert rec["columns"][:5] == [
+    assert rec["json_columns"] == []
+    assert rec["columns"] == [
         "form",
         "lemma",
         "pos",
         "ctag",
-        DIVIDER_NORM_COLUMN,
+        DIVIDER_COLUMN,
+        "ns",
+        "dataset",
     ]
-    assert rec["columns"][8] == DIVIDER_RAW_COLUMN
 
 
 def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
@@ -482,15 +477,13 @@ def test_group_a_sgjp_polimorf_nkjp1m_joins(tmp_path: Path) -> None:
             .read_text(encoding="utf-8")
             .splitlines()[1]
         )
-        assert line.startswith(
-            f"kot\tkot\tsubst\tsubst:sg:nom:m2\t{DIVIDER_NORM_VALUE}\t"
-        )
+        assert line == (f"kot\tkot\tsubst\tsubst:sg:nom:m2\t{DIVIDER_VALUE}")
     nline = (
         (output / "nkjp1m" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()[1]
     )
-    assert nline.startswith(f"hej\thej\tfrag\tfrag\t{DIVIDER_NORM_VALUE}\t")
+    assert nline == (f"hej\thej\tfrag\tfrag\t{DIVIDER_VALUE}\t1")
 
 
 def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
@@ -525,9 +518,7 @@ def test_group_b_ud_reordering_and_verb_features(tmp_path: Path) -> None:
         .splitlines()
     )
     assert lines[0] == (
-        f"form\tlemma\tpos\tctag\t{DIVIDER_NORM_COLUMN}\t"
-        "form\tlemma\tupos\tgender\taspect\tcase\tdegree\tnumber\t"
-        f"{DIVIDER_RAW_COLUMN}\tsegmentation"
+        f"form\tlemma\tpos\tctag\t{DIVIDER_COLUMN}\tsegmentation"
     )
     assert lines[1].startswith("kota\tkot\tsubst\tsubst:sg:gen:m2\t")
     assert lines[2].startswith("dawać\tdawać\tverb\tinf:imperf\t")
