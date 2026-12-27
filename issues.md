@@ -1436,12 +1436,12 @@ tylko `json_values` i `COMMON_NAME`
   zmienić `_KEPT_COLUMNS`, `_OWN_COLUMNS` i `_STORED_FEATURES` na
   publiczne `KEPT_COLUMNS`, `OWN_COLUMNS` i `STORED_FEATURES` (oraz
   dodać `__all__` obejmujące stałe modułu).
-- [ ] Przenieść `_FEATURE_PREFIX`, `_SPAN_COLUMN` i `_MORPH_SEPARATOR`
+- [x] Przenieść `_FEATURE_PREFIX`, `_SPAN_COLUMN` i `_MORPH_SEPARATOR`
   z `unisegments_metamorphosis/cleanup/compaction.py` do
   `unisegments_metamorphosis/cleanup/constants.py` jako publiczne
   `FEATURE_PREFIX`, `SPAN_COLUMN` i `MORPH_SEPARATOR` (dodać do
   `__all__`).
-- [ ] Zaktualizować użycia w `COMPACT_COLUMNS` oraz importy i odwołania
+- [x] Zaktualizować użycia w `COMPACT_COLUMNS` oraz importy i odwołania
   w `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/compaction.py`.
 - [ ] Uprościć typy wyników metod `UniSegmentsCompaction.deferral`
   (`tuple[str, tuple[str, ...]]`) i `UniSegmentsCompaction._spans`

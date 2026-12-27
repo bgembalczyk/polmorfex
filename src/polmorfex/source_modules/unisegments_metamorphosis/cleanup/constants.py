@@ -29,6 +29,11 @@ UD_FEATURES = (
     "Voice",
 )
 
+# Lifted-cell naming and the in-cell morpheme separator.
+FEATURE_PREFIX = "annotation_json.UD_feats."
+SPAN_COLUMN = "annotation_json.segmentation.span"
+MORPH_SEPARATOR = " + "
+
 KEPT_COLUMNS = ("form", "lemma", "upos", "segmentation")
 # Table columns holding one UD feature each.
 OWN_COLUMNS = {
@@ -50,10 +55,13 @@ STORED_FEATURES = {"Gender", "Animacy", *OWN_COLUMNS.values()}
 
 __all__ = [
     "COMPACT_COLUMNS",
+    "FEATURE_PREFIX",
     "INCONSISTENT_ANIMACY_REASON",
     "KEPT_COLUMNS",
+    "MORPH_SEPARATOR",
     "OWN_COLUMNS",
     "SEGMENTATION_MISMATCH_REASON",
+    "SPAN_COLUMN",
     "STORED_FEATURES",
     "UD_FEATURES",
     "UNRESTORABLE_FEATURES_REASON",

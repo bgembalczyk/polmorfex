@@ -13,10 +13,13 @@ from polmorfex.core.io import escape, json_text, unescape
 
 from .constants import (
     COMPACT_COLUMNS,
+    FEATURE_PREFIX,
     INCONSISTENT_ANIMACY_REASON,
     KEPT_COLUMNS,
+    MORPH_SEPARATOR,
     OWN_COLUMNS,
     SEGMENTATION_MISMATCH_REASON,
+    SPAN_COLUMN,
     STORED_FEATURES,
     UD_FEATURES,
     UNRESTORABLE_FEATURES_REASON,
@@ -24,10 +27,6 @@ from .constants import (
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-
-_FEATURE_PREFIX = "annotation_json.UD_feats."
-_SPAN_COLUMN = "annotation_json.segmentation.span"
-_MORPH_SEPARATOR = " + "
 
 
 class UniSegmentsCompaction:
@@ -41,7 +40,7 @@ class UniSegmentsCompaction:
         feats = {
             name: str(value)
             for name in UD_FEATURES
-            if (cell := row.get(f"{_FEATURE_PREFIX}{name}", ""))
+            if (cell := row.get(f"{FEATURE_PREFIX}{name}", ""))
             and (value := json.loads(cell)) is not None
         }
         derived = UniSegmentsCompaction._verb_features(
@@ -87,10 +86,10 @@ class UniSegmentsCompaction:
             feats |= dict(pair.split("=", 1) for pair in other.split("|"))
         out: dict[str, str] = {}
         for column in restored_columns:
-            if column.startswith(_FEATURE_PREFIX):
-                name = column.removeprefix(_FEATURE_PREFIX)
+            if column.startswith(FEATURE_PREFIX):
+                name = column.removeprefix(FEATURE_PREFIX)
                 out[column] = json_text(feats.get(name))
-            elif column == _SPAN_COLUMN:
+            elif column == SPAN_COLUMN:
                 out[column] = json_text(
                     UniSegmentsCompaction._spans(
                         unescape(cells["segmentation"])
@@ -105,16 +104,16 @@ class UniSegmentsCompaction:
         row: Mapping[str, str], columns: Sequence[str]
     ) -> tuple[str, tuple[str, ...]]:
         """Return ``(reason, columns)`` if ``row`` fails compaction."""
-        gender = row.get(f"{_FEATURE_PREFIX}Gender", "")
-        animacy = row.get(f"{_FEATURE_PREFIX}Animacy", "")
+        gender = row.get(f"{FEATURE_PREFIX}Gender", "")
+        animacy = row.get(f"{FEATURE_PREFIX}Animacy", "")
         if (gender == '"Masc"') != (animacy not in {"", "null"}):
             return INCONSISTENT_ANIMACY_REASON, (
-                f"{_FEATURE_PREFIX}Animacy",
-                f"{_FEATURE_PREFIX}Gender",
+                f"{FEATURE_PREFIX}Animacy",
+                f"{FEATURE_PREFIX}Gender",
             )
         form = unescape(row["form"])
         if (
-            "".join(unescape(row["segmentation"]).split(_MORPH_SEPARATOR))
+            "".join(unescape(row["segmentation"]).split(MORPH_SEPARATOR))
             != form
         ):
             return SEGMENTATION_MISMATCH_REASON, ("segmentation",)
@@ -126,7 +125,7 @@ class UniSegmentsCompaction:
         )
         if not bad:
             return "", ()
-        if bad == (_SPAN_COLUMN,):
+        if bad == (SPAN_COLUMN,):
             return SEGMENTATION_MISMATCH_REASON, bad
         return UNRESTORABLE_FEATURES_REASON, bad
 
@@ -154,7 +153,7 @@ class UniSegmentsCompaction:
         """Return consecutive character indices of the morphs."""
         spans: list[list[int]] = []
         start = 0
-        for morph in segmentation.split(_MORPH_SEPARATOR):
+        for morph in segmentation.split(MORPH_SEPARATOR):
             spans.append(list(range(start, start + len(morph))))
             start += len(morph)
         return spans
