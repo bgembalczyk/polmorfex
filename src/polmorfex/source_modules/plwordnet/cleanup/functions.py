@@ -41,8 +41,10 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
 )
 from polmorfex.source_modules.plwordnet.cleanup.named_tuples import (
     ExtractedEntry,
+    ExtractedSynset,
     PlwnEntryHead,
     PlwnSense,
+    SynsetRow,
 )
 from polmorfex.source_modules.plwordnet.cleanup.plwn_relation import (
     PlwnRelation,
@@ -182,9 +184,7 @@ def relation_columns(row: Mapping[str, str], prefix: str) -> list[list[Any]]:
     ]
 
 
-def extract_plwn_synset(
-    row: Mapping[str, str],
-) -> tuple[tuple[str, str, str, str, str], list[PlwnRelation], list[str]]:
+def extract_plwn_synset(row: Mapping[str, str]) -> ExtractedSynset:
     """Flatten one plWordNet synset row to normalized tuples."""
     raw_id = row["id"]
     short_id = strip_prefix(raw_id, PLWN_SYNSET_PREFIX, "synset id")
@@ -219,8 +219,8 @@ def extract_plwn_synset(
             else:
                 msg = f"Unexpected synset child tag {tag!r} in {raw_id!r}"
                 raise ValueError(msg)
-    return (
-        (row["position"], short_id, ili, pos, definition),
+    return ExtractedSynset(
+        SynsetRow(row["position"], short_id, ili, pos, definition),
         relations,
         examples,
     )

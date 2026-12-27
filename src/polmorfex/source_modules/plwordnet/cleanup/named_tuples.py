@@ -30,3 +30,21 @@ class ExtractedEntry(NamedTuple):
 
     head: PlwnEntryHead
     senses: list[PlwnSense]
+
+
+class SynsetRow(NamedTuple):
+    """Identity columns of one plWordNet synset row."""
+
+    position: str
+    synset_id: str
+    ili: str
+    pos: str
+    definition: str
+
+
+class ExtractedSynset(NamedTuple):
+    """One flattened plWordNet synset row."""
+
+    flat: SynsetRow
+    relations: list[PlwnRelation]
+    examples: list[str]
