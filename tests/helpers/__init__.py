@@ -57,8 +57,7 @@ from tests.helpers.fixtures import (
     sources,
 )
 from tests.helpers.kaikki_en import (
-    KAikki_EN_SOURCE,
-    KAikki_EN_TREE,
+    KAIKKI_EN_TREE,
     kaikki_en_adjective_record,
     kaikki_en_declined,
     kaikki_en_export_listed,
@@ -181,6 +180,7 @@ __all__ = [
     "FULL_TOKEN",
     "IDENTIFIED",
     "JSON_COLUMNS",
+    "KAIKKI_EN_TREE",
     "KOT",
     "KTO",
     "NEG",
@@ -204,8 +204,6 @@ __all__ = [
     "UW_YEARS",
     "WIKTIONARY_PREFIX_ITEM_SPEC",
     "WORDS",
-    "KAikki_EN_SOURCE",
-    "KAikki_EN_TREE",
     "Token",
     "adecl_paradigm",
     "affix",

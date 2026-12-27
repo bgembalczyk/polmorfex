@@ -4,7 +4,10 @@ import json
 from typing import TYPE_CHECKING, Any
 
 from polmorfex.pipeline.etymology_cleanup import EtymologyNode
-from polmorfex.pipeline.kaikki_en_cleanup import paradigm_summary
+from polmorfex.pipeline.kaikki_en_cleanup import (
+    KAIKKI_EN_SOURCE,
+    paradigm_summary,
+)
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
@@ -18,9 +21,7 @@ from tests.helpers.raw_exports import write_raw_jsonl
 if TYPE_CHECKING:
     from pathlib import Path
 
-KAikki_EN_SOURCE = "kaikki_enwiktionary"
-
-KAikki_EN_TREE = "Etymology tree\nLatin radiusbor.\nPolish radio\n"
+KAIKKI_EN_TREE = "Etymology tree\nLatin radiusbor.\nPolish radio\n"
 
 
 def kaikki_en_row(**cells: object) -> dict[str, str]:
@@ -187,12 +188,12 @@ def kaikki_en_export_listed(
     tmp_path: Path, records: list[dict[str, Any]]
 ) -> tuple[Path, dict[str, Any]]:
     """Run Stage 00b on ``records``; return its directory and tables."""
-    singleton_lists_write_manifest(tmp_path / "sources", KAikki_EN_SOURCE)
+    singleton_lists_write_manifest(tmp_path / "sources", KAIKKI_EN_SOURCE)
     keys = {key: None for record in records for key in record}
     keys.pop("dataset")
     write_raw_jsonl(
         tmp_path / "raw",
-        KAikki_EN_SOURCE,
+        KAIKKI_EN_SOURCE,
         "en.jsonl.gz",
         records,
         json_columns=list(keys),
@@ -203,11 +204,11 @@ def kaikki_en_export_listed(
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",
             output_dir=out,
-            sources=(KAikki_EN_SOURCE,),
+            sources=(KAIKKI_EN_SOURCE,),
         )
     )
     summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    return out, summary["tables"][KAikki_EN_SOURCE]
+    return out, summary["tables"][KAIKKI_EN_SOURCE]
 
 
 def kaikki_en_rows(path: Path) -> list[dict[str, str]]:

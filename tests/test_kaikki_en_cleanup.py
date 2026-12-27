@@ -16,6 +16,7 @@ from polmorfex.pipeline.kaikki_deferral import (
     template_reason,
 )
 from polmorfex.pipeline.kaikki_en_cleanup import (
+    KAIKKI_EN_SOURCE,
     kaikki_en_deferral_hit,
     link_reasons,
     paradigm_mismatch,
@@ -30,8 +31,7 @@ from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
 )
 from tests.helpers import (
-    KAikki_EN_SOURCE,
-    KAikki_EN_TREE,
+    KAIKKI_EN_TREE,
     kaikki_en_adjective_record,
     kaikki_en_declined,
     kaikki_en_export_listed,
@@ -340,7 +340,7 @@ def test_helper_templates_do_not_keep_a_form(head: str, table: str) -> None:
     matched = next(
         (
             split.table_name
-            for split in TABLE_SPLITS[KAikki_EN_SOURCE]
+            for split in TABLE_SPLITS[KAIKKI_EN_SOURCE]
             if split.matches(row)
         ),
         "records",
@@ -353,10 +353,10 @@ def test_helper_templates_do_not_keep_a_form(head: str, table: str) -> None:
     [
         (
             "radius",
-            KAikki_EN_TREE + "From German Radio.",
+            KAIKKI_EN_TREE + "From German Radio.",
             "etymology_tree_link",
         ),
-        ("Radio", KAikki_EN_TREE + "From German Radio.", ""),
+        ("Radio", KAIKKI_EN_TREE + "From German Radio.", ""),
         (
             "radio",
             "From x. Compare English (radio), radio.",
@@ -387,17 +387,17 @@ def test_link_reasons_unexpected_text(text: str) -> None:
 
 def test_etymology_text_is_not_stored(tmp_path: Path) -> None:
     """``etymology_text`` reaches the rules but no table."""
-    write_manifest(tmp_path / "sources", KAikki_EN_SOURCE)
+    write_manifest(tmp_path / "sources", KAIKKI_EN_SOURCE)
     record = {
         "word": "radio",
         "pos": "noun",
         "etymology_links": [["radio", "radio#Latin"], ["x", "x#Latin"]],
-        "etymology_text": KAikki_EN_TREE + "From x.",
-        "dataset": KAikki_EN_SOURCE,
+        "etymology_text": KAIKKI_EN_TREE + "From x.",
+        "dataset": KAIKKI_EN_SOURCE,
     }
     write_raw_jsonl(
         tmp_path / "raw",
-        KAikki_EN_SOURCE,
+        KAIKKI_EN_SOURCE,
         "en.jsonl.gz",
         [record, record | {"word": "k*rwa"}],
         json_columns=["word", "pos", "etymology_links", "etymology_text"],
@@ -408,11 +408,11 @@ def test_etymology_text_is_not_stored(tmp_path: Path) -> None:
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",
             output_dir=out,
-            sources=(KAikki_EN_SOURCE,),
+            sources=(KAIKKI_EN_SOURCE,),
         )
     )
     tables = [*out.rglob("*.tsv"), out / "SUMMARY.yaml"]
-    assert (out / "deferred" / KAikki_EN_SOURCE / "records.tsv") in tables
+    assert (out / "deferred" / KAIKKI_EN_SOURCE / "records.tsv") in tables
     for path in tables:
         assert "etymology_text" not in path.read_text("utf-8"), path
 
@@ -431,10 +431,10 @@ def test_derived_values_round_trip(tmp_path: Path) -> None:
     ]
     records[-1]["forms"][3]["form"] = "kre"
     columns = ["word", "pos", "head_templates", "forms", "senses"]
-    write_manifest(tmp_path / "sources", KAikki_EN_SOURCE)
+    write_manifest(tmp_path / "sources", KAIKKI_EN_SOURCE)
     write_raw_jsonl(
         tmp_path / "raw",
-        KAikki_EN_SOURCE,
+        KAIKKI_EN_SOURCE,
         "en.jsonl.gz",
         records,
         json_columns=columns,
@@ -445,11 +445,11 @@ def test_derived_values_round_trip(tmp_path: Path) -> None:
             raw_dir=tmp_path / "raw",
             sources_dir=tmp_path / "sources",
             output_dir=out,
-            sources=(KAikki_EN_SOURCE,),
+            sources=(KAIKKI_EN_SOURCE,),
         )
     )
     stored = (
-        (out / KAikki_EN_SOURCE / "records.tsv")
+        (out / KAIKKI_EN_SOURCE / "records.tsv")
         .read_text("utf-8")
         .splitlines()
     )
@@ -465,7 +465,7 @@ def test_derived_values_round_trip(tmp_path: Path) -> None:
             ["record_row\thead_templates.name", '5\t"pl-prop"'],
         ),
     ):
-        path = out / KAikki_EN_SOURCE / f"{name}.tsv"
+        path = out / KAIKKI_EN_SOURCE / f"{name}.tsv"
         assert path.read_text("utf-8").splitlines() == rows
 
 
@@ -597,9 +597,9 @@ def test_listed_records_are_deferred(tmp_path: Path) -> None:
         kaikki_en_listed("lis", "Hash0005"),
     ]
     out, _ = kaikki_en_export_listed(tmp_path, records)
-    active = out / KAikki_EN_SOURCE
+    active = out / KAIKKI_EN_SOURCE
     assert kaikki_en_words(
-        out / "deferred" / KAikki_EN_SOURCE / "records.tsv"
+        out / "deferred" / KAIKKI_EN_SOURCE / "records.tsv"
     ) == [
         ("dom", "lemma_with_forms"),
         ("ów", "lemma_with_form_of"),
@@ -755,7 +755,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
         )
     )
     out, tables = kaikki_en_export_listed(tmp_path, [*variants, *lemmas])
-    deferred = out / "deferred" / KAikki_EN_SOURCE
+    deferred = out / "deferred" / KAIKKI_EN_SOURCE
     assert [
         (row["inflected_row"], row["defer_reason"])
         for row in kaikki_en_rows(
@@ -780,7 +780,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     summary = split["deferred_elements"]["alternatives"]
     assert summary["columns"][0] == "record_row"
     kept = kaikki_en_rows(
-        out / KAikki_EN_SOURCE / "declinable_forms_alternatives.tsv"
+        out / KAIKKI_EN_SOURCE / "declinable_forms_alternatives.tsv"
     )
     assert [(row["record_row"], list(row)) for row in kept] == [
         ("1", ["record_row", "form"])
@@ -821,14 +821,14 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     assert [
         row["display"]
         for row in kaikki_en_rows(
-            out / KAikki_EN_SOURCE / "etymology_links.tsv"
+            out / KAIKKI_EN_SOURCE / "etymology_links.tsv"
         )
     ] == ['"volley"', '"dd"']
     # The template of a deferred node is not written either.
     assert [
         row["record_row"]
         for row in kaikki_en_rows(
-            out / KAikki_EN_SOURCE / "etymology_templates.tsv"
+            out / KAIKKI_EN_SOURCE / "etymology_templates.tsv"
         )
     ] == ["13"]
     assert [
@@ -841,7 +841,7 @@ def test_listed_elements_are_deferred(tmp_path: Path) -> None:
     assert [
         row["inflected_row"]
         for row in kaikki_en_rows(
-            out / KAikki_EN_SOURCE / "inflected_forms_categories.tsv"
+            out / KAIKKI_EN_SOURCE / "inflected_forms_categories.tsv"
         )
     ] == ["1", "2", "3", "5"]
 
@@ -879,14 +879,14 @@ def test_dropped_columns_are_restored(
     records.append(adjective)
 
     out, _ = kaikki_en_export_listed(tmp_path / "listed", records)
-    header = (out / KAikki_EN_SOURCE / "records.tsv").read_text("utf-8")
+    header = (out / KAIKKI_EN_SOURCE / "records.tsv").read_text("utf-8")
     assert "forms.form" not in header.splitlines()[0].split("\t")
-    templates = out / KAikki_EN_SOURCE / "etymology_templates.tsv"
+    templates = out / KAIKKI_EN_SOURCE / "etymology_templates.tsv"
     assert templates.read_text("utf-8").splitlines()[0].split("\t") == [
         "record_row",
         "name",
     ]
-    variants = out / KAikki_EN_SOURCE / "declinable_forms_alternatives.tsv"
+    variants = out / KAIKKI_EN_SOURCE / "declinable_forms_alternatives.tsv"
     assert "tags" not in variants.read_text("utf-8").splitlines()[0]
     with ExitStack() as stack:
         writer = TableTsvWriter.open(
@@ -895,9 +895,9 @@ def test_dropped_columns_are_restored(
         with pytest.raises(ValueError, match="leaves out 'a'"):
             writer.write_public(("y", "b"), None, sampled=False)
         files = TableFiles(
-            tmp_path, KAikki_EN_SOURCE, public=True, layout=cast("Any", None)
+            tmp_path, KAIKKI_EN_SOURCE, public=True, layout=cast("Any", None)
         )
         files.write_row(writer, ("x", "b"), (True, "b"))
     # The sample row keeps its source after the column leaves.
     sample = (tmp_path / "sample_t.tsv").read_text("utf-8")
-    assert sample.splitlines() == ["b\tsources", f"b\t{KAikki_EN_SOURCE}"]
+    assert sample.splitlines() == ["b\tsources", f"b\t{KAIKKI_EN_SOURCE}"]
