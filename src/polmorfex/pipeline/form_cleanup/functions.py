@@ -35,6 +35,7 @@ from polmorfex.pipeline.form_cleanup.result_types import (
     DeduplicatedRowLists,
     FilteredTemplateGroup,
     FormLists,
+    LongCompanionEntry,
     SplitDeferredForms,
 )
 from polmorfex.pipeline.form_cleanup.section_state import SectionState
@@ -140,6 +141,28 @@ def companion_tables_for(
         ):
             result.append(CompanionTableMatch(spec, matched))
     return tuple(result)
+
+
+def iter_long_companion_file(
+    path: Path, key_col: str, long_col: str, val_col: str
+) -> Iterator[LongCompanionEntry]:
+    """Stream grouped ``(row_num, {val_col: json_list})`` entries."""
+    current_row: int | None = None
+    items: list[object] = []
+    for batch in read_tsv_batches_arrow(path, [key_col, long_col]):
+        keys = str_column(batch, key_col)
+        vals = str_column(batch, long_col)
+        for key_s, val_s in zip(keys, vals, strict=True):
+            row_num = int(key_s)
+            if current_row is not None and row_num != current_row:
+                yield LongCompanionEntry(
+                    current_row, {val_col: json_text(items)}
+                )
+                items = []
+            current_row = row_num
+            items.append(json.loads(val_s))
+    if current_row is not None:
+        yield LongCompanionEntry(current_row, {val_col: json_text(items)})
 
 
 def deduplicated_lists_for(

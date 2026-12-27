@@ -1,38 +1,23 @@
 """Merges companion TSV tables onto rows in stage 00b cleanup."""
 
-import json
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.core.io import json_text, read_tsv_batches_arrow, str_column
 from polmorfex.pipeline.form_cleanup.constants import (
     COMPANION_TABLES_KEY,
     ROW_KEY_COLUMNS,
 )
-from polmorfex.pipeline.form_cleanup.functions import resolve_dictionary_path
+from polmorfex.pipeline.form_cleanup.functions import (
+    iter_long_companion_file,
+    resolve_dictionary_path,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
 
-
-def _iter_long_companion_file(
-    path: Path, key_col: str, long_col: str, val_col: str
-) -> Iterator[tuple[int, dict[str, str]]]:
-    """Stream grouped ``(row_num, {val_col: json_list})`` entries."""
-    current_row: int | None = None
-    items: list[object] = []
-    for batch in read_tsv_batches_arrow(path, [key_col, long_col]):
-        keys = str_column(batch, key_col)
-        vals = str_column(batch, long_col)
-        for key_s, val_s in zip(keys, vals, strict=True):
-            row_num = int(key_s)
-            if current_row is not None and row_num != current_row:
-                yield current_row, {val_col: json_text(items)}
-                items = []
-            current_row = row_num
-            items.append(json.loads(val_s))
-    if current_row is not None:
-        yield current_row, {val_col: json_text(items)}
+    from polmorfex.pipeline.form_cleanup.result_types import (
+        LongCompanionEntry,
+    )
 
 
 class CompanionMerger:
@@ -44,8 +29,8 @@ class CompanionMerger:
             tuple[
                 tuple[str, ...],
                 str,
-                Iterator[tuple[int, dict[str, str]]],
-                tuple[int, dict[str, str]] | None,
+                Iterator[LongCompanionEntry],
+                LongCompanionEntry | None,
             ]
         ] = []
         raw_tables: Mapping[str, Mapping[str, Any]] = summary.get(
@@ -69,7 +54,7 @@ class CompanionMerger:
                 comp_path = resolve_dictionary_path(
                     table_path, table_rel, str(rel_path)
                 )
-                stream = _iter_long_companion_file(
+                stream = iter_long_companion_file(
                     comp_path, key_col, long_col, val_cols[0]
                 )
                 head = next(stream, None)
@@ -88,8 +73,8 @@ class CompanionMerger:
         for idx, (val_cols, default_val, stream, head) in enumerate(
             self._streams
         ):
-            if head is not None and head[0] == row_num:
-                cells.update(head[1])
+            if head is not None and head.row_num == row_num:
+                cells.update(head.values)
                 for col in val_cols:
                     cells.setdefault(col, default_val)
                 self._streams[idx] = (

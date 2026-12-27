@@ -25,6 +25,13 @@ class CompanionTableMatch(NamedTuple):
     columns: tuple[str, ...]
 
 
+class LongCompanionEntry(NamedTuple):
+    """One grouped row of a long-format companion table."""
+
+    row_num: int
+    values: dict[str, str]
+
+
 class DeduplicatedListGroup(NamedTuple):
     """Row with deduplicated synchronized lists and removed count."""
 

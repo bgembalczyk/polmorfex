@@ -623,7 +623,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
   usuniętych pozycji, dopasowanie kolumn tabel towarzyszących oraz
   odzyskanie pierwotnych list po scaleniu odłożonych form. Uruchomić
   testy czyszczenia form i standardowe bramki projektu.
-- [ ] Przenieść `_iter_long_companion_file` z
+- [x] Przenieść `_iter_long_companion_file` z
   `pipeline/form_cleanup/companion_merger.py` do
   `pipeline/form_cleanup/functions.py` jako publiczne
   `iter_long_companion_file`. Uprościć typ wyniku przez nazwany typ
