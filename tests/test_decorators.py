@@ -1,30 +1,9 @@
 """Tests for the atomic stage decorator classes."""
 
-from dataclasses import dataclass
 from pathlib import Path
 
 from polmorfex.core.io import atomic_stage
-
-
-@dataclass(frozen=True)
-class DemoOptions:
-    """Options of the demo stage."""
-
-    output_dir: Path
-
-
-def build(options: DemoOptions | None) -> Path:
-    """Write a marker file into the pending directory."""
-    assert options is not None
-    marker = options.output_dir / "result.txt"
-    marker.write_text("done\n", encoding="utf-8")
-    return marker
-
-
-def named_build(options: DemoOptions | None) -> Path:
-    """Write the named demo marker."""
-    assert options is not None
-    return options.output_dir / "named.txt"
+from tests.helpers import DemoOptions, build, named_build
 
 
 def test_stage_accepts_every_option_form(tmp_path: Path) -> None:

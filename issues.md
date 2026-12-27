@@ -1591,7 +1591,7 @@ tylko `json_values` i `COMMON_NAME`
   `_words`.
 - [x] Przenieść z `tests/test_downloads_guard.py` do `tests/helpers/`:
   `GuardOptions` i `write_marker`.
-- [ ] Przenieść z `tests/test_decorators.py` do `tests/helpers/`:
+- [x] Przenieść z `tests/test_decorators.py` do `tests/helpers/`:
   `DemoOptions`, `build` i `named_build`.
 - [ ] Przenieść fiksturę `unlisted` z `tests/conftest.py` do
   `tests/helpers/` (np. `tests/helpers/fixtures.py`), zachowując jej

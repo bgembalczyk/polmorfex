@@ -51,6 +51,11 @@ from tests.helpers.constants import (
     WIKTIONARY_PREFIX_ITEM_SPEC,
     Token,
 )
+from tests.helpers.decorators import (
+    DemoOptions,
+    build,
+    named_build,
+)
 from tests.helpers.downloads import (
     GuardOptions,
     write_marker,
@@ -208,12 +213,14 @@ __all__ = [
     "UW_YEARS",
     "WIKTIONARY_PREFIX_ITEM_SPEC",
     "WORDS",
+    "DemoOptions",
     "GuardOptions",
     "Token",
     "adecl_paradigm",
     "affix",
     "annotated",
     "assert_round_trip",
+    "build",
     "ccpl_merge_forms",
     "ccpl_merge_sentence",
     "ccpl_record",
@@ -254,6 +261,7 @@ __all__ = [
     "load_yaml_mapping",
     "make_sense",
     "merge",
+    "named_build",
     "nkjp_sentence",
     "options",
     "parse_cli",
