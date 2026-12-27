@@ -567,7 +567,7 @@ Zaktualizowane 2026-12-25 do obecnego kodu. Polecenie użytkownika
 - Wykonanie (2026-12-26): wszystkie 10 modułów podzielone na pakiety
   krokami REF-378a–j8; ostatni krok j8 przeniósł klasy i helpery
   `form_cleanup` do modułów pakietu; bramki zielone.
-- [ ] Dokończyć upublicznienie klasy w
+- [x] Dokończyć upublicznienie klasy w
   `pipeline/etymology_cleanup/html_text_stripper.py`. Zmienić nazwę
   `_HtmlTextStripper` na `HtmlTextStripper`, dodać docstring
   `__init__` i zaktualizować wywołanie w `strip_html`. Zachować

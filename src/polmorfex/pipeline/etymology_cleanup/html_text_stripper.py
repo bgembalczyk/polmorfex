@@ -8,10 +8,11 @@ from polmorfex.pipeline.etymology_cleanup.constants import (
 )
 
 
-class _HtmlTextStripper(HTMLParser):
+class HtmlTextStripper(HTMLParser):
     """Extract plain text from HTML fragments via stdlib HTMLParser."""
 
     def __init__(self) -> None:
+        """Initialize the stripper with an empty list of text parts."""
         super().__init__()
         self._parts: list[str] = []
 
@@ -26,7 +27,7 @@ class _HtmlTextStripper(HTMLParser):
 
 def strip_html(text: str) -> str:
     """Strip HTML tags from ``text`` using stdlib ``HTMLParser``."""
-    stripper = _HtmlTextStripper()
+    stripper = HtmlTextStripper()
     stripper.feed(text)
     stripper.close()
     return _WHITESPACE_RE.sub(" ", stripper.text()).strip()
