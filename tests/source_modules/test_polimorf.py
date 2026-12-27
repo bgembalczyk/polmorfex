@@ -3,11 +3,11 @@
 import json
 from typing import TYPE_CHECKING, Any
 
-import pyarrow.parquet as pq
 import pytest
 
 from polmorfex.core.io import dump_yaml
-from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
+from polmorfex.pipeline.lifted_tables.row import Row
+from polmorfex.pipeline.normalized_words import Normalized
 from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
@@ -250,12 +250,11 @@ def test_entries_are_the_same_as_in_the_source(tmp_path: Path) -> None:
     """Stage 00c sees every row once, with its category and quotes."""
     rows = [NEG, KOT, FIRM, KTO, PO, AFF, KOT]
     out, tables = export(tmp_path, rows)
-    normalized = tmp_path / "normalized"
-    ExportedTable.export(
-        normalized,
-        frozenset({"polimorf"}),
-        RawSource(out, "polimorf", tables),
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    items = Normalized.normalize_words(
+        "polimorf",
+        Row.read(RawSource(out, "polimorf", tables).extract_words(scratch)),
     )
-    table = pq.read_table(normalized / "polimorf" / "entries.parquet")
-    entries = [(row["form"], row["lemma"]) for row in table.to_pylist()]
+    entries = [(item.entry.form, item.entry.lemma) for item in items]
     assert entries == [row[:2] for row in (KOT, FIRM, KTO, PO, AFF, NEG)]

@@ -1,15 +1,18 @@
 """Tests for the Stage 00c source exports."""
 
+from contextlib import ExitStack
 from typing import TYPE_CHECKING
 
 import pyarrow.parquet as pq
 
-from polmorfex.core.io import dump_yaml
+from polmorfex.core.io import dump_yaml, sample_path_of, thinning_hash
+from polmorfex.core.io.sampled_line_writer import LineSampler
 from polmorfex.core.types import Inflection
 from polmorfex.pipeline.lifted_tables.row import Row
 from polmorfex.pipeline.normalized_words import ADAPTERS, Normalized
 from polmorfex.pipeline.parsed_parquet import (
     PARQUET_FILENAME,
+    PROVENANCE,
     Written,
 )
 from polmorfex.pipeline.parsed_parquet import written as written_module
@@ -21,7 +24,7 @@ from polmorfex.pipeline.parsed_sources import (
 from polmorfex.pipeline.parsed_sources import (
     parsed_sources as parsed_sources_module,
 )
-from polmorfex.pipeline.parsed_sources.exported_table import ExportedTable
+from polmorfex.pipeline.parsed_sources.constants import COLUMNS
 from polmorfex.pipeline.source_words.raw_source import RawSource
 from polmorfex.pipeline.word_extraction import SOURCE_READERS
 from polmorfex.readers import Entry
@@ -96,12 +99,33 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
         }
     }
     output = tmp_path / "normalized"
-    exported = ExportedTable.export(
-        output,
-        frozenset({"morphynet"}),
-        RawSource(native, "morphynet", {"words.tsv": table}),
-    )
-    path = output / exported.path
+    path = output / "morphynet" / PARQUET_FILENAME
+    path.parent.mkdir(parents=True)
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    raw_source = RawSource(native, "morphynet", {"words.tsv": table})
+    with ExitStack() as stack:
+        sampler = LineSampler(
+            stack,
+            sample_path_of(path).with_suffix(".tsv"),
+            (*COLUMNS, *PROVENANCE),
+            lambda line: thinning_hash(line.split("\t", 1)[0]),
+        )
+        sampler.write_header()
+        items = Normalized.normalize_words(
+            "morphynet", Row.read(raw_source.extract_words(scratch))
+        )
+        written = Written.write_parquet(
+            path,
+            "morphynet",
+            sampler.sample_items(
+                items,
+                word_of=lambda item: item.entry.sample_key(),
+                line_of=lambda item: item.sample_line("morphynet"),
+            ),
+        )
+    sampler.keep_columns(written.columns)
+    sample_summary = sampler.sample_summary(output)
     rows = pq.read_table(path).to_pylist()
     assert [row["source_field"] for row in rows] == [
         "source_word",
@@ -112,7 +136,7 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     assert "source_file" not in rows[0]
     assert [row["form"] for row in rows] == ["kot", "kotek"]
     # Only the columns with a value are in the table and its sample.
-    kept = exported.columns
+    kept = list(written.columns)
     assert pq.read_schema(path).names == kept
     assert {"form", "token", "form_key", "sources"} <= set(kept)
     assert {"affix", "pos", "links"} <= set(kept)
@@ -120,8 +144,8 @@ def test_normalization_keeps_source_record_provenance(tmp_path: Path) -> None:
     sample = path.with_name("sample_entries.tsv")
     header = sample.read_text(encoding="utf-8").split("\n", 1)[0]
     assert header.split("\t") == kept
-    assert exported.sample_file is not None
-    assert exported.sample_file["columns"] == kept
+    assert sample_summary is not None
+    assert sample_summary["columns"] == kept
 
 
 def test_parse_copies_only_configured_00b_sources(
