@@ -14,11 +14,14 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_DC_TYPE_KEY,
 )
 from tests.helpers import (
+    export_sgjp,
     load_yaml_mapping,
+    stored_rows,
+    table_summary,
     write_manifest,
     write_raw_jsonl,
 )
-from tests.source_modules import test_polimorf, test_sgjp
+from tests.source_modules import test_polimorf
 from tests.test_plwordnet_cleanup import (
     entry,
     export,
@@ -90,16 +93,14 @@ def test_sgjp_lexemes_leave_with_all_their_rows(tmp_path: Path) -> None:
             "lexeme_with_qualifier",
         ),
     ]
-    out = test_sgjp.export_sgjp(
-        tmp_path, [*kept, *(line for line, _ in aside)]
-    )
+    out = export_sgjp(tmp_path, [*kept, *(line for line, _ in aside)])
     deferred = out / "deferred/sgjp/records.tsv"
     assert reasons_of(deferred, "form") == [
         (line.split()[0], reason) for line, reason in aside
     ]
     assert rows_of(deferred)[0]["lemma"] == "Kot:Sm1"
-    assert test_sgjp.stored_rows(out, "lexemes") == [["kot"], ["ale"]]
-    shared = test_sgjp.table_summary(out)["shared_cells"]
+    assert stored_rows(out, "lexemes") == [["kot"], ["ale"]]
+    shared = table_summary(out)["shared_cells"]
     assert shared["dropped_columns"] == {
         "homonym": "",
         "name_category": "",
@@ -117,10 +118,10 @@ def test_sgjp_scattered_rows_are_paired_without_deferred_ones(
     ]
     listed = [f"{line} _ daw." for line in plain]
     other = "ale ale conj"
-    out = test_sgjp.export_sgjp(
+    out = export_sgjp(
         tmp_path, [plain[0], other, listed[0], listed[1], plain[1]]
     )
-    assert [row[0] for row in test_sgjp.stored_rows(out)] == [
+    assert [row[0] for row in stored_rows(out)] == [
         "robiony",
         "ale",
     ]

@@ -16,6 +16,16 @@ TEXT = st.text()
 NKJP_COLUMNS = ["cposes", "lemmas", "nps", "poses", "tags", "tokens"]
 
 
+SGJP_COLUMNS = (
+    "form",
+    "lemma",
+    "tag",
+    "name_category",
+    "qualifier",
+    "dataset",
+)
+
+
 DC = "{https://globalwordnet.github.io/schemas/dc/}"
 
 

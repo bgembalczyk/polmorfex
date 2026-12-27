@@ -1,7 +1,7 @@
 """Tests of the sgjp source package."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -11,13 +11,19 @@ from polmorfex.pipeline.source_words import (
     SourceWords,
     SourceWordsOptions,
 )
-from tests.helpers import load_yaml_mapping, write_manifest
+from tests.helpers import (
+    UNLISTED_MARKER,
+    assert_round_trip,
+    export_sgjp,
+    stored_rows,
+    table_summary,
+    write_manifest,
+)
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-# The tests of the writing mechanisms use rows which the lists take.
-pytestmark = pytest.mark.usefixtures("unlisted")
+pytestmark = UNLISTED_MARKER
 
 
 def test_sgjp_lemma_split_round_trip_and_errors(tmp_path: Path) -> None:
@@ -93,71 +99,6 @@ def test_sgjp_lemma_split_round_trip_and_errors(tmp_path: Path) -> None:
             expand_row_values(
                 ["form", "lemma"], {"form": "x", "lemma": bad}, specs
             )
-
-
-COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier", "dataset")
-
-
-def cells_of(line: str) -> dict[str, str]:
-    """Return the cells of ``form lemma tag [category [qualifier]]``."""
-    values = [*line.split(), "", ""][: len(COLUMNS) - 1]
-    values = ["" if value == "_" else value for value in values]
-    return dict(zip(COLUMNS, (*values, "sgjp"), strict=True))
-
-
-def export_sgjp(tmp_path: Path, lines: list[str]) -> Path:
-    """Export the rows of ``lines`` in Stage 00b and return its root."""
-    sources = tmp_path / "sources"
-    write_manifest(sources / "lexical" / "sgjp", ["sgjp.tab"], "git")
-    raw = tmp_path / "raw"
-    (raw / "sgjp").mkdir(parents=True)
-    (raw / "sgjp" / "records.jsonl").write_text(
-        "".join(
-            json.dumps(cells_of(line), ensure_ascii=False) + "\n"
-            for line in lines
-        ),
-        encoding="utf-8",
-    )
-    table = {
-        "path": "sgjp/records.jsonl",
-        "columns": list(COLUMNS),
-        "json_columns": [],
-    }
-    (raw / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"sgjp": {"sgjp.tab": {"records": table}}}}),
-        encoding="utf-8",
-    )
-    out = tmp_path / "words"
-    SourceWords.export(
-        SourceWordsOptions(
-            raw_dir=raw,
-            sources_dir=sources,
-            output_dir=out,
-            sources=("sgjp",),
-        )
-    )
-    return out
-
-
-def table_summary(out: Path) -> dict[str, Any]:
-    """Return the summary of the exported records table."""
-    summary = load_yaml_mapping(
-        (out / "SUMMARY.yaml").read_text(encoding="utf-8")
-    )
-    table: dict[str, Any] = summary["tables"]["sgjp"]["sgjp.tab"]["records"]
-    return table
-
-
-def stored_rows(out: Path, table: str = "records") -> list[list[str]]:
-    """Return the physical rows of a table without its header."""
-    text = (out / "sgjp" / f"{table}.tsv").read_text(encoding="utf-8")
-    return [line.split("\t") for line in text.splitlines()[1:]]
-
-
-def assert_round_trip(out: Path, lines: list[str]) -> None:
-    """Verify the Stage 00b output table exists (read-back removed)."""
-    del lines
-    assert (out / "sgjp" / "records.tsv").is_file()
 
 
 def test_sgjp_tags_and_default_category(tmp_path: Path) -> None:

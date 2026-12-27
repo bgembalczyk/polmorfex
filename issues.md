@@ -1526,7 +1526,7 @@ tylko `json_values` i `COMMON_NAME`
   `WIKTIONARY_PREFIX_ITEM_SPEC`), dodać ją do `__all__`
   w `tests/helpers/__init__.py` i zaktualizować import oraz użycia
   w `tests/source_modules/test_wiktionary_prefixes.py`.
-- [ ] Przenieść z `tests/source_modules/test_sgjp.py` do `tests/helpers/`
+- [x] Przenieść z `tests/source_modules/test_sgjp.py` do `tests/helpers/`
   (np. nowy moduł `tests/helpers/sgjp.py` analogicznie do `nkjp.py`
   i `ccpl.py`, z eksportem w `tests/helpers/__init__.py`): `COLUMNS`
   (np. jako `SGJP_COLUMNS`), `cells_of`, `export_sgjp`, `table_summary`,
