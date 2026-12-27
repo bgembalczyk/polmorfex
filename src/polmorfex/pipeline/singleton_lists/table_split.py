@@ -1,24 +1,18 @@
 """Table-split rules for Stage 00b singleton-list unwrapping."""
 
-import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
+
+from polmorfex.pipeline.form_cleanup.functions import filter_template_group
+from polmorfex.pipeline.singleton_lists.functions import (
+    cell_has_value,
+    only_alternatives,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from polmorfex.pipeline.form_cleanup import TemplateFilterRule
-
-
-def _only_alternatives(row: Mapping[str, str]) -> bool:
-    """Return whether every form of ``row`` is a sourceless variant."""
-    tags = json.loads(row.get("forms.tags") or "[]") or []
-    sources = json.loads(row.get("forms.source") or "[]") or []
-    return (
-        bool(tags)
-        and all("alternative" in (item or ()) for item in tags)
-        and not any(sources)
-    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,17 +35,6 @@ class TableSplit:
 
     def matches(self, row: Mapping[str, str]) -> bool:
         """Return whether ``row`` belongs to this sub-table."""
-        # Local imports: functions.py imports TableSplit from this
-        # module at module level, so a top-level import would be
-        # circular. cell_has_value is used at runtime, so it cannot
-        # move into the TYPE_CHECKING block either.
-        from polmorfex.pipeline.form_cleanup import (  # noqa: PLC0415
-            filter_template_group,
-        )
-        from polmorfex.pipeline.singleton_lists.functions import (  # noqa: PLC0415
-            cell_has_value,
-        )
-
         column, cell = self.ignored_if
         if self.ignored_templates and row.get(column) == cell:
             row, _ = filter_template_group(row, self.ignored_templates)
@@ -60,7 +43,7 @@ class TableSplit:
             return False
         allowed = (
             self.alternative_columns
-            if self.alternative_columns and _only_alternatives(row)
+            if self.alternative_columns and only_alternatives(row)
             else ()
         )
         if any(

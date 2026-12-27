@@ -471,6 +471,17 @@ def cell_has_value(cell: str) -> bool:
     return has_value(value)
 
 
+def only_alternatives(row: Mapping[str, str]) -> bool:
+    """Return whether every form of ``row`` is a sourceless variant."""
+    tags = json.loads(row.get("forms.tags") or "[]") or []
+    sources = json.loads(row.get("forms.source") or "[]") or []
+    return (
+        bool(tags)
+        and all("alternative" in (item or ()) for item in tags)
+        and not any(sources)
+    )
+
+
 def sparse_hits(
     row: Mapping[str, str], columns: Sequence[str]
 ) -> tuple[str, ...]:
