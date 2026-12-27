@@ -1,214 +1,325 @@
-lemma	pos	DIVIDER	kind	examples	sources
-aczka	afiks	<-- NORMALIZED | RAW -->	suffix	pływaczka,obieraczka,białaczka,żółtaczka,padaczka	wiktionary_suffixes
-ada	afiks	<-- NORMALIZED | RAW -->	suffix	błazenada	wiktionary_suffixes
-aj	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	mazgaj	wiktionary_suffixes
-al	afiks	<-- NORMALIZED | RAW -->	suffix	nochal	wiktionary_suffixes
-alia	afiks	<-- NORMALIZED | RAW -->	suffix	generalia	wiktionary_suffixes
-alka	afiks	<-- NORMALIZED | RAW -->	suffix	umywalka	wiktionary_suffixes
-alność	afiks	<-- NORMALIZED | RAW -->	suffix	umieralność	wiktionary_suffixes
-an	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chloran,młodzian	wiktionary_suffixes
-any	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	dobrany	wiktionary_suffixes
-ar	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	ciężar	wiktionary_suffixes
-ara	afiks	<-- NORMALIZED | RAW -->	suffix	typiara,gówniara,jesieniara	wiktionary_suffixes
-ariusz	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-as	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-atka	afiks	<-- NORMALIZED | RAW -->	suffix	kolczatka,lwiatka,małpiatka,palczatka	wiktionary_suffixes
-awa	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	wrzawa	wiktionary_suffixes
-awica	afiks	<-- NORMALIZED | RAW -->	suffix	pląsawica	wiktionary_suffixes
-awka	afiks	<-- NORMALIZED | RAW -->	suffix	pijawka	wiktionary_suffixes
-aza	afiks	<-- NORMALIZED | RAW -->	suffix	amylaza	wiktionary_suffixes
-ała	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	jąkała	wiktionary_suffixes
-aś	afiks	<-- NORMALIZED | RAW -->	suffix	chłopaś	wiktionary_suffixes
-aż	afiks	<-- NORMALIZED | RAW -->	suffix	sprzedaż	wiktionary_suffixes
-biont	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-bioza	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-blast	afiks	<-- NORMALIZED | RAW -->	suffix	cytoblast	wiktionary_suffixes
-ce	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	miejsce,serce	wiktionary_suffixes
-cefalia	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-cen	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-centryczny	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-chromia	afiks	<-- NORMALIZED | RAW -->	suffix	autochromia	wiktionary_suffixes
-ci	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form		wiktionary_suffixes
-cia	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	babcia	wiktionary_suffixes
-cie	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	śpiewacie	wiktionary_suffixes
-cio	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form		wiktionary_suffixes
-cja	afiks	<-- NORMALIZED | RAW -->	suffix	rekrutacja	wiktionary_suffixes
-cyd	afiks	<-- NORMALIZED | RAW -->	suffix	biocyd	wiktionary_suffixes
-cyt	afiks	<-- NORMALIZED | RAW -->	suffix	amebocyt	wiktionary_suffixes
-cz	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	zdobycz	wiktionary_suffixes
-da	afiks	<-- NORMALIZED | RAW -->	suffix	prawda,krzywda	wiktionary_suffixes
-drom	afiks	<-- NORMALIZED | RAW -->	suffix	aerodrom	wiktionary_suffixes
-eczki	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	cieniuteczki	wiktionary_suffixes
-eczny	afiks	<-- NORMALIZED | RAW -->	suffix	straszeczny	wiktionary_suffixes
-ej	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	szalej,bierniej,bardziej	wiktionary_suffixes
-ejszy	afiks	<-- NORMALIZED | RAW -->	suffix	dzisiejszy	wiktionary_suffixes
-elnia	afiks	<-- NORMALIZED | RAW -->	suffix	czytelnia	wiktionary_suffixes
-em	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form		wiktionary_suffixes
-emia	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-en	afiks	<-- NORMALIZED | RAW -->	suffix	acetylen	wiktionary_suffixes
-eniek	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chłopeniek,listeniek	wiktionary_suffixes
-enka	afiks	<-- NORMALIZED | RAW -->	suffix	jutrzenka	wiktionary_suffixes
-ent	afiks	<-- NORMALIZED | RAW -->	suffix	decydent	wiktionary_suffixes
-er	afiks	<-- NORMALIZED | RAW -->	suffix	aporter	wiktionary_suffixes
-eria	afiks	<-- NORMALIZED | RAW -->	suffix	magnateria,wirtuozeria	wiktionary_suffixes
-ew	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-ewicz	afiks	<-- NORMALIZED | RAW -->	suffix	antoszkiewicz	wiktionary_suffixes
-ewo	afiks	<-- NORMALIZED | RAW -->	suffix	andrzejewo	wiktionary_suffixes
-eć	afiks	<-- NORMALIZED | RAW -->	suffix	bieleć,bordowieć,drożeć,jaśnieć	wiktionary_suffixes
-eł	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	koteł,guzieł,pieseł,liseł	wiktionary_suffixes
-eńki	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	cieniusieńki,cieniuteńki	wiktionary_suffixes
-eńko	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	brateńko	wiktionary_suffixes
-fag	afiks	<-- NORMALIZED | RAW -->	suffix	bakteriofag	wiktionary_suffixes
-fagia	afiks	<-- NORMALIZED | RAW -->	suffix	antropofagia	wiktionary_suffixes
-fan	afiks	<-- NORMALIZED | RAW -->	suffix	alofan	wiktionary_suffixes
-fazja	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-fikacja	afiks	<-- NORMALIZED | RAW -->	suffix	amonifikacja	wiktionary_suffixes
-fil	afiks	<-- NORMALIZED | RAW -->	suffix	alkalifil	wiktionary_suffixes
-fit	afiks	<-- NORMALIZED | RAW -->	suffix	geofit	wiktionary_suffixes
-fob	afiks	<-- NORMALIZED | RAW -->	suffix	homofob,hydrofob	wiktionary_suffixes
-fon	afiks	<-- NORMALIZED | RAW -->	suffix	telefon	wiktionary_suffixes
-fonia	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-for	afiks	<-- NORMALIZED | RAW -->	suffix	hydrofor	wiktionary_suffixes
-foreza	afiks	<-- NORMALIZED | RAW -->	suffix	elektroforeza	wiktionary_suffixes
-frenia	afiks	<-- NORMALIZED | RAW -->	suffix	cyklofrenia	wiktionary_suffixes
-gen	afiks	<-- NORMALIZED | RAW -->	suffix	alergen	wiktionary_suffixes
-genia	afiks	<-- NORMALIZED | RAW -->	suffix	antropogenia	wiktionary_suffixes
-genny	afiks	<-- NORMALIZED | RAW -->	suffix	konfliktogenny	wiktionary_suffixes
-gonia	afiks	<-- NORMALIZED | RAW -->	suffix	amfigonia	wiktionary_suffixes
-graf	afiks	<-- NORMALIZED | RAW -->	suffix	aktynograf,bibliograf	wiktionary_suffixes
-gram	afiks	<-- NORMALIZED | RAW -->	suffix	ideogram	wiktionary_suffixes
-iatra	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-iatria	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-ich	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	żenich,budzich	wiktionary_suffixes
-icha	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	kowalicha	wiktionary_suffixes
-ida	afiks	<-- NORMALIZED | RAW -->	suffix	geoida	wiktionary_suffixes
-iec	afiks	<-- NORMALIZED | RAW -->	suffix	chudziec	wiktionary_suffixes
-iem	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form		wiktionary_suffixes
-ing	afiks	<-- NORMALIZED | RAW -->	suffix	grzybing	wiktionary_suffixes
-io	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	józio	wiktionary_suffixes
-ita	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	abrahamita,lechita	wiktionary_suffixes
-ity	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	pracowity	wiktionary_suffixes
-iwać	afiks	<-- NORMALIZED | RAW -->	suffix	doszukiwać	wiktionary_suffixes
-ić	afiks	<-- NORMALIZED | RAW -->	suffix	spowolnić	wiktionary_suffixes
-iś	afiks	<-- NORMALIZED | RAW -->	suffix	żartowniś	wiktionary_suffixes
-k	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	bardzok	wiktionary_suffixes
-kać	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-kolwiek	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-lalia	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-liza	afiks	<-- NORMALIZED | RAW -->	suffix	atmoliza	wiktionary_suffixes
-log	afiks	<-- NORMALIZED | RAW -->	suffix	biolog	wiktionary_suffixes
-mancja	afiks	<-- NORMALIZED | RAW -->	suffix	aeromancja	wiktionary_suffixes
-mania	afiks	<-- NORMALIZED | RAW -->	suffix	automania	wiktionary_suffixes
-mat	afiks	<-- NORMALIZED | RAW -->	suffix	mlekomat,paczkomat	wiktionary_suffixes
-mer	afiks	<-- NORMALIZED | RAW -->	suffix	blastomer,polimer	wiktionary_suffixes
-mo	afiks	<-- NORMALIZED | RAW -->	suffix	pismo	wiktionary_suffixes
-morfa	afiks	<-- NORMALIZED | RAW -->	suffix	izomorfa	wiktionary_suffixes
-morfoza	afiks	<-- NORMALIZED | RAW -->	suffix	metamorfoza	wiktionary_suffixes
-mycyna	afiks	<-- NORMALIZED | RAW -->	suffix	aktynomycyna	wiktionary_suffixes
-na	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	arcyksiężna	wiktionary_suffixes
-ni	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	żytni,wschodni	wiktionary_suffixes
-niczka	afiks	<-- NORMALIZED | RAW -->	suffix	solniczka	wiktionary_suffixes
-nomia	afiks	<-- NORMALIZED | RAW -->	suffix	ergonomia	wiktionary_suffixes
-nąć	afiks	<-- NORMALIZED | RAW -->	suffix	siorbnąć	wiktionary_suffixes
-oba	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-och	afiks	<-- NORMALIZED | RAW -->	suffix	kręcioch,pieszczoch,śpioch,wiercioch,chudzioch,tłuścioch	wiktionary_suffixes
-oid	afiks	<-- NORMALIZED | RAW -->	suffix	bakteroid	wiktionary_suffixes
-ok	afiks	<-- NORMALIZED | RAW -->	suffix	jabcok	wiktionary_suffixes
-ol	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form		wiktionary_suffixes
-olić	afiks	<-- NORMALIZED | RAW -->	suffix	świergolić	wiktionary_suffixes
-onim	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-ony	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	zaginiony	wiktionary_suffixes
-opia	afiks	<-- NORMALIZED | RAW -->	suffix	ametropia	wiktionary_suffixes
-opsja	afiks	<-- NORMALIZED | RAW -->	suffix	chromatopsja	wiktionary_suffixes
-or	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form		wiktionary_suffixes
-ora	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	kasiora	wiktionary_suffixes
-oro	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	czworo	wiktionary_suffixes
-osmia	afiks	<-- NORMALIZED | RAW -->	suffix	hiperosmia	wiktionary_suffixes
-osz	afiks	<-- NORMALIZED | RAW -->	suffix	jarosz	wiktionary_suffixes
-ot	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	stukot	wiktionary_suffixes
-otać	afiks	<-- NORMALIZED | RAW -->	suffix	rechotać	wiktionary_suffixes
-owanie	afiks	<-- NORMALIZED | RAW -->	suffix	soczewkowanie	wiktionary_suffixes
-ować	afiks	<-- NORMALIZED | RAW -->	suffix	pracować	wiktionary_suffixes
-owica	afiks	<-- NORMALIZED | RAW -->	suffix	ropowica	wiktionary_suffixes
-owie	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	pustkowie	wiktionary_suffixes
-owisko	afiks	<-- NORMALIZED | RAW -->	suffix	kretowisko	wiktionary_suffixes
-ownia	afiks	<-- NORMALIZED | RAW -->	suffix	siłownia	wiktionary_suffixes
-ownica	afiks	<-- NORMALIZED | RAW -->	suffix	gofrownica	wiktionary_suffixes
-oć	afiks	<-- NORMALIZED | RAW -->	suffix	dobroć	wiktionary_suffixes
-oł	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	kwiczoł	wiktionary_suffixes
-oła	afiks	<-- NORMALIZED | RAW -->	suffix	pierdoła	wiktionary_suffixes
-ołak	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-pata	afiks	<-- NORMALIZED | RAW -->	suffix	alopata,meteoropata	wiktionary_suffixes
-patia	afiks	<-- NORMALIZED | RAW -->	suffix	allelopatia	wiktionary_suffixes
-pedia	afiks	<-- NORMALIZED | RAW -->	suffix	hipnopedia	wiktionary_suffixes
-plan	afiks	<-- NORMALIZED | RAW -->	suffix	akwaplan	wiktionary_suffixes
-plast	afiks	<-- NORMALIZED | RAW -->	suffix	termoplast	wiktionary_suffixes
-ploid	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-skop	afiks	<-- NORMALIZED | RAW -->	suffix	mikroskop	wiktionary_suffixes
-skopia	afiks	<-- NORMALIZED | RAW -->	suffix	geoskopia	wiktionary_suffixes
-som	afiks	<-- NORMALIZED | RAW -->	suffix	alosom	wiktionary_suffixes
-somia	afiks	<-- NORMALIZED | RAW -->	suffix	nanosomia	wiktionary_suffixes
-stat	afiks	<-- NORMALIZED | RAW -->	suffix	aerostat	wiktionary_suffixes
-staza	afiks	<-- NORMALIZED | RAW -->	suffix	homeostaza	wiktionary_suffixes
-steron	afiks	<-- NORMALIZED | RAW -->	suffix	androsteron	wiktionary_suffixes
-tać	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-teka	afiks	<-- NORMALIZED | RAW -->	suffix	filmoteka	wiktionary_suffixes
-terma	afiks	<-- NORMALIZED | RAW -->	suffix	izoterma	wiktionary_suffixes
-termia	afiks	<-- NORMALIZED | RAW -->	suffix	aluminotermia	wiktionary_suffixes
-tomia	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-trof	afiks	<-- NORMALIZED | RAW -->	suffix	autotrof	wiktionary_suffixes
-trofia	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-tropia	afiks	<-- NORMALIZED | RAW -->	suffix	alotropia	wiktionary_suffixes
-tropina	afiks	<-- NORMALIZED | RAW -->	suffix	kortykotropina	wiktionary_suffixes
-twa	afiks	<-- NORMALIZED | RAW -->	suffix	pastwa,modlitwa	wiktionary_suffixes
-ty	afiks	<-- NORMALIZED | RAW -->	suffix	szyty,czuty,zgięty,zamknięty	wiktionary_suffixes
-tymia	afiks	<-- NORMALIZED | RAW -->	suffix	dystymia	wiktionary_suffixes
-typia	afiks	<-- NORMALIZED | RAW -->	suffix	fototypia	wiktionary_suffixes
-uch	afiks	<-- NORMALIZED | RAW -->	suffix	lizuch,pieściuch,pleciuch,śmierdziuch,młodziuch,prościuch,staruch,kłamczuch,kopciuch,leniuch,łakomczuch,niewieściuch,smoluch,niedbaluch,ospaluch,uparciuch,zmarzluch	wiktionary_suffixes
-uga	afiks	<-- NORMALIZED | RAW -->	suffix	pleciuga	wiktionary_suffixes
-uk	afiks	<-- NORMALIZED | RAW -->	suffix	andrzejczuk,wilniuk	wiktionary_suffixes
-ul	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chłopul,smarkul	wiktionary_suffixes
-ula	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	babula	wiktionary_suffixes
-ulek	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	ojczulek	wiktionary_suffixes
-ulka	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	buziulka	wiktionary_suffixes
-unek	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-ur	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	wilczur	wiktionary_suffixes
-ura	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	bzdura,administratura	wiktionary_suffixes
-uria	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-usi	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	cieniusi	wiktionary_suffixes
-usio	afiks	<-- NORMALIZED | RAW -->	suffix	milusio	wiktionary_suffixes
-usz	afiks	<-- NORMALIZED | RAW -->	suffix	słabeusz	wiktionary_suffixes
-uszka	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	dziewuszka	wiktionary_suffixes
-utki	afiks	<-- NORMALIZED | RAW -->	suffix	cieniutki	wiktionary_suffixes
-uśki	afiks	<-- NORMALIZED | RAW -->	suffix	cieniuśki	wiktionary_suffixes
-wa	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	prukwa	wiktionary_suffixes
-y	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form		wiktionary_suffixes
-yc	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	koniuszyc	wiktionary_suffixes
-ych	afiks	<-- NORMALIZED | RAW -->	suffix	jędrych	wiktionary_suffixes
-yczka	afiks	<-- NORMALIZED | RAW -->	suffix	twarzyczka	wiktionary_suffixes
-yczny	afiks	<-- NORMALIZED | RAW -->	suffix	historyczny	wiktionary_suffixes
-yl	afiks	<-- NORMALIZED | RAW -->	suffix	szczyl	wiktionary_suffixes
-yn	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chloryn	wiktionary_suffixes
-ynier	afiks	<-- NORMALIZED | RAW -->	suffix	kosynier	wiktionary_suffixes
-ynka	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-yny	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	postrzyżyny	wiktionary_suffixes
-ysz	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	gorysz	wiktionary_suffixes
-yszek	afiks	<-- NORMALIZED | RAW -->	suffix	chłopyszek	wiktionary_suffixes
-yt	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-yty	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	należyty	wiktionary_suffixes
-ywo	afiks	<-- NORMALIZED | RAW -->	suffix	tworzywo	wiktionary_suffixes
-yzacja	afiks	<-- NORMALIZED | RAW -->	suffix	dialektyzacja	wiktionary_suffixes
-yzować	afiks	<-- NORMALIZED | RAW -->	suffix	doktoryzować	wiktionary_suffixes
-yć	afiks	<-- NORMALIZED | RAW -->	suffix	tańczyć	wiktionary_suffixes
-zaur	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-zofia	afiks	<-- NORMALIZED | RAW -->	suffix	antropozofia	wiktionary_suffixes
-zoik	afiks	<-- NORMALIZED | RAW -->	suffix	paleozoik	wiktionary_suffixes
-ztwo	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-ą	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chcą,lubią,mogą,matką,białą	wiktionary_suffixes
-ąc	afiks	<-- NORMALIZED | RAW -->	suffix	mówiąc	wiktionary_suffixes
-ć	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form		wiktionary_suffixes
-ęga	afiks	<-- NORMALIZED | RAW -->	suffix	mordęga	wiktionary_suffixes
-ł	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-ście	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-śmy	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
-źń	afiks	<-- NORMALIZED | RAW -->	suffix		wiktionary_suffixes
+form	lemma	pos	DIVIDER	kind	examples
+	aczka	afiks	<-- NORMALIZED | RAW -->	suffix	pływaczka,obieraczka,białaczka,żółtaczka,padaczka
+	ada	afiks	<-- NORMALIZED | RAW -->	suffix	błazenada
+	aj	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	mazgaj
+	al	afiks	<-- NORMALIZED | RAW -->	suffix	nochal
+	alia	afiks	<-- NORMALIZED | RAW -->	suffix	generalia
+	alka	afiks	<-- NORMALIZED | RAW -->	suffix	umywalka
+	alność	afiks	<-- NORMALIZED | RAW -->	suffix	umieralność
+	an	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chloran,młodzian
+	any	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	dobrany
+	ar	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	ciężar
+	ara	afiks	<-- NORMALIZED | RAW -->	suffix	typiara,gówniara,jesieniara
+	ariusz	afiks	<-- NORMALIZED | RAW -->	suffix	
+	as	afiks	<-- NORMALIZED | RAW -->	suffix	
+	atka	afiks	<-- NORMALIZED | RAW -->	suffix	kolczatka,lwiatka,małpiatka,palczatka
+	awa	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	wrzawa
+	awica	afiks	<-- NORMALIZED | RAW -->	suffix	pląsawica
+	awka	afiks	<-- NORMALIZED | RAW -->	suffix	pijawka
+	aza	afiks	<-- NORMALIZED | RAW -->	suffix	amylaza
+	ała	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	jąkała
+	aś	afiks	<-- NORMALIZED | RAW -->	suffix	chłopaś
+	aż	afiks	<-- NORMALIZED | RAW -->	suffix	sprzedaż
+	biont	afiks	<-- NORMALIZED | RAW -->	suffix	
+	bioza	afiks	<-- NORMALIZED | RAW -->	suffix	
+	blast	afiks	<-- NORMALIZED | RAW -->	suffix	cytoblast
+	ce	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	miejsce,serce
+	cefalia	afiks	<-- NORMALIZED | RAW -->	suffix	
+	cen	afiks	<-- NORMALIZED | RAW -->	suffix	
+	centryczny	afiks	<-- NORMALIZED | RAW -->	suffix	
+	chromia	afiks	<-- NORMALIZED | RAW -->	suffix	autochromia
+	ci	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	
+	cia	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	babcia
+	cie	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	śpiewacie
+	cio	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	
+	cja	afiks	<-- NORMALIZED | RAW -->	suffix	rekrutacja
+	cyd	afiks	<-- NORMALIZED | RAW -->	suffix	biocyd
+	cyt	afiks	<-- NORMALIZED | RAW -->	suffix	amebocyt
+	cz	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	zdobycz
+	da	afiks	<-- NORMALIZED | RAW -->	suffix	prawda,krzywda
+	drom	afiks	<-- NORMALIZED | RAW -->	suffix	aerodrom
+	eczki	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	cieniuteczki
+	eczny	afiks	<-- NORMALIZED | RAW -->	suffix	straszeczny
+	ej	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	szalej,bierniej,bardziej
+	ejszy	afiks	<-- NORMALIZED | RAW -->	suffix	dzisiejszy
+	elnia	afiks	<-- NORMALIZED | RAW -->	suffix	czytelnia
+	em	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	
+	emia	afiks	<-- NORMALIZED | RAW -->	suffix	
+	en	afiks	<-- NORMALIZED | RAW -->	suffix	acetylen
+	eniek	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chłopeniek,listeniek
+	enka	afiks	<-- NORMALIZED | RAW -->	suffix	jutrzenka
+	ent	afiks	<-- NORMALIZED | RAW -->	suffix	decydent
+	er	afiks	<-- NORMALIZED | RAW -->	suffix	aporter
+	eria	afiks	<-- NORMALIZED | RAW -->	suffix	magnateria,wirtuozeria
+	ew	afiks	<-- NORMALIZED | RAW -->	suffix	
+	ewicz	afiks	<-- NORMALIZED | RAW -->	suffix	antoszkiewicz
+	ewo	afiks	<-- NORMALIZED | RAW -->	suffix	andrzejewo
+	eć	afiks	<-- NORMALIZED | RAW -->	suffix	bieleć,bordowieć,drożeć,jaśnieć
+	eł	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	koteł,guzieł,pieseł,liseł
+	eńki	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	cieniusieńki,cieniuteńki
+	eńko	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	brateńko
+	fag	afiks	<-- NORMALIZED | RAW -->	suffix	bakteriofag
+	fagia	afiks	<-- NORMALIZED | RAW -->	suffix	antropofagia
+	fan	afiks	<-- NORMALIZED | RAW -->	suffix	alofan
+	fazja	afiks	<-- NORMALIZED | RAW -->	suffix	
+	fikacja	afiks	<-- NORMALIZED | RAW -->	suffix	amonifikacja
+	fil	afiks	<-- NORMALIZED | RAW -->	suffix	alkalifil
+	fit	afiks	<-- NORMALIZED | RAW -->	suffix	geofit
+	fob	afiks	<-- NORMALIZED | RAW -->	suffix	homofob,hydrofob
+	fon	afiks	<-- NORMALIZED | RAW -->	suffix	telefon
+	fonia	afiks	<-- NORMALIZED | RAW -->	suffix	
+	for	afiks	<-- NORMALIZED | RAW -->	suffix	hydrofor
+	foreza	afiks	<-- NORMALIZED | RAW -->	suffix	elektroforeza
+	frenia	afiks	<-- NORMALIZED | RAW -->	suffix	cyklofrenia
+	gen	afiks	<-- NORMALIZED | RAW -->	suffix	alergen
+	genia	afiks	<-- NORMALIZED | RAW -->	suffix	antropogenia
+	genny	afiks	<-- NORMALIZED | RAW -->	suffix	konfliktogenny
+	gonia	afiks	<-- NORMALIZED | RAW -->	suffix	amfigonia
+	graf	afiks	<-- NORMALIZED | RAW -->	suffix	aktynograf,bibliograf
+	gram	afiks	<-- NORMALIZED | RAW -->	suffix	ideogram
+	iatra	afiks	<-- NORMALIZED | RAW -->	suffix	
+	iatria	afiks	<-- NORMALIZED | RAW -->	suffix	
+	ich	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	żenich,budzich
+	icha	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	kowalicha
+	ida	afiks	<-- NORMALIZED | RAW -->	suffix	geoida
+	iec	afiks	<-- NORMALIZED | RAW -->	suffix	chudziec
+	iem	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	
+	ing	afiks	<-- NORMALIZED | RAW -->	suffix	grzybing
+	io	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	józio
+	ita	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	abrahamita,lechita
+	ity	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	pracowity
+	iwać	afiks	<-- NORMALIZED | RAW -->	suffix	doszukiwać
+	ić	afiks	<-- NORMALIZED | RAW -->	suffix	spowolnić
+	iś	afiks	<-- NORMALIZED | RAW -->	suffix	żartowniś
+	k	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	bardzok
+	kać	afiks	<-- NORMALIZED | RAW -->	suffix	
+	kolwiek	afiks	<-- NORMALIZED | RAW -->	suffix	
+	lalia	afiks	<-- NORMALIZED | RAW -->	suffix	
+	liza	afiks	<-- NORMALIZED | RAW -->	suffix	atmoliza
+	log	afiks	<-- NORMALIZED | RAW -->	suffix	biolog
+	mancja	afiks	<-- NORMALIZED | RAW -->	suffix	aeromancja
+	mania	afiks	<-- NORMALIZED | RAW -->	suffix	automania
+	mat	afiks	<-- NORMALIZED | RAW -->	suffix	mlekomat,paczkomat
+	mer	afiks	<-- NORMALIZED | RAW -->	suffix	blastomer,polimer
+	mo	afiks	<-- NORMALIZED | RAW -->	suffix	pismo
+	morfa	afiks	<-- NORMALIZED | RAW -->	suffix	izomorfa
+	morfoza	afiks	<-- NORMALIZED | RAW -->	suffix	metamorfoza
+	mycyna	afiks	<-- NORMALIZED | RAW -->	suffix	aktynomycyna
+	na	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	arcyksiężna
+	ni	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	żytni,wschodni
+	niczka	afiks	<-- NORMALIZED | RAW -->	suffix	solniczka
+	nomia	afiks	<-- NORMALIZED | RAW -->	suffix	ergonomia
+	nąć	afiks	<-- NORMALIZED | RAW -->	suffix	siorbnąć
+	oba	afiks	<-- NORMALIZED | RAW -->	suffix	
+	och	afiks	<-- NORMALIZED | RAW -->	suffix	kręcioch,pieszczoch,śpioch,wiercioch,chudzioch,tłuścioch
+	oid	afiks	<-- NORMALIZED | RAW -->	suffix	bakteroid
+	ok	afiks	<-- NORMALIZED | RAW -->	suffix	jabcok
+	ol	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	
+	olić	afiks	<-- NORMALIZED | RAW -->	suffix	świergolić
+	onim	afiks	<-- NORMALIZED | RAW -->	suffix	
+	ony	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	zaginiony
+	opia	afiks	<-- NORMALIZED | RAW -->	suffix	ametropia
+	opsja	afiks	<-- NORMALIZED | RAW -->	suffix	chromatopsja
+	or	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	
+	ora	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	kasiora
+	oro	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	czworo
+	osmia	afiks	<-- NORMALIZED | RAW -->	suffix	hiperosmia
+	osz	afiks	<-- NORMALIZED | RAW -->	suffix	jarosz
+	ot	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	stukot
+	otać	afiks	<-- NORMALIZED | RAW -->	suffix	rechotać
+	owanie	afiks	<-- NORMALIZED | RAW -->	suffix	soczewkowanie
+	ować	afiks	<-- NORMALIZED | RAW -->	suffix	pracować
+	owica	afiks	<-- NORMALIZED | RAW -->	suffix	ropowica
+	owie	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	pustkowie
+	owisko	afiks	<-- NORMALIZED | RAW -->	suffix	kretowisko
+	ownia	afiks	<-- NORMALIZED | RAW -->	suffix	siłownia
+	ownica	afiks	<-- NORMALIZED | RAW -->	suffix	gofrownica
+	oć	afiks	<-- NORMALIZED | RAW -->	suffix	dobroć
+	oł	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	kwiczoł
+	oła	afiks	<-- NORMALIZED | RAW -->	suffix	pierdoła
+	ołak	afiks	<-- NORMALIZED | RAW -->	suffix	
+	pata	afiks	<-- NORMALIZED | RAW -->	suffix	alopata,meteoropata
+	patia	afiks	<-- NORMALIZED | RAW -->	suffix	allelopatia
+	pedia	afiks	<-- NORMALIZED | RAW -->	suffix	hipnopedia
+	plan	afiks	<-- NORMALIZED | RAW -->	suffix	akwaplan
+	plast	afiks	<-- NORMALIZED | RAW -->	suffix	termoplast
+	ploid	afiks	<-- NORMALIZED | RAW -->	suffix	
+	skop	afiks	<-- NORMALIZED | RAW -->	suffix	mikroskop
+	skopia	afiks	<-- NORMALIZED | RAW -->	suffix	geoskopia
+	som	afiks	<-- NORMALIZED | RAW -->	suffix	alosom
+	somia	afiks	<-- NORMALIZED | RAW -->	suffix	nanosomia
+	stat	afiks	<-- NORMALIZED | RAW -->	suffix	aerostat
+	staza	afiks	<-- NORMALIZED | RAW -->	suffix	homeostaza
+	steron	afiks	<-- NORMALIZED | RAW -->	suffix	androsteron
+	tać	afiks	<-- NORMALIZED | RAW -->	suffix	
+	teka	afiks	<-- NORMALIZED | RAW -->	suffix	filmoteka
+	terma	afiks	<-- NORMALIZED | RAW -->	suffix	izoterma
+	termia	afiks	<-- NORMALIZED | RAW -->	suffix	aluminotermia
+	tomia	afiks	<-- NORMALIZED | RAW -->	suffix	
+	trof	afiks	<-- NORMALIZED | RAW -->	suffix	autotrof
+	trofia	afiks	<-- NORMALIZED | RAW -->	suffix	
+	tropia	afiks	<-- NORMALIZED | RAW -->	suffix	alotropia
+	tropina	afiks	<-- NORMALIZED | RAW -->	suffix	kortykotropina
+	twa	afiks	<-- NORMALIZED | RAW -->	suffix	pastwa,modlitwa
+	ty	afiks	<-- NORMALIZED | RAW -->	suffix	szyty,czuty,zgięty,zamknięty
+	tymia	afiks	<-- NORMALIZED | RAW -->	suffix	dystymia
+	typia	afiks	<-- NORMALIZED | RAW -->	suffix	fototypia
+	uch	afiks	<-- NORMALIZED | RAW -->	suffix	lizuch,pieściuch,pleciuch,śmierdziuch,młodziuch,prościuch,staruch,kłamczuch,kopciuch,leniuch,łakomczuch,niewieściuch,smoluch,niedbaluch,ospaluch,uparciuch,zmarzluch
+	uga	afiks	<-- NORMALIZED | RAW -->	suffix	pleciuga
+	uk	afiks	<-- NORMALIZED | RAW -->	suffix	andrzejczuk,wilniuk
+	ul	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chłopul,smarkul
+	ula	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	babula
+	ulek	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	ojczulek
+	ulka	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	buziulka
+	unek	afiks	<-- NORMALIZED | RAW -->	suffix	
+	ur	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	wilczur
+	ura	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	bzdura,administratura
+	uria	afiks	<-- NORMALIZED | RAW -->	suffix	
+	usi	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	cieniusi
+	usio	afiks	<-- NORMALIZED | RAW -->	suffix	milusio
+	usz	afiks	<-- NORMALIZED | RAW -->	suffix	słabeusz
+	uszka	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	dziewuszka
+	utki	afiks	<-- NORMALIZED | RAW -->	suffix	cieniutki
+	uśki	afiks	<-- NORMALIZED | RAW -->	suffix	cieniuśki
+	wa	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	prukwa
+	y	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	
+	yc	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	koniuszyc
+	ych	afiks	<-- NORMALIZED | RAW -->	suffix	jędrych
+	yczka	afiks	<-- NORMALIZED | RAW -->	suffix	twarzyczka
+	yczny	afiks	<-- NORMALIZED | RAW -->	suffix	historyczny
+	yl	afiks	<-- NORMALIZED | RAW -->	suffix	szczyl
+	yn	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chloryn
+	ynier	afiks	<-- NORMALIZED | RAW -->	suffix	kosynier
+	ynka	afiks	<-- NORMALIZED | RAW -->	suffix	
+	yny	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	postrzyżyny
+	ysz	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	gorysz
+	yszek	afiks	<-- NORMALIZED | RAW -->	suffix	chłopyszek
+	yt	afiks	<-- NORMALIZED | RAW -->	suffix	
+	yty	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	należyty
+	ywo	afiks	<-- NORMALIZED | RAW -->	suffix	tworzywo
+	yzacja	afiks	<-- NORMALIZED | RAW -->	suffix	dialektyzacja
+	yzować	afiks	<-- NORMALIZED | RAW -->	suffix	doktoryzować
+	yć	afiks	<-- NORMALIZED | RAW -->	suffix	tańczyć
+	zaur	afiks	<-- NORMALIZED | RAW -->	suffix	
+	zofia	afiks	<-- NORMALIZED | RAW -->	suffix	antropozofia
+	zoik	afiks	<-- NORMALIZED | RAW -->	suffix	paleozoik
+	ztwo	afiks	<-- NORMALIZED | RAW -->	suffix	
+	ą	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	chcą,lubią,mogą,matką,białą
+	ąc	afiks	<-- NORMALIZED | RAW -->	suffix	mówiąc
+	ć	afiks	<-- NORMALIZED | RAW -->	suffix,suffix_form	
+	ęga	afiks	<-- NORMALIZED | RAW -->	suffix	mordęga
+	ł	afiks	<-- NORMALIZED | RAW -->	suffix	
+	ście	afiks	<-- NORMALIZED | RAW -->	suffix	
+	śmy	afiks	<-- NORMALIZED | RAW -->	suffix	
+	źń	afiks	<-- NORMALIZED | RAW -->	suffix	
+achną	achny	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+acza	acz	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+aczkami	aczka	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+anci	ant	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ania	anie	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+aria	arium	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+arom	ar	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+arom	ara	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+asiach	aś	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+asom	as	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+aste	asty	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+atce	atka	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+atem	at	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+atorów	ator	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+aw	awa	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+awicą	awica	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ałobyś	ać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+ałobyś	eć	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+ałyby	ać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+ałyby	eć	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+bie	ba	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+cami	ca	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+cami	ce	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+cami	ec	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+cami	iec	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ckiemu	cki	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+ckimi	cki	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+dłach	dło	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+elecem	elec	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+elom	el	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+enowi	en	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+erem	er	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+eńskiemu	eński	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+fagię	fagia	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+forezo	foreza	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+grafów	graf	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+inem	in	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ingi	ing	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+inierem	inier	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ino	ina	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+iwaliby	iwać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+izacjom	izacja	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+kam	kać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+kich	ki	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+krotne	krotny	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+liwym	liwy	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+logio	logia	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+matami	mat	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+merowi	mer	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+morfu	morf	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+niecie	nąć	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+ochną	ochny	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+oczą	otać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+oliłem	olić	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+onimowi	onim	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+opsją	opsja	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+orowi	or	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+osi	os	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+otałyby	otać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+otem	ot	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+owaliby	ować	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+owatemu	owaty	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+owałoby	ować	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+owały	ować	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+owiach	owie	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+owiczowi	owicz	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+owiną	owina	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+owscy	owski	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+owskich	owski	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+ołakowi	ołak	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+planami	plan	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+plastom	plast	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+plastowi	plast	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ploidowi	ploid	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+si	sia	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+si	szy	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+statowi	stat	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+stazo	staza	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+steronu	steron	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+szych	szy	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+taliśmy	tać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+termie	termia	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+termie	terma	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+termij	termia	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+trofiach	trofia	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+tw	twa	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+tymio	tymia	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ujesz	ywać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+ujesz	ować	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+ujesz	wać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+ujesz	iwać	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+uki	uk	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ukowi	uk	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ulem	ul	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ulowi	ul	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+uszami	usz	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+uszką	uszka	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+wiach	ew	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+wom	wa	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ycu	yc	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+yczkami	yczka	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ykę	yka	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+yliście	yć	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+ynek	ynka	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ynierze	ynier	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ytów	yt	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+yw	ywo	rzeczownik	<-- NORMALIZED | RAW -->	suffix_form	
+ywego	ywy	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	
+yzowalibyśmy	yzować	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+yzowałem	yzować	czasownik	<-- NORMALIZED | RAW -->	suffix_form	
+zkiemu	zki	przymiotnik	<-- NORMALIZED | RAW -->	suffix_form	

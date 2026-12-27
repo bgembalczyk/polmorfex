@@ -1266,6 +1266,11 @@ def _build_suffix_forms(header: list[str], rel: str) -> RowNormalizer:
 type _Builder = Callable[[TableContext, list[str]], RowNormalizer]
 
 _SIMPLE_LEMMA_SPECS: dict[tuple[str, str], tuple[str, bool, str]] = {
+    ("wiktionary_prefixes", "records.tsv"): (
+        "prefix",
+        False,
+        _pos_label("affix"),
+    ),
     ("wiktionary_suffixes", "records.tsv"): (
         "suffix",
         False,

@@ -974,7 +974,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         "plwordnet",
         "morphynet",
         "polish_wfn",
-        "wiktionary_suffixes",
     ):
         (native / dname).mkdir(parents=True)
     (native / "plwordnet" / "lexical_entries.tsv").write_text(
@@ -996,23 +995,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     )
     (native / "polish_wfn" / "records.tsv").write_text(
         "node_id\tword\n0\t+kroć\n1\tkot\n", encoding="utf-8"
-    )
-    (native / "wiktionary_suffixes" / "records.tsv").write_text(
-        "suffix\tkind\tmeaning_en\tdefinitions\naczka\tsuffix\tdesc\tx\n",
-        encoding="utf-8",
-    )
-    (native / "wiktionary_suffixes" / "suffix_forms.tsv").write_text(
-        "suffix\tmeaning_en\n"
-        "ach\tnoun form of -um; noun form of -a\n"
-        "ego\tforms personal masculine genitive singular adjectives\n"
-        "elu\tinfl of -el loc//voc s\n"
-        "era\tinfl of -er gen//acc s\n"
-        "ery\tinfl of -er nom//acc//voc p; noun form of -er\n"
-        "grafij\t(archaic) infl of -grafia gen p\n"
-        "li\tinterrogative particle; emphatic particle; "
-        "adjective form of -ły\n"
-        "owu\t(archaic, only after ku) infl of -ów dat s; noun form of -owo\n",
-        encoding="utf-8",
     )
     output, summary = _run_parse(
         tmp_path,
@@ -1055,16 +1037,6 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
             "polish_wfn": {
                 "records": {"path": "polish_wfn/records.tsv", "rows": 2}
             },
-            "wiktionary_suffixes": {
-                "records": {
-                    "path": "wiktionary_suffixes/records.tsv",
-                    "rows": 1,
-                },
-                "suffix_forms": {
-                    "path": "wiktionary_suffixes/suffix_forms.tsv",
-                    "rows": 8,
-                },
-            },
         },
     )
     assert sorted(p.name for p in (output / "plwordnet").iterdir()) == [
@@ -1105,27 +1077,126 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
     )
     assert wfn[1].startswith(f"+kroć\tafiks\t{DIVIDER_VALUE}\t")
     assert wfn[2].startswith(f"kot\t\t{DIVIDER_VALUE}\t")
-    suf = (
-        (output / "wiktionary_suffixes" / "records.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()[1]
+
+
+def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:
+    """Normalize prefixes and merge suffixes + suffix_forms in 00c."""
+    native = tmp_path / "words"
+    for dname in ("wiktionary_prefixes", "wiktionary_suffixes"):
+        (native / dname).mkdir(parents=True)
+    (native / "wiktionary_prefixes" / "records.tsv").write_text(
+        "prefix\tmeaning_en\tsource_languages\texamples\n"
+        "aktyno\tactino-\tgrc\taktynomikoza\n",
+        encoding="utf-8",
     )
-    assert suf.startswith(f"aczka\tafiks\t{DIVIDER_VALUE}\t")
-    sff = (
-        (output / "wiktionary_suffixes" / "suffix_forms.tsv")
+    (native / "wiktionary_suffixes" / "records.tsv").write_text(
+        "suffix\tkind\tmeaning_en\tsource_languages\texamples\n"
+        "aczka\tsuffix\tdesc\t\tx\n",
+        encoding="utf-8",
+    )
+    (native / "wiktionary_suffixes" / "sample_records.tsv").write_text(
+        "suffix\tkind\tmeaning_en\tsource_languages\texamples\tsources\n"
+        "aczka\tsuffix\tdesc\t\tx\twiktionary_suffixes\n",
+        encoding="utf-8",
+    )
+    (native / "wiktionary_suffixes" / "suffix_forms.tsv").write_text(
+        "suffix\tmeaning_en\n"
+        "ach\tnoun form of -um; noun form of -a\n"
+        "ego\tforms personal masculine genitive singular adjectives\n"
+        "elu\tinfl of -el loc//voc s\n"
+        "era\tinfl of -er gen//acc s\n"
+        "ery\tinfl of -er nom//acc//voc p; noun form of -er\n"
+        "grafij\t(archaic) infl of -grafia gen p\n"
+        "li\tinterrogative particle; emphatic particle; "
+        "adjective form of -ły\n"
+        "owu\t(archaic, only after ku) infl of -ów dat s; noun form of -owo\n",
+        encoding="utf-8",
+    )
+    (native / "wiktionary_suffixes" / "sample_suffix_forms.tsv").write_text(
+        "suffix\tmeaning_en\tsources\n"
+        "ach\tnoun form of -um; noun form of -a\twiktionary_suffixes\n",
+        encoding="utf-8",
+    )
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "wiktionary_prefixes": {
+                "prefixes.tsv": {
+                    "records": {
+                        "path": "wiktionary_prefixes/records.tsv",
+                        "rows": 1,
+                    }
+                }
+            },
+            "wiktionary_suffixes": {
+                "suffixes.tsv": {
+                    "records": {
+                        "path": "wiktionary_suffixes/records.tsv",
+                        "rows": 1,
+                        "sample_file": {
+                            "path": "wiktionary_suffixes/sample_records.tsv",
+                            "storage": "git",
+                            "rows": 1,
+                        },
+                    },
+                    "suffix_forms": {
+                        "path": "wiktionary_suffixes/suffix_forms.tsv",
+                        "rows": 8,
+                        "sample_file": {
+                            "path": (
+                                "wiktionary_suffixes/sample_suffix_forms.tsv"
+                            ),
+                            "storage": "git",
+                            "rows": 1,
+                        },
+                    },
+                }
+            },
+        },
+    )
+    pref = (
+        (output / "wiktionary_prefixes" / "records.tsv")
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    # 12 unique rows + header (2nd "li" particle row deduplicated).
-    expected_sff_lines = 13
-    assert len(sff) == expected_sff_lines
-    assert sff[1] == f"ach\tum\trzeczownik\t{DIVIDER_VALUE}"
-    assert sff[2] == f"ach\ta\trzeczownik\t{DIVIDER_VALUE}"
-    assert sff[3] == f"ego\t\tprzymiotnik\t{DIVIDER_VALUE}"
-    assert sff[4] == f"elu\tel\t\t{DIVIDER_VALUE}"
-    assert sff[8] == f"grafij\tgrafia\t\t{DIVIDER_VALUE}"
-    assert sff[10] == f"li\tły\tprzymiotnik\t{DIVIDER_VALUE}"
-    assert sff[12] == f"owu\towo\trzeczownik\t{DIVIDER_VALUE}"
+    assert pref == [
+        f"lemma\tpos\t{DIVIDER_COLUMN}\texamples",
+        f"aktyno\tafiks\t{DIVIDER_VALUE}\taktynomikoza",
+    ]
+    assert sorted(
+        p.name for p in (output / "wiktionary_suffixes").iterdir()
+    ) == ["records.tsv", "sample_records.tsv"]
+    suf = (
+        (output / "wiktionary_suffixes" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    # Header + 1 base + 12 unique forms (dup "li" dropped).
+    expected_suf_lines = 14
+    assert len(suf) == expected_suf_lines
+    assert suf[0] == f"form\tlemma\tpos\t{DIVIDER_COLUMN}\tkind\texamples"
+    assert suf[1] == f"\taczka\tafiks\t{DIVIDER_VALUE}\tsuffix\tx"
+    assert suf[2] == f"ach\tum\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form\t"
+    assert suf[3] == f"ach\ta\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form\t"
+    assert suf[4] == f"ego\t\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form\t"
+    assert suf[5] == f"elu\tel\t\t{DIVIDER_VALUE}\tsuffix_form\t"
+    assert suf[9] == f"grafij\tgrafia\t\t{DIVIDER_VALUE}\tsuffix_form\t"
+    assert suf[11] == f"li\tły\tprzymiotnik\t{DIVIDER_VALUE}\tsuffix_form\t"
+    assert suf[13] == f"owu\towo\trzeczownik\t{DIVIDER_VALUE}\tsuffix_form\t"
+    ssuf = (
+        (output / "wiktionary_suffixes" / "sample_records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert ssuf == [suf[0], suf[1], suf[2], suf[3]]
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    assert list(tables["wiktionary_suffixes"]["suffixes.tsv"]) == ["records"]
+    stats = summary["stats"]
+    assert isinstance(stats, dict)
+    assert stats["per_source"]["wiktionary_suffixes"] == expected_suf_lines - 1
+    assert stats["per_source"]["wiktionary_prefixes"] == 1
 
 
 def test_parse_divider_rejects_missing_column(tmp_path: Path) -> None:

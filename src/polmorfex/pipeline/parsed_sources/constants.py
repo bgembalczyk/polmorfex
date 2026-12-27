@@ -243,6 +243,7 @@ TABLE_DIVIDERS: dict[tuple[str, str], tuple[str, ...]] = {
         "degree",
         "number",
     ),
+    ("wiktionary_prefixes", "records.tsv"): ("prefix",),
     ("wiktionary_suffixes", "records.tsv"): ("suffix",),
     ("wiktionary_suffixes", "suffix_forms.tsv"): ("suffix", "meaning_en"),
 }

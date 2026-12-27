@@ -215,31 +215,22 @@ tables:
     path: wiktionary_prefixes/sample_records.tsv
     storage: git
     rows: 139
-    bytes: 5081
-    columns:
-    - prefix
-    - examples
-    - sources
-  wiktionary_suffixes/sample_records.tsv:
-    path: wiktionary_suffixes/sample_records.tsv
-    storage: git
-    rows: 213
-    bytes: 16403
+    bytes: 9401
     columns:
     - lemma
     - pos
     - DIVIDER
-    - kind
     - examples
     - sources
-  wiktionary_suffixes/sample_suffix_forms.tsv:
-    path: wiktionary_suffixes/sample_suffix_forms.tsv
-    storage: git
-    rows: 111
-    bytes: 7504
+  wiktionary_suffixes/sample_records.tsv:
+    path: wiktionary_suffixes/sample_records.tsv
+    rows: 324
+    bytes: 19049
     columns:
     - form
     - lemma
     - pos
     - DIVIDER
-    - sources
+    - kind
+    - examples
+    storage: git
