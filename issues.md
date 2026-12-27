@@ -1288,22 +1288,32 @@ Otwarte ponownie 2026-12-27: po `2bfac9cc` z `readers/` używane są już
 tylko `json_values` i `COMMON_NAME`
 (`UPOS` stracił użycie po `ea854aab`).
 
-- [ ] Przenieść `json_values` z
+- [x] Przenieść `json_values` z
   `src/polmorfex/readers/base/functions.py` do nowego modułu
   `src/polmorfex/functions.py` i zaktualizować import w
   `src/polmorfex/pipeline/raw_sources/json_export.py`.
-- [ ] Przenieść `COMMON_NAME` z
+- [x] Przenieść `COMMON_NAME` z
   `src/polmorfex/readers/base/constants.py` do
   `src/polmorfex/constants.py`, dodać do `__all__` i zaktualizować import
   w `source_modules/_families/morfeusz/compaction.py` (po REF-419:
   `families/`).
-- [ ] Usunąć pakiet `src/polmorfex/readers/` razem z resztą jego
+- [x] Usunąć pakiet `src/polmorfex/readers/` razem z resztą jego
   nieużywanej zawartości (`UPOS`, `inflection_meta.py`).
-- [ ] Zaktualizować `.importlinter` (usunąć warstwę `polmorfex.readers`
+- [x] Zaktualizować `.importlinter` (usunąć warstwę `polmorfex.readers`
   z kontraktu `warstwy-pakietow`) oraz odnośniki do `readers/` w `docs/`
   i wiki.
 - Weryfikacja: brak odwołań do `polmorfex.readers` w `src` i `tests`,
   `ruff`, `mypy --strict`, `lint-imports`, `pytest`.
+- Wykonano 2026-12-27: `json_values` przeniesiono do
+  `src/polmorfex/functions.py`, `COMMON_NAME` do `src/polmorfex/constants.py`
+  (dodany do `__all__`); importy zaktualizowano w
+  `pipeline/raw_sources/json_export.py` i
+  `source_modules/families/morfeusz/compaction.py`; pakiet `readers/`
+  usunięto; warstwę `polmorfex.readers` usunięto z `.importlinter`;
+  odnośniki zaktualizowano w `docs/00c-audyt.md` i wiki
+  (`architektura.md`). Brak odwołań do `polmorfex.readers` w `src` i
+  `tests`; ruff, mypy --strict, lint-imports (3 kontrakty) i pytest
+  (660 testów) przeszły.
 
 ### REF-419 — zmienić nazwę `source_modules/_families` na `source_modules/families`
 

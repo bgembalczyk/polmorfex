@@ -4,7 +4,7 @@ import gzip
 import json
 from typing import TYPE_CHECKING
 
-from polmorfex.readers import json_values
+from polmorfex.functions import json_values
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

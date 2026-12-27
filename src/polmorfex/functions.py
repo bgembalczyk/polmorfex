@@ -1,4 +1,4 @@
-"""Parsing helpers shared by the per-source readers."""
+"""Shared functions of the polmorfex package."""
 
 import json
 from typing import TYPE_CHECKING, Any

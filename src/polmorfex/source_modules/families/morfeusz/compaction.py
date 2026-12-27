@@ -1,12 +1,12 @@
 """Rows and cells that both Morfeusz dictionaries leave out in 00b."""
 
+from polmorfex.constants import COMMON_NAME
 from polmorfex.pipeline.conditional_defaults import ConditionalDefault
 from polmorfex.pipeline.derived_rows import (
     BaseRule,
     DerivedFamily,
     DerivedRow,
 )
-from polmorfex.readers.base.constants import COMMON_NAME
 
 # Only nouns have a name category; pronouns such as ``kto`` have none.
 NAME_CATEGORY = ConditionalDefault(

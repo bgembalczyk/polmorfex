@@ -13,7 +13,6 @@ type = layers
 layers =
     polmorfex.cli
     polmorfex.pipeline
-    polmorfex.readers
     polmorfex.core
 
 [importlinter:contract:core-bez-pipeline]
