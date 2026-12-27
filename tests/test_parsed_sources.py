@@ -995,7 +995,10 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     (native / "polish_wfn" / "records.tsv").write_text(
-        "node_id\tword\n0\t+kroć\n1\tkot\n", encoding="utf-8"
+        "node_id\tword\tparent_id\tdataset\n"
+        "0\t+kroć\t\tpolish_wfn\n"
+        "1\tkot\t0\tpolish_wfn\n",
+        encoding="utf-8",
     )
     output, summary = _run_parse(
         tmp_path,
@@ -1086,8 +1089,20 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    assert wfn[1].startswith(f"+kroć\tafiks\t{DIVIDER_VALUE}\t")
-    assert wfn[2].startswith(f"kot\t\t{DIVIDER_VALUE}\t")
+    assert wfn == [
+        f"lemma\tpos\t{DIVIDER_COLUMN}",
+        f"+kroć\tafiks\t{DIVIDER_VALUE}",
+        f"kot\t\t{DIVIDER_VALUE}",
+    ]
+    wfn_rel = (
+        (output / "polish_wfn" / "relations.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    assert wfn_rel == [
+        "source_lemma\ttarget\trelation_type",
+        "+kroć\tkot\tderivation",
+    ]
 
 
 def test_morphynet_restructure(tmp_path: Path) -> None:
@@ -1176,6 +1191,73 @@ def test_morphynet_restructure(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="Unknown MorphyNet affix_type"):
         _run_parse(tmp_path / "bad", native, tree)
+
+
+def test_polish_wfn_restructure(tmp_path: Path) -> None:
+    """Split Polish WFN into records and derivation relations TSVs."""
+    native = tmp_path / "words"
+    src = native / "polish_wfn"
+    src.mkdir(parents=True)
+    header = "node_id\tword\tparent_id\tdataset\n"
+    (src / "records.tsv").write_text(
+        header
+        + "0\t+kroć\t\tpolish_wfn\n"
+        + "1\tdom\t\tpolish_wfn\n"
+        + "2\tdomek\t1\tpolish_wfn\n"
+        + "3\t-krotny\t\tpolish_wfn\n",
+        encoding="utf-8",
+    )
+    tree: dict[str, object] = {
+        "polish_wfn": {
+            "polish-wfn-0.5.zip": {
+                "records": {
+                    "path": "polish_wfn/records.tsv",
+                    "storage": "local",
+                    "rows": 4,
+                }
+            }
+        }
+    }
+    output, summary = _run_parse(tmp_path, native, tree)
+    dst = output / "polish_wfn"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "relations.tsv",
+    ]
+    rec = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    assert rec == [
+        f"lemma\tpos\t{DIVIDER_COLUMN}",
+        f"+kroć\tafiks\t{DIVIDER_VALUE}",
+        f"dom\t\t{DIVIDER_VALUE}",
+        f"domek\t\t{DIVIDER_VALUE}",
+        f"-krotny\tafiks\t{DIVIDER_VALUE}",
+    ]
+    rel = (dst / "relations.tsv").read_text(encoding="utf-8").splitlines()
+    assert rel == [
+        "source_lemma\ttarget\trelation_type",
+        "dom\tdomek\tderivation",
+    ]
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    meta = tables["polish_wfn"]["polish-wfn-0.5.zip"]
+    assert list(meta) == ["records", "relations"]
+    assert meta["records"]["storage"] == "local"
+    assert meta["relations"]["storage"] == "local"
+    assert summary["stats"] == {
+        "per_source": {"polish_wfn": 5},
+        "total_records": 5,
+    }
+    (src / "records.tsv").write_text(
+        header + "0\tdomek\t99\tpolish_wfn\n", encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Unknown parent_id"):
+        _run_parse(tmp_path / "bad_parent", native, tree)
+    (src / "records.tsv").write_text(
+        header + "0\tdom\t\tpolish_wfn\n0\tdomek\t\tpolish_wfn\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Conflicting node_id"):
+        _run_parse(tmp_path / "bad_id", native, tree)
 
 
 def test_wiktionary_affixes_normalization_and_merge(tmp_path: Path) -> None:

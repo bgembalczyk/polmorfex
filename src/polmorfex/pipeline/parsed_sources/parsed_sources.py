@@ -38,6 +38,7 @@ from polmorfex.pipeline.parsed_sources.normalization import (
     build_table_normalizer,
     expand_suffix_forms_meaning,
     normalize_morphynet_pos,
+    normalize_polish_wfn_pos,
     split_ctag_columns,
     unquote_json_str,
 )
@@ -1722,6 +1723,156 @@ def _merge_morphynet_container(
     return {"records": rec_entry, "relations": rel_entry}, rec_rows + rel_rows
 
 
+def _read_wfn_word_map(src_path: Path) -> dict[str, str]:
+    """Read ``node_id -> word`` map; fail on conflicting duplicates."""
+    rel = str(src_path)
+    word_by_id: dict[str, str] = {}
+    with src_path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        ni, wi = _uw_col_idx(header, ("node_id", "word"), rel)
+        for line in fh:
+            cells = split_tsv_line(line)
+            node_id, word = cells[ni], cells[wi]
+            existing = word_by_id.get(node_id)
+            if existing is not None and existing != word:
+                msg = (
+                    f"Conflicting node_id {node_id!r} in {rel}: "
+                    f"{existing!r} vs {word!r}"
+                )
+                raise ValueError(msg)
+            word_by_id[node_id] = word
+    return word_by_id
+
+
+def _build_polish_wfn_files(
+    src_path: Path,
+    rec_target: Path,
+    rel_target: Path,
+    word_by_id: dict[str, str],
+) -> tuple[tuple[int, int], tuple[int, int]]:
+    """Split Polish WFN rows into records and derivation relations."""
+    rel = str(src_path)
+    rec_target.parent.mkdir(parents=True, exist_ok=True)
+    seen_rec: set[str] = set()
+    seen_rel: set[str] = set()
+    rec_rows = 0
+    rel_rows = 0
+    with (
+        src_path.open(encoding="utf-8") as fh,
+        rec_target.open("w", encoding="utf-8", newline="\n") as rec_out,
+        rel_target.open("w", encoding="utf-8", newline="\n") as rel_out,
+    ):
+        header = split_tsv_line(fh.readline())
+        _ni, wi, pi = _uw_col_idx(
+            header, ("node_id", "word", "parent_id"), rel
+        )
+        rec_out.write(f"lemma\tpos\t{DIVIDER_COLUMN}\n")
+        rel_out.write("source_lemma\ttarget\trelation_type\n")
+        for line in fh:
+            cells = split_tsv_line(line)
+            word = cells[wi]
+            parent_id = cells[pi]
+            pos = normalize_polish_wfn_pos(word)
+            rec_line = f"{word}\t{pos}\t{DIVIDER_VALUE}\n"
+            if rec_line not in seen_rec:
+                seen_rec.add(rec_line)
+                rec_out.write(rec_line)
+                rec_rows += 1
+            if not parent_id:
+                continue
+            parent_word = word_by_id.get(parent_id)
+            if parent_word is None:
+                msg = f"Unknown parent_id {parent_id!r} in {rel}"
+                raise ValueError(msg)
+            rel_line = f"{parent_word}\t{word}\tderivation\n"
+            if rel_line not in seen_rel:
+                seen_rel.add(rel_line)
+                rel_out.write(rel_line)
+                rel_rows += 1
+    return (
+        (rec_target.stat().st_size, rec_rows),
+        (rel_target.stat().st_size, rel_rows),
+    )
+
+
+def _merge_polish_wfn_container(
+    src_root: Path,
+    dst_root: Path,
+    node: dict[str, Any],
+) -> tuple[dict[str, Any], int]:
+    """Restructure ``polish_wfn`` into records and relations TSVs."""
+    rec_node = node["records"]
+    rec_rel = cast("str", rec_node["path"])
+    full_src = src_root / rec_rel
+    word_by_id = _read_wfn_word_map(full_src)
+    rel_out = str(PurePosixPath(rec_rel).with_name("relations.tsv"))
+    (rec_size, rec_rows), (rel_size, rel_rows) = _build_polish_wfn_files(
+        full_src, dst_root / rec_rel, dst_root / rel_out, word_by_id
+    )
+    rec_cols = ["lemma", "pos", DIVIDER_COLUMN]
+    rel_cols = ["source_lemma", "target", "relation_type"]
+    rec_entry: dict[str, Any] = {
+        "path": rec_rel,
+        "rows": rec_rows,
+        "bytes": rec_size,
+        "columns": rec_cols,
+    }
+    rel_entry: dict[str, Any] = {
+        "path": rel_out,
+        "rows": rel_rows,
+        "bytes": rel_size,
+        "columns": rel_cols,
+    }
+    if "storage" in rec_node:
+        rec_entry["storage"] = rec_node["storage"]
+        rel_entry["storage"] = rec_node["storage"]
+    rsample = rec_node.get("sample_file")
+    if isinstance(rsample, dict) and isinstance(
+        srec_rel := rsample.get("path"), str
+    ):
+        srel_out = str(
+            PurePosixPath(srec_rel).with_name("sample_relations.tsv")
+        )
+        (srec_size, srec_rows), (srel_size, srel_rows) = (
+            _build_polish_wfn_files(
+                src_root / srec_rel,
+                dst_root / srec_rel,
+                dst_root / srel_out,
+                word_by_id,
+            )
+        )
+        srec_entry: dict[str, Any] = {
+            "path": srec_rel,
+            "rows": srec_rows,
+            "bytes": srec_size,
+            "columns": rec_cols,
+        }
+        srel_entry: dict[str, Any] = {
+            "path": srel_out,
+            "rows": srel_rows,
+            "bytes": srel_size,
+            "columns": rel_cols,
+        }
+        if "storage" in rsample:
+            srec_entry["storage"] = rsample["storage"]
+            srel_entry["storage"] = rsample["storage"]
+        rec_entry["sample_file"] = srec_entry
+        rel_entry["sample_file"] = srel_entry
+    return {"records": rec_entry, "relations": rel_entry}, rec_rows + rel_rows
+
+
+def _should_merge_polish_wfn(
+    source: str, node: dict[str, Any], *, has_path: bool
+) -> bool:
+    return (
+        source == "polish_wfn"
+        and not has_path
+        and ("polish_wfn", "records.tsv") in TABLE_DIVIDERS
+        and isinstance(node.get("records"), dict)
+        and isinstance(node["records"].get("path"), str)
+    )
+
+
 def _should_merge_morphynet(
     source: str, node: dict[str, Any], *, has_path: bool
 ) -> bool:
@@ -1842,6 +1993,7 @@ def _maybe_merge_container(
             _merge_wiktionary_suffixes_container,
         ),
         (_should_merge_morphynet, _merge_morphynet_container),
+        (_should_merge_polish_wfn, _merge_polish_wfn_container),
     )
     for pred, handler in handlers:
         if pred(source, node, has_path=has_path):

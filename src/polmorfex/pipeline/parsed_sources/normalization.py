@@ -1232,15 +1232,9 @@ def normalize_morphynet_pos(raw: str) -> str:
     return _pos_label(MORPHYNET_POS_MAP[raw])
 
 
-def _build_polish_wfn(header: list[str], rel: str) -> RowNormalizer:
-    wi = _col_index(header, "word", rel)
-
-    def _norm(cells: list[str]) -> list[NormalizedRow]:
-        word = cells[wi]
-        pos = _pos_label("affix") if word[:1] in {"+", "-"} else ""
-        return [("", word, pos, "")]
-
-    return _norm
+def normalize_polish_wfn_pos(word: str) -> str:
+    """Return ``'afiks'`` for Polish WFN affix nodes, else ``''``."""
+    return _pos_label("affix") if word[:1] in {"+", "-"} else ""
 
 
 def _build_suffix_forms(header: list[str], rel: str) -> RowNormalizer:
@@ -1309,9 +1303,6 @@ _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
     ),
     ("plwordnet", "lexical_entries.tsv"): (
         lambda ctx, h: _build_plwordnet_entries(h, ctx.rel)
-    ),
-    ("polish_wfn", "records.tsv"): lambda ctx, h: _build_polish_wfn(
-        h, ctx.rel
     ),
     ("wiktionary_suffixes", "suffix_forms.tsv"): (
         lambda ctx, h: _build_suffix_forms(h, ctx.rel)

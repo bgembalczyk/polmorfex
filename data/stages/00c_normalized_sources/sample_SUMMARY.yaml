@@ -9,12 +9,12 @@ stats:
     obserwatorium_uw: 6421
     plwordnet: 194771
     polimorf: 5921555
-    polish_wfn: 262887
+    polish_wfn: 452104
     sgjp: 5228113
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 265
     wiktionary_suffixes: 3818
-  total_records: 12256321
+  total_records: 12445538
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
