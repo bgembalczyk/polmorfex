@@ -1536,7 +1536,7 @@ tylko `json_values` i `COMMON_NAME`
   `test_sgjp.py`, żeby pytest nadal aplikował fiksturę `unlisted`).
   Zaktualizować importy w `tests/source_modules/test_sgjp.py` oraz
   `tests/test_listed_deferral.py` (usunąć import `test_sgjp`).
-- [ ] Przenieść z `tests/source_modules/test_polimorf.py` do
+- [x] Przenieść z `tests/source_modules/test_polimorf.py` do
   `tests/helpers/` (np. nowy moduł `tests/helpers/polimorf.py`
   z eksportem w `tests/helpers/__init__.py`): `COLUMNS`, `COMMON`,
   `KOT`, `FIRM`, `KTO`, `PO`, `export` (np. jako

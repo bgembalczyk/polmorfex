@@ -1,89 +1,37 @@
 """Tests of the polimorf source package."""
 
-import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import pytest
 
-from polmorfex.core.io import dump_yaml
-from polmorfex.pipeline.source_words import (
-    SourceWords,
-    SourceWordsOptions,
-)
 from polmorfex.pipeline.source_words.table_writers.table_files import (
     TableFiles,
 )
-from tests.helpers import load_yaml_mapping, write_manifest
+from tests.helpers import (
+    AFF,
+    COMMON,
+    FIRM,
+    KOT,
+    KTO,
+    NEG,
+    PO,
+    UNLISTED_MARKER,
+    export_polimorf,
+    stored,
+)
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
     from pathlib import Path
 
-# The tests of the writing mechanisms use rows which the lists take.
-pytestmark = pytest.mark.usefixtures("unlisted")
+pytestmark = UNLISTED_MARKER
 
-COLUMNS = ("form", "lemma", "tag", "name_category", "qualifier", "dataset")
-COMMON = "nazwa_pospolita"
 type Cells = tuple[str, ...]
-
-KOT = ("kot", "kot", "subst:sg:nom:m2", COMMON, "")
-FIRM = ("Żabka", "Żabka", "subst:sg:nom:f", f"{COMMON}|nazwa_firmy", "")
-KTO = ("kto", "kto", "subst:sg:nom:m1", "", "")
-PO = ("po", "po", "prep:loc", "", 'arch._(tylko_po_"ku")')
-
-
-def export(
-    tmp_path: Path, rows: Sequence[Cells]
-) -> tuple[Path, dict[str, Any]]:
-    """Export ``rows`` of Stage 00a, and return the 00b tables."""
-    sources = tmp_path / "sources"
-    write_manifest(sources / "lexical" / "polimorf", ["p.tab"], "git")
-    raw = tmp_path / "raw"
-    path = raw / "polimorf" / "records.jsonl"
-    path.parent.mkdir(parents=True)
-    path.write_text(
-        "".join(
-            json.dumps(
-                dict(zip(COLUMNS, (*row, "polimorf"), strict=True)),
-                ensure_ascii=False,
-            )
-            + "\n"
-            for row in rows
-        ),
-        encoding="utf-8",
-    )
-    table = {
-        "path": "polimorf/records.jsonl",
-        "columns": list(COLUMNS),
-        "json_columns": [],
-    }
-    (raw / "SUMMARY.yaml").write_text(
-        dump_yaml({"tables": {"polimorf": {"p.tab": {"records": table}}}}),
-        encoding="utf-8",
-    )
-    out = tmp_path / "words"
-    SourceWords.export(
-        SourceWordsOptions(
-            raw_dir=raw,
-            sources_dir=sources,
-            output_dir=out,
-            sources=("polimorf",),
-        )
-    )
-    summary = load_yaml_mapping((out / "SUMMARY.yaml").read_text("utf-8"))
-    return out, summary["tables"]["polimorf"]
-
-
-def stored(out: Path, name: str = "records") -> list[str]:
-    """Return the lines of a table of Stage 00b, without the header."""
-    path = out / "polimorf" / f"{name}.tsv"
-    return path.read_text(encoding="utf-8").splitlines()[1:]
 
 
 def test_defaults_and_tags_round_trip(tmp_path: Path) -> None:
     """Categories and tags are stored short and read back in full."""
     rows = [KOT, FIRM, KTO, PO]
-    out, tables = export(tmp_path, rows)
+    out, tables = export_polimorf(tmp_path, rows)
     assert stored(out) == [
         "kot\t1\t1",
         "Żabka\t2\t2",
@@ -116,7 +64,7 @@ def test_distant_duplicates_are_dropped(tmp_path: Path) -> None:
     archaic = (*KOT[:4], "daw.")
     unique = [KOT, KTO, archaic]
     repeated = [KOT, KTO, KOT]
-    _out, tables = export(tmp_path, [*unique, *repeated])
+    _out, tables = export_polimorf(tmp_path, [*unique, *repeated])
     dropped = tables["p.tab"]["records"]["deduplicated_rows"]
     assert dropped == len(repeated)
 
@@ -139,14 +87,14 @@ def test_unexpected_category_stops_the_export(
 ) -> None:
     """A category that could not be read back is an error."""
     with pytest.raises(ValueError, match=message):
-        export(tmp_path, [row])
+        export_polimorf(tmp_path, [row])
 
 
 def test_a_lexeme_is_stored_once(tmp_path: Path) -> None:
     """Forms share a lexeme only if all of its columns agree."""
     form = ("kota", *KOT[1:2], "subst:sg:gen:m2", COMMON, "")
     rows = [KOT, form, (*form[:4], "daw."), (*form[:2], "adv", "", "")]
-    out, _tables = export(tmp_path, rows)
+    out, _tables = export_polimorf(tmp_path, rows)
     assert stored(out) == [
         "kot\t1\t1",
         "kota\t1\t2",
@@ -162,17 +110,13 @@ def test_a_lexeme_number_must_be_its_row(
     """A number that would be read as another row stops the export."""
     monkeypatch.setattr(TableFiles, "write_row", lambda *_: None)
     with pytest.raises(ValueError, match="would be read as '2'"):
-        export(tmp_path, [KOT, KTO])
-
-
-AFF = ("czytany", "czytać", "ppas:sg:nom:m1:imperf:aff", "", "rzad.")
-NEG = ("nieczytany", "czytać", "ppas:sg:nom:m1:imperf:neg", "", "rzad.")
+        export_polimorf(tmp_path, [KOT, KTO])
 
 
 def test_negated_rows_are_derived(tmp_path: Path) -> None:
     """Rows with ``:neg`` are not stored, and follow ``:aff``."""
     own = ("nieczuły", "nieczuły", "adj:sg:nom:m1:pos", "", "")
-    out, tables = export(tmp_path, [NEG, KOT, AFF, NEG, own])
+    out, tables = export_polimorf(tmp_path, [NEG, KOT, AFF, NEG, own])
     assert stored(out) == [
         "kot\t1\t1",
         "czytany\t2\t2",
@@ -198,7 +142,7 @@ def test_unpaired_negation_stops_the_export(
 ) -> None:
     """A dictionary where the rule does not hold is not exported."""
     with pytest.raises(ValueError, match=message):
-        export(tmp_path, rows)
+        export_polimorf(tmp_path, rows)
     assert not (tmp_path / "words").exists()
 
 
@@ -209,7 +153,7 @@ def test_personal_past_is_derived_after_duplicates(tmp_path: Path) -> None:
     second = ("brakłoś", "braknąć", "praet:sg:n:sec:perf", "", "")
     cond = ("brakłoby", "braknąć", "cond:sg:n:ter:perf", "", "")
     rows = [base, base, third, third, second, cond]
-    out, tables = export(tmp_path, rows)
+    out, tables = export_polimorf(tmp_path, rows)
     assert stored(out) == ["brakło\t1\t1"]
     assert stored(out, "derived_rows_exceptions") == [
         f"1\t{tag}"

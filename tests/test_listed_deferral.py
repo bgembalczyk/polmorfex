@@ -14,14 +14,21 @@ from polmorfex.source_modules.plwordnet.cleanup.constants import (
     PLWN_DC_TYPE_KEY,
 )
 from tests.helpers import (
+    AFF,
+    FIRM,
+    KOT,
+    KTO,
+    NEG,
+    PO,
+    export_polimorf,
     export_sgjp,
     load_yaml_mapping,
+    stored,
     stored_rows,
     table_summary,
     write_manifest,
     write_raw_jsonl,
 )
-from tests.source_modules import test_polimorf
 from tests.test_plwordnet_cleanup import (
     entry,
     export,
@@ -130,16 +137,16 @@ def test_sgjp_scattered_rows_are_paired_without_deferred_ones(
 
 def test_polimorf_lexemes_with_category_or_qualifier(tmp_path: Path) -> None:
     """Only ``lemma`` is left in the lexemes."""
-    kept = [test_polimorf.KOT, ("ale", "ale", "conj", "", "")]
+    kept = [KOT, ("ale", "ale", "conj", "", "")]
     rows = [
         *kept,
-        test_polimorf.FIRM,
-        test_polimorf.PO,
-        test_polimorf.KTO,
-        test_polimorf.AFF,
-        test_polimorf.NEG,
+        FIRM,
+        PO,
+        KTO,
+        AFF,
+        NEG,
     ]
-    out, _tables = test_polimorf.export(tmp_path, rows)
+    out, _tables = export_polimorf(tmp_path, rows)
     assert reasons_of(out / "deferred/polimorf/records.tsv", "form") == [
         ("Żabka", "lexeme_with_name_category"),
         ("po", "lexeme_with_qualifier"),
@@ -147,7 +154,7 @@ def test_polimorf_lexemes_with_category_or_qualifier(tmp_path: Path) -> None:
         ("czytany", "lexeme_with_qualifier"),
         ("nieczytany", "lexeme_with_qualifier"),
     ]
-    assert test_polimorf.stored(out, "lexemes") == ["kot", "ale"]
+    assert stored(out, "lexemes") == ["kot", "ale"]
 
 
 def export_source(
