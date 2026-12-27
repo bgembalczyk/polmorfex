@@ -1234,7 +1234,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-416 — podzielić `pipeline/derived_rows.py` na pakiet
 
-- [ ] Zamienić `src/polmorfex/pipeline/derived_rows.py` na pakiet
+- [x] Zamienić `src/polmorfex/pipeline/derived_rows.py` na pakiet
   `src/polmorfex/pipeline/derived_rows/` zgodny z układem REF-378:
   - `constants.py`: `DERIVED_ROWS_KEY`, `EXCEPTIONS_TABLE`,
     `EXCEPTIONS_COLUMNS`, `EXCEPTIONS_FILE_KEY` (z `__all__`),
@@ -1245,7 +1245,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   - `tag_rules.py`: klasa `TagRules`,
   - `row_folder.py`: klasa `RowFolder`,
 
-- [ ] Zachować brak cykli importów (`constants` → rekordy danych →
+- [x] Zachować brak cykli importów (`constants` → rekordy danych →
   `TagRules` → `RowFolder` → `registry` /
   `functions` → `__init__`), działanie składania wierszy
   pochodnych oraz format `derived_rows_exceptions.tsv`
@@ -1257,7 +1257,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
 
 ### REF-417 — podzielić `pipeline/conditional_defaults.py` na pakiet
 
-- [ ] Zamienić `src/polmorfex/pipeline/conditional_defaults.py` na
+- [x] Zamienić `src/polmorfex/pipeline/conditional_defaults.py` na
   pakiet `src/polmorfex/pipeline/conditional_defaults/` zgodny z układem
   REF-378:
   - `constants.py`: `CONDITIONAL_DEFAULTS_KEY` (z `__all__`),
@@ -1267,7 +1267,7 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   - `__init__.py`: eksport publicznych nazw pakietu (z zachowaniem
     dotychczasowych importów
     `from polmorfex.pipeline.conditional_defaults import …`).
-- [ ] Zachować brak cykli importów (`constants` → `ConditionalDefault`
+- [x] Zachować brak cykli importów (`constants` → `ConditionalDefault`
   → `registry` → `functions` → `__init__`), działanie kodowania
   i odtwarzania domyślnych wartości oraz wpis `conditional_defaults`
   w `SUMMARY.yaml`.
@@ -1275,6 +1275,12 @@ pakietu `src/polmorfex/pipeline/source_words/table_writers/`.
   `uv run mypy --strict src tests`, `uv run lint-imports`,
   `uv run pytest -q`, zwłaszcza `tests/source_modules/test_sgjp.py`
   i `tests/source_modules/test_polimorf.py`.
+
+Wykonano 2026-12-27 (commit patrz git log): pakiet zawiera
+`constants.py`, `conditional_default.py`, `registry.py`,
+`functions.py` i `__init__.py` z re-eksportami; importy w modułach
+źródeł bez zmian. Bramki: ruff, mypy --strict, lint-imports i
+pytest (659 passed) bez błędów.
 
 ### REF-418 — przenieść `json_values` i `COMMON_NAME` na poziom pakietu i usunąć `readers/`
 
@@ -1443,7 +1449,7 @@ tylko `json_values` i `COMMON_NAME`
   `__all__`).
 - [x] Zaktualizować użycia w `COMPACT_COLUMNS` oraz importy i odwołania
   w `src/polmorfex/source_modules/unisegments_metamorphosis/cleanup/compaction.py`.
-- [ ] Uprościć typy wyników metod `UniSegmentsCompaction.deferral`
+- [x] Uprościć typy wyników metod `UniSegmentsCompaction.deferral`
   (`tuple[str, tuple[str, ...]]`) i `UniSegmentsCompaction._spans`
   (`list[list[int]]`) w `compaction.py`:
   - dla `deferral` użyć `Hit` (z `pipeline/types.py` po REF-414) albo

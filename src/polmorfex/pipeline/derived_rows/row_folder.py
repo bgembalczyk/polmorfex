@@ -1,142 +1,24 @@
-"""Leave out the rows that follow from other rows of the same table.
-
-A family of rules makes rows out of base rows: the tag of a base row
-gives the tags of its derived rows and what to put around its form,
-and the other cells are the same. Stage 00b does not write a source row
-that the rules make; reading makes it again, after its base row. The
-rules are written to ``SUMMARY.yaml``, so reading needs nothing else.
-
-The rules need not hold everywhere. A derived row the source does not
-have is an exception, listed in a table by its base row and tag. A
-source row that no base row gives stays in the table. A ``strict``
-family allows neither: the export stops.
-"""
+"""Dropping the derived rows from the rows of one table."""
 
 import re
 from dataclasses import dataclass, field
 from itertools import groupby
 from operator import itemgetter
-from typing import TYPE_CHECKING, Any, NamedTuple
+from typing import TYPE_CHECKING, Any
 
-import msgspec
-
-from polmorfex.core.source_registry import SourceRegistry
+from polmorfex.pipeline.derived_rows.dataclasses import (
+    DerivedFamily,
+    DerivedRowsSpec,
+    FamilyStats,
+)
+from polmorfex.pipeline.derived_rows.named_tuples import KeptRow
+from polmorfex.pipeline.derived_rows.tag_rules import TagRules
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
-    from pathlib import Path
 
     from polmorfex.pipeline.lifted_tables.row import Row
     from polmorfex.pipeline.source_words.source_row import SourceRow
-
-DERIVED_ROWS_KEY = "derived_row_families"
-EXCEPTIONS_TABLE = "derived_rows_exceptions"
-EXCEPTIONS_COLUMNS = ("record_row", "tag")
-EXCEPTIONS_FILE_KEY = "exceptions_file"
-
-
-class DerivedRow(NamedTuple):
-    """One derived row: its tag and the text around the base form.
-
-    ``tag`` may refer to the groups of the pattern of the base tag.
-    """
-
-    tag: str
-    prefix: str = ""
-    suffix: str = ""
-
-
-class BaseRule(NamedTuple):
-    """The rows derived from each row whose whole tag matches."""
-
-    pattern: str
-    rows: tuple[DerivedRow, ...]
-
-
-@dataclass(frozen=True, slots=True)
-class DerivedFamily:
-    """Rules whose derived rows have the tags ``derived_pattern``."""
-
-    name: str
-    derived_pattern: str
-    rules: tuple[BaseRule, ...]
-    strict: bool = False
-
-
-@dataclass(frozen=True, slots=True)
-class DerivedRowsSpec:
-    """The families of a source and the columns they work on.
-
-    The rows of one value of ``key_column`` mostly stand together, and
-    a derived row always has the same value as its base row.
-    """
-
-    form_column: str
-    tag_column: str
-    key_column: str
-    families: tuple[DerivedFamily, ...]
-
-
-DERIVED_ROWS: SourceRegistry[DerivedRowsSpec] = SourceRegistry("DERIVED_ROWS")
-
-
-def derived_rows_for(
-    source: str, columns: Sequence[str]
-) -> DerivedRowsSpec | None:
-    """Return the rules of ``source`` if their columns are present."""
-    spec = DERIVED_ROWS.get(source)
-    if spec is None:
-        return None
-    needed = {spec.form_column, spec.tag_column, spec.key_column}
-    return spec if needed <= set(columns) else None
-
-
-class TagRules:
-    """The rows derived from a tag, worked out once for each tag."""
-
-    def __init__(self, rules: Iterable[BaseRule]) -> None:
-        """Compile the patterns of the ``rules``."""
-        self._rules = tuple(
-            (re.compile(rule.pattern), rule.rows) for rule in rules
-        )
-        self._known: dict[str, tuple[DerivedRow, ...]] = {}
-
-    def rows_of(self, tag: str) -> tuple[DerivedRow, ...]:
-        """Return the rows derived from a row with ``tag``."""
-        known = self._known.get(tag)
-        if known is None:
-            known = self._known[tag] = tuple(self._derive(tag))
-        return known
-
-    def _derive(self, tag: str) -> Iterator[DerivedRow]:
-        for pattern, rows in self._rules:
-            match = pattern.fullmatch(tag)
-            if match is None:
-                continue
-            for row in rows:
-                derived = match.expand(row.tag)
-                if any(base.fullmatch(derived) for base, _ in self._rules):
-                    msg = f"Derived tag {derived!r} is itself a base tag"
-                    raise ValueError(msg)
-                yield row._replace(tag=derived)
-
-
-class KeptRow(NamedTuple):
-    """A row to write, with the derived tags the source lacks."""
-
-    key: str
-    row: Row
-    is_base: bool
-    missing: tuple[str, ...]
-
-
-@dataclass(slots=True)
-class FamilyStats:
-    """What became of the derived rows of one family."""
-
-    left_out: int = 0
-    exceptions: int = 0
-    without_base: int = 0
 
 
 @dataclass(slots=True)
@@ -326,43 +208,3 @@ class RowFolder:
                 for family in self.spec.families
             },
         }
-
-
-def scattered_lines(
-    paths: Sequence[Path], key_column: str
-) -> Iterator[tuple[Path, bytes]]:
-    """Yield the JSON lines of the keys that stand in several places.
-
-    The keys are read alone, which is much faster than whole rows. The
-    lines of one key come together, in the order of the files.
-    """
-    # The struct is made at run time, so its field has no static type.
-    decoder: Any = msgspec.json.Decoder(
-        msgspec.defstruct(
-            "KeyOnly", [("key", str, "")], rename={"key": key_column}
-        )
-    )
-    runs: dict[str, list[tuple[Path, int, int]]] = {}
-    for path in paths:
-        previous = None
-        start = end = 0
-        with path.open("rb") as handle:
-            for line in handle:
-                key: str = decoder.decode(line).key
-                if key != previous:
-                    if previous is not None:
-                        runs.setdefault(previous, []).append(
-                            (path, start, end)
-                        )
-                    previous, start = key, end
-                end += len(line)
-        if previous is not None:
-            runs.setdefault(previous, []).append((path, start, end))
-    for places in runs.values():
-        if len(places) == 1:
-            continue
-        for path, start, end in places:
-            with path.open("rb") as handle:
-                handle.seek(start)
-                for line in handle.read(end - start).splitlines():
-                    yield path, line
