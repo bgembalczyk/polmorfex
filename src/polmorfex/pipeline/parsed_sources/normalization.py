@@ -19,6 +19,7 @@ from polmorfex.pipeline.parsed_sources.constants import (
 if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
+    from typing import Any
 
 type NormalizedRow = tuple[str, str, str, str]
 type RowNormalizer = Callable[[list[str]], list[NormalizedRow]]
@@ -33,6 +34,8 @@ class TableContext:
     filename: str
     rel: str
     full_path: Path | None = None
+    derived_row_families: dict[str, Any] | None = None
+    exceptions_path: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,6 +62,7 @@ NKJP_POS_MAP: dict[str, str] = {
     "bedzie": "verb",
     "aglt": "verb",
     "praet": "verb",
+    "cond": "verb",
     "impt": "verb",
     "imps": "verb",
     "inf": "verb",
@@ -793,19 +797,139 @@ def _build_orig_row_resolver(
     return _lookup
 
 
-def _build_sgjp_like(
-    src_dir: Path, header: list[str], rel: str
-) -> RowNormalizer:
+type _CompiledDerived = tuple[str, str, str, str, str]
+
+
+def _compile_derived_rules(
+    drf: dict[str, Any] | None,
+) -> list[tuple[re.Pattern[str], list[dict[str, str]]]]:
+    if not drf:
+        return []
+    compiled: list[tuple[re.Pattern[str], list[dict[str, str]]]] = []
+    for family in drf.get("families", {}).values():
+        for rule in family.get("rules", ()):
+            pat = re.compile(f"^(?:{rule['pattern']})$")
+            compiled.append((pat, list(rule.get("rows", ()))))
+    return compiled
+
+
+def _expand_tag_derivs(
+    raw_tag: str,
+    rules: list[tuple[re.Pattern[str], list[dict[str, str]]]],
+) -> tuple[_CompiledDerived, ...]:
+    if not rules:
+        return ()
+    out: list[_CompiledDerived] = []
+    for pat, specs in rules:
+        match = pat.match(raw_tag)
+        if match is None:
+            continue
+        for spec in specs:
+            derived_raw = match.expand(spec["tag"])
+            d_pos, d_ctag = normalize_nkjp_ctag(derived_raw)
+            out.append(
+                (
+                    spec.get("prefix", ""),
+                    spec.get("suffix", ""),
+                    derived_raw,
+                    d_pos,
+                    d_ctag,
+                )
+            )
+    return tuple(out)
+
+
+def _read_derived_exceptions(path: Path | None) -> dict[int, frozenset[str]]:
+    if path is None or not path.exists():
+        return {}
+    grouped: dict[int, set[str]] = defaultdict(set)
+    with path.open(encoding="utf-8") as fh:
+        header = split_tsv_line(fh.readline())
+        ri = _col_index(header, "record_row", str(path))
+        ti = _col_index(header, "tag", str(path))
+        for line in fh:
+            if not line.strip():
+                continue
+            cells = split_tsv_line(line)
+            grouped[int(cells[ri])].add(cells[ti])
+    return {k: frozenset(v) for k, v in grouped.items()}
+
+
+def _build_sparse_row_resolver(
+    src_path: Path,
+    full_path: Path | None,
+    sample_header: list[str],
+    target_rows: set[int],
+) -> Callable[[list[str]], int]:
+    """Resolve 1-based row index using only ``target_rows`` in RAM."""
+    if not target_rows:
+        return lambda _cells: 0
+    if full_path is None or full_path == src_path or not full_path.exists():
+        counter = 0
+
+        def _seq(_cells: list[str]) -> int:
+            nonlocal counter
+            counter += 1
+            return counter
+
+        return _seq
+    with full_path.open(encoding="utf-8") as fh:
+        full_header = split_tsv_line(fh.readline())
+        idxs = [sample_header.index(col) for col in full_header]
+        row_to_idx: dict[tuple[str, ...], int] = {}
+        for i, line in enumerate(fh, 1):
+            if i in target_rows:
+                row_to_idx[tuple(split_tsv_line(line))] = i
+
+    def _lookup(cells: list[str]) -> int:
+        return row_to_idx.get(tuple(cells[j] for j in idxs), 0)
+
+    return _lookup
+
+
+def _build_sgjp_like(ctx: TableContext, header: list[str]) -> RowNormalizer:
+    src_dir = ctx.src_root / ctx.source
+    rel = ctx.rel
     fi = _col_index(header, "form", rel)
     li = _col_index(header, "lexeme_row", rel)
     ti = _col_index(header, "tag", rel)
     lexemes = _read_single_col(src_dir / "lexemes.tsv", "lemma")
     raw_tags = _read_id_map(src_dir / "tags_schemas.tsv", "tag_id", "tag")
     tag_map = {k: normalize_nkjp_ctag(v) for k, v in raw_tags.items()}
+    rules = _compile_derived_rules(ctx.derived_row_families)
+    deriv_map = {k: _expand_tag_derivs(v, rules) for k, v in raw_tags.items()}
+    exceptions = _read_derived_exceptions(ctx.exceptions_path) if rules else {}
+    orig_row = _build_sparse_row_resolver(
+        ctx.src_root / rel, ctx.full_path, header, set(exceptions)
+    )
 
     def _norm(cells: list[str]) -> list[NormalizedRow]:
-        pos, ctag = tag_map[cells[ti]]
-        return [(cells[fi], lexemes[int(cells[li]) - 1], pos, ctag)]
+        row_id = orig_row(cells)
+        form = cells[fi]
+        lemma = lexemes[int(cells[li]) - 1]
+        tid = cells[ti]
+        pos, ctag = tag_map[tid]
+        derivs = deriv_map[tid]
+        if not derivs:
+            return [(form, lemma, pos, ctag)]
+        ex_set = exceptions.get(row_id) if row_id else None
+        base: NormalizedRow = (form, lemma, pos, ctag)
+        rows: list[NormalizedRow] = [base]
+        seen_local: set[NormalizedRow] = {base}
+        for prefix, suffix, raw_derived, d_pos, d_ctag in derivs:
+            if ex_set is not None and raw_derived in ex_set:
+                continue
+            item: NormalizedRow = (
+                f"{prefix}{form}{suffix}",
+                lemma,
+                d_pos,
+                d_ctag,
+            )
+            if item in seen_local:
+                continue
+            seen_local.add(item)
+            rows.append(item)
+        return rows
 
     return _norm
 
@@ -1151,12 +1275,8 @@ _SIMPLE_LEMMA_SPECS: dict[tuple[str, str], tuple[str, bool, str]] = {
 
 _NORMALIZER_BUILDERS: dict[tuple[str, str], _Builder] = {
     ("ccpl", "records.tsv"): lambda _ctx, h: _build_ccpl(h, _ctx.rel),
-    ("sgjp", "records.tsv"): lambda ctx, h: _build_sgjp_like(
-        ctx.src_root / ctx.source, h, ctx.rel
-    ),
-    ("polimorf", "records.tsv"): lambda ctx, h: _build_sgjp_like(
-        ctx.src_root / ctx.source, h, ctx.rel
-    ),
+    ("sgjp", "records.tsv"): _build_sgjp_like,
+    ("polimorf", "records.tsv"): _build_sgjp_like,
     ("nkjp1m", "records.tsv"): lambda ctx, h: _build_nkjp1m(
         ctx.src_root / ctx.source, h, ctx.rel
     ),

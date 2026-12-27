@@ -200,7 +200,7 @@ def _write_expanded_rows(
     writer: IO[str],
     expanded: list[tuple[str, str, str, str]],
     tail: str,
-    seen: set[str],
+    seen: set[str] | None,
     active: list[bool],
 ) -> int:
     """Deduplicate, track active columns, and write expanded rows."""
@@ -208,9 +208,10 @@ def _write_expanded_rows(
     for form, lemma, pos, ctag in expanded:
         feat_cols = split_ctag_columns(ctag)
         out_line = f"{form}\t{lemma}\t{pos}\t{feat_cols}{tail}"
-        if out_line in seen:
-            continue
-        seen.add(out_line)
+        if seen is not None:
+            if out_line in seen:
+                continue
+            seen.add(out_line)
         if form:
             active[0] = True
         if lemma:
@@ -241,7 +242,10 @@ def _normalize_stream(
         if source_cols
         else ([], raw_idx)
     )
-    seen: set[str] = set()
+    # SGJP and PoliMorf hold 5M+ unique rows; per-row dedup avoids GBs.
+    seen: set[str] | None = (
+        None if ctx.source in ("polimorf", "sgjp") else set()
+    )
     active = [False] * len(NORMALIZED_COLUMNS)
     row_count = 0
     for line in reader:
@@ -396,6 +400,8 @@ def _copy_sample(
             filename=ctx.filename,
             rel=sample_path,
             full_path=ctx.full_path,
+            derived_row_families=ctx.derived_row_families,
+            exceptions_path=ctx.exceptions_path,
         )
         outcome = _copy_file(
             sample_ctx,
@@ -422,12 +428,28 @@ def _copy_own_file(
     key = (source, filename)
     dropped = DROPPED_TABLE_COLUMNS.get(key, frozenset())
     front = TABLE_DIVIDERS.get(key)
+    drf = (
+        node.get("derived_row_families")
+        if source in ("polimorf", "sgjp")
+        and isinstance(node.get("derived_row_families"), dict)
+        else None
+    )
+    exc_node = (
+        _pl_edge_node(drf, ("exceptions_file",)) if drf is not None else None
+    )
+    exc_path = (
+        src_root / cast("str", exc_node["path"])
+        if exc_node is not None
+        else None
+    )
     ctx = TableContext(
         src_root=src_root,
         source=source,
         filename=filename,
         rel=raw_path,
         full_path=src_root / raw_path,
+        derived_row_families=drf,
+        exceptions_path=exc_path,
     )
     outcome = _copy_file(ctx, dst_root, dropped, front)
     return dropped, front, ctx, outcome
@@ -1409,7 +1431,11 @@ def _copy_node(
     rows = outcome.rows
     copied: dict[str, Any] = {}
     for key, value in node.items():
-        if key.startswith("deferred_"):
+        if key.startswith("deferred_") or (
+            key == "derived_row_families"
+            and front is not None
+            and source in ("polimorf", "sgjp")
+        ):
             continue
         if key == "sample_file" and isinstance(value, dict):
             if keep_own:

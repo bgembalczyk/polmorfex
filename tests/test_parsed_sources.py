@@ -1193,6 +1193,16 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     assert split_ctag_columns("fin:sg:ter:imperf").split("\t")[4] == (
         "oznajmujący"
     )
+    assert normalize_nkjp_ctag("cond:sg:m1.m2.m3:pri:imperf") == (
+        "czasownik",
+        "cond:sg:m1.m2.m3:pri:imperf",
+    )
+    cond_cols = split_ctag_columns("cond:sg:m1.m2.m3:pri:imperf").split("\t")
+    assert cond_cols[4] == "przypuszczający"
+    assert cond_cols[9] == "pierwsza"
+    praet_cols = split_ctag_columns("praet:sg:m1.m2.m3:pri:imperf").split("\t")
+    assert praet_cols[4] == "oznajmujący"
+    assert praet_cols[9] == "pierwsza"
     with pytest.raises(ValueError, match="Unknown NKJP/SGJP feature token"):
         split_ctag_columns("subst:bogus")
 
@@ -1368,3 +1378,154 @@ def test_obserwatorium_uw_rejects_bad_fk(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="Invalid record_row 99"):
         _run_parse(tmp_path, native, uw_tree)
+
+
+def test_sgjp_polimorf_derived_row_families(tmp_path: Path) -> None:
+    """Expand derived_row_families and drop exceptions file in 00c."""
+    native = tmp_path / "words"
+    src = native / "polimorf"
+    src.mkdir(parents=True)
+    (src / "lexemes.tsv").write_text(
+        "lemma\nładny\nkot\nczytać\n", encoding="utf-8"
+    )
+    (src / "tags_schemas.tsv").write_text(
+        "tag_id\ttag\n"
+        "1\tadj:sg:nom:m1.m2.m3:pos:aff\n"
+        "2\tpraet:sg:m1.m2.m3:imperf\n"
+        "3\tsubst:sg:nom:m2\n",
+        encoding="utf-8",
+    )
+    (src / "records.tsv").write_text(
+        "form\tlexeme_row\ttag\nładny\t1\t1\nkot\t2\t3\nczytał\t3\t2\n",
+        encoding="utf-8",
+    )
+    (src / "sample_records.tsv").write_text(
+        "form\tlexeme_row\ttag\tsources\nczytał\t3\t2\tpolimorf\n",
+        encoding="utf-8",
+    )
+    (src / "derived_rows_exceptions.tsv").write_text(
+        "record_row\ttag\n3\tcond:sg:m1.m2.m3:sec:imperf\n",
+        encoding="utf-8",
+    )
+    (src / "sample_derived_rows_exceptions.tsv").write_text(
+        "record_row\ttag\n3\tcond:sg:m1.m2.m3:sec:imperf\n",
+        encoding="utf-8",
+    )
+    drf: dict[str, object] = {
+        "form_column": "form",
+        "tag_column": "tag",
+        "rows": 7,
+        "families": {
+            "negation": {
+                "rules": [
+                    {
+                        "pattern": "(.+):aff",
+                        "rows": [{"tag": r"\1:neg", "prefix": "nie"}],
+                    }
+                ]
+            },
+            "personal_past": {
+                "rules": [
+                    {
+                        "pattern": (
+                            r"praet:(sg|pl):([^:]+):(perf|imperf|imperf\.perf)"
+                            r"(?::nagl)?"
+                        ),
+                        "rows": [
+                            {"tag": r"praet:\1:\2:ter:\3"},
+                            {"tag": r"cond:\1:\2:ter:\3", "suffix": "by"},
+                        ],
+                    },
+                    {
+                        "pattern": (
+                            r"praet:(sg):([^:]+):(perf|imperf|imperf\.perf)"
+                            r"(?::nagl)?"
+                        ),
+                        "rows": [
+                            {"tag": r"cond:\1:\2:pri:\3", "suffix": "bym"},
+                            {"tag": r"cond:\1:\2:sec:\3", "suffix": "byś"},
+                        ],
+                    },
+                    {
+                        "pattern": (
+                            r"praet:(sg):(m1\.m2\.m3):"
+                            r"(perf|imperf|imperf\.perf)(?::agl)?"
+                        ),
+                        "rows": [
+                            {"tag": r"praet:\1:\2:pri:\3", "suffix": "em"},
+                            {"tag": r"praet:\1:\2:sec:\3", "suffix": "eś"},
+                        ],
+                    },
+                ]
+            },
+        },
+        "exceptions_file": {
+            "path": "polimorf/derived_rows_exceptions.tsv",
+            "rows": 1,
+            "sample_file": {
+                "path": "polimorf/sample_derived_rows_exceptions.tsv",
+                "rows": 1,
+            },
+        },
+    }
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {
+            "polimorf": {
+                "polimorf.tab.gz": {
+                    "records": {
+                        "path": "polimorf/records.tsv",
+                        "rows": 2,
+                        "sample_file": {
+                            "path": "polimorf/sample_records.tsv",
+                            "rows": 1,
+                        },
+                        "derived_row_families": drf,
+                    }
+                }
+            }
+        },
+    )
+    dst = output / "polimorf"
+    assert sorted(p.name for p in dst.iterdir()) == [
+        "records.tsv",
+        "sample_records.tsv",
+    ]
+    lines = (dst / "records.tsv").read_text(encoding="utf-8").splitlines()
+    hdr = lines[0].split("\t")
+    rows = [dict(zip(hdr, ln.split("\t"), strict=True)) for ln in lines[1:]]
+    forms = [r["form"] for r in rows]
+    assert forms == [
+        "ładny",
+        "nieładny",
+        "kot",
+        "czytał",
+        "czytał",
+        "czytałby",
+        "czytałbym",
+        "czytałem",
+        "czytałeś",
+    ]
+    assert rows[1]["czas.zaprzeczenie"] == "przecząca"
+    assert rows[4]["czas.tryb"] == "oznajmujący"
+    assert rows[4]["czas_zaim.osoba"] == "trzecia"
+    assert rows[5]["czas.tryb"] == "przypuszczający"
+    assert rows[6]["czas_zaim.osoba"] == "pierwsza"
+    assert rows[7]["czas_zaim.osoba"] == "pierwsza"
+    assert rows[8]["czas_zaim.osoba"] == "druga"
+    # Sample resolves exception against full records.tsv too.
+    s_lines = (
+        (dst / "sample_records.tsv").read_text(encoding="utf-8").splitlines()
+    )
+    assert "czytałbyś" not in "\n".join(s_lines)
+    assert "czytałbym" in "\n".join(s_lines)
+    tables = summary["tables"]
+    assert isinstance(tables, dict)
+    rec_meta = tables["polimorf"]["polimorf.tab.gz"]["records"]
+    assert "derived_row_families" not in rec_meta
+    assert "exceptions_file" not in rec_meta
+    assert summary["stats"] == {
+        "per_source": {"polimorf": 9},
+        "total_records": 9,
+    }

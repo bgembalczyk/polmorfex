@@ -21,8 +21,8 @@ COPIED_SOURCE_TABLES: dict[str, frozenset[str]] = {
     "nkjp1m": frozenset({"records.tsv"}),
     "obserwatorium_uw": frozenset({"records.tsv"}),
     "plwordnet": frozenset({"lexical_entries.tsv"}),
-    "polimorf": frozenset({"derived_rows_exceptions.tsv", "records.tsv"}),
-    "sgjp": frozenset({"derived_rows_exceptions.tsv", "records.tsv"}),
+    "polimorf": frozenset({"records.tsv"}),
+    "sgjp": frozenset({"records.tsv"}),
 }
 
 # Columns excluded when copying selected Stage 00b TSV tables to 00c.
@@ -114,6 +114,7 @@ SUBTYPE_LABELS: dict[str, str] = {
 
 # NKJP/SGJP finite verb classes that carry indicative mood unless cond.
 CLASS_MOOD_LABELS: dict[str, str] = {
+    "cond": "przypuszczający",
     "impt": "rozkazujący",
     "fin": "oznajmujący",
     "praet": "oznajmujący",

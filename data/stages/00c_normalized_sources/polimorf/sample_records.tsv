@@ -17,6 +17,7 @@ chandrowatości	chandrowatość	rzeczownik		pojedyncza	wołacz	żeński									
 ciepliczanami	ciepliczanin	rzeczownik		mnoga	narzędnik	męski osobowy														<-- NORMALIZED | RAW -->	polimorf
 ciotowatością	ciotowatość	rzeczownik		pojedyncza	narzędnik	żeński														<-- NORMALIZED | RAW -->	polimorf
 ciupnięci	ciupnąć	czasownik	imiesłów przymiotnikowy bierny	mnoga	mianownik, wołacz	męski osobowy		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieciupnięci	ciupnąć	czasownik	imiesłów przymiotnikowy bierny	mnoga	mianownik, wołacz	męski osobowy		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 conteimentami	conteiment	rzeczownik		mnoga	narzędnik	męski nieżywotny														<-- NORMALIZED | RAW -->	polimorf
 czerwonomorska	czerwonomorski	przymiotnik		pojedyncza	mianownik, wołacz	żeński						równy								<-- NORMALIZED | RAW -->	polimorf
 czworoboczni	czworoboczny	przymiotnik		mnoga	mianownik, wołacz	męski osobowy						równy								<-- NORMALIZED | RAW -->	polimorf
@@ -31,7 +32,9 @@ domaniowskiej	domaniowski	przymiotnik		pojedyncza	miejscownik	żeński						rów
 domarzną	domarznąć	czasownik	czas nieprzeszły	mnoga			oznajmujący	dokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
 drwiącemu	drwiący	przymiotnik		pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 drwiącemu	drwić	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niedrwiącemu	drwić	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 drżeniu	drżeć	czasownik	rzeczownik odsłowny	pojedyncza	celownik, miejscownik	nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niedrżeniu	drżeć	czasownik	rzeczownik odsłowny	pojedyncza	celownik, miejscownik	nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 drżeniu	drżenie	rzeczownik		pojedyncza	celownik	nijaki								niezbiorowy						<-- NORMALIZED | RAW -->	polimorf
 drżeniu	drżenie	rzeczownik		pojedyncza	miejscownik	nijaki								niezbiorowy						<-- NORMALIZED | RAW -->	polimorf
 durowych	durowy	przymiotnik		mnoga	biernik	męski osobowy						równy								<-- NORMALIZED | RAW -->	polimorf
@@ -61,6 +64,12 @@ gwiezdnookości	gwiezdnookość	rzeczownik		pojedyncza	celownik, miejscownik	że
 gwiezdnookości	gwiezdnookość	rzeczownik		pojedyncza	dopełniacz	żeński														<-- NORMALIZED | RAW -->	polimorf
 gwiezdnookości	gwiezdnookość	rzeczownik		pojedyncza	wołacz	żeński														<-- NORMALIZED | RAW -->	polimorf
 handikapowało	handikapować	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany												<-- NORMALIZED | RAW -->	polimorf
+handikapowało	handikapować	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+handikapowałoby	handikapować	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+handikapowałobym	handikapować	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+handikapowałobyś	handikapować	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany			druga									<-- NORMALIZED | RAW -->	polimorf
+handikapowałom	handikapować	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+handikapowałoś	handikapować	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany			druga									<-- NORMALIZED | RAW -->	polimorf
 humanoidalnościach	humanoidalność	rzeczownik		mnoga	miejscownik	żeński														<-- NORMALIZED | RAW -->	polimorf
 hungarologom	hungarolog	rzeczownik		mnoga	celownik	męski osobowy														<-- NORMALIZED | RAW -->	polimorf
 instrumentalizacji	instrumentalizacja	rzeczownik		pojedyncza	celownik, miejscownik	żeński														<-- NORMALIZED | RAW -->	polimorf
@@ -91,9 +100,17 @@ mozambijsku	mozambijski	przymiotnik	forma poprzyimkowa		celownik															<
 myjki	myjka	rzeczownik		mnoga	mianownik, biernik, wołacz	żeński														<-- NORMALIZED | RAW -->	polimorf
 myjki	myjka	rzeczownik		pojedyncza	dopełniacz	żeński														<-- NORMALIZED | RAW -->	polimorf
 nagliło	naglić	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany												<-- NORMALIZED | RAW -->	polimorf
+nagliło	naglić	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+nagliłoby	naglić	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+nagliłobym	naglić	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+nagliłobyś	naglić	czasownik		pojedyncza		nijaki	przypuszczający	niedokonany			druga									<-- NORMALIZED | RAW -->	polimorf
+nagliłom	naglić	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+nagliłoś	naglić	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	niedokonany			druga									<-- NORMALIZED | RAW -->	polimorf
 nahukawszy	nahukać	czasownik	imiesłów przysłówkowy uprzedni					dokonany												<-- NORMALIZED | RAW -->	polimorf
 naparciom	naprzeć	czasownik	rzeczownik odsłowny	mnoga	celownik	nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nienaparciom	naprzeć	czasownik	rzeczownik odsłowny	mnoga	celownik	nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 nasiarczanie	nasiarczać	czasownik	rzeczownik odsłowny	pojedyncza	mianownik, biernik	nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nienasiarczanie	nasiarczać	czasownik	rzeczownik odsłowny	pojedyncza	mianownik, biernik	nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 nasiarczanie	nasiarczanie	rzeczownik		pojedyncza	mianownik, biernik, wołacz	nijaki								niezbiorowy						<-- NORMALIZED | RAW -->	polimorf
 nasłupność	nasłupność	rzeczownik		pojedyncza	biernik	żeński														<-- NORMALIZED | RAW -->	polimorf
 nasłupność	nasłupność	rzeczownik		pojedyncza	mianownik	żeński														<-- NORMALIZED | RAW -->	polimorf
@@ -171,13 +188,23 @@ nowokorczyniance	nowokorczynianka	rzeczownik		pojedyncza	celownik, miejscownik	�
 obchodowość	obchodowość	rzeczownik		pojedyncza	biernik	żeński														<-- NORMALIZED | RAW -->	polimorf
 obchodowość	obchodowość	rzeczownik		pojedyncza	mianownik	żeński														<-- NORMALIZED | RAW -->	polimorf
 obcięciami	obciąć	czasownik	rzeczownik odsłowny	mnoga	narzędnik	nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieobcięciami	obciąć	czasownik	rzeczownik odsłowny	mnoga	narzędnik	nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 obojętnieniom	obojętnieć	czasownik	rzeczownik odsłowny	mnoga	celownik	nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieobojętnieniom	obojętnieć	czasownik	rzeczownik odsłowny	mnoga	celownik	nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 okandyzujecie	okandyzować	czasownik	czas nieprzeszły	mnoga			oznajmujący	dokonany			druga									<-- NORMALIZED | RAW -->	polimorf
 oktostychom	oktostych	rzeczownik		mnoga	celownik	męski nieżywotny														<-- NORMALIZED | RAW -->	polimorf
 omsku	omski	przymiotnik	forma poprzyimkowa		celownik															<-- NORMALIZED | RAW -->	polimorf
 omurowującą	omurowywać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik, narzędnik	żeński		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieomurowującą	omurowywać	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik, narzędnik	żeński		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 opalikowało	opalikować	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	dokonany												<-- NORMALIZED | RAW -->	polimorf
+opalikowało	opalikować	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	dokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+opalikowałoby	opalikować	czasownik		pojedyncza		nijaki	przypuszczający	dokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+opalikowałobym	opalikować	czasownik		pojedyncza		nijaki	przypuszczający	dokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+opalikowałobyś	opalikować	czasownik		pojedyncza		nijaki	przypuszczający	dokonany			druga									<-- NORMALIZED | RAW -->	polimorf
+opalikowałom	opalikować	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	dokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+opalikowałoś	opalikować	czasownik	czas przeszły	pojedyncza		nijaki	oznajmujący	dokonany			druga									<-- NORMALIZED | RAW -->	polimorf
 opędzona	opędzić	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik, wołacz	żeński		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieopędzona	opędzić	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik, wołacz	żeński		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 OPZZ-owsku	OPZZ-owski	przymiotnik	forma poprzyimkowa		celownik															<-- NORMALIZED | RAW -->	polimorf
 orienburska	orienburski	przymiotnik		pojedyncza	mianownik, wołacz	żeński						równy								<-- NORMALIZED | RAW -->	polimorf
 paryżanek	paryżanka	rzeczownik		mnoga	dopełniacz	żeński														<-- NORMALIZED | RAW -->	polimorf
@@ -188,17 +215,28 @@ podstawowym	podstawowy	przymiotnik		mnoga	celownik	męski osobowy, męski żywot
 podstawowym	podstawowy	przymiotnik		pojedyncza	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 podstawowym	podstawowy	przymiotnik		pojedyncza	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 pokolorowanych	pokolorować	czasownik	imiesłów przymiotnikowy bierny	mnoga	biernik	męski osobowy		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niepokolorowanych	pokolorować	czasownik	imiesłów przymiotnikowy bierny	mnoga	biernik	męski osobowy		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 pokolorowanych	pokolorować	czasownik	imiesłów przymiotnikowy bierny	mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niepokolorowanych	pokolorować	czasownik	imiesłów przymiotnikowy bierny	mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 poporodowa	poporodowy	przymiotnik		pojedyncza	mianownik, wołacz	żeński						równy								<-- NORMALIZED | RAW -->	polimorf
 potrajali	potrajać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany												<-- NORMALIZED | RAW -->	polimorf
+potrajali	potrajać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+potrajaliby	potrajać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+potrajalibyśmy	potrajać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+potrajalibyście	potrajać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany			druga									<-- NORMALIZED | RAW -->	polimorf
+potrajaliśmy	potrajać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+potrajaliście	potrajać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany			druga									<-- NORMALIZED | RAW -->	polimorf
 powyzwalanej	powyzwalać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	dopełniacz, celownik, miejscownik	żeński		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niepowyzwalanej	powyzwalać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	dopełniacz, celownik, miejscownik	żeński		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 pozabiblijno	pozabiblijny	przymiotnik	forma złożeniowa																	<-- NORMALIZED | RAW -->	polimorf
 półfiretu	półfiret	rzeczownik		pojedyncza	dopełniacz	męski nieżywotny														<-- NORMALIZED | RAW -->	polimorf
 przedzielanymi	przedzielać	czasownik	imiesłów przymiotnikowy bierny	mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieprzedzielanymi	przedzielać	czasownik	imiesłów przymiotnikowy bierny	mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 przesiękową	przesiękowy	przymiotnik		pojedyncza	biernik	żeński						równy								<-- NORMALIZED | RAW -->	polimorf
 przesiękową	przesiękowy	przymiotnik		pojedyncza	narzędnik	żeński						równy								<-- NORMALIZED | RAW -->	polimorf
 przesmródź	przesmrodzić	czasownik		pojedyncza			rozkazujący	dokonany			druga									<-- NORMALIZED | RAW -->	polimorf
 przesublimowań	przesublimować	czasownik	rzeczownik odsłowny	mnoga	dopełniacz	nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieprzesublimowań	przesublimować	czasownik	rzeczownik odsłowny	mnoga	dopełniacz	nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 radioźródle	radioźródło	rzeczownik		pojedyncza	miejscownik	nijaki								niezbiorowy						<-- NORMALIZED | RAW -->	polimorf
 radłowianką	radłowianka	rzeczownik		pojedyncza	narzędnik	żeński														<-- NORMALIZED | RAW -->	polimorf
 radżkocku	radżkocki	przymiotnik	forma poprzyimkowa		celownik															<-- NORMALIZED | RAW -->	polimorf
@@ -207,13 +245,16 @@ roisz	roić	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	niedokonany			
 rozmierzę	rozmierzyć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
 rozpulchniamy	rozpulchniać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
 roztłamszonych	roztłamsić	czasownik	imiesłów przymiotnikowy bierny	mnoga	biernik	męski osobowy		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieroztłamszonych	roztłamsić	czasownik	imiesłów przymiotnikowy bierny	mnoga	biernik	męski osobowy		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 roztłamszonych	roztłamsić	czasownik	imiesłów przymiotnikowy bierny	mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieroztłamszonych	roztłamsić	czasownik	imiesłów przymiotnikowy bierny	mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 rozżerać	rozżerać	czasownik	bezokolicznik					niedokonany												<-- NORMALIZED | RAW -->	polimorf
 samiutkością	samiutkość	rzeczownik		pojedyncza	narzędnik	żeński														<-- NORMALIZED | RAW -->	polimorf
 samokształceń	samokształcenie	rzeczownik		mnoga	dopełniacz	nijaki								niezbiorowy						<-- NORMALIZED | RAW -->	polimorf
 scenografom	scenograf	rzeczownik		mnoga	celownik	męski osobowy														<-- NORMALIZED | RAW -->	polimorf
 sestynie	sestyna	rzeczownik		pojedyncza	celownik, miejscownik	żeński														<-- NORMALIZED | RAW -->	polimorf
 sieczonej	siec	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	dopełniacz, celownik, miejscownik	żeński		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niesieczonej	siec	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	dopełniacz, celownik, miejscownik	żeński		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 spadochroniarzu	spadochroniarz	rzeczownik		pojedyncza	miejscownik	męski osobowy														<-- NORMALIZED | RAW -->	polimorf
 spadochroniarzu	spadochroniarz	rzeczownik		pojedyncza	wołacz	męski osobowy														<-- NORMALIZED | RAW -->	polimorf
 spóźnialskościom	spóźnialskość	rzeczownik		mnoga	celownik	żeński														<-- NORMALIZED | RAW -->	polimorf
@@ -229,7 +270,9 @@ sztywniąco	sztywnić	czasownik	przysłówek odimiesłowowy																	<-- 
 transsudacjami	transsudacja	rzeczownik		mnoga	narzędnik	żeński														<-- NORMALIZED | RAW -->	polimorf
 trybalistycznemu	trybalistyczny	przymiotnik		pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 tryumfującego	tryumfować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski osobowy, męski żywotny		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nietryumfującego	tryumfować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski osobowy, męski żywotny		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 tryumfującego	tryumfować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nietryumfującego	tryumfować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 tryumfującego	tryumfujący	przymiotnik		pojedyncza	biernik	męski osobowy, męski żywotny						równy								<-- NORMALIZED | RAW -->	polimorf
 tryumfującego	tryumfujący	przymiotnik		pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 trzynastogodzinności	trzynastogodzinność	rzeczownik		mnoga	dopełniacz	żeński														<-- NORMALIZED | RAW -->	polimorf
@@ -241,12 +284,15 @@ udogodniano	udogodniać	czasownik	forma bezosobowa				oznajmujący	niedokonany		
 ukujmy	ukuć	czasownik		mnoga			rozkazujący	dokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
 uprzykrzać	uprzykrzać	czasownik	bezokolicznik					niedokonany												<-- NORMALIZED | RAW -->	polimorf
 uskładanemu	uskładać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieuskładanemu	uskładać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	celownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 węglowymi	węglowy	przymiotnik		mnoga	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 wmyślono	wmyślić	czasownik	forma bezosobowa				oznajmujący	dokonany												<-- NORMALIZED | RAW -->	polimorf
 wodniaczkom	wodniaczka	rzeczownik		mnoga	celownik	żeński														<-- NORMALIZED | RAW -->	polimorf
 wpraszamy	wpraszać	czasownik	czas nieprzeszły	mnoga			oznajmujący	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
 wrycia	wryć	czasownik	rzeczownik odsłowny	mnoga	mianownik, biernik	nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niewrycia	wryć	czasownik	rzeczownik odsłowny	mnoga	mianownik, biernik	nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 wrycia	wryć	czasownik	rzeczownik odsłowny	pojedyncza	dopełniacz	nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niewrycia	wryć	czasownik	rzeczownik odsłowny	pojedyncza	dopełniacz	nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 wrzęchowatej	wrzęchowaty	przymiotnik		pojedyncza	celownik	żeński						równy								<-- NORMALIZED | RAW -->	polimorf
 wrzęchowatej	wrzęchowaty	przymiotnik		pojedyncza	dopełniacz	żeński						równy								<-- NORMALIZED | RAW -->	polimorf
 wrzęchowatej	wrzęchowaty	przymiotnik		pojedyncza	miejscownik	żeński						równy								<-- NORMALIZED | RAW -->	polimorf
@@ -261,20 +307,35 @@ najwykwintniejszych	wykwintny	przymiotnik		mnoga	biernik	męski osobowy						naj
 najwykwintniejszych	wykwintny	przymiotnik		mnoga	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki						najwyższy								<-- NORMALIZED | RAW -->	polimorf
 najwykwintniejszych	wykwintny	przymiotnik		mnoga	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki						najwyższy								<-- NORMALIZED | RAW -->	polimorf
 wymarzaniu	wymarzać	czasownik	rzeczownik odsłowny	pojedyncza	celownik, miejscownik	nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niewymarzaniu	wymarzać	czasownik	rzeczownik odsłowny	pojedyncza	celownik, miejscownik	nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 wyskarżeniem	wyskarżyć	czasownik	rzeczownik odsłowny	pojedyncza	narzędnik	nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niewyskarżeniem	wyskarżyć	czasownik	rzeczownik odsłowny	pojedyncza	narzędnik	nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 wysoczan	wysoczanin	rzeczownik		mnoga	dopełniacz, biernik	męski osobowy														<-- NORMALIZED | RAW -->	polimorf
 wyszemrywali	wyszemrywać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany												<-- NORMALIZED | RAW -->	polimorf
+wyszemrywali	wyszemrywać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+wyszemrywaliby	wyszemrywać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
+wyszemrywalibyśmy	wyszemrywać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+wyszemrywalibyście	wyszemrywać	czasownik		mnoga		męski osobowy	przypuszczający	niedokonany			druga									<-- NORMALIZED | RAW -->	polimorf
+wyszemrywaliśmy	wyszemrywać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf
+wyszemrywaliście	wyszemrywać	czasownik	czas przeszły	mnoga		męski osobowy	oznajmujący	niedokonany			druga									<-- NORMALIZED | RAW -->	polimorf
 wyżówek	wyżówka	rzeczownik		mnoga	dopełniacz	żeński														<-- NORMALIZED | RAW -->	polimorf
 zabsolutyzowanych	zabsolutyzować	czasownik	imiesłów przymiotnikowy bierny	mnoga	biernik	męski osobowy		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niezabsolutyzowanych	zabsolutyzować	czasownik	imiesłów przymiotnikowy bierny	mnoga	biernik	męski osobowy		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 zabsolutyzowanych	zabsolutyzować	czasownik	imiesłów przymiotnikowy bierny	mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niezabsolutyzowanych	zabsolutyzować	czasownik	imiesłów przymiotnikowy bierny	mnoga	dopełniacz, miejscownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 zagajona	zagaić	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik, wołacz	żeński		dokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niezagajona	zagaić	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik, wołacz	żeński		dokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 zgrzewane	zgrzewać	czasownik	imiesłów przymiotnikowy bierny	mnoga	mianownik, biernik, wołacz	męski żywotny, męski nieżywotny, żeński, nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niezgrzewane	zgrzewać	czasownik	imiesłów przymiotnikowy bierny	mnoga	mianownik, biernik, wołacz	męski żywotny, męski nieżywotny, żeński, nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 zgrzewane	zgrzewać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik, biernik, wołacz	nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+niezgrzewane	zgrzewać	czasownik	imiesłów przymiotnikowy bierny	pojedyncza	mianownik, biernik, wołacz	nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 zmyłkowym	zmyłkowy	przymiotnik		mnoga	celownik	męski osobowy, męski żywotny, męski nieżywotny, żeński, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 zmyłkowym	zmyłkowy	przymiotnik		pojedyncza	narzędnik	męski osobowy, męski żywotny, męski nieżywotny, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 zmyłkowym	zmyłkowy	przymiotnik		pojedyncza	miejscownik	męski osobowy, męski żywotny, męski nieżywotny, nijaki						równy								<-- NORMALIZED | RAW -->	polimorf
 znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski osobowy, męski żywotny		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieznajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	biernik	męski osobowy, męski żywotny		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 znajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki		niedokonany	twierdząca											<-- NORMALIZED | RAW -->	polimorf
+nieznajdującego	znajdować	czasownik	imiesłów przymiotnikowy czynny	pojedyncza	dopełniacz	męski osobowy, męski żywotny, męski nieżywotny, nijaki		niedokonany	przecząca											<-- NORMALIZED | RAW -->	polimorf
 zniszczy	zniszczyć	czasownik	czas nieprzeszły	pojedyncza			oznajmujący	dokonany			trzecia									<-- NORMALIZED | RAW -->	polimorf
 zwierzchnictwami	zwierzchnictwo	rzeczownik		mnoga	narzędnik	nijaki								niezbiorowy						<-- NORMALIZED | RAW -->	polimorf
 zwilżmy	zwilżyć	czasownik		mnoga			rozkazujący	dokonany			pierwsza									<-- NORMALIZED | RAW -->	polimorf

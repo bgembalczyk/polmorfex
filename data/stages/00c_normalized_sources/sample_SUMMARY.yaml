@@ -8,13 +8,13 @@ stats:
     nkjp1m: 35642
     obserwatorium_uw: 6421
     plwordnet: 194771
-    polimorf: 4543095
+    polimorf: 5921555
     polish_wfn: 262887
-    sgjp: 3901929
+    sgjp: 5228113
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 139
     wiktionary_suffixes: 3583
-  total_records: 9533664
+  total_records: 12238308
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
@@ -137,20 +137,11 @@ tables:
     - pos
     - DIVIDER
     storage: git
-  polimorf/sample_derived_rows_exceptions.tsv:
-    path: polimorf/sample_derived_rows_exceptions.tsv
-    storage: git
-    rows: 68
-    bytes: 2561
-    columns:
-    - record_row
-    - tag
-    - sources
   polimorf/sample_records.tsv:
     path: polimorf/sample_records.tsv
     storage: git
-    rows: 281
-    bytes: 39447
+    rows: 342
+    bytes: 49427
     columns:
     - form
     - lemma
@@ -174,20 +165,11 @@ tables:
     - skrot.kropka
     - DIVIDER
     - sources
-  sgjp/sample_derived_rows_exceptions.tsv:
-    path: sgjp/sample_derived_rows_exceptions.tsv
-    storage: git
-    rows: 68
-    bytes: 2285
-    columns:
-    - record_row
-    - tag
-    - sources
   sgjp/sample_records.tsv:
     path: sgjp/sample_records.tsv
     storage: git
-    rows: 251
-    bytes: 34060
+    rows: 312
+    bytes: 43735
     columns:
     - form
     - lemma
