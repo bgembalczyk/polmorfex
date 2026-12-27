@@ -1,11 +1,11 @@
 stage: 00c_normalized_sources
 stats:
   per_source:
-    ccpl: 542336
+    ccpl: 56382
     kaikki_enwiktionary: 82873
     kaikki_plwiktionary: 242390
-    morphynet: 117422
-    nkjp1m: 418427
+    morphynet: 116221
+    nkjp1m: 35642
     obserwatorium_uw: 1054
     plwordnet: 194771
     polimorf: 4543095
@@ -13,14 +13,14 @@ stats:
     sgjp: 3901929
     unisegments_metamorphosis: 125
     wiktionary_prefixes: 139
-    wiktionary_suffixes: 3586
-  total_records: 10311034
+    wiktionary_suffixes: 3583
+  total_records: 9441091
 tables:
   ccpl/sample_records.tsv:
     path: ccpl/sample_records.tsv
     storage: git
-    rows: 100
-    bytes: 7785
+    rows: 31
+    bytes: 2432
     columns:
     - form
     - lemma
@@ -239,8 +239,8 @@ tables:
   nkjp1m/sample_records.tsv:
     path: nkjp1m/sample_records.tsv
     storage: git
-    rows: 100
-    bytes: 6455
+    rows: 40
+    bytes: 2662
     columns:
     - form
     - lemma

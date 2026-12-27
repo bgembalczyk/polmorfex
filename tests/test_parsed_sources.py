@@ -854,16 +854,16 @@ def test_group_c_d_e_normalization_and_expansion(tmp_path: Path) -> None:
         .read_text(encoding="utf-8")
         .splitlines()
     )
-    # 2 + 1 + 1 + 1 + 2 + 1 + 3 + 2 = 13 rows + header.
-    expected_sff_lines = 14
+    # 12 unique rows + header (2nd "li" particle row deduplicated).
+    expected_sff_lines = 13
     assert len(sff) == expected_sff_lines
     assert sff[1].startswith("ach\tum\tsubst\t\t")
     assert sff[2].startswith("ach\ta\tsubst\t\t")
     assert sff[3].startswith("ego\t\tadj\t\t")
     assert sff[4].startswith("elu\tel\t\t\t")
     assert sff[8].startswith("grafij\tgrafia\t\t\t")
-    assert sff[11].startswith("li\tły\tadj\t\t")
-    assert sff[13].startswith("owu\towo\tsubst\t\t")
+    assert sff[10].startswith("li\tły\tadj\t\t")
+    assert sff[12].startswith("owu\towo\tsubst\t\t")
 
 
 def test_parse_divider_rejects_missing_column(tmp_path: Path) -> None:
@@ -906,3 +906,32 @@ def test_normalization_helpers_stay_in_canonical_pos() -> None:
     assert expand_suffix_forms_meaning("infl of -el loc//voc s") == [
         ("el", "")
     ]
+
+
+def test_parse_deduplicates_identical_output_rows(tmp_path: Path) -> None:
+    """Drop exact duplicate output rows; keep rows with distinct RAW."""
+    native = tmp_path / "words"
+    src = native / "ccpl"
+    src.mkdir(parents=True)
+    raw = (
+        "orth\tlex.base\tlex.ctag\tns\tdataset\n"
+        '"no"\t"no"\t"qub"\tfalse\tccpl\n'
+        '"no"\t"no"\t"qub"\tfalse\tccpl\n'
+        '"no"\t"no"\t"qub"\ttrue\tccpl\n'
+    )
+    (src / "records.tsv").write_text(raw, encoding="utf-8")
+    output, summary = _run_parse(
+        tmp_path,
+        native,
+        {"ccpl": {"records": {"path": "ccpl/records.tsv", "rows": 3}}},
+    )
+    lines = (
+        (output / "ccpl" / "records.tsv")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    )
+    expected_lines = 3
+    assert len(lines) == expected_lines
+    assert lines[1].endswith(f"{DIVIDER_VALUE}\tfalse\tccpl")
+    assert lines[2].endswith(f"{DIVIDER_VALUE}\ttrue\tccpl")
+    assert summary["stats"] == {"per_source": {"ccpl": 2}, "total_records": 2}

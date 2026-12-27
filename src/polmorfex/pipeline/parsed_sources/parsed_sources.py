@@ -99,6 +99,7 @@ def _copy_file(
                 row_count += 1
         else:
             norm = build_table_normalizer(ctx, raw_header)
+            seen: set[str] = set()
             for line in reader:
                 cells = split_tsv_line(line)
                 raw_part = (
@@ -108,7 +109,11 @@ def _copy_file(
                 )
                 tail = f"\t{DIVIDER_VALUE}{raw_part}\n"
                 for form, lemma, pos, ctag in norm(cells):
-                    writer.write(f"{form}\t{lemma}\t{pos}\t{ctag}{tail}")
+                    out_line = f"{form}\t{lemma}\t{pos}\t{ctag}{tail}"
+                    if out_line in seen:
+                        continue
+                    seen.add(out_line)
+                    writer.write(out_line)
                     row_count += 1
     return target.stat().st_size, row_count
 
