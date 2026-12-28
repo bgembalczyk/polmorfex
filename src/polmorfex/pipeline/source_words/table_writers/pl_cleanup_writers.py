@@ -7,22 +7,16 @@ from typing import TYPE_CHECKING, Any
 from polmorfex.pipeline.constants import TSV_SUFFIX
 from polmorfex.pipeline.item_deferral import (
     DEFERRED_ITEMS_KEY,
-    ITEMS_COLUMNS,
     ITEMS_TABLE,
     DeferredItem,
 )
 from polmorfex.pipeline.kaikki_deferral import (
-    DEFERRED_ELEMENT_COLUMNS,
     DEFERRED_ELEMENT_JSON_COLUMNS,
     DEFERRED_ELEMENTS_KEY,
     REPEATED_TEXT_REASON,
 )
-from polmorfex.pipeline.kaikki_en_cleanup import (
-    ALTERNATIVES_TABLE,
-    KAIKKI_EN_SOURCE,
-)
+from polmorfex.pipeline.kaikki_en_cleanup import KAIKKI_EN_SOURCE
 from polmorfex.pipeline.pl_cleanup import (
-    PL_DEFERRED_COLUMNS,
     PL_DEFERRED_KEY,
     PL_DERIVED_TEXT_KEY,
     PL_ETYMOLOGY_COLUMNS,
@@ -48,8 +42,8 @@ from polmorfex.pipeline.singleton_lists import (
     DEFERRED_DIRNAME,
 )
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
-from polmorfex.pipeline.source_words.table_writers.paradigms import (
-    Paradigms,
+from polmorfex.pipeline.source_words.table_writers.functions import (
+    item_columns,
 )
 
 if TYPE_CHECKING:
@@ -64,21 +58,6 @@ if TYPE_CHECKING:
     from polmorfex.pipeline.source_words.table_writers.table_files import (
         TableFiles,
     )
-
-
-_ITEM_TABLE_COLUMNS = {
-    **PL_DEFERRED_COLUMNS,
-    **DEFERRED_ELEMENT_COLUMNS,
-    ITEMS_TABLE: ITEMS_COLUMNS,
-}
-
-
-def _item_columns(part: str, table: str) -> list[str]:
-    """Return the header of a table of deferred items of ``part``."""
-    columns = list(_ITEM_TABLE_COLUMNS[table])
-    if table == ALTERNATIVES_TABLE:
-        columns[0] = Paradigms.alternatives_key(part)
-    return columns
 
 
 @dataclass(slots=True)
@@ -169,7 +148,7 @@ class PlCleanup:
                     )
                 )
                 self.pl_deferred[key] = TableTsvWriter.open(
-                    stack, target, _item_columns(part, item.table)
+                    stack, target, item_columns(part, item.table)
                 )
             self.files.write_row(
                 self.pl_deferred[key], item.to_cells(record_row), sampling
@@ -186,7 +165,7 @@ class PlCleanup:
             if owner != part:
                 continue
             entry = writer.summary(self.files.root)
-            columns = _item_columns(part, table)
+            columns = item_columns(part, table)
             entry["columns"] = columns
             # The listed items hold no JSON values.
             entry["json_columns"] = list(
