@@ -25,9 +25,7 @@ if TYPE_CHECKING:
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.pipeline.source_words.table_writers import (
-        pl_cleanup_writers,
-    )
+    from polmorfex.pipeline.source_words.table_writers import deferred_items
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
@@ -42,7 +40,7 @@ class RelatedSidecars:
 
     files: TableFiles
     layout: ColumnLayout
-    pl_cleanup: pl_cleanup_writers.PlCleanup
+    deferred: deferred_items.DeferredItems
     related_writers: dict[str, TableTsvWriter] = field(default_factory=dict)
     related_rows_count: dict[str, int] = field(default_factory=dict)
     related_phrases_writers: dict[str, TableTsvWriter] = field(
@@ -71,7 +69,7 @@ class RelatedSidecars:
         listed = self.layout.listed
         split = extract_related_rows(row, listed.phrases if listed else None)
         if split.deferred:
-            self.pl_cleanup.write_pl_deferred(
+            self.deferred.write(
                 stack, location, (record_row, split.deferred), sampling
             )
         self.related_poorer[part] = (

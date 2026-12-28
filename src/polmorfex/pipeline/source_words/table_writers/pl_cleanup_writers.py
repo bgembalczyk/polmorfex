@@ -4,20 +4,8 @@ import json
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from polmorfex.pipeline.constants import TSV_SUFFIX
-from polmorfex.pipeline.item_deferral import (
-    DEFERRED_ITEMS_KEY,
-    ITEMS_TABLE,
-    DeferredItem,
-)
-from polmorfex.pipeline.kaikki_deferral import (
-    DEFERRED_ELEMENT_JSON_COLUMNS,
-    DEFERRED_ELEMENTS_KEY,
-    REPEATED_TEXT_REASON,
-)
-from polmorfex.pipeline.kaikki_en_cleanup import KAIKKI_EN_SOURCE
+from polmorfex.pipeline.kaikki_deferral import REPEATED_TEXT_REASON
 from polmorfex.pipeline.pl_cleanup import (
-    PL_DEFERRED_KEY,
     PL_DERIVED_TEXT_KEY,
     PL_ETYMOLOGY_COLUMNS,
     PL_ETYMOLOGY_JSON_COLUMNS,
@@ -38,20 +26,15 @@ from polmorfex.pipeline.pl_cleanup import (
     split_pl_links,
 )
 from polmorfex.pipeline.pl_cleanup.constants import PL_NO_TEXT_KEY
-from polmorfex.pipeline.singleton_lists import (
-    DEFERRED_DIRNAME,
-)
-from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
-from polmorfex.pipeline.source_words.table_writers.functions import (
-    item_columns,
-)
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
     from contextlib import ExitStack
     from pathlib import Path
 
-    from polmorfex.pipeline.kaikki_deferral import DeferredCells
+    from polmorfex.pipeline.source_words.table_tsv_writer import (
+        TableTsvWriter,
+    )
+    from polmorfex.pipeline.source_words.table_writers import deferred_items
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
@@ -67,6 +50,7 @@ class PlCleanup:
     files: TableFiles
     layout: ColumnLayout
     clean_pl_forms: bool
+    deferred: deferred_items.DeferredItems
     pl_form_stats: dict[str, PlFormCleanupStats] = field(default_factory=dict)
     pl_ety_writers: dict[str, TableTsvWriter] = field(default_factory=dict)
     pl_ety_rows: dict[str, int] = field(default_factory=dict)
@@ -75,12 +59,6 @@ class PlCleanup:
         default_factory=dict
     )
     pl_ety_link_rows: dict[str, int] = field(default_factory=dict)
-    pl_deferred: dict[tuple[str, str], TableTsvWriter] = field(
-        default_factory=dict
-    )
-    pl_deferred_reasons: dict[tuple[str, str], dict[str, int]] = field(
-        default_factory=dict
-    )
 
     def clean_forms(self, part: str, row: dict[str, str]) -> dict[str, str]:
         """Clean citation tags and split unambiguous form variants."""
@@ -117,75 +95,8 @@ class PlCleanup:
             row = {**row, "etymology_links": cell, "etymology_texts": text}
             links += texts
         if items := [*forms, *glosses, *links]:
-            self.write_pl_deferred(
-                stack, location, (record_row, items), sampling
-            )
+            self.deferred.write(stack, location, (record_row, items), sampling)
         return row
-
-    def write_pl_deferred(
-        self,
-        stack: ExitStack,
-        location: tuple[str, Path],
-        payload: tuple[
-            int, Sequence[PlDeferred | DeferredItem | DeferredCells]
-        ],
-        sampling: tuple[bool, str],
-    ) -> None:
-        """Stream broken items to their deferred TSVs."""
-        part, active_target = location
-        record_row, items = payload
-        for item in items:
-            key = (part, item.table)
-            if key not in self.pl_deferred:
-                fname = self.layout.sidecar_name(
-                    part, f"{item.table}{TSV_SUFFIX}"
-                )
-                target = (
-                    self.files.root
-                    / DEFERRED_DIRNAME
-                    / active_target.relative_to(self.files.root).with_name(
-                        fname
-                    )
-                )
-                self.pl_deferred[key] = TableTsvWriter.open(
-                    stack, target, item_columns(part, item.table)
-                )
-            self.files.write_row(
-                self.pl_deferred[key], item.to_cells(record_row), sampling
-            )
-            reasons = self.pl_deferred_reasons.setdefault(key, {})
-            reasons[item.reason] = reasons.get(item.reason, 0) + 1
-
-    def apply_pl_deferred_metadata(
-        self, summary: dict[str, Any], part: str
-    ) -> None:
-        """Attach metadata of the tables of deferred items."""
-        entries: dict[str, Any] = {}
-        for (owner, table), writer in sorted(self.pl_deferred.items()):
-            if owner != part:
-                continue
-            entry = writer.summary(self.files.root)
-            columns = item_columns(part, table)
-            entry["columns"] = columns
-            # The listed items hold no JSON values.
-            entry["json_columns"] = list(
-                DEFERRED_ELEMENT_JSON_COLUMNS.get(
-                    table, [] if table == ITEMS_TABLE else columns[1:-2]
-                )
-            )
-            entry["reasons"] = dict(
-                sorted(self.pl_deferred_reasons[owner, table].items())
-            )
-            entries[table] = entry
-        if items := entries.pop(ITEMS_TABLE, None):
-            summary[DEFERRED_ITEMS_KEY] = items
-        if entries:
-            key = (
-                DEFERRED_ELEMENTS_KEY
-                if self.files.source == KAIKKI_EN_SOURCE
-                else PL_DEFERRED_KEY
-            )
-            summary[key] = entries
 
     def write_pl_etymology(
         self,
@@ -213,7 +124,7 @@ class PlCleanup:
                 REPEATED_TEXT_REASON,
                 "etymology_texts",
             )
-            self.write_pl_deferred(
+            self.deferred.write(
                 stack, location, (record_row, [item]), sampling
             )
             text_cell = ""

@@ -8,9 +8,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
-    from polmorfex.pipeline.source_words.table_writers import (
-        pl_cleanup_writers,
-    )
+    from polmorfex.pipeline.source_words.table_writers import deferred_items
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
@@ -25,7 +23,7 @@ class UwSidecars:
 
     files: TableFiles
     layout: ColumnLayout
-    pl_cleanup: pl_cleanup_writers.PlCleanup
+    deferred: deferred_items.DeferredItems
     uw_writers: dict[str, dict[str, TableTsvWriter]] = field(
         default_factory=dict
     )
@@ -47,9 +45,7 @@ class UwSidecars:
             tables, listed = cleaner.narrow(tables)
             items = [*items, *listed]
         if items:
-            self.pl_cleanup.write_pl_deferred(
-                stack, location, (record_row, items), sampling
-            )
+            self.deferred.write(stack, location, (record_row, items), sampling)
         for name, rows in tables.items():
             writer = self.files.sidecar_writer(
                 stack,

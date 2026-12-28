@@ -88,6 +88,9 @@ from polmorfex.pipeline.singleton_lists import (
 )
 from polmorfex.pipeline.source_words.hooks import ROW_ITERATORS
 from polmorfex.pipeline.source_words.table_tsv_writer import TableTsvWriter
+from polmorfex.pipeline.source_words.table_writers.deferred_items import (
+    DeferredItems,
+)
 from polmorfex.pipeline.source_words.table_writers.deferred_rows import (
     DeferredRows,
 )
@@ -243,6 +246,7 @@ class TableWriters:
     form_exceptions: FormExceptions
     derived_exceptions: dict[str, TableTsvWriter]
     row_context: object = None
+    deferred_items: DeferredItems = field(init=False)
     deferred_rows: DeferredRows = field(init=False)
     dictionaries: Dictionaries = field(init=False)
     derived_heads: DerivedHeads = field(init=False)
@@ -268,21 +272,25 @@ class TableWriters:
         self.etymology_sidecars = EtymologySidecars(
             files=self.files, layout=self.layout
         )
+        self.deferred_items = DeferredItems(
+            files=self.files, layout=self.layout
+        )
         self.pl_cleanup = PlCleanup(
             files=self.files,
             layout=self.layout,
             clean_pl_forms=self.cells.clean_pl_forms,
+            deferred=self.deferred_items,
         )
         self.related = RelatedSidecars(
             files=self.files,
             layout=self.layout,
-            pl_cleanup=self.pl_cleanup,
+            deferred=self.deferred_items,
         )
         factory = RECORD_SIDECARS.get(self.files.source)
         self.sidecars = (
             None
             if factory is None
-            else factory(self.files, self.layout, self.pl_cleanup)
+            else factory(self.files, self.layout, self.deferred_items)
         )
 
     def _header(self, part_cols: list[str]) -> list[str]:
@@ -375,7 +383,7 @@ class TableWriters:
             (writer.rows + 1, processed, ety_nodes),
             (sampled, word),
         )
-        self.pl_cleanup.write_pl_deferred(
+        self.deferred_items.write(
             stack,
             (active_part, active_target),
             (writer.rows + 1, items),
@@ -493,7 +501,7 @@ class TableWriters:
                 record_row, nodes
             )
             if items:
-                self.pl_cleanup.write_pl_deferred(
+                self.deferred_items.write(
                     stack, location, (record_row, items), sampling
                 )
             if not nodes:
@@ -557,7 +565,7 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
-        self.pl_cleanup.write_pl_deferred(
+        self.deferred_items.write(
             stack, (active_part, active_target), (record_row, items), sampling
         )
         if self.checks.template_filters:
@@ -654,7 +662,7 @@ class TableWriters:
             (record_row, processed),
             sampling,
         )
-        self.pl_cleanup.write_pl_deferred(
+        self.deferred_items.write(
             stack, (active_part, active_target), (record_row, items), sampling
         )
         return processed
@@ -715,7 +723,7 @@ class TableWriters:
         self.etymology_sidecars.apply_etymology_links_metadata(summary, part)
         self.related.apply_related_metadata(summary, part)
         self.pl_cleanup.apply_pl_etymology_metadata(summary, part)
-        self.pl_cleanup.apply_pl_deferred_metadata(summary, part)
+        self.deferred_items.apply_metadata(summary, part)
         standard_rows = self.headers.form_headers_standard.get(part, 0)
         if self.checks.form_header_rule and standard_rows > 0:
             summary[FORM_HEADERS_KEY] = TableTsvWriter.form_headers_summary(

@@ -16,9 +16,7 @@ if TYPE_CHECKING:
     from typing import Any
 
     from polmorfex.pipeline.item_deferral import DeferredItem
-    from polmorfex.pipeline.source_words.table_writers import (
-        pl_cleanup_writers,
-    )
+    from polmorfex.pipeline.source_words.table_writers import deferred_items
     from polmorfex.pipeline.source_words.table_writers.column_layout import (
         ColumnLayout,
     )
@@ -99,7 +97,7 @@ class RecordSidecarWriter(Protocol):
 
 
 type SidecarFactory = Callable[
-    [TableFiles, ColumnLayout, pl_cleanup_writers.PlCleanup],
+    [TableFiles, ColumnLayout, deferred_items.DeferredItems],
     RecordSidecarWriter,
 ]
 
